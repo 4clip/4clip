@@ -72,6 +72,15 @@ private slots:
         QCOMPARE(QFileInfo(again.constFirst()).lastModified(), written); // não regravou
     }
 
+    // Slides ainda sem arquivo (ex.: projeto de exemplo) não é falha: o input mostra o
+    // aviso "nenhum arquivo ainda" no próprio cartão, sem erro no topo da janela.
+    void noFileIsNotAnError()
+    {
+        QString error;
+        QVERIFY(SlideDeck::renderPages(QString(), QSize(100, 100), &error).isEmpty());
+        QVERIFY2(error.isEmpty(), qPrintable(error));
+    }
+
     void unreadableFileExplainsWhy()
     {
         QString error;

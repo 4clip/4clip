@@ -59,6 +59,8 @@ int pageCount(const QString &pdfFile)
 
 QStringList renderPages(const QString &pdfFile, QSize size, QString *error)
 {
+    if (pdfFile.isEmpty())
+        return {}; // ainda sem arquivo: não é falha
     QPdfDocument document;
     if (document.load(pdfFile) != QPdfDocument::Error::None) {
         *error = tr("Não foi possível abrir o PDF: %1").arg(QFileInfo(pdfFile).fileName());

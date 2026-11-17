@@ -15,7 +15,8 @@ namespace SlideDeck {
 int pageCount(const QString &pdfFile);
 
 // Caminhos PNG de cada página, cabendo em `size` sem distorcer (fundo branco).
-// Em caso de falha devolve vazio e explica em `error`.
+// Em caso de falha devolve vazio e explica em `error`. Sem arquivo (caminho vazio), devolve
+// vazio sem erro.
 QStringList renderPages(const QString &pdfFile, QSize size, QString *error);
 
 } // namespace SlideDeck
