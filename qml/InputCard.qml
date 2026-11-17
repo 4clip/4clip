@@ -15,11 +15,11 @@ Rectangle {
     readonly property bool isProgram: App.switcher.programId === inputId
     readonly property bool isPreview: App.switcher.previewId === inputId
 
-    implicitHeight: thumb.height + 66
+    implicitHeight: thumb.y + thumb.height + Theme.inputCardFooter
     radius: Theme.radiusCard
     color: Theme.card
-    border.width: isProgram || isPreview ? 2 : 1
-    border.color: isProgram ? Theme.program : (isPreview ? Theme.preview : Theme.cardBorder)
+    readonly property int frameWidth: isProgram || isPreview ? 2 : 1
+    readonly property color frameColor: isProgram ? Theme.program : (isPreview ? Theme.preview : Theme.cardBorder)
 
     component Tag: Rectangle {
         property string label
@@ -40,11 +40,16 @@ Rectangle {
         }
     }
 
+    // Recuo fixo (a borda mais grossa, do selecionado): assim todos os cartões têm a mesma
+    // altura e a grade não desalinha quando o program ou o preview mudam.
+    readonly property int thumbInset: 2
+
+    // Miniatura dentro da borda; os cantos arredondados vêm do CardFrame, por cima.
     Item {
         id: thumb
-        x: 2
-        y: 2
-        width: parent.width - 4
+        x: card.thumbInset
+        y: card.thumbInset
+        width: parent.width - 2 * card.thumbInset
         height: Math.round(width * 9 / 16)
 
         VideoView {
@@ -105,8 +110,10 @@ Rectangle {
         anchors.right: parent.right
         anchors.top: thumb.bottom
         anchors.bottom: parent.bottom
-        anchors.margins: 8
+        anchors.leftMargin: 8
+        anchors.rightMargin: 8
         anchors.topMargin: 6
+        anchors.bottomMargin: 10 // respiro entre os botões e a borda
         spacing: 6
 
         Column {
@@ -188,5 +195,14 @@ Rectangle {
                 onClicked: App.switcher.cutDirect(card.inputId)
             }
         }
+    }
+
+    // Por cima de tudo: arredonda os cantos da miniatura e desenha a borda.
+    CardFrame {
+        anchors.fill: parent
+        radius: card.radius
+        outsideColor: Theme.panel
+        borderColor: card.frameColor
+        borderWidth: card.frameWidth
     }
 }

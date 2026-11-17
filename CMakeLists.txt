@@ -48,6 +48,7 @@ qt_add_qml_module(takeui
         qml/FooterBar.qml
         qml/ProgramOutputWindow.qml
         qml/ErrorBanner.qml
+        qml/CardFrame.qml
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h

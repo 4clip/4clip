@@ -81,7 +81,7 @@ Rectangle {
                 // Cartão de adicionar input: o diálogo vem na etapa 3.
                 Rectangle {
                     width: scroller.cardWidth
-                    height: Math.round((scroller.cardWidth - 4) * 9 / 16) + 66
+                    height: 2 + Math.round((scroller.cardWidth - 4) * 9 / 16) + Theme.inputCardFooter
                     radius: Theme.radiusCard
                     color: "transparent"
                     border.color: Theme.fieldBorder

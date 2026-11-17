@@ -51,4 +51,7 @@ QtObject {
     readonly property int radiusWindow: 12
     readonly property int radiusCard: 9
     readonly property int radiusControl: 8
+
+    // Cartão de input da grade: altura da área abaixo da miniatura (nome, detalhe, botões).
+    readonly property int inputCardFooter: 76
 }
