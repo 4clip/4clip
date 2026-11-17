@@ -1,0 +1,54 @@
+#pragma once
+
+#include "Input.h"
+#include "Project.h"
+
+#include <QColor>
+#include <QStringList>
+
+#include <obs.hpp>
+
+#include <initializer_list>
+#include <vector>
+
+namespace take {
+
+// Como uma camada ocupa o quadro do input.
+enum class LayerFit {
+    Fill,     // estica até o quadro todo (fundos)
+    Contain,  // cabe inteira numa área com margem, centralizada (texto, imagens)
+    TopRight, // tamanho natural, no canto superior direito da área segura (selos, logos)
+};
+
+struct ObsLayer
+{
+    OBSSourceAutoRelease source;
+    LayerFit fit = LayerFit::Fill;
+};
+
+// Traduz um Input do domínio nas fontes da libobs que o desenham.
+// Os ids de fonte mudam entre versões do OBS (color_source, color_source_v3...),
+// então cada tipo é escolhido numa lista de preferência entre os que os plugins registraram.
+class ObsSourceFactory
+{
+public:
+    ObsSourceFactory();
+
+    std::vector<ObsLayer> layersFor(const Input &input, const VideoFormat &format) const;
+    OBSSourceAutoRelease solidColor(const QString &name, QColor color, const VideoFormat &format) const;
+
+private:
+    QString firstAvailable(std::initializer_list<const char *> candidates) const;
+
+    std::vector<ObsLayer> cameraLayers(const Input &input, const VideoFormat &format) const;
+    std::vector<ObsLayer> slideLayers(const Input &input, const VideoFormat &format) const;
+    std::vector<ObsLayer> placeholderLayers(const Input &input, const QString &note, const VideoFormat &format) const;
+    std::vector<ObsLayer> transparentPlaceholderLayers(const Input &input) const;
+
+    OBSSourceAutoRelease camera(const Input &input, const QString &device) const;
+    OBSSourceAutoRelease text(const QString &name, const QString &content, int size, QColor color) const;
+
+    QStringList m_inputTypes;
+};
+
+} // namespace take

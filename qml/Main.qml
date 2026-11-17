@@ -24,6 +24,10 @@ ApplicationWindow {
             Layout.fillWidth: true
         }
 
+        ErrorBanner {
+            Layout.fillWidth: true
+        }
+
         // Linha de monitores + mixer: altura fixa pelos monitores. Sem o fillHeight: false,
         // o fillHeight do mixer "sobe" para esta linha e ela rouba a altura da grade de inputs.
         RowLayout {
@@ -61,6 +65,13 @@ ApplicationWindow {
                             anchors.fill: parent
                             inputId: App.switcher.previewId
                         }
+
+                        // Vídeo real (libobs) por cima do placeholder; inerte no motor simulado.
+                        VideoSurface {
+                            anchors.fill: parent
+                            host: App.displays
+                            target: VideoSurface.Preview
+                        }
                     }
 
                     TransitionPanel {
@@ -80,6 +91,12 @@ ApplicationWindow {
 
                         ProgramComposite {
                             anchors.fill: parent
+                        }
+
+                        VideoSurface {
+                            anchors.fill: parent
+                            host: App.displays
+                            target: VideoSurface.Program
                         }
                     }
                 }

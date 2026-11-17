@@ -13,6 +13,7 @@ class QQmlEngine;
 namespace take {
 
 class AudioModel;
+class DisplayHost;
 class Engine;
 class GroupModel;
 class InputFilterModel;
@@ -30,6 +31,7 @@ class SwitcherController;
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
 //   App.stats     FPS, render, CPU, GPU
+//   App.displays  superfícies de vídeo (VideoSurface.host)
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
 {
@@ -39,6 +41,7 @@ class AppController : public QObject
 
     // Tipos das propriedades abaixo são só declarados aqui; o moc precisa deles completos.
     Q_MOC_INCLUDE("AudioModel.h")
+    Q_MOC_INCLUDE("DisplayHost.h")
     Q_MOC_INCLUDE("GroupModel.h")
     Q_MOC_INCLUDE("InputFilterModel.h")
     Q_MOC_INCLUDE("InputModel.h")
@@ -60,6 +63,10 @@ class AppController : public QObject
     Q_PROPERTY(OverlayController *overlays READ overlays CONSTANT)
     Q_PROPERTY(OutputController *output READ output CONSTANT)
     Q_PROPERTY(PerformanceStats *stats READ stats CONSTANT)
+    Q_PROPERTY(DisplayHost *displays READ displays CONSTANT)
+
+    // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
+    Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
 
     // Aba atual (chave da aba; vazio = "Todos") e texto da busca da grade.
     Q_PROPERTY(QString currentGroup READ currentGroup WRITE setCurrentGroup NOTIFY currentGroupChanged)
@@ -89,6 +96,11 @@ public:
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
     PerformanceStats *stats() const { return m_stats; }
+    DisplayHost *displays() const { return m_displays; }
+
+    QString lastError() const { return m_lastError; }
+    void showError(const QString &message);
+    Q_INVOKABLE void dismissError();
 
     QString currentGroup() const { return m_currentGroup; }
     void setCurrentGroup(const QString &groupKey);
@@ -99,6 +111,7 @@ signals:
     void projectChanged();
     void currentGroupChanged();
     void searchTextChanged();
+    void lastErrorChanged();
 
 private:
     QPointer<Engine> m_engine;
@@ -112,11 +125,13 @@ private:
     OverlayController *m_overlays = nullptr;
     OutputController *m_output = nullptr;
     PerformanceStats *m_stats = nullptr;
+    DisplayHost *m_displays = nullptr;
 
     QString m_projectName;
     VideoFormat m_format;
     QString m_currentGroup;
     QString m_searchText;
+    QString m_lastError;
 };
 
 } // namespace take

@@ -1,10 +1,12 @@
 #include "AppController.h"
 
 #include "AudioModel.h"
+#include "DisplayHost.h"
 #include "Engine.h"
 #include "GroupModel.h"
 #include "InputFilterModel.h"
 #include "InputModel.h"
+#include "Logging.h"
 #include "OutputController.h"
 #include "OverlayController.h"
 #include "PerformanceStats.h"
@@ -29,6 +31,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_overlays(new OverlayController(engine, m_inputs, this))
     , m_output(new OutputController(engine, this))
     , m_stats(new PerformanceStats(engine, this))
+    , m_displays(new DisplayHost(engine, this))
 {
     Q_ASSERT(engine);
 
@@ -38,6 +41,8 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
     connect(m_audio, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
     connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
+
+    connect(engine, &Engine::errorOccurred, this, &AppController::showError);
 }
 
 AppController::~AppController()
@@ -75,6 +80,21 @@ void AppController::openProject(const Project &project)
     setCurrentGroup({});
     setSearchText({});
     emit projectChanged();
+}
+
+void AppController::showError(const QString &message)
+{
+    qCWarning(lcEngine).noquote() << message;
+    m_lastError = message;
+    emit lastErrorChanged();
+}
+
+void AppController::dismissError()
+{
+    if (m_lastError.isEmpty())
+        return;
+    m_lastError.clear();
+    emit lastErrorChanged();
 }
 
 QString AppController::engineName() const

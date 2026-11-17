@@ -27,9 +27,16 @@ Window {
     onClosing: App.output.fullscreenOutput = false
 
     ProgramComposite {
+        id: composite
         anchors.centerIn: parent
         width: Math.min(parent.width, parent.height * 16 / 9)
         height: width * 9 / 16
+    }
+
+    VideoSurface {
+        anchors.fill: composite
+        host: App.displays
+        target: VideoSurface.Program
     }
 
     Shortcut {

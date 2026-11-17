@@ -26,8 +26,9 @@ public:
     void setTransitionPosition(TransitionKind kind, double position) override;
     void setOverlay(int, InputId) override {}
     void setFadeToBlack(bool) override {}
-    void setRecording(bool) override {}
-    void setStreaming(bool) override {}
+    // Sem saídas reais: confirma o pedido na hora.
+    void setRecording(bool on) override { emit recordingStateChanged(on); }
+    void setStreaming(bool on) override { emit streamingStateChanged(on); }
     void setAudioVolume(int, double) override {}
     void setAudioMuted(int channel, bool muted) override;
 

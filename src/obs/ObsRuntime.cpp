@@ -1,0 +1,147 @@
+#include "ObsRuntime.h"
+
+#include "Logging.h"
+
+#include <QCoreApplication>
+#include <QDir>
+#include <QStandardPaths>
+#include <QStringList>
+
+#include <obs.h>
+#include <util/base.h>
+
+#include <cmath>
+#include <cstdarg>
+#include <cstdio>
+
+namespace take {
+
+namespace {
+
+// Mensagens da libobs vão para a categoria take.engine do Qt.
+void forwardLog(int level, const char *format, va_list args, void *)
+{
+    char message[4096];
+    std::vsnprintf(message, sizeof(message), format, args);
+    const QString text = QString::fromUtf8(message);
+
+    if (level <= LOG_WARNING)
+        qCWarning(lcEngine).noquote() << "[libobs]" << text;
+    else if (level <= LOG_INFO)
+        qCDebug(lcEngine).noquote() << "[libobs]" << text;
+}
+
+// 30 -> 30/1; 29,97 -> 30000/1001 (taxas NTSC)
+void fpsFraction(double fps, uint32_t *numerator, uint32_t *denominator)
+{
+    if (std::abs(fps - std::round(fps)) < 0.001) {
+        *numerator = static_cast<uint32_t>(std::lround(fps));
+        *denominator = 1;
+    } else {
+        *numerator = static_cast<uint32_t>(std::lround(fps * 1001.0));
+        *denominator = 1001;
+    }
+}
+
+QStringList allowedPlugins()
+{
+    return QString::fromLatin1(TAKE_OBS_PLUGINS).split(QLatin1Char(','), Qt::SkipEmptyParts);
+}
+
+} // namespace
+
+ObsRuntime::Paths ObsRuntime::Paths::fromBundle()
+{
+    const QDir contents(QCoreApplication::applicationDirPath() + QStringLiteral("/.."));
+    return {
+        contents.absoluteFilePath(QStringLiteral("Frameworks")),
+        contents.absoluteFilePath(QStringLiteral("PlugIns")),
+        QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/obs-modules"),
+    };
+}
+
+ObsRuntime::~ObsRuntime()
+{
+    if (m_started)
+        obs_shutdown();
+    base_set_log_handler(nullptr, nullptr);
+}
+
+bool ObsRuntime::start(const Paths &paths, const VideoFormat &format, QString *error)
+{
+    Q_ASSERT(!m_started);
+    m_paths = paths;
+    base_set_log_handler(forwardLog, nullptr);
+
+    QDir().mkpath(paths.moduleConfig);
+    if (!obs_startup("pt-BR", paths.moduleConfig.toUtf8().constData(), nullptr)) {
+        *error = QCoreApplication::translate("ObsRuntime", "Não foi possível iniciar a libobs.");
+        return false;
+    }
+    m_started = true;
+
+    // Ordem exigida pela libobs: áudio, vídeo, depois os plugins.
+    if (!resetAudio(error) || !resetVideo(format, error))
+        return false;
+    loadPlugins();
+    qCInfo(lcEngine) << "libobs" << obs_get_version_string() << "iniciada em" << format.label();
+    return true;
+}
+
+bool ObsRuntime::resetVideo(const VideoFormat &format, QString *error)
+{
+    const QByteArray graphicsModule = (m_paths.frameworks + QStringLiteral("/libobs-opengl.dylib")).toUtf8();
+
+    obs_video_info video = {};
+    video.graphics_module = graphicsModule.constData();
+    fpsFraction(format.fps, &video.fps_num, &video.fps_den);
+    video.base_width = video.output_width = static_cast<uint32_t>(format.width);
+    video.base_height = video.output_height = static_cast<uint32_t>(format.height);
+    video.output_format = VIDEO_FORMAT_NV12;
+    video.colorspace = VIDEO_CS_709;
+    video.range = VIDEO_RANGE_PARTIAL;
+    video.scale_type = OBS_SCALE_BICUBIC;
+    video.gpu_conversion = true;
+    video.adapter = 0;
+
+    const int result = obs_reset_video(&video);
+    if (result != OBS_VIDEO_SUCCESS) {
+        *error = QCoreApplication::translate("ObsRuntime", "A placa de vídeo não aceitou o formato %1 (código %2).")
+                     .arg(format.label())
+                     .arg(result);
+        return false;
+    }
+    return true;
+}
+
+bool ObsRuntime::resetAudio(QString *error)
+{
+    obs_audio_info audio = {};
+    audio.samples_per_sec = 48000;
+    audio.speakers = SPEAKERS_STEREO;
+    if (!obs_reset_audio(&audio)) {
+        *error = QCoreApplication::translate("ObsRuntime", "Não foi possível iniciar o áudio da libobs.");
+        return false;
+    }
+    return true;
+}
+
+void ObsRuntime::loadPlugins()
+{
+    for (const QString &name : allowedPlugins()) {
+        const QString bundle = m_paths.plugins + QLatin1Char('/') + name + QStringLiteral(".plugin/Contents");
+        const QByteArray binary = (bundle + QStringLiteral("/MacOS/") + name).toUtf8();
+        const QByteArray data = (bundle + QStringLiteral("/Resources")).toUtf8();
+
+        obs_module_t *module = nullptr;
+        const int result = obs_open_module(&module, binary.constData(), data.constData());
+        if (result != MODULE_SUCCESS || !obs_init_module(module)) {
+            qCWarning(lcEngine) << "Plugin não carregou:" << name << "código" << result;
+            continue;
+        }
+        qCDebug(lcEngine) << "Plugin carregado:" << name;
+    }
+    obs_post_load_modules();
+}
+
+} // namespace take

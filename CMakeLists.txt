@@ -12,11 +12,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(TAKE_BUILD_TESTS "Compilar os testes automatizados" ON)
 option(TAKE_WARNINGS_AS_ERRORS "Tratar avisos do compilador como erro (use no CI)" OFF)
-option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (etapa 2; ainda não implementado)" OFF)
-
-if(TAKE_WITH_LIBOBS)
-    message(FATAL_ERROR "TAKE_WITH_LIBOBS ainda não está implementado. Veja docs/ARCHITECTURE.md (etapa 2).")
-endif()
+option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fetch-libobs.sh)" OFF)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 LinguistTools)
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
@@ -51,6 +47,7 @@ qt_add_qml_module(takeui
         qml/InputCard.qml
         qml/FooterBar.qml
         qml/ProgramOutputWindow.qml
+        qml/ErrorBanner.qml
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h
@@ -79,6 +76,10 @@ qt_add_qml_module(takeui
         src/controllers/PerformanceStats.h
         src/controllers/SwitcherController.cpp
         src/controllers/SwitcherController.h
+        src/display/DisplayHost.cpp
+        src/display/DisplayHost.h
+        src/display/VideoSurface.cpp
+        src/display/VideoSurface.h
         src/app/AppController.cpp
         src/app/AppController.h
 )
@@ -90,6 +91,7 @@ target_include_directories(takeui PUBLIC
     src/engine
     src/models
     src/controllers
+    src/display
     src/app
 )
 
@@ -101,11 +103,61 @@ target_link_libraries(takeui PUBLIC
 take_set_compiler_options(takeui)
 
 # ---------------------------------------------------------------------------
+# takeobs: motor real sobre a libobs (opcional). Os testes não dependem dele.
+# ---------------------------------------------------------------------------
+if(TAKE_WITH_LIBOBS)
+    enable_language(OBJCXX)
+    set(CMAKE_OBJCXX_STANDARD 20)
+    set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+    include(cmake/Libobs.cmake)
+    take_find_libobs()
+
+    set(TAKE_OBS_SOURCES
+        src/obs/CameraDevices.cpp
+        src/obs/ObsDisplays.cpp
+        src/obs/ObsEngine.cpp
+        src/obs/ObsInputScenes.cpp
+        src/obs/ObsProgramBus.cpp
+        src/obs/ObsRecorder.cpp
+        src/obs/ObsRuntime.cpp
+        src/obs/ObsSourceFactory.cpp
+    )
+    add_library(takeobs STATIC
+        ${TAKE_OBS_SOURCES}
+        src/obs/CameraDevices.h
+        src/obs/ObsDisplays.h
+        src/obs/ObsEngine.h
+        src/obs/ObsInputScenes.h
+        src/obs/ObsProgramBus.h
+        src/obs/ObsRecorder.h
+        src/obs/ObsRuntime.h
+        src/obs/ObsSourceFactory.h
+    )
+    # No macOS os cabeçalhos da libobs usam o tipo `id` do Objective-C.
+    if(APPLE)
+        set_source_files_properties(${TAKE_OBS_SOURCES} PROPERTIES LANGUAGE OBJCXX)
+    endif()
+    target_include_directories(takeobs PUBLIC src/obs)
+    target_link_libraries(takeobs PUBLIC takeui OBS::libobs)
+    if(APPLE)
+        target_link_libraries(takeobs PRIVATE "-framework AVFoundation" "-framework Foundation")
+    endif()
+    list(JOIN TAKE_OBS_PLUGINS "," take_obs_plugin_list)
+    target_compile_definitions(takeobs PRIVATE TAKE_OBS_PLUGINS="${take_obs_plugin_list}")
+    take_set_compiler_options(takeobs)
+endif()
+
+# ---------------------------------------------------------------------------
 # Aplicativo
 # ---------------------------------------------------------------------------
 qt_add_executable(take src/main.cpp)
 
 target_link_libraries(take PRIVATE takeui takeuiplugin)
+if(TAKE_WITH_LIBOBS)
+    target_link_libraries(take PRIVATE takeobs)
+    target_compile_definitions(take PRIVATE TAKE_WITH_LIBOBS)
+    take_bundle_libobs(take)
+endif()
 target_compile_definitions(take PRIVATE TAKE_VERSION="${PROJECT_VERSION}")
 take_set_compiler_options(take)
 
@@ -113,6 +165,7 @@ set_target_properties(take PROPERTIES
     OUTPUT_NAME Take
     MACOSX_BUNDLE TRUE
     MACOSX_BUNDLE_GUI_IDENTIFIER app.take.studio
+    MACOSX_BUNDLE_INFO_PLIST "${PROJECT_SOURCE_DIR}/cmake/Info.plist.in"
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
     WIN32_EXECUTABLE TRUE

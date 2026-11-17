@@ -27,6 +27,12 @@ Input makeInput(InputId id, const char *name, InputKind::Value kind, const char 
     return input;
 }
 
+Input withSettings(Input input, QVariantMap settings)
+{
+    input.settings = std::move(settings);
+    return input;
+}
+
 } // namespace
 
 Project makeDemoProject()
@@ -48,7 +54,8 @@ Project makeDemoProject()
     const QString avisos = QStringLiteral("avisos");
 
     project.inputs = {
-        makeInput(1, "Câmera Púlpito", InputKind::Camera, "Câmera · NDI", {cameras, palavra}),
+        withSettings(makeInput(1, "Câmera Púlpito", InputKind::Camera, "Câmera · padrão do sistema", {cameras, palavra}),
+                     {{QStringLiteral("device"), QStringLiteral("default")}}),
         makeInput(2, "Câmera Geral", InputKind::Camera, "Câmera · SDI 1", {cameras}),
         makeInput(3, "Câmera Coral", InputKind::Camera, "Câmera · SDI 2", {cameras, louvor}),
         makeInput(4, "Hinário", InputKind::Hymnal, "Hinário · Hino 15", {louvor},
@@ -70,7 +77,7 @@ Project makeDemoProject()
 
     project.program = 1;
     project.preview = 4;
-    project.overlays = {5, 9, NoInput, NoInput}; // Bíblia como lower third, logo no canto
+    project.overlays = {NoInput, 9, NoInput, NoInput}; // logo no canto (lower thirds: etapa 3)
 
     return project;
 }

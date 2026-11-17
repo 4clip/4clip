@@ -47,6 +47,20 @@ private slots:
         QVERIFY(output.streaming());
     }
 
+    void outputThatFailsToStartIsNotShownAsActive()
+    {
+        FakeEngine engine;
+        engine.acceptOutputs = false;
+        OutputController output(&engine);
+        QSignalSpy spy(&output, &OutputController::recordingChanged);
+
+        output.toggleRecording();
+
+        QVERIFY(engine.recording);      // o pedido chegou ao motor
+        QVERIFY(!output.recording());   // mas o REC não acende sem confirmação
+        QCOMPARE(spy.count(), 0);
+    }
+
     void fullscreenOutputNotifiesOnlyOnChange()
     {
         FakeEngine engine;

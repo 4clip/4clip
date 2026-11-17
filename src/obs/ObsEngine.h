@@ -1,0 +1,63 @@
+#pragma once
+
+#include "Engine.h"
+
+#include <QTimer>
+
+#include <memory>
+
+namespace take {
+
+// Motor de vídeo real, sobre a libobs. Só traduz comandos do Engine em chamadas
+// da libobs; as regras do switcher continuam nos controladores.
+//
+// Este cabeçalho não inclui nada da libobs (as peças ficam em ObsEngine::Parts):
+// assim o moc e o main.cpp compilam como C++ comum em qualquer plataforma.
+class ObsEngine final : public Engine
+{
+    Q_OBJECT
+
+public:
+    // nullptr se a libobs não iniciar; o motivo vem em `error`.
+    static std::unique_ptr<ObsEngine> create(QString *error, QObject *parent = nullptr);
+    ~ObsEngine() override;
+
+    QString name() const override;
+
+    void loadProject(const Project &project) override;
+    void setPreviewSource(InputId input) override;
+    void setProgramSource(InputId input) override;
+    void startTransition(TransitionKind kind, int durationMs) override;
+    void setTransitionPosition(TransitionKind kind, double position) override;
+    void setOverlay(int slot, InputId input) override;
+    void setFadeToBlack(bool on) override;
+    void setRecording(bool on) override;
+    void setStreaming(bool on) override;
+    void setAudioVolume(int channel, double db) override;
+    void setAudioMuted(int channel, bool muted) override;
+
+    bool supportsDisplays() const override { return true; }
+    DisplayId createDisplay(WId nativeView, QSize pixelSize, DisplayTarget target) override;
+    void resizeDisplay(DisplayId display, QSize pixelSize) override;
+    void destroyDisplay(DisplayId display) override;
+
+private:
+    struct Parts;
+
+    explicit ObsEngine(QObject *parent);
+    bool initialize(QString *error);
+
+    void finishTransition();
+    void reportRecordingState(bool active, const QString &error);
+    void publishStats();
+    QString recordingPath() const;
+
+    std::unique_ptr<Parts> m_obs;
+    VideoFormat m_format;
+    QString m_projectName;
+    InputId m_preview = NoInput;
+    QTimer m_progressTimer;
+    QTimer m_statsTimer;
+};
+
+} // namespace take

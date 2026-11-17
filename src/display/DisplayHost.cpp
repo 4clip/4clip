@@ -1,0 +1,39 @@
+#include "DisplayHost.h"
+
+#include <QGuiApplication>
+
+namespace take {
+
+DisplayHost::DisplayHost(Engine *engine, QObject *parent)
+    : QObject(parent)
+    , m_engine(engine)
+{
+    Q_ASSERT(engine);
+}
+
+bool DisplayHost::available() const
+{
+    // Sem janelas nativas de verdade (QT_QPA_PLATFORM=offscreen, testes, capturas) não
+    // há onde o motor desenhar.
+    static const bool hasNativeWindows = QGuiApplication::platformName() != QLatin1String("offscreen");
+    return hasNativeWindows && m_engine && m_engine->supportsDisplays();
+}
+
+DisplayId DisplayHost::create(WId nativeView, QSize pixelSize, DisplayTarget target)
+{
+    return available() ? m_engine->createDisplay(nativeView, pixelSize, target) : NoDisplay;
+}
+
+void DisplayHost::resize(DisplayId display, QSize pixelSize)
+{
+    if (m_engine && display != NoDisplay)
+        m_engine->resizeDisplay(display, pixelSize);
+}
+
+void DisplayHost::destroy(DisplayId display)
+{
+    if (m_engine && display != NoDisplay)
+        m_engine->destroyDisplay(display);
+}
+
+} // namespace take

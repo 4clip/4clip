@@ -124,7 +124,7 @@ Rectangle {
         Stat { label: "FPS"; value: App.stats.fps.toFixed(2) }
         Stat { label: "Render"; value: App.stats.renderMs.toFixed(1) + " ms" }
         Stat { label: "CPU"; value: Math.round(App.stats.cpu) + "%" }
-        Stat { label: "GPU"; value: Math.round(App.stats.gpu) + "%" }
+        Stat { label: "GPU"; value: App.stats.gpu < 0 ? "—" : Math.round(App.stats.gpu) + "%" }
 
         StatusPill { label: "REC"; time: App.output.recordingTime; active: App.output.recording }
         StatusPill { label: "AO VIVO"; time: App.output.streamingTime; active: App.output.streaming }

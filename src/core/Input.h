@@ -4,6 +4,7 @@
 
 #include <QString>
 #include <QStringList>
+#include <QVariantMap>
 
 namespace take {
 
@@ -30,6 +31,11 @@ struct Input
     SlideContent slide;
     QStringList groups;  // chaves das abas em que o input aparece
     bool muted = false;
+
+    // Configuração da fonte, por tipo. Chaves conhecidas:
+    //   Camera: "device" = id do dispositivo, ou "default" para a primeira câmera do sistema.
+    // Tipos sem a configuração necessária aparecem como placeholder com o nome do input.
+    QVariantMap settings;
 };
 
 } // namespace take

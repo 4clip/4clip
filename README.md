@@ -26,6 +26,19 @@ open build/macos/Take.app
 ```
 
 No Windows, ajuste o caminho do Qt em `CMakePresets.json` (preset `windows`) ou crie um `CMakeUserPresets.json`.
+
+### Com a libobs (vídeo real, macOS)
+
+```bash
+tools/fetch-libobs.sh
+cmake --preset macos-obs
+cmake --build --preset macos-obs
+open build/macos-obs/Take.app
+```
+
+O script baixa o OBS 33.0.1 oficial e os cabeçalhos da libobs na mesma versão para `external/`
+(fora do git). O Take.app recebe a libobs e só os plugins sem interface. Na primeira vez, o macOS
+pede permissão de câmera. `TAKE_ENGINE=simulated` força o motor simulado mesmo nesse build.
 O preset `ci` compila em Release com avisos tratados como erro.
 
 ## Estrutura

@@ -18,7 +18,19 @@
       "cacheVariables": {
         "CMAKE_PREFIX_PATH": "/opt/homebrew/opt/qt"
       },
-      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" }
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "macos-obs",
+      "displayName": "macOS com libobs (rode tools/fetch-libobs.sh antes)",
+      "inherits": "macos",
+      "cacheVariables": {
+        "TAKE_WITH_LIBOBS": "ON"
+      }
     },
     {
       "name": "windows",
@@ -27,7 +39,11 @@
       "cacheVariables": {
         "CMAKE_PREFIX_PATH": "C:/Qt/6.8.3/msvc2022_64"
       },
-      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
     },
     {
       "name": "ci",
@@ -40,25 +56,51 @@
     }
   ],
   "buildPresets": [
-    { "name": "macos", "configurePreset": "macos" },
-    { "name": "windows", "configurePreset": "windows" },
-    { "name": "ci", "configurePreset": "ci" }
+    {
+      "name": "macos",
+      "configurePreset": "macos"
+    },
+    {
+      "name": "macos-obs",
+      "configurePreset": "macos-obs"
+    },
+    {
+      "name": "windows",
+      "configurePreset": "windows"
+    },
+    {
+      "name": "ci",
+      "configurePreset": "ci"
+    }
   ],
   "testPresets": [
     {
       "name": "macos",
       "configurePreset": "macos",
-      "output": { "outputOnFailure": true }
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "macos-obs",
+      "configurePreset": "macos-obs",
+      "output": {
+        "outputOnFailure": true
+      }
     },
     {
       "name": "windows",
       "configurePreset": "windows",
-      "output": { "outputOnFailure": true }
+      "output": {
+        "outputOnFailure": true
+      }
     },
     {
       "name": "ci",
       "configurePreset": "ci",
-      "output": { "outputOnFailure": true }
+      "output": {
+        "outputOnFailure": true
+      }
     }
   ]
 }

@@ -6,3 +6,4 @@ CMakeUserPresets.json
 .idea/
 .cache/
 compile_commands.json
+external/

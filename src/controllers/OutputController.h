@@ -10,6 +10,7 @@
 namespace take {
 
 // Saídas: gravação, transmissão e program em tela cheia no telão.
+// Gravar e transmitir são pedidos ao motor; o estado só muda quando o motor confirma.
 class OutputController : public QObject
 {
     Q_OBJECT
@@ -46,6 +47,8 @@ signals:
 
 private:
     void tick();
+    void applyRecordingState(bool active);
+    void applyStreamingState(bool active);
 
     QPointer<Engine> m_engine;
     QTimer m_clock;

@@ -35,8 +35,18 @@ public:
     void setTransitionPosition(TransitionKind, double position) override { manualPositions.append(position); }
     void setOverlay(int slot, InputId input) override { overlayCalls.append({slot, input}); }
     void setFadeToBlack(bool on) override { fadeToBlack = on; }
-    void setRecording(bool on) override { recording = on; }
-    void setStreaming(bool on) override { streaming = on; }
+    void setRecording(bool on) override
+    {
+        recording = on;
+        if (acceptOutputs)
+            emit recordingStateChanged(on);
+    }
+    void setStreaming(bool on) override
+    {
+        streaming = on;
+        if (acceptOutputs)
+            emit streamingStateChanged(on);
+    }
     void setAudioVolume(int channel, double db) override { volumeCalls.append({channel, db}); }
     void setAudioMuted(int channel, bool muted) override { muteCalls.append({channel, muted}); }
 
@@ -59,6 +69,8 @@ public:
     bool fadeToBlack = false;
     bool recording = false;
     bool streaming = false;
+    // false simula uma saída que não consegue iniciar (disco cheio, sem internet).
+    bool acceptOutputs = true;
 };
 
 } // namespace take::test

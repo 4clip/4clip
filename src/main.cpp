@@ -2,6 +2,10 @@
 #include "DemoProject.h"
 #include "SimulatedEngine.h"
 
+#ifdef TAKE_WITH_LIBOBS
+#include "ObsEngine.h"
+#endif
+
 #include <QCoreApplication>
 #include <QGuiApplication>
 #include <QLocale>
@@ -11,6 +15,8 @@
 #include <QTimer>
 #include <QTranslator>
 #include <QtQml/qqmlextensionplugin.h>
+
+#include <memory>
 
 // A interface e os tipos C++ vivem no módulo QML estático TakeUi.
 Q_IMPORT_QML_PLUGIN(TakeUiPlugin)
@@ -62,6 +68,24 @@ void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
     });
 }
 
+// libobs quando o build tem TAKE_WITH_LIBOBS e ela inicia; senão, o motor simulado.
+// TAKE_ENGINE=simulated força o simulado (útil para trabalhar só na interface).
+std::unique_ptr<take::Engine> createEngine(QString *error)
+{
+#ifdef TAKE_WITH_LIBOBS
+    if (qEnvironmentVariable("TAKE_ENGINE") != QLatin1String("simulated")) {
+        QString obsError;
+        if (auto obs = take::ObsEngine::create(&obsError))
+            return obs;
+        *error = QCoreApplication::translate("main", "A libobs não iniciou (%1). O Take abriu com o motor simulado.")
+                     .arg(obsError);
+    }
+#else
+    Q_UNUSED(error)
+#endif
+    return std::make_unique<take::SimulatedEngine>();
+}
+
 } // namespace
 
 int main(int argc, char *argv[])
@@ -72,11 +96,12 @@ int main(int argc, char *argv[])
     QTranslator translator;
     installTranslation(translator);
 
-    // Etapa 1: motor simulado. Na etapa 2 o ObsEngine (libobs) entra aqui,
-    // escolhido por opção de build, sem mudar mais nada.
-    take::SimulatedEngine engine;
-    take::AppController controller(&engine);
+    QString engineError;
+    const std::unique_ptr<take::Engine> engine = createEngine(&engineError);
+    take::AppController controller(engine.get());
     take::AppController::setInstance(&controller);
+    if (!engineError.isEmpty())
+        controller.showError(engineError);
 
     // Etapa 4: abrir o último preset (.take) em vez do projeto de exemplo.
     controller.openProject(take::makeDemoProject());
