@@ -5,6 +5,7 @@
 #include "ThumbnailHost.h"
 #include "Engine.h"
 #include "GroupModel.h"
+#include "GroupsController.h"
 #include "InputFilterModel.h"
 #include "InputModel.h"
 #include "InputsController.h"
@@ -56,6 +57,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
+    , m_groupLibrary(new GroupsController(m_groups, m_inputs, this))
     , m_settings(createSettings(this))
     , m_presets(new PresetsController(PresetHistory(m_settings),
                                       {[this] { return currentProject(); },
@@ -80,6 +82,11 @@ AppController::AppController(Engine *engine, QObject *parent)
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);
+    // A aba aberta na grade foi apagada: volta para "Todos".
+    connect(m_groupLibrary, &GroupsController::removed, this, [this](const QString &key) {
+        if (m_currentGroup == key)
+            setCurrentGroup({});
+    });
     connect(m_output, &OutputController::failed, this, &AppController::showError);
     connect(m_recording, &RecordingController::failed, this, &AppController::showError);
 
@@ -88,6 +95,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_inputLibrary->retranslate();
         m_presets->retranslate();
         m_streaming->retranslate();
+        m_groupLibrary->retranslate();
         emit languageChanged();
     });
 }

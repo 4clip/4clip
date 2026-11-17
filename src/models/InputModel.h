@@ -54,7 +54,7 @@ public:
     const Input *find(InputId id) const;
     int rowOf(InputId id) const;
     bool contains(InputId id) const { return rowOf(id) >= 0; }
-    int countInGroup(const QString &groupKey) const;
+    Q_INVOKABLE int countInGroup(const QString &groupKey) const;
 
     // Dados de um input para o QML (vazio se o id não existe).
     Q_INVOKABLE QVariantMap get(int inputId) const;

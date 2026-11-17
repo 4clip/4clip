@@ -82,7 +82,8 @@ Popup {
                     y: 24
                     width: Math.min(parent.width - 56, 760)
                     sourceComponent: dialog.page === "transmissao" ? streamingPage
-                                   : dialog.page === "gravacao" ? recordingPage : generalPage
+                                   : dialog.page === "gravacao" ? recordingPage
+                                   : dialog.page === "abas" ? tabsPage : generalPage
                 }
             }
         }
@@ -112,4 +113,5 @@ Popup {
     Component { id: generalPage; SettingsGeneralPage {} }
     Component { id: streamingPage; StreamingPage {} }
     Component { id: recordingPage; RecordingPage {} }
+    Component { id: tabsPage; TabsPage { selected: App.currentGroup } }
 }

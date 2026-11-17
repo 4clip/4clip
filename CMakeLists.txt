@@ -99,6 +99,11 @@ qt_add_qml_module(takeui
         qml/RecordingFileFields.qml
         qml/RecordingPage.qml
         qml/RecordingSplitField.qml
+        qml/TabEditor.qml
+        qml/TabIdentityFields.qml
+        qml/TabMembers.qml
+        qml/TabsList.qml
+        qml/TabsPage.qml
         qml/ImageTab.qml
         qml/PositionTab.qml
         qml/AudioTab.qml
@@ -171,6 +176,8 @@ qt_add_qml_module(takeui
         src/models/InputFilterModel.h
         src/models/InputModel.cpp
         src/models/InputModel.h
+        src/controllers/GroupsController.cpp
+        src/controllers/GroupsController.h
         src/controllers/InputsController.cpp
         src/controllers/InputsController.h
         src/controllers/OutputController.cpp

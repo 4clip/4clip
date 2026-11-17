@@ -27,7 +27,7 @@ Rectangle {
             { key: "webhooks", label: qsTr("Webhooks"), available: false, stage: "etapa 5" },
             { key: "api", label: qsTr("API e WebSocket"), available: false, stage: "etapa 5" } ] },
         { title: qsTr("Organização"), items: [
-            { key: "abas", label: qsTr("Abas de inputs"), available: false, stage: "etapa 4" },
+            { key: "abas", label: qsTr("Abas de inputs"), available: true },
             { key: "presets", label: qsTr("Presets"), available: true } ] }
     ]
 

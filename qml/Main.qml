@@ -136,6 +136,7 @@ ApplicationWindow {
             Layout.fillHeight: true
             onAddInputRequested: group => addDialog.openForNew(group)
             onPropertiesRequested: id => properties.openFor(id)
+            onManageTabsRequested: settings.openAt("abas")
         }
 
         FooterBar {
@@ -196,7 +197,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
-    //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)
+    //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)   --open=group:<chave da aba>
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
@@ -216,6 +217,8 @@ ApplicationWindow {
                 presetsHome.open()
             else if (argument === "--open=save-preset")
                 saveDialog.openForCurrent()
+            else if (argument.startsWith("--open=group:"))
+                App.currentGroup = argument.split(":")[1]
             else if (argument === "--open=confirm-stop")
                 confirmStopRecording.open()
             else if (argument === "--open=about")

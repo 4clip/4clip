@@ -21,7 +21,7 @@ Flow {
     }
 
     Repeater {
-        model: App.groups.options()
+        model: App.groups.options
 
         delegate: TButton {
             required property var modelData

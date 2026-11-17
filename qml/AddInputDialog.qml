@@ -157,7 +157,7 @@ Popup {
                     TComboBox {
                         id: groupPicker
                         Layout.fillWidth: true
-                        model: [{ id: "", name: qsTr("Só em Todos") }].concat(App.groups.options())
+                        model: [{ id: "", name: qsTr("Só em Todos") }].concat(App.groups.options)
                         currentIndex: count > 0 ? indexOfValue((editing.value("groups", [])[0]) || "") : -1
                         onActivated: editing.set("groups", currentValue ? [currentValue] : [])
                     }

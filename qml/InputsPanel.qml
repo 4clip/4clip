@@ -10,10 +10,11 @@ Rectangle {
 
     signal addInputRequested(string group)
     signal propertiesRequested(int inputId)
+    signal manageTabsRequested
 
     // Rótulo da aba atual, para o cartão de adicionar ("na aba Louvor").
     function currentGroupLabel() {
-        const options = App.groups.options()
+        const options = App.groups.options
         for (let i = 0; i < options.length; ++i) {
             if (options[i].id === App.currentGroup)
                 return options[i].name
@@ -34,7 +35,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 12
 
-            GroupTabs {}
+            GroupTabs { onManageRequested: root.manageTabsRequested() }
 
             Text {
                 Layout.fillWidth: true

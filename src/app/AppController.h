@@ -20,6 +20,7 @@ class DisplayHost;
 class ThumbnailHost;
 class Engine;
 class GroupModel;
+class GroupsController;
 class InputFilterModel;
 class InputModel;
 class InputsController;
@@ -58,6 +59,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("DisplayHost.h")
     Q_MOC_INCLUDE("ThumbnailHost.h")
     Q_MOC_INCLUDE("GroupModel.h")
+    Q_MOC_INCLUDE("GroupsController.h")
     Q_MOC_INCLUDE("InputFilterModel.h")
     Q_MOC_INCLUDE("InputModel.h")
     Q_MOC_INCLUDE("InputsController.h")
@@ -82,6 +84,7 @@ class AppController : public QObject
     Q_PROPERTY(take::AudioModel *audio READ audio CONSTANT)
 
     Q_PROPERTY(take::InputsController *inputLibrary READ inputLibrary CONSTANT)
+    Q_PROPERTY(take::GroupsController *groupLibrary READ groupLibrary CONSTANT)
     Q_PROPERTY(take::SwitcherController *switcher READ switcher CONSTANT)
     Q_PROPERTY(take::OverlayController *overlays READ overlays CONSTANT)
     Q_PROPERTY(take::OutputController *output READ output CONSTANT)
@@ -125,6 +128,7 @@ public:
     AudioModel *audio() const { return m_audio; }
 
     InputsController *inputLibrary() const { return m_inputLibrary; }
+    GroupsController *groupLibrary() const { return m_groupLibrary; }
     LanguageController *language() const { return m_language; }
     SwitcherController *switcher() const { return m_switcher; }
     OverlayController *overlays() const { return m_overlays; }
@@ -169,6 +173,7 @@ private:
     PerformanceStats *m_stats = nullptr;
     InputsController *m_inputLibrary = nullptr;
     TriggerController *m_triggers = nullptr;
+    GroupsController *m_groupLibrary = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;
     LanguageController *m_language = nullptr;

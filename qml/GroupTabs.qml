@@ -6,6 +6,8 @@ import QtQuick.Layouts
 RowLayout {
     id: root
 
+    signal manageRequested
+
     spacing: 6
 
     component Tab: TButton {
@@ -73,7 +75,7 @@ RowLayout {
         rightPadding: 0
         text: "+"
         textSize: 15
-        enabled: false // gerenciar abas: etapa 4
         Accessible.name: qsTr("Gerenciar abas")
+        onClicked: root.manageRequested()
     }
 }

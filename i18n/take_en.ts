@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="pt_BR">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <location filename="../qml/AboutDialog.qml" line="64"/>
+        <source>Versão %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutDialog.qml" line="70"/>
+        <source>Switcher de vídeo ao vivo para igrejas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutDialog.qml" line="74"/>
+        <source>Motor de vídeo: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutDialog.qml" line="82"/>
+        <source>Fechar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>AddInputDialog</name>
     <message>
         <location filename="../qml/AddInputDialog.qml" line="68"/>
@@ -402,7 +425,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>GroupTabs</name>
     <message numerus="yes">
-        <location filename="../qml/GroupTabs.qml" line="25"/>
+        <location filename="../qml/GroupTabs.qml" line="27"/>
         <source>Aba %1, %n input(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -410,13 +433,46 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         </translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="58"/>
+        <location filename="../qml/GroupTabs.qml" line="60"/>
         <source>Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="77"/>
+        <location filename="../qml/GroupTabs.qml" line="78"/>
         <source>Gerenciar abas</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <location filename="../src/controllers/GroupsController.cpp" line="24"/>
+        <source>Azul</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/GroupsController.cpp" line="25"/>
+        <source>Roxo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/GroupsController.cpp" line="26"/>
+        <source>Verde</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/GroupsController.cpp" line="27"/>
+        <source>Laranja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/GroupsController.cpp" line="28"/>
+        <source>Vermelho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/GroupsController.cpp" line="29"/>
+        <source>Rosa</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -622,33 +678,33 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>InputsPanel</name>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="21"/>
+        <location filename="../qml/InputsPanel.qml" line="22"/>
         <source>Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="41"/>
+        <location filename="../qml/InputsPanel.qml" line="42"/>
         <source>Clique para mandar ao preview · duplo clique leva ao ar · Cut manda direto ao program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="52"/>
+        <location filename="../qml/InputsPanel.qml" line="53"/>
         <source>Buscar input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="109"/>
-        <location filename="../qml/InputsPanel.qml" line="123"/>
+        <location filename="../qml/InputsPanel.qml" line="110"/>
+        <location filename="../qml/InputsPanel.qml" line="124"/>
         <source>Adicionar input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="131"/>
+        <location filename="../qml/InputsPanel.qml" line="132"/>
         <source>na aba %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="144"/>
+        <location filename="../qml/InputsPanel.qml" line="145"/>
         <source>Nenhum input encontrado para “%1”.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -729,63 +785,63 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="61"/>
+        <location filename="../qml/Main.qml" line="62"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="63"/>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="64"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Nenhum input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="100"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="101"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>NO TELÃO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="159"/>
+        <location filename="../qml/Main.qml" line="161"/>
         <source>Parar a gravação?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="160"/>
+        <location filename="../qml/Main.qml" line="162"/>
         <source>A gravação está em %1. Parar agora fecha o arquivo; uma nova gravação começa outro arquivo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="162"/>
+        <location filename="../qml/Main.qml" line="164"/>
         <source>Continuar gravando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="163"/>
+        <location filename="../qml/Main.qml" line="165"/>
         <source>Parar a gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="169"/>
+        <location filename="../qml/Main.qml" line="171"/>
         <source>Encerrar a transmissão?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="170"/>
+        <location filename="../qml/Main.qml" line="172"/>
         <source>Vocês estão ao vivo há %1. Encerrar desliga a transmissão em todos os destinos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="172"/>
+        <location filename="../qml/Main.qml" line="174"/>
         <source>Continuar ao vivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="173"/>
+        <location filename="../qml/Main.qml" line="175"/>
         <source>Encerrar transmissão</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1751,12 +1807,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="100"/>
+        <location filename="../qml/SettingsDialog.qml" line="101"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="106"/>
+        <location filename="../qml/SettingsDialog.qml" line="107"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2251,24 +2307,145 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
-    <name>TopBar</name>
+    <name>TabEditor</name>
     <message>
-        <location filename="../qml/TopBar.qml" line="110"/>
-        <source>Presets: %1</source>
+        <location filename="../qml/TabEditor.qml" line="34"/>
+        <source>Excluir a aba “%1”?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TopBar.qml" line="117"/>
-        <source>Salvar preset</source>
+        <location filename="../qml/TabEditor.qml" line="35"/>
+        <source>Os inputs continuam no projeto; só saem desta aba.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabEditor.qml" line="36"/>
+        <source>Excluir aba</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabEditor.qml" line="46"/>
+        <source>A aba “Todos” é fixa e sempre mostra todos os inputs. Escolha outra aba para montar o grupo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TabIdentityFields</name>
+    <message>
+        <location filename="../qml/TabIdentityFields.qml" line="49"/>
+        <location filename="../qml/TabIdentityFields.qml" line="58"/>
+        <source>Nome da aba</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabIdentityFields.qml" line="71"/>
+        <source>Mover aba para cima</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabIdentityFields.qml" line="81"/>
+        <source>Mover aba para baixo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabIdentityFields.qml" line="86"/>
+        <source>Excluir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabIdentityFields.qml" line="97"/>
+        <source>Cor</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TabMembers</name>
+    <message>
+        <location filename="../qml/TabMembers.qml" line="21"/>
+        <source>%1 de %2 inputs nesta aba</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabMembers.qml" line="130"/>
+        <source>Os pontinhos coloridos mostram em quais abas cada input está.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TabsList</name>
+    <message>
+        <location filename="../qml/TabsList.qml" line="17"/>
+        <source>Abas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabsList.qml" line="27"/>
+        <source>Todos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabsList.qml" line="54"/>
+        <source>+ Nova aba</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabsList.qml" line="62"/>
+        <source>Abas inteligentes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabsList.qml" line="63"/>
+        <source>Agrupar automaticamente por tipo de input. Aparecem depois das suas abas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabsList.qml" line="79"/>
+        <source>Sem nome</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabsList.qml" line="84"/>
+        <source>%1, %2 inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TabsPage</name>
+    <message>
+        <location filename="../qml/TabsPage.qml" line="26"/>
+        <source>Abas de inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TabsPage.qml" line="34"/>
+        <source>Agrupe os inputs como quiser. Um input pode estar em várias abas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TopBar</name>
+    <message>
+        <location filename="../qml/TopBar.qml" line="91"/>
+        <source>Sobre o Take</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/TopBar.qml" line="123"/>
-        <source>Salvo às %1</source>
+        <source>Presets: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/TopBar.qml" line="130"/>
+        <source>Salvar preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TopBar.qml" line="136"/>
+        <source>Salvo às %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TopBar.qml" line="143"/>
         <source>%1 · motor %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2466,8 +2643,16 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="73"/>
+        <location filename="../src/main.cpp" line="81"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::GroupsController</name>
+    <message>
+        <location filename="../src/controllers/GroupsController.cpp" line="159"/>
+        <source>Nova aba</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

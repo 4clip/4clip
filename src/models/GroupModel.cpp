@@ -58,13 +58,76 @@ void GroupModel::setGroups(QList<Group> groups)
     beginResetModel();
     m_groups = std::move(groups);
     endResetModel();
+    emit groupsChanged();
+}
+
+void GroupModel::append(const Group &group)
+{
+    const int row = int(m_groups.size());
+    beginInsertRows({}, row, row);
+    m_groups.append(group);
+    endInsertRows();
+    emit groupsChanged();
+}
+
+bool GroupModel::update(const Group &group)
+{
+    const int row = rowOf(group.key);
+    if (row < 0)
+        return false;
+    m_groups[row] = group;
+    emit dataChanged(index(row), index(row), {LabelRole, Qt::DisplayRole, ColorRole});
+    emit groupsChanged();
+    return true;
+}
+
+bool GroupModel::move(int from, int to)
+{
+    const int count = int(m_groups.size());
+    if (from < 0 || from >= count || to < 0 || to >= count || from == to)
+        return false;
+    // beginMoveRows quer a posição de destino "antes de quem", contando com a linha que sai.
+    beginMoveRows({}, from, from, {}, to > from ? to + 1 : to);
+    m_groups.move(from, to);
+    endMoveRows();
+    emit groupsChanged();
+    return true;
+}
+
+bool GroupModel::remove(const QString &key)
+{
+    const int row = rowOf(key);
+    if (row < 0)
+        return false;
+    beginRemoveRows({}, row, row);
+    m_groups.removeAt(row);
+    endRemoveRows();
+    emit groupsChanged();
+    return true;
+}
+
+int GroupModel::rowOf(const QString &key) const
+{
+    for (int row = 0; row < m_groups.size(); ++row) {
+        if (m_groups.at(row).key == key)
+            return row;
+    }
+    return -1;
+}
+
+const Group *GroupModel::find(const QString &key) const
+{
+    const int row = rowOf(key);
+    return row < 0 ? nullptr : &m_groups.at(row);
 }
 
 QVariantList GroupModel::options() const
 {
     QVariantList result;
     for (const Group &group : m_groups)
-        result.append(QVariantMap{{QStringLiteral("id"), group.key}, {QStringLiteral("name"), group.label}});
+        result.append(QVariantMap{{QStringLiteral("id"), group.key},
+                                  {QStringLiteral("name"), group.label},
+                                  {QStringLiteral("color"), group.color}});
     return result;
 }
 
