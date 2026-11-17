@@ -1,0 +1,36 @@
+#pragma once
+
+#include <QObject>
+#include <QString>
+#include <QtQml/qqmlregistration.h>
+
+// Tipos de input. Exposto ao QML como `InputKind.Camera`, `InputKind.Image`...
+// Para criar um tipo novo: acrescente aqui (no fim, para não mudar os valores
+// gravados em presets), em displayName() e no diálogo de adicionar input.
+namespace take {
+namespace InputKind {
+Q_NAMESPACE
+QML_ELEMENT
+
+enum Value {
+    Camera,
+    Screen,
+    Network,
+    Video,
+    Image,
+    List,
+    Slides,
+    Title,
+    Browser,
+    Hymnal,
+    Bible,
+};
+Q_ENUM_NS(Value)
+
+QString displayName(Value kind);
+
+// Tipos cujo conteúdo é texto desenhado pelo Take (letra, versículo, título).
+bool isTextBased(Value kind);
+
+} // namespace InputKind
+} // namespace take

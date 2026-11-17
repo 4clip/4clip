@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Saídas e multiview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Configurações" style="width: 1280px; height: 820px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 14px 0 20px; border-bottom: 1px solid #23262E">
+    <strong style="font-size: 16px; font-weight: 600">Configurações</strong>
+    <span style="font-size: 12px; color: #9BA1AC">Culto de domingo · 1080p30</span>
+    <span style="flex: 1 1 auto"></span>
+    <label style="position: relative; display: flex; align-items: center; width: 280px">
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Buscar configuração</span>
+      <svg style="position: absolute; left: 10px; color: #7D8490" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input type="search" placeholder="Buscar configuração" style="width: 100%; height: 34px; box-sizing: border-box; padding: 0 10px 0 32px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+    </label>
+    <button aria-label="Fechar configurações" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+    <nav aria-label="Seções das configurações" style="width: 240px; flex: 0 0 auto; box-sizing: border-box; padding: 8px 12px 12px; background: #101216; border-right: 1px solid #23262E; display: flex; flex-direction: column; gap: 2px; overflow-y: auto">
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PROJETO</span>
+      <a href="SettingsGeneral.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+        <span>Geral</span>
+      </a>
+      <a href="SettingsGeneral.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        <span>Vídeo e saída</span>
+      </a>
+      <a href="SettingsAudio.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+        <span>Áudio</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">SAÍDA</span>
+      <a href="Streaming.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"></path></svg>
+        <span>Transmissão</span>
+      </a>
+      <a href="YouTubeConnect.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+        <span>Contas conectadas</span>
+      </a>
+      <a href="Recording.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+        <span>Gravação</span>
+      </a>
+      <a href="Outputs.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; background: #17233D; color: #FFFFFF; text-decoration: none; font-weight: 600">
+        <svg style="color: #8AB4FF" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"></rect><rect x="13" y="3" width="8" height="8" rx="1"></rect><rect x="3" y="13" width="8" height="8" rx="1"></rect><rect x="13" y="13" width="8" height="8" rx="1"></rect></svg>
+        <span>Saídas externas e multiview</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">CONTROLE</span>
+      <a href="Shortcuts.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg>
+        <span>Atalhos e controladores</span>
+      </a>
+      <a href="Webhooks.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"></path><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></svg>
+        <span>Webhooks</span>
+      </a>
+      <a href="ApiWebsocket.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"></path></svg>
+        <span>API e WebSocket</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ORGANIZAÇÃO</span>
+      <a href="TabsManage.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"></path></svg>
+        <span>Abas de inputs</span>
+      </a>
+      <a href="PresetsHome.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>
+        <span>Presets</span>
+      </a>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; box-sizing: border-box; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 600">Saídas externas e multiview</h1>
+        <span style="font-size: 12px; color: #9BA1AC">Mande o program para o telão, o multiview para a técnica ou qualquer input para a rede. As mudanças aparecem na hora.</span>
+      </div>
+
+      <section aria-labelledby="sec-out" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <h2 id="sec-out" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">SAÍDAS</h2>
+        <div role="table" aria-label="Saídas externas" style="display: flex; flex-direction: column; border-radius: 8px; border: 1px solid #262A33; overflow: hidden">
+          <div role="row" style="display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr) 64px; gap: 12px; align-items: center; height: 34px; padding: 0 12px; background: #14161B; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: #9BA1AC">
+            <span role="columnheader">SAÍDA</span>
+            <span role="columnheader">FONTE (O QUE MOSTRAR)</span>
+            <span role="columnheader">DESTINO (ONDE)</span>
+            <span role="columnheader">SITUAÇÃO</span>
+            <span role="columnheader">ATIVA</span>
+          </div>
+          <sc-for list="{{outs}}" as="o" hint-placeholder-count="4">
+            <div role="row" style="display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr) 64px; gap: 12px; align-items: center; min-height: 56px; padding: 0 12px; border-top: 1px solid #262A33; opacity: {{o.opacity}}">
+              <span role="cell" style="display: flex; align-items: center; gap: 8px">
+                <span style="width: 26px; height: 26px; border-radius: 6px; background: {{o.chipBg}}; color: {{o.chipFg}}; font-weight: 700; display: flex; align-items: center; justify-content: center">{{o.n}}</span>
+                <span style="font-weight: 600">Saída {{o.n}}</span>
+              </span>
+              <label role="cell" style="display: flex">
+                <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Fonte da saída {{o.n}}</span>
+                <select onChange="{{o.setSrc}}" style="width: 100%; height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <sc-for list="{{o.srcOpts}}" as="opt" hint-placeholder-count="4">
+                    <option value="{{opt.id}}">{{opt.label}}</option>
+                  </sc-for>
+                </select>
+              </label>
+              <label role="cell" style="display: flex">
+                <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Destino da saída {{o.n}}</span>
+                <select onChange="{{o.setDst}}" style="width: 100%; height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <sc-for list="{{o.dstOpts}}" as="opt" hint-placeholder-count="4">
+                    <option value="{{opt.id}}">{{opt.label}}</option>
+                  </sc-for>
+                </select>
+              </label>
+              <span role="cell" style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{o.statusFg}}">
+                <span style="width: 6px; height: 6px; flex: 0 0 auto; border-radius: 3px; background: {{o.statusDot}}"></span>
+                <span>{{o.status}}</span>
+              </span>
+              <span role="cell" style="display: flex">
+                <button onClick="{{o.toggle}}" aria-pressed="{{o.on}}" aria-label="Ativar saída {{o.n}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{o.track}}">
+                  <span style="position: absolute; top: 3px; left: {{o.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+                </button>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+        <span style="font-size: 11.5px; color: #9BA1AC">Tela cheia ocupa o monitor inteiro (o cursor some). Para sair dela sem mouse, desative aqui ou use o atalho Ctrl+Shift+F.</span>
+      </section>
+
+      <section aria-labelledby="sec-mv" style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <div style="display: flex; align-items: flex-end; gap: 12px">
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px">
+            <h2 id="sec-mv" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">MULTIVIEW</h2>
+            <span style="font-size: 12px; color: #9BA1AC">Uma tela com várias fontes ao mesmo tempo, para a equipe acompanhar tudo. Clique num quadro para trocar a fonte.</span>
+          </div>
+          <div role="group" aria-label="Layout do multiview" style="display: flex; gap: 6px">
+            <sc-for list="{{layouts}}" as="l" hint-placeholder-count="3">
+              <button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}; font-weight: 600">
+                <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">{{l.label}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 16px; align-items: flex-start">
+          <div style="flex: 1 1 auto; min-width: 0; position: relative; aspect-ratio: 16 / 9; box-sizing: border-box; padding: 4px; border-radius: 8px; background: #000000; border: 1px solid #262A33; display: grid; grid-template-columns: repeat({{gridN}}, minmax(0, 1fr)); grid-template-rows: repeat({{gridN}}, minmax(0, 1fr)); gap: 4px">
+            <sc-for list="{{cells}}" as="c" hint-placeholder-count="4">
+              <button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" aria-label="Quadro {{c.n}}: {{c.label}}" style="grid-column: {{c.col}}; grid-row: {{c.row}}; position: relative; min-width: 0; min-height: 0; padding: 0; border-radius: 3px; border: {{c.bw}}px solid {{c.bd}}; background: {{c.bg}}; color: #9BA1AC; display: flex; align-items: center; justify-content: center; overflow: hidden; outline: {{c.outline}}; outline-offset: 2px">
+                <svg width="{{c.icon}}" height="{{c.icon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14"></path><rect x="3" y="6" width="12" height="12" rx="2"></rect></svg>
+                <span style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 4px; padding: 2px 5px; background: #0B0C0FCC; font-size: {{c.font}}px; color: #E6E8EC; white-space: nowrap; overflow: hidden">
+                  <sc-if value="{{c.hasTag}}" hint-placeholder-val="{{false}}">
+                    <span style="padding: 0 4px; border-radius: 3px; background: {{c.tagBg}}; color: #FFFFFF; font-weight: 700; font-size: 9px; letter-spacing: 0.6px">{{c.tag}}</span>
+                  </sc-if>
+                  <span style="overflow: hidden; text-overflow: ellipsis">{{c.label}}</span>
+                </span>
+              </button>
+            </sc-for>
+            <sc-if value="{{showClock}}" hint-placeholder-val="{{true}}">
+              <div aria-hidden="true" style="position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600">
+                <span style="padding: 3px 7px; border-radius: 4px; background: #0B0C0FE6; color: #E6E8EC">18:42:07</span>
+                <span style="padding: 3px 7px; border-radius: 4px; background: #C8261B; color: #FFFFFF">AO VIVO 00:42:15</span>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="width: 260px; flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 8px; background: #14161B; border: 1px solid #262A33">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">QUADRO {{selN}}</span>
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Fonte</span>
+                <select onChange="{{setCellSrc}}" style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <sc-for list="{{cellOpts}}" as="opt" hint-placeholder-count="6">
+                    <option value="{{opt.id}}">{{opt.label}}</option>
+                  </sc-for>
+                </select>
+              </label>
+              <span style="font-size: 11.5px; color: #9BA1AC">Bordas: vermelha = no ar (program), verde = próxima (preview).</span>
+            </div>
+            <div style="display: flex; flex-direction: column; border-radius: 8px; background: #14161B; border: 1px solid #262A33">
+              <sc-for list="{{mvToggles}}" as="tg" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 9px 12px">
+                  <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-weight: 600; font-size: 12.5px">{{tg.label}}</span>
+                    <span style="font-size: 11.5px; color: #9BA1AC">{{tg.hint}}</span>
+                  </div>
+                  <button onClick="{{tg.toggle}}" aria-pressed="{{tg.on}}" aria-label="{{tg.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{tg.track}}">
+                    <span style="position: absolute; top: 3px; left: {{tg.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+                  </button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; border-top: 1px solid #23262E">
+    <button style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Restaurar padrões</button>
+    <span style="flex: 1 1 auto"></span>
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9BA1AC; margin-right: 8px">
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #22C55E"></span>
+      Alterações aplicadas automaticamente
+    </span>
+    <button style="height: 40px; padding: 0 22px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Concluído</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      outs: {
+        1: { src: 'program', dst: 'mon2', on: true },
+        2: { src: 'multiview', dst: 'mon3', on: true },
+        3: { src: 'program', dst: 'ndi', on: true },
+        4: { src: 'in8', dst: 'vcam', on: false }
+      },
+      layout: '3x3',
+      sel: 0,
+      cells: {
+        '2x2': ['preview', 'program', 'in1', 'in2'],
+        '3x3': ['preview', 'program', 'in1', 'in2', 'in3', 'in4', 'in5', 'in6', 'in8'],
+        '1+7': ['program', 'preview', 'in1', 'in2', 'in3', 'in4', 'in5', 'in8']
+      },
+      toggles: { clock: true, tally: true, meters: true, names: true }
+    };
+  }
+
+  sources() {
+    return [
+      { id: 'program', label: 'Program' },
+      { id: 'preview', label: 'Preview' },
+      { id: 'multiview', label: 'Multiview' },
+      { id: 'in1', label: 'Input 1 · Câmera Púlpito' },
+      { id: 'in2', label: 'Input 2 · Câmera Geral' },
+      { id: 'in3', label: 'Input 3 · Câmera Coral' },
+      { id: 'in4', label: 'Input 4 · Hinário' },
+      { id: 'in5', label: 'Input 5 · Bíblia' },
+      { id: 'in6', label: 'Input 6 · Vinheta de abertura' },
+      { id: 'in7', label: 'Input 7 · Avisos da semana' },
+      { id: 'in8', label: 'Input 8 · Slides do culto' },
+      { id: 'in9', label: 'Input 9 · Logo da igreja' }
+    ];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = '#4F8BFF';
+    const srcs = this.sources();
+    const srcLabel = (id) => (srcs.find((x) => x.id === id) || { label: id }).label;
+    const firstCur = (list, cur) => {
+      const a = list.filter((x) => x.id === cur);
+      return a.concat(list.filter((x) => x.id !== cur));
+    };
+
+    const dsts = [
+      { id: 'mon2', label: 'Tela cheia · Monitor 2 (telão)', status: 'Telão · 1920×1080 · 60 Hz' },
+      { id: 'mon3', label: 'Tela cheia · Monitor 3 (técnica)', status: 'Técnica · 1920×1080 · 60 Hz' },
+      { id: 'ndi', label: 'NDI na rede', status: 'Visível como TAKE-PC (Saída 3)' },
+      { id: 'sdi', label: 'Placa SDI/HDMI · DeckLink Mini Monitor', status: 'SDI · 1080p29,97' },
+      { id: 'vcam', label: 'Câmera virtual (Zoom, Meet)', status: 'Aparece como "Take Câmera"' }
+    ];
+
+    const outs = [1, 2, 3, 4].map((n) => {
+      const o = s.outs[n];
+      const d = dsts.find((x) => x.id === o.dst) || dsts[0];
+      const setOut = (patch) => {
+        const all = { ...this.state.outs };
+        all[n] = { ...all[n], ...patch };
+        this.setState({ outs: all });
+      };
+      return {
+        n,
+        on: o.on,
+        opacity: o.on ? 1 : 0.7,
+        chipBg: o.on ? '#1D3A6E' : '#23262E',
+        chipFg: o.on ? '#DCE8FF' : '#9BA1AC',
+        srcOpts: firstCur(srcs, o.src),
+        dstOpts: firstCur(dsts, o.dst),
+        status: o.on ? d.status : 'Desligada',
+        statusFg: o.on ? '#C9CDD4' : '#9BA1AC',
+        statusDot: o.on ? '#22C55E' : '#4A505C',
+        track: o.on ? accent : '#3A3F4A',
+        knob: o.on ? 19 : 3,
+        toggle: () => setOut({ on: !this.state.outs[n].on }),
+        setSrc: (e) => setOut({ src: e.target.value }),
+        setDst: (e) => setOut({ dst: e.target.value })
+      };
+    });
+
+    const layoutDefs = [['2x2', '2×2'], ['3x3', '3×3'], ['1+7', '1+7']];
+    const layouts = layoutDefs.map(([id, label]) => {
+      const on = s.layout === id;
+      return { label, on, bg: on ? '#17233D' : '#1E2128', bd: on ? accent : '#333844', fg: on ? '#FFFFFF' : '#C9CDD4', pick: () => this.setState({ layout: id, sel: 0 }) };
+    });
+
+    let gridN = 3;
+    let pos = [];
+    if (s.layout === '2x2') {
+      gridN = 2;
+      pos = [['1', '1'], ['2', '1'], ['1', '2'], ['2', '2']];
+    } else if (s.layout === '3x3') {
+      gridN = 3;
+      for (let r = 1; r <= 3; r++) for (let c = 1; c <= 3; c++) pos.push([String(c), String(r)]);
+    } else {
+      gridN = 4;
+      pos = [['1 / 4', '1 / 4'], ['4', '1'], ['4', '2'], ['4', '3'], ['1', '4'], ['2', '4'], ['3', '4'], ['4', '4']];
+    }
+
+    const tallyOn = !!s.toggles.tally;
+    const namesOn = !!s.toggles.names;
+    const ids = s.cells[s.layout];
+    const shortLabel = (id) => {
+      if (id === 'program') return 'Program';
+      if (id === 'preview') return 'Preview';
+      const l = srcLabel(id);
+      return l.replace(/^Input (\d+) · /, '$1 · ');
+    };
+    const cells = ids.map((id, i) => {
+      const big = s.layout === '1+7' && i === 0;
+      const isProg = id === 'program' || id === 'in1';
+      const isPrev = id === 'preview' || id === 'in4';
+      let bd = '#262A33';
+      let bw = 1;
+      if (tallyOn && isProg) { bd = '#F04438'; bw = 2; }
+      else if (tallyOn && isPrev) { bd = '#22C55E'; bw = 2; }
+      const sel = s.sel === i;
+      let tag = '';
+      let tagBg = '#C8261B';
+      if (id === 'program') { tag = 'PGM'; tagBg = '#C8261B'; }
+      else if (id === 'preview') { tag = 'PRV'; tagBg = '#15803D'; }
+      else if (tallyOn && isProg) { tag = 'NO AR'; tagBg = '#C8261B'; }
+      else if (tallyOn && isPrev) { tag = 'PRÓX'; tagBg = '#15803D'; }
+      return {
+        n: i + 1,
+        label: namesOn ? shortLabel(id) : '',
+        col: pos[i][0],
+        row: pos[i][1],
+        bd, bw,
+        bg: id === 'in4' || id === 'in5' ? '#0E1626' : (id === 'in8' || id === 'in6' || id === 'in7' ? '#1B1922' : '#181B22'),
+        sel,
+        outline: sel ? '2px solid #8AB4FF' : '0',
+        hasTag: tag !== '',
+        tag, tagBg,
+        icon: big ? 40 : (gridN === 2 ? 30 : 20),
+        font: big ? 13 : (gridN === 2 ? 12 : 10),
+        pick: () => this.setState({ sel: i })
+      };
+    });
+
+    const selId = ids[s.sel] || ids[0];
+    const cellOpts = firstCur(srcs.filter((x) => x.id !== 'multiview'), selId);
+
+    const sw = (key, label, hint) => {
+      const on = !!s.toggles[key];
+      return {
+        label, hint, on, track: on ? accent : '#3A3F4A', knob: on ? 19 : 3,
+        toggle: () => this.setState({ toggles: { ...this.state.toggles, [key]: !this.state.toggles[key] } })
+      };
+    };
+
+    return {
+      outs,
+      layouts,
+      gridN,
+      cells,
+      selN: s.sel + 1,
+      cellOpts,
+      setCellSrc: (e) => {
+        const all = { ...this.state.cells };
+        const arr = all[this.state.layout].slice();
+        arr[this.state.sel] = e.target.value;
+        all[this.state.layout] = arr;
+        this.setState({ cells: all });
+      },
+      showClock: !!s.toggles.clock,
+      mvToggles: [
+        sw('clock', 'Relógio e tempo ao vivo', 'Hora atual e há quanto tempo está no ar'),
+        sw('tally', 'Bordas de tally', 'Vermelho no ar, verde na próxima'),
+        sw('names', 'Nomes dos inputs', 'Faixa com o nome em cada quadro'),
+        sw('meters', 'Medidores de áudio', 'Barrinhas de volume em cada quadro')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

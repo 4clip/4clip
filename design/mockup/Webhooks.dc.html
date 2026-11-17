@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações — Webhooks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Configurações" style="width: 1280px; height: 820px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #23262E">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BA1AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+    <strong style="font-size: 16px; font-weight: 600">Configurações</strong>
+    <span style="color: #9BA1AC">Culto de domingo</span>
+    <span style="flex: 1 1 auto"></span>
+    <label style="display: flex; align-items: center; gap: 8px; width: 280px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #0E1013; color: #9BA1AC">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar configuração</span>
+      <input type="search" placeholder="Buscar configuração…" style="flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: #E6E8EC; font: inherit; outline: none">
+    </label>
+    <button aria-label="Fechar configurações" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <nav aria-label="Seções das configurações" style="width: 240px; flex: 0 0 auto; box-sizing: border-box; background: #101216; border-right: 1px solid #23262E; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="12">
+        <a href="{{n.href}}" aria-current="{{n.cur}}" style="display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 7px; text-decoration: none; font-weight: {{n.fw}}; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}</a>
+      </sc-for>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-start; gap: 16px">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 18px; font-weight: 600">Webhooks</h1>
+          <span style="color: #9BA1AC; max-width: 640px; line-height: 1.5">O Take avisa outros sistemas quando algo acontece (transmissão começou, hino mudou, câmera entrou no ar) enviando um POST com JSON para o endereço que você cadastrar.</span>
+        </div>
+        <a href="WebhookNew.dc.html" style="flex: 0 0 auto; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Novo webhook
+        </a>
+      </div>
+
+      <section aria-label="Webhooks cadastrados" style="flex-shrink: 0; display: flex; flex-direction: column; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33; overflow: hidden">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 210px 150px 64px; gap: 16px; padding: 10px 14px; border-bottom: 1px solid #262A33; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">
+          <span>WEBHOOK E EVENTOS</span><span>ÚLTIMA ENTREGA</span><span>STATUS</span><span style="text-align: right">ATIVO</span>
+        </div>
+        <sc-for list="{{hooks}}" as="h" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 210px 150px 64px; gap: 16px; align-items: center; padding: 12px 14px; border-bottom: 1px solid #23262E; background: {{h.rowBg}}; box-shadow: inset 0 0 0 1px {{h.rowBd}}">
+            <button onClick="{{h.select}}" aria-pressed="{{h.on}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0; border: 0; background: transparent; color: #E6E8EC; text-align: left; min-width: 0">
+              <span style="display: flex; align-items: center; gap: 8px">
+                <strong style="font-size: 14px; font-weight: 600">{{h.name}}</strong>
+                <span style="height: 18px; padding: 0 6px; border-radius: 4px; background: #23262E; color: #C9CDD4; font-size: 10.5px; font-weight: 700; display: flex; align-items: center">POST</span>
+              </span>
+              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9BA1AC">{{h.url}}</span>
+              <span style="display: flex; flex-wrap: wrap; gap: 4px">
+                <sc-for list="{{h.events}}" as="ev" hint-placeholder-count="3">
+                  <span style="height: 22px; padding: 0 7px; border-radius: 5px; background: #1E2128; border: 1px solid #333844; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #C9CDD4; display: flex; align-items: center">{{ev}}</span>
+                </sc-for>
+              </span>
+            </button>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="display: flex; align-items: center; gap: 8px">
+                <span style="height: 22px; padding: 0 7px; border-radius: 5px; border: 1px solid {{h.codeBd}}; background: {{h.codeBg}}; color: {{h.codeFg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 600; display: flex; align-items: center">{{h.code}}</span>
+                <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #C9CDD4">{{h.ms}}</span>
+              </span>
+              <span style="font-size: 12px; color: #9BA1AC">{{h.when}}</span>
+            </div>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: {{h.stFg}}">
+              <span style="width: 8px; height: 8px; border-radius: 4px; background: {{h.stDot}}"></span>
+              {{h.status}}
+            </span>
+            <span style="display: flex; justify-content: flex-end">
+              <button onClick="{{h.toggle}}" aria-pressed="{{h.active}}" aria-label="Ativar {{h.name}}" style="position: relative; width: 40px; height: 24px; border-radius: 12px; border: 0; padding: 0; background: {{h.track}}">
+                <span style="position: absolute; top: 3px; left: {{h.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+              </button>
+            </span>
+          </div>
+        </sc-for>
+      </section>
+
+      <section aria-label="Entregas recentes" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ENTREGAS RECENTES</span>
+            <strong style="font-size: 14px; font-weight: 600">{{sel.name}}</strong>
+          </div>
+          <span style="font-size: 12px; color: #9BA1AC">Guardamos as últimas 50 entregas por 7 dias</span>
+          <button style="height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Editar</button>
+          <button style="height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Enviar teste</button>
+          <button style="height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #5A2A2A; background: #2A1717; color: #FFB4AB; font-size: 12px; font-weight: 600">Excluir</button>
+        </div>
+
+        <sc-if value="{{sel.paused}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #241F0E; border: 1px solid #4A3F12; color: #FACC15; font-size: 12.5px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17.5v.5"></path></svg>
+            <span style="flex: 1 1 auto">Pausado automaticamente após 3 falhas seguidas. Verifique se o servidor está ligado e reative quando estiver pronto.</span>
+          </div>
+        </sc-if>
+
+        <div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start">
+          <div style="display: flex; flex-direction: column; border-radius: 8px; border: 1px solid #262A33; overflow: hidden">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px 58px 64px 84px; gap: 10px; padding: 8px 12px; background: #14161B; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #9BA1AC">
+              <span>EVENTO</span><span>HORÁRIO</span><span>STATUS</span><span>DURAÇÃO</span><span></span>
+            </div>
+            <sc-for list="{{deliveries}}" as="d" hint-placeholder-count="6">
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px 58px 64px 84px; gap: 10px; align-items: center; padding: 0 12px; min-height: 40px; border-top: 1px solid #23262E; background: {{d.bg}}">
+                <button onClick="{{d.select}}" aria-pressed="{{d.on}}" style="height: 38px; padding: 0; border: 0; background: transparent; color: #E6E8EC; text-align: left; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{d.event}}</button>
+                <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #C9CDD4">{{d.time}}</span>
+                <span style="justify-self: start; height: 22px; padding: 0 7px; border-radius: 5px; border: 1px solid {{d.codeBd}}; background: {{d.codeBg}}; color: {{d.codeFg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 600; display: flex; align-items: center">{{d.code}}</span>
+                <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #C9CDD4">{{d.ms}}</span>
+                <button onClick="{{d.resend}}" style="height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 11.5px; font-weight: 600">{{d.resendLabel}}</button>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PAYLOAD ENVIADO</span>
+              <span style="flex: 1 1 auto"></span>
+              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; color: #9BA1AC">{{cur.id}}</span>
+              <button aria-label="Copiar payload" style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+              </button>
+            </div>
+            <pre style="margin: 0; padding: 10px 12px; border-radius: 8px; background: #0E1013; border: 1px solid #333844; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.55; color: #9BA1AC; white-space: pre-wrap; word-break: break-all">{{cur.headers}}</pre>
+            <pre style="margin: 0; padding: 12px; border-radius: 8px; background: #0E1013; border: 1px solid #333844; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.55; color: #C9CDD4; white-space: pre-wrap; word-break: break-word; max-height: 230px; overflow: auto">{{cur.body}}</pre>
+            <span style="font-size: 12px; color: {{cur.respFg}}">{{cur.resp}}</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid #23262E">
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9BA1AC">
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #22C55E"></span>
+      Alterações aplicadas automaticamente
+    </span>
+    <span style="flex: 1 1 auto"></span>
+    <button style="height: 40px; padding: 0 20px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Fechar</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      sel: 'painel',
+      delivery: 0,
+      active: { painel: true, whats: true, telao: false, grav: true },
+      resent: {}
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const navDefs = [
+      ['Geral', 'SettingsGeneral'], ['Vídeo e saída', 'SettingsGeneral'], ['Áudio', 'SettingsAudio'], ['Transmissão', 'Streaming'],
+      ['Contas conectadas', 'YouTubeConnect'], ['Gravação', 'Recording'], ['Saídas externas e multiview', 'Outputs'],
+      ['Atalhos e controladores', 'Shortcuts'], ['Webhooks', 'Webhooks'], ['API e WebSocket', 'ApiWebsocket'],
+      ['Abas de inputs', 'TabsManage'], ['Presets', 'PresetsHome']
+    ];
+    const nav = navDefs.map(([label, file]) => {
+      const on = label === 'Webhooks';
+      return { label, href: file + '.dc.html', cur: on ? 'page' : 'false', bg: on ? '#17233D' : 'transparent', fg: on ? '#FFFFFF' : '#C9CDD4', fw: on ? 600 : 500 };
+    });
+
+    const ok = { codeBg: '#12261A', codeBd: '#1F4A2E', codeFg: '#4ADE80' };
+    const bad = { codeBg: '#2A1717', codeBd: '#5A2A2A', codeFg: '#FFB4AB' };
+    const proj = 'Culto de domingo';
+
+    const D = (event, time, code, ms, data) => ({ event, time, code, ms, data });
+    const defs = [
+      {
+        id: 'painel', name: 'Painel da igreja', url: 'https://[SEU-PAINEL]/api/eventos',
+        events: ['stream.started', 'stream.stopped', 'input.program', 'hymn.changed'],
+        deliveries: [
+          D('input.program', '10:42:18', 200, '142 ms', { input: { number: 1, name: 'Câmera Púlpito', type: 'camera' }, previous: { number: 2, name: 'Câmera Geral' } }),
+          D('hymn.changed', '10:31:05', 200, '118 ms', { hymnal: 'Harpa Cristã', number: 15, title: '[Título do hino]', stanza: 1 }),
+          D('input.program', '10:30:52', 200, '131 ms', { input: { number: 5, name: 'Hinário', type: 'hymnal' }, previous: { number: 2, name: 'Câmera Geral' } }),
+          D('input.program', '10:12:40', 500, '2,1 s', { input: { number: 2, name: 'Câmera Geral', type: 'camera' }, previous: { number: 7, name: 'Vinheta de abertura' } }),
+          D('stream.started', '10:00:03', 200, '205 ms', { destinations: ['YouTube', 'Facebook'], resolution: '1920x1080', fps: 30, bitrate_kbps: 6000 }),
+          D('stream.stopped', 'Dom 21:34', 200, '160 ms', { duration_s: 5412, reason: 'operator' })
+        ]
+      },
+      {
+        id: 'whats', name: 'Notificar WhatsApp', url: 'https://[SEU-SERVIÇO]/hooks/live',
+        events: ['stream.started', 'stream.reconnecting'],
+        deliveries: [
+          D('stream.started', '10:00:03', 200, '380 ms', { destinations: ['YouTube'], watch_url: 'https://[LINK-DA-TRANSMISSÃO]' }),
+          D('stream.reconnecting', 'Qua 19:48', 200, '412 ms', { destination: 'YouTube', attempt: 1 }),
+          D('stream.started', 'Qua 19:30', 200, '355 ms', { destinations: ['YouTube'], watch_url: 'https://[LINK-DA-TRANSMISSÃO]' })
+        ]
+      },
+      {
+        id: 'telao', name: 'Telão do saguão', url: 'http://192.168.0.42:8080/take',
+        events: ['bible.changed', 'hymn.changed', 'overlay.on'],
+        deliveries: [
+          D('bible.changed', 'Ontem 20:14', 500, '2,0 s', { version: 'ARA', reference: 'João 3:16', text: '[Texto do versículo]' }),
+          D('overlay.on', 'Ontem 20:13', 500, '2,0 s', { overlay: 1, input: { number: 6, name: 'Bíblia' } }),
+          D('hymn.changed', 'Ontem 20:02', 500, '2,0 s', { hymnal: 'Cantor Cristão', number: 42, title: '[Título do hino]', stanza: 2 }),
+          D('hymn.changed', 'Ontem 19:58', 200, '96 ms', { hymnal: 'Cantor Cristão', number: 42, title: '[Título do hino]', stanza: 1 })
+        ]
+      },
+      {
+        id: 'grav', name: 'Registro de gravações', url: 'https://[SEU-SERVIDOR]/gravacoes?token=••••••',
+        events: ['recording.started', 'recording.stopped'],
+        deliveries: [
+          D('recording.started', '09:58:40', 200, '88 ms', { file: 'D:/Gravações/2026-11-15 Culto de domingo.mkv', format: 'mkv' }),
+          D('recording.stopped', 'Qua 21:05', 200, '91 ms', { file: 'D:/Gravações/2026-11-11 Culto de quarta.mkv', duration_s: 5700, size_mb: 4120 })
+        ]
+      }
+    ];
+
+    const hooks = defs.map((d) => {
+      const on = s.sel === d.id;
+      const active = !!s.active[d.id];
+      const last = d.deliveries[0];
+      const good = last.code < 300;
+      return {
+        name: d.name, url: d.url, events: d.events, on, active,
+        rowBg: on ? '#17233D' : 'transparent', rowBd: on ? '#4F8BFF' : 'transparent',
+        code: String(last.code), ms: last.ms, when: last.time.indexOf(':') === 2 ? 'Hoje ' + last.time : last.time,
+        ...(good ? ok : bad),
+        status: active ? (good ? 'Ativo' : 'Ativo · com falhas') : 'Pausado',
+        stFg: active ? (good ? '#4ADE80' : '#FFB4AB') : '#FACC15',
+        stDot: active ? (good ? '#22C55E' : '#F04438') : '#EAB308',
+        track: active ? '#4F8BFF' : '#3A3F4A', knob: active ? 19 : 3,
+        select: () => this.setState({ sel: d.id, delivery: 0 }),
+        toggle: () => this.setState({ active: { ...this.state.active, [d.id]: !this.state.active[d.id] } })
+      };
+    });
+
+    const cur = defs.find((d) => d.id === s.sel) || defs[0];
+    const idx = Math.min(s.delivery, cur.deliveries.length - 1);
+    const deliveries = cur.deliveries.map((x, i) => {
+      const on = i === idx;
+      const key = cur.id + i;
+      return {
+        event: x.event, time: x.time, code: String(x.code), ms: x.ms, on,
+        ...(x.code < 300 ? ok : bad),
+        bg: on ? '#17233D' : 'transparent',
+        resendLabel: s.resent[key] ? 'Reenviado' : 'Reenviar',
+        select: () => this.setState({ delivery: i }),
+        resend: () => this.setState({ resent: { ...this.state.resent, [key]: true } })
+      };
+    });
+
+    const dv = cur.deliveries[idx];
+    const ids = { painel: '7c21', whats: '3b90', telao: 'e514', grav: 'a0d6' };
+    const dId = 'dlv_' + ids[cur.id] + String(idx + 1).padStart(2, '0');
+    const body = JSON.stringify({
+      id: dId,
+      event: dv.event,
+      timestamp: '2026-11-15T' + (dv.time.length === 8 ? dv.time : '19:58:00') + '-03:00',
+      project: proj,
+      take_version: '1.4.2',
+      data: dv.data
+    }, null, 2);
+    const headers = 'POST ' + cur.url + '\nContent-Type: application/json\nX-Take-Event: ' + dv.event + '\nX-Take-Delivery: ' + dId + '\nX-Take-Signature: sha256=••••••••••••';
+    const good = dv.code < 300;
+
+    return {
+      nav,
+      hooks,
+      sel: { name: cur.name + ' · ' + cur.url, paused: !s.active[cur.id] },
+      deliveries,
+      cur: {
+        id: dId,
+        headers,
+        body,
+        resp: good ? 'Resposta do servidor: ' + dv.code + ' OK em ' + dv.ms + '.' : 'Resposta do servidor: ' + dv.code + ' Internal Server Error após ' + dv.ms + '. Tentamos mais 2 vezes, sem sucesso.',
+        respFg: good ? '#4ADE80' : '#FFB4AB'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+#pragma once
+
+#include "InputKind.h"
+
+#include <QString>
+#include <QStringList>
+
+namespace take {
+
+// Identificador estável de um input dentro do projeto. Não é a posição na grade
+// (essa é o "número" mostrado ao operador e muda quando os inputs são reordenados).
+using InputId = int;
+inline constexpr InputId NoInput = -1;
+
+// Texto que o próprio Take desenha no quadro (estrofe, versículo, título).
+struct SlideContent
+{
+    QString title;
+    QString body;
+
+    bool isEmpty() const { return title.isEmpty() && body.isEmpty(); }
+};
+
+struct Input
+{
+    InputId id = NoInput;
+    QString name;
+    InputKind::Value kind = InputKind::Camera;
+    QString detail;      // linha secundária na grade, ex.: "Câmera · NDI"
+    SlideContent slide;
+    QStringList groups;  // chaves das abas em que o input aparece
+    bool muted = false;
+};
+
+} // namespace take

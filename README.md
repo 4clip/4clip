@@ -1,0 +1,51 @@
+# Take
+
+Switcher de vídeo ao vivo para igrejas, com fluxo inspirado no vMix e motor de vídeo baseado na libobs.
+
+Estado atual: **etapa 1, interface**. A janela principal é fiel ao mockup (`design/mockup/Main.dc.html`) e roda sobre um **motor simulado**: preview/program, transições, T-bar, overlays, FTB, mixer de áudio, abas de inputs e saída em tela cheia no segundo monitor funcionam, mas as imagens são placeholders. A libobs entra na etapa 2, atrás da mesma interface (veja [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
+
+## Requisitos
+
+- Qt 6.8 ou mais novo (módulos Quick e QuickControls2)
+- CMake 3.21+ e Ninja
+- macOS: Xcode Command Line Tools · Windows: Visual Studio 2022 (MSVC)
+
+macOS com Homebrew:
+
+```bash
+brew install qt cmake ninja
+```
+
+## Compilar, testar e rodar
+
+```bash
+cmake --preset macos
+cmake --build --preset macos
+ctest --preset macos
+open build/macos/Take.app
+```
+
+No Windows, ajuste o caminho do Qt em `CMakePresets.json` (preset `windows`) ou crie um `CMakeUserPresets.json`.
+O preset `ci` compila em Release com avisos tratados como erro.
+
+## Estrutura
+
+```
+design/            mockup navegável (31 telas) e guia de estilo
+docs/              arquitetura e roteiro
+qml/               interface (Qt Quick), só apresentação
+src/core/          domínio puro: Project, Input, InputKind, Group
+src/engine/        interface Engine + SimulatedEngine (libobs na etapa 2)
+src/models/        modelos de lista para o QML: inputs, abas, áudio
+src/controllers/   regras: switcher, overlays, saídas, estatísticas
+src/app/           AppController, raiz de composição exposta ao QML como `App`
+tests/             testes QtTest com FakeEngine
+i18n/              traduções (texto-fonte em pt_BR)
+.claude/skills/    roteiros para implementar funcionalidades e telas
+```
+
+As regras de código estão em [CLAUDE.md](CLAUDE.md).
+
+## Atalhos na tela de saída
+
+- `Esc` fecha a saída em tela cheia.

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular — Hinário</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #0B0C0F; color: #E6E8EC; font-family: Inter, system-ui, sans-serif; font-size: 13px; overflow: hidden">
+
+  <header style="flex: 0 0 auto; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 16px; border-bottom: 1px solid #23262E; background: #14161B">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E6E8EC" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="12" cy="12" r="3" fill="#F04438" stroke="none"></circle></svg>
+    <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+      <strong style="font-size: 16px; font-weight: 600">Hinário</strong>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #9BA1AC">
+        <span style="width: 7px; height: 7px; border-radius: 4px; background: #22C55E"></span>
+        <span>Culto de domingo · MacBook da mídia</span>
+      </span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <span style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 14px; background: {{airBg}}; border: 1px solid {{airBd}}; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: {{airFg}}">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: {{airDot}}"></span>
+      <span style="white-space: nowrap">{{airLabel}}</span>
+    </span>
+  </header>
+
+  <main style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+
+    <section aria-label="Hino atual" style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: baseline; gap: 8px">
+        <span style="font-size: 18px; font-weight: 600">Hino {{hymn.n}} · [Título do hino]</span>
+      </div>
+      <span style="font-size: 12px; color: #9BA1AC; margin-top: -6px">{{progress}}</span>
+      <div style="position: relative; aspect-ratio: 16 / 7; border-radius: 9px; overflow: hidden; border: 2px solid {{screenBd}}; background: #0E1626; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; box-sizing: border-box; text-align: center">
+        <sc-if value="{{shown}}" hint-placeholder-val="{{true}}">
+          <span style="font-size: 10px; letter-spacing: 1.2px; color: #9DB2D6; text-transform: uppercase">Hino {{hymn.n}} · {{cur.label}}</span>
+          <span style="font-size: 15px; font-weight: 600; color: #FFFFFF">{{cur.line1}}</span>
+          <span style="font-size: 15px; font-weight: 600; color: #FFFFFF">{{cur.line2}}</span>
+        </sc-if>
+        <sc-if value="{{hidden}}" hint-placeholder-val="{{false}}">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9BA1AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 6.1A10 10 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.2 3.8M6.1 7.9A17 17 0 0 0 2.5 12S6 18 12 18a9.6 9.6 0 0 0 4-.9"></path></svg>
+          <span style="font-size: 13px; color: #C9CDD4">Letra oculta</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">O fundo continua no ar. Toque em “Mostrar letra” para voltar.</span>
+        </sc-if>
+        <span style="position: absolute; top: 8px; right: 8px; height: 20px; padding: 0 7px; border-radius: 5px; background: #C8261B; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; display: flex; align-items: center">PROGRAM</span>
+      </div>
+    </section>
+
+    <section aria-label="Estrofes" style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ESTROFES · TOQUE PARA PULAR</span>
+      <sc-for list="{{parts}}" as="p" hint-placeholder-count="8">
+        <button onClick="{{p.go}}" aria-current="{{p.ariaCur}}" aria-label="{{p.aria}}" style="display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border-radius: 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: #E6E8EC; text-align: left">
+          <span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 8px; background: {{p.numBg}}; color: {{p.numFg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.short}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0">
+            <span style="font-size: 13px; font-weight: 600; color: {{p.titleFg}}">{{p.label}}</span>
+            <span style="font-size: 12px; color: {{p.lineFg}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.line1}}</span>
+          </span>
+          <sc-if value="{{p.isCur}}" hint-placeholder-val="{{false}}">
+            <span style="flex: 0 0 auto; height: 22px; padding: 0 8px; border-radius: 5px; background: {{p.tagBg}}; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; display: flex; align-items: center">{{p.tag}}</span>
+          </sc-if>
+          <sc-if value="{{p.isNext}}" hint-placeholder-val="{{false}}">
+            <span style="flex: 0 0 auto; font-size: 11.5px; font-weight: 600; color: #8AB4FF">Próxima</span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </section>
+
+    <section aria-label="Fila do culto" style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">FILA DO CULTO</span>
+        <span style="flex: 1 1 auto"></span>
+        <span style="font-size: 12px; color: #9BA1AC">{{queueCount}}</span>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-radius: 10px; border: 1px solid #23262E; background: #14161B; overflow: hidden">
+        <sc-for list="{{queue}}" as="q" hint-placeholder-count="4">
+          <li style="display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 8px 6px 12px; border-top: 1px solid {{q.sep}}; background: {{q.bg}}">
+            <span style="flex: 0 0 auto; width: 22px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9BA1AC">{{q.pos}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0">
+              <span style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Hino {{q.n}} · [Título do hino]</span>
+              <span style="font-size: 11.5px; color: #9BA1AC">{{q.moment}} · {{q.size}}</span>
+            </span>
+            <sc-if value="{{q.isCur}}" hint-placeholder-val="{{false}}">
+              <span style="flex: 0 0 auto; font-size: 11.5px; font-weight: 600; color: #4ADE80; padding: 0 8px">Tocando</span>
+            </sc-if>
+            <sc-if value="{{q.notCur}}" hint-placeholder-val="{{true}}">
+              <button onClick="{{q.load}}" aria-label="Abrir hino {{q.n}} agora" style="flex: 0 0 auto; height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-size: 13px; font-weight: 600">Abrir</button>
+            </sc-if>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <section aria-label="Buscar próximo hino" style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">BUSCAR PRÓXIMO HINO</span>
+      <label style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; border-radius: 8px; background: #0E1013; border: 1px solid #333844; color: #9BA1AC">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar hino por número ou título</span>
+        <input type="search" value="{{query}}" onChange="{{setQuery}}" placeholder="Número ou título do hino" style="flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: #E6E8EC; font: inherit; font-size: 15px; outline: none">
+      </label>
+      <sc-for list="{{results}}" as="r" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 8px 6px 12px; border-radius: 9px; border: 1px solid #262A33; background: #1A1D23">
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0">
+            <span style="font-size: 13.5px; font-weight: 600">Hino {{r.n}} · [Título do hino]</span>
+            <span style="font-size: 11.5px; color: #9BA1AC">{{r.size}}</span>
+          </span>
+          <button onClick="{{r.add}}" aria-label="{{r.aria}}" style="flex: 0 0 auto; height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-size: 12.5px; font-weight: 600">{{r.label}}</button>
+        </div>
+      </sc-for>
+      <sc-if value="{{noResults}}" hint-placeholder-val="{{false}}">
+        <span style="font-size: 12px; color: #9BA1AC">Nenhum hino encontrado com “{{query}}”. Confira o número no hinário impresso.</span>
+      </sc-if>
+    </section>
+  </main>
+
+  <section aria-label="Controle da letra" style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid #23262E; background: #101216">
+    <button onClick="{{toggleHide}}" aria-pressed="{{hidden}}" style="height: 44px; border-radius: 8px; border: 1px solid {{hideBd}}; background: {{hideBg}}; color: {{hideFg}}; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+      <span>{{hideLabel}}</span>
+    </button>
+    <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px">
+      <button onClick="{{prev}}" aria-label="Voltar para a estrofe anterior" style="height: 68px; border-radius: 10px; border: 1px solid #333844; background: #1E2128; color: {{prevFg}}; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+        <span>Anterior</span>
+      </button>
+      <button onClick="{{next}}" aria-label="Avançar para a próxima estrofe" style="height: 68px; border-radius: 10px; border: 0; background: {{nextBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 10px">
+        <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0">
+          <span style="font-size: 18px; font-weight: 700">Próxima</span>
+          <span style="font-size: 11.5px; color: #DCE8FF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px">{{nextHint}}</span>
+        </span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </section>
+
+  <nav aria-label="Navegação do app" style="flex: 0 0 auto; display: flex; height: 72px; padding: 6px 8px 10px; box-sizing: border-box; border-top: 1px solid #23262E; background: #14161B">
+    <a href="MobileInputs.dc.html" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #9BA1AC; font-size: 11px; font-weight: 600">
+      <span style="width: 56px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"></rect><rect x="13" y="4" width="8" height="7" rx="1.5"></rect><rect x="3" y="13" width="8" height="7" rx="1.5"></rect><rect x="13" y="13" width="8" height="7" rx="1.5"></rect></svg>
+      </span>
+      <span>Inputs</span>
+    </a>
+    <a href="MobileAudio.dc.html" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #9BA1AC; font-size: 11px; font-weight: 600">
+      <span style="width: 56px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+      </span>
+      <span>Áudio</span>
+    </a>
+    <a href="MobileHymnal.dc.html" aria-current="page" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B5CEFF; font-size: 11px; font-weight: 600">
+      <span style="width: 56px; height: 30px; border-radius: 15px; background: #17233D; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg>
+      </span>
+      <span>Hinário</span>
+    </a>
+    <a href="MobileConnect.dc.html" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #9BA1AC; font-size: 11px; font-weight: 600">
+      <span style="width: 56px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"></path><circle cx="12" cy="19.5" r="1"></circle></svg>
+      </span>
+      <span>Conexão</span>
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      hymn: 15,
+      idx: 2,
+      hidden: false,
+      query: '',
+      queue: [15, 32, 108, 241]
+    };
+  }
+
+  catalog() {
+    return {
+      15: { stanzas: 4, chorus: true },
+      32: { stanzas: 3, chorus: true },
+      45: { stanzas: 4, chorus: false },
+      108: { stanzas: 5, chorus: false },
+      117: { stanzas: 3, chorus: true },
+      150: { stanzas: 4, chorus: true },
+      200: { stanzas: 3, chorus: false },
+      241: { stanzas: 4, chorus: true },
+      315: { stanzas: 5, chorus: true }
+    };
+  }
+
+  partsOf(n) {
+    const h = this.catalog()[n];
+    const parts = [];
+    for (let i = 1; i <= h.stanzas; i++) {
+      parts.push({ kind: 'stanza', label: 'Estrofe ' + i, short: String(i) });
+      if (h.chorus) parts.push({ kind: 'chorus', label: 'Coro', short: 'C' });
+    }
+    return parts;
+  }
+
+  sizeOf(n) {
+    const h = this.catalog()[n];
+    return h.stanzas + ' estrofes' + (h.chorus ? ' + coro' : '');
+  }
+
+  renderVals() {
+    const s = this.state;
+    const raw = this.partsOf(s.hymn);
+    const max = raw.length - 1;
+    const idx = Math.min(s.idx, max);
+    const shown = !s.hidden;
+
+    const parts = raw.map((p, i) => {
+      const isCur = i === idx;
+      const done = i < idx;
+      const isChorus = p.kind === 'chorus';
+      return {
+        ...p,
+        isCur,
+        isNext: i === idx + 1,
+        ariaCur: isCur ? 'true' : 'false',
+        aria: 'Ir para ' + p.label + (isCur ? ', atual' : ''),
+        line1: isChorus ? '[Primeira linha do coro]' : '[Primeira linha da estrofe]',
+        bg: isCur ? '#17233D' : '#14161B',
+        bd: isCur ? '#4F8BFF' : '#23262E',
+        numBg: isCur ? '#3B6FE0' : isChorus ? '#1D2433' : '#23262E',
+        numFg: isCur ? '#FFFFFF' : isChorus ? '#B5CEFF' : '#C9CDD4',
+        titleFg: done ? '#9BA1AC' : '#E6E8EC',
+        lineFg: done ? '#7D8490' : '#9BA1AC',
+        tag: shown ? 'NO AR' : 'OCULTA',
+        tagBg: shown ? '#C8261B' : '#5A606B',
+        go: () => this.setState({ idx: i })
+      };
+    });
+
+    const cur = raw[idx];
+    const curIsChorus = cur.kind === 'chorus';
+    const nextPart = raw[idx + 1];
+    const qPos = s.queue.indexOf(s.hymn);
+    const nextHymn = qPos >= 0 && qPos < s.queue.length - 1 ? s.queue[qPos + 1] : null;
+
+    const moments = { 15: 'Abertura', 32: 'Após a oração', 108: 'Santa Ceia', 241: 'Encerramento' };
+    const queue = s.queue.map((n, i) => ({
+      n,
+      pos: String(i + 1),
+      isCur: n === s.hymn,
+      notCur: n !== s.hymn,
+      moment: moments[n] || 'Adicionado agora',
+      size: this.sizeOf(n),
+      sep: i === 0 ? 'transparent' : '#23262E',
+      bg: n === s.hymn ? '#12261A' : 'transparent',
+      load: () => this.setState({ hymn: n, idx: 0 })
+    }));
+
+    const q = String(s.query || '').trim().toLowerCase();
+    const cat = this.catalog();
+    const matches = q === '' ? [] : Object.keys(cat).map(Number).filter((n) => String(n).indexOf(q) >= 0 || 'hino'.indexOf(q) === 0);
+    const results = (q === '' ? [45, 117, 150] : matches.slice(0, 4)).map((n) => {
+      const inQ = this.state.queue.indexOf(n) >= 0;
+      return {
+        n,
+        size: this.sizeOf(n),
+        label: inQ ? 'Na fila' : 'Pôr na fila',
+        aria: inQ ? 'Hino ' + n + ' já está na fila' : 'Adicionar hino ' + n + ' à fila do culto',
+        bg: inQ ? '#12261A' : '#1E2128',
+        bd: inQ ? '#1F5132' : '#333844',
+        fg: inQ ? '#4ADE80' : '#E6E8EC',
+        add: () => {
+          if (this.state.queue.indexOf(n) >= 0) return;
+          this.setState({ queue: this.state.queue.concat([n]) });
+        }
+      };
+    });
+
+    return {
+      hymn: { n: s.hymn },
+      cur: {
+        label: cur.label,
+        line1: curIsChorus ? '[Primeira linha do coro]' : '[Primeira linha da estrofe]',
+        line2: curIsChorus ? '[Segunda linha do coro]' : '[Segunda linha da estrofe]'
+      },
+      parts,
+      shown,
+      hidden: s.hidden,
+      progress: cur.label + ' · parte ' + (idx + 1) + ' de ' + raw.length + ' · input 4 · Hinário',
+      screenBd: shown ? '#F04438' : '#5A606B',
+      airLabel: shown ? 'LETRA NO AR' : 'LETRA OCULTA',
+      airBg: shown ? '#3A1D1D' : '#1E2128',
+      airBd: shown ? '#7A2E2E' : '#333844',
+      airFg: shown ? '#FFFFFF' : '#C9CDD4',
+      airDot: shown ? '#F04438' : '#5A606B',
+      queue,
+      queueCount: s.queue.length + ' hinos',
+      query: s.query,
+      setQuery: (e) => this.setState({ query: e.target.value }),
+      results,
+      noResults: q !== '' && matches.length === 0,
+      toggleHide: () => this.setState({ hidden: !this.state.hidden }),
+      hideLabel: s.hidden ? 'Mostrar letra' : 'Ocultar letra (o fundo continua no ar)',
+      hideBg: s.hidden ? '#2A2410' : '#1E2128',
+      hideBd: s.hidden ? '#EAB308' : '#333844',
+      hideFg: s.hidden ? '#FACC15' : '#C9CDD4',
+      prev: () => this.setState({ idx: Math.max(0, idx - 1) }),
+      prevFg: idx === 0 ? '#7D8490' : '#E6E8EC',
+      next: () => {
+        if (idx < max) this.setState({ idx: idx + 1 });
+        else if (nextHymn) this.setState({ hymn: nextHymn, idx: 0 });
+      },
+      nextBg: idx < max || nextHymn ? '#3B6FE0' : '#2A3A5E',
+      nextHint: idx < max ? nextPart.label : nextHymn ? 'Hino ' + nextHymn + ' (fila)' : 'Fim do hino'
+    };
+  }
+}
+</script>
+</body>
+</html>

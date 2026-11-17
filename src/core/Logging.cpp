@@ -1,0 +1,5 @@
+#include "Logging.h"
+
+Q_LOGGING_CATEGORY(lcSwitcher, "take.switcher", QtInfoMsg)
+Q_LOGGING_CATEGORY(lcEngine, "take.engine", QtInfoMsg)
+Q_LOGGING_CATEGORY(lcOutput, "take.output", QtInfoMsg)

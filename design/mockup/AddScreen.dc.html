@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adicionar captura de tela</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+a.btn:hover{color:#E6E8EC;filter:brightness(1.18)}
+a.btn-p:hover{color:#FFFFFF;filter:brightness(1.12)}
+a.rail:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div role="dialog" aria-label="Adicionar input: Captura de tela" style="width: 1120px; height: 760px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 18px; border-bottom: 1px solid #23262E">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 20h8M12 16v4"></path></svg>
+    </span>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <strong style="font-size: 16px; font-weight: 600">Adicionar input</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Captura de tela ou janela deste computador</span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" class="btn" aria-label="Fechar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+    <nav aria-label="Tipos de input" style="width: 220px; flex: 0 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 12px 10px; background: #101216; border-right: 1px solid #23262E; overflow-y: auto">
+      <label style="position: relative; display: flex; align-items: center; gap: 8px; height: 36px; flex: 0 0 auto; box-sizing: border-box; padding: 0 10px; margin-bottom: 6px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #9BA1AC">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Buscar tipo de input</span>
+        <input type="search" placeholder="Buscar tipo" style="flex: 1 1 auto; min-width: 0; height: 30px; border: 0; background: transparent; color: #E6E8EC; font: inherit; font-size: 12.5px">
+      </label>
+      <sc-for list="{{rail}}" as="r" hint-placeholder-count="14">
+        <sc-if value="{{r.isHead}}" hint-placeholder-val="{{false}}">
+          <span style="display: block; padding: 14px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">{{r.label}}</span>
+        </sc-if>
+        <sc-if value="{{r.isItem}}" hint-placeholder-val="{{true}}">
+          <a href="{{r.href}}" class="rail" aria-current="{{r.cur}}" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 7px; text-decoration: none; background: {{r.bg}}; color: {{r.fg}}; font-weight: {{r.fw}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; color: {{r.ic}}"><path d="{{r.icon}}"></path></svg>
+            <span>{{r.label}}</span>
+          </a>
+        </sc-if>
+      </sc-for>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 22px">
+
+      <sc-if value="{{noPerm}}" hint-placeholder-val="{{true}}">
+        <div role="alert" style="display: flex; gap: 12px; padding: 14px; border-radius: 9px; background: #221E10; border: 1px solid #5A4A12">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px">
+            <strong style="color: #FACC15; font-size: 13.5px">O macOS ainda não deixou o Take gravar a tela</strong>
+            <span style="color: #E6E8EC; line-height: 1.45">Abra os Ajustes do Sistema e ligue o Take em:</span>
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #C9CDD4">Privacidade e Segurança › Gravação de Tela e Áudio do Sistema</span>
+            <span style="font-size: 12px; color: #9BA1AC">Sem isso, a captura mostra só o papel de parede. Talvez o macOS peça para reabrir o Take.</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+              <button style="height: 36px; padding: 0 14px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+                Abrir Ajustes do Sistema
+              </button>
+              <button onClick="{{checkPerm}}" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Já liberei, verificar de novo</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{perm}}" hint-placeholder-val="{{false}}">
+        <div role="status" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 9px; background: #12201A; border: 1px solid #1F4A31">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+          <span style="color: #4ADE80; font-weight: 600">Permissão de gravação de tela liberada</span>
+        </div>
+      </sc-if>
+
+      <section aria-label="O que capturar" style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">O QUE CAPTURAR</span>
+        <div role="radiogroup" aria-label="Modo de captura" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+            <button role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 12px; box-sizing: border-box; border-radius: 9px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.fg}}; text-align: left">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; color: {{m.ic}}"><path d="{{m.icon}}"></path></svg>
+              <span style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600">{{m.label}}</span>
+                <span style="font-size: 11.5px; color: #9BA1AC">{{m.hint}}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <sc-if value="{{isScreenOrWin}}" hint-placeholder-val="{{true}}">
+        <section aria-label="{{pickTitle}}" style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">{{pickTitle}}</span>
+            <span style="flex: 1 1 auto"></span>
+            <span style="font-size: 12px; color: #9BA1AC">{{pickCount}}</span>
+          </div>
+          <div role="radiogroup" aria-label="{{pickTitle}}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <sc-for list="{{thumbs}}" as="th" hint-placeholder-count="3">
+              <button role="radio" aria-checked="{{th.on}}" onClick="{{th.pick}}" style="display: flex; flex-direction: column; gap: 8px; padding: 8px; box-sizing: border-box; border-radius: 9px; border: 2px solid {{th.bd}}; background: {{th.bg}}; color: #E6E8EC; text-align: left">
+                <span aria-hidden="true" style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; background: {{th.wall}}">
+                  <sc-for list="{{th.rects}}" as="rc" hint-placeholder-count="2">
+                    <span style="position: absolute; left: {{rc.l}}%; top: {{rc.t}}%; width: {{rc.w}}%; height: {{rc.h}}%; border-radius: 2px; background: {{rc.c}}"></span>
+                  </sc-for>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+                  <span style="font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{th.name}}</span>
+                  <span style="font-size: 11.5px; color: #9BA1AC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{th.sub}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{isRegion}}" hint-placeholder-val="{{false}}">
+        <section aria-label="Região" style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: flex-end; gap: 10px">
+            <label style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 11.5px; font-weight: 600; color: #9BA1AC">Tela de origem</span>
+              <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                <option>Tela 2 · Projetor EPSON (1920×1080)</option>
+                <option>Tela 1 · MacBook Pro (3024×1964)</option>
+                <option>Tela 3 · TV do palco LG (1920×1080)</option>
+              </select>
+            </label>
+            <button style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600; display: flex; align-items: center; gap: 8px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" aria-hidden="true"><path d="M4 4h16v16H4z"></path></svg>
+              Desenhar região na tela
+            </button>
+          </div>
+          <div aria-hidden="true" style="position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #1B2233; border: 1px solid #262A33">
+            <span style="position: absolute; left: 6%; top: 8%; width: 88%; height: 52%; border-radius: 3px; background: #26304A"></span>
+            <span style="position: absolute; left: 10%; top: 18%; width: 50%; height: 6%; border-radius: 2px; background: #3A4766"></span>
+            <span style="position: absolute; left: 10%; top: 30%; width: 70%; height: 4%; border-radius: 2px; background: #33405C"></span>
+            <span style="position: absolute; left: 0; top: 70.4%; width: 100%; height: 29.6%; box-sizing: border-box; border: 2px dashed #4F8BFF; background: #4F8BFF22"></span>
+            <span style="position: absolute; left: 8px; top: calc(70.4% - 26px); height: 20px; padding: 0 7px; border-radius: 4px; background: #3B6FE0; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center">1920 × 320</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+            <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11.5px; color: #9BA1AC">X (px)</span><input type="number" value="0" readonly style="height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0"></label>
+            <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11.5px; color: #9BA1AC">Y (px)</span><input type="number" value="760" readonly style="height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0"></label>
+            <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11.5px; color: #9BA1AC">Largura</span><input type="number" value="1920" readonly style="height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0"></label>
+            <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11.5px; color: #9BA1AC">Altura</span><input type="number" value="320" readonly style="height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0"></label>
+          </div>
+          <span style="font-size: 12px; color: #9BA1AC">Exemplo: pegar só a faixa de baixo do projetor, onde fica a letra do louvor.</span>
+        </section>
+      </sc-if>
+
+      <section aria-label="Opções" style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">OPÇÕES</span>
+        <div style="display: flex; flex-direction: column; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+          <sc-for list="{{opts}}" as="tg" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+              <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600">{{tg.label}}</span>
+                <span style="font-size: 11.5px; color: #9BA1AC">{{tg.hint}}</span>
+              </div>
+              <button onClick="{{tg.toggle}}" aria-pressed="{{tg.on}}" aria-label="{{tg.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{tg.track}}">
+                <span style="position: absolute; top: 3px; left: {{tg.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <sc-if value="{{sysAudio}}" hint-placeholder-val="{{true}}">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 11.5px; font-weight: 600; color: #9BA1AC">Qual áudio capturar</span>
+              <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0">
+                <option>{{audioFirst}}</option>
+                <option>Todo o áudio do computador</option>
+                <option>Todo, menos o próprio Take</option>
+              </select>
+            </label>
+          </sc-if>
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11.5px; font-weight: 600; color: #9BA1AC">Quadros por segundo</span>
+            <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0">
+              <option>Igual ao projeto (30)</option>
+              <option>15 (economiza CPU)</option>
+              <option>60</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <aside aria-label="Preview e opções" style="width: 300px; flex: 0 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 16px; border-left: 1px solid #23262E; overflow-y: auto">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 8px; height: 8px; border-radius: 4px; background: {{pvDot}}"></span>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PREVIEW AO VIVO</span>
+        <span style="flex: 1 1 auto"></span>
+        <span style="font-size: 11.5px; color: {{pvFg}}">{{pvStatus}}</span>
+      </div>
+      <div aria-hidden="true" style="position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: {{pv.wall}}; border: 1px solid #262A33">
+        <sc-for list="{{pv.rects}}" as="rc" hint-placeholder-count="2">
+          <span style="position: absolute; left: {{rc.l}}%; top: {{rc.t}}%; width: {{rc.w}}%; height: {{rc.h}}%; border-radius: 3px; background: {{rc.c}}"></span>
+        </sc-for>
+        <sc-if value="{{cursor}}" hint-placeholder-val="{{false}}">
+          <svg width="14" height="14" viewBox="0 0 24 24" style="position: absolute; left: 58%; top: 46%"><path d="M5 3l14 8-6 2-3 6z" fill="#FFFFFF" stroke="#0B0C0F" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+        </sc-if>
+        <sc-if value="{{noPerm}}" hint-placeholder-val="{{true}}">
+          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #0B0C0FCC; color: #E6E8EC; text-align: center; padding: 0 20px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            <span style="font-size: 12px">Aguardando permissão do macOS</span>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px">
+        <sc-for list="{{info}}" as="i" hint-placeholder-count="4">
+          <div style="display: flex; gap: 10px">
+            <span style="color: #9BA1AC; flex: 1 1 auto">{{i.k}}</span>
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #E6E8EC; text-align: right">{{i.v}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="height: 1px; flex: 0 0 auto; background: #23262E"></div>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11.5px; font-weight: 600; color: #9BA1AC">Nome do input</span>
+        <input type="text" value="{{name}}" onChange="{{setName}}" style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+        <span style="font-size: 11.5px; color: #9BA1AC">Aparece na lista de inputs e no controle remoto.</span>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11.5px; font-weight: 600; color: #9BA1AC">Adicionar à aba</span>
+        <select value="{{aba}}" onChange="{{setAba}}" style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+          <option>Todos</option>
+          <option>Câmeras</option>
+          <option>Louvor</option>
+          <option>Palavra</option>
+          <option>Avisos</option>
+        </select>
+      </label>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600">Mandar direto para o preview</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Fica pronto para o próximo corte</span>
+        </div>
+        <button onClick="{{toPv.toggle}}" aria-pressed="{{toPv.on}}" aria-label="Mandar direto para o preview" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{toPv.track}}">
+          <span style="position: absolute; top: 3px; left: {{toPv.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 18px; border-top: 1px solid #23262E">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9BA1AC" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+    <span style="font-size: 12px; color: #9BA1AC">Vai mostrar slides? <a href="AddSlides.dc.html">Slides PDF / PowerPoint</a> fica mais nítido e não depende da tela.</span>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" class="btn" style="height: 40px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600; text-decoration: none; display: flex; align-items: center">Cancelar</a>
+    <a href="Main.dc.html" class="btn-p" style="height: 40px; box-sizing: border-box; padding: 0 18px; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      Adicionar input
+    </a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      perm: false,
+      mode: 'screen',
+      screen: 's2',
+      win: 'w1',
+      name: 'Tela do projetor',
+      aba: 'Louvor',
+      t: { cursor: false, sysAudio: true, hideStudio: true, toPv: true }
+    };
+  }
+
+  icons() {
+    return {
+      grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+      camera: 'M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M5 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
+      screen: 'M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 20h8M12 16v4',
+      network: 'M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14',
+      video: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM10 9l5 3-5 3z',
+      image: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM21 16l-5-5-9 9',
+      list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+      slides: 'M3 4h18M5 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4M12 15v5M9 20h6',
+      title: 'M4 7V5h16v2M12 5v14M9 19h6',
+      browser: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+      hymnal: 'M9 18V5l12-2v13M6 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM18 13a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+      bible: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M12 7v6M9 10h6',
+      window: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 9h18M6 7h.01M8.5 7h.01',
+      region: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 10h6v4H9z'
+    };
+  }
+
+  rail(current) {
+    const ic = this.icons();
+    const groups = [
+      [null, [['AddInput', 'Todos os tipos', 'grid']]],
+      ['CÂMERAS E CAPTURA', [['AddCamera', 'Câmera', 'camera'], ['AddScreen', 'Captura de tela', 'screen'], ['AddNetwork', 'NDI / SRT / Stream', 'network']]],
+      ['MÍDIA', [['AddVideo', 'Vídeo e áudio', 'video'], ['AddImage', 'Imagem e cor', 'image'], ['AddList', 'Lista / Playlist', 'list']]],
+      ['APRESENTAÇÃO', [['AddSlides', 'Slides PDF / PowerPoint', 'slides'], ['AddTitle', 'Título e lower third', 'title'], ['AddBrowser', 'Navegador', 'browser']]],
+      ['IGREJA', [['AddHymnal', 'Hinário', 'hymnal'], ['AddBible', 'Bíblia', 'bible']]]
+    ];
+    const rows = [];
+    groups.forEach(([head, items]) => {
+      if (head) rows.push({ isHead: true, isItem: false, label: head });
+      items.forEach(([file, label, icon]) => {
+        const on = file === current;
+        rows.push({ isHead: false, isItem: true, label, href: file + '.dc.html', icon: ic[icon], cur: on ? 'page' : 'false', bg: on ? '#17233D' : 'transparent', fg: on ? '#FFFFFF' : '#C9CDD4', ic: on ? '#8AB4FF' : '#9BA1AC', fw: on ? 600 : 500 });
+      });
+    });
+    return rows;
+  }
+
+  sw(key) {
+    const on = !!this.state.t[key];
+    return { on, track: on ? '#4F8BFF' : '#3A3F4A', knob: on ? 19 : 3, toggle: () => this.setState({ t: { ...this.state.t, [key]: !on } }) };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const ic = this.icons();
+    const R = (l, t, w, h, c) => ({ l, t, w, h, c });
+
+    const screens = [
+      { id: 's1', name: 'Tela 1 · MacBook Pro', sub: 'Embutida · 3024×1964', res: '3024×1964', wall: '#1E2433', rects: [R(0, 0, 100, 5, '#2A3042'), R(4, 10, 58, 70, '#2E3546'), R(66, 14, 30, 48, '#353D50'), R(30, 90, 40, 7, '#2A3042')] },
+      { id: 's2', name: 'Tela 2 · Projetor EPSON', sub: 'Saída do telão · 1920×1080', res: '1920×1080', wall: '#141A2A', rects: [R(10, 30, 80, 9, '#3A4766'), R(16, 46, 68, 9, '#3A4766'), R(26, 62, 48, 9, '#33405C')] },
+      { id: 's3', name: 'Tela 3 · TV do palco LG', sub: 'Retorno para a banda · 1920×1080', res: '1920×1080', wall: '#1A1A1F', rects: [R(6, 10, 40, 12, '#3A3341'), R(6, 30, 88, 8, '#2E2E38'), R(6, 44, 70, 8, '#2E2E38'), R(70, 76, 24, 14, '#4A2F2F')] }
+    ];
+    const wins = [
+      { id: 'w1', name: 'Holyrics', sub: 'Projeção · Culto de domingo', res: '1920×1080', wall: '#141A2A', rects: [R(10, 32, 80, 9, '#3A4766'), R(16, 48, 68, 9, '#3A4766')] },
+      { id: 'w2', name: 'Google Chrome', sub: 'YouTube Studio · Transmissão', res: '1680×1050', wall: '#1E2128', rects: [R(0, 0, 100, 10, '#2C303A'), R(4, 16, 60, 54, '#3A2228'), R(68, 16, 28, 76, '#262A33')] },
+      { id: 'w3', name: 'Keynote', sub: 'Avisos da semana.key', res: '1440×900', wall: '#1B1E26', rects: [R(0, 0, 18, 100, '#242833'), R(22, 10, 74, 62, '#2F3A55'), R(22, 78, 74, 14, '#242833')] },
+      { id: 'w4', name: 'Zoom', sub: 'Culto de oração · Galeria', res: '1280×800', wall: '#121417', rects: [R(4, 6, 44, 42, '#24323A'), R(52, 6, 44, 42, '#2A2F3B'), R(4, 52, 44, 42, '#33302A'), R(52, 52, 44, 42, '#252B36')] },
+      { id: 'w5', name: 'Notas', sub: 'Ordem do culto', res: '900×700', wall: '#22201A', rects: [R(0, 0, 30, 100, '#2B2820'), R(36, 12, 50, 6, '#4A4434'), R(36, 26, 56, 4, '#3A3529'), R(36, 36, 44, 4, '#3A3529')] }
+    ];
+
+    const isWin = s.mode === 'window';
+    const list = isWin ? wins : screens;
+    const selId = isWin ? s.win : s.screen;
+    const thumbs = list.map((it) => {
+      const on = it.id === selId;
+      return { ...it, on, bd: on ? '#4F8BFF' : '#262A33', bg: on ? '#17233D' : '#1A1D23', pick: () => this.setState(isWin ? { win: it.id } : { screen: it.id }) };
+    });
+
+    const modeDefs = [
+      ['screen', 'Tela inteira', 'Um monitor ou o projetor', ic.screen],
+      ['window', 'Janela específica', 'Só um programa aberto', ic.window],
+      ['region', 'Região', 'Um pedaço de uma tela', ic.region]
+    ];
+    const modes = modeDefs.map(([id, label, hint, icon]) => {
+      const on = s.mode === id;
+      return { label, hint, icon, on, bg: on ? '#17233D' : '#1E2128', bd: on ? '#4F8BFF' : '#333844', fg: on ? '#FFFFFF' : '#C9CDD4', ic: on ? '#8AB4FF' : '#9BA1AC', pick: () => this.setState({ mode: id }) };
+    });
+
+    let pv;
+    let origin;
+    let res;
+    if (s.mode === 'region') {
+      pv = { wall: '#141A2A', rects: [R(10, 20, 80, 26, '#3A4766'), R(16, 56, 68, 26, '#3A4766')] };
+      origin = 'Região da Tela 2';
+      res = '1920×320';
+    } else {
+      const cur = list.find((it) => it.id === selId) || list[0];
+      pv = { wall: cur.wall, rects: cur.rects };
+      origin = isWin ? cur.name : cur.name.split(' · ')[0];
+      res = cur.res;
+    }
+
+    const sysOn = !!s.t.sysAudio;
+    const perm = !!s.perm;
+    return {
+      rail: this.rail('AddScreen'),
+      perm,
+      noPerm: !perm,
+      checkPerm: () => this.setState({ perm: true }),
+      modes,
+      isScreenOrWin: s.mode !== 'region',
+      isRegion: s.mode === 'region',
+      pickTitle: isWin ? 'ESCOLHA A JANELA' : 'ESCOLHA A TELA',
+      pickCount: isWin ? '5 janelas abertas' : '3 telas conectadas',
+      thumbs,
+      opts: [
+        { label: 'Capturar o cursor do mouse', hint: 'Mostra a setinha no vídeo. Deixe desligado para slides e letras', ...this.sw('cursor') },
+        { label: 'Capturar o áudio do sistema', hint: 'Som que sai do computador, como um vídeo tocando no navegador', ...this.sw('sysAudio') },
+        { label: 'Esconder as janelas do Take', hint: 'Evita o efeito “espelho infinito” ao capturar esta tela', ...this.sw('hideStudio') }
+      ],
+      sysAudio: sysOn,
+      audioFirst: isWin ? 'Só o áudio deste programa' : 'Todo, menos o próprio Take',
+      pv,
+      cursor: !!s.t.cursor,
+      pvDot: perm ? '#22C55E' : '#EAB308',
+      pvFg: perm ? '#4ADE80' : '#FACC15',
+      pvStatus: perm ? 'Capturando' : 'Sem permissão',
+      info: [
+        { k: 'Origem', v: origin },
+        { k: 'Resolução', v: res },
+        { k: 'Quadros', v: '30 fps' },
+        { k: 'Áudio', v: sysOn ? 'Sistema · 48 kHz' : 'Desligado' }
+      ],
+      name: s.name,
+      setName: (e) => this.setState({ name: e.target.value }),
+      aba: s.aba,
+      setAba: (e) => this.setState({ aba: e.target.value }),
+      toPv: this.sw('toPv')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transmissão</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Configurações" style="width: 1280px; height: 820px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 14px 0 20px; border-bottom: 1px solid #23262E">
+    <strong style="font-size: 16px; font-weight: 600">Configurações</strong>
+    <span style="font-size: 12px; color: #9BA1AC">Culto de domingo · 1080p30</span>
+    <span style="flex: 1 1 auto"></span>
+    <label style="position: relative; display: flex; align-items: center; width: 280px">
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Buscar configuração</span>
+      <svg style="position: absolute; left: 10px; color: #7D8490" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input type="search" placeholder="Buscar configuração" style="width: 100%; height: 34px; box-sizing: border-box; padding: 0 10px 0 32px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+    </label>
+    <button aria-label="Fechar configurações" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+    <nav aria-label="Seções das configurações" style="width: 240px; flex: 0 0 auto; box-sizing: border-box; padding: 8px 12px 12px; background: #101216; border-right: 1px solid #23262E; display: flex; flex-direction: column; gap: 2px; overflow-y: auto">
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PROJETO</span>
+      <a href="SettingsGeneral.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+        <span>Geral</span>
+      </a>
+      <a href="SettingsGeneral.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        <span>Vídeo e saída</span>
+      </a>
+      <a href="SettingsAudio.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+        <span>Áudio</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">SAÍDA</span>
+      <a href="Streaming.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; background: #17233D; color: #FFFFFF; text-decoration: none; font-weight: 600">
+        <svg style="color: #8AB4FF" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"></path></svg>
+        <span>Transmissão</span>
+      </a>
+      <a href="YouTubeConnect.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+        <span>Contas conectadas</span>
+      </a>
+      <a href="Recording.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+        <span>Gravação</span>
+      </a>
+      <a href="Outputs.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"></rect><rect x="13" y="3" width="8" height="8" rx="1"></rect><rect x="3" y="13" width="8" height="8" rx="1"></rect><rect x="13" y="13" width="8" height="8" rx="1"></rect></svg>
+        <span>Saídas externas e multiview</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">CONTROLE</span>
+      <a href="Shortcuts.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg>
+        <span>Atalhos e controladores</span>
+      </a>
+      <a href="Webhooks.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"></path><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></svg>
+        <span>Webhooks</span>
+      </a>
+      <a href="ApiWebsocket.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"></path></svg>
+        <span>API e WebSocket</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ORGANIZAÇÃO</span>
+      <a href="TabsManage.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"></path></svg>
+        <span>Abas de inputs</span>
+      </a>
+      <a href="PresetsHome.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>
+        <span>Presets</span>
+      </a>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; box-sizing: border-box; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 600">Transmissão</h1>
+        <span style="font-size: 12px; color: #9BA1AC">Até 3 destinos ao mesmo tempo. O botão Transmitir da tela principal liga todos os destinos ativos.</span>
+      </div>
+
+      <section aria-labelledby="sec-upload" style="display: flex; align-items: center; gap: 20px; padding: 14px 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <div style="display: flex; flex-direction: column; gap: 2px; width: 170px; flex: 0 0 auto">
+          <h2 id="sec-upload" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">INTERNET (UPLOAD)</h2>
+          <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 600">{{upload}}</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">{{uploadWhen}}</span>
+        </div>
+        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <div aria-hidden="true" style="position: relative; height: 12px; border-radius: 6px; background: #0E1013; border: 1px solid #262A33; overflow: hidden">
+            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{usePct}}%; background: {{useColor}}"></div>
+            <div style="position: absolute; left: 70%; top: 0; bottom: 0; width: 2px; background: #9BA1AC"></div>
+          </div>
+          <span style="font-size: 12px; color: {{useText}}">{{useVerdict}}</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Recomendado: usar no máximo 70% do upload (marca no gráfico). A soma inclui vídeo e áudio de todos os destinos ativos.</span>
+        </div>
+        <button onClick="{{runSpeed}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600; flex: 0 0 auto">{{speedLabel}}</button>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start">
+
+        <section aria-labelledby="d1-title" style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid {{d1Border}}">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span aria-hidden="true" style="width: 34px; height: 34px; flex: 0 0 auto; border-radius: 8px; background: #2A1717; color: #FFB4AB; display: flex; align-items: center; justify-content: center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>
+            </span>
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">DESTINO 1</span>
+              <strong id="d1-title" style="font-size: 14px">YouTube</strong>
+            </div>
+            <button onClick="{{d1.toggle}}" aria-pressed="{{d1.on}}" aria-label="Ativar destino 1" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{d1.track}}">
+              <span style="position: absolute; top: 3px; left: {{d1.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+            </button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #14161B; border: 1px solid #262A33">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: #23262E; color: #C9CDD4; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">NC</span>
+              <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                <span style="font-weight: 600">[Nome do canal]</span>
+                <span style="font-size: 11.5px; color: #4ADE80">Conta conectada</span>
+              </div>
+              <a href="YouTubeConnect.dc.html" style="font-size: 12px; font-weight: 600">Trocar</a>
+            </div>
+            <div style="height: 1px; background: #262A33"></div>
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Evento selecionado</span>
+              <span style="font-weight: 600">Culto de domingo · 16/11 às 18h</span>
+              <span style="font-size: 11.5px; color: #9BA1AC">Pública · chat ligado · agendado no YouTube</span>
+              <a href="YouTubeConnect.dc.html" style="font-size: 12px; font-weight: 600; margin-top: 2px">Escolher outra transmissão</a>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span id="d1-q" style="font-size: 11px; font-weight: 600; color: #9BA1AC">Qualidade</span>
+            <div role="group" aria-labelledby="d1-q" style="display: flex; flex-direction: column; gap: 6px">
+              <sc-for list="{{d1.profiles}}" as="p" hint-placeholder-count="3">
+                <button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 7px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: #E6E8EC; text-align: left">
+                  <span style="font-weight: 600; flex: 1 1 auto">{{p.label}}</span>
+                  <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #C9CDD4">{{p.spec}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Encoder de vídeo</span>
+            <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+              <option>Hardware · Apple VideoToolbox (recomendado)</option>
+              <option>Software · x264 (usa mais CPU)</option>
+            </select>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Áudio</span>
+            <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+              <option>AAC · 160 kbps (padrão)</option>
+              <option>AAC · 128 kbps</option>
+              <option>AAC · 256 kbps (louvor com banda)</option>
+            </select>
+          </label>
+
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 12px; background: {{d1.statusBg}}; color: {{d1.statusFg}}; font-size: 11.5px; font-weight: 700">
+              <span style="width: 6px; height: 6px; border-radius: 3px; background: {{d1.statusDot}}"></span>{{d1.status}}
+            </span>
+            <span style="font-size: 11.5px; color: #9BA1AC">{{d1.statusHint}}</span>
+          </div>
+          <button onClick="{{d1.test}}" style="height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">Testar conexão</button>
+        </section>
+
+        <section aria-labelledby="d2-title" style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid {{d2Border}}">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span aria-hidden="true" style="width: 34px; height: 34px; flex: 0 0 auto; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"></circle><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"></path></svg>
+            </span>
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">DESTINO 2</span>
+              <strong id="d2-title" style="font-size: 14px">Facebook / RTMP</strong>
+            </div>
+            <button onClick="{{d2.toggle}}" aria-pressed="{{d2.on}}" aria-label="Ativar destino 2" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{d2.track}}">
+              <span style="position: absolute; top: 3px; left: {{d2.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+            </button>
+          </div>
+
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Serviço</span>
+            <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+              <option>Facebook Live (RTMPS)</option>
+              <option>RTMP personalizado</option>
+              <option>Instagram (via RTMP)</option>
+              <option>Vimeo</option>
+            </select>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">URL do servidor</span>
+            <input type="text" value="rtmps://live-api-s.facebook.com:443/rtmp/" readonly style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px">
+          </label>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="d2-key" style="font-size: 11px; font-weight: 600; color: #9BA1AC">Chave de transmissão</label>
+            <div style="display: flex; gap: 6px">
+              <sc-if value="{{showKey}}" hint-placeholder-val="{{false}}">
+                <input id="d2-key" type="text" value="[CHAVE-DE-TRANSMISSÃO]" readonly style="flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">
+              </sc-if>
+              <sc-if value="{{hideKey}}" hint-placeholder-val="{{true}}">
+                <input id="d2-key" type="password" value="[CHAVE-DE-TRANSMISSÃO]" readonly style="flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">
+              </sc-if>
+              <button onClick="{{toggleKey}}" aria-pressed="{{showKey}}" style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600; flex: 0 0 auto">{{keyLabel}}</button>
+            </div>
+            <span style="font-size: 11.5px; color: #9BA1AC">Copie no Estúdio de Criação do Facebook. Nunca mostre a chave na tela durante a transmissão.</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span id="d2-q" style="font-size: 11px; font-weight: 600; color: #9BA1AC">Qualidade</span>
+            <div role="group" aria-labelledby="d2-q" style="display: flex; flex-direction: column; gap: 6px">
+              <sc-for list="{{d2.profiles}}" as="p" hint-placeholder-count="3">
+                <button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 7px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: #E6E8EC; text-align: left">
+                  <span style="font-weight: 600; flex: 1 1 auto">{{p.label}}</span>
+                  <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #C9CDD4">{{p.spec}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Encoder</span>
+              <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0">
+                <option>Hardware · VideoToolbox</option>
+                <option>Software · x264</option>
+              </select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Áudio</span>
+              <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0">
+                <option>AAC · 128 kbps</option>
+                <option>AAC · 160 kbps</option>
+                <option>AAC · 256 kbps</option>
+              </select>
+            </label>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 12px; background: {{d2.statusBg}}; color: {{d2.statusFg}}; font-size: 11.5px; font-weight: 700">
+              <span style="width: 6px; height: 6px; border-radius: 3px; background: {{d2.statusDot}}"></span>{{d2.status}}
+            </span>
+            <span style="font-size: 11.5px; color: #9BA1AC">{{d2.statusHint}}</span>
+          </div>
+          <button onClick="{{d2.test}}" style="height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">Testar conexão</button>
+        </section>
+
+        <section aria-labelledby="d3-title" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; min-height: 360px; box-sizing: border-box; border-radius: 9px; border: 2px dashed #2E323C; background: transparent">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">DESTINO 3</span>
+          <strong id="d3-title" style="font-size: 14px">Vazio</strong>
+          <span style="font-size: 12px; color: #9BA1AC">Transmita também para outro canal, o site da igreja ou um servidor próprio. Cada destino extra soma no upload.</span>
+          <sc-if value="{{pickerClosed}}" hint-placeholder-val="{{true}}">
+            <button onClick="{{openPicker}}" style="height: 44px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">+ Adicionar destino</button>
+          </sc-if>
+          <sc-if value="{{pickerOpen}}" hint-placeholder-val="{{false}}">
+            <div role="group" aria-label="Escolha o serviço" style="display: flex; flex-direction: column; gap: 6px">
+              <a href="YouTubeConnect.dc.html" style="display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; text-decoration: none; font-weight: 600">Outro canal do YouTube</a>
+              <button style="height: 40px; padding: 0 12px; text-align: left; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">Facebook Live</button>
+              <button style="height: 40px; padding: 0 12px; text-align: left; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">RTMP / SRT personalizado</button>
+              <button onClick="{{closePicker}}" style="height: 36px; border-radius: 7px; border: 0; background: transparent; color: #C9CDD4; font-weight: 600">Cancelar</button>
+            </div>
+          </sc-if>
+          <span style="flex: 1 1 auto"></span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Upload livre para mais um destino: <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #E6E8EC">{{freeUpload}}</span></span>
+        </section>
+      </div>
+
+      <section aria-labelledby="sec-beh" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <h2 id="sec-beh" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">COMPORTAMENTO</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; border-radius: 8px; background: #14161B; border: 1px solid #262A33">
+          <sc-for list="{{behToggles}}" as="tg" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+              <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600">{{tg.label}}</span>
+                <span style="font-size: 11.5px; color: #9BA1AC">{{tg.hint}}</span>
+              </div>
+              <button onClick="{{tg.toggle}}" aria-pressed="{{tg.on}}" aria-label="{{tg.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{tg.track}}">
+                <span style="position: absolute; top: 3px; left: {{tg.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; border-top: 1px solid #23262E">
+    <button style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Restaurar padrões</button>
+    <span style="flex: 1 1 auto"></span>
+    <span style="font-size: 12px; color: #9BA1AC; margin-right: 8px">{{activeSummary}}</span>
+    <button style="height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">Cancelar</button>
+    <button style="height: 40px; padding: 0 22px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Salvar</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      upload: 18.4,
+      speed: 'done',
+      showKey: false,
+      picker: false,
+      d: {
+        1: { on: true, profile: 'alta', test: 'ok', audio: 0.16 },
+        2: { on: true, profile: 'media', test: 'none', audio: 0.128 }
+      },
+      toggles: { reconnect: true, recWithStream: true, endEvent: false, lowWarn: true }
+    };
+  }
+
+  flip(key) {
+    return () => {
+      const t = { ...this.state.toggles };
+      t[key] = !t[key];
+      this.setState({ toggles: t });
+    };
+  }
+
+  setDest(n, patch) {
+    const d = { ...this.state.d };
+    d[n] = { ...d[n], ...patch };
+    this.setState({ d });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = '#4F8BFF';
+    const fmt = (n) => n.toFixed(1).replace('.', ',');
+    const profDefs = [
+      { id: 'alta', label: 'Alta', spec: '1080p · 6 Mbps', mbps: 6 },
+      { id: 'media', label: 'Média', spec: '720p · 3,5 Mbps', mbps: 3.5 },
+      { id: 'eco', label: 'Econômica', spec: '480p · 1,5 Mbps', mbps: 1.5 }
+    ];
+
+    const statusOf = (n) => {
+      const d = s.d[n];
+      if (!d.on) return { status: 'Desativado', statusHint: 'Não será transmitido', statusBg: '#23262E', statusFg: '#C9CDD4', statusDot: '#7D8490' };
+      if (d.test === 'ok') return { status: 'Pronto', statusHint: n === 1 ? 'Servidor respondeu em 38 ms' : 'Conectado · 61 ms', statusBg: '#12291B', statusFg: '#4ADE80', statusDot: '#22C55E' };
+      if (d.test === 'testing') return { status: 'Testando…', statusHint: 'Conectando ao servidor', statusBg: '#17233D', statusFg: '#B5CEFF', statusDot: '#4F8BFF' };
+      return { status: 'Não testado', statusHint: 'Teste antes do culto', statusBg: '#241F10', statusFg: '#FACC15', statusDot: '#EAB308' };
+    };
+
+    const dest = (n) => {
+      const d = s.d[n];
+      const profiles = profDefs.map((p) => {
+        const on = d.profile === p.id;
+        return { ...p, on, bg: on ? '#17233D' : '#14161B', bd: on ? accent : '#333844', pick: () => this.setDest(n, { profile: p.id }) };
+      });
+      return {
+        on: d.on,
+        track: d.on ? accent : '#3A3F4A',
+        knob: d.on ? 19 : 3,
+        toggle: () => this.setDest(n, { on: !this.state.d[n].on }),
+        test: () => this.setDest(n, { test: this.state.d[n].test === 'testing' ? 'ok' : 'testing' }),
+        profiles,
+        ...statusOf(n)
+      };
+    };
+
+    let used = 0;
+    let active = 0;
+    [1, 2].forEach((n) => {
+      const d = s.d[n];
+      if (!d.on) return;
+      active += 1;
+      const p = profDefs.find((x) => x.id === d.profile);
+      used += p.mbps + d.audio;
+    });
+    const upload = s.upload;
+    const ratio = used / upload;
+    const usePct = Math.min(100, Math.round(ratio * 100));
+    let useColor = '#22C55E';
+    let useText = '#4ADE80';
+    let useVerdict = 'Usando ' + fmt(used) + ' de ' + fmt(upload) + ' Mbps (' + usePct + '%). Sobra margem para oscilações da internet.';
+    if (ratio > 0.9) { useColor = '#F04438'; useText = '#FFB4AB'; useVerdict = 'Usando ' + fmt(used) + ' de ' + fmt(upload) + ' Mbps. A transmissão vai travar: reduza a qualidade ou desative um destino.'; }
+    else if (ratio > 0.7) { useColor = '#EAB308'; useText = '#FACC15'; useVerdict = 'Usando ' + fmt(used) + ' de ' + fmt(upload) + ' Mbps (' + usePct + '%). No limite: se a internet oscilar, a imagem pode travar.'; }
+    if (active === 0) { useVerdict = 'Nenhum destino ativo.'; useText = '#C9CDD4'; }
+
+    const free = Math.max(0, upload * 0.7 - used);
+    const speedRunning = s.speed === 'running';
+
+    return {
+      upload: speedRunning ? '— Mbps' : fmt(upload) + ' Mbps',
+      uploadWhen: speedRunning ? 'Medindo…' : 'Medido hoje às 17:12',
+      usePct,
+      useColor,
+      useText,
+      useVerdict,
+      speedLabel: speedRunning ? 'Concluir teste' : 'Testar velocidade',
+      runSpeed: () => this.setState({ speed: speedRunning ? 'done' : 'running', upload: speedRunning ? 17.9 : this.state.upload }),
+      d1: dest(1),
+      d2: dest(2),
+      d1Border: s.d[1].on ? '#262A33' : '#23262E',
+      d2Border: s.d[2].on ? '#262A33' : '#23262E',
+      showKey: s.showKey,
+      hideKey: !s.showKey,
+      keyLabel: s.showKey ? 'Ocultar' : 'Mostrar',
+      toggleKey: () => this.setState({ showKey: !this.state.showKey }),
+      pickerOpen: s.picker,
+      pickerClosed: !s.picker,
+      openPicker: () => this.setState({ picker: true }),
+      closePicker: () => this.setState({ picker: false }),
+      freeUpload: fmt(free) + ' Mbps',
+      activeSummary: active + (active === 1 ? ' destino ativo' : ' destinos ativos') + ' · ' + fmt(used) + ' Mbps no total',
+      behToggles: [
+        { ...this.sw('reconnect', 'Reconexão automática', 'Se a internet cair, tenta de novo a cada 5 s por até 10 min') },
+        { ...this.sw('recWithStream', 'Iniciar gravação junto com a transmissão', 'Garante uma cópia do culto mesmo se a internet falhar') },
+        { ...this.sw('lowWarn', 'Avisar se o upload ficar baixo', 'Mostra um alerta amarelo na tela principal durante a transmissão') },
+        { ...this.sw('endEvent', 'Encerrar evento do YouTube ao parar', 'Desligado: o evento continua aberto para você reconectar') }
+      ]
+    };
+  }
+
+  sw(key, label, hint) {
+    const on = !!this.state.toggles[key];
+    return { label, hint, on, track: on ? '#4F8BFF' : '#3A3F4A', knob: on ? 19 : 3, toggle: this.flip(key) };
+  }
+}
+</script>
+</body>
+</html>

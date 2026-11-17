@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo webhook</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Novo webhook" style="width: 1120px; height: 760px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #23262E">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>
+    </span>
+    <div style="display: flex; flex-direction: column; gap: 1px">
+      <strong style="font-size: 16px; font-weight: 600">Novo webhook</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Configurações · Webhooks</span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Webhooks.dc.html" aria-label="Fechar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 22px">
+
+      <section aria-label="Destino" style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">DESTINO</span>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Nome</span>
+            <input type="text" value="{{name}}" onChange="{{setName}}" style="height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+            <span style="font-size: 11.5px; color: #9BA1AC">Só para você reconhecer na lista</span>
+          </label>
+          <div style="display: flex; gap: 8px">
+            <label style="display: flex; flex-direction: column; gap: 6px; width: 100px; flex: 0 0 auto">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Método</span>
+              <select style="height: 38px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                <option>POST</option>
+                <option>PUT</option>
+              </select>
+            </label>
+            <label style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">URL de destino</span>
+              <input type="url" value="{{url}}" onChange="{{setUrl}}" style="height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px">
+              <span style="font-size: 11.5px; color: #9BA1AC">Use https:// sempre que possível. Endereços da rede local (192.168.x.x) também funcionam.</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Segurança" style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">SEGURANÇA</span>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-weight: 600">Segredo de assinatura (HMAC-SHA256)</span>
+            <span style="font-size: 11.5px; color: #9BA1AC">Cada envio leva o cabeçalho <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #C9CDD4">X-Take-Signature</span>. Seu servidor usa este segredo para conferir que a mensagem veio mesmo do Take.</span>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <label style="flex: 1 1 auto; min-width: 0; display: flex">
+              <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Segredo</span>
+              <input type="text" value="{{secretShown}}" readonly style="flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px">
+            </label>
+            <button onClick="{{toggleShow}}" aria-pressed="{{showSecret}}" style="height: 38px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">{{showLabel}}</button>
+            <button onClick="{{copySecret}}" style="height: 38px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">{{copyLabel}}</button>
+            <button onClick="{{genSecret}}" style="height: 38px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Gerar novo</button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Cabeçalhos extras" style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">CABEÇALHOS EXTRAS</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Opcional · por exemplo, um token exigido pelo seu sistema</span>
+        </div>
+        <sc-for list="{{headers}}" as="hd" hint-placeholder-count="2">
+          <div style="display: flex; gap: 8px; align-items: center">
+            <label style="width: 220px; flex: 0 0 auto; display: flex">
+              <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Nome do cabeçalho {{hd.n}}</span>
+              <input type="text" value="{{hd.k}}" onChange="{{hd.setK}}" placeholder="Nome" style="flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px">
+            </label>
+            <label style="flex: 1 1 auto; min-width: 0; display: flex">
+              <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Valor do cabeçalho {{hd.n}}</span>
+              <input type="text" value="{{hd.v}}" onChange="{{hd.setV}}" placeholder="Valor" style="flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px">
+            </label>
+            <button onClick="{{hd.remove}}" aria-label="Remover cabeçalho {{hd.n}}" style="width: 36px; height: 36px; flex: 0 0 auto; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+          </div>
+        </sc-for>
+        <button onClick="{{addHeader}}" style="align-self: flex-start; height: 34px; padding: 0 12px; border-radius: 7px; border: 2px dashed #2E323C; background: transparent; color: #9BA1AC; font-weight: 600">+ Adicionar cabeçalho</button>
+      </section>
+
+      <section aria-label="Eventos" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">EVENTOS</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">{{selCount}}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{groups}}" as="g" hint-placeholder-count="7">
+            <div style="display: flex; flex-direction: column; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33; overflow: hidden">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 12px; border-bottom: 1px solid #262A33">
+                <strong style="flex: 1 1 auto; font-size: 12.5px; font-weight: 600">{{g.name}}</strong>
+                <span style="font-size: 11.5px; color: #9BA1AC">{{g.count}}</span>
+                <button onClick="{{g.all}}" style="height: 26px; padding: 0 8px; border-radius: 6px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 11.5px; font-weight: 600">{{g.allLabel}}</button>
+              </div>
+              <sc-for list="{{g.events}}" as="ev" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px 0 12px; min-height: 44px; background: {{ev.bg}}">
+                  <button onClick="{{ev.toggle}}" role="checkbox" aria-checked="{{ev.on}}" aria-label="{{ev.label}}" style="width: 20px; height: 20px; flex: 0 0 auto; padding: 0; border-radius: 5px; border: 1.5px solid {{ev.boxBd}}; background: {{ev.boxBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+                    <sc-if value="{{ev.on}}" hint-placeholder-val="{{true}}">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                    </sc-if>
+                  </button>
+                  <button onClick="{{ev.focus}}" aria-label="Ver exemplo de {{ev.label}}" style="flex: 1 1 auto; min-width: 0; padding: 4px 0; border: 0; background: transparent; color: #E6E8EC; text-align: left; display: flex; flex-direction: column; gap: 1px">
+                    <span style="font-size: 12.5px">{{ev.label}}</span>
+                    <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #9BA1AC">{{ev.tech}}</span>
+                  </button>
+                  <sc-if value="{{ev.focused}}" hint-placeholder-val="{{false}}">
+                    <span style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; color: #8AB4FF">EXEMPLO</span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-label="Política de tentativas" style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">SE A ENTREGA FALHAR</span>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Tentativas</span>
+            <select style="height: 38px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+              <option>3 tentativas (recomendado)</option>
+              <option>1 tentativa (sem repetir)</option>
+              <option>5 tentativas</option>
+            </select>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Intervalo entre tentativas</span>
+            <select style="height: 38px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+              <option>Crescente: 10 s, 30 s, 90 s</option>
+              <option>Fixo: 10 s</option>
+            </select>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Tempo limite por envio</span>
+            <select style="height: 38px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+              <option>5 segundos</option>
+              <option>2 segundos</option>
+              <option>10 segundos</option>
+            </select>
+          </label>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-weight: 600">Pausar após 3 falhas seguidas</span>
+            <span style="font-size: 11.5px; color: #9BA1AC">Evita que um servidor fora do ar atrase o culto. O envio nunca trava o vídeo.</span>
+          </div>
+          <button onClick="{{togglePause}}" aria-pressed="{{autoPause}}" aria-label="Pausar após 3 falhas seguidas" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{pauseTrack}}">
+            <span style="position: absolute; top: 3px; left: {{pauseKnob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <aside aria-label="Exemplo de payload" style="width: 380px; flex: 0 0 auto; box-sizing: border-box; border-left: 1px solid #23262E; background: #101216; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; min-height: 0">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">EXEMPLO DE PAYLOAD</span>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <strong style="font-size: 14px; font-weight: 600">{{focus.label}}</strong>
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8AB4FF">{{focus.tech}}</span>
+        <span style="font-size: 11.5px; color: #9BA1AC; line-height: 1.45">{{focus.when}}</span>
+      </div>
+      <pre style="flex: 1 1 auto; min-height: 0; overflow: auto; margin: 0; padding: 12px; border-radius: 8px; background: #0E1013; border: 1px solid #333844; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.55; color: #C9CDD4; white-space: pre-wrap; word-break: break-word">{{focus.payload}}</pre>
+      <span style="font-size: 11.5px; color: #9BA1AC">Clique no nome de um evento à esquerda para ver o exemplo dele.</span>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button onClick="{{sendTest}}" style="height: 38px; padding: 0 14px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600; display: flex; align-items: center; gap: 8px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg>
+          Enviar teste
+        </button>
+        <span role="status" style="font-size: 12px; color: {{testFg}}">{{testMsg}}</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid #23262E">
+    <span style="font-size: 12px; color: #9BA1AC">O webhook começa ativo. Você pode pausar ou editar depois na lista.</span>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Webhooks.dc.html" style="height: 40px; padding: 0 18px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600; text-decoration: none; display: flex; align-items: center">Cancelar</a>
+    <a href="Webhooks.dc.html" style="height: 40px; padding: 0 20px; box-sizing: border-box; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center">{{createLabel}}</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: 'Painel da igreja',
+      url: 'https://[SEU-PAINEL]/api/eventos',
+      secretIdx: 0,
+      showSecret: false,
+      copied: false,
+      headers: [
+        { k: 'Authorization', v: 'Bearer [SEU-TOKEN]' },
+        { k: 'X-Igreja', v: 'sede' }
+      ],
+      on: { 'stream.started': true, 'stream.stopped': true, 'input.program': true, 'hymn.changed': true, 'bible.changed': true },
+      focus: 'input.program',
+      autoPause: true,
+      test: 'idle'
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const P = (event, data) => JSON.stringify({
+      id: 'dlv_9f31a2',
+      event,
+      timestamp: '2026-11-15T10:42:18-03:00',
+      project: 'Culto de domingo',
+      take_version: '1.4.2',
+      data
+    }, null, 2);
+
+    const groupDefs = [
+      ['Transmissão', [
+        ['stream.started', 'Transmissão iniciada', 'Quando você aperta "Iniciar transmissão" e a conexão é confirmada.', { destinations: ['YouTube', 'Facebook'], resolution: '1920x1080', fps: 30, bitrate_kbps: 6000 }],
+        ['stream.stopped', 'Transmissão encerrada', 'Quando a transmissão termina, pelo operador ou por erro.', { duration_s: 5412, reason: 'operator' }],
+        ['stream.reconnecting', 'Transmissão reconectando', 'Quando a internet cai e o Take tenta reconectar.', { destination: 'YouTube', attempt: 1, max_attempts: 10 }]
+      ]],
+      ['Gravação', [
+        ['recording.started', 'Gravação iniciada', 'Quando a gravação local começa.', { file: 'D:/Gravações/2026-11-15 Culto de domingo.mkv', format: 'mkv' }],
+        ['recording.stopped', 'Gravação parada', 'Quando a gravação termina e o arquivo é fechado.', { file: 'D:/Gravações/2026-11-15 Culto de domingo.mkv', duration_s: 5520, size_mb: 3980 }]
+      ]],
+      ['Inputs', [
+        ['input.program', 'Input entrou no ar', 'Quando um input vai para o program (Cut, Fade ou atalho).', { input: { number: 1, name: 'Câmera Púlpito', type: 'camera' }, previous: { number: 2, name: 'Câmera Geral' }, transition: 'fade', duration_ms: 500 }],
+        ['input.preview', 'Input no preview', 'Quando um input é colocado no preview.', { input: { number: 5, name: 'Hinário', type: 'hymnal' } }],
+        ['input.added', 'Input adicionado', 'Quando um input novo é criado no projeto.', { input: { number: 12, name: 'Vídeo dos avisos', type: 'video', tab: 'Avisos' } }],
+        ['input.removed', 'Input removido', 'Quando um input é excluído do projeto.', { input: { number: 9, name: 'Navegador' } }]
+      ]],
+      ['Overlays', [
+        ['overlay.on', 'Overlay ligado', 'Quando um overlay (1 a 4) entra na tela.', { overlay: 1, input: { number: 8, name: 'Lower third pregador' } }],
+        ['overlay.off', 'Overlay desligado', 'Quando um overlay sai da tela.', { overlay: 1, input: { number: 8, name: 'Lower third pregador' } }]
+      ]],
+      ['Igreja', [
+        ['hymn.changed', 'Hino ou estrofe mudou', 'Quando o hinário troca de hino ou de estrofe.', { hymnal: 'Harpa Cristã', number: 15, title: '[Título do hino]', stanza: 2, stanzas: 4, text: '[Primeira linha da estrofe]' }],
+        ['bible.changed', 'Versículo mudou', 'Quando a Bíblia mostra outra passagem.', { version: 'ARA', reference: 'João 3:16', text: '[Texto do versículo]' }]
+      ]],
+      ['Projeto', [
+        ['preset.loaded', 'Preset aberto', 'Quando um preset é carregado.', { preset: 'Culto de domingo', path: 'Documentos/Take/Presets/Culto de domingo.take', inputs: 14 }],
+        ['preset.saved', 'Preset salvo', 'Quando o preset é salvo, manual ou automaticamente.', { preset: 'Culto de domingo', autosave: true }]
+      ]],
+      ['Sistema', [
+        ['app.started', 'Take aberto', 'Quando o programa termina de iniciar.', { version: '1.4.2', machine: 'PC-MIDIA' }],
+        ['performance.warning', 'Alerta de desempenho', 'Quando quadros começam a ser perdidos ou a CPU passa de 90%.', { cpu_percent: 93, gpu_percent: 71, dropped_frames: 48, render_ms: 31.2 }]
+      ]]
+    ];
+
+    let total = 0;
+    let focusDef = null;
+    const groups = groupDefs.map(([gname, evs]) => {
+      const n = evs.filter((e) => s.on[e[0]]).length;
+      total += n;
+      const allOn = n === evs.length;
+      return {
+        name: gname,
+        count: n + ' de ' + evs.length,
+        allLabel: allOn ? 'Nenhum' : 'Todos',
+        all: () => {
+          const o = { ...this.state.on };
+          evs.forEach((e) => { o[e[0]] = !allOn; });
+          this.setState({ on: o });
+        },
+        events: evs.map(([tech, label, when, data]) => {
+          const on = !!s.on[tech];
+          const focused = s.focus === tech;
+          if (focused) focusDef = { tech, label, when, payload: P(tech, data) };
+          return {
+            tech, label, on, focused,
+            bg: focused ? '#17233D' : 'transparent',
+            boxBg: on ? '#3B6FE0' : '#0E1013',
+            boxBd: on ? '#4F8BFF' : '#4A505C',
+            toggle: () => this.setState({ on: { ...this.state.on, [tech]: !this.state.on[tech] }, focus: tech, test: 'idle' }),
+            focus: () => this.setState({ focus: tech, test: 'idle' })
+          };
+        })
+      };
+    });
+
+    const secrets = ['whsec_4kP9vR2mXq7LtB8nZc3YdF6hJ1sW', 'whsec_Tz8Qe2LmV5aR9cN1pK7xG3bH6uYd', 'whsec_m2Hc7WqX9pL4tRz1KfB8nV5dJ3sA'];
+    const secret = secrets[s.secretIdx % secrets.length];
+
+    const headers = s.headers.map((h, i) => ({
+      n: i + 1, k: h.k, v: h.v,
+      setK: (e) => { const a = this.state.headers.slice(); a[i] = { ...a[i], k: e.target.value }; this.setState({ headers: a }); },
+      setV: (e) => { const a = this.state.headers.slice(); a[i] = { ...a[i], v: e.target.value }; this.setState({ headers: a }); },
+      remove: () => this.setState({ headers: this.state.headers.filter((_, j) => j !== i) })
+    }));
+
+    const testMap = {
+      idle: ['', '#9BA1AC'],
+      sending: ['Enviando…', '#9BA1AC'],
+      ok: ['Recebido: 200 OK em 142 ms', '#4ADE80']
+    };
+
+    return {
+      name: s.name,
+      setName: (e) => this.setState({ name: e.target.value }),
+      url: s.url,
+      setUrl: (e) => this.setState({ url: e.target.value }),
+      showSecret: s.showSecret,
+      secretShown: s.showSecret ? secret : 'whsec_' + '•'.repeat(24),
+      showLabel: s.showSecret ? 'Ocultar' : 'Mostrar',
+      toggleShow: () => this.setState({ showSecret: !this.state.showSecret }),
+      copyLabel: s.copied ? 'Copiado' : 'Copiar',
+      copySecret: () => this.setState({ copied: true }),
+      genSecret: () => this.setState({ secretIdx: this.state.secretIdx + 1, copied: false, showSecret: true }),
+      headers,
+      addHeader: () => this.setState({ headers: [...this.state.headers, { k: '', v: '' }] }),
+      groups,
+      selCount: total === 1 ? '1 evento selecionado' : total + ' eventos selecionados',
+      focus: focusDef || { tech: '', label: 'Selecione um evento', when: '', payload: '' },
+      autoPause: s.autoPause,
+      pauseTrack: s.autoPause ? '#4F8BFF' : '#3A3F4A',
+      pauseKnob: s.autoPause ? 19 : 3,
+      togglePause: () => this.setState({ autoPause: !this.state.autoPause }),
+      sendTest: () => this.setState({ test: 'ok' }),
+      testMsg: testMap[s.test][0],
+      testFg: testMap[s.test][1],
+      createLabel: total > 0 ? 'Criar webhook' : 'Criar webhook (escolha eventos)'
+    };
+  }
+}
+</script>
+</body>
+</html>

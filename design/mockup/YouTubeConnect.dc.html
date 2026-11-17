@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conectar YouTube</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Conectar YouTube" style="width: 1120px; height: 760px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 20px; border-bottom: 1px solid #23262E">
+    <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 7px; background: #2A1717; color: #FFB4AB; display: flex; align-items: center; justify-content: center">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>
+    </span>
+    <div style="display: flex; flex-direction: column; gap: 1px">
+      <strong style="font-size: 16px; font-weight: 600">Conectar YouTube</strong>
+      <span style="font-size: 11.5px; color: #9BA1AC">Destino 1 da transmissão · Culto de domingo</span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Streaming.dc.html" aria-label="Fechar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <nav aria-label="Etapas" style="flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-bottom: 1px solid #23262E; background: #101216">
+    <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+      <button onClick="{{st.go}}" aria-current="{{st.current}}" aria-label="Etapa {{st.n}}: {{st.label}} ({{st.stateLabel}})" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 6px; border-radius: 20px; border: 1px solid {{st.bd}}; background: {{st.bg}}; color: {{st.fg}}; font-weight: 600">
+        <span style="width: 28px; height: 28px; border-radius: 14px; background: {{st.dotBg}}; color: {{st.dotFg}}; border: 1px solid {{st.dotBd}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">
+          <sc-if value="{{st.done}}" hint-placeholder-val="{{false}}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+          </sc-if>
+          <sc-if value="{{st.notDone}}" hint-placeholder-val="{{true}}">
+            <span>{{st.n}}</span>
+          </sc-if>
+        </span>
+        <span>{{st.label}}</span>
+      </button>
+      <sc-if value="{{st.hasNext}}" hint-placeholder-val="{{true}}">
+        <span aria-hidden="true" style="flex: 1 1 auto; height: 2px; min-width: 24px; border-radius: 1px; background: {{st.lineBg}}"></span>
+      </sc-if>
+    </sc-for>
+  </nav>
+
+  <main style="flex: 1 1 auto; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 24px 28px">
+
+    <sc-if value="{{isStep1}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; gap: 32px; align-items: flex-start">
+        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 16px; max-width: 560px">
+          <h1 style="margin: 0; font-size: 20px; font-weight: 600">Conecte o canal da igreja</h1>
+          <span style="font-size: 13px; color: #C9CDD4; line-height: 1.5">Com a conta conectada, o Take cria e inicia a transmissão no YouTube sozinho. Você não precisa copiar chave de transmissão nem abrir o YouTube Studio no domingo.</span>
+          <button onClick="{{signIn}}" style="align-self: flex-start; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 20px 0 14px; border-radius: 8px; border: 1px solid #DADCE0; background: #FFFFFF; color: #1F1F1F; font-size: 14px; font-weight: 600">
+            <span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 13px; border: 2px solid #3B6FE0; box-sizing: border-box; color: #3B6FE0; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 13px">G</span>
+            Entrar com Google
+          </button>
+          <span style="font-size: 11.5px; color: #9BA1AC">Abre o navegador para você entrar. Use a conta que administra o canal da igreja (dona ou gerente).</span>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">O TAKE VAI PEDIR PERMISSÃO PARA</span>
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+              <li style="display: flex; gap: 10px; align-items: flex-start">
+                <svg style="color: #4ADE80; flex: 0 0 auto; margin-top: 1px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Ver e gerenciar suas transmissões ao vivo</span><span style="font-size: 11.5px; color: #9BA1AC">Listar eventos agendados, criar novos, iniciar e encerrar.</span></span>
+              </li>
+              <li style="display: flex; gap: 10px; align-items: flex-start">
+                <svg style="color: #4ADE80; flex: 0 0 auto; margin-top: 1px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Editar título, descrição e miniatura</span><span style="font-size: 11.5px; color: #9BA1AC">Só das transmissões que você escolher aqui.</span></span>
+              </li>
+              <li style="display: flex; gap: 10px; align-items: flex-start">
+                <svg style="color: #4ADE80; flex: 0 0 auto; margin-top: 1px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Ler o chat ao vivo</span><span style="font-size: 11.5px; color: #9BA1AC">Para mostrar pedidos de oração e comentários na tela, se você quiser.</span></span>
+              </li>
+            </ul>
+            <div style="height: 1px; background: #262A33"></div>
+            <span style="font-size: 12px; color: #C9CDD4">O Take não lê seus e-mails, não publica vídeos por conta própria e não guarda sua senha. Você pode desconectar a qualquer momento em Contas conectadas.</span>
+          </div>
+        </div>
+        <div aria-hidden="true" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 9px; background: #101216; border: 1px solid #23262E">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">COMO FICA NO DOMINGO</span>
+          <div style="display: flex; gap: 10px; align-items: center"><span style="width: 24px; height: 24px; border-radius: 12px; background: #23262E; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">1</span><span style="color: #C9CDD4">Abra o preset do culto</span></div>
+          <div style="display: flex; gap: 10px; align-items: center"><span style="width: 24px; height: 24px; border-radius: 12px; background: #23262E; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">2</span><span style="color: #C9CDD4">Clique em Transmitir</span></div>
+          <div style="display: flex; gap: 10px; align-items: center"><span style="width: 24px; height: 24px; border-radius: 12px; background: #23262E; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">3</span><span style="color: #C9CDD4">O culto aparece ao vivo no canal</span></div>
+          <div style="margin-top: 6px; aspect-ratio: 16 / 9; border-radius: 8px; background: #181B22; border: 2px solid #F04438; display: flex; align-items: center; justify-content: center; color: #7D8490; position: relative">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>
+            <span style="position: absolute; top: 8px; left: 8px; height: 18px; padding: 0 6px; border-radius: 4px; background: #C8261B; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; display: flex; align-items: center">AO VIVO</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isStep2}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px">
+            <h1 style="margin: 0; font-size: 20px; font-weight: 600">Escolha a transmissão</h1>
+            <span style="font-size: 12px; color: #9BA1AC">Use um evento já agendado no canal ou crie um novo agora.</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 20px; background: #1A1D23; border: 1px solid #262A33">
+            <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: #23262E; color: #C9CDD4; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">NC</span>
+            <span style="display: flex; flex-direction: column"><span style="font-weight: 600">[Nome do canal]</span><span style="font-size: 11px; color: #4ADE80">Conectado</span></span>
+            <button onClick="{{switchAccount}}" style="height: 28px; padding: 0 10px; margin-left: 6px; border-radius: 6px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 11.5px; font-weight: 600">Trocar conta</button>
+          </div>
+        </div>
+
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">AGENDADAS NO CANAL</span>
+        <div role="radiogroup" aria-label="Transmissões agendadas" style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{events}}" as="ev" hint-placeholder-count="4">
+            <button role="radio" onClick="{{ev.pick}}" aria-checked="{{ev.on}}" style="display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px; border-radius: 9px; border: 1px solid {{ev.bd}}; background: {{ev.bg}}; color: #E6E8EC; text-align: left">
+              <span aria-hidden="true" style="width: 112px; height: 63px; flex: 0 0 auto; border-radius: 6px; background: {{ev.thumb}}; display: flex; align-items: center; justify-content: center; color: #9DB2D6; font-size: 10px; font-weight: 700; letter-spacing: 0.8px">{{ev.thumbText}}</span>
+              <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                <span style="font-size: 14px; font-weight: 600">{{ev.title}}</span>
+                <span style="font-size: 12px; color: #C9CDD4">{{ev.when}}</span>
+                <span style="font-size: 11.5px; color: #9BA1AC">{{ev.meta}}</span>
+              </span>
+              <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #23262E; color: #C9CDD4; font-size: 11px; font-weight: 600; display: flex; align-items: center">{{ev.privacy}}</span>
+              <span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 auto; border-radius: 10px; border: 2px solid {{ev.radioBd}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+                <span style="width: 10px; height: 10px; border-radius: 5px; background: {{ev.radioDot}}"></span>
+              </span>
+            </button>
+          </sc-for>
+          <button role="radio" onClick="{{pickNew}}" aria-checked="{{newOn}}" style="display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px; border-radius: 9px; border: 1px dashed {{newBd}}; background: {{newBg}}; color: #E6E8EC; text-align: left">
+            <span aria-hidden="true" style="width: 112px; height: 63px; flex: 0 0 auto; border-radius: 6px; border: 1px dashed #333844; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8AB4FF">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            </span>
+            <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 14px; font-weight: 600">Criar nova transmissão</span>
+              <span style="font-size: 12px; color: #9BA1AC">O Take cria o evento no YouTube com os detalhes da próxima etapa.</span>
+            </span>
+            <span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 auto; border-radius: 10px; border: 2px solid {{newRadioBd}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+              <span style="width: 10px; height: 10px; border-radius: 5px; background: {{newRadioDot}}"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isStep3}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 20px; font-weight: 600">Detalhes da transmissão</h1>
+          <span style="font-size: 12px; color: #9BA1AC">É o que as pessoas veem no YouTube. Dá para mudar depois, até durante o culto.</span>
+        </div>
+        <div style="display: flex; gap: 24px; align-items: flex-start">
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; font-size: 11px; font-weight: 600; color: #9BA1AC"><span style="flex: 1 1 auto">Título</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace">{{titleCount}}/100</span></span>
+              <input type="text" value="{{title}}" onChange="{{setTitle}}" style="height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Descrição</span>
+              <textarea rows="4" onChange="{{setDesc}}" style="padding: 8px 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; resize: none; line-height: 1.5">{{desc}}</textarea>
+              <span style="font-size: 11.5px; color: #9BA1AC">Dica: inclua links de contribuição e o endereço da igreja. Use [Endereço da igreja] como modelo.</span>
+            </label>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span id="lbl-priv" style="font-size: 11px; font-weight: 600; color: #9BA1AC">Privacidade</span>
+              <div role="radiogroup" aria-labelledby="lbl-priv" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                <sc-for list="{{privs}}" as="p" hint-placeholder-count="3">
+                  <button role="radio" onClick="{{p.pick}}" aria-checked="{{p.on}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 12px; min-height: 60px; box-sizing: border-box; border-radius: 8px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: #E6E8EC; text-align: left">
+                    <span style="font-weight: 600">{{p.label}}</span>
+                    <span style="font-size: 11.5px; color: #9BA1AC">{{p.hint}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Data e hora</span>
+                <input type="text" value="Dom, 16/11/2026 · 18:00" readonly style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Categoria</span>
+                <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <option>Organizações sem fins lucrativos</option>
+                  <option>Pessoas e blogs</option>
+                  <option>Educação</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div style="flex: 0 0 320px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Miniatura</span>
+              <div aria-hidden="true" style="aspect-ratio: 16 / 9; border-radius: 8px; background: #0E1626; border: 1px solid #262A33; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+                <span style="font-size: 10px; letter-spacing: 1.4px; color: #9DB2D6">AO VIVO</span>
+                <span style="font-size: 16px; font-weight: 600; color: #FFFFFF">{{title}}</span>
+              </div>
+              <div style="display: flex; gap: 6px">
+                <button style="flex: 1 1 0; height: 34px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Escolher imagem…</button>
+                <button style="flex: 1 1 0; height: 34px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Usar quadro do program</button>
+              </div>
+              <span style="font-size: 11.5px; color: #9BA1AC">1280×720, até 2 MB. Exige canal verificado.</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span id="lbl-kids" style="font-size: 11px; font-weight: 600; color: #9BA1AC">Feito para crianças? (obrigatório no YouTube)</span>
+              <div role="radiogroup" aria-labelledby="lbl-kids" style="display: flex; gap: 6px">
+                <sc-for list="{{kids}}" as="k" hint-placeholder-count="2">
+                  <button role="radio" onClick="{{k.pick}}" aria-checked="{{k.on}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid {{k.bd}}; background: {{k.bg}}; color: {{k.fg}}; font-weight: 600">{{k.label}}</button>
+                </sc-for>
+              </div>
+              <span style="font-size: 11.5px; color: #9BA1AC">Culto geral: "Não". Use "Sim" só para cultos infantis; desliga chat e comentários.</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; border-radius: 8px; background: #1A1D23; border: 1px solid #262A33">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+                <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-weight: 600">Chat ao vivo</span>
+                  <span style="font-size: 11.5px; color: #9BA1AC">{{chatHint}}</span>
+                </div>
+                <button onClick="{{toggleChat}}" aria-pressed="{{chat}}" aria-label="Chat ao vivo" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{chatTrack}}">
+                  <span style="position: absolute; top: 3px; left: {{chatKnob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+                </button>
+              </div>
+              <sc-if value="{{chatOpts}}" hint-placeholder-val="{{true}}">
+                <label style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px 12px">
+                  <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Quem pode comentar</span>
+                  <select style="height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                    <option>Qualquer pessoa</option>
+                    <option>Só inscritos há mais de 10 min</option>
+                    <option>Só membros do canal</option>
+                  </select>
+                </label>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isStep4}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; gap: 24px; align-items: flex-start">
+        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 9px; background: #12291B; border: 1px solid #1F5133">
+            <svg style="color: #4ADE80; flex: 0 0 auto" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <strong style="font-size: 15px">Tudo pronto para transmitir</strong>
+              <span style="font-size: 12px; color: #C9CDD4">O destino 1 vai usar esta transmissão quando você clicar em Transmitir na tela principal.</span>
+            </div>
+          </div>
+          <dl style="margin: 0; display: grid; grid-template-columns: 160px 1fr; gap: 0; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33; overflow: hidden">
+            <dt style="padding: 11px 14px; color: #9BA1AC; border-bottom: 1px solid #262A33">Canal</dt><dd style="margin: 0; padding: 11px 14px; border-bottom: 1px solid #262A33; font-weight: 600">[Nome do canal]</dd>
+            <dt style="padding: 11px 14px; color: #9BA1AC; border-bottom: 1px solid #262A33">Transmissão</dt><dd style="margin: 0; padding: 11px 14px; border-bottom: 1px solid #262A33; font-weight: 600">{{title}}</dd>
+            <dt style="padding: 11px 14px; color: #9BA1AC; border-bottom: 1px solid #262A33">Quando</dt><dd style="margin: 0; padding: 11px 14px; border-bottom: 1px solid #262A33">{{when}}</dd>
+            <dt style="padding: 11px 14px; color: #9BA1AC; border-bottom: 1px solid #262A33">Privacidade</dt><dd style="margin: 0; padding: 11px 14px; border-bottom: 1px solid #262A33">{{privLabel}}</dd>
+            <dt style="padding: 11px 14px; color: #9BA1AC; border-bottom: 1px solid #262A33">Feito para crianças</dt><dd style="margin: 0; padding: 11px 14px; border-bottom: 1px solid #262A33">{{kidsLabel}}</dd>
+            <dt style="padding: 11px 14px; color: #9BA1AC; border-bottom: 1px solid #262A33">Chat</dt><dd style="margin: 0; padding: 11px 14px; border-bottom: 1px solid #262A33">{{chatLabel}}</dd>
+            <dt style="padding: 11px 14px; color: #9BA1AC">Qualidade</dt><dd style="margin: 0; padding: 11px 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">Alta · 1080p30 · 6 Mbps · VideoToolbox</dd>
+          </dl>
+        </div>
+        <div style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; flex-direction: column; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <sc-for list="{{finalToggles}}" as="tg" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 12px">
+                <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-weight: 600">{{tg.label}}</span>
+                  <span style="font-size: 11.5px; color: #9BA1AC">{{tg.hint}}</span>
+                </div>
+                <button onClick="{{tg.toggle}}" aria-pressed="{{tg.on}}" aria-label="{{tg.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{tg.track}}">
+                  <span style="position: absolute; top: 3px; left: {{tg.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size: 11.5px; color: #9BA1AC">O YouTube leva de 10 a 30 segundos para mostrar a imagem aos espectadores depois que você clica em Transmitir.</span>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 24px; border-top: 1px solid #23262E">
+    <span style="font-size: 12px; color: #9BA1AC">{{footHint}}</span>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Streaming.dc.html" style="height: 40px; padding: 0 16px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600; text-decoration: none; display: flex; align-items: center">Cancelar</a>
+    <sc-if value="{{canBack}}" hint-placeholder-val="{{true}}">
+      <button onClick="{{back}}" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">Voltar</button>
+    </sc-if>
+    <sc-if value="{{canNext}}" hint-placeholder-val="{{true}}">
+      <button onClick="{{next}}" style="height: 40px; padding: 0 22px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Continuar</button>
+    </sc-if>
+    <sc-if value="{{isStep4}}" hint-placeholder-val="{{false}}">
+      <a href="Streaming.dc.html" style="height: 40px; padding: 0 22px; box-sizing: border-box; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center">Concluir</a>
+    </sc-if>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      step: 2,
+      sel: 'e1',
+      title: 'Culto de domingo · noite',
+      desc: 'Culto de domingo ao vivo. Louvor, oração e Palavra.\nContribuições: [LINK-DE-CONTRIBUIÇÃO]\nEndereço: [Endereço da igreja]',
+      priv: 'publica',
+      kids: 'nao',
+      chat: true,
+      autoLive: true,
+      autoEnd: false
+    };
+  }
+
+  eventsData() {
+    return [
+      { id: 'e1', title: 'Culto de domingo · noite', when: 'Domingo, 16/11 · 18:00', meta: 'Hoje · chat ligado · 23 lembretes ativados', privacy: 'Pública', priv: 'publica', thumb: '#0E1626', thumbText: 'CULTO' },
+      { id: 'e2', title: 'Culto de oração', when: 'Quarta, 19/11 · 19:30', meta: 'Em 3 dias · chat ligado', privacy: 'Não listada', priv: 'naolistada', thumb: '#1B1922', thumbText: 'ORAÇÃO' },
+      { id: 'e3', title: 'Escola bíblica dominical', when: 'Domingo, 23/11 · 09:00', meta: 'Em 7 dias · chat desligado', privacy: 'Pública', priv: 'publica', thumb: '#16201A', thumbText: 'EBD' },
+      { id: 'e4', title: 'Culto de domingo · noite', when: 'Domingo, 23/11 · 18:00', meta: 'Em 7 dias · chat ligado', privacy: 'Pública', priv: 'publica', thumb: '#0E1626', thumbText: 'CULTO' }
+    ];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = '#4F8BFF';
+    const labels = ['Conectar conta', 'Escolher transmissão', 'Detalhes', 'Pronto'];
+    const steps = labels.map((label, i) => {
+      const n = i + 1;
+      const done = n < s.step;
+      const cur = n === s.step;
+      return {
+        n, label, done, notDone: !done,
+        current: cur ? 'step' : 'false',
+        stateLabel: done ? 'concluída' : (cur ? 'atual' : 'pendente'),
+        hasNext: n < 4,
+        lineBg: done ? accent : '#2E323C',
+        bg: cur ? '#17233D' : 'transparent',
+        bd: cur ? accent : 'transparent',
+        fg: cur ? '#FFFFFF' : (done ? '#E6E8EC' : '#9BA1AC'),
+        dotBg: done ? '#3B6FE0' : (cur ? '#3B6FE0' : 'transparent'),
+        dotFg: '#FFFFFF',
+        dotBd: done || cur ? '#3B6FE0' : '#4A505C',
+        go: () => { if (n <= this.state.step) this.setState({ step: n }); }
+      };
+    });
+
+    const evs = this.eventsData();
+    const events = evs.map((e) => {
+      const on = s.sel === e.id;
+      return {
+        ...e, on,
+        bg: on ? '#17233D' : '#1A1D23',
+        bd: on ? accent : '#262A33',
+        radioBd: on ? accent : '#4A505C',
+        radioDot: on ? accent : 'transparent',
+        pick: () => this.setState({ sel: e.id, title: e.title, priv: e.priv })
+      };
+    });
+    const newOn = s.sel === 'new';
+
+    const privDefs = [
+      { id: 'publica', label: 'Pública', hint: 'Todos podem achar e assistir' },
+      { id: 'naolistada', label: 'Não listada', hint: 'Só quem tem o link' },
+      { id: 'privada', label: 'Privada', hint: 'Só contas que você convidar' }
+    ];
+    const privs = privDefs.map((p) => {
+      const on = s.priv === p.id;
+      return { ...p, on, bg: on ? '#17233D' : '#14161B', bd: on ? accent : '#333844', pick: () => this.setState({ priv: p.id }) };
+    });
+    const kids = [['nao', 'Não'], ['sim', 'Sim']].map(([id, label]) => {
+      const on = s.kids === id;
+      return { label, on, bg: on ? '#17233D' : '#1E2128', bd: on ? accent : '#333844', fg: on ? '#FFFFFF' : '#C9CDD4', pick: () => this.setState({ kids: id }) };
+    });
+
+    const chatOn = s.chat && s.kids !== 'sim';
+    const sw = (key, label, hint) => {
+      const on = !!s[key];
+      return { label, hint, on, track: on ? accent : '#3A3F4A', knob: on ? 19 : 3, toggle: () => this.setState({ [key]: !this.state[key] }) };
+    };
+
+    const curEv = evs.find((e) => e.id === s.sel);
+    const hints = {
+      1: 'Você será levado ao navegador para entrar com segurança.',
+      2: newOn ? 'Um novo evento será criado no canal.' : 'Os detalhes do evento vêm do YouTube; você pode ajustar na próxima etapa.',
+      3: 'As mudanças são enviadas ao YouTube ao concluir.',
+      4: 'Você pode trocar a transmissão depois em Configurações › Transmissão.'
+    };
+
+    return {
+      steps,
+      isStep1: s.step === 1,
+      isStep2: s.step === 2,
+      isStep3: s.step === 3,
+      isStep4: s.step === 4,
+      signIn: () => this.setState({ step: 2 }),
+      switchAccount: () => this.setState({ step: 1 }),
+      events,
+      newOn,
+      newBg: newOn ? '#17233D' : 'transparent',
+      newBd: newOn ? accent : '#333844',
+      newRadioBd: newOn ? accent : '#4A505C',
+      newRadioDot: newOn ? accent : 'transparent',
+      pickNew: () => this.setState({ sel: 'new', title: 'Culto de domingo · 16/11' }),
+      title: s.title,
+      titleCount: s.title.length,
+      setTitle: (e) => this.setState({ title: e.target.value }),
+      desc: s.desc,
+      setDesc: (e) => this.setState({ desc: e.target.value }),
+      privs,
+      kids,
+      chat: chatOn,
+      chatOpts: chatOn,
+      chatTrack: chatOn ? accent : '#3A3F4A',
+      chatKnob: chatOn ? 19 : 3,
+      chatHint: s.kids === 'sim' ? 'Desligado: o YouTube não permite chat em conteúdo para crianças' : 'Espectadores podem comentar durante o culto',
+      toggleChat: () => { if (this.state.kids !== 'sim') this.setState({ chat: !this.state.chat }); },
+      when: curEv ? curEv.when : 'Agora, ao clicar em Transmitir',
+      privLabel: (privDefs.find((p) => p.id === s.priv) || privDefs[0]).label,
+      kidsLabel: s.kids === 'sim' ? 'Sim' : 'Não',
+      chatLabel: chatOn ? 'Ligado · qualquer pessoa' : 'Desligado',
+      finalToggles: [
+        sw('autoLive', 'Ir ao vivo automaticamente ao clicar em Transmitir', 'Sem isso, você precisa clicar em "Entrar ao vivo" no YouTube Studio'),
+        sw('autoEnd', 'Encerrar no YouTube ao parar a transmissão', 'Desligado: se a internet cair, dá para retomar no mesmo evento')
+      ],
+      footHint: hints[s.step],
+      canBack: s.step > 1,
+      canNext: s.step > 1 && s.step < 4,
+      back: () => this.setState({ step: Math.max(1, this.state.step - 1) }),
+      next: () => this.setState({ step: Math.min(4, this.state.step + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

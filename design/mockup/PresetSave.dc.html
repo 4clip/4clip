@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Salvar preset</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Salvar preset" style="width: 720px; height: 620px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #23262E">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"></path><path d="M8 3v5h7V3M8 21v-7h8v7"></path></svg>
+    </span>
+    <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px">
+      <strong style="font-size: 16px; font-weight: 600">Salvar preset</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Guarda inputs, abas e configurações para usar no próximo culto</span>
+    </div>
+    <a href="Main.dc.html" aria-label="Fechar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Nome do preset</span>
+        <input type="text" value="{{name}}" onChange="{{setName}}" style="height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Pasta</span>
+        <div style="display: flex; gap: 6px">
+          <label style="flex: 1 1 auto; min-width: 0; display: flex">
+            <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Pasta do preset</span>
+            <input type="text" value="Documentos/Take/Presets" readonly style="flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">
+          </label>
+          <button style="height: 38px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Escolher…</button>
+        </div>
+      </div>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Descrição <span style="font-weight: 400; color: #9BA1AC">(opcional)</span></span>
+      <textarea rows="2" value="{{desc}}" onChange="{{setDesc}}" style="padding: 8px 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; resize: none"></textarea>
+    </label>
+
+    <section aria-label="O que incluir" style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">O QUE INCLUIR</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <sc-for list="{{parts}}" as="p" hint-placeholder-count="6">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600">{{p.label}}</span>
+              <span style="font-size: 11.5px; color: #9BA1AC">{{p.hint}}</span>
+            </div>
+            <button onClick="{{p.toggle}}" aria-pressed="{{p.on}}" aria-label="{{p.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{p.track}}">
+              <span style="position: absolute; top: 3px; left: {{p.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{secretNote}}" hint-placeholder-val="{{true}}">
+        <span style="font-size: 11.5px; color: #9BA1AC">Chaves de transmissão e segredos de webhook são salvos criptografados e só abrem neste computador.</span>
+      </sc-if>
+    </section>
+
+    <section aria-label="Opções" style="display: flex; flex-direction: column; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600">Empacotar mídias junto</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Copia vídeos e imagens para a pasta do preset. Bom para levar o culto num pendrive ou para outro computador.</span>
+          <span style="font-size: 12px; color: {{packFg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; margin-top: 2px">{{packInfo}}</span>
+        </div>
+        <button onClick="{{pack.toggle}}" aria-pressed="{{pack.on}}" aria-label="Empacotar mídias junto" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{pack.track}}">
+          <span style="position: absolute; top: 3px; left: {{pack.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+        </button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-top: 1px solid #262A33">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600">Salvar automaticamente a cada 5 min</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Se o computador desligar no meio do culto, você perde no máximo 5 minutos de ajustes.</span>
+        </div>
+        <button onClick="{{autosave.toggle}}" aria-pressed="{{autosave.on}}" aria-label="Salvar automaticamente a cada 5 min" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{autosave.track}}">
+          <span style="position: absolute; top: 3px; left: {{autosave.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-top: 1px solid #23262E">
+    <span style="font-size: 12px; color: #9BA1AC; font-family: 'JetBrains Mono', ui-monospace, monospace">{{fileName}}</span>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 16px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600; text-decoration: none; display: flex; align-items: center">Cancelar</a>
+    <button style="height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Salvar como…</button>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 22px; box-sizing: border-box; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center">Salvar</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":720,"height":620}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: 'Culto de domingo',
+      desc: '3 câmeras, hinário Harpa Cristã, Bíblia ARA. Transmite no YouTube e Facebook.',
+      on: { inputs: true, abas: true, stream: true, atalhos: true, webhooks: false, multiview: true, pack: false, autosave: true }
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const sw = (key) => {
+      const on = !!s.on[key];
+      return { on, track: on ? '#4F8BFF' : '#3A3F4A', knob: on ? 19 : 3, toggle: () => this.setState({ on: { ...this.state.on, [key]: !this.state.on[key] } }) };
+    };
+    const P = (key, label, hint) => ({ label, hint, ...sw(key) });
+    const parts = [
+      P('inputs', 'Inputs e configurações', '14 inputs, cores, áudio, camadas'),
+      P('abas', 'Abas de inputs', 'Câmeras, Louvor, Palavra, Avisos'),
+      P('stream', 'Transmissão e destinos', 'YouTube, Facebook, qualidade'),
+      P('atalhos', 'Atalhos', 'Teclado, Stream Deck, MIDI'),
+      P('webhooks', 'Webhooks', '2 webhooks ativos'),
+      P('multiview', 'Layout do multiview', 'Monitor 2, grade 4×4')
+    ];
+    const pack = sw('pack');
+    const inputsOn = !!s.on.inputs;
+    let packInfo, packFg;
+    if (!inputsOn) { packInfo = 'Inclua “Inputs e configurações” para empacotar mídias.'; packFg = '#9BA1AC'; }
+    else if (pack.on) { packInfo = '23 arquivos · cerca de 2,4 GB · 186 GB livres no disco'; packFg = '#B5CEFF'; }
+    else { packInfo = 'Desligado: o preset guarda só o caminho dos 23 arquivos (cerca de 2,4 GB).'; packFg = '#9BA1AC'; }
+
+    const safe = (s.name || 'Sem nome').trim();
+    return {
+      name: s.name,
+      setName: (e) => this.setState({ name: e.target.value }),
+      desc: s.desc,
+      setDesc: (e) => this.setState({ desc: e.target.value }),
+      parts,
+      secretNote: !!s.on.stream || !!s.on.webhooks,
+      pack,
+      packInfo,
+      packFg,
+      autosave: sw('autosave'),
+      fileName: safe + (pack.on && inputsOn ? ' (pasta com mídias)' : '.take')
+    };
+  }
+}
+</script>
+</body>
+</html>

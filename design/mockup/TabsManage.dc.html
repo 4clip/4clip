@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Abas de inputs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:disabled{cursor:default;filter:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Abas de inputs" style="width: 720px; height: 620px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #23262E">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 8h18"></path></svg>
+    </span>
+    <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px">
+      <strong style="font-size: 16px; font-weight: 600">Abas de inputs</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Agrupe os inputs como quiser. Um input pode estar em várias abas.</span>
+    </div>
+    <a href="Main.dc.html" aria-label="Fechar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <div style="width: 270px; flex: 0 0 auto; box-sizing: border-box; border-right: 1px solid #23262E; background: #101216; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 0">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ABAS</span>
+      <ul aria-label="Abas" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; flex: 0 1 auto; min-height: 0">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <li style="display: flex; align-items: center; gap: 4px; border-radius: 8px; border: 1px solid {{t.bd}}; background: {{t.bg}}; padding-right: 4px">
+            <span aria-hidden="true" style="width: 18px; flex: 0 0 auto; display: flex; justify-content: center; color: {{t.handleFg}}">
+              <svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.3"></circle><circle cx="9" cy="3" r="1.3"></circle><circle cx="3" cy="8" r="1.3"></circle><circle cx="9" cy="8" r="1.3"></circle><circle cx="3" cy="13" r="1.3"></circle><circle cx="9" cy="13" r="1.3"></circle></svg>
+            </span>
+            <button onClick="{{t.select}}" aria-pressed="{{t.on}}" style="flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 4px 0 0; border: 0; background: transparent; color: {{t.fg}}; display: flex; align-items: center; gap: 8px; text-align: left">
+              <span style="width: 26px; height: 26px; flex: 0 0 auto; border-radius: 6px; background: {{t.color}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+                <sc-if value="{{t.icAll}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></sc-if>
+                <sc-if value="{{t.icCam}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14"></path><rect x="3" y="6" width="12" height="12" rx="2"></rect></svg></sc-if>
+                <sc-if value="{{t.icMusic}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></sc-if>
+                <sc-if value="{{t.icBook}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5M12 7v6M9 10h6"></path></svg></sc-if>
+                <sc-if value="{{t.icMega}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l6 4V6L7 10z"></path><path d="M17 9a4 4 0 0 1 0 6"></path></svg></sc-if>
+                <sc-if value="{{t.icStar}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg></sc-if>
+              </span>
+              <span style="flex: 1 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.name}}</span>
+              <span style="min-width: 22px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #23262E; color: #C9CDD4; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.count}}</span>
+            </button>
+            <sc-if value="{{t.fixed}}" hint-placeholder-val="{{false}}">
+              <span title="Aba fixa" style="width: 28px; display: flex; justify-content: center; color: #7D8490">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              </span>
+            </sc-if>
+          </li>
+        </sc-for>
+      </ul>
+      <button onClick="{{addTab}}" style="height: 38px; border-radius: 8px; border: 2px dashed #2E323C; background: transparent; color: #9BA1AC; font-weight: 600">+ Nova aba</button>
+      <span style="flex: 1 1 auto"></span>
+      <div style="display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600; font-size: 12.5px">Abas inteligentes</span>
+          <span style="font-size: 11.5px; color: #9BA1AC; line-height: 1.4">Agrupar automaticamente por tipo (Câmeras, Mídia, Igreja). Aparecem depois das suas abas.</span>
+        </div>
+        <button onClick="{{smart.toggle}}" aria-pressed="{{smart.on}}" aria-label="Abas inteligentes: agrupar automaticamente por tipo" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{smart.track}}">
+          <span style="position: absolute; top: 3px; left: {{smart.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+        </button>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding: 14px 16px; gap: 12px; min-height: 0">
+      <div style="display: flex; align-items: flex-end; gap: 8px">
+        <label style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Nome da aba</span>
+          <input type="text" value="{{cur.name}}" onChange="{{rename}}" aria-readonly="{{cur.fixed}}" style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+        </label>
+        <button onClick="{{moveUp}}" aria-disabled="{{cur.noUp}}" aria-label="Mover aba para cima" style="width: 36px; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: {{cur.upFg}}; display: flex; align-items: center; justify-content: center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+        </button>
+        <button onClick="{{moveDown}}" aria-disabled="{{cur.noDown}}" aria-label="Mover aba para baixo" style="width: 36px; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: {{cur.downFg}}; display: flex; align-items: center; justify-content: center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+        </button>
+        <button onClick="{{remove}}" aria-disabled="{{cur.fixed}}" style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid {{cur.delBd}}; background: {{cur.delBg}}; color: {{cur.delFg}}; font-weight: 600">Excluir</button>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="font-size: 12px; font-weight: 600; color: #C9CDD4; margin-right: 4px">Cor</span>
+        <sc-for list="{{swatches}}" as="sw" hint-placeholder-count="6">
+          <button onClick="{{sw.pick}}" aria-pressed="{{sw.on}}" aria-label="Cor {{sw.name}}" aria-disabled="{{cur.fixed}}" style="width: 26px; height: 26px; padding: 0; border-radius: 13px; border: 2px solid {{sw.ring}}; background: {{sw.color}}"></button>
+        </sc-for>
+        <span style="flex: 1 1 auto"></span>
+        <span style="font-size: 12px; color: #9BA1AC">{{cur.summary}}</span>
+      </div>
+
+      <sc-if value="{{cur.fixed}}" hint-placeholder-val="{{false}}">
+        <span style="font-size: 12px; color: #9BA1AC; padding: 8px 10px; border-radius: 7px; background: #1A1D23; border: 1px solid #262A33">A aba “Todos” é fixa e sempre mostra todos os inputs. Escolha outra aba para montar o grupo.</span>
+      </sc-if>
+
+      <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <sc-for list="{{inputs}}" as="i" hint-placeholder-count="12">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 0 12px; min-height: 40px; border-bottom: 1px solid #23262E">
+            <button onClick="{{i.toggle}}" role="checkbox" aria-checked="{{i.on}}" aria-label="Incluir {{i.name}}" aria-disabled="{{i.locked}}" style="width: 20px; height: 20px; flex: 0 0 auto; padding: 0; border-radius: 5px; border: 1.5px solid {{i.boxBd}}; background: {{i.boxBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{i.on}}" hint-placeholder-val="{{true}}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+              </sc-if>
+            </button>
+            <span style="width: 22px; height: 20px; flex: 0 0 auto; border-radius: 4px; background: #0B0C0F; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{i.n}}</span>
+            <span style="flex: 1 1 auto; min-width: 0; font-weight: 500">{{i.name}}</span>
+            <span style="font-size: 11.5px; color: #9BA1AC">{{i.type}}</span>
+            <span style="display: flex; gap: 3px; width: 64px; justify-content: flex-end">
+              <sc-for list="{{i.dots}}" as="d" hint-placeholder-count="2">
+                <span style="width: 8px; height: 8px; border-radius: 4px; background: {{d}}"></span>
+              </sc-for>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-top: 1px solid #23262E">
+    <span style="font-size: 12px; color: #9BA1AC">Os pontinhos coloridos mostram em quais abas cada input está.</span>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 16px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600; text-decoration: none; display: flex; align-items: center">Cancelar</a>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 22px; box-sizing: border-box; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center">Concluir</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":720,"height":620}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      sel: 'louvor',
+      smart: false,
+      nextId: 1,
+      tabs: [
+        { id: 'todos', name: 'Todos', color: '#3A3F4A', icon: 'all', fixed: true, members: [] },
+        { id: 'cam', name: 'Câmeras', color: '#2563EB', icon: 'cam', members: [1, 2, 3] },
+        { id: 'louvor', name: 'Louvor', color: '#7C3AED', icon: 'music', members: [3, 4, 5, 12] },
+        { id: 'palavra', name: 'Palavra', color: '#0F766E', icon: 'book', members: [1, 6, 8] },
+        { id: 'avisos', name: 'Avisos', color: '#B45309', icon: 'mega', members: [7, 9, 10, 11] }
+      ]
+    };
+  }
+
+  update(id, fn) {
+    this.setState({ tabs: this.state.tabs.map((t) => (t.id === id ? fn(t) : t)) });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const allInputs = [
+      [1, 'Câmera Púlpito', 'Câmera'], [2, 'Câmera Geral', 'Câmera'], [3, 'Câmera Louvor', 'Câmera'],
+      [4, 'Mesa de som', 'Áudio'], [5, 'Hinário', 'Hinário'], [6, 'Bíblia', 'Bíblia'],
+      [7, 'Vinheta de abertura', 'Vídeo'], [8, 'Lower third pregador', 'Título'], [9, 'Logo da igreja', 'Imagem'],
+      [10, 'Slides dos avisos', 'Slides'], [11, 'Vídeo dos avisos', 'Vídeo'], [12, 'Playlist de fundo', 'Lista']
+    ];
+    const total = allInputs.length;
+    const cur = s.tabs.find((t) => t.id === s.sel) || s.tabs[0];
+    const idx = s.tabs.indexOf(cur);
+
+    const tabs = s.tabs.map((t) => {
+      const on = t.id === cur.id;
+      return {
+        name: t.name || 'Sem nome', color: t.color, on, fixed: !!t.fixed,
+        count: String(t.fixed ? total : t.members.length),
+        icAll: t.icon === 'all', icCam: t.icon === 'cam', icMusic: t.icon === 'music', icBook: t.icon === 'book', icMega: t.icon === 'mega', icStar: t.icon === 'star',
+        bg: on ? '#17233D' : 'transparent', bd: on ? '#4F8BFF' : 'transparent',
+        fg: on ? '#FFFFFF' : '#E6E8EC', handleFg: t.fixed ? 'transparent' : '#4A505C',
+        select: () => this.setState({ sel: t.id })
+      };
+    });
+
+    const colors = [['Azul', '#2563EB'], ['Roxo', '#7C3AED'], ['Verde', '#0F766E'], ['Laranja', '#B45309'], ['Vermelho', '#B91C1C'], ['Rosa', '#BE185D']];
+    const swatches = colors.map(([name, color]) => ({
+      name, color, on: cur.color === color,
+      ring: cur.color === color ? '#FFFFFF' : 'transparent',
+      pick: () => { if (!cur.fixed) this.update(cur.id, (t) => ({ ...t, color })); }
+    }));
+
+    const inputs = allInputs.map(([n, name, type]) => {
+      const on = cur.fixed ? true : cur.members.indexOf(n) >= 0;
+      const dots = s.tabs.filter((t) => !t.fixed && t.members.indexOf(n) >= 0).map((t) => t.color);
+      return {
+        n, name, type, on, locked: !!cur.fixed, dots,
+        boxBg: on ? (cur.fixed ? '#2E3440' : '#3B6FE0') : '#0E1013',
+        boxBd: on ? (cur.fixed ? '#4A505C' : '#4F8BFF') : '#4A505C',
+        toggle: () => {
+          if (cur.fixed) return;
+          this.update(cur.id, (t) => ({ ...t, members: t.members.indexOf(n) >= 0 ? t.members.filter((m) => m !== n) : [...t.members, n].sort((a, b) => a - b) }));
+        }
+      };
+    });
+
+    const count = cur.fixed ? total : cur.members.length;
+    const noUp = !!cur.fixed || idx <= 1;
+    const noDown = !!cur.fixed || idx >= s.tabs.length - 1;
+    const move = (dir) => () => {
+      const arr = this.state.tabs.slice();
+      const i = arr.findIndex((t) => t.id === cur.id);
+      const j = i + dir;
+      if (cur.fixed || j < 1 || j >= arr.length) return;
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      this.setState({ tabs: arr });
+    };
+
+    const smartOn = !!s.smart;
+    return {
+      tabs,
+      swatches,
+      inputs,
+      cur: {
+        name: cur.name, fixed: !!cur.fixed,
+        summary: count + ' de ' + total + ' inputs nesta aba',
+        noUp, noDown,
+        upFg: noUp ? '#4A505C' : '#C9CDD4',
+        downFg: noDown ? '#4A505C' : '#C9CDD4',
+        delBg: cur.fixed ? '#1A1D23' : '#2A1717',
+        delBd: cur.fixed ? '#262A33' : '#5A2A2A',
+        delFg: cur.fixed ? '#7D8490' : '#FFB4AB'
+      },
+      rename: (e) => { if (!cur.fixed) this.update(cur.id, (t) => ({ ...t, name: e.target.value })); },
+      moveUp: move(-1),
+      moveDown: move(1),
+      remove: () => {
+        if (cur.fixed) return;
+        this.setState({ tabs: this.state.tabs.filter((t) => t.id !== cur.id), sel: 'todos' });
+      },
+      addTab: () => {
+        const id = 'nova' + this.state.nextId;
+        this.setState({
+          tabs: [...this.state.tabs, { id, name: 'Nova aba', color: '#BE185D', icon: 'star', members: [] }],
+          sel: id,
+          nextId: this.state.nextId + 1
+        });
+      },
+      smart: { on: smartOn, track: smartOn ? '#4F8BFF' : '#3A3F4A', knob: smartOn ? 19 : 3, toggle: () => this.setState({ smart: !this.state.smart }) }
+    };
+  }
+}
+</script>
+</body>
+</html>

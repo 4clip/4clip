@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adicionar slides</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:disabled{cursor:default;filter:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Adicionar input: Slides PDF / PowerPoint" style="width: 1120px; height: 760px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 20px; border-bottom: 1px solid #23262E; box-sizing: border-box">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v5M8 21h8M7 8h6M7 11h9"></path></svg>
+    </span>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <strong style="font-size: 16px; font-weight: 600">Adicionar input</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Slides PDF / PowerPoint · cada página vira um slide no ar</span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" aria-label="Fechar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+    <nav aria-label="Tipos de input" style="width: 220px; flex: 0 0 auto; box-sizing: border-box; background: #101216; border-right: 1px solid #23262E; padding: 12px 10px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
+      <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #7D8490">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input type="search" aria-label="Buscar tipo de input" placeholder="Buscar tipo" style="flex: 1 1 auto; min-width: 0; height: 32px; border: 0; background: transparent; color: #E6E8EC; font: inherit; outline-offset: 0">
+      </label>
+      <a href="AddInput.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9BA1AC" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg>
+        <span>Todos os tipos</span>
+      </a>
+      <sc-for list="{{rail}}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 1px">
+          <span style="padding: 2px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">{{g.title}}</span>
+          <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+            <a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; background: {{it.bg}}; color: {{it.fg}}; font-weight: {{it.fw}}; text-decoration: none">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{it.ic}}; flex: 0 0 auto"><path d="{{it.d}}"></path></svg>
+              <span>{{it.label}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ARQUIVO</span>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 9px; border: 2px dashed #2E323C; color: #9BA1AC">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"></path></svg>
+          <span style="flex: 1 1 auto; font-size: 12px">Arraste um arquivo <strong style="color: #E6E8EC">.pdf</strong>, <strong style="color: #E6E8EC">.pptx</strong> ou <strong style="color: #E6E8EC">.key</strong> para cá</span>
+          <button style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Escolher arquivo</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 36px; height: 36px; flex: 0 0 auto; border-radius: 8px; background: #2A1F14; color: #FDBA74; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; letter-spacing: 0.4px">PPTX</span>
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600">Sermão · Culto de domingo.pptx</span>
+              <span style="font-size: 11.5px; color: #9BA1AC">4,2 MB · 14 slides · 4:3 · salvo hoje às 18:42</span>
+            </div>
+            <sc-if value="{{converting}}" hint-placeholder-val="{{true}}">
+              <button style="height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Cancelar conversão</button>
+            </sc-if>
+            <sc-if value="{{ready}}" hint-placeholder-val="{{false}}">
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #4ADE80">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+                Pronto
+              </span>
+            </sc-if>
+          </div>
+          <sc-if value="{{converting}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; font-size: 12px">
+                <span style="flex: 1 1 auto; color: #C9CDD4">Convertendo com o LibreOffice… página {{donePages}} de 14</span>
+                <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">{{pct}}%</span>
+              </div>
+              <div role="progressbar" aria-label="Progresso da conversão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="height: 6px; border-radius: 3px; background: #2A2E36; overflow: hidden">
+                <div style="width: {{pct}}%; height: 6px; background: #4F8BFF"></div>
+              </div>
+              <span style="font-size: 11.5px; color: #9BA1AC">O PowerPoint é convertido em PDF neste computador (LibreOffice) para manter fontes e layout. Animações dentro do slide não são mantidas: cada slide vira uma imagem. Você já pode escolher a página inicial.</span>
+            </div>
+          </sc-if>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PÁGINAS</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Clique para escolher em qual página o input começa</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{pages}}" as="p" hint-placeholder-count="14">
+            <button onClick="{{p.pick}}" aria-pressed="{{p.on}}" disabled="{{p.pending}}" aria-label="{{p.aria}}" style="display: flex; flex-direction: column; gap: 4px; padding: 4px; border-radius: 8px; border: 2px solid {{p.bd}}; background: {{p.bg}}; color: #E6E8EC; text-align: left">
+              <span style="position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; width: 100%; border-radius: 4px; background: {{p.thumbBg}}; color: {{p.thumbFg}}; font-size: 10px; font-weight: 600; text-align: center; padding: 0 6px; box-sizing: border-box">
+                {{p.title}}
+                <sc-if value="{{p.on}}" hint-placeholder-val="{{false}}">
+                  <span style="position: absolute; top: 4px; left: 4px; height: 16px; padding: 0 5px; border-radius: 3px; background: #15803D; color: #FFFFFF; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; display: flex; align-items: center">INÍCIO</span>
+                </sc-if>
+              </span>
+              <span style="font-size: 11px; color: #9BA1AC; padding: 0 2px; font-family: 'JetBrains Mono', ui-monospace, monospace">{{p.n}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">EXIBIÇÃO</span>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Ajuste na tela</span>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{fits}}" as="f" hint-placeholder-count="3">
+              <button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex: 1 1 0; height: 44px; border-radius: 7px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px">
+                <span style="font-weight: 600">{{f.label}}</span>
+                <span style="font-size: 11px; color: #9BA1AC">{{f.hint}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Cor de fundo <span style="font-weight: 400; color: #9BA1AC">· aparece nas faixas laterais</span></span>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{bgs}}" as="b" hint-placeholder-count="4">
+              <button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="height: 36px; padding: 0 12px 0 8px; border-radius: 7px; border: 1px solid {{b.bd}}; background: {{b.bg}}; color: #C9CDD4; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px">
+                <span style="width: 18px; height: 18px; border-radius: 4px; border: 1px solid #4A4F5A; background: {{b.sw}}"></span>
+                {{b.label}}
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Transição entre slides</span>
+          <div style="display: flex; align-items: center; gap: 6px">
+            <sc-for list="{{trans}}" as="t" hint-placeholder-count="3">
+              <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-weight: 600">{{t.label}}</button>
+            </sc-for>
+            <sc-if value="{{hasDur}}" hint-placeholder-val="{{true}}">
+              <label style="display: flex; align-items: center; gap: 8px; margin-left: 10px">
+                <span style="font-size: 12px; color: #9BA1AC">Duração</span>
+                <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <option>0,3 s</option>
+                  <option>0,5 s</option>
+                  <option>1 s</option>
+                </select>
+              </label>
+            </sc-if>
+          </div>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">CONTROLE E ATUALIZAÇÃO</span>
+        <div style="display: flex; flex-direction: column; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+          <sc-for list="{{toggles}}" as="tg" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+              <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600">{{tg.label}}</span>
+                <span style="font-size: 11.5px; color: #9BA1AC">{{tg.hint}}</span>
+              </div>
+              <button onClick="{{tg.toggle}}" aria-pressed="{{tg.on}}" aria-label="{{tg.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{tg.track}}">
+                <span style="position: absolute; top: 3px; left: {{tg.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+
+    <aside aria-label="Preview e opções do input" style="width: 300px; flex: 0 0 auto; box-sizing: border-box; border-left: 1px solid #23262E; padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 8px; height: 8px; border-radius: 4px; background: #22C55E"></span>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PREVIEW AO VIVO</span>
+        <span style="flex: 1 1 auto"></span>
+        <span style="font-size: 11.5px; color: #9BA1AC">Página {{startN}} de 14</span>
+      </div>
+      <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid #262A33; background: {{pvBg}}">
+        <div style="position: absolute; left: {{pgL}}%; top: {{pgT}}%; width: {{pgW}}%; height: {{pgH}}%; background: #1E2A44; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center">
+          <span style="font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #B5CEFF">CULTO DE DOMINGO</span>
+          <span style="font-size: 14px; font-weight: 600; padding: 0 12px">{{startTitle}}</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <button onClick="{{prev}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Anterior</button>
+        <button onClick="{{next}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Próximo</button>
+      </div>
+
+      <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 12px">
+        <sc-for list="{{info}}" as="i" hint-placeholder-count="4">
+          <dt style="color: #9BA1AC">{{i.k}}</dt>
+          <dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace">{{i.v}}</dd>
+        </sc-for>
+      </dl>
+
+      <div style="height: 1px; background: #23262E"></div>
+
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Nome do input</span>
+        <input type="text" value="{{name}}" onChange="{{setName}}" style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Adicionar à aba</span>
+        <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+          <option>Palavra</option>
+          <option>Todos</option>
+          <option>Câmeras</option>
+          <option>Louvor</option>
+          <option>Avisos</option>
+        </select>
+      </label>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600">Mandar direto para o preview</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Fica pronto para o próximo corte</span>
+        </div>
+        <button onClick="{{direct.toggle}}" aria-pressed="{{direct.on}}" aria-label="Mandar direto para o preview" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{direct.track}}">
+          <span style="position: absolute; top: 3px; left: {{direct.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-top: 1px solid #23262E">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8AB4FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+    <span style="font-size: 12px; color: #9BA1AC">{{footHint}}</span>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 16px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600; text-decoration: none; display: flex; align-items: center">Cancelar</a>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 18px; box-sizing: border-box; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center">Adicionar input</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: 'Slides do sermão',
+      start: 1,
+      done: 9,
+      fit: 'fit',
+      bg: 'black',
+      trans: 'fade',
+      t: { remote: true, keys: true, watch: true, direct: true }
+    };
+  }
+
+  railGroups(cur) {
+    const P = {
+      cam: 'M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M3 6h12v12H3z',
+      screen: 'M3 4h18v12H3zM8 20h8M12 16v4',
+      net: 'M2 8.5a14 14 0 0 1 20 0M5 12a9.5 9.5 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01',
+      video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
+      image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',
+      list: 'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+      slides: 'M3 4h18v12H3zM12 16v5M8 21h8M7 8h6M7 11h9',
+      title: 'M4 7V5h16v2M12 5v14M9 19h6',
+      browser: 'M3 5h18v14H3zM3 9h18M6.5 7h.01M9.5 7h.01',
+      hymnal: 'M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      bible: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM12 8v7M9.5 10.5h5'
+    };
+    const groups = [
+      ['CÂMERAS E CAPTURA', [['AddCamera', 'Câmera', 'cam'], ['AddScreen', 'Captura de tela', 'screen'], ['AddNetwork', 'NDI / SRT / Stream', 'net']]],
+      ['MÍDIA', [['AddVideo', 'Vídeo e áudio', 'video'], ['AddImage', 'Imagem e cor', 'image'], ['AddList', 'Lista / Playlist', 'list']]],
+      ['APRESENTAÇÃO', [['AddSlides', 'Slides PDF / PowerPoint', 'slides'], ['AddTitle', 'Título e lower third', 'title'], ['AddBrowser', 'Navegador', 'browser']]],
+      ['IGREJA', [['AddHymnal', 'Hinário', 'hymnal'], ['AddBible', 'Bíblia', 'bible']]]
+    ];
+    return groups.map(([title, items]) => ({
+      title,
+      items: items.map(([f, label, ic]) => {
+        const on = f === cur;
+        return { href: f + '.dc.html', label, d: P[ic], cur: on ? 'page' : 'false', bg: on ? '#17233D' : 'transparent', fg: on ? '#FFFFFF' : '#C9CDD4', ic: on ? '#8AB4FF' : '#9BA1AC', fw: on ? 600 : 500 };
+      })
+    }));
+  }
+
+  sw(key, label, hint) {
+    const on = !!this.state.t[key];
+    return {
+      label, hint, on,
+      track: on ? '#4F8BFF' : '#3A3F4A',
+      knob: on ? 19 : 3,
+      toggle: () => { const t = { ...this.state.t }; t[key] = !t[key]; this.setState({ t }); }
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const titles = ['Culto de domingo', 'Bem-vindos', 'Leitura bíblica', '[Título do sermão]', 'Introdução', 'Primeiro ponto', 'Segundo ponto', 'Terceiro ponto', 'Aplicação', 'Oração', 'Ceia do Senhor', 'Dízimos e ofertas', 'Avisos', 'Bênção final'];
+    const pages = titles.map((title, i) => {
+      const n = i + 1;
+      const pending = n > s.done;
+      const on = n === s.start;
+      return {
+        n: pending ? n + ' · convertendo' : String(n),
+        title: pending ? '' : title,
+        aria: pending ? 'Página ' + n + ', ainda convertendo' : 'Começar na página ' + n + ': ' + title,
+        on,
+        pending,
+        bg: on ? '#17233D' : '#1A1D23',
+        bd: on ? '#4F8BFF' : '#262A33',
+        thumbBg: pending ? '#16181D' : '#1E2A44',
+        thumbFg: '#FFFFFF',
+        pick: () => { if (!pending) this.setState({ start: n }); }
+      };
+    });
+
+    const seg = (key, id, label, extra) => {
+      const on = s[key] === id;
+      return { label, ...(extra || {}), on, bg: on ? '#17233D' : '#1E2128', bd: on ? '#4F8BFF' : '#333844', fg: on ? '#FFFFFF' : '#C9CDD4', pick: () => { const o = {}; o[key] = id; this.setState(o); } };
+    };
+
+    const bgDefs = [['black', 'Preto', '#000000'], ['white', 'Branco', '#FFFFFF'], ['navy', 'Azul-escuro', '#0F1B33'], ['none', 'Transparente', '#2A2E36']];
+    const bgs = bgDefs.map(([id, label, sw]) => {
+      const on = s.bg === id;
+      return { label, sw, on, bg: on ? '#17233D' : '#1E2128', bd: on ? '#4F8BFF' : '#333844', pick: () => this.setState({ bg: id }) };
+    });
+    const pvBg = (bgDefs.filter((b) => b[0] === s.bg)[0] || bgDefs[0])[2];
+
+    let pgL = 12.5, pgT = 0, pgW = 75, pgH = 100;
+    if (s.fit === 'fill') { pgL = 0; pgT = -16.7; pgW = 100; pgH = 133.4; }
+    if (s.fit === 'stretch') { pgL = 0; pgT = 0; pgW = 100; pgH = 100; }
+
+    const converting = s.done < 14;
+    const pct = Math.round((s.done / 14) * 100);
+
+    return {
+      rail: this.railGroups('AddSlides'),
+      converting,
+      ready: !converting,
+      donePages: s.done + 1,
+      pct,
+      pages,
+      fits: [
+        seg('fit', 'fit', 'Ajustar', { hint: 'Mostra o slide inteiro' }),
+        seg('fit', 'fill', 'Preencher', { hint: 'Ocupa a tela, corta bordas' }),
+        seg('fit', 'stretch', 'Esticar', { hint: 'Deforma para 16:9' })
+      ],
+      bgs,
+      trans: [seg('trans', 'cut', 'Corte'), seg('trans', 'fade', 'Fade'), seg('trans', 'slide', 'Deslizar')],
+      hasDur: s.trans !== 'cut',
+      toggles: [
+        this.sw('remote', 'Avançar com o passador', 'Controle remoto de apresentação (USB ou Bluetooth) muda o slide no ar'),
+        this.sw('keys', 'Avançar com as setas do teclado', 'Setas e PageUp / PageDown, quando o Take está em foco'),
+        this.sw('watch', 'Observar o arquivo e recarregar quando mudar', 'Se alguém salvar uma versão nova, as páginas são atualizadas sem recriar o input')
+      ],
+      startN: s.start,
+      startTitle: titles[s.start - 1],
+      prev: () => this.setState({ start: Math.max(1, s.start - 1) }),
+      next: () => this.setState({ start: Math.min(s.done, s.start + 1) }),
+      pvBg,
+      pgL, pgT, pgW, pgH,
+      info: [
+        { k: 'Tipo', v: 'PowerPoint → PDF' },
+        { k: 'Páginas', v: converting ? s.done + ' de 14 prontas' : '14' },
+        { k: 'Formato', v: '4:3 em 1920×1080' },
+        { k: 'Áudio', v: 'Sem áudio' }
+      ],
+      footHint: converting ? 'Você pode adicionar agora: as páginas restantes aparecem assim que a conversão terminar.' : 'Durante o culto, avance os slides pelo passador, pelas setas ou pelo app no celular.',
+      name: s.name,
+      setName: (e) => this.setState({ name: e.target.value }),
+      direct: this.sw('direct', '', '')
+    };
+  }
+}
+</script>
+</body>
+</html>

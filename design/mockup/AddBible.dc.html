@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adicionar Bíblia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Adicionar input: Bíblia" style="width: 1120px; height: 760px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 20px; border-bottom: 1px solid #23262E; box-sizing: border-box">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM12 8v7M9.5 10.5h5"></path></svg>
+    </span>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <strong style="font-size: 16px; font-weight: 600">Adicionar input</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Bíblia · versículos na tela, com referência</span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" aria-label="Fechar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+    <nav aria-label="Tipos de input" style="width: 220px; flex: 0 0 auto; box-sizing: border-box; background: #101216; border-right: 1px solid #23262E; padding: 12px 10px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
+      <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #7D8490">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input type="search" aria-label="Buscar tipo de input" placeholder="Buscar tipo" style="flex: 1 1 auto; min-width: 0; height: 32px; border: 0; background: transparent; color: #E6E8EC; font: inherit; outline-offset: 0">
+      </label>
+      <a href="AddInput.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9BA1AC" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg>
+        <span>Todos os tipos</span>
+      </a>
+      <sc-for list="{{rail}}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 1px">
+          <span style="padding: 2px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">{{g.title}}</span>
+          <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+            <a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; background: {{it.bg}}; color: {{it.fg}}; font-weight: {{it.fw}}; text-decoration: none">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{it.ic}}; flex: 0 0 auto"><path d="{{it.d}}"></path></svg>
+              <span>{{it.label}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 6px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC; margin-right: 6px">BUSCAR</span>
+          <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+            <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 30px; padding: 0 12px; border-radius: 7px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.fg}}; font-size: 12px; font-weight: 600">{{m.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{isRef}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; gap: 8px">
+              <label style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Referência</span>
+                <input type="search" value="{{refQ}}" onChange="{{setRefQ}}" placeholder="Ex.: Sl 23.1-3 ou Jo 3.16" spellcheck="false" style="height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid {{refBd}}; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">
+              </label>
+              <button onClick="{{goRef}}" style="align-self: flex-end; height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Ir</button>
+            </div>
+            <span style="font-size: 11.5px; color: {{refHintFg}}">{{refHint}}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{isWord}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Palavra ou expressão</span>
+              <input type="search" value="{{wordQ}}" onChange="{{setWordQ}}" placeholder="Ex.: pastor, águas tranquilas" style="height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+            </label>
+            <span style="font-size: 11.5px; color: #9BA1AC">{{wordCount}} resultados na versão selecionada · clique para abrir</span>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <sc-for list="{{wordResults}}" as="w" hint-placeholder-count="4">
+                <button onClick="{{w.pick}}" style="min-height: 40px; display: flex; align-items: center; gap: 10px; padding: 4px 10px; border-radius: 8px; border: 1px solid #262A33; background: #1A1D23; color: #E6E8EC; text-align: left">
+                  <span style="width: 110px; flex: 0 0 auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #B5CEFF">{{w.ref}}</span>
+                  <span style="font-size: 12px; color: #C9CDD4">[Texto do versículo com “<strong style="color: #FACC15">{{wordQ}}</strong>”]</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+
+      <section style="display: grid; grid-template-columns: 1.3fr 1.3fr 0.7fr 0.7fr 0.7fr; gap: 8px">
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Versão</span>
+          <select style="height: 36px; padding: 0 6px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0">
+            <option>[Versão instalada 1]</option>
+            <option>[Versão instalada 2]</option>
+            <option>[Versão instalada 3]</option>
+            <option>Instalar outra versão…</option>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Livro</span>
+          <select value="{{book}}" onChange="{{setBook}}" style="height: 36px; padding: 0 6px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0">
+            <sc-for list="{{books}}" as="bk" hint-placeholder-count="10">
+              <option value="{{bk.name}}">{{bk.name}}</option>
+            </sc-for>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Capítulo</span>
+          <input type="number" min="1" value="{{ch}}" onChange="{{setCh}}" style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; min-width: 0">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Do vers.</span>
+          <input type="number" min="1" value="{{from}}" onChange="{{setFrom}}" style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; min-width: 0">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Até o</span>
+          <input type="number" min="1" value="{{to}}" onChange="{{setTo}}" style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; min-width: 0">
+        </label>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">{{chapterLabel}}</span>
+          <span style="flex: 1 1 auto"></span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Seleção: <strong style="color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace">{{refText}}</strong></span>
+        </div>
+        <ol aria-label="Versículos do capítulo" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 214px; overflow-y: auto">
+          <sc-for list="{{verses}}" as="v" hint-placeholder-count="6">
+            <li>
+              <button onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="width: 100%; min-height: 40px; display: flex; align-items: center; gap: 10px; padding: 4px 10px; border-radius: 8px; border: 1px solid {{v.bd}}; background: {{v.bg}}; color: #E6E8EC; text-align: left">
+                <span style="width: 22px; flex: 0 0 auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; color: {{v.numFg}}; text-align: right">{{v.n}}</span>
+                <span style="flex: 1 1 auto; color: {{v.fg}}">[Texto do versículo]</span>
+                <sc-if value="{{v.live}}" hint-placeholder-val="{{false}}">
+                  <span style="height: 18px; padding: 0 6px; border-radius: 4px; background: #15803D; color: #FFFFFF; font-size: 10px; font-weight: 700; display: flex; align-items: center">NO PREVIEW</span>
+                </sc-if>
+              </button>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">EXIBIÇÃO</span>
+        <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Modelo</span>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{models}}" as="m" hint-placeholder-count="3">
+                <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="flex: 1 1 0; height: 36px; padding: 0 6px; border-radius: 7px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.fg}}; font-size: 12px; font-weight: 600">{{m.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Referência</span>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{refPos}}" as="r" hint-placeholder-count="2">
+                <button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-size: 12px; font-weight: 600">{{r.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+          <sc-for list="{{toggles}}" as="tg" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+              <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600">{{tg.label}}</span>
+                <span style="font-size: 11.5px; color: #9BA1AC">{{tg.hint}}</span>
+              </div>
+              <button onClick="{{tg.toggle}}" aria-pressed="{{tg.on}}" aria-label="{{tg.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{tg.track}}">
+                <span style="position: absolute; top: 3px; left: {{tg.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">LEITURAS DE HOJE</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">· fila do culto, na ordem</span>
+          <span style="flex: 1 1 auto"></span>
+          <button onClick="{{addQueue}}" style="height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            Adicionar {{refShort}}
+          </button>
+        </div>
+        <ol aria-label="Leituras de hoje" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{queue}}" as="qq" hint-placeholder-count="3">
+            <li style="display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 10px; border-radius: 8px; background: #1A1D23; border: 1px solid #262A33">
+              <span style="width: 18px; flex: 0 0 auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; color: #9BA1AC">{{qq.n}}</span>
+              <button onClick="{{qq.open}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; display: flex; align-items: center; gap: 10px; border: 0; padding: 0; background: transparent; color: #E6E8EC; text-align: left">
+                <span style="font-weight: 600">{{qq.ref}}</span>
+                <span style="font-size: 11.5px; color: #9BA1AC">{{qq.note}}</span>
+              </button>
+              <button onClick="{{qq.remove}}" aria-label="Remover {{qq.ref}} da fila" style="width: 30px; height: 30px; flex: 0 0 auto; border-radius: 6px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
+            </li>
+          </sc-for>
+        </ol>
+        <span style="font-size: 11.5px; color: #9BA1AC">A fila também aparece no painel principal e no app do celular, para quem estiver operando.</span>
+      </section>
+    </main>
+
+    <aside aria-label="Preview e opções do input" style="width: 300px; flex: 0 0 auto; box-sizing: border-box; border-left: 1px solid #23262E; padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 8px; height: 8px; border-radius: 4px; background: #22C55E"></span>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PREVIEW AO VIVO</span>
+        <span style="flex: 1 1 auto"></span>
+        <span style="font-size: 11.5px; color: #9BA1AC">{{pvPos}}</span>
+      </div>
+      <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid #262A33; background: {{pvBg}}">
+        <sc-if value="{{pvCam}}" hint-placeholder-val="{{false}}">
+          <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #3A3F4A">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M3 6h12v12H3z"></path></svg>
+          </span>
+        </sc-if>
+        <div style="position: absolute; left: {{box.l}}%; right: {{box.r}}%; top: {{box.t}}%; bottom: {{box.b}}%; padding: 6px 10px; box-sizing: border-box; background: {{box.bg}}; border-radius: {{box.rad}}px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; color: #FFFFFF; text-shadow: 0 1px 3px #000000">
+          <sc-if value="{{refTop}}" hint-placeholder-val="{{true}}">
+            <span style="font-size: 8.5px; font-weight: 700; letter-spacing: 0.6px; color: #B5CEFF">{{pvRef}}</span>
+          </sc-if>
+          <span style="font-size: {{pvSize}}px; font-weight: 600; line-height: 1.35">[Texto do versículo]</span>
+          <sc-if value="{{refBottom}}" hint-placeholder-val="{{false}}">
+            <span style="font-size: 8.5px; font-weight: 700; letter-spacing: 0.6px; color: #B5CEFF">{{pvRef}}</span>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <button onClick="{{prev}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Versículo anterior</button>
+        <button onClick="{{next}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Próximo</button>
+      </div>
+
+      <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 12px">
+        <sc-for list="{{info}}" as="i" hint-placeholder-count="4">
+          <dt style="color: #9BA1AC">{{i.k}}</dt>
+          <dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace">{{i.v}}</dd>
+        </sc-for>
+      </dl>
+
+      <div style="height: 1px; background: #23262E"></div>
+
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Nome do input</span>
+        <input type="text" value="{{name}}" onChange="{{setName}}" style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Adicionar à aba</span>
+        <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+          <option>Palavra</option>
+          <option>Todos</option>
+          <option>Câmeras</option>
+          <option>Louvor</option>
+          <option>Avisos</option>
+        </select>
+      </label>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600">Mandar direto para o preview</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Fica pronto para o próximo corte</span>
+        </div>
+        <button onClick="{{direct.toggle}}" aria-pressed="{{direct.on}}" aria-label="Mandar direto para o preview" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{direct.track}}">
+          <span style="position: absolute; top: 3px; left: {{direct.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-top: 1px solid #23262E">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8AB4FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+    <span style="font-size: 12px; color: #9BA1AC">Dica: digite a referência como o pregador fala (“Sl 23.1-3”, “Jo 3:16”) e clique em Ir.</span>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 16px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600; text-decoration: none; display: flex; align-items: center">Cancelar</a>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 18px; box-sizing: border-box; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center">Adicionar input</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: 'Bíblia',
+      mode: 'ref',
+      refQ: 'Sl 23.1-3',
+      refErr: false,
+      wordQ: 'pastor',
+      book: 'Salmos',
+      ch: 23,
+      from: 1,
+      to: 3,
+      cur: 1,
+      model: 'lower',
+      refPos: 'top',
+      t: { split: true, version: false, one: true, direct: true },
+      queue: [
+        { book: 'Salmos', ch: 23, a: 1, b: 6, note: 'Chamada à adoração' },
+        { book: 'Isaías', ch: 40, a: 28, b: 31, note: 'Leitura responsiva' },
+        { book: 'João', ch: 15, a: 1, b: 8, note: 'Texto do sermão' }
+      ]
+    };
+  }
+
+  railGroups(cur) {
+    const P = {
+      cam: 'M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M3 6h12v12H3z',
+      screen: 'M3 4h18v12H3zM8 20h8M12 16v4',
+      net: 'M2 8.5a14 14 0 0 1 20 0M5 12a9.5 9.5 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01',
+      video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
+      image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',
+      list: 'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+      slides: 'M3 4h18v12H3zM12 16v5M8 21h8M7 8h6M7 11h9',
+      title: 'M4 7V5h16v2M12 5v14M9 19h6',
+      browser: 'M3 5h18v14H3zM3 9h18M6.5 7h.01M9.5 7h.01',
+      hymnal: 'M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      bible: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM12 8v7M9.5 10.5h5'
+    };
+    const groups = [
+      ['CÂMERAS E CAPTURA', [['AddCamera', 'Câmera', 'cam'], ['AddScreen', 'Captura de tela', 'screen'], ['AddNetwork', 'NDI / SRT / Stream', 'net']]],
+      ['MÍDIA', [['AddVideo', 'Vídeo e áudio', 'video'], ['AddImage', 'Imagem e cor', 'image'], ['AddList', 'Lista / Playlist', 'list']]],
+      ['APRESENTAÇÃO', [['AddSlides', 'Slides PDF / PowerPoint', 'slides'], ['AddTitle', 'Título e lower third', 'title'], ['AddBrowser', 'Navegador', 'browser']]],
+      ['IGREJA', [['AddHymnal', 'Hinário', 'hymnal'], ['AddBible', 'Bíblia', 'bible']]]
+    ];
+    return groups.map(([title, items]) => ({
+      title,
+      items: items.map(([f, label, ic]) => {
+        const on = f === cur;
+        return { href: f + '.dc.html', label, d: P[ic], cur: on ? 'page' : 'false', bg: on ? '#17233D' : 'transparent', fg: on ? '#FFFFFF' : '#C9CDD4', ic: on ? '#8AB4FF' : '#9BA1AC', fw: on ? 600 : 500 };
+      })
+    }));
+  }
+
+  sw(key, label, hint) {
+    const on = !!this.state.t[key];
+    return {
+      label, hint, on,
+      track: on ? '#4F8BFF' : '#3A3F4A',
+      knob: on ? 19 : 3,
+      toggle: () => { const t = { ...this.state.t }; t[key] = !t[key]; this.setState({ t }); }
+    };
+  }
+
+  bookList() {
+    return [
+      ['Gênesis', 'Gn', 50], ['Êxodo', 'Êx', 40], ['Salmos', 'Sl', 150], ['Provérbios', 'Pv', 31], ['Isaías', 'Is', 66],
+      ['Mateus', 'Mt', 28], ['Marcos', 'Mc', 16], ['Lucas', 'Lc', 24], ['João', 'Jo', 21], ['Atos', 'At', 28],
+      ['Romanos', 'Rm', 16], ['1 Coríntios', '1Co', 16], ['Efésios', 'Ef', 6], ['Filipenses', 'Fp', 4], ['Hebreus', 'Hb', 13], ['Apocalipse', 'Ap', 22]
+    ];
+  }
+
+  verseCount(book, ch) {
+    if (book === 'Salmos' && ch === 23) return 6;
+    if (book === 'Isaías' && ch === 40) return 31;
+    if (book === 'João' && ch === 15) return 27;
+    if (book === 'João' && ch === 3) return 36;
+    return 20;
+  }
+
+  parseRef(text) {
+    const norm = (x) => x.toLowerCase().replace(/\s+/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const m = String(text).trim().match(/^(\d?\s?[A-Za-zÀ-ú]+)\.?\s+(\d+)(?:[.:](\d+)(?:-(\d+))?)?$/);
+    if (!m) return null;
+    const key = norm(m[1]);
+    const bk = this.bookList().filter((b) => norm(b[1]) === key || norm(b[0]) === key || norm(b[0]).indexOf(key) === 0)[0];
+    if (!bk) return null;
+    const ch = parseInt(m[2], 10);
+    const a = m[3] ? parseInt(m[3], 10) : 1;
+    const b = m[4] ? parseInt(m[4], 10) : (m[3] ? a : this.verseCount(bk[0], ch));
+    return { book: bk[0], ch, a, b };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const books = this.bookList();
+    const abbr = {};
+    books.forEach((b) => { abbr[b[0]] = b[1]; });
+    const count = this.verseCount(s.book, s.ch);
+    const from = Math.max(1, Math.min(s.from, count));
+    const to = Math.max(from, Math.min(s.to, count));
+    const fmtRef = (book, ch, a, b) => book + ' ' + ch + '.' + a + (b > a ? '-' + b : '');
+    const refText = fmtRef(s.book, s.ch, from, to);
+    const refShort = (abbr[s.book] || s.book) + ' ' + s.ch + '.' + from + (to > from ? '-' + to : '');
+
+    const verses = [];
+    for (let n = 1; n <= count; n++) {
+      const inRange = n >= from && n <= to;
+      const live = n === s.cur;
+      verses.push({
+        n, on: inRange, live,
+        bg: live ? '#17233D' : (inRange ? '#151C2B' : '#1A1D23'),
+        bd: live ? '#4F8BFF' : (inRange ? '#2C4475' : '#262A33'),
+        numFg: inRange ? '#B5CEFF' : '#9BA1AC',
+        fg: inRange ? '#E6E8EC' : '#9BA1AC',
+        pick: () => {
+          if (n >= from && n <= to) this.setState({ cur: n });
+          else this.setState({ cur: n, from: n, to: n });
+        }
+      });
+    }
+
+    const seg = (key, id, label) => {
+      const on = s[key] === id;
+      return { label, on, bg: on ? '#17233D' : '#1E2128', bd: on ? '#4F8BFF' : '#333844', fg: on ? '#FFFFFF' : '#C9CDD4', pick: () => { const o = {}; o[key] = id; this.setState(o); } };
+    };
+
+    const parsed = this.parseRef(s.refQ);
+    const goRef = () => {
+      const p = this.parseRef(this.state.refQ);
+      if (!p) { this.setState({ refErr: true }); return; }
+      this.setState({ book: p.book, ch: p.ch, from: p.a, to: p.b, cur: p.a, refErr: false });
+    };
+
+    const wordRefs = [['Salmos', 23, 1], ['João', 10, 11], ['João', 10, 14], ['Ezequiel', 34, 12], ['Hebreus', 13, 20]];
+    const wordResults = s.wordQ.trim() ? wordRefs.filter((w) => w[0] !== 'Ezequiel').map((w) => ({
+      ref: (abbr[w[0]] || w[0]) + ' ' + w[1] + '.' + w[2],
+      pick: () => this.setState({ book: w[0], ch: w[1], from: w[2], to: w[2], cur: w[2], mode: 'ref' })
+    })) : [];
+
+    const queue = s.queue.map((q, i) => ({
+      n: i + 1,
+      ref: fmtRef(q.book, q.ch, q.a, q.b),
+      note: q.note,
+      open: () => this.setState({ book: q.book, ch: q.ch, from: q.a, to: q.b, cur: q.a }),
+      remove: () => this.setState({ queue: this.state.queue.filter((_, j) => j !== i) })
+    }));
+
+    let box = { l: 0, r: 0, t: 0, b: 0, bg: 'transparent', rad: 0 };
+    if (s.model === 'full') box = { l: 0, r: 0, t: 0, b: 0, bg: '#0F1B33', rad: 0 };
+    if (s.model === 'lower') box = { l: 4, r: 4, t: 62, b: 6, bg: '#0B0C0FD9', rad: 4 };
+    if (s.model === 'center') box = { l: 8, r: 8, t: 22, b: 22, bg: 'transparent', rad: 0 };
+    const cur = Math.max(from, Math.min(s.cur, to));
+    const pvRef = (s.book + ' ' + s.ch + '.' + cur).toUpperCase() + (s.t.version ? ' · [VERSÃO]' : '');
+
+    return {
+      rail: this.railGroups('AddBible'),
+      modes: [seg('mode', 'ref', 'Por referência'), seg('mode', 'word', 'Por palavra')],
+      isRef: s.mode === 'ref',
+      isWord: s.mode === 'word',
+      refQ: s.refQ,
+      setRefQ: (e) => this.setState({ refQ: e.target.value, refErr: false }),
+      goRef,
+      refBd: s.refErr ? '#5A2A2A' : '#333844',
+      refHint: s.refErr ? 'Não entendi essa referência. Tente “Livro capítulo.versículo”, ex.: Rm 8.28.' : (parsed ? 'Entendido: ' + fmtRef(parsed.book, parsed.ch, parsed.a, parsed.b) : 'Abreviações aceitas: Sl, Jo, Is, Rm, Mt, 1Co…'),
+      refHintFg: s.refErr ? '#FFB4AB' : '#9BA1AC',
+      wordQ: s.wordQ,
+      setWordQ: (e) => this.setState({ wordQ: e.target.value }),
+      wordResults,
+      wordCount: wordResults.length,
+      books: books.map((b) => ({ name: b[0] })),
+      book: s.book,
+      setBook: (e) => this.setState({ book: e.target.value, ch: 1, from: 1, to: 1, cur: 1 }),
+      ch: s.ch,
+      setCh: (e) => this.setState({ ch: Math.max(1, parseInt(e.target.value, 10) || 1), from: 1, to: 1, cur: 1 }),
+      from,
+      to,
+      setFrom: (e) => { const v = Math.max(1, parseInt(e.target.value, 10) || 1); this.setState({ from: v, to: Math.max(v, this.state.to), cur: v }); },
+      setTo: (e) => this.setState({ to: Math.max(1, parseInt(e.target.value, 10) || 1) }),
+      chapterLabel: (s.book + ' ' + s.ch).toUpperCase() + ' · ' + count + ' VERSÍCULOS',
+      refText,
+      refShort,
+      verses,
+      models: [seg('model', 'full', 'Tela cheia'), seg('model', 'lower', 'Lower third'), seg('model', 'center', 'Sobre a câmera')],
+      refPos: [seg('refPos', 'top', 'No topo'), seg('refPos', 'bottom', 'No rodapé')],
+      toggles: [
+        this.sw('split', 'Dividir versículos longos automaticamente', 'Textos com mais de 3 linhas viram duas telas, sem cortar palavras'),
+        this.sw('one', 'Um versículo por tela', 'Desligado: mostra o trecho inteiro de uma vez, se couber'),
+        this.sw('version', 'Mostrar a versão junto da referência', 'Ex.: Salmos 23.1 · nome da versão')
+      ],
+      addQueue: () => this.setState({ queue: this.state.queue.concat([{ book: s.book, ch: s.ch, a: from, b: to, note: 'Adicionada agora' }]) }),
+      queue,
+      pvPos: 'Versículo ' + cur + ' · ' + (cur - from + 1) + ' de ' + (to - from + 1),
+      pvBg: s.model === 'full' ? '#0F1B33' : '#181B22',
+      pvCam: s.model !== 'full',
+      box,
+      refTop: s.refPos === 'top',
+      refBottom: s.refPos === 'bottom',
+      pvRef,
+      pvSize: s.model === 'full' ? 12 : 10,
+      prev: () => this.setState({ cur: Math.max(from, cur - 1) }),
+      next: () => this.setState({ cur: Math.min(to, cur + 1) }),
+      info: [
+        { k: 'Versão', v: '[Versão instalada 1]' },
+        { k: 'Trecho', v: refShort },
+        { k: 'Resolução', v: '1920×1080' },
+        { k: 'Fundo', v: s.model === 'full' ? 'Cor sólida' : 'Transparente' }
+      ],
+      name: s.name,
+      setName: (e) => this.setState({ name: e.target.value }),
+      direct: this.sw('direct', '', '')
+    };
+  }
+}
+</script>
+</body>
+</html>

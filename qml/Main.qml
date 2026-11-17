@@ -1,0 +1,105 @@
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+
+// Tela principal, fiel a design/mockup/Main.dc.html.
+ApplicationWindow {
+    id: window
+
+    width: 1600
+    height: 1000
+    minimumWidth: 1280
+    minimumHeight: 780
+    visible: true
+    title: qsTr("Take — %1").arg(App.projectName)
+    color: Theme.window
+    font.family: Theme.sans
+
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: 8
+        spacing: 8
+
+        TopBar {
+            Layout.fillWidth: true
+        }
+
+        // Linha de monitores + mixer: altura fixa pelos monitores. Sem o fillHeight: false,
+        // o fillHeight do mixer "sobe" para esta linha e ela rouba a altura da grade de inputs.
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: false
+            spacing: 8
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: monitors.implicitHeight + 24
+                radius: Theme.radiusCard
+                color: Theme.panel
+                border.color: Theme.panelBorder
+
+                RowLayout {
+                    id: monitors
+                    x: 12
+                    y: 12
+                    width: parent.width - 24
+                    spacing: 12
+
+                    readonly property int transitionWidth: 140
+                    readonly property real monitorWidth: Math.max(240, Math.floor((width - transitionWidth - spacing * 2) / 2))
+
+                    MonitorPanel {
+                        Layout.preferredWidth: monitors.monitorWidth
+                        frameWidth: monitors.monitorWidth
+                        Layout.alignment: Qt.AlignTop
+                        label: qsTr("PREVIEW")
+                        tone: Theme.preview
+                        title: App.inputs.label(App.switcher.previewId)
+                        caption: App.inputs.get(App.switcher.previewId).detail || ""
+
+                        VideoView {
+                            anchors.fill: parent
+                            inputId: App.switcher.previewId
+                        }
+                    }
+
+                    TransitionPanel {
+                        Layout.preferredWidth: monitors.transitionWidth
+                        Layout.fillHeight: true
+                    }
+
+                    MonitorPanel {
+                        Layout.preferredWidth: monitors.monitorWidth
+                        frameWidth: monitors.monitorWidth
+                        Layout.alignment: Qt.AlignTop
+                        label: qsTr("PROGRAM")
+                        tone: Theme.program
+                        badge: App.output.fullscreenOutput ? qsTr("NO TELÃO") : ""
+                        title: App.inputs.label(App.switcher.programId)
+                        caption: App.inputs.get(App.switcher.programId).detail || ""
+
+                        ProgramComposite {
+                            anchors.fill: parent
+                        }
+                    }
+                }
+            }
+
+            AudioMixer {
+                Layout.preferredWidth: 300
+                Layout.fillHeight: true
+            }
+        }
+
+        InputsPanel {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+        }
+
+        FooterBar {
+            Layout.fillWidth: true
+        }
+    }
+
+    ProgramOutputWindow {}
+}

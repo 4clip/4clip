@@ -1,0 +1,122 @@
+#pragma once
+
+#include "Project.h"
+
+#include <QObject>
+#include <QPointer>
+#include <QString>
+#include <QtQml/qqmlregistration.h>
+
+class QJSEngine;
+class QQmlEngine;
+
+namespace take {
+
+class AudioModel;
+class Engine;
+class GroupModel;
+class InputFilterModel;
+class InputModel;
+class OutputController;
+class OverlayController;
+class PerformanceStats;
+class SwitcherController;
+
+// Raiz de composição, exposta ao QML como o singleton `App`.
+//
+// Não guarda regra de negócio: cria os modelos e controladores, liga cada um ao
+// motor e abre projetos. Cada área da interface fala com o seu controlador:
+//   App.switcher  preview, program, transições, FTB
+//   App.overlays  overlays 1–4
+//   App.output    gravação, transmissão, tela cheia
+//   App.stats     FPS, render, CPU, GPU
+//   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
+class AppController : public QObject
+{
+    Q_OBJECT
+    QML_NAMED_ELEMENT(App)
+    QML_SINGLETON
+
+    // Tipos das propriedades abaixo são só declarados aqui; o moc precisa deles completos.
+    Q_MOC_INCLUDE("AudioModel.h")
+    Q_MOC_INCLUDE("GroupModel.h")
+    Q_MOC_INCLUDE("InputFilterModel.h")
+    Q_MOC_INCLUDE("InputModel.h")
+    Q_MOC_INCLUDE("OutputController.h")
+    Q_MOC_INCLUDE("OverlayController.h")
+    Q_MOC_INCLUDE("PerformanceStats.h")
+    Q_MOC_INCLUDE("SwitcherController.h")
+
+    Q_PROPERTY(QString projectName READ projectName NOTIFY projectChanged)
+    Q_PROPERTY(QString formatLabel READ formatLabel NOTIFY projectChanged)
+    Q_PROPERTY(QString engineName READ engineName CONSTANT)
+
+    Q_PROPERTY(InputModel *inputs READ inputs CONSTANT)
+    Q_PROPERTY(InputFilterModel *visibleInputs READ visibleInputs CONSTANT)
+    Q_PROPERTY(GroupModel *groups READ groups CONSTANT)
+    Q_PROPERTY(AudioModel *audio READ audio CONSTANT)
+
+    Q_PROPERTY(SwitcherController *switcher READ switcher CONSTANT)
+    Q_PROPERTY(OverlayController *overlays READ overlays CONSTANT)
+    Q_PROPERTY(OutputController *output READ output CONSTANT)
+    Q_PROPERTY(PerformanceStats *stats READ stats CONSTANT)
+
+    // Aba atual (chave da aba; vazio = "Todos") e texto da busca da grade.
+    Q_PROPERTY(QString currentGroup READ currentGroup WRITE setCurrentGroup NOTIFY currentGroupChanged)
+    Q_PROPERTY(QString searchText READ searchText WRITE setSearchText NOTIFY searchTextChanged)
+
+public:
+    explicit AppController(Engine *engine, QObject *parent = nullptr);
+    ~AppController() override;
+
+    // Ponte do singleton QML: o main() cria o controlador e registra a instância
+    // antes de carregar o QML. O QML nunca é dono dela.
+    static AppController *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+    static void setInstance(AppController *instance);
+
+    void openProject(const Project &project);
+
+    QString projectName() const { return m_projectName; }
+    QString formatLabel() const { return m_format.label(); }
+    QString engineName() const;
+
+    InputModel *inputs() const { return m_inputs; }
+    InputFilterModel *visibleInputs() const { return m_visibleInputs; }
+    GroupModel *groups() const { return m_groups; }
+    AudioModel *audio() const { return m_audio; }
+
+    SwitcherController *switcher() const { return m_switcher; }
+    OverlayController *overlays() const { return m_overlays; }
+    OutputController *output() const { return m_output; }
+    PerformanceStats *stats() const { return m_stats; }
+
+    QString currentGroup() const { return m_currentGroup; }
+    void setCurrentGroup(const QString &groupKey);
+    QString searchText() const { return m_searchText; }
+    void setSearchText(const QString &text);
+
+signals:
+    void projectChanged();
+    void currentGroupChanged();
+    void searchTextChanged();
+
+private:
+    QPointer<Engine> m_engine;
+
+    InputModel *m_inputs = nullptr;
+    InputFilterModel *m_visibleInputs = nullptr;
+    GroupModel *m_groups = nullptr;
+    AudioModel *m_audio = nullptr;
+
+    SwitcherController *m_switcher = nullptr;
+    OverlayController *m_overlays = nullptr;
+    OutputController *m_output = nullptr;
+    PerformanceStats *m_stats = nullptr;
+
+    QString m_projectName;
+    VideoFormat m_format;
+    QString m_currentGroup;
+    QString m_searchText;
+};
+
+} // namespace take

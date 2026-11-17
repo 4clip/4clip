@@ -1,0 +1,112 @@
+#include "SimulatedEngine.h"
+
+#include "Logging.h"
+
+#include <QRandomGenerator>
+
+#include <algorithm>
+
+namespace take {
+
+namespace {
+
+constexpr int TransitionFrameMs = 16;
+constexpr int StatsIntervalMs = 1000;
+constexpr int MeterIntervalMs = 50;
+constexpr double SilenceDb = -60.0;
+
+double randomBetween(double low, double high)
+{
+    return low + QRandomGenerator::global()->generateDouble() * (high - low);
+}
+
+} // namespace
+
+SimulatedEngine::SimulatedEngine(QObject *parent)
+    : Engine(parent)
+{
+    m_transitionTimer.setInterval(TransitionFrameMs);
+    connect(&m_transitionTimer, &QTimer::timeout, this, &SimulatedEngine::tickTransition);
+
+    m_statsTimer.setInterval(StatsIntervalMs);
+    connect(&m_statsTimer, &QTimer::timeout, this, &SimulatedEngine::tickStats);
+    m_statsTimer.start();
+
+    m_audioTimer.setInterval(MeterIntervalMs);
+    connect(&m_audioTimer, &QTimer::timeout, this, &SimulatedEngine::tickAudio);
+    m_audioTimer.start();
+
+    // Primeira leitura logo na abertura, sem esperar o primeiro intervalo.
+    QTimer::singleShot(0, this, &SimulatedEngine::tickStats);
+}
+
+QString SimulatedEngine::name() const
+{
+    return tr("Simulado");
+}
+
+void SimulatedEngine::loadProject(const Project &project)
+{
+    m_meters.clear();
+    for (const AudioChannel &channel : project.audioChannels)
+        m_meters.append({SilenceDb, SilenceDb, channel.muted});
+    qCInfo(lcEngine) << "Projeto carregado no motor simulado:" << project.name << project.inputs.size() << "inputs";
+}
+
+void SimulatedEngine::startTransition(TransitionKind kind, int durationMs)
+{
+    m_transitionTimer.stop();
+
+    if (kind == TransitionKind::Cut || durationMs <= 0) {
+        emit transitionProgress(1.0);
+        emit transitionFinished();
+        return;
+    }
+
+    m_transitionMs = durationMs;
+    m_transitionClock.start();
+    m_transitionTimer.start();
+    emit transitionProgress(0.0);
+}
+
+void SimulatedEngine::setTransitionPosition(TransitionKind, double position)
+{
+    m_transitionTimer.stop();
+    emit transitionProgress(std::clamp(position, 0.0, 1.0));
+}
+
+void SimulatedEngine::setAudioMuted(int channel, bool muted)
+{
+    if (channel >= 0 && channel < m_meters.size())
+        m_meters[channel].muted = muted;
+}
+
+void SimulatedEngine::tickTransition()
+{
+    const double position = std::min(1.0, double(m_transitionClock.elapsed()) / double(m_transitionMs));
+    emit transitionProgress(position);
+
+    if (position >= 1.0) {
+        m_transitionTimer.stop();
+        emit transitionFinished();
+    }
+}
+
+void SimulatedEngine::tickStats()
+{
+    emit statsUpdated(30.0, randomBetween(2.8, 4.2), randomBetween(10.0, 18.0), randomBetween(18.0, 26.0));
+}
+
+void SimulatedEngine::tickAudio()
+{
+    for (int channel = 0; channel < m_meters.size(); ++channel) {
+        Meter &meter = m_meters[channel];
+        // Passeio aleatório suave entre -36 e -4 dBFS, como fala ou música.
+        // Canal mudo continua medindo (como no vMix); a interface só esmaece.
+        meter.left += (randomBetween(-36.0, -4.0) - meter.left) * 0.35;
+        meter.right += (randomBetween(-36.0, -4.0) - meter.right) * 0.35;
+        emit audioLevels(channel, meter.left, meter.right);
+    }
+}
+
+} // namespace take

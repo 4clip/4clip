@@ -1,0 +1,120 @@
+#include "InputModel.h"
+
+#include <algorithm>
+#include <utility>
+
+namespace take {
+
+InputModel::InputModel(QObject *parent)
+    : QAbstractListModel(parent)
+{
+}
+
+int InputModel::rowCount(const QModelIndex &parent) const
+{
+    return parent.isValid() ? 0 : int(m_inputs.size());
+}
+
+QVariant InputModel::data(const QModelIndex &index, int role) const
+{
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid))
+        return {};
+
+    const Input &input = m_inputs.at(index.row());
+    switch (role) {
+    case InputIdRole: return input.id;
+    case NumberRole: return index.row() + 1;
+    case Qt::DisplayRole:
+    case NameRole: return input.name;
+    case KindRole: return int(input.kind);
+    case DetailRole: return input.detail;
+    case SlideTitleRole: return input.slide.title;
+    case SlideTextRole: return input.slide.body;
+    case GroupsRole: return input.groups;
+    case MutedRole: return input.muted;
+    default: return {};
+    }
+}
+
+QHash<int, QByteArray> InputModel::roleNames() const
+{
+    return {
+        {InputIdRole, "inputId"},
+        {NumberRole, "number"},
+        {NameRole, "name"},
+        {KindRole, "kind"},
+        {DetailRole, "detail"},
+        {SlideTitleRole, "slideTitle"},
+        {SlideTextRole, "slideText"},
+        {GroupsRole, "groups"},
+        {MutedRole, "muted"},
+    };
+}
+
+void InputModel::setInputs(QList<Input> inputs)
+{
+    const bool countChanges = inputs.size() != m_inputs.size();
+    beginResetModel();
+    m_inputs = std::move(inputs);
+    endResetModel();
+    if (countChanges)
+        emit countChanged();
+}
+
+const Input *InputModel::find(InputId id) const
+{
+    const int row = rowOf(id);
+    return row >= 0 ? &m_inputs.at(row) : nullptr;
+}
+
+int InputModel::rowOf(InputId id) const
+{
+    if (id == NoInput)
+        return -1;
+    for (int row = 0; row < m_inputs.size(); ++row) {
+        if (m_inputs.at(row).id == id)
+            return row;
+    }
+    return -1;
+}
+
+int InputModel::countInGroup(const QString &groupKey) const
+{
+    return int(std::count_if(m_inputs.cbegin(), m_inputs.cend(),
+                             [&groupKey](const Input &input) { return input.groups.contains(groupKey); }));
+}
+
+QVariantMap InputModel::get(int inputId) const
+{
+    const int row = rowOf(inputId);
+    if (row < 0)
+        return {};
+
+    const QModelIndex idx = index(row);
+    QVariantMap result;
+    const QHash<int, QByteArray> roles = roleNames();
+    for (auto it = roles.cbegin(); it != roles.cend(); ++it)
+        result.insert(QString::fromLatin1(it.value()), data(idx, it.key()));
+    return result;
+}
+
+QString InputModel::label(int inputId) const
+{
+    const int row = rowOf(inputId);
+    if (row < 0)
+        return tr("Nenhum input");
+    return tr("%1 · %2").arg(row + 1).arg(m_inputs.at(row).name);
+}
+
+void InputModel::toggleMute(int inputId)
+{
+    const int row = rowOf(inputId);
+    if (row < 0)
+        return;
+
+    m_inputs[row].muted = !m_inputs[row].muted;
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed, {MutedRole});
+}
+
+} // namespace take

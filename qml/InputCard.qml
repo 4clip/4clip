@@ -1,0 +1,183 @@
+import QtQuick
+import QtQuick.Layouts
+
+// Cartão de input da grade. Clique na miniatura: manda para o preview.
+// "Cut": manda direto para o program. 1–4: liga ou desliga como overlay.
+Rectangle {
+    id: card
+
+    required property int inputId
+    required property int number
+    required property string name
+    required property string detail
+    required property bool muted
+
+    readonly property bool isProgram: App.switcher.programId === inputId
+    readonly property bool isPreview: App.switcher.previewId === inputId
+
+    implicitHeight: thumb.height + 66
+    radius: Theme.radiusCard
+    color: Theme.card
+    border.width: isProgram || isPreview ? 2 : 1
+    border.color: isProgram ? Theme.program : (isPreview ? Theme.preview : Theme.cardBorder)
+
+    component Tag: Rectangle {
+        property string label
+        property color fill
+        implicitWidth: tagText.implicitWidth + 10
+        implicitHeight: 18
+        radius: 4
+        color: fill
+        Text {
+            id: tagText
+            anchors.centerIn: parent
+            text: parent.label
+            color: "#FFFFFF"
+            font.family: Theme.sans
+            font.pixelSize: 10
+            font.weight: Font.Bold
+            font.letterSpacing: 0.5
+        }
+    }
+
+    Item {
+        id: thumb
+        x: 2
+        y: 2
+        width: parent.width - 4
+        height: Math.round(width * 9 / 16)
+
+        VideoView {
+            anchors.fill: parent
+            inputId: card.inputId
+            compact: true
+        }
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.margins: 6
+            width: 20
+            height: 20
+            radius: 4
+            color: "#CC0B0C0F"
+            Text {
+                anchors.centerIn: parent
+                text: card.number
+                color: Theme.text
+                font.family: Theme.mono
+                font.pixelSize: 11
+                font.weight: Font.DemiBold
+            }
+        }
+
+        Tag {
+            visible: card.isProgram || card.isPreview
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: 6
+            label: card.isProgram ? qsTr("PROGRAM") : qsTr("PREVIEW")
+            fill: card.isProgram ? Theme.programLabel : Theme.previewLabel
+        }
+
+        TapHandler {
+            onTapped: App.switcher.selectPreview(card.inputId)
+            onDoubleTapped: {
+                App.switcher.selectPreview(card.inputId)
+                App.switcher.quickPlay()
+            }
+        }
+
+        HoverHandler { cursorShape: Qt.PointingHandCursor }
+    }
+
+    ColumnLayout {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: thumb.bottom
+        anchors.bottom: parent.bottom
+        anchors.margins: 8
+        anchors.topMargin: 6
+        spacing: 6
+
+        Column {
+            Layout.fillWidth: true
+            spacing: 1
+
+            Text {
+                width: parent.width
+                text: card.name
+                color: Theme.text
+                font.family: Theme.sans
+                font.pixelSize: 13
+                font.weight: Font.DemiBold
+                elide: Text.ElideRight
+            }
+            Text {
+                width: parent.width
+                text: card.detail
+                color: Theme.textSecondary
+                font.family: Theme.sans
+                font.pixelSize: 11
+                elide: Text.ElideRight
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 3
+
+            Repeater {
+                model: 4
+
+                delegate: TButton {
+                    required property int index
+                    readonly property bool active: App.overlays.channels[index] === card.inputId
+
+                    implicitWidth: 20
+                    implicitHeight: 20
+                    leftPadding: 0
+                    rightPadding: 0
+                    textSize: 10
+                    text: index + 1
+                    fill: active ? Theme.primary : Theme.button
+                    stroke: active ? Theme.accent : Theme.fieldBorder
+                    ink: active ? "#FFFFFF" : Theme.textButton
+                    Accessible.name: (active ? qsTr("Tirar %1 do overlay %2") : qsTr("Colocar %1 no overlay %2")).arg(card.name).arg(index + 1)
+                    onClicked: App.overlays.toggle(index, card.inputId)
+                }
+            }
+
+            Item { Layout.fillWidth: true }
+
+            TButton {
+                implicitWidth: 22
+                implicitHeight: 20
+                leftPadding: 0
+                rightPadding: 0
+                textSize: 10
+                text: card.muted ? "×" : "♪"
+                fill: card.muted ? Theme.dangerBg : Theme.button
+                stroke: card.muted ? Theme.dangerBorder : Theme.fieldBorder
+                ink: card.muted ? Theme.dangerText : Theme.textButton
+                Accessible.name: (card.muted ? qsTr("Tirar mudo de %1") : qsTr("Mutar %1")).arg(card.name)
+                onClicked: App.inputs.toggleMute(card.inputId)
+            }
+
+            TButton {
+                implicitWidth: 34
+                implicitHeight: 20
+                leftPadding: 0
+                rightPadding: 0
+                textSize: 10
+                text: qsTr("Cut")
+                fill: Theme.dangerBg
+                stroke: Theme.dangerBorder
+                ink: Theme.dangerText
+                enabled: !card.isProgram && !App.switcher.transitioning
+                Accessible.name: qsTr("Cortar %1 direto para o program").arg(card.name)
+                onClicked: App.switcher.cutDirect(card.inputId)
+            }
+        }
+    }
+}

@@ -1,0 +1,103 @@
+#include "AppController.h"
+
+#include "AudioModel.h"
+#include "Engine.h"
+#include "GroupModel.h"
+#include "InputFilterModel.h"
+#include "InputModel.h"
+#include "OutputController.h"
+#include "OverlayController.h"
+#include "PerformanceStats.h"
+#include "SwitcherController.h"
+
+#include <QJSEngine>
+
+namespace take {
+
+namespace {
+AppController *s_instance = nullptr;
+}
+
+AppController::AppController(Engine *engine, QObject *parent)
+    : QObject(parent)
+    , m_engine(engine)
+    , m_inputs(new InputModel(this))
+    , m_visibleInputs(new InputFilterModel(this))
+    , m_groups(new GroupModel(m_inputs, this))
+    , m_audio(new AudioModel(this))
+    , m_switcher(new SwitcherController(engine, m_inputs, this))
+    , m_overlays(new OverlayController(engine, m_inputs, this))
+    , m_output(new OutputController(engine, this))
+    , m_stats(new PerformanceStats(engine, this))
+{
+    Q_ASSERT(engine);
+
+    m_visibleInputs->setSourceModel(m_inputs);
+
+    // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra.
+    connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
+    connect(m_audio, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
+    connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
+}
+
+AppController::~AppController()
+{
+    if (s_instance == this)
+        s_instance = nullptr;
+}
+
+AppController *AppController::create(QQmlEngine *, QJSEngine *)
+{
+    Q_ASSERT_X(s_instance, "AppController::create", "chame setInstance() antes de carregar o QML");
+    QJSEngine::setObjectOwnership(s_instance, QJSEngine::CppOwnership);
+    return s_instance;
+}
+
+void AppController::setInstance(AppController *instance)
+{
+    s_instance = instance;
+}
+
+void AppController::openProject(const Project &project)
+{
+    m_projectName = project.name;
+    m_format = project.format;
+
+    // Ordem importa: os modelos primeiro (os controladores validam ids contra eles),
+    // depois o motor, depois o estado do switcher.
+    m_inputs->setInputs(project.inputs);
+    m_groups->setGroups(project.groups);
+    m_audio->setChannels(project.audioChannels);
+    m_engine->loadProject(project);
+    m_switcher->reset(project.program, project.preview);
+    m_overlays->reset(project.overlays);
+
+    setCurrentGroup({});
+    setSearchText({});
+    emit projectChanged();
+}
+
+QString AppController::engineName() const
+{
+    return m_engine ? m_engine->name() : QString();
+}
+
+void AppController::setCurrentGroup(const QString &groupKey)
+{
+    if (m_currentGroup == groupKey)
+        return;
+    m_currentGroup = groupKey;
+    m_visibleInputs->setGroup(groupKey);
+    emit currentGroupChanged();
+}
+
+void AppController::setSearchText(const QString &text)
+{
+    if (m_searchText == text)
+        return;
+    m_searchText = text;
+    m_visibleInputs->setSearch(text);
+    emit searchTextChanged();
+}
+
+} // namespace take

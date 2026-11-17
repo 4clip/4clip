@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações — Atalhos e controladores</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Configurações" style="width: 1280px; height: 820px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #23262E">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BA1AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+    <strong style="font-size: 16px; font-weight: 600">Configurações</strong>
+    <span style="color: #9BA1AC">Culto de domingo</span>
+    <span style="flex: 1 1 auto"></span>
+    <label style="display: flex; align-items: center; gap: 8px; width: 280px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #0E1013; color: #9BA1AC">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar configuração</span>
+      <input type="search" placeholder="Buscar configuração…" style="flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: #E6E8EC; font: inherit; outline: none">
+    </label>
+    <button aria-label="Fechar configurações" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <nav aria-label="Seções das configurações" style="width: 240px; flex: 0 0 auto; box-sizing: border-box; background: #101216; border-right: 1px solid #23262E; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="12">
+        <a href="{{n.href}}" aria-current="{{n.cur}}" style="display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 7px; text-decoration: none; font-weight: {{n.fw}}; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}</a>
+      </sc-for>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-start; gap: 16px">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 18px; font-weight: 600">Atalhos e controladores</h1>
+          <span style="color: #9BA1AC; max-width: 640px; line-height: 1.5">Ligue teclas, botões do Stream Deck, pads MIDI e X-keys às funções do Take. Atalhos funcionam mesmo com o Take em segundo plano.</span>
+        </div>
+        <button onClick="{{recordNew}}" style="flex: 0 0 auto; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">
+          <span style="width: 10px; height: 10px; border-radius: 5px; background: #FFFFFF"></span>
+          Gravar atalho
+        </button>
+      </div>
+
+      <sc-if value="{{recording}}" hint-placeholder-val="{{false}}">
+        <div role="status" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 9px; background: #17233D; border: 1px solid #4F8BFF">
+          <span style="width: 40px; height: 40px; flex: 0 0 auto; border-radius: 9px; border: 2px dashed #8AB4FF; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg>
+          </span>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+            <strong style="font-size: 14px; font-weight: 600; color: #FFFFFF">Pressione uma tecla…</strong>
+            <span style="font-size: 12px; color: #B5CEFF">{{recordFor}} Também vale um botão do Stream Deck, pad MIDI ou tecla do X-keys. Esc cancela.</span>
+          </div>
+          <button onClick="{{simulate}}" style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Simular F6</button>
+          <button onClick="{{cancelRec}}" style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Cancelar</button>
+        </div>
+      </sc-if>
+
+      <section aria-label="Atalhos" style="display: flex; flex-direction: column; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33; overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #262A33">
+          <label style="display: flex; align-items: center; gap: 8px; width: 320px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #0E1013; color: #9BA1AC">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar função</span>
+            <input type="search" value="{{query}}" onChange="{{setQuery}}" placeholder="Buscar função (ex.: estrofe, overlay)" style="flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: #E6E8EC; font: inherit; outline: none">
+          </label>
+          <span style="font-size: 12px; color: #9BA1AC">{{countLabel}}</span>
+          <span style="flex: 1 1 auto"></span>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #C9CDD4">
+            Mostrar
+            <select style="height: 32px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+              <option>Todos os dispositivos</option>
+              <option>Só teclado</option>
+              <option>Só Stream Deck</option>
+              <option>Só MIDI</option>
+              <option>Só X-keys</option>
+            </select>
+          </label>
+        </div>
+        <div style="display: grid; grid-template-columns: 190px minmax(0, 1fr) 190px 170px 116px; gap: 12px; padding: 8px 14px; background: #14161B; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #9BA1AC">
+          <span>TECLA OU CONTROLE</span><span>FUNÇÃO</span><span>INPUT ALVO</span><span>SOMENTE NO PRESET</span><span></span>
+        </div>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+          <div style="display: grid; grid-template-columns: 190px minmax(0, 1fr) 190px 170px 116px; gap: 12px; align-items: center; padding: 0 14px; min-height: 48px; border-top: 1px solid #23262E; background: {{r.bg}}">
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+              <sc-if value="{{r.isRec}}" hint-placeholder-val="{{false}}">
+                <span style="height: 28px; padding: 0 10px; border-radius: 6px; border: 1.5px dashed #8AB4FF; color: #B5CEFF; font-size: 12px; font-weight: 600; display: flex; align-items: center">pressione uma tecla…</span>
+              </sc-if>
+              <sc-for list="{{r.keys}}" as="k" hint-placeholder-count="2">
+                <span style="min-width: 28px; height: 28px; padding: 0 8px; box-sizing: border-box; border-radius: 6px; border: 1px solid #3A3F4A; border-bottom-width: 3px; background: #23262E; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{k}}</span>
+              </sc-for>
+              <sc-if value="{{r.hasDev}}" hint-placeholder-val="{{false}}">
+                <span style="height: 28px; padding: 0 8px; border-radius: 6px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.devDot}}"></span>{{r.dev}}</span>
+              </sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+              <span style="font-weight: 600">{{r.fn}}</span>
+              <span style="font-size: 11.5px; color: #9BA1AC">{{r.hint}}</span>
+            </span>
+            <span style="color: {{r.inputFg}}">{{r.input}}</span>
+            <span style="display: flex">
+              <span style="height: 24px; padding: 0 8px; border-radius: 5px; border: 1px solid {{r.presetBd}}; background: {{r.presetBg}}; color: {{r.presetFg}}; font-size: 11.5px; font-weight: 600; display: flex; align-items: center">{{r.preset}}</span>
+            </span>
+            <span style="display: flex; justify-content: flex-end; gap: 6px">
+              <button onClick="{{r.record}}" style="height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 11.5px; font-weight: 600">Gravar</button>
+              <button onClick="{{r.remove}}" aria-label="Remover atalho {{r.fn}}" style="width: 30px; height: 30px; border-radius: 6px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
+              </button>
+            </span>
+          </div>
+        </sc-for>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+          <div style="padding: 20px 14px; border-top: 1px solid #23262E; color: #9BA1AC">Nenhum atalho para “{{query}}”. Use “Gravar atalho” para criar um.</div>
+        </sc-if>
+      </section>
+
+      <section aria-label="Controladores detectados" style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="flex: 1 1 auto; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">CONTROLADORES DETECTADOS</span>
+          <button onClick="{{rescan}}" style="height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">{{rescanLabel}}</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{devices}}" as="d" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span style="width: 36px; height: 36px; flex: 0 0 auto; border-radius: 8px; background: #1E2128; color: #9BA1AC; display: flex; align-items: center; justify-content: center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M6 9h2M11 9h2M16 9h2M6 14h2M11 14h2M16 14h2"></path></svg>
+                </span>
+                <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <strong style="font-weight: 600">{{d.name}}</strong>
+                  <span style="font-size: 11.5px; color: #9BA1AC">{{d.model}}</span>
+                </div>
+              </div>
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: {{d.stFg}}"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{d.stDot}}"></span>{{d.status}}</span>
+              <span style="font-size: 12px; color: #9BA1AC; line-height: 1.45">{{d.detail}}</span>
+              <button style="align-self: flex-start; height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">{{d.action}}</button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid #23262E">
+    <button style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Restaurar padrões</button>
+    <span style="font-size: 12px; color: #9BA1AC">Atalhos sem preset valem em qualquer projeto.</span>
+    <span style="flex: 1 1 auto"></span>
+    <button style="height: 40px; padding: 0 18px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Cancelar</button>
+    <button style="height: 40px; padding: 0 20px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Salvar</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      query: '',
+      rec: null,
+      removed: {},
+      overrides: {},
+      added: [],
+      scanned: false
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const navDefs = [
+      ['Geral', 'SettingsGeneral'], ['Vídeo e saída', 'SettingsGeneral'], ['Áudio', 'SettingsAudio'], ['Transmissão', 'Streaming'],
+      ['Contas conectadas', 'YouTubeConnect'], ['Gravação', 'Recording'], ['Saídas externas e multiview', 'Outputs'],
+      ['Atalhos e controladores', 'Shortcuts'], ['Webhooks', 'Webhooks'], ['API e WebSocket', 'ApiWebsocket'],
+      ['Abas de inputs', 'TabsManage'], ['Presets', 'PresetsHome']
+    ];
+    const nav = navDefs.map(([label, file]) => {
+      const on = label === 'Atalhos e controladores';
+      return { label, href: file + '.dc.html', cur: on ? 'page' : 'false', bg: on ? '#17233D' : 'transparent', fg: on ? '#FFFFFF' : '#C9CDD4', fw: on ? 600 : 500 };
+    });
+
+    const base = [
+      { id: 'cut', keys: ['Espaço'], fn: 'Cut', hint: 'Troca preview e program na hora', input: 'Input do preview' },
+      { id: 'fade', keys: ['Enter'], fn: 'Fade', hint: 'Transição suave de 500 ms', input: 'Input do preview' },
+      { id: 'qp1', keys: ['F1'], fn: 'Quick Play', hint: 'Coloca o input no ar com a transição padrão', input: '1 · Câmera Púlpito' },
+      { id: 'qp2', keys: ['F2'], fn: 'Quick Play', hint: 'Coloca o input no ar com a transição padrão', input: '2 · Câmera Geral' },
+      { id: 'ov1', keys: ['Ctrl', '1'], fn: 'Overlay 1 liga/desliga', hint: 'Entra com fade de 300 ms', input: '8 · Lower third pregador' },
+      { id: 'slide', keys: ['→'], fn: 'Próximo slide', hint: 'Avança o PDF ou PowerPoint', input: '10 · Slides dos avisos' },
+      { id: 'estrofe', keys: ['Page Down'], fn: 'Próxima estrofe', hint: 'No fim do hino, não faz nada', input: '5 · Hinário', preset: 'Culto de domingo' },
+      { id: 'estrofeMidi', keys: [], dev: 'MIDI · nota C3 (canal 1)', devDot: '#22C55E', fn: 'Próxima estrofe', hint: 'Pedal do tecladista', input: '5 · Hinário', preset: 'Culto de domingo' },
+      { id: 'ftb', keys: [], dev: 'Stream Deck · botão 15', devDot: '#22C55E', fn: 'FTB (tela preta)', hint: 'Escurece tudo; aperte de novo para voltar', input: '—' },
+      { id: 'live', keys: ['Ctrl', 'Shift', 'L'], fn: 'Iniciar transmissão', hint: 'Pede confirmação antes de entrar ao vivo', input: '—' },
+      { id: 'xk3', keys: [], dev: 'X-keys · tecla 3', devDot: '#7D8490', fn: 'Quick Play', hint: 'Dispositivo desconectado no momento', input: '6 · Bíblia', preset: 'Culto de quarta' }
+    ];
+    const all = base.concat(s.added);
+    const q = s.query.trim().toLowerCase();
+    const visible = all.filter((r) => !s.removed[r.id] && (!q || (r.fn + ' ' + r.hint + ' ' + r.input).toLowerCase().indexOf(q) >= 0));
+
+    const rows = visible.map((r) => {
+      const isRec = s.rec === r.id;
+      const keys = isRec ? [] : (s.overrides[r.id] || r.keys);
+      const hasDev = !isRec && !!r.dev && !s.overrides[r.id];
+      const scoped = !!r.preset;
+      return {
+        fn: r.fn, hint: r.hint, input: r.input, isRec, keys, hasDev,
+        dev: r.dev || '', devDot: r.devDot || '#7D8490',
+        inputFg: r.input === '—' ? '#7D8490' : '#E6E8EC',
+        preset: scoped ? r.preset : 'Qualquer preset',
+        presetBg: scoped ? '#17233D' : 'transparent',
+        presetBd: scoped ? '#2E4A80' : '#333844',
+        presetFg: scoped ? '#B5CEFF' : '#9BA1AC',
+        bg: isRec ? '#17233D' : 'transparent',
+        record: () => this.setState({ rec: r.id }),
+        remove: () => this.setState({ removed: { ...this.state.removed, [r.id]: true } })
+      };
+    });
+
+    const recRow = all.find((r) => r.id === s.rec);
+    const shown = visible.length;
+
+    const devDefs = [
+      { name: 'Stream Deck XL', model: 'Elgato · 32 botões · USB', status: 'Conectado', stFg: '#4ADE80', stDot: '#22C55E', detail: '18 botões configurados. Os ícones mostram o tally (vermelho no ar, verde no preview).', action: 'Configurar botões' },
+      { name: 'APC mini mk2', model: 'Akai · controlador MIDI · 64 pads, 9 faders', status: 'Conectado', stFg: '#4ADE80', stDot: '#22C55E', detail: 'Faders ligados ao mixer de áudio. Use “Gravar” e toque um pad para mapear.', action: 'Mapear MIDI' },
+      { name: 'X-keys XK-24', model: 'P.I. Engineering · 24 teclas', status: s.scanned ? 'Ainda não encontrado' : 'Desconectado', stFg: '#FACC15', stDot: '#EAB308', detail: 'Conecte o cabo USB. Os 4 atalhos dele continuam salvos e voltam a funcionar ao reconectar.', action: 'Ver atalhos dele' }
+    ];
+
+    return {
+      nav,
+      query: s.query,
+      setQuery: (e) => this.setState({ query: e.target.value }),
+      countLabel: shown === 1 ? '1 atalho' : shown + ' atalhos',
+      rows,
+      empty: shown === 0,
+      recording: s.rec !== null,
+      recordFor: recRow ? 'Novo atalho para “' + recRow.fn + '”.' : 'Depois escolha a função.',
+      recordNew: () => {
+        const id = 'novo' + this.state.added.length;
+        this.setState({ added: [...this.state.added, { id, keys: [], fn: 'Nova função', hint: 'Escolha a função depois de gravar', input: '—' }], rec: id, query: '' });
+      },
+      simulate: () => {
+        if (this.state.rec === null) return;
+        this.setState({ overrides: { ...this.state.overrides, [this.state.rec]: ['F6'] }, rec: null });
+      },
+      cancelRec: () => this.setState({ rec: null }),
+      devices: devDefs,
+      rescanLabel: s.scanned ? 'Procurado agora há pouco' : 'Procurar dispositivos',
+      rescan: () => this.setState({ scanned: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular — Inputs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #0B0C0F; color: #E6E8EC; font-family: Inter, system-ui, sans-serif; font-size: 13px; overflow: hidden">
+
+  <header style="flex: 0 0 auto; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 16px; border-bottom: 1px solid #23262E; background: #14161B">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E6E8EC" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="12" cy="12" r="3" fill="#F04438" stroke="none"></circle></svg>
+    <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+      <strong style="font-size: 16px; font-weight: 600">Culto de domingo</strong>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #9BA1AC">
+        <span style="width: 7px; height: 7px; border-radius: 4px; background: #22C55E"></span>
+        <span>MacBook da mídia · <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">12 ms</span></span>
+      </span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <span aria-label="Transmissão ao vivo há 41 minutos" style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 14px; background: #3A1D1D; border: 1px solid #7A2E2E; font-size: 11px; font-weight: 700; letter-spacing: 0.6px">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #F04438"></span>
+      <span>AO VIVO</span>
+      <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; color: #E6E8EC">41:58</span>
+    </span>
+  </header>
+
+  <main style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+
+    <section aria-label="Preview e Program" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <div style="display: flex; align-items: center; gap: 6px">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #22C55E"></span>
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PREVIEW</span>
+        </div>
+        <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 2px solid #22C55E; background: {{pv.thumbBg}}; color: {{pv.iconFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+          <sc-if value="{{pv.isCam}}" hint-placeholder-val="{{false}}">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14"></path><rect x="3" y="6" width="12" height="12" rx="2"></rect></svg>
+          </sc-if>
+          <sc-if value="{{pv.isText}}" hint-placeholder-val="{{true}}">
+            <span style="font-size: 8.5px; letter-spacing: 0.8px; color: #9DB2D6; text-transform: uppercase">{{pv.title}}</span>
+            <span style="font-size: 10px; font-weight: 600; color: #FFFFFF; padding: 0 8px; text-align: center">{{pv.line1}}</span>
+          </sc-if>
+          <sc-if value="{{pv.isMedia}}" hint-placeholder-val="{{false}}">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg>
+          </sc-if>
+        </div>
+        <span style="font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pv.id}} · {{pv.name}}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <div style="display: flex; align-items: center; gap: 6px">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #F04438"></span>
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PROGRAM</span>
+        </div>
+        <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 2px solid #F04438; background: {{pg.thumbBg}}; color: {{pg.iconFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+          <sc-if value="{{pg.isCam}}" hint-placeholder-val="{{true}}">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14"></path><rect x="3" y="6" width="12" height="12" rx="2"></rect></svg>
+          </sc-if>
+          <sc-if value="{{pg.isText}}" hint-placeholder-val="{{false}}">
+            <span style="font-size: 8.5px; letter-spacing: 0.8px; color: #9DB2D6; text-transform: uppercase">{{pg.title}}</span>
+            <span style="font-size: 10px; font-weight: 600; color: #FFFFFF; padding: 0 8px; text-align: center">{{pg.line1}}</span>
+          </sc-if>
+          <sc-if value="{{pg.isMedia}}" hint-placeholder-val="{{false}}">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg>
+          </sc-if>
+          <div style="position: absolute; left: 6px; bottom: 6px; display: flex; gap: 4px">
+            <sc-for list="{{ovBadges}}" as="ob" hint-placeholder-count="2">
+              <span style="height: 16px; padding: 0 5px; border-radius: 4px; background: #0B0D12; border: 1px solid #2C3342; color: #B5CEFF; font-size: 9px; font-weight: 700; display: flex; align-items: center">OV{{ob.n}}</span>
+            </sc-for>
+          </div>
+          <sc-if value="{{ftb}}" hint-placeholder-val="{{false}}">
+            <div style="position: absolute; inset: 0; background: #000; display: flex; align-items: center; justify-content: center">
+              <span style="font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #9BA1AC">FADE TO BLACK</span>
+            </div>
+          </sc-if>
+        </div>
+        <span style="font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pg.id}} · {{pg.name}}</span>
+      </div>
+    </section>
+
+    <section aria-label="Transições" style="display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 8px">
+      <button onClick="{{quickPlay}}" style="height: 56px; border-radius: 10px; border: 1px solid #2F6B45; background: #163222; color: #D6F5E1; font-size: 13px; font-weight: 600">Quick Play</button>
+      <button onClick="{{cut}}" style="height: 56px; border-radius: 10px; border: 1px solid #3A3F4A; background: #262A33; color: #FFFFFF; font-size: 17px; font-weight: 700; letter-spacing: 1px">CUT</button>
+      <button onClick="{{fade}}" style="height: 56px; border-radius: 10px; border: 0; background: #3B6FE0; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+        <span style="font-size: 17px; font-weight: 700; letter-spacing: 1px">FADE</span>
+        <span style="font-size: 10.5px; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #DCE8FF">0.5 s</span>
+      </button>
+    </section>
+    <span style="font-size: 12px; color: #9BA1AC; margin-top: -4px">{{statusLine}}</span>
+
+    <div role="group" aria-label="Abas de inputs" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+        <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="flex: 0 0 auto; height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px">
+          <span>{{t.name}}</span>
+          <span style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace; color: {{t.countFg}}">{{t.count}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <span style="font-size: 12px; color: #9BA1AC; margin-top: -4px">Toque no input para mandar ao preview. “Cut” manda direto ao ar.</span>
+
+    <section aria-label="Inputs" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{inputs}}" as="item" hint-placeholder-count="6">
+        <article style="display: flex; flex-direction: column; background: #1A1D23; border-radius: 9px; border: 2px solid {{item.border}}; overflow: hidden">
+          <button onClick="{{item.select}}" aria-label="Mandar {{item.name}} para o preview" style="position: relative; aspect-ratio: 16 / 9; width: 100%; border: 0; padding: 0; margin: 0; background: {{item.thumbBg}}; color: {{item.iconFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px">
+            <sc-if value="{{item.isCam}}" hint-placeholder-val="{{true}}">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14"></path><rect x="3" y="6" width="12" height="12" rx="2"></rect></svg>
+            </sc-if>
+            <sc-if value="{{item.isText}}" hint-placeholder-val="{{false}}">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg>
+            </sc-if>
+            <sc-if value="{{item.isMedia}}" hint-placeholder-val="{{false}}">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg>
+            </sc-if>
+            <span style="position: absolute; top: 6px; left: 6px; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 5px; background: #0B0C0F; color: #E6E8EC; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{item.id}}</span>
+            <sc-if value="{{item.hasTally}}" hint-placeholder-val="{{false}}">
+              <span style="position: absolute; top: 6px; right: 6px; height: 22px; padding: 0 7px; border-radius: 5px; background: {{item.tallyBg}}; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; display: flex; align-items: center">{{item.tally}}</span>
+            </sc-if>
+          </button>
+          <div style="display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 10px">
+            <div style="display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0">
+              <span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{item.name}}</span>
+              <span style="font-size: 11.5px; color: #9BA1AC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{item.type}}</span>
+            </div>
+            <button onClick="{{item.cut}}" aria-label="Cortar {{item.name}} direto para o program" style="flex: 0 0 auto; width: 48px; height: 44px; border-radius: 7px; border: 1px solid #5A2A2A; background: #2A1717; color: #FFB4AB; font-size: 12.5px; font-weight: 700; padding: 0">Cut</button>
+          </div>
+        </article>
+      </sc-for>
+    </section>
+  </main>
+
+  <section aria-label="Overlays e FTB" style="flex: 0 0 auto; display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid #23262E; background: #101216">
+    <sc-for list="{{overlays}}" as="ov" hint-placeholder-count="4">
+      <button onClick="{{ov.toggle}}" aria-pressed="{{ov.on}}" aria-label="{{ov.label}}" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 6px; border-radius: 8px; border: 1px solid {{ov.bd}}; background: {{ov.bg}}; color: #E6E8EC; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; text-align: left">
+        <span style="font-size: 11px; font-weight: 700">OV {{ov.n}}</span>
+        <span style="width: 100%; font-size: 10.5px; color: {{ov.sub}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ov.name}}</span>
+      </button>
+    </sc-for>
+    <button onClick="{{toggleFtb}}" aria-pressed="{{ftb}}" aria-label="Fade to black: escurecer a saída" style="flex: 0 0 56px; height: 48px; border-radius: 8px; border: 1px solid {{ftbBd}}; background: {{ftbBg}}; color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; padding: 0">FTB</button>
+  </section>
+
+  <nav aria-label="Navegação do app" style="flex: 0 0 auto; display: flex; height: 72px; padding: 6px 8px 10px; box-sizing: border-box; border-top: 1px solid #23262E; background: #14161B">
+    <a href="MobileInputs.dc.html" aria-current="page" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #B5CEFF; font-size: 11px; font-weight: 600">
+      <span style="width: 56px; height: 30px; border-radius: 15px; background: #17233D; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"></rect><rect x="13" y="4" width="8" height="7" rx="1.5"></rect><rect x="3" y="13" width="8" height="7" rx="1.5"></rect><rect x="13" y="13" width="8" height="7" rx="1.5"></rect></svg>
+      </span>
+      <span>Inputs</span>
+    </a>
+    <a href="MobileAudio.dc.html" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #9BA1AC; font-size: 11px; font-weight: 600">
+      <span style="width: 56px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+      </span>
+      <span>Áudio</span>
+    </a>
+    <a href="MobileHymnal.dc.html" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #9BA1AC; font-size: 11px; font-weight: 600">
+      <span style="width: 56px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg>
+      </span>
+      <span>Hinário</span>
+    </a>
+    <a href="MobileConnect.dc.html" style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #9BA1AC; font-size: 11px; font-weight: 600">
+      <span style="width: 56px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"></path><circle cx="12" cy="19.5" r="1"></circle></svg>
+      </span>
+      <span>Conexão</span>
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      preview: 4,
+      program: 1,
+      tab: 'all',
+      last: 'Fade',
+      ftb: false,
+      ovOn: { 1: true, 2: true, 3: false, 4: false }
+    };
+  }
+
+  inputsData() {
+    return [
+      { id: 1, name: 'Câmera Púlpito', kind: 'cam', type: 'Câmera · NDI', tabs: ['cam', 'word'] },
+      { id: 2, name: 'Câmera Geral', kind: 'cam', type: 'Câmera · SDI 1', tabs: ['cam'] },
+      { id: 3, name: 'Câmera Coral', kind: 'cam', type: 'Câmera · SDI 2', tabs: ['cam', 'worship'] },
+      { id: 4, name: 'Hinário', kind: 'text', type: 'Hino 15 · Estrofe 1', tabs: ['worship'], title: 'Hino 15 · Estrofe 1', line1: '[Primeira linha da estrofe]' },
+      { id: 5, name: 'Bíblia', kind: 'text', type: 'Salmo 23', tabs: ['word'], title: 'Salmo 23 · 1', line1: '[Texto do versículo]' },
+      { id: 6, name: 'Vinheta de abertura', kind: 'media', type: 'Vídeo · 00:18', tabs: ['worship', 'notices'] },
+      { id: 7, name: 'Avisos da semana', kind: 'media', type: 'Lista · 6 itens', tabs: ['notices'] },
+      { id: 8, name: 'Slides do culto', kind: 'media', type: 'PDF · 12 páginas', tabs: ['word'] },
+      { id: 9, name: 'Logo da igreja', kind: 'media', type: 'Imagem · PNG', tabs: ['notices'] }
+    ];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const data = this.inputsData();
+    const byId = {};
+    data.forEach((d) => { byId[d.id] = d; });
+    const bgs = { cam: '#181B22', text: '#0E1626', media: '#1B1922' };
+    const fgs = { cam: '#8A909B', text: '#9DB2D6', media: '#8C8799' };
+    const deco = (d) => ({
+      ...d,
+      isCam: d.kind === 'cam',
+      isText: d.kind === 'text',
+      isMedia: d.kind === 'media',
+      title: d.title || '',
+      line1: d.line1 || '',
+      thumbBg: bgs[d.kind],
+      iconFg: fgs[d.kind]
+    });
+    const swap = (name) => () => {
+      const st = this.state;
+      this.setState({ program: st.preview, preview: st.program, last: name });
+    };
+
+    const tabData = [
+      { id: 'all', name: 'Todos' },
+      { id: 'cam', name: 'Câmeras' },
+      { id: 'worship', name: 'Louvor' },
+      { id: 'word', name: 'Palavra' },
+      { id: 'notices', name: 'Avisos' }
+    ];
+    const inTab = (d, t) => t === 'all' || d.tabs.indexOf(t) >= 0;
+    const tabs = tabData.map((t) => {
+      const on = s.tab === t.id;
+      return {
+        ...t,
+        on,
+        count: data.filter((d) => inTab(d, t.id)).length,
+        bg: on ? '#17233D' : '#1E2128',
+        bd: on ? '#4F8BFF' : '#333844',
+        fg: on ? '#FFFFFF' : '#C9CDD4',
+        countFg: on ? '#B5CEFF' : '#9BA1AC',
+        pick: () => this.setState({ tab: t.id })
+      };
+    });
+
+    const inputs = data.filter((d) => inTab(d, s.tab)).map((d) => {
+      const onPg = d.id === s.program;
+      const onPv = d.id === s.preview;
+      return {
+        ...deco(d),
+        border: onPg ? '#F04438' : onPv ? '#22C55E' : '#262A33',
+        hasTally: onPg || onPv,
+        tally: onPg ? 'PROGRAM' : 'PREVIEW',
+        tallyBg: onPg ? '#C8261B' : '#15803D',
+        select: () => this.setState({ preview: d.id }),
+        cut: () => this.setState({ program: d.id, last: 'Cut direto' })
+      };
+    });
+
+    const ovAssign = { 1: 5, 2: 9, 3: 7, 4: null };
+    const overlays = [1, 2, 3, 4].map((n) => {
+      const id = ovAssign[n];
+      const on = !!id && !!s.ovOn[n];
+      const name = id ? byId[id].name : 'Vazio';
+      return {
+        n,
+        on,
+        name,
+        label: id ? 'Overlay ' + n + ', ' + name + (on ? ', no ar. Toque para tirar' : ', fora do ar. Toque para colocar') : 'Overlay ' + n + ' vazio',
+        bg: on ? '#17233D' : '#1E2128',
+        bd: on ? '#4F8BFF' : '#333844',
+        sub: on ? '#B5CEFF' : '#9BA1AC',
+        toggle: () => {
+          if (!id) return;
+          const o = { ...this.state.ovOn };
+          o[n] = !o[n];
+          this.setState({ ovOn: o });
+        }
+      };
+    });
+    const ovBadges = overlays.filter((o) => o.on).map((o) => ({ n: o.n }));
+
+    const pv = deco(byId[s.preview]);
+    const pg = deco(byId[s.program]);
+
+    return {
+      pv,
+      pg,
+      tabs,
+      inputs,
+      overlays,
+      ovBadges,
+      ftb: s.ftb,
+      statusLine: s.ftb ? 'Saída escurecida (FTB). Toque em FTB para voltar.' : 'Última transição: ' + s.last + ' · no ar: ' + pg.name,
+      quickPlay: swap('Quick Play'),
+      cut: swap('Cut'),
+      fade: swap('Fade'),
+      toggleFtb: () => this.setState({ ftb: !this.state.ftb }),
+      ftbBg: s.ftb ? '#C8261B' : '#1E2128',
+      ftbBd: s.ftb ? '#F04438' : '#333844'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adicionar título</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Adicionar input: Título e lower third" style="width: 1120px; height: 760px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 20px; border-bottom: 1px solid #23262E; box-sizing: border-box">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"></path></svg>
+    </span>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <strong style="font-size: 16px; font-weight: 600">Adicionar input</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Título e lower third · textos e gráficos por cima da câmera</span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" aria-label="Fechar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+    <nav aria-label="Tipos de input" style="width: 220px; flex: 0 0 auto; box-sizing: border-box; background: #101216; border-right: 1px solid #23262E; padding: 12px 10px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
+      <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #7D8490">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input type="search" aria-label="Buscar tipo de input" placeholder="Buscar tipo" style="flex: 1 1 auto; min-width: 0; height: 32px; border: 0; background: transparent; color: #E6E8EC; font: inherit; outline-offset: 0">
+      </label>
+      <a href="AddInput.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9BA1AC" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg>
+        <span>Todos os tipos</span>
+      </a>
+      <sc-for list="{{rail}}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 1px">
+          <span style="padding: 2px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">{{g.title}}</span>
+          <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+            <a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; background: {{it.bg}}; color: {{it.fg}}; font-weight: {{it.fw}}; text-decoration: none">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{it.ic}}; flex: 0 0 auto"><path d="{{it.d}}"></path></svg>
+              <span>{{it.label}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 20px; box-sizing: border-box; display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 20px; align-content: start">
+
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">MODELOS</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{tpls}}" as="tp" hint-placeholder-count="6">
+            <button onClick="{{tp.pick}}" aria-pressed="{{tp.on}}" style="display: flex; flex-direction: column; gap: 6px; padding: 5px 5px 8px; border-radius: 9px; border: 2px solid {{tp.bd}}; background: {{tp.bg}}; color: #E6E8EC; text-align: left">
+              <span aria-hidden="true" style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 5px; background: #181B22; overflow: hidden">
+                <span style="position: absolute; left: {{tp.l}}%; top: {{tp.t}}%; width: {{tp.w}}%; height: {{tp.h}}%; border-radius: 2px; background: {{tp.c}}"></span>
+                <span style="position: absolute; left: {{tp.l2}}%; top: {{tp.t2}}%; width: {{tp.w2}}%; height: 6%; border-radius: 1px; background: #FFFFFFB3"></span>
+              </span>
+              <span style="font-size: 11.5px; font-weight: 600; line-height: 1.3; padding: 0 2px">{{tp.label}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <button style="height: 40px; border-radius: 8px; border: 2px dashed #2E323C; background: transparent; color: #C9CDD4; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Importar modelo HTML
+        </button>
+        <span style="font-size: 11.5px; color: #9BA1AC; line-height: 1.45">Modelos são HTML: importe o seu. Campos marcados no arquivo aparecem aqui para editar.</span>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">CAMPOS · {{tplLabel}}</span>
+          <sc-for list="{{fields}}" as="f" hint-placeholder-count="2">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">{{f.label}}</span>
+              <input type="text" value="{{f.value}}" onChange="{{f.set}}" style="height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: {{f.font}}; font-size: 13px">
+              <span style="font-size: 11.5px; color: #9BA1AC">{{f.hint}}</span>
+            </label>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">APARÊNCIA</span>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Cor principal</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{colors}}" as="c" hint-placeholder-count="5">
+                <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 34px; padding: 0 10px 0 6px; border-radius: 7px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: #C9CDD4; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px">
+                  <span style="width: 20px; height: 20px; border-radius: 4px; background: {{c.sw}}"></span>
+                  {{c.label}}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Fonte</span>
+              <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                <option>Inter (padrão)</option>
+                <option>Montserrat</option>
+                <option>Merriweather</option>
+                <option>Bebas Neue</option>
+                <option>Fontes do sistema…</option>
+              </select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Cor do texto</span>
+              <select value="{{textColor}}" onChange="{{setTextColor}}" style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                <option value="#FFFFFF">Branco</option>
+                <option value="#0B0C0F">Preto</option>
+                <option value="#FDE68A">Amarelo-claro</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ANIMAÇÃO</span>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Entrada</span>
+              <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                <option>Deslizar da esquerda</option>
+                <option>Fade</option>
+                <option>Revelar</option>
+                <option>Nenhuma</option>
+              </select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Saída</span>
+              <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                <option>Fade</option>
+                <option>Deslizar para a esquerda</option>
+                <option>Nenhuma</option>
+              </select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Tempo no ar</span>
+              <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                <option>8 s e sai sozinho</option>
+                <option>5 s e sai sozinho</option>
+                <option>15 s e sai sozinho</option>
+                <option>Até eu tirar</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <sc-if value="{{hasPos}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; gap: 14px; align-items: flex-start">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">POSIÇÃO</span>
+              <div role="group" aria-label="Posição na tela" style="display: grid; grid-template-columns: repeat(3, 36px); gap: 4px; padding: 4px; border-radius: 8px; background: #0E1013; border: 1px solid #333844">
+                <sc-for list="{{positions}}" as="ps" hint-placeholder-count="9">
+                  <button onClick="{{ps.pick}}" aria-pressed="{{ps.on}}" aria-label="{{ps.label}}" style="width: 36px; height: 24px; border-radius: 4px; border: 1px solid {{ps.bd}}; background: {{ps.bg}}; padding: 0"></button>
+                </sc-for>
+              </div>
+            </div>
+            <span style="flex: 1 1 auto; font-size: 11.5px; color: #9BA1AC; line-height: 1.45; padding-top: 22px">Posição atual: <strong style="color: #E6E8EC">{{posLabel}}</strong>. A margem de segurança de 5% é respeitada para não cortar na TV ou no telão.</span>
+          </div>
+        </sc-if>
+      </section>
+    </main>
+
+    <aside aria-label="Preview e opções do input" style="width: 300px; flex: 0 0 auto; box-sizing: border-box; border-left: 1px solid #23262E; padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 8px; height: 8px; border-radius: 4px; background: #22C55E"></span>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PREVIEW AO VIVO</span>
+        <span style="flex: 1 1 auto"></span>
+        <span style="font-size: 11.5px; color: #9BA1AC">sobre Câmera Púlpito</span>
+      </div>
+      <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid #262A33; background: #181B22">
+        <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #3A3F4A">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M3 6h12v12H3z"></path></svg>
+        </span>
+        <div style="position: absolute; left: {{pv.l}}%; top: {{pv.t}}%; width: {{pv.w}}%; height: {{pv.h}}%; box-sizing: border-box; padding: 4px 8px; border-radius: {{pv.r}}px; background: {{color}}; color: {{textColor}}; display: flex; flex-direction: column; justify-content: center; align-items: {{pv.align}}; text-align: {{pv.talign}}; gap: 1px; overflow: hidden">
+          <span style="font-size: {{pv.s1}}px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-family: {{pv.f1}}">{{pv.l1}}</span>
+          <span style="font-size: {{pv.s2}}px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-family: {{pv.f2}}">{{pv.l2}}</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <button style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Testar entrada</button>
+        <button style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">Testar saída</button>
+      </div>
+
+      <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 12px">
+        <sc-for list="{{info}}" as="i" hint-placeholder-count="4">
+          <dt style="color: #9BA1AC">{{i.k}}</dt>
+          <dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace">{{i.v}}</dd>
+        </sc-for>
+      </dl>
+
+      <div style="height: 1px; background: #23262E"></div>
+
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Nome do input</span>
+        <input type="text" value="{{name}}" onChange="{{setName}}" style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Adicionar à aba</span>
+        <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+          <option>Palavra</option>
+          <option>Todos</option>
+          <option>Câmeras</option>
+          <option>Louvor</option>
+          <option>Avisos</option>
+        </select>
+      </label>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600">Mandar direto para o preview</span>
+          <span style="font-size: 11.5px; color: #9BA1AC">Fica pronto para o próximo corte</span>
+        </div>
+        <button onClick="{{direct.toggle}}" aria-pressed="{{direct.on}}" aria-label="Mandar direto para o preview" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{direct.track}}">
+          <span style="position: absolute; top: 3px; left: {{direct.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-top: 1px solid #23262E">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8AB4FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+    <span style="font-size: 12px; color: #9BA1AC">Use como Overlay 1–4 para aparecer por cima de qualquer câmera. Os campos podem ser editados durante o culto.</span>
+    <span style="flex: 1 1 auto"></span>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 16px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600; text-decoration: none; display: flex; align-items: center">Cancelar</a>
+    <a href="Main.dc.html" style="height: 40px; padding: 0 18px; box-sizing: border-box; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center">Adicionar input</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tpl: 'lower',
+      name: 'Nome do pregador',
+      nameEdited: false,
+      color: '#3B6FE0',
+      textColor: '#FFFFFF',
+      pos: 'bl',
+      t: { direct: true },
+      fields: {
+        lower: { a: '[Nome do pregador]', b: '[Cargo]' },
+        faixa: { a: '[Texto do aviso]', b: 'Inscrições na secretaria' },
+        full: { a: '[Título]', b: '[Subtítulo]' },
+        countdown: { a: 'O culto começa em', b: '19:00' },
+        clock: { a: '[Nome da igreja]', b: '24 horas' },
+        verse: { a: '[Texto do versículo]', b: '[Referência]' }
+      }
+    };
+  }
+
+  railGroups(cur) {
+    const P = {
+      cam: 'M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M3 6h12v12H3z',
+      screen: 'M3 4h18v12H3zM8 20h8M12 16v4',
+      net: 'M2 8.5a14 14 0 0 1 20 0M5 12a9.5 9.5 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01',
+      video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
+      image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',
+      list: 'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+      slides: 'M3 4h18v12H3zM12 16v5M8 21h8M7 8h6M7 11h9',
+      title: 'M4 7V5h16v2M12 5v14M9 19h6',
+      browser: 'M3 5h18v14H3zM3 9h18M6.5 7h.01M9.5 7h.01',
+      hymnal: 'M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      bible: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM12 8v7M9.5 10.5h5'
+    };
+    const groups = [
+      ['CÂMERAS E CAPTURA', [['AddCamera', 'Câmera', 'cam'], ['AddScreen', 'Captura de tela', 'screen'], ['AddNetwork', 'NDI / SRT / Stream', 'net']]],
+      ['MÍDIA', [['AddVideo', 'Vídeo e áudio', 'video'], ['AddImage', 'Imagem e cor', 'image'], ['AddList', 'Lista / Playlist', 'list']]],
+      ['APRESENTAÇÃO', [['AddSlides', 'Slides PDF / PowerPoint', 'slides'], ['AddTitle', 'Título e lower third', 'title'], ['AddBrowser', 'Navegador', 'browser']]],
+      ['IGREJA', [['AddHymnal', 'Hinário', 'hymnal'], ['AddBible', 'Bíblia', 'bible']]]
+    ];
+    return groups.map(([title, items]) => ({
+      title,
+      items: items.map(([f, label, ic]) => {
+        const on = f === cur;
+        return { href: f + '.dc.html', label, d: P[ic], cur: on ? 'page' : 'false', bg: on ? '#17233D' : 'transparent', fg: on ? '#FFFFFF' : '#C9CDD4', ic: on ? '#8AB4FF' : '#9BA1AC', fw: on ? 600 : 500 };
+      })
+    }));
+  }
+
+  sw(key, label, hint) {
+    const on = !!this.state.t[key];
+    return {
+      label, hint, on,
+      track: on ? '#4F8BFF' : '#3A3F4A',
+      knob: on ? 19 : 3,
+      toggle: () => { const t = { ...this.state.t }; t[key] = !t[key]; this.setState({ t }); }
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const mono = "'JetBrains Mono', ui-monospace, monospace";
+    const sans = 'Inter, system-ui, sans-serif';
+    const defs = {
+      lower: { label: 'Lower third · nome e cargo', name: 'Nome do pregador', w: 52, h: 20, pos: true, mini: [5, 72, 50, 16], f: [['Nome', 'Aparece em destaque, na primeira linha'], ['Cargo', 'Ex.: Pastor titular, Ministro de louvor']] },
+      faixa: { label: 'Faixa de aviso', name: 'Faixa de aviso', w: 100, h: 12, pos: true, mini: [0, 84, 100, 12], f: [['Texto do aviso', 'Rola da direita para a esquerda'], ['Complemento', 'Opcional, aparece depois do aviso']] },
+      full: { label: 'Tela cheia com texto', name: 'Tela de texto', w: 100, h: 100, pos: false, mini: [0, 0, 100, 100], f: [['Título', 'Texto principal, centralizado'], ['Subtítulo', 'Linha menor abaixo do título']] },
+      countdown: { label: 'Contador regressivo', name: 'Contagem regressiva', w: 34, h: 26, pos: true, mini: [60, 8, 34, 28], f: [['Texto acima do contador', 'Ex.: O culto começa em'], ['Contar até (horário)', 'Formato 24 h. Ao zerar, o contador some sozinho']] },
+      clock: { label: 'Relógio', name: 'Relógio', w: 26, h: 18, pos: true, mini: [70, 8, 24, 18], f: [['Rótulo', 'Opcional, aparece acima da hora'], ['Formato', '24 horas ou 12 horas']] },
+      verse: { label: 'Versículo do dia', name: 'Versículo do dia', w: 70, h: 32, pos: true, mini: [15, 58, 70, 30], f: [['Texto', 'Cole o texto do versículo'], ['Referência', 'Ex.: Livro capítulo.versículo']] }
+    };
+    const order = ['lower', 'faixa', 'full', 'countdown', 'clock', 'verse'];
+    const tpls = order.map((id) => {
+      const d = defs[id];
+      const on = s.tpl === id;
+      const m = d.mini;
+      return {
+        label: d.label, on,
+        bg: on ? '#17233D' : '#1A1D23',
+        bd: on ? '#4F8BFF' : '#262A33',
+        l: m[0], t: m[1], w: m[2], h: m[3],
+        l2: m[0] + 4, t2: m[1] + m[3] / 2 - 3, w2: Math.max(10, m[2] * 0.6),
+        c: on ? s.color : '#3A4252',
+        pick: () => this.setState({ tpl: id, name: this.state.nameEdited ? this.state.name : d.name })
+      };
+    });
+
+    const cur = defs[s.tpl];
+    const vals = s.fields[s.tpl];
+    const fields = cur.f.map(([label, hint], i) => {
+      const key = i === 0 ? 'a' : 'b';
+      const isMono = (s.tpl === 'countdown' || s.tpl === 'clock') && i === 1;
+      return {
+        label, hint,
+        value: vals[key],
+        font: isMono ? mono : sans,
+        set: (e) => {
+          const all = { ...this.state.fields };
+          all[s.tpl] = { ...all[s.tpl] };
+          all[s.tpl][key] = e.target.value;
+          this.setState({ fields: all });
+        }
+      };
+    });
+
+    const colorDefs = [['#3B6FE0', 'Azul'], ['#8B1E3F', 'Vinho'], ['#15803D', 'Verde'], ['#B45309', 'Âmbar'], ['#23262E', 'Grafite']];
+    const colors = colorDefs.map(([sw, label]) => {
+      const on = s.color === sw;
+      return { sw, label, on, bg: on ? '#17233D' : '#1E2128', bd: on ? '#4F8BFF' : '#333844', pick: () => this.setState({ color: sw }) };
+    });
+
+    const posNames = { tl: 'Superior esquerda', tc: 'Superior centro', tr: 'Superior direita', ml: 'Meio esquerda', mc: 'Centro', mr: 'Meio direita', bl: 'Inferior esquerda', bc: 'Inferior centro', br: 'Inferior direita' };
+    const positions = Object.keys(posNames).map((id) => {
+      const on = s.pos === id;
+      return { label: posNames[id], on, bg: on ? '#4F8BFF' : '#1E2128', bd: on ? '#8AB4FF' : '#333844', pick: () => this.setState({ pos: id }) };
+    });
+
+    const row = s.pos[0];
+    const col = s.pos[1];
+    let l = 5, t = 8;
+    const w = cur.w, h = cur.h;
+    if (col === 'c') l = (100 - w) / 2;
+    if (col === 'r') l = 95 - w;
+    if (row === 'm') t = 50 - h / 2;
+    if (row === 'b') t = 92 - h;
+    let r = 4;
+    let align = 'flex-start', talign = 'left';
+    if (s.tpl === 'faixa') { l = 0; t = row === 't' ? 0 : 100 - h; r = 0; }
+    if (s.tpl === 'full') { l = 0; t = 0; r = 0; align = 'center'; talign = 'center'; }
+    if (s.tpl === 'verse' || s.tpl === 'countdown' || s.tpl === 'clock') { align = 'center'; talign = 'center'; }
+
+    let l1 = vals.a, l2 = vals.b, s1 = 11, s2 = 9, f1 = sans, f2 = sans;
+    if (s.tpl === 'faixa') { l1 = vals.a + ' · ' + vals.b; l2 = ''; s1 = 9.5; }
+    if (s.tpl === 'full') { s1 = 16; s2 = 11; }
+    if (s.tpl === 'countdown') { l2 = '04:59'; s1 = 8.5; s2 = 15; f2 = mono; }
+    if (s.tpl === 'clock') { l1 = vals.a; l2 = '19:42'; s1 = 8; s2 = 14; f2 = mono; }
+    if (s.tpl === 'verse') { s1 = 10; s2 = 8.5; }
+
+    return {
+      rail: this.railGroups('AddTitle'),
+      tpls,
+      tplLabel: cur.label.toUpperCase(),
+      fields,
+      colors,
+      color: s.color,
+      textColor: s.textColor,
+      setTextColor: (e) => this.setState({ textColor: e.target.value }),
+      hasPos: cur.pos,
+      positions,
+      posLabel: posNames[s.pos],
+      pv: { l, t, w, h, r, align, talign, l1, l2, s1, s2, f1, f2 },
+      info: [
+        { k: 'Tipo', v: 'Título (HTML)' },
+        { k: 'Modelo', v: cur.label.split(' · ')[0] },
+        { k: 'Resolução', v: '1920×1080' },
+        { k: 'Fundo', v: s.tpl === 'full' ? 'Cor sólida' : 'Transparente' }
+      ],
+      name: s.name,
+      setName: (e) => this.setState({ name: e.target.value, nameEdited: true }),
+      direct: this.sw('direct', '', '')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações — API e WebSocket</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Configurações" style="width: 1280px; height: 820px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #23262E">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BA1AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+    <strong style="font-size: 16px; font-weight: 600">Configurações</strong>
+    <span style="color: #9BA1AC">Culto de domingo</span>
+    <span style="flex: 1 1 auto"></span>
+    <label style="display: flex; align-items: center; gap: 8px; width: 280px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #0E1013; color: #9BA1AC">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar configuração</span>
+      <input type="search" placeholder="Buscar configuração…" style="flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: #E6E8EC; font: inherit; outline: none">
+    </label>
+    <button aria-label="Fechar configurações" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <nav aria-label="Seções das configurações" style="width: 240px; flex: 0 0 auto; box-sizing: border-box; background: #101216; border-right: 1px solid #23262E; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="12">
+        <a href="{{n.href}}" aria-current="{{n.cur}}" style="display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 7px; text-decoration: none; font-weight: {{n.fw}}; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}</a>
+      </sc-for>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-start; gap: 16px">
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 18px; font-weight: 600">API e WebSocket</h1>
+          <span style="color: #9BA1AC; max-width: 640px; line-height: 1.5">Permite que o app de celular, o Stream Deck e outros programas da igreja controlem o Take pela rede local.</span>
+        </div>
+        <button style="flex: 0 0 auto; display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 4px; border: 0; background: transparent; color: #8AB4FF; font-weight: 600; text-decoration: underline">
+          Documentação da API
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+        </button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start">
+        <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+
+          <section aria-label="Servidor WebSocket" style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                <span style="display: flex; align-items: center; gap: 8px">
+                  <strong style="font-size: 14px; font-weight: 600">Servidor WebSocket</strong>
+                  <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: {{ws.stFg}}"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{ws.stDot}}"></span>{{ws.status}}</span>
+                </span>
+                <span style="font-size: 11.5px; color: #9BA1AC">Controle em tempo real: trocar inputs, ligar overlays, mudar estrofes, ler o tally.</span>
+              </div>
+              <button onClick="{{ws.toggle}}" aria-pressed="{{ws.on}}" aria-label="Servidor WebSocket" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{ws.track}}">
+                <span style="position: absolute; top: 3px; left: {{ws.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+              </button>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Endereço para conectar</span>
+                <div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013">
+                  <span style="flex: 1 1 auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; color: #E6E8EC">{{wsAddr}}</span>
+                  <button onClick="{{copyAddr}}" style="height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 11.5px; font-weight: 600">{{addrCopyLabel}}</button>
+                </div>
+                <span style="font-size: 11.5px; color: #9BA1AC">IP deste computador na rede “Igreja-Midia”. Celulares precisam estar na mesma rede.</span>
+              </div>
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Porta</span>
+                <input type="number" value="{{port}}" onChange="{{setPort}}" style="height: 38px; padding: 0 10px; box-sizing: border-box; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; min-width: 0">
+                <span style="font-size: 11.5px; color: #9BA1AC">Padrão 4600</span>
+              </label>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Token de acesso principal</span>
+              <div style="display: flex; gap: 8px; align-items: center">
+                <label style="flex: 1 1 auto; min-width: 0; display: flex">
+                  <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Token de acesso</span>
+                  <input type="text" value="{{tokenShown}}" readonly style="flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px">
+                </label>
+                <button onClick="{{toggleShow}}" aria-pressed="{{showToken}}" style="height: 38px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">{{showLabel}}</button>
+                <button onClick="{{copyToken}}" style="height: 38px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">{{tokenCopyLabel}}</button>
+                <button onClick="{{genToken}}" style="height: 38px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Gerar novo</button>
+              </div>
+              <span style="font-size: 11.5px; color: {{tokenHintFg}}">{{tokenHint}}</span>
+            </div>
+          </section>
+
+          <section aria-label="API HTTP" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                <strong style="font-size: 14px; font-weight: 600">API HTTP</strong>
+                <span style="font-size: 11.5px; color: #9BA1AC">Comandos simples por URL, no estilo da API do vMix. Útil para Companion, planilhas e automações.</span>
+              </div>
+              <button onClick="{{http.toggle}}" aria-pressed="{{http.on}}" aria-label="API HTTP" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{http.track}}">
+                <span style="position: absolute; top: 3px; left: {{http.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+              </button>
+            </div>
+            <sc-if value="{{http.on}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span style="font-size: 12px; font-weight: 600; color: #C9CDD4; width: 70px">Endpoint</span>
+                  <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px">http://192.168.0.10:4601/api/v1</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span style="font-size: 12px; font-weight: 600; color: #C9CDD4; width: 70px">Exemplo</span>
+                  <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9BA1AC; padding: 6px 8px; border-radius: 6px; background: #0E1013; border: 1px solid #333844">GET /api/v1/function?name=Cut&amp;input=2</span>
+                </div>
+              </div>
+            </sc-if>
+          </section>
+
+          <section aria-label="Compatibilidade obs-websocket" style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px">
+              <strong style="font-size: 14px; font-weight: 600">Aceitar clientes do protocolo obs-websocket v5</strong>
+              <span style="font-size: 11.5px; color: #9BA1AC; line-height: 1.5">Apps feitos para o OBS (Touch Portal, plugins de Stream Deck, bots) passam a funcionar com o Take sem mudar nada. Usa a porta <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #C9CDD4">4455</span> e o mesmo token. Cenas do OBS viram inputs.</span>
+            </div>
+            <button onClick="{{obs.toggle}}" aria-pressed="{{obs.on}}" aria-label="Aceitar clientes obs-websocket v5" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{obs.track}}">
+              <span style="position: absolute; top: 3px; left: {{obs.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+            </button>
+          </section>
+
+          <section aria-label="Permissões por token" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                <strong style="font-size: 14px; font-weight: 600">Permissões por token</strong>
+                <span style="font-size: 11.5px; color: #9BA1AC">Dê a cada aparelho só o que ele precisa. Ex.: o Meu Hinário não precisa iniciar a transmissão.</span>
+              </div>
+              <button style="height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 12px; font-weight: 600">+ Novo token</button>
+            </div>
+            <div role="table" aria-label="Permissões" style="display: flex; flex-direction: column; border-radius: 8px; border: 1px solid #262A33; overflow: hidden">
+              <div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 96px); gap: 8px; align-items: center; padding: 8px 12px; background: #14161B; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #9BA1AC">
+                <span role="columnheader">TOKEN</span>
+                <sc-for list="{{scopeNames}}" as="sn" hint-placeholder-count="4">
+                  <span role="columnheader" style="text-align: center">{{sn}}</span>
+                </sc-for>
+              </div>
+              <sc-for list="{{tokens}}" as="t" hint-placeholder-count="4">
+                <div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 96px); gap: 8px; align-items: center; padding: 0 12px; min-height: 48px; border-top: 1px solid #23262E">
+                  <span role="cell" style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+                    <span style="font-weight: 600">{{t.name}}</span>
+                    <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #9BA1AC">{{t.masked}}</span>
+                  </span>
+                  <sc-for list="{{t.scopes}}" as="sc" hint-placeholder-count="4">
+                    <span role="cell" style="display: flex; justify-content: center">
+                      <button onClick="{{sc.toggle}}" role="checkbox" aria-checked="{{sc.on}}" aria-label="{{sc.label}}" style="width: 22px; height: 22px; padding: 0; border-radius: 5px; border: 1.5px solid {{sc.bd}}; background: {{sc.bg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+                        <sc-if value="{{sc.on}}" hint-placeholder-val="{{true}}">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                        </sc-if>
+                      </button>
+                    </span>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <section aria-label="Parear app mobile" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="align-self: stretch; display: flex; flex-direction: column; gap: 2px">
+              <strong style="font-size: 14px; font-weight: 600">Parear app mobile</strong>
+              <span style="font-size: 11.5px; color: #9BA1AC">No app Take Remoto, toque em “Conectar” e aponte a câmera para o código.</span>
+            </div>
+            <div role="img" aria-label="QR code de pareamento" style="padding: 10px; border-radius: 8px; background: #FFFFFF">
+              <div style="display: grid; grid-template-columns: repeat(25, 6px); grid-auto-rows: 6px">
+                <sc-for list="{{qr}}" as="c" hint-placeholder-count="625">
+                  <span style="background: {{c}}"></span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+              <span style="font-size: 12px; color: #9BA1AC">Ou digite o código</span>
+              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 26px; font-weight: 600; letter-spacing: 4px">{{pairCode}}</span>
+              <span style="font-size: 11.5px; color: #9BA1AC">Válido por 5 minutos · permissões do token “App mobile”</span>
+            </div>
+            <button onClick="{{newCode}}" style="height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Gerar outro código</button>
+          </section>
+
+          <section aria-label="Clientes conectados" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <strong style="flex: 1 1 auto; font-size: 14px; font-weight: 600">Conectados agora</strong>
+              <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #12261A; color: #4ADE80; font-size: 11.5px; font-weight: 700; display: flex; align-items: center">{{clientCount}}</span>
+            </div>
+            <sc-if value="{{noClients}}" hint-placeholder-val="{{false}}">
+              <span style="font-size: 12px; color: #9BA1AC">Nenhum aparelho conectado.</span>
+            </sc-if>
+            <sc-for list="{{clients}}" as="cl" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; background: #14161B; border: 1px solid #262A33">
+                <span style="width: 32px; height: 32px; flex: 0 0 auto; border-radius: 7px; background: #1E2128; color: #9BA1AC; display: flex; align-items: center; justify-content: center">
+                  <sc-if value="{{cl.isPhone}}" hint-placeholder-val="{{true}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg>
+                  </sc-if>
+                  <sc-if value="{{cl.isDeck}}" hint-placeholder-val="{{false}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M6 9h2M11 9h2M16 9h2M6 14h2M11 14h2M16 14h2"></path></svg>
+                  </sc-if>
+                  <sc-if value="{{cl.isApp}}" hint-placeholder-val="{{false}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"></path><path d="M9 8h6"></path></svg>
+                  </sc-if>
+                </span>
+                <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-weight: 600">{{cl.name}}</span>
+                  <span style="font-size: 11.5px; color: #9BA1AC"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace">{{cl.ip}}</span> · {{cl.meta}}</span>
+                </div>
+                <button onClick="{{cl.kick}}" style="height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid #5A2A2A; background: #2A1717; color: #FFB4AB; font-size: 11.5px; font-weight: 600">Desconectar</button>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid #23262E">
+    <button style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Restaurar padrões</button>
+    <span style="flex: 1 1 auto"></span>
+    <button style="height: 40px; padding: 0 18px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Cancelar</button>
+    <button style="height: 40px; padding: 0 20px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Salvar</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      ws: true,
+      http: true,
+      obs: false,
+      port: '4600',
+      showToken: false,
+      tokenIdx: 0,
+      tokenCopied: false,
+      addrCopied: false,
+      codeIdx: 0,
+      kicked: {},
+      scopes: {
+        principal: [true, true, true, true],
+        mobile: [true, true, false, true],
+        hinario: [true, true, false, false],
+        deck: [true, true, true, false]
+      }
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const navDefs = [
+      ['Geral', 'SettingsGeneral'], ['Vídeo e saída', 'SettingsGeneral'], ['Áudio', 'SettingsAudio'], ['Transmissão', 'Streaming'],
+      ['Contas conectadas', 'YouTubeConnect'], ['Gravação', 'Recording'], ['Saídas externas e multiview', 'Outputs'],
+      ['Atalhos e controladores', 'Shortcuts'], ['Webhooks', 'Webhooks'], ['API e WebSocket', 'ApiWebsocket'],
+      ['Abas de inputs', 'TabsManage'], ['Presets', 'PresetsHome']
+    ];
+    const nav = navDefs.map(([label, file]) => {
+      const on = label === 'API e WebSocket';
+      return { label, href: file + '.dc.html', cur: on ? 'page' : 'false', bg: on ? '#17233D' : 'transparent', fg: on ? '#FFFFFF' : '#C9CDD4', fw: on ? 600 : 500 };
+    });
+
+    const sw = (key) => {
+      const on = !!s[key];
+      return { on, track: on ? '#4F8BFF' : '#3A3F4A', knob: on ? 19 : 3, toggle: () => this.setState({ [key]: !this.state[key] }) };
+    };
+    const ws = sw('ws');
+    ws.status = ws.on ? 'Ligado' : 'Desligado';
+    ws.stFg = ws.on ? '#4ADE80' : '#9BA1AC';
+    ws.stDot = ws.on ? '#22C55E' : '#4A505C';
+
+    const tokens = ['stk_Q7vL2mP9xR4tK8nB3cZ6', 'stk_H3pW8eT1yU5iO2aS9dF4', 'stk_M9bN4vC7xZ2lK5jH8gF1'];
+    const token = tokens[s.tokenIdx % tokens.length];
+
+    const scopeLabels = ['Leitura', 'Inputs', 'Transmissão', 'Áudio'];
+    const tokenDefs = [
+      ['principal', 'Principal', 'stk_Q7vL••••••••'],
+      ['mobile', 'App mobile', 'stk_aP3x••••••••'],
+      ['hinario', 'Meu Hinário', 'stk_hN8k••••••••'],
+      ['deck', 'Stream Deck', 'stk_sD2m••••••••']
+    ];
+    const tokenRows = tokenDefs.map(([id, name, masked]) => ({
+      name, masked,
+      scopes: scopeLabels.map((lab, i) => {
+        const on = !!s.scopes[id][i];
+        return {
+          on, label: name + ': ' + lab,
+          bg: on ? '#3B6FE0' : '#0E1013', bd: on ? '#4F8BFF' : '#4A505C',
+          toggle: () => {
+            const sc = { ...this.state.scopes };
+            const arr = sc[id].slice();
+            arr[i] = !arr[i];
+            sc[id] = arr;
+            this.setState({ scopes: sc });
+          }
+        };
+      })
+    }));
+
+    // QR placeholder: 25x25 com padrões de canto
+    const N = 25;
+    const qr = [];
+    const finder = (r, c) => {
+      const corners = [[0, 0], [0, N - 7], [N - 7, 0]];
+      for (const [r0, c0] of corners) {
+        const y = r - r0, x = c - c0;
+        if (y >= -1 && y <= 7 && x >= -1 && x <= 7) {
+          if (y < 0 || x < 0 || y > 6 || x > 6) return 0;
+          if (y === 0 || y === 6 || x === 0 || x === 6) return 1;
+          if (y >= 2 && y <= 4 && x >= 2 && x <= 4) return 1;
+          return 0;
+        }
+      }
+      return -1;
+    };
+    const seed = 7 + s.codeIdx * 13;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const f = finder(r, c);
+        let dark;
+        if (f >= 0) dark = f === 1;
+        else if (r === 6) dark = c % 2 === 0;
+        else if (c === 6) dark = r % 2 === 0;
+        else if (r >= 16 && r <= 20 && c >= 16 && c <= 20) dark = (r === 16 || r === 20 || c === 16 || c === 20 || (r === 18 && c === 18));
+        else dark = ((r * 31 + c * 17 + seed) * (r + 3) * (c + 5)) % 7 < 3;
+        qr.push(dark ? '#0B0C0F' : '#FFFFFF');
+      }
+    }
+    const codes = ['482 913', '217 604', '935 148'];
+
+    const clientDefs = [
+      { id: 'iphone', name: 'iPhone de [Nome]', ip: '192.168.0.23', meta: 'App mobile · há 34 min', kind: 'phone' },
+      { id: 'hinario', name: 'Meu Hinário', ip: '192.168.0.15', meta: 'Notebook do louvor · há 1 h 02 min', kind: 'app' },
+      { id: 'deck', name: 'Stream Deck XL', ip: '127.0.0.1', meta: 'Neste computador · há 1 h 10 min', kind: 'deck' }
+    ];
+    const clients = clientDefs.filter((c) => !s.kicked[c.id]).map((c) => ({
+      ...c,
+      isPhone: c.kind === 'phone', isApp: c.kind === 'app', isDeck: c.kind === 'deck',
+      kick: () => this.setState({ kicked: { ...this.state.kicked, [c.id]: true } })
+    }));
+
+    return {
+      nav,
+      ws,
+      http: sw('http'),
+      obs: sw('obs'),
+      port: s.port,
+      setPort: (e) => this.setState({ port: e.target.value }),
+      wsAddr: 'ws://192.168.0.10:' + (s.port || '4600'),
+      addrCopyLabel: s.addrCopied ? 'Copiado' : 'Copiar',
+      copyAddr: () => this.setState({ addrCopied: true }),
+      showToken: s.showToken,
+      tokenShown: s.showToken ? token : 'stk_' + '•'.repeat(20),
+      showLabel: s.showToken ? 'Ocultar' : 'Mostrar',
+      toggleShow: () => this.setState({ showToken: !this.state.showToken }),
+      tokenCopyLabel: s.tokenCopied ? 'Copiado' : 'Copiar',
+      copyToken: () => this.setState({ tokenCopied: true }),
+      genToken: () => this.setState({ tokenIdx: this.state.tokenIdx + 1, showToken: true, tokenCopied: false }),
+      tokenHint: s.tokenIdx > 0 ? 'Token trocado. Aparelhos que usavam o anterior precisam ser pareados de novo.' : 'Quem tiver este token controla tudo. Não compartilhe em grupos.',
+      tokenHintFg: s.tokenIdx > 0 ? '#FACC15' : '#9BA1AC',
+      scopeNames: scopeLabels.map((l) => l.toUpperCase()),
+      tokens: tokenRows,
+      qr,
+      pairCode: codes[s.codeIdx % codes.length],
+      newCode: () => this.setState({ codeIdx: this.state.codeIdx + 1 }),
+      clients,
+      noClients: clients.length === 0,
+      clientCount: String(clients.length)
+    };
+  }
+}
+</script>
+</body>
+</html>

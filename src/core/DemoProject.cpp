@@ -1,0 +1,78 @@
+#include "DemoProject.h"
+
+#include <utility>
+
+namespace take {
+
+namespace {
+
+// Conteúdo do usuário (nomes de inputs, abas, canais) não passa por tradução:
+// num preset real ele vem do arquivo exatamente como o operador digitou.
+QString u8(const char *text)
+{
+    return QString::fromUtf8(text);
+}
+
+Input makeInput(InputId id, const char *name, InputKind::Value kind, const char *detail, QStringList groups,
+                SlideContent slide = {}, bool muted = false)
+{
+    Input input;
+    input.id = id;
+    input.name = u8(name);
+    input.kind = kind;
+    input.detail = u8(detail);
+    input.slide = std::move(slide);
+    input.groups = std::move(groups);
+    input.muted = muted;
+    return input;
+}
+
+} // namespace
+
+Project makeDemoProject()
+{
+    Project project;
+    project.name = u8("Culto de domingo");
+    project.format = {1920, 1080, 30.0};
+
+    project.groups = {
+        {QStringLiteral("cameras"), u8("Câmeras"), QColor(0x4F, 0x8B, 0xFF)},
+        {QStringLiteral("louvor"), u8("Louvor"), QColor(0x8B, 0x5C, 0xF6)},
+        {QStringLiteral("palavra"), u8("Palavra"), QColor(0xF5, 0x9E, 0x0B)},
+        {QStringLiteral("avisos"), u8("Avisos"), QColor(0x14, 0xB8, 0xA6)},
+    };
+
+    const QString cameras = QStringLiteral("cameras");
+    const QString louvor = QStringLiteral("louvor");
+    const QString palavra = QStringLiteral("palavra");
+    const QString avisos = QStringLiteral("avisos");
+
+    project.inputs = {
+        makeInput(1, "Câmera Púlpito", InputKind::Camera, "Câmera · NDI", {cameras, palavra}),
+        makeInput(2, "Câmera Geral", InputKind::Camera, "Câmera · SDI 1", {cameras}),
+        makeInput(3, "Câmera Coral", InputKind::Camera, "Câmera · SDI 2", {cameras, louvor}),
+        makeInput(4, "Hinário", InputKind::Hymnal, "Hinário · Hino 15", {louvor},
+                  {u8("HINO 15 · ESTROFE 1"), u8("[Primeira linha da estrofe]\n[Segunda linha da estrofe]")}),
+        makeInput(5, "Bíblia", InputKind::Bible, "Bíblia · Salmo 23", {palavra},
+                  {u8("SALMO 23 · 1"), u8("[Texto do versículo]")}),
+        makeInput(6, "Vinheta de abertura", InputKind::Video, "Vídeo · 00:18", {louvor}, {}, true),
+        makeInput(7, "Avisos da semana", InputKind::List, "Lista · 6 itens", {avisos}),
+        makeInput(8, "Slides do culto", InputKind::Slides, "PDF · 12 páginas", {palavra, avisos}),
+        makeInput(9, "Logo da igreja", InputKind::Image, "Imagem · PNG", {louvor, avisos}),
+    };
+
+    project.audioChannels = {
+        {u8("Master"), -4.2, false, true, true},
+        {u8("Mic Púlpito"), -6.0, false, true, false},
+        {u8("Mic Coral"), -9.5, false, true, true},
+        {u8("Mesa banda"), -7.1, false, true, true},
+    };
+
+    project.program = 1;
+    project.preview = 4;
+    project.overlays = {5, 9, NoInput, NoInput}; // Bíblia como lower third, logo no canto
+
+    return project;
+}
+
+} // namespace take

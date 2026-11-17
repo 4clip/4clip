@@ -1,0 +1,138 @@
+import QtQuick
+
+// O que vai para o ar: program + transição em andamento + overlays 1–4 + FTB.
+// Usado no monitor de program e na saída em tela cheia.
+Item {
+    id: root
+
+    property bool compact: false
+
+    VideoView {
+        anchors.fill: parent
+        inputId: App.switcher.programId
+        compact: root.compact
+    }
+
+    // Input entrando durante a transição. Wipe revela da esquerda para a direita;
+    // as demais transições aparecem como fade nesta etapa.
+    Item {
+        visible: App.switcher.transitioning
+        width: App.switcher.lastTransition === "Wipe" ? root.width * App.switcher.transitionPosition : root.width
+        height: root.height
+        clip: true
+        opacity: App.switcher.lastTransition === "Wipe" ? 1.0 : App.switcher.transitionPosition
+
+        VideoView {
+            width: root.width
+            height: root.height
+            inputId: App.switcher.incomingId
+            compact: root.compact
+        }
+    }
+
+    Repeater {
+        model: App.overlays.channels
+
+        delegate: Item {
+            id: overlay
+
+            required property int index
+            required property var modelData
+            readonly property var input: modelData >= 0 ? App.inputs.get(modelData) : null
+            readonly property bool isLogo: !!input && input.kind === InputKind.Image
+
+            anchors.fill: parent
+            visible: input !== null
+
+            // Imagens viram um selo no canto superior direito.
+            Rectangle {
+                visible: overlay.isLogo
+                anchors.top: parent.top
+                anchors.right: parent.right
+                anchors.margins: parent.height * 0.05
+                width: logoText.implicitWidth + parent.height * 0.06
+                height: parent.height * 0.08
+                radius: 4
+                color: "#CC0B0C0F"
+                border.color: "#55FFFFFF"
+
+                Text {
+                    id: logoText
+                    anchors.centerIn: parent
+                    text: qsTr("LOGO")
+                    color: "#FFFFFF"
+                    font.family: Theme.sans
+                    font.pixelSize: Math.round(Math.max(7, root.height * 0.035))
+                    font.weight: Font.Bold
+                    font.letterSpacing: 1
+                }
+            }
+
+            // Demais inputs viram um lower third, empilhados por slot.
+            Rectangle {
+                visible: !overlay.isLogo
+                anchors.left: parent.left
+                anchors.bottom: parent.bottom
+                anchors.leftMargin: parent.width * 0.05
+                anchors.bottomMargin: parent.height * (0.07 + 0.17 * overlay.index)
+                width: parent.width * 0.42
+                height: parent.height * 0.14
+                radius: 3
+                color: "#E60B0C0F"
+                border.color: "#33FFFFFF"
+
+                Rectangle {
+                    id: tag
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: parent.height * 0.9
+                    color: Theme.accent
+                    Text {
+                        anchors.centerIn: parent
+                        text: qsTr("OV%1").arg(overlay.index + 1)
+                        color: "#FFFFFF"
+                        font.family: Theme.sans
+                        font.pixelSize: Math.round(Math.max(6, root.height * 0.03))
+                        font.weight: Font.Bold
+                    }
+                }
+
+                Column {
+                    anchors.left: tag.right
+                    anchors.right: parent.right
+                    anchors.leftMargin: parent.height * 0.25
+                    anchors.rightMargin: parent.height * 0.2
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 1
+
+                    Text {
+                        width: parent.width
+                        text: overlay.input ? (overlay.input.slideTitle || overlay.input.name) : ""
+                        color: "#FFFFFF"
+                        font.family: Theme.sans
+                        font.pixelSize: Math.round(Math.max(7, root.height * 0.04))
+                        font.weight: Font.Bold
+                        elide: Text.ElideRight
+                    }
+                    Text {
+                        width: parent.width
+                        text: overlay.input ? (overlay.input.slideText || overlay.input.detail) : ""
+                        color: Theme.textButton
+                        font.family: Theme.sans
+                        font.pixelSize: Math.round(Math.max(6, root.height * 0.032))
+                        elide: Text.ElideRight
+                        maximumLineCount: 1
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: "#000000"
+        opacity: App.switcher.fadeToBlack ? 1.0 : 0.0
+        Behavior on opacity { NumberAnimation { duration: 500; easing.type: Easing.InOutQuad } }
+    }
+}

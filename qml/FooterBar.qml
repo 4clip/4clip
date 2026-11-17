@@ -1,0 +1,115 @@
+import QtQuick
+import QtQuick.Layouts
+
+// Rodapé: input, configurações, gravar, transmitir, tela cheia, overlays e FTB.
+Rectangle {
+    id: root
+
+    implicitHeight: 60
+    radius: Theme.radiusCard
+    color: Theme.panel
+    border.color: Theme.panelBorder
+
+    readonly property bool hasSecondScreen: Qt.application.screens.length > 1
+
+    RowLayout {
+        anchors.fill: parent
+        anchors.margins: 8
+        spacing: 8
+
+        TButton {
+            text: qsTr("+  Input")
+            fill: Theme.primary
+            stroke: Theme.primary
+            ink: "#FFFFFF"
+            enabled: false // diálogo de adicionar input: etapa 3
+        }
+
+        TButton {
+            text: qsTr("Ajustes")
+            enabled: false // configurações: etapa 4
+            Accessible.name: qsTr("Configurações")
+        }
+
+        Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 28; color: Theme.panelBorder }
+
+        TButton {
+            text: qsTr("●  Gravar")
+            fill: App.output.recording ? Theme.dangerBg : Theme.button
+            stroke: App.output.recording ? Theme.program : Theme.fieldBorder
+            ink: App.output.recording ? Theme.dangerText : Theme.text
+            subtitle: App.output.recording ? App.output.recordingTime : ""
+            onClicked: App.output.toggleRecording()
+        }
+
+        TButton {
+            text: qsTr("●  Transmitir")
+            fill: App.output.streaming ? Theme.dangerBg : Theme.button
+            stroke: App.output.streaming ? Theme.program : Theme.fieldBorder
+            ink: App.output.streaming ? Theme.dangerText : Theme.text
+            subtitle: App.output.streaming ? App.output.streamingTime : ""
+            onClicked: App.output.toggleStreaming()
+        }
+
+        TButton {
+            text: qsTr("MultiCorder")
+            enabled: false // etapa 2
+        }
+
+        // Como o botão Fullscreen do vMix: program em tela cheia no segundo monitor.
+        TButton {
+            text: qsTr("Tela cheia")
+            alignLeft: true
+            leftPadding: 12
+            subtitle: App.output.fullscreenOutput
+                      ? (root.hasSecondScreen ? qsTr("Monitor 2 · telão") : qsTr("Janela (só 1 monitor)"))
+                      : qsTr("Desligada")
+            fill: App.output.fullscreenOutput ? Theme.selected : Theme.button
+            stroke: App.output.fullscreenOutput ? Theme.accent : Theme.fieldBorder
+            subInk: App.output.fullscreenOutput ? Theme.accentText : Theme.textSecondary
+            Accessible.name: App.output.fullscreenOutput ? qsTr("Desligar tela cheia no telão") : qsTr("Mostrar o program em tela cheia no telão")
+            onClicked: App.output.toggleFullscreenOutput()
+        }
+
+        TButton {
+            text: qsTr("Playlist")
+            enabled: false // etapa 3
+        }
+
+        Item { Layout.fillWidth: true }
+
+        Repeater {
+            model: App.overlays.channels
+
+            delegate: TButton {
+                required property int index
+                required property var modelData
+                readonly property bool active: modelData >= 0
+                readonly property var input: active ? App.inputs.get(modelData) : null
+
+                Layout.preferredWidth: 110
+                alignLeft: true
+                leftPadding: 10
+                rightPadding: 8
+                textSize: 12
+                text: qsTr("Overlay %1").arg(index + 1)
+                subtitle: input ? input.name : qsTr("Vazio")
+                fill: active ? Theme.selected : Theme.button
+                stroke: active ? Theme.accent : Theme.fieldBorder
+                subInk: active ? Theme.accentText : Theme.textTertiary
+                Accessible.name: (active ? qsTr("Tirar overlay %1 do ar") : qsTr("Overlay %1 vazio")).arg(index + 1)
+                onClicked: App.overlays.clear(index)
+            }
+        }
+
+        TButton {
+            text: qsTr("FTB")
+            font.letterSpacing: 0.8
+            fill: App.switcher.fadeToBlack ? Theme.programLabel : Theme.button
+            stroke: App.switcher.fadeToBlack ? Theme.program : Theme.fieldBorder
+            ink: "#FFFFFF"
+            Accessible.name: App.switcher.fadeToBlack ? qsTr("Voltar a imagem") : qsTr("Fade to black")
+            onClicked: App.switcher.toggleFadeToBlack()
+        }
+    }
+}

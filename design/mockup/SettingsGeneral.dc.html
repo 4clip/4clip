@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações gerais</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Configurações" style="width: 1280px; height: 820px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 14px 0 20px; border-bottom: 1px solid #23262E">
+    <strong style="font-size: 16px; font-weight: 600">Configurações</strong>
+    <span style="font-size: 12px; color: #9BA1AC">Culto de domingo · 1080p30</span>
+    <span style="flex: 1 1 auto"></span>
+    <label style="position: relative; display: flex; align-items: center; width: 280px">
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Buscar configuração</span>
+      <svg style="position: absolute; left: 10px; color: #7D8490" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input type="search" placeholder="Buscar configuração" style="width: 100%; height: 34px; box-sizing: border-box; padding: 0 10px 0 32px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+    </label>
+    <button aria-label="Fechar configurações" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+    <nav aria-label="Seções das configurações" style="width: 240px; flex: 0 0 auto; box-sizing: border-box; padding: 8px 12px 12px; background: #101216; border-right: 1px solid #23262E; display: flex; flex-direction: column; gap: 2px; overflow-y: auto">
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PROJETO</span>
+      <a href="SettingsGeneral.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; background: #17233D; color: #FFFFFF; text-decoration: none; font-weight: 600">
+        <svg style="color: #8AB4FF" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+        <span>Geral</span>
+      </a>
+      <a href="SettingsGeneral.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        <span>Vídeo e saída</span>
+      </a>
+      <a href="SettingsAudio.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+        <span>Áudio</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">SAÍDA</span>
+      <a href="Streaming.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"></path></svg>
+        <span>Transmissão</span>
+      </a>
+      <a href="YouTubeConnect.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+        <span>Contas conectadas</span>
+      </a>
+      <a href="Recording.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+        <span>Gravação</span>
+      </a>
+      <a href="Outputs.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"></rect><rect x="13" y="3" width="8" height="8" rx="1"></rect><rect x="3" y="13" width="8" height="8" rx="1"></rect><rect x="13" y="13" width="8" height="8" rx="1"></rect></svg>
+        <span>Saídas externas e multiview</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">CONTROLE</span>
+      <a href="Shortcuts.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg>
+        <span>Atalhos e controladores</span>
+      </a>
+      <a href="Webhooks.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"></path><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></svg>
+        <span>Webhooks</span>
+      </a>
+      <a href="ApiWebsocket.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"></path></svg>
+        <span>API e WebSocket</span>
+      </a>
+      <span style="padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ORGANIZAÇÃO</span>
+      <a href="TabsManage.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"></path></svg>
+        <span>Abas de inputs</span>
+      </a>
+      <a href="PresetsHome.dc.html" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; color: #C9CDD4; text-decoration: none; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>
+        <span>Presets</span>
+      </a>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; box-sizing: border-box; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 600">Geral e vídeo</h1>
+        <span style="font-size: 12px; color: #9BA1AC">Formato de vídeo e GPU valem para este projeto. Idioma, tema e pasta de mídia valem para o Take inteiro.</span>
+      </div>
+
+      <div style="display: flex; gap: 16px; align-items: flex-start">
+
+        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+          <section aria-labelledby="sec-video" style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <h2 id="sec-video" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">VÍDEO DO PROJETO</h2>
+              <span style="font-size: 12px; color: #9BA1AC">Resolução e quadros por segundo do program, da gravação e da transmissão.</span>
+            </div>
+            <div role="group" aria-label="Formato do projeto" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+              <sc-for list="{{formats}}" as="f" hint-placeholder-count="4">
+                <button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; min-height: 84px; box-sizing: border-box; text-align: left; border-radius: 8px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: #E6E8EC">
+                  <span style="display: flex; align-items: center; gap: 6px; width: 100%">
+                    <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; font-weight: 600">{{f.label}}</span>
+                    <span style="flex: 1 1 auto"></span>
+                    <sc-if value="{{f.rec}}" hint-placeholder-val="{{false}}">
+                      <span style="height: 18px; padding: 0 6px; border-radius: 4px; background: #15803D; color: #FFFFFF; font-size: 10px; font-weight: 700; display: flex; align-items: center">PADRÃO</span>
+                    </sc-if>
+                  </span>
+                  <span style="font-size: 12px; color: #C9CDD4">{{f.sub}}</span>
+                  <span style="font-size: 11.5px; color: #9BA1AC">{{f.hint}}</span>
+                </button>
+              </sc-for>
+            </div>
+            <sc-if value="{{is4k}}" hint-placeholder-val="{{false}}">
+              <div role="note" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: #241F10; border: 1px solid #4A3F14">
+                <svg style="color: #FACC15; flex: 0 0 auto; margin-top: 1px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg>
+                <span style="font-size: 12px; color: #FACC15">4K quadruplica o trabalho da GPU e o espaço em disco. O YouTube aceita, mas a maioria das igrejas não tem internet para transmitir em 4K.</span>
+              </div>
+            </sc-if>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Taxa de quadros exata</span>
+                <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <option>29,97 fps (câmeras comuns no Brasil)</option>
+                  <option>30 fps</option>
+                  <option>25 fps</option>
+                </select>
+                <span style="font-size: 11.5px; color: #9BA1AC">Use a mesma das suas câmeras.</span>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Espaço de cor</span>
+                <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <option>Rec. 709 (padrão HD)</option>
+                  <option>Rec. 601 (vídeo antigo SD)</option>
+                  <option>Rec. 2100 PQ (HDR)</option>
+                </select>
+                <span style="font-size: 11.5px; color: #9BA1AC">Na dúvida, deixe Rec. 709.</span>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Faixa de cor</span>
+                <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <option>Limitada (TV e YouTube)</option>
+                  <option>Completa (telões e projetores PC)</option>
+                </select>
+                <span style="font-size: 11.5px; color: #9BA1AC">Pretos acinzentados? Troque aqui.</span>
+              </label>
+            </div>
+          </section>
+
+          <section aria-labelledby="sec-gpu" style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <h2 id="sec-gpu" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PROCESSAMENTO</h2>
+              <span style="font-size: 12px; color: #9BA1AC">A placa de vídeo faz a mixagem, as transições e a codificação.</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">GPU usada</span>
+                <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <option>Automático · Apple M2 Pro (19 núcleos)</option>
+                  <option>Apple M2 Pro (19 núcleos)</option>
+                </select>
+                <span style="font-size: 11.5px; color: #9BA1AC">Mudar a GPU reinicia o motor de vídeo (2–3 s sem imagem).</span>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Qualidade de redimensionamento</span>
+                <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <option>Bicúbico (recomendado)</option>
+                  <option>Bilinear (mais leve)</option>
+                  <option>Lanczos (mais nítido, mais pesado)</option>
+                </select>
+                <span style="font-size: 11.5px; color: #9BA1AC">Usado quando a câmera tem resolução diferente do projeto.</span>
+              </label>
+            </div>
+            <div style="display: flex; flex-direction: column; border-radius: 8px; background: #14161B; border: 1px solid #262A33">
+              <sc-for list="{{gpuToggles}}" as="tg" hint-placeholder-count="2">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+                  <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-weight: 600">{{tg.label}}</span>
+                    <span style="font-size: 11.5px; color: #9BA1AC">{{tg.hint}}</span>
+                  </div>
+                  <button onClick="{{tg.toggle}}" aria-pressed="{{tg.on}}" aria-label="{{tg.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{tg.track}}">
+                    <span style="position: absolute; top: 3px; left: {{tg.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+                  </button>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section aria-labelledby="sec-app" style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <h2 id="sec-app" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">APLICATIVO</h2>
+              <span style="font-size: 12px; color: #9BA1AC">Preferências deste computador.</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Idioma</span>
+                <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+                  <option>Português (Brasil)</option>
+                  <option>English</option>
+                  <option>Español</option>
+                </select>
+              </label>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span id="lbl-tema" style="font-size: 11px; font-weight: 600; color: #9BA1AC">Tema</span>
+                <div role="group" aria-labelledby="lbl-tema" style="display: flex; gap: 6px">
+                  <sc-for list="{{themes}}" as="t" hint-placeholder-count="3">
+                    <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-weight: 600">{{t.label}}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-end; gap: 8px">
+              <label style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Pasta padrão de mídia</span>
+                <input type="text" value="~/Filmes/Take/Mídia" readonly style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">
+              </label>
+              <button style="height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Escolher pasta…</button>
+              <button style="height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Abrir no Finder</button>
+            </div>
+            <span style="font-size: 11.5px; color: #9BA1AC; margin-top: -8px">Vídeos, imagens, slides e fundos de hino abrem a partir desta pasta. Espaço livre: 412 GB.</span>
+            <div style="display: flex; flex-direction: column; border-radius: 8px; background: #14161B; border: 1px solid #262A33">
+              <sc-for list="{{appToggles}}" as="tg" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+                  <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-weight: 600">{{tg.label}}</span>
+                    <span style="font-size: 11.5px; color: #9BA1AC">{{tg.hint}}</span>
+                  </div>
+                  <button onClick="{{tg.toggle}}" aria-pressed="{{tg.on}}" aria-label="{{tg.label}}" style="position: relative; width: 40px; height: 24px; flex: 0 0 auto; border-radius: 12px; border: 0; padding: 0; background: {{tg.track}}">
+                    <span style="position: absolute; top: 3px; left: {{tg.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span>
+                  </button>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+
+        <aside aria-label="Impacto e desempenho" style="width: 300px; flex: 0 0 auto; display: flex; flex-direction: column; gap: 16px">
+          <section aria-labelledby="sec-impact" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <h2 id="sec-impact" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">IMPACTO NO COMPUTADOR</h2>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 13px; color: #C9CDD4">Este projeto usa</span>
+              <span style="display: flex; align-items: baseline; gap: 6px">
+                <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 30px; font-weight: 600">~{{gpu}}%</span>
+                <span style="font-size: 13px; color: #C9CDD4">da GPU</span>
+              </span>
+            </div>
+            <div role="meter" aria-label="Uso estimado da GPU" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{gpu}}" style="position: relative; height: 10px; border-radius: 5px; background: #0E1013; border: 1px solid #262A33; overflow: hidden">
+              <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{gpu}}%; background: {{gpuColor}}"></div>
+            </div>
+            <span style="font-size: 12px; font-weight: 600; color: {{gpuText}}">{{gpuVerdict}}</span>
+            <dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-size: 12px">
+              <dt style="color: #9BA1AC">CPU estimada</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">~{{cpu}}%</dd>
+              <dt style="color: #9BA1AC">Inputs no projeto</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">9</dd>
+              <dt style="color: #9BA1AC">Câmeras ao vivo</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">3</dd>
+              <dt style="color: #9BA1AC">Transmissão</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">1 destino</dd>
+              <dt style="color: #9BA1AC">Gravação + ISO</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">1 + 2</dd>
+              <dt style="color: #9BA1AC">Disco por hora</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">~{{disk}} GB</dd>
+            </dl>
+            <span style="font-size: 11.5px; color: #9BA1AC">Estimativa baseada no último teste de desempenho deste computador. Muda conforme o formato escolhido.</span>
+          </section>
+
+          <section aria-labelledby="sec-bench" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <h2 id="sec-bench" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">TESTE DE DESEMPENHO</h2>
+            <span style="font-size: 12px; color: #C9CDD4">Renderiza cenas de exemplo por 30 segundos e diz quais formatos este computador aguenta com folga.</span>
+            <sc-if value="{{benchDone}}" hint-placeholder-val="{{true}}">
+              <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+                <sc-for list="{{bench}}" as="b" hint-placeholder-count="4">
+                  <li style="display: flex; align-items: center; gap: 8px; font-size: 12px">
+                    <span style="width: 8px; height: 8px; border-radius: 4px; background: {{b.dot}}"></span>
+                    <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; width: 64px">{{b.fmt}}</span>
+                    <span style="flex: 1 1 auto; color: {{b.fg}}">{{b.res}}</span>
+                  </li>
+                </sc-for>
+              </ul>
+              <span style="font-size: 11.5px; color: #9BA1AC">Último teste: 09/11/2026 às 19:42</span>
+            </sc-if>
+            <sc-if value="{{benchRunning}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <div style="height: 6px; border-radius: 3px; background: #0E1013; overflow: hidden"><div style="width: 40%; height: 100%; background: #4F8BFF"></div></div>
+                <span style="font-size: 12px; color: #C9CDD4">Testando 1080p60… 12 s restantes</span>
+              </div>
+            </sc-if>
+            <button onClick="{{runBench}}" style="height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">{{benchLabel}}</button>
+            <span style="font-size: 11.5px; color: #9BA1AC">Faça fora do horário do culto: a imagem do program pode travar durante o teste.</span>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; border-top: 1px solid #23262E">
+    <button style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Restaurar padrões</button>
+    <span style="flex: 1 1 auto"></span>
+    <sc-if value="{{dirty}}" hint-placeholder-val="{{true}}">
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #FACC15; margin-right: 8px">
+        <span style="width: 6px; height: 6px; border-radius: 3px; background: #EAB308"></span>
+        Alterações não salvas
+      </span>
+    </sc-if>
+    <button style="height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">Cancelar</button>
+    <button style="height: 40px; padding: 0 22px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Salvar</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      fmt: '1080p30',
+      theme: 'escuro',
+      bench: 'done',
+      dirty: false,
+      toggles: { hwdec: true, lowlat: false, lastPreset: true, confirmClose: true, updates: true, sleep: true }
+    };
+  }
+
+  flip(key) {
+    return () => {
+      const t = { ...this.state.toggles };
+      t[key] = !t[key];
+      this.setState({ toggles: t, dirty: true });
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = '#4F8BFF';
+    const sw = (key, label, hint) => {
+      const on = !!s.toggles[key];
+      return { label, hint, on, track: on ? accent : '#3A3F4A', knob: on ? 19 : 3, toggle: this.flip(key) };
+    };
+
+    const fmtDefs = [
+      { id: '1080p30', label: '1080p30', sub: 'Full HD · 30 fps', hint: 'Ideal para cultos e YouTube', rec: true, gpu: 22, cpu: 14, disk: 13 },
+      { id: '1080p60', label: '1080p60', sub: 'Full HD · 60 fps', hint: 'Movimentos mais suaves', rec: false, gpu: 41, cpu: 23, disk: 24 },
+      { id: '720p30', label: '720p30', sub: 'HD · 30 fps', hint: 'Computadores mais simples', rec: false, gpu: 13, cpu: 9, disk: 7 },
+      { id: '2160p30', label: '4K 30', sub: 'Ultra HD · 30 fps', hint: 'Exige GPU forte e disco rápido', rec: false, gpu: 78, cpu: 38, disk: 48 }
+    ];
+    const cur = fmtDefs.find((f) => f.id === s.fmt) || fmtDefs[0];
+    const formats = fmtDefs.map((f) => {
+      const on = f.id === s.fmt;
+      return { ...f, on, bg: on ? '#17233D' : '#14161B', bd: on ? accent : '#333844', pick: () => this.setState({ fmt: f.id, dirty: true }) };
+    });
+
+    const gpu = cur.gpu;
+    let gpuColor = '#22C55E';
+    let gpuText = '#4ADE80';
+    let gpuVerdict = 'Folga confortável para o culto inteiro.';
+    if (gpu >= 70) { gpuColor = '#F04438'; gpuText = '#FFB4AB'; gpuVerdict = 'No limite: risco de quadros perdidos ao vivo.'; }
+    else if (gpu >= 40) { gpuColor = '#EAB308'; gpuText = '#FACC15'; gpuVerdict = 'Ok, mas evite adicionar muitos efeitos.'; }
+
+    const themeDefs = [['escuro', 'Escuro'], ['claro', 'Claro'], ['sistema', 'Do sistema']];
+    const themes = themeDefs.map(([id, label]) => {
+      const on = s.theme === id;
+      return { label, on, bg: on ? '#17233D' : '#1E2128', bd: on ? accent : '#333844', fg: on ? '#FFFFFF' : '#C9CDD4', pick: () => this.setState({ theme: id, dirty: true }) };
+    });
+
+    const ok = { dot: '#22C55E', fg: '#4ADE80' };
+    const warn = { dot: '#EAB308', fg: '#FACC15' };
+    const bad = { dot: '#F04438', fg: '#FFB4AB' };
+    const bench = [
+      { fmt: '720p30', res: 'Com muita folga', ...ok },
+      { fmt: '1080p30', res: 'Com folga', ...ok },
+      { fmt: '1080p60', res: 'Aguenta, sem sobra', ...warn },
+      { fmt: '4K 30', res: 'Não recomendado', ...bad }
+    ];
+
+    return {
+      formats,
+      is4k: s.fmt === '2160p30',
+      gpu,
+      cpu: cur.cpu,
+      disk: cur.disk,
+      gpuColor,
+      gpuText,
+      gpuVerdict,
+      themes,
+      gpuToggles: [
+        sw('hwdec', 'Decodificação por hardware', 'Vídeos e NDI usam a GPU para abrir, aliviando o processador'),
+        sw('lowlat', 'Modo de baixa latência', 'Reduz o atraso das câmeras em ~1 quadro; usa mais GPU')
+      ],
+      appToggles: [
+        sw('lastPreset', 'Abrir último preset ao iniciar', 'Abre "Culto de domingo" automaticamente ao abrir o Take'),
+        sw('confirmClose', 'Confirmar antes de fechar', 'Pergunta antes de sair se estiver gravando ou ao vivo'),
+        sw('sleep', 'Impedir repouso do computador', 'Enquanto o Take estiver aberto'),
+        sw('updates', 'Verificar atualizações', 'Nunca instala durante uma transmissão')
+      ],
+      bench,
+      benchDone: s.bench === 'done',
+      benchRunning: s.bench === 'running',
+      benchLabel: s.bench === 'running' ? 'Cancelar teste' : 'Testar desempenho (30 s)',
+      runBench: () => this.setState({ bench: s.bench === 'running' ? 'done' : 'running' }),
+      dirty: s.dirty
+    };
+  }
+}
+</script>
+</body>
+</html>
