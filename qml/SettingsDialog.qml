@@ -26,6 +26,15 @@ Popup {
         open()
     }
 
+    // Abas de inputs já com uma aba escolhida para editar ("" = Todos).
+    function openTabs(groupKey) {
+        page = "abas"
+        open()
+        const tabs = body.item as TabsPage
+        if (tabs)
+            tabs.selected = groupKey
+    }
+
     ModalTracker { watched: dialog }
     Overlay.modal: Rectangle { color: "#99000000" }
 

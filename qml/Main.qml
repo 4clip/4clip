@@ -136,7 +136,7 @@ ApplicationWindow {
             Layout.fillHeight: true
             onAddInputRequested: group => addDialog.openForNew(group)
             onPropertiesRequested: id => properties.openFor(id)
-            onManageTabsRequested: settings.openAt("abas")
+            onManageTabsRequested: groupKey => settings.openTabs(groupKey)
         }
 
         FooterBar {
@@ -211,6 +211,8 @@ ApplicationWindow {
                 if (kind !== undefined && InputKind[kind] !== undefined)
                     addDialog.chooseKind(InputKind[kind])
             }
+            else if (argument === "--open=settings:abas")
+                settings.openTabs(App.currentGroup) // o mesmo caminho do duplo clique numa aba
             else if (argument.startsWith("--open=settings"))
                 settings.openAt(argument.split(":")[1])
             else if (argument === "--open=presets")

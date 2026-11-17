@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 
@@ -6,7 +8,8 @@ import QtQuick.Layouts
 RowLayout {
     id: root
 
-    signal manageRequested
+    // Editar as abas, já na aba `key` (duplo clique numa aba, ou o "+" na aba atual).
+    signal manageRequested(string key)
 
     spacing: 6
 
@@ -25,7 +28,9 @@ RowLayout {
         fill: current ? Theme.selected : Theme.button
         stroke: current ? Theme.accent : Theme.fieldBorder
         Accessible.name: qsTr("Aba %1, %n input(s)", "", count).arg(label)
+        Accessible.description: qsTr("Clique duas vezes para editar a aba")
         onClicked: App.currentGroup = key
+        onDoubleClicked: root.manageRequested(key)
 
         contentItem: Row {
             spacing: 7
@@ -76,6 +81,6 @@ RowLayout {
         text: "+"
         textSize: 15
         Accessible.name: qsTr("Gerenciar abas")
-        onClicked: root.manageRequested()
+        onClicked: root.manageRequested(App.currentGroup)
     }
 }

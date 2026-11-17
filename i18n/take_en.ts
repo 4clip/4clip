@@ -425,7 +425,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>GroupTabs</name>
     <message numerus="yes">
-        <location filename="../qml/GroupTabs.qml" line="27"/>
+        <location filename="../qml/GroupTabs.qml" line="30"/>
         <source>Aba %1, %n input(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -433,12 +433,17 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         </translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="60"/>
+        <location filename="../qml/GroupTabs.qml" line="31"/>
+        <source>Clique duas vezes para editar a aba</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/GroupTabs.qml" line="65"/>
         <source>Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="78"/>
+        <location filename="../qml/GroupTabs.qml" line="83"/>
         <source>Gerenciar abas</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1797,22 +1802,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="43"/>
+        <location filename="../qml/SettingsDialog.qml" line="52"/>
         <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="44"/>
+        <location filename="../qml/SettingsDialog.qml" line="53"/>
         <source>%1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="101"/>
+        <location filename="../qml/SettingsDialog.qml" line="110"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="107"/>
+        <location filename="../qml/SettingsDialog.qml" line="116"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
