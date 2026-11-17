@@ -38,3 +38,12 @@ qt_add_resources(tst_languagecontroller "test_translations"
     PREFIX "/test-i18n"
     FILES ${take_test_qm_files}
 )
+
+# Build com libobs: o .app precisa levar os programas auxiliares da libobs (gravar usa o
+# obs-ffmpeg-mux). Falha se o empacotamento deixar algum de fora.
+if(TAKE_WITH_LIBOBS)
+    foreach(helper IN LISTS TAKE_OBS_HELPERS)
+        add_test(NAME bundle_has_${helper}
+                 COMMAND test -x "$<TARGET_BUNDLE_CONTENT_DIR:take>/MacOS/${helper}")
+    endforeach()
+endif()

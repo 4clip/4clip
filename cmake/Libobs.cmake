@@ -28,6 +28,13 @@ set(TAKE_OBS_PLUGINS
     text-freetype2
 )
 
+# Programas auxiliares que a libobs procura ao lado do executável (Contents/MacOS).
+# obs-ffmpeg-mux: processo separado que grava o arquivo (ffmpeg_muxer). Sem ele, gravar falha
+# com "Não foi possível iniciar o processo auxiliar de gravação".
+set(TAKE_OBS_HELPERS
+    obs-ffmpeg-mux
+)
+
 # Bibliotecas de que libobs e os plugins acima dependem (ficam em Contents/Frameworks).
 set(TAKE_OBS_DYLIBS
     libobs-opengl.dylib
@@ -91,6 +98,9 @@ function(take_bundle_libobs target)
     endforeach()
     foreach(plugin IN LISTS TAKE_OBS_PLUGINS)
         list(APPEND commands COMMAND ditto "${source_plugins}/${plugin}.plugin" "${contents}/PlugIns/${plugin}.plugin")
+    endforeach()
+    foreach(helper IN LISTS TAKE_OBS_HELPERS)
+        list(APPEND commands COMMAND ditto "${TAKE_OBS_APP}/Contents/MacOS/${helper}" "${contents}/MacOS/${helper}")
     endforeach()
 
     add_custom_command(TARGET ${target} POST_BUILD ${commands}
