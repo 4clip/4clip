@@ -10,6 +10,7 @@
 
 #include <QCoreApplication>
 #include <QGuiApplication>
+#include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QQuickWindow>
@@ -32,6 +33,13 @@ void describeApplication()
 
     // Estilo "Basic": todos os controles são desenhados com o tema do Take.
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+
+#ifndef Q_OS_MACOS
+    // Ícone da janela e da barra de tarefas. No macOS o ícone vem do bundle (Take.icns).
+    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/branding/take-icon.png")));
+    // Liga a janela ao atalho app.take.studio.desktop (ícone no Wayland).
+    QGuiApplication::setDesktopFileName(QStringLiteral("app.take.studio"));
+#endif
 }
 
 void loadInterface(QQmlApplicationEngine &qml)

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Barra superior: marca, preset aberto, estatísticas do motor e status REC / AO VIVO.
@@ -8,6 +9,7 @@ Rectangle {
     property string savedAt: ""
     signal presetsRequested
     signal savePresetRequested
+    signal aboutRequested
 
     implicitHeight: 48
     radius: Theme.radiusCard
@@ -80,27 +82,38 @@ Rectangle {
         anchors.rightMargin: 10
         spacing: 10
 
-        Rectangle {
-            Layout.preferredWidth: 22
-            Layout.preferredHeight: 22
-            radius: 6
-            color: Theme.programLabel
-            Text {
-                anchors.centerIn: parent
-                text: "T"
-                color: "#FFFFFF"
-                font.family: Theme.sans
-                font.pixelSize: 13
-                font.weight: Font.Bold
-            }
-        }
+        // Marca: abre "Sobre o Take".
+        AbstractButton {
+            id: brand
+            Layout.preferredHeight: 36
+            Layout.leftMargin: -6
+            implicitWidth: brandRow.implicitWidth + 16
+            Accessible.name: qsTr("Sobre o Take")
+            onClicked: root.aboutRequested()
 
-        Text {
-            text: "Take"
-            color: Theme.text
-            font.family: Theme.sans
-            font.pixelSize: 15
-            font.weight: Font.Bold
+            background: Rectangle {
+                radius: Theme.radiusControl
+                color: brand.hovered || brand.visualFocus ? Theme.button : "transparent"
+            }
+            contentItem: Item {
+                Row {
+                    id: brandRow
+                    anchors.centerIn: parent
+                    spacing: 9
+                    BrandMark {
+                        anchors.verticalCenter: parent.verticalCenter
+                        markHeight: 17
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "Take"
+                        color: Theme.text
+                        font.family: Theme.sans
+                        font.pixelSize: 15
+                        font.weight: Font.Bold
+                    }
+                }
+            }
         }
 
         TButton {

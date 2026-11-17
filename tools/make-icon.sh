@@ -1,26 +1,59 @@
 #!/usr/bin/env bash
-# Refaz resources/Take.icns a partir de design/logo/take-icon.svg.
-# Rode depois de alterar o SVG e faça commit do .icns gerado.
-# Precisa de rsvg-convert (brew install librsvg) e do iconutil do macOS.
+# Refaz os ícones do app a partir dos SVGs de design/logo:
+#   macOS    resources/Take.icns                      (take-icon.svg, com margem)
+#   Windows  resources/Take.ico                       (take-icon-square.svg)
+#   Linux    resources/linux/icons/hicolor/...        (take-icon-square.svg)
+#   janela   resources/take-icon.png                  (ícone da janela no Windows e no Linux)
+# Rode depois de alterar um SVG e faça commit dos arquivos gerados.
+# Precisa de rsvg-convert (brew install librsvg), python3 e, para o .icns, do iconutil do macOS.
 # Uso: tools/make-icon.sh
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-SOURCE="design/logo/take-icon.svg"
-TARGET="resources/Take.icns"
-ICONSET="$(mktemp -d)/Take.iconset"
+MAC_SOURCE="design/logo/take-icon.svg"
+SQUARE_SOURCE="design/logo/take-icon-square.svg"
+OUT="resources"
+HICOLOR="$OUT/linux/icons/hicolor"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
 
-mkdir -p "$ICONSET" "$(dirname "$TARGET")"
-
-render() { # tamanho-em-pixels nome-do-arquivo
-    rsvg-convert --width "$1" --height "$1" "$SOURCE" --output "$ICONSET/$2"
+render() { # svg tamanho-em-pixels arquivo-de-saída
+    mkdir -p "$(dirname "$3")"
+    rsvg-convert --width "$2" --height "$2" "$1" --output "$3"
 }
 
-for size in 16 32 128 256 512; do
-    render "$size" "icon_${size}x${size}.png"
-    render "$((size * 2))" "icon_${size}x${size}@2x.png"
-done
+make_icns() {
+    local iconset="$WORK/Take.iconset"
+    for size in 16 32 128 256 512; do
+        render "$MAC_SOURCE" "$size" "$iconset/icon_${size}x${size}.png"
+        render "$MAC_SOURCE" "$((size * 2))" "$iconset/icon_${size}x${size}@2x.png"
+    done
+    iconutil --convert icns "$iconset" --output "$OUT/Take.icns"
+}
 
-iconutil --convert icns "$ICONSET" --output "$TARGET"
-rm -rf "$(dirname "$ICONSET")"
-echo "Gerado $TARGET"
+make_ico() {
+    local pngs=()
+    for size in 16 24 32 48 64 128 256; do
+        render "$SQUARE_SOURCE" "$size" "$WORK/ico/$size.png"
+        pngs+=("$WORK/ico/$size.png")
+    done
+    python3 tools/png-to-ico.py "$OUT/Take.ico" "${pngs[@]}"
+}
+
+make_linux_icons() {
+    for size in 16 24 32 48 64 128 256 512; do
+        render "$SQUARE_SOURCE" "$size" "$HICOLOR/${size}x${size}/apps/take.png"
+    done
+    mkdir -p "$HICOLOR/scalable/apps"
+    cp "$SQUARE_SOURCE" "$HICOLOR/scalable/apps/take.svg"
+}
+
+if command -v iconutil >/dev/null; then
+    make_icns
+else
+    echo "iconutil não encontrado: resources/Take.icns não foi refeito (só no macOS)."
+fi
+make_ico
+make_linux_icons
+render "$SQUARE_SOURCE" 256 "$OUT/take-icon.png"
+echo "Ícones gerados em $OUT"

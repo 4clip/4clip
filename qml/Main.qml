@@ -24,6 +24,7 @@ ApplicationWindow {
             Layout.fillWidth: true
             onPresetsRequested: presetsHome.open()
             onSavePresetRequested: saveDialog.openForCurrent()
+            onAboutRequested: aboutDialog.open()
         }
 
         ErrorBanner {
@@ -175,6 +176,7 @@ ApplicationWindow {
     }
 
     PresetSaveDialog { id: saveDialog }
+    AboutDialog { id: aboutDialog }
 
     // Cmd+S salva no arquivo do preset; sem arquivo ainda, abre "Salvar preset".
     Shortcut {
@@ -194,7 +196,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
-    //   --open=confirm-stop (confirmação de parar a gravação)
+    //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
@@ -216,6 +218,8 @@ ApplicationWindow {
                 saveDialog.openForCurrent()
             else if (argument === "--open=confirm-stop")
                 confirmStopRecording.open()
+            else if (argument === "--open=about")
+                aboutDialog.open()
             else if (argument.startsWith("--open=properties:"))
                 properties.openFor(parseInt(argument.split(":")[1]), argument.split(":")[2])
         }

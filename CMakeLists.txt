@@ -38,6 +38,8 @@ qt_add_qml_module(takeui
         qml/TButton.qml
         qml/TFader.qml
         qml/TopBar.qml
+        qml/BrandMark.qml
+        qml/AboutDialog.qml
         qml/VideoView.qml
         qml/ProgramComposite.qml
         qml/MonitorPanel.qml
@@ -317,12 +319,21 @@ set_target_properties(take PROPERTIES
     WIN32_EXECUTABLE TRUE
 )
 
-# Ícone do app (Dock, Finder). Gerado por tools/make-icon.sh a partir de design/logo/take-icon.svg.
+# Ícones do app, gerados por tools/make-icon.sh a partir dos SVGs de design/logo.
+# macOS: .icns no bundle (Dock, Finder). Windows: .ico no executável, pelo arquivo .rc.
+# Windows e Linux: main.cpp usa o PNG embutido como ícone da janela.
 if(APPLE)
     set(TAKE_APP_ICON "${PROJECT_SOURCE_DIR}/resources/Take.icns")
     target_sources(take PRIVATE "${TAKE_APP_ICON}")
     set_source_files_properties("${TAKE_APP_ICON}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+elseif(WIN32)
+    target_sources(take PRIVATE resources/Take.rc)
 endif()
+qt_add_resources(take "branding"
+    PREFIX "/branding"
+    BASE resources
+    FILES resources/take-icon.png
+)
 
 # Traduções: o texto-fonte é pt_BR. Para outra língua, acrescente o .ts aqui
 # e rode `cmake --build --preset macos --target update_translations`.
@@ -336,6 +347,13 @@ install(TARGETS take
     BUNDLE DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+# Linux: atalho no menu de aplicativos e ícones no tema hicolor.
+if(UNIX AND NOT APPLE)
+    install(FILES resources/linux/app.take.studio.desktop
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(DIRECTORY resources/linux/icons/
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/icons)
+endif()
 
 # ---------------------------------------------------------------------------
 # Testes
