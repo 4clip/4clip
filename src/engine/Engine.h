@@ -126,6 +126,12 @@ public:
         Q_UNUSED(pixelSize)
     }
     virtual void destroyDisplay(DisplayId display) { Q_UNUSED(display) }
+    // Pausa ou retoma o desenho de um display (janela escondida não precisa de quadros).
+    virtual void setDisplayEnabled(DisplayId display, bool enabled)
+    {
+        Q_UNUSED(display)
+        Q_UNUSED(enabled)
+    }
 
     // Miniaturas: quadros pequenos, atualizados algumas vezes por segundo e desenhados pelo
     // próprio QML (grade de inputs, multiview, monitores sem janela nativa). O motor só

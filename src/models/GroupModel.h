@@ -26,7 +26,6 @@ public:
         ColorRole,
         CountRole,
     };
-    Q_ENUM(Role)
 
     explicit GroupModel(InputModel *inputs, QObject *parent = nullptr);
 

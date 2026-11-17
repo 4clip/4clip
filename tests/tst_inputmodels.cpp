@@ -50,7 +50,7 @@ private slots:
         QCOMPARE(inputs->count(), 9);
         QCOMPARE(inputs->index(0).data(InputModel::NumberRole).toInt(), 1);
         QCOMPARE(inputs->label(4), QStringLiteral("4 · Hinário"));
-        QCOMPARE(inputs->label(999), QStringLiteral("Nenhum input"));
+        QVERIFY(inputs->label(999).isEmpty()); // o QML mostra "Nenhum input"
     }
 
     void getReturnsAllRolesOrEmpty()

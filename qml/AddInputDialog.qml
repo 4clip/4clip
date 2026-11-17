@@ -41,6 +41,7 @@ Popup {
     }
 
     InputDraftState { id: editing }
+    ModalTracker { watched: dialog }
 
     Overlay.modal: Rectangle { color: "#99000000" }
 
@@ -157,7 +158,7 @@ Popup {
                         id: groupPicker
                         Layout.fillWidth: true
                         model: [{ id: "", name: qsTr("Só em Todos") }].concat(App.groups.options())
-                        currentIndex: indexOfValue((editing.value("groups", [])[0]) || "")
+                        currentIndex: count > 0 ? indexOfValue((editing.value("groups", [])[0]) || "") : -1
                         onActivated: editing.set("groups", currentValue ? [currentValue] : [])
                     }
                 }

@@ -30,6 +30,12 @@ void DisplayHost::resize(DisplayId display, QSize pixelSize)
         m_engine->resizeDisplay(display, pixelSize);
 }
 
+void DisplayHost::setEnabled(DisplayId display, bool enabled)
+{
+    if (m_engine && display != NoDisplay)
+        m_engine->setDisplayEnabled(display, enabled);
+}
+
 void DisplayHost::destroy(DisplayId display)
 {
     if (m_engine && display != NoDisplay)

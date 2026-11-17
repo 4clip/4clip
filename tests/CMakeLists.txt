@@ -16,3 +16,15 @@ take_add_test(tst_overlaycontroller)
 take_add_test(tst_inputmodels)
 take_add_test(tst_outputcontroller)
 take_add_test(tst_inputscontroller)
+take_add_test(tst_languagecontroller)
+
+# Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
+qt_add_lrelease(tst_languagecontroller
+    TS_FILES fixtures/take_en.ts
+    QM_FILES_OUTPUT_VARIABLE take_test_qm_files
+)
+set_source_files_properties(${take_test_qm_files} PROPERTIES QT_RESOURCE_ALIAS take_en.qm)
+qt_add_resources(tst_languagecontroller "test_translations"
+    PREFIX "/test-i18n"
+    FILES ${take_test_qm_files}
+)

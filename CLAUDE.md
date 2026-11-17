@@ -53,7 +53,12 @@ referência, não lei: passar deles exige motivo. `tools/size-report.sh` aponta 
   e entra em `QML_FILES` no `CMakeLists.txt`.
 - Delegates usam `required property` com os nomes dos papéis do modelo.
 - Todo texto visível em `qsTr()`, com `.arg()` para valores (nunca concatenação). Nomes de marca
-  ("Take") e dados do usuário não passam por `qsTr`.
+  ("Take") e dados do usuário não passam por `qsTr`. O idioma muda ao vivo: texto traduzido no
+  C++ e lido pelo QML precisa de NOTIFY ligado a `LanguageController::changed` (nunca CONSTANT);
+  prefira traduzir no QML quando der.
+- Arquivos com delegates ou `component` internos que usam ids de fora: `pragma ComponentBehavior: Bound`.
+- `qmllint` sem avisos (`cmake --build --preset macos --target all_qmllint`).
+- Tipos C++ em `Q_PROPERTY` sempre com o namespace (`take::InputModel *`), senão o qmllint não os acha.
 - Acessibilidade: botão só com ícone tem `Accessible.name`. Alvos clicáveis principais ≥ 36 px.
 - Funcionalidade ainda não implementada fica `enabled: false` com comentário da etapa, nunca um
   botão que não faz nada.
@@ -78,6 +83,7 @@ open build/macos/Take.app
 1. Compila sem avisos novos e `ctest` passa.
 2. Respeita as camadas acima; nenhuma regra de negócio em QML, motor ou `AppController`.
    `tools/size-report.sh` sem itens novos em "QUEBRAR" (ou com o motivo explicado).
+   `tools/check-i18n.sh` sem pendências (textos sem tradução, qmllint).
 3. Testes cobrindo a regra nova.
 4. Interface conferida com o mockup correspondente em `design/mockup`.
 5. Textos em `qsTr()` e `docs/ARCHITECTURE.md` atualizado se a arquitetura mudou.

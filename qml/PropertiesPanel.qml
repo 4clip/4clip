@@ -25,6 +25,7 @@ Drawer {
     }
 
     InputDraftState { id: editing }
+    ModalTracker { watched: panel }
 
     Timer {
         id: applyLater

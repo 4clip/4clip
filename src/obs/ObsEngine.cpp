@@ -265,6 +265,11 @@ void ObsEngine::destroyDisplay(DisplayId display)
     m_obs->displays.destroy(display);
 }
 
+void ObsEngine::setDisplayEnabled(DisplayId display, bool enabled)
+{
+    m_obs->displays.setEnabled(display, enabled);
+}
+
 void ObsEngine::finishTransition()
 {
     m_progressTimer.stop();

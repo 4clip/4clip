@@ -153,8 +153,8 @@ QString InputModel::label(int inputId) const
 {
     const int row = rowOf(inputId);
     if (row < 0)
-        return tr("Nenhum input");
-    return tr("%1 · %2").arg(row + 1).arg(m_inputs.at(row).name);
+        return {}; // o QML mostra "Nenhum input" (traduzido lá, atualiza ao trocar o idioma)
+    return QStringLiteral("%1 · %2").arg(row + 1).arg(m_inputs.at(row).name);
 }
 
 void InputModel::toggleMute(int inputId)

@@ -20,6 +20,7 @@ class GroupModel;
 class InputFilterModel;
 class InputModel;
 class InputsController;
+class LanguageController;
 class OutputController;
 class OverlayController;
 class PerformanceStats;
@@ -30,6 +31,7 @@ class SwitcherController;
 // Não guarda regra de negócio: cria os modelos e controladores, liga cada um ao
 // motor e abre projetos. Cada área da interface fala com o seu controlador:
 //   App.inputLibrary  adicionar, editar, duplicar e remover inputs
+//   App.language  idioma da interface (escolha guardada, troca ao vivo)
 //   App.switcher  preview, program, transições, FTB
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
@@ -51,6 +53,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("InputFilterModel.h")
     Q_MOC_INCLUDE("InputModel.h")
     Q_MOC_INCLUDE("InputsController.h")
+    Q_MOC_INCLUDE("LanguageController.h")
     Q_MOC_INCLUDE("OutputController.h")
     Q_MOC_INCLUDE("OverlayController.h")
     Q_MOC_INCLUDE("PerformanceStats.h")
@@ -58,20 +61,21 @@ class AppController : public QObject
 
     Q_PROPERTY(QString projectName READ projectName NOTIFY projectChanged)
     Q_PROPERTY(QString formatLabel READ formatLabel NOTIFY projectChanged)
-    Q_PROPERTY(QString engineName READ engineName CONSTANT)
+    Q_PROPERTY(QString engineName READ engineName NOTIFY languageChanged)
+    Q_PROPERTY(take::LanguageController *language READ language CONSTANT)
 
-    Q_PROPERTY(InputModel *inputs READ inputs CONSTANT)
-    Q_PROPERTY(InputFilterModel *visibleInputs READ visibleInputs CONSTANT)
-    Q_PROPERTY(GroupModel *groups READ groups CONSTANT)
-    Q_PROPERTY(AudioModel *audio READ audio CONSTANT)
+    Q_PROPERTY(take::InputModel *inputs READ inputs CONSTANT)
+    Q_PROPERTY(take::InputFilterModel *visibleInputs READ visibleInputs CONSTANT)
+    Q_PROPERTY(take::GroupModel *groups READ groups CONSTANT)
+    Q_PROPERTY(take::AudioModel *audio READ audio CONSTANT)
 
-    Q_PROPERTY(InputsController *inputLibrary READ inputLibrary CONSTANT)
-    Q_PROPERTY(SwitcherController *switcher READ switcher CONSTANT)
-    Q_PROPERTY(OverlayController *overlays READ overlays CONSTANT)
-    Q_PROPERTY(OutputController *output READ output CONSTANT)
-    Q_PROPERTY(PerformanceStats *stats READ stats CONSTANT)
-    Q_PROPERTY(DisplayHost *displays READ displays CONSTANT)
-    Q_PROPERTY(ThumbnailHost *thumbnails READ thumbnails CONSTANT)
+    Q_PROPERTY(take::InputsController *inputLibrary READ inputLibrary CONSTANT)
+    Q_PROPERTY(take::SwitcherController *switcher READ switcher CONSTANT)
+    Q_PROPERTY(take::OverlayController *overlays READ overlays CONSTANT)
+    Q_PROPERTY(take::OutputController *output READ output CONSTANT)
+    Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
+    Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
+    Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -101,6 +105,7 @@ public:
     AudioModel *audio() const { return m_audio; }
 
     InputsController *inputLibrary() const { return m_inputLibrary; }
+    LanguageController *language() const { return m_language; }
     SwitcherController *switcher() const { return m_switcher; }
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
@@ -122,6 +127,7 @@ signals:
     void currentGroupChanged();
     void searchTextChanged();
     void lastErrorChanged();
+    void languageChanged();
 
 private:
     QPointer<Engine> m_engine;
@@ -136,6 +142,7 @@ private:
     OutputController *m_output = nullptr;
     PerformanceStats *m_stats = nullptr;
     InputsController *m_inputLibrary = nullptr;
+    LanguageController *m_language = nullptr;
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
 

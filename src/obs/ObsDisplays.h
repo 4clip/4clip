@@ -28,6 +28,7 @@ public:
     DisplayId create(WId nativeView, QSize pixelSize, DisplayTarget target, obs_source_t *inputScene);
     void resize(DisplayId display, QSize pixelSize);
     void destroy(DisplayId display);
+    void setEnabled(DisplayId display, bool enabled);
     void destroyAll();
 
     void setPreview(obs_source_t *scene);

@@ -33,6 +33,7 @@ Rectangle {
     }
 
     component StatusPill: Rectangle {
+        id: pill
         property string label
         property string time
         property bool active
@@ -48,19 +49,19 @@ Rectangle {
             Rectangle {
                 width: 8; height: 8; radius: 4
                 anchors.verticalCenter: parent.verticalCenter
-                color: parent.parent.active ? Theme.program : Theme.textTertiary
+                color: pill.active ? Theme.program : Theme.textTertiary
             }
             Text {
-                text: parent.parent.label
-                color: parent.parent.active ? "#FFFFFF" : Theme.textSecondary
+                text: pill.label
+                color: pill.active ? "#FFFFFF" : Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 11
                 font.weight: Font.Bold
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
-                text: parent.parent.time
-                color: parent.parent.active ? "#FFFFFF" : Theme.textTertiary
+                text: pill.time
+                color: pill.active ? "#FFFFFF" : Theme.textTertiary
                 font.family: Theme.mono
                 font.pixelSize: 12
                 font.weight: Font.DemiBold

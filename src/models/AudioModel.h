@@ -27,7 +27,6 @@ public:
         BusARole,
         BusBRole,
     };
-    Q_ENUM(Role)
 
     static constexpr double MinDb = -60.0;
     static constexpr double MaxDb = 10.0;

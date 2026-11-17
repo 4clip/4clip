@@ -27,6 +27,7 @@ public:
     DisplayId create(WId nativeView, QSize pixelSize, DisplayTarget target);
     void resize(DisplayId display, QSize pixelSize);
     void destroy(DisplayId display);
+    void setEnabled(DisplayId display, bool enabled);
 
 private:
     QPointer<Engine> m_engine;

@@ -46,6 +46,23 @@ pede permissão de câmera e microfone. Variáveis úteis:
   para não abrir janela; as miniaturas da libobs aparecem na captura).
 O preset `ci` compila em Release com avisos tratados como erro.
 
+## Idiomas
+
+O texto-fonte da interface é português do Brasil. O idioma é escolhido em **Ajustes** (rodapé),
+fica guardado e muda na hora, sem reiniciar. Só aparecem idiomas que tenham tradução.
+
+Para adicionar um idioma (exemplo: inglês):
+
+1. Acrescente `i18n/take_en.ts` em `TS_FILES` no `qt_add_translations` do `CMakeLists.txt`
+   (o inglês já está lá).
+2. Gere ou atualize o arquivo com os textos atuais:
+   `cmake --build --preset macos --target update_translations`
+3. Traduza no Qt Linguist (`open -a Linguist i18n/take_en.ts`) e marque cada texto como pronto.
+4. Compile: o idioma aparece em Ajustes.
+
+Antes de entregar uma tela, rode `tools/check-i18n.sh`: acusa texto no QML sem `qsTr()`, roda o
+`qmllint` e atualiza os arquivos de tradução.
+
 ## Estrutura
 
 ```

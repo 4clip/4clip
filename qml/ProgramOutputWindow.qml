@@ -6,8 +6,11 @@ import QtQuick.Window
 Window {
     id: output
 
+    // qmllint disable missing-property
+    // Qt.application.screens existe (Qt 6); o qmllint é que ainda não conhece a propriedade.
     readonly property bool hasSecondScreen: Qt.application.screens.length > 1
     readonly property var targetScreen: hasSecondScreen ? Qt.application.screens[1] : Qt.application.screens[0]
+    // qmllint enable missing-property
 
     title: qsTr("Take · Saída")
     color: "#000000"

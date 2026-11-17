@@ -22,6 +22,9 @@ description: Como escrever ou alterar telas e componentes QML do Take fiéis ao 
 - **Delegates com `required property`** nomeadas como os papéis do modelo; nada de `model.x`.
 - **Textos com `qsTr()`** e `.arg()` para valores; plural com `%n`. Marca "Take" e dados do
   usuário ficam fora de `qsTr`.
+- **Idioma ao vivo:** não guarde texto traduzido em propriedade fixa; o operador troca o idioma
+  em Ajustes e a tela muda sem reiniciar. Rode `tools/check-i18n.sh` ao terminar.
+- **`pragma ComponentBehavior: Bound`** em arquivos com delegates ou `component` internos.
 - **Acessibilidade:** `Accessible.name` em todo botão sem texto claro; foco visível (o `TButton`
   já desenha); alvos principais ≥ 36 px.
 - **Não implementado ainda:** `enabled: false` + comentário `// etapa N`. Nunca um clique vazio.
@@ -35,6 +38,9 @@ description: Como escrever ou alterar telas e componentes QML do Take fiéis ao 
   em áreas fixas e grandes (monitores, telão): por ser nativa, ela não rola, não é recortada e
   cobre tudo o que o QML desenhar por cima. Em grades e listas roláveis, use `ThumbnailView`.
   Os dois recebem `target: VideoTarget.Program / Preview / Input`.
+- **Diálogos, painéis e popups da janela principal** declaram `ModalTracker { watched: <id> }`.
+  Enquanto algum estiver aberto, `ModalState.active` suspende as `VideoSurface` (que ficariam
+  por cima do diálogo) e a miniatura aparece no lugar.
 
 ## Registrar e conferir
 

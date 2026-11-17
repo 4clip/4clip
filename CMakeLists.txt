@@ -25,11 +25,13 @@ include(cmake/TakeCompilerOptions.cmake)
 # ---------------------------------------------------------------------------
 qt_add_library(takeui STATIC)
 
-set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+set_source_files_properties(qml/Theme.qml qml/ModalState.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(takeui
     URI TakeUi
     VERSION 1.0
+    # A pasta precisa terminar no nome do módulo para o qmllint funcionar.
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/TakeUi
     QML_FILES
         qml/Main.qml
         qml/Theme.qml
@@ -64,6 +66,9 @@ qt_add_qml_module(takeui
         qml/AddInputDialog.qml
         qml/PropertiesPanel.qml
         qml/GroupChips.qml
+        qml/SettingsPopup.qml
+        qml/ModalState.qml
+        qml/ModalTracker.qml
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h
@@ -110,6 +115,8 @@ qt_add_qml_module(takeui
         src/display/VideoSurface.h
         src/app/AppController.cpp
         src/app/AppController.h
+        src/app/LanguageController.cpp
+        src/app/LanguageController.h
 )
 
 # O registrador de tipos QML inclui os cabeçalhos pelo nome do arquivo,

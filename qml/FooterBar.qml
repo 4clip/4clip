@@ -6,13 +6,17 @@ Rectangle {
     id: root
 
     signal addInputRequested()
+    signal settingsRequested()
 
     implicitHeight: 60
     radius: Theme.radiusCard
     color: Theme.panel
     border.color: Theme.panelBorder
 
+    // qmllint disable missing-property
+    // Qt.application.screens existe (Qt 6); o qmllint é que ainda não conhece a propriedade.
     readonly property bool hasSecondScreen: Qt.application.screens.length > 1
+    // qmllint enable missing-property
 
     RowLayout {
         anchors.fill: parent
@@ -29,7 +33,7 @@ Rectangle {
 
         TButton {
             text: qsTr("Ajustes")
-            enabled: false // configurações: etapa 4
+            onClicked: root.settingsRequested()
             Accessible.name: qsTr("Configurações")
         }
 

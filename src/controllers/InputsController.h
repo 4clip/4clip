@@ -25,7 +25,7 @@ class InputsController : public QObject
     QML_UNCREATABLE("Criado pelo App")
 
     // Tipos para o trilho do diálogo: {kind, name, category, available, reason}
-    Q_PROPERTY(QVariantList kinds READ kinds CONSTANT)
+    Q_PROPERTY(QVariantList kinds READ kinds NOTIFY kindsChanged)
     // Motivo da última recusa (validação), para o diálogo mostrar. Vazio se deu certo.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
 
@@ -51,7 +51,11 @@ public:
     // [{id, name}] das câmeras ou telas disponíveis para o tipo.
     Q_INVOKABLE QVariantList devices(int kind) const;
 
+    // O idioma mudou: os nomes e motivos dos tipos precisam ser lidos de novo.
+    void retranslate() { emit kindsChanged(); }
+
 signals:
+    void kindsChanged();
     void lastErrorChanged();
     void inputAdded(int inputId);
 

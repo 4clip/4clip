@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 
 // O que vai para o ar: program + transição em andamento + overlays 1–4 + FTB.

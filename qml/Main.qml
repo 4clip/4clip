@@ -58,7 +58,7 @@ ApplicationWindow {
                         Layout.alignment: Qt.AlignTop
                         label: qsTr("PREVIEW")
                         tone: Theme.preview
-                        title: App.inputs.label(App.switcher.previewId)
+                        title: App.inputs.label(App.switcher.previewId) || qsTr("Nenhum input")
                         caption: App.inputs.get(App.switcher.previewId).detail || ""
 
                         VideoView {
@@ -80,6 +80,8 @@ ApplicationWindow {
                             anchors.fill: parent
                             host: App.displays
                             target: VideoTarget.Preview
+                            // Janela nativa fica por cima de diálogos: some enquanto houver um aberto.
+                            suspended: ModalState.active
                         }
                     }
 
@@ -95,7 +97,7 @@ ApplicationWindow {
                         label: qsTr("PROGRAM")
                         tone: Theme.program
                         badge: App.output.fullscreenOutput ? qsTr("NO TELÃO") : ""
-                        title: App.inputs.label(App.switcher.programId)
+                        title: App.inputs.label(App.switcher.programId) || qsTr("Nenhum input")
                         caption: App.inputs.get(App.switcher.programId).detail || ""
 
                         ProgramComposite {
@@ -114,6 +116,7 @@ ApplicationWindow {
                             anchors.fill: parent
                             host: App.displays
                             target: VideoTarget.Program
+                            suspended: ModalState.active
                         }
                     }
                 }
@@ -135,6 +138,7 @@ ApplicationWindow {
         FooterBar {
             Layout.fillWidth: true
             onAddInputRequested: addDialog.openForNew(App.currentGroup)
+            onSettingsRequested: settings.open()
         }
     }
 
@@ -144,12 +148,16 @@ ApplicationWindow {
 
     PropertiesPanel { id: properties }
 
+    SettingsPopup { id: settings }
+
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
-    //   --open=add-input      --open=properties:<id do input>
+    //   --open=add-input   --open=settings   --open=properties:<id do input>
     Component.onCompleted: {
         for (const argument of Qt.application.arguments) {
             if (argument === "--open=add-input")
                 addDialog.openForNew(App.currentGroup)
+            else if (argument === "--open=settings")
+                settings.open()
             else if (argument.startsWith("--open=properties:"))
                 properties.openFor(parseInt(argument.split(":")[1]))
         }

@@ -45,6 +45,7 @@ public:
     DisplayId createDisplay(WId nativeView, QSize pixelSize, DisplayTarget target) override;
     void resizeDisplay(DisplayId display, QSize pixelSize) override;
     void destroyDisplay(DisplayId display) override;
+    void setDisplayEnabled(DisplayId display, bool enabled) override;
 
     bool supportsThumbnails() const override { return true; }
     void setThumbnailKeys(const QList<int> &keys) override;

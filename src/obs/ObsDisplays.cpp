@@ -94,6 +94,13 @@ void ObsDisplays::destroy(DisplayId display)
     m_displays.erase(it);
 }
 
+void ObsDisplays::setEnabled(DisplayId display, bool enabled)
+{
+    const auto it = m_displays.find(display);
+    if (it != m_displays.end())
+        obs_display_set_enabled(it->second->display, enabled);
+}
+
 void ObsDisplays::destroyAll()
 {
     while (!m_displays.empty())

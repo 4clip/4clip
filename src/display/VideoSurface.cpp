@@ -94,6 +94,7 @@ void VideoSurface::syncNativeWindow()
     if (!shouldShow()) {
         if (m_native)
             m_native->hide();
+        setShown(false);
         return;
     }
 
@@ -109,6 +110,27 @@ void VideoSurface::syncNativeWindow()
 
     const QSize pixelSize = rect.size() * m_window->devicePixelRatio();
     ensureDisplay(pixelSize);
+    setShown(m_display != NoDisplay);
+}
+
+void VideoSurface::setSuspended(bool suspended)
+{
+    if (m_suspended == suspended)
+        return;
+    m_suspended = suspended;
+    emit suspendedChanged();
+    polish();
+}
+
+void VideoSurface::setShown(bool shown)
+{
+    if (m_shown == shown)
+        return;
+    m_shown = shown;
+    // Escondida, a janela não precisa ser desenhada: o motor pausa aquele display.
+    if (m_display != NoDisplay && m_host)
+        m_host->setEnabled(m_display, shown);
+    emit activeChanged();
 }
 
 void VideoSurface::ensureDisplay(QSize pixelSize)
@@ -116,8 +138,6 @@ void VideoSurface::ensureDisplay(QSize pixelSize)
     if (m_display == NoDisplay) {
         m_display = m_host->create(m_native->winId(), pixelSize, VideoTarget::toDisplayTarget(m_target, m_inputId));
         m_lastPixelSize = pixelSize;
-        if (m_display != NoDisplay)
-            emit activeChanged();
         return;
     }
     if (pixelSize != m_lastPixelSize) {
@@ -128,11 +148,11 @@ void VideoSurface::ensureDisplay(QSize pixelSize)
 
 void VideoSurface::releaseDisplay()
 {
+    setShown(false);
     if (m_display != NoDisplay) {
         if (m_host)
             m_host->destroy(m_display);
         m_display = NoDisplay;
-        emit activeChanged();
     }
     m_native.reset();
     m_lastRect = {};
@@ -152,7 +172,7 @@ QRect VideoSurface::sceneRect() const
 
 bool VideoSurface::shouldShow() const
 {
-    return m_host && m_host->available() && m_window && isVisible() && width() > 1 && height() > 1
+    return m_host && m_host->available() && !m_suspended && m_window && isVisible() && width() > 1 && height() > 1
         && (m_target != VideoTarget::Input || m_inputId != NoInput);
 }
 

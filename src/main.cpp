@@ -1,5 +1,6 @@
 #include "AppController.h"
 #include "DemoProject.h"
+#include "LanguageController.h"
 #include "SimulatedEngine.h"
 
 #ifdef TAKE_WITH_LIBOBS
@@ -8,12 +9,10 @@
 
 #include <QCoreApplication>
 #include <QGuiApplication>
-#include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QQuickWindow>
 #include <QTimer>
-#include <QTranslator>
 #include <QtQml/qqmlextensionplugin.h>
 
 #include <memory>
@@ -32,13 +31,6 @@ void describeApplication()
 
     // Estilo "Basic": todos os controles são desenhados com o tema do Take.
     QQuickStyle::setStyle(QStringLiteral("Basic"));
-}
-
-// Carrega a tradução do idioma do sistema, se existir (o texto-fonte já é pt_BR).
-void installTranslation(QTranslator &translator)
-{
-    if (translator.load(QLocale(), QStringLiteral("take"), QStringLiteral("_"), QStringLiteral(":/i18n")))
-        QCoreApplication::installTranslator(&translator);
 }
 
 void loadInterface(QQmlApplicationEngine &qml)
@@ -93,13 +85,12 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     describeApplication();
 
-    QTranslator translator;
-    installTranslation(translator);
-
     QString engineError;
     const std::unique_ptr<take::Engine> engine = createEngine(&engineError);
     take::AppController controller(engine.get());
     take::AppController::setInstance(&controller);
+    // Idioma guardado (ou o do sistema) antes de criar qualquer texto da interface.
+    controller.language()->applySaved();
     if (!engineError.isEmpty())
         controller.showError(engineError);
 
@@ -108,6 +99,7 @@ int main(int argc, char *argv[])
 
     // Declarado depois do controlador para ser destruído antes dele.
     QQmlApplicationEngine qml;
+    controller.language()->attach(&qml);
     loadInterface(qml);
     scheduleScreenshotIfRequested(qml);
 

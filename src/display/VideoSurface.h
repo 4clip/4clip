@@ -23,17 +23,22 @@ class DisplayHost;
 // o item não faz nada e o QML mostra o placeholder que estiver por baixo.
 //
 // Limitação: por ser nativa, a janela fica por cima de qualquer coisa que o QML desenhe
-// na mesma área. Selos e overlays sobre o vídeo devem ser compostos pelo motor.
+// na mesma área, inclusive diálogos. Por isso ela é suspensa (`suspended`) enquanto houver
+// diálogo aberto (ModalState) e o QML mostra a miniatura no lugar. Selos e overlays sobre
+// o vídeo devem ser compostos pelo motor.
 class VideoSurface : public QQuickItem
 {
     Q_OBJECT
     QML_ELEMENT
     Q_MOC_INCLUDE("DisplayHost.h")
 
-    Q_PROPERTY(DisplayHost *host READ host WRITE setHost NOTIFY hostChanged)
+    Q_PROPERTY(take::DisplayHost *host READ host WRITE setHost NOTIFY hostChanged)
     Q_PROPERTY(take::VideoTarget::Value target READ target WRITE setTarget NOTIFY targetChanged)
     Q_PROPERTY(int inputId READ inputId WRITE setInputId NOTIFY inputIdChanged)
+    // true quando a janela nativa está visível e o motor desenhando nela.
     Q_PROPERTY(bool active READ active NOTIFY activeChanged)
+    // Esconde a janela nativa sem destruí-la (ex.: diálogo aberto por cima). Ver ModalState.
+    Q_PROPERTY(bool suspended READ suspended WRITE setSuspended NOTIFY suspendedChanged)
 
 public:
     explicit VideoSurface(QQuickItem *parent = nullptr);
@@ -45,13 +50,16 @@ public:
     void setTarget(VideoTarget::Value target);
     int inputId() const { return m_inputId; }
     void setInputId(int inputId);
-    bool active() const { return m_display != NoDisplay; }
+    bool active() const { return m_shown && m_display != NoDisplay; }
+    bool suspended() const { return m_suspended; }
+    void setSuspended(bool suspended);
 
 signals:
     void hostChanged();
     void targetChanged();
     void inputIdChanged();
     void activeChanged();
+    void suspendedChanged();
 
 protected:
     void itemChange(ItemChange change, const ItemChangeData &value) override;
@@ -66,6 +74,7 @@ private:
     void recreateDisplay();
     QRect sceneRect() const;
     bool shouldShow() const;
+    void setShown(bool shown);
 
     QPointer<DisplayHost> m_host;
     VideoTarget::Value m_target = VideoTarget::Program;
@@ -76,6 +85,8 @@ private:
     DisplayId m_display = NoDisplay;
     QRect m_lastRect;
     QSize m_lastPixelSize;
+    bool m_shown = false;
+    bool m_suspended = false;
 };
 
 } // namespace take

@@ -44,7 +44,7 @@ FormSection {
             Layout.fillWidth: true
             model: root.devices
             enabled: root.devices.length > 0
-            currentIndex: indexOfValue(root.form.setting(root.settingKey, ""))
+            currentIndex: count > 0 ? indexOfValue(root.form.setting(root.settingKey, "")) : -1
             Accessible.name: root.isCamera ? qsTr("Câmera") : qsTr("Tela")
             onActivated: index => root.choose(index)
         }

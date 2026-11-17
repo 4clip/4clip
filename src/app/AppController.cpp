@@ -8,6 +8,7 @@
 #include "InputFilterModel.h"
 #include "InputModel.h"
 #include "InputsController.h"
+#include "LanguageController.h"
 #include "Logging.h"
 #include "OutputController.h"
 #include "OverlayController.h"
@@ -34,6 +35,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_output(new OutputController(engine, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
+    , m_language(new LanguageController(QStringLiteral(":/i18n"), nullptr, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))
 {
@@ -47,6 +49,12 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
+
+    // Textos traduzidos no C++ e lidos pelo QML precisam avisar quando o idioma muda.
+    connect(m_language, &LanguageController::changed, this, [this] {
+        m_inputLibrary->retranslate();
+        emit languageChanged();
+    });
 }
 
 AppController::~AppController()

@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 
 // Abas de um input como botões liga/desliga (um input pode estar em várias abas).
