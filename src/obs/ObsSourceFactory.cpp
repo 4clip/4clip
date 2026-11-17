@@ -1,6 +1,6 @@
 #include "ObsSourceFactory.h"
 
-#include "CameraDevices.h"
+#include "MacDevices.h"
 
 #include "Logging.h"
 
@@ -44,10 +44,15 @@ std::vector<ObsLayer> ObsSourceFactory::layersFor(const Input &input, const Vide
         return cameraLayers(input, format);
     if (InputKind::isTextBased(input.kind))
         return slideLayers(input, format);
-    if (input.kind == InputKind::Image)
-        return transparentPlaceholderLayers(input);
-    return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "arquivo ainda não escolhido"),
-                             format);
+
+    switch (input.kind) {
+    case InputKind::Screen: return screenLayers(input, format);
+    case InputKind::Image: return imageLayers(input);
+    case InputKind::Video: return videoLayers(input, format);
+    default:
+        return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "arquivo ainda não escolhido"),
+                                 format);
+    }
 }
 
 OBSSourceAutoRelease ObsSourceFactory::solidColor(const QString &name, QColor color, const VideoFormat &format) const
@@ -83,7 +88,7 @@ std::vector<ObsLayer> ObsSourceFactory::cameraLayers(const Input &input, const V
     QString device = input.settings.value(QStringLiteral("device")).toString();
     const QString type = firstAvailable({"macos-avcapture", "av_capture_input_v2", "av_capture_input"});
     if (device == QLatin1String("default"))
-        device = defaultCameraDeviceId();
+        device = MacDevices::defaultCameraId();
 
     qCInfo(lcEngine) << "Câmera" << input.name << "tipo" << type << "dispositivo" << (device.isEmpty() ? QStringLiteral("(nenhum)") : device);
     if (device.isEmpty() || type.isEmpty())
@@ -124,6 +129,76 @@ std::vector<ObsLayer> ObsSourceFactory::transparentPlaceholderLayers(const Input
     std::vector<ObsLayer> layers;
     layers.push_back({text(input.name, content, CornerLabelSize, PlaceholderText), LayerFit::TopRight});
     return layers;
+}
+
+std::vector<ObsLayer> ObsSourceFactory::screenLayers(const Input &input, const VideoFormat &format) const
+{
+    const QString display = input.settings.value(QStringLiteral("display")).toString();
+    if (display.isEmpty())
+        return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "sem tela escolhida"), format);
+
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_int(settings, "type", 0); // tela inteira
+    obs_data_set_string(settings, "display_uuid", utf8(display).constData());
+    obs_data_set_bool(settings, "show_cursor", input.settings.value(QStringLiteral("showCursor"), true).toBool());
+
+    std::vector<ObsLayer> layers;
+    layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
+    layers.push_back({create("screen_capture", input.name, settings), LayerFit::Contain});
+    return layers;
+}
+
+std::vector<ObsLayer> ObsSourceFactory::imageLayers(const Input &input) const
+{
+    const QString file = input.settings.value(QStringLiteral("file")).toString();
+    if (file.isEmpty())
+        return transparentPlaceholderLayers(input);
+
+    // Sem fundo: PNG com transparência (logos) funciona como overlay por cima do program.
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_string(settings, "file", utf8(file).constData());
+    std::vector<ObsLayer> layers;
+    layers.push_back({create("image_source", input.name, settings), imageFit(input)});
+    return layers;
+}
+
+std::vector<ObsLayer> ObsSourceFactory::videoLayers(const Input &input, const VideoFormat &format) const
+{
+    const QString file = input.settings.value(QStringLiteral("file")).toString();
+    if (file.isEmpty())
+        return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "sem arquivo"), format);
+
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_bool(settings, "is_local_file", true);
+    obs_data_set_string(settings, "local_file", utf8(file).constData());
+    obs_data_set_bool(settings, "looping", input.settings.value(QStringLiteral("loop"), false).toBool());
+    // Como no vMix: o vídeo recomeça ao entrar no ar e para ao sair.
+    obs_data_set_bool(settings, "restart_on_activate", true);
+    obs_data_set_bool(settings, "close_when_inactive", false);
+    obs_data_set_bool(settings, "hw_decode", true);
+
+    std::vector<ObsLayer> layers;
+    layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
+    layers.push_back({create("ffmpeg_source", input.name, settings), LayerFit::Contain});
+    return layers;
+}
+
+LayerFit ObsSourceFactory::imageFit(const Input &input)
+{
+    const QString fit = input.settings.value(QStringLiteral("fit"), QStringLiteral("contain")).toString();
+    if (fit == QLatin1String("fill"))
+        return LayerFit::Fill;
+    if (fit == QLatin1String("corner"))
+        return LayerFit::TopRight;
+    return LayerFit::Contain;
+}
+
+OBSSourceAutoRelease ObsSourceFactory::create(const char *type, const QString &name, obs_data_t *settings) const
+{
+    OBSSourceAutoRelease source = obs_source_create_private(type, utf8(name).constData(), settings);
+    if (!source)
+        qCWarning(lcEngine) << "Fonte não criada:" << type << name;
+    return source;
 }
 
 OBSSourceAutoRelease ObsSourceFactory::camera(const Input &input, const QString &device) const

@@ -26,6 +26,10 @@ public:
     QString name() const override;
 
     void loadProject(const Project &project) override;
+    void addInput(const Input &input) override;
+    void updateInput(const Input &input) override;
+    void removeInput(InputId input) override;
+    QList<DeviceInfo> devices(InputKind::Value kind) const override;
     void setPreviewSource(InputId input) override;
     void setProgramSource(InputId input) override;
     void startTransition(TransitionKind kind, int durationMs) override;
@@ -56,6 +60,8 @@ private:
     void publishStats();
     void publishThumbnails();
     QString recordingPath() const;
+    static bool devicesDisabled();
+    static Input withoutDevicesIfRequested(Input input);
     static Project withoutDevicesIfRequested(Project project);
 
     std::unique_ptr<Parts> m_obs;

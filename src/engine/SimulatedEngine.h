@@ -20,6 +20,10 @@ public:
     QString name() const override;
 
     void loadProject(const Project &project) override;
+    void addInput(const Input &) override {}
+    void updateInput(const Input &) override {}
+    void removeInput(InputId) override {}
+    QList<DeviceInfo> devices(InputKind::Value kind) const override;
     void setPreviewSource(InputId) override {}
     void setProgramSource(InputId) override {}
     void startTransition(TransitionKind kind, int durationMs) override;

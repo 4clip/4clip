@@ -23,6 +23,14 @@ void OverlayController::reset(const Channels &channels)
     emit channelsChanged();
 }
 
+void OverlayController::forgetInput(InputId input)
+{
+    for (int channel = 0; channel < OverlayChannelCount; ++channel) {
+        if (m_channels[channel] == input)
+            clear(channel);
+    }
+}
+
 void OverlayController::toggle(int channel, int inputId)
 {
     if (!validChannel(channel) || !m_inputs->contains(inputId))

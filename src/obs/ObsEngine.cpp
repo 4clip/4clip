@@ -1,6 +1,7 @@
 #include "ObsEngine.h"
 
 #include "Logging.h"
+#include "MacDevices.h"
 #include "ObsAudioMixer.h"
 #include "ObsDisplays.h"
 #include "ObsInputScenes.h"
@@ -136,6 +137,33 @@ void ObsEngine::loadProject(const Project &requested)
     qCInfo(lcEngine) << "Projeto carregado na libobs:" << project.name << project.inputs.size() << "inputs";
 }
 
+void ObsEngine::addInput(const Input &input)
+{
+    m_obs->scenes.add(withoutDevicesIfRequested(input), *m_obs->factory, m_format);
+}
+
+void ObsEngine::updateInput(const Input &input)
+{
+    m_obs->scenes.update(withoutDevicesIfRequested(input), *m_obs->factory, m_format);
+}
+
+void ObsEngine::removeInput(InputId input)
+{
+    // O controlador já tirou o input do ar; se for o preview, os displays param de desenhá-lo.
+    if (input == m_preview)
+        setPreviewSource(NoInput);
+    m_obs->scenes.remove(input);
+}
+
+QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
+{
+    switch (kind) {
+    case InputKind::Camera: return MacDevices::cameras();
+    case InputKind::Screen: return MacDevices::displays();
+    default: return {};
+    }
+}
+
 void ObsEngine::setPreviewSource(InputId input)
 {
     m_preview = input;
@@ -268,14 +296,29 @@ void ObsEngine::publishThumbnails()
         emit thumbnailReady(key, image);
 }
 
+// TAKE_NO_DEVICES=1: não abre câmera, tela nem microfone (capturas e checagens automáticas,
+// ou testar a interface sem acender a luz da câmera).
+bool ObsEngine::devicesDisabled()
+{
+    static const bool disabled = qEnvironmentVariableIsSet("TAKE_NO_DEVICES");
+    return disabled;
+}
+
+Input ObsEngine::withoutDevicesIfRequested(Input input)
+{
+    if (devicesDisabled()) {
+        input.settings.remove(QStringLiteral("device"));
+        input.settings.remove(QStringLiteral("display"));
+    }
+    return input;
+}
+
 Project ObsEngine::withoutDevicesIfRequested(Project project)
 {
-    // TAKE_NO_DEVICES=1: não abre câmera nem microfone (capturas e checagens automáticas,
-    // ou testar a interface sem acender a luz da câmera).
-    if (!qEnvironmentVariableIsSet("TAKE_NO_DEVICES"))
+    if (!devicesDisabled())
         return project;
     for (Input &input : project.inputs)
-        input.settings.remove(QStringLiteral("device"));
+        input = withoutDevicesIfRequested(input);
     for (AudioChannel &channel : project.audioChannels)
         channel.device.clear();
     return project;

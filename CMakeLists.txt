@@ -49,10 +49,29 @@ qt_add_qml_module(takeui
         qml/ProgramOutputWindow.qml
         qml/ErrorBanner.qml
         qml/CardFrame.qml
+        qml/TTextField.qml
+        qml/TComboBox.qml
+        qml/TSwitchRow.qml
+        qml/FormField.qml
+        qml/FormSection.qml
+        qml/InputDraftState.qml
+        qml/DeviceForm.qml
+        qml/MediaFileForm.qml
+        qml/SlideForm.qml
+        qml/InputForm.qml
+        qml/DraftPreview.qml
+        qml/InputKindRail.qml
+        qml/AddInputDialog.qml
+        qml/PropertiesPanel.qml
+        qml/GroupChips.qml
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h
         src/core/Input.h
+        src/core/InputCatalog.cpp
+        src/core/InputCatalog.h
+        src/core/InputDraft.cpp
+        src/core/InputDraft.h
         src/core/InputKind.cpp
         src/core/InputKind.h
         src/core/Logging.cpp
@@ -69,6 +88,8 @@ qt_add_qml_module(takeui
         src/models/InputFilterModel.h
         src/models/InputModel.cpp
         src/models/InputModel.h
+        src/controllers/InputsController.cpp
+        src/controllers/InputsController.h
         src/controllers/OutputController.cpp
         src/controllers/OutputController.h
         src/controllers/OverlayController.cpp
@@ -120,7 +141,7 @@ if(TAKE_WITH_LIBOBS)
     take_find_libobs()
 
     set(TAKE_OBS_SOURCES
-        src/obs/CameraDevices.cpp
+        src/obs/MacDevices.cpp
         src/obs/ObsAudioMixer.cpp
         src/obs/ObsDisplays.cpp
         src/obs/ObsEngine.cpp
@@ -133,7 +154,7 @@ if(TAKE_WITH_LIBOBS)
     )
     add_library(takeobs STATIC
         ${TAKE_OBS_SOURCES}
-        src/obs/CameraDevices.h
+        src/obs/MacDevices.h
         src/obs/ObsAudioMixer.h
         src/obs/ObsDisplays.h
         src/obs/ObsEngine.h
@@ -151,7 +172,7 @@ if(TAKE_WITH_LIBOBS)
     target_include_directories(takeobs PUBLIC src/obs)
     target_link_libraries(takeobs PUBLIC takeui OBS::libobs)
     if(APPLE)
-        target_link_libraries(takeobs PRIVATE "-framework AVFoundation" "-framework Foundation")
+        target_link_libraries(takeobs PRIVATE "-framework AVFoundation" "-framework AppKit" "-framework CoreGraphics" "-framework Foundation")
     endif()
     list(JOIN TAKE_OBS_PLUGINS "," take_obs_plugin_list)
     target_compile_definitions(takeobs PRIVATE TAKE_OBS_PLUGINS="${take_obs_plugin_list}")

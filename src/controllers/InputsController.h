@@ -1,0 +1,70 @@
+#pragma once
+
+#include "Engine.h"
+#include "Input.h"
+
+#include <QObject>
+#include <QPointer>
+#include <QVariantList>
+#include <QVariantMap>
+#include <QtQml/qqmlregistration.h>
+
+namespace take {
+
+class InputModel;
+class OverlayController;
+class SwitcherController;
+
+// Biblioteca de inputs do projeto: adicionar, editar, duplicar e remover.
+// O QML manda rascunhos (ver InputDraft); aqui eles são validados, numerados e
+// repassados ao modelo e ao motor. Remover um input tira ele do ar antes.
+class InputsController : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+    QML_UNCREATABLE("Criado pelo App")
+
+    // Tipos para o trilho do diálogo: {kind, name, category, available, reason}
+    Q_PROPERTY(QVariantList kinds READ kinds CONSTANT)
+    // Motivo da última recusa (validação), para o diálogo mostrar. Vazio se deu certo.
+    Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
+
+public:
+    InputsController(Engine *engine, InputModel *inputs, SwitcherController *switcher, OverlayController *overlays,
+                     QObject *parent = nullptr);
+
+    QVariantList kinds() const;
+    QString lastError() const { return m_lastError; }
+
+    // Devolve o id do input criado, ou -1 se o rascunho não passou na validação.
+    Q_INVOKABLE int add(const QVariantMap &draft);
+    Q_INVOKABLE bool update(int inputId, const QVariantMap &draft);
+    Q_INVOKABLE int duplicate(int inputId);
+    Q_INVOKABLE void remove(int inputId);
+
+    // Rascunho preenchido com o input atual, para o painel de propriedades.
+    Q_INVOKABLE QVariantMap draftFor(int inputId) const;
+    // Rascunho vazio de um tipo, com nome padrão ("Câmera 4").
+    Q_INVOKABLE QVariantMap newDraft(int kind) const;
+    // Validação sem gravar nada, para habilitar o botão "Adicionar".
+    Q_INVOKABLE QString check(const QVariantMap &draft) const;
+    // [{id, name}] das câmeras ou telas disponíveis para o tipo.
+    Q_INVOKABLE QVariantList devices(int kind) const;
+
+signals:
+    void lastErrorChanged();
+    void inputAdded(int inputId);
+
+private:
+    bool accept(const Input &input);
+    static bool affectsImage(const Input &before, const Input &after);
+    void setLastError(const QString &error);
+
+    QPointer<Engine> m_engine;
+    InputModel *m_inputs = nullptr;
+    SwitcherController *m_switcher = nullptr;
+    OverlayController *m_overlays = nullptr;
+    QString m_lastError;
+};
+
+} // namespace take

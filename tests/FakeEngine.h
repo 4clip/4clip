@@ -20,6 +20,14 @@ public:
     QString name() const override { return QStringLiteral("Fake"); }
 
     void loadProject(const Project &project) override { loadedProjects.append(project.name); }
+    void addInput(const Input &input) override { addedInputs.append(input.id); }
+    void updateInput(const Input &input) override { updatedInputs.append(input.id); }
+    void removeInput(InputId input) override { removedInputs.append(input); }
+    QList<DeviceInfo> devices(InputKind::Value kind) const override
+    {
+        return kind == InputKind::Camera ? QList<DeviceInfo>{{QStringLiteral("cam-1"), QStringLiteral("Câmera 1")}}
+                                         : QList<DeviceInfo>{};
+    }
     void setPreviewSource(InputId input) override { previewSource = input; }
     void setProgramSource(InputId input) override { programSource = input; }
 
@@ -59,6 +67,9 @@ public:
     }
 
     QStringList loadedProjects;
+    QList<InputId> addedInputs;
+    QList<InputId> updatedInputs;
+    QList<InputId> removedInputs;
     InputId previewSource = NoInput;
     InputId programSource = NoInput;
     QList<QPair<TransitionKind, int>> startedTransitions;

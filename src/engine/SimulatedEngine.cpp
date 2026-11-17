@@ -53,6 +53,20 @@ void SimulatedEngine::loadProject(const Project &project)
     qCInfo(lcEngine) << "Projeto carregado no motor simulado:" << project.name << project.inputs.size() << "inputs";
 }
 
+QList<DeviceInfo> SimulatedEngine::devices(InputKind::Value kind) const
+{
+    // Dispositivos de exemplo, para a interface ser usada e testada sem hardware.
+    switch (kind) {
+    case InputKind::Camera:
+        return {{QStringLiteral("sim-cam-1"), tr("Câmera simulada 1")},
+                {QStringLiteral("sim-cam-2"), tr("Câmera simulada 2")}};
+    case InputKind::Screen:
+        return {{QStringLiteral("sim-screen-1"), tr("Tela simulada (1920×1080)")}};
+    default:
+        return {};
+    }
+}
+
 void SimulatedEngine::startTransition(TransitionKind kind, int durationMs)
 {
     m_transitionTimer.stop();

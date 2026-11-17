@@ -32,6 +32,7 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case SlideTextRole: return input.slide.body;
     case GroupsRole: return input.groups;
     case MutedRole: return input.muted;
+    case SettingsRole: return input.settings;
     default: return {};
     }
 }
@@ -48,6 +49,7 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {SlideTextRole, "slideText"},
         {GroupsRole, "groups"},
         {MutedRole, "muted"},
+        {SettingsRole, "settings"},
     };
 }
 
@@ -59,6 +61,55 @@ void InputModel::setInputs(QList<Input> inputs)
     endResetModel();
     if (countChanges)
         emit countChanged();
+}
+
+void InputModel::append(const Input &input)
+{
+    const int row = count();
+    beginInsertRows({}, row, row);
+    m_inputs.append(input);
+    endInsertRows();
+    emit countChanged();
+}
+
+bool InputModel::replace(const Input &input)
+{
+    const int row = rowOf(input.id);
+    if (row < 0)
+        return false;
+    m_inputs[row] = input;
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed);
+    return true;
+}
+
+bool InputModel::remove(InputId id)
+{
+    const int row = rowOf(id);
+    if (row < 0)
+        return false;
+    beginRemoveRows({}, row, row);
+    m_inputs.removeAt(row);
+    endRemoveRows();
+    // Os inputs depois do removido sobem uma posição: o número da grade muda.
+    if (row < count())
+        emit dataChanged(index(row), index(count() - 1), {NumberRole});
+    emit countChanged();
+    return true;
+}
+
+InputId InputModel::nextId() const
+{
+    InputId highest = 0;
+    for (const Input &input : m_inputs)
+        highest = std::max(highest, input.id);
+    return highest + 1;
+}
+
+int InputModel::countOfKind(InputKind::Value kind) const
+{
+    return int(std::count_if(m_inputs.cbegin(), m_inputs.cend(),
+                             [kind](const Input &input) { return input.kind == kind; }));
 }
 
 const Input *InputModel::find(InputId id) const

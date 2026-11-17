@@ -5,6 +5,8 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
+    signal addInputRequested()
+
     implicitHeight: 60
     radius: Theme.radiusCard
     color: Theme.panel
@@ -22,7 +24,7 @@ Rectangle {
             fill: Theme.primary
             stroke: Theme.primary
             ink: "#FFFFFF"
-            enabled: false // diálogo de adicionar input: etapa 3
+            onClicked: root.addInputRequested()
         }
 
         TButton {

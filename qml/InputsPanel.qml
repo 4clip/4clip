@@ -6,6 +6,19 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
+    signal addInputRequested(string group)
+    signal propertiesRequested(int inputId)
+
+    // Rótulo da aba atual, para o cartão de adicionar ("na aba Louvor").
+    function currentGroupLabel() {
+        const options = App.groups.options()
+        for (let i = 0; i < options.length; ++i) {
+            if (options[i].id === App.currentGroup)
+                return options[i].name
+        }
+        return qsTr("Todos")
+    }
+
     radius: Theme.radiusCard
     color: Theme.panel
     border.color: Theme.panelBorder
@@ -75,17 +88,23 @@ Rectangle {
                     model: App.visibleInputs
                     delegate: InputCard {
                         width: scroller.cardWidth
+                        onPropertiesRequested: id => root.propertiesRequested(id)
                     }
                 }
 
-                // Cartão de adicionar input: o diálogo vem na etapa 3.
+                // Cartão de adicionar input: abre o diálogo já na aba atual.
                 Rectangle {
+                    id: addCard
                     width: scroller.cardWidth
                     height: 2 + Math.round((scroller.cardWidth - 4) * 9 / 16) + Theme.inputCardFooter
                     radius: Theme.radiusCard
                     color: "transparent"
-                    border.color: Theme.fieldBorder
-                    opacity: 0.7
+                    border.color: addHover.hovered ? Theme.accent : Theme.fieldBorder
+
+                    HoverHandler { id: addHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: root.addInputRequested(App.currentGroup) }
+                    Accessible.role: Accessible.Button
+                    Accessible.name: qsTr("Adicionar input")
 
                     Column {
                         anchors.centerIn: parent
@@ -107,7 +126,7 @@ Rectangle {
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: qsTr("em breve")
+                            text: qsTr("na aba %1").arg(root.currentGroupLabel())
                             color: Theme.textTertiary
                             font.family: Theme.sans
                             font.pixelSize: 11

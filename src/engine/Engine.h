@@ -33,6 +33,13 @@ struct DisplayTarget
     InputId input = NoInput;
 };
 
+// Dispositivo que um input pode usar (câmera, tela). `id` vai nas configurações do input.
+struct DeviceInfo
+{
+    QString id;
+    QString name;
+};
+
 using DisplayId = int;
 inline constexpr DisplayId NoDisplay = 0;
 
@@ -69,6 +76,19 @@ public:
 
     // Recria fontes, cenas e canais a partir do projeto aberto.
     virtual void loadProject(const Project &project) = 0;
+
+    // Inputs criados, alterados ou removidos com o projeto aberto. Em updateInput o mesmo
+    // input continua valendo onde já estava (program, preview, overlays).
+    virtual void addInput(const Input &input) = 0;
+    virtual void updateInput(const Input &input) = 0;
+    virtual void removeInput(InputId input) = 0;
+
+    // Dispositivos disponíveis para um tipo de input (câmeras, telas). Vazio se não se aplica.
+    virtual QList<DeviceInfo> devices(InputKind::Value kind) const
+    {
+        Q_UNUSED(kind)
+        return {};
+    }
 
     virtual void setPreviewSource(InputId input) = 0;
     virtual void setProgramSource(InputId input) = 0;

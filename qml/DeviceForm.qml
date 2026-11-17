@@ -1,0 +1,61 @@
+import QtQuick
+import QtQuick.Layouts
+
+// Formulário de inputs que usam um dispositivo do sistema: câmera ou captura de tela.
+FormSection {
+    id: root
+
+    property InputDraftState form
+    property int kind: InputKind.Camera
+    readonly property bool isCamera: kind === InputKind.Camera
+    readonly property string settingKey: isCamera ? "device" : "display"
+    readonly property var devices: App.inputLibrary.devices(kind)
+
+    title: isCamera ? qsTr("Dispositivo") : qsTr("O que capturar")
+
+    function choose(index) {
+        if (index < 0 || index >= devices.length)
+            return
+        form.setSetting(settingKey, devices[index].id)
+        form.set("sourceLabel", devices[index].name)
+    }
+
+    // Já vem com o primeiro dispositivo escolhido: menos um clique no caso comum.
+    function chooseFirstIfEmpty() {
+        if (form.setting(settingKey, "") === "" && devices.length > 0)
+            choose(0)
+    }
+
+    // Adiado: o formulário nasce durante a troca de tipo, e mudar o rascunho ali cria um ciclo.
+    Component.onCompleted: Qt.callLater(chooseFirstIfEmpty)
+    // Câmera e tela usam o mesmo formulário: ao trocar o tipo, a lista muda depois do kind.
+    onKindChanged: Qt.callLater(chooseFirstIfEmpty)
+
+    FormField {
+        Layout.fillWidth: true
+        label: root.isCamera ? qsTr("Câmera") : qsTr("Tela")
+        hint: root.devices.length === 0
+              ? (root.isCamera ? qsTr("Nenhuma câmera encontrada. Confira o cabo e se ela está ligada.")
+                               : qsTr("Nenhuma tela encontrada."))
+              : (root.isCamera ? qsTr("Webcams, placas de captura e a câmera do iPhone (Continuidade).")
+                               : qsTr("A tela inteira vira um input, como um projetor ligado ao computador."))
+
+        TComboBox {
+            Layout.fillWidth: true
+            model: root.devices
+            enabled: root.devices.length > 0
+            currentIndex: indexOfValue(root.form.setting(root.settingKey, ""))
+            Accessible.name: root.isCamera ? qsTr("Câmera") : qsTr("Tela")
+            onActivated: index => root.choose(index)
+        }
+    }
+
+    TSwitchRow {
+        visible: !root.isCamera
+        Layout.fillWidth: true
+        title: qsTr("Mostrar o cursor do mouse")
+        hint: qsTr("Deixe desligado para slides e letras.")
+        checked: root.form.setting("showCursor", false)
+        onToggled: on => root.form.setSetting("showCursor", on)
+    }
+}

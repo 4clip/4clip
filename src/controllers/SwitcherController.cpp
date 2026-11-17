@@ -57,6 +57,14 @@ void SwitcherController::reset(InputId program, InputId preview)
     emit previewIdChanged();
 }
 
+void SwitcherController::forgetInput(InputId input)
+{
+    const bool affected = m_programId == input || m_previewId == input || (m_transitioning && m_incomingId == input);
+    if (!affected)
+        return;
+    reset(m_programId == input ? NoInput : m_programId, m_previewId == input ? NoInput : m_previewId);
+}
+
 void SwitcherController::selectPreview(int inputId)
 {
     if (m_transitioning || m_previewId == inputId || !m_inputs->contains(inputId))

@@ -28,6 +28,7 @@ public:
         SlideTextRole,
         GroupsRole,
         MutedRole,
+        SettingsRole,
     };
     Q_ENUM(Role)
 
@@ -39,6 +40,11 @@ public:
 
     int count() const { return int(m_inputs.size()); }
     void setInputs(QList<Input> inputs);
+    void append(const Input &input);
+    bool replace(const Input &input); // mesmo id; false se não existe
+    bool remove(InputId id);
+    InputId nextId() const;
+    int countOfKind(InputKind::Value kind) const;
     const QList<Input> &inputs() const { return m_inputs; }
     const Input *find(InputId id) const;
     int rowOf(InputId id) const;

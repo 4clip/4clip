@@ -1,0 +1,222 @@
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+
+// Painel de propriedades de um input (botão direito ou "⋯" no cartão).
+// As mudanças valem ao vivo, como no vMix: são aplicadas meio segundo depois da última
+// edição, se passarem na validação. Remover pede confirmação.
+Drawer {
+    id: panel
+
+    property int inputId: -1
+    property bool confirmingRemoval: false
+
+    edge: Qt.RightEdge
+    width: 460
+    height: parent ? parent.height : 800
+    modal: false
+    padding: 0
+
+    function openFor(id) {
+        inputId = id
+        confirmingRemoval = false
+        editing.draft = App.inputLibrary.draftFor(id)
+        open()
+    }
+
+    InputDraftState { id: editing }
+
+    Timer {
+        id: applyLater
+        interval: 500
+        onTriggered: {
+            if (panel.inputId >= 0 && editing.problem.length === 0)
+                App.inputLibrary.update(panel.inputId, editing.draft)
+        }
+    }
+
+    Connections {
+        target: editing
+        function onDraftChanged() {
+            if (panel.opened)
+                applyLater.restart()
+        }
+    }
+
+    // Se o input for removido por outro caminho, o painel fecha.
+    Connections {
+        target: App.inputs
+        function onCountChanged() {
+            if (panel.inputId >= 0 && Object.keys(App.inputs.get(panel.inputId)).length === 0)
+                panel.close()
+        }
+    }
+
+    background: Rectangle {
+        color: Theme.panel
+        Rectangle { width: 1; height: parent.height; color: Theme.panelBorder }
+    }
+
+    contentItem: ColumnLayout {
+        spacing: 0
+
+        // Cabeçalho: miniatura, nome e tipo
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.margins: 16
+            spacing: 12
+
+            Rectangle {
+                Layout.preferredWidth: 96
+                Layout.preferredHeight: 54
+                radius: 6
+                color: "#000000"
+                border.color: Theme.panelBorder
+                clip: true
+
+                VideoView {
+                    anchors.fill: parent
+                    anchors.margins: 1
+                    inputId: panel.inputId
+                    compact: true
+                }
+                ThumbnailView {
+                    anchors.fill: parent
+                    anchors.margins: 1
+                    host: App.thumbnails
+                    target: VideoTarget.Input
+                    inputId: panel.inputId
+                    visible: panel.opened
+                }
+            }
+
+            Column {
+                Layout.fillWidth: true
+                spacing: 2
+                Text {
+                    width: parent.width
+                    text: editing.value("name", "")
+                    color: Theme.text
+                    font.family: Theme.sans
+                    font.pixelSize: 15
+                    font.weight: Font.DemiBold
+                    elide: Text.ElideRight
+                }
+                Text {
+                    width: parent.width
+                    text: App.inputs.get(panel.inputId).detail || ""
+                    color: Theme.textSecondary
+                    font.family: Theme.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight
+                }
+            }
+
+            TButton {
+                implicitWidth: 36
+                implicitHeight: 36
+                leftPadding: 0
+                rightPadding: 0
+                text: "×"
+                textSize: 18
+                Accessible.name: qsTr("Fechar propriedades")
+                onClicked: panel.close()
+            }
+        }
+
+        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
+
+        Flickable {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            contentHeight: body.implicitHeight + 32
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: ScrollBar {}
+
+            ColumnLayout {
+                id: body
+                x: 16
+                y: 16
+                width: parent.width - 32
+                spacing: 20
+
+                FormSection {
+                    Layout.fillWidth: true
+                    title: qsTr("Geral")
+
+                    FormField {
+                        Layout.fillWidth: true
+                        label: qsTr("Nome do input")
+                        TTextField {
+                            Layout.fillWidth: true
+                            text: editing.value("name", "")
+                            onTextEdited: editing.set("name", text)
+                        }
+                    }
+
+                    FormField {
+                        Layout.fillWidth: true
+                        label: qsTr("Abas")
+                        hint: qsTr("Um input pode estar em várias abas.")
+
+                        GroupChips {
+                            Layout.fillWidth: true
+                            form: editing
+                        }
+                    }
+                }
+
+                InputForm {
+                    Layout.fillWidth: true
+                    form: editing
+                }
+            }
+        }
+
+        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
+
+        // Rodapé: estado e ações
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 64
+            Layout.leftMargin: 16
+            Layout.rightMargin: 16
+            spacing: 8
+
+            Text {
+                Layout.fillWidth: true
+                text: editing.problem.length > 0 ? editing.problem : qsTr("Alterações aplicadas ao vivo")
+                color: editing.problem.length > 0 ? Theme.warning : Theme.success
+                font.family: Theme.sans
+                font.pixelSize: 12
+                elide: Text.ElideRight
+            }
+
+            TButton {
+                visible: !panel.confirmingRemoval
+                text: qsTr("Duplicar")
+                onClicked: {
+                    const copy = App.inputLibrary.duplicate(panel.inputId)
+                    if (copy >= 0)
+                        panel.openFor(copy)
+                }
+            }
+
+            TButton {
+                text: panel.confirmingRemoval ? qsTr("Confirmar remoção") : qsTr("Remover")
+                fill: Theme.dangerBg
+                stroke: panel.confirmingRemoval ? Theme.program : Theme.dangerBorder
+                ink: Theme.dangerText
+                onClicked: {
+                    if (!panel.confirmingRemoval) {
+                        panel.confirmingRemoval = true
+                        return
+                    }
+                    App.inputLibrary.remove(panel.inputId)
+                    panel.close()
+                }
+            }
+        }
+    }
+}

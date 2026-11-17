@@ -128,12 +128,30 @@ ApplicationWindow {
         InputsPanel {
             Layout.fillWidth: true
             Layout.fillHeight: true
+            onAddInputRequested: group => addDialog.openForNew(group)
+            onPropertiesRequested: id => properties.openFor(id)
         }
 
         FooterBar {
             Layout.fillWidth: true
+            onAddInputRequested: addDialog.openForNew(App.currentGroup)
         }
     }
 
     ProgramOutputWindow {}
+
+    AddInputDialog { id: addDialog }
+
+    PropertiesPanel { id: properties }
+
+    // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
+    //   --open=add-input      --open=properties:<id do input>
+    Component.onCompleted: {
+        for (const argument of Qt.application.arguments) {
+            if (argument === "--open=add-input")
+                addDialog.openForNew(App.currentGroup)
+            else if (argument.startsWith("--open=properties:"))
+                properties.openFor(parseInt(argument.split(":")[1]))
+        }
+    }
 }

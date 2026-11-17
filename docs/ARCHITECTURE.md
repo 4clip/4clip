@@ -6,6 +6,7 @@
 QML (qml/)                         apresentação, fiel a design/mockup
    │  lê propriedades e chama Q_INVOKABLE de App.<área>
 AppController (src/app/)           raiz de composição (singleton `App`): cria, liga, abre projetos
+   ├─ InputsController             adicionar, editar, duplicar, remover inputs (rascunho → InputDraft)
    ├─ SwitcherController           preview, program, transições, T-bar, FTB
    ├─ OverlayController            overlays 1–4
    ├─ OutputController             gravação, transmissão, tela cheia no telão
@@ -23,7 +24,8 @@ VideoSurface (src/display/)        janela nativa sobre um item QML onde o motor 
 ThumbnailView (src/display/)       quadro pequeno desenhado pelo próprio QML, ~10 fps (grade,
                                    multiview, reserva sem janela nativa); recebe App.thumbnails
 
-core/ (src/core/)                  domínio puro usado por todos: Project, Input, InputKind, Group
+core/ (src/core/)                  domínio puro usado por todos: Project, Input, InputKind, Group,
+                                   InputCatalog (tipos disponíveis), InputDraft (formulário ↔ Input)
 ```
 
 Regras principais:
@@ -51,7 +53,7 @@ Regras principais:
 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
-3. **Adicionar input e propriedades**: diálogos por tipo de input (telas `Add*` do mockup) e painel de propriedades.
+3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio e Título/Hinário/Bíblia (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Falta: Lista/Playlist, Slides PDF, NDI/SRT, Navegador (precisa da libobs compilada por nós), prévia ao vivo no diálogo, abas Imagem/Posição/Áudio/Camadas/Gatilhos do painel.
 4. **Configurações e transmissão**: YouTube/RTMP, saídas e multiview, presets (salvar e abrir).
 5. **API**: WebSocket (porta 4600), HTTP (4601), webhooks, pareamento do app mobile.
 6. **Igreja**: fontes de Hinário (Meu Hinário) e Bíblia.

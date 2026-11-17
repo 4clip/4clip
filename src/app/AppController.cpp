@@ -7,6 +7,7 @@
 #include "GroupModel.h"
 #include "InputFilterModel.h"
 #include "InputModel.h"
+#include "InputsController.h"
 #include "Logging.h"
 #include "OutputController.h"
 #include "OverlayController.h"
@@ -32,6 +33,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_overlays(new OverlayController(engine, m_inputs, this))
     , m_output(new OutputController(engine, this))
     , m_stats(new PerformanceStats(engine, this))
+    , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))
 {

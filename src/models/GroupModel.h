@@ -35,6 +35,8 @@ public:
     QHash<int, QByteArray> roleNames() const override;
 
     void setGroups(QList<Group> groups);
+    // [{id: chave, name: rótulo}] para listas de escolha no QML.
+    Q_INVOKABLE QVariantList options() const;
     const QList<Group> &groups() const { return m_groups; }
 
 private:

@@ -60,6 +60,14 @@ void GroupModel::setGroups(QList<Group> groups)
     endResetModel();
 }
 
+QVariantList GroupModel::options() const
+{
+    QVariantList result;
+    for (const Group &group : m_groups)
+        result.append(QVariantMap{{QStringLiteral("id"), group.key}, {QStringLiteral("name"), group.label}});
+    return result;
+}
+
 void GroupModel::refreshCounts()
 {
     if (m_groups.isEmpty())

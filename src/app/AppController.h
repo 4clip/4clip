@@ -19,6 +19,7 @@ class Engine;
 class GroupModel;
 class InputFilterModel;
 class InputModel;
+class InputsController;
 class OutputController;
 class OverlayController;
 class PerformanceStats;
@@ -28,6 +29,7 @@ class SwitcherController;
 //
 // Não guarda regra de negócio: cria os modelos e controladores, liga cada um ao
 // motor e abre projetos. Cada área da interface fala com o seu controlador:
+//   App.inputLibrary  adicionar, editar, duplicar e remover inputs
 //   App.switcher  preview, program, transições, FTB
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
@@ -48,6 +50,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("GroupModel.h")
     Q_MOC_INCLUDE("InputFilterModel.h")
     Q_MOC_INCLUDE("InputModel.h")
+    Q_MOC_INCLUDE("InputsController.h")
     Q_MOC_INCLUDE("OutputController.h")
     Q_MOC_INCLUDE("OverlayController.h")
     Q_MOC_INCLUDE("PerformanceStats.h")
@@ -62,6 +65,7 @@ class AppController : public QObject
     Q_PROPERTY(GroupModel *groups READ groups CONSTANT)
     Q_PROPERTY(AudioModel *audio READ audio CONSTANT)
 
+    Q_PROPERTY(InputsController *inputLibrary READ inputLibrary CONSTANT)
     Q_PROPERTY(SwitcherController *switcher READ switcher CONSTANT)
     Q_PROPERTY(OverlayController *overlays READ overlays CONSTANT)
     Q_PROPERTY(OutputController *output READ output CONSTANT)
@@ -96,6 +100,7 @@ public:
     GroupModel *groups() const { return m_groups; }
     AudioModel *audio() const { return m_audio; }
 
+    InputsController *inputLibrary() const { return m_inputLibrary; }
     SwitcherController *switcher() const { return m_switcher; }
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
@@ -130,6 +135,7 @@ private:
     OverlayController *m_overlays = nullptr;
     OutputController *m_output = nullptr;
     PerformanceStats *m_stats = nullptr;
+    InputsController *m_inputLibrary = nullptr;
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
 

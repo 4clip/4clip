@@ -18,6 +18,30 @@ void ObsInputScenes::rebuild(const QList<Input> &inputs, const ObsSourceFactory 
         m_entries.emplace(input.id, buildScene(input, factory, format));
 }
 
+void ObsInputScenes::add(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format)
+{
+    m_entries.insert_or_assign(input.id, buildScene(input, factory, format));
+}
+
+void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format)
+{
+    const auto it = m_entries.find(input.id);
+    if (it == m_entries.end()) {
+        add(input, factory, format);
+        return;
+    }
+    Entry &entry = it->second;
+    removeAllItems(entry.scene);
+    entry.layers = factory.layersFor(input, format);
+    for (const ObsLayer &layer : entry.layers)
+        addLayer(entry.scene, layer, format);
+}
+
+void ObsInputScenes::remove(InputId input)
+{
+    m_entries.erase(input);
+}
+
 void ObsInputScenes::clear()
 {
     m_entries.clear();
@@ -53,6 +77,17 @@ void ObsInputScenes::addLayer(obs_scene_t *scene, const ObsLayer &layer, const V
     case LayerFit::Contain: fitInto(item, format, SafeMargin, OBS_BOUNDS_SCALE_INNER); return;
     case LayerFit::TopRight: pinTopRight(item, format); return;
     }
+}
+
+void ObsInputScenes::removeAllItems(obs_scene_t *scene)
+{
+    obs_scene_enum_items(
+        scene,
+        [](obs_scene_t *, obs_sceneitem_t *item, void *) {
+            obs_sceneitem_remove(item);
+            return true;
+        },
+        nullptr);
 }
 
 void ObsInputScenes::fitInto(obs_sceneitem_t *item, const VideoFormat &format, float margin, obs_bounds_type bounds)

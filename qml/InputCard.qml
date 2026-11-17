@@ -15,6 +15,9 @@ Rectangle {
     readonly property bool isProgram: App.switcher.programId === inputId
     readonly property bool isPreview: App.switcher.previewId === inputId
 
+    // Clique no nome ou botão direito em qualquer parte do cartão.
+    signal propertiesRequested(int inputId)
+
     implicitHeight: thumb.y + thumb.height + Theme.inputCardFooter
     radius: Theme.radiusCard
     color: Theme.card
@@ -103,6 +106,11 @@ Rectangle {
         }
 
         HoverHandler { cursorShape: Qt.PointingHandCursor }
+
+        TapHandler {
+            acceptedButtons: Qt.RightButton
+            onTapped: card.propertiesRequested(card.inputId)
+        }
     }
 
     ColumnLayout {
@@ -119,6 +127,12 @@ Rectangle {
         Column {
             Layout.fillWidth: true
             spacing: 1
+
+            TapHandler {
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onTapped: card.propertiesRequested(card.inputId)
+            }
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
 
             Text {
                 width: parent.width

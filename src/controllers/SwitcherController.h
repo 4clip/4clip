@@ -45,6 +45,8 @@ public:
 
     // Estado inicial ao abrir um projeto. Não anima nada.
     void reset(InputId program, InputId preview);
+    // O input foi removido: sai do program e do preview, e uma transição para ele é cancelada.
+    void forgetInput(InputId input);
 
     InputId previewId() const { return m_previewId; }
     InputId programId() const { return m_programId; }

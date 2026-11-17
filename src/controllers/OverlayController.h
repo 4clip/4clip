@@ -32,6 +32,8 @@ public:
     OverlayController(Engine *engine, const InputModel *inputs, QObject *parent = nullptr);
 
     void reset(const Channels &channels);
+    // O input foi removido: sai de qualquer canal em que estivesse.
+    void forgetInput(InputId input);
     const Channels &channels() const { return m_channels; }
     int channelCount() const { return OverlayChannelCount; }
 
