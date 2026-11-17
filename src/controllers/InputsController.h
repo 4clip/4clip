@@ -42,12 +42,20 @@ public:
     Q_INVOKABLE int duplicate(int inputId);
     Q_INVOKABLE void remove(int inputId);
 
+    // Lista/Playlist e Slides: próximo e anterior item (página).
+    Q_INVOKABLE void next(int inputId);
+    Q_INVOKABLE void previous(int inputId);
+
     // Rascunho preenchido com o input atual, para o painel de propriedades.
     Q_INVOKABLE QVariantMap draftFor(int inputId) const;
     // Rascunho vazio de um tipo, com nome padrão ("Câmera 4").
     Q_INVOKABLE QVariantMap newDraft(int kind) const;
     // Validação sem gravar nada, para habilitar o botão "Adicionar".
     Q_INVOKABLE QString check(const QVariantMap &draft) const;
+    // "image", "video", "audio" ou "" (não suportado), pela extensão do arquivo.
+    Q_INVOKABLE QString mediaType(const QString &file) const;
+    // Páginas de um PDF (0 se não abre), para o formulário de Slides.
+    Q_INVOKABLE int pdfPageCount(const QString &file) const;
     // [{id, name}] das câmeras ou telas disponíveis para o tipo.
     Q_INVOKABLE QVariantList devices(int kind) const;
 

@@ -27,9 +27,15 @@ FormSection {
     }
 
     // Adiado: o formulário nasce durante a troca de tipo, e mudar o rascunho ali cria um ciclo.
-    Component.onCompleted: Qt.callLater(chooseFirstIfEmpty)
+    // Timer filho (e não Qt.callLater): se o operador trocar de tipo antes, ele morre junto.
+    Timer {
+        id: autoPick
+        interval: 0
+        onTriggered: root.chooseFirstIfEmpty()
+    }
+    Component.onCompleted: autoPick.start()
     // Câmera e tela usam o mesmo formulário: ao trocar o tipo, a lista muda depois do kind.
-    onKindChanged: Qt.callLater(chooseFirstIfEmpty)
+    onKindChanged: autoPick.restart()
 
     FormField {
         Layout.fillWidth: true

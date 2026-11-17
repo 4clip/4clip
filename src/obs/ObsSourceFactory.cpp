@@ -46,6 +46,10 @@ std::vector<ObsLayer> ObsSourceFactory::layersFor(const Input &input, const Vide
         return slideLayers(input, format);
 
     switch (input.kind) {
+    case InputKind::List:
+    case InputKind::Slides:
+        // Só o fundo: os itens são desenhados pelo ObsSequencePlayer da cena.
+        return backgroundLayers(input, format);
     case InputKind::Screen: return screenLayers(input, format);
     case InputKind::Image: return imageLayers(input);
     case InputKind::Video: return videoLayers(input, format);
@@ -128,6 +132,19 @@ std::vector<ObsLayer> ObsSourceFactory::transparentPlaceholderLayers(const Input
         + QCoreApplication::translate("ObsSourceFactory", "sem arquivo");
     std::vector<ObsLayer> layers;
     layers.push_back({text(input.name, content, CornerLabelSize, PlaceholderText), LayerFit::TopRight});
+    return layers;
+}
+
+std::vector<ObsLayer> ObsSourceFactory::backgroundLayers(const Input &input, const VideoFormat &format) const
+{
+    const bool empty = input.kind == InputKind::List
+        ? input.settings.value(QStringLiteral("items")).toList().isEmpty()
+        : input.settings.value(QStringLiteral("file")).toString().isEmpty();
+    if (empty)
+        return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "nenhum arquivo ainda"), format);
+
+    std::vector<ObsLayer> layers;
+    layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
     return layers;
 }
 

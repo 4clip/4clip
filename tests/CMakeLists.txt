@@ -17,6 +17,8 @@ take_add_test(tst_inputmodels)
 take_add_test(tst_outputcontroller)
 take_add_test(tst_inputscontroller)
 take_add_test(tst_languagecontroller)
+take_add_test(tst_sequencecursor)
+take_add_test(tst_slidedeck)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

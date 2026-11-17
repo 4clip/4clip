@@ -1,8 +1,10 @@
 #pragma once
 
 #include "Engine.h"
+#include "SequenceCursor.h"
 
 #include <QElapsedTimer>
+#include <QHash>
 #include <QList>
 #include <QTimer>
 
@@ -20,9 +22,10 @@ public:
     QString name() const override;
 
     void loadProject(const Project &project) override;
-    void addInput(const Input &) override {}
-    void updateInput(const Input &) override {}
-    void removeInput(InputId) override {}
+    void addInput(const Input &input) override { trackSequence(input); }
+    void updateInput(const Input &input) override { trackSequence(input); }
+    void removeInput(InputId input) override { m_sequences.remove(input); }
+    void stepSequence(InputId input, int delta) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
     void setPreviewSource(InputId) override {}
     void setProgramSource(InputId) override {}
@@ -37,6 +40,8 @@ public:
     void setAudioMuted(int channel, bool muted) override;
 
 private:
+    // Lista e Slides: só a posição (sem mídia de verdade), para a interface funcionar.
+    void trackSequence(const Input &input);
     void tickTransition();
     void tickStats();
     void tickAudio();
@@ -54,6 +59,7 @@ private:
     QElapsedTimer m_transitionClock;
     int m_transitionMs = 0;
     QList<Meter> m_meters;
+    QHash<InputId, SequenceCursor> m_sequences;
 };
 
 } // namespace take

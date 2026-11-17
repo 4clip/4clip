@@ -34,6 +34,10 @@ struct Input
 
     // Configuração da fonte, por tipo. Chaves conhecidas:
     //   Camera: "device" = id do dispositivo, ou "default" para a primeira câmera do sistema.
+    //   Screen: "display" = UUID do monitor; "showCursor".
+    //   Image: "file", "fit" (contain | fill | corner).   Video: "file", "loop".
+    //   List: "items" = [{file, seconds}] (ver MediaItem), "loop", "shuffle".
+    //   Slides: "file" = PDF; as páginas viram itens de uma sequência avançada pelo operador.
     // Tipos sem a configuração necessária aparecem como placeholder com o nome do input.
     QVariantMap settings;
 };

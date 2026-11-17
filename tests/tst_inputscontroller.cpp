@@ -156,6 +156,14 @@ private slots:
         QCOMPARE(draft.value(QStringLiteral("name")).toString(), QStringLiteral("Câmera 4"));
     }
 
+    void nextAndPreviousGoToEngine()
+    {
+        library->next(7);
+        library->previous(7);
+        library->next(999); // input inexistente: ignorado
+        QCOMPARE(engine->sequenceSteps, (QList<QPair<InputId, int>>{{7, +1}, {7, -1}}));
+    }
+
     void devicesComeFromEngine()
     {
         const QVariantList cameras = library->devices(int(InputKind::Camera));

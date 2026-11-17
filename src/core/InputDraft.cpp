@@ -1,6 +1,7 @@
 #include "InputDraft.h"
 
 #include "InputCatalog.h"
+#include "MediaItem.h"
 
 #include <QCoreApplication>
 #include <QFileInfo>
@@ -40,6 +41,32 @@ QString detailFor(InputKind::Value kind, const QString &sourceLabel)
 {
     const QString kindName = InputKind::displayName(kind).section(QLatin1Char(' '), 0, 0);
     return sourceLabel.isEmpty() ? kindName : QStringLiteral("%1 · %2").arg(kindName, sourceLabel);
+}
+
+QString validateList(const Input &input)
+{
+    const QVariantList raw = input.settings.value(QStringLiteral("items")).toList();
+    if (raw.isEmpty())
+        return tr("Adicione pelo menos um arquivo à lista.");
+    for (const QVariant &value : raw) {
+        const QString file = value.toMap().value(QStringLiteral("file")).toString();
+        MediaItem::Type type;
+        if (!MediaItem::typeOf(file, &type))
+            return tr("Tipo de arquivo não suportado: %1").arg(QFileInfo(file).fileName());
+        if (!QFileInfo::exists(file))
+            return tr("Arquivo não encontrado: %1").arg(QFileInfo(file).fileName());
+    }
+    return {};
+}
+
+QString validateSlides(const Input &input)
+{
+    const QString file = setting(input, "file");
+    if (!fileExists(input))
+        return tr("Escolha um arquivo PDF que exista neste computador.");
+    if (QFileInfo(file).suffix().compare(QLatin1String("pdf"), Qt::CaseInsensitive) != 0)
+        return tr("Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.");
+    return {};
 }
 
 } // namespace
@@ -88,6 +115,10 @@ QString validate(const Input &input)
     case InputKind::Image:
     case InputKind::Video:
         return fileExists(input) ? QString() : tr("Escolha um arquivo que exista neste computador.");
+    case InputKind::List:
+        return validateList(input);
+    case InputKind::Slides:
+        return validateSlides(input);
     case InputKind::Title:
     case InputKind::Hymnal:
     case InputKind::Bible:

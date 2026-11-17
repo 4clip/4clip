@@ -13,6 +13,8 @@ Rectangle {
     required property string name
     required property string detail
     required property bool muted
+    required property int sequenceIndex
+    required property int sequenceCount
 
     readonly property bool isProgram: App.switcher.programId === inputId
     readonly property bool isPreview: App.switcher.previewId === inputId
@@ -70,6 +72,14 @@ Rectangle {
             host: App.thumbnails
             target: VideoTarget.Input
             inputId: card.inputId
+        }
+
+        // Lista e Slides: posição e setas ‹ › sobre a miniatura.
+        SequenceControls {
+            anchors.fill: parent
+            inputId: card.inputId
+            index: card.sequenceIndex
+            count: card.sequenceCount
         }
 
         Rectangle {

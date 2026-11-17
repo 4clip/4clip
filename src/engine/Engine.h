@@ -83,6 +83,14 @@ public:
     virtual void updateInput(const Input &input) = 0;
     virtual void removeInput(InputId input) = 0;
 
+    // Sequências (Lista/Playlist, Slides): avança (+1) ou volta (-1) um item. A posição
+    // real chega por sequencePositionChanged (inclusive quando a lista avança sozinha).
+    virtual void stepSequence(InputId input, int delta)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(delta)
+    }
+
     // Dispositivos disponíveis para um tipo de input (câmeras, telas). Vazio se não se aplica.
     virtual QList<DeviceInfo> devices(InputKind::Value kind) const
     {
@@ -148,6 +156,8 @@ signals:
     void statsUpdated(double fps, double renderMs, double cpuPercent, double gpuPercent);
     void audioLevels(int channel, double leftDb, double rightDb);
     void thumbnailReady(int key, const QImage &image);
+    // index começa em 0; count = itens da sequência.
+    void sequencePositionChanged(int input, int index, int count);
     // Falha que o operador precisa ver (ex.: câmera desconectada, transmissão caiu).
     void errorOccurred(const QString &message);
 };

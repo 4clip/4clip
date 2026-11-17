@@ -28,6 +28,8 @@ ColumnLayout {
         sourceComponent: !root.info.available ? unavailable
                        : (root.form.kind === InputKind.Camera || root.form.kind === InputKind.Screen) ? device
                        : (root.form.kind === InputKind.Image || root.form.kind === InputKind.Video) ? media
+                       : root.form.kind === InputKind.List ? playlist
+                       : root.form.kind === InputKind.Slides ? slides
                        : slide
     }
 
@@ -39,6 +41,16 @@ ColumnLayout {
     Component {
         id: media
         MediaFileForm { form: root.form; kind: root.form.kind }
+    }
+
+    Component {
+        id: playlist
+        PlaylistForm { form: root.form }
+    }
+
+    Component {
+        id: slides
+        SlidesForm { form: root.form }
     }
 
     Component {

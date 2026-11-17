@@ -3,6 +3,8 @@
 #include "Input.h"
 
 #include <QAbstractListModel>
+#include <QHash>
+#include <QPair>
 #include <QList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -29,6 +31,8 @@ public:
         GroupsRole,
         MutedRole,
         SettingsRole,
+        SequenceIndexRole, // posição atual em Lista/Slides (0 = primeiro); -1 se não é sequência
+        SequenceCountRole,
     };
 
     explicit InputModel(QObject *parent = nullptr);
@@ -44,6 +48,8 @@ public:
     bool remove(InputId id);
     InputId nextId() const;
     int countOfKind(InputKind::Value kind) const;
+    // Posição de uma sequência, informada pelo motor (estado de execução, não vai para o preset).
+    void setSequencePosition(InputId id, int index, int count);
     const QList<Input> &inputs() const { return m_inputs; }
     const Input *find(InputId id) const;
     int rowOf(InputId id) const;
@@ -61,6 +67,7 @@ signals:
 
 private:
     QList<Input> m_inputs;
+    QHash<InputId, QPair<int, int>> m_sequences; // id -> (índice, total)
 };
 
 } // namespace take

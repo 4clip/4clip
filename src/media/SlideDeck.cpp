@@ -1,0 +1,84 @@
+#include "SlideDeck.h"
+
+#include <QCoreApplication>
+#include <QCryptographicHash>
+#include <QDateTime>
+#include <QDir>
+#include <QFileInfo>
+#include <QImage>
+#include <QPainter>
+#include <QPdfDocument>
+#include <QStandardPaths>
+
+namespace take {
+namespace SlideDeck {
+
+namespace {
+
+QString tr(const char *text)
+{
+    return QCoreApplication::translate("SlideDeck", text);
+}
+
+// Pasta de cache que muda quando o arquivo, a data de modificação ou o tamanho mudam.
+QString cacheFolder(const QString &pdfFile, QSize size)
+{
+    const QFileInfo info(pdfFile);
+    const QByteArray key = QStringLiteral("%1|%2|%3x%4")
+                               .arg(info.absoluteFilePath(), info.lastModified().toString(Qt::ISODateWithMs))
+                               .arg(size.width())
+                               .arg(size.height())
+                               .toUtf8();
+    const QString hash = QString::fromLatin1(QCryptographicHash::hash(key, QCryptographicHash::Sha1).toHex());
+    return QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/slides/") + hash;
+}
+
+QString pagePath(const QString &folder, int page)
+{
+    return QStringLiteral("%1/page-%2.png").arg(folder).arg(page + 1, 3, 10, QLatin1Char('0'));
+}
+
+// Página sobre fundo branco: PDFs costumam ter fundo transparente.
+QImage renderPage(QPdfDocument &document, int page, QSize size)
+{
+    const QSize target = document.pagePointSize(page).scaled(QSizeF(size), Qt::KeepAspectRatio).toSize();
+    QImage canvas(target, QImage::Format_RGB32);
+    canvas.fill(Qt::white);
+    QPainter painter(&canvas);
+    painter.drawImage(0, 0, document.render(page, target));
+    return canvas;
+}
+
+} // namespace
+
+int pageCount(const QString &pdfFile)
+{
+    QPdfDocument document;
+    return document.load(pdfFile) == QPdfDocument::Error::None ? document.pageCount() : 0;
+}
+
+QStringList renderPages(const QString &pdfFile, QSize size, QString *error)
+{
+    QPdfDocument document;
+    if (document.load(pdfFile) != QPdfDocument::Error::None) {
+        *error = tr("Não foi possível abrir o PDF: %1").arg(QFileInfo(pdfFile).fileName());
+        return {};
+    }
+
+    const QString folder = cacheFolder(pdfFile, size);
+    QDir().mkpath(folder);
+
+    QStringList pages;
+    for (int page = 0; page < document.pageCount(); ++page) {
+        const QString path = pagePath(folder, page);
+        if (!QFileInfo::exists(path) && !renderPage(document, page, size).save(path)) {
+            *error = tr("Não foi possível guardar a página %1 do PDF.").arg(page + 1);
+            return {};
+        }
+        pages.append(path);
+    }
+    return pages;
+}
+
+} // namespace SlideDeck
+} // namespace take

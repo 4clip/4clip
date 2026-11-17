@@ -14,7 +14,7 @@ option(TAKE_BUILD_TESTS "Compilar os testes automatizados" ON)
 option(TAKE_WARNINGS_AS_ERRORS "Tratar avisos do compilador como erro (use no CI)" OFF)
 option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fetch-libobs.sh)" OFF)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 LinguistTools)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
 include(cmake/TakeCompilerOptions.cmake)
@@ -69,6 +69,10 @@ qt_add_qml_module(takeui
         qml/SettingsPopup.qml
         qml/ModalState.qml
         qml/ModalTracker.qml
+        qml/PlaylistForm.qml
+        qml/PlaylistRow.qml
+        qml/SlidesForm.qml
+        qml/SequenceControls.qml
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h
@@ -80,9 +84,15 @@ qt_add_qml_module(takeui
         src/core/InputKind.cpp
         src/core/InputKind.h
         src/core/Logging.cpp
+        src/core/MediaItem.cpp
+        src/core/MediaItem.h
+        src/core/SequenceCursor.cpp
+        src/core/SequenceCursor.h
         src/core/Logging.h
         src/core/Project.h
         src/engine/Engine.h
+        src/media/SlideDeck.cpp
+        src/media/SlideDeck.h
         src/engine/SimulatedEngine.cpp
         src/engine/SimulatedEngine.h
         src/models/AudioModel.cpp
@@ -124,6 +134,7 @@ qt_add_qml_module(takeui
 target_include_directories(takeui PUBLIC
     src/core
     src/engine
+    src/media
     src/models
     src/controllers
     src/display
@@ -133,6 +144,7 @@ target_include_directories(takeui PUBLIC
 target_link_libraries(takeui PUBLIC
     Qt6::Quick
     Qt6::QuickControls2
+    Qt6::Pdf
 )
 
 take_set_compiler_options(takeui)
@@ -153,9 +165,11 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsDisplays.cpp
         src/obs/ObsEngine.cpp
         src/obs/ObsInputScenes.cpp
+        src/obs/ObsLayout.cpp
         src/obs/ObsProgramBus.cpp
         src/obs/ObsRecorder.cpp
         src/obs/ObsRuntime.cpp
+        src/obs/ObsSequencePlayer.cpp
         src/obs/ObsSourceFactory.cpp
         src/obs/ObsThumbnails.cpp
     )
@@ -166,9 +180,11 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsDisplays.h
         src/obs/ObsEngine.h
         src/obs/ObsInputScenes.h
+        src/obs/ObsLayout.h
         src/obs/ObsProgramBus.h
         src/obs/ObsRecorder.h
         src/obs/ObsRuntime.h
+        src/obs/ObsSequencePlayer.h
         src/obs/ObsSourceFactory.h
         src/obs/ObsThumbnails.h
     )

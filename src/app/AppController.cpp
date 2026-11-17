@@ -47,6 +47,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
     connect(m_audio, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
     connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
+    connect(engine, &Engine::sequencePositionChanged, m_inputs, &InputModel::setSequencePosition);
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
 

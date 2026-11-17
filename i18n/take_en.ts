@@ -319,42 +319,42 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>InputCard</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="98"/>
+        <location filename="../qml/InputCard.qml" line="108"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="98"/>
+        <location filename="../qml/InputCard.qml" line="108"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="178"/>
+        <location filename="../qml/InputCard.qml" line="188"/>
         <source>Tirar %1 do overlay %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="178"/>
+        <location filename="../qml/InputCard.qml" line="188"/>
         <source>Colocar %1 no overlay %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="195"/>
+        <location filename="../qml/InputCard.qml" line="205"/>
         <source>Tirar mudo de %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="195"/>
+        <location filename="../qml/InputCard.qml" line="205"/>
         <source>Mutar %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="205"/>
+        <location filename="../qml/InputCard.qml" line="215"/>
         <source>Cut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="210"/>
+        <location filename="../qml/InputCard.qml" line="220"/>
         <source>Cortar %1 direto para o program</source>
         <translation type="unfinished"></translation>
     </message>
@@ -362,7 +362,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>InputForm</name>
     <message>
-        <location filename="../qml/InputForm.qml" line="61"/>
+        <location filename="../qml/InputForm.qml" line="73"/>
         <source>Este tipo ainda não está disponível.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -600,6 +600,110 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>PlaylistForm</name>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="14"/>
+        <source>Itens da lista</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PlaylistForm.qml" line="18"/>
+        <source>%n item(ns)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="52"/>
+        <source>Adicionar arquivos à lista</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="54"/>
+        <source>Vídeo, áudio e imagem (*.mp4 *.mov *.mkv *.m4v *.webm *.mp3 *.wav *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="83"/>
+        <source>+  Adicionar arquivos…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="89"/>
+        <source>Vídeo e áudio avançam sozinhos quando terminam; imagens ficam o tempo escolhido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="99"/>
+        <source>Repetir a lista</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="100"/>
+        <source>Ao chegar no fim, volta para o primeiro item.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="107"/>
+        <source>Ordem aleatória</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="108"/>
+        <source>Bom para músicas de espera antes do culto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistRow</name>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="19"/>
+        <source>Imagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="20"/>
+        <source>Vídeo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="21"/>
+        <source>Áudio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="21"/>
+        <source>Não suportado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="77"/>
+        <source>Segundos na tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="82"/>
+        <source>s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="91"/>
+        <source>Subir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="97"/>
+        <source>Descer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistRow.qml" line="105"/>
+        <source>Remover da lista</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ProgramComposite</name>
     <message>
         <location filename="../qml/ProgramComposite.qml" line="64"/>
@@ -665,6 +769,24 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="208"/>
         <source>Remover</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SequenceControls</name>
+    <message>
+        <location filename="../qml/SequenceControls.qml" line="59"/>
+        <source>Item anterior</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SequenceControls.qml" line="67"/>
+        <source>Próximo item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SequenceControls.qml" line="82"/>
+        <source>%1/%2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -746,6 +868,57 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/SlideForm.qml" line="40"/>
         <source>Texto</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SlidesForm</name>
+    <message>
+        <location filename="../qml/SlidesForm.qml" line="13"/>
+        <source>Apresentação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SlidesForm.qml" line="17"/>
+        <source>Escolher apresentação em PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SlidesForm.qml" line="18"/>
+        <source>PDF (*.pdf)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SlidesForm.qml" line="28"/>
+        <source>Arquivo PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SlidesForm.qml" line="30"/>
+        <source>No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/SlidesForm.qml" line="31"/>
+        <source>%n página(s). Use ‹ › no cartão para avançar.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/SlidesForm.qml" line="32"/>
+        <source>Este PDF não abriu. Exporte de novo e tente outra vez.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SlidesForm.qml" line="43"/>
+        <source>Nenhum arquivo escolhido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SlidesForm.qml" line="47"/>
+        <source>Escolher…</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -834,16 +1007,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="32"/>
-        <source>Listas e playlists entram depois dos inputs de vídeo e imagem.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="33"/>
-        <source>Slides em PDF/PowerPoint precisam do conversor de páginas (próxima parte).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/core/InputCatalog.cpp" line="36"/>
         <source>O navegador do OBS traz outro Qt junto; ele entra quando compilarmos a libobs (etapa de empacotamento).</source>
         <translation type="unfinished"></translation>
@@ -857,27 +1020,52 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::InputDraft</name>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="81"/>
+        <location filename="../src/core/InputDraft.cpp" line="50"/>
+        <source>Adicione pelo menos um arquivo à lista.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="55"/>
+        <source>Tipo de arquivo não suportado: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="57"/>
+        <source>Arquivo não encontrado: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="66"/>
+        <source>Escolha um arquivo PDF que exista neste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="68"/>
+        <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="108"/>
         <source>Dê um nome ao input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="85"/>
+        <location filename="../src/core/InputDraft.cpp" line="112"/>
         <source>Escolha uma câmera.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="87"/>
+        <location filename="../src/core/InputDraft.cpp" line="114"/>
         <source>Escolha a tela que será capturada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="90"/>
+        <location filename="../src/core/InputDraft.cpp" line="117"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="94"/>
+        <location filename="../src/core/InputDraft.cpp" line="125"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -885,7 +1073,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="77"/>
+        <location filename="../src/controllers/InputsController.cpp" line="79"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -901,23 +1089,36 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::SimulatedEngine</name>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="45"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="47"/>
         <source>Simulado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="61"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="90"/>
         <source>Câmera simulada 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="62"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="91"/>
         <source>Câmera simulada 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="64"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="93"/>
         <source>Tela simulada (1920×1080)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::SlideDeck</name>
+    <message>
+        <location filename="../src/media/SlideDeck.cpp" line="64"/>
+        <source>Não foi possível abrir o PDF: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/media/SlideDeck.cpp" line="75"/>
+        <source>Não foi possível guardar a página %1 do PDF.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

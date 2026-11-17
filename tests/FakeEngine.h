@@ -28,6 +28,7 @@ public:
         return kind == InputKind::Camera ? QList<DeviceInfo>{{QStringLiteral("cam-1"), QStringLiteral("Câmera 1")}}
                                          : QList<DeviceInfo>{};
     }
+    void stepSequence(InputId input, int delta) override { sequenceSteps.append({input, delta}); }
     void setPreviewSource(InputId input) override { previewSource = input; }
     void setProgramSource(InputId input) override { programSource = input; }
 
@@ -70,6 +71,7 @@ public:
     QList<InputId> addedInputs;
     QList<InputId> updatedInputs;
     QList<InputId> removedInputs;
+    QList<QPair<InputId, int>> sequenceSteps;
     InputId previewSource = NoInput;
     InputId programSource = NoInput;
     QList<QPair<TransitionKind, int>> startedTransitions;

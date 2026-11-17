@@ -30,6 +30,7 @@ public:
     void updateInput(const Input &input) override;
     void removeInput(InputId input) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
+    void stepSequence(InputId input, int delta) override;
     void setPreviewSource(InputId input) override;
     void setProgramSource(InputId input) override;
     void startTransition(TransitionKind kind, int durationMs) override;

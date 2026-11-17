@@ -94,6 +94,9 @@ bool ObsEngine::initialize(QString *error)
         return false;
 
     m_obs->factory = std::make_unique<ObsSourceFactory>();
+    m_obs->scenes.setCallbacks(
+        [this](InputId input, int index, int count) { emit sequencePositionChanged(input, index, count); },
+        [this](const QString &message) { emit errorOccurred(message); });
     // Callbacks da libobs chegam em outras threads: tudo volta para a thread do Qt.
     m_obs->bus = std::make_unique<ObsProgramBus>(*m_obs->factory, m_format, [this] {
         QMetaObject::invokeMethod(this, &ObsEngine::finishTransition, Qt::QueuedConnection);
@@ -162,6 +165,11 @@ QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
     case InputKind::Screen: return MacDevices::displays();
     default: return {};
     }
+}
+
+void ObsEngine::stepSequence(InputId input, int delta)
+{
+    m_obs->scenes.stepSequence(input, delta);
 }
 
 void ObsEngine::setPreviewSource(InputId input)

@@ -151,11 +151,16 @@ ApplicationWindow {
     SettingsPopup { id: settings }
 
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
-    //   --open=add-input   --open=settings   --open=properties:<id do input>
+    //   --open=add-input[:Tipo]   --open=settings   --open=properties:<id do input>
+    //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
         for (const argument of Qt.application.arguments) {
-            if (argument === "--open=add-input")
+            if (argument.startsWith("--open=add-input")) {
                 addDialog.openForNew(App.currentGroup)
+                const kind = argument.split(":")[1]
+                if (kind !== undefined && InputKind[kind] !== undefined)
+                    addDialog.chooseKind(InputKind[kind])
+            }
             else if (argument === "--open=settings")
                 settings.open()
             else if (argument.startsWith("--open=properties:"))

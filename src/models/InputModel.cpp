@@ -33,6 +33,8 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case GroupsRole: return input.groups;
     case MutedRole: return input.muted;
     case SettingsRole: return input.settings;
+    case SequenceIndexRole: return m_sequences.value(input.id, {-1, 0}).first;
+    case SequenceCountRole: return m_sequences.value(input.id, {-1, 0}).second;
     default: return {};
     }
 }
@@ -50,6 +52,8 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {GroupsRole, "groups"},
         {MutedRole, "muted"},
         {SettingsRole, "settings"},
+        {SequenceIndexRole, "sequenceIndex"},
+        {SequenceCountRole, "sequenceCount"},
     };
 }
 
@@ -57,6 +61,7 @@ void InputModel::setInputs(QList<Input> inputs)
 {
     const bool countChanges = inputs.size() != m_inputs.size();
     beginResetModel();
+    m_sequences.clear();
     m_inputs = std::move(inputs);
     endResetModel();
     if (countChanges)
@@ -89,6 +94,7 @@ bool InputModel::remove(InputId id)
     if (row < 0)
         return false;
     beginRemoveRows({}, row, row);
+    m_sequences.remove(id);
     m_inputs.removeAt(row);
     endRemoveRows();
     // Os inputs depois do removido sobem uma posição: o número da grade muda.
@@ -96,6 +102,16 @@ bool InputModel::remove(InputId id)
         emit dataChanged(index(row), index(count() - 1), {NumberRole});
     emit countChanged();
     return true;
+}
+
+void InputModel::setSequencePosition(InputId id, int index, int count)
+{
+    const int row = rowOf(id);
+    if (row < 0 || m_sequences.value(id) == qMakePair(index, count))
+        return;
+    m_sequences.insert(id, {index, count});
+    const QModelIndex changed = this->index(row);
+    emit dataChanged(changed, changed, {SequenceIndexRole, SequenceCountRole});
 }
 
 InputId InputModel::nextId() const

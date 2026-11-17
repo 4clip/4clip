@@ -1,6 +1,8 @@
 #include "SimulatedEngine.h"
 
 #include "Logging.h"
+#include "MediaItem.h"
+#include "SlideDeck.h"
 
 #include <QRandomGenerator>
 
@@ -50,7 +52,34 @@ void SimulatedEngine::loadProject(const Project &project)
     m_meters.clear();
     for (const AudioChannel &channel : project.audioChannels)
         m_meters.append({SilenceDb, SilenceDb, channel.muted});
+    m_sequences.clear();
+    for (const Input &input : project.inputs)
+        trackSequence(input);
     qCInfo(lcEngine) << "Projeto carregado no motor simulado:" << project.name << project.inputs.size() << "inputs";
+}
+
+void SimulatedEngine::trackSequence(const Input &input)
+{
+    int count = 0;
+    if (input.kind == InputKind::List)
+        count = int(MediaItem::fromSettings(input.settings.value(QStringLiteral("items")).toList()).size());
+    else if (input.kind == InputKind::Slides)
+        count = SlideDeck::pageCount(input.settings.value(QStringLiteral("file")).toString());
+    else
+        return;
+
+    SequenceCursor cursor;
+    cursor.reset(count, input.settings.value(QStringLiteral("loop")).toBool());
+    m_sequences.insert(input.id, cursor);
+    emit sequencePositionChanged(input.id, cursor.position(), cursor.count());
+}
+
+void SimulatedEngine::stepSequence(InputId input, int delta)
+{
+    const auto it = m_sequences.find(input);
+    if (it == m_sequences.end() || !it->step(delta))
+        return;
+    emit sequencePositionChanged(input, it->position(), it->count());
 }
 
 QList<DeviceInfo> SimulatedEngine::devices(InputKind::Value kind) const

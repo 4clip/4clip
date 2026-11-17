@@ -46,6 +46,7 @@ private:
     std::vector<ObsLayer> slideLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> placeholderLayers(const Input &input, const QString &note, const VideoFormat &format) const;
     std::vector<ObsLayer> transparentPlaceholderLayers(const Input &input) const;
+    std::vector<ObsLayer> backgroundLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> screenLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> imageLayers(const Input &input) const;
     std::vector<ObsLayer> videoLayers(const Input &input, const VideoFormat &format) const;

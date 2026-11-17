@@ -4,6 +4,8 @@
 #include "InputDraft.h"
 #include "InputModel.h"
 #include "Logging.h"
+#include "MediaItem.h"
+#include "SlideDeck.h"
 #include "OverlayController.h"
 #include "SwitcherController.h"
 
@@ -90,6 +92,18 @@ void InputsController::remove(int inputId)
     qCInfo(lcSwitcher) << "Input removido:" << inputId;
 }
 
+void InputsController::next(int inputId)
+{
+    if (m_inputs->contains(inputId))
+        m_engine->stepSequence(inputId, +1);
+}
+
+void InputsController::previous(int inputId)
+{
+    if (m_inputs->contains(inputId))
+        m_engine->stepSequence(inputId, -1);
+}
+
 QVariantMap InputsController::draftFor(int inputId) const
 {
     const Input *input = m_inputs->find(inputId);
@@ -108,6 +122,24 @@ QVariantMap InputsController::newDraft(int kind) const
 QString InputsController::check(const QVariantMap &draft) const
 {
     return InputDraft::validate(InputDraft::toInput(draft, NoInput));
+}
+
+QString InputsController::mediaType(const QString &file) const
+{
+    MediaItem::Type type;
+    if (!MediaItem::typeOf(file, &type))
+        return {};
+    switch (type) {
+    case MediaItem::Type::Image: return QStringLiteral("image");
+    case MediaItem::Type::Video: return QStringLiteral("video");
+    case MediaItem::Type::Audio: return QStringLiteral("audio");
+    }
+    return {};
+}
+
+int InputsController::pdfPageCount(const QString &file) const
+{
+    return SlideDeck::pageCount(file);
 }
 
 QVariantList InputsController::devices(int kind) const
