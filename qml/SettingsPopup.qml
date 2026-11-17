@@ -53,9 +53,7 @@ Popup {
         FormField {
             Layout.fillWidth: true
             label: qsTr("Idioma")
-            hint: App.language.available.length > 2
-                  ? qsTr("A interface muda na hora, sem reiniciar.")
-                  : qsTr("Outros idiomas aparecem aqui quando a tradução deles estiver pronta.")
+            info: qsTr("A interface muda na hora, sem reiniciar. Outros idiomas aparecem aqui quando a tradução deles estiver pronta.")
 
             TComboBox {
                 Layout.fillWidth: true

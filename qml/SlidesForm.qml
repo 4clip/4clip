@@ -26,9 +26,10 @@ FormSection {
     FormField {
         Layout.fillWidth: true
         label: qsTr("Arquivo PDF")
-        hint: root.file.length === 0
-              ? qsTr("No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas.")
-              : root.pages > 0 ? qsTr("%n página(s). Use ‹ › no cartão para avançar.", "", root.pages)
+        info: qsTr("No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas. Durante o culto, avance com ‹ › no cartão.")
+        statusIsWarning: root.file.length > 0 && root.pages === 0
+        status: root.file.length === 0 ? ""
+              : root.pages > 0 ? qsTr("%n página(s)", "", root.pages)
                                : qsTr("Este PDF não abriu. Exporte de novo e tente outra vez.")
 
         RowLayout {

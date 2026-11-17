@@ -77,12 +77,9 @@ Rectangle {
             Accessible.name: qsTr("Segundos na tela")
             onEditingFinished: if (acceptableInput) row.secondsEdited(Number(text))
         }
-        Text {
+        InfoTip {
             visible: row.type === "image"
-            text: qsTr("s")
-            color: Theme.textSecondary
-            font.family: Theme.sans
-            font.pixelSize: 12
+            text: qsTr("Quantos segundos esta imagem fica na tela antes de passar para o próximo item.")
         }
 
         RowButton {

@@ -40,11 +40,12 @@ FormSection {
     FormField {
         Layout.fillWidth: true
         label: root.isCamera ? qsTr("Câmera") : qsTr("Tela")
-        hint: root.devices.length === 0
-              ? (root.isCamera ? qsTr("Nenhuma câmera encontrada. Confira o cabo e se ela está ligada.")
-                               : qsTr("Nenhuma tela encontrada."))
-              : (root.isCamera ? qsTr("Webcams, placas de captura e a câmera do iPhone (Continuidade).")
-                               : qsTr("A tela inteira vira um input, como um projetor ligado ao computador."))
+        info: root.isCamera ? qsTr("Webcams, placas de captura e a câmera do iPhone (Continuidade).")
+                            : qsTr("A tela inteira vira um input, como um projetor ligado ao computador.")
+        statusIsWarning: true
+        status: root.devices.length > 0 ? ""
+              : root.isCamera ? qsTr("Nenhuma câmera encontrada. Confira o cabo e se ela está ligada.")
+                              : qsTr("Nenhuma tela encontrada.")
 
         TComboBox {
             Layout.fillWidth: true
@@ -60,7 +61,7 @@ FormSection {
         visible: !root.isCamera
         Layout.fillWidth: true
         title: qsTr("Mostrar o cursor do mouse")
-        hint: qsTr("Deixe desligado para slides e letras.")
+        info: qsTr("Deixe desligado para slides e letras.")
         checked: root.form.setting("showCursor", false)
         onToggled: on => root.form.setSetting("showCursor", on)
     }

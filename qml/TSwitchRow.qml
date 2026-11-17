@@ -2,16 +2,16 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Linha com título, dica e interruptor à direita (padrão das configurações do mockup).
+// Linha com título (dica no ícone "i") e interruptor à direita, padrão das configurações do mockup.
 Rectangle {
     id: row
 
     property string title
-    property string hint: ""
+    property string info: ""
     property bool checked: false
     signal toggled(bool checked)
 
-    implicitHeight: content.implicitHeight + 20
+    implicitHeight: Math.max(44, content.implicitHeight + 20)
     radius: Theme.radiusControl
     color: Theme.card
     border.color: Theme.cardBorder
@@ -23,27 +23,22 @@ Rectangle {
         anchors.rightMargin: 12
         spacing: 12
 
-        Column {
+        RowLayout {
             Layout.fillWidth: true
-            spacing: 2
+            spacing: 6
+
             Text {
-                width: parent.width
                 text: row.title
                 color: Theme.text
                 font.family: Theme.sans
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
-                wrapMode: Text.WordWrap
             }
-            Text {
-                visible: row.hint.length > 0
-                width: parent.width
-                text: row.hint
-                color: Theme.textSecondary
-                font.family: Theme.sans
-                font.pixelSize: 12
-                wrapMode: Text.WordWrap
+            InfoTip {
+                visible: row.info.length > 0
+                text: row.info
             }
+            Item { Layout.fillWidth: true }
         }
 
         Switch {

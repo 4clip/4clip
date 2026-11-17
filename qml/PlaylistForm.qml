@@ -12,6 +12,7 @@ FormSection {
     readonly property var items: form.setting("items", [])
 
     title: qsTr("Itens da lista")
+    info: qsTr("Vídeo e áudio avançam sozinhos quando terminam; imagens ficam na tela o tempo escolhido em cada linha.")
 
     function setItems(list) {
         form.setSetting("items", list)
@@ -83,21 +84,12 @@ FormSection {
             text: qsTr("+  Adicionar arquivos…")
             onClicked: picker.open()
         }
-
-        Text {
-            Layout.fillWidth: true
-            text: qsTr("Vídeo e áudio avançam sozinhos quando terminam; imagens ficam o tempo escolhido.")
-            color: Theme.textSecondary
-            font.family: Theme.sans
-            font.pixelSize: 12
-            wrapMode: Text.WordWrap
-        }
     }
 
     TSwitchRow {
         Layout.fillWidth: true
         title: qsTr("Repetir a lista")
-        hint: qsTr("Ao chegar no fim, volta para o primeiro item.")
+        info: qsTr("Ao chegar no fim, volta para o primeiro item.")
         checked: root.form.setting("loop", false)
         onToggled: on => root.form.setSetting("loop", on)
     }
@@ -105,7 +97,7 @@ FormSection {
     TSwitchRow {
         Layout.fillWidth: true
         title: qsTr("Ordem aleatória")
-        hint: qsTr("Bom para músicas de espera antes do culto.")
+        info: qsTr("Bom para músicas de espera antes do culto.")
         checked: root.form.setting("shuffle", false)
         onToggled: on => root.form.setSetting("shuffle", on)
     }

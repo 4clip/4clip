@@ -109,44 +109,44 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="36"/>
-        <location filename="../qml/DeviceForm.qml" line="48"/>
+        <location filename="../qml/DeviceForm.qml" line="42"/>
+        <location filename="../qml/DeviceForm.qml" line="55"/>
         <source>Câmera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="36"/>
-        <location filename="../qml/DeviceForm.qml" line="48"/>
+        <location filename="../qml/DeviceForm.qml" line="42"/>
+        <location filename="../qml/DeviceForm.qml" line="55"/>
         <source>Tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="38"/>
+        <location filename="../qml/DeviceForm.qml" line="47"/>
         <source>Nenhuma câmera encontrada. Confira o cabo e se ela está ligada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="39"/>
+        <location filename="../qml/DeviceForm.qml" line="48"/>
         <source>Nenhuma tela encontrada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="40"/>
+        <location filename="../qml/DeviceForm.qml" line="43"/>
         <source>Webcams, placas de captura e a câmera do iPhone (Continuidade).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="41"/>
+        <location filename="../qml/DeviceForm.qml" line="44"/>
         <source>A tela inteira vira um input, como um projetor ligado ao computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="56"/>
+        <location filename="../qml/DeviceForm.qml" line="63"/>
         <source>Mostrar o cursor do mouse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="57"/>
+        <location filename="../qml/DeviceForm.qml" line="64"/>
         <source>Deixe desligado para slides e letras.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -313,6 +313,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/GroupTabs.qml" line="77"/>
         <source>Gerenciar abas</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>InfoTip</name>
+    <message>
+        <location filename="../qml/InfoTip.qml" line="23"/>
+        <source>Dica</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -606,8 +614,13 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <source>Itens da lista</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../qml/PlaylistForm.qml" line="15"/>
+        <source>Vídeo e áudio avançam sozinhos quando terminam; imagens ficam na tela o tempo escolhido em cada linha.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../qml/PlaylistForm.qml" line="18"/>
+        <location filename="../qml/PlaylistForm.qml" line="19"/>
         <source>%n item(ns)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -615,42 +628,37 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         </translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="52"/>
+        <location filename="../qml/PlaylistForm.qml" line="53"/>
         <source>Adicionar arquivos à lista</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="54"/>
+        <location filename="../qml/PlaylistForm.qml" line="55"/>
         <source>Vídeo, áudio e imagem (*.mp4 *.mov *.mkv *.m4v *.webm *.mp3 *.wav *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="83"/>
+        <location filename="../qml/PlaylistForm.qml" line="84"/>
         <source>+  Adicionar arquivos…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="89"/>
-        <source>Vídeo e áudio avançam sozinhos quando terminam; imagens ficam o tempo escolhido.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/PlaylistForm.qml" line="99"/>
+        <location filename="../qml/PlaylistForm.qml" line="91"/>
         <source>Repetir a lista</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="100"/>
+        <location filename="../qml/PlaylistForm.qml" line="92"/>
         <source>Ao chegar no fim, volta para o primeiro item.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="107"/>
+        <location filename="../qml/PlaylistForm.qml" line="99"/>
         <source>Ordem aleatória</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="108"/>
+        <location filename="../qml/PlaylistForm.qml" line="100"/>
         <source>Bom para músicas de espera antes do culto.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -684,21 +692,21 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/PlaylistRow.qml" line="82"/>
-        <source>s</source>
+        <source>Quantos segundos esta imagem fica na tela antes de passar para o próximo item.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistRow.qml" line="91"/>
+        <location filename="../qml/PlaylistRow.qml" line="88"/>
         <source>Subir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistRow.qml" line="97"/>
+        <location filename="../qml/PlaylistRow.qml" line="94"/>
         <source>Descer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistRow.qml" line="105"/>
+        <location filename="../qml/PlaylistRow.qml" line="102"/>
         <source>Remover da lista</source>
         <translation type="unfinished"></translation>
     </message>
@@ -808,17 +816,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsPopup.qml" line="57"/>
-        <source>A interface muda na hora, sem reiniciar.</source>
+        <location filename="../qml/SettingsPopup.qml" line="56"/>
+        <source>A interface muda na hora, sem reiniciar. Outros idiomas aparecem aqui quando a tradução deles estiver pronta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsPopup.qml" line="58"/>
-        <source>Outros idiomas aparecem aqui quando a tradução deles estiver pronta.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/SettingsPopup.qml" line="67"/>
+        <location filename="../qml/SettingsPopup.qml" line="65"/>
         <source>Idioma da interface</source>
         <translation type="unfinished"></translation>
     </message>
@@ -851,8 +854,13 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="28"/>
+        <location filename="../qml/SlideForm.qml" line="30"/>
         <source>Ex.: SALMO 23 · 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideForm.qml" line="31"/>
+        <source>Ex.: HINO 15 · ESTROFE 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -894,30 +902,30 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlidesForm.qml" line="30"/>
-        <source>No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas.</source>
+        <location filename="../qml/SlidesForm.qml" line="29"/>
+        <source>No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas. Durante o culto, avance com ‹ › no cartão.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/SlidesForm.qml" line="31"/>
-        <source>%n página(s). Use ‹ › no cartão para avançar.</source>
+        <location filename="../qml/SlidesForm.qml" line="32"/>
+        <source>%n página(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/SlidesForm.qml" line="32"/>
+        <location filename="../qml/SlidesForm.qml" line="33"/>
         <source>Este PDF não abriu. Exporte de novo e tente outra vez.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlidesForm.qml" line="43"/>
+        <location filename="../qml/SlidesForm.qml" line="44"/>
         <source>Nenhum arquivo escolhido</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlidesForm.qml" line="47"/>
+        <location filename="../qml/SlidesForm.qml" line="48"/>
         <source>Escolher…</source>
         <translation type="unfinished"></translation>
     </message>

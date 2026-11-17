@@ -71,6 +71,7 @@ qt_add_qml_module(takeui
         qml/ModalTracker.qml
         qml/PlaylistForm.qml
         qml/PlaylistRow.qml
+        qml/InfoTip.qml
         qml/SlidesForm.qml
         qml/SequenceControls.qml
     SOURCES

@@ -1,7 +1,7 @@
 # Guia para as telas do mockup "Take" (switcher estilo vMix, mais moderno)
 
 Produto: switcher de vídeo ao vivo baseado na libobs, com fluxo e layout fiéis ao vMix, mas com visual escuro, moderno e limpo.
-Público: igrejas brasileiras, operadas por voluntários. **Usabilidade acima de tudo**: rótulos claros em português do Brasil, dicas curtas abaixo dos campos, valores padrão sensatos, ação principal sempre óbvia (canto inferior direito), nada de jargão sem explicação.
+Público: igrejas brasileiras, operadas por voluntários. **Usabilidade acima de tudo**: rótulos claros em português do Brasil, dicas no ícone "i" ao lado do rótulo (tooltip ao passar o mouse; embaixo do campo só estado, como erro ou nada encontrado), valores padrão sensatos, ação principal sempre óbvia (canto inferior direito), nada de jargão sem explicação.
 Nome provisório do produto: **Take**. Projeto de exemplo aberto: **"Culto de domingo"** (1080p30).
 
 Referências de código prontas (LEIA as duas antes de escrever, copie o estilo):

@@ -143,7 +143,7 @@ Popup {
                 FormField {
                     Layout.fillWidth: true
                     label: qsTr("Nome do input")
-                    hint: qsTr("Aparece na grade e no controle remoto.")
+                    info: qsTr("Aparece na grade e no controle remoto.")
                     TTextField {
                         Layout.fillWidth: true
                         text: editing.value("name", "")
@@ -166,7 +166,7 @@ Popup {
                 TSwitchRow {
                     Layout.fillWidth: true
                     title: qsTr("Mandar direto para o preview")
-                    hint: qsTr("Fica pronto para o próximo corte.")
+                    info: qsTr("Fica pronto para o próximo corte.")
                     checked: editing.value("toPreview", true)
                     onToggled: on => editing.set("toPreview", on)
                 }

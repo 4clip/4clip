@@ -25,10 +25,10 @@ FormSection {
         Layout.fillWidth: true
         label: root.kind === InputKind.Hymnal ? qsTr("Hino e estrofe")
              : root.kind === InputKind.Bible ? qsTr("Referência") : qsTr("Título")
-        hint: root.kind === InputKind.Bible ? qsTr("Ex.: SALMO 23 · 1") : ""
-
         TTextField {
             Layout.fillWidth: true
+            placeholderText: root.kind === InputKind.Bible ? qsTr("Ex.: SALMO 23 · 1")
+                           : root.kind === InputKind.Hymnal ? qsTr("Ex.: HINO 15 · ESTROFE 1") : ""
             text: root.form.value("slideTitle", "")
             onTextEdited: root.form.set("slideTitle", text)
         }

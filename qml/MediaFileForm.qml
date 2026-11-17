@@ -31,7 +31,7 @@ FormSection {
     FormField {
         Layout.fillWidth: true
         label: root.isImage ? qsTr("Imagem") : qsTr("Vídeo ou áudio")
-        hint: root.isImage ? qsTr("PNG com fundo transparente funciona como logo por cima das câmeras.")
+        info: root.isImage ? qsTr("PNG com fundo transparente funciona como logo por cima das câmeras.")
                            : qsTr("O arquivo continua na pasta original. Se ele for movido, o input fica sem mídia.")
 
         RowLayout {
@@ -88,7 +88,7 @@ FormSection {
         visible: !root.isImage
         Layout.fillWidth: true
         title: qsTr("Repetir")
-        hint: qsTr("Volta ao começo quando terminar (vinhetas de fundo, músicas de espera).")
+        info: qsTr("Volta ao começo quando terminar (vinhetas de fundo, músicas de espera).")
         checked: root.form.setting("loop", false)
         onToggled: on => root.form.setSetting("loop", on)
     }

@@ -159,7 +159,7 @@ Drawer {
                     FormField {
                         Layout.fillWidth: true
                         label: qsTr("Abas")
-                        hint: qsTr("Um input pode estar em várias abas.")
+                        info: qsTr("Um input pode estar em várias abas.")
 
                         GroupChips {
                             Layout.fillWidth: true

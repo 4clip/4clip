@@ -41,6 +41,11 @@ description: Como escrever ou alterar telas e componentes QML do Take fiéis ao 
 - **Diálogos, painéis e popups da janela principal** declaram `ModalTracker { watched: <id> }`.
   Enquanto algum estiver aberto, `ModalState.active` suspende as `VideoSurface` (que ficariam
   por cima do diálogo) e a miniatura aparece no lugar.
+- **Dicas de campo:** explicação ("para que serve", "como exportar") vai no ícone `InfoTip`
+  (um "i" redondo; o texto aparece ao passar o mouse ou com foco pelo Tab), via a propriedade
+  `info` de `FormField`, `FormSection` e `TSwitchRow`. Texto embaixo do campo (`status` do
+  `FormField`) é só para **estado** que o operador precisa ver sem procurar: nada encontrado,
+  contagem, erro (`statusIsWarning: true`). Exemplo de formato vira `placeholderText`.
 
 ## Registrar e conferir
 
