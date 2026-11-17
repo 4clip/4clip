@@ -30,6 +30,10 @@ public:
     void updateInput(const Input &input) override;
     void removeInput(InputId input) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
+    void setInputImage(InputId input, const ImageAdjust &image) override;
+    void setInputPlacement(InputId input, const Placement &placement) override;
+    void setInputAudio(InputId input, const InputAudio &audio) override;
+    void setInputLayers(InputId input, const QList<InputLayer> &layers) override;
     void stepSequence(InputId input, int delta) override;
     void setPreviewSource(InputId input) override;
     void setProgramSource(InputId input) override;

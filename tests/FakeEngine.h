@@ -28,6 +28,16 @@ public:
         return kind == InputKind::Camera ? QList<DeviceInfo>{{QStringLiteral("cam-1"), QStringLiteral("Câmera 1")}}
                                          : QList<DeviceInfo>{};
     }
+    void setInputImage(InputId input, const ImageAdjust &image) override { imageCalls.append({input, image}); }
+    void setInputPlacement(InputId input, const Placement &placement) override
+    {
+        placementCalls.append({input, placement});
+    }
+    void setInputAudio(InputId input, const InputAudio &audio) override { audioCalls.append({input, audio}); }
+    void setInputLayers(InputId input, const QList<InputLayer> &layers) override
+    {
+        layerCalls.append({input, layers});
+    }
     void stepSequence(InputId input, int delta) override { sequenceSteps.append({input, delta}); }
     void setPreviewSource(InputId input) override { previewSource = input; }
     void setProgramSource(InputId input) override { programSource = input; }
@@ -71,6 +81,10 @@ public:
     QList<InputId> addedInputs;
     QList<InputId> updatedInputs;
     QList<InputId> removedInputs;
+    QList<QPair<InputId, ImageAdjust>> imageCalls;
+    QList<QPair<InputId, Placement>> placementCalls;
+    QList<QPair<InputId, InputAudio>> audioCalls;
+    QList<QPair<InputId, QList<InputLayer>>> layerCalls;
     QList<QPair<InputId, int>> sequenceSteps;
     InputId previewSource = NoInput;
     InputId programSource = NoInput;

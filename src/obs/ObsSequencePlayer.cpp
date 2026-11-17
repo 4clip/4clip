@@ -34,6 +34,16 @@ ObsSequencePlayer::~ObsSequencePlayer()
         signal_handler_disconnect(obs_source_get_signal_handler(m_video), MediaEndedSignal, onMediaEnded, this);
 }
 
+std::vector<obs_source_t *> ObsSequencePlayer::sources() const
+{
+    std::vector<obs_source_t *> result;
+    for (obs_source_t *source : {m_image.Get(), m_video.Get()}) {
+        if (source)
+            result.push_back(source);
+    }
+    return result;
+}
+
 void ObsSequencePlayer::step(int delta)
 {
     if (m_cursor.step(delta))

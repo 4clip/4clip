@@ -14,6 +14,7 @@
 #include "OverlayController.h"
 #include "PerformanceStats.h"
 #include "SwitcherController.h"
+#include "TriggerController.h"
 
 #include <QJSEngine>
 
@@ -35,6 +36,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_output(new OutputController(engine, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
+    , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
     , m_language(new LanguageController(QStringLiteral(":/i18n"), nullptr, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))

@@ -1,17 +1,18 @@
 #pragma once
 
+#include "ImageAdjust.h"
+#include "InputAudio.h"
+#include "InputId.h"
 #include "InputKind.h"
+#include "InputLayer.h"
+#include "Placement.h"
+#include "Trigger.h"
 
 #include <QString>
 #include <QStringList>
 #include <QVariantMap>
 
 namespace take {
-
-// Identificador estável de um input dentro do projeto. Não é a posição na grade
-// (essa é o "número" mostrado ao operador e muda quando os inputs são reordenados).
-using InputId = int;
-inline constexpr InputId NoInput = -1;
 
 // Texto que o próprio Take desenha no quadro (estrofe, versículo, título).
 struct SlideContent
@@ -40,6 +41,13 @@ struct Input
     //   Slides: "file" = PDF; as páginas viram itens de uma sequência avançada pelo operador.
     // Tipos sem a configuração necessária aparecem como placeholder com o nome do input.
     QVariantMap settings;
+
+    // Abas do painel de propriedades. Mudar estes campos não recria a fonte.
+    ImageAdjust image;        // Imagem: cor e chroma key
+    Placement placement;      // Posição: zoom, pan, rotação, recorte
+    InputAudio audio;         // Áudio: ganho, atraso, efeitos
+    QList<InputLayer> layers; // Camadas: outros inputs por cima deste
+    QList<Trigger> triggers;  // Gatilhos: ações ao entrar ou sair do ar
 };
 
 } // namespace take

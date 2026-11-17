@@ -10,6 +10,7 @@
 #include <obs.hpp>
 
 #include <functional>
+#include <vector>
 
 namespace take {
 
@@ -43,6 +44,8 @@ public:
     void step(int delta);
     int position() const { return m_cursor.position(); }
     int count() const { return m_cursor.count(); }
+    // Fontes do player (para a aba Áudio aplicar ganho e filtros), sem transferir posse.
+    std::vector<obs_source_t *> sources() const;
 
 private:
     static void onMediaEnded(void *data, calldata_t *params);

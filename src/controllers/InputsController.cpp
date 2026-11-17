@@ -3,6 +3,8 @@
 #include "InputCatalog.h"
 #include "InputDraft.h"
 #include "InputModel.h"
+#include "InputReferences.h"
+#include "LayerRules.h"
 #include "Logging.h"
 #include "MediaItem.h"
 #include "SlideDeck.h"
@@ -61,11 +63,14 @@ bool InputsController::update(int inputId, const QVariantMap &draft)
     if (!accept(input))
         return false;
 
-    const bool imageChanges = affectsImage(*current, input);
+    const Input before = *current;
     m_inputs->replace(input);
-    // Nome e abas não mudam a imagem: não recria a fonte (uma câmera no ar não pisca).
-    if (imageChanges)
+    // Nome, abas da grade e abas das propriedades não recriam a fonte (uma câmera no ar
+    // não pisca); só a configuração da fonte e o texto recriam.
+    if (affectsSource(before, input))
         m_engine->updateInput(input);
+    else
+        applyTabs(before, input);
     return true;
 }
 
@@ -87,6 +92,7 @@ void InputsController::remove(int inputId)
     // Primeiro sai do ar, depois some do motor e da grade.
     m_switcher->forgetInput(inputId);
     m_overlays->forgetInput(inputId);
+    forgetReferencesTo(inputId);
     m_engine->removeInput(inputId);
     m_inputs->remove(inputId);
     qCInfo(lcSwitcher) << "Input removido:" << inputId;
@@ -119,9 +125,9 @@ QVariantMap InputsController::newDraft(int kind) const
     return InputDraft::fromInput(input);
 }
 
-QString InputsController::check(const QVariantMap &draft) const
+QString InputsController::check(const QVariantMap &draft, int inputId) const
 {
-    return InputDraft::validate(InputDraft::toInput(draft, NoInput));
+    return problemWith(InputDraft::toInput(draft, inputId));
 }
 
 QString InputsController::mediaType(const QString &file) const
@@ -152,15 +158,47 @@ QVariantList InputsController::devices(int kind) const
     return result;
 }
 
-bool InputsController::affectsImage(const Input &before, const Input &after)
+bool InputsController::affectsSource(const Input &before, const Input &after)
 {
     return before.settings != after.settings || before.slide.title != after.slide.title
         || before.slide.body != after.slide.body;
 }
 
-bool InputsController::accept(const Input &input)
+void InputsController::applyTabs(const Input &before, const Input &after)
+{
+    if (before.image != after.image)
+        m_engine->setInputImage(after.id, after.image);
+    if (before.placement != after.placement)
+        m_engine->setInputPlacement(after.id, after.placement);
+    if (before.audio != after.audio)
+        m_engine->setInputAudio(after.id, after.audio);
+    if (before.layers != after.layers)
+        m_engine->setInputLayers(after.id, after.layers);
+}
+
+// Camadas e gatilhos de outros inputs que usavam o removido deixam de usar.
+void InputsController::forgetReferencesTo(InputId removed)
+{
+    const QList<Input> inputs = m_inputs->inputs();
+    for (Input input : inputs) {
+        const QList<InputLayer> layersBefore = input.layers;
+        if (!InputReferences::forget(input, removed))
+            continue;
+        m_inputs->replace(input);
+        if (input.layers != layersBefore)
+            m_engine->setInputLayers(input.id, input.layers);
+    }
+}
+
+QString InputsController::problemWith(const Input &input) const
 {
     const QString error = InputDraft::validate(input);
+    return error.isEmpty() ? LayerRules::validate(input, m_inputs->inputs()) : error;
+}
+
+bool InputsController::accept(const Input &input)
+{
+    const QString error = problemWith(input);
     setLastError(error);
     return error.isEmpty();
 }

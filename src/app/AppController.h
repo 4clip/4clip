@@ -25,6 +25,7 @@ class OutputController;
 class OverlayController;
 class PerformanceStats;
 class SwitcherController;
+class TriggerController;
 
 // Raiz de composição, exposta ao QML como o singleton `App`.
 //
@@ -142,6 +143,7 @@ private:
     OutputController *m_output = nullptr;
     PerformanceStats *m_stats = nullptr;
     InputsController *m_inputLibrary = nullptr;
+    TriggerController *m_triggers = nullptr;
     LanguageController *m_language = nullptr;
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;

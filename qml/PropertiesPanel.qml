@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
@@ -20,6 +22,7 @@ Drawer {
     function openFor(id) {
         inputId = id
         confirmingRemoval = false
+        editing.inputId = id
         editing.draft = App.inputLibrary.draftFor(id)
         open()
     }
@@ -125,53 +128,31 @@ Drawer {
             }
         }
 
+        TTabBar {
+            id: tabs
+            Layout.fillWidth: true
+            Layout.leftMargin: 16
+            Layout.rightMargin: 16
+            Layout.bottomMargin: 12
+            labels: [qsTr("Geral"), qsTr("Imagem"), qsTr("Posição"), qsTr("Áudio"), qsTr("Camadas"), qsTr("Gatilhos")]
+        }
+
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
 
         Flickable {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            contentHeight: body.implicitHeight + 32
+            contentHeight: body.height + 32
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.vertical: ScrollBar {}
 
-            ColumnLayout {
+            Loader {
                 id: body
                 x: 16
                 y: 16
                 width: parent.width - 32
-                spacing: 20
-
-                FormSection {
-                    Layout.fillWidth: true
-                    title: qsTr("Geral")
-
-                    FormField {
-                        Layout.fillWidth: true
-                        label: qsTr("Nome do input")
-                        TTextField {
-                            Layout.fillWidth: true
-                            text: editing.value("name", "")
-                            onTextEdited: editing.set("name", text)
-                        }
-                    }
-
-                    FormField {
-                        Layout.fillWidth: true
-                        label: qsTr("Abas")
-                        info: qsTr("Um input pode estar em várias abas.")
-
-                        GroupChips {
-                            Layout.fillWidth: true
-                            form: editing
-                        }
-                    }
-                }
-
-                InputForm {
-                    Layout.fillWidth: true
-                    form: editing
-                }
+                sourceComponent: [generalTab, imageTab, positionTab, audioTab, layersTab, triggersTab][tabs.currentIndex]
             }
         }
 
@@ -220,4 +201,49 @@ Drawer {
             }
         }
     }
+
+    Component {
+        id: generalTab
+
+        ColumnLayout {
+            spacing: 20
+
+            FormSection {
+                Layout.fillWidth: true
+                title: qsTr("Geral")
+
+                FormField {
+                    Layout.fillWidth: true
+                    label: qsTr("Nome do input")
+                    TTextField {
+                        Layout.fillWidth: true
+                        text: editing.value("name", "")
+                        onTextEdited: editing.set("name", text)
+                    }
+                }
+
+                FormField {
+                    Layout.fillWidth: true
+                    label: qsTr("Abas")
+                    info: qsTr("Um input pode estar em várias abas.")
+
+                    GroupChips {
+                        Layout.fillWidth: true
+                        form: editing
+                    }
+                }
+            }
+
+            InputForm {
+                Layout.fillWidth: true
+                form: editing
+            }
+        }
+    }
+
+    Component { id: imageTab; ImageTab { form: editing } }
+    Component { id: positionTab; PositionTab { form: editing } }
+    Component { id: audioTab; AudioTab { form: editing } }
+    Component { id: layersTab; LayersTab { form: editing } }
+    Component { id: triggersTab; TriggersTab { form: editing } }
 }

@@ -7,9 +7,11 @@ QtObject {
     id: state
 
     property var draft: ({})
+    // Input sendo editado (-1 ao adicionar), para as regras que olham o projeto (camadas).
+    property int inputId: -1
 
     readonly property int kind: draft.kind !== undefined ? draft.kind : -1
-    readonly property string problem: kind < 0 ? "" : App.inputLibrary.check(draft)
+    readonly property string problem: kind < 0 ? "" : App.inputLibrary.check(draft, inputId)
 
     function value(key, fallback) {
         return draft[key] !== undefined ? draft[key] : fallback
@@ -30,6 +32,18 @@ QtObject {
         const settings = Object.assign({}, draft.settings || {})
         settings[key] = newValue
         set("settings", settings)
+    }
+
+    // Abas das propriedades guardadas como mapa: "image", "placement", "audio".
+    function part(key, field, fallback) {
+        const map = draft[key] || {}
+        return map[field] !== undefined ? map[field] : fallback
+    }
+
+    function setPart(key, field, newValue) {
+        const map = Object.assign({}, draft[key] || {})
+        map[field] = newValue
+        set(key, map)
     }
 
     // Caminho local a partir da URL devolvida pelo FileDialog.

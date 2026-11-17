@@ -69,6 +69,14 @@
     </message>
 </context>
 <context>
+    <name>AudioTab</name>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="16"/>
+        <source>Em construção.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ChannelStrip</name>
     <message>
         <location filename="../qml/ChannelStrip.qml" line="103"/>
@@ -317,6 +325,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>ImageTab</name>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="16"/>
+        <source>Em construção.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>InfoTip</name>
     <message>
         <location filename="../qml/InfoTip.qml" line="23"/>
@@ -472,6 +488,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/InputsPanel.qml" line="144"/>
         <source>Nenhum input encontrado para “%1”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LayersTab</name>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="16"/>
+        <source>Em construção.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -712,6 +736,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>PositionTab</name>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="16"/>
+        <source>Em construção.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ProgramComposite</name>
     <message>
         <location filename="../qml/ProgramComposite.qml" line="64"/>
@@ -735,47 +767,73 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>PropertiesPanel</name>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="123"/>
+        <location filename="../qml/PropertiesPanel.qml" line="126"/>
         <source>Fechar propriedades</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="147"/>
+        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <location filename="../qml/PropertiesPanel.qml" line="213"/>
         <source>Geral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="151"/>
+        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <source>Imagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <source>Posição</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <source>Áudio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <source>Camadas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <source>Gatilhos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PropertiesPanel.qml" line="217"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="161"/>
+        <location filename="../qml/PropertiesPanel.qml" line="227"/>
         <source>Abas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="162"/>
+        <location filename="../qml/PropertiesPanel.qml" line="228"/>
         <source>Um input pode estar em várias abas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="190"/>
+        <location filename="../qml/PropertiesPanel.qml" line="171"/>
         <source>Alterações aplicadas ao vivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="199"/>
+        <location filename="../qml/PropertiesPanel.qml" line="180"/>
         <source>Duplicar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="208"/>
+        <location filename="../qml/PropertiesPanel.qml" line="189"/>
         <source>Confirmar remoção</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="208"/>
+        <location filename="../qml/PropertiesPanel.qml" line="189"/>
         <source>Remover</source>
         <translation type="unfinished"></translation>
     </message>
@@ -972,6 +1030,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>TriggersTab</name>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="16"/>
+        <source>Em construção.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>VideoView</name>
     <message>
         <location filename="../qml/VideoView.qml" line="88"/>
@@ -1028,52 +1094,52 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::InputDraft</name>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="50"/>
+        <location filename="../src/core/InputDraft.cpp" line="55"/>
         <source>Adicione pelo menos um arquivo à lista.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="55"/>
+        <location filename="../src/core/InputDraft.cpp" line="60"/>
         <source>Tipo de arquivo não suportado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="57"/>
+        <location filename="../src/core/InputDraft.cpp" line="62"/>
         <source>Arquivo não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="66"/>
+        <location filename="../src/core/InputDraft.cpp" line="71"/>
         <source>Escolha um arquivo PDF que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="68"/>
+        <location filename="../src/core/InputDraft.cpp" line="73"/>
         <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="108"/>
+        <location filename="../src/core/InputDraft.cpp" line="123"/>
         <source>Dê um nome ao input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="112"/>
+        <location filename="../src/core/InputDraft.cpp" line="127"/>
         <source>Escolha uma câmera.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="114"/>
+        <location filename="../src/core/InputDraft.cpp" line="129"/>
         <source>Escolha a tela que será capturada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="117"/>
+        <location filename="../src/core/InputDraft.cpp" line="132"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="125"/>
+        <location filename="../src/core/InputDraft.cpp" line="140"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1081,7 +1147,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="79"/>
+        <location filename="../src/controllers/InputsController.cpp" line="84"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>

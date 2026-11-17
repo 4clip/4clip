@@ -167,6 +167,26 @@ QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
     }
 }
 
+void ObsEngine::setInputImage(InputId input, const ImageAdjust &image)
+{
+    m_obs->scenes.setImage(input, image);
+}
+
+void ObsEngine::setInputPlacement(InputId input, const Placement &placement)
+{
+    m_obs->scenes.setPlacement(input, placement, m_format);
+}
+
+void ObsEngine::setInputAudio(InputId input, const InputAudio &audio)
+{
+    m_obs->scenes.setAudio(input, audio);
+}
+
+void ObsEngine::setInputLayers(InputId input, const QList<InputLayer> &layers)
+{
+    m_obs->scenes.setLayers(input, layers, m_format);
+}
+
 void ObsEngine::stepSequence(InputId input, int delta)
 {
     m_obs->scenes.stepSequence(input, delta);

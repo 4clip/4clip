@@ -72,12 +72,33 @@ qt_add_qml_module(takeui
         qml/PlaylistForm.qml
         qml/PlaylistRow.qml
         qml/InfoTip.qml
+        qml/TTabBar.qml
+        qml/ImageTab.qml
+        qml/PositionTab.qml
+        qml/AudioTab.qml
+        qml/LayersTab.qml
+        qml/TriggersTab.qml
         qml/SlidesForm.qml
         qml/SequenceControls.qml
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h
         src/core/Input.h
+        src/core/ImageAdjust.cpp
+        src/core/ImageAdjust.h
+        src/core/InputAudio.cpp
+        src/core/InputAudio.h
+        src/core/InputId.h
+        src/core/InputLayer.cpp
+        src/core/InputLayer.h
+        src/core/InputReferences.cpp
+        src/core/InputReferences.h
+        src/core/LayerRules.cpp
+        src/core/LayerRules.h
+        src/core/Placement.cpp
+        src/core/Placement.h
+        src/core/Trigger.cpp
+        src/core/Trigger.h
         src/core/InputCatalog.cpp
         src/core/InputCatalog.h
         src/core/InputDraft.cpp
@@ -114,6 +135,8 @@ qt_add_qml_module(takeui
         src/controllers/PerformanceStats.h
         src/controllers/SwitcherController.cpp
         src/controllers/SwitcherController.h
+        src/controllers/TriggerController.cpp
+        src/controllers/TriggerController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h
         src/display/ThumbnailHost.cpp
@@ -162,11 +185,15 @@ if(TAKE_WITH_LIBOBS)
 
     set(TAKE_OBS_SOURCES
         src/obs/MacDevices.cpp
+        src/obs/ObsAudioFilters.cpp
         src/obs/ObsAudioMixer.cpp
         src/obs/ObsDisplays.cpp
         src/obs/ObsEngine.cpp
+        src/obs/ObsImageFilters.cpp
         src/obs/ObsInputScenes.cpp
+        src/obs/ObsLayerStack.cpp
         src/obs/ObsLayout.cpp
+        src/obs/ObsPlacement.cpp
         src/obs/ObsProgramBus.cpp
         src/obs/ObsRecorder.cpp
         src/obs/ObsRuntime.cpp
@@ -177,11 +204,15 @@ if(TAKE_WITH_LIBOBS)
     add_library(takeobs STATIC
         ${TAKE_OBS_SOURCES}
         src/obs/MacDevices.h
+        src/obs/ObsAudioFilters.h
         src/obs/ObsAudioMixer.h
         src/obs/ObsDisplays.h
         src/obs/ObsEngine.h
+        src/obs/ObsImageFilters.h
         src/obs/ObsInputScenes.h
+        src/obs/ObsLayerStack.h
         src/obs/ObsLayout.h
+        src/obs/ObsPlacement.h
         src/obs/ObsProgramBus.h
         src/obs/ObsRecorder.h
         src/obs/ObsRuntime.h

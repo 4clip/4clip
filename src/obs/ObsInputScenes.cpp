@@ -1,6 +1,10 @@
 #include "ObsInputScenes.h"
 
+#include "ObsAudioFilters.h"
+#include "ObsImageFilters.h"
+#include "ObsLayerStack.h"
 #include "ObsLayout.h"
+#include "ObsPlacement.h"
 #include "SlideDeck.h"
 
 #include <QSize>
@@ -19,12 +23,18 @@ void ObsInputScenes::rebuild(const QList<Input> &inputs, const ObsSourceFactory 
 {
     clear();
     for (const Input &input : inputs)
-        m_entries.emplace(input.id, buildScene(input, factory, format));
+        add(input, factory, format);
+    // Camadas por último: elas usam as cenas dos outros inputs.
+    for (const Input &input : inputs)
+        setLayers(input.id, input.layers, format);
 }
 
 void ObsInputScenes::add(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format)
 {
-    m_entries.insert_or_assign(input.id, buildScene(input, factory, format));
+    const auto [it, inserted] = m_entries.insert_or_assign(input.id, buildScene(input, factory, format));
+    Q_UNUSED(inserted)
+    applyOwnTabs(it->second, input, format);
+    setLayers(input.id, input.layers, format);
 }
 
 void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format)
@@ -36,8 +46,10 @@ void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory,
     }
     Entry &entry = it->second;
     entry.player.reset();
-    removeAllItems(entry.scene);
+    removeAllItems(entry.content);
     fillScene(entry, input, factory, format);
+    applyOwnTabs(entry, input, format);
+    setLayers(input.id, input.layers, format);
 }
 
 void ObsInputScenes::remove(InputId input)
@@ -57,21 +69,78 @@ void ObsInputScenes::stepSequence(InputId input, int delta)
         it->second.player->step(delta);
 }
 
+void ObsInputScenes::setImage(InputId input, const ImageAdjust &image)
+{
+    if (Entry *entry = find(input))
+        ObsImageFilters::apply(obs_scene_get_source(entry->content), image);
+}
+
+void ObsInputScenes::setPlacement(InputId input, const Placement &placement, const VideoFormat &format)
+{
+    if (Entry *entry = find(input))
+        ObsPlacement::apply(entry->contentItem, placement, format);
+}
+
+void ObsInputScenes::setAudio(InputId input, const InputAudio &audio)
+{
+    if (Entry *entry = find(input))
+        ObsAudioFilters::apply(audioSources(*entry), audio);
+}
+
+void ObsInputScenes::setLayers(InputId input, const QList<InputLayer> &layers, const VideoFormat &format)
+{
+    Entry *entry = find(input);
+    if (!entry)
+        return;
+    const auto lookup = [this](InputId other) { return sceneSource(other); };
+    ObsLayerStack::apply(entry->outer, entry->contentItem, layers, lookup, format);
+}
+
 obs_source_t *ObsInputScenes::sceneSource(InputId input) const
 {
     const auto it = m_entries.find(input);
-    return it != m_entries.end() ? obs_scene_get_source(it->second.scene) : nullptr;
+    return it != m_entries.end() ? obs_scene_get_source(it->second.outer) : nullptr;
+}
+
+ObsInputScenes::Entry *ObsInputScenes::find(InputId input)
+{
+    const auto it = m_entries.find(input);
+    return it != m_entries.end() ? &it->second : nullptr;
 }
 
 ObsInputScenes::Entry ObsInputScenes::buildScene(const Input &input, const ObsSourceFactory &factory,
                                                  const VideoFormat &format) const
 {
     Entry entry;
-    // Cena privada: não aparece em listas da libobs e vai para o canvas principal (o aviso
+    // Cenas privadas: não aparecem em listas da libobs e vão para o canvas principal (o aviso
     // "without specifying a canvas" no log é esperado e inofensivo).
-    entry.scene = obs_scene_create_private(input.name.toUtf8().constData());
+    const QByteArray name = input.name.toUtf8();
+    entry.outer = obs_scene_create_private(name.constData());
+    entry.content = obs_scene_create_private((name + " · conteúdo").constData());
+    entry.contentItem = obs_scene_add(entry.outer, obs_scene_get_source(entry.content));
     fillScene(entry, input, factory, format);
     return entry;
+}
+
+void ObsInputScenes::applyOwnTabs(Entry &entry, const Input &input, const VideoFormat &format)
+{
+    ObsImageFilters::apply(obs_scene_get_source(entry.content), input.image);
+    ObsPlacement::apply(entry.contentItem, input.placement, format);
+    ObsAudioFilters::apply(audioSources(entry), input.audio);
+}
+
+std::vector<obs_source_t *> ObsInputScenes::audioSources(const Entry &entry)
+{
+    std::vector<obs_source_t *> sources;
+    for (const ObsLayer &layer : entry.layers) {
+        if (layer.source)
+            sources.push_back(layer.source);
+    }
+    if (entry.player) {
+        for (obs_source_t *source : entry.player->sources())
+            sources.push_back(source);
+    }
+    return sources;
 }
 
 void ObsInputScenes::fillScene(Entry &entry, const Input &input, const ObsSourceFactory &factory,
@@ -79,8 +148,8 @@ void ObsInputScenes::fillScene(Entry &entry, const Input &input, const ObsSource
 {
     entry.layers = factory.layersFor(input, format);
     for (const ObsLayer &layer : entry.layers)
-        addLayer(entry.scene, layer, format);
-    entry.player = makePlayer(entry.scene, input, format);
+        addLayer(entry.content, layer, format);
+    entry.player = makePlayer(entry.content, input, format);
 }
 
 std::unique_ptr<ObsSequencePlayer> ObsInputScenes::makePlayer(obs_scene_t *scene, const Input &input,

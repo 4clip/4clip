@@ -16,9 +16,12 @@
 
 namespace take {
 
-// Uma cena privada da libobs por input. O switcher troca cenas, nunca fontes soltas:
-// assim um input pode ter várias camadas (fundo + câmera, fundo + texto) sem que o
-// resto do motor saiba disso. Lista e Slides ganham um ObsSequencePlayer dentro da cena.
+// Duas cenas privadas da libobs por input. O switcher troca cenas, nunca fontes soltas.
+//   cena externa   o que vai ao ar: o item do conteúdo + as camadas (outros inputs por cima)
+//   cena conteúdo  as fontes do próprio input (fundo + câmera, fundo + texto...); Lista e
+//                  Slides ganham um ObsSequencePlayer aqui
+// As abas das propriedades agem em pontos fixos: Imagem nos filtros da cena conteúdo,
+// Posição no item do conteúdo, Áudio nas fontes, Camadas nos outros itens da cena externa.
 class ObsInputScenes
 {
 public:
@@ -29,14 +32,21 @@ public:
 
     void setCallbacks(SequenceCallback onSequence, ErrorCallback onError);
 
+    // Todos os inputs, já com as abas das propriedades aplicadas (inclusive camadas).
     void rebuild(const QList<Input> &inputs, const ObsSourceFactory &factory, const VideoFormat &format);
     void add(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format);
-    // Troca as camadas mantendo a mesma cena: o input continua no ar onde já estava.
+    // Troca as fontes mantendo as mesmas cenas: o input continua no ar onde já estava.
     void update(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format);
     void remove(InputId input);
     void clear();
 
     void stepSequence(InputId input, int delta);
+
+    // Abas das propriedades, aplicadas sem recriar fontes.
+    void setImage(InputId input, const ImageAdjust &image);
+    void setPlacement(InputId input, const Placement &placement, const VideoFormat &format);
+    void setAudio(InputId input, const InputAudio &audio);
+    void setLayers(InputId input, const QList<InputLayer> &layers, const VideoFormat &format);
 
     // Fonte da cena do input (sem transferir posse) ou nullptr se o input não existe.
     obs_source_t *sceneSource(InputId input) const;
@@ -44,12 +54,17 @@ public:
 private:
     struct Entry
     {
-        OBSSceneAutoRelease scene;
-        std::vector<ObsLayer> layers;
+        OBSSceneAutoRelease outer;
+        OBSSceneAutoRelease content;
+        obs_sceneitem_t *contentItem = nullptr; // dentro de `outer`, sem posse
+        std::vector<ObsLayer> layers;           // fontes do próprio input, na cena conteúdo
         std::unique_ptr<ObsSequencePlayer> player; // só Lista e Slides
     };
 
+    Entry *find(InputId input);
     Entry buildScene(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format) const;
+    void applyOwnTabs(Entry &entry, const Input &input, const VideoFormat &format);
+    static std::vector<obs_source_t *> audioSources(const Entry &entry);
     void fillScene(Entry &entry, const Input &input, const ObsSourceFactory &factory, const VideoFormat &format) const;
     std::unique_ptr<ObsSequencePlayer> makePlayer(obs_scene_t *scene, const Input &input,
                                                   const VideoFormat &format) const;

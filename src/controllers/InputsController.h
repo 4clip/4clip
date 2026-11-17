@@ -50,8 +50,9 @@ public:
     Q_INVOKABLE QVariantMap draftFor(int inputId) const;
     // Rascunho vazio de um tipo, com nome padrão ("Câmera 4").
     Q_INVOKABLE QVariantMap newDraft(int kind) const;
-    // Validação sem gravar nada, para habilitar o botão "Adicionar".
-    Q_INVOKABLE QString check(const QVariantMap &draft) const;
+    // Validação sem gravar nada, para habilitar o botão "Adicionar". `inputId` é o input
+    // sendo editado (-1 ao adicionar), para as regras que olham o projeto (camadas).
+    Q_INVOKABLE QString check(const QVariantMap &draft, int inputId = -1) const;
     // "image", "video", "audio" ou "" (não suportado), pela extensão do arquivo.
     Q_INVOKABLE QString mediaType(const QString &file) const;
     // Páginas de um PDF (0 se não abre), para o formulário de Slides.
@@ -69,7 +70,10 @@ signals:
 
 private:
     bool accept(const Input &input);
-    static bool affectsImage(const Input &before, const Input &after);
+    QString problemWith(const Input &input) const;
+    static bool affectsSource(const Input &before, const Input &after);
+    void applyTabs(const Input &before, const Input &after);
+    void forgetReferencesTo(InputId removed);
     void setLastError(const QString &error);
 
     QPointer<Engine> m_engine;

@@ -19,6 +19,11 @@ const QString SlideTextKey = QStringLiteral("slideText");
 const QString SettingsKey = QStringLiteral("settings");
 const QString SourceLabelKey = QStringLiteral("sourceLabel");
 const QString MutedKey = QStringLiteral("muted");
+const QString ImageKey = QStringLiteral("image");
+const QString PlacementKey = QStringLiteral("placement");
+const QString AudioKey = QStringLiteral("audio");
+const QString LayersKey = QStringLiteral("layers");
+const QString TriggersKey = QStringLiteral("triggers");
 
 QString tr(const char *text)
 {
@@ -82,6 +87,11 @@ Input toInput(const QVariantMap &draft, InputId id)
     input.settings = draft.value(SettingsKey).toMap();
     input.muted = draft.value(MutedKey).toBool();
     input.detail = detailFor(input.kind, draft.value(SourceLabelKey).toString());
+    input.image = ImageAdjust::fromMap(draft.value(ImageKey).toMap());
+    input.placement = Placement::fromMap(draft.value(PlacementKey).toMap());
+    input.audio = InputAudio::fromMap(draft.value(AudioKey).toMap());
+    input.layers = InputLayer::fromList(draft.value(LayersKey).toList());
+    input.triggers = Trigger::fromList(draft.value(TriggersKey).toList());
     return input;
 }
 
@@ -97,6 +107,11 @@ QVariantMap fromInput(const Input &input)
         {SettingsKey, input.settings},
         {SourceLabelKey, sourceLabel},
         {MutedKey, input.muted},
+        {ImageKey, input.image.toMap()},
+        {PlacementKey, input.placement.toMap()},
+        {AudioKey, input.audio.toMap()},
+        {LayersKey, InputLayer::toList(input.layers)},
+        {TriggersKey, Trigger::toList(input.triggers)},
     };
 }
 

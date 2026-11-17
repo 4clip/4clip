@@ -83,6 +83,30 @@ public:
     virtual void updateInput(const Input &input) = 0;
     virtual void removeInput(InputId input) = 0;
 
+    // Abas do painel de propriedades. Aplicadas ao vivo, sem recriar a fonte (uma câmera no
+    // ar não pisca). loadProject, addInput e updateInput já aplicam o que vem no Input; estes
+    // comandos são para quando só a aba mudou.
+    virtual void setInputImage(InputId input, const ImageAdjust &image)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(image)
+    }
+    virtual void setInputPlacement(InputId input, const Placement &placement)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(placement)
+    }
+    virtual void setInputAudio(InputId input, const InputAudio &audio)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(audio)
+    }
+    virtual void setInputLayers(InputId input, const QList<InputLayer> &layers)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(layers)
+    }
+
     // Sequências (Lista/Playlist, Slides): avança (+1) ou volta (-1) um item. A posição
     // real chega por sequencePositionChanged (inclusive quando a lista avança sozinha).
     virtual void stepSequence(InputId input, int delta)

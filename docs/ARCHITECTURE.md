@@ -35,11 +35,25 @@ Regras principais:
 - **Projeto entra por um lugar só:** `AppController::openProject(const Project&)`. Hoje recebe `makeDemoProject()`; na etapa 4, o que o `ProjectSerializer` ler do arquivo `.take`.
 - **Ids estáveis** (`InputId`) em todo lugar; o número mostrado na grade é só a posição.
 
+## Painel de propriedades
+
+As abas Imagem, Posição, Áudio e Camadas ficam no `Input` (`ImageAdjust`, `Placement`,
+`InputAudio`, `InputLayer`) e chegam ao motor por comandos próprios (`setInputImage`,
+`setInputPlacement`, `setInputAudio`, `setInputLayers`): mudar uma aba não recria a fonte, então
+uma câmera no ar não pisca. Só configuração da fonte e texto passam por `updateInput`.
+Gatilhos (`Trigger`) não vão ao motor: o `TriggerController` observa o program e age pelos
+controladores de overlay e de saídas. Ao remover um input, `InputsController` tira dos outros
+as camadas e os gatilhos que o usavam.
+
 ## Como o modelo do vMix vira libobs (etapa 2)
 
 | Take / vMix            | libobs                                                        |
 |------------------------|---------------------------------------------------------------|
-| Input                  | uma `obs_scene` com a fonte (`obs_source`) dentro             |
+| Input                  | duas `obs_scene` privadas: a externa (vai ao ar) tem o item do conteúdo e as camadas; a de conteúdo tem as fontes do próprio input |
+| Aba Imagem             | filtros `color_filter_v2` / `chroma_key_filter_v2` na cena de conteúdo (`ObsImageFilters`) |
+| Aba Posição            | transformação e recorte do item do conteúdo (`ObsPlacement`)  |
+| Aba Áudio              | volume, sync offset e filtros de áudio nas fontes do input (`ObsAudioFilters`) |
+| Aba Camadas            | cenas de outros inputs como itens da cena externa (`ObsLayerStack`) |
 | Preview / Program      | duas cenas ativas; o program vai para o canal de saída 0      |
 | Transição (Fade, Wipe…) | `obs_source` de transição (`fade_transition`, `wipe_transition`…) |
 | T-bar                  | `obs_transition_set_manual_time`                              |
