@@ -317,6 +317,13 @@ set_target_properties(take PROPERTIES
     WIN32_EXECUTABLE TRUE
 )
 
+# Ícone do app (Dock, Finder). Gerado por tools/make-icon.sh a partir de design/logo/take-icon.svg.
+if(APPLE)
+    set(TAKE_APP_ICON "${PROJECT_SOURCE_DIR}/resources/Take.icns")
+    target_sources(take PRIVATE "${TAKE_APP_ICON}")
+    set_source_files_properties("${TAKE_APP_ICON}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+endif()
+
 # Traduções: o texto-fonte é pt_BR. Para outra língua, acrescente o .ts aqui
 # e rode `cmake --build --preset macos --target update_translations`.
 qt_add_translations(take

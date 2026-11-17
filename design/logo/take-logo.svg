@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo horizontal: ícone + nome. O texto usa a fonte Inter (a mesma da interface);
+     para enviar a uma gráfica, converta o texto em curvas antes. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 320 120">
+  <rect x="0" y="0" width="120" height="120" rx="27" fill="#14161B"/>
+  <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="26.25" fill="none" stroke="#2A2E38" stroke-width="1.5"/>
+  <rect x="22" y="29" width="66" height="18" rx="9" fill="#E6E8EC"/>
+  <rect x="46" y="29" width="18" height="63" rx="9" fill="#E6E8EC"/>
+  <circle cx="87" cy="83" r="9" fill="#F04438"/>
+  <text x="148" y="84" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700"
+        letter-spacing="-2" fill="#E6E8EC">Take</text>
+</svg>
