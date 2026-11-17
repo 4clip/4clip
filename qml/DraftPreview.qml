@@ -6,8 +6,7 @@ Rectangle {
     id: root
 
     property InputDraftState form
-    readonly property bool isText: form.kind === InputKind.Title || form.kind === InputKind.Hymnal
-                                   || form.kind === InputKind.Bible
+    readonly property bool isText: form.kind === InputKind.Title
     readonly property string file: form.setting("file", "")
 
     implicitHeight: Math.round(width * 9 / 16)

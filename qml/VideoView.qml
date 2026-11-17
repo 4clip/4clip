@@ -13,7 +13,7 @@ Rectangle {
     color: hasSlide ? "#0F1A2E" : "#15171C"
     clip: true
 
-    // Texto (hinário, bíblia)
+    // Texto (título)
     Column {
         visible: root.hasSlide
         anchors.centerIn: parent

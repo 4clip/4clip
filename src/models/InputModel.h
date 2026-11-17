@@ -58,7 +58,7 @@ public:
 
     // Dados de um input para o QML (vazio se o id não existe).
     Q_INVOKABLE QVariantMap get(int inputId) const;
-    // "4 · Hinário", usado nos cabeçalhos dos monitores; vazio se o id não existe.
+    // "4 · Boas-vindas", usado nos cabeçalhos dos monitores; vazio se o id não existe.
     Q_INVOKABLE QString label(int inputId) const;
     Q_INVOKABLE void toggleMute(int inputId);
 

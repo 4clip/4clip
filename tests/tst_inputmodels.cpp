@@ -49,16 +49,16 @@ private slots:
     {
         QCOMPARE(inputs->count(), 9);
         QCOMPARE(inputs->index(0).data(InputModel::NumberRole).toInt(), 1);
-        QCOMPARE(inputs->label(4), QStringLiteral("4 · Hinário"));
+        QCOMPARE(inputs->label(4), QStringLiteral("4 · Boas-vindas"));
         QVERIFY(inputs->label(999).isEmpty()); // o QML mostra "Nenhum input"
     }
 
     void getReturnsAllRolesOrEmpty()
     {
-        const QVariantMap hymnal = inputs->get(4);
-        QCOMPARE(hymnal.value(QStringLiteral("name")).toString(), QStringLiteral("Hinário"));
-        QCOMPARE(hymnal.value(QStringLiteral("kind")).toInt(), int(InputKind::Hymnal));
-        QVERIFY(!hymnal.value(QStringLiteral("slideTitle")).toString().isEmpty());
+        const QVariantMap title = inputs->get(4);
+        QCOMPARE(title.value(QStringLiteral("name")).toString(), QStringLiteral("Boas-vindas"));
+        QCOMPARE(title.value(QStringLiteral("kind")).toInt(), int(InputKind::Title));
+        QVERIFY(!title.value(QStringLiteral("slideTitle")).toString().isEmpty());
         QVERIFY(inputs->get(999).isEmpty());
     }
 

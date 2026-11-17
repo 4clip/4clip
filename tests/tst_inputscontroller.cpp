@@ -124,7 +124,7 @@ private slots:
     {
         const int copy = library->duplicate(4);
         QCOMPARE(copy, 10);
-        QCOMPARE(inputs->find(copy)->name, QStringLiteral("Hinário (cópia)"));
+        QCOMPARE(inputs->find(copy)->name, QStringLiteral("Boas-vindas (cópia)"));
         QCOMPARE(inputs->find(copy)->slide.title, inputs->find(4)->slide.title);
     }
 

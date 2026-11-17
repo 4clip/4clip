@@ -1,7 +1,7 @@
 # Take — regras do projeto
 
 Switcher de vídeo ao vivo para igrejas, com fluxo do vMix e motor libobs. C++20, Qt 6.8+, QML.
-O projeto é novo e vai crescer muito (libobs, presets, API, app mobile, hinário, bíblia).
+O projeto é novo e vai crescer muito (libobs, presets, API, app mobile, plugins como o do Meu Hinário).
 **Cada mudança precisa deixar o código mais fácil de estender, nunca mais difícil.**
 
 Leia antes de mexer: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Referência visual de toda tela:

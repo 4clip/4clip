@@ -21,7 +21,6 @@ QList<InputKindInfo> all()
     const QString capture = tr("Câmeras e captura");
     const QString media = tr("Mídia");
     const QString presentation = tr("Apresentação");
-    const QString church = tr("Igreja");
 
     return {
         {InputKind::Camera, capture, {}},
@@ -34,8 +33,6 @@ QList<InputKindInfo> all()
         {InputKind::Title, presentation, {}},
         {InputKind::Browser, presentation,
          tr("O navegador do OBS traz outro Qt junto; ele entra quando compilarmos a libobs (etapa de empacotamento).")},
-        {InputKind::Hymnal, church, {}},
-        {InputKind::Bible, church, {}},
     };
 }
 

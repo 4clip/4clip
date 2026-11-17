@@ -25,7 +25,7 @@ private slots:
         inputs = new InputModel(this);
         inputs->setInputs(makeDemoProject().inputs);
         switcher = new SwitcherController(engine, inputs, this);
-        switcher->reset(1, 4); // program: Câmera Púlpito, preview: Hinário
+        switcher->reset(1, 4); // program: Câmera Púlpito, preview: Boas-vindas
     }
 
     void cleanup()

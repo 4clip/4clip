@@ -73,6 +73,10 @@ qt_add_qml_module(takeui
         qml/PlaylistRow.qml
         qml/InfoTip.qml
         qml/TTabBar.qml
+        qml/TSliderRow.qml
+        qml/TChoiceButton.qml
+        qml/TriggerCard.qml
+        qml/TriggerEditor.qml
         qml/ImageTab.qml
         qml/PositionTab.qml
         qml/AudioTab.qml

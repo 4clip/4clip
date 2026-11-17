@@ -55,7 +55,7 @@ ColumnLayout {
 
     Component {
         id: slide
-        SlideForm { form: root.form; kind: root.form.kind }
+        SlideForm { form: root.form }
     }
 
     Component {

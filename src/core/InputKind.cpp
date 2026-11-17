@@ -17,15 +17,18 @@ QString displayName(Value kind)
     case Slides: return QCoreApplication::translate("InputKind", "Slides PDF / PowerPoint");
     case Title: return QCoreApplication::translate("InputKind", "Título e lower third");
     case Browser: return QCoreApplication::translate("InputKind", "Navegador");
-    case Hymnal: return QCoreApplication::translate("InputKind", "Hinário");
-    case Bible: return QCoreApplication::translate("InputKind", "Bíblia");
     }
     return {};
 }
 
 bool isTextBased(Value kind)
 {
-    return kind == Hymnal || kind == Bible || kind == Title;
+    return kind == Title;
+}
+
+bool hasAudio(Value kind)
+{
+    return kind == Camera || kind == Network || kind == Video || kind == List || kind == Browser;
 }
 
 } // namespace InputKind

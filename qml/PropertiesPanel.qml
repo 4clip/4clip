@@ -19,7 +19,12 @@ Drawer {
     modal: false
     padding: 0
 
-    function openFor(id) {
+    // Chaves das abas, na ordem da barra (para --open=properties:<id>:<aba>).
+    readonly property var tabKeys: ["geral", "imagem", "posicao", "audio", "camadas", "gatilhos"]
+
+    function openFor(id, tabKey) {
+        if (tabKey !== undefined && tabKeys.indexOf(tabKey) >= 0)
+            tabs.currentIndex = tabKeys.indexOf(tabKey)
         inputId = id
         confirmingRemoval = false
         editing.inputId = id

@@ -5,7 +5,7 @@ description: Limites de tamanho (métodos, classes, arquivos, QML) e práticas d
 
 # Código limpo no Take
 
-O Take vai crescer por anos (libobs, presets, API, mobile, hinário, bíblia). Código pequeno, com
+O Take vai crescer por anos (libobs, presets, API, mobile, plugins como o do Meu Hinário). Código pequeno, com
 uma responsabilidade por peça, é o que deixa essa evolução barata. Os limites abaixo são
 **referências, não leis**: tente sempre ficar dentro; quando passar, que seja uma decisão
 consciente e explicada, não descuido.

@@ -1,13 +1,232 @@
+#include "FakeEngine.h"
+#include "InputModel.h"
+#include "OutputController.h"
+#include "OverlayController.h"
+#include "SwitcherController.h"
+#include "TriggerController.h"
+
+#include <QSignalSpy>
 #include <QTest>
 
-// TriggerController (aba Gatilhos). TODO(aba): testes das regras.
-class TestTriggercontroller : public QObject
+using namespace take;
+using take::test::FakeEngine;
+
+namespace {
+
+constexpr InputId Pulpit = 1;
+constexpr InputId Hymn = 2;
+constexpr InputId Logo = 3;
+constexpr InputId Lyrics = 4;
+
+QList<Input> makeInputs()
+{
+    QList<Input> inputs;
+    for (InputId id : {Pulpit, Hymn, Logo, Lyrics}) {
+        Input input;
+        input.id = id;
+        input.name = QStringLiteral("Input %1").arg(id);
+        inputs.append(input);
+    }
+    return inputs;
+}
+
+Trigger overlayIn(Trigger::When when, int channel, InputId input)
+{
+    return {when, Trigger::Action::OverlayIn, channel, input};
+}
+
+Trigger overlayOut(Trigger::When when, int channel)
+{
+    return {when, Trigger::Action::OverlayOut, channel, NoInput};
+}
+
+Trigger recording(Trigger::When when, Trigger::Action action)
+{
+    return {when, action, 0, NoInput};
+}
+
+} // namespace
+
+class TestTriggerController : public QObject
 {
     Q_OBJECT
 
+private:
+    FakeEngine *engine = nullptr;
+    InputModel *inputs = nullptr;
+    SwitcherController *switcher = nullptr;
+    OverlayController *overlays = nullptr;
+    OutputController *output = nullptr;
+    TriggerController *triggers = nullptr;
+
+    void setTriggers(InputId id, const QList<Trigger> &list)
+    {
+        Input input = *inputs->find(id);
+        input.triggers = list;
+        QVERIFY(inputs->replace(input));
+    }
+
 private slots:
-    void placeholder() { QVERIFY(true); }
+    void init()
+    {
+        engine = new FakeEngine(this);
+        inputs = new InputModel(this);
+        inputs->setInputs(makeInputs());
+        switcher = new SwitcherController(engine, inputs, this);
+        switcher->reset(Pulpit, Hymn);
+        overlays = new OverlayController(engine, inputs, this);
+        output = new OutputController(engine, this);
+        triggers = new TriggerController(inputs, switcher, overlays, output, this);
+    }
+
+    void cleanup()
+    {
+        delete triggers;
+        delete output;
+        delete overlays;
+        delete switcher;
+        delete inputs;
+        delete engine;
+    }
+
+    void runsOffAirOfOldProgramBeforeOnAirOfNew()
+    {
+        overlays->toggle(0, Lyrics);
+        setTriggers(Pulpit, {overlayOut(Trigger::When::OffAir, 0)});
+        setTriggers(Hymn, {overlayIn(Trigger::When::OnAir, 0, Logo)});
+        engine->overlayCalls.clear();
+
+        switcher->cutDirect(Hymn);
+
+        QCOMPARE(overlays->channels()[0], Logo);
+        const QList<QPair<int, InputId>> expected{{0, NoInput}, {0, Logo}};
+        QCOMPARE(engine->overlayCalls, expected);
+    }
+
+    void transitionRunsTriggersWhenItFinishes()
+    {
+        setTriggers(Hymn, {overlayIn(Trigger::When::OnAir, 1, Logo)});
+
+        switcher->runTransition(switcher->transitions().constFirst().name);
+        QCOMPARE(overlays->channels()[1], NoInput);
+
+        engine->finish();
+        QCOMPARE(overlays->channels()[1], Logo);
+    }
+
+    void onlyTriggersOfTheMatchingMomentRun()
+    {
+        setTriggers(Pulpit, {overlayIn(Trigger::When::OnAir, 0, Logo)});
+        setTriggers(Hymn, {overlayIn(Trigger::When::OffAir, 1, Logo)});
+
+        switcher->cutDirect(Hymn);
+
+        QVERIFY(engine->overlayCalls.isEmpty());
+    }
+
+    void nothingRunsWhenProgramDoesNotChange()
+    {
+        setTriggers(Pulpit, {overlayIn(Trigger::When::OnAir, 0, Logo), overlayOut(Trigger::When::OffAir, 1)});
+
+        switcher->reset(Pulpit, Lyrics); // emite programIdChanged com o mesmo program
+
+        QVERIFY(engine->overlayCalls.isEmpty());
+    }
+
+    void overlayInKeepsInputAlreadyOnChannel()
+    {
+        overlays->toggle(2, Logo);
+        setTriggers(Hymn, {overlayIn(Trigger::When::OnAir, 2, Logo)});
+        engine->overlayCalls.clear();
+
+        switcher->cutDirect(Hymn);
+
+        QCOMPARE(overlays->channels()[2], Logo);
+        QVERIFY(engine->overlayCalls.isEmpty());
+    }
+
+    void overlayInReplacesOtherInputOnChannel()
+    {
+        overlays->toggle(3, Lyrics);
+        setTriggers(Hymn, {overlayIn(Trigger::When::OnAir, 3, Logo)});
+
+        switcher->cutDirect(Hymn);
+
+        QCOMPARE(overlays->channels()[3], Logo);
+    }
+
+    void overlayOutClearsChannel()
+    {
+        overlays->toggle(1, Logo);
+        setTriggers(Hymn, {overlayOut(Trigger::When::OnAir, 1)});
+
+        switcher->cutDirect(Hymn);
+
+        QCOMPARE(overlays->channels()[1], NoInput);
+    }
+
+    void invalidChannelOrUnknownInputIsIgnored()
+    {
+        overlays->toggle(0, Lyrics);
+        setTriggers(Hymn, {
+                              overlayIn(Trigger::When::OnAir, -1, Logo),
+                              overlayIn(Trigger::When::OnAir, OverlayChannelCount, Logo),
+                              overlayIn(Trigger::When::OnAir, 0, 999),
+                              overlayIn(Trigger::When::OnAir, 0, NoInput),
+                              overlayOut(Trigger::When::OnAir, OverlayChannelCount),
+                          });
+        engine->overlayCalls.clear();
+
+        switcher->cutDirect(Hymn);
+
+        QVERIFY(engine->overlayCalls.isEmpty());
+        QCOMPARE(overlays->channels()[0], Lyrics);
+    }
+
+    void startRecordingOnlyWhenStopped()
+    {
+        setTriggers(Hymn, {recording(Trigger::When::OnAir, Trigger::Action::StartRecording)});
+        setTriggers(Pulpit, {recording(Trigger::When::OnAir, Trigger::Action::StartRecording)});
+
+        switcher->cutDirect(Hymn);
+        QVERIFY(output->recording());
+
+        QSignalSpy spy(engine, &Engine::recordingStateChanged);
+        switcher->cutDirect(Pulpit);
+        QVERIFY(output->recording());
+        QCOMPARE(spy.count(), 0);
+    }
+
+    void stopRecordingOnlyWhenRecording()
+    {
+        setTriggers(Hymn, {recording(Trigger::When::OnAir, Trigger::Action::StopRecording)});
+        QSignalSpy spy(engine, &Engine::recordingStateChanged);
+
+        switcher->cutDirect(Hymn);
+        QCOMPARE(spy.count(), 0);
+
+        output->toggleRecording();
+        switcher->cutDirect(Pulpit);
+        switcher->cutDirect(Hymn);
+        QVERIFY(!output->recording());
+        QCOMPARE(spy.count(), 2);
+    }
+
+    void resetSkipsTriggersWhenProjectOpens()
+    {
+        setTriggers(Pulpit, {overlayOut(Trigger::When::OffAir, 0)});
+        setTriggers(Hymn, {overlayIn(Trigger::When::OnAir, 0, Logo)});
+
+        triggers->reset(Hymn);
+        switcher->reset(Hymn, Pulpit);
+
+        QVERIFY(engine->overlayCalls.isEmpty());
+
+        switcher->cutDirect(Pulpit);
+        switcher->cutDirect(Hymn);
+        QCOMPARE(overlays->channels()[0], Logo);
+    }
 };
 
-QTEST_GUILESS_MAIN(TestTriggercontroller)
+QTEST_GUILESS_MAIN(TestTriggerController)
 #include "tst_triggercontroller.moc"

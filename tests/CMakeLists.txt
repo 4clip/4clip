@@ -22,6 +22,7 @@ take_add_test(tst_slidedeck)
 take_add_test(tst_propertytabs)
 take_add_test(tst_layerrules)
 take_add_test(tst_triggercontroller)
+take_add_test(tst_placement)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

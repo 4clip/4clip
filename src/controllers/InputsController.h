@@ -28,6 +28,8 @@ class InputsController : public QObject
     Q_PROPERTY(QVariantList kinds READ kinds NOTIFY kindsChanged)
     // Motivo da última recusa (validação), para o diálogo mostrar. Vazio se deu certo.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
+    // Posições prontas (abas Posição e Camadas): {key, name, placement (mapa do Placement)}.
+    Q_PROPERTY(QVariantList placementPresets READ placementPresets NOTIFY placementPresetsChanged)
 
 public:
     InputsController(Engine *engine, InputModel *inputs, SwitcherController *switcher, OverlayController *overlays,
@@ -35,6 +37,7 @@ public:
 
     QVariantList kinds() const;
     QString lastError() const { return m_lastError; }
+    QVariantList placementPresets() const;
 
     // Devolve o id do input criado, ou -1 se o rascunho não passou na validação.
     Q_INVOKABLE int add(const QVariantMap &draft);
@@ -59,18 +62,26 @@ public:
     Q_INVOKABLE int pdfPageCount(const QString &file) const;
     // [{id, name}] das câmeras ou telas disponíveis para o tipo.
     Q_INVOKABLE QVariantList devices(int kind) const;
+    // O tipo pode trazer som (aba Áudio mostra os controles).
+    Q_INVOKABLE bool hasAudio(int kind) const;
 
     // O idioma mudou: os nomes e motivos dos tipos precisam ser lidos de novo.
-    void retranslate() { emit kindsChanged(); }
+    void retranslate()
+    {
+        emit kindsChanged();
+        emit placementPresetsChanged();
+    }
 
 signals:
     void kindsChanged();
+    void placementPresetsChanged();
     void lastErrorChanged();
     void inputAdded(int inputId);
 
 private:
     bool accept(const Input &input);
     QString problemWith(const Input &input) const;
+    static QString presetName(const QString &key);
     static bool affectsSource(const Input &before, const Input &after);
     void applyTabs(const Input &before, const Input &after);
     void forgetReferencesTo(InputId removed);

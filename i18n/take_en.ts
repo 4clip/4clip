@@ -71,8 +71,88 @@
 <context>
     <name>AudioTab</name>
     <message>
-        <location filename="../qml/AudioTab.qml" line="16"/>
-        <source>Em construção.</source>
+        <location filename="../qml/AudioTab.qml" line="29"/>
+        <source>Este input não tem áudio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="38"/>
+        <source>Ganho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="39"/>
+        <source>%1 dB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="49"/>
+        <source>Atraso (sincronia com vídeo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="50"/>
+        <source>%1 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="61"/>
+        <source>Enviar para</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="62"/>
+        <source>Saídas de áudio que recebem este input: M é o master; A, B e C são os buses auxiliares.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="79"/>
+        <source>Enviar para o bus %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="88"/>
+        <source>Efeitos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="92"/>
+        <source>Noise gate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="93"/>
+        <source>Corta ruído abaixo de -45 dB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="100"/>
+        <source>Compressor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="101"/>
+        <source>Razão 3:1, limiar -18 dB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="109"/>
+        <source>Equalizador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="110"/>
+        <source>10 bandas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="117"/>
+        <source>Solo nos fones</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="118"/>
+        <source>Ouvir só este input</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -162,14 +242,14 @@
 <context>
     <name>DraftPreview</name>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="64"/>
+        <location filename="../qml/DraftPreview.qml" line="63"/>
         <source>%1
 
 O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="65"/>
+        <location filename="../qml/DraftPreview.qml" line="64"/>
         <source>Escolha a fonte ao lado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -327,8 +407,84 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>ImageTab</name>
     <message>
-        <location filename="../qml/ImageTab.qml" line="16"/>
-        <source>Em construção.</source>
+        <location filename="../qml/ImageTab.qml" line="66"/>
+        <source>Correção de cor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="79"/>
+        <source>Restaurar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="85"/>
+        <source>Brilho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="92"/>
+        <source>Contraste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="99"/>
+        <source>Saturação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="106"/>
+        <source>Matiz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="109"/>
+        <source>%1°</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="113"/>
+        <source>Gama</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="138"/>
+        <source>Chroma key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="139"/>
+        <source>Remove o fundo verde ou azul.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="158"/>
+        <source>Cor da chave</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="177"/>
+        <source>Cor da chave em hexadecimal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="198"/>
+        <source>Conta-gotas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="203"/>
+        <source>Tolerância</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="206"/>
+        <location filename="../qml/ImageTab.qml" line="213"/>
+        <source>%1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="210"/>
+        <source>Suavização da borda</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -438,16 +594,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <source>Navegador</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/core/InputKind.cpp" line="20"/>
-        <source>Hinário</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputKind.cpp" line="21"/>
-        <source>Bíblia</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>InputKindRail</name>
@@ -494,8 +640,68 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>LayersTab</name>
     <message>
-        <location filename="../qml/LayersTab.qml" line="16"/>
-        <source>Em construção.</source>
+        <location filename="../qml/LayersTab.qml" line="93"/>
+        <source>Camadas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="94"/>
+        <source>Até 10 camadas por input. A camada 1 fica embaixo, logo acima da imagem do próprio input.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="99"/>
+        <source>Nenhuma camada. Adicione outro input para desenhar por cima deste.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="115"/>
+        <source>Input removido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="160"/>
+        <source>Centro %1, %2 · %3×</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="174"/>
+        <source>Subir %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="180"/>
+        <source>Descer %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="188"/>
+        <source>Remover %1 das camadas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="199"/>
+        <source>Personalizada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="200"/>
+        <source>Posição de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="217"/>
+        <source>Nenhum outro input disponível</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="218"/>
+        <source>Input da nova camada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LayersTab.qml" line="223"/>
+        <source>+ Adicionar camada</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -738,8 +944,88 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>PositionTab</name>
     <message>
-        <location filename="../qml/PositionTab.qml" line="16"/>
-        <source>Em construção.</source>
+        <location filename="../qml/PositionTab.qml" line="101"/>
+        <source>Zoom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="102"/>
+        <source>1× ocupa o quadro inteiro; 0,5× fica com metade do tamanho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="105"/>
+        <source>%1×</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="111"/>
+        <source>Pan X</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="112"/>
+        <source>Desloca o centro na horizontal: 1 leva o centro à borda direita, -1 à esquerda.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="121"/>
+        <source>Pan Y</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="122"/>
+        <source>Desloca o centro na vertical: 1 leva o centro à borda de cima, -1 à de baixo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="131"/>
+        <source>Rotação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="132"/>
+        <source>Graus no sentido horário, em torno do centro do input.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="135"/>
+        <source>%1°</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="143"/>
+        <source>Restaurar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="151"/>
+        <source>Recorte (px)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="152"/>
+        <source>Pixels cortados de cada borda da imagem original, antes do zoom.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="159"/>
+        <source>Esquerda</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="160"/>
+        <source>Topo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="161"/>
+        <source>Direita</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PositionTab.qml" line="162"/>
+        <source>Base</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -767,73 +1053,73 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>PropertiesPanel</name>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="126"/>
+        <location filename="../qml/PropertiesPanel.qml" line="131"/>
         <source>Fechar propriedades</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="137"/>
-        <location filename="../qml/PropertiesPanel.qml" line="213"/>
+        <location filename="../qml/PropertiesPanel.qml" line="142"/>
+        <location filename="../qml/PropertiesPanel.qml" line="218"/>
         <source>Geral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <location filename="../qml/PropertiesPanel.qml" line="142"/>
         <source>Imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <location filename="../qml/PropertiesPanel.qml" line="142"/>
         <source>Posição</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <location filename="../qml/PropertiesPanel.qml" line="142"/>
         <source>Áudio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <location filename="../qml/PropertiesPanel.qml" line="142"/>
         <source>Camadas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="137"/>
+        <location filename="../qml/PropertiesPanel.qml" line="142"/>
         <source>Gatilhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="217"/>
+        <location filename="../qml/PropertiesPanel.qml" line="222"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="227"/>
+        <location filename="../qml/PropertiesPanel.qml" line="232"/>
         <source>Abas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="228"/>
+        <location filename="../qml/PropertiesPanel.qml" line="233"/>
         <source>Um input pode estar em várias abas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="171"/>
+        <location filename="../qml/PropertiesPanel.qml" line="176"/>
         <source>Alterações aplicadas ao vivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="180"/>
+        <location filename="../qml/PropertiesPanel.qml" line="185"/>
         <source>Duplicar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="189"/>
+        <location filename="../qml/PropertiesPanel.qml" line="194"/>
         <source>Confirmar remoção</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="189"/>
+        <location filename="../qml/PropertiesPanel.qml" line="194"/>
         <source>Remover</source>
         <translation type="unfinished"></translation>
     </message>
@@ -887,52 +1173,17 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>SlideForm</name>
     <message>
-        <location filename="../qml/SlideForm.qml" line="12"/>
+        <location filename="../qml/SlideForm.qml" line="11"/>
         <source>Texto na tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="17"/>
-        <source>Por enquanto o texto é digitado aqui. A busca no Meu Hinário e na Bíblia entra na etapa 6.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/SlideForm.qml" line="26"/>
-        <source>Hino e estrofe</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/SlideForm.qml" line="27"/>
-        <source>Referência</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/SlideForm.qml" line="27"/>
+        <location filename="../qml/SlideForm.qml" line="15"/>
         <source>Título</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="30"/>
-        <source>Ex.: SALMO 23 · 1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/SlideForm.qml" line="31"/>
-        <source>Ex.: HINO 15 · ESTROFE 1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/SlideForm.qml" line="39"/>
-        <source>Letra</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/SlideForm.qml" line="40"/>
-        <source>Versículo</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/SlideForm.qml" line="40"/>
+        <location filename="../qml/SlideForm.qml" line="25"/>
         <source>Texto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1030,10 +1281,156 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>TriggerCard</name>
+    <message>
+        <location filename="../qml/TriggerCard.qml" line="50"/>
+        <source>AÇÃO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerCard.qml" line="65"/>
+        <source>Remover gatilho</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TriggerEditor</name>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="42"/>
+        <source>Quando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="50"/>
+        <source>Ao entrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="57"/>
+        <source>Ao sair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="66"/>
+        <source>Ação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="76"/>
+        <source>Ligar overlay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="77"/>
+        <source>Desligar overlay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="78"/>
+        <source>Começar a gravar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="79"/>
+        <source>Parar a gravação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="96"/>
+        <source>Webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="104"/>
+        <source>Canal de overlay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="119"/>
+        <source>Overlay %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="129"/>
+        <source>Input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="130"/>
+        <source>Input que aparece no overlay quando o gatilho dispara.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="139"/>
+        <source>Escolha um input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="152"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="159"/>
+        <source>Adicionar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>TriggersTab</name>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="16"/>
-        <source>Em construção.</source>
+        <location filename="../qml/TriggersTab.qml" line="19"/>
+        <source>AO SAIR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="19"/>
+        <source>AO ENTRAR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="24"/>
+        <source>input %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="30"/>
+        <source>Ligar Overlay %1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="32"/>
+        <source>Desligar Overlay %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="34"/>
+        <source>Começar a gravar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="36"/>
+        <source>Parar a gravação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="72"/>
+        <source>Gatilhos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="73"/>
+        <source>Ações automáticas quando este input entra ou sai do ar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="78"/>
+        <source>Nenhum gatilho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="111"/>
+        <source>+ Adicionar gatilho</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1071,22 +1468,17 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="24"/>
-        <source>Igreja</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="29"/>
+        <location filename="../src/core/InputCatalog.cpp" line="28"/>
         <source>NDI e SRT entram junto com as saídas de rede (etapa 4).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="36"/>
+        <location filename="../src/core/InputCatalog.cpp" line="35"/>
         <source>O navegador do OBS traz outro Qt junto; ele entra quando compilarmos a libobs (etapa de empacotamento).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="47"/>
+        <location filename="../src/core/InputCatalog.cpp" line="44"/>
         <source>Tipo desconhecido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1139,7 +1531,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="140"/>
+        <location filename="../src/core/InputDraft.cpp" line="138"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1147,7 +1539,42 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="84"/>
+        <location filename="../src/controllers/InputsController.cpp" line="61"/>
+        <source>Tela cheia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputsController.cpp" line="62"/>
+        <source>PiP canto direito alto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputsController.cpp" line="63"/>
+        <source>PiP canto esquerdo alto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputsController.cpp" line="64"/>
+        <source>PiP canto direito baixo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputsController.cpp" line="65"/>
+        <source>PiP canto esquerdo baixo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputsController.cpp" line="66"/>
+        <source>Metade esquerda</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputsController.cpp" line="67"/>
+        <source>Metade direita</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputsController.cpp" line="115"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1157,6 +1584,34 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/app/LanguageController.cpp" line="73"/>
         <source>Igual ao sistema: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::LayerRules</name>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="63"/>
+        <source>Um input não pode ser camada de si mesmo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="65"/>
+        <source>Uma das camadas usa um input que não existe mais.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="67"/>
+        <source>O mesmo input aparece duas vezes nas camadas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="77"/>
+        <source>Use no máximo %1 camadas por input.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="90"/>
+        <source>As camadas formam um ciclo: um input acabaria dentro dele mesmo.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1186,12 +1641,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::SlideDeck</name>
     <message>
-        <location filename="../src/media/SlideDeck.cpp" line="64"/>
+        <location filename="../src/media/SlideDeck.cpp" line="66"/>
         <source>Não foi possível abrir o PDF: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/media/SlideDeck.cpp" line="75"/>
+        <location filename="../src/media/SlideDeck.cpp" line="77"/>
         <source>Não foi possível guardar a página %1 do PDF.</source>
         <translation type="unfinished"></translation>
     </message>

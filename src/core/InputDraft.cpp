@@ -135,8 +135,6 @@ QString validate(const Input &input)
     case InputKind::Slides:
         return validateSlides(input);
     case InputKind::Title:
-    case InputKind::Hymnal:
-    case InputKind::Bible:
         return input.slide.isEmpty() ? tr("Escreva o texto que vai aparecer na tela.") : QString();
     default:
         return {};

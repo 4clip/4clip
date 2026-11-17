@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QList>
+#include <QString>
 #include <QVariantMap>
 
 namespace take {
@@ -35,5 +37,24 @@ struct Placement
     QVariantMap toMap() const;
     static Placement fromMap(const QVariantMap &map);
 };
+
+// Posição pronta (abas Posição e Camadas). `key` é estável; o nome traduzido vem do
+// InputsController (placementPresets).
+struct PlacementPreset
+{
+    QString key;
+    Placement placement;
+};
+
+namespace PlacementPresets {
+
+// Nesta ordem: fullscreen (identidade), pipTopRight, pipTopLeft, pipBottomRight,
+// pipBottomLeft (PiP a 0,3× nos cantos), halfLeft, halfRight (metade do tamanho).
+QList<PlacementPreset> all();
+
+// Placement do preset com essa chave; identidade se a chave não existir.
+Placement byKey(const QString &key);
+
+} // namespace PlacementPresets
 
 } // namespace take

@@ -89,6 +89,7 @@ void AppController::openProject(const Project &project)
     m_groups->setGroups(project.groups);
     m_audio->setChannels(project.audioChannels);
     m_engine->loadProject(project);
+    m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
     m_overlays->reset(project.overlays);
 

@@ -22,15 +22,17 @@ enum Value {
     Slides,
     Title,
     Browser,
-    Hymnal,
-    Bible,
 };
 Q_ENUM_NS(Value)
 
 QString displayName(Value kind);
 
-// Tipos cujo conteúdo é texto desenhado pelo Take (letra, versículo, título).
+// Tipos cujo conteúdo é texto desenhado pelo Take (título, lower third).
 bool isTextBased(Value kind);
+
+// Tipos que podem trazer som (câmera, rede, vídeo, lista, navegador). A captura de tela
+// ainda não captura o áudio do sistema.
+bool hasAudio(Value kind);
 
 } // namespace InputKind
 } // namespace take

@@ -45,4 +45,48 @@ Placement Placement::fromMap(const QVariantMap &map)
     return placement;
 }
 
+namespace PlacementPresets {
+
+namespace {
+
+constexpr double PipZoom = 0.3;
+constexpr double PipOffset = 0.62; // centro do PiP perto do canto, com margem
+constexpr double HalfZoom = 0.5;
+constexpr double HalfOffset = 0.5;
+
+Placement make(double zoom, double panX, double panY)
+{
+    Placement placement;
+    placement.zoom = zoom;
+    placement.panX = panX;
+    placement.panY = panY;
+    return placement;
+}
+
+} // namespace
+
+QList<PlacementPreset> all()
+{
+    return {
+        {QStringLiteral("fullscreen"), Placement()},
+        {QStringLiteral("pipTopRight"), make(PipZoom, PipOffset, PipOffset)},
+        {QStringLiteral("pipTopLeft"), make(PipZoom, -PipOffset, PipOffset)},
+        {QStringLiteral("pipBottomRight"), make(PipZoom, PipOffset, -PipOffset)},
+        {QStringLiteral("pipBottomLeft"), make(PipZoom, -PipOffset, -PipOffset)},
+        {QStringLiteral("halfLeft"), make(HalfZoom, -HalfOffset, 0.0)},
+        {QStringLiteral("halfRight"), make(HalfZoom, HalfOffset, 0.0)},
+    };
+}
+
+Placement byKey(const QString &key)
+{
+    for (const PlacementPreset &preset : all()) {
+        if (preset.key == key)
+            return preset.placement;
+    }
+    return Placement();
+}
+
+} // namespace PlacementPresets
+
 } // namespace take

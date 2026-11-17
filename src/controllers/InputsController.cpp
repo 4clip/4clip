@@ -9,6 +9,9 @@
 #include "MediaItem.h"
 #include "SlideDeck.h"
 #include "OverlayController.h"
+#include "Placement.h"
+
+#include <QHash>
 #include "SwitcherController.h"
 
 namespace take {
@@ -37,6 +40,34 @@ QVariantList InputsController::kinds() const
         });
     }
     return result;
+}
+
+QVariantList InputsController::placementPresets() const
+{
+    QVariantList result;
+    for (const PlacementPreset &preset : PlacementPresets::all()) {
+        result.append(QVariantMap{
+            {QStringLiteral("key"), preset.key},
+            {QStringLiteral("name"), presetName(preset.key)},
+            {QStringLiteral("placement"), preset.placement.toMap()},
+        });
+    }
+    return result;
+}
+
+QString InputsController::presetName(const QString &key)
+{
+    static const QHash<QString, const char *> names{
+        {QStringLiteral("fullscreen"), QT_TR_NOOP("Tela cheia")},
+        {QStringLiteral("pipTopRight"), QT_TR_NOOP("PiP canto direito alto")},
+        {QStringLiteral("pipTopLeft"), QT_TR_NOOP("PiP canto esquerdo alto")},
+        {QStringLiteral("pipBottomRight"), QT_TR_NOOP("PiP canto direito baixo")},
+        {QStringLiteral("pipBottomLeft"), QT_TR_NOOP("PiP canto esquerdo baixo")},
+        {QStringLiteral("halfLeft"), QT_TR_NOOP("Metade esquerda")},
+        {QStringLiteral("halfRight"), QT_TR_NOOP("Metade direita")},
+    };
+    const char *name = names.value(key);
+    return name ? tr(name) : key;
 }
 
 int InputsController::add(const QVariantMap &draft)
@@ -156,6 +187,11 @@ QVariantList InputsController::devices(int kind) const
     for (const DeviceInfo &device : m_engine->devices(static_cast<InputKind::Value>(kind)))
         result.append(QVariantMap{{QStringLiteral("id"), device.id}, {QStringLiteral("name"), device.name}});
     return result;
+}
+
+bool InputsController::hasAudio(int kind) const
+{
+    return InputKind::hasAudio(static_cast<InputKind::Value>(kind));
 }
 
 bool InputsController::affectsSource(const Input &before, const Input &after)
