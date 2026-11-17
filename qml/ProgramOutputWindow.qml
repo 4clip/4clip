@@ -33,10 +33,18 @@ Window {
         height: width * 9 / 16
     }
 
+    ThumbnailView {
+        anchors.fill: composite
+        visible: output.visible && !surface.active
+        host: App.thumbnails
+        target: VideoTarget.Program
+    }
+
     VideoSurface {
+        id: surface
         anchors.fill: composite
         host: App.displays
-        target: VideoSurface.Program
+        target: VideoTarget.Program
     }
 
     Shortcut {

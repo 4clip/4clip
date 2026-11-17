@@ -29,7 +29,7 @@ void VideoSurface::setHost(DisplayHost *host)
     polish();
 }
 
-void VideoSurface::setTarget(Target target)
+void VideoSurface::setTarget(VideoTarget::Value target)
 {
     if (m_target == target)
         return;
@@ -44,7 +44,7 @@ void VideoSurface::setInputId(int inputId)
         return;
     m_inputId = inputId;
     emit inputIdChanged();
-    if (m_target == Target::Input)
+    if (m_target == VideoTarget::Input)
         recreateDisplay();
 }
 
@@ -114,7 +114,7 @@ void VideoSurface::syncNativeWindow()
 void VideoSurface::ensureDisplay(QSize pixelSize)
 {
     if (m_display == NoDisplay) {
-        m_display = m_host->create(m_native->winId(), pixelSize, displayTarget());
+        m_display = m_host->create(m_native->winId(), pixelSize, VideoTarget::toDisplayTarget(m_target, m_inputId));
         m_lastPixelSize = pixelSize;
         if (m_display != NoDisplay)
             emit activeChanged();
@@ -153,17 +153,7 @@ QRect VideoSurface::sceneRect() const
 bool VideoSurface::shouldShow() const
 {
     return m_host && m_host->available() && m_window && isVisible() && width() > 1 && height() > 1
-        && (m_target != Target::Input || m_inputId != NoInput);
-}
-
-DisplayTarget VideoSurface::displayTarget() const
-{
-    switch (m_target) {
-    case Target::Preview: return {DisplayTarget::Kind::Preview, NoInput};
-    case Target::Program: return {DisplayTarget::Kind::Program, NoInput};
-    case Target::Input: return {DisplayTarget::Kind::Input, m_inputId};
-    }
-    return {};
+        && (m_target != VideoTarget::Input || m_inputId != NoInput);
 }
 
 } // namespace take

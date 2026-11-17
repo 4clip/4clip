@@ -32,7 +32,8 @@ public:
     double position() const;
 
     void setOverlay(int slot, obs_source_t *scene);
-    void setFadeToBlack(bool on);
+    // 0 = sem preto, 1 = tela toda preta. Valores intermediários fazem o fade do FTB.
+    void setBlackLevel(double level);
 
 private:
     static constexpr uint32_t ProgramChannel = 0;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Engine.h"
+#include "VideoTarget.h"
 
 #include <QPointer>
 #include <QQuickItem>
@@ -30,21 +31,18 @@ class VideoSurface : public QQuickItem
     Q_MOC_INCLUDE("DisplayHost.h")
 
     Q_PROPERTY(DisplayHost *host READ host WRITE setHost NOTIFY hostChanged)
-    Q_PROPERTY(Target target READ target WRITE setTarget NOTIFY targetChanged)
+    Q_PROPERTY(take::VideoTarget::Value target READ target WRITE setTarget NOTIFY targetChanged)
     Q_PROPERTY(int inputId READ inputId WRITE setInputId NOTIFY inputIdChanged)
     Q_PROPERTY(bool active READ active NOTIFY activeChanged)
 
 public:
-    enum class Target { Preview, Program, Input };
-    Q_ENUM(Target)
-
     explicit VideoSurface(QQuickItem *parent = nullptr);
     ~VideoSurface() override;
 
     DisplayHost *host() const { return m_host; }
     void setHost(DisplayHost *host);
-    Target target() const { return m_target; }
-    void setTarget(Target target);
+    VideoTarget::Value target() const { return m_target; }
+    void setTarget(VideoTarget::Value target);
     int inputId() const { return m_inputId; }
     void setInputId(int inputId);
     bool active() const { return m_display != NoDisplay; }
@@ -68,10 +66,9 @@ private:
     void recreateDisplay();
     QRect sceneRect() const;
     bool shouldShow() const;
-    DisplayTarget displayTarget() const;
 
     QPointer<DisplayHost> m_host;
-    Target m_target = Target::Program;
+    VideoTarget::Value m_target = VideoTarget::Program;
     int m_inputId = NoInput;
 
     QPointer<QQuickWindow> m_window;

@@ -3,6 +3,8 @@
 #include "Input.h"
 #include "Project.h"
 
+#include <QImage>
+#include <QList>
 #include <QObject>
 #include <QSize>
 #include <QString>
@@ -33,6 +35,20 @@ struct DisplayTarget
 
 using DisplayId = int;
 inline constexpr DisplayId NoDisplay = 0;
+
+// Chave de uma miniatura: o id do input, ou uma das chaves especiais abaixo.
+inline constexpr int ProgramThumbnailKey = -100;
+inline constexpr int PreviewThumbnailKey = -101;
+
+inline int thumbnailKey(const DisplayTarget &target)
+{
+    switch (target.kind) {
+    case DisplayTarget::Kind::Program: return ProgramThumbnailKey;
+    case DisplayTarget::Kind::Preview: return PreviewThumbnailKey;
+    case DisplayTarget::Kind::Input: return target.input;
+    }
+    return ProgramThumbnailKey;
+}
 
 // Interface do motor de vídeo e áudio.
 //
@@ -91,6 +107,12 @@ public:
     }
     virtual void destroyDisplay(DisplayId display) { Q_UNUSED(display) }
 
+    // Miniaturas: quadros pequenos, atualizados algumas vezes por segundo e desenhados pelo
+    // próprio QML (grade de inputs, multiview, monitores sem janela nativa). O motor só
+    // produz as chaves pedidas e entrega cada quadro por thumbnailReady.
+    virtual bool supportsThumbnails() const { return false; }
+    virtual void setThumbnailKeys(const QList<int> &keys) { Q_UNUSED(keys) }
+
 signals:
     void transitionProgress(double position);
     void transitionFinished();
@@ -99,6 +121,7 @@ signals:
     // fps, tempo de render e CPU medidos; GPU < 0 quando o motor não sabe medir.
     void statsUpdated(double fps, double renderMs, double cpuPercent, double gpuPercent);
     void audioLevels(int channel, double leftDb, double rightDb);
+    void thumbnailReady(int key, const QImage &image);
     // Falha que o operador precisa ver (ex.: câmera desconectada, transmissão caiu).
     void errorOccurred(const QString &message);
 };

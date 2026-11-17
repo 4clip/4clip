@@ -1,14 +1,17 @@
 #include "ObsEngine.h"
 
 #include "Logging.h"
+#include "ObsAudioMixer.h"
 #include "ObsDisplays.h"
 #include "ObsInputScenes.h"
 #include "ObsProgramBus.h"
 #include "ObsRecorder.h"
 #include "ObsRuntime.h"
 #include "ObsSourceFactory.h"
+#include "ObsThumbnails.h"
 
 #include <QDateTime>
+#include <QStringList>
 #include <QDir>
 #include <QStandardPaths>
 
@@ -21,6 +24,9 @@ namespace {
 constexpr int ProgressIntervalMs = 16;
 constexpr int StatsIntervalMs = 1000;
 constexpr double UnknownGpu = -1.0;
+constexpr int ThumbnailIntervalMs = 100; // 10 quadros por segundo bastam para a grade
+const QSize ThumbnailSize(320, 180);
+constexpr int FadeToBlackMs = 500;
 
 } // namespace
 
@@ -33,6 +39,8 @@ struct ObsEngine::Parts
     ObsInputScenes scenes;
     std::unique_ptr<ObsProgramBus> bus;
     ObsDisplays displays;
+    std::unique_ptr<ObsThumbnails> thumbnails;
+    std::unique_ptr<ObsAudioMixer> audio;
     std::unique_ptr<ObsRecorder> recorder;
     os_cpu_usage_info_t *cpuUsage = nullptr;
 
@@ -60,6 +68,14 @@ ObsEngine::ObsEngine(QObject *parent)
 
     m_statsTimer.setInterval(StatsIntervalMs);
     connect(&m_statsTimer, &QTimer::timeout, this, &ObsEngine::publishStats);
+
+    m_thumbnailTimer.setInterval(ThumbnailIntervalMs);
+    connect(&m_thumbnailTimer, &QTimer::timeout, this, &ObsEngine::publishThumbnails);
+
+    m_blackFade.setDuration(FadeToBlackMs);
+    m_blackFade.setEasingCurve(QEasingCurve::InOutQuad);
+    connect(&m_blackFade, &QVariantAnimation::valueChanged, this,
+            [this](const QVariant &level) { m_obs->bus->setBlackLevel(level.toDouble()); });
 }
 
 ObsEngine::~ObsEngine()
@@ -67,6 +83,8 @@ ObsEngine::~ObsEngine()
     // Para os timers antes de soltar as peças que eles consultam.
     m_progressTimer.stop();
     m_statsTimer.stop();
+    m_thumbnailTimer.stop();
+    m_blackFade.stop();
 }
 
 bool ObsEngine::initialize(QString *error)
@@ -78,6 +96,11 @@ bool ObsEngine::initialize(QString *error)
     // Callbacks da libobs chegam em outras threads: tudo volta para a thread do Qt.
     m_obs->bus = std::make_unique<ObsProgramBus>(*m_obs->factory, m_format, [this] {
         QMetaObject::invokeMethod(this, &ObsEngine::finishTransition, Qt::QueuedConnection);
+    });
+    m_obs->thumbnails = std::make_unique<ObsThumbnails>(ThumbnailSize);
+    m_obs->audio = std::make_unique<ObsAudioMixer>([this](int channel, double left, double right) {
+        QMetaObject::invokeMethod(
+            this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
     });
     m_obs->recorder = std::make_unique<ObsRecorder>([this](bool active, const QString &failure) {
         QMetaObject::invokeMethod(
@@ -94,8 +117,9 @@ QString ObsEngine::name() const
     return QStringLiteral("libobs");
 }
 
-void ObsEngine::loadProject(const Project &project)
+void ObsEngine::loadProject(const Project &requested)
 {
+    const Project project = withoutDevicesIfRequested(requested);
     m_projectName = project.name;
     if (project.format.width != m_format.width || project.format.height != m_format.height
         || !qFuzzyCompare(project.format.fps, m_format.fps)) {
@@ -106,6 +130,9 @@ void ObsEngine::loadProject(const Project &project)
             emit errorOccurred(error);
     }
     m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
+    const QStringList silent = m_obs->audio->load(project.audioChannels);
+    if (!silent.isEmpty())
+        emit errorOccurred(tr("Sem dispositivo de áudio para: %1.").arg(silent.join(QStringLiteral(", "))));
     qCInfo(lcEngine) << "Projeto carregado na libobs:" << project.name << project.inputs.size() << "inputs";
 }
 
@@ -147,7 +174,13 @@ void ObsEngine::setOverlay(int slot, InputId input)
 
 void ObsEngine::setFadeToBlack(bool on)
 {
-    m_obs->bus->setFadeToBlack(on);
+    // Parte do nível atual: apertar FTB no meio do fade inverte o caminho sem pular.
+    const bool running = m_blackFade.state() == QAbstractAnimation::Running;
+    const QVariant current = running ? m_blackFade.currentValue() : QVariant(on ? 0.0 : 1.0);
+    m_blackFade.stop();
+    m_blackFade.setStartValue(current);
+    m_blackFade.setEndValue(on ? 1.0 : 0.0);
+    m_blackFade.start();
 }
 
 void ObsEngine::setRecording(bool on)
@@ -172,16 +205,21 @@ void ObsEngine::setStreaming(bool on)
 
 void ObsEngine::setAudioVolume(int channel, double db)
 {
-    // Etapa 3: canais do mixer ligados às fontes de áudio dos inputs.
-    Q_UNUSED(channel)
-    Q_UNUSED(db)
+    m_obs->audio->setVolume(channel, db);
 }
 
 void ObsEngine::setAudioMuted(int channel, bool muted)
 {
-    // Etapa 3: idem setAudioVolume.
-    Q_UNUSED(channel)
-    Q_UNUSED(muted)
+    m_obs->audio->setMuted(channel, muted);
+}
+
+void ObsEngine::setThumbnailKeys(const QList<int> &keys)
+{
+    m_obs->thumbnails->setKeys(keys);
+    if (m_obs->thumbnails->isEmpty())
+        m_thumbnailTimer.stop();
+    else if (!m_thumbnailTimer.isActive())
+        m_thumbnailTimer.start();
 }
 
 DisplayId ObsEngine::createDisplay(WId nativeView, QSize pixelSize, DisplayTarget target)
@@ -219,6 +257,28 @@ void ObsEngine::publishStats()
     const double renderMs = static_cast<double>(obs_get_average_frame_time_ns()) / 1'000'000.0;
     const double cpu = m_obs->cpuUsage ? os_cpu_usage_info_query(m_obs->cpuUsage) : 0.0;
     emit statsUpdated(fps, renderMs, cpu, UnknownGpu);
+}
+
+void ObsEngine::publishThumbnails()
+{
+    const auto sourceFor = [this](int key) {
+        return m_obs->scenes.sceneSource(key == PreviewThumbnailKey ? m_preview : key);
+    };
+    for (const auto &[key, image] : m_obs->thumbnails->capture(sourceFor))
+        emit thumbnailReady(key, image);
+}
+
+Project ObsEngine::withoutDevicesIfRequested(Project project)
+{
+    // TAKE_NO_DEVICES=1: não abre câmera nem microfone (capturas e checagens automáticas,
+    // ou testar a interface sem acender a luz da câmera).
+    if (!qEnvironmentVariableIsSet("TAKE_NO_DEVICES"))
+        return project;
+    for (Input &input : project.inputs)
+        input.settings.remove(QStringLiteral("device"));
+    for (AudioChannel &channel : project.audioChannels)
+        channel.device.clear();
+    return project;
 }
 
 QString ObsEngine::recordingPath() const

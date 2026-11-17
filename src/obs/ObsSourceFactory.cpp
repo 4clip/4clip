@@ -60,6 +60,13 @@ OBSSourceAutoRelease ObsSourceFactory::solidColor(const QString &name, QColor co
     return obs_source_create_private(utf8(type).constData(), utf8(name).constData(), settings);
 }
 
+void ObsSourceFactory::recolor(obs_source_t *source, QColor color)
+{
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_int(settings, "color", obsColor(color));
+    obs_source_update(source, settings);
+}
+
 QString ObsSourceFactory::firstAvailable(std::initializer_list<const char *> candidates) const
 {
     for (const char *candidate : candidates) {

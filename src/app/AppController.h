@@ -14,6 +14,7 @@ namespace take {
 
 class AudioModel;
 class DisplayHost;
+class ThumbnailHost;
 class Engine;
 class GroupModel;
 class InputFilterModel;
@@ -31,7 +32,8 @@ class SwitcherController;
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
 //   App.stats     FPS, render, CPU, GPU
-//   App.displays  superfícies de vídeo (VideoSurface.host)
+//   App.displays  superfícies de vídeo nativas (VideoSurface.host)
+//   App.thumbnails miniaturas desenhadas pelo QML (ThumbnailView.host)
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
 {
@@ -42,6 +44,7 @@ class AppController : public QObject
     // Tipos das propriedades abaixo são só declarados aqui; o moc precisa deles completos.
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("DisplayHost.h")
+    Q_MOC_INCLUDE("ThumbnailHost.h")
     Q_MOC_INCLUDE("GroupModel.h")
     Q_MOC_INCLUDE("InputFilterModel.h")
     Q_MOC_INCLUDE("InputModel.h")
@@ -64,6 +67,7 @@ class AppController : public QObject
     Q_PROPERTY(OutputController *output READ output CONSTANT)
     Q_PROPERTY(PerformanceStats *stats READ stats CONSTANT)
     Q_PROPERTY(DisplayHost *displays READ displays CONSTANT)
+    Q_PROPERTY(ThumbnailHost *thumbnails READ thumbnails CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -97,6 +101,7 @@ public:
     OutputController *output() const { return m_output; }
     PerformanceStats *stats() const { return m_stats; }
     DisplayHost *displays() const { return m_displays; }
+    ThumbnailHost *thumbnails() const { return m_thumbnails; }
 
     QString lastError() const { return m_lastError; }
     void showError(const QString &message);
@@ -126,6 +131,7 @@ private:
     OutputController *m_output = nullptr;
     PerformanceStats *m_stats = nullptr;
     DisplayHost *m_displays = nullptr;
+    ThumbnailHost *m_thumbnails = nullptr;
 
     QString m_projectName;
     VideoFormat m_format;

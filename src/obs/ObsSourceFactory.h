@@ -36,6 +36,8 @@ public:
 
     std::vector<ObsLayer> layersFor(const Input &input, const VideoFormat &format) const;
     OBSSourceAutoRelease solidColor(const QString &name, QColor color, const VideoFormat &format) const;
+    // Troca a cor (inclusive o alfa) de uma fonte criada por solidColor.
+    static void recolor(obs_source_t *source, QColor color);
 
 private:
     QString firstAvailable(std::initializer_list<const char *> candidates) const;

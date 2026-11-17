@@ -2,6 +2,7 @@
 
 #include "AudioModel.h"
 #include "DisplayHost.h"
+#include "ThumbnailHost.h"
 #include "Engine.h"
 #include "GroupModel.h"
 #include "InputFilterModel.h"
@@ -32,6 +33,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_output(new OutputController(engine, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_displays(new DisplayHost(engine, this))
+    , m_thumbnails(new ThumbnailHost(engine, this))
 {
     Q_ASSERT(engine);
 

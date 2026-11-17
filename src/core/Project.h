@@ -37,6 +37,10 @@ struct AudioChannel
     bool muted = false;
     bool busA = true;
     bool busB = false;
+    // Dispositivo de entrada (id do sistema, ou "default" para o padrão). Vazio: canal sem fonte.
+    QString device;
+    // O Master não tem fonte própria: o volume e o mudo dele valem para todos os canais.
+    bool master = false;
 };
 
 // Tudo o que um preset (.take) guarda. Hoje vem do projeto de exemplo;

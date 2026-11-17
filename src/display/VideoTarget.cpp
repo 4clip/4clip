@@ -1,0 +1,17 @@
+#include "VideoTarget.h"
+
+namespace take {
+namespace VideoTarget {
+
+DisplayTarget toDisplayTarget(Value target, InputId input)
+{
+    switch (target) {
+    case Preview: return {DisplayTarget::Kind::Preview, NoInput};
+    case Program: return {DisplayTarget::Kind::Program, NoInput};
+    case Input: return {DisplayTarget::Kind::Input, input};
+    }
+    return {};
+}
+
+} // namespace VideoTarget
+} // namespace take

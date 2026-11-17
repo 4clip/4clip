@@ -1,0 +1,24 @@
+#pragma once
+
+#include "Engine.h"
+
+#include <QObject>
+#include <QtQml/qqmlregistration.h>
+
+namespace take {
+namespace VideoTarget {
+Q_NAMESPACE
+QML_ELEMENT
+
+// O que um VideoSurface ou ThumbnailView mostra. No QML: VideoTarget.Program etc.
+enum Value {
+    Preview,
+    Program,
+    Input,
+};
+Q_ENUM_NS(Value)
+
+DisplayTarget toDisplayTarget(Value target, InputId input);
+
+} // namespace VideoTarget
+} // namespace take

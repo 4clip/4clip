@@ -3,6 +3,7 @@
 #include "Engine.h"
 
 #include <QTimer>
+#include <QVariantAnimation>
 
 #include <memory>
 
@@ -41,6 +42,9 @@ public:
     void resizeDisplay(DisplayId display, QSize pixelSize) override;
     void destroyDisplay(DisplayId display) override;
 
+    bool supportsThumbnails() const override { return true; }
+    void setThumbnailKeys(const QList<int> &keys) override;
+
 private:
     struct Parts;
 
@@ -50,7 +54,9 @@ private:
     void finishTransition();
     void reportRecordingState(bool active, const QString &error);
     void publishStats();
+    void publishThumbnails();
     QString recordingPath() const;
+    static Project withoutDevicesIfRequested(Project project);
 
     std::unique_ptr<Parts> m_obs;
     VideoFormat m_format;
@@ -58,6 +64,8 @@ private:
     InputId m_preview = NoInput;
     QTimer m_progressTimer;
     QTimer m_statsTimer;
+    QTimer m_thumbnailTimer;
+    QVariantAnimation m_blackFade;
 };
 
 } // namespace take

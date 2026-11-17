@@ -66,11 +66,20 @@ ApplicationWindow {
                             inputId: App.switcher.previewId
                         }
 
-                        // Vídeo real (libobs) por cima do placeholder; inerte no motor simulado.
+                        // Vídeo real (libobs): miniatura enquanto não há janela nativa, depois a janela.
+                        // Os dois ficam inertes no motor simulado e o placeholder acima aparece.
+                        ThumbnailView {
+                            anchors.fill: parent
+                            visible: !previewSurface.active
+                            host: App.thumbnails
+                            target: VideoTarget.Preview
+                        }
+
                         VideoSurface {
+                            id: previewSurface
                             anchors.fill: parent
                             host: App.displays
-                            target: VideoSurface.Preview
+                            target: VideoTarget.Preview
                         }
                     }
 
@@ -93,10 +102,18 @@ ApplicationWindow {
                             anchors.fill: parent
                         }
 
+                        ThumbnailView {
+                            anchors.fill: parent
+                            visible: !programSurface.active
+                            host: App.thumbnails
+                            target: VideoTarget.Program
+                        }
+
                         VideoSurface {
+                            id: programSurface
                             anchors.fill: parent
                             host: App.displays
-                            target: VideoSurface.Program
+                            target: VideoTarget.Program
                         }
                     }
                 }

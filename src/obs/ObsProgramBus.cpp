@@ -2,6 +2,8 @@
 
 #include "Logging.h"
 
+#include <algorithm>
+#include <cmath>
 #include <utility>
 
 namespace take {
@@ -77,10 +79,15 @@ void ObsProgramBus::setOverlay(int slot, obs_source_t *scene)
     obs_set_output_source(FirstOverlayChannel + static_cast<uint32_t>(slot), scene);
 }
 
-void ObsProgramBus::setFadeToBlack(bool on)
+void ObsProgramBus::setBlackLevel(double level)
 {
-    // Por enquanto o preto entra de uma vez; o fade animado vem com o canal de transição próprio.
-    obs_set_output_source(FadeToBlackChannel, on ? m_black.Get() : nullptr);
+    if (level <= 0.0) {
+        obs_set_output_source(FadeToBlackChannel, nullptr);
+        return;
+    }
+    const int alpha = static_cast<int>(std::lround(std::min(level, 1.0) * 255.0));
+    ObsSourceFactory::recolor(m_black, QColor(0, 0, 0, alpha));
+    obs_set_output_source(FadeToBlackChannel, m_black);
 }
 
 void ObsProgramBus::onTransitionStop(void *data, calldata_t *)

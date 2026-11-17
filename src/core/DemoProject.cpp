@@ -69,10 +69,10 @@ Project makeDemoProject()
     };
 
     project.audioChannels = {
-        {u8("Master"), -4.2, false, true, true},
-        {u8("Mic Púlpito"), -6.0, false, true, false},
-        {u8("Mic Coral"), -9.5, false, true, true},
-        {u8("Mesa banda"), -7.1, false, true, true},
+        {u8("Master"), -4.2, false, true, true, {}, true},
+        {u8("Mic Púlpito"), -6.0, false, true, false, QStringLiteral("default")},
+        {u8("Mic Coral"), -9.5, false, true, true, {}},
+        {u8("Mesa banda"), -7.1, false, true, true, {}},
     };
 
     project.program = 1;

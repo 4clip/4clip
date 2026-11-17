@@ -78,6 +78,12 @@ qt_add_qml_module(takeui
         src/controllers/SwitcherController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h
+        src/display/ThumbnailHost.cpp
+        src/display/ThumbnailHost.h
+        src/display/ThumbnailView.cpp
+        src/display/ThumbnailView.h
+        src/display/VideoTarget.cpp
+        src/display/VideoTarget.h
         src/display/VideoSurface.cpp
         src/display/VideoSurface.h
         src/app/AppController.cpp
@@ -114,6 +120,7 @@ if(TAKE_WITH_LIBOBS)
 
     set(TAKE_OBS_SOURCES
         src/obs/CameraDevices.cpp
+        src/obs/ObsAudioMixer.cpp
         src/obs/ObsDisplays.cpp
         src/obs/ObsEngine.cpp
         src/obs/ObsInputScenes.cpp
@@ -121,10 +128,12 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsRecorder.cpp
         src/obs/ObsRuntime.cpp
         src/obs/ObsSourceFactory.cpp
+        src/obs/ObsThumbnails.cpp
     )
     add_library(takeobs STATIC
         ${TAKE_OBS_SOURCES}
         src/obs/CameraDevices.h
+        src/obs/ObsAudioMixer.h
         src/obs/ObsDisplays.h
         src/obs/ObsEngine.h
         src/obs/ObsInputScenes.h
@@ -132,6 +141,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsRecorder.h
         src/obs/ObsRuntime.h
         src/obs/ObsSourceFactory.h
+        src/obs/ObsThumbnails.h
     )
     # No macOS os cabeçalhos da libobs usam o tipo `id` do Objective-C.
     if(APPLE)

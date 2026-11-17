@@ -53,6 +53,15 @@ Rectangle {
             compact: true
         }
 
+        // Quadro real do input (libobs). Por ser um item QML comum, rola com a grade e
+        // fica por baixo do número e do selo PROGRAM/PREVIEW.
+        ThumbnailView {
+            anchors.fill: parent
+            host: App.thumbnails
+            target: VideoTarget.Input
+            inputId: card.inputId
+        }
+
         Rectangle {
             anchors.left: parent.left
             anchors.top: parent.top

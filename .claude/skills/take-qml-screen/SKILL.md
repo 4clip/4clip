@@ -29,8 +29,12 @@ description: Como escrever ou alterar telas e componentes QML do Take fiéis ao 
   pequenos. Telas grandes do mockup têm tamanho de referência, mas a janela real redimensiona.
 - **Diálogos** (adicionar input, configurações): seguir as cascas A/B/C do `design/STYLE.md`
   (título, trilho lateral, conteúdo, rodapé com ação principal à direita).
-- **Fonte de vídeo:** use `VideoView` (placeholder hoje, libobs na etapa 2). Não desenhe vídeo
-  de outro jeito, para a troca de motor acontecer num lugar só.
+- **Vídeo:** três camadas, nesta ordem de baixo para cima:
+  `VideoView` (placeholder do motor simulado), `ThumbnailView` (quadro real pequeno, item QML
+  comum) e, só onde precisa de 30 fps, `VideoSurface` (janela nativa). Use `VideoSurface` só
+  em áreas fixas e grandes (monitores, telão): por ser nativa, ela não rola, não é recortada e
+  cobre tudo o que o QML desenhar por cima. Em grades e listas roláveis, use `ThumbnailView`.
+  Os dois recebem `target: VideoTarget.Program / Preview / Input`.
 
 ## Registrar e conferir
 

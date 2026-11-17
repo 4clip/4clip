@@ -38,7 +38,12 @@ open build/macos-obs/Take.app
 
 O script baixa o OBS 33.0.1 oficial e os cabeçalhos da libobs na mesma versão para `external/`
 (fora do git). O Take.app recebe a libobs e só os plugins sem interface. Na primeira vez, o macOS
-pede permissão de câmera. `TAKE_ENGINE=simulated` força o motor simulado mesmo nesse build.
+pede permissão de câmera e microfone. Variáveis úteis:
+
+- `TAKE_ENGINE=simulated`: força o motor simulado mesmo nesse build.
+- `TAKE_NO_DEVICES=1`: abre sem câmera nem microfone (não acende a luz da câmera).
+- `TAKE_SCREENSHOT=arquivo.png`: salva a janela principal e fecha (use com `QT_QPA_PLATFORM=offscreen`
+  para não abrir janela; as miniaturas da libobs aparecem na captura).
 O preset `ci` compila em Release com avisos tratados como erro.
 
 ## Estrutura

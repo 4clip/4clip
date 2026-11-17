@@ -18,8 +18,10 @@ Engine (src/engine/Engine.h)       interface abstrata do motor de vídeo e áudi
    └─ ObsEngine (src/obs/)         libobs: runtime, fábrica de fontes, cenas por input,
                                    barramento de saída, displays, gravação
 
-VideoSurface (src/display/)        janela nativa sobre um item QML onde o motor desenha;
-                                   recebe App.displays e não sabe qual motor existe
+VideoSurface (src/display/)        janela nativa sobre um item QML onde o motor desenha a 30 fps
+                                   (monitores, telão); recebe App.displays
+ThumbnailView (src/display/)       quadro pequeno desenhado pelo próprio QML, ~10 fps (grade,
+                                   multiview, reserva sem janela nativa); recebe App.thumbnails
 
 core/ (src/core/)                  domínio puro usado por todos: Project, Input, InputKind, Group
 ```
@@ -48,7 +50,7 @@ Regras principais:
 ## Roteiro
 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
-2. **Motor libobs** (em andamento): feito: `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger ainda como fade), overlays nos canais 1–4, FTB, preview e program reais nos monitores e no telão, gravação em MP4 fragmentado, câmera padrão do sistema. Falta: miniaturas reais na grade, áudio dos inputs no mixer, FTB com fade, conferir a câmera com a permissão do macOS.
+2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades**: diálogos por tipo de input (telas `Add*` do mockup) e painel de propriedades.
 4. **Configurações e transmissão**: YouTube/RTMP, saídas e multiview, presets (salvar e abrir).
 5. **API**: WebSocket (porta 4600), HTTP (4601), webhooks, pareamento do app mobile.
