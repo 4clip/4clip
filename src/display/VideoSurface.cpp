@@ -2,6 +2,7 @@
 
 #include "DisplayHost.h"
 
+#include <QPlatformSurfaceEvent>
 #include <QQuickWindow>
 #include <QWindow>
 
@@ -86,6 +87,7 @@ void VideoSurface::attachToWindow(QQuickWindow *window)
         if (sceneRect() != m_lastRect)
             polish();
     });
+    connect(m_window, &QWindow::visibleChanged, this, [this] { polish(); });
     polish();
 }
 
@@ -104,6 +106,7 @@ void VideoSurface::syncNativeWindow()
     if (!m_native) {
         m_native = std::make_unique<QWindow>(m_window.data());
         m_native->setFlag(Qt::WindowTransparentForInput); // cliques continuam indo para o QML
+        m_native->installEventFilter(this);
     }
     m_native->setGeometry(rect);
     m_native->show();
@@ -111,6 +114,21 @@ void VideoSurface::syncNativeWindow()
     const QSize pixelSize = rect.size() * m_window->devicePixelRatio();
     ensureDisplay(pixelSize);
     setShown(m_display != NoDisplay);
+}
+
+// O Qt destrói a superfície nativa (NSView) junto com a janela de cima, por exemplo ao
+// fechar a janela do telão. O motor ainda desenha nela em outra thread: o display tem de
+// sair antes, ou o app cai. A janela nativa em si continua; ao reaparecer, ganha display novo.
+bool VideoSurface::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == m_native.get() && event->type() == QEvent::PlatformSurface) {
+        const auto type = static_cast<QPlatformSurfaceEvent *>(event)->surfaceEventType();
+        if (type == QPlatformSurfaceEvent::SurfaceAboutToBeDestroyed) {
+            dropDisplay();
+            polish();
+        }
+    }
+    return QQuickItem::eventFilter(watched, event);
 }
 
 void VideoSurface::setSuspended(bool suspended)
@@ -148,14 +166,21 @@ void VideoSurface::ensureDisplay(QSize pixelSize)
 
 void VideoSurface::releaseDisplay()
 {
+    dropDisplay();
+    if (m_native)
+        m_native->removeEventFilter(this);
+    m_native.reset();
+    m_lastRect = {};
+}
+
+void VideoSurface::dropDisplay()
+{
     setShown(false);
     if (m_display != NoDisplay) {
         if (m_host)
             m_host->destroy(m_display);
         m_display = NoDisplay;
     }
-    m_native.reset();
-    m_lastRect = {};
     m_lastPixelSize = {};
 }
 
@@ -172,7 +197,8 @@ QRect VideoSurface::sceneRect() const
 
 bool VideoSurface::shouldShow() const
 {
-    return m_host && m_host->available() && !m_suspended && m_window && isVisible() && width() > 1 && height() > 1
+    return m_host && m_host->available() && !m_suspended && m_window && m_window->isVisible() && isVisible()
+        && width() > 1 && height() > 1
         && (m_target != VideoTarget::Input || m_inputId != NoInput);
 }
 

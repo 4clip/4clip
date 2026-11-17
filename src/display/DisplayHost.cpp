@@ -4,9 +4,10 @@
 
 namespace take {
 
-DisplayHost::DisplayHost(Engine *engine, QObject *parent)
+DisplayHost::DisplayHost(Engine *engine, QObject *parent, Windows windows)
     : QObject(parent)
     , m_engine(engine)
+    , m_windows(windows)
 {
     Q_ASSERT(engine);
 }
@@ -16,7 +17,8 @@ bool DisplayHost::available() const
     // Sem janelas nativas de verdade (QT_QPA_PLATFORM=offscreen, testes, capturas) não
     // há onde o motor desenhar.
     static const bool hasNativeWindows = QGuiApplication::platformName() != QLatin1String("offscreen");
-    return hasNativeWindows && m_engine && m_engine->supportsDisplays();
+    const bool platformOk = hasNativeWindows || m_windows == Windows::AnyPlatform;
+    return platformOk && m_engine && m_engine->supportsDisplays();
 }
 
 DisplayId DisplayHost::create(WId nativeView, QSize pixelSize, DisplayTarget target)

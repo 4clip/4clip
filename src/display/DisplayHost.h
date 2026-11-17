@@ -20,7 +20,11 @@ class DisplayHost : public QObject
     Q_PROPERTY(bool available READ available CONSTANT)
 
 public:
-    explicit DisplayHost(Engine *engine, QObject *parent = nullptr);
+    // Native: só há onde desenhar com janelas nativas de verdade (não no offscreen).
+    // AnyPlatform: para testes, que rodam no offscreen com um motor falso.
+    enum class Windows { Native, AnyPlatform };
+
+    explicit DisplayHost(Engine *engine, QObject *parent = nullptr, Windows windows = Windows::Native);
 
     bool available() const;
 
@@ -31,6 +35,7 @@ public:
 
 private:
     QPointer<Engine> m_engine;
+    Windows m_windows = Windows::Native;
 };
 
 } // namespace take

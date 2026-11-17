@@ -26,6 +26,10 @@ class DisplayHost;
 // na mesma área, inclusive diálogos. Por isso ela é suspensa (`suspended`) enquanto houver
 // diálogo aberto (ModalState) e o QML mostra a miniatura no lugar. Selos e overlays sobre
 // o vídeo devem ser compostos pelo motor.
+//
+// Cuidado com a ordem: o motor desenha na janela nativa numa thread própria. O display do
+// motor sempre sai ANTES da janela nativa sumir, inclusive quando quem a destrói é o Qt
+// (janela de cima fechada, saída de tela cheia): ver eventFilter.
 class VideoSurface : public QQuickItem
 {
     Q_OBJECT
@@ -65,12 +69,14 @@ protected:
     void itemChange(ItemChange change, const ItemChangeData &value) override;
     void geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry) override;
     void updatePolish() override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     void attachToWindow(QQuickWindow *window);
     void syncNativeWindow();
     void ensureDisplay(QSize pixelSize);
     void releaseDisplay();
+    void dropDisplay();
     void recreateDisplay();
     QRect sceneRect() const;
     bool shouldShow() const;
