@@ -5,6 +5,10 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
+    property string savedAt: ""
+    signal presetsRequested
+    signal savePresetRequested
+
     implicitHeight: 48
     radius: Theme.radiusCard
     color: Theme.panel
@@ -103,14 +107,23 @@ Rectangle {
             implicitHeight: 30
             textSize: 12
             text: App.projectName + "  ▾"
-            enabled: false // abrir presets: etapa 4
+            Accessible.name: qsTr("Presets: %1").arg(App.projectName)
+            onClicked: root.presetsRequested()
         }
 
         TButton {
             implicitHeight: 30
             textSize: 12
             text: qsTr("Salvar preset")
-            enabled: false // salvar presets: etapa 4
+            onClicked: root.savePresetRequested()
+        }
+
+        Text {
+            visible: root.savedAt.length > 0
+            text: qsTr("Salvo às %1").arg(root.savedAt)
+            color: Theme.success
+            font.family: Theme.sans
+            font.pixelSize: 12
         }
 
         Text {
@@ -129,5 +142,12 @@ Rectangle {
 
         StatusPill { label: "REC"; time: App.output.recordingTime; active: App.output.recording }
         StatusPill { label: "AO VIVO"; time: App.output.streamingTime; active: App.output.streaming }
+    }
+
+    Connections {
+        target: App.presets
+        function onSaved() {
+            root.savedAt = Qt.formatTime(new Date(), "HH:mm")
+        }
     }
 }

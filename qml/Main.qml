@@ -22,6 +22,8 @@ ApplicationWindow {
 
         TopBar {
             Layout.fillWidth: true
+            onPresetsRequested: presetsHome.open()
+            onSavePresetRequested: saveDialog.openForCurrent()
         }
 
         ErrorBanner {
@@ -148,13 +150,32 @@ ApplicationWindow {
 
     PropertiesPanel { id: properties }
 
+    PresetsHome { id: presetsHome }
+
+    PresetSaveDialog { id: saveDialog }
+
+    // Cmd+S salva no arquivo do preset; sem arquivo ainda, abre "Salvar preset".
+    Shortcut {
+        sequences: [StandardKey.Save]
+        onActivated: if (!App.presets.save()) saveDialog.openForCurrent()
+    }
+    Shortcut {
+        sequences: [StandardKey.Open]
+        onActivated: presetsHome.open()
+    }
+
     SettingsPopup { id: settings }
 
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings   --open=properties:<id do input>[:aba]
+    //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
+    // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
-        for (const argument of Qt.application.arguments) {
+        const opens = Qt.application.arguments.filter(argument => argument.startsWith("--open="))
+        if (opens.length === 0 && App.presets.currentPath.length === 0)
+            presetsHome.open()
+        for (const argument of opens) {
             if (argument.startsWith("--open=add-input")) {
                 addDialog.openForNew(App.currentGroup)
                 const kind = argument.split(":")[1]
@@ -163,6 +184,10 @@ ApplicationWindow {
             }
             else if (argument === "--open=settings")
                 settings.open()
+            else if (argument === "--open=presets")
+                presetsHome.open()
+            else if (argument === "--open=save-preset")
+                saveDialog.openForCurrent()
             else if (argument.startsWith("--open=properties:"))
                 properties.openFor(parseInt(argument.split(":")[1]), argument.split(":")[2])
         }

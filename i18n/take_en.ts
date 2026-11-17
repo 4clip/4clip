@@ -240,6 +240,14 @@
     </message>
 </context>
 <context>
+    <name>DialogHeader</name>
+    <message>
+        <location filename="../qml/DialogHeader.qml" line="42"/>
+        <source>Fechar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DraftPreview</name>
     <message>
         <location filename="../qml/DraftPreview.qml" line="63"/>
@@ -713,23 +721,23 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="59"/>
+        <location filename="../qml/Main.qml" line="61"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="61"/>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="63"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>Nenhum input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="97"/>
+        <location filename="../qml/Main.qml" line="99"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>NO TELÃO</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1030,6 +1038,291 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>PresetCard</name>
+    <message>
+        <location filename="../qml/PresetCard.qml" line="62"/>
+        <source>%1 · 1 input · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetCard.qml" line="62"/>
+        <source>%1 · %3 inputs · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetCard.qml" line="83"/>
+        <source>ABRE AO INICIAR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetCard.qml" line="86"/>
+        <source>1 ARQUIVO FALTANDO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetCard.qml" line="87"/>
+        <source>%1 ARQUIVOS FALTANDO</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PresetContents</name>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="9"/>
+        <source>O que o preset guarda</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="13"/>
+        <source>Inputs e configurações</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="14"/>
+        <source>Inputs, cores, posição, áudio, camadas e gatilhos. Sempre incluído.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="20"/>
+        <source>Abas e mixer de áudio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="21"/>
+        <source>Abas de inputs e canais do mixer. Sempre incluído.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="29"/>
+        <source>Transmissão e destinos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="35"/>
+        <source>Atalhos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="41"/>
+        <source>Layout do multiview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="48"/>
+        <source>Empacotar mídias junto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="49"/>
+        <source>Copia vídeos e imagens para a pasta do preset, para levar o culto num pendrive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PresetSaveDialog</name>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="42"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="108"/>
+        <source>Pasta do preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="48"/>
+        <source>Salvar preset como</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="51"/>
+        <source>Preset do Take (*.take)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="66"/>
+        <source>Salvar preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="67"/>
+        <source>Guarda inputs, abas e configurações para usar no próximo culto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="90"/>
+        <source>Nome do preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="96"/>
+        <source>Pasta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="98"/>
+        <source>Já existe um preset com esse nome nesta pasta. Salvar vai substituí-lo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="112"/>
+        <source>Escolher…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="120"/>
+        <source>Descrição (opcional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="124"/>
+        <source>Ex.: 3 câmeras, transmite no YouTube</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="132"/>
+        <source>Salvar automaticamente a cada 5 min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="133"/>
+        <source>Se o computador desligar no meio do culto, você perde no máximo 5 minutos de ajustes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="158"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="162"/>
+        <source>Salvar como…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="166"/>
+        <source>Salvar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PresetsFooter</name>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="35"/>
+        <source>Arquivo faltando em “%1”: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="52"/>
+        <source>Nenhum preset escolhido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="73"/>
+        <source>Abrir este preset ao iniciar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="74"/>
+        <source>Útil no computador fixo da igreja: o Take já abre pronto para o culto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="81"/>
+        <source>Abrir preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PresetsHome</name>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="58"/>
+        <location filename="../qml/PresetsHome.qml" line="107"/>
+        <source>Abrir preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="59"/>
+        <source>Preset do Take (*.take)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="74"/>
+        <source>Presets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="75"/>
+        <source>Escolha o culto de hoje ou comece um novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="115"/>
+        <source>Buscar preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="120"/>
+        <source>Aberto recentemente</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="121"/>
+        <source>Nome (A–Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="122"/>
+        <source>Mais inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="123"/>
+        <source>Ordenar por</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="165"/>
+        <source>Nenhum preset com “%1”. Tente outro nome ou use “Abrir arquivo…”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsHome.qml" line="166"/>
+        <source>Nenhum preset salvo ainda. Comece por um modelo ao lado e use “Salvar preset” no topo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PresetsStart</name>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="30"/>
+        <source>Começar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="33"/>
+        <source>Novo preset vazio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="34"/>
+        <source>1080p30, sem inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="38"/>
+        <source>Abrir arquivo…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="39"/>
+        <source>Arquivo .take de outro computador ou pendrive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="43"/>
+        <source>Novo a partir de modelo</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ProgramComposite</name>
     <message>
         <location filename="../qml/ProgramComposite.qml" line="64"/>
@@ -1242,12 +1535,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>TopBar</name>
     <message>
-        <location filename="../qml/TopBar.qml" line="112"/>
-        <source>Salvar preset</source>
+        <location filename="../qml/TopBar.qml" line="110"/>
+        <source>Presets: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/TopBar.qml" line="117"/>
+        <source>Salvar preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TopBar.qml" line="123"/>
+        <source>Salvo às %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TopBar.qml" line="130"/>
         <source>%1 · motor %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1445,7 +1748,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="72"/>
+        <location filename="../src/main.cpp" line="73"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1612,6 +1915,214 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/core/LayerRules.cpp" line="90"/>
         <source>As camadas formam um ciclo: um input acabaria dentro dele mesmo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::PresetFiles</name>
+    <message>
+        <location filename="../src/presets/PresetFiles.cpp" line="29"/>
+        <source>Preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/presets/PresetFiles.cpp" line="39"/>
+        <source>Não foi possível salvar o preset em %1 (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/presets/PresetFiles.cpp" line="49"/>
+        <source>Não foi possível abrir %1 (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ProjectSerializer</name>
+    <message>
+        <location filename="../src/core/ProjectSerializer.cpp" line="169"/>
+        <source>O input &quot;%1&quot; é de um tipo que este Take não conhece e ficou de fora.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectSerializer.cpp" line="204"/>
+        <source>Este arquivo não é um preset do Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectSerializer.cpp" line="208"/>
+        <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ProjectTemplates</name>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="36"/>
+        <source>Master</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="53"/>
+        <source>Novo preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="61"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
+        <source>Culto com 2 câmeras</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="63"/>
+        <source>Câmeras</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="64"/>
+        <source>Câmera Púlpito</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="64"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="82"/>
+        <source>Câmera · padrão do sistema</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="67"/>
+        <source>Câmera Geral</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="67"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="82"/>
+        <source>Câmera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
+        <source>Pregador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
+        <source>Título · lower third</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
+        <source>[NOME DO PREGADOR]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
+        <source>[Tema da mensagem]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="71"/>
+        <source>Logo da igreja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="71"/>
+        <source>Imagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="72"/>
+        <source>Mesa de som</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="81"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
+        <source>Transmissão simples</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="84"/>
+        <source>Vinheta de abertura</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="84"/>
+        <source>Vídeo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="85"/>
+        <source>Microfone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="96"/>
+        <source>Novo preset vazio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="96"/>
+        <source>1080p30, sem inputs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
+        <source>Púlpito e geral, mesa de som, logo e lower third do pregador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
+        <source>2 câmeras</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
+        <source>Áudio da mesa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
+        <source>Lower third</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
+        <source>Uma câmera e um vídeo de abertura. Bom para começar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
+        <source>1 câmera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
+        <source>Vinheta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
+        <source>Exemplo: culto de domingo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
+        <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
+        <source>3 câmeras</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
+        <source>Abas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
+        <source>Exemplo</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

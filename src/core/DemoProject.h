@@ -4,8 +4,8 @@
 
 namespace take {
 
-// Projeto "Culto de domingo", igual ao do mockup. Usado enquanto não há
-// leitura de presets e como base dos testes.
+// Projeto "Culto de domingo", igual ao do mockup. É o modelo "Exemplo" da tela de
+// presets, o que abre quando não há preset para abrir, e a base dos testes.
 Project makeDemoProject();
 
 } // namespace take

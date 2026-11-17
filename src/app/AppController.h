@@ -8,6 +8,7 @@
 #include <QtQml/qqmlregistration.h>
 
 class QJSEngine;
+class QSettings;
 class QQmlEngine;
 
 namespace take {
@@ -23,6 +24,7 @@ class InputsController;
 class LanguageController;
 class OutputController;
 class OverlayController;
+class PresetsController;
 class PerformanceStats;
 class SwitcherController;
 class TriggerController;
@@ -58,9 +60,11 @@ class AppController : public QObject
     Q_MOC_INCLUDE("OutputController.h")
     Q_MOC_INCLUDE("OverlayController.h")
     Q_MOC_INCLUDE("PerformanceStats.h")
+    Q_MOC_INCLUDE("PresetsController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
 
     Q_PROPERTY(QString projectName READ projectName NOTIFY projectChanged)
+    Q_PROPERTY(QString projectDescription READ projectDescription NOTIFY projectChanged)
     Q_PROPERTY(QString formatLabel READ formatLabel NOTIFY projectChanged)
     Q_PROPERTY(QString engineName READ engineName NOTIFY languageChanged)
     Q_PROPERTY(take::LanguageController *language READ language CONSTANT)
@@ -75,6 +79,7 @@ class AppController : public QObject
     Q_PROPERTY(take::OverlayController *overlays READ overlays CONSTANT)
     Q_PROPERTY(take::OutputController *output READ output CONSTANT)
     Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
+    Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
 
@@ -95,8 +100,13 @@ public:
     static void setInstance(AppController *instance);
 
     void openProject(const Project &project);
+    // O projeto como está agora (para salvar o preset): modelos + estado do switcher.
+    Project currentProject() const;
+    // Troca nome e descrição sem recarregar o motor (depois de "Salvar como").
+    void renameProject(const QString &name, const QString &description);
 
     QString projectName() const { return m_projectName; }
+    QString projectDescription() const { return m_projectDescription; }
     QString formatLabel() const { return m_format.label(); }
     QString engineName() const;
 
@@ -111,6 +121,7 @@ public:
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
     PerformanceStats *stats() const { return m_stats; }
+    PresetsController *presets() const { return m_presets; }
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
 
@@ -144,11 +155,14 @@ private:
     PerformanceStats *m_stats = nullptr;
     InputsController *m_inputLibrary = nullptr;
     TriggerController *m_triggers = nullptr;
+    QSettings *m_settings = nullptr;
+    PresetsController *m_presets = nullptr;
     LanguageController *m_language = nullptr;
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
 
     QString m_projectName;
+    QString m_projectDescription;
     VideoFormat m_format;
     QString m_currentGroup;
     QString m_searchText;

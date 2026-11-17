@@ -44,6 +44,11 @@ pede permissão de câmera e microfone. Variáveis úteis:
 - `TAKE_NO_DEVICES=1`: abre sem câmera nem microfone (não acende a luz da câmera).
 - `TAKE_SCREENSHOT=arquivo.png`: salva a janela principal e fecha (use com `QT_QPA_PLATFORM=offscreen`
   para não abrir janela; as miniaturas da libobs aparecem na captura).
+- `TAKE_SETTINGS=arquivo.ini`: guarda idioma e presets recentes nesse arquivo, sem mexer nas
+  configurações reais do Take.
+- `--open=presets`, `--open=save-preset`, `--open=add-input[:Tipo]`, `--open=settings`,
+  `--open=properties:<id>[:aba]`, `--open=main`: abre direto uma tela (sem `--open`, o Take
+  mostra a tela de presets quando nenhum abriu sozinho).
 O preset `ci` compila em Release com avisos tratados como erro.
 
 ## Idiomas

@@ -1,6 +1,7 @@
 #include "AppController.h"
 #include "DemoProject.h"
 #include "LanguageController.h"
+#include "PresetsController.h"
 #include "SimulatedEngine.h"
 
 #ifdef TAKE_WITH_LIBOBS
@@ -94,8 +95,10 @@ int main(int argc, char *argv[])
     if (!engineError.isEmpty())
         controller.showError(engineError);
 
-    // Etapa 4: abrir o último preset (.take) em vez do projeto de exemplo.
-    controller.openProject(take::makeDemoProject());
+    // O preset marcado para abrir ao iniciar; sem ele, o projeto de exemplo por trás da
+    // tela de presets (o QML mostra a tela quando nenhum preset foi aberto).
+    if (!controller.presets()->openAtStartup())
+        controller.openProject(take::makeDemoProject());
 
     // Declarado depois do controlador para ser destruído antes dele.
     QQmlApplicationEngine qml;

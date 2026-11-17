@@ -77,6 +77,13 @@ qt_add_qml_module(takeui
         qml/TChoiceButton.qml
         qml/TriggerCard.qml
         qml/TriggerEditor.qml
+        qml/DialogHeader.qml
+        qml/PresetCard.qml
+        qml/PresetContents.qml
+        qml/PresetSaveDialog.qml
+        qml/PresetsFooter.qml
+        qml/PresetsHome.qml
+        qml/PresetsStart.qml
         qml/ImageTab.qml
         qml/PositionTab.qml
         qml/AudioTab.qml
@@ -103,6 +110,16 @@ qt_add_qml_module(takeui
         src/core/Placement.h
         src/core/Trigger.cpp
         src/core/Trigger.h
+        src/core/MissingMedia.cpp
+        src/core/MissingMedia.h
+        src/core/ProjectSerializer.cpp
+        src/core/ProjectSerializer.h
+        src/core/ProjectTemplates.cpp
+        src/core/ProjectTemplates.h
+        src/presets/PresetFiles.cpp
+        src/presets/PresetFiles.h
+        src/presets/PresetHistory.cpp
+        src/presets/PresetHistory.h
         src/core/InputCatalog.cpp
         src/core/InputCatalog.h
         src/core/InputDraft.cpp
@@ -138,6 +155,8 @@ qt_add_qml_module(takeui
         src/controllers/PerformanceStats.cpp
         src/controllers/PerformanceStats.h
         src/controllers/SwitcherController.cpp
+        src/controllers/PresetsController.cpp
+        src/controllers/PresetsController.h
         src/controllers/SwitcherController.h
         src/controllers/TriggerController.cpp
         src/controllers/TriggerController.h
@@ -165,6 +184,7 @@ target_include_directories(takeui PUBLIC
     src/media
     src/models
     src/controllers
+    src/presets
     src/display
     src/app
 )

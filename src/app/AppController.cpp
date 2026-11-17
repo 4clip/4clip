@@ -13,16 +13,28 @@
 #include "OutputController.h"
 #include "OverlayController.h"
 #include "PerformanceStats.h"
+#include "PresetsController.h"
 #include "SwitcherController.h"
 #include "TriggerController.h"
 
 #include <QJSEngine>
+#include <QSettings>
 
 namespace take {
 
 namespace {
+
 AppController *s_instance = nullptr;
+
+// TAKE_SETTINGS=arquivo.ini guarda as configurações (idioma, presets recentes) num arquivo
+// à parte: capturas e testes manuais sem mexer nas configurações de quem usa o Take.
+QSettings *createSettings(QObject *parent)
+{
+    const QString path = qEnvironmentVariable("TAKE_SETTINGS");
+    return path.isEmpty() ? new QSettings(parent) : new QSettings(path, QSettings::IniFormat, parent);
 }
+
+} // namespace
 
 AppController::AppController(Engine *engine, QObject *parent)
     : QObject(parent)
@@ -37,7 +49,15 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
-    , m_language(new LanguageController(QStringLiteral(":/i18n"), nullptr, this))
+    , m_settings(createSettings(this))
+    , m_presets(new PresetsController(PresetHistory(m_settings),
+                                      {[this] { return currentProject(); },
+                                       [this](const Project &project) { openProject(project); },
+                                       [this](const QString &name, const QString &description) {
+                                           renameProject(name, description);
+                                       }},
+                                      this))
+    , m_language(new LanguageController(QStringLiteral(":/i18n"), m_settings, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))
 {
@@ -52,10 +72,12 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(engine, &Engine::sequencePositionChanged, m_inputs, &InputModel::setSequencePosition);
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
+    connect(m_presets, &PresetsController::failed, this, &AppController::showError);
 
     // Textos traduzidos no C++ e lidos pelo QML precisam avisar quando o idioma muda.
     connect(m_language, &LanguageController::changed, this, [this] {
         m_inputLibrary->retranslate();
+        m_presets->retranslate();
         emit languageChanged();
     });
 }
@@ -81,6 +103,7 @@ void AppController::setInstance(AppController *instance)
 void AppController::openProject(const Project &project)
 {
     m_projectName = project.name;
+    m_projectDescription = project.description;
     m_format = project.format;
 
     // Ordem importa: os modelos primeiro (os controladores validam ids contra eles),
@@ -95,6 +118,28 @@ void AppController::openProject(const Project &project)
 
     setCurrentGroup({});
     setSearchText({});
+    emit projectChanged();
+}
+
+Project AppController::currentProject() const
+{
+    Project project;
+    project.name = m_projectName;
+    project.description = m_projectDescription;
+    project.format = m_format;
+    project.groups = m_groups->groups();
+    project.inputs = m_inputs->inputs();
+    project.audioChannels = m_audio->channels();
+    project.program = m_switcher->programId();
+    project.preview = m_switcher->previewId();
+    project.overlays = m_overlays->channels();
+    return project;
+}
+
+void AppController::renameProject(const QString &name, const QString &description)
+{
+    m_projectName = name;
+    m_projectDescription = description;
     emit projectChanged();
 }
 

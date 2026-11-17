@@ -1,0 +1,227 @@
+#include "ProjectSerializer.h"
+
+#include <QCoreApplication>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QMetaEnum>
+
+#include <optional>
+
+namespace take {
+namespace ProjectSerializer {
+
+namespace {
+
+QString tr(const char *text)
+{
+    return QCoreApplication::translate("ProjectSerializer", text);
+}
+
+QString kindName(InputKind::Value kind)
+{
+    return QString::fromLatin1(QMetaEnum::fromType<InputKind::Value>().valueToKey(kind));
+}
+
+std::optional<InputKind::Value> kindFromName(const QString &name)
+{
+    bool ok = false;
+    const int value = QMetaEnum::fromType<InputKind::Value>().keyToValue(name.toLatin1().constData(), &ok);
+    return ok ? std::optional(static_cast<InputKind::Value>(value)) : std::nullopt;
+}
+
+QJsonObject formatToJson(const VideoFormat &format)
+{
+    return {{QStringLiteral("width"), format.width},
+            {QStringLiteral("height"), format.height},
+            {QStringLiteral("fps"), format.fps}};
+}
+
+VideoFormat formatFromJson(const QJsonObject &json)
+{
+    VideoFormat format;
+    format.width = json.value(QStringLiteral("width")).toInt(format.width);
+    format.height = json.value(QStringLiteral("height")).toInt(format.height);
+    format.fps = json.value(QStringLiteral("fps")).toDouble(format.fps);
+    return format;
+}
+
+QJsonArray groupsToJson(const QList<Group> &groups)
+{
+    QJsonArray array;
+    for (const Group &group : groups) {
+        array.append(QJsonObject{{QStringLiteral("key"), group.key},
+                                 {QStringLiteral("label"), group.label},
+                                 {QStringLiteral("color"), group.color.name()}});
+    }
+    return array;
+}
+
+QList<Group> groupsFromJson(const QJsonArray &array)
+{
+    QList<Group> groups;
+    for (const QJsonValue &value : array) {
+        const QJsonObject json = value.toObject();
+        groups.append({json.value(QStringLiteral("key")).toString(), json.value(QStringLiteral("label")).toString(),
+                       QColor(json.value(QStringLiteral("color")).toString())});
+    }
+    return groups;
+}
+
+QJsonObject inputToJson(const Input &input)
+{
+    return {
+        {QStringLiteral("id"), input.id},
+        {QStringLiteral("name"), input.name},
+        {QStringLiteral("kind"), kindName(input.kind)},
+        {QStringLiteral("detail"), input.detail},
+        {QStringLiteral("slide"),
+         QJsonObject{{QStringLiteral("title"), input.slide.title}, {QStringLiteral("body"), input.slide.body}}},
+        {QStringLiteral("groups"), QJsonArray::fromStringList(input.groups)},
+        {QStringLiteral("muted"), input.muted},
+        {QStringLiteral("settings"), QJsonObject::fromVariantMap(input.settings)},
+        {QStringLiteral("image"), QJsonObject::fromVariantMap(input.image.toMap())},
+        {QStringLiteral("placement"), QJsonObject::fromVariantMap(input.placement.toMap())},
+        {QStringLiteral("audio"), QJsonObject::fromVariantMap(input.audio.toMap())},
+        {QStringLiteral("layers"), QJsonArray::fromVariantList(InputLayer::toList(input.layers))},
+        {QStringLiteral("triggers"), QJsonArray::fromVariantList(Trigger::toList(input.triggers))},
+    };
+}
+
+std::optional<Input> inputFromJson(const QJsonObject &json)
+{
+    const auto kind = kindFromName(json.value(QStringLiteral("kind")).toString());
+    if (!kind)
+        return std::nullopt;
+
+    Input input;
+    input.id = json.value(QStringLiteral("id")).toInt(NoInput);
+    input.name = json.value(QStringLiteral("name")).toString();
+    input.kind = *kind;
+    input.detail = json.value(QStringLiteral("detail")).toString();
+    const QJsonObject slide = json.value(QStringLiteral("slide")).toObject();
+    input.slide = {slide.value(QStringLiteral("title")).toString(), slide.value(QStringLiteral("body")).toString()};
+    input.groups = json.value(QStringLiteral("groups")).toVariant().toStringList();
+    input.muted = json.value(QStringLiteral("muted")).toBool();
+    input.settings = json.value(QStringLiteral("settings")).toObject().toVariantMap();
+    input.image = ImageAdjust::fromMap(json.value(QStringLiteral("image")).toObject().toVariantMap());
+    input.placement = Placement::fromMap(json.value(QStringLiteral("placement")).toObject().toVariantMap());
+    input.audio = InputAudio::fromMap(json.value(QStringLiteral("audio")).toObject().toVariantMap());
+    input.layers = InputLayer::fromList(json.value(QStringLiteral("layers")).toArray().toVariantList());
+    input.triggers = Trigger::fromList(json.value(QStringLiteral("triggers")).toArray().toVariantList());
+    return input;
+}
+
+QJsonArray audioToJson(const QList<AudioChannel> &channels)
+{
+    QJsonArray array;
+    for (const AudioChannel &channel : channels) {
+        array.append(QJsonObject{{QStringLiteral("name"), channel.name},
+                                 {QStringLiteral("volumeDb"), channel.volumeDb},
+                                 {QStringLiteral("muted"), channel.muted},
+                                 {QStringLiteral("busA"), channel.busA},
+                                 {QStringLiteral("busB"), channel.busB},
+                                 {QStringLiteral("device"), channel.device},
+                                 {QStringLiteral("master"), channel.master}});
+    }
+    return array;
+}
+
+QList<AudioChannel> audioFromJson(const QJsonArray &array)
+{
+    QList<AudioChannel> channels;
+    for (const QJsonValue &value : array) {
+        const QJsonObject json = value.toObject();
+        AudioChannel channel;
+        channel.name = json.value(QStringLiteral("name")).toString();
+        channel.volumeDb = json.value(QStringLiteral("volumeDb")).toDouble();
+        channel.muted = json.value(QStringLiteral("muted")).toBool();
+        channel.busA = json.value(QStringLiteral("busA")).toBool(true);
+        channel.busB = json.value(QStringLiteral("busB")).toBool();
+        channel.device = json.value(QStringLiteral("device")).toString();
+        channel.master = json.value(QStringLiteral("master")).toBool();
+        channels.append(channel);
+    }
+    return channels;
+}
+
+QJsonArray overlaysToJson(const Project &project)
+{
+    QJsonArray array;
+    for (InputId input : project.overlays)
+        array.append(input);
+    return array;
+}
+
+void readOverlays(const QJsonArray &array, Project *project)
+{
+    for (int slot = 0; slot < OverlayChannelCount && slot < array.size(); ++slot)
+        project->overlays[std::size_t(slot)] = array.at(slot).toInt(NoInput);
+}
+
+void readInputs(const QJsonArray &array, Project *project, QStringList *warnings)
+{
+    for (const QJsonValue &value : array) {
+        const QJsonObject json = value.toObject();
+        if (const auto input = inputFromJson(json)) {
+            project->inputs.append(*input);
+        } else if (warnings) {
+            warnings->append(tr("O input \"%1\" é de um tipo que este Take não conhece e ficou de fora.")
+                                 .arg(json.value(QStringLiteral("name")).toString()));
+        }
+    }
+}
+
+} // namespace
+
+QByteArray toJson(const Project &project)
+{
+    QJsonArray inputs;
+    for (const Input &input : project.inputs)
+        inputs.append(inputToJson(input));
+
+    const QJsonObject root{
+        {QStringLiteral("take"), CurrentVersion},
+        {QStringLiteral("name"), project.name},
+        {QStringLiteral("description"), project.description},
+        {QStringLiteral("format"), formatToJson(project.format)},
+        {QStringLiteral("groups"), groupsToJson(project.groups)},
+        {QStringLiteral("inputs"), inputs},
+        {QStringLiteral("audio"), audioToJson(project.audioChannels)},
+        {QStringLiteral("program"), project.program},
+        {QStringLiteral("preview"), project.preview},
+        {QStringLiteral("overlays"), overlaysToJson(project)},
+    };
+    return QJsonDocument(root).toJson(QJsonDocument::Indented);
+}
+
+bool fromJson(const QByteArray &json, Project *project, QString *error, QStringList *warnings)
+{
+    QJsonParseError parse;
+    const QJsonDocument document = QJsonDocument::fromJson(json, &parse);
+    const QJsonObject root = document.object();
+    if (parse.error != QJsonParseError::NoError || !root.contains(QStringLiteral("take"))) {
+        *error = tr("Este arquivo não é um preset do Take.");
+        return false;
+    }
+    if (root.value(QStringLiteral("take")).toInt() > CurrentVersion) {
+        *error = tr("Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.");
+        return false;
+    }
+
+    Project result;
+    result.name = root.value(QStringLiteral("name")).toString();
+    result.description = root.value(QStringLiteral("description")).toString();
+    result.format = formatFromJson(root.value(QStringLiteral("format")).toObject());
+    result.groups = groupsFromJson(root.value(QStringLiteral("groups")).toArray());
+    readInputs(root.value(QStringLiteral("inputs")).toArray(), &result, warnings);
+    result.audioChannels = audioFromJson(root.value(QStringLiteral("audio")).toArray());
+    result.program = root.value(QStringLiteral("program")).toInt(NoInput);
+    result.preview = root.value(QStringLiteral("preview")).toInt(NoInput);
+    readOverlays(root.value(QStringLiteral("overlays")).toArray(), &result);
+    *project = result;
+    return true;
+}
+
+} // namespace ProjectSerializer
+} // namespace take

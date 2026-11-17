@@ -43,11 +43,11 @@ struct AudioChannel
     bool master = false;
 };
 
-// Tudo o que um preset (.take) guarda. Hoje vem do projeto de exemplo;
-// na etapa 4 vem de um arquivo, lido por um ProjectSerializer.
+// Tudo o que um preset (.take) guarda. Lido e gravado pelo ProjectSerializer.
 struct Project
 {
     QString name;
+    QString description;
     VideoFormat format;
     QList<Group> groups;
     QList<Input> inputs;
