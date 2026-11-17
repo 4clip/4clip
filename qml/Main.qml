@@ -141,6 +141,8 @@ ApplicationWindow {
             Layout.fillWidth: true
             onAddInputRequested: addDialog.openForNew(App.currentGroup)
             onSettingsRequested: settings.openAt("")
+            onStopRecordingRequested: confirmStopRecording.open()
+            onStopStreamingRequested: confirmStopStreaming.open()
         }
     }
 
@@ -151,6 +153,26 @@ ApplicationWindow {
     PropertiesPanel { id: properties }
 
     PresetsHome { id: presetsHome }
+
+    ConfirmDialog {
+        id: confirmStopRecording
+        title: qsTr("Parar a gravação?")
+        message: qsTr("A gravação está em %1. Parar agora fecha o arquivo; uma nova gravação começa outro arquivo.")
+                 .arg(App.output.recordingTime)
+        cancelText: qsTr("Continuar gravando")
+        confirmText: qsTr("Parar a gravação")
+        onConfirmed: if (App.output.recording) App.output.toggleRecording()
+    }
+
+    ConfirmDialog {
+        id: confirmStopStreaming
+        title: qsTr("Encerrar a transmissão?")
+        message: qsTr("Vocês estão ao vivo há %1. Encerrar desliga a transmissão em todos os destinos.")
+                 .arg(App.output.streamingTime)
+        cancelText: qsTr("Continuar ao vivo")
+        confirmText: qsTr("Encerrar transmissão")
+        onConfirmed: if (App.output.streaming) App.output.toggleStreaming()
+    }
 
     PresetSaveDialog { id: saveDialog }
 
@@ -172,6 +194,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
+    //   --open=confirm-stop (confirmação de parar a gravação)
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
@@ -191,6 +214,8 @@ ApplicationWindow {
                 presetsHome.open()
             else if (argument === "--open=save-preset")
                 saveDialog.openForCurrent()
+            else if (argument === "--open=confirm-stop")
+                confirmStopRecording.open()
             else if (argument.startsWith("--open=properties:"))
                 properties.openFor(parseInt(argument.split(":")[1]), argument.split(":")[2])
         }

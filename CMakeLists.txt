@@ -76,6 +76,7 @@ qt_add_qml_module(takeui
         qml/TChoiceButton.qml
         qml/TriggerCard.qml
         qml/TriggerEditor.qml
+        qml/ConfirmDialog.qml
         qml/DialogHeader.qml
         qml/PresetCard.qml
         qml/PresetContents.qml

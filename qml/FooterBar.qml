@@ -7,6 +7,9 @@ Rectangle {
 
     signal addInputRequested()
     signal settingsRequested()
+    // Parar no ar pede confirmação (quem abre o diálogo é a janela principal).
+    signal stopRecordingRequested()
+    signal stopStreamingRequested()
 
     implicitHeight: 60
     radius: Theme.radiusCard
@@ -45,7 +48,7 @@ Rectangle {
             stroke: App.output.recording ? Theme.program : Theme.fieldBorder
             ink: App.output.recording ? Theme.dangerText : Theme.text
             subtitle: App.output.recording ? App.output.recordingTime : ""
-            onClicked: App.output.toggleRecording()
+            onClicked: App.output.recording ? root.stopRecordingRequested() : App.output.toggleRecording()
         }
 
         TButton {
@@ -54,7 +57,7 @@ Rectangle {
             stroke: App.output.streaming ? Theme.program : Theme.fieldBorder
             ink: App.output.streaming ? Theme.dangerText : Theme.text
             subtitle: App.output.streaming ? App.output.streamingTime : ""
-            onClicked: App.output.toggleStreaming()
+            onClicked: App.output.streaming ? root.stopStreamingRequested() : App.output.toggleStreaming()
         }
 
         TButton {
