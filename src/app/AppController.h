@@ -4,6 +4,8 @@
 
 #include <QObject>
 #include <QPointer>
+
+#include <memory>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
@@ -26,6 +28,8 @@ class OutputController;
 class OverlayController;
 class PresetsController;
 class PerformanceStats;
+class SecretStore;
+class StreamingController;
 class SwitcherController;
 class TriggerController;
 
@@ -61,6 +65,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("OverlayController.h")
     Q_MOC_INCLUDE("PerformanceStats.h")
     Q_MOC_INCLUDE("PresetsController.h")
+    Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
 
     Q_PROPERTY(QString projectName READ projectName NOTIFY projectChanged)
@@ -78,6 +83,7 @@ class AppController : public QObject
     Q_PROPERTY(take::SwitcherController *switcher READ switcher CONSTANT)
     Q_PROPERTY(take::OverlayController *overlays READ overlays CONSTANT)
     Q_PROPERTY(take::OutputController *output READ output CONSTANT)
+    Q_PROPERTY(take::StreamingController *streaming READ streaming CONSTANT)
     Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
     Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
@@ -120,6 +126,7 @@ public:
     SwitcherController *switcher() const { return m_switcher; }
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
+    StreamingController *streaming() const { return m_streaming; }
     PerformanceStats *stats() const { return m_stats; }
     PresetsController *presets() const { return m_presets; }
     DisplayHost *displays() const { return m_displays; }
@@ -151,6 +158,8 @@ private:
 
     SwitcherController *m_switcher = nullptr;
     OverlayController *m_overlays = nullptr;
+    std::unique_ptr<SecretStore> m_secrets;
+    StreamingController *m_streaming = nullptr;
     OutputController *m_output = nullptr;
     PerformanceStats *m_stats = nullptr;
     InputsController *m_inputLibrary = nullptr;

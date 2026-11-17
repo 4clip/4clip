@@ -1,6 +1,8 @@
 #include "FakeEngine.h"
 #include "InputModel.h"
+#include "MemorySecretStore.h"
 #include "OutputController.h"
+#include "StreamingController.h"
 #include "OverlayController.h"
 #include "SwitcherController.h"
 #include "TriggerController.h"
@@ -58,6 +60,8 @@ private:
     OverlayController *overlays = nullptr;
     OutputController *output = nullptr;
     TriggerController *triggers = nullptr;
+    MemorySecretStore secrets;
+    StreamingController *streaming = nullptr;
 
     void setTriggers(InputId id, const QList<Trigger> &list)
     {
@@ -75,7 +79,8 @@ private slots:
         switcher = new SwitcherController(engine, inputs, this);
         switcher->reset(Pulpit, Hymn);
         overlays = new OverlayController(engine, inputs, this);
-        output = new OutputController(engine, this);
+        streaming = new StreamingController(&secrets, this);
+        output = new OutputController(engine, streaming, this);
         triggers = new TriggerController(inputs, switcher, overlays, output, this);
     }
 
@@ -83,6 +88,7 @@ private slots:
     {
         delete triggers;
         delete output;
+        delete streaming;
         delete overlays;
         delete switcher;
         delete inputs;

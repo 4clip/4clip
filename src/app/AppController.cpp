@@ -14,7 +14,10 @@
 #include "OverlayController.h"
 #include "PerformanceStats.h"
 #include "PresetsController.h"
+#include "StreamingController.h"
 #include "SwitcherController.h"
+#include "SecretStore.h"
+#include "SystemSecretStore.h"
 #include "TriggerController.h"
 
 #include <QJSEngine>
@@ -45,7 +48,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_audio(new AudioModel(this))
     , m_switcher(new SwitcherController(engine, m_inputs, this))
     , m_overlays(new OverlayController(engine, m_inputs, this))
-    , m_output(new OutputController(engine, this))
+    , m_secrets(makeSystemSecretStore())
+    , m_streaming(new StreamingController(m_secrets.get(), this))
+    , m_output(new OutputController(engine, m_streaming, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
@@ -73,11 +78,13 @@ AppController::AppController(Engine *engine, QObject *parent)
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);
+    connect(m_output, &OutputController::failed, this, &AppController::showError);
 
     // Textos traduzidos no C++ e lidos pelo QML precisam avisar quando o idioma muda.
     connect(m_language, &LanguageController::changed, this, [this] {
         m_inputLibrary->retranslate();
         m_presets->retranslate();
+        m_streaming->retranslate();
         emit languageChanged();
     });
 }
@@ -111,6 +118,7 @@ void AppController::openProject(const Project &project)
     m_inputs->setInputs(project.inputs);
     m_groups->setGroups(project.groups);
     m_audio->setChannels(project.audioChannels);
+    m_streaming->reset(project.streaming);
     m_engine->loadProject(project);
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
@@ -133,6 +141,7 @@ Project AppController::currentProject() const
     project.program = m_switcher->programId();
     project.preview = m_switcher->previewId();
     project.overlays = m_overlays->channels();
+    project.streaming = m_streaming->settings();
     return project;
 }
 

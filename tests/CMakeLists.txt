@@ -25,6 +25,7 @@ take_add_test(tst_triggercontroller)
 take_add_test(tst_placement)
 take_add_test(tst_projectserializer)
 take_add_test(tst_presetscontroller)
+take_add_test(tst_streamingcontroller)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

@@ -1436,30 +1436,131 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
-    <name>SettingsPopup</name>
+    <name>SettingsDialog</name>
     <message>
-        <location filename="../qml/SettingsPopup.qml" line="35"/>
-        <source>Ajustes</source>
+        <location filename="../qml/SettingsDialog.qml" line="43"/>
+        <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsPopup.qml" line="48"/>
-        <source>Fechar ajustes</source>
+        <location filename="../qml/SettingsDialog.qml" line="44"/>
+        <source>%1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsPopup.qml" line="55"/>
+        <location filename="../qml/SettingsDialog.qml" line="99"/>
+        <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsDialog.qml" line="105"/>
+        <source>Fechar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SettingsGeneralPage</name>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="10"/>
+        <source>Interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="14"/>
         <source>Idioma</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsPopup.qml" line="56"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="15"/>
         <source>A interface muda na hora, sem reiniciar. Outros idiomas aparecem aqui quando a tradução deles estiver pronta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsPopup.qml" line="65"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="24"/>
         <source>Idioma da interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SettingsNav</name>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="16"/>
+        <source>Projeto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="17"/>
+        <source>Geral</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="18"/>
+        <source>Vídeo e saída</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="19"/>
+        <source>Áudio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="20"/>
+        <source>Saída</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="21"/>
+        <source>Transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="22"/>
+        <source>Contas conectadas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="23"/>
+        <source>Gravação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="24"/>
+        <source>Saídas externas e multiview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="25"/>
+        <source>Controle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="26"/>
+        <source>Atalhos e controladores</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="27"/>
+        <source>Webhooks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="28"/>
+        <source>API e WebSocket</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="29"/>
+        <source>Organização</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="30"/>
+        <source>Abas de inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="31"/>
+        <source>Presets</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1529,6 +1630,320 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/SlidesForm.qml" line="48"/>
         <source>Escolher…</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamDestinationAdder</name>
+    <message>
+        <location filename="../qml/StreamDestinationAdder.qml" line="24"/>
+        <source>Destino %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationAdder.qml" line="33"/>
+        <source>Transmita para o YouTube, o Facebook, o site da igreja ou um servidor próprio. Cada destino soma no upload.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationAdder.qml" line="42"/>
+        <source>+ YouTube</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationAdder.qml" line="43"/>
+        <source>+ Facebook Live</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationAdder.qml" line="44"/>
+        <source>+ RTMP personalizado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamDestinationCard</name>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="43"/>
+        <source>Destino %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="62"/>
+        <source>Ligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="62"/>
+        <source>Desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="76"/>
+        <source>Remover destino %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="95"/>
+        <source>Serviço</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="98"/>
+        <source>YouTube</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="99"/>
+        <source>Facebook Live (RTMPS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="100"/>
+        <source>RTMP personalizado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="102"/>
+        <source>Serviço do destino %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="109"/>
+        <source>URL do servidor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="110"/>
+        <source>Começa com rtmp:// ou rtmps://. O site da sua plataforma informa.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="111"/>
+        <source>Fixa para este serviço.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="144"/>
+        <source>Encoder de vídeo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="147"/>
+        <source>Hardware · Apple VideoToolbox (recomendado)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="148"/>
+        <source>Software · x264 (usa mais CPU)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="150"/>
+        <source>Encoder do destino %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="157"/>
+        <source>Áudio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="160"/>
+        <source>AAC · 128 kbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="161"/>
+        <source>AAC · 160 kbps (padrão)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="162"/>
+        <source>AAC · 256 kbps (louvor com banda)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="164"/>
+        <source>Áudio do destino %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="177"/>
+        <source>Pronto para transmitir.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="187"/>
+        <source>Testar conexão</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamKeyField</name>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="13"/>
+        <location filename="../qml/StreamKeyField.qml" line="31"/>
+        <source>Chave de transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="15"/>
+        <source>No YouTube Studio: Transmitir ao vivo › Chave da transmissão. Nunca mostre a chave na tela durante a transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="17"/>
+        <source>No Estúdio ao Vivo do Facebook: Usar chave de transmissão. Nunca mostre a chave na tela durante a transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="18"/>
+        <source>A plataforma de transmissão informa a chave. Nunca mostre a chave na tela durante a transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="19"/>
+        <source>Chave guardada no Keychain deste Mac. Digite outra para trocar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="30"/>
+        <source>Cole a chave aqui</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="43"/>
+        <source>Ocultar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="43"/>
+        <source>Mostrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamKeyField.qml" line="48"/>
+        <source>Apagar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamQualityChoice</name>
+    <message>
+        <location filename="../qml/StreamQualityChoice.qml" line="13"/>
+        <source>Qualidade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamQualityChoice.qml" line="14"/>
+        <source>Use Média ou Econômica se a internet da igreja for fraca ou se transmitir para mais de um lugar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamQualityChoice.qml" line="21"/>
+        <source>Alta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamQualityChoice.qml" line="21"/>
+        <source>1080p · 6 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamQualityChoice.qml" line="22"/>
+        <source>Média</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamQualityChoice.qml" line="22"/>
+        <source>720p · 3,5 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamQualityChoice.qml" line="23"/>
+        <source>Econômica</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamQualityChoice.qml" line="23"/>
+        <source>480p · 1,5 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamingPage</name>
+    <message>
+        <location filename="../qml/StreamingPage.qml" line="19"/>
+        <source>Transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingPage.qml" line="27"/>
+        <source>Até 3 destinos ao mesmo tempo. O botão Transmitir da tela principal liga todos os destinos ativos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingPage.qml" line="57"/>
+        <source>Comportamento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingPage.qml" line="61"/>
+        <source>Reconexão automática</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingPage.qml" line="62"/>
+        <source>Se a internet cair, tenta de novo a cada 5 s por até 10 min.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingPage.qml" line="68"/>
+        <source>Iniciar gravação junto com a transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingPage.qml" line="69"/>
+        <source>Garante uma cópia do culto no computador, mesmo se a internet falhar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamingUsage</name>
+    <message>
+        <location filename="../qml/StreamingUsage.qml" line="34"/>
+        <source>Internet (upload)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingUsage.qml" line="42"/>
+        <source>Recomendado: usar no máximo 70% do upload da internet. A soma inclui vídeo e áudio de todos os destinos ativos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingUsage.qml" line="49"/>
+        <source>Testar velocidade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingUsage.qml" line="56"/>
+        <source>Nenhum destino ativo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingUsage.qml" line="57"/>
+        <source>1 destino ativo · %1 Mbps de upload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingUsage.qml" line="58"/>
+        <source>%1 destinos ativos · %2 Mbps de upload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingUsage.qml" line="67"/>
+        <source>A internet da igreja precisa de pelo menos %1 Mbps de upload livres para isso.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1944,12 +2359,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="204"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="205"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="208"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="209"/>
         <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2159,6 +2574,47 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/media/SlideDeck.cpp" line="77"/>
         <source>Não foi possível guardar a página %1 do PDF.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::StreamDestination</name>
+    <message>
+        <location filename="../src/core/StreamDestination.cpp" line="94"/>
+        <source>Informe a URL do servidor, começando com rtmp:// ou rtmps://.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamDestination.cpp" line="96"/>
+        <source>Falta a chave de transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::StreamingController</name>
+    <message>
+        <location filename="../src/controllers/StreamingController.cpp" line="116"/>
+        <source>%1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamingController.cpp" line="122"/>
+        <source>Nenhum destino de transmissão ligado. Configure em Ajustes › Transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamingController.cpp" line="138"/>
+        <source>YouTube</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamingController.cpp" line="139"/>
+        <source>Facebook Live</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamingController.cpp" line="140"/>
+        <source>RTMP personalizado</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

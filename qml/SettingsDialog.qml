@@ -1,0 +1,113 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+
+// Configurações (casca B do design/STYLE.md): seções à esquerda, página à direita.
+// As alterações valem na hora e vão para o preset quando ele for salvo.
+Popup {
+    id: dialog
+
+    property string page: "geral"
+    signal presetsRequested
+
+    modal: true
+    dim: true
+    padding: 0
+    anchors.centerIn: Overlay.overlay
+    width: Math.min(1120, (parent ? parent.width : 1120) - 48)
+    height: Math.min(780, (parent ? parent.height : 780) - 48)
+    closePolicy: Popup.CloseOnEscape
+
+    function openAt(key) {
+        if (key !== undefined && key.length > 0)
+            page = key
+        open()
+    }
+
+    ModalTracker { watched: dialog }
+    Overlay.modal: Rectangle { color: "#99000000" }
+
+    background: Rectangle {
+        radius: Theme.radiusWindow
+        color: Theme.panel
+        border.color: Theme.panelBorder
+    }
+
+    contentItem: ColumnLayout {
+        spacing: 0
+
+        DialogHeader {
+            Layout.fillWidth: true
+            title: qsTr("Configurações")
+            subtitle: qsTr("%1 · %2").arg(App.projectName).arg(App.formatLabel)
+            onCloseRequested: dialog.close()
+        }
+
+        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: 0
+
+            SettingsNav {
+                Layout.preferredWidth: 240
+                Layout.fillHeight: true
+                current: dialog.page
+                onChosen: key => {
+                    if (key === "presets") {
+                        dialog.close()
+                        dialog.presetsRequested()
+                    } else {
+                        dialog.page = key
+                    }
+                }
+            }
+
+            Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; color: Theme.panelBorder }
+
+            Flickable {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                contentHeight: body.height + 48
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: ScrollBar {}
+
+                Loader {
+                    id: body
+                    x: 28
+                    y: 24
+                    width: Math.min(parent.width - 56, 760)
+                    sourceComponent: dialog.page === "transmissao" ? streamingPage : generalPage
+                }
+            }
+        }
+
+        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 60
+            Layout.leftMargin: 20
+            Layout.rightMargin: 16
+
+            Text {
+                Layout.fillWidth: true
+                text: qsTr("Alterações aplicadas na hora. Salve o preset para guardar.")
+                color: Theme.textSecondary
+                font.family: Theme.sans
+                font.pixelSize: 12
+            }
+            TButton {
+                text: qsTr("Fechar")
+                onClicked: dialog.close()
+            }
+        }
+    }
+
+    Component { id: generalPage; SettingsGeneralPage {} }
+    Component { id: streamingPage; StreamingPage {} }
+}

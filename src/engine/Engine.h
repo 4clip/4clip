@@ -40,6 +40,20 @@ struct DeviceInfo
     QString name;
 };
 
+// Um destino pronto para transmitir: servidor, chave e qualidade já resolvidos.
+struct StreamTarget
+{
+    QString name;   // para mensagens ("YouTube")
+    QString server; // rtmp:// ou rtmps://
+    QString key;
+    int width = 1920;
+    int height = 1080;
+    int videoKbps = 6000;
+    int audioKbps = 160;
+    bool hardwareEncoder = true;
+    bool reconnect = true;
+};
+
 using DisplayId = int;
 inline constexpr DisplayId NoDisplay = 0;
 
@@ -137,7 +151,9 @@ public:
     // Pedidos. O estado real chega por recordingStateChanged/streamingStateChanged,
     // porque iniciar uma saída pode falhar (disco cheio, chave inválida, sem internet).
     virtual void setRecording(bool on) = 0;
+    // Transmite para os destinos de setStreamTargets (todos juntos). Ligar sem destinos falha.
     virtual void setStreaming(bool on) = 0;
+    virtual void setStreamTargets(const QList<StreamTarget> &targets) { Q_UNUSED(targets) }
 
     virtual void setAudioVolume(int channel, double db) = 0;
     virtual void setAudioMuted(int channel, bool muted) = 0;

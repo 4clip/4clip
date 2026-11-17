@@ -8,6 +8,7 @@
 #include "ObsProgramBus.h"
 #include "ObsRecorder.h"
 #include "ObsRuntime.h"
+#include "ObsStreamer.h"
 #include "ObsSourceFactory.h"
 #include "ObsThumbnails.h"
 
@@ -43,6 +44,7 @@ struct ObsEngine::Parts
     std::unique_ptr<ObsThumbnails> thumbnails;
     std::unique_ptr<ObsAudioMixer> audio;
     std::unique_ptr<ObsRecorder> recorder;
+    std::unique_ptr<ObsStreamer> streamer;
     os_cpu_usage_info_t *cpuUsage = nullptr;
 
     ~Parts()
@@ -109,6 +111,11 @@ bool ObsEngine::initialize(QString *error)
     m_obs->recorder = std::make_unique<ObsRecorder>([this](bool active, const QString &failure) {
         QMetaObject::invokeMethod(
             this, [this, active, failure] { reportRecordingState(active, failure); }, Qt::QueuedConnection);
+    });
+
+    m_obs->streamer = std::make_unique<ObsStreamer>([this](bool active, const QString &failure) {
+        QMetaObject::invokeMethod(
+            this, [this, active, failure] { reportStreamingState(active, failure); }, Qt::QueuedConnection);
     });
 
     m_obs->cpuUsage = os_cpu_usage_info_start();
@@ -254,9 +261,21 @@ void ObsEngine::setRecording(bool on)
 
 void ObsEngine::setStreaming(bool on)
 {
-    if (on)
-        emit errorOccurred(tr("A transmissão ainda não está disponível: os destinos e chaves entram na etapa 4."));
-    emit streamingStateChanged(false);
+    if (!on) {
+        m_obs->streamer->stop();
+        return;
+    }
+    QString error;
+    const bool started = m_obs->streamer->start(&error);
+    if (!error.isEmpty())
+        emit errorOccurred(error);
+    if (!started)
+        emit streamingStateChanged(false);
+}
+
+void ObsEngine::setStreamTargets(const QList<StreamTarget> &targets)
+{
+    m_obs->streamer->setTargets(targets);
 }
 
 void ObsEngine::setAudioVolume(int channel, double db)
@@ -310,6 +329,13 @@ void ObsEngine::reportRecordingState(bool active, const QString &error)
     if (!error.isEmpty())
         emit errorOccurred(error);
     emit recordingStateChanged(active);
+}
+
+void ObsEngine::reportStreamingState(bool active, const QString &error)
+{
+    if (!error.isEmpty())
+        emit errorOccurred(error);
+    emit streamingStateChanged(active);
 }
 
 void ObsEngine::publishStats()

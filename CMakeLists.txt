@@ -66,7 +66,6 @@ qt_add_qml_module(takeui
         qml/AddInputDialog.qml
         qml/PropertiesPanel.qml
         qml/GroupChips.qml
-        qml/SettingsPopup.qml
         qml/ModalState.qml
         qml/ModalTracker.qml
         qml/PlaylistForm.qml
@@ -84,6 +83,15 @@ qt_add_qml_module(takeui
         qml/PresetsFooter.qml
         qml/PresetsHome.qml
         qml/PresetsStart.qml
+        qml/SettingsDialog.qml
+        qml/SettingsGeneralPage.qml
+        qml/SettingsNav.qml
+        qml/StreamDestinationAdder.qml
+        qml/StreamDestinationCard.qml
+        qml/StreamKeyField.qml
+        qml/StreamQualityChoice.qml
+        qml/StreamingPage.qml
+        qml/StreamingUsage.qml
         qml/ImageTab.qml
         qml/PositionTab.qml
         qml/AudioTab.qml
@@ -110,6 +118,14 @@ qt_add_qml_module(takeui
         src/core/Placement.h
         src/core/Trigger.cpp
         src/core/Trigger.h
+        src/core/StreamDestination.cpp
+        src/core/StreamDestination.h
+        src/core/StreamSettings.cpp
+        src/core/StreamSettings.h
+        src/platform/MemorySecretStore.h
+        src/platform/SecretStore.h
+        src/platform/SystemSecretStore.cpp
+        src/platform/SystemSecretStore.h
         src/core/MissingMedia.cpp
         src/core/MissingMedia.h
         src/core/ProjectSerializer.cpp
@@ -157,6 +173,8 @@ qt_add_qml_module(takeui
         src/controllers/SwitcherController.cpp
         src/controllers/PresetsController.cpp
         src/controllers/PresetsController.h
+        src/controllers/StreamingController.cpp
+        src/controllers/StreamingController.h
         src/controllers/SwitcherController.h
         src/controllers/TriggerController.cpp
         src/controllers/TriggerController.h
@@ -185,6 +203,7 @@ target_include_directories(takeui PUBLIC
     src/models
     src/controllers
     src/presets
+    src/platform
     src/display
     src/app
 )
@@ -194,6 +213,11 @@ target_link_libraries(takeui PUBLIC
     Qt6::QuickControls2
     Qt6::Pdf
 )
+
+if(APPLE)
+    target_sources(takeui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h)
+    target_link_libraries(takeui PUBLIC "-framework Security" "-framework CoreFoundation")
+endif()
 
 take_set_compiler_options(takeui)
 
@@ -223,6 +247,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsRuntime.cpp
         src/obs/ObsSequencePlayer.cpp
         src/obs/ObsSourceFactory.cpp
+        src/obs/ObsStreamer.cpp
         src/obs/ObsThumbnails.cpp
     )
     add_library(takeobs STATIC
@@ -242,6 +267,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsRuntime.h
         src/obs/ObsSequencePlayer.h
         src/obs/ObsSourceFactory.h
+        src/obs/ObsStreamer.h
         src/obs/ObsThumbnails.h
     )
     # No macOS os cabeçalhos da libobs usam o tipo `id` do Objective-C.

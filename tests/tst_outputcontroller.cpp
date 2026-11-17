@@ -1,5 +1,7 @@
 #include "FakeEngine.h"
+#include "MemorySecretStore.h"
 #include "OutputController.h"
+#include "StreamingController.h"
 
 #include <QSignalSpy>
 #include <QTest>
@@ -11,7 +13,36 @@ class TestOutputController : public QObject
 {
     Q_OBJECT
 
+private:
+    FakeEngine *engine = nullptr;
+    MemorySecretStore secrets;
+    StreamingController *streaming = nullptr;
+    OutputController *output = nullptr;
+
+    // Um destino do YouTube pronto para transmitir (com chave).
+    QString addReadyYouTube()
+    {
+        const QString id = streaming->addDestination(QStringLiteral("youtube"));
+        streaming->setKey(id, QStringLiteral("abcd-1234"));
+        return id;
+    }
+
 private slots:
+    void init()
+    {
+        engine = new FakeEngine(this);
+        secrets = MemorySecretStore();
+        streaming = new StreamingController(&secrets, this);
+        output = new OutputController(engine, streaming, this);
+    }
+
+    void cleanup()
+    {
+        delete output;
+        delete streaming;
+        delete engine;
+    }
+
     void formatsElapsedTime_data()
     {
         QTest::addColumn<int>("seconds");
@@ -31,48 +62,104 @@ private slots:
 
     void recordingAndStreamingAreIndependent()
     {
-        FakeEngine engine;
-        OutputController output(&engine);
+        addReadyYouTube();
 
-        output.toggleRecording();
-        QVERIFY(output.recording());
-        QVERIFY(engine.recording);
-        QVERIFY(!output.streaming());
+        output->toggleRecording();
+        QVERIFY(output->recording());
+        QVERIFY(engine->recording);
+        QVERIFY(!output->streaming());
 
-        output.toggleStreaming();
-        QVERIFY(engine.streaming);
+        output->toggleStreaming();
+        QVERIFY(engine->streaming);
 
-        output.toggleRecording();
-        QVERIFY(!engine.recording);
-        QVERIFY(output.streaming());
+        output->toggleRecording();
+        QVERIFY(!engine->recording);
+        QVERIFY(output->streaming());
     }
 
     void outputThatFailsToStartIsNotShownAsActive()
     {
-        FakeEngine engine;
-        engine.acceptOutputs = false;
-        OutputController output(&engine);
-        QSignalSpy spy(&output, &OutputController::recordingChanged);
+        engine->acceptOutputs = false;
+        QSignalSpy spy(output, &OutputController::recordingChanged);
 
-        output.toggleRecording();
+        output->toggleRecording();
 
-        QVERIFY(engine.recording);      // o pedido chegou ao motor
-        QVERIFY(!output.recording());   // mas o REC não acende sem confirmação
+        QVERIFY(engine->recording);      // o pedido chegou ao motor
+        QVERIFY(!output->recording());   // mas o REC não acende sem confirmação
         QCOMPARE(spy.count(), 0);
     }
 
     void fullscreenOutputNotifiesOnlyOnChange()
     {
-        FakeEngine engine;
-        OutputController output(&engine);
-        QSignalSpy spy(&output, &OutputController::fullscreenOutputChanged);
+        QSignalSpy spy(output, &OutputController::fullscreenOutputChanged);
 
-        output.setFullscreenOutput(false);
+        output->setFullscreenOutput(false);
         QCOMPARE(spy.count(), 0);
 
-        output.toggleFullscreenOutput();
-        QVERIFY(output.fullscreenOutput());
+        output->toggleFullscreenOutput();
+        QVERIFY(output->fullscreenOutput());
         QCOMPARE(spy.count(), 1);
+    }
+
+    void streamingWithoutDestinationIsRefusedBeforeTheEngine()
+    {
+        QSignalSpy failed(output, &OutputController::failed);
+
+        output->toggleStreaming();
+
+        QVERIFY(!engine->streaming);
+        QCOMPARE(failed.size(), 1);
+        QVERIFY(!failed.first().first().toString().isEmpty());
+    }
+
+    void destinationWithoutKeyBlocksStreaming()
+    {
+        streaming->addDestination(QStringLiteral("youtube"));
+        QSignalSpy failed(output, &OutputController::failed);
+
+        output->toggleStreaming();
+
+        QVERIFY(!engine->streaming);
+        QCOMPARE(failed.size(), 1);
+        QVERIFY(failed.first().first().toString().contains(QStringLiteral("YouTube")));
+    }
+
+    void readyDestinationGoesToTheEngineWithKeyAndQuality()
+    {
+        const QString id = addReadyYouTube();
+        streaming->updateDestination(id, {{QStringLiteral("quality"), QStringLiteral("medium")}});
+
+        output->toggleStreaming();
+
+        QVERIFY(engine->streaming);
+        QCOMPARE(engine->streamTargets.size(), 1);
+        const StreamTarget &target = engine->streamTargets.first();
+        QCOMPARE(target.key, QStringLiteral("abcd-1234"));
+        QVERIFY(target.server.startsWith(QStringLiteral("rtmp://")));
+        QCOMPARE(target.height, 720);
+        QCOMPARE(target.videoKbps, 3500);
+    }
+
+    void recordWithStreamStartsRecordingToo()
+    {
+        addReadyYouTube();
+        streaming->setRecordWithStream(true);
+
+        output->toggleStreaming();
+
+        QVERIFY(engine->streaming);
+        QVERIFY(engine->recording);
+    }
+
+    void stoppingStreamDoesNotNeedDestinations()
+    {
+        const QString id = addReadyYouTube();
+        output->toggleStreaming();
+        streaming->removeDestination(id);
+
+        output->toggleStreaming();
+
+        QVERIFY(!engine->streaming);
     }
 };
 

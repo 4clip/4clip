@@ -1,14 +1,16 @@
 #include "OutputController.h"
 
 #include "Logging.h"
+#include "StreamingController.h"
 
 namespace take {
 
-OutputController::OutputController(Engine *engine, QObject *parent)
+OutputController::OutputController(Engine *engine, StreamingController *streaming, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
+    , m_streamingConfig(streaming)
 {
-    Q_ASSERT(engine);
+    Q_ASSERT(engine && streaming);
     // O estado mostrado é o que o motor confirma, não o que foi pedido.
     connect(engine, &Engine::recordingStateChanged, this, &OutputController::applyRecordingState);
     connect(engine, &Engine::streamingStateChanged, this, &OutputController::applyStreamingState);
@@ -35,7 +37,25 @@ void OutputController::toggleRecording()
 void OutputController::toggleStreaming()
 {
     qCInfo(lcOutput) << "Pedido de transmissão:" << !m_streaming;
-    m_engine->setStreaming(!m_streaming);
+    if (m_streaming)
+        m_engine->setStreaming(false);
+    else
+        startStreaming();
+}
+
+// Só pede ao motor quando todos os destinos ligados estão prontos (servidor e chave).
+void OutputController::startStreaming()
+{
+    QString error;
+    const QList<StreamTarget> targets = m_streamingConfig->targets(&error);
+    if (targets.isEmpty()) {
+        emit failed(error);
+        return;
+    }
+    m_engine->setStreamTargets(targets);
+    m_engine->setStreaming(true);
+    if (m_streamingConfig->recordWithStream() && !m_recording)
+        m_engine->setRecording(true);
 }
 
 void OutputController::applyRecordingState(bool active)

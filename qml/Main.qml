@@ -140,7 +140,7 @@ ApplicationWindow {
         FooterBar {
             Layout.fillWidth: true
             onAddInputRequested: addDialog.openForNew(App.currentGroup)
-            onSettingsRequested: settings.open()
+            onSettingsRequested: settings.openAt("")
         }
     }
 
@@ -164,10 +164,13 @@ ApplicationWindow {
         onActivated: presetsHome.open()
     }
 
-    SettingsPopup { id: settings }
+    SettingsDialog {
+        id: settings
+        onPresetsRequested: presetsHome.open()
+    }
 
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
-    //   --open=add-input[:Tipo]   --open=settings   --open=properties:<id do input>[:aba]
+    //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
@@ -182,8 +185,8 @@ ApplicationWindow {
                 if (kind !== undefined && InputKind[kind] !== undefined)
                     addDialog.chooseKind(InputKind[kind])
             }
-            else if (argument === "--open=settings")
-                settings.open()
+            else if (argument.startsWith("--open=settings"))
+                settings.openAt(argument.split(":")[1])
             else if (argument === "--open=presets")
                 presetsHome.open()
             else if (argument === "--open=save-preset")

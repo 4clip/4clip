@@ -43,6 +43,7 @@ public:
     void setFadeToBlack(bool on) override;
     void setRecording(bool on) override;
     void setStreaming(bool on) override;
+    void setStreamTargets(const QList<StreamTarget> &targets) override;
     void setAudioVolume(int channel, double db) override;
     void setAudioMuted(int channel, bool muted) override;
 
@@ -63,6 +64,7 @@ private:
 
     void finishTransition();
     void reportRecordingState(bool active, const QString &error);
+    void reportStreamingState(bool active, const QString &error);
     void publishStats();
     void publishThumbnails();
     QString recordingPath() const;

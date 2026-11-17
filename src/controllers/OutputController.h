@@ -9,6 +9,8 @@
 
 namespace take {
 
+class StreamingController;
+
 // Saídas: gravação, transmissão e program em tela cheia no telão.
 // Gravar e transmitir são pedidos ao motor; o estado só muda quando o motor confirma.
 class OutputController : public QObject
@@ -24,7 +26,8 @@ class OutputController : public QObject
     Q_PROPERTY(bool fullscreenOutput READ fullscreenOutput WRITE setFullscreenOutput NOTIFY fullscreenOutputChanged)
 
 public:
-    explicit OutputController(Engine *engine, QObject *parent = nullptr);
+    // `streaming` dá os destinos na hora de transmitir.
+    OutputController(Engine *engine, StreamingController *streaming, QObject *parent = nullptr);
 
     bool recording() const { return m_recording; }
     bool streaming() const { return m_streaming; }
@@ -44,13 +47,17 @@ signals:
     void streamingChanged();
     void elapsedChanged();
     void fullscreenOutputChanged();
+    // Pedido recusado antes de chegar ao motor (ex.: destino sem chave).
+    void failed(const QString &message);
 
 private:
     void tick();
     void applyRecordingState(bool active);
     void applyStreamingState(bool active);
+    void startStreaming();
 
     QPointer<Engine> m_engine;
+    StreamingController *m_streamingConfig = nullptr;
     QTimer m_clock;
     bool m_recording = false;
     bool m_streaming = false;

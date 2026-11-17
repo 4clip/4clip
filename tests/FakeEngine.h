@@ -66,6 +66,15 @@ public:
         if (acceptOutputs)
             emit streamingStateChanged(on);
     }
+    void setStreamTargets(const QList<StreamTarget> &targets) override { streamTargets = targets; }
+
+    bool supportsDisplays() const override { return displays; }
+    DisplayId createDisplay(WId, QSize, DisplayTarget) override
+    {
+        liveDisplays.append(++lastDisplay);
+        return lastDisplay;
+    }
+    void destroyDisplay(DisplayId display) override { liveDisplays.removeAll(display); }
     void setAudioVolume(int channel, double db) override { volumeCalls.append({channel, db}); }
     void setAudioMuted(int channel, bool muted) override { muteCalls.append({channel, muted}); }
 
@@ -96,6 +105,10 @@ public:
     bool fadeToBlack = false;
     bool recording = false;
     bool streaming = false;
+    QList<StreamTarget> streamTargets;
+    bool displays = false; // true: finge desenhar em janelas nativas
+    DisplayId lastDisplay = NoDisplay;
+    QList<DisplayId> liveDisplays;
     // false simula uma saída que não consegue iniciar (disco cheio, sem internet).
     bool acceptOutputs = true;
 };
