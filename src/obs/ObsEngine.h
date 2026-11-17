@@ -44,6 +44,7 @@ public:
     void setRecording(bool on) override;
     void setStreaming(bool on) override;
     void setStreamTargets(const QList<StreamTarget> &targets) override;
+    void setRecordingTarget(const RecordingTarget &target) override;
     void setAudioVolume(int channel, double db) override;
     void setAudioMuted(int channel, bool muted) override;
 
@@ -67,14 +68,13 @@ private:
     void reportStreamingState(bool active, const QString &error);
     void publishStats();
     void publishThumbnails();
-    QString recordingPath() const;
     static bool devicesDisabled();
     static Input withoutDevicesIfRequested(Input input);
     static Project withoutDevicesIfRequested(Project project);
 
     std::unique_ptr<Parts> m_obs;
     VideoFormat m_format;
-    QString m_projectName;
+    RecordingTarget m_recordingTarget;
     InputId m_preview = NoInput;
     QTimer m_progressTimer;
     QTimer m_statsTimer;

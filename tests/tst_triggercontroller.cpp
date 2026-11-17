@@ -2,12 +2,14 @@
 #include "InputModel.h"
 #include "MemorySecretStore.h"
 #include "OutputController.h"
+#include "RecordingController.h"
 #include "StreamingController.h"
 #include "OverlayController.h"
 #include "SwitcherController.h"
 #include "TriggerController.h"
 
 #include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTest>
 
 using namespace take;
@@ -62,6 +64,8 @@ private:
     TriggerController *triggers = nullptr;
     MemorySecretStore secrets;
     StreamingController *streaming = nullptr;
+    RecordingController *recordingConfig = nullptr;
+    QTemporaryDir recordingDir;
 
     void setTriggers(InputId id, const QList<Trigger> &list)
     {
@@ -80,7 +84,9 @@ private slots:
         switcher->reset(Pulpit, Hymn);
         overlays = new OverlayController(engine, inputs, this);
         streaming = new StreamingController(&secrets, this);
-        output = new OutputController(engine, streaming, this);
+        recordingConfig = new RecordingController([] { return QStringLiteral("Culto"); }, {}, this);
+        recordingConfig->update({{QStringLiteral("folder"), recordingDir.path()}});
+        output = new OutputController(engine, streaming, recordingConfig, this);
         triggers = new TriggerController(inputs, switcher, overlays, output, this);
     }
 
@@ -89,6 +95,7 @@ private slots:
         delete triggers;
         delete output;
         delete streaming;
+        delete recordingConfig;
         delete overlays;
         delete switcher;
         delete inputs;

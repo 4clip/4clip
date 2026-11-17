@@ -54,6 +54,22 @@ struct StreamTarget
     bool reconnect = true;
 };
 
+// Gravação pronta para o motor: arquivo, codec e divisão já resolvidos.
+struct RecordingTarget
+{
+    enum class Codec { H264, Hevc, ProRes };
+
+    QString path;        // primeiro arquivo
+    QString folder;
+    QString namePattern; // para as partes seguintes: {data} e {hora} ainda por trocar
+    QString extension;   // "mp4" | "mov"
+    Codec codec = Codec::H264;
+    int videoKbps = 12000;
+    int audioKbps = 160;
+    int splitSeconds = 0;   // 0 = não divide por tempo
+    int splitMegabytes = 0; // 0 = não divide por tamanho
+};
+
 using DisplayId = int;
 inline constexpr DisplayId NoDisplay = 0;
 
@@ -150,7 +166,9 @@ public:
 
     // Pedidos. O estado real chega por recordingStateChanged/streamingStateChanged,
     // porque iniciar uma saída pode falhar (disco cheio, chave inválida, sem internet).
+    // Grava no destino de setRecordingTarget (o último recebido).
     virtual void setRecording(bool on) = 0;
+    virtual void setRecordingTarget(const RecordingTarget &target) { Q_UNUSED(target) }
     // Transmite para os destinos de setStreamTargets (todos juntos). Ligar sem destinos falha.
     virtual void setStreaming(bool on) = 0;
     virtual void setStreamTargets(const QList<StreamTarget> &targets) { Q_UNUSED(targets) }

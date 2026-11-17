@@ -9,6 +9,7 @@
 
 namespace take {
 
+class RecordingController;
 class StreamingController;
 
 // Saídas: gravação, transmissão e program em tela cheia no telão.
@@ -26,8 +27,9 @@ class OutputController : public QObject
     Q_PROPERTY(bool fullscreenOutput READ fullscreenOutput WRITE setFullscreenOutput NOTIFY fullscreenOutputChanged)
 
 public:
-    // `streaming` dá os destinos na hora de transmitir.
-    OutputController(Engine *engine, StreamingController *streaming, QObject *parent = nullptr);
+    // `streaming` dá os destinos na hora de transmitir; `recording`, o arquivo ao gravar.
+    OutputController(Engine *engine, StreamingController *streaming, RecordingController *recording,
+                     QObject *parent = nullptr);
 
     bool recording() const { return m_recording; }
     bool streaming() const { return m_streaming; }
@@ -55,9 +57,11 @@ private:
     void applyRecordingState(bool active);
     void applyStreamingState(bool active);
     void startStreaming();
+    void startRecording();
 
     QPointer<Engine> m_engine;
     StreamingController *m_streamingConfig = nullptr;
+    RecordingController *m_recordingConfig = nullptr;
     QTimer m_clock;
     bool m_recording = false;
     bool m_streaming = false;

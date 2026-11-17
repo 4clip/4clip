@@ -189,6 +189,7 @@ QByteArray toJson(const Project &project)
         {QStringLiteral("inputs"), inputs},
         {QStringLiteral("audio"), audioToJson(project.audioChannels)},
         {QStringLiteral("streaming"), QJsonObject::fromVariantMap(project.streaming.toMap())},
+        {QStringLiteral("recording"), QJsonObject::fromVariantMap(project.recording.toMap())},
         {QStringLiteral("program"), project.program},
         {QStringLiteral("preview"), project.preview},
         {QStringLiteral("overlays"), overlaysToJson(project)},
@@ -218,6 +219,7 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     readInputs(root.value(QStringLiteral("inputs")).toArray(), &result, warnings);
     result.audioChannels = audioFromJson(root.value(QStringLiteral("audio")).toArray());
     result.streaming = StreamSettings::fromMap(root.value(QStringLiteral("streaming")).toObject().toVariantMap());
+    result.recording = RecordingSettings::fromMap(root.value(QStringLiteral("recording")).toObject().toVariantMap());
     result.program = root.value(QStringLiteral("program")).toInt(NoInput);
     result.preview = root.value(QStringLiteral("preview")).toInt(NoInput);
     readOverlays(root.value(QStringLiteral("overlays")).toArray(), &result);

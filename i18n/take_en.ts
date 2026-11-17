@@ -185,6 +185,14 @@
     </message>
 </context>
 <context>
+    <name>ConfirmDialog</name>
+    <message>
+        <location filename="../qml/ConfirmDialog.qml" line="13"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DeviceForm</name>
     <message>
         <location filename="../qml/DeviceForm.qml" line="14"/>
@@ -278,102 +286,102 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>FooterBar</name>
     <message>
-        <location filename="../qml/FooterBar.qml" line="27"/>
+        <location filename="../qml/FooterBar.qml" line="30"/>
         <source>+  Input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="35"/>
+        <location filename="../qml/FooterBar.qml" line="38"/>
         <source>Ajustes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="37"/>
+        <location filename="../qml/FooterBar.qml" line="40"/>
         <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="43"/>
+        <location filename="../qml/FooterBar.qml" line="46"/>
         <source>●  Gravar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="52"/>
+        <location filename="../qml/FooterBar.qml" line="55"/>
         <source>●  Transmitir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="61"/>
+        <location filename="../qml/FooterBar.qml" line="64"/>
         <source>MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="67"/>
+        <location filename="../qml/FooterBar.qml" line="70"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="71"/>
+        <location filename="../qml/FooterBar.qml" line="74"/>
         <source>Monitor 2 · telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="71"/>
+        <location filename="../qml/FooterBar.qml" line="74"/>
         <source>Janela (só 1 monitor)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="72"/>
+        <location filename="../qml/FooterBar.qml" line="75"/>
         <source>Desligada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="76"/>
+        <location filename="../qml/FooterBar.qml" line="79"/>
         <source>Desligar tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="76"/>
+        <location filename="../qml/FooterBar.qml" line="79"/>
         <source>Mostrar o program em tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="81"/>
+        <location filename="../qml/FooterBar.qml" line="84"/>
         <source>Playlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="101"/>
+        <location filename="../qml/FooterBar.qml" line="104"/>
         <source>Overlay %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="102"/>
+        <location filename="../qml/FooterBar.qml" line="105"/>
         <source>Vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="106"/>
+        <location filename="../qml/FooterBar.qml" line="109"/>
         <source>Tirar overlay %1 do ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="106"/>
+        <location filename="../qml/FooterBar.qml" line="109"/>
         <source>Overlay %1 vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="112"/>
+        <location filename="../qml/FooterBar.qml" line="115"/>
         <source>FTB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="117"/>
+        <location filename="../qml/FooterBar.qml" line="120"/>
         <source>Voltar a imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="117"/>
+        <location filename="../qml/FooterBar.qml" line="120"/>
         <source>Fade to black</source>
         <translation type="unfinished"></translation>
     </message>
@@ -739,6 +747,46 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/Main.qml" line="101"/>
         <source>NO TELÃO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="159"/>
+        <source>Parar a gravação?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="160"/>
+        <source>A gravação está em %1. Parar agora fecha o arquivo; uma nova gravação começa outro arquivo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="162"/>
+        <source>Continuar gravando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="163"/>
+        <source>Parar a gravação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="169"/>
+        <source>Encerrar a transmissão?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="170"/>
+        <source>Vocês estão ao vivo há %1. Encerrar desliga a transmissão em todos os destinos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="172"/>
+        <source>Continuar ao vivo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="173"/>
+        <source>Encerrar transmissão</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1418,6 +1466,261 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>RecordingDiskCard</name>
+    <message>
+        <location filename="../qml/RecordingDiskCard.qml" line="33"/>
+        <source>Espaço em disco</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingDiskCard.qml" line="43"/>
+        <source>A pasta das gravações não está disponível. Se ela fica num disco externo, confira se ele está conectado, ou escolha outra pasta.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingDiskCard.qml" line="52"/>
+        <source>%1 · %2 GB livres de %3 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingDiskCard.qml" line="62"/>
+        <source>Cabem cerca de %1 h. Pouco para um culto longo: libere espaço ou use outro disco.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingDiskCard.qml" line="63"/>
+        <source>Cabem cerca de %1 h. Dá para alguns cultos: copie as gravações para um HD externo toda semana.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingDiskCard.qml" line="64"/>
+        <source>Cabem cerca de %1 h. Sobra espaço para vários cultos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingDiskCard.qml" line="74"/>
+        <source>Gravações recentes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingDiskCard.qml" line="95"/>
+        <source>Abrir pasta</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RecordingFileFields</name>
+    <message>
+        <location filename="../qml/RecordingFileFields.qml" line="18"/>
+        <location filename="../qml/RecordingFileFields.qml" line="24"/>
+        <location filename="../qml/RecordingFileFields.qml" line="34"/>
+        <source>Pasta das gravações</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingFileFields.qml" line="38"/>
+        <source>Escolher pasta…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingFileFields.qml" line="43"/>
+        <source>Padrão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingFileFields.qml" line="52"/>
+        <location filename="../qml/RecordingFileFields.qml" line="61"/>
+        <source>Nome do arquivo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingFileFields.qml" line="53"/>
+        <source>{preset} vira o nome do preset, {data} a data e {hora} a hora em que a gravação começou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingFileFields.qml" line="54"/>
+        <source>Exemplo: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingFileFields.qml" line="68"/>
+        <source>Inserir:</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RecordingPage</name>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="28"/>
+        <source>Gravação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="36"/>
+        <source>Grava o program, o que vai ao ar, num arquivo no computador. Vale a partir da próxima gravação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="46"/>
+        <source>Gravação do program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="50"/>
+        <source>Qualidade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="51"/>
+        <source>Ocupa %1 GB por hora de culto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="56"/>
+        <source>Alta · H.264 · 12 Mbps (recomendado)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="57"/>
+        <source>Econômica · H.264 · 6 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="58"/>
+        <source>Alta eficiência · HEVC · 8 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="59"/>
+        <source>Edição · ProRes 422 Proxy · 45 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="61"/>
+        <source>Qualidade da gravação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="68"/>
+        <source>Formato</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="69"/>
+        <source>MP4 abre em qualquer computador e celular. MOV é melhor para editar no Final Cut ou DaVinci.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="70"/>
+        <source>ProRes só grava em MOV.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="78"/>
+        <source>MP4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="86"/>
+        <source>MOV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="109"/>
+        <source>MultiCorder e replay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="113"/>
+        <source>MultiCorder (ISO)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="114"/>
+        <source>Grava cada câmera marcada em seu próprio arquivo, sem transições nem textos. Ideal para editar a pregação depois.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="120"/>
+        <source>Replay (últimos segundos)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="121"/>
+        <source>Guarda sempre os últimos segundos do program para salvar um momento com um atalho, como um batismo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RecordingSplitField</name>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="13"/>
+        <source>Dividir arquivo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="14"/>
+        <source>Dividir protege a gravação: se o computador travar, você perde só o último pedaço. Os arquivos emendam sem cortes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="21"/>
+        <source>Não dividir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="22"/>
+        <source>Por tamanho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="23"/>
+        <source>Por tempo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="38"/>
+        <source>A cada 2 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="38"/>
+        <source>A cada 4 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="39"/>
+        <source>A cada 10 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="41"/>
+        <source>Tamanho de cada parte</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="48"/>
+        <source>A cada 15 minutos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="48"/>
+        <source>A cada 30 minutos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="49"/>
+        <source>A cada 60 minutos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingSplitField.qml" line="51"/>
+        <source>Duração de cada parte</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SequenceControls</name>
     <message>
         <location filename="../qml/SequenceControls.qml" line="59"/>
@@ -1448,12 +1751,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="99"/>
+        <location filename="../qml/SettingsDialog.qml" line="100"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="105"/>
+        <location filename="../qml/SettingsDialog.qml" line="106"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2359,12 +2662,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="205"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="206"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="209"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="210"/>
         <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2538,6 +2841,19 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
         <source>Exemplo</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::RecordingController</name>
+    <message>
+        <location filename="../src/controllers/RecordingController.cpp" line="115"/>
+        <source>Não foi possível abrir a pasta %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/RecordingController.cpp" line="130"/>
+        <source>Não foi possível gravar na pasta %1. Escolha outra em Ajustes › Gravação.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

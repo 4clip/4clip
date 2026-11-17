@@ -92,6 +92,10 @@ qt_add_qml_module(takeui
         qml/StreamQualityChoice.qml
         qml/StreamingPage.qml
         qml/StreamingUsage.qml
+        qml/RecordingDiskCard.qml
+        qml/RecordingFileFields.qml
+        qml/RecordingPage.qml
+        qml/RecordingSplitField.qml
         qml/ImageTab.qml
         qml/PositionTab.qml
         qml/AudioTab.qml
@@ -118,6 +122,8 @@ qt_add_qml_module(takeui
         src/core/Placement.h
         src/core/Trigger.cpp
         src/core/Trigger.h
+        src/core/RecordingSettings.cpp
+        src/core/RecordingSettings.h
         src/core/StreamDestination.cpp
         src/core/StreamDestination.h
         src/core/StreamSettings.cpp
@@ -173,6 +179,8 @@ qt_add_qml_module(takeui
         src/controllers/SwitcherController.cpp
         src/controllers/PresetsController.cpp
         src/controllers/PresetsController.h
+        src/controllers/RecordingController.cpp
+        src/controllers/RecordingController.h
         src/controllers/StreamingController.cpp
         src/controllers/StreamingController.h
         src/controllers/SwitcherController.h

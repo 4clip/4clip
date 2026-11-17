@@ -11,11 +11,29 @@ namespace take {
 
 namespace {
 
-constexpr int VideoBitrateKbps = 12000; // 1080p30 com folga para câmeras em movimento
-constexpr int AudioBitrateKbps = 160;
+// MP4/MOV fragmentado: o arquivo continua tocável mesmo se o computador travar no meio.
+constexpr const char *Fragmented = "movflags=frag_keyframe+empty_moov+delay_moov";
+// ProRes 422 Proxy ('apco') no encoder ProRes da VideoToolbox.
+constexpr long long ProResProxy = 0x6170636F;
 
-// MP4 fragmentado: o arquivo continua tocável mesmo se o computador travar no meio.
-constexpr const char *FragmentedMp4 = "movflags=frag_keyframe+empty_moov+delay_moov";
+// Nosso padrão de nome para o formato da libobs nas partes seguintes da gravação dividida.
+QString obsFormat(QString pattern)
+{
+    pattern.replace(QLatin1String("%"), QLatin1String("%%"));
+    pattern.replace(QLatin1String("{data}"), QLatin1String("%CCYY-%MM-%DD"));
+    pattern.replace(QLatin1String("{hora}"), QLatin1String("%hh-%mm-%ss"));
+    return pattern;
+}
+
+const char *codecName(RecordingTarget::Codec codec)
+{
+    switch (codec) {
+    case RecordingTarget::Codec::H264: return "h264";
+    case RecordingTarget::Codec::Hevc: return "hevc";
+    case RecordingTarget::Codec::ProRes: return "prores";
+    }
+    return "h264";
+}
 
 QString tr(const char *text)
 {
@@ -40,11 +58,11 @@ ObsRecorder::~ObsRecorder()
         obs_output_force_stop(m_output);
 }
 
-bool ObsRecorder::start(const QString &filePath, QString *error)
+bool ObsRecorder::start(const RecordingTarget &target, QString *error)
 {
     if (active())
         return true;
-    if (!prepareEncoders(error))
+    if (!prepareEncoders(target, error))
         return false;
 
     if (!m_output) {
@@ -58,10 +76,7 @@ bool ObsRecorder::start(const QString &filePath, QString *error)
         signal_handler_connect(handler, "stop", onStopped, this);
     }
 
-    OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_string(settings, "path", filePath.toUtf8().constData());
-    obs_data_set_string(settings, "muxer_settings", FragmentedMp4);
-    obs_output_update(m_output, settings);
+    configureMuxer(target);
     obs_output_set_video_encoder(m_output, m_video);
     obs_output_set_audio_encoder(m_output, m_audio, 0);
 
@@ -70,8 +85,26 @@ bool ObsRecorder::start(const QString &filePath, QString *error)
         *error = tr("A gravação não iniciou: %1").arg(reason ? QString::fromUtf8(reason) : tr("motivo desconhecido"));
         return false;
     }
-    qCInfo(lcOutput) << "Gravando em" << filePath;
+    qCInfo(lcOutput) << "Gravando em" << target.path;
     return true;
+}
+
+void ObsRecorder::configureMuxer(const RecordingTarget &target)
+{
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_string(settings, "path", target.path.toUtf8().constData());
+    obs_data_set_string(settings, "muxer_settings", Fragmented);
+    const bool split = target.splitSeconds > 0 || target.splitMegabytes > 0;
+    obs_data_set_bool(settings, "split_file", split);
+    obs_data_set_int(settings, "max_time_sec", target.splitSeconds);
+    obs_data_set_int(settings, "max_size_mb", target.splitMegabytes);
+    // Nome das partes seguintes, gerado pela libobs com a hora de cada parte.
+    obs_data_set_string(settings, "directory", target.folder.toUtf8().constData());
+    obs_data_set_string(settings, "format", obsFormat(target.namePattern).toUtf8().constData());
+    obs_data_set_string(settings, "extension", target.extension.toUtf8().constData());
+    obs_data_set_bool(settings, "allow_spaces", true);
+    obs_data_set_bool(settings, "allow_overwrite", false);
+    obs_output_update(m_output, settings);
 }
 
 void ObsRecorder::stop()
@@ -99,14 +132,21 @@ void ObsRecorder::onStopped(void *data, calldata_t *params)
     recorder->m_onState(false, error);
 }
 
-bool ObsRecorder::prepareEncoders(QString *error)
+bool ObsRecorder::prepareEncoders(const RecordingTarget &target, QString *error)
 {
+    if (m_video && (m_codec != target.codec || m_videoKbps != target.videoKbps))
+        m_video = nullptr;
     if (!m_video) {
-        // Encoder de hardware da Apple quando existe; x264 (CPU) como reserva.
-        const QString id = firstEncoder({"com.apple.videotoolbox.videoencoder.ave.avc", "obs_x264"});
+        const QString id = encoderFor(target.codec);
         OBSDataAutoRelease settings = obs_data_create();
-        obs_data_set_int(settings, "bitrate", VideoBitrateKbps);
-        obs_data_set_string(settings, "rate_control", "CBR");
+        if (target.codec == RecordingTarget::Codec::ProRes) {
+            obs_data_set_int(settings, "codec_type", ProResProxy);
+        } else {
+            obs_data_set_int(settings, "bitrate", target.videoKbps);
+            obs_data_set_string(settings, "rate_control", "CBR");
+        }
+        m_codec = target.codec;
+        m_videoKbps = target.videoKbps;
         m_video = obs_video_encoder_create(id.toUtf8().constData(), "Take · vídeo", settings, nullptr);
         if (m_video)
             obs_encoder_set_video(m_video, obs_get_video());
@@ -114,16 +154,35 @@ bool ObsRecorder::prepareEncoders(QString *error)
     if (!m_audio) {
         const QString id = firstEncoder({"CoreAudio_AAC", "ffmpeg_aac"});
         OBSDataAutoRelease settings = obs_data_create();
-        obs_data_set_int(settings, "bitrate", AudioBitrateKbps);
+        obs_data_set_int(settings, "bitrate", target.audioKbps);
         m_audio = obs_audio_encoder_create(id.toUtf8().constData(), "Take · áudio", settings, 0, nullptr);
         if (m_audio)
             obs_encoder_set_audio(m_audio, obs_get_audio());
     }
     if (!m_video || !m_audio) {
-        *error = tr("Nenhum encoder de vídeo ou áudio disponível para gravar.");
+        *error = tr("Nenhum encoder de vídeo ou áudio disponível para gravar neste formato.");
         return false;
     }
     return true;
+}
+
+// Encoder do codec pedido, de preferência o de hardware da Apple (VideoToolbox).
+QString ObsRecorder::encoderFor(RecordingTarget::Codec codec)
+{
+    QString fallback;
+    const char *id = nullptr;
+    for (size_t index = 0; obs_enum_encoder_types(index, &id); ++index) {
+        const char *encoderCodec = obs_get_encoder_codec(id);
+        if (obs_get_encoder_type(id) != OBS_ENCODER_VIDEO || !encoderCodec
+            || qstrcmp(encoderCodec, codecName(codec)) != 0)
+            continue;
+        const QString candidate = QString::fromUtf8(id);
+        if (candidate.contains(QLatin1String("videotoolbox")))
+            return candidate;
+        if (fallback.isEmpty())
+            fallback = candidate;
+    }
+    return fallback;
 }
 
 QString ObsRecorder::firstEncoder(std::initializer_list<const char *> candidates)

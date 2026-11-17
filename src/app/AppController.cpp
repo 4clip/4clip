@@ -14,6 +14,7 @@
 #include "OverlayController.h"
 #include "PerformanceStats.h"
 #include "PresetsController.h"
+#include "RecordingController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
 #include "SecretStore.h"
@@ -50,7 +51,8 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_overlays(new OverlayController(engine, m_inputs, this))
     , m_secrets(makeSystemSecretStore())
     , m_streaming(new StreamingController(m_secrets.get(), this))
-    , m_output(new OutputController(engine, m_streaming, this))
+    , m_recording(new RecordingController([this] { return m_projectName; }, {}, this))
+    , m_output(new OutputController(engine, m_streaming, m_recording, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
@@ -79,6 +81,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);
     connect(m_output, &OutputController::failed, this, &AppController::showError);
+    connect(m_recording, &RecordingController::failed, this, &AppController::showError);
 
     // Textos traduzidos no C++ e lidos pelo QML precisam avisar quando o idioma muda.
     connect(m_language, &LanguageController::changed, this, [this] {
@@ -119,6 +122,7 @@ void AppController::openProject(const Project &project)
     m_groups->setGroups(project.groups);
     m_audio->setChannels(project.audioChannels);
     m_streaming->reset(project.streaming);
+    m_recording->reset(project.recording);
     m_engine->loadProject(project);
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
@@ -142,6 +146,7 @@ Project AppController::currentProject() const
     project.preview = m_switcher->previewId();
     project.overlays = m_overlays->channels();
     project.streaming = m_streaming->settings();
+    project.recording = m_recording->settings();
     return project;
 }
 

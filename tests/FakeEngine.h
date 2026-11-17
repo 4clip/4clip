@@ -67,6 +67,7 @@ public:
             emit streamingStateChanged(on);
     }
     void setStreamTargets(const QList<StreamTarget> &targets) override { streamTargets = targets; }
+    void setRecordingTarget(const RecordingTarget &target) override { recordingTarget = target; }
 
     bool supportsDisplays() const override { return displays; }
     DisplayId createDisplay(WId, QSize, DisplayTarget) override
@@ -106,6 +107,7 @@ public:
     bool recording = false;
     bool streaming = false;
     QList<StreamTarget> streamTargets;
+    RecordingTarget recordingTarget;
     bool displays = false; // true: finge desenhar em janelas nativas
     DisplayId lastDisplay = NoDisplay;
     QList<DisplayId> liveDisplays;

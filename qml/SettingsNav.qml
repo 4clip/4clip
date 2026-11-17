@@ -20,7 +20,7 @@ Rectangle {
         { title: qsTr("Saída"), items: [
             { key: "transmissao", label: qsTr("Transmissão"), available: true },
             { key: "contas", label: qsTr("Contas conectadas"), available: false, stage: "etapa 4" },
-            { key: "gravacao", label: qsTr("Gravação"), available: false, stage: "etapa 4" },
+            { key: "gravacao", label: qsTr("Gravação"), available: true },
             { key: "saidas", label: qsTr("Saídas externas e multiview"), available: false, stage: "etapa 4" } ] },
         { title: qsTr("Controle"), items: [
             { key: "atalhos", label: qsTr("Atalhos e controladores"), available: false, stage: "etapa 4" },

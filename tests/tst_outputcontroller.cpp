@@ -1,9 +1,11 @@
 #include "FakeEngine.h"
 #include "MemorySecretStore.h"
 #include "OutputController.h"
+#include "RecordingController.h"
 #include "StreamingController.h"
 
 #include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTest>
 
 using namespace take;
@@ -17,6 +19,8 @@ private:
     FakeEngine *engine = nullptr;
     MemorySecretStore secrets;
     StreamingController *streaming = nullptr;
+    RecordingController *recording = nullptr;
+    QTemporaryDir recordingDir;
     OutputController *output = nullptr;
 
     // Um destino do YouTube pronto para transmitir (com chave).
@@ -33,13 +37,16 @@ private slots:
         engine = new FakeEngine(this);
         secrets = MemorySecretStore();
         streaming = new StreamingController(&secrets, this);
-        output = new OutputController(engine, streaming, this);
+        recording = new RecordingController([] { return QStringLiteral("Culto"); }, {}, this);
+        recording->update({{QStringLiteral("folder"), recordingDir.path()}});
+        output = new OutputController(engine, streaming, recording, this);
     }
 
     void cleanup()
     {
         delete output;
         delete streaming;
+        delete recording;
         delete engine;
     }
 
@@ -149,6 +156,26 @@ private slots:
 
         QVERIFY(engine->streaming);
         QVERIFY(engine->recording);
+    }
+
+    void recordingGoesToTheEngineWithAFreshFile()
+    {
+        output->toggleRecording();
+
+        QVERIFY(engine->recording);
+        QVERIFY(engine->recordingTarget.path.startsWith(recordingDir.path()));
+        QVERIFY(engine->recordingTarget.path.endsWith(QStringLiteral(".mp4")));
+    }
+
+    void recordingInAnUnusableFolderIsRefused()
+    {
+        recording->update({{QStringLiteral("folder"), QStringLiteral("/dev/null/Take")}});
+        QSignalSpy failed(output, &OutputController::failed);
+
+        output->toggleRecording();
+
+        QVERIFY(!engine->recording);
+        QCOMPARE(failed.size(), 1);
     }
 
     void stoppingStreamDoesNotNeedDestinations()

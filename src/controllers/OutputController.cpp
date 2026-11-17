@@ -1,16 +1,19 @@
 #include "OutputController.h"
 
 #include "Logging.h"
+#include "RecordingController.h"
 #include "StreamingController.h"
 
 namespace take {
 
-OutputController::OutputController(Engine *engine, StreamingController *streaming, QObject *parent)
+OutputController::OutputController(Engine *engine, StreamingController *streaming, RecordingController *recording,
+                                   QObject *parent)
     : QObject(parent)
     , m_engine(engine)
     , m_streamingConfig(streaming)
+    , m_recordingConfig(recording)
 {
-    Q_ASSERT(engine && streaming);
+    Q_ASSERT(engine && streaming && recording);
     // O estado mostrado é o que o motor confirma, não o que foi pedido.
     connect(engine, &Engine::recordingStateChanged, this, &OutputController::applyRecordingState);
     connect(engine, &Engine::streamingStateChanged, this, &OutputController::applyStreamingState);
@@ -31,7 +34,10 @@ void OutputController::setFullscreenOutput(bool on)
 void OutputController::toggleRecording()
 {
     qCInfo(lcOutput) << "Pedido de gravação:" << !m_recording;
-    m_engine->setRecording(!m_recording);
+    if (m_recording)
+        m_engine->setRecording(false);
+    else
+        startRecording();
 }
 
 void OutputController::toggleStreaming()
@@ -55,7 +61,20 @@ void OutputController::startStreaming()
     m_engine->setStreamTargets(targets);
     m_engine->setStreaming(true);
     if (m_streamingConfig->recordWithStream() && !m_recording)
-        m_engine->setRecording(true);
+        startRecording();
+}
+
+// Arquivo novo a cada gravação (nome com data e hora), na pasta das Configurações.
+void OutputController::startRecording()
+{
+    QString error;
+    const RecordingTarget target = m_recordingConfig->target(&error);
+    if (target.path.isEmpty()) {
+        emit failed(error);
+        return;
+    }
+    m_engine->setRecordingTarget(target);
+    m_engine->setRecording(true);
 }
 
 void OutputController::applyRecordingState(bool active)

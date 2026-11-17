@@ -12,10 +12,7 @@
 #include "ObsSourceFactory.h"
 #include "ObsThumbnails.h"
 
-#include <QDateTime>
 #include <QStringList>
-#include <QDir>
-#include <QStandardPaths>
 
 #include <util/platform.h>
 
@@ -131,7 +128,6 @@ QString ObsEngine::name() const
 void ObsEngine::loadProject(const Project &requested)
 {
     const Project project = withoutDevicesIfRequested(requested);
-    m_projectName = project.name;
     if (project.format.width != m_format.width || project.format.height != m_format.height
         || !qFuzzyCompare(project.format.fps, m_format.fps)) {
         QString error;
@@ -253,7 +249,7 @@ void ObsEngine::setRecording(bool on)
         return;
     }
     QString error;
-    if (!m_obs->recorder->start(recordingPath(), &error)) {
+    if (!m_obs->recorder->start(m_recordingTarget, &error)) {
         emit errorOccurred(error);
         emit recordingStateChanged(false);
     }
@@ -271,6 +267,11 @@ void ObsEngine::setStreaming(bool on)
         emit errorOccurred(error);
     if (!started)
         emit streamingStateChanged(false);
+}
+
+void ObsEngine::setRecordingTarget(const RecordingTarget &target)
+{
+    m_recordingTarget = target;
 }
 
 void ObsEngine::setStreamTargets(const QList<StreamTarget> &targets)
@@ -381,14 +382,6 @@ Project ObsEngine::withoutDevicesIfRequested(Project project)
     for (AudioChannel &channel : project.audioChannels)
         channel.device.clear();
     return project;
-}
-
-QString ObsEngine::recordingPath() const
-{
-    const QString folder = QStandardPaths::writableLocation(QStandardPaths::MoviesLocation) + QStringLiteral("/Take");
-    QDir().mkpath(folder);
-    const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss"));
-    return QStringLiteral("%1/%2 %3.mp4").arg(folder, m_projectName, stamp);
 }
 
 } // namespace take

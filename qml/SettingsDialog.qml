@@ -81,7 +81,8 @@ Popup {
                     x: 28
                     y: 24
                     width: Math.min(parent.width - 56, 760)
-                    sourceComponent: dialog.page === "transmissao" ? streamingPage : generalPage
+                    sourceComponent: dialog.page === "transmissao" ? streamingPage
+                                   : dialog.page === "gravacao" ? recordingPage : generalPage
                 }
             }
         }
@@ -110,4 +111,5 @@ Popup {
 
     Component { id: generalPage; SettingsGeneralPage {} }
     Component { id: streamingPage; StreamingPage {} }
+    Component { id: recordingPage; RecordingPage {} }
 }

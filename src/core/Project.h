@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Input.h"
+#include "RecordingSettings.h"
 #include "StreamSettings.h"
 
 #include <QColor>
@@ -54,6 +55,7 @@ struct Project
     QList<Input> inputs;
     QList<AudioChannel> audioChannels;
     StreamSettings streaming; // sem as chaves: elas ficam no cofre do sistema
+    RecordingSettings recording;
 
     InputId program = NoInput;
     InputId preview = NoInput;
