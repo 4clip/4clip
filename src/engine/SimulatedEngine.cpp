@@ -195,6 +195,15 @@ void SimulatedEngine::removeInput(InputId input)
         emit isoRecordingStateChanged(false);
 }
 
+void SimulatedEngine::setRecording(bool on)
+{
+    const bool closing = m_recording && !on;
+    m_recording = on;
+    if (closing && !m_recordingPath.isEmpty())
+        emit recordingFileClosed(m_recordingPath);
+    emit recordingStateChanged(on);
+}
+
 void SimulatedEngine::startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &)
 {
     m_isoInputs.clear();

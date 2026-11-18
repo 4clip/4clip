@@ -5,6 +5,7 @@
 #include <QHash>
 #include <QObject>
 #include <QPointer>
+#include <QStringList>
 #include <QTimer>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
@@ -61,6 +62,9 @@ signals:
     void timeChanged();
     void inputsChanged();
     void failed(const QString &message);
+    // O MultiCorder parou: os arquivos ISO desta partida estão fechados (os que o motor não
+    // chegou a criar também vêm; quem usa confere se existem).
+    void recorded(const QStringList &paths);
 
 private:
     void watchInputs();
@@ -85,6 +89,7 @@ private:
     QTimer m_clock;
     QList<InputId> m_marks;          // as marcas que a lista mostra (inputsChanged só se mudam)
     QHash<InputId, QString> m_names; // nomes dos inputs na partida, para os avisos de falha
+    QStringList m_files;             // arquivos da partida, avisados por `recorded` ao parar
     bool m_active = false;
     bool m_startedWithRecording = false;
     int m_seconds = 0;

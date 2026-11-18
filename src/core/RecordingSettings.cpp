@@ -195,6 +195,8 @@ QVariantMap RecordingSettings::toMap() const
         {QStringLiteral("splitGigabytes"), splitGigabytes},
         {QStringLiteral("splitMinutes"), splitMinutes},
     };
+    if (!cloudDestination.isEmpty())
+        map.insert(QStringLiteral("cloudDestination"), cloudDestination);
     multiCorder.writeTo(map);
     return map;
 }
@@ -209,6 +211,7 @@ RecordingSettings RecordingSettings::fromMap(const QVariantMap &map)
     settings.split = valueOf(SplitNames, map.value(QStringLiteral("split")), settings.split);
     settings.splitGigabytes = map.value(QStringLiteral("splitGigabytes"), settings.splitGigabytes).toInt();
     settings.splitMinutes = map.value(QStringLiteral("splitMinutes"), settings.splitMinutes).toInt();
+    settings.cloudDestination = map.value(QStringLiteral("cloudDestination")).toString();
     settings.multiCorder = MultiCorderSettings::fromMap(map);
     return settings;
 }

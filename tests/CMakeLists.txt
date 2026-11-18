@@ -67,6 +67,7 @@ take_add_test(tst_uploadqueue)
 take_add_test(tst_bandwidthlimiter)
 take_add_test(tst_cloudupload)
 take_add_test(tst_driveupload)
+take_add_test(tst_cloudfeed)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

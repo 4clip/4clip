@@ -184,7 +184,7 @@ private slots:
             (QStringList {QStringLiteral("stream"), QStringLiteral("recording"), QStringLiteral("input"),
                 QStringLiteral("overlay"), QStringLiteral("church"), QStringLiteral("project"),
                 QStringLiteral("system")}));
-        QCOMPARE(events, 17); // 15 do Take + hymn.changed e bible.changed esperando um plugin
+        QCOMPARE(events, 19); // 17 do Take (com os do envio para a nuvem) + hymn.changed e bible.changed esperando um plugin
         QVERIFY(!WebhookEvents::isKnown(QStringLiteral("hymn.changed")));
         QVERIFY(!WebhookCatalog().isAvailable(QStringLiteral("hymn.changed")));
         QVERIFY(WebhookEvents::find(QStringLiteral("stream.started"))->available());

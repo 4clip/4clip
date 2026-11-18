@@ -55,6 +55,12 @@ struct UploadJob
     // 30 min, 1 h…
     static qint64 retryDelayMs(int attempt);
 
+    // Nomes gravados na fila e mostrados à tela/webhooks: "program", "iso", "replay";
+    // "pending", "uploading", "paused", "uploaded", "failed".
+    static QString kindName(Kind kind);
+    static QString stateName(State state);
+    QString fileName() const;
+
     QJsonObject toJson() const;
     static std::optional<UploadJob> fromJson(const QJsonObject &json);
 };

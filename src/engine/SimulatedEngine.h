@@ -35,8 +35,10 @@ public:
     void setTransitionPosition(TransitionKind kind, double position) override;
     void setOverlay(int, InputId) override {}
     void setFadeToBlack(bool) override {}
-    // Sem saídas reais: confirma o pedido na hora.
-    void setRecording(bool on) override { emit recordingStateChanged(on); }
+    // Sem saídas reais: confirma o pedido na hora. Nenhum arquivo é criado, mas o fim avisa o
+    // caminho pedido como fechado (quem envia para a nuvem confere se ele existe).
+    void setRecording(bool on) override;
+    void setRecordingTarget(const RecordingTarget &target) override { m_recordingPath = target.path; }
     void setStreaming(bool on) override { emit streamingStateChanged(on); }
     // MultiCorder e replay só de estado: nenhum arquivo é criado (o replay "salvo" avisa o
     // caminho pedido, para a interface mostrar o aviso).
@@ -74,6 +76,8 @@ private:
     int m_transitionMs = 0;
     bool m_replayBuffer = false;
     QList<InputId> m_isoInputs; // inputs com ISO gravando (só o estado)
+    QString m_recordingPath;
+    bool m_recording = false;
     QList<Meter> m_meters;
     QHash<InputId, SequenceCursor> m_sequences;
 };

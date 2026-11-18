@@ -342,9 +342,27 @@ A gravação continua no disco local; o envio vem depois, de um arquivo fechado 
   relógio e a agenda injetáveis. Testes: `tst_sigv4`, `tst_s3upload` e `tst_cloudupload` (S3 falso
   em 127.0.0.1, `tests/FakeS3Server.h`), `tst_driveupload` (Google falso em 127.0.0.1, OAuth e
   Drive, `tests/FakeGoogleServer.h`), `tst_uploadqueue`, `tst_bandwidthlimiter`.
-- Falta (próximas etapas): sinal do motor para cada parte fechada da gravação
-  dividida, ligação no `AppController` (`App.cloudUpload`), destino por preset, webhook
-  `recording.uploaded`, aviso na tela e a seção "Enviar para a nuvem" em Configurações › Gravação.
+- Ligação com o resto do Take: o motor avisa `Engine::recordingFileClosed(path)` para cada parte
+  que a gravação dividida fecha e para o último arquivo ao parar sem erro (no `ObsRecorder`, o
+  sinal `file_changed` da `ffmpeg_muxer`, calldata `next_file`: o anterior é o que fechou; o
+  `ObsEngine` espera 3 s antes de avisar a parte, porque o ffmpeg-mux ainda termina de escrevê-la).
+  O `MultiCorderController` avisa `recorded(paths)` ao parar. `CloudUploadFeed`
+  (`src/controllers`) leva essas gravações, os replays salvos (`replaySaved`) e o estado da
+  transmissão (`OutputController::streaming`) ao `CloudUploadController`, com o preset aberto e o
+  destino que ele escolheu (`RecordingSettings::cloudDestination`: vazio = o deste computador,
+  `s3`, `drive` ou `none`; presets antigos não têm o campo). Só entra na fila o que o envio
+  ligado aceita (program sempre; ISO e replay pelas opções) e com o destino pronto.
+- Tela (`App.cloudUpload`): `settings`/`update(fields)` (`CloudSettings::toMap`/`withFields`),
+  `saveS3Secret`, `testConnection` (+ `testing`, `connectionTested`), `status` (ready, disabled,
+  streaming, paused), `pause`/`resume` do operador (`UploadGate::Reason::Paused`),
+  `chooseDriveFolder`, `retry`/`remove`, `destinationProblem`; `uploads` é o `UploadQueueModel`
+  (`dataChanged` só com os papéis que mudaram) e `google` o `GoogleAccountController` (conectar,
+  desconectar, listar e criar pastas; pasta criada vira o destino). Avisos: `notice` vai para
+  `App.notice` (enviado ou desistiu); webhooks `recording.uploaded` (arquivo, tipo, preset,
+  tamanho, provedor e balde/chave do S3 ou pasta/id/link do Drive) e `recording.upload_failed`
+  (com o erro), por `CloudWebhookEvents`. A fila fica em `AppData/cloud/uploads.json` (com
+  `TAKE_SETTINGS`, numa pasta ao lado do .ini) e continua ao abrir. Teste: `tst_cloudfeed`.
+- Falta (etapa 4): a seção "Enviar para a nuvem" em Configurações › Gravação.
 
 ## Atalhos de teclado
 

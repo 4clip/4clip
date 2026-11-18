@@ -21,7 +21,61 @@ const QString DeleteLocalDaysKey = QStringLiteral("cloud/deleteLocalDays");
 const QString S3Key = QStringLiteral("cloud/s3");
 const QString DriveKey = QStringLiteral("cloud/drive");
 
+// Chaves da tela (CloudSettings::toMap).
+const QString MapEnabled = QStringLiteral("enabled");
+const QString MapDestination = QStringLiteral("destination");
+const QString MapIso = QStringLiteral("uploadIso");
+const QString MapReplay = QStringLiteral("uploadReplay");
+const QString MapOnlyWhenNotStreaming = QStringLiteral("onlyWhenNotStreaming");
+const QString MapBandwidth = QStringLiteral("bandwidthKbps");
+const QString MapDeleteLocal = QStringLiteral("deleteLocal");
+const QString MapDeleteLocalDays = QStringLiteral("deleteLocalDays");
+const QString MapS3 = QStringLiteral("s3");
+const QString MapDrive = QStringLiteral("drive");
+
+QVariantMap merged(QVariantMap base, const QVariantMap &fields)
+{
+    for (auto it = fields.cbegin(); it != fields.cend(); ++it)
+        base.insert(it.key(), it.value());
+    return base;
+}
+
 } // namespace
+
+QVariantMap CloudSettings::toMap() const
+{
+    return {
+        {MapEnabled, enabled},
+        {MapDestination, destinationId},
+        {MapIso, uploadIso},
+        {MapReplay, uploadReplay},
+        {MapOnlyWhenNotStreaming, onlyWhenNotStreaming},
+        {MapBandwidth, bandwidthKbps},
+        {MapDeleteLocal, deleteLocal.enabled},
+        {MapDeleteLocalDays, deleteLocal.days},
+        {MapS3, s3.toMap()},
+        {MapDrive, drive.toMap()},
+    };
+}
+
+CloudSettings CloudSettings::withFields(const QVariantMap &fields) const
+{
+    const QVariantMap map = merged(toMap(), fields);
+    CloudSettings result = *this;
+    result.enabled = map.value(MapEnabled).toBool();
+    const QString destination = map.value(MapDestination).toString();
+    if (isDestination(destination))
+        result.destinationId = destination;
+    result.uploadIso = map.value(MapIso).toBool();
+    result.uploadReplay = map.value(MapReplay).toBool();
+    result.onlyWhenNotStreaming = map.value(MapOnlyWhenNotStreaming).toBool();
+    result.bandwidthKbps = std::clamp(map.value(MapBandwidth).toInt(), 0, MaxBandwidthKbps);
+    result.deleteLocal = {map.value(MapDeleteLocal).toBool(), std::max(1, map.value(MapDeleteLocalDays).toInt())};
+    result.s3 = S3Config::fromMap(merged(s3.toMap(), fields.value(MapS3).toMap()));
+    result.s3.secretKey = s3.secretKey;
+    result.drive = DriveConfig::fromMap(merged(drive.toMap(), fields.value(MapDrive).toMap()));
+    return result;
+}
 
 bool CloudSettings::shouldUpload(UploadJob::Kind kind) const
 {

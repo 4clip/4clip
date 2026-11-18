@@ -58,12 +58,18 @@ public:
     void setTransitionPosition(TransitionKind, double position) override { manualPositions.append(position); }
     void setOverlay(int slot, InputId input) override { overlayCalls.append({slot, input}); }
     void setFadeToBlack(bool on) override { fadeToBlack = on; }
+    // Parar avisa o arquivo de setRecordingTarget como fechado (o último da gravação).
     void setRecording(bool on) override
     {
+        const bool closing = recording && !on;
         recording = on;
+        if (closing && acceptOutputs && !recordingTarget.path.isEmpty())
+            emit recordingFileClosed(recordingTarget.path);
         if (acceptOutputs)
             emit recordingStateChanged(on);
     }
+    // A gravação dividida fechou uma parte (por tempo ou tamanho).
+    void closeRecordingPart(const QString &path) { emit recordingFileClosed(path); }
     void setStreaming(bool on) override
     {
         streaming = on;

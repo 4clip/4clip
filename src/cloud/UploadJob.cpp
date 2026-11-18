@@ -1,5 +1,6 @@
 #include "UploadJob.h"
 
+#include <QFileInfo>
 #include <QUuid>
 
 #include <algorithm>
@@ -80,6 +81,21 @@ qint64 UploadJob::retryDelayMs(int attempt)
 {
     const auto index = static_cast<std::size_t>(std::clamp<int>(attempt - 1, 0, RetryDelaysMs.size() - 1));
     return RetryDelaysMs.at(index);
+}
+
+QString UploadJob::kindName(Kind kind)
+{
+    return KindNames.at(static_cast<std::size_t>(kind));
+}
+
+QString UploadJob::stateName(State state)
+{
+    return StateNames.at(static_cast<std::size_t>(state));
+}
+
+QString UploadJob::fileName() const
+{
+    return QFileInfo(filePath).fileName();
 }
 
 QJsonObject UploadJob::toJson() const

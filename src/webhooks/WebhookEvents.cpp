@@ -55,6 +55,16 @@ const QList<WebhookEventInfo> Events {
     event("recording.stopped", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Gravação parada"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando a gravação termina e o arquivo é fechado."),
         R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","duration_s":5520,"size_mb":3980})"),
+    event("recording.uploaded", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Gravação enviada para a nuvem"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um arquivo gravado termina de subir para a nuvem e é conferido."),
+        R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","kind":"program",)"
+        R"("preset":"Evento de domingo","size_bytes":3980000000,"size_mb":3980,"provider":"drive",)"
+        R"("folder":"Gravações","file_id":"1AbCdEf","link":"https://drive.google.com/file/d/1AbCdEf/view"})"),
+    event("recording.upload_failed", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Falha no envio para a nuvem"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando o envio de um arquivo gravado desiste depois das tentativas automáticas."),
+        R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","kind":"program",)"
+        R"("preset":"Evento de domingo","size_bytes":3980000000,"size_mb":3980,"provider":"s3",)"
+        R"("error":"O S3 respondeu 403."})"),
     event("input.program", "input", QT_TRANSLATE_NOOP("WebhookEvents", "Input entrou no ar"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um input vai para o program (Cut, Fade ou atalho)."),
         R"({"input":{"id":4,"number":1,"name":"Câmera Púlpito","type":"camera"},)"

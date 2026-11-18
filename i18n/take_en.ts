@@ -6399,86 +6399,106 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="58"/>
-        <source>Input entrou no ar</source>
+        <source>Gravação enviada para a nuvem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="59"/>
-        <source>Quando um input vai para o program (Cut, Fade ou atalho).</source>
+        <source>Quando um arquivo gravado termina de subir para a nuvem e é conferido.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="63"/>
-        <source>Input no preview</source>
+        <source>Falha no envio para a nuvem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="64"/>
-        <source>Quando um input é colocado no preview.</source>
+        <source>Quando o envio de um arquivo gravado desiste depois das tentativas automáticas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="66"/>
-        <source>Input adicionado</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="67"/>
-        <source>Quando um input novo é criado no projeto.</source>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="68"/>
+        <source>Input entrou no ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="69"/>
-        <source>Input removido</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="70"/>
-        <source>Quando um input é excluído do projeto.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="72"/>
-        <source>Overlay ligado</source>
+        <source>Quando um input vai para o program (Cut, Fade ou atalho).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="73"/>
-        <source>Quando um overlay (1 a 4) entra na tela.</source>
+        <source>Input no preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="75"/>
-        <source>Overlay desligado</source>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="74"/>
+        <source>Quando um input é colocado no preview.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="76"/>
+        <source>Input adicionado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="77"/>
+        <source>Quando um input novo é criado no projeto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="79"/>
+        <source>Input removido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="80"/>
+        <source>Quando um input é excluído do projeto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="82"/>
+        <source>Overlay ligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="83"/>
+        <source>Quando um overlay (1 a 4) entra na tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="85"/>
+        <source>Overlay desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="86"/>
         <source>Quando um overlay sai da tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="95"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="105"/>
         <source>Hino ou estrofe mudou</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="96"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="106"/>
         <source>Quando o hinário troca de hino ou de estrofe.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="98"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="108"/>
         <source>Versículo mudou</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="99"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="109"/>
         <source>Quando a Bíblia mostra outra passagem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="78"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
         <source>Preset aberto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6488,37 +6508,37 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="79"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="89"/>
         <source>Quando um preset é carregado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="81"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="91"/>
         <source>Preset salvo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="82"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="92"/>
         <source>Quando o preset é salvo, manual ou automaticamente.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="84"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="94"/>
         <source>Take aberto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="85"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="95"/>
         <source>Quando o programa termina de iniciar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="87"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="97"/>
         <source>Alerta de desempenho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="98"/>
         <source>Quando quadros começam a ser perdidos ou a CPU passa de 90%.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7063,13 +7083,24 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::CloudUploadController</name>
     <message>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="87"/>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="112"/>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="167"/>
         <source>Escolha um destino de nuvem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="91"/>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="173"/>
         <source>Conexão funcionando.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="215"/>
+        <source>Gravação enviada para a nuvem: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="221"/>
+        <source>Não foi possível enviar %1 para a nuvem: %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7464,17 +7495,17 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::MultiCorderController</name>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="142"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="143"/>
         <source>Nenhum input marcado para o MultiCorder. Marque os inputs em Ajustes › Gravação.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="234"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="240"/>
         <source>um input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="235"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="241"/>
         <source>MultiCorder: %1 não está gravando (%2).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7972,7 +8003,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="223"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="232"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
     </message>

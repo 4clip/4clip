@@ -1,5 +1,6 @@
 #include "WebhookEventSource.h"
 
+#include "CloudWebhookEvents.h"
 #include "SwitcherWebhookEvents.h"
 
 #include <utility>
@@ -15,6 +16,10 @@ WebhookEventSource::WebhookEventSource(Parts parts, QObject *parent)
     connect(m_switcher, &SwitcherWebhookEvents::occurred, this, &WebhookEventSource::occurred);
     connect(m_output, &OutputWebhookEvents::occurred, this, &WebhookEventSource::occurred);
     connect(m_system, &SystemWebhookEvents::occurred, this, &WebhookEventSource::occurred);
+    if (parts.cloud) {
+        m_cloud = new CloudWebhookEvents(parts.cloud, this);
+        connect(m_cloud, &CloudWebhookEvents::occurred, this, &WebhookEventSource::occurred);
+    }
 }
 
 void WebhookEventSource::beginProjectChange()

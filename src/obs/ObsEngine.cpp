@@ -124,10 +124,7 @@ bool ObsEngine::initialize(QString *error)
         QMetaObject::invokeMethod(
             this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
     });
-    m_obs->recorder = std::make_unique<ObsRecorder>(m_obs->encoders, [this](bool active, const QString &failure) {
-        QMetaObject::invokeMethod(
-            this, [this, active, failure] { reportRecordingState(active, failure); }, Qt::QueuedConnection);
-    });
+    m_obs->recorder = std::make_unique<ObsRecorder>(m_obs->encoders, ObsRecorder::reportingTo(this));
 
     m_obs->streamer = std::make_unique<ObsStreamer>([this](bool active, const QString &failure) {
         QMetaObject::invokeMethod(
@@ -475,13 +472,6 @@ void ObsEngine::finishTransition()
     m_progressTimer.stop();
     emit transitionProgress(1.0);
     emit transitionFinished();
-}
-
-void ObsEngine::reportRecordingState(bool active, const QString &error)
-{
-    if (!error.isEmpty())
-        emit errorOccurred(error);
-    emit recordingStateChanged(active);
 }
 
 void ObsEngine::reportStreamingState(bool active, const QString &error)

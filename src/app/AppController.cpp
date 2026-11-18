@@ -4,6 +4,9 @@
 #include "AppPreferencesController.h"
 #include "AudioModel.h"
 #include "AudioSettingsController.h"
+#include "CloudClock.h"
+#include "CloudUploadController.h"
+#include "CloudUploadFeed.h"
 #include "DisplayHost.h"
 #include "ThumbnailHost.h"
 #include "Engine.h"
@@ -51,6 +54,7 @@
 #include <QCoreApplication>
 #include <QFileInfo>
 #include <QJSEngine>
+#include <QNetworkAccessManager>
 #include <QSettings>
 #include <QStandardPaths>
 
@@ -68,16 +72,16 @@ QSettings *createSettings(QObject *parent)
     return path.isEmpty() ? new QSettings(parent) : new QSettings(path, QSettings::IniFormat, parent);
 }
 
-// Histórico das entregas de webhook. Com TAKE_SETTINGS, numa pasta ao lado do .ini (capturas e
-// testes manuais não sujam o histórico de quem usa o Take).
-QString webhookHistoryFile()
+// Arquivo de dados do Take (histórico dos webhooks, fila de envio). Com TAKE_SETTINGS, numa
+// pasta ao lado do .ini (capturas e testes manuais não sujam os dados de quem usa o Take).
+QString dataFile(const QString &area, const QString &name)
 {
     const QString settings = qEnvironmentVariable("TAKE_SETTINGS");
     const QString folder = settings.isEmpty()
-        ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/webhooks")
+        ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QLatin1Char('/') + area
         : QFileInfo(settings).absolutePath() + QLatin1Char('/') + QFileInfo(settings).completeBaseName()
-            + QStringLiteral("-webhooks");
-    return folder + QStringLiteral("/deliveries.json");
+            + QLatin1Char('-') + area;
+    return folder + QLatin1Char('/') + name;
 }
 
 } // namespace
@@ -139,6 +143,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     m_api = new ApiController(
         {m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay}},
         this);
+    createCloudUpload(engine);
     createWebhooks(engine);
 
     // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra.
@@ -161,6 +166,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(m_multiCorder, &MultiCorderController::failed, this, &AppController::showError);
     connect(m_replay, &ReplayController::failed, this, &AppController::showError);
     connect(m_replay, &ReplayController::saved, this, &AppController::showNotice);
+    connect(m_cloudUpload, &CloudUploadController::notice, this, &AppController::showNotice);
 
     // Textos traduzidos no C++ e lidos pelo QML precisam avisar quando o idioma muda.
     connect(m_language, &LanguageController::changed, this, [this] {
@@ -173,6 +179,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_api->retranslate();
         m_webhooks->retranslate();
         m_videoSettings->retranslate();
+        m_cloudUpload->retranslate();
         emit languageChanged();
     });
 }
@@ -183,6 +190,7 @@ AppController::~AppController()
     m_triggers->setWebhooks(nullptr);
     delete m_webhookEvents;
     delete m_webhooks;
+    delete m_cloudUpload; // antes do relógio dele (m_cloudClock)
     if (s_instance == this)
         s_instance = nullptr;
 }
@@ -312,7 +320,7 @@ void AppController::createWebhooks(Engine *engine)
     const QString version = QCoreApplication::applicationVersion();
     const auto projectName = [this] { return m_projectName; };
     m_webhooks = new WebhookController({m_settings, m_secrets.get(), m_inputs, m_webhookScheduler.get(),
-                                        webhookHistoryFile(), projectName, version},
+                                        dataFile(QStringLiteral("webhooks"), QStringLiteral("deliveries.json")), projectName, version},
                                        this);
     WebhookEventSource::Parts parts;
     parts.state = m_api->state();
@@ -320,6 +328,7 @@ void AppController::createWebhooks(Engine *engine)
     parts.switcher = m_switcher;
     parts.output = {engine, m_output, m_streaming, m_videoSettings, [] { return QDateTime::currentDateTime(); }};
     parts.system = {engine, m_presets, m_stats, m_inputs, projectName, version};
+    parts.cloud = m_cloudUpload;
     m_webhookEvents = new WebhookEventSource(std::move(parts), this);
     connect(m_webhookEvents, &WebhookEventSource::occurred, m_webhooks, &WebhookController::publish);
     m_triggers->setWebhooks(m_webhooks);
@@ -327,6 +336,21 @@ void AppController::createWebhooks(Engine *engine)
     // Agora, e não pela fila de eventos: o main abre o preset de início antes do laço de
     // eventos, e app.started precisa sair antes do preset.loaded dele.
     m_webhookEvents->announceStartup();
+}
+
+// Envio das gravações para a nuvem: opções deste computador, fila persistente (retoma ao abrir)
+// e o que alimenta a fila (gravações fechadas, ISO, replay, transmissão no ar).
+void AppController::createCloudUpload(Engine *engine)
+{
+    m_cloudClock = std::make_unique<QtCloudClock>();
+    CloudUploadController::Dependencies dependencies;
+    dependencies.settings = m_settings;
+    dependencies.secrets = m_secrets.get();
+    dependencies.network = new QNetworkAccessManager(this);
+    dependencies.clock = m_cloudClock.get();
+    dependencies.queueFile = dataFile(QStringLiteral("cloud"), QStringLiteral("uploads.json"));
+    m_cloudUpload = new CloudUploadController(dependencies, this);
+    new CloudUploadFeed({engine, m_output, m_multiCorder, m_recording, m_cloudUpload}, this);
 }
 
 // Do mais importante ao menos: program, overlays (do 1 ao 4), preview.

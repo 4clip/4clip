@@ -345,6 +345,8 @@ qt_add_qml_module(takeui
         src/models/MultiviewModel.h
         src/models/RundownModel.cpp
         src/models/RundownModel.h
+        src/models/UploadQueueModel.cpp
+        src/models/UploadQueueModel.h
         src/models/WebhookDeliveryModel.cpp
         src/models/WebhookDeliveryModel.h
         src/models/WebhookModel.cpp
@@ -375,6 +377,8 @@ qt_add_qml_module(takeui
         src/cloud/FileChunkReader.h
         src/cloud/FileDigest.cpp
         src/cloud/FileDigest.h
+        src/cloud/GoogleAccountController.cpp
+        src/cloud/GoogleAccountController.h
         src/cloud/GoogleApp.cpp
         src/cloud/GoogleApp.h
         src/cloud/LocalCleanup.cpp
@@ -435,6 +439,8 @@ qt_add_qml_module(takeui
         src/controllers/OverlayController.h
         src/controllers/AudioSettingsController.cpp
         src/controllers/AudioSettingsController.h
+        src/controllers/CloudUploadFeed.cpp
+        src/controllers/CloudUploadFeed.h
         src/controllers/PerformanceStats.cpp
         src/controllers/PerformanceStats.h
         src/controllers/SwitcherController.cpp
@@ -534,6 +540,8 @@ qt_add_qml_module(takeui
         src/api/HttpApiServer.h
         src/api/WebSocketApiServer.cpp
         src/api/WebSocketApiServer.h
+        src/webhooks/CloudWebhookEvents.cpp
+        src/webhooks/CloudWebhookEvents.h
         src/webhooks/DeliveryHistory.cpp
         src/webhooks/DeliveryHistory.h
         src/webhooks/OutputWebhookEvents.cpp

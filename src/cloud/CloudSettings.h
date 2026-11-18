@@ -6,6 +6,7 @@
 #include "UploadJob.h"
 
 #include <QString>
+#include <QVariantMap>
 
 class QSettings;
 
@@ -14,11 +15,18 @@ namespace take {
 class SecretStore;
 
 // Envio para a nuvem: opções deste computador (QSettings), não do preset. O preset só pode
-// escolher outro destino (etapa 3). O segredo do S3 fica no SecretStore; a conta do Google, no
-// DriveAuth (refresh token no SecretStore).
+// escolher outro destino (RecordingSettings::cloudDestination). O segredo do S3 fica no
+// SecretStore; a conta do Google, no DriveAuth (refresh token no SecretStore).
 struct CloudSettings
 {
     static constexpr int DefaultDeleteLocalDays = 30;
+    static constexpr int MaxBandwidthKbps = 10'000'000; // 10 Gbps: acima disso é erro de digitação
+
+    // Ids dos destinos (CloudDestination::id). "none" só no preset: não envia.
+    static QString s3Id() { return QStringLiteral("s3"); }
+    static QString driveId() { return QStringLiteral("drive"); }
+    static QString noneId() { return QStringLiteral("none"); }
+    static bool isDestination(const QString &id) { return id == s3Id() || id == driveId(); }
 
     bool enabled = false;
     QString destinationId = QStringLiteral("s3");
@@ -33,6 +41,14 @@ struct CloudSettings
 
     bool shouldUpload(UploadJob::Kind kind) const;
     qint64 bandwidthBytesPerSecond() const { return static_cast<qint64>(bandwidthKbps) * 1000 / 8; }
+
+    // Para a tela, sem o segredo. Chaves: enabled, destination ("s3"|"drive"), uploadIso,
+    // uploadReplay, onlyWhenNotStreaming, bandwidthKbps, deleteLocal, deleteLocalDays, s3
+    // (S3Config::toMap) e drive (DriveConfig::toMap).
+    QVariantMap toMap() const;
+    // Troca só os campos presentes (em s3 e drive também campo a campo); valores fora da faixa
+    // são corrigidos e destino desconhecido é ignorado. O segredo continua o mesmo.
+    CloudSettings withFields(const QVariantMap &fields) const;
 };
 
 // Lê e grava o CloudSettings: chaves "cloud/…" no QSettings e o segredo do S3 no

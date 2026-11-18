@@ -366,6 +366,9 @@ signals:
     void transitionProgress(double position);
     void transitionFinished();
     void recordingStateChanged(bool active);
+    // Um arquivo da gravação do program ficou completo: a parte que a gravação dividida fechou
+    // (por tempo ou tamanho) e, ao parar sem erro, o último. Já pode ser copiado (nuvem).
+    void recordingFileClosed(const QString &path);
     void streamingStateChanged(bool active);
     // fps, tempo de render e CPU medidos; GPU < 0 quando o motor não sabe medir.
     void statsUpdated(double fps, double renderMs, double cpuPercent, double gpuPercent);

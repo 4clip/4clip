@@ -19,6 +19,8 @@ UploadGate::Reason UploadGate::reason() const
 {
     if (!m_enabled)
         return Reason::Disabled;
+    if (m_paused)
+        return Reason::Paused;
     if (m_streaming && m_onlyWhenNotStreaming)
         return Reason::Streaming;
     return Reason::None;
@@ -37,6 +39,11 @@ void UploadGate::setStreaming(bool streaming)
 void UploadGate::setOnlyWhenNotStreaming(bool only)
 {
     change([&] { m_onlyWhenNotStreaming = only; });
+}
+
+void UploadGate::setPaused(bool paused)
+{
+    change([&] { m_paused = paused; });
 }
 
 } // namespace take
