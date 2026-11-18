@@ -141,10 +141,17 @@ QString ObsEngine::name() const
     return QStringLiteral("libobs");
 }
 
+QString ObsEngine::gpuName() const
+{
+    return m_obs->runtime.rendererName();
+}
+
 void ObsEngine::loadProject(const Project &requested)
 {
     const Project project = withoutDevicesIfRequested(requested);
-    const bool formatRefused = !applyVideoFormat(project.format);
+    setHardwareDecoding(project.processing.hardwareDecoding);
+    setScaleQuality(project.processing.scaleQuality);
+    const bool formatRefused = !resetVideo(project.format);
     m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
     const QStringList silent = m_obs->audio->load(project.audioChannels, project.audio);
@@ -157,19 +164,57 @@ void ObsEngine::loadProject(const Project &requested)
 
 void ObsEngine::setVideoFormat(const VideoFormat &format, const QList<Input> &inputs)
 {
-    if (!VideoFormats::same(format, m_format) && applyVideoFormat(format)) {
-        // Mesmas cenas (program, preview, overlays e displays continuam apontando para elas);
-        // só as fontes de dentro são refeitas, com fundos, posições e camadas no tamanho novo.
-        for (const Input &input : inputs)
-            m_obs->scenes.update(withoutDevicesIfRequested(input), *m_obs->factory, m_format);
+    if (!VideoFormats::same(format, m_format) && resetVideo(format)) {
+        rebuildSources(inputs);
         qCInfo(lcEngine) << "Formato de vídeo aplicado:" << m_format.label();
     }
     emit videoFormatChanged(m_format);
 }
 
+// O filtro troca nos itens das cenas, sem tirar nada do ar; a decodificação por hardware só
+// vale ao criar a fonte, então os vídeos e as listas são refeitos (e recomeçam). Por isso a
+// mesma trava da troca de formato: com uma saída da libobs ativa, nada muda.
+void ObsEngine::setVideoProcessing(const VideoProcessing &processing, const QList<Input> &inputs)
+{
+    if (processing != m_processing && !obs_video_active()) {
+        const VideoProcessing previous = m_processing;
+        setScaleQuality(processing.scaleQuality);
+        setHardwareDecoding(processing.hardwareDecoding);
+        for (const Input &input : inputs) {
+            if (m_processing.needsNewSource(input.kind, previous))
+                updateInput(input);
+        }
+        qCInfo(lcEngine) << "Processamento de vídeo aplicado:" << m_processing.toMap();
+    } else if (processing != m_processing) {
+        emit errorOccurred(tr("O processamento não muda com gravação ou transmissão ativa."));
+    }
+    emit videoProcessingChanged(m_processing);
+}
+
+// Mesmas cenas (program, preview, overlays e displays continuam apontando para elas); só as
+// fontes de dentro são refeitas, com o tamanho novo.
+void ObsEngine::rebuildSources(const QList<Input> &inputs)
+{
+    for (const Input &input : inputs)
+        updateInput(input);
+}
+
+// Vale para as fontes criadas daqui em diante (loadProject, rebuildSources, inputs novos).
+void ObsEngine::setHardwareDecoding(bool on)
+{
+    m_processing.hardwareDecoding = on;
+    m_obs->factory->setHardwareDecoding(on);
+}
+
+void ObsEngine::setScaleQuality(VideoProcessing::ScaleQuality quality)
+{
+    m_processing.scaleQuality = quality;
+    m_obs->scenes.setScaleQuality(quality);
+}
+
 // Devolve se `format` ficou valendo. Na recusa, o formato anterior continua (e é refeito se a
 // libobs chegou a desmontar o vídeo) e o motivo vai para o operador.
-bool ObsEngine::applyVideoFormat(const VideoFormat &format)
+bool ObsEngine::resetVideo(const VideoFormat &format)
 {
     if (VideoFormats::same(format, m_format))
         return true;
@@ -181,7 +226,7 @@ bool ObsEngine::applyVideoFormat(const VideoFormat &format)
     QString error;
     if (!m_obs->runtime.resetVideo(format, &error)) {
         emit errorOccurred(error);
-        restoreVideoFormat();
+        restoreVideo();
         return false;
     }
     m_format = format;
@@ -191,7 +236,7 @@ bool ObsEngine::applyVideoFormat(const VideoFormat &format)
 
 // obs_reset_video solta o vídeo antes de iniciar o novo: se o novo falhou, o program ficaria
 // parado. Volta ao formato que funcionava.
-void ObsEngine::restoreVideoFormat()
+void ObsEngine::restoreVideo()
 {
     QString error;
     if (!m_obs->runtime.resetVideo(m_format, &error))

@@ -94,6 +94,16 @@ public:
         emit videoFormatChanged(videoFormat);
     }
 
+    // Fica com o processamento pedido, ou com o anterior se refuseVideoProcessing.
+    void setVideoProcessing(const VideoProcessing &processing, const QList<Input> &inputs) override
+    {
+        videoProcessingCalls.append({processing, inputs});
+        if (!refuseVideoProcessing)
+            videoProcessing = processing;
+        emit videoProcessingChanged(videoProcessing);
+    }
+    QString gpuName() const override { return QStringLiteral("GPU de teste"); }
+
     bool supportsEngineOutput(EngineOutputKind kind) const override { return !unsupportedOutputs.contains(kind); }
     void startEngineOutput(int slot, const EngineOutputRequest &request) override
     {
@@ -140,6 +150,9 @@ public:
     QList<QPair<VideoFormat, QList<Input>>> videoFormatCalls;
     VideoFormat videoFormat;
     bool refuseVideoFormat = false;
+    QList<QPair<VideoProcessing, QList<Input>>> videoProcessingCalls;
+    VideoProcessing videoProcessing;
+    bool refuseVideoProcessing = false;
     QList<EngineOutputKind> unsupportedOutputs;
     QList<QPair<int, EngineOutputRequest>> engineOutputStarts;
     QList<int> engineOutputStops;

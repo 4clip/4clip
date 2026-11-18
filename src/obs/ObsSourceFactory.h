@@ -39,6 +39,11 @@ public:
     // Troca a cor (inclusive o alfa) de uma fonte criada por solidColor.
     static void recolor(obs_source_t *source, QColor color);
 
+    // Vídeos (e itens de lista) criados daqui em diante abrem pela GPU ("hw_decode" da
+    // ffmpeg_source). Os já criados só mudam quando o input é refeito.
+    void setHardwareDecoding(bool on) { m_hardwareDecoding = on; }
+    bool hardwareDecoding() const { return m_hardwareDecoding; }
+
 private:
     QString firstAvailable(std::initializer_list<const char *> candidates) const;
 
@@ -58,6 +63,7 @@ private:
     OBSSourceAutoRelease text(const QString &name, const QString &content, int size, QColor color) const;
 
     QStringList m_inputTypes;
+    bool m_hardwareDecoding = true;
 };
 
 } // namespace take

@@ -16,6 +16,7 @@ class QQmlEngine;
 namespace take {
 
 class ApiController;
+class AppPreferencesController;
 class AudioModel;
 class AudioSettingsController;
 class DisplayHost;
@@ -31,6 +32,7 @@ class LanguageController;
 class OutputController;
 class MediaController;
 class MultiviewController;
+class OnAirWatch;
 class OutputHealth;
 class OverlayController;
 class ProgramLoudness;
@@ -43,6 +45,7 @@ class PerformanceStats;
 class RecordingController;
 class ScreenList;
 class SecretStore;
+class SleepInhibitor;
 class StreamingController;
 class SwitcherController;
 class TriggerController;
@@ -58,6 +61,7 @@ class WorkspaceController;
 // motor e abre projetos. Cada área da interface fala com o seu controlador:
 //   App.inputLibrary  adicionar, editar, duplicar e remover inputs
 //   App.language  idioma da interface (escolha guardada, troca ao vivo)
+//   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso)
 //   App.switcher  preview, program, transições, FTB
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
@@ -77,6 +81,7 @@ class AppController : public QObject
 
     // Tipos das propriedades abaixo são só declarados aqui; o moc precisa deles completos.
     Q_MOC_INCLUDE("ApiController.h")
+    Q_MOC_INCLUDE("AppPreferencesController.h")
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
     Q_MOC_INCLUDE("VideoSettingsController.h")
@@ -111,6 +116,7 @@ class AppController : public QObject
     Q_PROPERTY(QString formatLabel READ formatLabel NOTIFY formatLabelChanged)
     Q_PROPERTY(QString engineName READ engineName NOTIFY languageChanged)
     Q_PROPERTY(take::LanguageController *language READ language CONSTANT)
+    Q_PROPERTY(take::AppPreferencesController *preferences READ preferences CONSTANT)
 
     Q_PROPERTY(take::InputModel *inputs READ inputs CONSTANT)
     Q_PROPERTY(take::InputFilterModel *visibleInputs READ visibleInputs CONSTANT)
@@ -177,6 +183,7 @@ public:
     InputsController *inputLibrary() const { return m_inputLibrary; }
     GroupsController *groupLibrary() const { return m_groupLibrary; }
     LanguageController *language() const { return m_language; }
+    AppPreferencesController *preferences() const { return m_preferences; }
     SwitcherController *switcher() const { return m_switcher; }
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
@@ -221,6 +228,7 @@ private:
     void createExternalOutputs(Engine *engine);
     void createPlugins(Engine *engine);
     void createWebhooks(Engine *engine);
+    void createPreferences();
     QList<InputId> inputsOnAir() const;
 
     QPointer<Engine> m_engine;
@@ -262,6 +270,9 @@ private:
     WebhookController *m_webhooks = nullptr;
     AudioSettingsController *m_audioSettings = nullptr;
     VideoSettingsController *m_videoSettings = nullptr;
+    OnAirWatch *m_onAir = nullptr;
+    std::unique_ptr<SleepInhibitor> m_sleepInhibitor;
+    AppPreferencesController *m_preferences = nullptr;
 
     QString m_projectName;
     QString m_projectDescription;

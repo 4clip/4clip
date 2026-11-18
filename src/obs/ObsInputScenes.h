@@ -4,6 +4,7 @@
 #include "ObsSequencePlayer.h"
 #include "ObsSourceFactory.h"
 #include "Project.h"
+#include "VideoProcessing.h"
 
 #include <QList>
 
@@ -50,6 +51,8 @@ public:
     void setPlacement(InputId input, const Placement &placement, const VideoFormat &format);
     void setAudio(InputId input, const InputAudio &audio);
     void setLayers(InputId input, const QList<InputLayer> &layers, const VideoFormat &format);
+    // Filtro de redimensionamento de todos os itens, já e nas cenas refeitas depois.
+    void setScaleQuality(VideoProcessing::ScaleQuality quality);
 
     // Fonte de mídia controlável do input (vídeo, item de vídeo da lista), sem transferir posse;
     // nullptr se ele não tem. E os inputs que têm uma, com a fonte.
@@ -74,18 +77,20 @@ private:
     void applyOwnTabs(Entry &entry, const Input &input, const VideoFormat &format);
     static std::vector<obs_source_t *> audioSources(const Entry &entry);
     void fillScene(Entry &entry, const Input &input, const ObsSourceFactory &factory, const VideoFormat &format) const;
-    std::unique_ptr<ObsSequencePlayer> makePlayer(obs_scene_t *scene, const Input &input,
+    std::unique_ptr<ObsSequencePlayer> makePlayer(obs_scene_t *scene, const Input &input, const ObsSourceFactory &factory,
                                                   const VideoFormat &format) const;
     QList<MediaItem> slidePages(const Input &input, const VideoFormat &format) const;
     static void addLayer(obs_scene_t *scene, const ObsLayer &layer, const VideoFormat &format);
     static void removeAllItems(obs_scene_t *scene);
 
     void applyFrame(Entry &entry, InputId input) const;
+    void applyScaleFilter(const Entry &entry) const;
 
     std::unordered_map<InputId, Entry> m_entries;
     std::unordered_map<InputId, QString> m_frames; // quadros de inputs de plugin
     SequenceCallback m_onSequence;
     ErrorCallback m_onError;
+    obs_scale_type m_scaleFilter = OBS_SCALE_BICUBIC;
 };
 
 } // namespace take

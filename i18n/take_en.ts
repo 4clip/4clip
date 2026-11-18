@@ -1836,43 +1836,63 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="153"/>
+        <location filename="../qml/Main.qml" line="162"/>
         <source>Parar a gravação?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="154"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>A gravação está em %1. Parar agora fecha o arquivo; uma nova gravação começa outro arquivo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="156"/>
+        <location filename="../qml/Main.qml" line="165"/>
         <source>Continuar gravando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="157"/>
+        <location filename="../qml/Main.qml" line="166"/>
         <source>Parar a gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="163"/>
+        <location filename="../qml/Main.qml" line="172"/>
         <source>Encerrar a transmissão?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="164"/>
+        <location filename="../qml/Main.qml" line="173"/>
         <source>Vocês estão ao vivo há %1. Encerrar desliga a transmissão em todos os destinos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="166"/>
+        <location filename="../qml/Main.qml" line="175"/>
         <source>Continuar ao vivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="167"/>
+        <location filename="../qml/Main.qml" line="176"/>
         <source>Encerrar transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="182"/>
+        <source>Fechar o Take?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="183"/>
+        <source>Há gravação, transmissão ou saída externa no ar. Fechar o Take encerra tudo agora.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="184"/>
+        <source>Continuar no ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="185"/>
+        <source>Fechar o Take</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1934,48 +1954,88 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="59"/>
+        <location filename="../qml/MediaFileForm.qml" line="64"/>
         <source>Ajuste na tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="67"/>
+        <location filename="../qml/MediaFileForm.qml" line="72"/>
         <source>Ajustar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="67"/>
+        <location filename="../qml/MediaFileForm.qml" line="72"/>
         <source>Mostra tudo, com bordas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="68"/>
+        <location filename="../qml/MediaFileForm.qml" line="73"/>
         <source>Preencher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="68"/>
+        <location filename="../qml/MediaFileForm.qml" line="73"/>
         <source>Estica até a tela toda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="69"/>
+        <location filename="../qml/MediaFileForm.qml" line="74"/>
         <source>Canto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="69"/>
+        <location filename="../qml/MediaFileForm.qml" line="74"/>
         <source>Tamanho real, no canto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="90"/>
+        <location filename="../qml/MediaFileForm.qml" line="95"/>
         <source>Repetir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaFileForm.qml" line="91"/>
+        <location filename="../qml/MediaFileForm.qml" line="96"/>
         <source>Volta ao começo quando terminar (vinhetas de fundo, músicas de espera).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MediaFolderField</name>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="12"/>
+        <location filename="../qml/MediaFolderField.qml" line="25"/>
+        <location filename="../qml/MediaFolderField.qml" line="39"/>
+        <source>Pasta padrão de mídia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="13"/>
+        <source>Vídeos, imagens, listas e slides abrem a partir desta pasta quando o campo do arquivo está vazio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="16"/>
+        <source>Sem permissão para abrir a pasta escolhida. Os seletores abrem em %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="18"/>
+        <source>A pasta escolhida não existe mais. Os seletores abrem em %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="20"/>
+        <source>Espaço livre: %1 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="43"/>
+        <source>Escolher pasta…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="48"/>
+        <source>Abrir no Finder</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2621,22 +2681,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="91"/>
+        <location filename="../qml/PlaylistForm.qml" line="96"/>
         <source>Repetir a lista</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="92"/>
+        <location filename="../qml/PlaylistForm.qml" line="97"/>
         <source>Ao chegar no fim, volta para o primeiro item.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="99"/>
+        <location filename="../qml/PlaylistForm.qml" line="104"/>
         <source>Ordem aleatória</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistForm.qml" line="100"/>
+        <location filename="../qml/PlaylistForm.qml" line="105"/>
         <source>Bom para músicas de espera antes do culto.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3693,12 +3753,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="131"/>
+        <location filename="../qml/SettingsDialog.qml" line="133"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="137"/>
+        <location filename="../qml/SettingsDialog.qml" line="139"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3706,23 +3766,119 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>SettingsGeneralPage</name>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="10"/>
-        <source>Interface</source>
+        <location filename="../qml/SettingsGeneralPage.qml" line="29"/>
+        <source>Geral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="14"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="30"/>
+        <source>Idioma, tema e pasta de mídia valem para o Take inteiro neste computador, em qualquer preset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="35"/>
+        <source>Aplicativo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="36"/>
+        <source>Preferências deste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="48"/>
         <source>Idioma</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="15"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="49"/>
         <source>A interface muda na hora, sem reiniciar. Outros idiomas aparecem aqui quando a tradução deles estiver pronta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="24"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="58"/>
         <source>Idioma da interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="67"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="73"/>
+        <source>Tema</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="78"/>
+        <source>Escuro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="85"/>
+        <source>Claro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="92"/>
+        <source>Do sistema</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="114"/>
+        <source>Abrir último preset ao iniciar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="115"/>
+        <source>É a mesma opção &quot;Abrir ao iniciar&quot; da tela de presets.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="19"/>
+        <source>Abre “%1” automaticamente ao abrir o Take</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="17"/>
+        <source>“%1” não existe mais e nada abre ao iniciar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="18"/>
+        <source>Salve um preset para escolher qual abre ao iniciar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="20"/>
+        <source>Ligue para abrir “%1” ao iniciar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="127"/>
+        <source>Confirmar antes de fechar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="128"/>
+        <source>Pergunta antes de sair se estiver gravando, transmitindo ou com uma saída externa ligada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="136"/>
+        <source>Impedir repouso do computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="137"/>
+        <source>Enquanto o Take estiver aberto, a tela e o computador não dormem sozinhos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="146"/>
+        <source>Verificar atualizações</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="147"/>
+        <source>Nunca instala durante uma transmissão</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4857,162 +5013,331 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>VideoPerformancePanel</name>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="20"/>
+        <source>Impacto no computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="33"/>
+        <source>Este projeto usa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="39"/>
+        <source>— da GPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="52"/>
+        <source>Uso estimado da GPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="54"/>
+        <source>CPU estimada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="54"/>
+        <location filename="../qml/VideoPerformancePanel.qml" line="55"/>
+        <source>—</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="55"/>
+        <source>Disco por hora</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="58"/>
+        <source>Inputs no projeto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="60"/>
+        <source>Transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="61"/>
+        <source>Nenhum destino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="62"/>
+        <source>1 destino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="63"/>
+        <source>%1 destinos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="68"/>
+        <source>A estimativa de GPU, CPU e disco chega com o teste de desempenho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="81"/>
+        <source>Teste de desempenho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="82"/>
+        <source>Renderiza cenas de exemplo por 30 segundos e diz quais formatos este computador aguenta com folga.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="90"/>
+        <source>Testar desempenho (30 s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoPerformancePanel.qml" line="94"/>
+        <source>Chega com o teste de desempenho. Faça fora do horário do evento: a imagem do program pode travar durante o teste.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>VideoProcessingCard</name>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="13"/>
+        <source>Bicúbico (recomendado)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="14"/>
+        <source>Bilinear (mais leve)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="15"/>
+        <source>Lanczos (mais nítido, mais pesado)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="18"/>
+        <source>Processamento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="19"/>
+        <source>A placa de vídeo faz a mixagem, as transições e a codificação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="34"/>
+        <location filename="../qml/VideoProcessingCard.qml" line="45"/>
+        <source>GPU usada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="35"/>
+        <source>Mudar a GPU reinicia o motor de vídeo (2–3 s sem imagem).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="40"/>
+        <source>Automático · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="41"/>
+        <source>Automático</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="53"/>
+        <location filename="../qml/VideoProcessingCard.qml" line="62"/>
+        <source>Qualidade de redimensionamento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="54"/>
+        <source>Usado quando a câmera tem resolução diferente do projeto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="86"/>
+        <source>Decodificação por hardware</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="87"/>
+        <source>Vídeos e listas usam a GPU para abrir, aliviando o processador. Trocar recomeça os vídeos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="95"/>
+        <source>Modo de baixa latência</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoProcessingCard.qml" line="96"/>
+        <source>Reduz o atraso das câmeras em ~1 quadro; usa mais GPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>VideoSettingsPage</name>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="23"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="24"/>
         <source>1080p30</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="23"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="24"/>
         <source>Full HD · 30 fps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="24"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="25"/>
         <source>Ideal para transmissões e YouTube</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="25"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="26"/>
         <source>1080p60</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="25"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="26"/>
         <source>Full HD · 60 fps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="26"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="27"/>
         <source>Movimentos mais suaves</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="27"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="28"/>
         <source>720p30</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="27"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="28"/>
         <source>HD · 30 fps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="28"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="29"/>
         <source>Computadores mais simples</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="29"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="30"/>
         <source>4K 30</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="29"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="30"/>
         <source>Ultra HD · 30 fps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="30"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="31"/>
         <source>Exige GPU forte e disco rápido</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="55"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="56"/>
         <source>%1 fps (câmeras comuns no Brasil)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="56"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="57"/>
         <source>%1 fps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="63"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="64"/>
         <source>Vídeo e saída</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="64"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="65"/>
         <source>Formato do program: vale para a transmissão, a gravação e o telão. Fica guardado no preset.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="70"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="71"/>
         <source>Pare a gravação, a transmissão, o telão e as saídas externas para trocar o formato.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="79"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="80"/>
         <source>Vídeo do projeto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="80"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="81"/>
         <source>Resolução e quadros por segundo do program, da gravação e da transmissão.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="89"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="90"/>
         <source>Formato do projeto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="121"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="109"/>
         <source>4K quadruplica o trabalho da GPU e o espaço em disco. O YouTube aceita, mas a maioria das igrejas não tem internet para transmitir em 4K.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="138"/>
-        <location filename="../qml/VideoSettingsPage.qml" line="148"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="120"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="130"/>
         <source>Taxa de quadros exata</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="139"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="121"/>
         <source>Use a mesma das suas câmeras.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="161"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="143"/>
         <source>Na dúvida, deixe Rec. 709.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="165"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="147"/>
         <source>Rec. 709 (padrão HD)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="177"/>
-        <location filename="../qml/VideoSettingsPage.qml" line="184"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="159"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="166"/>
         <source>Faixa de cor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="178"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="160"/>
         <source>Pretos acinzentados? Troque aqui.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="182"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="164"/>
         <source>Limitada (TV e YouTube)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="203"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="195"/>
         <source>%1, %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="244"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="236"/>
         <source>PADRÃO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="160"/>
-        <location filename="../qml/VideoSettingsPage.qml" line="167"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="142"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="149"/>
         <source>Espaço de cor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6253,12 +6578,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="211"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="212"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="215"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="216"/>
         <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6573,31 +6898,32 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <name>take::SimulatedEngine</name>
     <message>
         <location filename="../src/engine/SimulatedEngine.cpp" line="47"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="53"/>
         <source>Simulado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="90"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="96"/>
         <source>Câmera simulada 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="91"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="97"/>
         <source>Câmera simulada 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="93"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="99"/>
         <source>Tela simulada (1920×1080)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="101"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="107"/>
         <source>Alto-falantes simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="102"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="108"/>
         <source>Fones simulados</source>
         <translation type="unfinished"></translation>
     </message>

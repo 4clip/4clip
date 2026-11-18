@@ -204,7 +204,7 @@ std::vector<ObsLayer> ObsSourceFactory::videoLayers(const Input &input, const Vi
     // Como no vMix: o vídeo recomeça ao entrar no ar e para ao sair.
     obs_data_set_bool(settings, "restart_on_activate", true);
     obs_data_set_bool(settings, "close_when_inactive", false);
-    obs_data_set_bool(settings, "hw_decode", true);
+    obs_data_set_bool(settings, "hw_decode", m_hardwareDecoding);
 
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});

@@ -7,6 +7,7 @@
 #include "Rundown.h"
 #include "Shortcut.h"
 #include "StreamSettings.h"
+#include "VideoProcessing.h"
 #include "WorkspaceLayout.h"
 
 #include <QColor>
@@ -56,6 +57,7 @@ struct Project
     QString name;
     QString description;
     VideoFormat format;
+    VideoProcessing processing; // redimensionamento e decodificação por hardware
     QList<Group> groups;
     QList<Input> inputs;
     QList<AudioChannel> audioChannels;

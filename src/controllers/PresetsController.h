@@ -31,6 +31,11 @@ class PresetsController : public QObject
     Q_PROPERTY(QVariantList templates READ templates NOTIFY templatesChanged)
     Q_PROPERTY(bool autosave READ autosave WRITE setAutosave NOTIFY autosaveChanged)
     Q_PROPERTY(QString defaultFolder READ defaultFolder CONSTANT)
+    // Configurações › Geral, "Abrir último preset ao iniciar": {on, path, name, missingName}.
+    // Ligado, é o preset marcado para abrir ao iniciar; desligado, o que seria marcado (o aberto
+    // agora ou o mais recente). path vazio: nenhum preset salvo ainda. missingName: o marcado
+    // não existe mais (movido ou apagado no Finder) e nada abre ao iniciar.
+    Q_PROPERTY(QVariantMap startupPreset READ startupPreset NOTIFY startupPresetChanged)
 
 public:
     static constexpr int AutosaveIntervalMs = 5 * 60 * 1000;
@@ -60,6 +65,10 @@ public:
     Q_INVOKABLE bool openPreset(const QString &path);
     Q_INVOKABLE void newFromTemplate(const QString &key);
     Q_INVOKABLE void setAutoOpen(const QString &path, bool on);
+    QVariantMap startupPreset() const;
+    // Liga: marca o preset aberto agora (ou o mais recente) para abrir ao iniciar. Desliga:
+    // nenhum abre. É a mesma marca do "Abrir ao iniciar" da tela de presets.
+    Q_INVOKABLE void setOpenLastAtStartup(bool on);
     Q_INVOKABLE void forget(const QString &path);
     // [{inputName, file}] dos arquivos que o preset usa e não existem mais.
     Q_INVOKABLE QVariantList missingFiles(const QString &path) const;
@@ -76,6 +85,7 @@ signals:
     void recentChanged();
     void templatesChanged();
     void autosaveChanged();
+    void startupPresetChanged();
     // Falha que o operador precisa ver (arquivo que não abre, disco sem permissão).
     void failed(const QString &message);
     // `automatic`: salvo pelo salvamento automático (não pelo operador).
@@ -89,6 +99,9 @@ private:
     bool write(const QString &path, const Project &project, SaveOrigin origin = SaveOrigin::Operator);
     void setCurrentPath(const QString &path);
     void autosaveNow();
+    QString lastPresetPath() const;
+    QString validAutoOpen() const;
+    static QString presetName(const QString &path);
 
     PresetHistory m_history;
     Hooks m_hooks;

@@ -101,9 +101,11 @@ Popup {
                     id: body
                     x: 28
                     y: 24
-                    // A tabela de saídas e as duas colunas da API pedem mais largura que os formulários.
+                    // A tabela de saídas, as duas colunas da API e os quatro formatos de vídeo pedem
+                    // mais largura que os formulários.
                     width: Math.min(parent.width - 56, dialog.page === "saidas" || dialog.page === "api"
-                                                         || dialog.page === "webhooks" ? 1000 : 760)
+                                                         || dialog.page === "webhooks" || dialog.page === "video"
+                                                         ? 1000 : 760)
                     sourceComponent: dialog.page === "transmissao" ? streamingPage
                                    : dialog.page === "saidas" ? outputsPage
                                    : dialog.page === "gravacao" ? recordingPage

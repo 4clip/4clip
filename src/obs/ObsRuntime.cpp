@@ -83,6 +83,7 @@ bool ObsRuntime::start(const Paths &paths, const VideoFormat &format, QString *e
     // Ordem exigida pela libobs: áudio, vídeo, depois os plugins.
     if (!resetAudio(error) || !resetVideo(format, error))
         return false;
+    readRenderer();
     loadPlugins();
     qCInfo(lcEngine) << "libobs" << obs_get_version_string() << "iniciada em" << format.label();
     return true;
@@ -100,6 +101,8 @@ bool ObsRuntime::resetVideo(const VideoFormat &format, QString *error)
     video.output_format = VIDEO_FORMAT_NV12;
     video.colorspace = VIDEO_CS_709;
     video.range = VIDEO_RANGE_PARTIAL;
+    // Só vale quando a saída tem tamanho diferente da base, e no Take as duas são iguais. A
+    // qualidade de redimensionamento do preset age nos itens das cenas (ObsScaleFilter).
     video.scale_type = OBS_SCALE_BICUBIC;
     video.gpu_conversion = true;
     video.adapter = 0;
@@ -112,6 +115,16 @@ bool ObsRuntime::resetVideo(const VideoFormat &format, QString *error)
         return false;
     }
     return true;
+}
+
+// O nome vem do driver (glGetString(GL_RENDERER) no libobs-opengl) e precisa do contexto
+// gráfico da libobs. Não muda enquanto o processo vive: lido uma vez, ao iniciar.
+void ObsRuntime::readRenderer()
+{
+    obs_enter_graphics();
+    const char *renderer = gs_get_renderer();
+    m_renderer = renderer ? QString::fromUtf8(renderer).trimmed() : QString();
+    obs_leave_graphics();
 }
 
 bool ObsRuntime::resetAudio(QString *error)

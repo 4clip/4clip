@@ -18,7 +18,10 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ StreamingController          destinos de transmissão (chaves no SecretStore)
    ├─ RecordingController          formato, pasta, nome e divisão da gravação
    ├─ AudioSettingsController      Configurações › Áudio: monitoramento, sincronia, mono, referência
-   ├─ VideoSettingsController      Configurações › Vídeo: resolução e FPS do preset (travado no ar)
+   ├─ VideoSettingsController      Configurações › Vídeo: formato e processamento do preset (travado no ar)
+   ├─ AppPreferencesController     Configurações › Geral: pasta de mídia, confirmar ao fechar,
+   │    (MediaFolder, OnAirWatch,  impedir repouso (preferências deste computador, QSettings)
+   │     SleepInhibitor)
    ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
    ├─ GroupsController             abas de inputs (criar, renomear, cor, ordem, membros)
    ├─ OutputHealth                 saúde ao vivo: taxa, quadros perdidos, nível, relógio
@@ -115,6 +118,31 @@ desagrupar, mover, soltar sobre outro item) estão em `RundownEditor` (domínio,
 manda o próximo item ao ar quando a mídia do atual termina. Itens de inputs apagados saem
 sozinhos; abrir outro preset zera as marcas.
 
+## Configurações gerais (deste computador)
+
+Configurações › Geral guarda no QSettings do computador o que não é do projeto:
+
+- Idioma: `LanguageController` (só os idiomas que têm tradução embutida).
+- Tema: só Escuro existe; Claro e Do sistema aparecem desligados (etapa 4).
+- Pasta padrão de mídia: `AppPreferencesController` + `MediaFolder` (padrão: Filmes do usuário,
+  ou Documentos). A escolhida que sumiu (disco externo) ou ficou sem permissão cai na do sistema
+  e a página avisa; espaço livre por `QStorageInfo`. Os seletores de imagem, vídeo, lista e
+  slides abrem por `startFolderFor(arquivo)`, conferido a cada abertura: a pasta de mídia com o
+  campo vazio, senão a do arquivo.
+- Abrir último preset ao iniciar: a mesma marca `presets/autoOpen` do "Abrir ao iniciar" da tela
+  de presets (`PresetsController::startupPreset`/`setOpenLastAtStartup`), sem opção duplicada.
+  Marca num arquivo que sumiu não conta como ligada e a página avisa (`missingName`).
+- Confirmar antes de fechar: um só `OnAirWatch` (gravação, transmissão, telão ou saída externa
+  ligada), criado pelo App e passado ao `AppPreferencesController` e ao `VideoSettingsController`
+  (que trava o formato). A propriedade `closeNeedsConfirmation` muda ao vivo; o `onClosing` da
+  janela principal (botão fechar e Cmd+Q) só pergunta (`ConfirmDialog`) e chama `allowClose()`,
+  e a pergunta aberta fecha sozinha se nada mais está no ar.
+- Impedir repouso: `SleepInhibitor` (src/platform). No macOS, `MacSleepInhibitor` cria uma
+  asserção `kIOPMAssertionTypePreventUserIdleDisplaySleep` ("Take aberto: evita o repouso") enquanto o Take estiver
+  aberto e a opção ligada; a de tela porque o operador e o telão precisam da imagem (ela também
+  impede o repouso do sistema). Nas outras plataformas, `NullSleepInhibitor`.
+- Verificar atualizações: desligado até existir servidor de atualização.
+
 ## Configurações de áudio e vídeo
 
 `AudioSettings` fica no preset (`audioSettings` no `.take`) e chega ao motor por
@@ -130,7 +158,23 @@ sinal corrige o controlador quando `loadProject` recusa o formato de um preset).
 `ObsEngine` faz `obs_reset_video` (e volta ao formato anterior se o novo falhar), ajusta o
 preto do FTB (`ObsProgramBus::setFormat`) e refaz as fontes de cada input dentro das mesmas
 cenas, então program, preview, overlays e displays seguem no ar; mídias recomeçam. A troca fica
-travada (`locked`) com gravação, transmissão, telão ou saída externa ligada. Displays de um
+travada (`locked`, pelo `OnAirWatch`) com gravação, transmissão, telão ou saída externa ligada.
+
+O processamento (`VideoProcessing`, `videoProcessing` no `.take`; preset antigo sem ele usa os
+padrões) segue o mesmo caminho: `Engine::setVideoProcessing(processing, inputs)` e confirmação
+por `videoProcessingChanged`. Na libobs, a qualidade de redimensionamento (bicúbico, bilinear,
+Lanczos) é o filtro dos itens das cenas (`obs_sceneitem_set_scale_filter`, por `ObsScaleFilter`
+em todos os itens de `ObsInputScenes`), onde a imagem é de fato redimensionada: a fonte
+enquadrada no canvas e o zoom da aba Posição. O `scale_type` do `obs_video_info` não serve: só
+vale com saída de tamanho diferente da base, e o Take usa as duas iguais. Trocar o filtro não
+refaz vídeo nem fontes. A decodificação por hardware é o `hw_decode` das `ffmpeg_source` de vídeo
+e de lista (`ObsSourceFactory`, `ObsSequencePlayer`), lido só ao criar a fonte: trocar refaz só
+os inputs de Vídeo e Lista (`VideoProcessing::needsNewSource`), que recomeçam. Com uma saída da
+libobs ativa (`obs_video_active`), o motor recusa a troca como recusa a de formato. A escala da
+transmissão para outra resolução (`obs_encoder_set_scaled_size`) ainda não segue a escolha. `Engine::gpuName()`
+mostra a placa (no `ObsEngine`, `gs_get_renderer` do contexto gráfico; no simulado, "Simulado");
+escolher a GPU, baixa latência, impacto no computador e teste de desempenho aparecem desligados
+(etapa 4). Displays de um
 input (`ObsDisplays`) são reapontados para a cena atual sempre que as cenas são refeitas
 (`loadProject`, input adicionado ou removido).
 
@@ -186,7 +230,7 @@ as camadas e os gatilhos que o usavam.
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
-4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando), "Salvar preset" e Cmd+S, salvamento automático a cada 5 min. Configurações (casca B) com Geral (idioma) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), configurações gerais, "Localizar…" para arquivos movidos e empacotar mídias.
+4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando), "Salvar preset" e Cmd+S, salvamento automático a cada 5 min. Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações, teste de desempenho, "Localizar…" para arquivos movidos e empacotar mídias.
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Falta `hymn.changed`/`bible.changed` (o contrato de plugins ainda não publica eventos). Falta: obs-websocket v5 (porta 4455), permissões por token, pareamento do app mobile (QR).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 

@@ -20,6 +20,7 @@ public:
     explicit SimulatedEngine(QObject *parent = nullptr);
 
     QString name() const override;
+    QString gpuName() const override;
 
     void loadProject(const Project &project) override;
     void addInput(const Input &input) override { trackSequence(input); }

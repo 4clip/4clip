@@ -3,6 +3,7 @@
 #include "FakeEngine.h"
 #include "InputModel.h"
 #include "MemorySecretStore.h"
+#include "OnAirWatch.h"
 #include "OutputController.h"
 #include "ProjectSerializer.h"
 #include "RecordingController.h"
@@ -76,6 +77,7 @@ private:
     InputModel *inputs = nullptr;
     ExternalOutputController *externals = nullptr;
     AudioSettingsController *audio = nullptr;
+    OnAirWatch *onAir = nullptr;
     VideoSettingsController *video = nullptr;
 
 private slots:
@@ -90,12 +92,14 @@ private slots:
         inputs = new InputModel(this);
         inputs->setInputs({camera(1), camera(2)});
         externals = new ExternalOutputController(engine, &screens, inputs, this);
-        video = new VideoSettingsController({engine, inputs, output, externals}, this);
+        onAir = new OnAirWatch(output, externals, this);
+        video = new VideoSettingsController({engine, inputs, onAir}, this);
     }
 
     void cleanup()
     {
         delete video;
+        delete onAir;
         delete externals;
         delete inputs;
         delete audio;
@@ -343,6 +347,99 @@ private slots:
         QVERIFY(engine->videoFormatCalls.isEmpty());
         video->reset({1280, 720, 60.0});
         QCOMPARE(changed.count(), 1);
+    }
+
+    // --- Vídeo: processamento (redimensionamento, decodificação por hardware) ---
+
+    void scaleQualityGoesToEngine()
+    {
+        QSignalSpy changed(video, &VideoSettingsController::processingChanged);
+        video->setScaleQuality(QStringLiteral("lanczos"));
+
+        QCOMPARE(engine->videoProcessingCalls.size(), 1);
+        QCOMPARE(engine->videoProcessingCalls.last().first.scaleQuality, VideoProcessing::ScaleQuality::Lanczos);
+        QCOMPARE(engine->videoProcessingCalls.last().second.size(), 2); // as fontes a refazer
+        QVERIFY(engine->loadedProjects.isEmpty());
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(video->processingMap().value(QStringLiteral("scaleQuality")).toString(), QStringLiteral("lanczos"));
+    }
+
+    void hardwareDecodingGoesToEngine()
+    {
+        video->setHardwareDecoding(false);
+        QCOMPARE(engine->videoProcessingCalls.size(), 1);
+        QVERIFY(!engine->videoProcessingCalls.last().first.hardwareDecoding);
+        QVERIFY(!video->processing().hardwareDecoding);
+    }
+
+    void unknownOrSameProcessingIgnored()
+    {
+        video->setScaleQuality(QStringLiteral("super"));
+        video->setScaleQuality(QStringLiteral("bicubic")); // igual ao atual
+        video->setHardwareDecoding(true);                  // igual ao atual
+        QVERIFY(engine->videoProcessingCalls.isEmpty());
+    }
+
+    // O motor recusou (a placa não refez o vídeo): fica o anterior, sem aviso de mudança.
+    void processingRefusedByEngineKeepsPrevious()
+    {
+        engine->refuseVideoProcessing = true;
+        QSignalSpy changed(video, &VideoSettingsController::processingChanged);
+        video->setScaleQuality(QStringLiteral("bilinear"));
+
+        QCOMPARE(engine->videoProcessingCalls.size(), 1);
+        QCOMPARE(changed.count(), 0);
+        QCOMPARE(video->processing().scaleQuality, VideoProcessing::ScaleQuality::Bicubic);
+    }
+
+    // Trocar o filtro refaz o vídeo como a troca de formato: travado com algo no ar.
+    void processingLockedWhileOnAir()
+    {
+        output->toggleRecording();
+        video->setScaleQuality(QStringLiteral("lanczos"));
+        video->setHardwareDecoding(false);
+        QVERIFY(engine->videoProcessingCalls.isEmpty());
+
+        output->toggleRecording();
+        externals->setActive(2, true);
+        video->setScaleQuality(QStringLiteral("lanczos"));
+        QVERIFY(engine->videoProcessingCalls.isEmpty());
+    }
+
+    void processingResetDoesNotGoToEngine()
+    {
+        QSignalSpy changed(video, &VideoSettingsController::processingChanged);
+        video->resetProcessing({VideoProcessing::ScaleQuality::Bilinear, false});
+        QCOMPARE(changed.count(), 1);
+        QVERIFY(engine->videoProcessingCalls.isEmpty());
+        emit engine->videoProcessingChanged(VideoProcessing{}); // motor recusou o do preset
+        QCOMPARE(video->processing(), VideoProcessing{});
+    }
+
+    // Só a decodificação por hardware é lida ao criar a fonte, e só vídeos e listas a usam:
+    // trocar o filtro não derruba câmeras, NDI, textos nem slides.
+    void onlyVideoAndListAreRebuiltForHardwareDecoding()
+    {
+        const VideoProcessing before;
+        VideoProcessing sharper = before;
+        sharper.scaleQuality = VideoProcessing::ScaleQuality::Lanczos;
+        VideoProcessing software = before;
+        software.hardwareDecoding = false;
+
+        QList<InputKind::Value> rebuilt;
+        for (int k = InputKind::Camera; k <= InputKind::Plugin; ++k) {
+            const auto kind = static_cast<InputKind::Value>(k);
+            QVERIFY(!sharper.needsNewSource(kind, before));
+            if (software.needsNewSource(kind, before))
+                rebuilt.append(kind);
+        }
+        QCOMPARE(rebuilt, (QList<InputKind::Value>{InputKind::Video, InputKind::List}));
+        QVERIFY(!before.needsNewSource(InputKind::Video, before));
+    }
+
+    void gpuNameComesFromEngine()
+    {
+        QCOMPARE(video->gpuName(), QStringLiteral("GPU de teste"));
     }
 
     // --- Áudio: saída de monitoramento que some e volta ---

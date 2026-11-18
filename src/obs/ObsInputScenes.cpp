@@ -5,6 +5,7 @@
 #include "ObsLayerStack.h"
 #include "ObsLayout.h"
 #include "ObsPlacement.h"
+#include "ObsScaleFilter.h"
 #include "SlideDeck.h"
 
 #include <QSize>
@@ -116,6 +117,23 @@ void ObsInputScenes::setLayers(InputId input, const QList<InputLayer> &layers, c
         return;
     const auto lookup = [this](InputId other) { return sceneSource(other); };
     ObsLayerStack::apply(entry->outer, entry->contentItem, layers, lookup, format);
+    // Último passo de add e update também: os itens novos (fontes, camadas) ganham o filtro.
+    applyScaleFilter(*entry);
+}
+
+void ObsInputScenes::setScaleQuality(VideoProcessing::ScaleQuality quality)
+{
+    m_scaleFilter = ObsScaleFilter::fromQuality(quality);
+    for (const auto &[id, entry] : m_entries) {
+        Q_UNUSED(id)
+        applyScaleFilter(entry);
+    }
+}
+
+void ObsInputScenes::applyScaleFilter(const Entry &entry) const
+{
+    ObsScaleFilter::apply(entry.outer, m_scaleFilter);
+    ObsScaleFilter::apply(entry.content, m_scaleFilter);
 }
 
 obs_source_t *ObsInputScenes::sceneSource(InputId input) const
@@ -197,10 +215,11 @@ void ObsInputScenes::fillScene(Entry &entry, const Input &input, const ObsSource
     entry.layers = factory.layersFor(input, format);
     for (const ObsLayer &layer : entry.layers)
         addLayer(entry.content, layer, format);
-    entry.player = makePlayer(entry.content, input, format);
+    entry.player = makePlayer(entry.content, input, factory, format);
 }
 
 std::unique_ptr<ObsSequencePlayer> ObsInputScenes::makePlayer(obs_scene_t *scene, const Input &input,
+                                                              const ObsSourceFactory &factory,
                                                               const VideoFormat &format) const
 {
     if (input.kind != InputKind::List && input.kind != InputKind::Slides)
@@ -213,6 +232,7 @@ std::unique_ptr<ObsSequencePlayer> ObsInputScenes::makePlayer(obs_scene_t *scene
     options.advance = slides ? ObsSequencePlayer::Advance::Manual : ObsSequencePlayer::Advance::Automatic;
     options.loop = input.settings.value(QStringLiteral("loop")).toBool();
     options.shuffle = !slides && input.settings.value(QStringLiteral("shuffle")).toBool();
+    options.hardwareDecoding = factory.hardwareDecoding();
 
     const InputId id = input.id;
     return std::make_unique<ObsSequencePlayer>(scene, std::move(items), options, format,

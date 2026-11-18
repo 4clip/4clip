@@ -2,6 +2,7 @@
 #include "PresetFiles.h"
 #include "PresetsController.h"
 
+#include <QFile>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -164,6 +165,86 @@ private slots:
     {
         const QString suggested = presets->suggestedPath(dir->path(), QStringLiteral("Culto: 10/11"));
         QVERIFY(suggested.endsWith(QStringLiteral("Culto 10 11.take")));
+    }
+
+    // --- Configurações › Geral: "Abrir último preset ao iniciar" ---
+
+    // A mesma marca do "Abrir ao iniciar" da tela de presets, sem uma segunda opção.
+    void openLastAtStartupMarksTheCurrentPreset()
+    {
+        const QString file = path(QStringLiteral("domingo"));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Domingo"), {}));
+        QVariantMap startup = presets->startupPreset();
+        QVERIFY(!startup.value(QStringLiteral("on")).toBool());
+        QCOMPARE(startup.value(QStringLiteral("name")).toString(), QStringLiteral("Domingo"));
+
+        QSignalSpy changed(presets.get(), &PresetsController::startupPresetChanged);
+        presets->setOpenLastAtStartup(true);
+        QVERIFY(changed.count() >= 1);
+        startup = presets->startupPreset();
+        QVERIFY(startup.value(QStringLiteral("on")).toBool());
+        QCOMPARE(startup.value(QStringLiteral("path")).toString(), file);
+        QVERIFY(presets->recent().first().toMap().value(QStringLiteral("autoOpen")).toBool());
+
+        presets->setOpenLastAtStartup(false);
+        QVERIFY(!presets->startupPreset().value(QStringLiteral("on")).toBool());
+        QVERIFY(!presets->recent().first().toMap().value(QStringLiteral("autoOpen")).toBool());
+    }
+
+    // Já marcado na tela de presets: ligar de novo não troca qual abre.
+    void openLastAtStartupKeepsTheMarkedPreset()
+    {
+        const QString fixed = path(QStringLiteral("fixo"));
+        QVERIFY(presets->saveAs(fixed, QStringLiteral("Fixo"), {}));
+        presets->setAutoOpen(fixed, true);
+        QVERIFY(presets->saveAs(path(QStringLiteral("outro")), QStringLiteral("Outro"), {}));
+
+        presets->setOpenLastAtStartup(true);
+        QCOMPARE(presets->startupPreset().value(QStringLiteral("name")).toString(), QStringLiteral("Fixo"));
+    }
+
+    // Desligado: nada abre, mas a página mostra qual abriria se ligar.
+    void startupOffStillNamesTheLastPreset()
+    {
+        const QString file = path(QStringLiteral("domingo"));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Domingo"), {}));
+        const QVariantMap startup = presets->startupPreset();
+        QVERIFY(!startup.value(QStringLiteral("on")).toBool());
+        QCOMPARE(startup.value(QStringLiteral("path")).toString(), file);
+        QVERIFY(startup.value(QStringLiteral("missingName")).toString().isEmpty());
+    }
+
+    // O marcado foi apagado ou movido no Finder: não abre, então não aparece como ligado.
+    void markedPresetThatVanishedIsNotOn()
+    {
+        const QString gone = path(QStringLiteral("antigo"));
+        QVERIFY(presets->saveAs(gone, QStringLiteral("Antigo"), {}));
+        presets->setAutoOpen(gone, true);
+        const QString other = path(QStringLiteral("novo"));
+        QVERIFY(presets->saveAs(other, QStringLiteral("Novo"), {}));
+        QVERIFY(QFile::remove(gone));
+
+        QVariantMap startup = presets->startupPreset();
+        QVERIFY(!startup.value(QStringLiteral("on")).toBool());
+        QCOMPARE(startup.value(QStringLiteral("missingName")).toString(), QStringLiteral("antigo"));
+        QCOMPARE(startup.value(QStringLiteral("path")).toString(), other);
+        QVERIFY(!presets->openAtStartup());
+
+        // Ligar de novo troca a marca velha pelo último preset.
+        presets->setOpenLastAtStartup(true);
+        startup = presets->startupPreset();
+        QVERIFY(startup.value(QStringLiteral("on")).toBool());
+        QCOMPARE(startup.value(QStringLiteral("path")).toString(), other);
+        QVERIFY(startup.value(QStringLiteral("missingName")).toString().isEmpty());
+    }
+
+    void openLastAtStartupWithoutPresetsDoesNothing()
+    {
+        presets->setOpenLastAtStartup(true);
+        const QVariantMap startup = presets->startupPreset();
+        QVERIFY(!startup.value(QStringLiteral("on")).toBool());
+        QVERIFY(startup.value(QStringLiteral("path")).toString().isEmpty());
+        QVERIFY(!presets->openAtStartup());
     }
 };
 

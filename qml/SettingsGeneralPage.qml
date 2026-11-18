@@ -1,28 +1,152 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 
-// Configurações › Geral. Hoje: idioma da interface.
+// Configurações › Geral (mockup SettingsGeneral, seção "Aplicativo"): preferências deste
+// computador. Valem para o Take inteiro e não vão no preset; o formato de vídeo fica em
+// Vídeo e saída, que é do projeto.
 ColumnLayout {
-    spacing: 20
+    id: page
 
-    FormSection {
+    readonly property var prefs: App.preferences
+    readonly property var startup: App.presets.startupPreset
+    readonly property bool hasStartupPreset: startup.path.length > 0
+    // O texto acompanha o interruptor: ligado diz o que abre; desligado, o que abriria.
+    readonly property string startupStatus: startup.missingName.length > 0
+        ? qsTr("“%1” não existe mais e nada abre ao iniciar").arg(startup.missingName)
+        : !hasStartupPreset ? qsTr("Salve um preset para escolher qual abre ao iniciar")
+        : startup.on ? qsTr("Abre “%1” automaticamente ao abrir o Take").arg(startup.name)
+        : qsTr("Ligue para abrir “%1” ao iniciar").arg(startup.name)
+
+    spacing: 16
+
+    // A pasta pode ter sumido (disco externo) e o espaço livre mudado desde a última vez.
+    Component.onCompleted: prefs.refreshMediaFolder()
+
+    SettingsPageHeader {
         Layout.fillWidth: true
-        title: qsTr("Interface")
+        title: qsTr("Geral")
+        description: qsTr("Idioma, tema e pasta de mídia valem para o Take inteiro neste computador, em qualquer preset.")
+    }
 
-        FormField {
+    SettingsCard {
+        Layout.fillWidth: true
+        title: qsTr("Aplicativo")
+        description: qsTr("Preferências deste computador.")
+
+        GridLayout {
             Layout.fillWidth: true
-            label: qsTr("Idioma")
-            info: qsTr("A interface muda na hora, sem reiniciar. Outros idiomas aparecem aqui quando a tradução deles estiver pronta.")
+            columns: 2
+            columnSpacing: 12
+            rowSpacing: 12
 
-            TComboBox {
+            FormField {
                 Layout.fillWidth: true
-                model: App.language.available
-                textRole: "name"
-                valueRole: "code"
-                // Depende de count: a lista chega depois do primeiro cálculo.
-                currentIndex: count > 0 ? indexOfValue(App.language.current) : -1
-                Accessible.name: qsTr("Idioma da interface")
-                onActivated: App.language.setLanguage(currentValue)
+                Layout.preferredWidth: 1
+                Layout.alignment: Qt.AlignTop
+                label: qsTr("Idioma")
+                info: qsTr("A interface muda na hora, sem reiniciar. Outros idiomas aparecem aqui quando a tradução deles estiver pronta.")
+
+                TComboBox {
+                    Layout.fillWidth: true
+                    model: App.language.available
+                    textRole: "name"
+                    valueRole: "code"
+                    // Depende de count: a lista chega depois do primeiro cálculo.
+                    currentIndex: count > 0 ? indexOfValue(App.language.current) : -1
+                    Accessible.name: qsTr("Idioma da interface")
+                    onActivated: App.language.setLanguage(currentValue)
+                }
+            }
+
+            FormField {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.alignment: Qt.AlignTop
+                label: qsTr("Tema")
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Accessible.role: Accessible.Grouping
+                    Accessible.name: qsTr("Tema")
+
+                    TChoiceButton {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        text: qsTr("Escuro")
+                        chosen: true
+                    }
+                    // TODO(etapa 4): tema claro e "do sistema"; o Theme só tem as cores escuras.
+                    TChoiceButton {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        text: qsTr("Claro")
+                        enabled: false
+                        opacity: 0.45
+                    }
+                    TChoiceButton {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        text: qsTr("Do sistema")
+                        enabled: false
+                        opacity: 0.45
+                    }
+                }
+            }
+        }
+
+        MediaFolderField {
+            Layout.fillWidth: true
+        }
+
+        GridLayout {
+            Layout.fillWidth: true
+            columns: 2
+            columnSpacing: 12
+            rowSpacing: 8
+
+            TSwitchRow {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.fillHeight: true
+                title: qsTr("Abrir último preset ao iniciar")
+                info: qsTr("É a mesma opção \"Abrir ao iniciar\" da tela de presets.")
+                status: page.startupStatus
+                statusIsWarning: page.startup.missingName.length > 0
+                checked: page.startup.on
+                enabled: page.hasStartupPreset
+                opacity: enabled ? 1 : 0.45
+                onToggled: on => App.presets.setOpenLastAtStartup(on)
+            }
+            TSwitchRow {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.fillHeight: true
+                title: qsTr("Confirmar antes de fechar")
+                status: qsTr("Pergunta antes de sair se estiver gravando, transmitindo ou com uma saída externa ligada")
+                checked: page.prefs.confirmClose
+                onToggled: on => page.prefs.confirmClose = on
+            }
+            TSwitchRow {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.fillHeight: true
+                title: qsTr("Impedir repouso do computador")
+                status: qsTr("Enquanto o Take estiver aberto, a tela e o computador não dormem sozinhos")
+                checked: page.prefs.preventSleep
+                onToggled: on => page.prefs.preventSleep = on
+            }
+            // TODO(etapa 4): ainda não existe servidor de atualizações do Take.
+            TSwitchRow {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.fillHeight: true
+                title: qsTr("Verificar atualizações")
+                status: qsTr("Nunca instala durante uma transmissão")
+                enabled: false
+                opacity: 0.45
             }
         }
     }

@@ -15,6 +15,15 @@ ApplicationWindow {
     color: Theme.window
     font.family: Theme.sans
 
+    // Fechar a janela (ou Cmd+Q, que passa por aqui) com gravação, transmissão ou saída externa
+    // no ar pergunta antes; a regra fica em App.preferences (Configurações › Geral).
+    onClosing: close => {
+        if (!App.preferences.closeNeedsConfirmation)
+            return
+        close.accepted = false
+        confirmClose.open()
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 8
@@ -168,6 +177,27 @@ ApplicationWindow {
         onConfirmed: if (App.output.streaming) App.output.toggleStreaming()
     }
 
+    ConfirmDialog {
+        id: confirmClose
+        title: qsTr("Fechar o Take?")
+        message: qsTr("Há gravação, transmissão ou saída externa no ar. Fechar o Take encerra tudo agora.")
+        cancelText: qsTr("Continuar no ar")
+        confirmText: qsTr("Fechar o Take")
+        onConfirmed: {
+            App.preferences.allowClose()
+            window.close()
+        }
+    }
+    // A gravação parou (atalho, API, disco cheio) ou a saída foi desligada com a pergunta aberta:
+    // ela não vale mais. O Take continua aberto; fechar de novo fecha direto.
+    Connections {
+        target: App.preferences
+        function onCloseNeedsConfirmationChanged() {
+            if (!App.preferences.closeNeedsConfirmation && confirmClose.opened)
+                confirmClose.close()
+        }
+    }
+
     ShortcutsSheet {
         id: shortcutsSheet
         onEditRequested: settings.openAt("atalhos")
@@ -212,7 +242,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
-    //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
+    //   --open=confirm-stop (confirmação de parar a gravação)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
@@ -250,6 +280,8 @@ ApplicationWindow {
                 App.currentGroup = argument.split(":")[1]
             else if (argument === "--open=confirm-stop")
                 confirmStopRecording.open()
+            else if (argument === "--open=confirm-close")
+                confirmClose.open()
             else if (argument === "--open=shortcuts")
                 shortcutsSheet.open()
             else if (argument === "--open=about")

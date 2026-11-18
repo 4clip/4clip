@@ -154,6 +154,21 @@ public:
         emit videoFormatChanged(format);
     }
 
+    // Processamento do vídeo com o projeto aberto (redimensionamento, decodificação por hardware).
+    // As cenas continuam as mesmas; o filtro troca sem recriar fontes e só os inputs que leem o
+    // que mudou são refeitos (VideoProcessing::needsNewSource: vídeos e listas recomeçam). O que
+    // ficou valendo chega por videoProcessingChanged: o pedido, ou o anterior se o motor recusou
+    // (motivo em errorOccurred). loadProject aplica o do projeto.
+    virtual void setVideoProcessing(const VideoProcessing &processing, const QList<Input> &inputs)
+    {
+        Q_UNUSED(inputs)
+        emit videoProcessingChanged(processing);
+    }
+
+    // Nome da placa de vídeo que o motor usa ("Apple M2 Pro"), para o operador saber onde o
+    // vídeo é feito. Vazio quando o motor não sabe.
+    virtual QString gpuName() const { return {}; }
+
     // Inputs criados, alterados ou removidos com o projeto aberto. Em updateInput o mesmo
     // input continua valendo onde já estava (program, preview, overlays).
     virtual void addInput(const Input &input) = 0;
@@ -320,6 +335,8 @@ signals:
     void engineOutputStateChanged(int slot, bool active);
     // Formato de vídeo em vigor depois de setVideoFormat (ou de um loadProject recusado).
     void videoFormatChanged(const take::VideoFormat &format);
+    // Processamento em vigor depois de setVideoProcessing (ou de um loadProject recusado).
+    void videoProcessingChanged(const take::VideoProcessing &processing);
     // Falha que o operador precisa ver (ex.: câmera desconectada, transmissão caiu).
     void errorOccurred(const QString &message);
 };

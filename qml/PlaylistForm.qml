@@ -82,7 +82,12 @@ FormSection {
         TButton {
             Layout.fillWidth: true
             text: qsTr("+  Adicionar arquivos…")
-            onClicked: picker.open()
+            // Conferida a cada abertura: lista vazia, a pasta de mídia (Configurações › Geral), que
+            // pode ter saído ou voltado (disco externo); senão, a pasta do último arquivo.
+            onClicked: {
+                picker.currentFolder = App.preferences.startFolderFor(root.items.length > 0 ? root.items[root.items.length - 1].file : "")
+                picker.open()
+            }
         }
     }
 

@@ -102,6 +102,7 @@ qt_add_qml_module(takeui
         qml/PresetsStart.qml
         qml/SettingsDialog.qml
         qml/SettingsGeneralPage.qml
+        qml/MediaFolderField.qml
         qml/SettingsNav.qml
         qml/SettingsCard.qml
         qml/SettingsPageHeader.qml
@@ -111,6 +112,9 @@ qt_add_qml_module(takeui
         qml/AudioBusesCard.qml
         qml/AudioBusRow.qml
         qml/VideoSettingsPage.qml
+        qml/VideoPerformancePanel.qml
+        qml/VideoProcessingCard.qml
+        qml/WarningNote.qml
         qml/ApiSettingsPage.qml
         qml/ApiCard.qml
         qml/ApiWebSocketCard.qml
@@ -226,6 +230,8 @@ qt_add_qml_module(takeui
         src/core/Trigger.h
         src/core/VideoFormats.cpp
         src/core/VideoFormats.h
+        src/core/VideoProcessing.cpp
+        src/core/VideoProcessing.h
         src/core/GridReorder.cpp
         src/core/GridReorder.h
         src/core/LoudnessMeter.cpp
@@ -244,6 +250,8 @@ qt_add_qml_module(takeui
         src/core/StreamSettings.h
         src/platform/MemorySecretStore.h
         src/platform/SecretStore.h
+        src/platform/SleepInhibitor.cpp
+        src/platform/SleepInhibitor.h
         src/platform/SystemSecretStore.cpp
         src/platform/SystemSecretStore.h
         src/core/MissingMedia.cpp
@@ -363,6 +371,12 @@ qt_add_qml_module(takeui
         src/plugins/host/PluginContext.h
         src/plugins/host/PluginRegistry.cpp
         src/plugins/host/PluginRegistry.h
+        src/controllers/AppPreferencesController.cpp
+        src/controllers/AppPreferencesController.h
+        src/controllers/MediaFolder.cpp
+        src/controllers/MediaFolder.h
+        src/controllers/OnAirWatch.cpp
+        src/controllers/OnAirWatch.h
         src/controllers/VideoSettingsController.cpp
         src/controllers/VideoSettingsController.h
         src/display/DisplayHost.cpp
@@ -479,8 +493,9 @@ target_link_libraries(takeui PUBLIC
 )
 
 if(APPLE)
-    target_sources(takeui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h)
-    target_link_libraries(takeui PUBLIC "-framework Security" "-framework CoreFoundation")
+    target_sources(takeui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
+                                  src/platform/MacSleepInhibitor.cpp src/platform/MacSleepInhibitor.h)
+    target_link_libraries(takeui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit")
 endif()
 
 take_set_compiler_options(takeui)
@@ -518,6 +533,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsInputScenes.cpp
         src/obs/ObsLayerStack.cpp
         src/obs/ObsLayout.cpp
+        src/obs/ObsScaleFilter.cpp
         src/obs/ObsMediaMonitor.cpp
         src/obs/ObsLoudness.cpp
         src/obs/ObsPlacement.cpp
@@ -540,6 +556,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsInputScenes.h
         src/obs/ObsLayerStack.h
         src/obs/ObsLayout.h
+        src/obs/ObsScaleFilter.h
         src/obs/ObsMediaMonitor.h
         src/obs/ObsLoudness.h
         src/obs/ObsPlacement.h

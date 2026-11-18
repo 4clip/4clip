@@ -11,14 +11,14 @@
 namespace take {
 
 class Engine;
-class ExternalOutputController;
 class InputModel;
-class OutputController;
+class OnAirWatch;
 
-// Configurações › Vídeo e saída: resolução e FPS do preset. A troca vai ao motor
-// (Engine::setVideoFormat), que refaz as fontes no tamanho novo sem reabrir o projeto; o
-// formato só muda aqui quando o motor confirma (videoFormatChanged). Fica travado enquanto
-// algo está no ar para o público: gravação, transmissão, telão ou saídas externas ligadas.
+// Configurações › Vídeo e saída: formato (resolução e FPS) e processamento (redimensionamento,
+// decodificação por hardware) do preset. As trocas vão ao motor (Engine::setVideoFormat,
+// setVideoProcessing), que refaz as fontes sem reabrir o projeto; o valor só muda aqui quando o
+// motor confirma (videoFormatChanged, videoProcessingChanged). Fica travado enquanto algo está
+// no ar para o público: gravação, transmissão, telão ou saídas externas ligadas.
 class VideoSettingsController : public QObject
 {
     Q_OBJECT
@@ -30,50 +30,61 @@ class VideoSettingsController : public QObject
     // [{width, height}] e [fps], na ordem para mostrar.
     Q_PROPERTY(QVariantList resolutions READ resolutions CONSTANT)
     Q_PROPERTY(QVariantList frameRates READ frameRates CONSTANT)
-    // Algo no ar (gravação, transmissão, telão, saída externa): o formato não pode mudar.
+    // {scaleQuality: "bicubic" | "bilinear" | "lanczos", hardwareDecoding}
+    Q_PROPERTY(QVariantMap processing READ processingMap NOTIFY processingChanged)
+    // Placa de vídeo que o motor usa; vazio quando ele não sabe.
+    Q_PROPERTY(QString gpuName READ gpuName NOTIFY gpuNameChanged)
+    // Algo no ar (gravação, transmissão, telão, saída externa): formato e processamento não mudam.
     Q_PROPERTY(bool locked READ locked NOTIFY lockedChanged)
 
 public:
     struct Services
     {
         Engine *engine = nullptr;
-        const InputModel *inputs = nullptr; // as fontes que o motor refaz no tamanho novo
-        OutputController *output = nullptr;
-        ExternalOutputController *externalOutputs = nullptr;
+        const InputModel *inputs = nullptr; // as fontes que o motor refaz
+        const OnAirWatch *onAir = nullptr;  // o mesmo do AppPreferencesController (fechar o Take)
     };
 
     explicit VideoSettingsController(const Services &services, QObject *parent = nullptr);
 
-    // Formato do projeto aberto (sem passar pelo motor: loadProject já o aplica).
+    // Formato e processamento do projeto aberto (sem passar pelo motor: loadProject já os aplica).
     void reset(const VideoFormat &format);
+    void resetProcessing(const VideoProcessing &processing);
     const VideoFormat &format() const { return m_format; }
+    const VideoProcessing &processing() const { return m_processing; }
 
     QVariantMap formatMap() const;
     QVariantList resolutions() const;
     QVariantList frameRates() const;
-    bool locked() const { return m_locked; }
+    QVariantMap processingMap() const;
+    QString gpuName() const;
+    bool locked() const;
 
-    // Formatos fora da lista e pedidos com algo no ar são ignorados.
+    // Formatos fora da lista, nomes desconhecidos e pedidos com algo no ar são ignorados.
     Q_INVOKABLE void setResolution(int width, int height);
     Q_INVOKABLE void setFrameRate(double fps);
+    Q_INVOKABLE void setScaleQuality(const QString &name);
+    Q_INVOKABLE void setHardwareDecoding(bool on);
+
+    // O nome da GPU do motor simulado é traduzido.
+    void retranslate() { emit gpuNameChanged(); }
 
 signals:
     void changed();
+    void processingChanged();
+    void gpuNameChanged();
     void lockedChanged();
 
 private:
+    bool canRequest(const char *what) const;
     void request(const VideoFormat &format);
-    void refreshLocked();
-    bool somethingOnAir() const;
-    bool anyExternalOutputActive() const;
-    void watchOutputs();
+    void request(const VideoProcessing &processing);
 
     QPointer<Engine> m_engine;
     const InputModel *m_inputs = nullptr;
-    QPointer<OutputController> m_output;
-    QPointer<ExternalOutputController> m_externalOutputs;
+    const OnAirWatch *m_onAir = nullptr;
     VideoFormat m_format;
-    bool m_locked = false;
+    VideoProcessing m_processing;
 };
 
 } // namespace take

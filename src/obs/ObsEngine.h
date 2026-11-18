@@ -25,9 +25,11 @@ public:
     ~ObsEngine() override;
 
     QString name() const override;
+    QString gpuName() const override;
 
     void loadProject(const Project &project) override;
     void setVideoFormat(const VideoFormat &format, const QList<Input> &inputs) override;
+    void setVideoProcessing(const VideoProcessing &processing, const QList<Input> &inputs) override;
     void addInput(const Input &input) override;
     void updateInput(const Input &input) override;
     void removeInput(InputId input) override;
@@ -77,8 +79,11 @@ private:
     bool initialize(QString *error);
 
     void finishTransition();
-    bool applyVideoFormat(const VideoFormat &format);
-    void restoreVideoFormat();
+    bool resetVideo(const VideoFormat &format);
+    void restoreVideo();
+    void rebuildSources(const QList<Input> &inputs);
+    void setHardwareDecoding(bool on);
+    void setScaleQuality(VideoProcessing::ScaleQuality quality);
     void retargetDisplays();
     void reportRecordingState(bool active, const QString &error);
     void reportStreamingState(bool active, const QString &error);
@@ -91,6 +96,7 @@ private:
 
     std::unique_ptr<Parts> m_obs;
     VideoFormat m_format;
+    VideoProcessing m_processing;
     RecordingTarget m_recordingTarget;
     QSet<InputId> m_inputsWithMedia; // na última leitura de mídia
     InputId m_preview = NoInput;

@@ -30,6 +30,7 @@ public:
         Advance advance = Advance::Automatic;
         bool loop = false;
         bool shuffle = false;
+        bool hardwareDecoding = true; // vídeos abrem pela GPU ("hw_decode")
     };
 
     // Chamado na thread do Qt sempre que o item atual muda.

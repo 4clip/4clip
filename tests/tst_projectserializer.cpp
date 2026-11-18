@@ -158,6 +158,52 @@ private slots:
         QVERIFY(ProjectTemplates::create(QStringLiteral("empty")).inputs.isEmpty());
         QCOMPARE(ProjectTemplates::create(QStringLiteral("nope")).inputs.size(), 0);
     }
+
+    // --- Processamento de vídeo (Configurações › Vídeo e saída) ---
+
+    void videoProcessingRoundTrip()
+    {
+        Project original = makeDemoProject();
+        original.processing.scaleQuality = VideoProcessing::ScaleQuality::Lanczos;
+        original.processing.hardwareDecoding = false;
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(original), &back, &error));
+        QCOMPARE(back.processing, original.processing);
+        const QJsonObject json = QJsonDocument::fromJson(ProjectSerializer::toJson(original))
+                                     .object()
+                                     .value(QStringLiteral("videoProcessing"))
+                                     .toObject();
+        QCOMPARE(json.value(QStringLiteral("scaleQuality")).toString(), QStringLiteral("lanczos"));
+    }
+
+    // Preset salvo antes do processamento existir: bicúbico e decodificação por hardware.
+    void presetWithoutVideoProcessingUsesDefaults()
+    {
+        QJsonObject root = QJsonDocument::fromJson(ProjectSerializer::toJson(makeDemoProject())).object();
+        root.remove(QStringLiteral("videoProcessing"));
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(QJsonDocument(root).toJson(), &back, &error));
+        QCOMPARE(back.processing, VideoProcessing{});
+    }
+
+    void invalidVideoProcessingFallsBackToDefaults()
+    {
+        QJsonObject root = QJsonDocument::fromJson(ProjectSerializer::toJson(makeDemoProject())).object();
+        root.insert(QStringLiteral("videoProcessing"),
+                    QJsonObject{{QStringLiteral("scaleQuality"), QStringLiteral("super")},
+                                {QStringLiteral("hardwareDecoding"), QStringLiteral("false")}});
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(QJsonDocument(root).toJson(), &back, &error));
+        QCOMPARE(back.processing.scaleQuality, VideoProcessing::ScaleQuality::Bicubic);
+        QVERIFY(back.processing.hardwareDecoding);
+
+        root.insert(QStringLiteral("videoProcessing"), 42); // nem objeto é
+        QVERIFY(ProjectSerializer::fromJson(QJsonDocument(root).toJson(), &back, &error));
+        QCOMPARE(back.processing, VideoProcessing{});
+    }
 };
 
 QTEST_GUILESS_MAIN(TestProjectSerializer)

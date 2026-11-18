@@ -42,6 +42,8 @@ PresetsController::PresetsController(PresetHistory history, Hooks hooks, QObject
     m_autosaveTimer.setInterval(AutosaveIntervalMs);
     connect(&m_autosaveTimer, &QTimer::timeout, this, &PresetsController::autosaveNow);
     m_autosaveTimer.start();
+    connect(this, &PresetsController::recentChanged, this, &PresetsController::startupPresetChanged);
+    connect(this, &PresetsController::currentPathChanged, this, &PresetsController::startupPresetChanged);
 }
 
 QVariantList PresetsController::recent() const
@@ -82,8 +84,8 @@ QString PresetsController::defaultFolder() const
 
 bool PresetsController::openAtStartup()
 {
-    const QString path = m_history.autoOpen();
-    return !path.isEmpty() && QFileInfo::exists(path) && openPreset(path);
+    const QString path = validAutoOpen();
+    return !path.isEmpty() && openPreset(path);
 }
 
 bool PresetsController::save()
@@ -132,6 +134,57 @@ void PresetsController::setAutoOpen(const QString &path, bool on)
 {
     m_history.setAutoOpen(on ? path : QString());
     emit recentChanged();
+}
+
+QVariantMap PresetsController::startupPreset() const
+{
+    const QString marked = m_history.autoOpen();
+    const QString valid = validAutoOpen();
+    const QString path = valid.isEmpty() ? lastPresetPath() : valid;
+    const bool markGone = !marked.isEmpty() && valid.isEmpty();
+    return {{QStringLiteral("on"), !valid.isEmpty()},
+            {QStringLiteral("path"), path},
+            {QStringLiteral("name"), presetName(path)},
+            {QStringLiteral("missingName"), markGone ? presetName(marked) : QString()}};
+}
+
+void PresetsController::setOpenLastAtStartup(bool on)
+{
+    if (!on) {
+        setAutoOpen({}, false);
+        return;
+    }
+    // Uma marca num arquivo que sumiu não vale: dá lugar ao último preset.
+    const QString path = lastPresetPath();
+    if (!path.isEmpty() && validAutoOpen().isEmpty())
+        setAutoOpen(path, true);
+}
+
+// A marca de abrir ao iniciar, se o arquivo ainda existe.
+QString PresetsController::validAutoOpen() const
+{
+    const QString path = m_history.autoOpen();
+    return !path.isEmpty() && QFileInfo::exists(path) ? path : QString();
+}
+
+QString PresetsController::presetName(const QString &path)
+{
+    if (path.isEmpty())
+        return {};
+    const std::optional<PresetSummary> summary = PresetFiles::summarize(path);
+    return summary && !summary->name.isEmpty() ? summary->name : QFileInfo(path).completeBaseName();
+}
+
+// O aberto agora, se já foi salvo; senão o mais recente que ainda existe.
+QString PresetsController::lastPresetPath() const
+{
+    if (!m_currentPath.isEmpty())
+        return m_currentPath;
+    for (const QString &path : m_history.recent()) {
+        if (QFileInfo::exists(path))
+            return path;
+    }
+    return {};
 }
 
 void PresetsController::forget(const QString &path)

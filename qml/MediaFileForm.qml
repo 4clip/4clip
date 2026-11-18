@@ -48,7 +48,12 @@ FormSection {
             TButton {
                 implicitHeight: 36
                 text: qsTr("Escolher…")
-                onClicked: picker.open()
+                // Conferida a cada abertura: campo vazio, a pasta de mídia (Configurações › Geral), que
+                // pode ter saído ou voltado (disco externo); senão, a pasta do arquivo atual.
+                onClicked: {
+                    picker.currentFolder = App.preferences.startFolderFor(root.file)
+                    picker.open()
+                }
             }
         }
     }

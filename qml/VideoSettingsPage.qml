@@ -4,9 +4,10 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Configurações › Vídeo e saída (mockup SettingsGeneral, seção "Vídeo do projeto"): quatro
-// formatos prontos e a taxa de quadros exata. Trocar refaz as fontes no motor (a imagem pisca
-// por um instante), por isso fica travado enquanto algo está no ar (App.videoSettings.locked).
+// Configurações › Vídeo e saída (mockup SettingsGeneral, seções "Vídeo do projeto" e
+// "Processamento", com impacto e teste de desempenho embaixo): quatro formatos prontos e a taxa
+// de quadros exata. Trocar refaz as fontes no motor (a imagem pisca por um instante), por isso
+// fica travado enquanto algo está no ar (App.videoSettings.locked).
 ColumnLayout {
     id: page
 
@@ -102,29 +103,10 @@ ColumnLayout {
             }
         }
 
-        Rectangle {
+        WarningNote {
             Layout.fillWidth: true
             visible: page.format.height === 2160
-            implicitHeight: warning4k.implicitHeight + 20
-            radius: Theme.radiusControl
-            color: Qt.alpha(Theme.warning, 0.1)
-            border.color: Qt.alpha(Theme.warning, 0.35)
-            Accessible.role: Accessible.StaticText
-            Accessible.name: warning4k.text
-
-            Text {
-                id: warning4k
-                anchors.fill: parent
-                anchors.margins: 10
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
-                text: qsTr("4K quadruplica o trabalho da GPU e o espaço em disco. O YouTube aceita, mas a maioria das igrejas não tem internet para transmitir em 4K.")
-                color: Theme.warning
-                font.family: Theme.sans
-                font.pixelSize: 12
-                wrapMode: Text.WordWrap
-                verticalAlignment: Text.AlignVCenter
-            }
+            text: qsTr("4K quadruplica o trabalho da GPU e o espaço em disco. O YouTube aceita, mas a maioria das igrejas não tem internet para transmitir em 4K.")
         }
 
         RowLayout {
@@ -156,7 +138,7 @@ ColumnLayout {
                 Layout.preferredWidth: 1
                 Layout.alignment: Qt.AlignTop
                 enabled: false
-                opacity: 0.45
+                opacity: page.video.locked ? 1 : 0.45 // o cartão travado já apaga tudo
                 label: qsTr("Espaço de cor")
                 status: qsTr("Na dúvida, deixe Rec. 709.")
 
@@ -173,7 +155,7 @@ ColumnLayout {
                 Layout.preferredWidth: 1
                 Layout.alignment: Qt.AlignTop
                 enabled: false
-                opacity: 0.45
+                opacity: page.video.locked ? 1 : 0.45 // o cartão travado já apaga tudo
                 label: qsTr("Faixa de cor")
                 status: qsTr("Pretos acinzentados? Troque aqui.")
 
@@ -185,6 +167,16 @@ ColumnLayout {
                 }
             }
         }
+    }
+
+    VideoProcessingCard {
+        Layout.fillWidth: true
+    }
+
+    // No mockup (diálogo de 1280 px) estes cartões ficam numa coluna ao lado; aqui o diálogo tem
+    // até 1120 px e o formato precisa da largura toda, então eles vêm embaixo, lado a lado.
+    VideoPerformancePanel {
+        Layout.fillWidth: true
     }
 
     // Cartão de um formato pronto: nome, selo PADRÃO, resolução e para que serve.

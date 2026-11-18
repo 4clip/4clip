@@ -47,6 +47,12 @@ QString SimulatedEngine::name() const
     return tr("Simulado");
 }
 
+// Sem vídeo de verdade, nenhuma placa trabalha: a tela de Vídeo mostra que é simulado.
+QString SimulatedEngine::gpuName() const
+{
+    return tr("Simulado");
+}
+
 void SimulatedEngine::loadProject(const Project &project)
 {
     m_meters.clear();

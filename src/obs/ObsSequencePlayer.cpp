@@ -82,7 +82,7 @@ void ObsSequencePlayer::addSources(obs_scene_t *scene, const VideoFormat &format
     OBSDataAutoRelease videoSettings = obs_data_create();
     obs_data_set_bool(videoSettings, "is_local_file", true);
     obs_data_set_bool(videoSettings, "looping", false);
-    obs_data_set_bool(videoSettings, "hw_decode", true);
+    obs_data_set_bool(videoSettings, "hw_decode", m_options.hardwareDecoding);
     m_video = obs_source_create_private("ffmpeg_source", "Take · item (vídeo)", videoSettings);
     if (m_video)
         signal_handler_connect(obs_source_get_signal_handler(m_video), MediaEndedSignal, onMediaEnded, this);

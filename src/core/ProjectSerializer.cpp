@@ -185,6 +185,7 @@ QByteArray toJson(const Project &project)
         {QStringLiteral("name"), project.name},
         {QStringLiteral("description"), project.description},
         {QStringLiteral("format"), formatToJson(project.format)},
+        {QStringLiteral("videoProcessing"), QJsonObject::fromVariantMap(project.processing.toMap())},
         {QStringLiteral("groups"), groupsToJson(project.groups)},
         {QStringLiteral("inputs"), inputs},
         {QStringLiteral("audio"), audioToJson(project.audioChannels)},
@@ -220,6 +221,8 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     result.name = root.value(QStringLiteral("name")).toString();
     result.description = root.value(QStringLiteral("description")).toString();
     result.format = formatFromJson(root.value(QStringLiteral("format")).toObject());
+    result.processing =
+        VideoProcessing::fromMap(root.value(QStringLiteral("videoProcessing")).toObject().toVariantMap());
     result.groups = groupsFromJson(root.value(QStringLiteral("groups")).toArray());
     readInputs(root.value(QStringLiteral("inputs")).toArray(), &result, warnings);
     result.audioChannels = audioFromJson(root.value(QStringLiteral("audio")).toArray());

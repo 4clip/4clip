@@ -1,6 +1,7 @@
 #include "AppController.h"
 
 #include "ApiController.h"
+#include "AppPreferencesController.h"
 #include "AudioModel.h"
 #include "AudioSettingsController.h"
 #include "DisplayHost.h"
@@ -17,6 +18,7 @@
 #include "OutputController.h"
 #include "MediaController.h"
 #include "MultiviewController.h"
+#include "OnAirWatch.h"
 #include "OutputHealth.h"
 #include "OverlayController.h"
 #include "ProgramLoudness.h"
@@ -31,6 +33,7 @@
 #include "SecretStore.h"
 #include "ShortcutController.h"
 #include "ShortcutRunner.h"
+#include "SleepInhibitor.h"
 #include "SystemSecretStore.h"
 #include "TriggerController.h"
 #include "VideoSettingsController.h"
@@ -114,9 +117,12 @@ AppController::AppController(Engine *engine, QObject *parent)
 
     m_visibleInputs->setSourceModel(m_inputs);
     createExternalOutputs(engine);
-    // Depois das saídas externas: o formato fica travado com elas no ar.
-    m_videoSettings = new VideoSettingsController({engine, m_inputs, m_output, m_externalOutputs}, this);
+    // Depois das saídas externas: o formato fica travado com elas no ar, e fechar o Take com
+    // elas ligadas pergunta antes. Um só "algo no ar" para as duas regras.
+    m_onAir = new OnAirWatch(m_output, m_externalOutputs, this);
+    m_videoSettings = new VideoSettingsController({engine, m_inputs, m_onAir}, this);
     connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
+    createPreferences();
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
     m_api = new ApiController({m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media}},
@@ -151,6 +157,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_plugins->retranslate();
         m_api->retranslate();
         m_webhooks->retranslate();
+        m_videoSettings->retranslate();
         emit languageChanged();
     });
 }
@@ -183,6 +190,7 @@ void AppController::openProject(const Project &project)
     m_projectName = project.name;
     m_projectDescription = project.description;
     m_videoSettings->reset(project.format);
+    m_videoSettings->resetProcessing(project.processing);
     m_audioSettings->reset(project.audio);
 
     // Ordem importa: os modelos primeiro (os controladores validam ids contra eles),
@@ -214,6 +222,7 @@ Project AppController::currentProject() const
     project.name = m_projectName;
     project.description = m_projectDescription;
     project.format = m_videoSettings->format();
+    project.processing = m_videoSettings->processing();
     project.audio = m_audioSettings->settings();
     project.groups = m_groups->groups();
     project.inputs = m_inputs->inputs();
@@ -243,6 +252,14 @@ void AppController::createExternalOutputs(Engine *engine)
     });
     connect(m_externalOutputs, &ExternalOutputController::screenOutputActiveChanged, m_output,
             [this] { m_output->setFullscreenOutput(m_externalOutputs->screenOutputActive()); });
+}
+
+// Configurações › Geral. Confirmar ao fechar usa o mesmo "algo no ar" que trava o formato.
+void AppController::createPreferences()
+{
+    m_sleepInhibitor = makeSystemSleepInhibitor();
+    m_preferences = new AppPreferencesController(
+        {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault()}, this);
 }
 
 // Plugins (Configurações › Plugins). Os do Take entram pelo main (registerBuiltinPlugins).

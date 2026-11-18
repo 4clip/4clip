@@ -30,13 +30,17 @@ public:
     bool start(const Paths &paths, const VideoFormat &format, QString *error);
     bool resetVideo(const VideoFormat &format, QString *error);
     bool started() const { return m_started; }
+    // Placa de vídeo do contexto gráfico (GL_RENDERER: "Apple M2 Pro"); vazio antes de iniciar.
+    QString rendererName() const { return m_renderer; }
 
 private:
     bool resetAudio(QString *error);
     void loadPlugins();
+    void readRenderer();
 
     Paths m_paths;
     bool m_started = false;
+    QString m_renderer;
 };
 
 } // namespace take
