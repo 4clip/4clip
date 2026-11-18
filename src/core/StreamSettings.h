@@ -21,6 +21,8 @@ struct StreamSettings
     // Soma dos destinos ligados, em Mbps.
     double totalMegabits() const;
     int enabledCount() const;
+    // Endereço público do primeiro destino ligado que tem um; vazio se nenhum tem.
+    QString watchUrl() const;
 
     // Chaves: destinations (lista de StreamDestination::toMap), reconnect, recordWithStream.
     QVariantMap toMap() const;

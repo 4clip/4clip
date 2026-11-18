@@ -96,7 +96,11 @@ QJsonObject OutputWebhookEvents::streamStartedData() const
         names.append(destinationName(destination));
         videoKbps += destination.profile().videoKbps;
     }
-    QJsonObject data {{QStringLiteral("destinations"), names}, {QStringLiteral("bitrate_kbps"), videoKbps}};
+    // O endereço público vem do destino (Configurações › Transmissão); sem ele, null.
+    const QString watchUrl = m_streaming->settings().watchUrl();
+    QJsonObject data {{QStringLiteral("destinations"), names},
+        {QStringLiteral("watch_url"), watchUrl.isEmpty() ? QJsonValue(QJsonValue::Null) : QJsonValue(watchUrl)},
+        {QStringLiteral("bitrate_kbps"), videoKbps}};
     if (m_video) {
         const VideoFormat &format = m_video->format();
         data.insert(QStringLiteral("resolution"), QStringLiteral("%1x%2").arg(format.width).arg(format.height));

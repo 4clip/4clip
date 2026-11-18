@@ -68,6 +68,71 @@ private slots:
         QCOMPARE(secrets->read(QStringLiteral("stream-key/%1").arg(id)), QStringLiteral("chave-secreta-123"));
     }
 
+    void publicAddressAcceptsOnlyWebUrls_data()
+    {
+        QTest::addColumn<QString>("typed");
+        QTest::addColumn<bool>("accepted");
+        QTest::newRow("https") << QStringLiteral("https://www.youtube.com/watch?v=abc") << true;
+        QTest::newRow("http") << QStringLiteral("http://igreja.org/ao-vivo") << true;
+        QTest::newRow("espaços em volta") << QStringLiteral("  https://igreja.org/ao-vivo ") << true;
+        QTest::newRow("sem esquema") << QStringLiteral("igreja.org/ao-vivo") << false;
+        QTest::newRow("rtmp") << QStringLiteral("rtmp://igreja.org/live") << false;
+        QTest::newRow("javascript") << QStringLiteral("javascript:alert(1)") << false;
+        QTest::newRow("arquivo") << QStringLiteral("file:///etc/passwd") << false;
+        QTest::newRow("sem host") << QStringLiteral("https://") << false;
+        QTest::newRow("espaço no meio") << QStringLiteral("https://igreja.org/ao vivo") << false;
+        QTest::newRow("longo demais")
+            << QStringLiteral("https://igreja.org/") + QString(StreamDestination::MaxWatchUrlLength, QLatin1Char('a'))
+            << false;
+    }
+
+    void publicAddressAcceptsOnlyWebUrls()
+    {
+        QFETCH(QString, typed);
+        QFETCH(bool, accepted);
+        const QString before = QStringLiteral("https://igreja.org/antes");
+        const QString id = streaming->addDestination(QStringLiteral("youtube"));
+        streaming->updateDestination(id, {{QStringLiteral("watchUrl"), before}});
+
+        QCOMPARE(streaming->acceptsWatchUrl(typed), accepted);
+        QSignalSpy changed(streaming, &StreamingController::changed);
+        streaming->updateDestination(id, {{QStringLiteral("watchUrl"), typed}});
+
+        // Recusado: o endereço anterior fica e nada muda.
+        QCOMPARE(destination(0).value(QStringLiteral("watchUrl")).toString(), accepted ? typed.trimmed() : before);
+        QCOMPARE(changed.count(), accepted ? 1 : 0);
+    }
+
+    void emptyPublicAddressClearsIt()
+    {
+        const QString id = streaming->addDestination(QStringLiteral("youtube"));
+        streaming->updateDestination(id, {{QStringLiteral("watchUrl"), QStringLiteral("https://igreja.org/ao-vivo")}});
+        QVERIFY(streaming->acceptsWatchUrl(QString()));
+        streaming->updateDestination(id, {{QStringLiteral("watchUrl"), QStringLiteral("  ")}});
+        QVERIFY(destination(0).value(QStringLiteral("watchUrl")).toString().isEmpty());
+    }
+
+    void publicAddressSurvivesThePresetAndBadOnesAreDropped()
+    {
+        const QString id = streaming->addDestination(QStringLiteral("youtube"));
+        const QString watchUrl = QStringLiteral("https://igreja.org/ao-vivo");
+        streaming->updateDestination(id, {{QStringLiteral("watchUrl"), watchUrl}});
+        Project project;
+        project.streaming = streaming->settings();
+        QByteArray json = ProjectSerializer::toJson(project);
+
+        Project loaded;
+        QString error;
+        QVERIFY2(ProjectSerializer::fromJson(json, &loaded, &error), qPrintable(error));
+        QCOMPARE(loaded.streaming.destinations.constFirst().watchUrl, watchUrl);
+        QCOMPARE(loaded.streaming.watchUrl(), watchUrl);
+
+        // Um .take editado à mão com outro esquema: o endereço é ignorado ao abrir.
+        json.replace("https://igreja.org/ao-vivo", "javascript:alert(1)");
+        QVERIFY2(ProjectSerializer::fromJson(json, &loaded, &error), qPrintable(error));
+        QVERIFY(loaded.streaming.destinations.constFirst().watchUrl.isEmpty());
+    }
+
     void settingsSurviveThePreset()
     {
         const QString id = streaming->addDestination(QStringLiteral("facebook"));

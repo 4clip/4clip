@@ -22,6 +22,7 @@ struct StreamDestination
     };
 
     static constexpr int DefaultAudioKbps = 160;
+    static constexpr int MaxWatchUrlLength = 2048;
 
     QString id; // estável; chave do segredo no cofre
     bool enabled = true;
@@ -30,6 +31,9 @@ struct StreamDestination
     Quality quality = Quality::High;
     Encoder encoder = Encoder::Hardware;
     int audioKbps = DefaultAudioKbps;
+    // Endereço público onde o vídeo aparece (página do canal, player). Opcional; só http/https.
+    // O Take transmite por RTMP e não descobre isso sozinho: vai em `watch_url` de stream.started.
+    QString watchUrl;
 
     bool operator==(const StreamDestination &) const = default;
 
@@ -41,8 +45,13 @@ struct StreamDestination
     // Vazio se dá para transmitir; senão, o motivo para o operador.
     QString problem(bool hasKey) const;
 
+    // Endereço público aceito (http/https, com host, até MaxWatchUrlLength), sem espaços em
+    // volta. Vazio se `text` não serve.
+    static QString cleanWatchUrl(const QString &text);
+
     // Chaves: id, enabled, service ("youtube" | "facebook" | "custom"), server,
-    // quality ("high" | "medium" | "economy"), encoder ("hardware" | "software"), audioKbps.
+    // quality ("high" | "medium" | "economy"), encoder ("hardware" | "software"), audioKbps,
+    // watchUrl. Um watchUrl que não é http/https é lido como vazio.
     QVariantMap toMap() const;
     static StreamDestination fromMap(const QVariantMap &map);
 };

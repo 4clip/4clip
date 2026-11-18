@@ -79,8 +79,11 @@ void StreamingController::updateDestination(const QString &id, const QVariantMap
     if (!destination)
         return;
     QVariantMap merged = destination->toMap();
-    for (auto it = fields.cbegin(); it != fields.cend(); ++it)
-        merged.insert(it.key(), it.value());
+    for (auto it = fields.cbegin(); it != fields.cend(); ++it) {
+        const bool refusedUrl = it.key() == QLatin1String("watchUrl") && !acceptsWatchUrl(it.value().toString());
+        if (!refusedUrl)
+            merged.insert(it.key(), it.value());
+    }
     merged.insert(QStringLiteral("id"), id); // o id não muda: ele aponta para a chave
     const StreamDestination updated = StreamDestination::fromMap(merged);
     if (updated == *destination)
@@ -103,6 +106,11 @@ void StreamingController::setKey(const QString &id, const QString &key)
 bool StreamingController::hasKey(const QString &id) const
 {
     return !m_secrets->read(secretKey(id)).isEmpty();
+}
+
+bool StreamingController::acceptsWatchUrl(const QString &text) const
+{
+    return text.trimmed().isEmpty() || !StreamDestination::cleanWatchUrl(text).isEmpty();
 }
 
 QList<StreamTarget> StreamingController::targets(QString *error) const

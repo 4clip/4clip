@@ -42,6 +42,7 @@ class ProgramLoudness;
 class RundownController;
 class ShortcutController;
 class ShortcutRunner;
+class PresetLinkController;
 class PresetsController;
 class PluginRegistry;
 class PerformanceStats;
@@ -81,6 +82,7 @@ class WorkspaceController;
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
 {
+//   App.presetLink links take://open?preset=<nome> (abrir o Take com um preset)
     Q_OBJECT
     QML_NAMED_ELEMENT(App)
     QML_SINGLETON
@@ -118,6 +120,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("ReplayController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
+    Q_MOC_INCLUDE("PresetLinkController.h")
     Q_MOC_INCLUDE("WorkspaceController.h")
     Q_MOC_INCLUDE("WebhookController.h")
 
@@ -165,6 +168,7 @@ class AppController : public QObject
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
     // Aviso curto que não é falha ("Replay salvo: arquivo.mp4"); some sozinho na tela.
+    Q_PROPERTY(take::PresetLinkController *presetLink READ presetLink CONSTANT)
     Q_PROPERTY(QString notice READ notice NOTIFY noticeChanged)
 
     // Aba atual (chave da aba; vazio = "Todos") e texto da busca da grade.
@@ -233,6 +237,7 @@ public:
     QString notice() const { return m_notice; }
     void showNotice(const QString &message);
     Q_INVOKABLE void dismissNotice();
+    PresetLinkController *presetLink() const { return m_presetLink; }
 
     QString currentGroup() const { return m_currentGroup; }
     void setCurrentGroup(const QString &groupKey);
@@ -303,6 +308,7 @@ private:
     std::unique_ptr<SleepInhibitor> m_sleepInhibitor;
     AppPreferencesController *m_preferences = nullptr;
 
+    PresetLinkController *m_presetLink = nullptr;
     QString m_projectName;
     QString m_projectDescription;
     QString m_currentGroup;

@@ -61,7 +61,7 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 
 | Evento | Quando | `data` |
 |---|---|---|
-| `stream.started` | A transmissão começou (o motor confirmou). | `destinations` (nomes), `bitrate_kbps`, `resolution`, `fps` |
+| `stream.started` | A transmissão começou (o motor confirmou). | `destinations` (nomes), `watch_url` (endereço público do vídeo, ou `null`), `bitrate_kbps`, `resolution`, `fps` |
 | `stream.stopped` | A transmissão terminou. | `duration_s` |
 | `stream.reconnecting` | Um destino parou de enviar depois de ter enviado (uma vez por queda). | `stalled_destinations` (quantos), `attempt` (quedas nesta transmissão) |
 | `recording.started` | A gravação começou. | `file`, `format` |
@@ -82,6 +82,26 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 `recording.started`/`recording.stopped` falam só da gravação do program. O MultiCorder (um
 arquivo por input) e o replay salvo não geram eventos de webhook: quem precisa deles acompanha
 pela API (eventos `multiCorder` e `replay`).
+
+### `watch_url` em `stream.started`
+
+O Take transmite por RTMP com chave e não descobre sozinho onde o vídeo aparece. O endereço vem
+do campo **Endereço público da transmissão** de cada destino, em **Configurações › Transmissão**
+(opcional; só `http://` ou `https://`; fica no preset com as outras configurações do destino).
+
+- `watch_url` é o endereço do **primeiro destino ligado** que tem um, na ordem da tela.
+- Nenhum destino ligado com endereço: `watch_url` vem `null` (a chave sempre existe). Use então
+  um endereço fixo do canal no seu sistema.
+
+```json
+"data": {
+  "destinations": ["YouTube"],
+  "watch_url": "https://www.youtube.com/watch?v=VIDEO_ID",
+  "bitrate_kbps": 6000,
+  "resolution": "1920x1080",
+  "fps": 30
+}
+```
 
 ### Eventos de plugins
 

@@ -127,6 +127,13 @@ Rectangle {
                 service: card.destination.service
             }
 
+            StreamWatchUrlField {
+                Layout.fillWidth: true
+                destinationId: card.destinationId
+                watchUrl: card.destination.watchUrl
+                number: card.number
+            }
+
             StreamQualityChoice {
                 Layout.fillWidth: true
                 quality: card.destination.quality

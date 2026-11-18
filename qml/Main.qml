@@ -205,6 +205,7 @@ ApplicationWindow {
     }
 
     PresetSaveDialog { id: saveDialog }
+    PresetLinkConnections { appWindow: window; presetsScreen: presetsHome }
     AboutDialog { id: aboutDialog }
 
     // Cmd+S salva no arquivo do preset; sem arquivo ainda, abre "Salvar preset".

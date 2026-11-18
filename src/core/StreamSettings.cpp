@@ -22,6 +22,15 @@ int StreamSettings::enabledCount() const
                              [](const StreamDestination &destination) { return destination.enabled; }));
 }
 
+QString StreamSettings::watchUrl() const
+{
+    for (const StreamDestination &destination : destinations) {
+        if (destination.enabled && !destination.watchUrl.isEmpty())
+            return destination.watchUrl;
+    }
+    return {};
+}
+
 QVariantMap StreamSettings::toMap() const
 {
     QVariantList list;

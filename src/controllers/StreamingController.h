@@ -19,7 +19,7 @@ class StreamingController : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
 
-    // [{id, enabled, service, server, quality, encoder, audioKbps, name, effectiveServer,
+    // [{id, enabled, service, server, quality, encoder, audioKbps, watchUrl, name, effectiveServer,
     //   hasKey, problem, megabits}]
     Q_PROPERTY(QVariantList destinations READ destinations NOTIFY changed)
     Q_PROPERTY(bool canAddDestination READ canAddDestination NOTIFY changed)
@@ -47,10 +47,13 @@ public:
     Q_INVOKABLE QString addDestination(const QString &service);
     Q_INVOKABLE void removeDestination(const QString &id);
     // Troca os campos presentes em `fields` (os de StreamDestination::toMap, menos o id).
+    // Um watchUrl que não é http/https é recusado: o endereço anterior fica. Vazio apaga.
     Q_INVOKABLE void updateDestination(const QString &id, const QVariantMap &fields);
     // Chave vazia apaga a chave guardada.
     Q_INVOKABLE void setKey(const QString &id, const QString &key);
     Q_INVOKABLE bool hasKey(const QString &id) const;
+    // O texto serve como endereço público da transmissão? Vazio serve (o campo é opcional).
+    Q_INVOKABLE bool acceptsWatchUrl(const QString &text) const;
 
     // Destinos ligados prontos para o motor. Vazio se não dá para transmitir; o motivo
     // (nenhum destino ligado, falta chave ou servidor) vai em `error`.

@@ -42,7 +42,7 @@ WebhookEventInfo event(const char *name, const char *group, const char *label, c
 const QList<WebhookEventInfo> Events {
     event("stream.started", "stream", QT_TRANSLATE_NOOP("WebhookEvents", "Transmissão iniciada"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando você aperta \"Iniciar transmissão\" e a conexão é confirmada."),
-        R"({"destinations":["YouTube","Facebook"],"resolution":"1920x1080","fps":30,"bitrate_kbps":6000})"),
+        R"({"destinations":["YouTube","Facebook"],"watch_url":"https://www.youtube.com/watch?v=VIDEO_ID","resolution":"1920x1080","fps":30,"bitrate_kbps":6000})"),
     event("stream.stopped", "stream", QT_TRANSLATE_NOOP("WebhookEvents", "Transmissão encerrada"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando a transmissão termina, pelo operador ou por erro."),
         R"({"duration_s":5412})"),

@@ -30,6 +30,7 @@
 #include "QtScreenList.h"
 #include "PresetsController.h"
 #include "PluginEventBridge.h"
+#include "PresetLinkController.h"
 #include "PluginRegistry.h"
 #include "RecordingController.h"
 #include "ReplayController.h"
@@ -136,6 +137,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     createPresetMedia(engine);
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
+    // Links take://open: com algo no ar o preset não é trocado por link.
+    m_presetLink = new PresetLinkController({m_presets, [this] { return m_onAir->onAir(); }}, this);
+    connect(m_presetLink, &PresetLinkController::refused, this, &AppController::showNotice);
     m_api = new ApiController(
         {m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay}},
         this);

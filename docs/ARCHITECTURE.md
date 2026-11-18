@@ -15,7 +15,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │     EngineOutputSync,
    │     ExternalOutputModel)
    ├─ MultiviewController          layout, quadros, relógio, tally e nomes (MultiviewModel)
-   ├─ StreamingController          destinos de transmissão (chaves no SecretStore)
+   ├─ StreamingController          destinos de transmissão (chaves no SecretStore; endereço
+   │                               público opcional por destino, o `watch_url` de stream.started)
    ├─ RecordingController          formato, pasta, nome e divisão da gravação (e as opções
    │                               do MultiCorder e do replay, que ficam no mesmo RecordingSettings)
    ├─ MultiCorderController        MultiCorder (ISO): inputs marcados, ligar/desligar, junto com REC
@@ -28,6 +29,7 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
    ├─ MissingMediaController       "Localizar…" de arquivos movidos (preset fechado ou aberto)
    │    (OnAirSourceUpdates)       recria a fonte de input no ar só quando ele sai do ar
+   ├─ PresetLinkController         links take://open?preset=<nome>: qual preset abrir (OpenLink)
    ├─ MediaPackController          empacotar mídias ao salvar (MediaPackJob, cópia em thread)
    ├─ GroupsController             abas de inputs (criar, renomear, cor, ordem, membros)
    ├─ OutputHealth                 saúde ao vivo: taxa, quadros perdidos, nível, relógio
@@ -364,6 +366,25 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   `parseGreeting` separa `hello` de `pair`.
 - `WebSocketApiServer`: QWebSocketServer sem TLS sobre um QTcpServer próprio (sabe quando a
   porta está ocupada). `hello` com token em até 5 s, senão fecha com 4001; até 32 clientes
+- Link `take://open?preset=<nome>` ([API.md](API.md), "Abrir o Take por link"): o esquema é
+  registrado no `Info.plist` (`CFBundleURLTypes`) e o macOS entrega o link como `QFileOpenEvent`.
+  `IncomingLinks` (app, criado no `main.cpp` antes do motor) junta os caminhos de chegada;
+  o `OpenUrlEventFilter` dele guarda os links até a
+  interface existir e os passa ao `PresetLinkController`. `OpenLink` (core) valida a URL, que vem
+  de fora: só `take://open`, tamanho limitado, nome sem caracteres de controle e usado apenas para
+  comparar com os nomes dos presets recentes (nunca como caminho). O controlador decide: preset
+  conhecido abre pelo mesmo `PresetsController::openPreset` da tela de presets; o que já está
+  aberto não é recarregado; nome ausente ou desconhecido pede a tela de presets; com algo no ar
+  (`OnAirWatch`) o preset não é trocado e sai um aviso. O QML (`PresetLinkConnections.qml`) só traz a janela para
+  frente e abre/fecha a tela de presets pelos sinais.
+  Windows e Linux: o sistema inicia outro processo com o link como argumento. `LinkRelay` (app)
+  acha o link nos argumentos e o entrega por socket local (`QLocalServer`, só deste usuário, uma
+  linha por conexão, tamanho limitado) ao Take que já escuta; o segundo processo sai antes de
+  criar motor ou janela. Sem ninguém escutando, o próprio processo abre o link. O registro do
+  esquema fica em `UrlSchemeRegistration` (platform): no Windows grava em
+  `HKCU\Software\Classes\take` ao iniciar; no Linux é o `MimeType` do `.desktop`. O código do
+  Windows foi escrito sem máquina Windows para compilar e testar: a escrita das chaves tem teste
+  (num `QSettings` de arquivo), a abertura pelo navegador no Windows ainda precisa ser conferida.
   autenticados e 8 esperando o hello (o mais antigo sai); frame e mensagem de até 4 KB antes do
   hello e 64 KB depois. A conexão guarda o id do token e lê as permissões dele a cada pedido;
   eventos vão aos autenticados com Leitura. Conexão fechada pelo servidor não executa mais
@@ -409,7 +430,9 @@ Para quem integra: [WEBHOOKS.md](WEBHOOKS.md). Por dentro (`src/webhooks/`):
 - `WebhookEventSource`: um sinal com todos os eventos. `SwitcherWebhookEvents` traduz os eventos
   do `ApiState` (a mesma detecção de mudança da API; compara só ids; a transição do
   `input.program` vem do `SwitcherController`), `OutputWebhookEvents` segue
-  o `OutputController` e o `outputStatsUpdated` do motor (reconexão), `SystemWebhookEvents` os
+  o `OutputController` e o `outputStatsUpdated` do motor (reconexão; o `watch_url` de
+  `stream.started` é `StreamSettings::watchUrl()`, o endereço público do primeiro destino ligado
+  que tem um, ou `null`), `SystemWebhookEvents` os
   presets, `app.started` e o `PerformanceAlarm`. Abrir um projeto (`AppController::openProject`)
   suspende os eventos do switcher: vira só `preset.loaded`.
 - `WebhookEnvelope` monta o corpo (ordem fixa das chaves) e a assinatura; `WebhookRequests` os

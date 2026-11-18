@@ -1,8 +1,10 @@
 #include "AppController.h"
 #include "DemoProject.h"
+#include "IncomingLinks.h"
 #include "LanguageController.h"
 #include "MeuHinarioPlugin.h"
 #include "PluginRegistry.h"
+#include "PresetLinkController.h"
 #include "PresetsController.h"
 #include "ShortcutKeyFilter.h"
 #include "SimulatedEngine.h"
@@ -122,6 +124,12 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     describeApplication();
+    // Windows e Linux: o link take:// chega como argumento. Com um Take já aberto, ele recebe
+    // o link e este processo termina aqui, antes de criar motor ou janela.
+    if (take::IncomingLinks::handedOver(app.arguments()))
+        return EXIT_SUCCESS;
+    // Antes de tudo: o link que abriu o Take pode chegar enquanto o motor inicia.
+    take::IncomingLinks links(&app);
 
     QString engineError;
     const std::unique_ptr<take::Engine> engine = createEngine(&engineError);
@@ -150,6 +158,8 @@ int main(int argc, char *argv[])
     controller.language()->attach(&qml);
     loadInterface(qml);
     scheduleScreenshotIfRequested(qml);
+    // Só agora, com a interface pronta para trazer a janela à frente e mostrar a tela de presets.
+    links.setHandler([&controller](const QUrl &url) { controller.presetLink()->open(url); });
 
     return QGuiApplication::exec();
 }

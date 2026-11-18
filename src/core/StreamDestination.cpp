@@ -1,6 +1,7 @@
 #include "StreamDestination.h"
 
 #include <QCoreApplication>
+#include <QUrl>
 
 #include <array>
 #include <utility>
@@ -97,6 +98,16 @@ QString StreamDestination::problem(bool hasKey) const
     return {};
 }
 
+QString StreamDestination::cleanWatchUrl(const QString &text)
+{
+    const QString trimmed = text.trimmed();
+    if (trimmed.isEmpty() || trimmed.size() > MaxWatchUrlLength)
+        return {};
+    const QUrl url(trimmed, QUrl::StrictMode);
+    const bool web = url.scheme() == QLatin1String("http") || url.scheme() == QLatin1String("https");
+    return url.isValid() && web && !url.host().isEmpty() ? trimmed : QString();
+}
+
 QVariantMap StreamDestination::toMap() const
 {
     return {
@@ -107,6 +118,7 @@ QVariantMap StreamDestination::toMap() const
         {QStringLiteral("quality"), nameOf(QualityNames, quality)},
         {QStringLiteral("encoder"), nameOf(EncoderNames, encoder)},
         {QStringLiteral("audioKbps"), audioKbps},
+        {QStringLiteral("watchUrl"), watchUrl},
     };
 }
 
@@ -120,6 +132,7 @@ StreamDestination StreamDestination::fromMap(const QVariantMap &map)
     destination.quality = valueOf(QualityNames, map.value(QStringLiteral("quality")), destination.quality);
     destination.encoder = valueOf(EncoderNames, map.value(QStringLiteral("encoder")), destination.encoder);
     destination.audioKbps = map.value(QStringLiteral("audioKbps"), DefaultAudioKbps).toInt();
+    destination.watchUrl = cleanWatchUrl(map.value(QStringLiteral("watchUrl")).toString());
     return destination;
 }
 

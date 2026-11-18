@@ -233,6 +233,35 @@ private slots:
 
     void streamingStartsReconnectsAndStops()
     {
+    void streamStartedCarriesThePublicAddress()
+    {
+        const QString first = streaming->addDestination(QStringLiteral("custom"));
+        streaming->updateDestination(first, {{QStringLiteral("server"), QStringLiteral("rtmp://igreja.org/live")}});
+        streaming->setKey(first, QStringLiteral("chave"));
+        const QString second = streaming->addDestination(QStringLiteral("youtube"));
+        streaming->setKey(second, QStringLiteral("chave"));
+        const QString watchUrl = QStringLiteral("https://www.youtube.com/watch?v=VIDEO_ID");
+        streaming->updateDestination(second, {{QStringLiteral("watchUrl"), watchUrl}});
+        output->toggleStreaming();
+        // O primeiro destino ligado que informa endereço, não o primeiro da lista.
+        QCOMPARE(last(QStringLiteral("stream.started")).data.value(QStringLiteral("watch_url")).toString(), watchUrl);
+    }
+
+    void streamStartedWithoutPublicAddressSendsNull()
+    {
+        const QString id = streaming->addDestination(QStringLiteral("youtube"));
+        streaming->setKey(id, QStringLiteral("chave"));
+        // Um endereço que não é http/https é recusado e não vai para o webhook.
+        streaming->updateDestination(id, {{QStringLiteral("watchUrl"), QStringLiteral("javascript:alert(1)")}});
+        const QString off = streaming->addDestination(QStringLiteral("facebook"));
+        streaming->updateDestination(off, {{QStringLiteral("watchUrl"), QStringLiteral("https://facebook.com/igreja/live")},
+                                              {QStringLiteral("enabled"), false}});
+        output->toggleStreaming();
+        const QJsonObject data = last(QStringLiteral("stream.started")).data;
+        QVERIFY(data.contains(QStringLiteral("watch_url")));
+        QVERIFY(data.value(QStringLiteral("watch_url")).isNull());
+    }
+
         const QString id = streaming->addDestination(QStringLiteral("youtube"));
         streaming->setKey(id, QStringLiteral("chave"));
         output->toggleStreaming();

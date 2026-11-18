@@ -26,6 +26,20 @@
     <string>13.0</string>
     <key>NSHighResolutionCapable</key>
     <true/>
+    <!-- Links take://open?preset=<nome> abrem o Take (docs/API.md, "Abrir o Take por link"). -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>${MACOSX_BUNDLE_GUI_IDENTIFIER}</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>take</string>
+            </array>
+        </dict>
+    </array>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
 

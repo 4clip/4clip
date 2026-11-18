@@ -95,6 +95,7 @@ qt_add_qml_module(takeui
         qml/ConfirmDialog.qml
         qml/DialogHeader.qml
         qml/PresetCard.qml
+        qml/PresetLinkConnections.qml
         qml/PresetContents.qml
         qml/PresetSaveDialog.qml
         qml/PresetsFooter.qml
@@ -161,6 +162,7 @@ qt_add_qml_module(takeui
         qml/StreamQualityChoice.qml
         qml/StreamingPage.qml
         qml/StreamingUsage.qml
+        qml/StreamWatchUrlField.qml
         qml/NoticeBanner.qml
         qml/RecordingDiskCard.qml
         qml/RecordingDiskEstimate.qml
@@ -275,6 +277,8 @@ qt_add_qml_module(takeui
         src/platform/SystemSecretStore.h
         src/core/MediaPaths.cpp
         src/core/MediaPaths.h
+        src/core/OpenLink.cpp
+        src/core/OpenLink.h
         src/core/MediaRelocation.cpp
         src/core/MediaRelocation.h
         src/core/MissingMedia.cpp
@@ -283,6 +287,8 @@ qt_add_qml_module(takeui
         src/core/Multiview.h
         src/core/OutputRouting.cpp
         src/core/OutputRouting.h
+        src/platform/UrlSchemeRegistration.cpp
+        src/platform/UrlSchemeRegistration.h
         src/core/OutputSettings.cpp
         src/core/OutputSettings.h
         src/core/OutputSource.cpp
@@ -402,6 +408,8 @@ qt_add_qml_module(takeui
         src/plugins/api/PluginTypes.h
         src/plugins/api/PluginHost.h
         src/plugins/api/TakePlugin.h
+        src/controllers/PresetLinkController.cpp
+        src/controllers/PresetLinkController.h
         src/plugins/host/PluginContext.cpp
         src/plugins/host/PluginContext.h
         src/plugins/host/PluginEventRules.cpp
@@ -461,6 +469,12 @@ qt_add_qml_module(takeui
         src/api/ApiServer.h
         src/api/ApiSettings.cpp
         src/api/ApiSettings.h
+        src/app/IncomingLinks.cpp
+        src/app/IncomingLinks.h
+        src/app/LinkRelay.cpp
+        src/app/LinkRelay.h
+        src/app/OpenUrlEventFilter.cpp
+        src/app/OpenUrlEventFilter.h
         src/api/ApiState.cpp
         src/api/ApiState.h
         src/api/ApiTargets.h

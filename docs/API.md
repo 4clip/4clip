@@ -368,12 +368,52 @@ do Take.
 Durante uma transição automática, funções de transição e de troca de preview/program falham com
 "Aguarde: uma transição está em andamento." Tente de novo depois.
 
+## Abrir o Take por link
+
+Um link `take://open?preset=<nome do preset>` abre o Take pelo navegador ou por outro programa,
+sem token e sem a API ligada. É o botão "Entrar ao vivo" de um painel web:
+
+```html
+<a href="take://open?preset=Culto%20de%20domingo">Entrar ao vivo</a>
+```
+
+| Situação | O que acontece |
+|---|---|
+| Take fechado | Abre e carrega o preset com esse nome. |
+| Take aberto, outro preset | A janela vem para frente e o preset é trocado, como na tela de presets. |
+| Take aberto, o mesmo preset | Só traz a janela para frente (nada é recarregado). |
+| Nome desconhecido, vazio, malformado ou sem `preset` | Abre ou traz o Take para frente e mostra a tela de presets. |
+| Transmissão, gravação ou saída externa ligada | A janela vem para frente, o preset **não** é trocado e um aviso explica. |
+
+- O nome é o que aparece na tela de presets, procurado entre os **presets recentes** deste
+  computador (até 12), sem diferenciar maiúsculas. Com dois de mesmo nome, vale o aberto por
+  último. O link nunca recebe caminho de arquivo.
+- Escreva o nome com codificação de URL (`%20` ou `+` para espaço; `%2B` para um `+`). Nomes com
+  mais de 120 caracteres ou com caracteres de controle são tratados como ausentes.
+- O link só abre e escolhe o preset. Para transmitir, conecte na API e chame `StartStreaming`.
+- O navegador pede confirmação antes de abrir o Take (na primeira vez ou sempre, conforme o
+  navegador).
+
+Como o sistema fica sabendo do esquema `take://`:
+
+| Sistema | Registro |
+|---|---|
+| macOS | Vem no aplicativo (`CFBundleURLTypes`). Vale depois de abrir o Take uma vez. |
+| Windows | O Take registra para o usuário atual cada vez que inicia (`HKEY_CURRENT_USER\Software\Classes\take`), sem pedir administrador. Vale o último Take aberto. |
+| Linux | O atalho instalado (`app.take.studio.desktop`) declara `x-scheme-handler/take`. Se o Take não foi instalado por pacote, rode `xdg-mime default app.take.studio.desktop x-scheme-handler/take`. |
+
+No Windows e no Linux o sistema inicia outro Take com o link; esse segundo processo entrega o
+link ao Take que já está aberto e fecha em seguida, sem abrir outra janela. No Windows, o sistema
+pode piscar o Take na barra de tarefas em vez de trazer a janela para frente.
+
 ## Webhooks
 
 O caminho inverso (o Take chamando o seu sistema quando algo acontece, com corpo JSON assinado
 por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
 
 ## Ainda não disponível
+
+- Abrir pelo link um preset que não está nos recentes, e outros comandos (`take://plugin/<id>`).
 
 - Protocolo obs-websocket v5 (porta 4455), para apps feitos para o OBS.
 - QR code no pareamento do app mobile (hoje: o código de 6 dígitos).

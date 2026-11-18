@@ -5471,6 +5471,29 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/TransitionPanel.qml" line="28"/>
+<context>
+    <name>StreamWatchUrlField</name>
+    <message>
+        <location filename="../qml/StreamWatchUrlField.qml" line="15"/>
+        <source>Endereço público da transmissão</source>
+        <translation>Public stream address</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamWatchUrlField.qml" line="16"/>
+        <source>Opcional. É o endereço onde as pessoas assistem, como a página do canal ou do vídeo. O site da igreja recebe esse endereço quando a transmissão começa (webhook stream.started, campo watch_url).</source>
+        <translation>Optional. The address where people watch, such as the channel or video page. The church website receives this address when the stream starts (stream.started webhook, watch_url field).</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamWatchUrlField.qml" line="17"/>
+        <source>Use um endereço que comece com http:// ou https://. O endereço anterior continua valendo.</source>
+        <translation>Use an address that starts with http:// or https://. The previous address is still in effect.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamWatchUrlField.qml" line="26"/>
+        <source>Endereço público do destino %1</source>
+        <translation>Public address of destination %1</translation>
+    </message>
+</context>
         <source>CUT</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7512,6 +7535,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
         <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
         <translation type="unfinished"></translation>
+<context>
+    <name>take::PresetLinkController</name>
+    <message>
+        <location filename="../src/controllers/PresetLinkController.cpp" line="62"/>
+        <source>O Take está no ar: o link não trocou o preset para “%1”. Para trocar, abra-o pela tela de presets.</source>
+        <translation>Take is on air: the link did not switch the preset to “%1”. To switch, open it from the presets screen.</translation>
+    </message>
+</context>
     </message>
     <message>
         <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
