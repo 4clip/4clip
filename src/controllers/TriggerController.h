@@ -9,6 +9,7 @@ namespace take {
 class InputModel;
 class OutputController;
 class OverlayController;
+class PluginActions;
 class SwitcherController;
 
 // Gatilhos (aba Gatilhos): quando o program muda, executa as ações do input que saiu
@@ -26,6 +27,8 @@ public:
     // Estado inicial ao abrir um projeto, sem executar gatilhos. Chamar antes de
     // SwitcherController::reset, para a troca de program da abertura não disparar nada.
     void reset(InputId program);
+    // Gatilhos com ação de plugin passam por aqui. Opcional.
+    void setPluginActions(PluginActions *plugins) { m_plugins = plugins; }
 
 private:
     void onProgramChanged();
@@ -39,6 +42,7 @@ private:
     SwitcherController *m_switcher = nullptr;
     OverlayController *m_overlays = nullptr;
     OutputController *m_output = nullptr;
+    PluginActions *m_plugins = nullptr;
     InputId m_lastProgram = NoInput;
 };
 

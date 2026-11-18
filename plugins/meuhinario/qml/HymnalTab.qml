@@ -1,0 +1,128 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Layouts
+import TakeUi
+
+// Painel de propriedades de um input Hinário (ao vivo): configuração de apresentação, hino
+// atual, apresentar/parar, troca de hino pela fila e as telas do hino (clique pula).
+ColumnLayout {
+    id: root
+
+    required property InputDraftState form
+    required property int inputId
+    required property var controller
+    readonly property var hub: controller.hub
+    readonly property var account: controller.account
+    // Ler `revision` faz a vista ser recalculada a cada mudança da apresentação.
+    readonly property var view: hub.revision >= 0 ? hub.inputView(inputId) : ({})
+    readonly property var hymn: view.hymn || ({})
+
+    spacing: 20
+
+    function run(action) {
+        App.plugins.run(action, root.inputId)
+    }
+
+    LoginCard {
+        Layout.fillWidth: true
+        visible: !root.account.signedIn
+        account: root.account
+    }
+
+    FormSection {
+        Layout.fillWidth: true
+        title: qsTr("Configuração de apresentação")
+
+        SettingChoice {
+            Layout.fillWidth: true
+            settings: root.account.settings
+            current: root.view.settingId || 0
+            onChosen: settingId => root.hub.setInputSetting(root.inputId, settingId)
+        }
+    }
+
+    FormSection {
+        Layout.fillWidth: true
+        title: qsTr("Hino atual")
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 8
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+                Text {
+                    Layout.fillWidth: true
+                    text: root.hymn.id ? qsTr("%1 · %2").arg(root.hymn.number).arg(root.hymn.name)
+                                       : qsTr("Nenhum hino escolhido")
+                    color: Theme.text
+                    font.family: Theme.sans
+                    font.pixelSize: 14
+                    font.weight: Font.DemiBold
+                    elide: Text.ElideRight
+                }
+                Text {
+                    text: root.hymn.hymnalName || qsTr("Abra a janela Hinário para buscar")
+                    color: Theme.textSecondary
+                    font.family: Theme.sans
+                    font.pixelSize: 12
+                }
+            }
+            TButton {
+                implicitHeight: 36
+                text: qsTr("Abrir Hinário")
+                onClicked: root.controller.hub.windowOpen = true
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 8
+
+            TButton {
+                implicitHeight: 36
+                text: qsTr("‹ Hino anterior")
+                onClicked: root.run("meuhinario.previousHymn")
+            }
+            TButton {
+                implicitHeight: 36
+                text: qsTr("Próximo hino ›")
+                onClicked: root.run("meuhinario.nextHymn")
+            }
+            Item { Layout.fillWidth: true }
+            TButton {
+                implicitHeight: 36
+                enabled: !!root.hymn.id
+                text: root.view.visible ? qsTr("■ Parar") : qsTr("▶︎ Apresentar")
+                ink: root.view.visible ? Theme.dangerText : Theme.success
+                onClicked: root.run("meuhinario.toggle")
+            }
+        }
+    }
+
+    FormSection {
+        Layout.fillWidth: true
+        visible: !!root.hymn.id
+        title: qsTr("Telas · clique para pular (%n linha(s) por tela)", "", root.view.linesPerSlide || 0)
+
+        Repeater {
+            model: root.view.slides || []
+
+            TButton {
+                required property var modelData
+                required property int index
+                Layout.fillWidth: true
+                implicitHeight: 40
+                alignLeft: true
+                text: qsTr("%1  %2").arg(index + 1).arg(modelData.label)
+                subtitle: modelData.preview
+                ink: modelData.chorus ? Theme.warning : Theme.text
+                fill: modelData.current ? Theme.selected : Theme.button
+                stroke: modelData.current ? Theme.accent : Theme.fieldBorder
+                onClicked: root.hub.jump(root.inputId, modelData.verse, modelData.offset)
+            }
+        }
+    }
+}

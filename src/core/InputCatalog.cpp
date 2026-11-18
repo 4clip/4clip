@@ -38,6 +38,9 @@ QList<InputKindInfo> all()
 
 InputKindInfo info(InputKind::Value kind)
 {
+    // Tipos de plugin entram no trilho pelo PluginRegistry, não por esta lista.
+    if (kind == InputKind::Plugin)
+        return {kind, tr("Plugins"), {}};
     const QList<InputKindInfo> kinds = all();
     const auto it = std::find_if(kinds.cbegin(), kinds.cend(),
                                  [kind](const InputKindInfo &candidate) { return candidate.kind == kind; });

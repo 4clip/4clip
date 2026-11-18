@@ -1,0 +1,370 @@
+#include "PresentationHub.h"
+
+#include "Actions.h"
+#include "HymnBrowser.h"
+#include "PluginHost.h"
+
+#include <QCoreApplication>
+
+#include <algorithm>
+
+namespace take::meuhinario {
+
+namespace {
+
+QVariantMap hymnView(const Hymn &hymn)
+{
+    return {{QStringLiteral("id"), hymn.id},
+            {QStringLiteral("number"), hymn.number},
+            {QStringLiteral("name"), hymn.name},
+            {QStringLiteral("hymnalName"), hymn.hymnalName}};
+}
+
+} // namespace
+
+PresentationHub::PresentationHub(plugin::PluginHost *host, HymnSource *source, LibraryStore *store,
+                                 const QString &framesDir, QObject *parent)
+    : QObject(parent)
+    , m_host(host)
+    , m_source(source)
+    , m_store(store)
+    , m_frames(framesDir)
+{
+}
+
+QVariantList PresentationHub::queue() const
+{
+    QVariantList result;
+    const Presentation show = m_presentations.value(mainPresentation());
+    for (int index = 0; index < show.queue().size(); ++index) {
+        const int id = show.queue().at(index);
+        QVariantMap item = m_store->hymn(id) ? hymnView(*m_store->hymn(id)) : QVariantMap{{QStringLiteral("id"), id}};
+        item.insert(QStringLiteral("index"), index);
+        item.insert(QStringLiteral("current"), id == show.hymn().id);
+        result.append(item);
+    }
+    return result;
+}
+
+QVariantMap PresentationHub::current() const
+{
+    const Presentation show = m_presentations.value(mainPresentation());
+    if (show.hymn().id <= 0)
+        return {};
+    QVariantMap view = hymnView(show.hymn());
+    view.insert(QStringLiteral("visible"), show.visible());
+    return view;
+}
+
+void PresentationHub::setWindowOpen(bool open)
+{
+    if (m_windowOpen == open)
+        return;
+    m_windowOpen = open;
+    emit windowOpenChanged();
+}
+
+void PresentationHub::syncInputs()
+{
+    const QList<plugin::InputRef> refs = m_host->inputs();
+    for (InputId gone : m_bindings.keys()) {
+        if (std::none_of(refs.cbegin(), refs.cend(), [gone](const plugin::InputRef &ref) { return ref.id == gone; }))
+            m_frames.forget(gone);
+    }
+    m_order.clear();
+    m_bindings.clear();
+    for (const plugin::InputRef &ref : refs) {
+        m_order.append(ref.id);
+        m_bindings.insert(ref.id, InputBinding::fromState(ref.state));
+    }
+    adoptPresentations(refs);
+    applyFirstHymns(refs);
+    for (const QString &presentation : m_presentations.keys())
+        commit(presentation);
+}
+
+void PresentationHub::redrawAll()
+{
+    for (InputId input : std::as_const(m_order))
+        redraw(input);
+    ++m_revision;
+    emit changed();
+}
+
+bool PresentationHub::runAction(const QString &actionId, InputId input)
+{
+    if (actionId == Actions::OpenWindow) {
+        setWindowOpen(!m_windowOpen);
+        return true;
+    }
+    const InputId target = targetOf(input);
+    if (target == NoInput)
+        return false;
+    const QString presentation = m_bindings.value(target).presentation;
+    Presentation &show = m_presentations[presentation];
+    if (actionId == Actions::Next || actionId == Actions::Previous)
+        return step(target, actionId == Actions::Next ? +1 : -1);
+    if (actionId == Actions::NextHymn || actionId == Actions::PreviousHymn)
+        return changeHymn(target, actionId == Actions::NextHymn ? +1 : -1);
+    if (actionId == Actions::Present || actionId == Actions::Stop || actionId == Actions::Toggle) {
+        const bool visible = actionId == Actions::Toggle ? !show.visible() : actionId == Actions::Present;
+        show.setVisible(visible && show.hymn().id > 0);
+    } else if (actionId == Actions::First) {
+        show.first();
+    } else {
+        return false;
+    }
+    commit(presentation);
+    return true;
+}
+
+QVariantMap PresentationHub::inputView(int inputId) const
+{
+    if (!m_bindings.contains(inputId))
+        return {};
+    const InputBinding binding = m_bindings.value(inputId);
+    const Presentation show = m_presentations.value(binding.presentation);
+    const int lines = linesFor(inputId);
+    return {{QStringLiteral("settingId"), settingFor(binding.settingId).id},
+            {QStringLiteral("presentation"), binding.presentation},
+            {QStringLiteral("hymn"), show.hymn().id > 0 ? hymnView(show.hymn()) : QVariantMap()},
+            {QStringLiteral("visible"), show.visible()},
+            {QStringLiteral("index"), show.slideIndex(lines)},
+            {QStringLiteral("count"), show.slideCount(lines)},
+            {QStringLiteral("linesPerSlide"), lines},
+            {QStringLiteral("slides"), slidesView(inputId)}};
+}
+
+void PresentationHub::setInputSetting(int inputId, int settingId)
+{
+    if (!m_bindings.contains(inputId))
+        return;
+    m_bindings[inputId].settingId = settingId;
+    commit(m_bindings.value(inputId).presentation);
+}
+
+void PresentationHub::jump(int inputId, int verse, int offset)
+{
+    if (!m_bindings.contains(inputId))
+        return;
+    const QString presentation = m_bindings.value(inputId).presentation;
+    Presentation &show = m_presentations[presentation];
+    show.jumpTo(verse, offset);
+    show.setVisible(true);
+    commit(presentation);
+}
+
+void PresentationHub::presentHymn(int hymnId)
+{
+    const QString presentation = mainPresentation();
+    if (presentation.isEmpty())
+        return;
+    m_presentations[presentation].enqueue(hymnId);
+    loadHymn(presentation, hymnId, true);
+}
+
+void PresentationHub::enqueue(int hymnId)
+{
+    const QString presentation = mainPresentation();
+    if (presentation.isEmpty() || !m_presentations[presentation].enqueue(hymnId))
+        return;
+    m_source->fetch(hymnId, this, [](std::optional<Hymn>) {}); // guarda no cache (sem internet depois)
+    commit(presentation);
+}
+
+void PresentationHub::moveInQueue(int from, int to)
+{
+    const QString presentation = mainPresentation();
+    if (!presentation.isEmpty() && m_presentations[presentation].move(from, to))
+        commit(presentation);
+}
+
+void PresentationHub::removeFromQueue(int index)
+{
+    const QString presentation = mainPresentation();
+    if (!presentation.isEmpty() && m_presentations[presentation].remove(index))
+        commit(presentation);
+}
+
+// Sem input: o do plugin que está no ar; senão o primeiro da grade.
+InputId PresentationHub::targetOf(InputId input) const
+{
+    if (input != NoInput)
+        return m_bindings.contains(input) ? input : NoInput;
+    const QList<InputId> onAir = m_host->inputsOnAir();
+    if (!onAir.isEmpty())
+        return onAir.constFirst();
+    return m_order.value(0, NoInput);
+}
+
+QString PresentationHub::mainPresentation() const
+{
+    if (m_presentations.contains(InputBinding::MainPresentation))
+        return InputBinding::MainPresentation;
+    return m_order.isEmpty() ? QString() : m_bindings.value(m_order.constFirst()).presentation;
+}
+
+// A configuração escolhida; se ela sumiu da conta (ou não há conta), a padrão; sem nenhuma,
+// o desenho padrão do panel.html.
+PresentationSetting PresentationHub::settingFor(int settingId) const
+{
+    const QList<PresentationSetting> settings = m_store->settings();
+    for (const PresentationSetting &setting : settings) {
+        if (setting.id == settingId)
+            return setting;
+    }
+    const auto fallback = std::find_if(settings.cbegin(), settings.cend(),
+                                       [](const PresentationSetting &setting) { return setting.isDefault; });
+    if (fallback != settings.cend())
+        return *fallback;
+    return settings.value(0, PresentationSetting{});
+}
+
+int PresentationHub::linesFor(InputId input) const
+{
+    return settingFor(m_bindings.value(input).settingId).linesPerSlide;
+}
+
+bool PresentationHub::step(InputId input, int delta)
+{
+    const QString presentation = m_bindings.value(input).presentation;
+    Presentation &show = m_presentations[presentation];
+    if (show.hymn().id <= 0)
+        return false;
+    const bool wasHidden = !show.visible();
+    show.setVisible(true);
+    // Letra oculta: a primeira seta só mostra a tela onde parou.
+    const bool moved = wasHidden || show.step(delta, linesFor(input));
+    commit(presentation);
+    return moved;
+}
+
+bool PresentationHub::changeHymn(InputId input, int delta)
+{
+    const QString presentation = m_bindings.value(input).presentation;
+    const int hymnId = m_presentations.value(presentation).neighbour(delta);
+    if (hymnId <= 0)
+        return false;
+    loadHymn(presentation, hymnId, true);
+    return true;
+}
+
+// Troca o hino (restart: primeira tela, letra visível) ou só atualiza os dados dele.
+void PresentationHub::loadHymn(const QString &presentation, int hymnId, bool restart)
+{
+    m_source->fetch(hymnId, this, [this, presentation, restart](std::optional<Hymn> hymn) {
+        if (!hymn || !m_presentations.contains(presentation))
+            return;
+        Presentation &show = m_presentations[presentation];
+        if (restart) {
+            show.setHymn(*hymn);
+            show.setVisible(true);
+        } else {
+            show.updateHymn(*hymn);
+        }
+        commit(presentation);
+    });
+}
+
+// Cada apresentação vem do primeiro input dela (na ordem da grade) que tem estado salvo.
+void PresentationHub::adoptPresentations(const QList<plugin::InputRef> &refs)
+{
+    QHash<QString, Presentation> adopted;
+    for (const plugin::InputRef &ref : refs) {
+        const InputBinding &binding = m_bindings[ref.id];
+        if (adopted.contains(binding.presentation))
+            continue;
+        if (binding.show.isEmpty() && !m_presentations.contains(binding.presentation))
+            continue;
+        adopted.insert(binding.presentation, binding.show.isEmpty() ? m_presentations.value(binding.presentation)
+                                                                    : Presentation::fromMap(binding.show));
+    }
+    for (const plugin::InputRef &ref : refs) {
+        if (!adopted.contains(m_bindings.value(ref.id).presentation))
+            adopted.insert(m_bindings.value(ref.id).presentation, Presentation());
+    }
+    m_presentations = adopted;
+    for (auto it = m_presentations.cbegin(); it != m_presentations.cend(); ++it) {
+        const int hymnId = it.value().hymn().id;
+        if (hymnId > 0)
+            loadHymn(it.key(), hymnId, false);
+    }
+}
+
+void PresentationHub::applyFirstHymns(const QList<plugin::InputRef> &refs)
+{
+    for (const plugin::InputRef &ref : refs) {
+        InputBinding &binding = m_bindings[ref.id];
+        if (binding.firstHymn <= 0)
+            continue;
+        const int hymnId = std::exchange(binding.firstHymn, 0);
+        m_presentations[binding.presentation].enqueue(hymnId);
+        loadHymn(binding.presentation, hymnId, true);
+    }
+}
+
+// Guarda o estado em todos os inputs da apresentação e redesenha os quadros deles.
+void PresentationHub::commit(const QString &presentation)
+{
+    const Presentation show = m_presentations.value(presentation);
+    for (InputId input : std::as_const(m_order)) {
+        const InputBinding &binding = m_bindings[input];
+        if (binding.presentation != presentation)
+            continue;
+        m_host->setInputState(input, binding.toState(show));
+        redraw(input);
+    }
+    ++m_revision;
+    emit changed();
+}
+
+void PresentationHub::redraw(InputId input)
+{
+    const InputBinding binding = m_bindings.value(input);
+    const Presentation show = m_presentations.value(binding.presentation);
+    const PresentationSetting setting = settingFor(binding.settingId);
+    RenderOptions options;
+    options.hidden = !show.visible() || show.hymn().id <= 0;
+    const QString frame = m_frames.write(input, setting, show.currentSlide(setting.linesPerSlide), options);
+    if (!frame.isEmpty())
+        m_host->setInputFrame(input, frame);
+    m_host->setInputStatus(input, statusOf(input));
+}
+
+QString PresentationHub::statusOf(InputId input) const
+{
+    const Presentation show = m_presentations.value(m_bindings.value(input).presentation);
+    if (show.hymn().id <= 0)
+        return tr("Nenhum hino");
+    const int lines = linesFor(input);
+    const QString position = QStringLiteral("%1/%2").arg(show.slideIndex(lines) + 1).arg(show.slideCount(lines));
+    return show.visible() ? tr("Hino %1 · %2").arg(show.hymn().number).arg(position)
+                          : tr("Hino %1 · parado").arg(show.hymn().number);
+}
+
+QVariantList PresentationHub::slidesView(InputId input) const
+{
+    const Presentation show = m_presentations.value(m_bindings.value(input).presentation);
+    const int lines = linesFor(input);
+    const int currentIndex = show.slideIndex(lines);
+    const QVariantList stanzas = HymnBrowser::stanzasOf(show.hymn());
+    QVariantList result;
+    const QList<Slide> slides = show.slides(lines);
+    for (int index = 0; index < slides.size(); ++index) {
+        const Slide &slide = slides.at(index);
+        QString label = tr("Fim");
+        for (const QVariant &stanza : stanzas) {
+            if (stanza.toMap().value(QStringLiteral("verse")).toInt() == slide.verse && !slide.end)
+                label = stanza.toMap().value(QStringLiteral("tag")).toString();
+        }
+        result.append(QVariantMap{{QStringLiteral("label"), label},
+                                  {QStringLiteral("preview"), slide.text.section(QLatin1Char('\n'), 0, 0)},
+                                  {QStringLiteral("verse"), slide.verse},
+                                  {QStringLiteral("offset"), slide.offset},
+                                  {QStringLiteral("chorus"), slide.chorus},
+                                  {QStringLiteral("current"), index == currentIndex}});
+    }
+    return result;
+}
+
+} // namespace take::meuhinario

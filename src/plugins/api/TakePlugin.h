@@ -1,0 +1,28 @@
+#pragma once
+
+#include "PluginHost.h"
+
+namespace take::plugin {
+
+// Um plugin do Take. Na versão 1 os plugins são compilados junto com o app
+// (registerBuiltinPlugins) e ativados em Configurações › Plugins.
+class TakePlugin
+{
+public:
+    virtual ~TakePlugin() = default;
+
+    virtual Manifest manifest() const = 0;
+    // Registra tipos, ações e páginas. O host vale até deactivate().
+    virtual void activate(PluginHost &host) = 0;
+    virtual void deactivate() = 0;
+
+    // Os inputs do plugin mudaram (adicionado, removido, renomeado, preset aberto).
+    virtual void inputsChanged() {}
+    // Ação registrada com registerAction. `input` = NoInput: o input do plugin no ar.
+    // false: nada a fazer (input de outro tipo, fim da lista...).
+    virtual bool runAction(const QString &actionId, InputId input) = 0;
+    // O idioma mudou: registre os textos de novo se o plugin guardou algum.
+    virtual void retranslate() {}
+};
+
+} // namespace take::plugin

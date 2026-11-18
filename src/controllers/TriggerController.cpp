@@ -4,6 +4,7 @@
 #include "Logging.h"
 #include "OutputController.h"
 #include "OverlayController.h"
+#include "PluginActions.h"
 #include "SwitcherController.h"
 
 namespace take {
@@ -75,6 +76,12 @@ void TriggerController::run(const Trigger &trigger)
         break;
     case Trigger::Action::StopRecording:
         setRecording(false);
+        break;
+    case Trigger::Action::PluginAction:
+        if (m_plugins) {
+            qCInfo(lcSwitcher) << "Gatilho: ação de plugin" << trigger.pluginAction;
+            m_plugins->runAction(trigger.pluginAction, m_inputs->contains(trigger.input) ? trigger.input : NoInput);
+        }
         break;
     }
 }

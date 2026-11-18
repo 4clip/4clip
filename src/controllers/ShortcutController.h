@@ -11,6 +11,7 @@ class QSettings;
 namespace take {
 
 class InputModel;
+class PluginActions;
 class ShortcutRunner;
 
 // Atalhos de teclado (Ajustes › Atalhos e controladores): os gerais ficam neste computador
@@ -37,6 +38,10 @@ public:
     ShortcutController(QSettings *settings, InputModel *inputs, ShortcutRunner *runner, QObject *parent = nullptr);
 
     void reset(const QList<Shortcut> &presetShortcuts);
+    // Ações dos plugins entram na escolha de função como "plugin:<id>". Opcional.
+    void setPluginActions(PluginActions *plugins);
+    // Os plugins ativos mudaram: a lista de funções e os rótulos mudam.
+    void pluginActionsChanged() { retranslate(); }
     QList<Shortcut> presetShortcuts() const { return m_preset; }
 
     QVariantList shortcuts() const;
@@ -91,6 +96,8 @@ private:
     static QString reservedBy(const QString &keys);
     QVariantMap describe(const Shortcut &shortcut) const;
     static QString actionLabel(Shortcut::Action action);
+    QString labelOf(const Shortcut &shortcut) const;
+    void appendPluginActions(QVariantList &list) const;
     QString targetText(const Shortcut &shortcut) const;
     QList<Shortcut> all() const;
     void saveGlobal();
@@ -98,6 +105,7 @@ private:
     QSettings *m_settings = nullptr;
     InputModel *m_inputs = nullptr;
     ShortcutRunner *m_runner = nullptr;
+    PluginActions *m_plugins = nullptr;
     QList<Shortcut> m_global;
     QList<Shortcut> m_preset;
     bool m_recording = false;

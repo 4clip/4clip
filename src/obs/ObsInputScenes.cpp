@@ -33,6 +33,8 @@ void ObsInputScenes::add(const Input &input, const ObsSourceFactory &factory, co
 {
     const auto [it, inserted] = m_entries.insert_or_assign(input.id, buildScene(input, factory, format));
     Q_UNUSED(inserted)
+    if (input.kind == InputKind::Plugin)
+        applyFrame(it->second, input.id);
     applyOwnTabs(it->second, input, format);
     setLayers(input.id, input.layers, format);
 }
@@ -48,13 +50,33 @@ void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory,
     entry.player.reset();
     removeAllItems(entry.content);
     fillScene(entry, input, factory, format);
+    if (input.kind == InputKind::Plugin)
+        applyFrame(entry, input.id);
     applyOwnTabs(entry, input, format);
     setLayers(input.id, input.layers, format);
+}
+
+void ObsInputScenes::setFrame(InputId input, const QString &imageFile)
+{
+    m_frames[input] = imageFile;
+    if (Entry *entry = find(input))
+        applyFrame(*entry, input);
+}
+
+void ObsInputScenes::applyFrame(Entry &entry, InputId input) const
+{
+    const auto frame = m_frames.find(input);
+    if (frame == m_frames.end() || entry.layers.empty())
+        return;
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_string(settings, "file", frame->second.toUtf8().constData());
+    obs_source_update(entry.layers.front().source, settings);
 }
 
 void ObsInputScenes::remove(InputId input)
 {
     m_entries.erase(input);
+    m_frames.erase(input);
 }
 
 void ObsInputScenes::clear()

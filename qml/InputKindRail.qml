@@ -10,7 +10,11 @@ Rectangle {
     id: rail
 
     property int currentKind: -1
+    // Tipo de plugin escolhido (quando currentKind é InputKind.Plugin).
+    property string currentPlugin: ""
+    property string currentType: ""
     signal kindChosen(int kind)
+    signal pluginTypeChosen(string plugin, string typeId)
 
     color: Theme.frame
 
@@ -38,6 +42,7 @@ Rectangle {
                     readonly property bool startsCategory: index === 0
                         || App.inputLibrary.kinds[index - 1].category !== modelData.category
                     readonly property bool current: rail.currentKind === modelData.kind
+                                                    && modelData.kind !== InputKind.Plugin
 
                     width: column.width
                     spacing: 2
@@ -68,6 +73,44 @@ Rectangle {
                         ink: entry.current ? "#FFFFFF" : (entry.modelData.available ? Theme.textButton : Theme.textTertiary)
                         onClicked: rail.kindChosen(entry.modelData.kind)
                     }
+                }
+            }
+
+            // Tipos dos plugins ativos (ex.: Hinário, do Meu Hinário).
+            Text {
+                visible: App.plugins.inputTypes.length > 0
+                topPadding: 14
+                bottomPadding: 6
+                leftPadding: 8
+                text: qsTr("Plugins").toUpperCase()
+                color: Theme.textSecondary
+                font.family: Theme.sans
+                font.pixelSize: 11
+                font.weight: Font.Bold
+                font.letterSpacing: 1.2
+            }
+
+            Repeater {
+                model: App.plugins.inputTypes
+
+                delegate: TButton {
+                    id: pluginEntry
+                    required property var modelData
+                    readonly property bool current: rail.currentKind === InputKind.Plugin
+                                                    && rail.currentPlugin === modelData.plugin
+                                                    && rail.currentType === modelData.typeId
+
+                    width: column.width
+                    implicitHeight: 36
+                    alignLeft: true
+                    leftPadding: 10
+                    textSize: 13
+                    text: modelData.name
+                    subtitle: modelData.pluginName
+                    fill: current ? Theme.selected : "transparent"
+                    stroke: current ? Theme.accent : "transparent"
+                    ink: current ? "#FFFFFF" : Theme.textButton
+                    onClicked: rail.pluginTypeChosen(modelData.plugin, modelData.typeId)
                 }
             }
         }

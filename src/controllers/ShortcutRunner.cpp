@@ -4,6 +4,7 @@
 #include "MediaController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
+#include "PluginActions.h"
 #include "SwitcherController.h"
 
 namespace take {
@@ -26,14 +27,15 @@ bool ShortcutRunner::run(const Shortcut &shortcut)
     case Shortcut::Action::CutInput:
     case Shortcut::Action::TakeInput: return runInputAction(shortcut);
     case Shortcut::Action::OverlayToggle: return toggleOverlay(shortcut);
-    case Shortcut::Action::NextItem: m_parts.media->next(switcher->programId()); return true;
-    case Shortcut::Action::PreviousItem: m_parts.media->previous(switcher->programId()); return true;
+    case Shortcut::Action::NextItem: return stepOnAir(+1);
+    case Shortcut::Action::PreviousItem: return stepOnAir(-1);
     case Shortcut::Action::FadeToBlack: switcher->toggleFadeToBlack(); return true;
     case Shortcut::Action::ToggleRecording:
         return toggleOutput(m_parts.output->recording(), QStringLiteral("recording"));
     case Shortcut::Action::ToggleStreaming:
         return toggleOutput(m_parts.output->streaming(), QStringLiteral("streaming"));
     case Shortcut::Action::ShowShortcuts: emit cheatSheetRequested(); return true;
+    case Shortcut::Action::PluginAction: return runPluginAction(shortcut);
     }
     return false;
 }
@@ -77,6 +79,32 @@ bool ShortcutRunner::toggleOverlay(const Shortcut &shortcut)
     }
     m_parts.overlays->toggle(channel, input);
     return true;
+}
+
+bool ShortcutRunner::stepOnAir(int delta)
+{
+    const InputId program = m_parts.switcher->programId();
+    PluginActions *plugins = m_parts.plugins;
+    if (plugins && plugins->step(program, delta))
+        return true;
+    const Input *input = m_parts.inputs->find(program);
+    const bool sequence = input && (input->kind == InputKind::List || input->kind == InputKind::Slides);
+    if (!sequence && plugins && plugins->step(NoInput, delta))
+        return true;
+    if (delta > 0)
+        m_parts.media->next(program);
+    else
+        m_parts.media->previous(program);
+    return true;
+}
+
+bool ShortcutRunner::runPluginAction(const Shortcut &shortcut)
+{
+    if (!m_parts.plugins)
+        return false;
+    const InputId input = shortcut.input != NoInput && !m_parts.inputs->contains(shortcut.input) ? NoInput
+                                                                                                   : shortcut.input;
+    return m_parts.plugins->runAction(shortcut.pluginAction, input);
 }
 
 bool ShortcutRunner::toggleOutput(bool active, const QString &output)

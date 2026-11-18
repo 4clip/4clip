@@ -1,0 +1,179 @@
+#include "PluginContext.h"
+
+#include "Engine.h"
+#include "InputModel.h"
+#include "PluginInput.h"
+#include "SecretStore.h"
+
+#include <QDir>
+
+#include <algorithm>
+#include <utility>
+
+namespace take {
+
+namespace {
+
+template<typename Item>
+void replaceOrAppend(QList<Item> &list, const Item &item, const QString &(*key)(const Item &))
+{
+    const auto it = std::find_if(list.begin(), list.end(), [&](const Item &other) { return key(other) == key(item); });
+    if (it != list.end())
+        *it = item;
+    else
+        list.append(item);
+}
+
+const QString &typeKey(const plugin::InputType &type)
+{
+    return type.typeId;
+}
+
+const QString &actionKey(const plugin::Action &action)
+{
+    return action.id;
+}
+
+} // namespace
+
+PluginContext::PluginContext(const QString &pluginId, Services services)
+    : m_pluginId(pluginId)
+    , m_services(std::move(services))
+{
+    Q_ASSERT(m_services.inputs && m_services.engine);
+}
+
+void PluginContext::registerInputType(const plugin::InputType &type)
+{
+    replaceOrAppend(m_types, type, &typeKey);
+    if (m_services.registrationChanged)
+        m_services.registrationChanged();
+}
+
+void PluginContext::registerAction(const plugin::Action &action)
+{
+    replaceOrAppend(m_actions, action, &actionKey);
+    if (m_services.registrationChanged)
+        m_services.registrationChanged();
+}
+
+void PluginContext::registerSettingsPage(const QUrl &qml)
+{
+    m_settingsPage = qml;
+    if (m_services.registrationChanged)
+        m_services.registrationChanged();
+}
+
+void PluginContext::registerWindow(const QUrl &qml)
+{
+    m_window = qml;
+    if (m_services.registrationChanged)
+        m_services.registrationChanged();
+}
+
+void PluginContext::registerController(QObject *controller)
+{
+    m_controller = controller;
+}
+
+QString PluginContext::storagePath() const
+{
+    const QString path = QDir(m_services.storageRoot).filePath(m_pluginId);
+    QDir().mkpath(path);
+    return path;
+}
+
+QString PluginContext::readSecret(const QString &key) const
+{
+    return m_services.secrets ? m_services.secrets->read(secretKey(key)) : QString();
+}
+
+bool PluginContext::writeSecret(const QString &key, const QString &value)
+{
+    return m_services.secrets && m_services.secrets->write(secretKey(key), value);
+}
+
+void PluginContext::removeSecret(const QString &key)
+{
+    if (m_services.secrets)
+        m_services.secrets->remove(secretKey(key));
+}
+
+QList<plugin::InputRef> PluginContext::inputs() const
+{
+    QList<plugin::InputRef> result;
+    for (const Input &input : m_services.inputs->inputs()) {
+        if (PluginInput::isPlugin(input, m_pluginId))
+            result.append({input.id, input.name, PluginInput::typeOf(input), PluginInput::stateOf(input)});
+    }
+    return result;
+}
+
+void PluginContext::setInputState(InputId input, const QVariantMap &state)
+{
+    const Input *found = m_services.inputs->find(input);
+    if (!found || !PluginInput::isPlugin(*found, m_pluginId) || PluginInput::stateOf(*found) == state)
+        return;
+    Input changed = *found;
+    PluginInput::setState(changed, state);
+    m_services.inputs->replace(changed); // só o preset: o motor não precisa recriar a fonte
+}
+
+void PluginContext::setInputFrame(InputId input, const QString &imageFile)
+{
+    if (!owns(input))
+        return;
+    m_services.inputs->setFrame(input, imageFile);
+    m_services.engine->setInputFrame(input, imageFile);
+}
+
+void PluginContext::setInputStatus(InputId input, const QString &status)
+{
+    if (owns(input))
+        m_services.inputs->setPluginStatus(input, status);
+}
+
+QList<InputId> PluginContext::inputsOnAir() const
+{
+    QList<InputId> result;
+    if (!m_services.onAir)
+        return result;
+    for (InputId input : m_services.onAir()) {
+        if (owns(input) && !result.contains(input))
+            result.append(input);
+    }
+    return result;
+}
+
+const plugin::InputType *PluginContext::typeOf(InputId input) const
+{
+    const Input *found = m_services.inputs->find(input);
+    if (!found || !PluginInput::isPlugin(*found, m_pluginId))
+        return nullptr;
+    const QString typeId = PluginInput::typeOf(*found);
+    const auto it = std::find_if(m_types.cbegin(), m_types.cend(),
+                                 [&](const plugin::InputType &type) { return type.typeId == typeId; });
+    return it != m_types.cend() ? &*it : nullptr;
+}
+
+bool PluginContext::owns(InputId input) const
+{
+    const Input *found = m_services.inputs->find(input);
+    return found && PluginInput::isPlugin(*found, m_pluginId);
+}
+
+void PluginContext::clearRegistrations()
+{
+    m_types.clear();
+    m_actions.clear();
+    m_settingsPage.clear();
+    m_window.clear();
+    m_controller.clear();
+}
+
+QString PluginContext::secretKey(const QString &key) const
+{
+    return QStringLiteral("plugin/%1/%2").arg(m_pluginId, key);
+}
+
+} // namespace take

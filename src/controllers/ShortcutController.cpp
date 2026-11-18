@@ -2,6 +2,7 @@
 
 #include "InputModel.h"
 #include "Logging.h"
+#include "PluginActions.h"
 #include "Project.h"
 #include "ShortcutRunner.h"
 
@@ -53,6 +54,12 @@ void ShortcutController::reset(const QList<Shortcut> &presetShortcuts)
     emit changed();
 }
 
+void ShortcutController::setPluginActions(PluginActions *plugins)
+{
+    m_plugins = plugins;
+    pluginActionsChanged();
+}
+
 QVariantList ShortcutController::shortcuts() const
 {
     QVariantList list;
@@ -73,7 +80,25 @@ QVariantList ShortcutController::actions() const
             {QStringLiteral("needsTransition"), Shortcut::usesTransition(action)},
         });
     }
+    appendPluginActions(list);
     return list;
+}
+
+void ShortcutController::appendPluginActions(QVariantList &list) const
+{
+    if (!m_plugins)
+        return;
+    for (const PluginActions::Info &info : m_plugins->actionList()) {
+        Shortcut shortcut;
+        shortcut.action = Shortcut::Action::PluginAction;
+        shortcut.pluginAction = info.id;
+        list.append(QVariantMap{
+            {QStringLiteral("action"), Shortcut::actionKey(shortcut)},
+            {QStringLiteral("label"), info.label},
+            {QStringLiteral("needsNumber"), false},
+            {QStringLiteral("needsTransition"), false},
+        });
+    }
 }
 
 void ShortcutController::setSuspended(bool on)
@@ -190,7 +215,7 @@ QString ShortcutController::conflictFor(const QString &keys, const QString &exce
         return reserved;
     for (const Shortcut &shortcut : all()) {
         if (shortcut.keys == keys && shortcut.id != exceptId)
-            return actionLabel(shortcut.action);
+            return labelOf(shortcut);
     }
     return {};
 }
@@ -198,10 +223,12 @@ QString ShortcutController::conflictFor(const QString &keys, const QString &exce
 QString ShortcutController::keysFor(const QString &action, int number) const
 {
     Shortcut::Action wanted;
-    if (!Shortcut::actionFromName(action, &wanted))
+    QString pluginAction;
+    if (!Shortcut::fromActionKey(action, &wanted, &pluginAction))
         return {};
     for (const Shortcut &shortcut : all()) {
-        if (shortcut.action == wanted && shortcut.number == number && shortcut.input == NoInput)
+        if (shortcut.action == wanted && shortcut.pluginAction == pluginAction && shortcut.number == number
+            && shortcut.input == NoInput)
             return keysText(shortcut.keys);
     }
     return {};
@@ -275,7 +302,8 @@ void ShortcutController::dropRemovedInputs()
 bool ShortcutController::fill(Shortcut &shortcut, const QVariantMap &fields) const
 {
     if (fields.contains(QStringLiteral("action"))
-        && !Shortcut::actionFromName(fields.value(QStringLiteral("action")).toString(), &shortcut.action))
+        && !Shortcut::fromActionKey(fields.value(QStringLiteral("action")).toString(), &shortcut.action,
+                                    &shortcut.pluginAction))
         return false;
     shortcut.keys = fields.value(QStringLiteral("keys"), shortcut.keys).toString();
     shortcut.number = fields.value(QStringLiteral("number"), shortcut.number).toInt();
@@ -285,7 +313,9 @@ bool ShortcutController::fill(Shortcut &shortcut, const QVariantMap &fields) con
     // O que a função não usa fica vazio (senão keysFor e as dicas dos botões não acham o atalho).
     if (!Shortcut::usesNumber(shortcut.action)) {
         shortcut.number = 0;
-        shortcut.input = NoInput;
+        // Ação de plugin pode apontar um input (senão vale o input do plugin no ar).
+        if (!Shortcut::usesPluginAction(shortcut.action))
+            shortcut.input = NoInput;
     }
     if (!Shortcut::usesTransition(shortcut.action))
         shortcut.transition.clear();
@@ -315,8 +345,8 @@ QVariantMap ShortcutController::describe(const Shortcut &shortcut) const
         {QStringLiteral("id"), shortcut.id},
         {QStringLiteral("keys"), shortcut.keys},
         {QStringLiteral("keysText"), keysText(shortcut.keys)},
-        {QStringLiteral("action"), Shortcut::actionName(shortcut.action)},
-        {QStringLiteral("actionLabel"), actionLabel(shortcut.action)},
+        {QStringLiteral("action"), Shortcut::actionKey(shortcut)},
+        {QStringLiteral("actionLabel"), labelOf(shortcut)},
         {QStringLiteral("number"), shortcut.number},
         {QStringLiteral("input"), shortcut.input},
         {QStringLiteral("transition"), shortcut.transition},
@@ -324,6 +354,13 @@ QVariantMap ShortcutController::describe(const Shortcut &shortcut) const
         {QStringLiteral("presetScoped"), shortcut.presetScoped},
         {QStringLiteral("conflict"), !conflictFor(shortcut.keys, shortcut.id).isEmpty()},
     };
+}
+
+QString ShortcutController::labelOf(const Shortcut &shortcut) const
+{
+    if (shortcut.action != Shortcut::Action::PluginAction)
+        return actionLabel(shortcut.action);
+    return m_plugins ? m_plugins->actionLabel(shortcut.pluginAction) : shortcut.pluginAction;
 }
 
 QString ShortcutController::actionLabel(Shortcut::Action action)
@@ -342,6 +379,7 @@ QString ShortcutController::actionLabel(Shortcut::Action action)
     case Shortcut::Action::ToggleRecording: return tr("Gravar / parar");
     case Shortcut::Action::ToggleStreaming: return tr("Transmitir / encerrar");
     case Shortcut::Action::ShowShortcuts: return tr("Mostrar os atalhos");
+    case Shortcut::Action::PluginAction: return tr("Ação de plugin");
     }
     return {};
 }
@@ -359,7 +397,8 @@ QString ShortcutController::targetText(const Shortcut &shortcut) const
     case Shortcut::Action::Cut:
     case Shortcut::Action::QuickPlay: return tr("Input do preview");
     case Shortcut::Action::NextItem:
-    case Shortcut::Action::PreviousItem: return tr("Input no ar");
+    case Shortcut::Action::PreviousItem:
+    case Shortcut::Action::PluginAction: return tr("Input no ar");
     default: return QStringLiteral("—");
     }
 }

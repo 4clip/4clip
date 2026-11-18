@@ -1,0 +1,61 @@
+#pragma once
+
+#include "InputId.h"
+
+#include <QList>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <QVariantMap>
+
+// Contrato entre o Take e os plugins (versão 1). Ver docs/plugins/SISTEMA-DE-PLUGINS.md.
+// Tudo aqui é dado simples (strings, mapas, ids): o mesmo contrato poderá ser levado por
+// WebSocket para plugins em processo separado.
+namespace take::plugin {
+
+inline constexpr int ApiVersion = 1;
+
+struct Manifest
+{
+    QString id;          // "br.com.meuhinario": estável, vai no preset
+    QString name;        // nome da marca, sem tradução
+    QString version;     // "1.0.0"
+    QString vendor;
+    QString description; // já traduzida
+    int apiVersion = ApiVersion;
+    QStringList permissions; // "network:meuhinario.com.br", "secrets", "storage"
+};
+
+// Um tipo de input oferecido pelo plugin no "Adicionar input".
+struct InputType
+{
+    QString typeId;   // "hymnal": estável, vai no preset
+    QString name;     // "Hinário" (traduzido)
+    QString category; // "Plugins"
+    QString hint;     // linha curta sob o nome no diálogo
+    QUrl formQml;     // formulário de criação (recebe `draft` e `controller`)
+    QUrl tabQml;      // aba própria no painel de propriedades (recebe `inputId` e `controller`)
+    // Ações que o cartão da grade mostra, em ordem. Ids registrados com registerAction.
+    QStringList cardActions;
+    QString nextAction;     // usado pelas setas → / ← quando o input está no ar
+    QString previousAction;
+};
+
+// Uma ação que atalhos, gatilhos e (etapa 5) a API podem disparar.
+struct Action
+{
+    QString id;    // "meuhinario.next": estável, vai em atalhos e gatilhos
+    QString label; // "Meu Hinário › Próxima tela" (traduzido)
+    QString icon;  // nome curto para botões: "previous", "next", "play", "stop", "search"
+};
+
+// Um input do plugin no projeto aberto.
+struct InputRef
+{
+    InputId id = NoInput;
+    QString name;
+    QString typeId;
+    QVariantMap state; // o que o plugin guardou com setInputState
+};
+
+} // namespace take::plugin

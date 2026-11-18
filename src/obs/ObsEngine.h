@@ -37,6 +37,7 @@ public:
     void setInputAudio(InputId input, const InputAudio &audio) override;
     void setInputLayers(InputId input, const QList<InputLayer> &layers) override;
     void stepSequence(InputId input, int delta) override;
+    void setInputFrame(InputId input, const QString &imageFile) override;
     void mediaCommand(InputId input, MediaCommand command) override;
     void seekMedia(InputId input, int positionMs) override;
     void setPreviewSource(InputId input) override;

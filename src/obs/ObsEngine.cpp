@@ -252,6 +252,11 @@ void ObsEngine::setInputLayers(InputId input, const QList<InputLayer> &layers)
     m_obs->scenes.setLayers(input, layers, m_format);
 }
 
+void ObsEngine::setInputFrame(InputId input, const QString &imageFile)
+{
+    m_obs->scenes.setFrame(input, imageFile);
+}
+
 void ObsEngine::stepSequence(InputId input, int delta)
 {
     m_obs->scenes.stepSequence(input, delta);

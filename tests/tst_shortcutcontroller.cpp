@@ -101,7 +101,7 @@ private slots:
     void positionOutsideTheGridDoesNothing()
     {
         const InputId before = switcher->previewId();
-        Shortcut far{QStringLiteral("x"), QStringLiteral("F9"), Shortcut::Action::PreviewInput, 99, NoInput, {}, false};
+        Shortcut far{QStringLiteral("x"), QStringLiteral("F9"), Shortcut::Action::PreviewInput, 99, NoInput, {}, false, {}};
         QVERIFY(!runner->run(far));
         QCOMPARE(switcher->previewId(), before);
     }
@@ -139,7 +139,7 @@ private slots:
 
     void presetShortcutWinsOverGlobal()
     {
-        Shortcut preset{QStringLiteral("p"), QStringLiteral("2"), Shortcut::Action::PreviewInput, 0, inputAt(3), {}, false};
+        Shortcut preset{QStringLiteral("p"), QStringLiteral("2"), Shortcut::Action::PreviewInput, 0, inputAt(3), {}, false, {}};
         shortcuts->reset({preset});
         shortcuts->handleKey(QStringLiteral("2"));
         QCOMPARE(switcher->previewId(), inputAt(3));
@@ -218,7 +218,7 @@ private slots:
     void presetShortcutsRoundTripInTheFile()
     {
         Project project = makeDemoProject();
-        project.shortcuts = {{QStringLiteral("p"), QStringLiteral("F3"), Shortcut::Action::CutInput, 0, inputAt(1), {}, true}};
+        project.shortcuts = {{QStringLiteral("p"), QStringLiteral("F3"), Shortcut::Action::CutInput, 0, inputAt(1), {}, true, {}}};
         Project loaded;
         QString error;
         QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &loaded, &error, nullptr));
@@ -301,7 +301,7 @@ private slots:
 
     void presetIdsCollidingWithGlobalAreRenamed()
     {
-        Shortcut copy{QStringLiteral("cut"), QStringLiteral("F4"), Shortcut::Action::Cut, 0, NoInput, {}, true};
+        Shortcut copy{QStringLiteral("cut"), QStringLiteral("F4"), Shortcut::Action::Cut, 0, NoInput, {}, true, {}};
         shortcuts->reset({copy});
         QVERIFY(shortcuts->presetShortcuts().constFirst().id != QStringLiteral("cut"));
     }

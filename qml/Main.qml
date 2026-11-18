@@ -142,6 +142,8 @@ ApplicationWindow {
 
     AddInputDialog { id: addDialog }
 
+    PluginWindows { hostWindow: window }
+
     PropertiesPanel { id: properties }
 
     PresetsHome { id: presetsHome }
@@ -223,6 +225,13 @@ ApplicationWindow {
                 const kind = argument.split(":")[1]
                 if (kind !== undefined && InputKind[kind] !== undefined)
                     addDialog.chooseKind(InputKind[kind])
+            }
+            else if (argument.startsWith("--open=plugin-action:"))
+                App.plugins.run(argument.substring("--open=plugin-action:".length), -1)
+            else if (argument.startsWith("--open=add-plugin:")) {
+                // --open=add-plugin:<plugin>:<tipo> (capturas e testes manuais)
+                addDialog.openForNew(App.currentGroup)
+                addDialog.choosePluginType(argument.split(":")[1], argument.split(":")[2])
             }
             else if (argument === "--open=settings:abas")
                 settings.openTabs(App.currentGroup) // o mesmo caminho do duplo clique numa aba

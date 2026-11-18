@@ -20,17 +20,19 @@ struct Trigger
         OverlayOut,     // desliga o overlay `channel`
         StartRecording,
         StopRecording,
+        PluginAction, // ação de plugin `pluginAction` no `input` (NoInput: o input do plugin no ar)
     };
 
     When when = When::OnAir;
     Action action = Action::OverlayIn;
     int channel = 0;          // 0 a OverlayChannelCount-1, para as ações de overlay
-    InputId input = NoInput;  // para OverlayIn
+    InputId input = NoInput;  // para OverlayIn e PluginAction
+    QString pluginAction;     // para PluginAction ("meuhinario.present")
 
     bool operator==(const Trigger &) const = default;
 
     // Lista de {when: "onAir"|"offAir", action: "overlayIn"|"overlayOut"|"startRecording"|
-    // "stopRecording", channel, input}. Itens com nomes desconhecidos são ignorados.
+    // "stopRecording"|"pluginAction", channel, input, pluginAction}. Itens com nomes desconhecidos são ignorados.
     static QVariantList toList(const QList<Trigger> &triggers);
     static QList<Trigger> fromList(const QVariantList &list);
 };

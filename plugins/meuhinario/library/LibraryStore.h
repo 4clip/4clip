@@ -1,0 +1,85 @@
+#pragma once
+
+#include "JsonFile.h"
+#include "LibraryTypes.h"
+
+#include <QList>
+#include <QString>
+
+#include <optional>
+
+namespace take::meuhinario {
+
+// Biblioteca local do Meu Hinário em disco, em JSON legível, dentro de `rootDir`:
+//
+//   account.json         id, nome e e-mail da conta (o token NUNCA vem para cá)
+//   settings.json        configurações de apresentação
+//   images/<id>.<ext>    imagem de fundo de cada configuração
+//   hymnals.json         lista de hinários + flag offline de cada um
+//   hymnals/<id>.json    pacote completo dos hinários offline
+//   hymns.json           hinos avulsos (abertos, da fila, favoritos)
+//
+// É a única classe que conhece esse formato; a API pública é maior que o ideal (~20 métodos)
+// porque cada arquivo tem seu par ler/gravar, mas o motivo para mudar é um só: o layout do cache.
+// Leituras vão sempre ao disco (sem cópia em memória), então o que se lê é o que está gravado.
+class LibraryStore
+{
+public:
+    explicit LibraryStore(QString rootDir);
+
+    QString rootDir() const { return m_root; }
+
+    std::optional<Account> account() const;
+    bool saveAccount(const Account &account);
+
+    // Configurações com backgroundImageFile preenchido quando a imagem está no cache.
+    QList<PresentationSetting> settings() const;
+    // Troca a lista inteira e apaga imagens de configurações que sumiram ou ficaram sem fundo.
+    bool saveSettings(const QList<PresentationSetting> &settings);
+    QString imageFile(int settingId) const;
+    bool saveImage(int settingId, const BackgroundImage &image);
+
+    QList<Hymnal> hymnals() const;
+    // Troca a lista mantendo a flag offline; hinário que sumiu perde a flag e o pacote.
+    bool saveHymnals(const QList<Hymnal> &hymnals);
+    // Desligar apaga o pacote. Só vale para hinários da lista.
+    bool setOffline(int hymnalId, bool on);
+    bool isOffline(int hymnalId) const;
+    QList<int> offlineHymnalIds() const;
+    std::optional<HymnalPackage> package(int hymnalId) const;
+    // Só grava pacote de hinário marcado offline.
+    bool savePackage(const HymnalPackage &package);
+
+    QList<Hymn> looseHymns() const;
+    bool upsertHymn(const Hymn &hymn);
+    bool removeHymn(int hymnId);
+
+    // Hinos dos pacotes offline + avulsos, sem repetir id (fica a versão mais recente).
+    QList<Hymn> allHymns() const;
+    std::optional<Hymn> hymn(int hymnId) const;
+    QList<Hymn> hymnsOf(int hymnalId) const;
+
+    qint64 diskUsageBytes() const;
+    // Apaga tudo o que o store criou (ao sair da conta). Outros arquivos da pasta ficam.
+    bool clear();
+
+private:
+    struct HymnalEntry
+    {
+        Hymnal hymnal;
+        bool offline = false;
+    };
+
+    QList<HymnalEntry> hymnalEntries() const;
+    bool saveHymnalEntries(const QList<HymnalEntry> &entries);
+    bool saveLooseHymns(const QList<Hymn> &hymns);
+    void removeImages(int settingId);
+    void removePackage(int hymnalId);
+    JsonFile file(const QString &name) const;
+    JsonFile packageFile(int hymnalId) const;
+    QString imagesDir() const;
+
+    QString m_root;
+};
+
+} // namespace take::meuhinario

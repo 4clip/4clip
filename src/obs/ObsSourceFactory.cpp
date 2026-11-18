@@ -52,6 +52,7 @@ std::vector<ObsLayer> ObsSourceFactory::layersFor(const Input &input, const Vide
         return backgroundLayers(input, format);
     case InputKind::Screen: return screenLayers(input, format);
     case InputKind::Image: return imageLayers(input);
+    case InputKind::Plugin: return pluginLayers(input);
     case InputKind::Video: return videoLayers(input, format);
     default:
         return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "arquivo ainda não escolhido"),
@@ -176,6 +177,17 @@ std::vector<ObsLayer> ObsSourceFactory::imageLayers(const Input &input) const
     obs_data_set_string(settings, "file", utf8(file).constData());
     std::vector<ObsLayer> layers;
     layers.push_back({create("image_source", input.name, settings), imageFit(input)});
+    return layers;
+}
+
+// Input de plugin: uma imagem do tamanho do quadro, trocada pelo plugin (ObsInputScenes::setFrame).
+// Começa sem arquivo (transparente).
+std::vector<ObsLayer> ObsSourceFactory::pluginLayers(const Input &input) const
+{
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_string(settings, "file", "");
+    std::vector<ObsLayer> layers;
+    layers.push_back({create("image_source", input.name, settings), LayerFit::Fill});
     return layers;
 }
 

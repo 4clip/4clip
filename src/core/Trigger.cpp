@@ -15,11 +15,12 @@ const std::array<std::pair<Trigger::When, QLatin1String>, 2> WhenNames{{
     {Trigger::When::OffAir, QLatin1String("offAir")},
 }};
 
-const std::array<std::pair<Trigger::Action, QLatin1String>, 4> ActionNames{{
+const std::array<std::pair<Trigger::Action, QLatin1String>, 5> ActionNames{{
     {Trigger::Action::OverlayIn, QLatin1String("overlayIn")},
     {Trigger::Action::OverlayOut, QLatin1String("overlayOut")},
     {Trigger::Action::StartRecording, QLatin1String("startRecording")},
     {Trigger::Action::StopRecording, QLatin1String("stopRecording")},
+    {Trigger::Action::PluginAction, QLatin1String("pluginAction")},
 }};
 
 template<typename Value, std::size_t Size>
@@ -53,6 +54,7 @@ QVariantList Trigger::toList(const QList<Trigger> &triggers)
             {QStringLiteral("action"), nameOf(ActionNames, trigger.action)},
             {QStringLiteral("channel"), trigger.channel},
             {QStringLiteral("input"), trigger.input},
+            {QStringLiteral("pluginAction"), trigger.pluginAction},
         });
     }
     return list;
@@ -67,8 +69,11 @@ QList<Trigger> Trigger::fromList(const QVariantList &list)
         const auto action = valueOf(ActionNames, map.value(QStringLiteral("action")).toString());
         if (!when || !action)
             continue;
+        const QString pluginAction = map.value(QStringLiteral("pluginAction")).toString();
+        if (*action == Trigger::Action::PluginAction && pluginAction.isEmpty())
+            continue;
         triggers.append({*when, *action, map.value(QStringLiteral("channel"), 0).toInt(),
-                         map.value(QStringLiteral("input"), NoInput).toInt()});
+                         map.value(QStringLiteral("input"), NoInput).toInt(), pluginAction});
     }
     return triggers;
 }

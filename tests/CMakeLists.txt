@@ -41,6 +41,7 @@ take_add_test(tst_outputrouting)
 take_add_test(tst_externaloutputcontroller)
 take_add_test(tst_multiviewcontroller)
 take_add_test(tst_audiovideosettings)
+take_add_test(tst_pluginregistry)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

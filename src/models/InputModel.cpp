@@ -1,9 +1,20 @@
 #include "InputModel.h"
 
+#include <QUrl>
+
 #include <algorithm>
 #include <utility>
 
 namespace take {
+
+namespace {
+
+QString frameUrl(const QString &file)
+{
+    return file.isEmpty() ? QString() : QUrl::fromLocalFile(file).toString();
+}
+
+} // namespace
 
 InputModel::InputModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -38,6 +49,8 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case MediaPositionRole: return m_media.value(input.id).positionMs;
     case MediaDurationRole: return m_media.value(input.id).durationMs;
     case MediaStateRole: return m_media.value(input.id).state;
+    case FrameRole: return frameUrl(m_frames.value(input.id));
+    case PluginStatusRole: return m_pluginStatus.value(input.id);
     default: return {};
     }
 }
@@ -60,6 +73,8 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {MediaPositionRole, "mediaPosition"},
         {MediaDurationRole, "mediaDuration"},
         {MediaStateRole, "mediaState"},
+        {FrameRole, "frame"},
+        {PluginStatusRole, "pluginStatus"},
     };
 }
 
@@ -69,6 +84,8 @@ void InputModel::setInputs(QList<Input> inputs)
     beginResetModel();
     m_sequences.clear();
     m_media.clear();
+    m_frames.clear();
+    m_pluginStatus.clear();
     m_inputs = std::move(inputs);
     endResetModel();
     if (countChanges)
@@ -103,6 +120,8 @@ bool InputModel::remove(InputId id)
     beginRemoveRows({}, row, row);
     m_sequences.remove(id);
     m_media.remove(id);
+    m_frames.remove(id);
+    m_pluginStatus.remove(id);
     m_inputs.removeAt(row);
     endRemoveRows();
     // Os inputs depois do removido sobem uma posição: o número da grade muda.
@@ -181,6 +200,26 @@ int InputModel::countInGroup(const QString &groupKey) const
 {
     return int(std::count_if(m_inputs.cbegin(), m_inputs.cend(),
                              [&groupKey](const Input &input) { return input.groups.contains(groupKey); }));
+}
+
+void InputModel::setFrame(InputId id, const QString &imageFile)
+{
+    const int row = rowOf(id);
+    if (row < 0 || m_frames.value(id) == imageFile)
+        return;
+    m_frames.insert(id, imageFile);
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed, {FrameRole});
+}
+
+void InputModel::setPluginStatus(InputId id, const QString &status)
+{
+    const int row = rowOf(id);
+    if (row < 0 || m_pluginStatus.value(id) == status)
+        return;
+    m_pluginStatus.insert(id, status);
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed, {PluginStatusRole});
 }
 
 QVariantMap InputModel::get(int inputId) const

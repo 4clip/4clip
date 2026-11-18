@@ -22,6 +22,7 @@ enum Value {
     Slides,
     Title,
     Browser,
+    Plugin, // tipo oferecido por um plugin: settings "plugin" e "type" dizem qual (ver PluginInput)
 };
 Q_ENUM_NS(Value)
 

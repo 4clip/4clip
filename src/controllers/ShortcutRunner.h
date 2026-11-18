@@ -10,6 +10,7 @@ class InputModel;
 class MediaController;
 class OutputController;
 class OverlayController;
+class PluginActions;
 class SwitcherController;
 
 // Executa a função de um atalho pelos controladores do switcher. Valida o que o atalho aponta
@@ -26,12 +27,14 @@ public:
         OverlayController *overlays = nullptr;
         OutputController *output = nullptr;
         MediaController *media = nullptr;
+        PluginActions *plugins = nullptr; // opcional
     };
 
     explicit ShortcutRunner(Parts parts, QObject *parent = nullptr);
 
     // false se o atalho não tinha o que fazer (input inexistente, canal inválido...).
     bool run(const Shortcut &shortcut);
+    void setPluginActions(PluginActions *plugins) { m_parts.plugins = plugins; }
 
 signals:
     // "recording" ou "streaming": a interface pergunta antes de parar.
@@ -44,6 +47,10 @@ private:
     bool runInputAction(const Shortcut &shortcut);
     bool toggleOverlay(const Shortcut &shortcut);
     bool toggleOutput(bool active, const QString &output);
+    // → / ←: o input do program (lista, slides ou plugin); se ele não tem itens, o input de
+    // plugin que estiver no ar (ex.: letra num overlay por cima da câmera).
+    bool stepOnAir(int delta);
+    bool runPluginAction(const Shortcut &shortcut);
 
     Parts m_parts;
 };

@@ -26,6 +26,7 @@ struct Shortcut
         ToggleRecording, // parar pede confirmação
         ToggleStreaming, // encerrar pede confirmação
         ShowShortcuts,   // abre a lista dos atalhos (a "cola")
+        PluginAction,    // ação registrada por um plugin (`pluginAction`), no `input` ou no que está no ar
     };
 
     QString id;    // estável (edição e remoção)
@@ -35,14 +36,20 @@ struct Shortcut
     InputId input = NoInput;   // input específico (só em atalhos do preset)
     QString transition;        // nome, para Action::Transition
     bool presetScoped = false; // true: guardado no preset
+    QString pluginAction;      // id da ação, para Action::PluginAction ("meuhinario.next")
 
     bool operator==(const Shortcut &) const = default;
 
     // Precisa de número (posição/canal)? De input? Valem para validação e para a tela.
     static bool usesNumber(Action action);
     static bool usesTransition(Action action);
+    static bool usesPluginAction(Action action);
     static QString actionName(Action action); // estável: "cut", "overlayToggle"...
     static bool actionFromName(const QString &name, Action *action);
+    // Chave da função para a tela: o nome ("cut") ou, para ações de plugin, "plugin:<id>".
+    static QString actionKey(const Shortcut &shortcut);
+    // Inverso de actionKey. false se a chave não é conhecida.
+    static bool fromActionKey(const QString &key, Action *action, QString *pluginAction);
 
     // Lista de {id, keys, action, number, input, transition}. Itens inválidos são pulados.
     static QVariantList toList(const QList<Shortcut> &shortcuts);

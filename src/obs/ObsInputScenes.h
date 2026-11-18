@@ -41,6 +41,9 @@ public:
     void clear();
 
     void stepSequence(InputId input, int delta);
+    // Input de plugin: troca o arquivo da imagem na mesma fonte (sem recriar a cena). O último
+    // quadro de cada input é lembrado e reaplicado quando a cena é refeita.
+    void setFrame(InputId input, const QString &imageFile);
 
     // Abas das propriedades, aplicadas sem recriar fontes.
     void setImage(InputId input, const ImageAdjust &image);
@@ -77,7 +80,10 @@ private:
     static void addLayer(obs_scene_t *scene, const ObsLayer &layer, const VideoFormat &format);
     static void removeAllItems(obs_scene_t *scene);
 
+    void applyFrame(Entry &entry, InputId input) const;
+
     std::unordered_map<InputId, Entry> m_entries;
+    std::unordered_map<InputId, QString> m_frames; // quadros de inputs de plugin
     SequenceCallback m_onSequence;
     ErrorCallback m_onError;
 };

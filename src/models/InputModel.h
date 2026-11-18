@@ -36,6 +36,8 @@ public:
         MediaPositionRole, // ms; mídia tocando no input (vídeo, item de lista)
         MediaDurationRole, // ms; 0 = sem mídia ou duração desconhecida
         MediaStateRole,    // valor de MediaState
+        FrameRole,         // input de plugin: URL do quadro desenhado pelo plugin ("" = ainda nenhum)
+        PluginStatusRole,  // input de plugin: linha curta para o cartão ("Hino 15 · 2/6")
     };
 
     explicit InputModel(QObject *parent = nullptr);
@@ -54,6 +56,9 @@ public:
     // Posição de uma sequência, informada pelo motor (estado de execução, não vai para o preset).
     void setSequencePosition(InputId id, int index, int count);
     void setMediaStatus(InputId id, int positionMs, int durationMs, int state);
+    // Estado de execução de inputs de plugin (não vai para o preset).
+    void setFrame(InputId id, const QString &imageFile);
+    void setPluginStatus(InputId id, const QString &status);
     // Leva o input para a posição `toRow` da grade (número muda). false se inválido.
     bool move(InputId id, int toRow);
     const QList<Input> &inputs() const { return m_inputs; }
@@ -82,6 +87,8 @@ private:
         bool operator==(const MediaStatus &) const = default;
     };
     QHash<InputId, MediaStatus> m_media;
+    QHash<InputId, QString> m_frames;
+    QHash<InputId, QString> m_pluginStatus;
 };
 
 } // namespace take

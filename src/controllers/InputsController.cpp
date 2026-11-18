@@ -91,6 +91,10 @@ bool InputsController::update(int inputId, const QVariantMap &draft)
 
     Input input = InputDraft::toInput(draft, inputId);
     input.kind = current->kind; // o tipo não muda depois de criado
+    // Input de plugin: as configurações são do plugin (PluginHost::setInputState); o painel
+    // de propriedades só muda nome, abas e as abas comuns.
+    if (input.kind == InputKind::Plugin)
+        input.settings = current->settings;
     if (!accept(input))
         return false;
 

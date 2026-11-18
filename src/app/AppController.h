@@ -37,6 +37,7 @@ class RundownController;
 class ShortcutController;
 class ShortcutRunner;
 class PresetsController;
+class PluginRegistry;
 class PerformanceStats;
 class RecordingController;
 class ScreenList;
@@ -91,6 +92,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("RundownController.h")
     Q_MOC_INCLUDE("ShortcutController.h")
     Q_MOC_INCLUDE("PresetsController.h")
+    Q_MOC_INCLUDE("PluginRegistry.h")
     Q_MOC_INCLUDE("RecordingController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
@@ -126,6 +128,7 @@ class AppController : public QObject
     Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
     Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
     Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
+    Q_PROPERTY(take::PluginRegistry *plugins READ plugins CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
 
@@ -181,6 +184,7 @@ public:
     WorkspaceController *workspace() const { return m_workspace; }
     ShortcutController *shortcuts() const { return m_shortcuts; }
     PresetsController *presets() const { return m_presets; }
+    PluginRegistry *plugins() const { return m_plugins; }
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
 
@@ -203,6 +207,8 @@ signals:
 
 private:
     void createExternalOutputs(Engine *engine);
+    void createPlugins(Engine *engine);
+    QList<InputId> inputsOnAir() const;
 
     QPointer<Engine> m_engine;
 
@@ -231,6 +237,7 @@ private:
     WorkspaceController *m_workspace = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;
+    PluginRegistry *m_plugins = nullptr;
     LanguageController *m_language = nullptr;
     ShortcutRunner *m_shortcutRunner = nullptr;
     ShortcutController *m_shortcuts = nullptr;

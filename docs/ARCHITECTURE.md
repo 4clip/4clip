@@ -184,7 +184,25 @@ as camadas e os gatilhos que o usavam.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay e gravação ao entrar/sair do ar; webhook na etapa 5).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando), "Salvar preset" e Cmd+S, salvamento automático a cada 5 min. Configurações (casca B) com Geral (idioma) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), configurações gerais, "Localizar…" para arquivos movidos e empacotar mídias.
 5. **API**: WebSocket (porta 4600), HTTP (4601), webhooks, pareamento do app mobile.
-6. **Plugins**: sistema de plugins do Take. O primeiro é o do Meu Hinário, que conecta ao app e apresenta no Take o que o operador escolher (hinos, letras, leituras). Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
+6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
+
+## Plugins
+
+Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.md). Em resumo:
+
+- `src/plugins/api/` é o contrato (`TakePlugin`, `PluginHost`, tipos simples). O alvo CMake
+  `take_plugin_api` só expõe isso; plugins em `plugins/` linkam só nele, nunca no resto do Take.
+- `src/plugins/host/` tem o `PluginRegistry` (App.plugins: ativar em Configurações › Plugins,
+  tipos para o "Adicionar input", ações, janelas) e o `PluginContext` (o host de cada plugin,
+  com escopo de inputs, segredos `plugin/<id>/` e pasta própria).
+- Input de plugin é `InputKind::Plugin` com `settings` {plugin, type, state}. O plugin guarda
+  o estado (`setInputState`, sem recriar a fonte) e entrega um quadro (`setInputFrame`), que o
+  motor troca na mesma fonte (`Engine::setInputFrame`; no `ObsEngine` um `image_source`).
+  Plugin ausente: o input fica intacto no preset e o cartão avisa.
+- Ações de plugin entram em atalhos (`Shortcut::Action::PluginAction`, chave "plugin:<id>")
+  e gatilhos (`Trigger::Action::PluginAction`) pela interface `PluginActions`. As setas → / ←
+  valem para o input de plugin no ar (program ou, se o program não tem itens, overlay).
+- O primeiro plugin, Meu Hinário, está em `plugins/meuhinario/` ([MEU-HINARIO.md](plugins/MEU-HINARIO.md)).
 
 ## Licença
 

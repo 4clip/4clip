@@ -42,6 +42,7 @@ public:
     void mediaCommand(InputId input, MediaCommand command) override { mediaCommands.append({input, command}); }
     void seekMedia(InputId input, int positionMs) override { seeks.append({input, positionMs}); }
     void stepSequence(InputId input, int delta) override { sequenceSteps.append({input, delta}); }
+    void setInputFrame(InputId input, const QString &imageFile) override { inputFrames.insert(input, imageFile); }
     void setPreviewSource(InputId input) override { previewSource = input; }
     void setProgramSource(InputId input) override { programSource = input; }
 
@@ -123,6 +124,7 @@ public:
     QList<QPair<InputId, InputAudio>> audioCalls;
     QList<QPair<InputId, QList<InputLayer>>> layerCalls;
     QList<QPair<InputId, int>> sequenceSteps;
+    QHash<InputId, QString> inputFrames;
     QList<QPair<InputId, MediaCommand>> mediaCommands;
     QList<QPair<InputId, int>> seeks;
     InputId previewSource = NoInput;

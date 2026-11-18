@@ -23,6 +23,7 @@
 #include "PerformanceStats.h"
 #include "QtScreenList.h"
 #include "PresetsController.h"
+#include "PluginRegistry.h"
 #include "RecordingController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
@@ -36,6 +37,7 @@
 
 #include <QJSEngine>
 #include <QSettings>
+#include <QStandardPaths>
 
 namespace take {
 
@@ -97,6 +99,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     // Depois das saídas externas: o formato fica travado com elas no ar.
     m_videoSettings = new VideoSettingsController({engine, m_inputs, m_output, m_externalOutputs}, this);
     connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
+    createPlugins(engine);
 
     // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra.
     connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
@@ -123,6 +126,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_streaming->retranslate();
         m_groupLibrary->retranslate();
         m_shortcuts->retranslate();
+        m_plugins->retranslate();
         emit languageChanged();
     });
 }
@@ -209,6 +213,34 @@ void AppController::createExternalOutputs(Engine *engine)
     });
     connect(m_externalOutputs, &ExternalOutputController::screenOutputActiveChanged, m_output,
             [this] { m_output->setFullscreenOutput(m_externalOutputs->screenOutputActive()); });
+}
+
+// Plugins (Configurações › Plugins). Os do Take entram pelo main (registerBuiltinPlugins).
+void AppController::createPlugins(Engine *engine)
+{
+    PluginContext::Services services;
+    services.inputs = m_inputs;
+    services.engine = engine;
+    services.secrets = m_secrets.get();
+    services.storageRoot = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+        + QStringLiteral("/plugins");
+    services.onAir = [this] { return inputsOnAir(); };
+    m_plugins = new PluginRegistry(m_settings, std::move(services), this);
+    m_shortcutRunner->setPluginActions(m_plugins);
+    m_triggers->setPluginActions(m_plugins);
+    m_shortcuts->setPluginActions(m_plugins);
+    connect(m_plugins, &PluginRegistry::changed, m_shortcuts, &ShortcutController::pluginActionsChanged);
+}
+
+// Do mais importante ao menos: program, overlays (do 1 ao 4), preview.
+QList<InputId> AppController::inputsOnAir() const
+{
+    QList<InputId> result{m_switcher->programId()};
+    for (InputId overlay : m_overlays->channels())
+        result.append(overlay);
+    result.append(m_switcher->previewId());
+    result.removeAll(NoInput);
+    return result;
 }
 
 void AppController::renameProject(const QString &name, const QString &description)

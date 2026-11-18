@@ -10,9 +10,10 @@ namespace take {
 namespace {
 
 constexpr int GridShortcuts = 9;
+const QString PluginKeyPrefix = QStringLiteral("plugin:");
 constexpr int OverlayShortcuts = 4;
 
-const std::array<std::pair<Shortcut::Action, QLatin1String>, 13> ActionNames{{
+const std::array<std::pair<Shortcut::Action, QLatin1String>, 14> ActionNames{{
     {Shortcut::Action::Cut, QLatin1String("cut")},
     {Shortcut::Action::QuickPlay, QLatin1String("quickPlay")},
     {Shortcut::Action::Transition, QLatin1String("transition")},
@@ -26,6 +27,7 @@ const std::array<std::pair<Shortcut::Action, QLatin1String>, 13> ActionNames{{
     {Shortcut::Action::ToggleRecording, QLatin1String("toggleRecording")},
     {Shortcut::Action::ToggleStreaming, QLatin1String("toggleStreaming")},
     {Shortcut::Action::ShowShortcuts, QLatin1String("showShortcuts")},
+    {Shortcut::Action::PluginAction, QLatin1String("pluginAction")},
 }};
 
 Shortcut make(const QString &id, const QString &keys, Shortcut::Action action, int number = 0)
@@ -51,6 +53,11 @@ bool Shortcut::usesTransition(Action action)
     return action == Action::Transition;
 }
 
+bool Shortcut::usesPluginAction(Action action)
+{
+    return action == Action::PluginAction;
+}
+
 QString Shortcut::actionName(Action action)
 {
     for (const auto &[candidate, name] : ActionNames) {
@@ -71,6 +78,24 @@ bool Shortcut::actionFromName(const QString &name, Action *action)
     return false;
 }
 
+QString Shortcut::actionKey(const Shortcut &shortcut)
+{
+    if (shortcut.action == Action::PluginAction)
+        return PluginKeyPrefix + shortcut.pluginAction;
+    return actionName(shortcut.action);
+}
+
+bool Shortcut::fromActionKey(const QString &key, Action *action, QString *pluginAction)
+{
+    if (key.startsWith(PluginKeyPrefix)) {
+        *action = Action::PluginAction;
+        *pluginAction = key.mid(PluginKeyPrefix.size());
+        return !pluginAction->isEmpty();
+    }
+    pluginAction->clear();
+    return actionFromName(key, action) && *action != Action::PluginAction;
+}
+
 QVariantList Shortcut::toList(const QList<Shortcut> &shortcuts)
 {
     QVariantList list;
@@ -82,6 +107,7 @@ QVariantList Shortcut::toList(const QList<Shortcut> &shortcuts)
             {QStringLiteral("number"), shortcut.number},
             {QStringLiteral("input"), shortcut.input},
             {QStringLiteral("transition"), shortcut.transition},
+            {QStringLiteral("pluginAction"), shortcut.pluginAction},
         });
     }
     return list;
@@ -100,8 +126,11 @@ QList<Shortcut> Shortcut::fromList(const QVariantList &list, bool presetScoped)
         shortcut.number = map.value(QStringLiteral("number")).toInt();
         shortcut.input = map.value(QStringLiteral("input"), NoInput).toInt();
         shortcut.transition = map.value(QStringLiteral("transition")).toString();
+        shortcut.pluginAction = map.value(QStringLiteral("pluginAction")).toString();
         shortcut.presetScoped = presetScoped;
         if (shortcut.id.isEmpty() || shortcut.keys.isEmpty())
+            continue;
+        if (usesPluginAction(shortcut.action) && shortcut.pluginAction.isEmpty())
             continue;
         shortcuts.append(shortcut);
     }

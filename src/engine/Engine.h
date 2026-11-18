@@ -192,6 +192,13 @@ public:
         Q_UNUSED(delta)
     }
 
+    // Input de plugin: o quadro (arquivo de imagem 16:9, com alfa) que ele mostra agora. Troca
+    // a imagem na mesma fonte, sem recriar a cena (o input no ar não pisca). Vazio = transparente.
+    virtual void setInputFrame(InputId input, const QString &imageFile)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(imageFile)
+    }
 
     // Mídia do input (vídeo, lista): tocar/pausar, recomeçar, parar e ir para um ponto. O estado
     // real chega por mediaStatusChanged (também quando a mídia avança sozinha).

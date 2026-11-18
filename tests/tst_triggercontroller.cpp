@@ -36,17 +36,17 @@ QList<Input> makeInputs()
 
 Trigger overlayIn(Trigger::When when, int channel, InputId input)
 {
-    return {when, Trigger::Action::OverlayIn, channel, input};
+    return {when, Trigger::Action::OverlayIn, channel, input, {}};
 }
 
 Trigger overlayOut(Trigger::When when, int channel)
 {
-    return {when, Trigger::Action::OverlayOut, channel, NoInput};
+    return {when, Trigger::Action::OverlayOut, channel, NoInput, {}};
 }
 
 Trigger recording(Trigger::When when, Trigger::Action action)
 {
-    return {when, action, 0, NoInput};
+    return {when, action, 0, NoInput, {}};
 }
 
 } // namespace

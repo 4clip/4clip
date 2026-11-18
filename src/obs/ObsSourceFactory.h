@@ -49,6 +49,7 @@ private:
     std::vector<ObsLayer> backgroundLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> screenLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> imageLayers(const Input &input) const;
+    std::vector<ObsLayer> pluginLayers(const Input &input) const;
     std::vector<ObsLayer> videoLayers(const Input &input, const VideoFormat &format) const;
     static LayerFit imageFit(const Input &input);
     OBSSourceAutoRelease create(const char *type, const QString &name, obs_data_t *settings) const;

@@ -8,6 +8,23 @@ Rectangle {
     property int inputId: -1
     property bool compact: false
     readonly property var input: inputId >= 0 ? App.inputs.get(inputId) : null
+    // Quadro de input de plugin: muda a cada tela (dataChanged), por isso não vem de `input`.
+    property string frame: ""
+
+    function refreshFrame() {
+        const current = inputId >= 0 ? App.inputs.get(inputId) : null
+        frame = current && current.frame ? current.frame : ""
+    }
+
+    onInputIdChanged: refreshFrame()
+    Component.onCompleted: refreshFrame()
+
+    Connections {
+        target: App.inputs
+        function onDataChanged() { root.refreshFrame() }
+        function onModelReset() { root.refreshFrame() }
+    }
+
     readonly property bool hasSlide: !!input && input.slideTitle !== undefined && input.slideTitle.length > 0
 
     color: hasSlide ? "#0F1A2E" : "#15171C"
@@ -80,6 +97,17 @@ Rectangle {
             font.family: Theme.sans
             font.pixelSize: Math.round(Math.max(10, root.height * 0.045))
         }
+    }
+
+    // Input de plugin: o quadro que o plugin desenhou (no motor simulado é a única imagem).
+    Image {
+        anchors.fill: parent
+        visible: source.toString().length > 0
+        source: root.frame
+        fillMode: Image.Stretch
+        asynchronous: true
+        cache: false
+        smooth: true
     }
 
     Text {

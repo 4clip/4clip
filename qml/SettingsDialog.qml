@@ -100,7 +100,8 @@ Popup {
                                    : dialog.page === "abas" ? tabsPage
                                    : dialog.page === "atalhos" ? shortcutsPage
                                    : dialog.page === "audio" ? audioPage
-                                   : dialog.page === "video" ? videoPage : generalPage
+                                   : dialog.page === "video" ? videoPage
+                                   : dialog.page === "plugins" ? pluginsPage : generalPage
                 }
             }
         }
@@ -135,4 +136,5 @@ Popup {
     Component { id: audioPage; AudioSettingsPage {} }
     Component { id: videoPage; VideoSettingsPage {} }
     Component { id: outputsPage; OutputsPage {} }
+    Component { id: pluginsPage; PluginsPage {} }
 }

@@ -2,6 +2,7 @@
 
 #include "InputCatalog.h"
 #include "MediaItem.h"
+#include "PluginInput.h"
 
 #include <QCoreApplication>
 #include <QFileInfo>
@@ -44,6 +45,8 @@ bool fileExists(const Input &input)
 // "Câmera · Câmera do MacBook Pro", "Imagem · logo.png"
 QString detailFor(InputKind::Value kind, const QString &sourceLabel)
 {
+    if (kind == InputKind::Plugin)
+        return sourceLabel; // o plugin escreve o detalhe inteiro ("Hinário · Meu Hinário")
     const QString kindName = InputKind::displayName(kind).section(QLatin1Char(' '), 0, 0);
     return sourceLabel.isEmpty() ? kindName : QStringLiteral("%1 · %2").arg(kindName, sourceLabel);
 }
@@ -97,7 +100,8 @@ Input toInput(const QVariantMap &draft, InputId id)
 
 QVariantMap fromInput(const Input &input)
 {
-    const QString sourceLabel = input.detail.section(QStringLiteral(" · "), 1);
+    const QString sourceLabel =
+        input.kind == InputKind::Plugin ? input.detail : input.detail.section(QStringLiteral(" · "), 1);
     return {
         {KindKey, int(input.kind)},
         {NameKey, input.name},
@@ -136,6 +140,8 @@ QString validate(const Input &input)
         return validateSlides(input);
     case InputKind::Title:
         return input.slide.isEmpty() ? tr("Escreva o texto que vai aparecer na tela.") : QString();
+    case InputKind::Plugin:
+        return PluginInput::isValid(input) ? QString() : tr("Input de plugin sem plugin ou tipo definido.");
     default:
         return {};
     }

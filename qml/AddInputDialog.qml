@@ -31,6 +31,13 @@ Popup {
         editing.draft = draft
     }
 
+    function choosePluginType(plugin, typeId) {
+        const draft = App.plugins.newDraft(plugin, typeId)
+        draft.groups = initialGroup.length > 0 ? [initialGroup] : []
+        draft.toPreview = true
+        editing.draft = draft
+    }
+
     function addInput() {
         const id = App.inputLibrary.add(editing.draft)
         if (id < 0)
@@ -101,7 +108,10 @@ Popup {
                 Layout.preferredWidth: 220
                 Layout.fillHeight: true
                 currentKind: editing.kind
+                currentPlugin: (editing.draft.settings || {}).plugin || ""
+                currentType: (editing.draft.settings || {}).type || ""
                 onKindChosen: kind => dialog.chooseKind(kind)
+                onPluginTypeChosen: (plugin, typeId) => dialog.choosePluginType(plugin, typeId)
             }
 
             Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; color: Theme.panelBorder }

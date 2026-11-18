@@ -1,0 +1,45 @@
+#pragma once
+
+#include "PluginTypes.h"
+
+#include <QObject>
+
+namespace take::plugin {
+
+// O que o Take oferece a um plugin. Cada plugin recebe o seu (escopo próprio de segredos,
+// pasta e inputs). O plugin nunca fala com o motor nem com os controladores do switcher.
+class PluginHost
+{
+public:
+    virtual ~PluginHost() = default;
+
+    virtual void registerInputType(const InputType &type) = 0;
+    virtual void registerAction(const Action &action) = 0;
+    // Página em Configurações › Plugins (recebe `controller`).
+    virtual void registerSettingsPage(const QUrl &qml) = 0;
+    // Janela própria do plugin (QML com raiz Window, recebe `controller`), criada pelo Take ao
+    // ativar. Ela mesma decide quando aparece (ex.: `visible: controller.hub.windowOpen`).
+    virtual void registerWindow(const QUrl &qml) = 0;
+    // Objeto que o QML do plugin usa (formulário, aba, página, janela). O plugin é o dono.
+    virtual void registerController(QObject *controller) = 0;
+
+    // Pasta de dados só deste plugin (cache). Criada se não existir.
+    virtual QString storagePath() const = 0;
+    // Segredos no cofre do sistema, com prefixo do plugin. Nunca no preset.
+    virtual QString readSecret(const QString &key) const = 0;
+    virtual bool writeSecret(const QString &key, const QString &value) = 0;
+    virtual void removeSecret(const QString &key) = 0;
+
+    // Inputs deste plugin no projeto aberto, na ordem da grade.
+    virtual QList<InputRef> inputs() const = 0;
+    // Guarda o estado do input no preset (não recria a fonte no motor).
+    virtual void setInputState(InputId input, const QVariantMap &state) = 0;
+    // Quadro desenhado pelo plugin (PNG/arquivo de imagem 16:9) que o input mostra.
+    virtual void setInputFrame(InputId input, const QString &imageFile) = 0;
+    // Linha curta no cartão da grade ("Hino 15 · 2/6").
+    virtual void setInputStatus(InputId input, const QString &status) = 0;
+    // Inputs deste plugin que estão no ar, do mais importante ao menos: program, overlays, preview.
+    virtual QList<InputId> inputsOnAir() const = 0;
+};
+
+} // namespace take::plugin

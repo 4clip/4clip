@@ -1,0 +1,211 @@
+#include "FakeHost.h"
+
+#include "Actions.h"
+#include "LibraryStore.h"
+#include "MeuHinarioClient.h"
+#include "PresentationHub.h"
+
+#include <QFileInfo>
+#include <QImage>
+#include <QTest>
+
+using namespace take;
+using namespace take::meuhinario;
+using take::meuhinario::test::FakeHost;
+
+namespace {
+
+// Sem rede: nenhum pedido sai (o client não tem token).
+class NoTransport final : public ApiTransport
+{
+public:
+    void send(const ApiRequest &, const QObject *, TransportCallback) override {}
+};
+
+Hymn hymn15()
+{
+    Hymn hymn;
+    hymn.id = 15;
+    hymn.number = 15;
+    hymn.name = QStringLiteral("Hino de teste");
+    hymn.hymnalId = 1;
+    hymn.lyric = QStringLiteral("a1\na2\na3\na4\n\n*c1\n*c2\n\nb1\nb2\nb3\nb4");
+    return hymn;
+}
+
+Hymn hymn42()
+{
+    Hymn hymn = hymn15();
+    hymn.id = 42;
+    hymn.number = 42;
+    return hymn;
+}
+
+PresentationSetting setting(int id, int lines, PresentationSetting::Style style)
+{
+    PresentationSetting value;
+    value.id = id;
+    value.name = QStringLiteral("Config %1").arg(id);
+    value.linesPerSlide = lines;
+    value.style = style;
+    return value;
+}
+
+QVariantMap stateWith(int settingId)
+{
+    return {{QStringLiteral("setting"), settingId}};
+}
+
+} // namespace
+
+class TestHub : public QObject
+{
+    Q_OBJECT
+
+private slots:
+    void init()
+    {
+        m_host = std::make_unique<FakeHost>();
+        m_store = std::make_unique<LibraryStore>(m_host->storagePath() + QStringLiteral("/library"));
+        m_store->upsertHymn(hymn15());
+        m_store->upsertHymn(hymn42());
+        m_store->saveSettings({setting(1, 4, PresentationSetting::Style::Fullscreen),
+                               setting(2, 2, PresentationSetting::Style::LowerThird)});
+        m_client = std::make_unique<MeuHinarioClient>(&m_transport);
+        m_source = std::make_unique<HymnSource>(m_client.get(), m_store.get());
+        m_hub = std::make_unique<PresentationHub>(m_host.get(), m_source.get(), m_store.get(),
+                                                  m_host->storagePath() + QStringLiteral("/frames"));
+    }
+
+    void newInputsShareTheMainPresentation()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_host->addInput(2, stateWith(2));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+
+        QCOMPARE(m_hub->inputView(1).value(QStringLiteral("hymn")).toMap().value(QStringLiteral("id")).toInt(), 15);
+        QCOMPARE(m_hub->inputView(2).value(QStringLiteral("hymn")).toMap().value(QStringLiteral("id")).toInt(), 15);
+        QVERIFY(m_hub->inputView(1).value(QStringLiteral("visible")).toBool());
+    }
+
+    void telaoAndCameraStayOnTheSameStanza()
+    {
+        m_host->addInput(1, stateWith(1)); // 4 linhas por tela
+        m_host->addInput(2, stateWith(2)); // 2 linhas por tela
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+
+        QVERIFY(m_hub->runAction(Actions::Next, 2)); // câmera: a3/a4, ainda a 1ª estrofe
+        QCOMPARE(m_hub->inputView(1).value(QStringLiteral("index")).toInt(), 0);
+        QCOMPARE(m_hub->inputView(2).value(QStringLiteral("index")).toInt(), 1);
+
+        QVERIFY(m_hub->runAction(Actions::Next, 1)); // telão: refrão
+        QCOMPARE(m_hub->inputView(1).value(QStringLiteral("index")).toInt(), 1);
+        QCOMPARE(m_hub->inputView(2).value(QStringLiteral("index")).toInt(), 2);
+    }
+
+    void eachChangeDrawsFramesAndSavesStateInEveryInput()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_host->addInput(2, stateWith(2));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+
+        const QString frame = m_host->frames.value(2);
+        QVERIFY(QFileInfo::exists(frame));
+        QCOMPARE(QImage(frame).size(), QSize(1920, 1080));
+        m_hub->runAction(Actions::Next, 2);
+        QVERIFY(m_host->frames.value(2) != frame);
+        QVERIFY(!QFileInfo::exists(frame)); // o quadro antigo foi apagado
+        QCOMPARE(m_host->statuses.value(2), QStringLiteral("Hino 15 · 2/6"));
+        for (const plugin::InputRef &ref : m_host->refs)
+            QCOMPARE(ref.state.value(QStringLiteral("show")).toMap().value(QStringLiteral("hymnId")).toInt(), 15);
+    }
+
+    void stopHidesAndArrowShowsAgain()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+        QVERIFY(m_hub->runAction(Actions::Stop, 1));
+        QVERIFY(!m_hub->inputView(1).value(QStringLiteral("visible")).toBool());
+        QCOMPARE(m_host->statuses.value(1), QStringLiteral("Hino 15 · parado"));
+        QVERIFY(m_hub->runAction(Actions::Next, 1)); // a primeira seta só mostra de novo
+        QCOMPARE(m_hub->inputView(1).value(QStringLiteral("index")).toInt(), 0);
+        QVERIFY(m_hub->inputView(1).value(QStringLiteral("visible")).toBool());
+    }
+
+    void nextHymnFollowsTheQueue()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+        m_hub->enqueue(42);
+        QVERIFY(m_hub->runAction(Actions::NextHymn, 1));
+        QCOMPARE(m_hub->current().value(QStringLiteral("id")).toInt(), 42);
+        QVERIFY(!m_hub->runAction(Actions::NextHymn, 1)); // fim da fila
+        QVERIFY(m_hub->runAction(Actions::PreviousHymn, 1));
+        QCOMPARE(m_hub->current().value(QStringLiteral("id")).toInt(), 15);
+    }
+
+    void withoutInputTheActionGoesToTheOneOnAir()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_host->addInput(2, stateWith(2));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+        m_host->onAir = {2};
+        QVERIFY(m_hub->runAction(Actions::Next, NoInput));
+        QCOMPARE(m_hub->inputView(2).value(QStringLiteral("index")).toInt(), 1);
+    }
+
+    void reopeningRestoresThePresentationFromTheInputs()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_hub->syncInputs();
+        m_hub->presentHymn(42);
+        m_hub->runAction(Actions::Next, 1);
+        const QList<plugin::InputRef> saved = m_host->refs;
+
+        init(); // outro Take abrindo o mesmo preset
+        m_host->refs = saved;
+        m_hub->syncInputs();
+        QCOMPARE(m_hub->current().value(QStringLiteral("id")).toInt(), 42);
+        QCOMPARE(m_hub->inputView(1).value(QStringLiteral("index")).toInt(), 1);
+    }
+
+    void firstHymnFromTheAddFormIsPresented()
+    {
+        m_host->addInput(1, {{QStringLiteral("setting"), 1}, {QStringLiteral("firstHymn"), 42}});
+        m_hub->syncInputs();
+        QCOMPARE(m_hub->current().value(QStringLiteral("id")).toInt(), 42);
+        QVERIFY(!m_host->refs.first().state.contains(QStringLiteral("firstHymn")));
+    }
+
+    void missingSettingFallsBackToTheDefault()
+    {
+        m_host->addInput(1, stateWith(99));
+        m_hub->syncInputs();
+        QCOMPARE(m_hub->inputView(1).value(QStringLiteral("settingId")).toInt(), 1);
+    }
+
+    void openWindowToggles()
+    {
+        QVERIFY(m_hub->runAction(Actions::OpenWindow, NoInput));
+        QVERIFY(m_hub->windowOpen());
+        QVERIFY(m_hub->runAction(Actions::OpenWindow, NoInput));
+        QVERIFY(!m_hub->windowOpen());
+    }
+
+private:
+    NoTransport m_transport;
+    std::unique_ptr<FakeHost> m_host;
+    std::unique_ptr<LibraryStore> m_store;
+    std::unique_ptr<MeuHinarioClient> m_client;
+    std::unique_ptr<HymnSource> m_source;
+    std::unique_ptr<PresentationHub> m_hub;
+};
+
+QTEST_MAIN(TestHub)
+#include "tst_mh_hub.moc"

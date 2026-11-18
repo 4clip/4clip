@@ -1,6 +1,7 @@
 # Plugin Meu Hinário — desenho
 
-Estado: desenho aprovado em 17/11/2026, ainda sem código. Depende do
+Estado: desenho aprovado em 17/11/2026; primeira implementação em 18/11/2026 (ver
+"Implementação atual" no fim). Depende do
 [sistema de plugins](SISTEMA-DE-PLUGINS.md). Projeto do Meu Hinário (Laravel):
 `~/Projects/meuhinario`, do mesmo autor; pode receber mudanças para atender o Take.
 
@@ -224,3 +225,28 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
 - Se a Bíblia entra neste plugin ou num segundo plugin do mesmo pacote.
 - Aparência de "parado": fundo da configuração ou transparente total (seguir o `panel.html`
   com `hidden: true` por padrão).
+
+## Implementação atual (18/11/2026)
+
+O que existe e o que mudou em relação ao desenho acima:
+
+- **Meu Hinário (Laravel)**, commit `ad9adae` na `main`: login por código
+  (`POST /api/v1/device-codes`, `POST /api/v1/device-codes/token`, página `/dispositivo`) e
+  `GET /api/v1/hymnals/{id}/package`. Testes Pest. Falta: listar/revogar dispositivos na
+  conta, limpeza dos códigos expirados, `?since=` e ETag no pacote. Deploy é manual.
+- **Desenho da letra:** ainda não é o `panel.html`. Enquanto o Take não tem fonte web
+  (obs-browser), o plugin desenha a tela com QPainter (`domain/SlideRenderer`, imitando o
+  `panel.html`: fundo, lower third transparente, caixa, borda, sombra, refrão, encolher para
+  caber) e entrega um PNG por tela (`app/FrameWriter`) via `PluginHost::setInputFrame`. Trocar
+  pela fonte web depois não muda o resto do plugin.
+- **Cache:** arquivos JSON (`library/LibraryStore`), não SQLite. Token no Keychain
+  (`plugin/br.com.meuhinario/token`), nunca no disco.
+- **Catálogo sem conta:** a busca e os hinos públicos funcionam sem login; a conta traz os
+  hinários pessoais e as configurações de apresentação.
+- **Aba Hinário:** fica dentro da aba Geral do painel de propriedades (no lugar do formulário
+  do tipo), não como aba separada.
+- **Código:** `plugins/meuhinario/{domain,library,app,qml,tests}`; 10 testes (`tst_mh_*`) no
+  `ctest`, mais `tests/tst_pluginregistry` para o núcleo.
+- **Não conferido:** login real no navegador contra o servidor de produção (precisa da
+  migration em produção), o quadro no motor libobs (testado no motor simulado e no
+  `FakeEngine`), e o visual comparado com o `panel.html` lado a lado.

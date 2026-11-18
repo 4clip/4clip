@@ -1,0 +1,57 @@
+#pragma once
+
+#include "PluginHost.h"
+
+#include <QHash>
+#include <QTemporaryDir>
+
+namespace take::meuhinario::test {
+
+// PluginHost de mentira: guarda o que o plugin pediu (estado, quadro, linha do cartão).
+class FakeHost final : public plugin::PluginHost
+{
+public:
+    void registerInputType(const plugin::InputType &type) override { types.append(type); }
+    void registerAction(const plugin::Action &action) override { actions.append(action); }
+    void registerSettingsPage(const QUrl &qml) override { settingsPage = qml; }
+    void registerWindow(const QUrl &qml) override { window = qml; }
+    void registerController(QObject *object) override { controller = object; }
+    QString storagePath() const override { return dir.path(); }
+    QString readSecret(const QString &key) const override { return secrets.value(key); }
+    bool writeSecret(const QString &key, const QString &value) override
+    {
+        secrets.insert(key, value);
+        return true;
+    }
+    void removeSecret(const QString &key) override { secrets.remove(key); }
+    QList<plugin::InputRef> inputs() const override { return refs; }
+    void setInputState(InputId input, const QVariantMap &state) override
+    {
+        for (plugin::InputRef &ref : refs) {
+            if (ref.id == input)
+                ref.state = state;
+        }
+    }
+    void setInputFrame(InputId input, const QString &file) override { frames.insert(input, file); }
+    void setInputStatus(InputId input, const QString &status) override { statuses.insert(input, status); }
+    QList<InputId> inputsOnAir() const override { return onAir; }
+
+    void addInput(InputId id, const QVariantMap &state = {})
+    {
+        refs.append({id, QStringLiteral("Hinário %1").arg(id), QStringLiteral("hymnal"), state});
+    }
+
+    QTemporaryDir dir;
+    QList<plugin::InputType> types;
+    QList<plugin::Action> actions;
+    QUrl settingsPage;
+    QUrl window;
+    QObject *controller = nullptr;
+    QHash<QString, QString> secrets;
+    QList<plugin::InputRef> refs;
+    QHash<InputId, QString> frames;
+    QHash<InputId, QString> statuses;
+    QList<InputId> onAir;
+};
+
+} // namespace take::meuhinario::test

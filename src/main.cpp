@@ -1,6 +1,8 @@
 #include "AppController.h"
 #include "DemoProject.h"
 #include "LanguageController.h"
+#include "MeuHinarioPlugin.h"
+#include "PluginRegistry.h"
 #include "PresetsController.h"
 #include "ShortcutKeyFilter.h"
 #include "SimulatedEngine.h"
@@ -22,6 +24,8 @@
 
 // A interface e os tipos C++ vivem no módulo QML estático TakeUi.
 Q_IMPORT_QML_PLUGIN(TakeUiPlugin)
+// Plugins que vêm com o Take (QML deles em módulos próprios).
+Q_IMPORT_QML_PLUGIN(TakeMeuHinarioPlugin)
 
 namespace {
 
@@ -65,7 +69,16 @@ void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
 
     constexpr int SettleMs = 1500; // tempo para layouts, fontes e primeiras medições
     QTimer::singleShot(SettleMs, window, [window, path] {
-        const bool saved = window->grabWindow().save(path);
+        bool saved = window->grabWindow().save(path);
+        // Outras janelas abertas (ex.: a janela de um plugin) vão para <arquivo>-2.png, -3.png...
+        int extra = 1;
+        for (QWindow *other : QGuiApplication::topLevelWindows()) {
+            auto *quick = qobject_cast<QQuickWindow *>(other);
+            if (!quick || quick == window || !quick->isVisible())
+                continue;
+            const QString otherPath = QString(path).replace(QStringLiteral(".png"), QStringLiteral("-%1.png").arg(++extra));
+            saved = quick->grabWindow().save(otherPath) && saved;
+        }
         QCoreApplication::exit(saved ? EXIT_SUCCESS : EXIT_FAILURE);
     });
 }
@@ -103,6 +116,10 @@ int main(int argc, char *argv[])
     controller.language()->applySaved();
     if (!engineError.isEmpty())
         controller.showError(engineError);
+
+    // Plugins antes do primeiro projeto: os inputs deles já chegam com quem os desenhe.
+    controller.plugins()->add(std::make_unique<take::meuhinario::MeuHinarioPlugin>());
+    controller.plugins()->activateSaved();
 
     // O preset marcado para abrir ao iniciar; sem ele, o projeto de exemplo por trás da
     // tela de presets (o QML mostra a tela quando nenhum preset foi aberto).

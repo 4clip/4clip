@@ -20,6 +20,8 @@ Rectangle {
     required property int mediaPosition
     required property int mediaDuration
     required property int mediaState
+    required property int kind
+    required property string pluginStatus
 
     // Marcado com Cmd/Shift-clique (a grade guarda a seleção).
     property bool selected: false
@@ -111,6 +113,16 @@ Rectangle {
             inputId: card.inputId
             index: card.sequenceIndex
             count: card.sequenceCount
+        }
+
+        // Input de plugin: estado e botões do plugin (ex.: Hinário).
+        Loader {
+            anchors.fill: parent
+            active: card.kind === InputKind.Plugin
+            sourceComponent: PluginCardActions {
+                inputId: card.inputId
+                status: card.pluginStatus
+            }
         }
 
         InputCardMedia {

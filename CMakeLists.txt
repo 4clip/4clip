@@ -157,6 +157,10 @@ qt_add_qml_module(takeui
         qml/TriggersTab.qml
         qml/SlidesForm.qml
         qml/SequenceControls.qml
+        qml/PluginsPage.qml
+        qml/PluginWindows.qml
+        qml/PluginCardActions.qml
+        qml/PluginInputForm.qml
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h
@@ -176,6 +180,8 @@ qt_add_qml_module(takeui
         src/core/LayerRules.h
         src/core/Placement.cpp
         src/core/Placement.h
+        src/core/PluginInput.cpp
+        src/core/PluginInput.h
         src/core/WorkspaceLayout.cpp
         src/core/WorkspaceLayout.h
         src/core/TBar.cpp
@@ -308,6 +314,14 @@ qt_add_qml_module(takeui
         src/controllers/ShortcutRunner.cpp
         src/controllers/ShortcutRunner.h
         src/controllers/TriggerController.h
+        src/controllers/PluginActions.h
+        src/plugins/api/PluginTypes.h
+        src/plugins/api/PluginHost.h
+        src/plugins/api/TakePlugin.h
+        src/plugins/host/PluginContext.cpp
+        src/plugins/host/PluginContext.h
+        src/plugins/host/PluginRegistry.cpp
+        src/plugins/host/PluginRegistry.h
         src/controllers/VideoSettingsController.cpp
         src/controllers/VideoSettingsController.h
         src/display/DisplayHost.cpp
@@ -343,6 +357,8 @@ target_include_directories(takeui PUBLIC
     src/platform
     src/display
     src/app
+    src/plugins/api
+    src/plugins/host
 )
 
 target_link_libraries(takeui PUBLIC
@@ -357,6 +373,19 @@ if(APPLE)
 endif()
 
 take_set_compiler_options(takeui)
+
+# ---------------------------------------------------------------------------
+# Plugins. take_plugin_api: só os cabeçalhos do contrato (src/plugins/api) e o InputId.
+# Os plugins que vêm com o Take ficam em plugins/ e linkam só nele.
+# ---------------------------------------------------------------------------
+add_library(take_plugin_api INTERFACE)
+target_include_directories(take_plugin_api INTERFACE src/plugins/api src/core)
+target_link_libraries(take_plugin_api INTERFACE Qt6::Core)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Network)
+if(TAKE_BUILD_TESTS)
+    enable_testing() # antes dos plugins: os testes deles também entram no ctest
+endif()
+add_subdirectory(plugins/meuhinario)
 
 # ---------------------------------------------------------------------------
 # takeobs: motor real sobre a libobs (opcional). Os testes não dependem dele.
@@ -430,7 +459,7 @@ endif()
 # ---------------------------------------------------------------------------
 qt_add_executable(take src/main.cpp)
 
-target_link_libraries(take PRIVATE takeui takeuiplugin)
+target_link_libraries(take PRIVATE takeui takeuiplugin meuhinario_plugin meuhinario_pluginplugin)
 if(TAKE_WITH_LIBOBS)
     target_link_libraries(take PRIVATE takeobs)
     target_compile_definitions(take PRIVATE TAKE_WITH_LIBOBS)
@@ -469,7 +498,7 @@ qt_add_resources(take "branding"
 # e rode `cmake --build --preset macos --target update_translations`.
 qt_add_translations(take
     TS_FILES i18n/take_en.ts
-    SOURCE_TARGETS take takeui
+    SOURCE_TARGETS take takeui meuhinario_plugin
 )
 
 include(GNUInstallDirs)

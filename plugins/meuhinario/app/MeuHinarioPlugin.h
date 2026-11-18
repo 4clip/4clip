@@ -1,0 +1,73 @@
+#pragma once
+
+#include "TakePlugin.h"
+
+#include <QObject>
+#include <QPointer>
+
+#include <memory>
+
+namespace take::meuhinario {
+
+class AccountService;
+class HymnBrowser;
+class HymnSource;
+class LibraryStore;
+class MeuHinarioClient;
+class NetworkTransport;
+class PresentationHub;
+
+// O que o QML do plugin recebe como `controller`.
+class MeuHinarioController : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(QObject *account READ account CONSTANT)
+    Q_PROPERTY(QObject *browser READ browser CONSTANT)
+    Q_PROPERTY(QObject *hub READ hub CONSTANT)
+
+public:
+    MeuHinarioController(QObject *account, QObject *browser, QObject *hub, QObject *parent = nullptr);
+    QObject *account() const { return m_account; }
+    QObject *browser() const { return m_browser; }
+    QObject *hub() const { return m_hub; }
+
+private:
+    QObject *m_account;
+    QObject *m_browser;
+    QObject *m_hub;
+};
+
+// Plugin do Meu Hinário: input Hinário com as letras e as configurações de apresentação da
+// conta. Ver docs/plugins/MEU-HINARIO.md.
+class MeuHinarioPlugin final : public plugin::TakePlugin
+{
+public:
+    static inline const QString Id = QStringLiteral("br.com.meuhinario");
+    static inline const QString HymnalType = QStringLiteral("hymnal");
+
+    MeuHinarioPlugin();
+    ~MeuHinarioPlugin() override;
+
+    plugin::Manifest manifest() const override;
+    void activate(plugin::PluginHost &host) override;
+    void deactivate() override;
+    void inputsChanged() override;
+    bool runAction(const QString &actionId, InputId input) override;
+    void retranslate() override;
+
+private:
+    void registerAll();
+    void registerActions();
+
+    plugin::PluginHost *m_host = nullptr;
+    std::unique_ptr<QObject> m_root; // dono de tudo o que vive enquanto o plugin está ativo
+    QPointer<NetworkTransport> m_transport;
+    QPointer<MeuHinarioClient> m_client;
+    std::unique_ptr<LibraryStore> m_store;
+    QPointer<AccountService> m_account;
+    QPointer<HymnSource> m_source;
+    QPointer<HymnBrowser> m_browser;
+    QPointer<PresentationHub> m_hub;
+};
+
+} // namespace take::meuhinario

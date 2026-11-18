@@ -1,0 +1,16 @@
+find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+
+function(meuhinario_add_test name)
+    qt_add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE meuhinario_domain Qt6::Test)
+    set_target_properties(${name} PROPERTIES AUTOMOC ON MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+    if(COMMAND take_set_compiler_options)
+        take_set_compiler_options(${name})
+    endif()
+    add_test(NAME ${name} COMMAND ${name})
+    set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endfunction()
+
+meuhinario_add_test(tst_mh_slides)
+meuhinario_add_test(tst_mh_presentation)
+meuhinario_add_test(tst_mh_renderer)

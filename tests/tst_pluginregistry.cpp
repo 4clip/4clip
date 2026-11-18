@@ -1,0 +1,294 @@
+#include "FakeEngine.h"
+#include "InputDraft.h"
+#include "InputModel.h"
+#include "MemorySecretStore.h"
+#include "PluginInput.h"
+#include "PluginRegistry.h"
+#include "ProjectSerializer.h"
+#include "Shortcut.h"
+
+#include <QSettings>
+#include <QSignalSpy>
+#include <QTemporaryDir>
+#include <QTest>
+
+using namespace take;
+using take::test::FakeEngine;
+
+namespace {
+
+const QString PluginId = QStringLiteral("test.plugin");
+const QString TypeId = QStringLiteral("thing");
+const QString NextAction = QStringLiteral("test.next");
+
+// Plugin mínimo: registra um tipo, duas ações e guarda o que recebeu.
+class FakePlugin final : public plugin::TakePlugin
+{
+public:
+    explicit FakePlugin(int apiVersion = plugin::ApiVersion)
+        : m_apiVersion(apiVersion)
+    {
+    }
+
+    plugin::Manifest manifest() const override
+    {
+        plugin::Manifest manifest;
+        manifest.id = PluginId;
+        manifest.name = QStringLiteral("Teste");
+        manifest.version = QStringLiteral("1.0");
+        manifest.apiVersion = m_apiVersion;
+        return manifest;
+    }
+
+    void activate(plugin::PluginHost &host) override
+    {
+        m_host = &host;
+        plugin::InputType type;
+        type.typeId = TypeId;
+        type.name = QStringLiteral("Coisa");
+        type.nextAction = NextAction;
+        type.cardActions = {NextAction};
+        host.registerInputType(type);
+        host.registerAction({NextAction, QStringLiteral("Teste › Próxima"), QStringLiteral("next")});
+        ++activations;
+    }
+
+    void deactivate() override
+    {
+        m_host = nullptr;
+        ++deactivations;
+    }
+
+    void inputsChanged() override { ++inputsChangedCalls; }
+
+    bool runAction(const QString &actionId, InputId input) override
+    {
+        ran.append({actionId, input});
+        return true;
+    }
+
+    plugin::PluginHost *m_host = nullptr;
+    int m_apiVersion;
+    int activations = 0;
+    int deactivations = 0;
+    int inputsChangedCalls = 0;
+    QList<QPair<QString, InputId>> ran;
+};
+
+Input pluginInput(InputId id)
+{
+    Input input;
+    input.id = id;
+    input.name = QStringLiteral("Coisa %1").arg(id);
+    input.kind = InputKind::Plugin;
+    input.settings = PluginInput::settingsFor(PluginId, TypeId, {{QStringLiteral("x"), 1}});
+    return input;
+}
+
+Input camera(InputId id)
+{
+    Input input;
+    input.id = id;
+    input.name = QStringLiteral("Câmera");
+    input.kind = InputKind::Camera;
+    return input;
+}
+
+} // namespace
+
+// Registro de plugins: ativação guardada, versão da API, escopo de inputs e segredos, ações
+// (atalhos, cartões, setas) e o input de plugin no domínio (rascunho, preset).
+class TestPluginRegistry : public QObject
+{
+    Q_OBJECT
+
+private:
+    QTemporaryDir dir;
+    std::unique_ptr<QSettings> settings;
+    std::unique_ptr<FakeEngine> engine;
+    std::unique_ptr<InputModel> inputs;
+    MemorySecretStore secrets;
+    QList<InputId> onAir;
+    std::unique_ptr<PluginRegistry> registry;
+    FakePlugin *plugin = nullptr;
+
+    void build(int apiVersion = plugin::ApiVersion)
+    {
+        registry.reset();
+        PluginContext::Services services;
+        services.inputs = inputs.get();
+        services.engine = engine.get();
+        services.secrets = &secrets;
+        services.storageRoot = dir.filePath(QStringLiteral("plugins"));
+        services.onAir = [this] { return onAir; };
+        registry = std::make_unique<PluginRegistry>(settings.get(), services);
+        auto owned = std::make_unique<FakePlugin>(apiVersion);
+        plugin = owned.get();
+        registry->add(std::move(owned));
+    }
+
+private slots:
+    void init()
+    {
+        settings = std::make_unique<QSettings>(dir.filePath(QStringLiteral("s.ini")), QSettings::IniFormat);
+        settings->clear();
+        engine = std::make_unique<FakeEngine>();
+        inputs = std::make_unique<InputModel>();
+        inputs->setInputs({camera(1), pluginInput(2)});
+        onAir.clear();
+        build();
+    }
+
+    void startsInactiveAndRemembersActivation()
+    {
+        QCOMPARE(plugin->activations, 0);
+        QVERIFY(registry->inputTypes().isEmpty());
+        registry->activate(PluginId);
+        QCOMPARE(plugin->activations, 1);
+        QCOMPARE(registry->inputTypes().size(), 1);
+
+        build();
+        registry->activateSaved();
+        QCOMPARE(plugin->activations, 1); // o novo plugin foi ativado sozinho
+        QVERIFY(registry->plugins().constFirst().toMap().value(QStringLiteral("active")).toBool());
+    }
+
+    void otherApiVersionIsNotActivated()
+    {
+        build(plugin::ApiVersion + 1);
+        registry->activate(PluginId);
+        QCOMPARE(plugin->activations, 0);
+        QVERIFY(!registry->plugins().constFirst().toMap().value(QStringLiteral("problem")).toString().isEmpty());
+    }
+
+    void deactivatingRemovesTypesAndActions()
+    {
+        registry->activate(PluginId);
+        registry->deactivate(PluginId);
+        QCOMPARE(plugin->deactivations, 1);
+        QVERIFY(registry->inputTypes().isEmpty());
+        QVERIFY(registry->actionList().isEmpty());
+        QVERIFY(!registry->runAction(NextAction, 2));
+    }
+
+    void hostSeesOnlyItsInputsAndScopedSecrets()
+    {
+        registry->activate(PluginId);
+        const QList<plugin::InputRef> refs = plugin->m_host->inputs();
+        QCOMPARE(refs.size(), 1);
+        QCOMPARE(refs.constFirst().id, 2);
+        QCOMPARE(refs.constFirst().state.value(QStringLiteral("x")).toInt(), 1);
+        plugin->m_host->writeSecret(QStringLiteral("token"), QStringLiteral("abc"));
+        QCOMPARE(secrets.read(QStringLiteral("plugin/test.plugin/token")), QStringLiteral("abc"));
+        QVERIFY(plugin->m_host->storagePath().endsWith(QStringLiteral("plugins/test.plugin")));
+    }
+
+    void frameAndStatusOnlyForOwnInputs()
+    {
+        registry->activate(PluginId);
+        plugin->m_host->setInputFrame(2, QStringLiteral("/tmp/f.png"));
+        plugin->m_host->setInputFrame(1, QStringLiteral("/tmp/g.png")); // câmera: não é dele
+        QCOMPARE(engine->inputFrames.value(2), QStringLiteral("/tmp/f.png"));
+        QVERIFY(!engine->inputFrames.contains(1));
+        plugin->m_host->setInputStatus(2, QStringLiteral("2/6"));
+        QCOMPARE(inputs->get(2).value(QStringLiteral("pluginStatus")).toString(), QStringLiteral("2/6"));
+    }
+
+    void stateGoesToThePresetWithoutRecreatingTheSource()
+    {
+        registry->activate(PluginId);
+        plugin->m_host->setInputState(2, {{QStringLiteral("x"), 7}});
+        QCOMPARE(PluginInput::stateOf(*inputs->find(2)).value(QStringLiteral("x")).toInt(), 7);
+        QVERIFY(engine->updatedInputs.isEmpty());
+    }
+
+    void pluginIsToldWhenInputsChange()
+    {
+        registry->activate(PluginId);
+        const int before = plugin->inputsChangedCalls;
+        inputs->append(pluginInput(3));
+        inputs->append(pluginInput(4)); // agrupado: um aviso só
+        QTRY_COMPARE(plugin->inputsChangedCalls, before + 1);
+    }
+
+    void stepRunsTheTypeActionOnTheInputOnAir()
+    {
+        registry->activate(PluginId);
+        QVERIFY(!registry->step(1, +1)); // câmera no program: não é de plugin
+        onAir = {2};
+        QVERIFY(registry->step(NoInput, +1));
+        QCOMPARE(plugin->ran.constLast(), qMakePair(NextAction, InputId(2)));
+        QVERIFY(!registry->step(NoInput, -1)); // o tipo não declarou "anterior"
+    }
+
+    void actionOnAnotherPluginsInputIsRefused()
+    {
+        registry->activate(PluginId);
+        QVERIFY(!registry->runAction(NextAction, 1));
+        QVERIFY(registry->run(NextAction, 2));
+        QCOMPARE(registry->actionLabel(NextAction), QStringLiteral("Teste › Próxima"));
+    }
+
+    void inputInfoListsCardActions()
+    {
+        registry->activate(PluginId);
+        const QVariantMap info = registry->inputInfo(2);
+        QVERIFY(info.value(QStringLiteral("active")).toBool());
+        QCOMPARE(info.value(QStringLiteral("cardActions")).toList().size(), 1);
+        registry->deactivate(PluginId);
+        QVERIFY(!registry->inputInfo(2).value(QStringLiteral("active")).toBool());
+    }
+
+    void newDraftIsAValidPluginInput()
+    {
+        registry->activate(PluginId);
+        const QVariantMap draft = registry->newDraft(PluginId, TypeId);
+        QCOMPARE(draft.value(QStringLiteral("name")).toString(), QStringLiteral("Coisa 2"));
+        const Input input = InputDraft::toInput(draft, 9);
+        QCOMPARE(input.kind, InputKind::Plugin);
+        QVERIFY(InputDraft::validate(input).isEmpty());
+        QCOMPARE(input.detail, QStringLiteral("Coisa · Teste"));
+    }
+
+    void pluginInputWithoutTypeIsInvalid()
+    {
+        Input input = pluginInput(5);
+        input.settings.remove(QStringLiteral("type"));
+        QVERIFY(!InputDraft::validate(input).isEmpty());
+    }
+
+    // Plugin ausente: o input volta igual ao salvar o preset.
+    void presetKeepsPluginInputsAsTheyAre()
+    {
+        Project project;
+        project.inputs = {pluginInput(2)};
+        project.inputs[0].detail = QStringLiteral("Coisa · Teste");
+        Project reopened;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &reopened, &error));
+        QCOMPARE(reopened.inputs.size(), 1);
+        QCOMPARE(reopened.inputs.constFirst().kind, InputKind::Plugin);
+        QCOMPARE(reopened.inputs.constFirst().settings, project.inputs.constFirst().settings);
+    }
+
+    void pluginShortcutsAndTriggersSurviveTheRoundTrip()
+    {
+        Shortcut shortcut;
+        shortcut.id = QStringLiteral("s");
+        shortcut.keys = QStringLiteral("H");
+        shortcut.action = Shortcut::Action::PluginAction;
+        shortcut.pluginAction = NextAction;
+        const QList<Shortcut> back = Shortcut::fromList(Shortcut::toList({shortcut}), true);
+        QCOMPARE(back.size(), 1);
+        QCOMPARE(back.constFirst().pluginAction, NextAction);
+        QCOMPARE(Shortcut::actionKey(shortcut), QStringLiteral("plugin:test.next"));
+
+        Trigger trigger{Trigger::When::OnAir, Trigger::Action::PluginAction, 0, 2, NextAction};
+        QCOMPARE(Trigger::fromList(Trigger::toList({trigger})), QList<Trigger>{trigger});
+        trigger.pluginAction.clear();
+        QVERIFY(Trigger::fromList(Trigger::toList({trigger})).isEmpty());
+    }
+};
+
+QTEST_MAIN(TestPluginRegistry)
+#include "tst_pluginregistry.moc"
