@@ -288,6 +288,9 @@ private slots:
         RecordingSettings settings;
         QVERIFY(!settings.toMap().contains(QStringLiteral("cloudDestination"))); // preset igual ao antigo
         QVERIFY(RecordingSettings::fromMap({}).cloudDestination.isEmpty());
+        // Id desconhecido (vindo da tela ou de um .take editado à mão) volta ao do computador.
+        QVERIFY(RecordingSettings::fromMap({{QStringLiteral("cloudDestination"), QStringLiteral("ftp")}})
+                    .cloudDestination.isEmpty());
         settings.cloudDestination = QStringLiteral("drive");
         Project project;
         project.name = QStringLiteral("Evento");
@@ -402,6 +405,21 @@ private slots:
         QVERIFY(row.data(UploadQueueModel::PlaceRole).toString().startsWith(rig->server.bucket + QLatin1Char('/')));
         rig->controller->remove(row.data(UploadQueueModel::JobIdRole).toString());
         QCOMPARE(model->count(), 0);
+    }
+
+    void queueModelShowsOnlyTheFolderOfADriveFile()
+    {
+        UploadQueue queue {UploadQueueStore {QString()}};
+        UploadQueueModel model(&queue);
+        UploadJob job = UploadJob::create(QStringLiteral("/gravacoes/a.mp4"), 10, UploadJob::Kind::Program,
+                                          CloudSettings::driveId());
+        QVERIFY(queue.add(job));
+        job.state = UploadJob::State::Uploaded;
+        job.location = {QStringLiteral("drive"), QStringLiteral("Gravações"), QStringLiteral("1AbC"),
+                        QStringLiteral("https://drive.example/1AbC")};
+        queue.update(job);
+        QCOMPARE(model.index(0).data(UploadQueueModel::PlaceRole).toString(), QStringLiteral("Gravações"));
+        QCOMPARE(model.index(0).data(UploadQueueModel::LinkRole).toString(), QStringLiteral("https://drive.example/1AbC"));
     }
 
     void queueComesBackAndContinuesAfterReopening()

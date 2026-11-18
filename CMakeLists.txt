@@ -168,6 +168,20 @@ qt_add_qml_module(takeui
         qml/StreamingPage.qml
         qml/StreamingUsage.qml
         qml/NoticeBanner.qml
+        qml/CloudBandwidthField.qml
+        qml/CloudConnectionTest.qml
+        qml/CloudDriveFolderField.qml
+        qml/CloudDriveForm.qml
+        qml/CloudGoogleAccountRow.qml
+        qml/CloudLocalCleanupField.qml
+        qml/CloudPresetDestination.qml
+        qml/CloudProgressBar.qml
+        qml/CloudQueueRow.qml
+        qml/CloudS3Form.qml
+        qml/CloudSecretField.qml
+        qml/RecordingCloudCard.qml
+        qml/RecordingCloudQueueCard.qml
+        qml/RecordingCloudRulesCard.qml
         qml/RecordingDiskCard.qml
         qml/RecordingDiskEstimate.qml
         qml/RecordingFileFields.qml

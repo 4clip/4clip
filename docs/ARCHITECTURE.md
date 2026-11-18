@@ -362,7 +362,27 @@ A gravação continua no disco local; o envio vem depois, de um arquivo fechado 
   tamanho, provedor e balde/chave do S3 ou pasta/id/link do Drive) e `recording.upload_failed`
   (com o erro), por `CloudWebhookEvents`. A fila fica em `AppData/cloud/uploads.json` (com
   `TAKE_SETTINGS`, numa pasta ao lado do .ini) e continua ao abrir. Teste: `tst_cloudfeed`.
-- Falta (etapa 4): a seção "Enviar para a nuvem" em Configurações › Gravação.
+- Tela: três cartões em Configurações › Gravação (`qml/RecordingPage.qml`), sem regra no QML.
+  `RecordingCloudCard` liga o envio, escolhe o destino (`CloudS3Form` com `CloudSecretField`;
+  `CloudDriveForm` com `CloudGoogleAccountRow`, a linha "Contas conectadas", e
+  `CloudDriveFolderField`), testa a conexão (`CloudConnectionTest`) e escolhe o destino do preset
+  (`CloudPresetDestination`, pelo `App.recording.update`). `RecordingCloudRulesCard` traz as regras
+  (`CloudBandwidthField` em Mbps, `CloudLocalCleanupField`) e `RecordingCloudQueueCard` a fila
+  (`CloudQueueRow`, `CloudProgressBar`), com pausar/retomar e "Tentar de novo". Desligado, o
+  cartão mostra só o interruptor; a fila aparece com o envio ligado ou com itens nela.
+  Guia do operador para cada provedor: [NUVEM.md](NUVEM.md).
+
+Threads e segredos, em resumo:
+
+- Thread da interface: fila, despacho, portão, limite de banda e todos os pedidos de rede
+  (`QNetworkAccessManager`, assíncrono). Nada ali lê arquivo grande nem calcula hash.
+- QThreadPool: leitura de cada pedaço com MD5/SHA-256 (`FileChunkReader`) e o MD5 do arquivo
+  inteiro no fim do Drive (`FileDigest`). A thread de vídeo da libobs nunca é tocada: o motor só
+  avisa o arquivo fechado.
+- Segredos: o segredo do S3 (`cloud/s3/secret`) e o refresh token do Google
+  (`cloud/google/refresh`) ficam só no `SecretStore` (Keychain no macOS). O QSettings guarda o
+  resto das opções; a fila (`uploads.json`) guarda o estado de retomada (uploadId e partes do S3,
+  URL da sessão do Drive), nunca um segredo. O access token do Google vive só na memória.
 
 ## Atalhos de teclado
 

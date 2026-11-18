@@ -33,7 +33,7 @@ public:
         ErrorRole,       // última falha (vazio sem falha)
         DestinationRole, // "s3" | "drive"
         LinkRole,        // endereço para abrir (Drive), vazio no S3
-        PlaceRole,       // onde ficou: "balde/chave" (S3) ou "pasta/arquivo" (Drive)
+        PlaceRole,       // onde ficou: "balde/chave" (S3) ou o nome da pasta (Drive)
         PresetRole,
         WaitingRetryRole, // esperando a próxima tentativa automática
     };

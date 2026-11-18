@@ -4,7 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 
 // Configurações › Gravação (design/mockup/Recording): formato, qualidade, pasta, nome do
-// arquivo, divisão, MultiCorder, replay e espaço em disco. Vale a partir da próxima gravação.
+// arquivo, divisão, MultiCorder, replay, envio para a nuvem e espaço em disco. Vale a partir
+// da próxima gravação (o envio para a nuvem é deste computador, menos o destino do preset).
 ColumnLayout {
     id: page
 
@@ -111,6 +112,18 @@ ColumnLayout {
     RecordingReplayCard {
         Layout.fillWidth: true
         onChangeShortcutRequested: page.pageRequested("atalhos")
+    }
+
+    RecordingCloudCard { Layout.fillWidth: true }
+
+    RecordingCloudRulesCard {
+        Layout.fillWidth: true
+        visible: App.cloudUpload.settings.enabled === true
+    }
+
+    RecordingCloudQueueCard {
+        Layout.fillWidth: true
+        visible: App.cloudUpload.settings.enabled === true || App.cloudUpload.uploads.count > 0
     }
 
     RecordingDiskCard { Layout.fillWidth: true }

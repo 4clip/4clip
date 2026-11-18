@@ -1072,6 +1072,452 @@
     </message>
 </context>
 <context>
+    <name>CloudBandwidthField</name>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="13"/>
+        <source>Limite de banda do envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="14"/>
+        <source>Deixe uma folga para a transmissão e para a rede da igreja. Vazio envia o mais rápido que a internet deixar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="31"/>
+        <source>Sem limite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="33"/>
+        <source>Limite de banda do envio em Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="37"/>
+        <source>Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudConnectionTest</name>
+    <message>
+        <location filename="../qml/CloudConnectionTest.qml" line="29"/>
+        <source>Testando…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudConnectionTest.qml" line="29"/>
+        <source>Testar conexão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudConnectionTest.qml" line="40"/>
+        <source>✓ %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudDriveFolderField</name>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="15"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="43"/>
+        <source>Pasta no Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="16"/>
+        <source>O Take só vê as pastas que ele mesmo criou no seu Drive. Crie uma pasta aqui, por exemplo Gravações da igreja.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="17"/>
+        <source>Buscando as pastas…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="18"/>
+        <source>Nenhuma pasta escolhida.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="42"/>
+        <source>Escolha a pasta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="48"/>
+        <source>Atualizar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="61"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="62"/>
+        <source>Nome da pasta nova</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="68"/>
+        <source>Criar pasta</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudGoogleAccountRow</name>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="41"/>
+        <source>Conta do Google</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="49"/>
+        <source>Indisponível nesta versão do Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="51"/>
+        <source>Termine a conexão no navegador…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="52"/>
+        <source>Conectada. O Take só vê as pastas que ele mesmo criou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="53"/>
+        <source>Não conectada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="66"/>
+        <source>Conectar conta do Google</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="75"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="81"/>
+        <source>Desconectar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudLocalCleanupField</name>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="20"/>
+        <source>Apagar a cópia do computador depois de enviada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="21"/>
+        <source>Só apaga arquivos que a nuvem confirmou por inteiro. Arquivos que falharam ou ainda não subiram nunca são apagados.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="22"/>
+        <source>Desligado: as gravações ficam no computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="23"/>
+        <source>Apaga 1 dia depois de confirmado o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="24"/>
+        <source>Apaga %1 dias depois de confirmado o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="34"/>
+        <source>Apagar depois de</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="45"/>
+        <source>Dias até apagar a cópia do computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="49"/>
+        <source>dia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="49"/>
+        <source>dias</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudPresetDestination</name>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="11"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="21"/>
+        <source>Destino deste preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="12"/>
+        <source>Guardado no preset. Use para mandar um evento para outro destino ou para não enviar as gravações dele.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="16"/>
+        <source>O deste computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="17"/>
+        <source>S3 e compatíveis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="18"/>
+        <source>Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="19"/>
+        <source>Não enviar as gravações deste preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudProgressBar</name>
+    <message>
+        <location filename="../qml/CloudProgressBar.qml" line="14"/>
+        <source>Progresso do envio: %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudQueueRow</name>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="35"/>
+        <source>%1 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="36"/>
+        <source>%1 MB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="40"/>
+        <source>ISO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="40"/>
+        <source>Replay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="40"/>
+        <source>Program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="41"/>
+        <source>Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="41"/>
+        <source>S3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="42"/>
+        <source>%1 · %2 · %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="43"/>
+        <location filename="../qml/CloudQueueRow.qml" line="81"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="47"/>
+        <source>Falhou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="48"/>
+        <source>Enviado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="49"/>
+        <source>Tentando de novo em breve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="51"/>
+        <source>Enviando %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="52"/>
+        <source>Pausado em %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="53"/>
+        <source>Na fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="100"/>
+        <source>Tentar de novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="107"/>
+        <source>Abrir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="108"/>
+        <source>Abrir %1 no Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="120"/>
+        <source>Tirar %1 da fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="121"/>
+        <source>Cancelar o envio de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudS3Form</name>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="25"/>
+        <location filename="../qml/CloudS3Form.qml" line="33"/>
+        <source>Endereço do servidor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="26"/>
+        <source>Deixe vazio para a AWS (usa a região). Para Backblaze B2, Cloudflare R2, Wasabi ou MinIO, cole o endereço S3 que o serviço mostra.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="45"/>
+        <location filename="../qml/CloudS3Form.qml" line="51"/>
+        <source>Balde (bucket)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="58"/>
+        <location filename="../qml/CloudS3Form.qml" line="65"/>
+        <source>Região</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="59"/>
+        <source>Vazio usa us-east-1. No Cloudflare R2, use auto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="73"/>
+        <location filename="../qml/CloudS3Form.qml" line="81"/>
+        <source>Pasta no balde (prefixo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="74"/>
+        <source>{preset} vira o nome do preset e {data} a data da gravação (aaaa-mm-dd). O nome do arquivo vem depois.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="88"/>
+        <location filename="../qml/CloudS3Form.qml" line="93"/>
+        <source>Chave de acesso</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="105"/>
+        <location filename="../qml/CloudS3Form.qml" line="114"/>
+        <source>Endereço do balde</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="106"/>
+        <source>Automático serve para quase todos. MinIO e alguns serviços pedem o balde no caminho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="110"/>
+        <source>Automático</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="111"/>
+        <source>No caminho (servidor/balde/arquivo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="112"/>
+        <source>No nome do servidor (balde.servidor/arquivo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudSecretField</name>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="15"/>
+        <location filename="../qml/CloudSecretField.qml" line="35"/>
+        <source>Segredo da chave</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="16"/>
+        <source>Fica guardado no cofre do sistema deste computador, nunca no preset nem nas configurações.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="17"/>
+        <source>O cofre do sistema não guardou o segredo. Tente de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="18"/>
+        <source>Segredo guardado neste computador. Digite outro para trocar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="34"/>
+        <source>Cole o segredo aqui</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="47"/>
+        <source>Ocultar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="47"/>
+        <source>Mostrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="52"/>
+        <source>Apagar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ConfirmDialog</name>
     <message>
         <location filename="../qml/ConfirmDialog.qml" line="13"/>
@@ -3765,6 +4211,165 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>RecordingCloudCard</name>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="18"/>
+        <source>Enviar para a nuvem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="19"/>
+        <source>Cada gravação sobe sozinha para o seu armazenamento na nuvem depois que o arquivo fecha. A cópia no computador continua.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="23"/>
+        <source>Desligado: as gravações ficam só neste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="27"/>
+        <source>Esperando a transmissão terminar para enviar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="29"/>
+        <source>Envio pausado. Retome na fila de envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="30"/>
+        <source>Ligado: envia para o S3 (%1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="31"/>
+        <source>Ligado: envia para a pasta %1 do Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="37"/>
+        <source>Enviar as gravações para a nuvem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="38"/>
+        <source>Vale para este computador, não para o preset. O program sobe sempre; ISO e replay só com as opções das regras de envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="49"/>
+        <source>Destino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="57"/>
+        <source>S3 e compatíveis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="64"/>
+        <source>Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RecordingCloudQueueCard</name>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="17"/>
+        <source>Fila de envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="18"/>
+        <source>Nenhum arquivo na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="19"/>
+        <source>1 arquivo na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="20"/>
+        <source>%1 arquivos na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="28"/>
+        <source>Envio pausado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="29"/>
+        <source>Esperando a transmissão terminar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="30"/>
+        <source>Envio desligado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="31"/>
+        <source>Envia um arquivo por vez.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="40"/>
+        <source>Retomar envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="40"/>
+        <source>Pausar envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RecordingCloudRulesCard</name>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="14"/>
+        <source>Regras de envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="15"/>
+        <source>A transmissão vem primeiro: o envio nunca disputa a internet com ela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="20"/>
+        <source>Enviar só quando a transmissão parar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="22"/>
+        <source>Recomendado. Com a transmissão no ar, o envio espera.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="23"/>
+        <source>Envia durante a transmissão. Use um limite de banda abaixo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="32"/>
+        <source>Enviar também os arquivos ISO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="33"/>
+        <source>Os arquivos do MultiCorder sobem depois que ele para. Ocupam bem mais espaço que o program.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="41"/>
+        <source>Enviar também os replays salvos</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RecordingDiskCard</name>
     <message>
         <location filename="../qml/RecordingDiskCard.qml" line="31"/>
@@ -3961,77 +4566,77 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>RecordingPage</name>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="49"/>
+        <location filename="../qml/RecordingPage.qml" line="50"/>
         <source>Gravação do program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="53"/>
+        <location filename="../qml/RecordingPage.qml" line="54"/>
         <source>Qualidade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="31"/>
+        <location filename="../qml/RecordingPage.qml" line="32"/>
         <source>Gravação e MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="39"/>
+        <location filename="../qml/RecordingPage.qml" line="40"/>
         <source>Grave o program (o que vai ao ar) e, se quiser, cada câmera em um arquivo separado para editar depois. Vale a partir da próxima gravação.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="54"/>
+        <location filename="../qml/RecordingPage.qml" line="55"/>
         <source>Ocupa %1 GB por hora de evento.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="59"/>
+        <location filename="../qml/RecordingPage.qml" line="60"/>
         <source>Alta · H.264 · 12 Mbps (recomendado)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="60"/>
+        <location filename="../qml/RecordingPage.qml" line="61"/>
         <source>Econômica · H.264 · 6 Mbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="61"/>
+        <location filename="../qml/RecordingPage.qml" line="62"/>
         <source>Alta eficiência · HEVC · 8 Mbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="62"/>
+        <location filename="../qml/RecordingPage.qml" line="63"/>
         <source>Edição · ProRes 422 Proxy · 45 Mbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="64"/>
+        <location filename="../qml/RecordingPage.qml" line="65"/>
         <source>Qualidade da gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="71"/>
+        <location filename="../qml/RecordingPage.qml" line="72"/>
         <source>Formato</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="72"/>
+        <location filename="../qml/RecordingPage.qml" line="73"/>
         <source>MP4 abre em qualquer computador e celular. MOV é melhor para editar no Final Cut ou DaVinci.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="73"/>
+        <location filename="../qml/RecordingPage.qml" line="74"/>
         <source>ProRes só grava em MOV.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="81"/>
+        <location filename="../qml/RecordingPage.qml" line="82"/>
         <source>MP4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="89"/>
+        <location filename="../qml/RecordingPage.qml" line="90"/>
         <source>MOV</source>
         <translation type="unfinished"></translation>
     </message>

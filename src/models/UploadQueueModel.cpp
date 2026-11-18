@@ -9,10 +9,14 @@ namespace {
 constexpr int FirstRole = UploadQueueModel::JobIdRole;
 constexpr int LastRole = UploadQueueModel::WaitingRetryRole;
 
+// No Drive o caminho é o id do arquivo, que não diz nada ao operador: só a pasta (o link abre o
+// arquivo). No S3, balde/chave.
 QString place(const CloudLocation &location)
 {
     if (location.isEmpty())
         return {};
+    if (location.provider == QLatin1String("drive"))
+        return location.container;
     return location.container.isEmpty() ? location.path : location.container + QLatin1Char('/') + location.path;
 }
 
