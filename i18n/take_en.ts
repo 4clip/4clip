@@ -1176,6 +1176,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>DriveConfig</name>
+    <message>
+        <location filename="../src/cloud/DriveConfig.cpp" line="15"/>
+        <source>Escolha a pasta do Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ErrorBanner</name>
     <message>
         <location filename="../qml/ErrorBanner.qml" line="33"/>
@@ -1308,6 +1316,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/FooterBar.qml" line="141"/>
         <source>Fade to black</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>GoogleAppCredentials</name>
+    <message>
+        <location filename="../src/cloud/GoogleApp.cpp" line="44"/>
+        <source>Falta configurar o client ID do Google nesta versão do Take.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7047,13 +7063,133 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::CloudUploadController</name>
     <message>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="82"/>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="87"/>
         <source>Escolha um destino de nuvem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="86"/>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="91"/>
         <source>Conexão funcionando.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::DriveAuth</name>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="87"/>
+        <source>Conecte a conta do Google para enviar ao Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="98"/>
+        <source>Não foi possível abrir a porta local para a resposta do Google.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="117"/>
+        <source>Conta conectada. Pode fechar esta janela e voltar ao Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="128"/>
+        <source>A conexão com o Google não terminou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="192"/>
+        <source>O Google não concluiu a conexão. Tente de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="197"/>
+        <source>Não foi possível renovar o acesso ao Google.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="205"/>
+        <source>O Google recusou a conexão: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="213"/>
+        <source>O Google não aceita mais o acesso do Take. Conecte a conta de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::DriveDestination</name>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="35"/>
+        <source>Sem conexão com o Google Drive: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="38"/>
+        <source>Não há espaço livre no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="43"/>
+        <source>O Google Drive respondeu %1%2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="71"/>
+        <source>O Google Drive não devolveu o arquivo criado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="77"/>
+        <source>A sessão de envio expirou no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="81"/>
+        <source>O Google Drive recusou um pedaço; o envio continua de onde parou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="147"/>
+        <source>O Google Drive não abriu a sessão de envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="178"/>
+        <source>Pedaço fora do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="189"/>
+        <location filename="../src/cloud/DriveDestination.cpp" line="198"/>
+        <source>Faltam pedaços para concluir o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="207"/>
+        <source>O arquivo enviado sumiu do Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="227"/>
+        <source>O arquivo no Google Drive não confere com o local.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="264"/>
+        <source>A pasta escolhida não está mais no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::DriveFolders</name>
+    <message>
+        <location filename="../src/cloud/DriveFolders.cpp" line="26"/>
+        <source>Sem conexão com o Google Drive: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveFolders.cpp" line="27"/>
+        <source>O Google Drive respondeu %1.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7075,6 +7211,15 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/cloud/FileChunkReader.cpp" line="57"/>
         <source>O arquivo %1 ficou menor do que era.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::FileDigest</name>
+    <message>
+        <location filename="../src/cloud/FileDigest.cpp" line="50"/>
+        <location filename="../src/cloud/FileDigest.cpp" line="57"/>
+        <source>Não foi possível ler %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

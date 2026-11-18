@@ -2,6 +2,9 @@
 
 #include "BandwidthLimiter.h"
 #include "CloudSettings.h"
+#include "DriveAuth.h"
+#include "DriveDestination.h"
+#include "DriveFolders.h"
 #include "LocalCleanup.h"
 #include "S3Destination.h"
 #include "UploadDispatcher.h"
@@ -41,6 +44,11 @@ public:
         CloudClock *clock = nullptr;
         QString queueFile; // vazio: fila só na memória
         S3Destination::Options s3Options {};
+        // Google Drive: identidade do app (build/ambiente), endereços e o navegador (injetáveis).
+        GoogleAppCredentials googleApp = GoogleAppCredentials::fromBuild();
+        GoogleEndpoints google = GoogleEndpoints::production();
+        DriveAuth::OpenBrowser openBrowser {};
+        DriveDestination::Options driveOptions {};
     };
 
     explicit CloudUploadController(const Dependencies &dependencies, QObject *parent = nullptr);
@@ -62,6 +70,9 @@ public:
     Q_INVOKABLE void testConnection();
 
     UploadQueue *queue() { return &m_queue; }
+    // Conta do Google (conectar, desconectar) e as pastas do Drive para escolher o destino.
+    DriveAuth *googleAccount() { return &m_googleAccount; }
+    DriveFolders *driveFolders() { return &m_driveFolders; }
     const UploadGate *gate() const { return &m_gate; }
     // Apaga as cópias locais vencidas agora (a agenda de hora em hora chama isto).
     int cleanUpLocalCopies();
@@ -82,6 +93,9 @@ private:
     UploadGate m_gate;
     BandwidthLimiter m_limiter;
     S3Destination m_s3;
+    DriveAuth m_googleAccount;
+    DriveDestination m_drive;
+    DriveFolders m_driveFolders;
     UploadDispatcher m_dispatcher;
     LocalCleanup m_cleanup;
 };

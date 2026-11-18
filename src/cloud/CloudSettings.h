@@ -1,5 +1,6 @@
 #pragma once
 
+#include "DriveConfig.h"
 #include "LocalCleanup.h"
 #include "S3Config.h"
 #include "UploadJob.h"
@@ -13,7 +14,8 @@ namespace take {
 class SecretStore;
 
 // Envio para a nuvem: opções deste computador (QSettings), não do preset. O preset só pode
-// escolher outro destino (etapa 3). O segredo do S3 fica no SecretStore.
+// escolher outro destino (etapa 3). O segredo do S3 fica no SecretStore; a conta do Google, no
+// DriveAuth (refresh token no SecretStore).
 struct CloudSettings
 {
     static constexpr int DefaultDeleteLocalDays = 30;
@@ -27,6 +29,7 @@ struct CloudSettings
     int bandwidthKbps = 0; // 0 = sem limite
     LocalCleanup::Rule deleteLocal {false, DefaultDeleteLocalDays};
     S3Config s3;
+    DriveConfig drive;
 
     bool shouldUpload(UploadJob::Kind kind) const;
     qint64 bandwidthBytesPerSecond() const { return static_cast<qint64>(bandwidthKbps) * 1000 / 8; }

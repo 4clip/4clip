@@ -16,10 +16,15 @@ CloudUploadController::CloudUploadController(const Dependencies &dependencies, Q
     , m_gate(this)
     , m_limiter([clock = dependencies.clock] { return clock->monotonicMs(); })
     , m_s3(dependencies.network, dependencies.clock, dependencies.s3Options, this)
+    , m_googleAccount({dependencies.secrets, dependencies.network, dependencies.clock, dependencies.googleApp,
+          dependencies.google, dependencies.openBrowser}, this)
+    , m_drive({dependencies.network, &m_googleAccount, dependencies.google, dependencies.driveOptions}, this)
+    , m_driveFolders(dependencies.network, &m_googleAccount, dependencies.google, this)
     , m_dispatcher({&m_queue, &m_gate, dependencies.clock, &m_limiter}, this)
     , m_cleanup(&m_queue)
 {
     m_dispatcher.addDestination(&m_s3);
+    m_dispatcher.addDestination(&m_drive);
     connect(&m_dispatcher, &UploadDispatcher::uploaded, this, [this](const UploadJob &job) { emit uploaded(job.id); });
     connect(&m_dispatcher, &UploadDispatcher::failed, this, [this](const UploadJob &job) { emit uploadFailed(job.id); });
     m_queue.load();
@@ -95,6 +100,7 @@ int CloudUploadController::cleanUpLocalCopies()
 void CloudUploadController::applySettings()
 {
     m_s3.setConfig(m_settings.s3);
+    m_drive.setConfig(m_settings.drive);
     if (m_limiter.bytesPerSecond() != m_settings.bandwidthBytesPerSecond())
         m_limiter.setBytesPerSecond(m_settings.bandwidthBytesPerSecond());
     m_gate.setOnlyWhenNotStreaming(m_settings.onlyWhenNotStreaming);

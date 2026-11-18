@@ -17,8 +17,12 @@ option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fe
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
 # API (etapa 5): WebSocket e HTTP na rede local.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Network WebSockets HttpServer)
-# Envio para a nuvem: leitura e resumo dos pedaços fora da thread da interface.
-find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent)
+# Envio para a nuvem: leitura e resumo dos pedaços fora da thread da interface; OAuth do Google.
+find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent NetworkAuth)
+# Identidade do Take como app desktop no Google (Drive). Vazio: o Drive aparece desligado, a não
+# ser que as variáveis de ambiente de mesmo nome existam ao rodar.
+set(TAKE_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
+set(TAKE_GOOGLE_CLIENT_SECRET "" CACHE STRING "Client secret do app desktop do Google (opcional)")
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
 include(cmake/TakeCompilerOptions.cmake)
@@ -345,6 +349,7 @@ qt_add_qml_module(takeui
         src/models/WebhookDeliveryModel.h
         src/models/WebhookModel.cpp
         src/models/WebhookModel.h
+        src/cloud/AccessTokenSource.h
         src/cloud/BandwidthLimiter.cpp
         src/cloud/BandwidthLimiter.h
         src/cloud/CloudClock.cpp
@@ -354,8 +359,24 @@ qt_add_qml_module(takeui
         src/cloud/CloudSettings.h
         src/cloud/CloudUploadController.cpp
         src/cloud/CloudUploadController.h
+        src/cloud/DriveAuth.cpp
+        src/cloud/DriveAuth.h
+        src/cloud/DriveClient.cpp
+        src/cloud/DriveClient.h
+        src/cloud/DriveConfig.cpp
+        src/cloud/DriveConfig.h
+        src/cloud/DriveDestination.cpp
+        src/cloud/DriveDestination.h
+        src/cloud/DriveFolders.cpp
+        src/cloud/DriveFolders.h
+        src/cloud/DriveUploadState.cpp
+        src/cloud/DriveUploadState.h
         src/cloud/FileChunkReader.cpp
         src/cloud/FileChunkReader.h
+        src/cloud/FileDigest.cpp
+        src/cloud/FileDigest.h
+        src/cloud/GoogleApp.cpp
+        src/cloud/GoogleApp.h
         src/cloud/LocalCleanup.cpp
         src/cloud/LocalCleanup.h
         src/cloud/S3Client.cpp
@@ -586,6 +607,7 @@ target_link_libraries(takeui PUBLIC
     Qt6::Pdf
     Qt6::Network
     Qt6::Concurrent
+    Qt6::NetworkAuth
     Qt6::WebSockets
     Qt6::HttpServer
 )
@@ -597,6 +619,16 @@ if(APPLE)
 endif()
 
 take_set_compiler_options(takeui)
+
+# Só o GoogleApp.cpp recebe a identidade do Google (mudar o client ID não recompila o resto).
+set(take_google_definitions "")
+if(TAKE_GOOGLE_CLIENT_ID)
+    list(APPEND take_google_definitions "TAKE_GOOGLE_CLIENT_ID=\"${TAKE_GOOGLE_CLIENT_ID}\"")
+endif()
+if(TAKE_GOOGLE_CLIENT_SECRET)
+    list(APPEND take_google_definitions "TAKE_GOOGLE_CLIENT_SECRET=\"${TAKE_GOOGLE_CLIENT_SECRET}\"")
+endif()
+set_source_files_properties(src/cloud/GoogleApp.cpp PROPERTIES COMPILE_DEFINITIONS "${take_google_definitions}")
 
 # ---------------------------------------------------------------------------
 # Plugins. take_plugin_api: só os cabeçalhos do contrato (src/plugins/api) e o InputId.

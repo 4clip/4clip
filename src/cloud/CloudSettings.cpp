@@ -19,6 +19,7 @@ const QString BandwidthKey = QStringLiteral("cloud/bandwidthKbps");
 const QString DeleteLocalKey = QStringLiteral("cloud/deleteLocal");
 const QString DeleteLocalDaysKey = QStringLiteral("cloud/deleteLocalDays");
 const QString S3Key = QStringLiteral("cloud/s3");
+const QString DriveKey = QStringLiteral("cloud/drive");
 
 } // namespace
 
@@ -52,6 +53,7 @@ CloudSettings CloudSettingsStore::load() const
     cloud.deleteLocal.days = std::max(1, m_settings->value(DeleteLocalDaysKey, CloudSettings::DefaultDeleteLocalDays).toInt());
     cloud.s3 = S3Config::fromMap(m_settings->value(S3Key).toMap());
     cloud.s3.secretKey = m_secrets->read(s3SecretKey());
+    cloud.drive = DriveConfig::fromMap(m_settings->value(DriveKey).toMap());
     return cloud;
 }
 
@@ -66,6 +68,7 @@ void CloudSettingsStore::save(const CloudSettings &cloud)
     m_settings->setValue(DeleteLocalKey, cloud.deleteLocal.enabled);
     m_settings->setValue(DeleteLocalDaysKey, std::max(1, cloud.deleteLocal.days));
     m_settings->setValue(S3Key, cloud.s3.toMap());
+    m_settings->setValue(DriveKey, cloud.drive.toMap());
 }
 
 bool CloudSettingsStore::saveS3Secret(const QString &secret)

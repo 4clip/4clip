@@ -93,8 +93,10 @@ struct CloudRig
 
     void createController()
     {
-        controller = std::make_unique<CloudUploadController>(CloudUploadController::Dependencies {
-            settings.get(), &secrets, &network, &clock, queueFile(), {PartSize}});
+        // Sem client ID do Google e com os endereços dele num lugar fechado: nada sai daqui.
+        const QUrl closed(QStringLiteral("http://127.0.0.1:9"));
+        controller = std::make_unique<CloudUploadController>(CloudUploadController::Dependencies {settings.get(),
+            &secrets, &network, &clock, queueFile(), {PartSize}, {}, {closed, closed, closed, closed, closed}, {}, {}});
     }
 
     void configure(const CloudSettings &cloud)
