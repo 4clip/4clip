@@ -1,9 +1,9 @@
 #include "ObsRecorder.h"
 
 #include "Logging.h"
+#include "ObsProgramEncoders.h"
 
 #include <QCoreApplication>
-#include <QStringList>
 
 #include <utility>
 
@@ -13,8 +13,6 @@ namespace {
 
 // MP4/MOV fragmentado: o arquivo continua tocável mesmo se o computador travar no meio.
 constexpr const char *Fragmented = "movflags=frag_keyframe+empty_moov+delay_moov";
-// ProRes 422 Proxy ('apco') no encoder ProRes da VideoToolbox.
-constexpr long long ProResProxy = 0x6170636F;
 
 // Nosso padrão de nome para o formato da libobs nas partes seguintes da gravação dividida.
 QString obsFormat(QString pattern)
@@ -25,16 +23,6 @@ QString obsFormat(QString pattern)
     return pattern;
 }
 
-const char *codecName(RecordingTarget::Codec codec)
-{
-    switch (codec) {
-    case RecordingTarget::Codec::H264: return "h264";
-    case RecordingTarget::Codec::Hevc: return "hevc";
-    case RecordingTarget::Codec::ProRes: return "prores";
-    }
-    return "h264";
-}
-
 QString tr(const char *text)
 {
     return QCoreApplication::translate("ObsRecorder", text);
@@ -42,8 +30,9 @@ QString tr(const char *text)
 
 } // namespace
 
-ObsRecorder::ObsRecorder(StateCallback onState)
-    : m_onState(std::move(onState))
+ObsRecorder::ObsRecorder(ObsProgramEncoders &encoders, StateCallback onState)
+    : m_encoders(encoders)
+    , m_onState(std::move(onState))
 {
 }
 
@@ -134,69 +123,13 @@ void ObsRecorder::onStopped(void *data, calldata_t *params)
 
 bool ObsRecorder::prepareEncoders(const RecordingTarget &target, QString *error)
 {
-    if (m_video && (m_codec != target.codec || m_videoKbps != target.videoKbps))
-        m_video = nullptr;
-    if (!m_video) {
-        const QString id = encoderFor(target.codec);
-        OBSDataAutoRelease settings = obs_data_create();
-        if (target.codec == RecordingTarget::Codec::ProRes) {
-            obs_data_set_int(settings, "codec_type", ProResProxy);
-        } else {
-            obs_data_set_int(settings, "bitrate", target.videoKbps);
-            obs_data_set_string(settings, "rate_control", "CBR");
-        }
-        m_codec = target.codec;
-        m_videoKbps = target.videoKbps;
-        m_video = obs_video_encoder_create(id.toUtf8().constData(), "Take · vídeo", settings, nullptr);
-        if (m_video)
-            obs_encoder_set_video(m_video, obs_get_video());
-    }
-    if (!m_audio) {
-        const QString id = firstEncoder({"CoreAudio_AAC", "ffmpeg_aac"});
-        OBSDataAutoRelease settings = obs_data_create();
-        obs_data_set_int(settings, "bitrate", target.audioKbps);
-        m_audio = obs_audio_encoder_create(id.toUtf8().constData(), "Take · áudio", settings, 0, nullptr);
-        if (m_audio)
-            obs_encoder_set_audio(m_audio, obs_get_audio());
-    }
+    m_video = m_encoders.video({target.codec, target.videoKbps, target.audioKbps});
+    m_audio = m_encoders.audio(target.audioKbps);
     if (!m_video || !m_audio) {
         *error = tr("Nenhum encoder de vídeo ou áudio disponível para gravar neste formato.");
         return false;
     }
     return true;
-}
-
-// Encoder do codec pedido, de preferência o de hardware da Apple (VideoToolbox).
-QString ObsRecorder::encoderFor(RecordingTarget::Codec codec)
-{
-    QString fallback;
-    const char *id = nullptr;
-    for (size_t index = 0; obs_enum_encoder_types(index, &id); ++index) {
-        const char *encoderCodec = obs_get_encoder_codec(id);
-        if (obs_get_encoder_type(id) != OBS_ENCODER_VIDEO || !encoderCodec
-            || qstrcmp(encoderCodec, codecName(codec)) != 0)
-            continue;
-        const QString candidate = QString::fromUtf8(id);
-        if (candidate.contains(QLatin1String("videotoolbox")))
-            return candidate;
-        if (fallback.isEmpty())
-            fallback = candidate;
-    }
-    return fallback;
-}
-
-QString ObsRecorder::firstEncoder(std::initializer_list<const char *> candidates)
-{
-    QStringList available;
-    const char *id = nullptr;
-    for (size_t index = 0; obs_enum_encoder_types(index, &id); ++index)
-        available.append(QString::fromUtf8(id));
-
-    for (const char *candidate : candidates) {
-        if (available.contains(QString::fromLatin1(candidate)))
-            return QString::fromLatin1(candidate);
-    }
-    return {};
 }
 
 } // namespace take

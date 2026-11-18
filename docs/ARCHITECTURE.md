@@ -16,7 +16,10 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │     ExternalOutputModel)
    ├─ MultiviewController          layout, quadros, relógio, tally e nomes (MultiviewModel)
    ├─ StreamingController          destinos de transmissão (chaves no SecretStore)
-   ├─ RecordingController          formato, pasta, nome e divisão da gravação
+   ├─ RecordingController          formato, pasta, nome e divisão da gravação (e as opções
+   │                               do MultiCorder e do replay, que ficam no mesmo RecordingSettings)
+   ├─ MultiCorderController        MultiCorder (ISO): inputs marcados, ligar/desligar, junto com REC
+   ├─ ReplayController             replay: liga/desliga com a opção do preset, salvar (F9, API)
    ├─ AudioSettingsController      Configurações › Áudio: monitoramento, sincronia, mono, referência
    ├─ VideoSettingsController      Configurações › Vídeo: formato e processamento do preset (travado no ar)
    ├─ AppPreferencesController     Configurações › Geral: pasta de mídia, confirmar ao fechar,
@@ -43,7 +46,8 @@ Engine (src/engine/Engine.h)       interface abstrata do motor de vídeo e áudi
    ├─ SimulatedEngine              timers e placeholders, sem vídeo real
    ├─ FakeEngine (tests/)          registra comandos para os testes
    └─ ObsEngine (src/obs/)         libobs: runtime, fábrica de fontes, cenas por input,
-                                   barramento de saída, displays, gravação
+                                   barramento de saída, displays, gravação, MultiCorder
+                                   (ObsIsoRecorder) e replay (ObsReplayBuffer)
 
 VideoSurface (src/display/)        janela nativa sobre um item QML onde o motor desenha a 30 fps
                                    (monitores, telão); recebe App.displays
@@ -223,6 +227,68 @@ input (`ObsDisplays`) são reapontados para a cena atual sempre que as cenas sã
   outro arquivo grava os originais, e abrir outro preset esquece o mapa. O projeto
   aberto continua usando os originais (nada é recriado no motor no meio do evento).
 
+## MultiCorder e replay
+
+Opções no preset, junto da gravação (`MultiCorderSettings` dentro de `RecordingSettings`, chaves
+`isoInputs`, `isoQuality`, `isoWithRecording`, `replayEnabled`, `replaySeconds` no mapa
+`recording` do `.take`; preset antigo sem elas usa os padrões, ids que não abriram saem da lista,
+duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação (`RecordingIsoCard`,
+`RecordingReplayCard`, `RecordingDiskCard`).
+
+- **Nomes:** o mesmo padrão da gravação, com `{input}` (nome do input limpo para arquivo; "Program"
+  na gravação principal) e `{contador}` (001, 002…, o primeiro livre na pasta). ISO sem `{input}`
+  no padrão ganha "_{input}"; o replay usa `{input}` = "Replay" e ganha "_{contador}" quando falta
+  (`RecordingSettings::FileNaming`, caminho livre por `RecordingController::filePath`). Os ISOs de
+  uma partida reservam os caminhos entre si (dois inputs com o mesmo nome: " (2)" ou o próximo
+  contador), e as partes da gravação dividida usam o mesmo `{contador}` do primeiro arquivo.
+- **Disco:** GB/h pelo bitrate do encoder (`RecordingSettings::videoKbps` + AAC), o mesmo cálculo
+  da gravação: ISO "igual ao program" ocupa o mesmo; ProRes 422 Proxy, 45 Mbps. "Cabe
+  aproximadamente" divide o espaço livre por program + ISOs; as faixas (< 4 h, < 12 h) vêm do
+  `RecordingController::diskLevel`. A memória do replay é a taxa do program × segundos. Na tela, o
+  ProRes usa a referência de 1080p30 (45 Mbps); o teto de memória do replay na libobs usa a taxa
+  real do formato (`ObsEncoders::expectedVideoKbps`).
+- **MultiCorderController** (`App.multiCorder`): lista dos inputs que têm imagem (input só de áudio,
+  um Vídeo/áudio com arquivo de som, fica de fora até o MultiCorder gravar WAV), marcar, ligar e
+  desligar (botão do rodapé, atalho sem tecla de fábrica, `StartMultiCorder`/`StopMultiCorder`).
+  Sem inputs marcados recusa com mensagem. Com "junto com a gravação", REC liga os ISOs quando o
+  motor confirma a gravação e os desliga ao parar (um MultiCorder ligado à mão continua, mesmo
+  depois de um início do REC que o motor recusou). Input apagado, ou que deixou de ter imagem, sai
+  das marcas (e das contas de disco). Abrir outro preset para o MultiCorder (os ISOs gravam as
+  cenas dos inputs, que são trocadas); o motor também fecha os arquivos no `loadProject` e fecha
+  o ISO de um input apagado (`isoRecordingFailed`), com o nome guardado na partida.
+- **ReplayController** (`App.replay`): com `replayEnabled`, pede o buffer ao motor; mudar a duração
+  ou a qualidade para e religa depois da parada confirmada. Um pedido que o motor recusou só é
+  tentado de novo quando muda (ou a opção é desligada e religada). `save()` (F9, `SaveReplay`)
+  escolhe o nome livre e o aviso "Replay salvo: <arquivo>" sai por `App.notice` (`NoticeBanner`,
+  some sozinho); o arquivo aparece em "Gravações recentes". Um save de cada vez: o segundo antes
+  do aviso do primeiro é recusado (o nome livre só existe depois do primeiro arquivo).
+- **No ar:** o `OnAirWatch` conta o MultiCorder como no ar (fechar pergunta, formato travado). O
+  replay não trava nada: para trocar o formato o motor para o replay, troca e religa
+  (`ObsVideoReset`, perde só os segundos guardados), e fechar não pergunta, porque não há arquivo
+  em andamento.
+- **Webhooks:** `recording.*` continuam só do program; o MultiCorder e o replay aparecem na API
+  (eventos `multiCorder` e `replay`).
+- **libobs:** `ObsIsoRecorder` cria, por input, `obs_view_create` → `obs_view_set_source(view, 0,
+  cena do input)` (a cena de fora do `ObsInputScenes`: o input com as camadas dele, sem
+  transições, overlays nem FTB) → `obs_view_add2(view, &ovi)` com o `obs_video_info` do program →
+  encoder de vídeo (`ObsEncoders::createVideo`, o mesmo id e configuração do `ObsRecorder`) com
+  `obs_encoder_set_video` no vídeo do view → `ffmpeg_muxer` (MP4/MOV fragmentado). O som é um AAC
+  da mixagem 0 (o som do program, como no vMix), o mesmo da gravação. Parar:
+  `obs_output_stop` em todas; quando a última avisa "stop", solta saída e encoder, faz
+  `obs_view_set_source(view, 0, nullptr)`, `obs_view_remove` (a libobs libera o vídeo na thread
+  de render) e `obs_view_destroy`. O view segura a cena: `dropInput` (input apagado) e `abort`
+  (outro preset) fecham com `obs_output_force_stop` antes de a cena sair. `ObsReplayBuffer` usa
+  `replay_buffer` com `max_time_sec` e `max_size_mb` (2× a estimativa pela taxa real + 64 MB);
+  salvar troca `directory`/`format`/
+  `extension` da saída (o nome escolhido pelo Take, com % escapado) e chama o proc `save`; o sinal
+  `saved` leva ao `get_last_replay`, e o caminho chega na thread do Qt. Sem `saved` em 20 s, falha.
+  Encoders do program: `ObsProgramEncoders` é o dono único do encoder de vídeo (por codec e taxa) e
+  do AAC; gravação e replay com a mesma qualidade usam o mesmo encoder (como o OBS), e outra
+  qualidade com o atual em uso ganha um só para si. Depois de `obs_reset_video` os guardados são
+  esquecidos (a libobs não troca o vídeo de um encoder já usado). `tests/tst_obscaptures` (só no
+  build com libobs, um .app com a libobs dentro) grava ISO, salva replay, confere o ISO de um input
+  apagado e de outro preset, dois saves seguidos e o encoder compartilhado.
+
 ## Atalhos de teclado
 
 Uso para o operador: [ATALHOS.md](ATALHOS.md).
@@ -264,6 +330,8 @@ as camadas e os gatilhos que o usavam.
 | Overlay 1–4            | canais de saída 1–4 (`obs_set_output_source`) por cima do program |
 | FTB                    | transição para uma cena preta                                 |
 | Gravar / Transmitir    | `obs_output` (ffmpeg_muxer / rtmp_output) + encoders; um rtmp_output com encoders próprios por destino |
+| MultiCorder (ISO)      | por input: `obs_view` com a cena do input + `obs_view_add2` (vídeo próprio) + encoder de vídeo + `ffmpeg_muxer`; o AAC do program para todos |
+| Replay                 | `replay_buffer` (obs-ffmpeg) com os encoders do program (`ObsProgramEncoders`); `save` e `get_last_replay` pelo proc_handler |
 | Chave de transmissão   | Keychain do macOS (`KeychainSecretStore`), pelo id do destino |
 | Tela cheia (telão)     | janela Qt no monitor escolhido renderizando o canal de saída  |
 | Multiview              | janela Qt com um `obs_display` por quadro (program, preview, inputs) |
@@ -275,7 +343,7 @@ as camadas e os gatilhos que o usavam.
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
-4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações, teste de desempenho.
+4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações, teste de desempenho.
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Falta `hymn.changed`/`bible.changed` (o contrato de plugins ainda não publica eventos). Falta: obs-websocket v5 (porta 4455), permissões por token, pareamento do app mobile (QR).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 

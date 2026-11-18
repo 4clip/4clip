@@ -61,6 +61,7 @@ private:
     void addOverlayFunctions();
     void addOutputFunctions();
     void addMediaFunctions();
+    void addCaptureFunctions();
 
     InputParam inputParam(const ApiParams &params) const;
     ApiResult requireInput(const ApiParams &params, const std::function<void(InputId)> &action);

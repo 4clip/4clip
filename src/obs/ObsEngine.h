@@ -2,7 +2,6 @@
 
 #include "Engine.h"
 
-#include <QSet>
 #include <QTimer>
 #include <QVariantAnimation>
 
@@ -52,6 +51,11 @@ public:
     void setStreaming(bool on) override;
     void setStreamTargets(const QList<StreamTarget> &targets) override;
     void setRecordingTarget(const RecordingTarget &target) override;
+    void startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &encoding) override;
+    void stopIsoRecording() override;
+    void startReplayBuffer(int seconds, const OutputEncoding &encoding) override;
+    void stopReplayBuffer() override;
+    void saveReplay(const QString &path) override;
     void setAudioVolume(int channel, double db) override;
     void setAudioMuted(int channel, bool muted) override;
     QList<DeviceInfo> audioOutputDevices() const override;
@@ -80,7 +84,6 @@ private:
 
     void finishTransition();
     bool resetVideo(const VideoFormat &format);
-    void restoreVideo();
     void rebuildSources(const QList<Input> &inputs);
     void setHardwareDecoding(bool on);
     void setScaleQuality(VideoProcessing::ScaleQuality quality);
@@ -90,15 +93,11 @@ private:
     void publishStats();
     void publishMedia();
     void publishThumbnails();
-    static bool devicesDisabled();
-    static Input withoutDevicesIfRequested(Input input);
-    static Project withoutDevicesIfRequested(Project project);
 
     std::unique_ptr<Parts> m_obs;
     VideoFormat m_format;
     VideoProcessing m_processing;
     RecordingTarget m_recordingTarget;
-    QSet<InputId> m_inputsWithMedia; // na última leitura de mídia
     InputId m_preview = NoInput;
     QTimer m_progressTimer;
     QTimer m_statsTimer;

@@ -4,7 +4,8 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
-// Pasta das gravações e nome do arquivo (com variáveis {preset}, {data}, {hora}).
+// Pasta das gravações e nome do arquivo (com variáveis {preset}, {data}, {hora}, {input},
+// {contador}).
 ColumnLayout {
     id: fields
 
@@ -50,7 +51,7 @@ ColumnLayout {
     FormField {
         Layout.fillWidth: true
         label: qsTr("Nome do arquivo")
-        info: qsTr("{preset} vira o nome do preset, {data} a data e {hora} a hora em que a gravação começou.")
+        info: qsTr("{preset} vira o nome do preset, {data} a data e {hora} a hora em que a gravação começou. {input} é o input de cada arquivo do MultiCorder (Program na gravação principal) e {contador} um número que não se repete (001, 002…).")
         status: qsTr("Exemplo: %1").arg(App.recording.example)
 
         TTextField {
@@ -71,7 +72,7 @@ ColumnLayout {
                 font.pixelSize: 12
             }
             Repeater {
-                model: ["{preset}", "{data}", "{hora}"]
+                model: ["{preset}", "{data}", "{hora}", "{input}", "{contador}"]
                 TButton {
                     required property string modelData
                     implicitHeight: 28

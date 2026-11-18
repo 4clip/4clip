@@ -2,9 +2,11 @@
 
 #include "InputModel.h"
 #include "MediaController.h"
+#include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
 #include "PluginActions.h"
+#include "ReplayController.h"
 #include "SwitcherController.h"
 
 namespace take {
@@ -36,6 +38,8 @@ bool ShortcutRunner::run(const Shortcut &shortcut)
         return toggleOutput(m_parts.output->streaming(), QStringLiteral("streaming"));
     case Shortcut::Action::ShowShortcuts: emit cheatSheetRequested(); return true;
     case Shortcut::Action::PluginAction: return runPluginAction(shortcut);
+    case Shortcut::Action::SaveReplay: return saveReplay();
+    case Shortcut::Action::ToggleMultiCorder: return toggleMultiCorder();
     }
     return false;
 }
@@ -105,6 +109,24 @@ bool ShortcutRunner::runPluginAction(const Shortcut &shortcut)
     const InputId input = shortcut.input != NoInput && !m_parts.inputs->contains(shortcut.input) ? NoInput
                                                                                                    : shortcut.input;
     return m_parts.plugins->runAction(shortcut.pluginAction, input);
+}
+
+bool ShortcutRunner::saveReplay()
+{
+    return m_parts.replay && m_parts.replay->save();
+}
+
+// Como gravar: ligar é na hora; parar (fecha os arquivos) pede confirmação.
+bool ShortcutRunner::toggleMultiCorder()
+{
+    if (!m_parts.multiCorder)
+        return false;
+    if (m_parts.multiCorder->active()) {
+        emit stopConfirmationRequested(QStringLiteral("multiCorder"));
+        return true;
+    }
+    m_parts.multiCorder->start();
+    return true;
 }
 
 bool ShortcutRunner::toggleOutput(bool active, const QString &output)

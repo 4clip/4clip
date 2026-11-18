@@ -27,6 +27,8 @@ struct Shortcut
         ToggleStreaming, // encerrar pede confirmação
         ShowShortcuts,   // abre a lista dos atalhos (a "cola")
         PluginAction,    // ação registrada por um plugin (`pluginAction`), no `input` ou no que está no ar
+        SaveReplay,      // grava os últimos segundos guardados pelo replay
+        ToggleMultiCorder, // liga/desliga o MultiCorder (ISO); parar pede confirmação
     };
 
     QString id;    // estável (edição e remoção)
@@ -57,7 +59,8 @@ struct Shortcut
 
     // Atalhos de fábrica (gerais), no Mac: Espaço = CUT, Enter = Quick Play, 1–9 = preview,
     // ⌘1–9 = direto no ar, ⌃1–4 = overlays, → / ← = próximo/anterior item, B = FTB,
-    // ⌘⇧R = gravar, ⌘⇧L = transmitir, ? = lista dos atalhos.
+    // ⌘⇧R = gravar, ⌘⇧L = transmitir, ? = lista dos atalhos, F9 = salvar replay. O MultiCorder
+    // não tem tecla de fábrica.
     static QList<Shortcut> defaults();
 };
 

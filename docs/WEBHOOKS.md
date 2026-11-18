@@ -79,6 +79,10 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `app.started` | O Take terminou de abrir. | `version`, `machine` (nome do computador) |
 | `performance.warning` | CPU em 90% ou mais, ou quadros perdidos no render, por 3 s seguidos. Depois de avisar, só avisa de novo após 1 min estável. | `cpu_percent`, `gpu_percent` (`null` quando o motor não mede a GPU, como o libobs hoje), `fps`, `render_ms`, `lagged_frames` |
 
+`recording.started`/`recording.stopped` falam só da gravação do program. O MultiCorder (um
+arquivo por input) e o replay salvo não geram eventos de webhook: quem precisa deles acompanha
+pela API (eventos `multiCorder` e `replay`).
+
 Fora do catálogo (chegam mesmo sem assinar):
 
 | Evento | Quando | `data` |

@@ -16,6 +16,16 @@ namespace {
 constexpr double BytesPerGigabyte = 1'000'000'000.0;
 constexpr int SecondsPerMinute = 60;
 constexpr int MegabytesPerGigabyte = 1000;
+// Faixas do "cabe aproximadamente" (design/mockup/Recording): menos que um evento longo,
+// alguns eventos, sobra.
+constexpr double LowDiskHours = 4.0;
+constexpr double SomeDiskHours = 12.0;
+constexpr int MaxCounter = 9999;
+
+bool taken(const QString &path, const QSet<QString> &reserved)
+{
+    return reserved.contains(path) || QFileInfo::exists(path);
+}
 
 RecordingTarget::Codec engineCodec(RecordingSettings::Codec codec)
 {
@@ -82,8 +92,16 @@ QVariantMap RecordingController::disk() const
         {QStringLiteral("volume"), storage.displayName()},
         {QStringLiteral("freeGigabytes"), free},
         {QStringLiteral("totalGigabytes"), storage.bytesTotal() / BytesPerGigabyte},
-        {QStringLiteral("hours"), free / m_settings.gigabytesPerHour()},
+        {QStringLiteral("hours"), free / m_settings.totalGigabytesPerHour()},
+        {QStringLiteral("level"), diskLevel(free / m_settings.totalGigabytesPerHour())},
     };
+}
+
+QString RecordingController::diskLevel(double hours)
+{
+    if (hours < LowDiskHours)
+        return QStringLiteral("low");
+    return hours < SomeDiskHours ? QStringLiteral("some") : QStringLiteral("plenty");
 }
 
 QVariantList RecordingController::recent() const
@@ -108,6 +126,14 @@ void RecordingController::update(const QVariantMap &fields)
     emit changed();
 }
 
+void RecordingController::setMultiCorder(const MultiCorderSettings &multiCorder)
+{
+    if (multiCorder == m_settings.multiCorder)
+        return;
+    m_settings.multiCorder = multiCorder;
+    emit changed();
+}
+
 bool RecordingController::openFolder()
 {
     const QString dir = folder();
@@ -125,15 +151,14 @@ QString RecordingController::defaultFolder()
 
 RecordingTarget RecordingController::target(QString *error) const
 {
-    const QString dir = folder();
-    if (!QDir().mkpath(dir) || !QFileInfo(dir).isWritable()) {
-        *error = tr("Não foi possível gravar na pasta %1. Escolha outra em Ajustes › Gravação.").arg(dir);
-        return {};
-    }
     RecordingTarget target;
-    target.folder = dir;
-    target.path = freePath(dir, m_settings.fileName(m_presetName(), m_clock()));
-    target.namePattern = m_settings.patternFor(m_presetName());
+    auto naming = RecordingSettings::FileNaming::program(m_presetName());
+    target.path = choosePath(naming, error, {});
+    if (target.path.isEmpty())
+        return {};
+    target.folder = folder();
+    // Mesmo {contador} do primeiro arquivo: as partes da gravação dividida são dela.
+    target.namePattern = m_settings.patternFor(naming);
     target.extension = m_settings.extension();
     target.codec = engineCodec(m_settings.codec());
     target.videoKbps = m_settings.videoKbps();
@@ -145,12 +170,57 @@ RecordingTarget RecordingController::target(QString *error) const
     return target;
 }
 
-// "Culto.mp4" já existe (duas gravações no mesmo segundo): "Culto (2).mp4".
-QString RecordingController::freePath(const QString &folder, const QString &fileName) const
+QString RecordingController::filePath(const RecordingSettings::FileNaming &naming, QString *error,
+                                      const QSet<QString> &reserved) const
+{
+    RecordingSettings::FileNaming chosen = naming;
+    return choosePath(chosen, error, reserved);
+}
+
+QString RecordingController::choosePath(RecordingSettings::FileNaming &naming, QString *error,
+                                        const QSet<QString> &reserved) const
+{
+    const QString dir = folder();
+    if (!QDir().mkpath(dir) || !QFileInfo(dir).isWritable()) {
+        *error = tr("Não foi possível gravar na pasta %1. Escolha outra em Ajustes › Gravação.").arg(dir);
+        return {};
+    }
+    const QDateTime when = m_clock();
+    if (m_settings.usesCounter(naming.kind))
+        return countedPath(dir, naming, when, reserved);
+    return freePath(dir, m_settings.fileName(naming, when), reserved);
+}
+
+OutputEncoding RecordingController::isoEncoding() const
+{
+    return {engineCodec(m_settings.isoCodec()), m_settings.isoVideoKbps(), RecordingSettings::AudioKbps};
+}
+
+OutputEncoding RecordingController::programEncoding() const
+{
+    return {engineCodec(m_settings.codec()), m_settings.videoKbps(), RecordingSettings::AudioKbps};
+}
+
+// {contador}: o primeiro número cujo arquivo ainda não existe ("_001", "_002"...).
+QString RecordingController::countedPath(const QString &folder, RecordingSettings::FileNaming &naming,
+                                         const QDateTime &when, const QSet<QString> &reserved) const
+{
+    for (naming.counter = 1; naming.counter <= MaxCounter; ++naming.counter) {
+        const QString path = QStringLiteral("%1/%2").arg(folder, m_settings.fileName(naming, when));
+        if (!taken(path, reserved))
+            return path;
+    }
+    naming.counter = MaxCounter;
+    return freePath(folder, m_settings.fileName(naming, when), reserved);
+}
+
+// "Evento.mp4" já existe (duas gravações no mesmo segundo, ou dois inputs com o mesmo nome):
+// "Evento (2).mp4".
+QString RecordingController::freePath(const QString &folder, const QString &fileName, const QSet<QString> &reserved)
 {
     const QFileInfo info(fileName);
     QString path = QStringLiteral("%1/%2").arg(folder, fileName);
-    for (int copy = 2; QFileInfo::exists(path); ++copy)
+    for (int copy = 2; taken(path, reserved); ++copy)
         path = QStringLiteral("%1/%2 (%3).%4").arg(folder, info.completeBaseName()).arg(copy).arg(info.suffix());
     return path;
 }

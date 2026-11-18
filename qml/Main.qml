@@ -40,6 +40,10 @@ ApplicationWindow {
             Layout.fillWidth: true
         }
 
+        NoticeBanner {
+            Layout.fillWidth: true
+        }
+
         // Monitores + mixer em cima, grade de inputs embaixo. As divisões se arrastam; dois
         // cliques numa divisão voltam ao automático. Os tamanhos ficam no preset (App.workspace).
         SplitView {
@@ -133,8 +137,7 @@ ApplicationWindow {
             Layout.fillWidth: true
             onAddInputRequested: addDialog.openForNew(App.currentGroup)
             onSettingsRequested: settings.openAt("")
-            onStopRecordingRequested: confirmStopRecording.open()
-            onStopStreamingRequested: confirmStopStreaming.open()
+            onStopRequested: output => stops.ask(output)
         }
     }
 
@@ -157,24 +160,9 @@ ApplicationWindow {
 
     PresetsHome { id: presetsHome }
 
-    ConfirmDialog {
-        id: confirmStopRecording
-        title: qsTr("Parar a gravação?")
-        message: qsTr("A gravação está em %1. Parar agora fecha o arquivo; uma nova gravação começa outro arquivo.")
-                 .arg(App.output.recordingTime)
-        cancelText: qsTr("Continuar gravando")
-        confirmText: qsTr("Parar a gravação")
-        onConfirmed: if (App.output.recording) App.output.toggleRecording()
-    }
-
-    ConfirmDialog {
-        id: confirmStopStreaming
-        title: qsTr("Encerrar a transmissão?")
-        message: qsTr("Vocês estão ao vivo há %1. Encerrar desliga a transmissão em todos os destinos.")
-                 .arg(App.output.streamingTime)
-        cancelText: qsTr("Continuar ao vivo")
-        confirmText: qsTr("Encerrar transmissão")
-        onConfirmed: if (App.output.streaming) App.output.toggleStreaming()
+    StopConfirmations {
+        id: stops
+        anchors.fill: parent
     }
 
     ConfirmDialog {
@@ -213,12 +201,7 @@ ApplicationWindow {
     Connections {
         target: App.shortcuts
         function onCheatSheetRequested() { shortcutsSheet.open() }
-        function onStopConfirmationRequested(output: string) {
-            if (output === "recording")
-                confirmStopRecording.open()
-            else
-                confirmStopStreaming.open()
-        }
+        function onStopConfirmationRequested(output: string) { stops.ask(output) }
     }
 
     PresetSaveDialog { id: saveDialog }
@@ -242,7 +225,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
-    //   --open=confirm-stop (confirmação de parar a gravação)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
+    //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
     //   --open=save-preset:pack (Salvar preset com "Empacotar mídias junto" ligado)
     //   --open=presets-locate:<arquivo faltando>|<arquivo novo> (tela de presets depois do
@@ -290,8 +273,10 @@ ApplicationWindow {
                 inputsPanel.view = "rundown"
             else if (argument.startsWith("--open=group:"))
                 App.currentGroup = argument.split(":")[1]
-            else if (argument === "--open=confirm-stop")
-                confirmStopRecording.open()
+            else if (argument.startsWith("--open=confirm-stop"))
+                stops.ask(argument.split(":")[1] || "recording")
+            else if (argument === "--open=multicorder")
+                App.multiCorder.start() // botão MultiCorder do rodapé ligado, para capturas
             else if (argument === "--open=confirm-close")
                 confirmClose.open()
             else if (argument === "--open=shortcuts")

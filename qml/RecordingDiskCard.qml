@@ -3,19 +3,37 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Espaço em disco da pasta das gravações: quanto cabe e as últimas gravações.
+// Espaço em disco da pasta das gravações: GB por hora (program, MultiCorder, total), quanto cabe
+// e as últimas gravações (inclusive ISOs e replays salvos, que ficam na mesma pasta).
 Rectangle {
     id: card
 
     readonly property var disk: App.recording.disk
     readonly property bool available: disk.available === true
     readonly property real hours: disk.hours || 0
-    readonly property color verdict: hours < 4 ? Theme.dangerText : hours < 12 ? Theme.warning : Theme.success
 
     implicitHeight: content.implicitHeight + 28
     radius: Theme.radiusCard
     color: Theme.card
     border.color: Theme.cardBorder
+
+    component RateLabel: Text {
+        property bool strong: false
+        color: strong ? Theme.text : Theme.textSecondary
+        font.family: Theme.sans
+        font.pixelSize: 12
+        font.weight: strong ? Font.DemiBold : Font.Normal
+        Layout.fillWidth: true
+    }
+    component RateValue: Text {
+        property real value: 0
+        property bool strong: false
+        text: qsTr("%1 GB/h").arg(card.number(value, 1))
+        color: Theme.text
+        font.family: Theme.mono
+        font.pixelSize: 12
+        font.weight: strong ? Font.DemiBold : Font.Normal
+    }
 
     function number(value, digits) {
         return Number(value).toLocaleString(Qt.locale(), "f", digits)
@@ -56,16 +74,26 @@ Rectangle {
             font.pixelSize: 14
             font.weight: Font.DemiBold
         }
-        Text {
+        GridLayout {
+            Layout.fillWidth: true
+            Layout.topMargin: 4
+            columns: 2
+            columnSpacing: 10
+            rowSpacing: 6
+
+            RateLabel { text: qsTr("Program") }
+            RateValue { value: App.recording.gigabytesPerHour }
+            RateLabel { text: qsTr("MultiCorder") }
+            RateValue { value: App.recording.isoGigabytesPerHour }
+            RateLabel { text: qsTr("Total"); strong: true }
+            RateValue { value: App.recording.totalGigabytesPerHour; strong: true }
+        }
+
+        RecordingDiskEstimate {
             Layout.fillWidth: true
             visible: card.available
-            text: card.hours < 4 ? qsTr("Cabem cerca de %1 h. Pouco para um culto longo: libere espaço ou use outro disco.").arg(card.number(card.hours, 1))
-                : card.hours < 12 ? qsTr("Cabem cerca de %1 h. Dá para alguns cultos: copie as gravações para um HD externo toda semana.").arg(card.number(card.hours, 1))
-                                  : qsTr("Cabem cerca de %1 h. Sobra espaço para vários cultos.").arg(card.number(card.hours, 0))
-            color: card.verdict
-            font.family: Theme.sans
-            font.pixelSize: 12
-            wrapMode: Text.WordWrap
+            hours: card.hours
+            level: card.disk.level || "plenty"
         }
 
         Text {

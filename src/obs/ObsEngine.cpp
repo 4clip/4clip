@@ -3,16 +3,21 @@
 #include "Logging.h"
 #include "MacDevices.h"
 #include "ObsAudioMixer.h"
+#include "ObsDeviceGate.h"
 #include "ObsDisplays.h"
 #include "ObsInputScenes.h"
+#include "ObsIsoRecorder.h"
 #include "ObsLoudness.h"
 #include "ObsMediaMonitor.h"
 #include "ObsProgramBus.h"
+#include "ObsProgramEncoders.h"
 #include "ObsRecorder.h"
+#include "ObsReplayBuffer.h"
 #include "ObsRuntime.h"
 #include "ObsStreamer.h"
 #include "ObsSourceFactory.h"
 #include "ObsThumbnails.h"
+#include "ObsVideoReset.h"
 #include "VideoFormats.h"
 
 #include <QStringList>
@@ -44,8 +49,12 @@ struct ObsEngine::Parts
     ObsDisplays displays;
     std::unique_ptr<ObsThumbnails> thumbnails;
     std::unique_ptr<ObsAudioMixer> audio;
+    ObsProgramEncoders encoders; // gravação, replay e MultiCorder seguram referências
     std::unique_ptr<ObsRecorder> recorder;
     std::unique_ptr<ObsStreamer> streamer;
+    std::unique_ptr<ObsIsoRecorder> iso;     // views seguram cenas: sai antes das cenas
+    std::unique_ptr<ObsReplayBuffer> replay;
+    std::unique_ptr<ObsVideoReset> video;
     std::unique_ptr<ObsLoudness> loudness;
     ObsMediaMonitor media;
     os_cpu_usage_info_t *cpuUsage = nullptr;
@@ -115,7 +124,7 @@ bool ObsEngine::initialize(QString *error)
         QMetaObject::invokeMethod(
             this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
     });
-    m_obs->recorder = std::make_unique<ObsRecorder>([this](bool active, const QString &failure) {
+    m_obs->recorder = std::make_unique<ObsRecorder>(m_obs->encoders, [this](bool active, const QString &failure) {
         QMetaObject::invokeMethod(
             this, [this, active, failure] { reportRecordingState(active, failure); }, Qt::QueuedConnection);
     });
@@ -125,6 +134,11 @@ bool ObsEngine::initialize(QString *error)
             this, [this, active, failure] { reportStreamingState(active, failure); }, Qt::QueuedConnection);
     });
 
+    m_obs->iso = std::make_unique<ObsIsoRecorder>(m_obs->encoders, ObsIsoRecorder::reportingTo(this));
+    m_obs->replay = std::make_unique<ObsReplayBuffer>(m_obs->encoders, ObsReplayBuffer::reportingTo(this));
+    m_obs->video = std::make_unique<ObsVideoReset>(ObsVideoReset::Parts{
+        m_obs->runtime, *m_obs->replay, m_obs->encoders,
+        [this] { return m_obs->recorder->active() || m_obs->streamer->active() || m_obs->iso->active(); }});
     m_obs->loudness = std::make_unique<ObsLoudness>([this](double momentary, double shortTerm) {
         QMetaObject::invokeMethod(
             this, [this, momentary, shortTerm] { emit programLoudness(momentary, shortTerm); }, Qt::QueuedConnection);
@@ -148,9 +162,10 @@ QString ObsEngine::gpuName() const
 
 void ObsEngine::loadProject(const Project &requested)
 {
-    const Project project = withoutDevicesIfRequested(requested);
+    const Project project = ObsDeviceGate::filter(requested);
     setHardwareDecoding(project.processing.hardwareDecoding);
     setScaleQuality(project.processing.scaleQuality);
+    m_obs->iso->abort(); // os views do MultiCorder seguram as cenas que o rebuild solta
     const bool formatRefused = !resetVideo(project.format);
     m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
@@ -176,7 +191,7 @@ void ObsEngine::setVideoFormat(const VideoFormat &format, const QList<Input> &in
 // mesma trava da troca de formato: com uma saída da libobs ativa, nada muda.
 void ObsEngine::setVideoProcessing(const VideoProcessing &processing, const QList<Input> &inputs)
 {
-    if (processing != m_processing && !obs_video_active()) {
+    if (processing != m_processing && !m_obs->video->locked()) {
         const VideoProcessing previous = m_processing;
         setScaleQuality(processing.scaleQuality);
         setHardwareDecoding(processing.hardwareDecoding);
@@ -212,35 +227,19 @@ void ObsEngine::setScaleQuality(VideoProcessing::ScaleQuality quality)
     m_obs->scenes.setScaleQuality(quality);
 }
 
-// Devolve se `format` ficou valendo. Na recusa, o formato anterior continua (e é refeito se a
-// libobs chegou a desmontar o vídeo) e o motivo vai para o operador.
+// Devolve se `format` ficou valendo. Na recusa (ObsVideoReset), o formato anterior continua e
+// o motivo vai para o operador.
 bool ObsEngine::resetVideo(const VideoFormat &format)
 {
     if (VideoFormats::same(format, m_format))
         return true;
-    // Com uma saída da libobs ativa (até uma gravação ainda começando), obs_reset_video recusa.
-    if (obs_video_active()) {
-        emit errorOccurred(tr("O formato não muda com gravação ou transmissão ativa."));
-        return false;
-    }
     QString error;
-    if (!m_obs->runtime.resetVideo(format, &error)) {
+    if (!m_obs->video->apply(format, &m_format, &error)) {
         emit errorOccurred(error);
-        restoreVideo();
         return false;
     }
-    m_format = format;
     m_obs->bus->setFormat(m_format);
     return true;
-}
-
-// obs_reset_video solta o vídeo antes de iniciar o novo: se o novo falhou, o program ficaria
-// parado. Volta ao formato que funcionava.
-void ObsEngine::restoreVideo()
-{
-    QString error;
-    if (!m_obs->runtime.resetVideo(m_format, &error))
-        qCCritical(lcEngine).noquote() << "Vídeo da libobs não voltou ao formato anterior:" << error;
 }
 
 void ObsEngine::retargetDisplays()
@@ -250,13 +249,13 @@ void ObsEngine::retargetDisplays()
 
 void ObsEngine::addInput(const Input &input)
 {
-    m_obs->scenes.add(withoutDevicesIfRequested(input), *m_obs->factory, m_format);
+    m_obs->scenes.add(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     retargetDisplays();
 }
 
 void ObsEngine::updateInput(const Input &input)
 {
-    m_obs->scenes.update(withoutDevicesIfRequested(input), *m_obs->factory, m_format);
+    m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
 }
 
 void ObsEngine::removeInput(InputId input)
@@ -264,6 +263,7 @@ void ObsEngine::removeInput(InputId input)
     // O controlador já tirou o input do ar; se for o preview, os displays param de desenhá-lo.
     if (input == m_preview)
         setPreviewSource(NoInput);
+    m_obs->iso->dropInput(input); // o view do ISO seguraria a cena (e a câmera) do input
     m_obs->scenes.remove(input);
     retargetDisplays(); // solta a cena (e a câmera dela) que um display do input ainda segurava
 }
@@ -391,6 +391,31 @@ void ObsEngine::setStreamTargets(const QList<StreamTarget> &targets)
     m_obs->streamer->setTargets(targets);
 }
 
+void ObsEngine::startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &encoding)
+{
+    m_obs->iso->start(targets, encoding, [this](InputId input) { return m_obs->scenes.sceneSource(input); });
+}
+
+void ObsEngine::stopIsoRecording()
+{
+    m_obs->iso->stop();
+}
+
+void ObsEngine::startReplayBuffer(int seconds, const OutputEncoding &encoding)
+{
+    m_obs->replay->start(seconds, encoding);
+}
+
+void ObsEngine::stopReplayBuffer()
+{
+    m_obs->replay->stop();
+}
+
+void ObsEngine::saveReplay(const QString &path)
+{
+    m_obs->replay->save(path);
+}
+
 void ObsEngine::setAudioVolume(int channel, double db)
 {
     m_obs->audio->setVolume(channel, db);
@@ -480,18 +505,8 @@ void ObsEngine::publishStats()
 
 void ObsEngine::publishMedia()
 {
-    QSet<InputId> withMedia;
-    for (const ObsMediaMonitor::Report &report : m_obs->media.poll(m_obs->scenes.mediaSources())) {
-        withMedia.insert(report.input);
+    for (const ObsMediaMonitor::Report &report : m_obs->media.poll(m_obs->scenes.mediaSources()))
         emit mediaStatusChanged(report.input, report.positionMs, report.durationMs, int(report.state));
-    }
-    // Quem tinha mídia e não tem mais (lista que passou para uma imagem, input removido):
-    // avisa que não há mídia, senão a tela fica com o tempo do vídeo anterior.
-    for (InputId input : std::as_const(m_inputsWithMedia)) {
-        if (!withMedia.contains(input))
-            emit mediaStatusChanged(input, 0, 0, int(MediaState::None));
-    }
-    m_inputsWithMedia = withMedia;
 }
 
 void ObsEngine::mediaCommand(InputId input, MediaCommand command)
@@ -513,34 +528,6 @@ void ObsEngine::publishThumbnails()
     };
     for (const auto &[key, image] : m_obs->thumbnails->capture(sourceFor))
         emit thumbnailReady(key, image);
-}
-
-// TAKE_NO_DEVICES=1: não abre câmera, tela nem microfone (capturas e checagens automáticas,
-// ou testar a interface sem acender a luz da câmera).
-bool ObsEngine::devicesDisabled()
-{
-    static const bool disabled = qEnvironmentVariableIsSet("TAKE_NO_DEVICES");
-    return disabled;
-}
-
-Input ObsEngine::withoutDevicesIfRequested(Input input)
-{
-    if (devicesDisabled()) {
-        input.settings.remove(QStringLiteral("device"));
-        input.settings.remove(QStringLiteral("display"));
-    }
-    return input;
-}
-
-Project ObsEngine::withoutDevicesIfRequested(Project project)
-{
-    if (!devicesDisabled())
-        return project;
-    for (Input &input : project.inputs)
-        input = withoutDevicesIfRequested(input);
-    for (AudioChannel &channel : project.audioChannels)
-        channel.device.clear();
-    return project;
 }
 
 } // namespace take

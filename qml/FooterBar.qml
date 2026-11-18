@@ -1,15 +1,15 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Rodapé: input, configurações, gravar, transmitir, tela cheia, overlays e FTB.
+// Rodapé: input, configurações, gravar, transmitir, MultiCorder, tela cheia, overlays e FTB.
 Rectangle {
     id: root
 
     signal addInputRequested()
     signal settingsRequested()
-    // Parar no ar pede confirmação (quem abre o diálogo é a janela principal).
-    signal stopRecordingRequested()
-    signal stopStreamingRequested()
+    // Parar no ar pede confirmação (quem abre o diálogo é a janela principal):
+    // "recording", "streaming" ou "multiCorder".
+    signal stopRequested(string output)
 
     implicitHeight: 60
     radius: Theme.radiusCard
@@ -44,7 +44,7 @@ Rectangle {
             ink: App.output.recording ? Theme.dangerText : Theme.text
             subtitle: App.output.recording ? App.output.recordingTime : ""
             shortcutAction: "toggleRecording"
-            onClicked: App.output.recording ? root.stopRecordingRequested() : App.output.toggleRecording()
+            onClicked: App.output.recording ? root.stopRequested("recording") : App.output.toggleRecording()
         }
 
         TButton {
@@ -54,12 +54,19 @@ Rectangle {
             ink: App.output.streaming ? Theme.dangerText : Theme.text
             subtitle: App.output.streaming ? App.output.streamingTime : ""
             shortcutAction: "toggleStreaming"
-            onClicked: App.output.streaming ? root.stopStreamingRequested() : App.output.toggleStreaming()
+            onClicked: App.output.streaming ? root.stopRequested("streaming") : App.output.toggleStreaming()
         }
 
+        // Cada input marcado em Ajustes › Gravação num arquivo próprio (ISO).
         TButton {
             text: qsTr("MultiCorder")
-            enabled: false // etapa 2
+            fill: App.multiCorder.active ? Theme.dangerBg : Theme.button
+            stroke: App.multiCorder.active ? Theme.program : Theme.fieldBorder
+            ink: App.multiCorder.active ? Theme.dangerText : Theme.text
+            subtitle: App.multiCorder.active ? App.multiCorder.time : ""
+            shortcutAction: "toggleMultiCorder"
+            Accessible.name: App.multiCorder.active ? qsTr("Parar o MultiCorder") : qsTr("Iniciar o MultiCorder")
+            onClicked: App.multiCorder.active ? root.stopRequested("multiCorder") : App.multiCorder.start()
         }
 
         // Como o botão Fullscreen do vMix: program em tela cheia no segundo monitor. Aceso é o

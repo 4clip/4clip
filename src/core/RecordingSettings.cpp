@@ -10,7 +10,13 @@ namespace take {
 namespace {
 
 constexpr double KbpsToGigabytesPerHour = 3600.0 / 8.0 / 1'000'000.0;
+constexpr double KbpsToMegabytesPerSecond = 1.0 / 8.0 / 1000.0;
 constexpr int ProResProxyKbps = 45000;
+constexpr int CounterDigits = 3;
+const QLatin1String InputVariable("{input}");
+const QLatin1String CounterVariable("{contador}");
+const QString ProgramInputName = QStringLiteral("Program");
+const QString ReplayInputName = QStringLiteral("Replay");
 
 template<typename Value, std::size_t Size>
 using Names = std::array<std::pair<Value, QLatin1String>, Size>;
@@ -100,10 +106,16 @@ double RecordingSettings::gigabytesPerHour() const
 
 QString RecordingSettings::fileName(const QString &presetName, const QDateTime &when) const
 {
-    QString name = patternFor(presetName);
+    return fileName(FileNaming::program(presetName), when);
+}
+
+QString RecordingSettings::fileName(const FileNaming &naming, const QDateTime &when) const
+{
+    QString name = patternFor(naming);
     name.replace(QLatin1String("{data}"), when.toString(QStringLiteral("yyyy-MM-dd")));
     name.replace(QLatin1String("{hora}"), when.toString(QStringLiteral("HH-mm-ss")));
-    return QStringLiteral("%1.%2").arg(name, extension());
+    const QString ext = naming.kind == FileNaming::Kind::Iso ? isoExtension() : extension();
+    return QStringLiteral("%1.%2").arg(name, ext);
 }
 
 // O mesmo padrão nomeia o primeiro arquivo e as partes seguintes (feitas pela libobs): por
@@ -111,15 +123,70 @@ QString RecordingSettings::fileName(const QString &presetName, const QDateTime &
 // padrão criaria subpastas só para as partes.
 QString RecordingSettings::patternFor(const QString &presetName) const
 {
+    return patternFor(FileNaming::program(presetName));
+}
+
+// O nome do input passa pela mesma limpeza do padrão: "Câmera 1/2" não cria subpasta.
+QString RecordingSettings::patternFor(const FileNaming &naming) const
+{
     QString pattern = namePattern.trimmed().isEmpty() ? RecordingSettings().namePattern : namePattern;
-    pattern.replace(QLatin1String("{preset}"), presetName);
+    if (naming.kind == FileNaming::Kind::Iso && !pattern.contains(InputVariable))
+        pattern += QLatin1Char('_') + InputVariable;
+    if (naming.kind == FileNaming::Kind::Replay && !pattern.contains(CounterVariable))
+        pattern += QLatin1Char('_') + CounterVariable;
+    const QString input = naming.kind == FileNaming::Kind::Iso      ? naming.input
+                          : naming.kind == FileNaming::Kind::Replay ? ReplayInputName
+                                                                    : ProgramInputName;
+    pattern.replace(QLatin1String("{preset}"), naming.preset);
+    pattern.replace(InputVariable, input);
+    pattern.replace(CounterVariable, QStringLiteral("%1").arg(naming.counter, CounterDigits, 10, QLatin1Char('0')));
     pattern = withoutForbiddenCharacters(pattern);
     return pattern.isEmpty() ? QStringLiteral("Take") : pattern;
 }
 
+bool RecordingSettings::usesCounter(FileNaming::Kind kind) const
+{
+    return kind == FileNaming::Kind::Replay || namePattern.contains(CounterVariable);
+}
+
+RecordingSettings::Codec RecordingSettings::isoCodec() const
+{
+    return multiCorder.isoQuality == MultiCorderSettings::IsoQuality::ProResProxy ? Codec::ProRes : codec();
+}
+
+int RecordingSettings::isoVideoKbps() const
+{
+    return multiCorder.isoQuality == MultiCorderSettings::IsoQuality::ProResProxy ? ProResProxyKbps : videoKbps();
+}
+
+QString RecordingSettings::isoExtension() const
+{
+    return isoCodec() == Codec::ProRes ? nameOf(ContainerNames, Container::Mov) : extension();
+}
+
+double RecordingSettings::isoGigabytesPerInput() const
+{
+    return (isoVideoKbps() + AudioKbps) * KbpsToGigabytesPerHour;
+}
+
+double RecordingSettings::isoGigabytesPerHour() const
+{
+    return isoGigabytesPerInput() * double(multiCorder.isoInputs.size());
+}
+
+double RecordingSettings::totalGigabytesPerHour() const
+{
+    return gigabytesPerHour() + isoGigabytesPerHour();
+}
+
+int RecordingSettings::replayMegabytes() const
+{
+    return qRound((videoKbps() + AudioKbps) * KbpsToMegabytesPerSecond * multiCorder.replaySeconds);
+}
+
 QVariantMap RecordingSettings::toMap() const
 {
-    return {
+    QVariantMap map{
         {QStringLiteral("folder"), folder},
         {QStringLiteral("container"), nameOf(ContainerNames, container)},
         {QStringLiteral("quality"), nameOf(QualityNames, quality)},
@@ -128,6 +195,8 @@ QVariantMap RecordingSettings::toMap() const
         {QStringLiteral("splitGigabytes"), splitGigabytes},
         {QStringLiteral("splitMinutes"), splitMinutes},
     };
+    multiCorder.writeTo(map);
+    return map;
 }
 
 RecordingSettings RecordingSettings::fromMap(const QVariantMap &map)
@@ -140,6 +209,7 @@ RecordingSettings RecordingSettings::fromMap(const QVariantMap &map)
     settings.split = valueOf(SplitNames, map.value(QStringLiteral("split")), settings.split);
     settings.splitGigabytes = map.value(QStringLiteral("splitGigabytes"), settings.splitGigabytes).toInt();
     settings.splitMinutes = map.value(QStringLiteral("splitMinutes"), settings.splitMinutes).toInt();
+    settings.multiCorder = MultiCorderSettings::fromMap(map);
     return settings;
 }
 

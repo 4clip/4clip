@@ -70,6 +70,24 @@ struct RecordingTarget
     int splitMegabytes = 0; // 0 = não divide por tamanho
 };
 
+// Codec e taxas de um arquivo que o motor grava (ISO do MultiCorder, replay).
+struct OutputEncoding
+{
+    RecordingTarget::Codec codec = RecordingTarget::Codec::H264;
+    int videoKbps = 12000;
+    int audioKbps = 160;
+
+    bool operator==(const OutputEncoding &) const = default;
+};
+
+// Um arquivo do MultiCorder: a imagem limpa de um input (com as camadas dele, sem transições,
+// overlays nem FTB) e o som do program.
+struct IsoTarget
+{
+    InputId input = NoInput;
+    QString path;
+};
+
 // Mídia que toca dentro de um input (vídeo, áudio, item de lista).
 enum class MediaState { None, Playing, Paused, Stopped, Ended };
 enum class MediaCommand { PlayPause, Restart, Stop };
@@ -259,6 +277,38 @@ public:
     virtual void setAudioVolume(int channel, double db) = 0;
     virtual void setAudioMuted(int channel, bool muted) = 0;
 
+    // MultiCorder: um arquivo por input, todos começando juntos. O estado real chega por
+    // isoRecordingStateChanged (true quando ao menos um arquivo começou; false quando todos
+    // pararam). Um input que não pôde gravar (ou parou no meio) vem em isoRecordingFailed, sem
+    // derrubar os outros. removeInput de um input gravando fecha o arquivo dele (failed com o
+    // motivo); loadProject fecha todos (os arquivos são das cenas do preset anterior).
+    virtual void startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &encoding)
+    {
+        Q_UNUSED(targets)
+        Q_UNUSED(encoding)
+        emit isoRecordingStateChanged(false);
+    }
+    virtual void stopIsoRecording() {}
+
+    // Replay: guarda os últimos `seconds` do program (vídeo e som) na memória, até ser
+    // desligado. Estado real por replayBufferStateChanged; se ele cair sozinho, o motivo vai
+    // para errorOccurred. saveReplay grava o que está guardado em `path` (pasta e nome já
+    // livres) e avisa por replaySaved (caminho final) ou replayFailed; um save de cada vez (o
+    // segundo antes do aviso do primeiro é recusado). Trocar o formato de vídeo não é travado
+    // pelo replay: o motor o para, troca e religa (os segundos guardados se perdem).
+    virtual void startReplayBuffer(int seconds, const OutputEncoding &encoding)
+    {
+        Q_UNUSED(seconds)
+        Q_UNUSED(encoding)
+        emit replayBufferStateChanged(false);
+    }
+    virtual void stopReplayBuffer() {}
+    virtual void saveReplay(const QString &path)
+    {
+        Q_UNUSED(path)
+        emit replayFailed(tr("Este motor não guarda replay."));
+    }
+
     // Saídas de áudio do computador (para ouvir na técnica). Vazio se o motor não tem.
     virtual QList<DeviceInfo> audioOutputDevices() const { return {}; }
     // Configurações › Áudio: saída de monitoramento, atraso e mono dos canais do mixer.
@@ -337,6 +387,14 @@ signals:
     void videoFormatChanged(const take::VideoFormat &format);
     // Processamento em vigor depois de setVideoProcessing (ou de um loadProject recusado).
     void videoProcessingChanged(const take::VideoProcessing &processing);
+    // MultiCorder gravando (algum arquivo ISO aberto) ou parado.
+    void isoRecordingStateChanged(bool active);
+    // O ISO de `input` não começou ou parou no meio (disco cheio, encoder recusou).
+    void isoRecordingFailed(int input, const QString &reason);
+    // Replay guardando os últimos segundos (true) ou desligado (false).
+    void replayBufferStateChanged(bool active);
+    void replaySaved(const QString &path);
+    void replayFailed(const QString &reason);
     // Falha que o operador precisa ver (ex.: câmera desconectada, transmissão caiu).
     void errorOccurred(const QString &message);
 };

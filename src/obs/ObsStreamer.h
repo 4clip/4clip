@@ -35,6 +35,7 @@ public:
     // Taxa de envio e quadros perdidos somados dos destinos no ar. Não é const: a taxa é a
     // diferença de bytes desde a chamada anterior (o ObsEngine chama uma vez por segundo).
     OutputStats stats();
+    bool active() const { return anyActive(); }
 
 private:
     struct Session;

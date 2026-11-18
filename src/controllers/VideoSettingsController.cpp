@@ -18,7 +18,7 @@ VideoSettingsController::VideoSettingsController(const Services &services, QObje
     // O motor diz o que ficou valendo (o pedido, ou o anterior quando recusa).
     connect(services.engine, &Engine::videoFormatChanged, this, &VideoSettingsController::reset);
     connect(services.engine, &Engine::videoProcessingChanged, this, &VideoSettingsController::resetProcessing);
-    connect(m_onAir, &OnAirWatch::onAirChanged, this, &VideoSettingsController::lockedChanged);
+    connect(m_onAir, &OnAirWatch::videoLockedChanged, this, &VideoSettingsController::lockedChanged);
 }
 
 void VideoSettingsController::reset(const VideoFormat &format)
@@ -74,7 +74,7 @@ QString VideoSettingsController::gpuName() const
 
 bool VideoSettingsController::locked() const
 {
-    return m_onAir->onAir();
+    return m_onAir->videoLocked();
 }
 
 void VideoSettingsController::setResolution(int width, int height)

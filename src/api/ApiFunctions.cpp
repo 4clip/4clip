@@ -4,8 +4,10 @@
 #include "InputModel.h"
 #include "Logging.h"
 #include "MediaController.h"
+#include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
+#include "ReplayController.h"
 #include "SwitcherController.h"
 
 namespace take {
@@ -14,6 +16,18 @@ namespace {
 
 const QString InputKey = QStringLiteral("input");
 const QString TransitionKey = QStringLiteral("transition");
+
+// Executa `action` e devolve a recusa que o controlador avisou (sinal failed) como erro.
+template<typename Controller>
+ApiResult refusalOf(Controller *controller, const std::function<void()> &action)
+{
+    QString refusal;
+    const QMetaObject::Connection watch = QObject::connect(
+        controller, &Controller::failed, controller, [&refusal](const QString &message) { refusal = message; });
+    action();
+    QObject::disconnect(watch);
+    return refusal.isEmpty() ? ApiResult::success() : ApiResult::failure(refusal);
+}
 
 } // namespace
 
@@ -33,6 +47,7 @@ ApiFunctions::ApiFunctions(ApiTargets targets)
     addOverlayFunctions();
     addOutputFunctions();
     addMediaFunctions();
+    addCaptureFunctions();
 }
 
 ApiResult ApiFunctions::execute(const QString &name, const ApiParams &params)
@@ -115,6 +130,26 @@ void ApiFunctions::addMediaFunctions()
 {
     add(QStringLiteral("NextItem"), [this](const ApiParams &p) { return stepItem(p, +1); });
     add(QStringLiteral("PreviousItem"), [this](const ApiParams &p) { return stepItem(p, -1); });
+}
+
+// Nomes do vMix para o MultiCorder; o vMix não tem "salvar replay" num passo só (marca entrada
+// e saída e exporta), então SaveReplay é do Take.
+void ApiFunctions::addCaptureFunctions()
+{
+    if (MultiCorderController *multiCorder = m_targets.multiCorder) {
+        add(QStringLiteral("StartMultiCorder"), [multiCorder](const ApiParams &) {
+            return refusalOf(multiCorder, [multiCorder] { multiCorder->start(); });
+        });
+        add(QStringLiteral("StopMultiCorder"), [multiCorder](const ApiParams &) {
+            multiCorder->stop();
+            return ApiResult::success();
+        });
+    }
+    if (ReplayController *replay = m_targets.replay) {
+        add(QStringLiteral("SaveReplay"), [replay](const ApiParams &) {
+            return refusalOf(replay, [replay] { replay->save(); });
+        });
+    }
 }
 
 ApiFunctions::InputParam ApiFunctions::inputParam(const ApiParams &params) const

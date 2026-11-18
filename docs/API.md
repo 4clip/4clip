@@ -84,6 +84,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
     "ftb": false,
     "recording": true,
     "streaming": false,
+    "multiCorder": false,
+    "replay": true,
     "inputs": [
       {"id": 1, "number": 1, "name": "Câmera Púlpito", "kind": "camera", "state": "program"},
       {"id": 2, "number": 2, "name": "Câmera Geral", "kind": "camera", "state": "off"}
@@ -97,6 +99,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   grade (1 = primeiro). `kind`: `camera`, `screen`, `network`, `video`, `image`, `list`,
   `slides`, `title`, `browser`, `plugin`.
 - `state` de cada input é o tally: `program` (no ar, inclusive como overlay), `preview` ou `off`.
+- `multiCorder`: o MultiCorder (um arquivo por input) está gravando. `replay`: o replay está
+  guardando os últimos segundos do program (dá para usar `SaveReplay`).
 
 ### 4. Eventos
 
@@ -114,9 +118,12 @@ Depois do `hello`, o Take empurra eventos sempre que algo muda de fato:
 | `ftb` | `{"active": true \| false}` (Fade to Black) |
 | `recording` | `{"active": true \| false}` |
 | `streaming` | `{"active": true \| false}` |
+| `multiCorder` | `{"active": true \| false}` |
+| `replay` | `{"active": true \| false}`: o replay começou ou parou de guardar os últimos segundos |
 | `inputs` | `{"inputs": [{"id", "number", "name", "kind"}]}`: a lista mudou (input novo, removido, renomeado, reordenado) |
 
-Gravar e transmitir mudam quando o motor confirma, não no instante do pedido.
+Gravar, transmitir, o MultiCorder e o replay mudam quando o motor confirma, não no instante do
+pedido.
 
 ### 5. Outras mensagens
 
@@ -257,8 +264,15 @@ program por engano.
 | `StopRecording` | | Para a gravação, **sem pedir confirmação** ao operador. |
 | `StartStreaming` | | Começa a transmitir. Falha se nenhum destino está pronto (ex.: sem chave). |
 | `StopStreaming` | | Para a transmissão, **sem pedir confirmação** ao operador. |
+| `StartMultiCorder` | | Começa o MultiCorder: cada input marcado em Configurações › Gravação num arquivo próprio (se já grava, nada muda). Falha sem inputs marcados ou sem pasta. |
+| `StopMultiCorder` | | Para o MultiCorder, **sem pedir confirmação** ao operador. A gravação do program continua. |
+| `SaveReplay` | | Grava os últimos segundos guardados pelo replay na pasta das gravações (como a tecla F9). Falha com o replay desligado ou com o replay anterior ainda sendo salvo. |
 | `NextItem` | `input` (opcional; padrão: o do program) | Próximo item da Lista ou próxima página dos Slides. |
 | `PreviousItem` | `input` (opcional; padrão: o do program) | Item ou página anterior. |
+
+`StartMultiCorder` e `StopMultiCorder` têm os nomes das funções do vMix. O vMix não tem um
+"salvar replay" de um passo só (lá se marca entrada e saída e se exporta), então `SaveReplay` é
+do Take.
 
 Durante uma transição automática, funções de transição e de troca de preview/program falham com
 "Aguarde: uma transição está em andamento." Tente de novo depois.

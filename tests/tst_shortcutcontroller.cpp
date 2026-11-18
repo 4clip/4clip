@@ -3,10 +3,12 @@
 #include "InputModel.h"
 #include "MediaController.h"
 #include "MemorySecretStore.h"
+#include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
 #include "ProjectSerializer.h"
 #include "RecordingController.h"
+#include "ReplayController.h"
 #include "ShortcutController.h"
 #include "ShortcutKeyFilter.h"
 #include "ShortcutRunner.h"
@@ -40,6 +42,8 @@ private:
     RecordingController *recording = nullptr;
     OutputController *output = nullptr;
     MediaController *media = nullptr;
+    MultiCorderController *multiCorder = nullptr;
+    ReplayController *replay = nullptr;
     ShortcutRunner *runner = nullptr;
     QSettings *settings = nullptr;
     ShortcutController *shortcuts = nullptr;
@@ -65,7 +69,9 @@ private slots:
         recording->update({{QStringLiteral("folder"), dir.path()}});
         output = new OutputController(engine, streaming, recording, this);
         media = new MediaController(engine, inputs, this);
-        runner = new ShortcutRunner({inputs, switcher, overlays, output, media}, this);
+        multiCorder = new MultiCorderController({engine, inputs, recording, output}, this);
+        replay = new ReplayController(engine, recording, this);
+        runner = new ShortcutRunner({inputs, switcher, overlays, output, media, nullptr, multiCorder, replay}, this);
         settings = new QSettings(dir.filePath(QStringLiteral("s%1.ini").arg(++settingsCount)), QSettings::IniFormat, this);
         shortcuts = makeController();
     }
@@ -74,6 +80,8 @@ private slots:
     {
         delete shortcuts;
         delete runner;
+        delete replay;
+        delete multiCorder;
         delete media;
         delete output;
         delete recording;
@@ -358,6 +366,39 @@ private slots:
     void reservedKeysAreReportedAsConflict()
     {
         QVERIFY(!shortcuts->conflictFor(QStringLiteral("Ctrl+S"), {}).isEmpty());
+    }
+
+    void f9SavesTheReplay()
+    {
+        QCOMPARE(shortcuts->keysFor(QStringLiteral("saveReplay")), ShortcutController::keysText(QStringLiteral("F9")));
+        recording->update({{QStringLiteral("replayEnabled"), true}});
+        QVERIFY(shortcuts->handleKey(QStringLiteral("F9")));
+        QCOMPARE(engine->replaySaves.size(), 1);
+    }
+
+    void multiCorderHasNoDefaultKeyAndStoppingAsksFirst()
+    {
+        QVERIFY(shortcuts->keysFor(QStringLiteral("toggleMultiCorder")).isEmpty());
+        multiCorder->setMarked(inputAt(0), true);
+        Shortcut toggle;
+        toggle.action = Shortcut::Action::ToggleMultiCorder;
+        QVERIFY(runner->run(toggle));
+        QVERIFY(multiCorder->active());
+        QSignalSpy asked(runner, &ShortcutRunner::stopConfirmationRequested);
+        QVERIFY(runner->run(toggle));
+        QCOMPARE(asked.size(), 1);
+        QCOMPARE(asked.first().first().toString(), QStringLiteral("multiCorder"));
+        QVERIFY(multiCorder->active());
+    }
+
+    void newFunctionsAppearInTheEditor()
+    {
+        QStringList names;
+        for (const QVariant &action : shortcuts->actions())
+            names.append(action.toMap().value(QStringLiteral("action")).toString());
+        QVERIFY(names.contains(QStringLiteral("saveReplay")));
+        QVERIFY(names.contains(QStringLiteral("toggleMultiCorder")));
+        QVERIFY(!names.contains(QStringLiteral("pluginAction")));
     }
 
     void keyEventsBecomePortableText()

@@ -33,6 +33,7 @@ class OutputController;
 class MediaController;
 class MediaPackController;
 class MissingMediaController;
+class MultiCorderController;
 class MultiviewController;
 class OnAirWatch;
 class OutputHealth;
@@ -45,6 +46,7 @@ class PresetsController;
 class PluginRegistry;
 class PerformanceStats;
 class RecordingController;
+class ReplayController;
 class ScreenList;
 class SecretStore;
 class SleepInhibitor;
@@ -67,6 +69,7 @@ class WorkspaceController;
 //   App.switcher  preview, program, transições, FTB
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
+//   App.multiCorder / App.replay  MultiCorder (ISO por input) e replay (últimos segundos)
 //   App.externalOutputs / App.multiview  saídas externas (telão, NDI) e multiview
 //   App.stats     FPS, render, CPU, GPU
 //   App.shortcuts atalhos de teclado (gerais e do preset)
@@ -98,6 +101,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("LanguageController.h")
     Q_MOC_INCLUDE("OutputController.h")
     Q_MOC_INCLUDE("ExternalOutputController.h")
+    Q_MOC_INCLUDE("MultiCorderController.h")
     Q_MOC_INCLUDE("MultiviewController.h")
     Q_MOC_INCLUDE("OverlayController.h")
     Q_MOC_INCLUDE("MediaController.h")
@@ -111,6 +115,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("PresetsController.h")
     Q_MOC_INCLUDE("PluginRegistry.h")
     Q_MOC_INCLUDE("RecordingController.h")
+    Q_MOC_INCLUDE("ReplayController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
     Q_MOC_INCLUDE("WorkspaceController.h")
@@ -133,6 +138,8 @@ class AppController : public QObject
     Q_PROPERTY(take::SwitcherController *switcher READ switcher CONSTANT)
     Q_PROPERTY(take::OverlayController *overlays READ overlays CONSTANT)
     Q_PROPERTY(take::OutputController *output READ output CONSTANT)
+    Q_PROPERTY(take::MultiCorderController *multiCorder READ multiCorder CONSTANT)
+    Q_PROPERTY(take::ReplayController *replay READ replay CONSTANT)
     Q_PROPERTY(take::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
     Q_PROPERTY(take::MultiviewController *multiview READ multiview CONSTANT)
     Q_PROPERTY(take::StreamingController *streaming READ streaming CONSTANT)
@@ -157,6 +164,8 @@ class AppController : public QObject
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
+    // Aviso curto que não é falha ("Replay salvo: arquivo.mp4"); some sozinho na tela.
+    Q_PROPERTY(QString notice READ notice NOTIFY noticeChanged)
 
     // Aba atual (chave da aba; vazio = "Todos") e texto da busca da grade.
     Q_PROPERTY(QString currentGroup READ currentGroup WRITE setCurrentGroup NOTIFY currentGroupChanged)
@@ -194,6 +203,8 @@ public:
     SwitcherController *switcher() const { return m_switcher; }
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
+    MultiCorderController *multiCorder() const { return m_multiCorder; }
+    ReplayController *replay() const { return m_replay; }
     ExternalOutputController *externalOutputs() const { return m_externalOutputs; }
     MultiviewController *multiview() const { return m_multiview; }
     StreamingController *streaming() const { return m_streaming; }
@@ -219,6 +230,9 @@ public:
     QString lastError() const { return m_lastError; }
     void showError(const QString &message);
     Q_INVOKABLE void dismissError();
+    QString notice() const { return m_notice; }
+    void showNotice(const QString &message);
+    Q_INVOKABLE void dismissNotice();
 
     QString currentGroup() const { return m_currentGroup; }
     void setCurrentGroup(const QString &groupKey);
@@ -231,6 +245,7 @@ signals:
     void currentGroupChanged();
     void searchTextChanged();
     void lastErrorChanged();
+    void noticeChanged();
     void languageChanged();
 
 private:
@@ -254,6 +269,8 @@ private:
     StreamingController *m_streaming = nullptr;
     RecordingController *m_recording = nullptr;
     OutputController *m_output = nullptr;
+    MultiCorderController *m_multiCorder = nullptr;
+    ReplayController *m_replay = nullptr;
     ScreenList *m_screens = nullptr;
     ExternalOutputController *m_externalOutputs = nullptr;
     MultiviewController *m_multiview = nullptr;
@@ -291,6 +308,7 @@ private:
     QString m_currentGroup;
     QString m_searchText;
     QString m_lastError;
+    QString m_notice;
 };
 
 } // namespace take

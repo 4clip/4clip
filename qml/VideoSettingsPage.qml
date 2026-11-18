@@ -68,7 +68,7 @@ ColumnLayout {
     Text {
         Layout.fillWidth: true
         visible: page.video.locked
-        text: qsTr("Pare a gravação, a transmissão, o telão e as saídas externas para trocar o formato.")
+        text: qsTr("Pare a gravação, a transmissão, o MultiCorder, o telão e as saídas externas para trocar o formato.")
         color: Theme.warning
         font.family: Theme.sans
         font.pixelSize: 13

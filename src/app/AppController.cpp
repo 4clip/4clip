@@ -19,6 +19,7 @@
 #include "MediaController.h"
 #include "MediaPackController.h"
 #include "MissingMediaController.h"
+#include "MultiCorderController.h"
 #include "MultiviewController.h"
 #include "OnAirWatch.h"
 #include "OutputHealth.h"
@@ -30,6 +31,7 @@
 #include "PresetsController.h"
 #include "PluginRegistry.h"
 #include "RecordingController.h"
+#include "ReplayController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
 #include "SecretStore.h"
@@ -91,6 +93,8 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_streaming(new StreamingController(m_secrets.get(), this))
     , m_recording(new RecordingController([this] { return m_projectName; }, {}, this))
     , m_output(new OutputController(engine, m_streaming, m_recording, this))
+    , m_multiCorder(new MultiCorderController({engine, m_inputs, m_recording, m_output}, this))
+    , m_replay(new ReplayController(engine, m_recording, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
@@ -109,7 +113,8 @@ AppController::AppController(Engine *engine, QObject *parent)
                                        }},
                                       this))
     , m_language(new LanguageController(QStringLiteral(":/i18n"), m_settings, this))
-    , m_shortcutRunner(new ShortcutRunner({m_inputs, m_switcher, m_overlays, m_output, m_media}, this))
+    , m_shortcutRunner(
+          new ShortcutRunner({m_inputs, m_switcher, m_overlays, m_output, m_media, nullptr, m_multiCorder, m_replay}, this))
     , m_shortcuts(new ShortcutController(m_settings, m_inputs, m_shortcutRunner, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))
@@ -122,14 +127,16 @@ AppController::AppController(Engine *engine, QObject *parent)
     // Depois das saídas externas: o formato fica travado com elas no ar, e fechar o Take com
     // elas ligadas pergunta antes. Um só "algo no ar" para as duas regras.
     m_onAir = new OnAirWatch(m_output, m_externalOutputs, this);
+    m_onAir->watchMultiCorder(m_multiCorder);
     m_videoSettings = new VideoSettingsController({engine, m_inputs, m_onAir}, this);
     connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
     createPreferences();
     createPresetMedia(engine);
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
-    m_api = new ApiController({m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media}},
-                              this);
+    m_api = new ApiController(
+        {m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay}},
+        this);
     createWebhooks(engine);
 
     // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra.
@@ -149,6 +156,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     });
     connect(m_output, &OutputController::failed, this, &AppController::showError);
     connect(m_recording, &RecordingController::failed, this, &AppController::showError);
+    connect(m_multiCorder, &MultiCorderController::failed, this, &AppController::showError);
+    connect(m_replay, &ReplayController::failed, this, &AppController::showError);
+    connect(m_replay, &ReplayController::saved, this, &AppController::showNotice);
 
     // Textos traduzidos no C++ e lidos pelo QML precisam avisar quando o idioma muda.
     connect(m_language, &LanguageController::changed, this, [this] {
@@ -202,11 +212,11 @@ void AppController::openProject(const Project &project)
     m_groups->setGroups(project.groups);
     m_audio->setChannels(project.audioChannels);
     m_streaming->reset(project.streaming);
-    m_recording->reset(project.recording);
     m_rundown->reset(project.rundown);
     m_workspace->reset(project.layout);
     m_shortcuts->reset(project.shortcuts);
     m_engine->loadProject(project);
+    m_recording->reset(project.recording); // depois do motor: o replay do preset liga no vídeo novo
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
     m_overlays->reset(project.overlays);
@@ -338,6 +348,21 @@ void AppController::showError(const QString &message)
     qCWarning(lcEngine).noquote() << message;
     m_lastError = message;
     emit lastErrorChanged();
+}
+
+void AppController::showNotice(const QString &message)
+{
+    qCInfo(lcApp).noquote() << message;
+    m_notice = message;
+    emit noticeChanged();
+}
+
+void AppController::dismissNotice()
+{
+    if (m_notice.isEmpty())
+        return;
+    m_notice.clear();
+    emit noticeChanged();
 }
 
 void AppController::dismissError()

@@ -25,7 +25,7 @@ public:
     void loadProject(const Project &project) override;
     void addInput(const Input &input) override { trackSequence(input); }
     void updateInput(const Input &input) override { trackSequence(input); }
-    void removeInput(InputId input) override { m_sequences.remove(input); }
+    void removeInput(InputId input) override;
     void stepSequence(InputId input, int delta) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
     QList<DeviceInfo> audioOutputDevices() const override;
@@ -38,6 +38,13 @@ public:
     // Sem saídas reais: confirma o pedido na hora.
     void setRecording(bool on) override { emit recordingStateChanged(on); }
     void setStreaming(bool on) override { emit streamingStateChanged(on); }
+    // MultiCorder e replay só de estado: nenhum arquivo é criado (o replay "salvo" avisa o
+    // caminho pedido, para a interface mostrar o aviso).
+    void startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &) override;
+    void stopIsoRecording() override;
+    void startReplayBuffer(int, const OutputEncoding &) override { setReplayBuffer(true); }
+    void stopReplayBuffer() override { setReplayBuffer(false); }
+    void saveReplay(const QString &path) override;
     // NDI e câmera virtual "funcionam" (confirmados logo depois); placa SDI não há.
     bool supportsEngineOutput(EngineOutputKind kind) const override;
     void startEngineOutput(int slot, const EngineOutputRequest &request) override;
@@ -48,6 +55,7 @@ public:
 private:
     // Lista e Slides: só a posição (sem mídia de verdade), para a interface funcionar.
     void trackSequence(const Input &input);
+    void setReplayBuffer(bool on);
     void tickTransition();
     void tickStats();
     void tickAudio();
@@ -64,6 +72,8 @@ private:
     QTimer m_audioTimer;
     QElapsedTimer m_transitionClock;
     int m_transitionMs = 0;
+    bool m_replayBuffer = false;
+    QList<InputId> m_isoInputs; // inputs com ISO gravando (só o estado)
     QList<Meter> m_meters;
     QHash<InputId, SequenceCursor> m_sequences;
 };

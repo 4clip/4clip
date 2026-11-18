@@ -72,6 +72,27 @@ public:
     }
     void setStreamTargets(const QList<StreamTarget> &targets) override { streamTargets = targets; }
     void setRecordingTarget(const RecordingTarget &target) override { recordingTarget = target; }
+    void startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &encoding) override
+    {
+        isoStarts.append({targets, encoding});
+        if (acceptOutputs)
+            emit isoRecordingStateChanged(true);
+    }
+    void stopIsoRecording() override
+    {
+        ++isoStops;
+        emit isoRecordingStateChanged(false);
+    }
+    void startReplayBuffer(int seconds, const OutputEncoding &encoding) override
+    {
+        replayStarts.append({seconds, encoding});
+        if (acceptOutputs)
+            emit replayBufferStateChanged(true);
+    }
+    // Como na libobs, o desligado chega depois (o teste chama confirmReplayStopped).
+    void stopReplayBuffer() override { ++replayStops; }
+    void confirmReplayStopped() { emit replayBufferStateChanged(false); }
+    void saveReplay(const QString &path) override { replaySaves.append(path); }
 
     bool supportsDisplays() const override { return displays; }
     DisplayId createDisplay(WId, QSize, DisplayTarget) override
@@ -160,6 +181,11 @@ public:
     bool recording = false;
     bool streaming = false;
     QList<StreamTarget> streamTargets;
+    QList<QPair<QList<IsoTarget>, OutputEncoding>> isoStarts;
+    int isoStops = 0;
+    QList<QPair<int, OutputEncoding>> replayStarts;
+    int replayStops = 0;
+    QStringList replaySaves;
     RecordingTarget recordingTarget;
     bool displays = false; // true: finge desenhar em janelas nativas
     DisplayId lastDisplay = NoDisplay;

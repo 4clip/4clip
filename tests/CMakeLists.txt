@@ -53,6 +53,9 @@ take_add_test(tst_webhooks)
 take_add_test(tst_webhookdelivery)
 take_add_test(tst_webhookevents)
 take_add_test(tst_webhookreliability)
+take_add_test(tst_multicorder)
+take_add_test(tst_multicorderedges)
+take_add_test(tst_replaycontroller)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller
@@ -68,6 +71,17 @@ qt_add_resources(tst_languagecontroller "test_translations"
 # Build com libobs: o .app precisa levar os programas auxiliares da libobs (gravar usa o
 # obs-ffmpeg-mux). Falha se o empacotamento deixar algum de fora.
 if(TAKE_WITH_LIBOBS)
+    # MultiCorder e replay com a libobs de verdade: o teste é um .app com a libobs dentro
+    # (Contents/Frameworks, PlugIns e o obs-ffmpeg-mux), como o Take. Pula se ela não iniciar.
+    qt_add_executable(tst_obscaptures MACOSX_BUNDLE tst_obscaptures.cpp)
+    target_link_libraries(tst_obscaptures PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obscaptures)
+    take_bundle_libobs(tst_obscaptures)
+    add_test(NAME tst_obscaptures COMMAND tst_obscaptures)
+    # CFFIXED_USER_HOME: as pastas "do usuário" (configuração dos módulos da libobs) ficam no build.
+    set_tests_properties(tst_obscaptures PROPERTIES TIMEOUT 120 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
     foreach(helper IN LISTS TAKE_OBS_HELPERS)
         add_test(NAME bundle_has_${helper}
                  COMMAND test -x "$<TARGET_BUNDLE_CONTENT_DIR:take>/MacOS/${helper}")

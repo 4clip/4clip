@@ -229,6 +229,7 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     result.audio = AudioSettings::fromMap(root.value(QStringLiteral("audioSettings")).toObject().toVariantMap());
     result.streaming = StreamSettings::fromMap(root.value(QStringLiteral("streaming")).toObject().toVariantMap());
     result.recording = RecordingSettings::fromMap(root.value(QStringLiteral("recording")).toObject().toVariantMap());
+    result.recording.multiCorder.keepOnly(result.inputs); // ISO de input que não abriu sai da lista
     result.rundown = Rundown::fromMap(root.value(QStringLiteral("rundown")).toObject().toVariantMap());
     result.layout = WorkspaceLayout::fromMap(root.value(QStringLiteral("layout")).toObject().toVariantMap());
     result.outputs = OutputSettings::fromMap(root.value(QStringLiteral("outputs")).toObject().toVariantMap());

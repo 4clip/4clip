@@ -18,9 +18,11 @@ class ApiState : public QObject
 public:
     explicit ApiState(ApiTargets targets, QObject *parent = nullptr);
 
-    // {program, preview, overlays[4], ftb, recording, streaming, inputs:[{id, number, name, kind, state}]}
+    // {program, preview, overlays[4], ftb, recording, streaming, multiCorder, replay,
+    //  inputs:[{id, number, name, kind, state}]} (multiCorder e replay só com os controladores)
     QJsonObject state() const;
-    // Nomes dos eventos: program, preview, overlays, ftb, recording, streaming, inputs.
+    // Nomes dos eventos: program, preview, overlays, ftb, recording, streaming, multiCorder,
+    // replay, inputs.
     static QStringList eventNames();
 
 signals:
@@ -45,6 +47,9 @@ private:
     QJsonObject ftbData() const;
     QJsonObject recordingData() const;
     QJsonObject streamingData() const;
+    QJsonObject multiCorderData() const;
+    QJsonObject replayData() const;
+    void watchCaptures();
     QJsonObject inputsData() const;
     QJsonValue overlayList() const;
     // {id, number, name, kind} do input na linha `row` da grade.

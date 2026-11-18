@@ -5,6 +5,7 @@
 
 #include <QDateTime>
 #include <QObject>
+#include <QSet>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -27,8 +28,13 @@ class RecordingController : public QObject
     Q_PROPERTY(QString example READ example NOTIFY changed)
     Q_PROPERTY(bool proResOnlyMov READ proResOnlyMov NOTIFY changed)
     Q_PROPERTY(double gigabytesPerHour READ gigabytesPerHour NOTIFY changed)
-    // {available, freeGigabytes, totalGigabytes, hours, volume}; hours = horas de gravação que
-    // cabem. available = false quando a pasta não existe e não dá para criá-la (ex.: disco
+    // MultiCorder: GB/h de cada input marcado e de todos; program + MultiCorder.
+    Q_PROPERTY(double isoGigabytesPerInput READ isoGigabytesPerInput NOTIFY changed)
+    Q_PROPERTY(double isoGigabytesPerHour READ isoGigabytesPerHour NOTIFY changed)
+    Q_PROPERTY(double totalGigabytesPerHour READ totalGigabytesPerHour NOTIFY changed)
+    // {available, freeGigabytes, totalGigabytes, hours, level, volume}; hours = horas de
+    // gravação (program + MultiCorder) que cabem; level: "low" (< 4 h), "some" (< 12 h) ou
+    // "plenty". available = false quando a pasta não existe e não dá para criá-la (ex.: disco
     // externo desconectado); aí os números não valem.
     Q_PROPERTY(QVariantMap disk READ disk NOTIFY changed)
     // [{name, path}] das últimas gravações na pasta.
@@ -49,11 +55,17 @@ public:
     QString example() const;
     bool proResOnlyMov() const { return m_settings.codec() == RecordingSettings::Codec::ProRes; }
     double gigabytesPerHour() const { return m_settings.gigabytesPerHour(); }
+    double isoGigabytesPerInput() const { return m_settings.isoGigabytesPerInput(); }
+    double isoGigabytesPerHour() const { return m_settings.isoGigabytesPerHour(); }
+    double totalGigabytesPerHour() const { return m_settings.totalGigabytesPerHour(); }
+    // "low", "some" ou "plenty" para `hours` horas de gravação livres.
+    static QString diskLevel(double hours);
     QVariantMap disk() const;
     QVariantList recent() const;
 
     // Troca os campos presentes em `fields` (os de RecordingSettings::toMap).
     Q_INVOKABLE void update(const QVariantMap &fields);
+    void setMultiCorder(const MultiCorderSettings &multiCorder);
     // A pasta e o disco podem ter mudado fora do Take (gravação nova, disco cheio).
     Q_INVOKABLE void refresh() { emit changed(); }
     // Abre a pasta das gravações no Finder (criando-a, se faltar). false se não deu.
@@ -65,13 +77,27 @@ public:
     // Destino da próxima gravação. Vazio (path) se a pasta não pode ser criada; o motivo
     // vai em `error`.
     RecordingTarget target(QString *error) const;
+    // Caminho livre na pasta das gravações para um arquivo do padrão de nome (program, ISO ou
+    // replay), com a hora de agora. Vazio se a pasta não pode ser criada (motivo em `error`).
+    // `reserved`: caminhos já escolhidos para arquivos que o motor ainda vai criar (os ISOs de
+    // uma mesma partida), tratados como ocupados.
+    QString filePath(const RecordingSettings::FileNaming &naming, QString *error,
+                     const QSet<QString> &reserved = {}) const;
+    QString presetName() const { return m_presetName(); }
+    // Codec e taxas dos arquivos ISO e do replay (o replay segue a gravação do program).
+    OutputEncoding isoEncoding() const;
+    OutputEncoding programEncoding() const;
 
 signals:
     void changed();
     void failed(const QString &message);
 
 private:
-    QString freePath(const QString &folder, const QString &fileName) const;
+    // Escolhe o caminho e deixa em `naming` o {contador} usado.
+    QString choosePath(RecordingSettings::FileNaming &naming, QString *error, const QSet<QString> &reserved) const;
+    static QString freePath(const QString &folder, const QString &fileName, const QSet<QString> &reserved);
+    QString countedPath(const QString &folder, RecordingSettings::FileNaming &naming, const QDateTime &when,
+                        const QSet<QString> &reserved) const;
 
     std::function<QString()> m_presetName;
     Clock m_clock;

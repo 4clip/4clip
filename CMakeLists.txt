@@ -157,10 +157,16 @@ qt_add_qml_module(takeui
         qml/StreamQualityChoice.qml
         qml/StreamingPage.qml
         qml/StreamingUsage.qml
+        qml/NoticeBanner.qml
         qml/RecordingDiskCard.qml
+        qml/RecordingDiskEstimate.qml
         qml/RecordingFileFields.qml
+        qml/RecordingIsoCard.qml
+        qml/RecordingIsoRow.qml
         qml/RecordingPage.qml
+        qml/RecordingReplayCard.qml
         qml/RecordingSplitField.qml
+        qml/StopConfirmations.qml
         qml/TabEditor.qml
         qml/TabIdentityFields.qml
         qml/TabMembers.qml
@@ -247,6 +253,8 @@ qt_add_qml_module(takeui
         src/core/RundownTime.h
         src/core/Rundown.cpp
         src/core/Rundown.h
+        src/core/MultiCorderSettings.cpp
+        src/core/MultiCorderSettings.h
         src/core/RecordingSettings.cpp
         src/core/RecordingSettings.h
         src/core/StreamDestination.cpp
@@ -364,8 +372,12 @@ qt_add_qml_module(takeui
         src/controllers/SwitcherController.cpp
         src/controllers/PresetsController.cpp
         src/controllers/PresetsController.h
+        src/controllers/MultiCorderController.cpp
+        src/controllers/MultiCorderController.h
         src/controllers/RecordingController.cpp
         src/controllers/RecordingController.h
+        src/controllers/ReplayController.cpp
+        src/controllers/ReplayController.h
         src/controllers/StreamingController.cpp
         src/controllers/StreamingController.h
         src/controllers/SwitcherController.h
@@ -548,10 +560,13 @@ if(TAKE_WITH_LIBOBS)
         src/obs/MacDevices.cpp
         src/obs/ObsAudioFilters.cpp
         src/obs/ObsAudioMixer.cpp
+        src/obs/ObsDeviceGate.cpp
         src/obs/ObsDisplays.cpp
+        src/obs/ObsEncoders.cpp
         src/obs/ObsEngine.cpp
         src/obs/ObsImageFilters.cpp
         src/obs/ObsInputScenes.cpp
+        src/obs/ObsIsoRecorder.cpp
         src/obs/ObsLayerStack.cpp
         src/obs/ObsLayout.cpp
         src/obs/ObsScaleFilter.cpp
@@ -559,7 +574,10 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsLoudness.cpp
         src/obs/ObsPlacement.cpp
         src/obs/ObsProgramBus.cpp
+        src/obs/ObsProgramEncoders.cpp
         src/obs/ObsRecorder.cpp
+        src/obs/ObsReplayBuffer.cpp
+        src/obs/ObsVideoReset.cpp
         src/obs/ObsRuntime.cpp
         src/obs/ObsSequencePlayer.cpp
         src/obs/ObsSourceFactory.cpp
@@ -571,10 +589,13 @@ if(TAKE_WITH_LIBOBS)
         src/obs/MacDevices.h
         src/obs/ObsAudioFilters.h
         src/obs/ObsAudioMixer.h
+        src/obs/ObsDeviceGate.h
         src/obs/ObsDisplays.h
+        src/obs/ObsEncoders.h
         src/obs/ObsEngine.h
         src/obs/ObsImageFilters.h
         src/obs/ObsInputScenes.h
+        src/obs/ObsIsoRecorder.h
         src/obs/ObsLayerStack.h
         src/obs/ObsLayout.h
         src/obs/ObsScaleFilter.h
@@ -582,7 +603,10 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsLoudness.h
         src/obs/ObsPlacement.h
         src/obs/ObsProgramBus.h
+        src/obs/ObsProgramEncoders.h
         src/obs/ObsRecorder.h
+        src/obs/ObsReplayBuffer.h
+        src/obs/ObsVideoReset.h
         src/obs/ObsRuntime.h
         src/obs/ObsSequencePlayer.h
         src/obs/ObsSourceFactory.h

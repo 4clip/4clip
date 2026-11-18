@@ -71,8 +71,10 @@ QVariantList ShortcutController::shortcuts() const
 QVariantList ShortcutController::actions() const
 {
     QVariantList list;
-    for (int value = int(Shortcut::Action::Cut); value <= int(Shortcut::Action::ShowShortcuts); ++value) {
+    for (int value = int(Shortcut::Action::Cut); value <= int(Shortcut::Action::ToggleMultiCorder); ++value) {
         const auto action = static_cast<Shortcut::Action>(value);
+        if (action == Shortcut::Action::PluginAction)
+            continue; // cada ação de plugin entra com a própria chave (appendPluginActions)
         list.append(QVariantMap{
             {QStringLiteral("action"), Shortcut::actionName(action)},
             {QStringLiteral("label"), actionLabel(action)},
@@ -380,6 +382,8 @@ QString ShortcutController::actionLabel(Shortcut::Action action)
     case Shortcut::Action::ToggleStreaming: return tr("Transmitir / encerrar");
     case Shortcut::Action::ShowShortcuts: return tr("Mostrar os atalhos");
     case Shortcut::Action::PluginAction: return tr("Ação de plugin");
+    case Shortcut::Action::SaveReplay: return tr("Salvar replay");
+    case Shortcut::Action::ToggleMultiCorder: return tr("Ligar/desligar MultiCorder");
     }
     return {};
 }

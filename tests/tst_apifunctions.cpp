@@ -7,9 +7,11 @@
 #include "InputModel.h"
 #include "MediaController.h"
 #include "MemorySecretStore.h"
+#include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
 #include "RecordingController.h"
+#include "ReplayController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
 
@@ -39,10 +41,12 @@ private:
     RecordingController *recording = nullptr;
     OutputController *output = nullptr;
     MediaController *media = nullptr;
+    MultiCorderController *multiCorder = nullptr;
+    ReplayController *replay = nullptr;
     ApiFunctions *functions = nullptr;
     ApiState *state = nullptr;
 
-    ApiTargets targets() const { return {inputs, switcher, overlays, output, media}; }
+    ApiTargets targets() const { return {inputs, switcher, overlays, output, media, multiCorder, replay}; }
 
     ApiResult run(const QString &name, const ApiParams &params = {}) { return functions->execute(name, params); }
     ApiResult runWithInput(const QString &name, const QString &input) { return run(name, {{QStringLiteral("input"), input}}); }
@@ -71,6 +75,8 @@ private slots:
         recording->update({{QStringLiteral("folder"), dir.path()}});
         output = new OutputController(engine, streaming, recording, this);
         media = new MediaController(engine, inputs, this);
+        multiCorder = new MultiCorderController({engine, inputs, recording, output}, this);
+        replay = new ReplayController(engine, recording, this);
         functions = new ApiFunctions(targets());
         state = new ApiState(targets(), this);
     }
@@ -79,6 +85,8 @@ private slots:
     {
         delete state;
         delete functions;
+        delete replay;
+        delete multiCorder;
         delete media;
         delete output;
         delete recording;
@@ -270,6 +278,37 @@ private slots:
         runWithInput(QStringLiteral("CutDirect"), QStringLiteral("8"));
         QVERIFY(run(QStringLiteral("NextItem")).ok);
         QCOMPARE(engine->sequenceSteps.constLast(), qMakePair(8, +1));
+    }
+
+    void multiCorderStartsStopsAndExplainsRefusal()
+    {
+        ApiResult result = run(QStringLiteral("StartMultiCorder"));
+        QVERIFY(!result.ok);
+        QVERIFY(result.error.contains(QStringLiteral("MultiCorder")));
+        multiCorder->setMarked(1, true);
+        QVERIFY(run(QStringLiteral("startmulticorder")).ok);
+        QVERIFY(multiCorder->active());
+        QCOMPARE(state->state().value(QStringLiteral("multiCorder")).toBool(), true);
+        QVERIFY(run(QStringLiteral("StopMultiCorder")).ok);
+        QVERIFY(!multiCorder->active());
+    }
+
+    void saveReplayNeedsTheBuffer()
+    {
+        QVERIFY(!run(QStringLiteral("SaveReplay")).ok);
+        recording->update({{QStringLiteral("replayEnabled"), true}});
+        QCOMPARE(state->state().value(QStringLiteral("replay")).toBool(), true);
+        QVERIFY(run(QStringLiteral("SaveReplay")).ok);
+        QCOMPARE(engine->replaySaves.size(), 1);
+    }
+
+    void multiCorderAndReplayEvents()
+    {
+        QSignalSpy spy(state, &ApiState::eventOccurred);
+        recording->update({{QStringLiteral("replayEnabled"), true}});
+        multiCorder->setMarked(1, true);
+        run(QStringLiteral("StartMultiCorder"));
+        QCOMPARE(eventNames(spy), (QStringList{QStringLiteral("replay"), QStringLiteral("multiCorder")}));
     }
 
     void stateDescribesTheSwitcher()

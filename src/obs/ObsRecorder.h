@@ -10,7 +10,9 @@
 
 namespace take {
 
-// Gravação do program em arquivo (encoder de vídeo + AAC + ffmpeg_muxer).
+class ObsProgramEncoders;
+
+// Gravação do program em arquivo (encoders do program + ffmpeg_muxer).
 class ObsRecorder
 {
 public:
@@ -18,7 +20,7 @@ public:
     // `error` vem preenchido quando a gravação parou por falha.
     using StateCallback = std::function<void(bool active, const QString &error)>;
 
-    explicit ObsRecorder(StateCallback onState);
+    ObsRecorder(ObsProgramEncoders &encoders, StateCallback onState);
     ~ObsRecorder();
     ObsRecorder(const ObsRecorder &) = delete;
     ObsRecorder &operator=(const ObsRecorder &) = delete;
@@ -33,15 +35,11 @@ private:
 
     bool prepareEncoders(const RecordingTarget &target, QString *error);
     void configureMuxer(const RecordingTarget &target);
-    static QString encoderFor(RecordingTarget::Codec codec);
-    static QString firstEncoder(std::initializer_list<const char *> candidates);
 
+    ObsProgramEncoders &m_encoders;
     OBSOutputAutoRelease m_output;
-    OBSEncoderAutoRelease m_video;
-    OBSEncoderAutoRelease m_audio;
-    // Encoder de vídeo atual foi criado para este codec e taxa; mudou, cria outro.
-    RecordingTarget::Codec m_codec = RecordingTarget::Codec::H264;
-    int m_videoKbps = 0;
+    OBSEncoder m_video; // os do program (ObsProgramEncoders), pegos a cada início
+    OBSEncoder m_audio;
     StateCallback m_onState;
 };
 

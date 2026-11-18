@@ -31,15 +31,22 @@ int clampToInt(int64_t ms)
 } // namespace
 
 std::vector<ObsMediaMonitor::Report> ObsMediaMonitor::poll(
-    const std::vector<std::pair<InputId, obs_source_t *>> &sources) const
+    const std::vector<std::pair<InputId, obs_source_t *>> &sources)
 {
     std::vector<Report> reports;
     reports.reserve(sources.size());
+    QSet<InputId> withMedia;
     for (const auto &[input, source] : sources) {
+        withMedia.insert(input);
         reports.push_back({input, clampToInt(obs_source_media_get_time(source)),
                            clampToInt(obs_source_media_get_duration(source)),
                            toMediaState(obs_source_media_get_state(source))});
     }
+    for (InputId input : std::as_const(m_withMedia)) {
+        if (!withMedia.contains(input))
+            reports.push_back({input, 0, 0, MediaState::None});
+    }
+    m_withMedia = withMedia;
     return reports;
 }
 

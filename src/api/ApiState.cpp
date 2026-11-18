@@ -2,8 +2,10 @@
 
 #include "ApiInputs.h"
 #include "InputModel.h"
+#include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
+#include "ReplayController.h"
 #include "SwitcherController.h"
 
 #include <QJsonArray>
@@ -41,6 +43,8 @@ const QList<ApiState::Event> &ApiState::events()
         {QStringLiteral("ftb"), &ApiState::ftbData},
         {QStringLiteral("recording"), &ApiState::recordingData},
         {QStringLiteral("streaming"), &ApiState::streamingData},
+        {QStringLiteral("multiCorder"), &ApiState::multiCorderData},
+        {QStringLiteral("replay"), &ApiState::replayData},
         {QStringLiteral("inputs"), &ApiState::inputsData},
     };
     return table;
@@ -62,7 +66,7 @@ QJsonObject ApiState::state() const
         input.insert(StateKey, tally(m_targets.inputs->inputs().at(row).id));
         inputs.append(input);
     }
-    return {
+    QJsonObject json{
         {QStringLiteral("program"), ApiInputs::reference(*m_targets.inputs, m_targets.switcher->programId())},
         {QStringLiteral("preview"), ApiInputs::reference(*m_targets.inputs, m_targets.switcher->previewId())},
         {QStringLiteral("overlays"), overlayList()},
@@ -71,6 +75,11 @@ QJsonObject ApiState::state() const
         {QStringLiteral("streaming"), m_targets.output->streaming()},
         {InputsKey, inputs},
     };
+    if (m_targets.multiCorder)
+        json.insert(QStringLiteral("multiCorder"), m_targets.multiCorder->active());
+    if (m_targets.replay)
+        json.insert(QStringLiteral("replay"), m_targets.replay->active());
+    return json;
 }
 
 QJsonObject ApiState::inputAt(int row) const
@@ -93,6 +102,15 @@ void ApiState::watchControllers()
     connect(m_targets.overlays, &OverlayController::channelsChanged, this, &ApiState::refresh);
     connect(m_targets.output, &OutputController::recordingChanged, this, &ApiState::refresh);
     connect(m_targets.output, &OutputController::streamingChanged, this, &ApiState::refresh);
+    watchCaptures();
+}
+
+void ApiState::watchCaptures()
+{
+    if (m_targets.multiCorder)
+        connect(m_targets.multiCorder, &MultiCorderController::activeChanged, this, &ApiState::refresh);
+    if (m_targets.replay)
+        connect(m_targets.replay, &ReplayController::activeChanged, this, &ApiState::refresh);
 }
 
 // Só o que a API mostra (nome, número, tipo). Posição de mídia muda várias vezes por segundo
@@ -153,6 +171,16 @@ QJsonObject ApiState::recordingData() const
 QJsonObject ApiState::streamingData() const
 {
     return {{ActiveKey, m_targets.output->streaming()}};
+}
+
+QJsonObject ApiState::multiCorderData() const
+{
+    return {{ActiveKey, m_targets.multiCorder && m_targets.multiCorder->active()}};
+}
+
+QJsonObject ApiState::replayData() const
+{
+    return {{ActiveKey, m_targets.replay && m_targets.replay->active()}};
 }
 
 // O tally de cada input vem nos eventos program/preview/overlays; aqui só a lista em si.

@@ -16,6 +16,7 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
+#include <QQuickItem>
 #include <QQuickWindow>
 #include <QTimer>
 #include <QtQml/qqmlextensionplugin.h>
@@ -55,6 +56,18 @@ void loadInterface(QQmlApplicationEngine &qml)
     qml.loadFromModule("TakeUi", "Main");
 }
 
+// Ferramenta de desenvolvimento: rola as áreas roláveis visíveis (páginas das Configurações) até
+// `offset` px, para capturar o fim de uma página maior que a janela (TAKE_SCREENSHOT_SCROLL).
+void scrollFlickables(QQuickItem *item, qreal offset)
+{
+    for (QQuickItem *child : item->childItems()) {
+        const qreal room = child->property("contentHeight").toReal() - child->height();
+        if (child->isVisible() && child->inherits("QQuickFlickable") && room > 1)
+            child->setProperty("contentY", qMin(offset, room));
+        scrollFlickables(child, offset);
+    }
+}
+
 // Ferramenta de desenvolvimento: com TAKE_SCREENSHOT=arquivo.png, salva a janela principal
 // e fecha. Serve para comparar com o mockup e para checagens visuais automáticas.
 void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
@@ -69,6 +82,8 @@ void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
 
     constexpr int SettleMs = 1500; // tempo para layouts, fontes e primeiras medições
     QTimer::singleShot(SettleMs, window, [window, path] {
+        if (qEnvironmentVariableIsSet("TAKE_SCREENSHOT_SCROLL"))
+            scrollFlickables(window->contentItem(), qEnvironmentVariableIntValue("TAKE_SCREENSHOT_SCROLL"));
         bool saved = window->grabWindow().save(path);
         // Outras janelas abertas (ex.: a janela de um plugin) vão para <arquivo>-2.png, -3.png...
         int extra = 1;

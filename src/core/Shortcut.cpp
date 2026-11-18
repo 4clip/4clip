@@ -13,7 +13,7 @@ constexpr int GridShortcuts = 9;
 const QString PluginKeyPrefix = QStringLiteral("plugin:");
 constexpr int OverlayShortcuts = 4;
 
-const std::array<std::pair<Shortcut::Action, QLatin1String>, 14> ActionNames{{
+const std::array<std::pair<Shortcut::Action, QLatin1String>, 16> ActionNames{{
     {Shortcut::Action::Cut, QLatin1String("cut")},
     {Shortcut::Action::QuickPlay, QLatin1String("quickPlay")},
     {Shortcut::Action::Transition, QLatin1String("transition")},
@@ -28,6 +28,8 @@ const std::array<std::pair<Shortcut::Action, QLatin1String>, 14> ActionNames{{
     {Shortcut::Action::ToggleStreaming, QLatin1String("toggleStreaming")},
     {Shortcut::Action::ShowShortcuts, QLatin1String("showShortcuts")},
     {Shortcut::Action::PluginAction, QLatin1String("pluginAction")},
+    {Shortcut::Action::SaveReplay, QLatin1String("saveReplay")},
+    {Shortcut::Action::ToggleMultiCorder, QLatin1String("toggleMultiCorder")},
 }};
 
 Shortcut make(const QString &id, const QString &keys, Shortcut::Action action, int number = 0)
@@ -159,6 +161,7 @@ QList<Shortcut> Shortcut::defaults()
         make(QStringLiteral("record"), QStringLiteral("Ctrl+Shift+R"), Action::ToggleRecording),
         make(QStringLiteral("stream"), QStringLiteral("Ctrl+Shift+L"), Action::ToggleStreaming),
         make(QStringLiteral("help"), QStringLiteral("?"), Action::ShowShortcuts),
+        make(QStringLiteral("save-replay"), QStringLiteral("F9"), Action::SaveReplay),
     });
     return list;
 }

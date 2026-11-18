@@ -26,6 +26,7 @@ No Windows e no Linux, troque ⌘ por Ctrl e ⌃ por Meta (tecla Windows).
 | ⌘⇧R | Gravar / parar | parar pede confirmação |
 | ⌘⇧L | Transmitir / encerrar | encerrar pede confirmação |
 | ? | Mostrar os atalhos | |
+| F9 | Salvar replay | os últimos segundos do program (com o replay ligado em Configurações › Gravação) |
 
 Os números seguem a ordem da grade na aba **Todos**, não a aba aberta.
 
@@ -35,7 +36,11 @@ Além das de fábrica, um atalho novo pode:
 
 - rodar uma **transição** específica com o preview;
 - levar um input **ao ar com Quick Play**;
-- apontar para um **input específico** em vez da posição na grade.
+- apontar para um **input específico** em vez da posição na grade;
+- **ligar/desligar o MultiCorder** (sem tecla de fábrica; parar pede confirmação, como a gravação).
+
+F9 só vem nos atalhos de fábrica: quem já tinha mudado os atalhos gerais antes desta versão
+acrescenta "Salvar replay" em **Configurações › Atalhos** (ou usa **Restaurar padrões**).
 
 ## Gerais e “só neste preset”
 

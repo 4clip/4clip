@@ -4,9 +4,12 @@ import QtQuick
 import QtQuick.Layouts
 
 // Configurações › Gravação (design/mockup/Recording): formato, qualidade, pasta, nome do
-// arquivo, divisão e espaço em disco. Vale a partir da próxima gravação.
+// arquivo, divisão, MultiCorder, replay e espaço em disco. Vale a partir da próxima gravação.
 ColumnLayout {
     id: page
+
+    // "Mudar atalho" do replay leva a outra página das Configurações (quem troca é o diálogo).
+    signal pageRequested(string key)
 
     readonly property var recording: App.recording
     readonly property var settings: recording.settings
@@ -25,7 +28,7 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: 4
         Text {
-            text: qsTr("Gravação")
+            text: qsTr("Gravação e MultiCorder")
             color: Theme.text
             font.family: Theme.sans
             font.pixelSize: 20
@@ -33,7 +36,7 @@ ColumnLayout {
         }
         Text {
             width: parent.width
-            text: qsTr("Grava o program, o que vai ao ar, num arquivo no computador. Vale a partir da próxima gravação.")
+            text: qsTr("Grave o program (o que vai ao ar) e, se quiser, cada câmera em um arquivo separado para editar depois. Vale a partir da próxima gravação.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 13
@@ -48,7 +51,7 @@ ColumnLayout {
         FormField {
             Layout.fillWidth: true
             label: qsTr("Qualidade")
-            status: qsTr("Ocupa %1 GB por hora de culto.")
+            status: qsTr("Ocupa %1 GB por hora de evento.")
                     .arg(Number(page.recording.gigabytesPerHour).toLocaleString(Qt.locale(), "f", 1))
 
             TComboBox {
@@ -103,25 +106,11 @@ ColumnLayout {
         }
     }
 
-    // Etapa futura: MultiCorder (cada input em arquivo próprio) e Replay (últimos segundos).
-    FormSection {
-        Layout.fillWidth: true
-        title: qsTr("MultiCorder e replay")
+    RecordingIsoCard { Layout.fillWidth: true }
 
-        TSwitchRow {
-            Layout.fillWidth: true
-            title: qsTr("MultiCorder (ISO)")
-            info: qsTr("Grava cada câmera marcada em seu próprio arquivo, sem transições nem textos. Ideal para editar a pregação depois.")
-            enabled: false
-            opacity: 0.45
-        }
-        TSwitchRow {
-            Layout.fillWidth: true
-            title: qsTr("Replay (últimos segundos)")
-            info: qsTr("Guarda sempre os últimos segundos do program para salvar um momento com um atalho, como um batismo.")
-            enabled: false
-            opacity: 0.45
-        }
+    RecordingReplayCard {
+        Layout.fillWidth: true
+        onChangeShortcutRequested: page.pageRequested("atalhos")
     }
 
     RecordingDiskCard { Layout.fillWidth: true }

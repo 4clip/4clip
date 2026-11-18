@@ -55,6 +55,8 @@ QString SimulatedEngine::gpuName() const
 
 void SimulatedEngine::loadProject(const Project &project)
 {
+    if (!m_isoInputs.isEmpty())
+        stopIsoRecording(); // como na libobs: os ISOs gravam cenas do preset anterior
     m_meters.clear();
     for (const AudioChannel &channel : project.audioChannels)
         m_meters.append({SilenceDb, SilenceDb, channel.muted});
@@ -181,6 +183,44 @@ void SimulatedEngine::stopEngineOutput(int slot)
 {
     QMetaObject::invokeMethod(
         this, [this, slot] { emit engineOutputStateChanged(slot, false); }, Qt::QueuedConnection);
+}
+
+void SimulatedEngine::removeInput(InputId input)
+{
+    m_sequences.remove(input);
+    if (!m_isoInputs.removeOne(input))
+        return;
+    emit isoRecordingFailed(input, tr("o input foi apagado"));
+    if (m_isoInputs.isEmpty())
+        emit isoRecordingStateChanged(false);
+}
+
+void SimulatedEngine::startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &)
+{
+    m_isoInputs.clear();
+    for (const IsoTarget &target : targets)
+        m_isoInputs.append(target.input);
+    emit isoRecordingStateChanged(!m_isoInputs.isEmpty());
+}
+
+void SimulatedEngine::stopIsoRecording()
+{
+    m_isoInputs.clear();
+    emit isoRecordingStateChanged(false);
+}
+
+void SimulatedEngine::setReplayBuffer(bool on)
+{
+    m_replayBuffer = on;
+    emit replayBufferStateChanged(on);
+}
+
+void SimulatedEngine::saveReplay(const QString &path)
+{
+    if (m_replayBuffer)
+        emit replaySaved(path);
+    else
+        emit replayFailed(tr("O replay está desligado."));
 }
 
 } // namespace take

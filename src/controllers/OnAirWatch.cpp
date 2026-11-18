@@ -2,6 +2,7 @@
 
 #include "ExternalOutputController.h"
 #include "ExternalOutputModel.h"
+#include "MultiCorderController.h"
 #include "OutputController.h"
 
 namespace take {
@@ -14,6 +15,13 @@ OnAirWatch::OnAirWatch(OutputController *output, ExternalOutputController *exter
     Q_ASSERT(output);
     watch();
     m_onAir = computeOnAir();
+}
+
+void OnAirWatch::watchMultiCorder(MultiCorderController *multiCorder)
+{
+    m_multiCorder = multiCorder;
+    connect(multiCorder, &MultiCorderController::activeChanged, this, &OnAirWatch::refresh);
+    refresh();
 }
 
 void OnAirWatch::watch()
@@ -37,11 +45,14 @@ void OnAirWatch::refresh()
         return;
     m_onAir = onAir;
     emit onAirChanged(m_onAir);
+    emit videoLockedChanged(m_onAir);
 }
 
 bool OnAirWatch::computeOnAir() const
 {
     if (m_output && (m_output->recording() || m_output->streaming() || m_output->fullscreenOutput()))
+        return true;
+    if (m_multiCorder && m_multiCorder->active())
         return true;
     return anyExternalOutputActive();
 }
