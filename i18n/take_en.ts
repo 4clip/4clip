@@ -79,9 +79,32 @@
     </message>
 </context>
 <context>
+    <name>ApiAddressField</name>
+    <message>
+        <location filename="../qml/ApiAddressField.qml" line="11"/>
+        <source>Endereço para conectar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiAddressField.qml" line="12"/>
+        <source>IP deste computador na rede local. Celulares e outros aparelhos precisam estar na mesma rede.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiAddressField.qml" line="35"/>
+        <source>Endereço: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiAddressField.qml" line="42"/>
+        <source>endereço</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ApiCard</name>
     <message>
-        <location filename="../qml/ApiCard.qml" line="78"/>
+        <location filename="../qml/ApiCard.qml" line="90"/>
         <source>Status: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -112,52 +135,62 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="56"/>
+        <location filename="../qml/ApiClientsCard.qml" line="61"/>
         <source>1 conectado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="56"/>
+        <location filename="../qml/ApiClientsCard.qml" line="61"/>
         <source>%1 conectados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="72"/>
+        <location filename="../qml/ApiClientsCard.qml" line="78"/>
         <source>Nenhum aparelho conectado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="73"/>
-        <source>Ligue o servidor WebSocket para os aparelhos conectarem.</source>
+        <location filename="../qml/ApiClientsCard.qml" line="79"/>
+        <source>Ligue o servidor WebSocket ou o obs-websocket para os aparelhos conectarem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="95"/>
+        <location filename="../qml/ApiClientsCard.qml" line="197"/>
+        <source>Protocolo: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="104"/>
         <source>Sem nome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="96"/>
+        <location filename="../qml/ApiClientsCard.qml" line="104"/>
+        <source>App para OBS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="105"/>
         <source>Principal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="152"/>
+        <location filename="../qml/ApiClientsCard.qml" line="162"/>
         <source>Neste computador · %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="153"/>
+        <location filename="../qml/ApiClientsCard.qml" line="163"/>
         <source>· %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="166"/>
+        <location filename="../qml/ApiClientsCard.qml" line="176"/>
         <source>Desconectar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="170"/>
+        <location filename="../qml/ApiClientsCard.qml" line="180"/>
         <source>Desconectar %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -303,6 +336,29 @@
     <message>
         <location filename="../qml/ApiNewTokenDialog.qml" line="120"/>
         <source>Criar token</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiObsWebSocketCard</name>
+    <message>
+        <location filename="../qml/ApiObsWebSocketCard.qml" line="15"/>
+        <source>Aceitar clientes do protocolo obs-websocket v5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiObsWebSocketCard.qml" line="16"/>
+        <source>Apps feitos para o OBS (Touch Portal, plugins de Stream Deck, bots) passam a funcionar com o Take sem mudar nada. Usa a porta %1 e o mesmo token. Cenas do OBS viram inputs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiObsWebSocketCard.qml" line="45"/>
+        <source>Porta do obs-websocket</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiObsWebSocketCard.qml" line="52"/>
+        <source>No app, use como senha o token principal ou um token de aparelho.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -468,23 +524,23 @@
 <context>
     <name>ApiPortField</name>
     <message>
-        <location filename="../qml/ApiPortField.qml" line="15"/>
-        <location filename="../qml/ApiPortField.qml" line="18"/>
+        <location filename="../qml/ApiPortField.qml" line="16"/>
+        <location filename="../qml/ApiPortField.qml" line="19"/>
         <source>Porta</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPortField.qml" line="21"/>
+        <location filename="../qml/ApiPortField.qml" line="22"/>
         <source>De %1 a %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPortField.qml" line="22"/>
-        <source>Já usada pelo outro servidor</source>
+        <location filename="../qml/ApiPortField.qml" line="23"/>
+        <source>Já usada por outro servidor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPortField.qml" line="23"/>
+        <location filename="../qml/ApiPortField.qml" line="24"/>
         <source>Padrão %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -530,23 +586,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="60"/>
-        <source>Aceitar clientes do protocolo obs-websocket v5</source>
+        <location filename="../qml/ApiSettingsPage.qml" line="84"/>
+        <source>Desliga os servidores e volta às portas %1, %2 e %3. Vale para este computador, não para o preset.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="61"/>
-        <source>Apps feitos para o OBS (Touch Portal, plugins de Stream Deck, bots) passam a funcionar com o Take sem mudar nada. Usa a porta 4455 e o mesmo token. Cenas do OBS viram inputs.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="89"/>
+        <location filename="../qml/ApiSettingsPage.qml" line="79"/>
         <source>Restaurar padrões</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="94"/>
-        <source>Desliga os servidores e volta às portas %1 e %2. Vale para este computador, não para o preset.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -654,27 +700,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiWebSocketCard.qml" line="28"/>
-        <source>Endereço para conectar</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiWebSocketCard.qml" line="29"/>
-        <source>IP deste computador na rede local. Celulares e outros aparelhos precisam estar na mesma rede.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiWebSocketCard.qml" line="52"/>
-        <source>Endereço: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiWebSocketCard.qml" line="59"/>
-        <source>endereço</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiWebSocketCard.qml" line="76"/>
+        <location filename="../qml/ApiWebSocketCard.qml" line="41"/>
         <source>Porta do servidor WebSocket</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3656,6 +3682,164 @@
     <message>
         <location filename="../qml/NoticeBanner.qml" line="56"/>
         <source>Fechar aviso</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ObsWsAudioRequests</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWsAudioRequests.cpp" line="136"/>
+        <source>Mande só um dos campos %1 ou %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsAudioRequests.cpp" line="142"/>
+        <source>Falta o campo %1 ou %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ObsWsGeneralRequests</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWsGeneralRequests.cpp" line="27"/>
+        <source>Sleep só vale dentro de um lote (RequestBatch) SerialRealtime.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ObsWsMessages</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="71"/>
+        <source>A mensagem não é um objeto JSON.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="74"/>
+        <source>A mensagem precisa de &quot;op&quot; e &quot;d&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="77"/>
+        <source>&quot;op&quot; precisa ser um inteiro e &quot;d&quot; um objeto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="79"/>
+        <source>OpCode desconhecido: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="88"/>
+        <source>Falta o rpcVersion.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="90"/>
+        <source>rpcVersion precisa ser um inteiro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="92"/>
+        <source>O Take só fala o rpcVersion %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="94"/>
+        <source>O Take exige senha (authentication).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="96"/>
+        <source>authentication precisa ser texto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="108"/>
+        <source>eventSubscriptions precisa ser um inteiro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="115"/>
+        <source>O pedido precisa de requestType e requestId.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsMessages.cpp" line="117"/>
+        <source>requestType precisa ser texto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ObsWsOutputRequests</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWsOutputRequests.cpp" line="47"/>
+        <source>A saída já está ligada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsOutputRequests.cpp" line="54"/>
+        <source>A saída não está ligada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ObsWsRequestData</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="23"/>
+        <source>O pedido precisa de requestData (um objeto).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="25"/>
+        <source>Falta o campo %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="35"/>
+        <source>O campo %1 precisa ser texto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="37"/>
+        <source>O campo %1 está vazio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="47"/>
+        <source>O campo %1 precisa ser true ou false.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="57"/>
+        <source>O campo %1 precisa ser um número.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="61"/>
+        <source>O campo %1 precisa estar entre %2 e %3.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="69"/>
+        <source>Falta o campo %1 ou %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequestData.cpp" line="76"/>
+        <source>Não existe: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ObsWsRequests</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequests.cpp" line="38"/>
+        <source>O Take não conhece o pedido %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsRequests.cpp" line="56"/>
+        <source>Este token não tem a permissão %1.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8129,39 +8313,39 @@
     </message>
 </context>
 <context>
-    <name>take::ApiController</name>
+    <name>take::ApiChannel</name>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="201"/>
+        <location filename="../src/api/ApiChannel.cpp" line="88"/>
         <source>Desligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="203"/>
+        <location filename="../src/api/ApiChannel.cpp" line="90"/>
         <source>Porta %1 em uso</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="205"/>
+        <location filename="../src/api/ApiChannel.cpp" line="92"/>
         <source>Não foi possível abrir a porta %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="206"/>
+        <location filename="../src/api/ApiChannel.cpp" line="93"/>
         <source>Sem acesso ao token no cofre do sistema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="211"/>
+        <location filename="../src/api/ApiChannel.cpp" line="104"/>
         <source>Ligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="212"/>
+        <location filename="../src/api/ApiChannel.cpp" line="105"/>
         <source>Ligado · 1 conectado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="212"/>
+        <location filename="../src/api/ApiChannel.cpp" line="105"/>
         <source>Ligado · %1 conectados</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8498,6 +8682,103 @@
     <message>
         <location filename="../src/controllers/MultiCorderController.cpp" line="241"/>
         <source>MultiCorder: %1 não está gravando (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ObsWebSocketServer</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="69"/>
+        <source>Servidor desligado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="88"/>
+        <source>Desconectado pelo operador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="97"/>
+        <source>Token trocado ou revogado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="115"/>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="216"/>
+        <source>Limite de clientes atingido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="130"/>
+        <source>O Take só aceita JSON em mensagens de texto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="140"/>
+        <source>Nenhum Identify recebido a tempo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="150"/>
+        <source>Muitas conexões esperando o Identify.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="181"/>
+        <source>Mande primeiro o Identify.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="187"/>
+        <source>A conexão já está identificada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="194"/>
+        <source>OpCode desconhecido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="212"/>
+        <source>Senha inválida.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWebSocketServer.cpp" line="273"/>
+        <source>Lotes demais em andamento (máximo %1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ObsWsBatch</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="31"/>
+        <source>O lote precisa de requestId e requests.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="34"/>
+        <source>Tipo errado em requests, haltOnFailure ou executionType.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="37"/>
+        <source>executionType inválido: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="39"/>
+        <source>Pedidos demais num lote (máximo %1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="79"/>
+        <source>Falta o requestType.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="82"/>
+        <source>O Take não executa lotes SerialFrame.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9011,73 +9292,73 @@
 <context>
     <name>take::WebSocketApiServer</name>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="79"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="58"/>
         <source>Servidor desligado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="98"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="77"/>
         <source>Desconectado pelo operador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="107"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="86"/>
         <source>Token trocado ou revogado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="131"/>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="210"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="110"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="189"/>
         <source>Limite de clientes atingido.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="146"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="125"/>
         <source>Mande mensagens de texto (JSON).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="156"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="135"/>
         <source>Nenhum hello recebido a tempo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="165"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="144"/>
         <source>Muitas conexões esperando o hello.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="197"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="176"/>
         <source>Mande primeiro um hello com o token.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="206"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="185"/>
         <source>Token inválido.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="236"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="215"/>
         <source>Tentativas de pareamento demais.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="243"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="222"/>
         <source>O código de pareamento venceu. Gere outro no Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="246"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="225"/>
         <source>Tentativas de pareamento demais. Espere um minuto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="249"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="228"/>
         <source>O Take não conseguiu guardar o token no cofre do sistema.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="253"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="232"/>
         <source>Código de pareamento inválido.</source>
         <translation type="unfinished"></translation>
     </message>
