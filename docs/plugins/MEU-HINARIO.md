@@ -1,0 +1,226 @@
+# Plugin Meu Hinário — desenho
+
+Estado: desenho aprovado em 17/11/2026, ainda sem código. Depende do
+[sistema de plugins](SISTEMA-DE-PLUGINS.md). Projeto do Meu Hinário (Laravel):
+`~/Projects/meuhinario`, do mesmo autor; pode receber mudanças para atender o Take.
+
+## Ideia
+
+Quem ativa o plugin e entra na sua conta do Meu Hinário passa a ter, no Take, um tipo de input
+**Hinário**. Nele o operador busca um hino, navega pelos hinários e **apresenta**: o input passa
+a mostrar a letra, tela por tela, com o mesmo visual configurado no Meu Hinário. Avançar,
+voltar, apresentar e parar ficam **no próprio input** (cartão, atalhos, gatilhos), como em
+Slides e Lista. O Take continua sem saber o que é um hino: tudo isso mora no plugin.
+
+## Decisões tomadas com o usuário
+
+1. **Controles no input**, como Slides/Lista: ‹ anterior, próxima ›, apresentar/parar. Nada
+   de clicar nas laterais do quadro.
+2. **A busca não vai ao ar.** Buscar, trocar de hinário e montar a fila acontecem fora do
+   quadro (aba do painel de propriedades e janela "Hinário"). O input só mostra a letra.
+3. **Pode faltar internet** durante o evento: tudo o que foi preparado funciona offline.
+4. **Login obrigatório** na conta do Meu Hinário (gratuito), porque as configurações de
+   apresentação vêm da conta.
+5. **Visual = configuração de apresentação do Meu Hinário**, e o operador escolhe qual
+   configuração cada input usa (uma num evento, outra em outro).
+6. **Telão e transmissão com configurações diferentes ao mesmo tempo**, sincronizados.
+7. **Desenho pelo `panel.html` do Meu Hinário** numa fonte web local (obs-browser), em vez de
+   reimplementar o estilo no Take.
+8. **Plugin compilado junto com o Take** pelo contrato `TakePlugin`; login por **código no
+   navegador** (device flow); cache local em SQLite.
+
+## Conceitos
+
+| Conceito | O que é | Onde vive |
+|---|---|---|
+| Conta | Usuário do Meu Hinário + token | token no Keychain (`PluginSecrets`) |
+| Biblioteca local | Hinários, hinos e configurações de apresentação em cache, com imagens de fundo | `plugins/br.com.meuhinario/library.sqlite` |
+| **Apresentação** | O que está sendo cantado: fila de hinos do evento, hino atual, tela atual, letra visível ou oculta | `state` no preset (por id), compartilhada entre inputs |
+| **Input Hinário** | Uma "janela" para uma apresentação, com **uma configuração de apresentação** | `Input` com `kind = Plugin`, `type = "hymnal"` |
+| Configuração de apresentação | Cor, fonte, fundo, caixa, linhas por tela, "letras sobre câmera" (lower third) | conta do Meu Hinário (`hymn_presentation_settings`) e cache |
+
+Separar **apresentação** de **input** é o que permite o cenário do item 6: dois inputs
+("Hinário · Telão" com *Projeção completa* e "Hinário · Câmera" com *Letras sobre câmera*)
+apontam para a mesma apresentação. Avançar em qualquer um avança os dois. O telão recebe o
+primeiro por uma saída externa (`OutputSource::ofInput`, já existe); a transmissão leva o
+segundo como overlay por cima da câmera. Nenhum conceito novo de roteamento no Take.
+
+Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (dois palcos).
+
+## O que o plugin registra no Take
+
+- **Tipo de input** `hymnal` ("Hinário", categoria "Texto e apresentação" no trilho do
+  "Adicionar input").
+- **Controles do cartão:** ‹ (tela anterior), › (próxima), ▶/■ (apresentar/parar) e a linha de
+  estado "Hino 15 · 2/6" ou "Parado".
+- **Ações** (atalhos, gatilhos e, na etapa 5, API/celular):
+
+  | Id | Ação |
+  |---|---|
+  | `meuhinario.next` / `meuhinario.previous` | próxima / tela anterior (no fim do hino, para; não pula de hino) |
+  | `meuhinario.present` / `meuhinario.stop` / `meuhinario.toggle` | mostrar / ocultar a letra (o fundo da configuração continua) |
+  | `meuhinario.nextHymn` / `meuhinario.previousHymn` | próximo / anterior hino da fila, na primeira tela |
+  | `meuhinario.first` | volta à primeira tela do hino |
+  | `meuhinario.openWindow` | abre (ou fecha) a janela Hinário |
+
+  → / ← de fábrica já chamam próxima/anterior quando o input no ar é Hinário.
+  "Apresentar" **não corta**: só muda o conteúdo do input; quem põe no ar é o switcher.
+- **Aba "Hinário" no painel de propriedades:** configuração de apresentação do input,
+  apresentação ligada, hino atual com a lista de telas (clicar pula) e o botão "Abrir Hinário".
+- **Janela "Hinário"** (trabalho fora do ar, janela solta ao lado do switcher): hinários,
+  busca, favoritos e fila do evento. Detalhes em "Janela Hinário" abaixo.
+- **Página em Configurações › Plugins › Meu Hinário:** conta (entrar/sair), sincronização
+  (última, agora), hinários offline e espaço usado.
+
+## Experiência do operador
+
+Referências de estilo: [AddHymnal](../../design/mockup/AddHymnal.dc.html) (formulário
+antigo) e [MobileHymnal](../../design/mockup/MobileHymnal.dc.html) (controle no celular).
+Os mockups precisam ser **atualizados** antes da implementação da interface:
+
+- **Adicionar input › Hinário:** mantém a faixa "Conectado ao Meu Hinário", a busca, a lista
+  de resultados, as telas do hino e o "Preview ao vivo". **Sai** o bloco "Estilo da letra"
+  (fonte, tamanho, fundo, linhas): no lugar, um seletor **Configuração de apresentação**
+  com as da conta e a prévia dela. Entra **Apresentação**: "a mesma dos outros inputs Hinário"
+  (padrão) ou "nova".
+- **Sem conta:** o formulário mostra só "Entrar no Meu Hinário" (código no navegador) e
+  explica que as configurações de apresentação vêm da conta.
+- **Cartão na grade:** igual ao de Slides, com ‹ › e ▶/■; miniatura real da letra.
+- **Celular** (etapa 5, API): a tela MobileHymnal vira um controle das ações acima.
+
+### Janela "Hinário"
+
+É a mesa de trabalho do operador, **fora do ar**. Não é uma tela do Take nem um diálogo
+modal: é uma janela solta, que fica aberta ao lado da janela principal enquanto o operador
+corta, troca câmeras e usa atalhos.
+Decidido com o usuário: **não modal** (`Window` do QML sem `modality`, nunca `Dialog`), como as
+janelas de ferramenta do vMix; com ela aberta o switcher inteiro continua respondendo.
+
+- **Como abre:** botão "Abrir Hinário" na aba Hinário do painel de propriedades; ícone de
+  busca no cartão Hinário da grade (ao lado de ‹ ■ ›); clique no selo "Meu Hinário" da
+  barra superior; atalho <kbd>⌥H</kbd> (ação `meuhinario.openWindow`, que também fecha).
+  <kbd>Esc</kbd> com a janela em foco fecha.
+- **Uma por apresentação:** abrir de novo só traz a mesma janela para a frente.
+- **Lembra posição e tamanho** neste computador (`QSettings`, não no preset). Quem tem um
+  segundo monitor de operação pode deixá-la lá o evento todo. Nunca abre num monitor ocupado
+  por uma saída externa em tela cheia (o telão).
+- **O que tem:** hinários e favoritos, busca por número ou título, as estrofes do hino
+  escolhido, "Apresentar agora", "Pôr na fila" e a fila do evento (ordenar, tirar).
+- **Uso típico:** antes do evento, abrir e montar a fila; durante, usar cartão e setas e
+  voltar à janela só para buscar um hino fora do previsto.
+
+No [protótipo](prototipo-meu-hinario.html), o passo 5 mostra a janela sobre a tela Ao vivo;
+os quatro jeitos de abrir funcionam lá.
+
+Textos genéricos do Take não falam de "culto": use "evento". O vocabulário dentro do plugin
+segue o do Meu Hinário.
+
+## Desenho da letra: `panel.html` numa fonte web local
+
+O `public/panel.html` do Meu Hinário já é o contrato de apresentação comum da prévia web, do
+desktop e da saída do vMix. O plugin leva **uma cópia versionada** dele (mais as fontes) nos
+seus recursos, para funcionar sem internet.
+
+- O plugin abre um **servidor local** (`localServer`: `127.0.0.1`, porta aleatória) e um
+  caminho com token aleatório por input: `http://127.0.0.1:<porta>/<token>/`.
+- O input pede ao host `PluginSourceSpec::WebPage { url, 1920×1080, transparent }`; no
+  `ObsEngine` isso vira um `browser_source`.
+- O `panel.html` já sabe receber estado por **WebSocket** em `<caminho>/ws` (modo que não é
+  "browser" nem "preview"). O plugin envia a mensagem `state` do contrato atual:
+  `type`, `session`, `revision`, `text`, `reference`, `hidden`, `style` (`lower-third` deixa
+  o fundo transparente nesse modo), `background`, `backgroundImage`, `color`, `appearance`,
+  `projection`.
+- `backgroundImage` precisa casar com `/storage/...`: o servidor local serve as imagens do
+  cache nesse caminho.
+- `revision` só cresce; uma conexão nova recebe o estado atual na hora (sem piscar).
+- Mudanças no `panel.html` do Meu Hinário passam pelo `scripts/sync-panel.mjs`; acrescentar
+  ali a cópia para o plugin do Take (ou um pacote versionado) e registrar a versão no plugin.
+
+**Divisão em telas:** a regra é a de `createSlides(lyric, linesPerSlide)` em
+`resources/js/lib/presentation.ts` (refrão marcado por `*` na letra, `lines_per_slide` da
+configuração). O plugin a reescreve em C++ e usa **os mesmos casos** de
+`presentation.test.ts` como vetores de teste, para os dois lados nunca divergirem. Como cada
+input pode ter `lines_per_slide` diferente, a apresentação guarda a posição como
+**(hino, estrofe, parte)** e cada input converte para a sua tela; telão e câmera ficam na
+mesma estrofe mesmo com quebras diferentes.
+
+## Conta, sincronização e falta de internet
+
+- **Login por código** (device flow): o Take mostra um código e abre
+  `meuhinario.com.br/dispositivo`; quem tem login social também consegue. O token tem só as
+  habilidades de leitura (`catalogue:read`) e validade longa com renovação.
+- **Biblioteca local** (`library.sqlite`): hinários marcados como offline vêm inteiros; hinos
+  abertos, os da fila e os favoritos ficam sempre no cache. Configurações de apresentação e
+  imagens de fundo sempre sincronizam.
+- **Quando sincroniza:** ao entrar, ao abrir o Take, a cada 15 min com internet e pelo botão
+  "Sincronizar agora". **Nunca durante uma apresentação em andamento** se isso mudar o
+  texto no ar: hino editado no app atualiza na próxima vez que for apresentado.
+- **Sem internet:** busca local (número e título normalizados) no cache; indicador discreto
+  "Offline · sincronizado há 2 h". Nada no ar depende da rede.
+- **Configuração apagada na conta:** o input mantém a cópia do cache e mostra o aviso
+  "Configuração removida no Meu Hinário" no painel até o operador escolher outra.
+
+## Mudanças necessárias no Meu Hinário
+
+1. **Device flow:** `POST /api/v1/device-codes` (gera código) e
+   `POST /api/v1/device-codes/{code}/token` (o Take consulta até aprovar), mais a página web
+   autenticada de aprovação. Dispositivo com nome "Take · <computador>", revogável na conta.
+2. **Pacote por hinário:** `GET /api/v1/hymnals/{id}/package` com todos os hinos visíveis ao
+   usuário, `updated_at` e checksum, no molde de `/bible/versions/{v}/package`.
+3. **Mudanças desde um cursor** (opcional na primeira versão): `GET /api/v1/hymns?since=` para
+   não baixar o pacote inteiro de novo. Conversa com a sincronização planejada em
+   `docs/sincronizacao-web-desktop.md`.
+4. `GET /api/v1/presentation-settings` **já** traz `id`, `updated_at`, `appearance` e
+   `lines_per_slide`; `.../{id}/image` já serve o fundo. Sem mudança.
+5. Nada no Laravel sabe do Take além do nome do dispositivo: o Take é só mais um cliente da API.
+
+## Onde fica o código
+
+```
+plugins/meuhinario/
+  MeuHinarioPlugin            TakePlugin: registra tipo, ações, páginas
+  account/   AccountService, DeviceLogin           (rede + PluginSecrets)
+  library/   LibraryStore (SQLite), LibrarySync, HymnSearch
+  domain/    Slides (port de createSlides), Presentation (fila, posição, visível),
+             PresentationSettings                  — lógica pura, com testes
+  presenting/ PresentationHub (apresentações ↔ inputs), PanelServer (HTTP/WS local),
+             PanelMessage (monta a mensagem `state`)
+  qml/       HymnalTab, HymnalWindow, AddHymnalForm, MeuHinarioSettings
+  resources/ panel.html (cópia versionada), fontes
+```
+
+Regras do switcher continuam nos controladores do Take; o plugin não sabe o que está no ar
+além do que o host conta para resolver "o input Hinário no ar". Nenhum código libobs no plugin.
+
+## Testes
+
+- `Slides`: vetores de `presentation.test.ts` (refrão, linhas por tela, linhas vazias, Unicode).
+- `Presentation`: avançar/voltar nas pontas, próximo hino da fila, ocultar/mostrar,
+  dois inputs com `lines_per_slide` diferentes ficando na mesma estrofe.
+- `PanelMessage`: estado completo, `revision` crescente, transparente em lower third.
+- `LibrarySync` com rede falsa: primeira carga, incremental, configuração removida, token
+  expirado, sem internet.
+- Plugin no `FakePlugin`/host: ações chegam ao input certo; input de outro tipo é recusado.
+
+## Etapas
+
+1. **Pré-requisitos no Take:** fonte web local no motor e etapas 2–4 do
+   [sistema de plugins](SISTEMA-DE-PLUGINS.md#etapas).
+2. **Meu Hinário (Laravel):** device flow e pacote por hinário, com testes Pest.
+3. **Conta e biblioteca:** login por código, `library.sqlite`, sincronização e busca local.
+4. **Apresentação:** `Slides` em C++, `Presentation`, `PanelServer` com `panel.html`, input
+   Hinário com cartão ‹ › ▶/■ e ações; uma configuração por input.
+5. **Interface:** mockups atualizados (Adicionar input › Hinário, aba, janela, configurações)
+   e QML do plugin.
+6. **Telão + câmera:** dois inputs na mesma apresentação, conferido com saída externa e
+   overlay ao mesmo tempo.
+7. **Depois:** controle pelo celular (API da etapa 5), Bíblia no mesmo plugin, hinos da fila
+   como itens da Programação.
+
+## Em aberto
+
+- Licença do `panel.html` dentro de um app GPL v2: o autor é o mesmo, então basta declarar a
+  licença da cópia (o Meu Hinário é MIT no `composer.json`).
+- Se a Bíblia entra neste plugin ou num segundo plugin do mesmo pacote.
+- Aparência de "parado": fundo da configuração ou transparente total (seguir o `panel.html`
+  com `hidden: true` por padrão).

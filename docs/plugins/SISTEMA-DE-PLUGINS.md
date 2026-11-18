@@ -1,0 +1,233 @@
+# Sistema de plugins do Take — desenho
+
+Estado: desenho aprovado em 17/11/2026, ainda sem código. Primeiro cliente: o plugin do
+Meu Hinário ([MEU-HINARIO.md](MEU-HINARIO.md)). Corresponde à etapa 6 do roteiro em
+[ARCHITECTURE.md](../ARCHITECTURE.md).
+
+## Objetivo
+
+Deixar que funcionalidades que não são do núcleo do switcher (hinário, Bíblia, placar,
+integrações de terceiros) entrem no Take sem que o núcleo saiba delas. Um plugin pode:
+
+- registrar **tipos de input** que aparecem no "Adicionar input", na grade e no preset;
+- registrar **ações** que atalhos de teclado, gatilhos e (na etapa 5) a API podem disparar;
+- oferecer **controles no cartão do input** (‹ ›, apresentar/parar), como Slides e Lista;
+- oferecer **abas no painel de propriedades**, uma **página em Configurações** e, se precisar,
+  uma **janela própria** (ex.: a busca do hinário);
+- guardar **estado no preset** e **dados locais** (cache, segredos) num espaço só dele.
+
+Um plugin **não** pode: falar com a libobs, chamar controladores do switcher diretamente,
+ler dados de outros plugins ou decidir o que vai ao ar. O switcher continua sendo do operador.
+
+## Formato: comparação e decisão
+
+| Formato | Vantagens | Problemas |
+|---|---|---|
+| Qt plugin C++ dinâmico (`QPluginLoader`, `.dylib`) | Poder total, sem latência | Preso à mesma versão do Qt e do compilador; assinatura e notarização no macOS; um crash derruba o switcher no ar; licença GPL contamina o plugin |
+| Só QML (pasta com `.qml` + JS) | Simples de distribuir | Sem SQLite, sem Keychain, sem servidor local; lógica em JS fora dos testes do Take; continua no mesmo processo |
+| Processo separado (WebSocket/HTTP local) | Isolamento real; qualquer linguagem; licença livre; o crash do plugin não derruba o Take | Precisa da API da etapa 5; UI dentro do Take tem que ser declarativa ou web |
+| **Contrato C++ estático, compilado junto (escolhido para começar)** | Rápido de fazer; testável com o `FakeEngine`; sem ABI frágil; o Meu Hinário é do mesmo autor | Não aceita plugins de terceiros sem recompilar; isolamento só por disciplina |
+
+**Decisão:** definir agora um contrato pequeno (`TakePlugin` + `PluginHost`) e trazer os
+plugins próprios compilados junto com o Take, ativáveis em Configurações › Plugins. O contrato é
+escrito para ser **transportável**: tudo o que passa entre plugin e host é dado simples
+(`QVariantMap`, ids, strings), sem ponteiros para objetos do núcleo. Quando a API da etapa 5
+existir, o mesmo contrato ganha um adaptador por WebSocket para **plugins de terceiros em
+processo separado** (seção "Plugins externos"). Plugin `.dylib` fica fora de vez.
+
+## Camadas
+
+```
+qml/                         cartão, painel e diálogos genéricos de plugin (PluginCardControls,
+   │                         PluginPropertiesTab…) + QML que o próprio plugin fornece
+App (src/app)                cria o PluginRegistry, entrega o PluginHost aos plugins ativos
+   │
+src/plugins/host/            PluginRegistry, PluginHost, PluginInputTypes, PluginActions
+   │                         (controladores: regras de ativação, validação de ids, roteamento
+   │                          de ações) — com testes
+src/plugins/api/             SÓ cabeçalhos do contrato: TakePlugin, PluginHost (interface),
+   │                         PluginManifest, PluginInputType, PluginAction, PluginSourceSpec
+plugins/meuhinario/          o plugin: alvo CMake próprio que liga só em take_plugin_api + Qt
+Engine                       ganha só capacidades genéricas (ex.: "fonte web local");
+                             código libobs continua só em ObsEngine/src/obs
+core/                        InputKind::Plugin + identificação do tipo de plugin no Input
+```
+
+A regra de dependência é reforçada pelo CMake: o alvo de um plugin liga em `take_plugin_api`
+(cabeçalhos + tipos de dados) e em Qt, **nunca** em `take_core`, `take_controllers` ou no motor.
+Um `#include "controllers/..."` dentro de `plugins/` não compila.
+
+## Contrato (versão 1)
+
+Esboço; os nomes finais saem da implementação, mas a forma é esta.
+
+```cpp
+namespace take::plugin {
+
+constexpr int ApiVersion = 1;
+
+struct PluginManifest {
+    QString id;              // "br.com.meuhinario" — estável, vai no preset
+    QString name;            // "Meu Hinário" (marca, sem tr)
+    QVersionNumber version;  // versão do plugin
+    int apiVersion = ApiVersion;
+    QStringList permissions; // "network:meuhinario.com.br", "secrets", "localServer", "storage"
+};
+
+class TakePlugin {
+public:
+    virtual ~TakePlugin() = default;
+    virtual PluginManifest manifest() const = 0;
+    virtual void activate(PluginHost &host) = 0;  // registra tipos, ações, páginas
+    virtual void deactivate() = 0;                 // solta tudo; o host remove os registros
+};
+
+class PluginHost {  // o que o Take oferece; implementado em src/plugins/host
+public:
+    virtual void registerInputType(const PluginInputType &type) = 0;
+    virtual void registerAction(const PluginAction &action) = 0;
+    virtual void registerSettingsPage(const QUrl &qml) = 0;
+    virtual void registerWindow(const QString &id, const QUrl &qml) = 0;
+
+    // Serviços com escopo do plugin (nada global):
+    virtual PluginSecrets &secrets() = 0;       // SecretStore com prefixo "plugin/<id>/"
+    virtual QString storagePath() const = 0;    // Application Support/Take/plugins/<id>/
+    virtual QNetworkAccessManager &network() = 0; // só hosts permitidos no manifesto
+    virtual const QLoggingCategory &log() const = 0; // "take.plugin.<id>"
+
+    // Conversa com os inputs do próprio plugin:
+    virtual void setInputSource(InputId input, const PluginSourceSpec &spec) = 0;
+    virtual void setInputCardState(InputId input, const QVariantMap &state) = 0;
+    virtual void setInputState(InputId input, const QVariantMap &state) = 0; // vai ao preset
+};
+}
+```
+
+### Tipos de input
+
+`PluginInputType` descreve: `typeId` (`"hymnal"`), nome e categoria para o trilho do
+"Adicionar input", ícone, o QML do formulário de criação, o QML da aba própria no painel de
+propriedades e os **controles do cartão** (lista de ações: anterior, próxima, apresentar/parar)
+com o estado mostrado (ex.: "Hino 15 · 2/5").
+
+No núcleo, um input de plugin é um `Input` comum com `kind = InputKind::Plugin` (acrescentado
+**no fim** do enum) e, em `config`, `plugin` (id do manifesto), `type` (typeId),
+`pluginVersion` e `state` (o `QVariantMap` que o plugin pediu para guardar). Abas Imagem,
+Posição, Áudio, Camadas e Gatilhos continuam funcionando, porque são do `Input`.
+
+**Plugin ausente ao abrir um preset:** o input é mantido intacto (o JSON volta igual ao
+salvar), aparece na grade com o aviso "Plugin Meu Hinário não instalado" no mesmo padrão de
+`MissingMedia`, e o motor recebe uma fonte vazia. Nunca se perde dado do preset por falta de plugin.
+
+### Fonte de vídeo de um input de plugin
+
+O plugin não desenha no motor. Ele descreve a fonte com `PluginSourceSpec`, e o
+controlador repassa ao `Engine` como uma configuração comum de input:
+
+| Spec | No motor | Uso |
+|---|---|---|
+| `WebPage { url, size, transparent }` | `browser_source` (obs-browser/CEF) no `ObsEngine`; placeholder no `SimulatedEngine` | Meu Hinário (`panel.html`) |
+| `Image { file }` | igual ao input Imagem | plugins simples |
+| `Text { SlideContent, estilo }` | igual ao Título | plugins simples |
+| `Empty` | cena vazia transparente | estado inicial, plugin ausente |
+
+A fonte web local é a **mesma capacidade** de que o input Navegador precisa: ela entra no motor
+uma vez só e serve aos dois. O host só aceita `url` em `http://127.0.0.1:<porta>/` aberta
+pelo próprio plugin via `localServer`, ou em hosts declarados no manifesto.
+
+### Ações (atalhos, gatilhos, API)
+
+`PluginAction` = `{ id: "meuhinario.next", rótulo (tr), alvo }`. O alvo pode ser **um input do
+tipo do plugin** (escolhido na tela de atalhos, como `TakeInput` hoje) ou **"o que está no
+ar"** (o input de plugin no program ou, se não houver, no preview).
+
+- `Shortcut::Action` ganha `PluginAction` com `pluginAction` (id) e `input`; `Trigger::Action`
+  ganha o mesmo. Os ids são texto, então um preset com uma ação de plugin desativado continua
+  válido; o `ShortcutRunner` só devolve `false` ("nada a fazer").
+- Os atalhos existentes **→ / ← (próximo/anterior item)** passam a valer também para inputs
+  de plugin que declararem `next`/`previous`: sem tecla nova para o operador aprender.
+- O host valida tudo o que vem do QML (id do input existe, é do tipo do plugin) antes de
+  chamar o plugin, como já se faz com `InputId`.
+
+### Interface
+
+- **QML do plugin** é carregado de recursos do próprio plugin (`qrc:/plugins/<id>/…`) e
+  recebe só o objeto de controle que o plugin expõe (ex.: `HymnalPanel`). Ele segue as mesmas
+  regras do Take: `Theme`, `TButton`, `qsTr()`, `required property`, qmllint sem avisos.
+- **Configurações › Plugins:** lista os plugins com versão, ligar/desligar e o botão da
+  página de configuração do plugin. Desligar com inputs do plugin no ar pede confirmação.
+- **Janela própria** (`registerWindow`): abre por botão no painel de propriedades, por atalho
+  ou por menu; usada para trabalho fora do ar (busca, montagem de lista).
+
+## Ciclo de vida e threads
+
+1. `AppController` cria o `PluginRegistry` com a lista de plugins compilados
+   (`BuiltinPlugins.cpp`) e lê em `QSettings` quais estão ativos.
+2. Para cada ativo, verifica `apiVersion` e chama `activate(host)`. Plugin com versão
+   incompatível não é ativado e aparece com o motivo em Configurações › Plugins.
+3. Abrir preset: os inputs de plugin são entregues ao plugin do tipo (`inputAdded`,
+   `inputRemoved`, `inputStateRestored`).
+4. Desativar: `deactivate()`, o host remove tipos, ações e páginas; os inputs ficam como
+   "plugin ausente".
+
+Tudo roda na thread do Qt. Rede é assíncrona; trabalho pesado (SQLite grande, importação) vai
+para `QThreadPool` dentro do plugin e volta por sinal enfileirado. **Nada pode bloquear a
+thread da interface durante o evento.**
+
+## Isolamento e segurança
+
+Na fase de plugins compilados juntos, o isolamento é de **escopo**, não de processo:
+
+- **Permissões no manifesto**, conferidas pelo host: hosts de rede, uso de segredos, servidor
+  local, pasta de dados. Pedido fora da permissão falha e gera log.
+- **Segredos** só pelo `PluginSecrets`, no Keychain com prefixo do plugin; nunca no preset,
+  nunca em `QSettings`.
+- **Servidor local** (`localServer`): só em `127.0.0.1`, porta aleatória, caminho com token
+  aleatório por sessão; o host fecha ao desativar o plugin.
+- **Sem acesso ao motor nem aos controladores**: o plugin só conversa com o host.
+- **Falha de plugin** não muda o que está no ar: se o plugin parar de responder, a fonte
+  fica no último quadro e o operador continua cortando normalmente.
+
+Plugins de terceiros só entram **por processo separado** (abaixo), nunca compilados juntos.
+
+## Versionamento
+
+- `ApiVersion` inteiro. Mudança compatível (função nova com padrão) não muda o número;
+  mudança incompatível aumenta e o host passa a aceitar uma faixa (`[min, atual]`).
+- O preset guarda `plugin`, `type` e `pluginVersion` por input. O plugin é dono da migração
+  do seu `state`: recebe a versão antiga e devolve o estado novo. O `ProjectSerializer` não
+  interpreta o `state`.
+- Ids de ação e de tipo são contrato público: nunca reaproveitar com outro significado.
+
+## Plugins externos (depois da etapa 5)
+
+Mesmo contrato, outro transporte:
+
+- Pasta `Application Support/Take/plugins/<id>/` com `plugin.json` (o manifesto) e o
+  executável. O Take inicia o processo com um token de uma vez e uma porta local.
+- Mensagens JSON pelo WebSocket da API: `registerInputType`, `registerAction`,
+  `setInputSource`, e na volta `action`, `inputAdded`…
+- UI: formulários **declarativos** (campos, listas, botões) desenhados pelo próprio Take com
+  seus componentes; nada de QML nem HTML arbitrário dentro da janela do Take.
+- O processo pode cair e ser reiniciado sem afetar o switcher.
+
+## Testes
+
+- `PluginRegistry`/`PluginHost` com um `FakePlugin` em `tests/`: ativação, versão
+  incompatível, permissões, remoção de registros ao desativar.
+- Serialização: preset com input de plugin ausente volta idêntico ao salvar.
+- `ShortcutRunner`/`TriggerController` com ação de plugin: alvo válido, inválido, plugin desligado.
+- Cada plugin tem seus próprios testes no mesmo `ctest`.
+
+## Etapas
+
+1. **Capacidade "fonte web local" no motor** (compartilhada com o input Navegador):
+   libobs com obs-browser, `browser_source` no `ObsEngine`, placeholder no `SimulatedEngine`.
+2. **Núcleo de plugins:** `src/plugins/api`, `PluginRegistry`, `InputKind::Plugin`,
+   serialização com plugin ausente, Configurações › Plugins, `FakePlugin` e testes.
+3. **Ações:** `PluginAction` em atalhos e gatilhos; → / ← valendo para inputs de plugin;
+   controles genéricos no cartão.
+4. **Interface do plugin:** abas de propriedades, página de configuração e janela própria
+   carregadas do plugin.
+5. **Meu Hinário** em cima disso ([MEU-HINARIO.md](MEU-HINARIO.md)).
+6. **Plugins externos** por processo separado, depois da API da etapa 5.

@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Plugin Meu Hinário no Take</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+body{margin:0;background:#0B0C0F;color:#E6E8EC;font:13px/1.4 Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+a{color:#8AB4FF}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.tour{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px;background:#101216;border-bottom:1px solid #23262E}
+.tour .t{font-weight:700;margin-right:8px}
+.tour button{height:32px;padding:0 12px;border-radius:16px;border:1px solid #333844;background:#1E2128;font-size:12px;font-weight:600;color:#C9CDD4}
+.tour button.on{background:#17233D;border-color:#4F8BFF;color:#fff}
+.tour .sp{flex:1}
+.tour .proto{border-style:dashed}
+.stage{padding:20px 16px 60px;display:flex;justify-content:center;min-width:1312px}
+.win{width:1280px;max-width:100%;background:#14161B;border:1px solid #23262E;border-radius:12px;overflow:hidden;position:relative}
+.titlebar{height:56px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #23262E}
+.titlebar h1{font-size:17px;font-weight:600;margin:0}
+.titlebar .sub{color:#9BA1AC;font-size:12px}
+.x{margin-left:auto;width:32px;height:32px;border-radius:8px;border:1px solid #333844;background:#1E2128;display:grid;place-items:center}
+.lbl{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9BA1AC}
+.card{background:#1A1D23;border:1px solid #262A33;border-radius:9px;padding:16px}
+.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid #333844;background:#1E2128;color:#C9CDD4;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:#3B6FE0;border:none;color:#fff}
+.btn.sm{height:30px;padding:0 10px;font-size:12px}
+.btn.icon{width:36px;padding:0;justify-content:center}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.field{height:36px;border-radius:8px;border:1px solid #333844;background:#0E1013;color:#E6E8EC;padding:0 10px;font:inherit;width:100%}
+.muted{color:#9BA1AC}.dim{color:#7D8490;font-size:12px}
+.ok{color:#4ADE80}.warn{color:#FACC15}
+.tog{width:40px;height:22px;border-radius:11px;border:1px solid #333844;background:#0E1013;position:relative;padding:0;flex:none}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:8px;background:#7D8490;transition:left .15s}
+.tog[aria-pressed="true"]{background:#3B6FE0;border-color:#3B6FE0}
+.tog[aria-pressed="true"]::after{left:20px;background:#fff}
+.row{display:flex;align-items:center;gap:12px}
+.col{display:flex;flex-direction:column;gap:12px}
+.nav{width:240px;background:#101216;border-right:1px solid #23262E;padding:12px;display:flex;flex-direction:column;gap:2px}
+.nav .it{height:34px;display:flex;align-items:center;gap:10px;padding:0 10px;border-radius:7px;color:#C9CDD4;border:none;background:none;text-align:left;font-size:13px}
+.nav .it.on{background:#17233D;color:#fff}
+.nav .grp{margin:12px 10px 4px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:11px;font-size:11.5px;font-weight:600;background:#1E2128;border:1px solid #333844;color:#C9CDD4}
+.pill.g{background:#11251A;border-color:#1F5132;color:#4ADE80}
+.pill.y{background:#2A2410;border-color:#5A4A12;color:#FACC15}
+.pill.b{background:#17233D;border-color:#2C4A85;color:#B5CEFF}
+.dot{width:8px;height:8px;border-radius:4px;display:inline-block}
+.footer{height:64px;border-top:1px solid #23262E;display:flex;align-items:center;gap:10px;padding:0 18px}
+.footer .tip{color:#9BA1AC;font-size:12px;margin-right:auto}
+.scr{container-type:inline-size;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.lyr{position:absolute;inset:0;display:flex;justify-content:center;padding:4%;}
+.lyr .box{text-align:center;font-weight:600;border-radius:6px}
+.lyr .ref{font-size:.55em;opacity:.8;font-weight:500;margin-bottom:.3em}
+.cam{position:absolute;inset:0;background:#1F2A24;display:grid;place-items:center;color:#5E7A6A}
+.sel{background:#17233D !important;border-color:#4F8BFF !important}
+.modalbg{position:absolute;inset:0;background:rgba(5,6,8,.72);display:flex;align-items:center;justify-content:center;z-index:5}
+.modal{width:720px;background:#14161B;border:1px solid #333844;border-radius:12px;overflow:hidden}
+.hl{font-weight:600}
+.list button.li{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;border:1px solid transparent;background:none;text-align:left}
+.list button.li:hover{background:#1A1D23}
+.num{font-family:'JetBrains Mono',monospace;font-weight:600;color:#B5CEFF;width:44px;flex:none}
+.note{border:1px dashed #3A4250;border-radius:9px;padding:10px 12px;color:#9BA1AC;font-size:12px;background:#101216}
+.tabs{display:flex;gap:2px;border-bottom:1px solid #23262E;padding:0 12px;overflow-x:auto}
+.tabs button{height:36px;padding:0 10px;border:none;background:none;color:#9BA1AC;font-weight:600;font-size:12.5px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:#fff;border-color:#4F8BFF}
+.ic{width:16px;height:16px;flex:none}
+kbd{font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:2px 7px;border-radius:5px;border:1px solid #333844;background:#0E1013;color:#E6E8EC}
+.spin{width:14px;height:14px;border:2px solid #333844;border-top-color:#8AB4FF;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+// ---------- ícones (traço) ----------
+const I = {
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>',
+  cam:'<path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/>',
+  screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  play:'<path d="M7 5v14l11-7z"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="1.5"/>',
+  prev:'<path d="m15 18-6-6 6-6"/>',
+  next:'<path d="m9 18 6-6-6-6"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  plug:'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/>',
+  cloud:'<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 17.7"/><path d="M6 19h11.5"/>',
+  cloudOff:'<path d="m2 2 20 20"/><path d="M5.8 8.1A6 6 0 0 0 6 19h11.5c.6 0 1.2-.1 1.7-.3M21.5 15.5A4.5 4.5 0 0 0 16.1 10 6 6 0 0 0 10 6.3"/>',
+  sync:'<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
+  star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  up:'<path d="m18 15-6-6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+  ext:'<path d="M15 3h6v6M10 14 21 3M21 14v7H3V3h7"/>',
+  key:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+  check:'<path d="m5 12 5 5 9-10"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+};
+const ic = (n, s = 16) => `<svg class="ic" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- dados de exemplo (sem letras reais) ----------
+const HYMNALS = [
+  {id:1, name:'[Hinário principal]', count:613, offline:true, size:'4,1 MB'},
+  {id:2, name:'Coletânea de cânticos', count:240, offline:true, size:'1,6 MB'},
+  {id:3, name:'Músicas da igreja', count:58, offline:false, size:'0,4 MB', personal:true},
+];
+function makeHymn(id, hymnal, num, title, verses){
+  const stanzas = [];
+  for (let v = 1; v <= verses; v++) {
+    stanzas.push({tag:`${v}ª estrofe`, short:`E${v}`, lines:[1,2,3,4].map(l => `[Linha ${l} da ${v}ª estrofe]`)});
+    stanzas.push({tag:'Coro', short:'C', chorus:true, lines:[1,2,3,4].map(l => `[Linha ${l} do coro]`)});
+  }
+  return {id, hymnal, num, title, stanzas};
+}
+const HYMNS = [
+  makeHymn(15,1,15,'[Título do hino 15]',3), makeHymn(42,1,42,'[Título do hino 42]',2),
+  makeHymn(108,1,108,'[Título do hino 108]',4), makeHymn(151,1,151,'[Título do hino 151]',3),
+  makeHymn(301,2,7,'[Título do cântico 7]',2), makeHymn(302,2,23,'[Título do cântico 23]',3),
+  makeHymn(401,3,1,'[Música da igreja 1]',2),
+];
+// Configurações de apresentação vindas da conta (hymn_presentation_settings).
+const SETTINGS = [
+  {id:1, name:'Projeção completa', def:true, style:'full', bg:'#142921', color:'#FFFFFF', chorus:'#F5D27A', lps:4, font:'Inter', pos:'center', box:false},
+  {id:2, name:'Letras sobre câmera', style:'lower-third', bg:'transparent', color:'#FFFFFF', chorus:'#F5D27A', lps:2, font:'Inter', pos:'bottom', box:true},
+  {id:3, name:'Telão lateral (fundo azul)', style:'full', bg:'#16243F', color:'#E8F0FF', chorus:'#9CC2FF', lps:4, font:'Merriweather', pos:'center', box:false},
+];
+const setting = id => SETTINGS.find(s => s.id === id);
+const hymn = id => HYMNS.find(h => h.id === id);
+const hymnalName = id => HYMNALS.find(h => h.id === id).name;
+
+// ---------- estado do protótipo ----------
+const S = {
+  screen:'plugins', offline:false,
+  plugin:{active:false, login:'none', syncing:false, autoSync:true, lastSync:'agora'}, // login: none|code|approved
+  settingsNav:'plugins',
+  add:{setting:2, pres:'main', name:'Hinário · Câmera', q:'', hymn:null, tab:'Louvor', toPreview:true},
+  pres:{hymn:15, stanza:0, offset:0, visible:true, queue:[15,108,301,42]},
+  inputs:[
+    {id:1, name:'Câmera 1', kind:'cam'}, {id:2, name:'Câmera 2', kind:'cam'},
+    {id:3, name:'Avisos', kind:'img'},
+    {id:4, name:'Hinário · Telão', kind:'hymn', setting:1},
+    {id:5, name:'Hinário · Câmera', kind:'hymn', setting:2},
+  ],
+  preview:4, program:1, overlay1:5, selected:5, propTab:'hymn', winOpen:false,
+  win:{hymnal:0, q:'', open:15},
+  toast:'',
+};
+
+// ---------- regras da apresentação (no plugin, testadas no C++) ----------
+function stanzaOf(){ return hymn(S.pres.hymn).stanzas[S.pres.stanza]; }
+function slideLines(lps){
+  const st = stanzaOf(); const start = Math.floor(S.pres.offset / lps) * lps;
+  return {tag:st.tag, chorus:st.chorus, lines:st.lines.slice(start, start + lps)};
+}
+function slideCount(lps){ return hymn(S.pres.hymn).stanzas.reduce((n, s) => n + Math.ceil(s.lines.length / lps), 0); }
+function slideIndex(lps){
+  const h = hymn(S.pres.hymn); let n = 0;
+  for (let i = 0; i < S.pres.stanza; i++) n += Math.ceil(h.stanzas[i].lines.length / lps);
+  return n + Math.floor(S.pres.offset / lps);
+}
+function step(delta, lps){
+  const h = hymn(S.pres.hymn);
+  if (delta > 0) {
+    const st = h.stanzas[S.pres.stanza];
+    const nextOff = (Math.floor(S.pres.offset / lps) + 1) * lps;
+    if (nextOff < st.lines.length) S.pres.offset = nextOff;
+    else if (S.pres.stanza < h.stanzas.length - 1) { S.pres.stanza++; S.pres.offset = 0; }
+    else toast('Fim do hino. Use “Próximo hino” para seguir a fila.');
+  } else {
+    const cur = Math.floor(S.pres.offset / lps) * lps;
+    if (cur > 0) S.pres.offset = cur - lps;
+    else if (S.pres.stanza > 0) { S.pres.stanza--; const l = h.stanzas[S.pres.stanza].lines.length; S.pres.offset = Math.floor((l - 1) / lps) * lps; }
+    else toast('Já está na primeira tela.');
+  }
+}
+function setHymn(id){ S.pres.hymn = id; S.pres.stanza = 0; S.pres.offset = 0; }
+function nextHymn(d){
+  const q = S.pres.queue; const i = q.indexOf(S.pres.hymn);
+  const j = i + d; if (j < 0 || j >= q.length) { toast(d > 0 ? 'Fila do evento terminou.' : 'Primeiro hino da fila.'); return; }
+  setHymn(q[j]);
+}
+let toastTimer;
+function toast(t){ S.toast = t; clearTimeout(toastTimer); toastTimer = setTimeout(() => { S.toast=''; render(); }, 2600); }
+
+// ---------- desenho da letra (o que o panel.html faria) ----------
+function lyric(settingId, scale = 1, opts = {}){
+  const c = setting(settingId);
+  const transparent = c.style === 'lower-third';
+  const bg = transparent ? (opts.over ? 'transparent' : 'repeating-conic-gradient(#1A1D23 0 25%, #121418 0 50%) 0 0/16px 16px') : c.bg;
+  let body = '';
+  if (S.pres.visible && !opts.empty) {
+    const sl = slideLines(c.lps);
+    const fs = transparent ? 3.4 : 4.4; // em cqw: acompanha o tamanho da tela
+    const color = sl.chorus ? c.chorus : c.color;
+    const boxCss = c.box ? `background:rgba(0,0,0,.7);padding:1.2cqw 2.2cqw;` : '';
+    const font = c.font === 'Merriweather' ? 'Georgia,serif' : 'Inter,sans-serif';
+    body = `<div class="box" style="${boxCss}color:${color};font-size:${fs}cqw;font-family:${font};text-shadow:0 2px 3px #000;width:${transparent ? '86%' : '92%'}">
+      <div class="ref">Hino ${hymn(S.pres.hymn).num} · ${esc(sl.tag)}</div>${sl.lines.map(esc).join('<br>')}</div>`;
+  }
+  return `<div class="lyr" style="background:${bg};align-items:${c.pos === 'bottom' ? 'flex-end' : 'center'}">${body}</div>`;
+}
+function camera(name, scale = 1){
+  return `<div class="cam">${ic('cam', 34 * scale)}<span style="position:absolute;left:8px;bottom:6px;font-size:${11*scale}px;color:#7FA08E">${esc(name)}</span></div>`;
+}
+function inputScreen(inp, scale = 1, opts = {}){
+  if (inp.kind === 'cam') return camera(inp.name, scale);
+  if (inp.kind === 'img') return `<div class="cam" style="background:#2A2238;color:#8E7AB0">${ic('img', 34*scale)}</div>`;
+  return lyric(inp.setting, scale, opts);
+}
+const inputById = id => S.inputs.find(i => i.id === id);
+
+// ---------- tour ----------
+const STEPS = [
+  ['plugins','1 · Ativar plugin'],['account','2 · Conta e offline'],['add','3 · Adicionar input'],
+  ['live','4 · Ao vivo'],['window','5 · Janela Hinário (sobre o Ao vivo)'],['shortcuts','6 · Atalhos e gatilhos'],
+];
+function tour(){
+  return `<div class="tour"><span class="t">Take · Plugin Meu Hinário</span>
+  ${STEPS.map(([k,l]) => `<button class="${(k==='window' ? S.screen==='live'&&S.winOpen : S.screen===k&&!(k==='live'&&S.winOpen))?'on':''}" data-go="${k}">${l}</button>`).join('')}
+  <span class="sp"></span>
+  <button class="proto ${S.offline?'on':''}" data-act="offline" aria-pressed="${S.offline}">${ic(S.offline?'cloudOff':'cloud',14)} Simular sem internet</button>
+  </div>`;
+}
+
+// ---------- Configurações (casca B) ----------
+const NAV = ['Geral','Vídeo e saída','Áudio','Transmissão','Contas conectadas','Gravação','Saídas externas e multiview','Atalhos e controladores','Webhooks','API e WebSocket','Abas de inputs','Presets'];
+function settingsShell(navKey, content, footerTip){
+  const navItem = (key, label, iconName) => `<button class="it ${navKey===key?'on':''}" data-nav="${key}">${iconName?ic(iconName,15):''}${label}</button>`;
+  return `<div class="win" style="height:820px;display:flex;flex-direction:column">
+  <div class="titlebar"><h1>Configurações</h1><input class="field" style="width:280px;margin-left:24px" placeholder="Buscar configuração" aria-label="Buscar configuração"><button class="x" aria-label="Fechar">${ic('x')}</button></div>
+  <div style="flex:1;display:flex;min-height:0">
+    <div class="nav">
+      ${NAV.map(n => n === 'Atalhos e controladores' ? navItem('shortcuts', n) : `<button class="it" disabled style="opacity:.8">${n}</button>`).join('')}
+      <div class="lbl grp">Extensões</div>
+      ${navItem('plugins','Plugins','plug')}
+      ${S.plugin.active ? navItem('account','Meu Hinário','book') : ''}
+    </div>
+    <div style="flex:1;overflow:auto;padding:24px 28px" class="col">${content}</div>
+  </div>
+  <div class="footer"><span class="tip">${footerTip || 'Alterações aplicadas automaticamente.'}</span><button class="btn">Fechar</button></div>
+  ${S.plugin.login === 'code' ? loginModal() : ''}
+  </div>`;
+}
+
+function pluginsScreen(){
+  const p = S.plugin;
+  const status = !p.active ? '<span class="pill">Desativado</span>'
+    : p.login === 'approved' ? `<span class="pill g"><span class="dot" style="background:#4ADE80"></span>Conectado</span>`
+    : '<span class="pill y">Ativo · falta entrar na conta</span>';
+  const perm = (i,t,d) => `<div class="row" style="align-items:flex-start"><span class="muted" style="margin-top:2px">${ic(i)}</span><div><div class="hl" style="font-size:12.5px">${t}</div><div class="dim">${d}</div></div></div>`;
+  return settingsShell('plugins', `
+    <div><h2 style="margin:0 0 4px;font-size:18px">Plugins</h2><div class="muted">Recursos que não fazem parte do switcher e vêm de outros apps. Um plugin nunca decide o que vai ao ar.</div></div>
+    <div class="card col" style="gap:16px">
+      <div class="row">
+        <div style="width:56px;height:56px;border-radius:12px;background:#1B3A2E;color:#7EE0B0;display:grid;place-items:center">${ic('book',28)}</div>
+        <div style="flex:1">
+          <div class="row" style="gap:8px"><span style="font-size:16px;font-weight:600">Meu Hinário</span>${status}</div>
+          <div class="muted">Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</div>
+          <div class="dim mono" style="margin-top:2px">br.com.meuhinario · versão 1.0.0 · API 1 · vem com o Take</div>
+        </div>
+        <span class="muted" style="font-size:12px">${p.active ? 'Ativado' : 'Ativar'}</span>
+        <button class="tog" aria-pressed="${p.active}" aria-label="Ativar plugin Meu Hinário" data-act="toggle-plugin"></button>
+      </div>
+      ${p.active ? `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #262A33;padding-top:14px">
+        ${perm('cloud','Conecta a meuhinario.com.br','Para entrar na conta e baixar hinos e configurações.')}
+        ${perm('shield','Guarda o login no Keychain','O token nunca vai para o preset nem para arquivos.')}
+        ${perm('screen','Desenha a letra numa página local','Servidor só neste computador (127.0.0.1).')}
+        ${perm('list','Ações para atalhos e gatilhos','Próxima tela, anterior, apresentar, parar, próximo hino.')}
+      </div>
+      <div class="row" style="border-top:1px solid #262A33;padding-top:14px">
+        ${p.login === 'approved'
+          ? `<span class="muted">Conectado como <b style="color:#E6E8EC">[Seu nome]</b></span><span style="flex:1"></span><button class="btn" data-go="account">${ic('gear')} Configurar</button>`
+          : `<span class="muted">Entre na sua conta do Meu Hinário (gratuita) para usar as configurações de apresentação.</span><span style="flex:1"></span><button class="btn pri" data-act="login">Entrar no Meu Hinário</button>`}
+      </div>` : ''}
+    </div>
+    <div class="note">Na primeira versão o plugin vem junto com o Take: “instalar” é ativar aqui. Plugins de outros desenvolvedores chegarão depois, rodando em processo separado.</div>
+    <div class="card row" style="opacity:.6"><span class="muted">${ic('plus')}</span><div style="flex:1"><div class="hl">Mais plugins</div><div class="dim">Em breve (etapa de plugins externos).</div></div><button class="btn" disabled>Procurar plugins</button></div>
+  `, S.plugin.active ? 'Desativar o plugin mantém os inputs Hinário no preset, com o aviso “plugin desativado”.' : '');
+}
+
+function loginModal(){
+  const approved = S.plugin.login === 'approved';
+  return `<div class="modalbg"><div class="modal">
+    <div class="titlebar"><h1>Entrar no Meu Hinário</h1><button class="x" aria-label="Fechar" data-act="login-cancel">${ic('x')}</button></div>
+    <div style="padding:24px 28px" class="col">
+      <div class="muted">Funciona com e-mail e senha ou com login do Google. Você confirma no navegador; o Take nunca vê sua senha.</div>
+      <div class="row" style="gap:20px;align-items:stretch">
+        <div class="card col" style="flex:1;gap:8px">
+          <div class="lbl">1 · Abra no navegador</div>
+          <div class="mono" style="font-size:15px;color:#B5CEFF">meuhinario.com.br/dispositivo</div>
+          <button class="btn" style="align-self:flex-start">${ic('ext')} Abrir no navegador</button>
+        </div>
+        <div class="card col" style="flex:1;gap:8px">
+          <div class="lbl">2 · Digite o código</div>
+          <div class="mono" style="font-size:30px;letter-spacing:6px;font-weight:600">HKQ-7TM</div>
+          <button class="btn sm" style="align-self:flex-start">Copiar código</button>
+        </div>
+      </div>
+      <div class="row muted"><span class="spin"></span>Aguardando você aprovar “Take · MacBook da mídia”… o código vale 10 minutos.</div>
+    </div>
+    <div class="footer"><span class="tip">Você pode revogar este computador a qualquer momento na sua conta.</span>
+      <button class="btn" data-act="login-cancel">Cancelar</button>
+      <button class="btn proto" style="border-style:dashed" data-act="login-approve">Simular aprovação</button></div>
+  </div></div>`;
+}
+
+function accountScreen(){
+  if (!S.plugin.active || S.plugin.login !== 'approved')
+    return settingsShell('account', `<div class="note">Ative o plugin e entre na conta no passo 1.</div><button class="btn pri" data-go="plugins" style="align-self:flex-start">Ir para Plugins</button>`);
+  const p = S.plugin;
+  const syncLine = S.offline ? `<span class="pill y">${ic('cloudOff',13)} Offline · sincronizado há 2 h</span>`
+    : p.syncing ? `<span class="row muted" style="gap:8px"><span class="spin"></span>Sincronizando…</span>`
+    : `<span class="pill g">${ic('check',13)} Sincronizado ${p.lastSync}</span>`;
+  return settingsShell('account', `
+    <div class="row"><div style="width:44px;height:44px;border-radius:10px;background:#1B3A2E;color:#7EE0B0;display:grid;place-items:center">${ic('book',22)}</div>
+      <div><h2 style="margin:0;font-size:18px">Meu Hinário</h2><div class="muted">Conta, hinários disponíveis sem internet e configurações de apresentação.</div></div></div>
+    <div class="card row">
+      <div style="width:40px;height:40px;border-radius:20px;background:#2A3550;display:grid;place-items:center;font-weight:700">SN</div>
+      <div style="flex:1"><div class="hl">[Seu nome]</div><div class="dim mono">[seu-email] · este computador: Take · MacBook da mídia</div></div>
+      <button class="btn">${ic('ext')} Gerenciar conta</button><button class="btn">Sair</button>
+    </div>
+    <div class="card col">
+      <div class="row"><div class="lbl" style="flex:1">Sincronização</div>${syncLine}
+        <button class="btn sm" data-act="sync" ${S.offline||p.syncing?'disabled':''}>${ic('sync',14)} Sincronizar agora</button></div>
+      <div class="row"><div style="flex:1"><div>Sincronizar sozinho a cada 15 min</div><div class="dim">Nunca troca o texto de um hino que está sendo apresentado: a edição vale na próxima vez que ele for apresentado.</div></div>
+        <button class="tog" aria-pressed="${p.autoSync}" data-act="autosync" aria-label="Sincronizar sozinho"></button></div>
+    </div>
+    <div class="card col">
+      <div class="row"><div class="lbl" style="flex:1">Hinários sem internet</div><span class="dim">Usando 5,7 MB</span></div>
+      <div class="dim" style="margin-top:-6px">Os hinos da fila, os favoritos e os já abertos ficam sempre guardados. Marque hinários inteiros para buscar qualquer hino sem internet.</div>
+      ${HYMNALS.map((h,i) => `<div class="row" style="padding:8px 0;border-top:1px solid #262A33">
+        <span class="muted">${ic('book')}</span><div style="flex:1"><div>${esc(h.name)} ${h.personal?'<span class="pill b" style="margin-left:6px">Pessoal</span>':''}</div><div class="dim">${h.count} hinos · ${h.size}</div></div>
+        <span class="dim">${h.offline?'Disponível offline':'Só com internet'}</span>
+        <button class="tog" aria-pressed="${h.offline}" data-act="hymnal-offline" data-i="${i}" aria-label="Disponível offline: ${esc(h.name)}"></button></div>`).join('')}
+    </div>
+    <div class="card col">
+      <div class="row"><div class="lbl" style="flex:1">Configurações de apresentação da conta</div><button class="btn sm">${ic('ext',14)} Editar no Meu Hinário</button></div>
+      <div class="dim" style="margin-top:-6px">São editadas no Meu Hinário. Cada input Hinário escolhe uma delas.</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        ${SETTINGS.map(c => `<div class="col" style="gap:6px"><div class="scr" style="border:1px solid #262A33">${c.style==='lower-third'?camera('Câmera',.6):''}${lyric(c.id,.6,{over:c.style==='lower-third'})}</div>
+          <div class="row" style="gap:6px"><span class="hl" style="font-size:12.5px">${c.name}</span>${c.def?'<span class="pill">Padrão</span>':''}</div>
+          <div class="dim">${c.style==='lower-third'?'Lower third, fundo transparente':'Tela cheia'} · ${c.lps} linhas por tela</div></div>`).join('')}
+      </div>
+    </div>`);
+}
+
+// ---------- Adicionar input (casca A) ----------
+function addScreen(){
+  const a = S.add;
+  if (!S.plugin.active || S.plugin.login !== 'approved')
+    return `<div class="win"><div class="titlebar"><h1>Adicionar input</h1></div><div style="padding:24px" class="col"><div class="note">No Take real, “Hinário” só aparece no trilho com o plugin ativo. Sem conta, o formulário mostra apenas “Entrar no Meu Hinário”.</div><button class="btn pri" data-go="plugins" style="align-self:flex-start">Ativar e entrar (passo 1)</button></div></div>`;
+  const rail = [
+    ['CÂMERAS E CAPTURA',[['cam','Câmera'],['screen','Captura de tela'],['cloud','NDI / SRT / Stream']]],
+    ['MÍDIA',[['play','Vídeo e áudio'],['img','Imagem e cor'],['list','Lista / Playlist']]],
+    ['APRESENTAÇÃO',[['screen','Slides PDF / PowerPoint'],['list','Título e lower third'],['ext','Navegador']]],
+    ['PLUGINS',[['book','Hinário']]],
+  ];
+  const results = searchHymns(a.q).slice(0,6);
+  const presUsers = S.inputs.filter(i => i.kind==='hymn').map(i => i.name).join(', ');
+  return `<div class="win" style="height:760px;display:flex;flex-direction:column">
+  <div class="titlebar"><h1>Adicionar input</h1><span class="sub">Hinário · plugin Meu Hinário</span><button class="x" aria-label="Fechar">${ic('x')}</button></div>
+  <div style="flex:1;display:flex;min-height:0">
+    <div class="nav" style="width:220px">
+      <input class="field" placeholder="Buscar tipo" aria-label="Buscar tipo" style="margin-bottom:8px">
+      <button class="it">Todos os tipos</button>
+      ${rail.map(([g,items]) => `<div class="lbl grp">${g}</div>${items.map(([i,n]) => `<button class="it ${n==='Hinário'?'on':''}">${ic(i,15)}${n}${n==='Hinário'?'<span class="dim" style="margin-left:auto;font-size:10.5px;color:#B5CEFF">Meu Hinário</span>':''}</button>`).join('')}`).join('')}
+    </div>
+    <div style="flex:1;overflow:auto;padding:20px 22px" class="col">
+      <div class="card row" style="padding:12px 14px">
+        <span class="${S.offline?'warn':'ok'}">${ic(S.offline?'cloudOff':'check')}</span>
+        <div style="flex:1"><div class="hl">${S.offline?'Sem internet · usando os hinos guardados':'Conectado ao Meu Hinário'}</div><div class="dim">[Seu nome] · 3 hinários · ${S.offline?'sincronizado há 2 h':'sincronizado agora'}</div></div>
+        <button class="btn sm" data-go="account">Conta e offline</button>
+      </div>
+      <div class="col" style="gap:8px">
+        <div class="lbl">Configuração de apresentação</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          ${SETTINGS.map(c => `<button class="card col ${a.setting===c.id?'sel':''}" style="gap:6px;padding:10px;text-align:left" data-act="add-setting" data-id="${c.id}" aria-pressed="${a.setting===c.id}">
+            <div class="scr" style="width:100%">${c.style==='lower-third'?camera('',.5):''}${lyric(c.id,.5,{over:c.style==='lower-third'})}</div>
+            <span class="hl" style="font-size:12.5px">${c.name}</span><span class="dim">${c.style==='lower-third'?'Sobre a câmera (overlay)':'Tela cheia (telão)'} · ${c.lps} linhas</span></button>`).join('')}
+        </div>
+        <div class="dim">Vem da sua conta. Para mudar cor, fonte ou fundo, edite no Meu Hinário; o Take atualiza na próxima sincronização.</div>
+      </div>
+      <div class="col" style="gap:8px">
+        <div class="lbl">Apresentação</div>
+        <label class="row card" style="padding:10px 12px;cursor:pointer"><input type="radio" name="pres" ${a.pres==='main'?'checked':''} data-act="add-pres" data-v="main">
+          <div><div class="hl">A mesma dos outros inputs Hinário <span class="pill b" style="margin-left:4px">Recomendado</span></div><div class="dim">Avança junto com: ${esc(presUsers)}. Assim telão e câmera mostram a mesma estrofe.</div></div></label>
+        <label class="row card" style="padding:10px 12px;cursor:pointer"><input type="radio" name="pres" ${a.pres==='new'?'checked':''} data-act="add-pres" data-v="new">
+          <div><div class="hl">Nova apresentação</div><div class="dim">Outro hino ao mesmo tempo, com fila própria (ex.: dois palcos).</div></div></label>
+      </div>
+      <div class="col" style="gap:8px">
+        <div class="lbl">Primeiro hino <span class="dim" style="text-transform:none;letter-spacing:0;font-weight:500">· opcional, dá para escolher depois</span></div>
+        <div style="position:relative"><span class="muted" style="position:absolute;left:10px;top:10px">${ic('search')}</span><input class="field" style="padding-left:34px" placeholder="Buscar por número ou título" value="${esc(a.q)}" data-input="add-q" aria-label="Buscar hino"></div>
+        <div class="list">${results.map(h => `<button class="li ${a.hymn===h.id?'sel':''}" data-act="add-hymn" data-id="${h.id}"><span class="num">${h.num}</span><span style="flex:1">${esc(h.title)}</span><span class="dim">${esc(hymnalName(h.hymnal))}</span></button>`).join('') || `<div class="dim" style="padding:8px">Nenhum hino com “${esc(a.q)}”${S.offline?' nos hinários guardados':''}.</div>`}</div>
+      </div>
+    </div>
+    <div style="width:300px;border-left:1px solid #23262E;padding:18px;display:flex;flex-direction:column;gap:14px;overflow:auto">
+      <div class="lbl">Preview ao vivo</div>
+      <div class="scr">${setting(a.setting).style==='lower-third'?camera('Câmera 1',.7):''}${lyric(a.setting,.62,{over:setting(a.setting).style==='lower-third'})}</div>
+      <div class="dim">1920×1080 · desenhado pelo Meu Hinário (panel.html) · ${setting(a.setting).style==='lower-third'?'fundo transparente':'fundo da configuração'}</div>
+      <label class="col" style="gap:6px"><span class="lbl">Nome do input</span><input class="field" value="${esc(a.name)}" data-input="add-name"></label>
+      <label class="col" style="gap:6px"><span class="lbl">Adicionar à aba</span><select class="field"><option>Louvor</option><option>Todos</option><option>Câmeras</option><option>Palavra</option><option>Avisos</option></select></label>
+      <div class="row"><div style="flex:1"><div>Mandar direto para o preview</div><div class="dim">Fica pronto para o próximo corte</div></div><button class="tog" aria-pressed="${a.toPreview}" data-act="add-topreview" aria-label="Mandar para o preview"></button></div>
+    </div>
+  </div>
+  <div class="footer"><span class="tip">Dica: crie um input para o telão e outro para a transmissão, na mesma apresentação.</span><button class="btn">Cancelar</button><button class="btn pri" data-act="add-confirm">Adicionar input</button></div>
+  </div>`;
+}
+function searchHymns(q){
+  const avail = HYMNS.filter(h => !S.offline || HYMNALS.find(x => x.id===h.hymnal).offline || S.pres.queue.includes(h.id));
+  q = q.trim().toLowerCase(); if (!q) return avail;
+  return avail.filter(h => String(h.num).startsWith(q) || h.title.toLowerCase().includes(q));
+}
+
+// ---------- Ao vivo: tela principal ----------
+function liveScreen(){
+  if (!S.inputs.some(i => i.kind==='hymn')) return `<div class="win"><div style="padding:24px" class="note">Adicione um input Hinário no passo 3.</div></div>`;
+  const pv = inputById(S.preview), pg = inputById(S.program), ov = inputById(S.overlay1);
+  const tvInput = S.inputs.find(i => i.kind === 'hymn' && setting(i.setting).style !== 'lower-third') || S.inputs.find(i => i.kind === 'hymn');
+  const programScreen = (scale) => inputScreen(pg, scale) + (ov ? lyric(ov.setting ?? 2, scale, {over:true}) : '');
+  return `<div class="win" style="padding:8px;background:#0B0C0F;border:none;display:flex;flex-direction:column;gap:8px;min-height:780px;overflow:visible">
+    <div class="row card" style="padding:8px 14px;background:#14161B;border-color:#23262E;border-radius:10px">
+      <b style="font-size:15px">Take</b><span style="width:1px;height:22px;background:#2A2E37"></span>
+      <span class="hl">Domingo · manhã</span><span class="dim">1080p30 · salvo há 2 min</span><span style="flex:1"></span>
+      <button class="pill ${S.offline?'y':'g'}" data-act="open-win" aria-label="Abrir janela Hinário">${ic('book',13)} Meu Hinário ${S.offline?'· offline':'· conectado'}</button>
+      <span class="pill" style="background:#2A1717;border-color:#5A2A2A;color:#FFB4AB"><span class="dot" style="background:#F04438"></span>AO VIVO 00:41:12</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="card" style="flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);gap:14px;background:#14161B;border-color:#23262E;padding:14px">
+        <div class="col" style="min-width:0"><div class="row" style="gap:8px"><span class="dot" style="background:#22C55E"></span><span class="lbl">Preview</span><span class="hl" style="font-size:12px">${pv.id} · ${esc(pv.name)}</span></div>
+          <div class="scr" style="border:2px solid #22C55E">${inputScreen(pv,1)}</div></div>
+        <div class="col" style="justify-content:center;gap:8px">
+          <button class="btn" data-act="cut">CUT</button><button class="btn pri">Quick Play</button>
+          <button class="btn sm ${ov?'sel':''}" data-act="ov1">Overlay 1 ${ov?'· '+esc(ov.name.replace('Hinário · ','')):'· vazio'}</button>
+          <span class="dim" style="text-align:center">Fade · 500 ms</span></div>
+        <div class="col" style="min-width:0"><div class="row" style="gap:8px"><span class="dot" style="background:#F04438"></span><span class="lbl">Program</span><span class="hl" style="font-size:12px">${pg.id} · ${esc(pg.name)}${ov?' + OV1':''}</span><span style="flex:1"></span><span class="pill" style="background:#2A1717;border-color:#5A2A2A;color:#FFB4AB">TRANSMISSÃO</span></div>
+          <div class="scr" style="border:2px solid #F04438">${programScreen(1)}</div></div>
+      </div>
+      ${propertiesPanel()}
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="card" style="flex:1;background:#14161B;border-color:#23262E;padding:12px">
+        <div class="row" style="margin-bottom:10px"><div class="tabs" style="padding:0;border:none">${['Todos','Câmeras','Louvor','Avisos'].map((t,i) => `<button class="${i===2?'on':''}">${t}</button>`).join('')}</div><span style="flex:1"></span><span class="dim">Clique para mandar ao preview</span></div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">${S.inputs.map(gridCard).join('')}</div>
+      </div>
+      <div class="card col" style="width:300px;background:#14161B;border-color:#23262E;padding:12px;gap:8px">
+        <div class="lbl">Saídas</div>
+        <div class="row" style="gap:6px"><span class="hl" style="font-size:12px">Saída 1 · Telão</span><span class="dim">mostra: ${esc(tvInput.name)}</span></div>
+        <div class="scr" style="border:1px solid #262A33">${lyric(tvInput.setting,.62)}</div>
+        <div class="row" style="gap:6px"><span class="hl" style="font-size:12px">Transmissão</span><span class="dim">Program + overlay</span></div>
+        <div class="scr" style="border:1px solid #262A33">${programScreen(.62)}</div>
+        <div class="dim">Mesma apresentação, duas configurações: o telão mostra 4 linhas em tela cheia; a transmissão, 2 linhas sobre a câmera.</div>
+      </div>
+    </div>
+    ${S.winOpen ? windowScreen() : ''}
+    ${S.toast ? `<div style="position:absolute;z-index:12;left:50%;bottom:24px;transform:translateX(-50%);background:#1E2128;border:1px solid #333844;padding:10px 16px;border-radius:9px">${esc(S.toast)}</div>` : ''}
+  </div>`;
+}
+function gridCard(inp){
+  const tally = inp.id===S.program || inp.id===S.overlay1 ? '#F04438' : inp.id===S.preview ? '#22C55E' : '#262A33';
+  const isH = inp.kind==='hymn'; const c = isH ? setting(inp.setting) : null;
+  const ctrl = isH ? `<div class="row" style="gap:4px;margin-top:6px">
+      <button class="btn sm icon" style="width:30px" aria-label="Tela anterior" data-act="h-prev" data-id="${inp.id}">${ic('prev',14)}</button>
+      <button class="btn sm icon" style="width:30px;${S.pres.visible?'color:#FFB4AB':'color:#4ADE80'}" aria-label="${S.pres.visible?'Parar de apresentar':'Apresentar'}" data-act="h-toggle">${ic(S.pres.visible?'stop':'play',14)}</button>
+      <button class="btn sm icon" style="width:30px" aria-label="Próxima tela" data-act="h-next" data-id="${inp.id}">${ic('next',14)}</button>
+      <button class="btn sm icon" style="width:30px" aria-label="Abrir janela Hinário" data-act="open-win">${ic('search',14)}</button>
+      <span class="mono dim" style="margin-left:auto;font-size:11px">${S.pres.visible ? `${slideIndex(c.lps)+1}/${slideCount(c.lps)}` : 'parado'}</span></div>` : '';
+  return `<div class="col" style="gap:0">
+    <button class="scr" style="border:2px solid ${S.selected===inp.id?'#4F8BFF':tally};padding:0;width:100%" data-act="pick" data-id="${inp.id}" aria-label="${esc(inp.name)} para o preview">
+      ${isH && c.style==='lower-third' ? `<div class="lyr" style="background:repeating-conic-gradient(#1A1D23 0 25%, #121418 0 50%) 0 0/12px 12px"></div>${lyric(inp.setting,.42,{over:true})}` : inputScreen(inp,.42)}
+      <span class="mono" style="position:absolute;left:5px;top:4px;font-size:11px;background:#000a;padding:0 5px;border-radius:4px">${inp.id}</span></button>
+    <div class="row" style="gap:6px;margin-top:5px"><span class="hl" style="font-size:12.5px">${esc(inp.name)}</span></div>
+    <div class="dim">${isH ? `Hino ${hymn(S.pres.hymn).num} · ${esc(c.name)}` : inp.kind==='cam'?'Câmera':'Imagem'}</div>${ctrl}</div>`;
+}
+function propertiesPanel(){
+  const inp = inputById(S.selected);
+  if (!inp || inp.kind !== 'hymn') return `<div class="card" style="width:380px;background:#14161B;border-color:#23262E"><div class="lbl">Propriedades</div><div class="dim" style="margin-top:8px">Selecione um input Hinário na grade (passe o mouse e use o nome) para ver a aba do plugin.</div></div>`;
+  const c = setting(inp.setting); const h = hymn(S.pres.hymn);
+  const tabs = [['hymn','Hinário'],['img','Imagem'],['pos','Posição'],['aud','Áudio'],['lay','Camadas'],['trg','Gatilhos']];
+  let screens = ''; let idx = 0;
+  h.stanzas.forEach((st, si) => { for (let off = 0; off < st.lines.length; off += c.lps) {
+    const cur = si===S.pres.stanza && Math.floor(S.pres.offset/c.lps)*c.lps===off;
+    screens += `<button class="li ${cur?'sel':''}" style="border:1px solid ${cur?'#4F8BFF':'transparent'}" data-act="jump" data-s="${si}" data-o="${off}"><span class="mono dim" style="width:22px">${++idx}</span><span class="pill" style="height:20px;${st.chorus?'color:#F5D27A':''}">${st.short}</span><span class="dim" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.lines[off])}</span></button>`;
+  }});
+  return `<div class="card" style="width:380px;background:#14161B;border-color:#23262E;padding:0;display:flex;flex-direction:column;max-height:470px">
+    <div class="row" style="padding:12px 14px 8px"><span class="hl">${inp.id} · ${esc(inp.name)}</span><span class="dim">Hinário</span></div>
+    <div class="tabs">${tabs.map(([k,l]) => `<button class="${S.propTab===k?'on':''}" data-act="ptab" data-k="${k}">${l}</button>`).join('')}</div>
+    ${S.propTab!=='hymn' ? `<div style="padding:14px" class="dim">Aba comum do Take (igual para qualquer input).${S.propTab==='trg'?' Ações do Meu Hinário aparecem aqui, ex.: “Ao entrar no ar → Meu Hinário › Apresentar”.':''}</div>` : `
+    <div style="padding:12px 14px;overflow:auto" class="col">
+      <label class="col" style="gap:5px"><span class="lbl">Configuração de apresentação</span>
+        <select class="field" data-input="prop-setting">${SETTINGS.map(s => `<option value="${s.id}" ${s.id===inp.setting?'selected':''}>${s.name}</option>`).join('')}</select></label>
+      <div class="row" style="gap:8px"><span class="dim" style="flex:1">Apresentação principal · também em ${esc(S.inputs.filter(i=>i.kind==='hymn'&&i.id!==inp.id).map(i=>i.name).join(', '))}</span></div>
+      <div class="row"><div style="flex:1"><div class="lbl">Hino atual</div><div class="hl" style="margin-top:2px">${h.num} · ${esc(h.title)}</div><div class="dim">${esc(hymnalName(h.hymnal))}</div></div>
+        <button class="btn sm" data-act="open-win">${ic('search',14)} Abrir Hinário</button></div>
+      <div class="row" style="gap:6px">
+        <button class="btn sm" data-act="h-prevhymn">${ic('prev',14)} Hino anterior</button>
+        <button class="btn sm" data-act="h-nexthymn">Próximo hino ${ic('next',14)}</button>
+        <span style="flex:1"></span>
+        <button class="btn sm" style="${S.pres.visible?'color:#FFB4AB':'color:#4ADE80'}" data-act="h-toggle">${ic(S.pres.visible?'stop':'play',14)} ${S.pres.visible?'Parar':'Apresentar'}</button>
+      </div>
+      <div class="lbl">Telas · clique para pular <span class="dim" style="text-transform:none;letter-spacing:0;font-weight:500">(${c.lps} linhas por tela)</span></div>
+      <div class="list">${screens}</div>
+    </div>`}
+  </div>`;
+}
+
+// ---------- Janela Hinário ----------
+function windowScreen(){
+  const w = S.win;
+  let list = searchHymns(w.q); if (w.hymnal) list = list.filter(h => h.hymnal === w.hymnal);
+  if (w.hymnal === -1) list = list.filter(h => [15,108].includes(h.id));
+  const open = hymn(w.open) || list[0];
+  const hymnalBtn = (id, label, extra='') => `<button class="it ${w.hymnal===id?'on':''}" data-act="w-hymnal" data-id="${id}">${label}${extra}</button>`;
+  return `<div class="win" role="dialog" aria-label="Hinário" style="position:absolute;top:56px;left:60px;width:1120px;max-width:none;height:660px;display:flex;flex-direction:column;z-index:10;border-color:#3A4250;box-shadow:0 24px 64px rgba(0,0,0,.6)">
+  <div class="titlebar"><span class="ok">${ic('book',20)}</span><h1>Hinário</h1><span class="sub">Meu Hinário · fora do ar: nada aqui aparece no telão</span>
+    <span style="margin-left:auto" class="pill ${S.offline?'y':'g'}">${S.offline?ic('cloudOff',13)+' Offline · hinos guardados':ic('check',13)+' Sincronizado'}</span>
+    <span class="dim" style="margin-left:12px">Fica aberta ao lado do switcher · <kbd>⌥</kbd> <kbd>H</kbd></span><button class="x" style="margin-left:12px" aria-label="Fechar janela Hinário" data-act="close-win">${ic('x')}</button></div>
+  <div style="flex:1;display:flex;min-height:0">
+    <div class="nav" style="width:220px">
+      <div class="lbl grp" style="margin-top:4px">Hinários</div>
+      ${hymnalBtn(0,'Todos')}
+      ${hymnalBtn(-1, ic('star',15)+' Favoritos')}
+      ${HYMNALS.map(h => hymnalBtn(h.id, esc(h.name), (!h.offline && S.offline) ? '<span class="dim" style="margin-left:auto">sem internet</span>' : '')).join('')}
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;border-right:1px solid #23262E">
+      <div style="padding:14px;position:relative"><span class="muted" style="position:absolute;left:24px;top:24px">${ic('search')}</span><input class="field" style="padding-left:34px;height:40px" placeholder="Número ou título" value="${esc(w.q)}" data-input="w-q" aria-label="Buscar hino"></div>
+      <div class="lbl" style="padding:0 14px 6px">Resultados · ${list.length}</div>
+      <div class="list" style="overflow:auto;padding:0 8px">${list.map(h => `<button class="li ${open&&open.id===h.id?'sel':''}" data-act="w-open" data-id="${h.id}"><span class="num">${h.num}</span><span style="flex:1"><div>${esc(h.title)}</div><div class="dim">${esc(hymnalName(h.hymnal))} · ${h.stanzas.length} blocos</div></span>${S.pres.queue.includes(h.id)?'<span class="pill b">Na fila</span>':''}</button>`).join('') || `<div class="dim" style="padding:12px">Nenhum hino com “${esc(w.q)}”. ${S.offline?'Sem internet, só aparecem hinários guardados e a fila.':'Confira o número ou troque o hinário.'}</div>`}</div>
+    </div>
+    <div style="width:330px;display:flex;flex-direction:column;border-right:1px solid #23262E">
+      ${open ? `<div style="padding:14px" class="col">
+        <div><div class="lbl">Hino ${open.num}</div><div class="hl" style="font-size:15px;margin-top:2px">${esc(open.title)}</div><div class="dim">${esc(hymnalName(open.hymnal))}</div></div>
+        <div class="row" style="gap:6px"><button class="btn pri sm" data-act="w-present" data-id="${open.id}">${ic('play',14)} Apresentar agora</button><button class="btn sm" data-act="w-queue" data-id="${open.id}">${ic('plus',14)} Pôr na fila</button></div>
+        <div class="dim">“Apresentar agora” troca o hino dos inputs Hinário na primeira tela. Não corta: quem põe no ar é o switcher.</div>
+        <div class="lbl">Estrofes</div>
+        <div class="col" style="gap:6px;overflow:auto;max-height:380px">${open.stanzas.map(st => `<div class="card" style="padding:8px 10px"><div class="lbl" style="${st.chorus?'color:#F5D27A':''}">${st.tag}</div><div class="dim">${esc(st.lines[0])}<br>${esc(st.lines[1])}…</div></div>`).join('')}</div>
+      </div>` : ''}
+    </div>
+    <div style="width:300px;display:flex;flex-direction:column">
+      <div class="row" style="padding:14px 14px 8px"><span class="lbl" style="flex:1">Fila do evento</span><span class="pill">${S.pres.queue.length}</span></div>
+      <div class="dim" style="padding:0 14px 8px">Vai no preset. “Próximo hino” (cartão, atalho ou gatilho) segue esta ordem.</div>
+      <div class="col" style="gap:6px;padding:0 10px;overflow:auto">${S.pres.queue.map((id,i) => { const h = hymn(id); const cur = id===S.pres.hymn; return `
+        <div class="card row" style="padding:8px;gap:8px;${cur?'border-color:#F04438':''}"><span class="mono dim" style="width:16px">${i+1}</span>
+          <div style="flex:1;min-width:0"><div style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h.num} · ${esc(h.title)}</div><div class="dim">${cur?'<span style="color:#FFB4AB">Apresentando</span>':esc(hymnalName(h.hymnal))}</div></div>
+          <button class="btn sm icon" style="width:28px;height:28px" aria-label="Subir" data-act="q-up" data-i="${i}">${ic('up',13)}</button>
+          <button class="btn sm icon" style="width:28px;height:28px" aria-label="Descer" data-act="q-down" data-i="${i}">${ic('down',13)}</button>
+          <button class="btn sm icon" style="width:28px;height:28px" aria-label="Tirar da fila" data-act="q-del" data-i="${i}">${ic('trash',13)}</button></div>`; }).join('')}</div>
+    </div>
+  </div>
+  </div>`;
+}
+
+// ---------- Atalhos e gatilhos ----------
+function shortcutsScreen(){
+  const row = (k, a, alvo, origin) => `<div class="row" style="padding:9px 0;border-top:1px solid #262A33"><span style="width:150px">${k}</span><span style="flex:1">${a}</span><span class="dim" style="width:200px">${alvo}</span><span style="width:110px">${origin}</span></div>`;
+  return settingsShell('shortcuts', `
+    <div><h2 style="margin:0 0 4px;font-size:18px">Atalhos e controladores</h2><div class="muted">Plugins acrescentam ações à lista. Ação de plugin desativado fica guardada e só não faz nada.</div></div>
+    <div class="card">
+      <div class="row lbl" style="padding-bottom:8px"><span style="width:150px">Teclas</span><span style="flex:1">Função</span><span style="width:200px">Alvo</span><span style="width:110px">Origem</span></div>
+      ${row('<kbd>Espaço</kbd>','CUT','—','<span class="pill">Take</span>')}
+      ${row('<kbd>→</kbd>','Próximo item / próxima tela','O que está no ar','<span class="pill">Take</span>')}
+      ${row('<kbd>←</kbd>','Item anterior / tela anterior','O que está no ar','<span class="pill">Take</span>')}
+      ${row('<kbd>H</kbd>','Meu Hinário › Apresentar / parar','Hinário no ar (ou no preview)','<span class="pill b">Meu Hinário</span>')}
+      ${row('<kbd>⇧</kbd> <kbd>→</kbd>','Meu Hinário › Próximo hino da fila','Hinário no ar (ou no preview)','<span class="pill b">Meu Hinário</span>')}
+      ${row('<kbd>⇧</kbd> <kbd>←</kbd>','Meu Hinário › Hino anterior da fila','Hinário no ar (ou no preview)','<span class="pill b">Meu Hinário</span>')}
+      ${row('<kbd>⌥</kbd> <kbd>H</kbd>','Meu Hinário › Abrir janela Hinário','—','<span class="pill b">Meu Hinário</span>')}
+      <div class="row" style="padding-top:10px"><button class="btn sm">${ic('plus',14)} Novo atalho</button></div>
+    </div>
+    <div class="card col">
+      <div class="lbl">Ações do Meu Hinário disponíveis</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${['Próxima tela','Tela anterior','Apresentar','Parar de apresentar','Apresentar / parar','Próximo hino da fila','Hino anterior da fila','Voltar à primeira tela','Abrir janela Hinário'].map(a => `<div class="row" style="gap:8px"><span class="ok">${ic('check',14)}</span>${a}</div>`).join('')}</div>
+      <div class="dim">As setas → e ← de fábrica já servem para o Hinário no ar: ninguém precisa aprender teclas novas.</div>
+    </div>
+    <div class="card col">
+      <div class="lbl">Exemplo de gatilho (aba Gatilhos de um input)</div>
+      <div class="row" style="gap:8px"><span class="pill">Câmera 1</span> ao <b>sair do ar</b> → <span class="pill b">Meu Hinário › Parar de apresentar</span></div>
+      <div class="row" style="gap:8px"><span class="pill">Hinário · Telão</span> ao <b>entrar no ar</b> → <span class="pill b">Meu Hinário › Apresentar</span></div>
+    </div>`);
+}
+
+// ---------- render e eventos ----------
+function render(){
+  const screens = {plugins:pluginsScreen, account:accountScreen, add:addScreen, live:liveScreen, shortcuts:shortcutsScreen};
+  const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.input : null;
+  document.getElementById('app').innerHTML = tour() + `<div class="stage">${screens[S.screen]()}</div>`;
+  if (focused) { const el = document.querySelector(`[data-input="${focused}"]`); if (el) { el.focus(); const v = el.value; if (el.setSelectionRange) el.setSelectionRange(v.length, v.length); } }
+}
+function hymnInputLps(id){ const i = inputById(+id); return setting(i.setting).lps; }
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go],[data-act],[data-nav]'); if (!el) return;
+  if (el.dataset.go) { const g = el.dataset.go; S.winOpen = g === 'window'; S.screen = g === 'window' ? 'live' : g; return render(); }
+  if (el.dataset.nav) { S.screen = el.dataset.nav; return render(); }
+  const d = el.dataset;
+  switch (d.act) {
+    case 'offline': S.offline = !S.offline; break;
+    case 'toggle-plugin': S.plugin.active = !S.plugin.active; if (!S.plugin.active) S.plugin.login = 'none'; break;
+    case 'login': S.plugin.login = 'code'; break;
+    case 'login-cancel': S.plugin.login = 'none'; break;
+    case 'login-approve': S.plugin.login = 'approved'; S.plugin.syncing = true; setTimeout(() => { S.plugin.syncing = false; S.plugin.lastSync = 'agora'; render(); }, 1600); break;
+    case 'sync': S.plugin.syncing = true; setTimeout(() => { S.plugin.syncing = false; render(); }, 1400); break;
+    case 'autosync': S.plugin.autoSync = !S.plugin.autoSync; break;
+    case 'hymnal-offline': HYMNALS[+d.i].offline = !HYMNALS[+d.i].offline; break;
+    case 'add-setting': S.add.setting = +d.id; S.add.name = setting(+d.id).style==='lower-third' ? 'Hinário · Câmera' : 'Hinário · Telão'; break;
+    case 'add-pres': S.add.pres = d.v; break;
+    case 'add-hymn': S.add.hymn = +d.id; break;
+    case 'add-topreview': S.add.toPreview = !S.add.toPreview; break;
+    case 'add-confirm': {
+      const id = Math.max(...S.inputs.map(i => i.id)) + 1;
+      S.inputs.push({id, name:S.add.name, kind:'hymn', setting:S.add.setting});
+      if (S.add.hymn) setHymn(S.add.hymn);
+      if (S.add.toPreview) S.preview = id; S.selected = id; S.screen = 'live'; toast(`“${S.add.name}” adicionado.`); break; }
+    case 'pick': S.preview = +d.id; S.selected = +d.id; break;
+    case 'cut': { const p = S.program; S.program = S.preview; S.preview = p; break; }
+    case 'ov1': S.overlay1 = S.overlay1 ? null : (inputById(S.preview).kind==='hymn' ? S.preview : 5); break;
+    case 'h-next': step(1, hymnInputLps(d.id)); break;
+    case 'h-prev': step(-1, hymnInputLps(d.id)); break;
+    case 'h-toggle': S.pres.visible = !S.pres.visible; break;
+    case 'h-nexthymn': nextHymn(1); break;
+    case 'h-prevhymn': nextHymn(-1); break;
+    case 'jump': S.pres.stanza = +d.s; S.pres.offset = +d.o; S.pres.visible = true; break;
+    case 'ptab': S.propTab = d.k; break;
+    case 'open-win': S.winOpen = true; break;
+    case 'close-win': S.winOpen = false; break;
+    case 'w-hymnal': S.win.hymnal = +d.id; break;
+    case 'w-open': S.win.open = +d.id; break;
+    case 'w-present': setHymn(+d.id); if (!S.pres.queue.includes(+d.id)) S.pres.queue.push(+d.id); toast('Hino trocado nos inputs Hinário.'); break;
+    case 'w-queue': if (!S.pres.queue.includes(+d.id)) S.pres.queue.push(+d.id); break;
+    case 'q-up': { const q = S.pres.queue, i = +d.i; if (i > 0) [q[i-1], q[i]] = [q[i], q[i-1]]; break; }
+    case 'q-down': { const q = S.pres.queue, i = +d.i; if (i < q.length-1) [q[i+1], q[i]] = [q[i], q[i+1]]; break; }
+    case 'q-del': { const q = S.pres.queue; if (q[+d.i] !== S.pres.hymn) q.splice(+d.i,1); else toast('Esse hino está sendo apresentado.'); break; }
+    default: return;
+  }
+  render();
+});
+document.addEventListener('input', e => {
+  const k = e.target.dataset.input; if (!k) return;
+  if (k === 'add-q') S.add.q = e.target.value;
+  if (k === 'add-name') { S.add.name = e.target.value; return; }
+  if (k === 'w-q') S.win.q = e.target.value;
+  if (k === 'prop-setting') inputById(S.selected).setting = +e.target.value;
+  render();
+});
+// No Take, → e ← vêm do ShortcutController; aqui só para experimentar na tela Ao vivo.
+document.addEventListener('keydown', e => {
+  if (S.screen !== 'live' || (e.target.matches && e.target.matches('input,select,textarea'))) return;
+  if (e.altKey && e.code === 'KeyH') { S.winOpen = !S.winOpen; e.preventDefault(); return render(); }
+  if (e.key === 'Escape' && S.winOpen) { S.winOpen = false; return render(); }
+  const on = [S.program, S.overlay1, S.preview].map(inputById).find(i => i && i.kind === 'hymn'); if (!on) return;
+  const lps = setting(on.setting).lps;
+  if (e.key === 'ArrowRight' && !e.shiftKey) step(1, lps);
+  else if (e.key === 'ArrowLeft' && !e.shiftKey) step(-1, lps);
+  else if (e.key === 'ArrowRight') nextHymn(1);
+  else if (e.key === 'ArrowLeft') nextHymn(-1);
+  else if (e.key.toLowerCase() === 'h') S.pres.visible = !S.pres.visible;
+  else return;
+  e.preventDefault(); render();
+});
+render();
+</script>
+</body>
+</html>
