@@ -16,9 +16,11 @@ class QQmlEngine;
 namespace take {
 
 class AudioModel;
+class AudioSettingsController;
 class DisplayHost;
 class ThumbnailHost;
 class Engine;
+class ExternalOutputController;
 class GroupModel;
 class GroupsController;
 class InputFilterModel;
@@ -27,6 +29,7 @@ class InputsController;
 class LanguageController;
 class OutputController;
 class MediaController;
+class MultiviewController;
 class OutputHealth;
 class OverlayController;
 class ProgramLoudness;
@@ -36,10 +39,12 @@ class ShortcutRunner;
 class PresetsController;
 class PerformanceStats;
 class RecordingController;
+class ScreenList;
 class SecretStore;
 class StreamingController;
 class SwitcherController;
 class TriggerController;
+class VideoSettingsController;
 class WorkspaceController;
 
 // Raiz de composição, exposta ao QML como o singleton `App`.
@@ -51,6 +56,7 @@ class WorkspaceController;
 //   App.switcher  preview, program, transições, FTB
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
+//   App.externalOutputs / App.multiview  saídas externas (telão, NDI) e multiview
 //   App.stats     FPS, render, CPU, GPU
 //   App.shortcuts atalhos de teclado (gerais e do preset)
 //   App.displays  superfícies de vídeo nativas (VideoSurface.host)
@@ -64,6 +70,8 @@ class AppController : public QObject
 
     // Tipos das propriedades abaixo são só declarados aqui; o moc precisa deles completos.
     Q_MOC_INCLUDE("AudioModel.h")
+    Q_MOC_INCLUDE("AudioSettingsController.h")
+    Q_MOC_INCLUDE("VideoSettingsController.h")
     Q_MOC_INCLUDE("DisplayHost.h")
     Q_MOC_INCLUDE("ThumbnailHost.h")
     Q_MOC_INCLUDE("GroupModel.h")
@@ -73,6 +81,8 @@ class AppController : public QObject
     Q_MOC_INCLUDE("InputsController.h")
     Q_MOC_INCLUDE("LanguageController.h")
     Q_MOC_INCLUDE("OutputController.h")
+    Q_MOC_INCLUDE("ExternalOutputController.h")
+    Q_MOC_INCLUDE("MultiviewController.h")
     Q_MOC_INCLUDE("OverlayController.h")
     Q_MOC_INCLUDE("MediaController.h")
     Q_MOC_INCLUDE("OutputHealth.h")
@@ -88,7 +98,7 @@ class AppController : public QObject
 
     Q_PROPERTY(QString projectName READ projectName NOTIFY projectChanged)
     Q_PROPERTY(QString projectDescription READ projectDescription NOTIFY projectChanged)
-    Q_PROPERTY(QString formatLabel READ formatLabel NOTIFY projectChanged)
+    Q_PROPERTY(QString formatLabel READ formatLabel NOTIFY formatLabelChanged)
     Q_PROPERTY(QString engineName READ engineName NOTIFY languageChanged)
     Q_PROPERTY(take::LanguageController *language READ language CONSTANT)
 
@@ -102,8 +112,12 @@ class AppController : public QObject
     Q_PROPERTY(take::SwitcherController *switcher READ switcher CONSTANT)
     Q_PROPERTY(take::OverlayController *overlays READ overlays CONSTANT)
     Q_PROPERTY(take::OutputController *output READ output CONSTANT)
+    Q_PROPERTY(take::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
+    Q_PROPERTY(take::MultiviewController *multiview READ multiview CONSTANT)
     Q_PROPERTY(take::StreamingController *streaming READ streaming CONSTANT)
     Q_PROPERTY(take::RecordingController *recording READ recording CONSTANT)
+    Q_PROPERTY(take::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
+    Q_PROPERTY(take::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
     Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
     Q_PROPERTY(take::OutputHealth *health READ health CONSTANT)
     Q_PROPERTY(take::ProgramLoudness *loudness READ loudness CONSTANT)
@@ -139,7 +153,7 @@ public:
 
     QString projectName() const { return m_projectName; }
     QString projectDescription() const { return m_projectDescription; }
-    QString formatLabel() const { return m_format.label(); }
+    QString formatLabel() const;
     QString engineName() const;
 
     InputModel *inputs() const { return m_inputs; }
@@ -153,8 +167,12 @@ public:
     SwitcherController *switcher() const { return m_switcher; }
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
+    ExternalOutputController *externalOutputs() const { return m_externalOutputs; }
+    MultiviewController *multiview() const { return m_multiview; }
     StreamingController *streaming() const { return m_streaming; }
     RecordingController *recording() const { return m_recording; }
+    AudioSettingsController *audioSettings() const { return m_audioSettings; }
+    VideoSettingsController *videoSettings() const { return m_videoSettings; }
     PerformanceStats *stats() const { return m_stats; }
     OutputHealth *health() const { return m_health; }
     ProgramLoudness *loudness() const { return m_loudness; }
@@ -177,12 +195,15 @@ public:
 
 signals:
     void projectChanged();
+    void formatLabelChanged();
     void currentGroupChanged();
     void searchTextChanged();
     void lastErrorChanged();
     void languageChanged();
 
 private:
+    void createExternalOutputs(Engine *engine);
+
     QPointer<Engine> m_engine;
 
     InputModel *m_inputs = nullptr;
@@ -196,6 +217,9 @@ private:
     StreamingController *m_streaming = nullptr;
     RecordingController *m_recording = nullptr;
     OutputController *m_output = nullptr;
+    ScreenList *m_screens = nullptr;
+    ExternalOutputController *m_externalOutputs = nullptr;
+    MultiviewController *m_multiview = nullptr;
     PerformanceStats *m_stats = nullptr;
     InputsController *m_inputLibrary = nullptr;
     TriggerController *m_triggers = nullptr;
@@ -212,10 +236,11 @@ private:
     ShortcutController *m_shortcuts = nullptr;
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
+    AudioSettingsController *m_audioSettings = nullptr;
+    VideoSettingsController *m_videoSettings = nullptr;
 
     QString m_projectName;
     QString m_projectDescription;
-    VideoFormat m_format;
     QString m_currentGroup;
     QString m_searchText;
     QString m_lastError;

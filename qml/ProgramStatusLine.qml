@@ -45,7 +45,7 @@ RowLayout {
     Rectangle { implicitWidth: 1; implicitHeight: 12; color: Theme.panelBorder }
 
     Tag {
-        visible: App.output.fullscreenOutput
+        visible: App.externalOutputs.screenOutputShowing
         text: qsTr("Telão")
         tone: Theme.accentText
     }
@@ -63,7 +63,7 @@ RowLayout {
     }
 
     Tag {
-        visible: !App.output.fullscreenOutput && !App.output.recording && !App.output.streaming
+        visible: !App.externalOutputs.screenOutputShowing && !App.output.recording && !App.output.streaming
         text: qsTr("Sem saída externa")
         lit: false
     }

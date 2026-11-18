@@ -15,13 +15,13 @@ Rectangle {
     readonly property var groups: [
         { title: qsTr("Projeto"), items: [
             { key: "geral", label: qsTr("Geral"), available: true },
-            { key: "video", label: qsTr("Vídeo e saída"), available: false, stage: "etapa 4" },
-            { key: "audio", label: qsTr("Áudio"), available: false, stage: "etapa 4" } ] },
+            { key: "video", label: qsTr("Vídeo e saída"), available: true },
+            { key: "audio", label: qsTr("Áudio"), available: true } ] },
         { title: qsTr("Saída"), items: [
             { key: "transmissao", label: qsTr("Transmissão"), available: true },
             { key: "contas", label: qsTr("Contas conectadas"), available: false, stage: "etapa 4" },
             { key: "gravacao", label: qsTr("Gravação"), available: true },
-            { key: "saidas", label: qsTr("Saídas externas e multiview"), available: false, stage: "etapa 4" } ] },
+            { key: "saidas", label: qsTr("Saídas externas e multiview"), available: true } ] },
         { title: qsTr("Controle"), items: [
             { key: "atalhos", label: qsTr("Atalhos e controladores"), available: true },
             { key: "webhooks", label: qsTr("Webhooks"), available: false, stage: "etapa 5" },

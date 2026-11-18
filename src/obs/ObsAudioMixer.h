@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Engine.h"
 #include "Project.h"
 
 #include <QList>
@@ -27,12 +28,21 @@ public:
     ObsAudioMixer(const ObsAudioMixer &) = delete;
     ObsAudioMixer &operator=(const ObsAudioMixer &) = delete;
 
+    // Cria as fontes já com as configurações do projeto (monitoramento, atraso, mono).
     // Devolve os nomes dos canais cujo dispositivo não foi encontrado.
-    QStringList load(const QList<AudioChannel> &channels);
+    QStringList load(const QList<AudioChannel> &channels, const AudioSettings &settings);
     void clear();
 
     void setVolume(int channel, double db);
     void setMuted(int channel, bool muted);
+    // Monitoramento, atraso e mono valem para todos os canais com fonte.
+    // Uma saída de monitoramento que o computador não tem fica guardada, mas desligada.
+    void setSettings(const AudioSettings &settings);
+    // Recria o monitoramento: a saída pode ter voltado (interface reconectada) ou caído.
+    void reapplyMonitoring();
+
+    // Saídas de áudio do computador onde a libobs consegue monitorar.
+    static QList<DeviceInfo> outputDevices();
 
 private:
     struct Strip
@@ -54,11 +64,15 @@ private:
     std::unique_ptr<Strip> createStrip(int index, const AudioChannel &channel, uint32_t outputChannel);
     void apply(Strip &strip) const;
     void applyAll();
+    void applyMonitorDevice();
+    static bool hasOutputDevice(const QString &id);
 
     LevelsCallback m_onLevels;
     std::vector<std::unique_ptr<Strip>> m_strips; // só canais com fonte
     int m_masterIndex = -1;
     double m_masterDb = 0.0;
+    AudioSettings m_settings;
+    bool m_monitoring = false; // a saída escolhida existe e a libobs aceitou
     bool m_masterMuted = false;
 };
 

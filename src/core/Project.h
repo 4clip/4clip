@@ -1,6 +1,8 @@
 #pragma once
 
+#include "AudioSettings.h"
 #include "Input.h"
+#include "OutputSettings.h"
 #include "RecordingSettings.h"
 #include "Rundown.h"
 #include "Shortcut.h"
@@ -57,10 +59,12 @@ struct Project
     QList<Group> groups;
     QList<Input> inputs;
     QList<AudioChannel> audioChannels;
+    AudioSettings audio; // Configurações › Áudio (monitoramento, sincronia, mono, referência)
     StreamSettings streaming; // sem as chaves: elas ficam no cofre do sistema
     RecordingSettings recording;
     Rundown rundown;
     WorkspaceLayout layout; // divisões da janela principal
+    OutputSettings outputs; // saídas externas (telão, NDI...) e multiview
     QList<Shortcut> shortcuts; // atalhos "só neste preset" (os gerais ficam neste computador)
 
     InputId program = NoInput;

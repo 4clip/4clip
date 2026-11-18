@@ -23,6 +23,9 @@ QtObject {
     readonly property color accentTextStrong: "#B5CEFF"
     readonly property color selected: "#17233D"
     readonly property color primary: "#3B6FE0"
+    readonly property color switchOff: "#3A3F4A" // trilho do interruptor desligado
+    readonly property color chipActive: "#1D3A6E" // número de uma saída ligada
+    readonly property color chipActiveText: "#DCE8FF"
 
     readonly property color program: "#F04438"
     readonly property color programLabel: "#C8261B"

@@ -91,7 +91,7 @@ Rectangle {
             Layout.alignment: Qt.AlignTop
             label: qsTr("PROGRAM")
             tone: Theme.program
-            badge: App.output.fullscreenOutput ? qsTr("NO TELÃO") : ""
+            badge: App.externalOutputs.screenOutputShowing ? qsTr("NO TELÃO") : ""
             title: App.inputs.label(App.switcher.programId) || qsTr("Nenhum input")
             caption: App.inputs.get(App.switcher.programId).detail || ""
             footer: ProgramBar { Layout.fillWidth: true }

@@ -13,6 +13,7 @@
 #include "ObsStreamer.h"
 #include "ObsSourceFactory.h"
 #include "ObsThumbnails.h"
+#include "VideoFormats.h"
 
 #include <QStringList>
 
@@ -143,24 +144,69 @@ QString ObsEngine::name() const
 void ObsEngine::loadProject(const Project &requested)
 {
     const Project project = withoutDevicesIfRequested(requested);
-    if (project.format.width != m_format.width || project.format.height != m_format.height
-        || !qFuzzyCompare(project.format.fps, m_format.fps)) {
-        QString error;
-        if (m_obs->runtime.resetVideo(project.format, &error))
-            m_format = project.format;
-        else
-            emit errorOccurred(error);
-    }
+    const bool formatRefused = !applyVideoFormat(project.format);
     m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
-    const QStringList silent = m_obs->audio->load(project.audioChannels);
+    retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
+    const QStringList silent = m_obs->audio->load(project.audioChannels, project.audio);
     if (!silent.isEmpty())
         emit errorOccurred(tr("Sem dispositivo de áudio para: %1.").arg(silent.join(QStringLiteral(", "))));
     qCInfo(lcEngine) << "Projeto carregado na libobs:" << project.name << project.inputs.size() << "inputs";
+    if (formatRefused)
+        emit videoFormatChanged(m_format);
+}
+
+void ObsEngine::setVideoFormat(const VideoFormat &format, const QList<Input> &inputs)
+{
+    if (!VideoFormats::same(format, m_format) && applyVideoFormat(format)) {
+        // Mesmas cenas (program, preview, overlays e displays continuam apontando para elas);
+        // só as fontes de dentro são refeitas, com fundos, posições e camadas no tamanho novo.
+        for (const Input &input : inputs)
+            m_obs->scenes.update(withoutDevicesIfRequested(input), *m_obs->factory, m_format);
+        qCInfo(lcEngine) << "Formato de vídeo aplicado:" << m_format.label();
+    }
+    emit videoFormatChanged(m_format);
+}
+
+// Devolve se `format` ficou valendo. Na recusa, o formato anterior continua (e é refeito se a
+// libobs chegou a desmontar o vídeo) e o motivo vai para o operador.
+bool ObsEngine::applyVideoFormat(const VideoFormat &format)
+{
+    if (VideoFormats::same(format, m_format))
+        return true;
+    // Com uma saída da libobs ativa (até uma gravação ainda começando), obs_reset_video recusa.
+    if (obs_video_active()) {
+        emit errorOccurred(tr("O formato não muda com gravação ou transmissão ativa."));
+        return false;
+    }
+    QString error;
+    if (!m_obs->runtime.resetVideo(format, &error)) {
+        emit errorOccurred(error);
+        restoreVideoFormat();
+        return false;
+    }
+    m_format = format;
+    m_obs->bus->setFormat(m_format);
+    return true;
+}
+
+// obs_reset_video solta o vídeo antes de iniciar o novo: se o novo falhou, o program ficaria
+// parado. Volta ao formato que funcionava.
+void ObsEngine::restoreVideoFormat()
+{
+    QString error;
+    if (!m_obs->runtime.resetVideo(m_format, &error))
+        qCCritical(lcEngine).noquote() << "Vídeo da libobs não voltou ao formato anterior:" << error;
+}
+
+void ObsEngine::retargetDisplays()
+{
+    m_obs->displays.retarget([this](InputId input) { return m_obs->scenes.sceneSource(input); });
 }
 
 void ObsEngine::addInput(const Input &input)
 {
     m_obs->scenes.add(withoutDevicesIfRequested(input), *m_obs->factory, m_format);
+    retargetDisplays();
 }
 
 void ObsEngine::updateInput(const Input &input)
@@ -174,6 +220,7 @@ void ObsEngine::removeInput(InputId input)
     if (input == m_preview)
         setPreviewSource(NoInput);
     m_obs->scenes.remove(input);
+    retargetDisplays(); // solta a cena (e a câmera dela) que um display do input ainda segurava
 }
 
 QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
@@ -302,6 +349,21 @@ void ObsEngine::setAudioVolume(int channel, double db)
 void ObsEngine::setAudioMuted(int channel, bool muted)
 {
     m_obs->audio->setMuted(channel, muted);
+}
+
+QList<DeviceInfo> ObsEngine::audioOutputDevices() const
+{
+    return ObsAudioMixer::outputDevices();
+}
+
+void ObsEngine::setAudioSettings(const AudioSettings &settings)
+{
+    m_obs->audio->setSettings(settings);
+}
+
+void ObsEngine::reapplyAudioMonitoring()
+{
+    m_obs->audio->reapplyMonitoring();
 }
 
 void ObsEngine::setThumbnailKeys(const QList<int> &keys)

@@ -50,11 +50,23 @@ qt_add_qml_module(takeui
         qml/GroupTabs.qml
         qml/InputCard.qml
         qml/FooterBar.qml
-        qml/ProgramOutputWindow.qml
+        qml/MultiviewCell.qml
+        qml/MultiviewClock.qml
+        qml/MultiviewEditor.qml
+        qml/MultiviewGrid.qml
+        qml/MultiviewOptions.qml
+        qml/OutputLabels.qml
+        qml/OutputRow.qml
+        qml/OutputStatus.qml
+        qml/OutputTable.qml
+        qml/OutputVideo.qml
+        qml/OutputWindow.qml
+        qml/OutputsPage.qml
         qml/ErrorBanner.qml
         qml/CardFrame.qml
         qml/TTextField.qml
         qml/TComboBox.qml
+        qml/TSwitch.qml
         qml/TSwitchRow.qml
         qml/FormField.qml
         qml/FormSection.qml
@@ -89,6 +101,14 @@ qt_add_qml_module(takeui
         qml/SettingsDialog.qml
         qml/SettingsGeneralPage.qml
         qml/SettingsNav.qml
+        qml/SettingsCard.qml
+        qml/SettingsPageHeader.qml
+        qml/AudioSettingsPage.qml
+        qml/AudioDevicesCard.qml
+        qml/AudioMasterCard.qml
+        qml/AudioBusesCard.qml
+        qml/AudioBusRow.qml
+        qml/VideoSettingsPage.qml
         qml/StreamDestinationAdder.qml
         qml/StreamDestinationCard.qml
         qml/StreamKeyField.qml
@@ -141,6 +161,8 @@ qt_add_qml_module(takeui
         src/core/DemoProject.cpp
         src/core/DemoProject.h
         src/core/Input.h
+        src/core/AudioSettings.cpp
+        src/core/AudioSettings.h
         src/core/ImageAdjust.cpp
         src/core/ImageAdjust.h
         src/core/InputAudio.cpp
@@ -162,6 +184,8 @@ qt_add_qml_module(takeui
         src/core/Shortcut.h
         src/core/Trigger.cpp
         src/core/Trigger.h
+        src/core/VideoFormats.cpp
+        src/core/VideoFormats.h
         src/core/GridReorder.cpp
         src/core/GridReorder.h
         src/core/LoudnessMeter.cpp
@@ -184,6 +208,16 @@ qt_add_qml_module(takeui
         src/platform/SystemSecretStore.h
         src/core/MissingMedia.cpp
         src/core/MissingMedia.h
+        src/core/Multiview.cpp
+        src/core/Multiview.h
+        src/core/OutputRouting.cpp
+        src/core/OutputRouting.h
+        src/core/OutputSettings.cpp
+        src/core/OutputSettings.h
+        src/core/OutputSource.cpp
+        src/core/OutputSource.h
+        src/core/ProgramScreenOutput.cpp
+        src/core/ProgramScreenOutput.h
         src/core/ProjectSerializer.cpp
         src/core/ProjectSerializer.h
         src/core/ProjectTemplates.cpp
@@ -212,12 +246,16 @@ qt_add_qml_module(takeui
         src/engine/SimulatedEngine.h
         src/models/AudioModel.cpp
         src/models/AudioModel.h
+        src/models/ExternalOutputModel.cpp
+        src/models/ExternalOutputModel.h
         src/models/GroupModel.cpp
         src/models/GroupModel.h
         src/models/InputFilterModel.cpp
         src/models/InputFilterModel.h
         src/models/InputModel.cpp
         src/models/InputModel.h
+        src/models/MultiviewModel.cpp
+        src/models/MultiviewModel.h
         src/models/RundownModel.cpp
         src/models/RundownModel.h
         src/controllers/GroupsController.cpp
@@ -225,6 +263,14 @@ qt_add_qml_module(takeui
         src/controllers/InputSelection.h
         src/controllers/MediaController.cpp
         src/controllers/MediaController.h
+        src/controllers/EngineOutputSync.cpp
+        src/controllers/EngineOutputSync.h
+        src/controllers/ExternalOutputController.cpp
+        src/controllers/ExternalOutputController.h
+        src/controllers/MultiviewController.cpp
+        src/controllers/MultiviewController.h
+        src/controllers/OutputSourceChoices.cpp
+        src/controllers/OutputSourceChoices.h
         src/controllers/OutputHealth.cpp
         src/controllers/OutputHealth.h
         src/controllers/ProgramLoudness.cpp
@@ -242,6 +288,8 @@ qt_add_qml_module(takeui
         src/controllers/OutputController.h
         src/controllers/OverlayController.cpp
         src/controllers/OverlayController.h
+        src/controllers/AudioSettingsController.cpp
+        src/controllers/AudioSettingsController.h
         src/controllers/PerformanceStats.cpp
         src/controllers/PerformanceStats.h
         src/controllers/SwitcherController.cpp
@@ -260,8 +308,13 @@ qt_add_qml_module(takeui
         src/controllers/ShortcutRunner.cpp
         src/controllers/ShortcutRunner.h
         src/controllers/TriggerController.h
+        src/controllers/VideoSettingsController.cpp
+        src/controllers/VideoSettingsController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h
+        src/display/QtScreenList.cpp
+        src/display/QtScreenList.h
+        src/display/ScreenList.h
         src/display/ThumbnailHost.cpp
         src/display/ThumbnailHost.h
         src/display/ThumbnailView.cpp

@@ -7,7 +7,42 @@ import QtQuick.Controls.Basic
 ComboBox {
     id: control
 
+    // Papel opcional com false nas opções que não podem ser escolhidas (aparecem apagadas).
+    property string enabledRole: ""
+
+    // Se a opção pode ser escolhida (enabledRole). Só modelos em lista (JS ou QVariantList).
+    function isChoosable(i) {
+        if (enabledRole.length === 0 || i < 0 || i >= count || !model)
+            return true
+        const entry = model[i]
+        return !entry || typeof entry !== "object" || entry[enabledRole] !== false
+    }
+
+    // Próxima opção que pode ser escolhida a partir de `from`, andando `step` (+1 ou -1).
+    function nextChoosable(from, step) {
+        for (let i = from + step; i >= 0 && i < count; i += step) {
+            if (isChoosable(i))
+                return i
+        }
+        return -1
+    }
+
+    // Com a lista fechada, as setas pulam as opções apagadas (o padrão escolheria qualquer uma).
+    // Só emitem activated(index): quem usa enabledRole liga currentIndex ao valor aplicado
+    // (indexOfValue) e lê a escolha com valueAt(index), para a lista nunca mostrar o que o
+    // controlador recusou.
+    function stepTo(step, event) {
+        if (popup.visible || enabledRole.length === 0)
+            return
+        event.accepted = true
+        const target = nextChoosable(currentIndex, step)
+        if (target >= 0)
+            activated(target)
+    }
+
     implicitHeight: 36
+    Keys.onUpPressed: event => stepTo(-1, event)
+    Keys.onDownPressed: event => stepTo(1, event)
     textRole: "name"
     valueRole: "id"
     font.family: Theme.sans
@@ -46,10 +81,11 @@ ComboBox {
 
         width: control.width
         height: 34
+        enabled: control.enabledRole.length === 0 || option.modelData[control.enabledRole] !== false
         highlighted: control.highlightedIndex === index
         contentItem: Text {
             text: option.modelData[control.textRole]
-            color: Theme.text
+            color: option.enabled ? Theme.text : Theme.textTertiary
             font: control.font
             elide: Text.ElideRight
             verticalAlignment: Text.AlignVCenter

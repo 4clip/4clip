@@ -27,6 +27,7 @@ public:
     QString name() const override;
 
     void loadProject(const Project &project) override;
+    void setVideoFormat(const VideoFormat &format, const QList<Input> &inputs) override;
     void addInput(const Input &input) override;
     void updateInput(const Input &input) override;
     void removeInput(InputId input) override;
@@ -50,6 +51,14 @@ public:
     void setRecordingTarget(const RecordingTarget &target) override;
     void setAudioVolume(int channel, double db) override;
     void setAudioMuted(int channel, bool muted) override;
+    QList<DeviceInfo> audioOutputDevices() const override;
+    void setAudioSettings(const AudioSettings &settings) override;
+    void reapplyAudioMonitoring() override;
+
+    // TODO(etapa 4): NDI (plugin DistroAV), placa SDI/HDMI (plugin DeckLink) e câmera virtual
+    // (extensão de sistema do macOS) ainda não vêm na libobs do Take. Sem suporte, a tela de
+    // Saídas mostra esses destinos desligados e um pedido falha pelo padrão do Engine.
+    bool supportsEngineOutput(EngineOutputKind) const override { return false; }
 
     bool supportsDisplays() const override { return true; }
     DisplayId createDisplay(WId nativeView, QSize pixelSize, DisplayTarget target) override;
@@ -67,6 +76,9 @@ private:
     bool initialize(QString *error);
 
     void finishTransition();
+    bool applyVideoFormat(const VideoFormat &format);
+    void restoreVideoFormat();
+    void retargetDisplays();
     void reportRecordingState(bool active, const QString &error);
     void reportStreamingState(bool active, const QString &error);
     void publishStats();

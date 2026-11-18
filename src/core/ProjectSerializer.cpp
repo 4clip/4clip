@@ -188,10 +188,12 @@ QByteArray toJson(const Project &project)
         {QStringLiteral("groups"), groupsToJson(project.groups)},
         {QStringLiteral("inputs"), inputs},
         {QStringLiteral("audio"), audioToJson(project.audioChannels)},
+        {QStringLiteral("audioSettings"), QJsonObject::fromVariantMap(project.audio.toMap())},
         {QStringLiteral("streaming"), QJsonObject::fromVariantMap(project.streaming.toMap())},
         {QStringLiteral("recording"), QJsonObject::fromVariantMap(project.recording.toMap())},
         {QStringLiteral("rundown"), QJsonObject::fromVariantMap(project.rundown.toMap())},
         {QStringLiteral("layout"), QJsonObject::fromVariantMap(project.layout.toMap())},
+        {QStringLiteral("outputs"), QJsonObject::fromVariantMap(project.outputs.toMap())},
         {QStringLiteral("shortcuts"), QJsonArray::fromVariantList(Shortcut::toList(project.shortcuts))},
         {QStringLiteral("program"), project.program},
         {QStringLiteral("preview"), project.preview},
@@ -221,10 +223,12 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     result.groups = groupsFromJson(root.value(QStringLiteral("groups")).toArray());
     readInputs(root.value(QStringLiteral("inputs")).toArray(), &result, warnings);
     result.audioChannels = audioFromJson(root.value(QStringLiteral("audio")).toArray());
+    result.audio = AudioSettings::fromMap(root.value(QStringLiteral("audioSettings")).toObject().toVariantMap());
     result.streaming = StreamSettings::fromMap(root.value(QStringLiteral("streaming")).toObject().toVariantMap());
     result.recording = RecordingSettings::fromMap(root.value(QStringLiteral("recording")).toObject().toVariantMap());
     result.rundown = Rundown::fromMap(root.value(QStringLiteral("rundown")).toObject().toVariantMap());
     result.layout = WorkspaceLayout::fromMap(root.value(QStringLiteral("layout")).toObject().toVariantMap());
+    result.outputs = OutputSettings::fromMap(root.value(QStringLiteral("outputs")).toObject().toVariantMap());
     result.shortcuts = Shortcut::fromList(root.value(QStringLiteral("shortcuts")).toArray().toVariantList(), true);
     result.program = root.value(QStringLiteral("program")).toInt(NoInput);
     result.preview = root.value(QStringLiteral("preview")).toInt(NoInput);

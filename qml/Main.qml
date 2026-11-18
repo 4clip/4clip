@@ -129,7 +129,16 @@ ApplicationWindow {
         }
     }
 
-    ProgramOutputWindow {}
+    // Saídas externas em monitores e janelas (telão, multiview): uma janela por saída.
+    // O Instantiator não dá transientParent às janelas que cria: sem ele, uma saída aberta
+    // conta como janela principal e fechar a janela do Take não fecha o app (o telão fica
+    // no ar sem controle).
+    Instantiator {
+        model: App.externalOutputs.outputs
+        delegate: OutputWindow {
+            transientParent: window
+        }
+    }
 
     AddInputDialog { id: addDialog }
 

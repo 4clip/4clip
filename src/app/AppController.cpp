@@ -1,9 +1,11 @@
 #include "AppController.h"
 
 #include "AudioModel.h"
+#include "AudioSettingsController.h"
 #include "DisplayHost.h"
 #include "ThumbnailHost.h"
 #include "Engine.h"
+#include "ExternalOutputController.h"
 #include "GroupModel.h"
 #include "GroupsController.h"
 #include "InputFilterModel.h"
@@ -13,11 +15,13 @@
 #include "Logging.h"
 #include "OutputController.h"
 #include "MediaController.h"
+#include "MultiviewController.h"
 #include "OutputHealth.h"
 #include "OverlayController.h"
 #include "ProgramLoudness.h"
 #include "RundownController.h"
 #include "PerformanceStats.h"
+#include "QtScreenList.h"
 #include "PresetsController.h"
 #include "RecordingController.h"
 #include "StreamingController.h"
@@ -27,6 +31,7 @@
 #include "ShortcutRunner.h"
 #include "SystemSecretStore.h"
 #include "TriggerController.h"
+#include "VideoSettingsController.h"
 #include "WorkspaceController.h"
 
 #include <QJSEngine>
@@ -83,10 +88,15 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_shortcuts(new ShortcutController(m_settings, m_inputs, m_shortcutRunner, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))
+    , m_audioSettings(new AudioSettingsController(engine, this))
 {
     Q_ASSERT(engine);
 
     m_visibleInputs->setSourceModel(m_inputs);
+    createExternalOutputs(engine);
+    // Depois das saídas externas: o formato fica travado com elas no ar.
+    m_videoSettings = new VideoSettingsController({engine, m_inputs, m_output, m_externalOutputs}, this);
+    connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
 
     // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra.
     connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
@@ -97,6 +107,7 @@ AppController::AppController(Engine *engine, QObject *parent)
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);
+    connect(m_audioSettings, &AudioSettingsController::errorOccurred, this, &AppController::showError);
     // A aba aberta na grade foi apagada: volta para "Todos".
     connect(m_groupLibrary, &GroupsController::removed, this, [this](const QString &key) {
         if (m_currentGroup == key)
@@ -138,7 +149,8 @@ void AppController::openProject(const Project &project)
 {
     m_projectName = project.name;
     m_projectDescription = project.description;
-    m_format = project.format;
+    m_videoSettings->reset(project.format);
+    m_audioSettings->reset(project.audio);
 
     // Ordem importa: os modelos primeiro (os controladores validam ids contra eles),
     // depois o motor, depois o estado do switcher.
@@ -154,6 +166,8 @@ void AppController::openProject(const Project &project)
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
     m_overlays->reset(project.overlays);
+    m_externalOutputs->reset(project.outputs.outputs); // depois do motor: NDI etc. pedem a ele
+    m_multiview->reset(project.outputs.multiview);
 
     setCurrentGroup({});
     setSearchText({});
@@ -165,7 +179,8 @@ Project AppController::currentProject() const
     Project project;
     project.name = m_projectName;
     project.description = m_projectDescription;
-    project.format = m_format;
+    project.format = m_videoSettings->format();
+    project.audio = m_audioSettings->settings();
     project.groups = m_groups->groups();
     project.inputs = m_inputs->inputs();
     project.audioChannels = m_audio->channels();
@@ -176,8 +191,24 @@ Project AppController::currentProject() const
     project.recording = m_recording->settings();
     project.rundown = m_rundown->rundown();
     project.layout = m_workspace->layout();
+    project.outputs = {m_externalOutputs->settings(), m_multiview->settings()};
     project.shortcuts = m_shortcuts->presetShortcuts();
     return project;
+}
+
+void AppController::createExternalOutputs(Engine *engine)
+{
+    m_screens = new QtScreenList(this);
+    m_externalOutputs = new ExternalOutputController(engine, m_screens, m_inputs, this);
+    m_multiview = new MultiviewController(m_inputs, m_switcher, this);
+    // O botão Tela cheia do rodapé e a saída do telão nas Configurações são o mesmo interruptor.
+    // Se as saídas recusam (as quatro já em uso), o botão volta a mostrar o que valeu.
+    connect(m_output, &OutputController::fullscreenOutputChanged, m_externalOutputs, [this] {
+        m_externalOutputs->setScreenOutputActive(m_output->fullscreenOutput());
+        m_output->setFullscreenOutput(m_externalOutputs->screenOutputActive());
+    });
+    connect(m_externalOutputs, &ExternalOutputController::screenOutputActiveChanged, m_output,
+            [this] { m_output->setFullscreenOutput(m_externalOutputs->screenOutputActive()); });
 }
 
 void AppController::renameProject(const QString &name, const QString &description)
@@ -200,6 +231,11 @@ void AppController::dismissError()
         return;
     m_lastError.clear();
     emit lastErrorChanged();
+}
+
+QString AppController::formatLabel() const
+{
+    return m_videoSettings->format().label();
 }
 
 QString AppController::engineName() const

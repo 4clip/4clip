@@ -86,6 +86,26 @@ struct OutputStats
     int stalledTargets = 0;
 };
 
+// Saídas externas que o próprio motor produz, sem janela do Take.
+enum class EngineOutputKind {
+    Ndi,           // NDI na rede
+    Sdi,           // placa SDI/HDMI
+    VirtualCamera, // câmera virtual (Zoom, Meet)
+};
+
+struct EngineOutputRequest
+{
+    EngineOutputKind kind = EngineOutputKind::Ndi;
+    DisplayTarget source; // Program, Preview ou um input
+    QString name;         // como aparece para os outros (nome NDI, nome da câmera)
+
+    bool operator==(const EngineOutputRequest &other) const
+    {
+        return kind == other.kind && source.kind == other.source.kind && source.input == other.source.input
+               && name == other.name;
+    }
+};
+
 using DisplayId = int;
 inline constexpr DisplayId NoDisplay = 0;
 
@@ -122,6 +142,17 @@ public:
 
     // Recria fontes, cenas e canais a partir do projeto aberto.
     virtual void loadProject(const Project &project) = 0;
+
+    // Troca resolução e FPS com o projeto aberto, sem reabrir: as cenas continuam as mesmas
+    // (o que está no ar continua no ar) e as fontes dos `inputs` são refeitas no tamanho novo
+    // (mídias recomeçam). O formato que ficou valendo chega por videoFormatChanged: o pedido,
+    // ou o anterior se o motor recusou (motivo em errorOccurred). loadProject também avisa por
+    // ele quando recusa o formato do projeto.
+    virtual void setVideoFormat(const VideoFormat &format, const QList<Input> &inputs)
+    {
+        Q_UNUSED(inputs)
+        emit videoFormatChanged(format);
+    }
 
     // Inputs criados, alterados ou removidos com o projeto aberto. Em updateInput o mesmo
     // input continua valendo onde já estava (program, preview, overlays).
@@ -160,6 +191,7 @@ public:
         Q_UNUSED(input)
         Q_UNUSED(delta)
     }
+
 
     // Mídia do input (vídeo, lista): tocar/pausar, recomeçar, parar e ir para um ponto. O estado
     // real chega por mediaStatusChanged (também quando a mídia avança sozinha).
@@ -205,6 +237,15 @@ public:
     virtual void setAudioVolume(int channel, double db) = 0;
     virtual void setAudioMuted(int channel, bool muted) = 0;
 
+    // Saídas de áudio do computador (para ouvir na técnica). Vazio se o motor não tem.
+    virtual QList<DeviceInfo> audioOutputDevices() const { return {}; }
+    // Configurações › Áudio: saída de monitoramento, atraso e mono dos canais do mixer.
+    // loadProject já aplica as do projeto; este comando é para quando só elas mudaram.
+    virtual void setAudioSettings(const AudioSettings &settings) { Q_UNUSED(settings) }
+    // Recria o monitoramento com as configurações atuais: a saída voltou (interface
+    // reconectada), caiu, ou o operador a escolheu de novo.
+    virtual void reapplyAudioMonitoring() {}
+
     // Superfícies de vídeo nativas. Motores que não desenham vídeo (simulado, testes)
     // ficam com estes padrões e a interface mostra placeholders.
     virtual bool supportsDisplays() const { return false; }
@@ -234,6 +275,21 @@ public:
     virtual bool supportsThumbnails() const { return false; }
     virtual void setThumbnailKeys(const QList<int> &keys) { Q_UNUSED(keys) }
 
+    // Saídas externas do motor (NDI, SDI, câmera virtual). `slot` é a saída externa (0 a
+    // ExternalOutputCount-1); um novo start no mesmo slot troca o que ele mostra. O estado real
+    // chega por engineOutputStateChanged; destino sem suporte falha (estado false).
+    virtual bool supportsEngineOutput(EngineOutputKind kind) const
+    {
+        Q_UNUSED(kind)
+        return false;
+    }
+    virtual void startEngineOutput(int slot, const EngineOutputRequest &request)
+    {
+        Q_UNUSED(request)
+        emit engineOutputStateChanged(slot, false);
+    }
+    virtual void stopEngineOutput(int slot) { Q_UNUSED(slot) }
+
 signals:
     void transitionProgress(double position);
     void transitionFinished();
@@ -253,6 +309,10 @@ signals:
     // Loudness do program (EBU R128), em LUFS: momentânea (400 ms) e curta (3 s).
     // Valor muito baixo (< -70) = silêncio.
     void programLoudness(double momentaryLufs, double shortTermLufs);
+    // Saída externa do motor no ar (true) ou parada/recusada (false).
+    void engineOutputStateChanged(int slot, bool active);
+    // Formato de vídeo em vigor depois de setVideoFormat (ou de um loadProject recusado).
+    void videoFormatChanged(const take::VideoFormat &format);
     // Falha que o operador precisa ver (ex.: câmera desconectada, transmissão caiu).
     void errorOccurred(const QString &message);
 };

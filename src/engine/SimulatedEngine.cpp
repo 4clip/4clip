@@ -96,6 +96,12 @@ QList<DeviceInfo> SimulatedEngine::devices(InputKind::Value kind) const
     }
 }
 
+QList<DeviceInfo> SimulatedEngine::audioOutputDevices() const
+{
+    return {{QStringLiteral("sim-speakers"), tr("Alto-falantes simulados")},
+            {QStringLiteral("sim-headphones"), tr("Fones simulados")}};
+}
+
 void SimulatedEngine::startTransition(TransitionKind kind, int durationMs)
 {
     m_transitionTimer.stop();
@@ -150,6 +156,25 @@ void SimulatedEngine::tickAudio()
         meter.right += (randomBetween(-36.0, -4.0) - meter.right) * 0.35;
         emit audioLevels(channel, meter.left, meter.right);
     }
+}
+
+bool SimulatedEngine::supportsEngineOutput(EngineOutputKind kind) const
+{
+    return kind != EngineOutputKind::Sdi;
+}
+
+void SimulatedEngine::startEngineOutput(int slot, const EngineOutputRequest &request)
+{
+    const bool supported = supportsEngineOutput(request.kind);
+    // Na fila, como um motor de verdade: o pedido termina antes da confirmação chegar.
+    QMetaObject::invokeMethod(
+        this, [this, slot, supported] { emit engineOutputStateChanged(slot, supported); }, Qt::QueuedConnection);
+}
+
+void SimulatedEngine::stopEngineOutput(int slot)
+{
+    QMetaObject::invokeMethod(
+        this, [this, slot] { emit engineOutputStateChanged(slot, false); }, Qt::QueuedConnection);
 }
 
 } // namespace take

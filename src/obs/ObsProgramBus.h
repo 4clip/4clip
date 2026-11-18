@@ -34,6 +34,9 @@ public:
     void setOverlay(int slot, obs_source_t *scene);
     // 0 = sem preto, 1 = tela toda preta. Valores intermediários fazem o fade do FTB.
     void setBlackLevel(double level);
+    // Formato novo do vídeo: o preto do FTB precisa cobrir o canvas inteiro (a libobs não o
+    // estica). O nível atual do FTB continua.
+    void setFormat(const VideoFormat &format);
 
 private:
     static constexpr uint32_t ProgramChannel = 0;

@@ -2,6 +2,7 @@
 
 #include "Engine.h"
 
+#include <QHash>
 #include <QList>
 #include <QPair>
 #include <QStringList>
@@ -80,6 +81,30 @@ public:
     void destroyDisplay(DisplayId display) override { liveDisplays.removeAll(display); }
     void setAudioVolume(int channel, double db) override { volumeCalls.append({channel, db}); }
     void setAudioMuted(int channel, bool muted) override { muteCalls.append({channel, muted}); }
+    QList<DeviceInfo> audioOutputDevices() const override { return outputDevices; }
+    void setAudioSettings(const AudioSettings &settings) override { audioSettingsCalls.append(settings); }
+    void reapplyAudioMonitoring() override { ++reapplyMonitoringCalls; }
+    // Fica com o formato pedido, ou com o anterior se refuseVideoFormat (placa que não aceita).
+    void setVideoFormat(const VideoFormat &format, const QList<Input> &inputs) override
+    {
+        videoFormatCalls.append({format, inputs});
+        if (!refuseVideoFormat)
+            videoFormat = format;
+        emit videoFormatChanged(videoFormat);
+    }
+
+    bool supportsEngineOutput(EngineOutputKind kind) const override { return !unsupportedOutputs.contains(kind); }
+    void startEngineOutput(int slot, const EngineOutputRequest &request) override
+    {
+        engineOutputStarts.append({slot, request});
+        if (acceptOutputs)
+            emit engineOutputStateChanged(slot, true);
+    }
+    void stopEngineOutput(int slot) override
+    {
+        engineOutputStops.append(slot);
+        emit engineOutputStateChanged(slot, false);
+    }
 
     // Simula o motor avançando e concluindo uma transição automática.
     void progress(double position) { emit transitionProgress(position); }
@@ -107,6 +132,15 @@ public:
     QList<QPair<int, InputId>> overlayCalls;
     QList<QPair<int, double>> volumeCalls;
     QList<QPair<int, bool>> muteCalls;
+    QList<DeviceInfo> outputDevices{{QStringLiteral("usb-1-2"), QStringLiteral("Interface USB")}};
+    QList<AudioSettings> audioSettingsCalls;
+    int reapplyMonitoringCalls = 0;
+    QList<QPair<VideoFormat, QList<Input>>> videoFormatCalls;
+    VideoFormat videoFormat;
+    bool refuseVideoFormat = false;
+    QList<EngineOutputKind> unsupportedOutputs;
+    QList<QPair<int, EngineOutputRequest>> engineOutputStarts;
+    QList<int> engineOutputStops;
     bool fadeToBlack = false;
     bool recording = false;
     bool streaming = false;

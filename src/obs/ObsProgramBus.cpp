@@ -109,6 +109,14 @@ void ObsProgramBus::setBlackLevel(double level)
     obs_set_output_source(FadeToBlackChannel, m_black);
 }
 
+void ObsProgramBus::setFormat(const VideoFormat &format)
+{
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_int(settings, "width", format.width);
+    obs_data_set_int(settings, "height", format.height);
+    obs_source_update(m_black, settings); // junta com o que já há: a cor (e o alfa) ficam
+}
+
 void ObsProgramBus::onTransitionStop(void *data, calldata_t *)
 {
     auto *bus = static_cast<ObsProgramBus *>(data);

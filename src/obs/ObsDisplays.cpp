@@ -2,6 +2,7 @@
 #include "ObsDisplays.h"
 
 #include <algorithm>
+#include <vector>
 
 namespace take {
 
@@ -130,8 +131,8 @@ void ObsDisplays::render(const Display &display) const
             obs_source_video_render(preview);
         return;
     case DisplayTarget::Kind::Input:
-        if (display.source)
-            obs_source_video_render(display.source);
+        if (const OBSSource source = inputSource(display))
+            obs_source_video_render(source);
         return;
     }
 }
@@ -140,6 +141,29 @@ OBSSource ObsDisplays::previewSource() const
 {
     const std::lock_guard lock(m_previewMutex);
     return m_preview;
+}
+
+void ObsDisplays::retarget(const SceneLookup &sceneFor)
+{
+    // As cenas antigas são soltas fora do mutex: destruir uma fonte pode esperar a thread
+    // gráfica, que pode estar esperando este mesmo mutex no render.
+    std::vector<OBSSource> released;
+    const std::lock_guard lock(m_sourceMutex);
+    for (auto &[id, display] : m_displays) {
+        if (display->target.kind != DisplayTarget::Kind::Input)
+            continue;
+        OBSSource current = sceneFor(display->target.input);
+        if (current.Get() == display->source.Get())
+            continue;
+        released.push_back(std::move(display->source));
+        display->source = std::move(current);
+    }
+}
+
+OBSSource ObsDisplays::inputSource(const Display &display) const
+{
+    const std::lock_guard lock(m_sourceMutex);
+    return display.source;
 }
 
 } // namespace take

@@ -16,6 +16,7 @@ namespace {
 // (0–5 são usados pelo program, overlays e FTB).
 constexpr uint32_t FirstAudioOutputChannel = 10;
 constexpr float SilenceDb = -60.0f;
+constexpr int64_t NanosecondsPerMs = 1000000;
 
 float clampDb(float db)
 {
@@ -34,9 +35,11 @@ ObsAudioMixer::~ObsAudioMixer()
     clear();
 }
 
-QStringList ObsAudioMixer::load(const QList<AudioChannel> &channels)
+QStringList ObsAudioMixer::load(const QList<AudioChannel> &channels, const AudioSettings &settings)
 {
     clear();
+    m_settings = settings;
+    applyMonitorDevice();
     QStringList missing;
     uint32_t outputChannel = FirstAudioOutputChannel;
 
@@ -102,6 +105,58 @@ void ObsAudioMixer::setMuted(int channel, bool muted)
     }
 }
 
+void ObsAudioMixer::setSettings(const AudioSettings &settings)
+{
+    m_settings = settings;
+    applyMonitorDevice();
+    applyAll();
+}
+
+void ObsAudioMixer::reapplyMonitoring()
+{
+    applyMonitorDevice();
+    // Mesmo id: a libobs não recria os monitores sozinha, e os antigos podem ter morrido
+    // com o dispositivo.
+    if (m_monitoring)
+        obs_reset_audio_monitoring();
+    applyAll();
+}
+
+void ObsAudioMixer::applyMonitorDevice()
+{
+    m_monitoring = false;
+    const QString &id = m_settings.monitorDevice;
+    if (id.isEmpty())
+        return;
+    // A libobs aceita qualquer id e o monitor só falha no log dela.
+    if (!hasOutputDevice(id)) {
+        qCWarning(lcEngine) << "Saída de monitoramento não encontrada:" << id;
+        return;
+    }
+    const QByteArray device = id.toUtf8();
+    m_monitoring = obs_set_audio_monitoring_device(device.constData(), device.constData());
+    if (!m_monitoring)
+        qCWarning(lcEngine) << "Saída de monitoramento recusada:" << id;
+}
+
+bool ObsAudioMixer::hasOutputDevice(const QString &id)
+{
+    const QList<DeviceInfo> devices = outputDevices();
+    return std::any_of(devices.cbegin(), devices.cend(), [&](const DeviceInfo &device) { return device.id == id; });
+}
+
+QList<DeviceInfo> ObsAudioMixer::outputDevices()
+{
+    QList<DeviceInfo> devices;
+    obs_enum_audio_monitoring_devices(
+        [](void *data, const char *name, const char *id) {
+            static_cast<QList<DeviceInfo> *>(data)->append({QString::fromUtf8(id), QString::fromUtf8(name)});
+            return true;
+        },
+        &devices);
+    return devices;
+}
+
 void ObsAudioMixer::onMeter(void *data, const float[], const float peak[], const float[])
 {
     auto *strip = static_cast<Strip *>(data);
@@ -160,6 +215,12 @@ void ObsAudioMixer::apply(Strip &strip) const
 {
     obs_source_set_volume(strip.source, obs_db_to_mul(static_cast<float>(strip.volumeDb + m_masterDb)));
     obs_source_set_muted(strip.source, strip.muted || m_masterMuted);
+    obs_source_set_sync_offset(strip.source, m_settings.syncOffsetMs * NanosecondsPerMs);
+    const uint32_t flags = obs_source_get_flags(strip.source);
+    obs_source_set_flags(strip.source, m_settings.mono ? flags | OBS_SOURCE_FLAG_FORCE_MONO
+                                                       : flags & ~uint32_t(OBS_SOURCE_FLAG_FORCE_MONO));
+    // Ouvir na técnica sem tirar o som da transmissão e da gravação.
+    obs_source_set_monitoring_enabled(strip.source, m_monitoring);
 }
 
 void ObsAudioMixer::applyAll()

@@ -92,11 +92,15 @@ Popup {
                     id: body
                     x: 28
                     y: 24
-                    width: Math.min(parent.width - 56, 760)
+                    // A tabela de saídas pede mais largura que os formulários.
+                    width: Math.min(parent.width - 56, dialog.page === "saidas" ? 1000 : 760)
                     sourceComponent: dialog.page === "transmissao" ? streamingPage
+                                   : dialog.page === "saidas" ? outputsPage
                                    : dialog.page === "gravacao" ? recordingPage
                                    : dialog.page === "abas" ? tabsPage
-                                   : dialog.page === "atalhos" ? shortcutsPage : generalPage
+                                   : dialog.page === "atalhos" ? shortcutsPage
+                                   : dialog.page === "audio" ? audioPage
+                                   : dialog.page === "video" ? videoPage : generalPage
                 }
             }
         }
@@ -128,4 +132,7 @@ Popup {
     Component { id: recordingPage; RecordingPage {} }
     Component { id: tabsPage; TabsPage { selected: App.currentGroup } }
     Component { id: shortcutsPage; ShortcutsPage {} }
+    Component { id: audioPage; AudioSettingsPage {} }
+    Component { id: videoPage; VideoSettingsPage {} }
+    Component { id: outputsPage; OutputsPage {} }
 }

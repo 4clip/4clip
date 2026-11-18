@@ -10,8 +10,15 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ SwitcherController           preview, program, transições, T-bar, FTB
    ├─ OverlayController            overlays 1–4
    ├─ OutputController             gravação, transmissão, tela cheia no telão
+   ├─ ExternalOutputController     saídas externas 1–4: fonte, destino (monitor, janela, NDI,
+   │    (OutputRouting,            SDI, câmera virtual), ligada; regras de monitor
+   │     EngineOutputSync,
+   │     ExternalOutputModel)
+   ├─ MultiviewController          layout, quadros, relógio, tally e nomes (MultiviewModel)
    ├─ StreamingController          destinos de transmissão (chaves no SecretStore)
    ├─ RecordingController          formato, pasta, nome e divisão da gravação
+   ├─ AudioSettingsController      Configurações › Áudio: monitoramento, sincronia, mono, referência
+   ├─ VideoSettingsController      Configurações › Vídeo: resolução e FPS do preset (travado no ar)
    ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
    ├─ GroupsController             abas de inputs (criar, renomear, cor, ordem, membros)
    ├─ OutputHealth                 saúde ao vivo: taxa, quadros perdidos, nível, relógio
@@ -61,6 +68,40 @@ Qt: o que vem de threads da libobs (fim de transição, estado das saídas, loud
 Só o que está no ar toca: a libobs recomeça o vídeo ao entrar no ar, então os controles de
 mídia sob o preview só mostram tempo (os slides trocam de página no preview normalmente).
 
+## Saídas externas e multiview
+
+`OutputSettings` fica no preset (`outputs` no `.take`): as quatro saídas (fonte, destino,
+ligada) e o multiview (layout, quadros por layout, relógio, tally, nomes, medidores).
+
+- `OutputRouting` (core) decide onde cada saída ligada vai parar: um monitor recebe uma tela
+  cheia só (a saída de número menor fica com ele; a outra mostra "Monitor já usado"), monitor
+  escolhido e desligado não abre nada ("Monitor desconectado") e volta sozinho ao ser ligado,
+  "segundo monitor (automático)" pega o primeiro monitor livre que não é o do Take e, sem
+  ele, abre numa janela. Monitores escolhidos pelo nome têm prioridade sobre o automático.
+- `ScreenList` (display) é a porta para os monitores: `QtScreenList` no app (id estável =
+  nome + número de série), uma lista fixa nos testes. O monitor "do Take" (`ScreenInfo::primary`)
+  é o da janela principal, não o principal do sistema, para o automático nunca cobrir o operador.
+- Monitores e janelas são do Take: `OutputWindow.qml` (uma por saída, via `Instantiator` no
+  `Main.qml`) abre onde `App.externalOutputs.outputs` manda, com `VideoSurface` para program,
+  preview, input ou os quadros do multiview (`MultiviewGrid`). Esc ou fechar desliga a saída.
+- NDI, placa SDI/HDMI e câmera virtual são do motor: `Engine::supportsEngineOutput`,
+  `startEngineOutput(slot, EngineOutputRequest)`, `stopEngineOutput(slot)` e o sinal
+  `engineOutputStateChanged`. O `EngineOutputSync` só manda o que mudou e guarda o estado
+  confirmado (iniciando, no ar, falhou). O multiview não vai ao motor (é composto pelo QML), e
+  "Tela preta" (ou input apagado) também não: a saída do motor para, nunca manda o program.
+  O `SimulatedEngine` simula NDI e câmera virtual; o `ObsEngine` ainda não tem nenhum dos três
+  (etapa 4: plugins DistroAV e DeckLink, extensão de câmera virtual do macOS) e a tela mostra
+  esses destinos como indisponíveis.
+- O botão Tela cheia do rodapé (`App.output.fullscreenOutput`) e a primeira saída que leva o
+  program a um monitor ou janela são o mesmo interruptor (ligados no `AppController`; regra em
+  `ProgramScreenOutput`). Ele nunca liga NDI, SDI ou câmera virtual: sem saída assim, ajusta
+  uma saída desligada para program no segundo monitor automático (ou não faz nada, com as
+  quatro em uso). O selo NO TELÃO e a legenda do botão seguem o que está de fato na tela
+  (`screenOutputShowing`, `screenOutputStatus`), não só o pedido.
+- Input apagado ou que o preset cita e não abriu: a saída e o quadro do multiview que o
+  mostravam ficam pretos de vez (o `InputModel` reaproveita ids).
+- Medidores de áudio por quadro do multiview: desligados até o motor medir cada input (etapa 4).
+
 ## Programação
 
 A `Rundown` fica no `Project` (preset): itens que apontam para inputs, blocos de itens
@@ -69,6 +110,25 @@ desagrupar, mover, soltar sobre outro item) estão em `RundownEditor` (domínio,
 `RundownPlayback` segue o program e o preview do switcher para marcar NO AR / PREVIEW e
 manda o próximo item ao ar quando a mídia do atual termina. Itens de inputs apagados saem
 sozinhos; abrir outro preset zera as marcas.
+
+## Configurações de áudio e vídeo
+
+`AudioSettings` fica no preset (`audioSettings` no `.take`) e chega ao motor por
+`loadProject` e `Engine::setAudioSettings`: na libobs, o `ObsAudioMixer` aplica saída de
+monitoramento, atraso (sync offset) e mono forçado às fontes dos canais do mixer. O nível de
+referência só muda os medidores do mixer. Buses A–G, roteamento, limiter, fones e taxa de
+amostragem aparecem desligados (etapa 4).
+
+O formato de vídeo (`VideoFormat`) muda sem reabrir o projeto: `VideoSettingsController`
+pede `Engine::setVideoFormat(formato, inputs)` e só adota o formato quando o motor confirma
+por `Engine::videoFormatChanged` (que traz o formato anterior quando a placa recusa; o mesmo
+sinal corrige o controlador quando `loadProject` recusa o formato de um preset). Na libobs,
+`ObsEngine` faz `obs_reset_video` (e volta ao formato anterior se o novo falhar), ajusta o
+preto do FTB (`ObsProgramBus::setFormat`) e refaz as fontes de cada input dentro das mesmas
+cenas, então program, preview, overlays e displays seguem no ar; mídias recomeçam. A troca fica
+travada (`locked`) com gravação, transmissão, telão ou saída externa ligada. Displays de um
+input (`ObsDisplays`) são reapontados para a cena atual sempre que as cenas são refeitas
+(`loadProject`, input adicionado ou removido).
 
 ## Atalhos de teclado
 
@@ -113,6 +173,8 @@ as camadas e os gatilhos que o usavam.
 | Gravar / Transmitir    | `obs_output` (ffmpeg_muxer / rtmp_output) + encoders; um rtmp_output com encoders próprios por destino |
 | Chave de transmissão   | Keychain do macOS (`KeychainSecretStore`), pelo id do destino |
 | Tela cheia (telão)     | janela Qt no monitor escolhido renderizando o canal de saída  |
+| Multiview              | janela Qt com um `obs_display` por quadro (program, preview, inputs) |
+| NDI / SDI / câm. virtual | etapa 4: `obs_output` dos plugins (DistroAV, DeckLink) e `virtualcam_output`, um por saída externa |
 | Preview no app         | `obs_display` desenhando dentro de um item QML (janela nativa) |
 
 ## Roteiro
@@ -120,7 +182,7 @@ as camadas e os gatilhos que o usavam.
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay e gravação ao entrar/sair do ar; webhook na etapa 5).
-4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando), "Salvar preset" e Cmd+S, salvamento automático a cada 5 min. Configurações (casca B) com Geral (idioma) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), saídas e multiview, configurações gerais, "Localizar…" para arquivos movidos e empacotar mídias.
+4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando), "Salvar preset" e Cmd+S, salvamento automático a cada 5 min. Configurações (casca B) com Geral (idioma) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), configurações gerais, "Localizar…" para arquivos movidos e empacotar mídias.
 5. **API**: WebSocket (porta 4600), HTTP (4601), webhooks, pareamento do app mobile.
 6. **Plugins**: sistema de plugins do Take. O primeiro é o do Meu Hinário, que conecta ao app e apresenta no Take o que o operador escolher (hinos, letras, leituras). Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 

@@ -27,6 +27,7 @@ public:
     void removeInput(InputId input) override { m_sequences.remove(input); }
     void stepSequence(InputId input, int delta) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
+    QList<DeviceInfo> audioOutputDevices() const override;
     void setPreviewSource(InputId) override {}
     void setProgramSource(InputId) override {}
     void startTransition(TransitionKind kind, int durationMs) override;
@@ -36,6 +37,10 @@ public:
     // Sem saídas reais: confirma o pedido na hora.
     void setRecording(bool on) override { emit recordingStateChanged(on); }
     void setStreaming(bool on) override { emit streamingStateChanged(on); }
+    // NDI e câmera virtual "funcionam" (confirmados logo depois); placa SDI não há.
+    bool supportsEngineOutput(EngineOutputKind kind) const override;
+    void startEngineOutput(int slot, const EngineOutputRequest &request) override;
+    void stopEngineOutput(int slot) override;
     void setAudioVolume(int, double) override {}
     void setAudioMuted(int channel, bool muted) override;
 

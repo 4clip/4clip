@@ -16,11 +16,6 @@ Rectangle {
     color: Theme.panel
     border.color: Theme.panelBorder
 
-    // qmllint disable missing-property
-    // Qt.application.screens existe (Qt 6); o qmllint é que ainda não conhece a propriedade.
-    readonly property bool hasSecondScreen: Qt.application.screens.length > 1
-    // qmllint enable missing-property
-
     RowLayout {
         anchors.fill: parent
         anchors.margins: 8
@@ -67,17 +62,32 @@ Rectangle {
             enabled: false // etapa 2
         }
 
-        // Como o botão Fullscreen do vMix: program em tela cheia no segundo monitor.
+        // Como o botão Fullscreen do vMix: program em tela cheia no segundo monitor. Aceso é o
+        // pedido; a legenda diz o que está de fato na tela (status da saída do telão).
         TButton {
+            id: fullscreenButton
+
+            readonly property string status: App.externalOutputs.screenOutputStatus
+            readonly property bool trouble: App.output.fullscreenOutput && !App.externalOutputs.screenOutputShowing
+
+            function caption() {
+                if (!App.output.fullscreenOutput)
+                    return qsTr("Desligada")
+                switch (status) {
+                case "fullscreen": return qsTr("Monitor %1 · telão").arg(App.externalOutputs.screenOutputScreen)
+                case "noSecondScreen": return qsTr("Janela (só 1 monitor)")
+                case "window": return qsTr("Numa janela")
+                default: return qsTr("Não está na tela")
+                }
+            }
+
             text: qsTr("Tela cheia")
             alignLeft: true
             leftPadding: 12
-            subtitle: App.output.fullscreenOutput
-                      ? (root.hasSecondScreen ? qsTr("Monitor 2 · telão") : qsTr("Janela (só 1 monitor)"))
-                      : qsTr("Desligada")
+            subtitle: caption()
             fill: App.output.fullscreenOutput ? Theme.selected : Theme.button
             stroke: App.output.fullscreenOutput ? Theme.accent : Theme.fieldBorder
-            subInk: App.output.fullscreenOutput ? Theme.accentText : Theme.textSecondary
+            subInk: trouble ? Theme.warning : App.output.fullscreenOutput ? Theme.accentText : Theme.textSecondary
             Accessible.name: App.output.fullscreenOutput ? qsTr("Desligar tela cheia no telão") : qsTr("Mostrar o program em tela cheia no telão")
             onClicked: App.output.toggleFullscreenOutput()
         }
