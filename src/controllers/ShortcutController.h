@@ -1,5 +1,6 @@
 #pragma once
 
+#include "MidiMessage.h"
 #include "Shortcut.h"
 
 #include <QObject>
@@ -14,22 +15,24 @@ class InputModel;
 class PluginActions;
 class ShortcutRunner;
 
-// Atalhos de teclado (Ajustes › Atalhos e controladores): os gerais ficam neste computador
-// (QSettings); os "só neste preset" ficam no .take. Recebe as teclas do filtro global
-// (ShortcutKeyFilter), grava teclas novas e diz quais atalhos conflitam.
+// Atalhos (Ajustes › Atalhos e controladores): os gerais ficam neste computador (QSettings); os
+// "só neste preset" ficam no .take. A entrada de um atalho é uma tecla (do filtro global,
+// ShortcutKeyFilter) ou um pad MIDI (do MidiController, como gatilho "midi:…"): os dois passam
+// pelo mesmo caminho de gravação, conflito e prioridade do preset.
 class ShortcutController : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
 
-    // [{id, keys, keysText, action, actionLabel, number, input, transition, targetText,
-    //   presetScoped, conflict}] — os do preset primeiro (eles ganham dos gerais).
+    // [{id, keys, keysText, midiDevice, padText, action, actionLabel, number, input, transition,
+    //   targetText, presetScoped, conflict}] — midiDevice e padText ("nota C3 (canal 1)") vazios
+    //   para teclas — os do preset primeiro (eles ganham dos gerais).
     Q_PROPERTY(QVariantList shortcuts READ shortcuts NOTIFY changed)
     // [{action, label, needsNumber, needsTransition}] para a escolha de função.
     Q_PROPERTY(QVariantList actions READ actions NOTIFY actionsChanged)
     Q_PROPERTY(bool recording READ recording NOTIFY recordingChanged)
-    // Teclas da última gravação (texto portável) e como mostrar ("⌘⇧L").
+    // Entrada da última gravação: teclas (texto portável) ou gatilho MIDI.
     Q_PROPERTY(QString recordedKeys READ recordedKeys NOTIFY recordingChanged)
     // Diálogo aberto: os atalhos não disparam (a gravação continua valendo).
     Q_PROPERTY(bool suspended READ suspended WRITE setSuspended NOTIFY suspendedChanged)
@@ -53,6 +56,8 @@ public:
 
     // Uma tecla chegou (texto portável). true se foi usada (gravação ou atalho executado).
     bool handleKey(const QString &keys);
+    // Um pad MIDI foi tocado: grava ou executa como uma tecla.
+    bool handleMidi(const MidiMessage &message) { return handleKey(message.toTrigger()); }
     // A tecla é nossa antes dos atalhos fixos do QML e dos popups (gravando, ou atalho ativo)?
     bool wants(const QString &keys) const;
 
@@ -66,9 +71,12 @@ public:
     // Quem já usa essas teclas (rótulo da função), sem contar `exceptId`; vazio se ninguém.
     Q_INVOKABLE QString conflictFor(const QString &keys, const QString &exceptId) const;
     // Teclas do atalho de uma função, para mostrar nos botões ("Espaço"); vazio se não há.
+    // Pads MIDI não contam (a dica do botão é de teclado).
     Q_INVOKABLE QString keysFor(const QString &action, int number = 0) const;
-    // Texto para mostrar ("⌘⇧L", "Espaço").
+    // Texto para mostrar ("⌘⇧L", "Espaço", "APC mini mk2 · nota C3 (canal 1)").
     Q_INVOKABLE static QString keysText(const QString &keys);
+    // Os do preset primeiro (eles ganham dos gerais).
+    QList<Shortcut> all() const;
 
     void retranslate()
     {
@@ -99,7 +107,6 @@ private:
     QString labelOf(const Shortcut &shortcut) const;
     void appendPluginActions(QVariantList &list) const;
     QString targetText(const Shortcut &shortcut) const;
-    QList<Shortcut> all() const;
     void saveGlobal();
 
     QSettings *m_settings = nullptr;

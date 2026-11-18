@@ -2,6 +2,7 @@
 
 #include "InputModel.h"
 #include "Logging.h"
+#include "MidiTexts.h"
 #include "PluginActions.h"
 #include "Project.h"
 #include "ShortcutRunner.h"
@@ -230,7 +231,7 @@ QString ShortcutController::keysFor(const QString &action, int number) const
         return {};
     for (const Shortcut &shortcut : all()) {
         if (shortcut.action == wanted && shortcut.pluginAction == pluginAction && shortcut.number == number
-            && shortcut.input == NoInput)
+            && shortcut.input == NoInput && !MidiMessage::isTrigger(shortcut.keys))
             return keysText(shortcut.keys);
     }
     return {};
@@ -240,6 +241,10 @@ QString ShortcutController::keysText(const QString &keys)
 {
     if (keys == QLatin1String("Space"))
         return tr("Espaço");
+    if (MidiMessage::isTrigger(keys)) {
+        const std::optional<MidiMessage> message = MidiMessage::fromTrigger(keys);
+        return message ? MidiTexts::message(*message) : tr("MIDI");
+    }
     return QKeySequence::fromString(keys, QKeySequence::PortableText).toString(QKeySequence::NativeText);
 }
 
@@ -343,10 +348,13 @@ bool ShortcutController::targetIsValid(const Shortcut &shortcut)
 
 QVariantMap ShortcutController::describe(const Shortcut &shortcut) const
 {
+    const std::optional<MidiMessage> midi = MidiMessage::fromTrigger(shortcut.keys);
     return {
         {QStringLiteral("id"), shortcut.id},
         {QStringLiteral("keys"), shortcut.keys},
         {QStringLiteral("keysText"), keysText(shortcut.keys)},
+        {QStringLiteral("midiDevice"), midi ? midi->device : QString()},
+        {QStringLiteral("padText"), midi ? MidiTexts::pad(*midi) : QString()},
         {QStringLiteral("action"), Shortcut::actionKey(shortcut)},
         {QStringLiteral("actionLabel"), labelOf(shortcut)},
         {QStringLiteral("number"), shortcut.number},

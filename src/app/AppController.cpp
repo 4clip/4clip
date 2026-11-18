@@ -40,6 +40,8 @@
 #include "StreamingController.h"
 #include "SwitcherController.h"
 #include "SecretStore.h"
+#include "MidiController.h"
+#include "MidiInput.h"
 #include "ShortcutController.h"
 #include "ShortcutRunner.h"
 #include "SleepInhibitor.h"
@@ -142,6 +144,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(m_presetLink, &PresetLinkController::refused, this, &AppController::showNotice);
     createPreferences();
     createPerformanceTest(engine);
+    createMidi();
     createPresetMedia(engine);
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
@@ -295,6 +298,13 @@ void AppController::createPerformanceTest(Engine *engine)
         {engine, m_settings, m_onAir, m_replay, [this] { return m_recording->programEncoding(); }, {}}, this);
     m_computerImpact =
         new ComputerImpact({m_performanceTest, m_videoSettings, m_inputs, m_streaming, m_recording}, this);
+}
+
+// Pads MIDI disparam os mesmos atalhos do teclado. CoreMIDI no Mac; nada nos testes e capturas.
+void AppController::createMidi()
+{
+    m_midiInput = makeSystemMidiInput();
+    m_midi = new MidiController(m_midiInput.get(), m_shortcuts, this);
 }
 
 // Localizar… (arquivos movidos) e empacotar mídias, em volta dos presets.

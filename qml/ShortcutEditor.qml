@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Criar ou editar um atalho: grava as teclas, escolhe a função e o alvo. Quem valida e guarda
+// Criar ou editar um atalho: grava a tecla ou o pad MIDI, escolhe a função e o alvo. Quem valida e guarda
 // é o App.shortcuts; aqui só se monta o pedido.
 Rectangle {
     id: editor
@@ -48,7 +48,7 @@ Rectangle {
         if (ok)
             finished()
         else
-            status.text = qsTr("Não deu para salvar: confira as teclas, a função e o alvo.")
+            status.text = qsTr("Não deu para salvar: confira a tecla ou pad, a função e o alvo.")
     }
 
     implicitHeight: body.implicitHeight + 28
@@ -78,20 +78,20 @@ Rectangle {
 
         FormField {
             Layout.fillWidth: true
-            label: qsTr("Tecla")
-            status: App.shortcuts.recording ? qsTr("Pressione a tecla ou combinação. Esc cancela.")
-                  : editor.conflict.length > 0 ? qsTr("Essas teclas já fazem “%1”. As duas ficam ligadas; a do preset vale primeiro.").arg(editor.conflict)
+            label: qsTr("Tecla ou pad")
+            status: App.shortcuts.recording ? qsTr("Pressione a tecla ou combinação, ou toque um pad MIDI. Esc cancela.")
+                  : editor.conflict.length > 0 ? qsTr("Essa entrada já faz “%1”. As duas ficam ligadas; a do preset vale primeiro.").arg(editor.conflict)
                   : ""
             statusIsWarning: !App.shortcuts.recording && editor.conflict.length > 0
 
             TButton {
                 Layout.fillWidth: true
                 alignLeft: true
-                text: App.shortcuts.recording ? qsTr("Pressione uma tecla…")
-                    : editor.keys.length > 0 ? App.shortcuts.keysText(editor.keys) : qsTr("Gravar tecla")
+                text: App.shortcuts.recording ? qsTr("Pressione uma tecla ou toque um pad…")
+                    : editor.keys.length > 0 ? App.shortcuts.keysText(editor.keys) : qsTr("Gravar tecla ou pad")
                 fill: App.shortcuts.recording ? Theme.selected : Theme.field
                 stroke: App.shortcuts.recording ? Theme.accent : Theme.fieldBorder
-                Accessible.description: qsTr("Clique e pressione a tecla do atalho")
+                Accessible.description: qsTr("Clique e pressione a tecla do atalho ou toque um pad MIDI")
                 onClicked: App.shortcuts.recording ? App.shortcuts.cancelRecording() : App.shortcuts.startRecording()
             }
         }
