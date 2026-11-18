@@ -82,7 +82,7 @@ Popup {
         DialogHeader {
             Layout.fillWidth: true
             title: qsTr("Salvar preset")
-            subtitle: qsTr("Guarda inputs, abas e configurações para usar no próximo culto")
+            subtitle: qsTr("Guarda inputs, abas e configurações para usar no próximo evento")
             enabled: !App.mediaPack.busy
             onCloseRequested: dialog.close()
         }
@@ -158,7 +158,7 @@ Popup {
                 TSwitchRow {
                     Layout.fillWidth: true
                     title: qsTr("Salvar automaticamente a cada 5 min")
-                    info: qsTr("Se o computador desligar no meio do culto, você perde no máximo 5 minutos de ajustes.")
+                    info: qsTr("Se o computador desligar no meio do evento, você perde no máximo 5 minutos de ajustes.")
                     checked: App.presets.autosave
                     onToggled: on => App.presets.autosave = on
                 }

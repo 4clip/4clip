@@ -66,7 +66,7 @@ ColumnLayout {
         TSwitchRow {
             Layout.fillWidth: true
             title: qsTr("Iniciar gravação junto com a transmissão")
-            info: qsTr("Garante uma cópia do culto no computador, mesmo se a internet falhar.")
+            info: qsTr("Garante uma cópia da transmissão no computador, mesmo se a internet falhar.")
             checked: page.streaming.recordWithStream
             onToggled: on => page.streaming.recordWithStream = on
         }

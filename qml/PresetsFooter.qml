@@ -105,7 +105,7 @@ Rectangle {
                 Layout.preferredWidth: 340
                 visible: !!footer.preset
                 title: qsTr("Abrir este preset ao iniciar")
-                info: qsTr("Útil no computador fixo da igreja: o Take já abre pronto para o culto.")
+                info: qsTr("Útil no computador fixo da igreja: o Take já abre pronto para o evento.")
                 checked: !!footer.preset && footer.preset.autoOpen
                 onToggled: on => App.presets.setAutoOpen(footer.preset.path, on)
             }

@@ -58,7 +58,7 @@ Project empty()
 Project twoCameras()
 {
     Project project;
-    project.name = tr("Culto com 2 câmeras");
+    project.name = tr("Evento com 2 câmeras");
     const QString cameras = QStringLiteral("cameras");
     project.groups = {{cameras, tr("Câmeras"), QColor(0x4F, 0x8B, 0xFF)}};
     Input pulpit = makeInput(1, tr("Câmera Púlpito"), InputKind::Camera, tr("Câmera · padrão do sistema"),
@@ -94,12 +94,12 @@ QList<ProjectTemplate> all()
 {
     return {
         {QStringLiteral("empty"), tr("Novo preset vazio"), tr("1080p30, sem inputs."), {}},
-        {QStringLiteral("twoCameras"), tr("Culto com 2 câmeras"),
+        {QStringLiteral("twoCameras"), tr("Evento com 2 câmeras"),
          tr("Púlpito e geral, mesa de som, logo e lower third do pregador."),
          {tr("2 câmeras"), tr("Áudio da mesa"), tr("Lower third")}},
         {QStringLiteral("simpleStream"), tr("Transmissão simples"),
          tr("Uma câmera e um vídeo de abertura. Bom para começar."), {tr("1 câmera"), tr("Vinheta")}},
-        {QStringLiteral("sample"), tr("Exemplo: culto de domingo"),
+        {QStringLiteral("sample"), tr("Exemplo: evento de domingo"),
          tr("O projeto de demonstração, com abas, títulos, lista e slides para explorar."),
          {tr("3 câmeras"), tr("Abas"), tr("Exemplo")}},
     };

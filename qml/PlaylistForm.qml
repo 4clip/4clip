@@ -102,7 +102,7 @@ FormSection {
     TSwitchRow {
         Layout.fillWidth: true
         title: qsTr("Ordem aleatória")
-        info: qsTr("Bom para músicas de espera antes do culto.")
+        info: qsTr("Bom para músicas de espera antes do evento.")
         checked: root.form.setting("shuffle", false)
         onToggled: on => root.form.setSetting("shuffle", on)
     }

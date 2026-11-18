@@ -2840,7 +2840,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/PlaylistForm.qml" line="105"/>
-        <source>Bom para músicas de espera antes do culto.</source>
+        <source>Bom para músicas de espera antes do evento.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3132,7 +3132,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/PresetSaveDialog.qml" line="85"/>
-        <source>Guarda inputs, abas e configurações para usar no próximo culto</source>
+        <source>Guarda inputs, abas e configurações para usar no próximo evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3172,7 +3172,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/PresetSaveDialog.qml" line="161"/>
-        <source>Se o computador desligar no meio do culto, você perde no máximo 5 minutos de ajustes.</source>
+        <source>Se o computador desligar no meio do evento, você perde no máximo 5 minutos de ajustes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3230,7 +3230,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/PresetsFooter.qml" line="108"/>
-        <source>Útil no computador fixo da igreja: o Take já abre pronto para o culto.</source>
+        <source>Útil no computador fixo da igreja: o Take já abre pronto para o evento.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3264,7 +3264,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/PresetsHome.qml" line="82"/>
-        <source>Escolha o culto de hoje ou comece um novo</source>
+        <source>Escolha o evento de hoje ou comece um novo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4599,7 +4599,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/SlidesForm.qml" line="29"/>
-        <source>No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas. Durante o culto, avance com ‹ › no cartão.</source>
+        <source>No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas. Durante o evento, avance com ‹ › no cartão.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
@@ -4962,7 +4962,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/StreamingPage.qml" line="69"/>
-        <source>Garante uma cópia do culto no computador, mesmo se a internet falhar.</source>
+        <source>Garante uma cópia da transmissão no computador, mesmo se a internet falhar.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7036,7 +7036,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/core/ProjectTemplates.cpp" line="61"/>
         <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
-        <source>Culto com 2 câmeras</source>
+        <source>Evento com 2 câmeras</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7169,7 +7169,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
-        <source>Exemplo: culto de domingo</source>
+        <source>Exemplo: evento de domingo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

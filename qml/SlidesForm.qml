@@ -26,7 +26,7 @@ FormSection {
     FormField {
         Layout.fillWidth: true
         label: qsTr("Arquivo PDF")
-        info: qsTr("No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas. Durante o culto, avance com ‹ › no cartão.")
+        info: qsTr("No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas. Durante o evento, avance com ‹ › no cartão.")
         statusIsWarning: root.file.length > 0 && root.pages === 0
         status: root.file.length === 0 ? ""
               : root.pages > 0 ? qsTr("%n página(s)", "", root.pages)

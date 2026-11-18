@@ -79,7 +79,7 @@ Popup {
         DialogHeader {
             Layout.fillWidth: true
             title: qsTr("Presets")
-            subtitle: qsTr("Escolha o culto de hoje ou comece um novo")
+            subtitle: qsTr("Escolha o evento de hoje ou comece um novo")
             onCloseRequested: home.close()
         }
 
