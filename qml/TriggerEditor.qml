@@ -3,7 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Formulário de um gatilho novo: quando, ação e, para overlays, canal e input.
+// Formulário de um gatilho novo: quando, ação e, para overlays, canal e input; para
+// "Enviar webhook", um dos webhooks deste computador (App.webhooks).
 Rectangle {
     id: editorCard
 
@@ -11,9 +12,11 @@ Rectangle {
     property string action: "overlayIn"
     property int channel: 0
     property int input: -1
+    property string webhook: ""
     readonly property bool usesChannel: action === "overlayIn" || action === "overlayOut"
     readonly property bool usesInput: action === "overlayIn"
-    readonly property bool complete: !usesInput || input >= 0
+    readonly property bool usesWebhook: action === "sendWebhook"
+    readonly property bool complete: (!usesInput || input >= 0) && (!usesWebhook || webhook !== "")
 
     signal accepted(var trigger)
     signal canceled
@@ -23,7 +26,9 @@ Rectangle {
         action = "overlayIn"
         channel = 0
         input = -1
+        webhook = ""
         inputBox.currentIndex = -1
+        webhookBox.currentIndex = -1
     }
 
     implicitHeight: editorBody.implicitHeight + 24
@@ -89,11 +94,11 @@ Rectangle {
                     }
                 }
 
-                // Etapa 5 (API e webhooks): chamar uma URL quando o input entra ou sai do ar.
                 TChoiceButton {
                     Layout.fillWidth: true
-                    enabled: false
-                    text: qsTr("Webhook")
+                    text: qsTr("Enviar webhook")
+                    chosen: editorCard.action === "sendWebhook"
+                    onClicked: editorCard.action = "sendWebhook"
                 }
             }
         }
@@ -141,6 +146,27 @@ Rectangle {
             }
         }
 
+        FormField {
+            visible: editorCard.usesWebhook
+            Layout.fillWidth: true
+            label: qsTr("Webhook")
+            info: qsTr("Recebe o evento trigger.fired com o input e o momento, mesmo sem assinar esse evento.")
+            status: App.webhooks.hooks.count === 0 ? qsTr("Nenhum webhook. Cadastre em Configurações › Webhooks.") : ""
+            statusIsWarning: App.webhooks.hooks.count === 0
+
+            TComboBox {
+                id: webhookBox
+                Layout.fillWidth: true
+                enabled: App.webhooks.hooks.count > 0
+                model: App.webhooks.hooks
+                textRole: "name"
+                valueRole: "webhookId"
+                currentIndex: -1
+                displayText: currentIndex < 0 ? qsTr("Escolha um webhook") : currentText
+                onActivated: editorCard.webhook = currentValue
+            }
+        }
+
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
@@ -163,7 +189,8 @@ Rectangle {
                     when: editorCard.when,
                     action: editorCard.action,
                     channel: editorCard.usesChannel ? editorCard.channel : 0,
-                    input: editorCard.usesInput ? editorCard.input : -1
+                    input: editorCard.usesInput ? editorCard.input : -1,
+                    webhook: editorCard.usesWebhook ? editorCard.webhook : ""
                 })
             }
         }

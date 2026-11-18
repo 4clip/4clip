@@ -15,12 +15,13 @@ const std::array<std::pair<Trigger::When, QLatin1String>, 2> WhenNames{{
     {Trigger::When::OffAir, QLatin1String("offAir")},
 }};
 
-const std::array<std::pair<Trigger::Action, QLatin1String>, 5> ActionNames{{
+const std::array<std::pair<Trigger::Action, QLatin1String>, 6> ActionNames{{
     {Trigger::Action::OverlayIn, QLatin1String("overlayIn")},
     {Trigger::Action::OverlayOut, QLatin1String("overlayOut")},
     {Trigger::Action::StartRecording, QLatin1String("startRecording")},
     {Trigger::Action::StopRecording, QLatin1String("stopRecording")},
     {Trigger::Action::PluginAction, QLatin1String("pluginAction")},
+    {Trigger::Action::SendWebhook, QLatin1String("sendWebhook")},
 }};
 
 template<typename Value, std::size_t Size>
@@ -43,6 +44,15 @@ std::optional<Value> valueOf(const std::array<std::pair<Value, QLatin1String>, S
     return std::nullopt;
 }
 
+bool hasTarget(Trigger::Action action, const QString &pluginAction, const QString &webhook)
+{
+    if (action == Trigger::Action::PluginAction)
+        return !pluginAction.isEmpty();
+    if (action == Trigger::Action::SendWebhook)
+        return !webhook.isEmpty();
+    return true;
+}
+
 } // namespace
 
 QVariantList Trigger::toList(const QList<Trigger> &triggers)
@@ -55,6 +65,7 @@ QVariantList Trigger::toList(const QList<Trigger> &triggers)
             {QStringLiteral("channel"), trigger.channel},
             {QStringLiteral("input"), trigger.input},
             {QStringLiteral("pluginAction"), trigger.pluginAction},
+            {QStringLiteral("webhook"), trigger.webhook},
         });
     }
     return list;
@@ -70,10 +81,11 @@ QList<Trigger> Trigger::fromList(const QVariantList &list)
         if (!when || !action)
             continue;
         const QString pluginAction = map.value(QStringLiteral("pluginAction")).toString();
-        if (*action == Trigger::Action::PluginAction && pluginAction.isEmpty())
+        const QString webhook = map.value(QStringLiteral("webhook")).toString();
+        if (!hasTarget(*action, pluginAction, webhook))
             continue;
         triggers.append({*when, *action, map.value(QStringLiteral("channel"), 0).toInt(),
-                         map.value(QStringLiteral("input"), NoInput).toInt(), pluginAction});
+                         map.value(QStringLiteral("input"), NoInput).toInt(), pluginAction, webhook});
     }
     return triggers;
 }

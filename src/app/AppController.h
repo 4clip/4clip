@@ -47,6 +47,9 @@ class StreamingController;
 class SwitcherController;
 class TriggerController;
 class VideoSettingsController;
+class WebhookController;
+class WebhookEventSource;
+class WebhookScheduler;
 class WorkspaceController;
 
 // Raiz de composição, exposta ao QML como o singleton `App`.
@@ -64,6 +67,7 @@ class WorkspaceController;
 //   App.displays  superfícies de vídeo nativas (VideoSurface.host)
 //   App.thumbnails miniaturas desenhadas pelo QML (ThumbnailView.host)
 //   App.api       API por WebSocket e HTTP (servidores, token, clientes conectados)
+//   App.webhooks  webhooks: cadastro, entregas recentes, teste (Configurações › Webhooks)
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
 {
@@ -100,6 +104,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
     Q_MOC_INCLUDE("WorkspaceController.h")
+    Q_MOC_INCLUDE("WebhookController.h")
 
     Q_PROPERTY(QString projectName READ projectName NOTIFY projectChanged)
     Q_PROPERTY(QString projectDescription READ projectDescription NOTIFY projectChanged)
@@ -135,6 +140,7 @@ class AppController : public QObject
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
     Q_PROPERTY(take::ApiController *api READ api CONSTANT)
+    Q_PROPERTY(take::WebhookController *webhooks READ webhooks CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -192,6 +198,7 @@ public:
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
     ApiController *api() const { return m_api; }
+    WebhookController *webhooks() const { return m_webhooks; }
 
     QString lastError() const { return m_lastError; }
     void showError(const QString &message);
@@ -213,6 +220,7 @@ signals:
 private:
     void createExternalOutputs(Engine *engine);
     void createPlugins(Engine *engine);
+    void createWebhooks(Engine *engine);
     QList<InputId> inputsOnAir() const;
 
     QPointer<Engine> m_engine;
@@ -249,6 +257,9 @@ private:
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
     ApiController *m_api = nullptr;
+    std::unique_ptr<WebhookScheduler> m_webhookScheduler;
+    WebhookEventSource *m_webhookEvents = nullptr;
+    WebhookController *m_webhooks = nullptr;
     AudioSettingsController *m_audioSettings = nullptr;
     VideoSettingsController *m_videoSettings = nullptr;
 

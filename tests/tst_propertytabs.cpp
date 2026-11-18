@@ -34,8 +34,8 @@ private:
         input.placement = {0.5, -0.5, 0.25, 15.0, {10, 20, 30, 40}};
         input.audio = {6.0, 120, true, false};
         input.layers = {{9, {0.3, 0.62, 0.62, 0.0, {}}}};
-        input.triggers = {{Trigger::When::OnAir, Trigger::Action::OverlayIn, 1, 9, {}},
-                          {Trigger::When::OffAir, Trigger::Action::StopRecording, 0, NoInput, {}}};
+        input.triggers = {{Trigger::When::OnAir, Trigger::Action::OverlayIn, 1, 9, {}, {}},
+                          {Trigger::When::OffAir, Trigger::Action::StopRecording, 0, NoInput, {}, {}}};
         return input;
     }
 
@@ -127,8 +127,8 @@ private slots:
     {
         Input host = *inputs->find(1);
         host.layers = {{9, {}}, {5, {}}};
-        host.triggers = {{Trigger::When::OnAir, Trigger::Action::OverlayIn, 0, 9, {}},
-                         {Trigger::When::OffAir, Trigger::Action::OverlayOut, 0, NoInput, {}}};
+        host.triggers = {{Trigger::When::OnAir, Trigger::Action::OverlayIn, 0, 9, {}, {}},
+                         {Trigger::When::OffAir, Trigger::Action::OverlayOut, 0, NoInput, {}, {}}};
         QVERIFY(library->update(1, InputDraft::fromInput(host)));
         engine->layerCalls.clear();
 

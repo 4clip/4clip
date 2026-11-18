@@ -263,10 +263,14 @@ program por engano.
 Durante uma transição automática, funções de transição e de troca de preview/program falham com
 "Aguarde: uma transição está em andamento." Tente de novo depois.
 
+## Webhooks
+
+O caminho inverso (o Take chamando o seu sistema quando algo acontece, com corpo JSON assinado
+por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
+
 ## Ainda não disponível
 
 - Protocolo obs-websocket v5 (porta 4455), para apps feitos para o OBS.
 - Tokens com permissões por aparelho.
 - Pareamento do app mobile por QR code.
-- Webhooks (o Take chamando outros sistemas).
 - `NextItem`/`PreviousItem` em inputs de plugin (ex.: estrofes do Meu Hinário).

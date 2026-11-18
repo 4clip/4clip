@@ -29,6 +29,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ PerformanceStats             FPS, render, CPU, GPU
    ├─ ApiController (src/api/)     API na rede local: WebSocket e HTTP, token, clientes
    │    (ApiFunctions, ApiState, ApiProtocol, WebSocketApiServer, HttpApiServer, ApiClientModel)
+   ├─ WebhookController            webhooks: cadastro, eventos, fila, tentativas, histórico
+   │    (src/webhooks/; WebhookEventSource, WebhookDispatcher, WebhookModel, WebhookDeliveryModel)
    └─ modelos                      InputModel (+ InputFilterModel), GroupModel, AudioModel
         │  comandos (setProgramSource, startTransition...) / sinais (progresso, stats, níveis)
 Engine (src/engine/Engine.h)       interface abstrata do motor de vídeo e áudio
@@ -183,9 +185,9 @@ as camadas e os gatilhos que o usavam.
 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
-3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay e gravação ao entrar/sair do ar; webhook na etapa 5).
+3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando), "Salvar preset" e Cmd+S, salvamento automático a cada 5 min. Configurações (casca B) com Geral (idioma) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), configurações gerais, "Localizar…" para arquivos movidos e empacotar mídias.
-5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Falta: obs-websocket v5 (porta 4455), permissões por token, pareamento do app mobile (QR), webhooks.
+5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Falta `hymn.changed`/`bible.changed` (o contrato de plugins ainda não publica eventos). Falta: obs-websocket v5 (porta 4455), permissões por token, pareamento do app mobile (QR).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 
 ## API
@@ -214,6 +216,45 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
 - `ApiController` (`App.api`): `ApiSettings` no QSettings do computador (não no preset), liga os
   servidores, status ("Porta 4600 em uso" sem derrubar o app), endereço, token mascarado,
   `ApiClientModel`.
+
+## Webhooks
+
+Para quem integra: [WEBHOOKS.md](WEBHOOKS.md). Por dentro (`src/webhooks/`):
+
+- `Webhook` (domínio): destino, método, eventos, tentativas, intervalo, tempo limite, pausa
+  automática, cabeçalhos extras; `toMap`/`fromMap` e `problem()` (URL só http/https e sem
+  usuário:senha, eventos do catálogo, cabeçalhos sem CR/LF e sem Content-Type/User-Agent/X-Take-*).
+- `WebhookStore`: a lista no QSettings do computador ("webhooks/list", sem segredos);
+  `WebhookSecrets`: segredo HMAC (`whsec_`, 32 bytes de `QRandomGenerator::system`) e valores dos
+  cabeçalhos no `SecretStore` (`webhooks/<id>/secret`, `webhooks/<id>/header/<n>`). Os segredos
+  são lidos ao carregar e ficam em memória: o envio (thread da interface) não espera o Keychain.
+- `WebhookEvents`: catálogo (nome técnico, grupo, rótulo, quando, exemplo). Evento novo = uma
+  linha na tabela + quem o emite. `hymn.changed`/`bible.changed` ficam indisponíveis até o
+  contrato de plugins publicar eventos.
+- `WebhookEventSource`: um sinal com todos os eventos. `SwitcherWebhookEvents` traduz os eventos
+  do `ApiState` (a mesma detecção de mudança da API; compara só ids; a transição do
+  `input.program` vem do `SwitcherController`), `OutputWebhookEvents` segue
+  o `OutputController` e o `outputStatsUpdated` do motor (reconexão), `SystemWebhookEvents` os
+  presets, `app.started` e o `PerformanceAlarm`. Abrir um projeto (`AppController::openProject`)
+  suspende os eventos do switcher: vira só `preset.loaded`.
+- `WebhookEnvelope` monta o corpo (ordem fixa das chaves) e a assinatura; `WebhookRequests` os
+  cabeçalhos (a URL do histórico sem usuário e com a query mascarada); `WebhookSender` envia com
+  `QNetworkAccessManager` (prazo total, nenhum redirecionamento seguido: 3xx é falha, 2 KB de
+  resposta).
+- `WebhookDispatcher`: fila por webhook (um envio por vez, até 100 esperando somando fila e
+  tentativas agendadas), tentativas pela
+  `WebhookScheduler` (relógio e agenda injetáveis; nos testes, falsos). `WebhookTester` faz o
+  "Enviar teste" fora da fila.
+- `WebhookDeliveryLog`: `DeliveryHistory` (JSON em AppDataLocation/webhooks/; com TAKE_SETTINGS,
+  numa pasta ao lado do .ini) + `WebhookDeliveryModel`.
+- `WebhookController` (`App.webhooks`): `WebhookModel`, entregas do escolhido, catálogo,
+  cadastro com validação, teste, reenvio (só de entrega terminada), segredo, pausa automática;
+  descarta o resultado de envios de um webhook já apagado. Implementa `WebhookTriggers`
+  (src/controllers) para o `TriggerController` (`Trigger::Action::SendWebhook` com o id do
+  webhook; sem o webhook neste computador o gatilho é ignorado e a aba Gatilhos avisa).
+- Telas: Configurações › Webhooks (`WebhooksPage.qml`: `WebhookList`, `WebhookDeliveriesCard`
+  com a tabela e o payload) e o diálogo Novo/Editar (`WebhookDialog.qml`, rascunho em
+  `WebhookDraftState`, validado por `App.webhooks.problem`). `--open=webhook-new` abre o diálogo.
 
 ## Plugins
 

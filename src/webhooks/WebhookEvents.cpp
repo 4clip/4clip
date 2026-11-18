@@ -1,0 +1,162 @@
+#include "WebhookEvents.h"
+
+#include <QCoreApplication>
+#include <QJsonDocument>
+
+#include <utility>
+
+namespace take::WebhookEvents {
+
+namespace {
+
+const char *const Context = "WebhookEvents";
+
+struct Group
+{
+    QString key;
+    const char *name;
+};
+
+// Tabelas de dados (não lógica): grupos e eventos na ordem da tela Novo webhook.
+const QList<Group> Groups {
+    {QStringLiteral("stream"), QT_TRANSLATE_NOOP("WebhookEvents", "Transmissão")},
+    {QStringLiteral("recording"), QT_TRANSLATE_NOOP("WebhookEvents", "Gravação")},
+    {QStringLiteral("input"), QT_TRANSLATE_NOOP("WebhookEvents", "Inputs")},
+    {QStringLiteral("overlay"), QT_TRANSLATE_NOOP("WebhookEvents", "Overlays")},
+    {QStringLiteral("church"), QT_TRANSLATE_NOOP("WebhookEvents", "Igreja")},
+    {QStringLiteral("project"), QT_TRANSLATE_NOOP("WebhookEvents", "Projeto")},
+    {QStringLiteral("system"), QT_TRANSLATE_NOOP("WebhookEvents", "Sistema")},
+};
+
+const char *const PluginReason = QT_TRANSLATE_NOOP("WebhookEvents", "Chega com o plugin");
+
+WebhookEventInfo event(const char *name, const char *group, const char *label, const char *when, QByteArray example,
+    const char *unavailable = nullptr)
+{
+    return {QLatin1String(name), QLatin1String(group), label, when, std::move(example), unavailable};
+}
+
+const QList<WebhookEventInfo> Events {
+    event("stream.started", "stream", QT_TRANSLATE_NOOP("WebhookEvents", "Transmissão iniciada"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando você aperta \"Iniciar transmissão\" e a conexão é confirmada."),
+        R"({"destinations":["YouTube","Facebook"],"resolution":"1920x1080","fps":30,"bitrate_kbps":6000})"),
+    event("stream.stopped", "stream", QT_TRANSLATE_NOOP("WebhookEvents", "Transmissão encerrada"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a transmissão termina, pelo operador ou por erro."),
+        R"({"duration_s":5412})"),
+    event("stream.reconnecting", "stream", QT_TRANSLATE_NOOP("WebhookEvents", "Transmissão reconectando"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a internet cai e o Take tenta reconectar."),
+        R"({"stalled_destinations":1,"attempt":1})"),
+    event("recording.started", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Gravação iniciada"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a gravação local começa."),
+        R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","format":"mp4"})"),
+    event("recording.stopped", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Gravação parada"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a gravação termina e o arquivo é fechado."),
+        R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","duration_s":5520,"size_mb":3980})"),
+    event("input.program", "input", QT_TRANSLATE_NOOP("WebhookEvents", "Input entrou no ar"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um input vai para o program (Cut, Fade ou atalho)."),
+        R"({"input":{"id":4,"number":1,"name":"Câmera Púlpito","type":"camera"},)"
+        R"("previous":{"id":7,"number":2,"name":"Câmera Geral","type":"camera"},)"
+        R"("transition":"fade","duration_ms":500})"),
+    event("input.preview", "input", QT_TRANSLATE_NOOP("WebhookEvents", "Input no preview"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um input é colocado no preview."),
+        R"({"input":{"id":9,"number":5,"name":"Hinário","type":"plugin"}})"),
+    event("input.added", "input", QT_TRANSLATE_NOOP("WebhookEvents", "Input adicionado"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um input novo é criado no projeto."),
+        R"({"input":{"id":15,"number":12,"name":"Vídeo dos avisos","type":"video"}})"),
+    event("input.removed", "input", QT_TRANSLATE_NOOP("WebhookEvents", "Input removido"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um input é excluído do projeto."),
+        R"({"input":{"id":11,"number":9,"name":"Vinheta","type":"video"}})"),
+    event("overlay.on", "overlay", QT_TRANSLATE_NOOP("WebhookEvents", "Overlay ligado"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um overlay (1 a 4) entra na tela."),
+        R"({"overlay":1,"input":{"id":10,"number":8,"name":"Lower third pregador","type":"title"}})"),
+    event("overlay.off", "overlay", QT_TRANSLATE_NOOP("WebhookEvents", "Overlay desligado"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um overlay sai da tela."),
+        R"({"overlay":1,"input":{"id":10,"number":8,"name":"Lower third pregador","type":"title"}})"),
+    event("hymn.changed", "church", QT_TRANSLATE_NOOP("WebhookEvents", "Hino ou estrofe mudou"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando o hinário troca de hino ou de estrofe."),
+        R"({"hymnal":"Harpa Cristã","number":15,"title":"[Título do hino]","stanza":2,"stanzas":4})", PluginReason),
+    event("bible.changed", "church", QT_TRANSLATE_NOOP("WebhookEvents", "Versículo mudou"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a Bíblia mostra outra passagem."),
+        R"({"version":"ARA","reference":"João 3:16","text":"[Texto do versículo]"})", PluginReason),
+    event("preset.loaded", "project", QT_TRANSLATE_NOOP("WebhookEvents", "Preset aberto"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um preset é carregado."),
+        R"({"preset":"Evento de domingo","path":"/Users/midia/Documents/Take/Evento de domingo.take","inputs":14})"),
+    event("preset.saved", "project", QT_TRANSLATE_NOOP("WebhookEvents", "Preset salvo"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando o preset é salvo, manual ou automaticamente."),
+        R"({"preset":"Evento de domingo","path":"/Users/midia/Documents/Take/Evento de domingo.take","autosave":true})"),
+    event("app.started", "system", QT_TRANSLATE_NOOP("WebhookEvents", "Take aberto"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando o programa termina de iniciar."),
+        R"({"version":"0.1.0","machine":"PC-MIDIA"})"),
+    event("performance.warning", "system", QT_TRANSLATE_NOOP("WebhookEvents", "Alerta de desempenho"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando quadros começam a ser perdidos ou a CPU passa de 90%."),
+        R"({"cpu_percent":93,"gpu_percent":71,"fps":29.1,"render_ms":31.2,"lagged_frames":48})"),
+};
+
+QJsonObject parse(const QByteArray &json)
+{
+    return QJsonDocument::fromJson(json).object();
+}
+
+QString translated(const char *text)
+{
+    return text ? QCoreApplication::translate(Context, text) : QString();
+}
+
+QVariantMap eventMap(const WebhookEventInfo &info)
+{
+    return {
+        {QStringLiteral("name"), info.name},
+        {QStringLiteral("label"), translated(info.label)},
+        {QStringLiteral("when"), translated(info.when)},
+        {QStringLiteral("available"), info.available()},
+        {QStringLiteral("reason"), translated(info.unavailableReason)},
+    };
+}
+
+} // namespace
+
+const QList<WebhookEventInfo> &all()
+{
+    return Events;
+}
+
+const WebhookEventInfo *find(const QString &name)
+{
+    for (const WebhookEventInfo &info : Events) {
+        if (info.name == name)
+            return &info;
+    }
+    return nullptr;
+}
+
+bool isKnown(const QString &name)
+{
+    return find(name) != nullptr;
+}
+
+QVariantList catalog()
+{
+    QVariantList list;
+    for (const Group &group : Groups) {
+        QVariantList events;
+        for (const WebhookEventInfo &info : Events) {
+            if (info.group == group.key)
+                events.append(eventMap(info));
+        }
+        list.append(QVariantMap {{QStringLiteral("key"), group.key}, {QStringLiteral("name"), translated(group.name)},
+            {QStringLiteral("events"), events}});
+    }
+    return list;
+}
+
+QJsonObject example(const QString &name)
+{
+    if (name == TestEvent)
+        return parse(R"({"message":"Teste enviado pelo Take","webhook":"Painel da igreja"})");
+    if (name == TriggerEvent)
+        return parse(R"({"input":{"id":4,"number":1,"name":"Câmera Púlpito","type":"camera"},"when":"onAir"})");
+    const WebhookEventInfo *info = find(name);
+    return info ? parse(info->example) : QJsonObject();
+}
+
+} // namespace take::WebhookEvents

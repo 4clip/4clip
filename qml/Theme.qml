@@ -33,8 +33,11 @@ QtObject {
     readonly property color previewLabel: "#15803D"
     readonly property color success: "#4ADE80"
     readonly property color successBg: "#12261A" // selo verde (ex.: contagem de conectados)
+    readonly property color successBorder: "#1F4A2E" // borda do selo verde (código 2xx do webhook)
     readonly property color warning: "#EAB308"
     readonly property color warningText: "#FACC15"
+    readonly property color warningBg: "#241F0E" // faixa de aviso (webhook pausado sozinho)
+    readonly property color warningBorder: "#4A3F12"
     readonly property color neutralDot: "#4A505C" // ponto de status desligado
     readonly property color dangerBg: "#2A1717"
     readonly property color dangerBorder: "#5A2A2A"

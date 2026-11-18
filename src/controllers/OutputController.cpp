@@ -73,6 +73,7 @@ void OutputController::startRecording()
         emit failed(error);
         return;
     }
+    m_recordingFile = target.path;
     m_engine->setRecordingTarget(target);
     m_engine->setRecording(true);
 }

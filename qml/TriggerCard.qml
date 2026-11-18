@@ -10,6 +10,8 @@ Rectangle {
     property string when
     property string action
     property string detail
+    // O alvo do gatilho não existe aqui (ex.: webhook apagado): a ação aparece como aviso.
+    property bool warning: false
     signal removeRequested
 
     implicitHeight: cardBody.implicitHeight + 24
@@ -70,7 +72,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             text: card.action
-            color: Theme.text
+            color: card.warning ? Theme.warningText : Theme.text
             font.family: Theme.sans
             font.pixelSize: 13
             font.weight: Font.DemiBold

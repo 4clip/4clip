@@ -34,8 +34,13 @@
 #include "SystemSecretStore.h"
 #include "TriggerController.h"
 #include "VideoSettingsController.h"
+#include "WebhookController.h"
+#include "WebhookEventSource.h"
+#include "WebhookScheduler.h"
 #include "WorkspaceController.h"
 
+#include <QCoreApplication>
+#include <QFileInfo>
 #include <QJSEngine>
 #include <QSettings>
 #include <QStandardPaths>
@@ -52,6 +57,18 @@ QSettings *createSettings(QObject *parent)
 {
     const QString path = qEnvironmentVariable("TAKE_SETTINGS");
     return path.isEmpty() ? new QSettings(parent) : new QSettings(path, QSettings::IniFormat, parent);
+}
+
+// Histórico das entregas de webhook. Com TAKE_SETTINGS, numa pasta ao lado do .ini (capturas e
+// testes manuais não sujam o histórico de quem usa o Take).
+QString webhookHistoryFile()
+{
+    const QString settings = qEnvironmentVariable("TAKE_SETTINGS");
+    const QString folder = settings.isEmpty()
+        ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/webhooks")
+        : QFileInfo(settings).absolutePath() + QLatin1Char('/') + QFileInfo(settings).completeBaseName()
+            + QStringLiteral("-webhooks");
+    return folder + QStringLiteral("/deliveries.json");
 }
 
 } // namespace
@@ -104,6 +121,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
     m_api = new ApiController({m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media}},
                               this);
+    createWebhooks(engine);
 
     // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra.
     connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
@@ -132,12 +150,17 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_shortcuts->retranslate();
         m_plugins->retranslate();
         m_api->retranslate();
+        m_webhooks->retranslate();
         emit languageChanged();
     });
 }
 
 AppController::~AppController()
 {
+    // Antes do relógio (m_webhookScheduler), que eles usam.
+    m_triggers->setWebhooks(nullptr);
+    delete m_webhookEvents;
+    delete m_webhooks;
     if (s_instance == this)
         s_instance = nullptr;
 }
@@ -156,6 +179,7 @@ void AppController::setInstance(AppController *instance)
 
 void AppController::openProject(const Project &project)
 {
+    m_webhookEvents->beginProjectChange(); // abrir é preset.loaded, não input.added/program
     m_projectName = project.name;
     m_projectDescription = project.description;
     m_videoSettings->reset(project.format);
@@ -175,6 +199,7 @@ void AppController::openProject(const Project &project)
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
     m_overlays->reset(project.overlays);
+    m_webhookEvents->endProjectChange();
     m_externalOutputs->reset(project.outputs.outputs); // depois do motor: NDI etc. pedem a ele
     m_multiview->reset(project.outputs.multiview);
 
@@ -235,6 +260,29 @@ void AppController::createPlugins(Engine *engine)
     m_triggers->setPluginActions(m_plugins);
     m_shortcuts->setPluginActions(m_plugins);
     connect(m_plugins, &PluginRegistry::changed, m_shortcuts, &ShortcutController::pluginActionsChanged);
+}
+
+// Webhooks (Configurações › Webhooks): eventos do switcher pelo mesmo ApiState da API.
+void AppController::createWebhooks(Engine *engine)
+{
+    m_webhookScheduler = std::make_unique<QtWebhookScheduler>();
+    const QString version = QCoreApplication::applicationVersion();
+    const auto projectName = [this] { return m_projectName; };
+    m_webhooks = new WebhookController({m_settings, m_secrets.get(), m_inputs, m_webhookScheduler.get(),
+                                        webhookHistoryFile(), projectName, version},
+                                       this);
+    WebhookEventSource::Parts parts;
+    parts.state = m_api->state();
+    parts.inputs = m_inputs;
+    parts.switcher = m_switcher;
+    parts.output = {engine, m_output, m_streaming, m_videoSettings, [] { return QDateTime::currentDateTime(); }};
+    parts.system = {engine, m_presets, m_stats, m_inputs, projectName, version};
+    m_webhookEvents = new WebhookEventSource(std::move(parts), this);
+    connect(m_webhookEvents, &WebhookEventSource::occurred, m_webhooks, &WebhookController::publish);
+    m_triggers->setWebhooks(m_webhooks);
+    // Agora, e não pela fila de eventos: o main abre o preset de início antes do laço de
+    // eventos, e app.started precisa sair antes do preset.loaded dele.
+    m_webhookEvents->announceStartup();
 }
 
 // Do mais importante ao menos: program, overlays (do 1 ao 4), preview.

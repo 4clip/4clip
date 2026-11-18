@@ -283,7 +283,7 @@ private slots:
         QCOMPARE(back.constFirst().pluginAction, NextAction);
         QCOMPARE(Shortcut::actionKey(shortcut), QStringLiteral("plugin:test.next"));
 
-        Trigger trigger{Trigger::When::OnAir, Trigger::Action::PluginAction, 0, 2, NextAction};
+        Trigger trigger{Trigger::When::OnAir, Trigger::Action::PluginAction, 0, 2, NextAction, {}};
         QCOMPARE(Trigger::fromList(Trigger::toList({trigger})), QList<Trigger>{trigger});
         trigger.pluginAction.clear();
         QVERIFY(Trigger::fromList(Trigger::toList({trigger})).isEmpty());

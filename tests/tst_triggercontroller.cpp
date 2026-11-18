@@ -7,6 +7,7 @@
 #include "OverlayController.h"
 #include "SwitcherController.h"
 #include "TriggerController.h"
+#include "WebhookTriggers.h"
 
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -36,18 +37,45 @@ QList<Input> makeInputs()
 
 Trigger overlayIn(Trigger::When when, int channel, InputId input)
 {
-    return {when, Trigger::Action::OverlayIn, channel, input, {}};
+    return {when, Trigger::Action::OverlayIn, channel, input, {}, {}};
 }
 
 Trigger overlayOut(Trigger::When when, int channel)
 {
-    return {when, Trigger::Action::OverlayOut, channel, NoInput, {}};
+    return {when, Trigger::Action::OverlayOut, channel, NoInput, {}, {}};
 }
 
 Trigger recording(Trigger::When when, Trigger::Action action)
 {
-    return {when, action, 0, NoInput, {}};
+    return {when, action, 0, NoInput, {}, {}};
 }
+
+Trigger sendWebhook(Trigger::When when, const QString &webhook)
+{
+    return {when, Trigger::Action::SendWebhook, 0, NoInput, {}, webhook};
+}
+
+// Webhooks deste computador, como o TriggerController os vê.
+class FakeWebhooks final : public WebhookTriggers
+{
+public:
+    struct Call
+    {
+        QString webhook;
+        InputId input;
+        Trigger::When when;
+    };
+
+    QStringList known{QStringLiteral("wh_painel")};
+    QList<Call> calls;
+
+    bool hasWebhook(const QString &id) const override { return known.contains(id); }
+    bool sendTrigger(const QString &id, InputId input, Trigger::When when) override
+    {
+        calls.append({id, input, when});
+        return true;
+    }
+};
 
 } // namespace
 
@@ -238,6 +266,47 @@ private slots:
         switcher->cutDirect(Pulpit);
         switcher->cutDirect(Hymn);
         QCOMPARE(overlays->channels()[0], Logo);
+    }
+
+    void sendWebhookWithTheInputAndMoment()
+    {
+        FakeWebhooks webhooks;
+        triggers->setWebhooks(&webhooks);
+        setTriggers(Pulpit, {sendWebhook(Trigger::When::OffAir, QStringLiteral("wh_painel"))});
+        setTriggers(Hymn, {sendWebhook(Trigger::When::OnAir, QStringLiteral("wh_painel"))});
+
+        switcher->cutDirect(Hymn);
+
+        QCOMPARE(webhooks.calls.size(), 2);
+        QCOMPARE(webhooks.calls.at(0).input, Pulpit);
+        QCOMPARE(webhooks.calls.at(0).when, Trigger::When::OffAir);
+        QCOMPARE(webhooks.calls.at(1).input, Hymn);
+        QCOMPARE(webhooks.calls.at(1).when, Trigger::When::OnAir);
+        triggers->setWebhooks(nullptr);
+    }
+
+    // Preset aberto em outro computador (ou webhook apagado): o gatilho não faz nada.
+    void webhookThatDoesNotExistHereIsIgnored()
+    {
+        FakeWebhooks webhooks;
+        triggers->setWebhooks(&webhooks);
+        setTriggers(Hymn, {sendWebhook(Trigger::When::OnAir, QStringLiteral("wh_de_outra_maquina"))});
+
+        switcher->cutDirect(Hymn);
+
+        QVERIFY(webhooks.calls.isEmpty());
+        triggers->setWebhooks(nullptr);
+        setTriggers(Pulpit, {sendWebhook(Trigger::When::OnAir, QStringLiteral("wh_painel"))});
+        switcher->cutDirect(Pulpit); // sem webhooks ligados: também não quebra
+    }
+
+    void sendWebhookSurvivesTheList()
+    {
+        const QList<Trigger> list{sendWebhook(Trigger::When::OnAir, QStringLiteral("wh_painel"))};
+        QCOMPARE(Trigger::fromList(Trigger::toList(list)), list);
+        QVariantMap noTarget = Trigger::toList(list).first().toMap();
+        noTarget.insert(QStringLiteral("webhook"), QString());
+        QVERIFY(Trigger::fromList({noTarget}).isEmpty());
     }
 };
 

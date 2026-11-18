@@ -110,8 +110,9 @@ void SwitcherController::cutDirect(int inputId)
         return;
     m_programId = inputId;
     m_engine->setProgramSource(inputId);
-    emit programIdChanged();
+    // Antes de avisar o program: quem ouve programIdChanged lê a transição que o levou ao ar.
     setLastTransition(QStringLiteral("Cut"));
+    emit programIdChanged();
 }
 
 void SwitcherController::moveTBar(double handle)

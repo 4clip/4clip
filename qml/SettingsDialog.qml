@@ -35,6 +35,15 @@ Popup {
             tabs.selected = groupKey
     }
 
+    // Webhooks já com o diálogo Novo webhook aberto (--open=webhook-new).
+    function openWebhookNew() {
+        page = "webhooks"
+        open()
+        const webhooks = body.item as WebhooksPage
+        if (webhooks)
+            webhooks.openNew()
+    }
+
     // Gravação de atalho em andamento não sobrevive ao diálogo fechado.
     onClosed: App.shortcuts.cancelRecording()
 
@@ -93,7 +102,8 @@ Popup {
                     x: 28
                     y: 24
                     // A tabela de saídas e as duas colunas da API pedem mais largura que os formulários.
-                    width: Math.min(parent.width - 56, dialog.page === "saidas" || dialog.page === "api" ? 1000 : 760)
+                    width: Math.min(parent.width - 56, dialog.page === "saidas" || dialog.page === "api"
+                                                         || dialog.page === "webhooks" ? 1000 : 760)
                     sourceComponent: dialog.page === "transmissao" ? streamingPage
                                    : dialog.page === "saidas" ? outputsPage
                                    : dialog.page === "gravacao" ? recordingPage
@@ -102,6 +112,7 @@ Popup {
                                    : dialog.page === "audio" ? audioPage
                                    : dialog.page === "video" ? videoPage
                                    : dialog.page === "plugins" ? pluginsPage
+                                   : dialog.page === "webhooks" ? webhooksPage
                                    : dialog.page === "api" ? apiPage : generalPage
                 }
             }
@@ -139,4 +150,5 @@ Popup {
     Component { id: outputsPage; OutputsPage {} }
     Component { id: pluginsPage; PluginsPage {} }
     Component { id: apiPage; ApiSettingsPage {} }
+    Component { id: webhooksPage; WebhooksPage {} }
 }

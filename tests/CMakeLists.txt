@@ -45,6 +45,10 @@ take_add_test(tst_apifunctions)
 take_add_test(tst_apiservers)
 take_add_test(tst_apicontroller)
 take_add_test(tst_pluginregistry)
+take_add_test(tst_webhooks)
+take_add_test(tst_webhookdelivery)
+take_add_test(tst_webhookevents)
+take_add_test(tst_webhookreliability)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

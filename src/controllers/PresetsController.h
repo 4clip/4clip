@@ -78,10 +78,15 @@ signals:
     void autosaveChanged();
     // Falha que o operador precisa ver (arquivo que não abre, disco sem permissão).
     void failed(const QString &message);
-    void saved(const QString &path);
+    // `automatic`: salvo pelo salvamento automático (não pelo operador).
+    void saved(const QString &path, bool automatic);
+    // Um preset (.take) foi aberto. Modelos e o projeto inicial não contam.
+    void opened(const QString &path);
 
 private:
-    bool write(const QString &path, const Project &project);
+    enum class SaveOrigin { Operator, Autosave };
+
+    bool write(const QString &path, const Project &project, SaveOrigin origin = SaveOrigin::Operator);
     void setCurrentPath(const QString &path);
     void autosaveNow();
 

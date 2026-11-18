@@ -98,6 +98,8 @@ public:
     static int maxPort() { return ApiSettings::MaxPort; }
 
     const ApiSettings &settings() const { return m_config; }
+    // Estado e eventos do switcher (os webhooks também os usam: uma detecção de mudança só).
+    ApiState *state() const { return m_state; }
 
     // O token inteiro, para mostrar ou copiar. Só lê: vazio enquanto nenhum servidor ligou
     // (ou "Gerar novo" não foi usado).

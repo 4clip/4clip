@@ -3683,22 +3683,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="55"/>
+        <location filename="../qml/SettingsDialog.qml" line="64"/>
         <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="56"/>
+        <location filename="../qml/SettingsDialog.qml" line="65"/>
         <source>%1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="120"/>
+        <location filename="../qml/SettingsDialog.qml" line="131"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="126"/>
+        <location filename="../qml/SettingsDialog.qml" line="137"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4675,12 +4675,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>TriggerCard</name>
     <message>
-        <location filename="../qml/TriggerCard.qml" line="50"/>
+        <location filename="../qml/TriggerCard.qml" line="52"/>
         <source>AÇÃO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerCard.qml" line="65"/>
+        <location filename="../qml/TriggerCard.qml" line="67"/>
         <source>Remover gatilho</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4688,82 +4688,102 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>TriggerEditor</name>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="42"/>
+        <location filename="../qml/TriggerEditor.qml" line="47"/>
         <source>Quando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="50"/>
+        <location filename="../qml/TriggerEditor.qml" line="55"/>
         <source>Ao entrar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="57"/>
+        <location filename="../qml/TriggerEditor.qml" line="62"/>
         <source>Ao sair</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="66"/>
+        <location filename="../qml/TriggerEditor.qml" line="71"/>
         <source>Ação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="76"/>
+        <location filename="../qml/TriggerEditor.qml" line="81"/>
         <source>Ligar overlay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="77"/>
+        <location filename="../qml/TriggerEditor.qml" line="82"/>
         <source>Desligar overlay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="78"/>
+        <location filename="../qml/TriggerEditor.qml" line="83"/>
         <source>Começar a gravar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="79"/>
+        <location filename="../qml/TriggerEditor.qml" line="84"/>
         <source>Parar a gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="96"/>
-        <source>Webhook</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/TriggerEditor.qml" line="104"/>
-        <source>Canal de overlay</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/TriggerEditor.qml" line="119"/>
-        <source>Overlay %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/TriggerEditor.qml" line="129"/>
-        <source>Input</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/TriggerEditor.qml" line="130"/>
-        <source>Input que aparece no overlay quando o gatilho dispara.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/TriggerEditor.qml" line="139"/>
-        <source>Escolha um input</source>
+        <location filename="../qml/TriggerEditor.qml" line="99"/>
+        <source>Enviar webhook</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/TriggerEditor.qml" line="152"/>
+        <source>Webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="109"/>
+        <source>Canal de overlay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="124"/>
+        <source>Overlay %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="134"/>
+        <source>Input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="135"/>
+        <source>Input que aparece no overlay quando o gatilho dispara.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="144"/>
+        <source>Escolha um input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="153"/>
+        <source>Recebe o evento trigger.fired com o input e o momento, mesmo sem assinar esse evento.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="154"/>
+        <source>Nenhum webhook. Cadastre em Configurações › Webhooks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="165"/>
+        <source>Escolha um webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggerEditor.qml" line="178"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggerEditor.qml" line="159"/>
+        <location filename="../qml/TriggerEditor.qml" line="185"/>
         <source>Adicionar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4786,42 +4806,52 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="30"/>
+        <location filename="../qml/TriggersTab.qml" line="36"/>
+        <source>Enviar webhook (apagado ou de outro computador; não será enviado)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="37"/>
+        <source>Enviar webhook (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TriggersTab.qml" line="39"/>
         <source>Ligar Overlay %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="32"/>
+        <location filename="../qml/TriggersTab.qml" line="41"/>
         <source>Desligar Overlay %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="34"/>
+        <location filename="../qml/TriggersTab.qml" line="43"/>
         <source>Começar a gravar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="36"/>
+        <location filename="../qml/TriggersTab.qml" line="45"/>
         <source>Parar a gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="72"/>
+        <location filename="../qml/TriggersTab.qml" line="83"/>
         <source>Gatilhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="73"/>
+        <location filename="../qml/TriggersTab.qml" line="84"/>
         <source>Ações automáticas quando este input entra ou sai do ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="78"/>
+        <location filename="../qml/TriggersTab.qml" line="89"/>
         <source>Nenhum gatilho.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TriggersTab.qml" line="111"/>
+        <location filename="../qml/TriggersTab.qml" line="123"/>
         <source>+ Adicionar gatilho</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4992,6 +5022,945 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/VideoView.qml" line="116"/>
         <source>Sem input</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookCodeChip</name>
+    <message>
+        <location filename="../qml/WebhookCodeChip.qml" line="17"/>
+        <source>Código %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookCodeChip.qml" line="17"/>
+        <source>Sem resposta</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookDeliveriesCard</name>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="21"/>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="38"/>
+        <source>Entregas recentes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="47"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="56"/>
+        <source>Guardamos as últimas %1 entregas por %2 dias</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="63"/>
+        <source>Editar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="64"/>
+        <source>Editar %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="68"/>
+        <source>Enviar teste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="72"/>
+        <source>Excluir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="76"/>
+        <source>Excluir %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveriesCard.qml" line="112"/>
+        <source>Nenhuma entrega nos últimos %1 dias. Use “Enviar teste” para conferir o endereço.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookDeliveryLine</name>
+    <message>
+        <location filename="../qml/WebhookDeliveryLine.qml" line="56"/>
+        <source>Ver payload de %1 às %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveryLine.qml" line="94"/>
+        <source>Reenviado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveryLine.qml" line="94"/>
+        <source>Reenviar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveryLine.qml" line="95"/>
+        <source>Reenviar %1 das %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookDeliveryTable</name>
+    <message>
+        <location filename="../qml/WebhookDeliveryTable.qml" line="67"/>
+        <source>Evento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveryTable.qml" line="68"/>
+        <source>Horário</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveryTable.qml" line="69"/>
+        <source>Status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDeliveryTable.qml" line="70"/>
+        <source>Duração</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookDestinationFields</name>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="11"/>
+        <source>Destino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="31"/>
+        <source>Nome</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="32"/>
+        <source>Só para você reconhecer na lista.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="39"/>
+        <source>Ex.: Painel da igreja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="40"/>
+        <source>Nome do webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="49"/>
+        <source>Método</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="56"/>
+        <source>Método HTTP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="65"/>
+        <location filename="../qml/WebhookDestinationFields.qml" line="76"/>
+        <source>URL de destino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="66"/>
+        <source>Use https:// sempre que possível. Endereços da rede local (192.168.x.x) também funcionam.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDestinationFields.qml" line="74"/>
+        <source>https://seu-servidor/webhooks/take</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookDialog</name>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="70"/>
+        <source>Editar webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="70"/>
+        <source>Novo webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="71"/>
+        <source>Configurações · Webhooks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="138"/>
+        <source>As mudanças valem a partir do próximo envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="139"/>
+        <source>O webhook começa ativo. Você pode pausar ou editar depois na lista.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="150"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="161"/>
+        <source>Salvar alterações</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="162"/>
+        <source>Criar webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookDialog.qml" line="162"/>
+        <source>Criar webhook (escolha eventos)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookEventGroup</name>
+    <message>
+        <location filename="../qml/WebhookEventGroup.qml" line="50"/>
+        <source>%1 de %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookEventGroup.qml" line="62"/>
+        <source>Nenhum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookEventGroup.qml" line="62"/>
+        <source>Todos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookEventGroup.qml" line="63"/>
+        <source>Desmarcar os eventos de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookEventGroup.qml" line="64"/>
+        <source>Marcar os eventos de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookEventPicker</name>
+    <message>
+        <location filename="../qml/WebhookEventPicker.qml" line="21"/>
+        <source>Eventos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookEventPicker.qml" line="29"/>
+        <source>1 evento selecionado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookEventPicker.qml" line="29"/>
+        <source>%1 eventos selecionados</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookEventRow</name>
+    <message>
+        <location filename="../qml/WebhookEventRow.qml" line="64"/>
+        <source>Ver exemplo de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookEventRow.qml" line="100"/>
+        <source>EXEMPLO</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookEvents</name>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="22"/>
+        <source>Transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="23"/>
+        <source>Gravação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="24"/>
+        <source>Inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="25"/>
+        <source>Overlays</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="26"/>
+        <source>Igreja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="27"/>
+        <source>Projeto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="28"/>
+        <source>Sistema</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="31"/>
+        <source>Chega com o plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="40"/>
+        <source>Transmissão iniciada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="41"/>
+        <source>Quando você aperta &quot;Iniciar transmissão&quot; e a conexão é confirmada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="43"/>
+        <source>Transmissão encerrada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="44"/>
+        <source>Quando a transmissão termina, pelo operador ou por erro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="46"/>
+        <source>Transmissão reconectando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="47"/>
+        <source>Quando a internet cai e o Take tenta reconectar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="49"/>
+        <source>Gravação iniciada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="50"/>
+        <source>Quando a gravação local começa.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="52"/>
+        <source>Gravação parada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="53"/>
+        <source>Quando a gravação termina e o arquivo é fechado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="55"/>
+        <source>Input entrou no ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="56"/>
+        <source>Quando um input vai para o program (Cut, Fade ou atalho).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="60"/>
+        <source>Input no preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="61"/>
+        <source>Quando um input é colocado no preview.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="63"/>
+        <source>Input adicionado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="64"/>
+        <source>Quando um input novo é criado no projeto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="66"/>
+        <source>Input removido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="67"/>
+        <source>Quando um input é excluído do projeto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="69"/>
+        <source>Overlay ligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="70"/>
+        <source>Quando um overlay (1 a 4) entra na tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="72"/>
+        <source>Overlay desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="73"/>
+        <source>Quando um overlay sai da tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="75"/>
+        <source>Hino ou estrofe mudou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="76"/>
+        <source>Quando o hinário troca de hino ou de estrofe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="78"/>
+        <source>Versículo mudou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="79"/>
+        <source>Quando a Bíblia mostra outra passagem.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="81"/>
+        <source>Preset aberto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="82"/>
+        <source>Quando um preset é carregado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="84"/>
+        <source>Preset salvo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="85"/>
+        <source>Quando o preset é salvo, manual ou automaticamente.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="87"/>
+        <source>Take aberto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
+        <source>Quando o programa termina de iniciar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="90"/>
+        <source>Alerta de desempenho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="91"/>
+        <source>Quando quadros começam a ser perdidos ou a CPU passa de 90%.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookExamplePanel</name>
+    <message>
+        <location filename="../qml/WebhookExamplePanel.qml" line="53"/>
+        <location filename="../qml/WebhookExamplePanel.qml" line="96"/>
+        <source>Exemplo de payload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookExamplePanel.qml" line="66"/>
+        <source>Selecione um evento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookExamplePanel.qml" line="101"/>
+        <source>Clique no nome de um evento à esquerda para ver o exemplo dele.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookExamplePanel.qml" line="115"/>
+        <source>Enviar teste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookExamplePanel.qml" line="120"/>
+        <source>Enviando…</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookHeadersEditor</name>
+    <message>
+        <location filename="../qml/WebhookHeadersEditor.qml" line="21"/>
+        <source>Cabeçalhos extras</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookHeadersEditor.qml" line="29"/>
+        <source>Opcional · por exemplo, um token exigido pelo seu sistema</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookHeadersEditor.qml" line="52"/>
+        <source>Nome</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookHeadersEditor.qml" line="53"/>
+        <source>Nome do cabeçalho %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookHeadersEditor.qml" line="60"/>
+        <source>Valor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookHeadersEditor.qml" line="61"/>
+        <source>Valor do cabeçalho %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookHeadersEditor.qml" line="72"/>
+        <source>Remover cabeçalho %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookHeadersEditor.qml" line="82"/>
+        <source>+ Adicionar cabeçalho</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookList</name>
+    <message>
+        <location filename="../qml/WebhookList.qml" line="25"/>
+        <source>Webhooks cadastrados</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookList.qml" line="41"/>
+        <source>Webhook e eventos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookList.qml" line="42"/>
+        <source>Última entrega</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookList.qml" line="43"/>
+        <source>Status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookList.qml" line="47"/>
+        <source>Ativo</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookPausedNotice</name>
+    <message>
+        <location filename="../qml/WebhookPausedNotice.qml" line="31"/>
+        <source>Pausado automaticamente após %1 falhas seguidas. Verifique se o servidor está ligado e reative quando estiver pronto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookPayloadView</name>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="23"/>
+        <source>Sem resposta do servidor após %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="25"/>
+        <source>Resposta do servidor: %1 em %2. %3.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="27"/>
+        <source>Resposta do servidor: %1 em %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="28"/>
+        <source>Não foi possível conectar: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="34"/>
+        <source>Enviando…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="36"/>
+        <source>Não enviada: a fila encheu ou o webhook foi pausado antes do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="38"/>
+        <source>%1 Tentativa %2; vamos tentar de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="40"/>
+        <source>%1 Tentamos mais 1 vez, sem sucesso.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="41"/>
+        <source>%1 Tentamos mais %2 vezes, sem sucesso.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="50"/>
+        <source>Payload enviado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="73"/>
+        <source>payload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="84"/>
+        <source>Cabeçalhos enviados</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookPayloadView.qml" line="91"/>
+        <source>Corpo enviado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookRetryFields</name>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="13"/>
+        <source>Se a entrega falhar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="23"/>
+        <source>1 tentativa (sem repetir)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="24"/>
+        <source>%1 tentativas (recomendado)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="25"/>
+        <source>%1 tentativas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="29"/>
+        <source>%1 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="39"/>
+        <location filename="../qml/WebhookRetryFields.qml" line="47"/>
+        <source>Tentativas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="54"/>
+        <location filename="../qml/WebhookRetryFields.qml" line="62"/>
+        <source>Intervalo entre tentativas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="59"/>
+        <source>Crescente: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="60"/>
+        <source>Fixo: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="69"/>
+        <location filename="../qml/WebhookRetryFields.qml" line="77"/>
+        <source>Tempo limite por envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="75"/>
+        <source>%1 segundos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="85"/>
+        <source>Pausar após %1 falhas seguidas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRetryFields.qml" line="86"/>
+        <source>Evita que um servidor fora do ar atrase a transmissão. O envio nunca trava o vídeo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookRow</name>
+    <message>
+        <location filename="../qml/WebhookRow.qml" line="56"/>
+        <source>Ver entregas de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRow.qml" line="81"/>
+        <source>Nenhuma entrega ainda</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRow.qml" line="114"/>
+        <source>Ativo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRow.qml" line="115"/>
+        <source>Ativo · com falhas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRow.qml" line="115"/>
+        <source>Pausado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRow.qml" line="133"/>
+        <source>Ativar %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookSecretField</name>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="16"/>
+        <source>Segurança</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="39"/>
+        <source>Segredo de assinatura (HMAC-SHA256)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="47"/>
+        <source>Cada envio leva o cabeçalho %1. Seu servidor usa este segredo para conferir que a mensagem veio mesmo do Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="66"/>
+        <source>Segredo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="70"/>
+        <source>Ocultar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="70"/>
+        <source>Mostrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="71"/>
+        <source>Ocultar segredo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="71"/>
+        <source>Mostrar segredo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="76"/>
+        <source>segredo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="81"/>
+        <source>Gerar novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookSecretField.qml" line="82"/>
+        <source>Gerar novo segredo</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookTexts</name>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="22"/>
+        <source>Dê um nome ao webhook.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="24"/>
+        <source>Use um endereço que comece com http:// ou https://.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="26"/>
+        <source>Tire usuário e senha da URL: use um cabeçalho extra Authorization, que fica no cofre do sistema.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="29"/>
+        <source>Escolha ao menos um evento.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="31"/>
+        <source>Há um evento que o Take não conhece.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="33"/>
+        <source>Cabeçalho inválido: use só letras, números e - no nome, sem quebra de linha no valor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="36"/>
+        <source>Content-Type, User-Agent e os cabeçalhos X-Take-* são definidos pelo Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="39"/>
+        <source>Use no máximo 10 cabeçalhos extras.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="47"/>
+        <source>Recebido: %1 em %2 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="51"/>
+        <source>Sem resposta em %1 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="53"/>
+        <source>O servidor respondeu %1 em %2 ms. %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="58"/>
+        <source>O servidor respondeu %1 em %2 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="61"/>
+        <source>Não foi possível conectar: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookTimes</name>
+    <message>
+        <location filename="../src/webhooks/WebhookTimes.cpp" line="25"/>
+        <source>Hoje %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTimes.cpp" line="27"/>
+        <source>Ontem %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhooksPage</name>
+    <message>
+        <location filename="../qml/WebhooksPage.qml" line="25"/>
+        <source>Webhooks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhooksPage.qml" line="26"/>
+        <source>O Take avisa outros sistemas quando algo acontece (transmissão começou, câmera entrou no ar, preset aberto) enviando um POST com JSON para o endereço que você cadastrar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhooksPage.qml" line="36"/>
+        <source>+ Novo webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhooksPage.qml" line="54"/>
+        <source>Nenhum webhook cadastrado. Use “Novo webhook” para avisar um painel, um bot ou outro sistema da igreja quando algo acontecer no Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhooksPage.qml" line="84"/>
+        <source>Excluir o webhook %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhooksPage.qml" line="85"/>
+        <source>O segredo e o histórico de entregas também são apagados. Gatilhos que usam este webhook deixam de enviar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhooksPage.qml" line="86"/>
+        <source>Excluir</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5733,6 +6702,40 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/api/WebSocketApiServer.cpp" line="188"/>
         <source>Token inválido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::WebhookDispatcher</name>
+    <message>
+        <location filename="../src/webhooks/WebhookDispatcher.cpp" line="65"/>
+        <source>Webhook pausado ou apagado antes do envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookDispatcher.cpp" line="82"/>
+        <source>Fila cheia: entrega descartada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookDispatcher.cpp" line="103"/>
+        <source>Segredo de assinatura indisponível no cofre do sistema</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::WebhookSender</name>
+    <message>
+        <location filename="../src/webhooks/WebhookSender.cpp" line="57"/>
+        <source>Redirecionado para %1: atualize a URL do webhook</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::WebhookTester</name>
+    <message>
+        <location filename="../src/webhooks/WebhookTester.cpp" line="40"/>
+        <source>Segredo de assinatura indisponível no cofre do sistema</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

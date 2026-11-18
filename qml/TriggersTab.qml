@@ -24,8 +24,17 @@ ColumnLayout {
         return input.name !== undefined ? input.name : qsTr("input %1").arg(inputId)
     }
 
+    // Webhook é do computador: um preset de outra máquina (ou um webhook apagado) deixa o
+    // gatilho sem alvo. `names` avisa quando um webhook é criado, renomeado ou apagado.
+    function webhookMissing(trigger) {
+        return trigger.action === "sendWebhook" && App.webhooks.names[trigger.webhook] === undefined
+    }
+
     function describe(trigger) {
         switch (trigger.action) {
+        case "sendWebhook":
+            return webhookMissing(trigger) ? qsTr("Enviar webhook (apagado ou de outro computador; não será enviado)")
+                                           : qsTr("Enviar webhook (%1)").arg(App.webhooks.names[trigger.webhook])
         case "overlayIn":
             return qsTr("Ligar Overlay %1 (%2)").arg(trigger.channel + 1).arg(inputName(trigger.input))
         case "overlayOut":
@@ -49,6 +58,8 @@ ColumnLayout {
             return "StartRecording"
         case "stopRecording":
             return "StopRecording"
+        case "sendWebhook":
+            return "trigger.fired"
         }
         return ""
     }
@@ -92,6 +103,7 @@ ColumnLayout {
                 when: root.whenLabel(modelData.when)
                 action: root.describe(modelData)
                 detail: root.functionName(modelData)
+                warning: root.webhookMissing(modelData)
                 onRemoveRequested: root.remove(index)
             }
         }

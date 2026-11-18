@@ -120,6 +120,28 @@ qt_add_qml_module(takeui
         qml/ApiClientsCard.qml
         qml/ApiPermissionsCard.qml
         qml/ApiPairingCard.qml
+        qml/WebhooksPage.qml
+        qml/WebhookList.qml
+        qml/WebhookRow.qml
+        qml/WebhookRowSummary.qml
+        qml/WebhookCodeChip.qml
+        qml/WebhookDeliveriesCard.qml
+        qml/WebhookDeliveryTable.qml
+        qml/WebhookDeliveryLine.qml
+        qml/WebhookPayloadView.qml
+        qml/WebhookPausedNotice.qml
+        qml/WebhookCodeView.qml
+        qml/WebhookDialog.qml
+        qml/WebhookDraftState.qml
+        qml/WebhookDestinationFields.qml
+        qml/WebhookSecretField.qml
+        qml/WebhookHeadersEditor.qml
+        qml/WebhookEventPicker.qml
+        qml/WebhookEventGroup.qml
+        qml/WebhookEventRow.qml
+        qml/WebhookRetryFields.qml
+        qml/WebhookExamplePanel.qml
+        qml/WebhookFormat.js
         qml/CopyButton.qml
         qml/StreamDestinationAdder.qml
         qml/StreamDestinationCard.qml
@@ -278,6 +300,10 @@ qt_add_qml_module(takeui
         src/models/MultiviewModel.h
         src/models/RundownModel.cpp
         src/models/RundownModel.h
+        src/models/WebhookDeliveryModel.cpp
+        src/models/WebhookDeliveryModel.h
+        src/models/WebhookModel.cpp
+        src/models/WebhookModel.h
         src/controllers/GroupsController.cpp
         src/controllers/InputSelection.cpp
         src/controllers/InputSelection.h
@@ -329,6 +355,7 @@ qt_add_qml_module(takeui
         src/controllers/ShortcutRunner.h
         src/controllers/TriggerController.h
         src/controllers/PluginActions.h
+        src/controllers/WebhookTriggers.h
         src/plugins/api/PluginTypes.h
         src/plugins/api/PluginHost.h
         src/plugins/api/TakePlugin.h
@@ -378,6 +405,50 @@ qt_add_qml_module(takeui
         src/api/HttpApiServer.h
         src/api/WebSocketApiServer.cpp
         src/api/WebSocketApiServer.h
+        src/webhooks/DeliveryHistory.cpp
+        src/webhooks/DeliveryHistory.h
+        src/webhooks/OutputWebhookEvents.cpp
+        src/webhooks/OutputWebhookEvents.h
+        src/webhooks/PerformanceAlarm.cpp
+        src/webhooks/PerformanceAlarm.h
+        src/webhooks/SwitcherWebhookEvents.cpp
+        src/webhooks/SwitcherWebhookEvents.h
+        src/webhooks/SystemWebhookEvents.cpp
+        src/webhooks/SystemWebhookEvents.h
+        src/webhooks/Webhook.cpp
+        src/webhooks/Webhook.h
+        src/webhooks/WebhookController.cpp
+        src/webhooks/WebhookController.h
+        src/webhooks/WebhookDelivery.cpp
+        src/webhooks/WebhookDelivery.h
+        src/webhooks/WebhookDeliveryLog.cpp
+        src/webhooks/WebhookDeliveryLog.h
+        src/webhooks/WebhookDispatcher.cpp
+        src/webhooks/WebhookDispatcher.h
+        src/webhooks/WebhookEnvelope.cpp
+        src/webhooks/WebhookEnvelope.h
+        src/webhooks/WebhookEventSource.cpp
+        src/webhooks/WebhookEventSource.h
+        src/webhooks/WebhookEvents.cpp
+        src/webhooks/WebhookEvents.h
+        src/webhooks/WebhookPayloads.cpp
+        src/webhooks/WebhookPayloads.h
+        src/webhooks/WebhookRequests.cpp
+        src/webhooks/WebhookRequests.h
+        src/webhooks/WebhookScheduler.cpp
+        src/webhooks/WebhookScheduler.h
+        src/webhooks/WebhookSecrets.cpp
+        src/webhooks/WebhookSecrets.h
+        src/webhooks/WebhookSender.cpp
+        src/webhooks/WebhookSender.h
+        src/webhooks/WebhookStore.cpp
+        src/webhooks/WebhookStore.h
+        src/webhooks/WebhookTester.cpp
+        src/webhooks/WebhookTester.h
+        src/webhooks/WebhookTexts.cpp
+        src/webhooks/WebhookTexts.h
+        src/webhooks/WebhookTimes.cpp
+        src/webhooks/WebhookTimes.h
 )
 
 # O registrador de tipos QML inclui os cabeçalhos pelo nome do arquivo,
@@ -393,6 +464,7 @@ target_include_directories(takeui PUBLIC
     src/display
     src/app
     src/api
+    src/webhooks
     src/plugins/api
     src/plugins/host
 )

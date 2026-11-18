@@ -118,6 +118,7 @@ bool PresetsController::openPreset(const QString &path)
     m_history.touch(path);
     emit recentChanged();
     qCInfo(lcSwitcher) << "Preset aberto:" << path;
+    emit opened(path);
     return true;
 }
 
@@ -168,7 +169,7 @@ QString PresetsController::localPath(const QUrl &url) const
     return url.isLocalFile() ? url.toLocalFile() : url.toString();
 }
 
-bool PresetsController::write(const QString &path, const Project &project)
+bool PresetsController::write(const QString &path, const Project &project, SaveOrigin origin)
 {
     QString error;
     if (!PresetFiles::save(path, project, &error)) {
@@ -178,7 +179,7 @@ bool PresetsController::write(const QString &path, const Project &project)
     setCurrentPath(path);
     m_history.touch(path);
     emit recentChanged();
-    emit saved(path);
+    emit saved(path, origin == SaveOrigin::Autosave);
     return true;
 }
 
@@ -193,7 +194,7 @@ void PresetsController::setCurrentPath(const QString &path)
 void PresetsController::autosaveNow()
 {
     if (autosave() && !m_currentPath.isEmpty())
-        save();
+        write(m_currentPath, m_hooks.snapshot(), SaveOrigin::Autosave);
 }
 
 } // namespace take

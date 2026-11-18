@@ -213,6 +213,7 @@ ApplicationWindow {
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
     //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
+    //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
@@ -233,6 +234,8 @@ ApplicationWindow {
                 addDialog.openForNew(App.currentGroup)
                 addDialog.choosePluginType(argument.split(":")[1], argument.split(":")[2])
             }
+            else if (argument === "--open=webhook-new")
+                settings.openWebhookNew()
             else if (argument === "--open=settings:abas")
                 settings.openTabs(App.currentGroup) // o mesmo caminho do duplo clique numa aba
             else if (argument.startsWith("--open=settings"))

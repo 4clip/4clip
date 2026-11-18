@@ -6,6 +6,7 @@
 #include "OverlayController.h"
 #include "PluginActions.h"
 #include "SwitcherController.h"
+#include "WebhookTriggers.h"
 
 namespace take {
 
@@ -58,11 +59,11 @@ void TriggerController::runTriggersOf(InputId input, Trigger::When when)
     const QList<Trigger> triggers = found->triggers;
     for (const Trigger &trigger : triggers) {
         if (trigger.when == when)
-            run(trigger);
+            run(trigger, input);
     }
 }
 
-void TriggerController::run(const Trigger &trigger)
+void TriggerController::run(const Trigger &trigger, InputId owner)
 {
     switch (trigger.action) {
     case Trigger::Action::OverlayIn:
@@ -83,7 +84,19 @@ void TriggerController::run(const Trigger &trigger)
             m_plugins->runAction(trigger.pluginAction, m_inputs->contains(trigger.input) ? trigger.input : NoInput);
         }
         break;
+    case Trigger::Action::SendWebhook:
+        sendWebhook(trigger, owner);
+        break;
     }
+}
+
+// O webhook é do computador: um preset aberto em outra máquina pode citar um que não existe.
+void TriggerController::sendWebhook(const Trigger &trigger, InputId owner)
+{
+    if (!m_webhooks || !m_webhooks->hasWebhook(trigger.webhook))
+        return;
+    qCInfo(lcSwitcher) << "Gatilho: webhook" << trigger.webhook;
+    m_webhooks->sendTrigger(trigger.webhook, owner, trigger.when);
 }
 
 // OverlayController só tem toggle: chamar apenas quando o input ainda não está no canal.

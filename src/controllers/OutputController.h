@@ -37,6 +37,8 @@ public:
     QString streamingTime() const { return formatElapsed(m_streamingSeconds); }
     bool fullscreenOutput() const { return m_fullscreenOutput; }
     void setFullscreenOutput(bool on);
+    // Primeiro arquivo da gravação pedida por último (vazio antes de gravar).
+    QString recordingFile() const { return m_recordingFile; }
 
     Q_INVOKABLE void toggleRecording();
     Q_INVOKABLE void toggleStreaming();
@@ -68,6 +70,7 @@ private:
     int m_recordingSeconds = 0;
     int m_streamingSeconds = 0;
     bool m_fullscreenOutput = false;
+    QString m_recordingFile;
 };
 
 } // namespace take
