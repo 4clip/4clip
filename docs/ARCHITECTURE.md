@@ -27,6 +27,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ RundownController            Programação: itens, blocos, horário, seleção e avanço
    │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback)
    ├─ PerformanceStats             FPS, render, CPU, GPU
+   ├─ ApiController (src/api/)     API na rede local: WebSocket e HTTP, token, clientes
+   │    (ApiFunctions, ApiState, ApiProtocol, WebSocketApiServer, HttpApiServer, ApiClientModel)
    └─ modelos                      InputModel (+ InputFilterModel), GroupModel, AudioModel
         │  comandos (setProgramSource, startTransition...) / sinais (progresso, stats, níveis)
 Engine (src/engine/Engine.h)       interface abstrata do motor de vídeo e áudio
@@ -183,8 +185,35 @@ as camadas e os gatilhos que o usavam.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay e gravação ao entrar/sair do ar; webhook na etapa 5).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando), "Salvar preset" e Cmd+S, salvamento automático a cada 5 min. Configurações (casca B) com Geral (idioma) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), configurações gerais, "Localizar…" para arquivos movidos e empacotar mídias.
-5. **API**: WebSocket (porta 4600), HTTP (4601), webhooks, pareamento do app mobile.
+5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Falta: obs-websocket v5 (porta 4455), permissões por token, pareamento do app mobile (QR), webhooks.
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
+
+## API
+
+Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
+
+- `ApiFunctions`: funções por nome (Cut, QuickPlay, PreviewInput, OverlayInput1In...), sem rede,
+  pelos mesmos controladores dos botões e atalhos. Input por número na grade, nome ou `id:<InputId>`
+  (`ApiInputs`). Função nova = uma linha na tabela de `ApiFunctions`.
+- `ApiState`: `state()` e os eventos (program, preview, overlays, ftb, recording, streaming,
+  inputs), emitidos só quando o conteúdo muda. Evento novo = uma linha na tabela de `ApiState`.
+- `ApiProtocol`: mensagens JSON com `type` e `id` de pedido (`function`, `state`, `ping`; respostas
+  `result`, `state`, `pong`, `error`). Tipo novo (ex.: os de plugins externos) = um handler na
+  tabela, sem mexer no servidor.
+- `WebSocketApiServer`: QWebSocketServer sem TLS sobre um QTcpServer próprio (sabe quando a
+  porta está ocupada). `hello` com token em até 5 s, senão fecha com 4001; até 32 clientes
+  autenticados e 8 esperando o hello (o mais antigo sai); frame e mensagem de até 4 KB antes do
+  hello e 64 KB depois. Eventos vão a todos os autenticados. Conexão fechada pelo servidor
+  não executa mais nada; ping a cada 15 s derruba quem sumiu.
+- `HttpApiServer`: QHttpServer em `/api/v1/function` e `/api/v1/state` (GET/POST), token por
+  `Authorization: Bearer` ou `token=`; 401 sem token, 400 se a função falha. Sem CORS.
+- `ApiToken`: token principal no `SecretStore` ("api/token"), 32 bytes de
+  `QRandomGenerator::system`, comparado em tempo constante. Trocar derruba os clientes. Cofre
+  que não deixa ler (`SecretStore::lookup` → `Failed`) nunca leva a gerar outro token por cima:
+  os servidores ficam parados com status.
+- `ApiController` (`App.api`): `ApiSettings` no QSettings do computador (não no preset), liga os
+  servidores, status ("Porta 4600 em uso" sem derrubar o app), endereço, token mascarado,
+  `ApiClientModel`.
 
 ## Plugins
 

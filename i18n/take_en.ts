@@ -27,54 +27,461 @@
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="68"/>
-        <location filename="../qml/AddInputDialog.qml" line="204"/>
+        <location filename="../qml/AddInputDialog.qml" line="75"/>
+        <location filename="../qml/AddInputDialog.qml" line="214"/>
         <source>Adicionar input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="88"/>
+        <location filename="../qml/AddInputDialog.qml" line="95"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="145"/>
+        <location filename="../qml/AddInputDialog.qml" line="155"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="146"/>
+        <location filename="../qml/AddInputDialog.qml" line="156"/>
         <source>Aparece na grade e no controle remoto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="156"/>
+        <location filename="../qml/AddInputDialog.qml" line="166"/>
         <source>Adicionar à aba</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="160"/>
+        <location filename="../qml/AddInputDialog.qml" line="170"/>
         <source>Só em Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="168"/>
+        <location filename="../qml/AddInputDialog.qml" line="178"/>
         <source>Mandar direto para o preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="169"/>
+        <location filename="../qml/AddInputDialog.qml" line="179"/>
         <source>Fica pronto para o próximo corte.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="191"/>
+        <location filename="../qml/AddInputDialog.qml" line="201"/>
         <source>Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="199"/>
+        <location filename="../qml/AddInputDialog.qml" line="209"/>
         <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiCard</name>
+    <message>
+        <location filename="../qml/ApiCard.qml" line="78"/>
+        <source>Status: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiClientsCard</name>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="19"/>
+        <source>Conectados agora</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="26"/>
+        <source>agora</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/ApiClientsCard.qml" line="28"/>
+        <source>há %n min</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="29"/>
+        <source>há %1 h %2 min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="50"/>
+        <source>1 conectado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="50"/>
+        <source>%1 conectados</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="66"/>
+        <source>Nenhum aparelho conectado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="67"/>
+        <source>Ligue o servidor WebSocket para os aparelhos conectarem.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="88"/>
+        <source>Sem nome</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="143"/>
+        <source>Neste computador · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="144"/>
+        <source>· %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="157"/>
+        <source>Desconectar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="161"/>
+        <source>Desconectar %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiFunctions</name>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="42"/>
+        <source>Função desconhecida: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="129"/>
+        <source>O parâmetro input está vazio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="134"/>
+        <source>Input não encontrado: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="142"/>
+        <source>Esta função precisa do parâmetro input.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="175"/>
+        <source>Transição desconhecida: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="200"/>
+        <source>Nenhum input no preview para colocar no overlay.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="236"/>
+        <source>Nenhum input no ar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="246"/>
+        <source>Aguarde: uma transição está em andamento.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiHttpCard</name>
+    <message>
+        <location filename="../qml/ApiHttpCard.qml" line="15"/>
+        <source>API HTTP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiHttpCard.qml" line="16"/>
+        <source>Comandos simples por URL, no estilo da API do vMix. Útil para Companion, planilhas e automações.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiHttpCard.qml" line="26"/>
+        <source>Endpoint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiHttpCard.qml" line="31"/>
+        <source>Exemplo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiHttpCard.qml" line="43"/>
+        <source>Porta da API HTTP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiHttpCard.qml" line="92"/>
+        <source>%1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiPairingCard</name>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="11"/>
+        <source>Parear app mobile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="12"/>
+        <source>No app Take Remoto, toque em “Conectar” e aponte a câmera para o código.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="28"/>
+        <source>O código de pareamento chega numa próxima versão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="41"/>
+        <source>Gerar código</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiPermissionsCard</name>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="15"/>
+        <source>Leitura</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="15"/>
+        <source>Inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="15"/>
+        <source>Transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="15"/>
+        <source>Áudio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="19"/>
+        <source>Permissões por token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="20"/>
+        <source>Dê a cada aparelho só o que ele precisa. Ex.: o Meu Hinário não precisa iniciar a transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="28"/>
+        <source>+ Novo token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="57"/>
+        <source>Token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="83"/>
+        <source>Principal</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiPortField</name>
+    <message>
+        <location filename="../qml/ApiPortField.qml" line="15"/>
+        <location filename="../qml/ApiPortField.qml" line="18"/>
+        <source>Porta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPortField.qml" line="21"/>
+        <source>De %1 a %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPortField.qml" line="22"/>
+        <source>Já usada pelo outro servidor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPortField.qml" line="23"/>
+        <source>Padrão %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiProtocol</name>
+    <message>
+        <location filename="../src/api/ApiProtocol.cpp" line="55"/>
+        <source>Mensagem não é um objeto JSON válido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiProtocol.cpp" line="61"/>
+        <source>Tipo de mensagem desconhecido: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiProtocol.cpp" line="123"/>
+        <source>&quot;params&quot; tem que ser um objeto só com textos, números ou booleanos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiSettingsPage</name>
+    <message>
+        <location filename="../qml/ApiSettingsPage.qml" line="29"/>
+        <source>API e WebSocket</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiSettingsPage.qml" line="30"/>
+        <source>Permite que o app de celular, o Stream Deck e outros programas da igreja controlem o Take pela rede local.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiSettingsPage.qml" line="39"/>
+        <source>Documentação da API ↗</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiSettingsPage.qml" line="61"/>
+        <source>Aceitar clientes do protocolo obs-websocket v5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiSettingsPage.qml" line="62"/>
+        <source>Apps feitos para o OBS (Touch Portal, plugins de Stream Deck, bots) passam a funcionar com o Take sem mudar nada. Usa a porta 4455 e o mesmo token. Cenas do OBS viram inputs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiSettingsPage.qml" line="88"/>
+        <source>Restaurar padrões</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiSettingsPage.qml" line="93"/>
+        <source>Desliga os servidores e volta às portas %1 e %2. Vale para este computador, não para o preset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiTokenField</name>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="17"/>
+        <source>Token de acesso principal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="18"/>
+        <source>Token trocado. Os aparelhos conectados saíram e precisam do token novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="19"/>
+        <source>Quem tiver este token controla tudo. Não compartilhe em grupos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="50"/>
+        <source>Criado ao ligar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="51"/>
+        <source>Token de acesso</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="56"/>
+        <source>Ocultar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="56"/>
+        <source>Mostrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="57"/>
+        <source>Ocultar token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="57"/>
+        <source>Mostrar token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="63"/>
+        <source>token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="68"/>
+        <source>Gerar novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenField.qml" line="69"/>
+        <source>Gerar novo token</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiWebSocketCard</name>
+    <message>
+        <location filename="../qml/ApiWebSocketCard.qml" line="13"/>
+        <source>Servidor WebSocket</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiWebSocketCard.qml" line="14"/>
+        <source>Controle em tempo real: trocar inputs, ligar overlays, avançar slides, ler o tally.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiWebSocketCard.qml" line="28"/>
+        <source>Endereço para conectar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiWebSocketCard.qml" line="29"/>
+        <source>IP deste computador na rede local. Celulares e outros aparelhos precisam estar na mesma rede.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiWebSocketCard.qml" line="52"/>
+        <source>Endereço: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiWebSocketCard.qml" line="59"/>
+        <source>endereço</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiWebSocketCard.qml" line="76"/>
+        <source>Porta do servidor WebSocket</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -187,12 +594,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="36"/>
-        <location filename="../qml/AudioDevicesCard.qml" line="43"/>
-        <source>Saída de monitoramento</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/AudioDevicesCard.qml" line="37"/>
         <source>Onde você ouve os canais do mixer na técnica. O som continua indo para a transmissão e a gravação.</source>
         <translation type="unfinished"></translation>
@@ -206,6 +607,12 @@
     <message>
         <location filename="../qml/AudioDevicesCard.qml" line="54"/>
         <source>Recebe o &quot;Solo nos fones&quot; de cada input.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="36"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="43"/>
+        <source>Saída de monitoramento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -475,6 +882,24 @@
     <message>
         <location filename="../qml/ConfirmDialog.qml" line="13"/>
         <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CopyButton</name>
+    <message>
+        <location filename="../qml/CopyButton.qml" line="15"/>
+        <source>Copiado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CopyButton.qml" line="15"/>
+        <source>Copiar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CopyButton.qml" line="16"/>
+        <source>Copiar %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -757,6 +1182,239 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>HymnalForm</name>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="47"/>
+        <source>Configuração de apresentação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="59"/>
+        <source>Apresentação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="65"/>
+        <source>A mesma dos outros inputs Hinário (recomendado)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="66"/>
+        <source>Avançam juntos: o telão e a câmera mostram a mesma estrofe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="75"/>
+        <source>Nova apresentação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="76"/>
+        <source>Outro hino ao mesmo tempo, com fila própria (ex.: dois palcos).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="85"/>
+        <source>Primeiro hino (opcional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="89"/>
+        <source>Buscar por número ou título</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="103"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>HymnalTab</name>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="35"/>
+        <source>Configuração de apresentação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="47"/>
+        <source>Hino atual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="58"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="59"/>
+        <source>Nenhum hino escolhido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="67"/>
+        <source>Abra a janela Hinário para buscar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="75"/>
+        <source>Abrir Hinário</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="86"/>
+        <source>‹ Hino anterior</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="91"/>
+        <source>Próximo hino ›</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="98"/>
+        <source>■ Parar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="98"/>
+        <source>▶︎ Apresentar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="108"/>
+        <source>Telas · clique para pular (%n linha(s) por tela)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="119"/>
+        <source>%1  %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>HymnalWindow</name>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="22"/>
+        <source>Hinário · Meu Hinário</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="60"/>
+        <source>HINÁRIOS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="63"/>
+        <source>Todos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="63"/>
+        <source>Favoritos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="73"/>
+        <source>sem internet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="100"/>
+        <source>Número ou título</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="106"/>
+        <source>RESULTADOS · %1 · buscando no Meu Hinário…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="107"/>
+        <source>RESULTADOS · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="122"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="271"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="132"/>
+        <source>Nenhum hino encontrado. Confira o número ou troque o hinário.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="133"/>
+        <source>Sem internet, só aparecem os hinos guardados neste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="154"/>
+        <source>HINO %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="154"/>
+        <source>ESCOLHA UM HINO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="169"/>
+        <source>▶︎ Apresentar agora</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="177"/>
+        <source>+ Pôr na fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="184"/>
+        <source>“Apresentar agora” troca o hino dos inputs Hinário na primeira tela. Não corta: quem põe no ar é o switcher.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="235"/>
+        <source>FILA DO EVENTO · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="238"/>
+        <source>Vai no preset. “Próximo hino” (cartão, atalho ou gatilho) segue esta ordem.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="272"/>
+        <source>Hino #%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="279"/>
+        <source>Apresentando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="288"/>
+        <source>Subir na fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="294"/>
+        <source>Descer na fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="301"/>
+        <source>Tirar da fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ImageTab</name>
     <message>
         <location filename="../qml/ImageTab.qml" line="66"/>
@@ -851,22 +1509,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>InputCard</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="88"/>
+        <location filename="../qml/InputCard.qml" line="90"/>
         <source>Mandar %1 ao preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="89"/>
+        <location filename="../qml/InputCard.qml" line="91"/>
         <source>Duplo clique leva ao ar. Cmd ou Shift-clique seleciona; arraste para reordenar ou para uma aba.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="153"/>
+        <location filename="../qml/InputCard.qml" line="165"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="153"/>
+        <location filename="../qml/InputCard.qml" line="165"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
@@ -907,7 +1565,17 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>InputForm</name>
     <message>
-        <location filename="../qml/InputForm.qml" line="73"/>
+        <location filename="../qml/InputForm.qml" line="35"/>
+        <source>Plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputForm.qml" line="35"/>
+        <source>O plugin deste input está desativado. Ative em Configurações › Plugins.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputForm.qml" line="92"/>
         <source>Este tipo ainda não está disponível.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -988,12 +1656,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <source>Navegador</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/core/InputKind.cpp" line="20"/>
+        <source>Plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>InputKindRail</name>
     <message>
-        <location filename="../qml/InputKindRail.qml" line="65"/>
+        <location filename="../qml/InputKindRail.qml" line="70"/>
         <source>em breve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputKindRail.qml" line="85"/>
+        <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1089,6 +1767,44 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>LoginCard</name>
+    <message>
+        <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="30"/>
+        <source>Entre na sua conta do Meu Hinário (gratuita) para usar os hinos e as configurações de apresentação. Funciona com e-mail e senha ou com o login do Google: você confirma no navegador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="45"/>
+        <source>CÓDIGO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="65"/>
+        <source>ABRA NO NAVEGADOR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="86"/>
+        <source>Aguardando você aprovar este computador no navegador…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="107"/>
+        <source>Entrar no Meu Hinário</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="115"/>
+        <source>Abrir no navegador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="123"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LoudnessReadout</name>
     <message>
         <location filename="../qml/LoudnessReadout.qml" line="26"/>
@@ -1120,42 +1836,42 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="151"/>
+        <location filename="../qml/Main.qml" line="153"/>
         <source>Parar a gravação?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="152"/>
+        <location filename="../qml/Main.qml" line="154"/>
         <source>A gravação está em %1. Parar agora fecha o arquivo; uma nova gravação começa outro arquivo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="154"/>
+        <location filename="../qml/Main.qml" line="156"/>
         <source>Continuar gravando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="155"/>
+        <location filename="../qml/Main.qml" line="157"/>
         <source>Parar a gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="161"/>
+        <location filename="../qml/Main.qml" line="163"/>
         <source>Encerrar a transmissão?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="162"/>
+        <location filename="../qml/Main.qml" line="164"/>
         <source>Vocês estão ao vivo há %1. Encerrar desliga a transmissão em todos os destinos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="164"/>
+        <location filename="../qml/Main.qml" line="166"/>
         <source>Continuar ao vivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="165"/>
+        <location filename="../qml/Main.qml" line="167"/>
         <source>Encerrar transmissão</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1324,6 +2040,98 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/MediaTransport.qml" line="222"/>
         <source>Próxima página</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MeuHinarioSettings</name>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="26"/>
+        <source>Conta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="51"/>
+        <source>Gerenciar conta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="56"/>
+        <source>Sair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="65"/>
+        <source>Sincronização</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="66"/>
+        <source>Hinos, hinários e configurações de apresentação. Sem internet, o Take usa o que está guardado aqui.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="81"/>
+        <source>Sincronizar agora</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="90"/>
+        <source>Hinários sem internet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="91"/>
+        <source>Os hinos da fila e os já abertos ficam sempre guardados. Marque hinários inteiros para buscar qualquer hino sem internet. Usando %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="99"/>
+        <source>%1 (pessoal) · %n hino(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="100"/>
+        <source>%1 · %n hino(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="110"/>
+        <source>Configurações de apresentação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="111"/>
+        <source>Editadas em meuhinario.com.br. Cada input Hinário escolhe uma delas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="119"/>
+        <source>%1 · %2 · %n linha(s) por tela</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="120"/>
+        <source>%1 (padrão)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="121"/>
+        <source>sobre a câmera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="121"/>
+        <source>tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1689,12 +2497,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/OutputStatus.qml" line="37"/>
-        <source>Tela preta: nada é enviado</source>
+        <source>Indisponível neste computador</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/OutputStatus.qml" line="37"/>
-        <source>Indisponível neste computador</source>
+        <source>Tela preta: nada é enviado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1878,6 +2686,62 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/PlaylistRow.qml" line="102"/>
         <source>Remover da lista</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginCardActions</name>
+    <message>
+        <location filename="../qml/PluginCardActions.qml" line="28"/>
+        <source>Buscar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginCardActions.qml" line="47"/>
+        <source>Plugin desativado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginsPage</name>
+    <message>
+        <location filename="../qml/PluginsPage.qml" line="15"/>
+        <source>Plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsPage.qml" line="16"/>
+        <source>Recursos que não fazem parte do switcher e vêm de outros apps. Um plugin nunca decide o que vai ao ar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsPage.qml" line="49"/>
+        <source>%1 · versão %2 · vem com o Take</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsPage.qml" line="63"/>
+        <source>Ativado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsPage.qml" line="63"/>
+        <source>Ativar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsPage.qml" line="71"/>
+        <source>Ativar o plugin %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsPage.qml" line="96"/>
+        <source>Nenhum plugin disponível nesta versão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsPage.qml" line="114"/>
+        <source>Nesta versão os plugins vêm junto com o Take: instalar é ativar aqui. Plugins de outros desenvolvedores chegarão depois, rodando em processo separado.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2786,6 +3650,37 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>SettingChoice</name>
+    <message>
+        <location filename="../plugins/meuhinario/qml/SettingChoice.qml" line="27"/>
+        <source>%1 (padrão)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/SettingChoice.qml" line="28"/>
+        <source>Sobre a câmera (overlay)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/SettingChoice.qml" line="28"/>
+        <source>Tela cheia (telão)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../plugins/meuhinario/qml/SettingChoice.qml" line="29"/>
+        <source>%n linha(s) por tela</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/SettingChoice.qml" line="39"/>
+        <source>Nenhuma configuração ainda: o desenho padrão do Meu Hinário será usado. Crie configurações em meuhinario.com.br.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SettingsDialog</name>
     <message>
         <location filename="../qml/SettingsDialog.qml" line="55"/>
@@ -2798,12 +3693,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="118"/>
+        <location filename="../qml/SettingsDialog.qml" line="120"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="124"/>
+        <location filename="../qml/SettingsDialog.qml" line="126"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2911,6 +3806,16 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/SettingsNav.qml" line="31"/>
         <source>Presets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="32"/>
+        <source>Extensões</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="33"/>
+        <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4040,12 +4945,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="160"/>
-        <location filename="../qml/VideoSettingsPage.qml" line="167"/>
-        <source>Espaço de cor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/VideoSettingsPage.qml" line="161"/>
         <source>Na dúvida, deixe Rec. 709.</source>
         <translation type="unfinished"></translation>
@@ -4081,11 +4980,17 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <source>PADRÃO</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../qml/VideoSettingsPage.qml" line="160"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="167"/>
+        <source>Espaço de cor</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>VideoView</name>
     <message>
-        <location filename="../qml/VideoView.qml" line="88"/>
+        <location filename="../qml/VideoView.qml" line="116"/>
         <source>Sem input</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4093,8 +4998,46 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="82"/>
+        <location filename="../src/main.cpp" line="95"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ApiController</name>
+    <message>
+        <location filename="../src/api/ApiController.cpp" line="194"/>
+        <source>Desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiController.cpp" line="196"/>
+        <source>Porta %1 em uso</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiController.cpp" line="198"/>
+        <source>Não foi possível abrir a porta %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiController.cpp" line="199"/>
+        <source>Sem acesso ao token no cofre do sistema</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiController.cpp" line="204"/>
+        <source>Ligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiController.cpp" line="205"/>
+        <source>Ligado · 1 conectado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiController.cpp" line="205"/>
+        <source>Ligado · %1 conectados</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4111,6 +5054,24 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/controllers/GroupsController.cpp" line="159"/>
         <source>Nova aba</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::HttpApiServer</name>
+    <message>
+        <location filename="../src/api/HttpApiServer.cpp" line="136"/>
+        <source>Endereço não encontrado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/HttpApiServer.cpp" line="168"/>
+        <source>Token de acesso ausente ou inválido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/HttpApiServer.cpp" line="174"/>
+        <source>Use GET ou POST.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4142,7 +5103,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="44"/>
+        <location filename="../src/core/InputCatalog.cpp" line="43"/>
+        <source>Plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputCatalog.cpp" line="47"/>
         <source>Tipo desconhecido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4150,53 +5116,58 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::InputDraft</name>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="55"/>
+        <location filename="../src/core/InputDraft.cpp" line="58"/>
         <source>Adicione pelo menos um arquivo à lista.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="60"/>
+        <location filename="../src/core/InputDraft.cpp" line="63"/>
         <source>Tipo de arquivo não suportado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="62"/>
+        <location filename="../src/core/InputDraft.cpp" line="65"/>
         <source>Arquivo não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="71"/>
+        <location filename="../src/core/InputDraft.cpp" line="74"/>
         <source>Escolha um arquivo PDF que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="73"/>
+        <location filename="../src/core/InputDraft.cpp" line="76"/>
         <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="123"/>
+        <location filename="../src/core/InputDraft.cpp" line="127"/>
         <source>Dê um nome ao input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="127"/>
+        <location filename="../src/core/InputDraft.cpp" line="131"/>
         <source>Escolha uma câmera.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="129"/>
+        <location filename="../src/core/InputDraft.cpp" line="133"/>
         <source>Escolha a tela que será capturada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="132"/>
+        <location filename="../src/core/InputDraft.cpp" line="136"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="138"/>
+        <location filename="../src/core/InputDraft.cpp" line="142"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="144"/>
+        <source>Input de plugin sem plugin ou tipo definido.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4238,7 +5209,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="115"/>
+        <location filename="../src/controllers/InputsController.cpp" line="119"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4276,6 +5247,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/core/LayerRules.cpp" line="90"/>
         <source>As camadas formam um ciclo: um input acabaria dentro dele mesmo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::PluginRegistry</name>
+    <message>
+        <location filename="../src/plugins/host/PluginRegistry.cpp" line="61"/>
+        <source>Feito para outra versão do Take (API %1).</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4511,107 +5490,112 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::ShortcutController</name>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="213"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="240"/>
         <source>Espaço</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="221"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="248"/>
         <source>Salvar preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="223"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="250"/>
         <source>Abrir presets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="226"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="253"/>
         <source>Atalho do sistema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="332"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="369"/>
         <source>CUT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="333"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="370"/>
         <source>Quick Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="334"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="371"/>
         <source>Transição</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="335"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="372"/>
         <source>Input no preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="336"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="373"/>
         <source>Input direto no ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="337"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="374"/>
         <source>Input ao ar com Quick Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="338"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="375"/>
         <source>Overlay liga/desliga</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="339"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="376"/>
         <source>Próximo item ou página</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="340"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="377"/>
         <source>Item ou página anterior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="341"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="378"/>
         <source>FTB (tela preta)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="342"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="379"/>
         <source>Gravar / parar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="343"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="380"/>
         <source>Transmitir / encerrar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="344"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="381"/>
         <source>Mostrar os atalhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="356"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="382"/>
+        <source>Ação de plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="394"/>
         <source>%1º input da grade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="357"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="395"/>
         <source>Overlay %1, com o input do preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="360"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="398"/>
         <source>Input do preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="362"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="401"/>
         <source>Input no ar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4700,6 +5684,192 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/controllers/StreamingController.cpp" line="140"/>
         <source>RTMP personalizado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::WebSocketApiServer</name>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="79"/>
+        <source>Servidor desligado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="98"/>
+        <source>Desconectado pelo operador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="105"/>
+        <source>Token trocado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="128"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="192"/>
+        <source>Limite de clientes atingido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="143"/>
+        <source>Mande mensagens de texto (JSON).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="153"/>
+        <source>Nenhum hello recebido a tempo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="162"/>
+        <source>Muitas conexões esperando o hello.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="183"/>
+        <source>Mande primeiro um hello com o token.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="188"/>
+        <source>Token inválido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::meuhinario::AccountService</name>
+    <message>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="52"/>
+        <source>Sincronizando…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="56"/>
+        <source>Ainda não sincronizado neste computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="57"/>
+        <source>Sincronizado às %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="93"/>
+        <source>Take · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="154"/>
+        <source>Sem conexão com o Meu Hinário: usando o que está guardado (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::meuhinario::HymnBrowser</name>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnBrowser.cpp" line="129"/>
+        <source>Coro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnBrowser.cpp" line="129"/>
+        <source>%1ª estrofe</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::meuhinario::MeuHinarioPlugin</name>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="49"/>
+        <source>Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="107"/>
+        <source>Hinário</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="108"/>
+        <source>Plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="109"/>
+        <source>Letras do Meu Hinário, tela por tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="123"/>
+        <source>Meu Hinário › %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="127"/>
+        <source>Tela anterior</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="128"/>
+        <source>Apresentar / parar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="129"/>
+        <source>Próxima tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="130"/>
+        <source>Apresentar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="131"/>
+        <source>Parar de apresentar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="132"/>
+        <source>Próximo hino da fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="133"/>
+        <source>Hino anterior da fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="134"/>
+        <source>Voltar à primeira tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="135"/>
+        <source>Abrir janela Hinário</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::meuhinario::PresentationHub</name>
+    <message>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="338"/>
+        <source>Nenhum hino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="341"/>
+        <source>Hino %1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="342"/>
+        <source>Hino %1 · parado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="355"/>
+        <source>Fim</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

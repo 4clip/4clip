@@ -11,6 +11,7 @@ public:
     explicit KeychainSecretStore(QString service);
 
     QString read(const QString &key) const override;
+    Lookup lookup(const QString &key) const override;
     bool write(const QString &key, const QString &value) override;
     void remove(const QString &key) override;
 

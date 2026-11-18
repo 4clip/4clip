@@ -32,7 +32,10 @@ QtObject {
     readonly property color preview: "#22C55E"
     readonly property color previewLabel: "#15803D"
     readonly property color success: "#4ADE80"
+    readonly property color successBg: "#12261A" // selo verde (ex.: contagem de conectados)
     readonly property color warning: "#EAB308"
+    readonly property color warningText: "#FACC15"
+    readonly property color neutralDot: "#4A505C" // ponto de status desligado
     readonly property color dangerBg: "#2A1717"
     readonly property color dangerBorder: "#5A2A2A"
     readonly property color dangerText: "#FFB4AB"

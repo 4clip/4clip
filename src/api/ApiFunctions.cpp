@@ -1,0 +1,249 @@
+#include "ApiFunctions.h"
+
+#include "ApiInputs.h"
+#include "InputModel.h"
+#include "Logging.h"
+#include "MediaController.h"
+#include "OutputController.h"
+#include "OverlayController.h"
+#include "SwitcherController.h"
+
+namespace take {
+
+namespace {
+
+const QString InputKey = QStringLiteral("input");
+const QString TransitionKey = QStringLiteral("transition");
+
+} // namespace
+
+QJsonObject ApiResult::toJson() const
+{
+    QJsonObject json{{QStringLiteral("ok"), ok}};
+    if (!ok)
+        json.insert(QStringLiteral("error"), error);
+    return json;
+}
+
+ApiFunctions::ApiFunctions(ApiTargets targets)
+    : m_targets(targets)
+{
+    Q_ASSERT(targets.inputs && targets.switcher && targets.overlays && targets.output && targets.media);
+    addSwitcherFunctions();
+    addOverlayFunctions();
+    addOutputFunctions();
+    addMediaFunctions();
+}
+
+ApiResult ApiFunctions::execute(const QString &name, const ApiParams &params)
+{
+    const auto function = m_functions.constFind(name.trimmed().toLower());
+    if (function == m_functions.cend())
+        return ApiResult::failure(tr("Função desconhecida: %1").arg(name));
+    const ApiResult result = (*function)(params);
+    qCDebug(lcApi) << "Função" << name << params << "→" << result.ok << result.error;
+    return result;
+}
+
+void ApiFunctions::add(const QString &name, Function function)
+{
+    m_functions.insert(name.toLower(), std::move(function));
+}
+
+void ApiFunctions::addSwitcherFunctions()
+{
+    SwitcherController *switcher = m_targets.switcher;
+    const auto quickPlay = [this, switcher](const ApiParams &p) {
+        return transition(p, [switcher] { switcher->quickPlay(); });
+    };
+    add(QStringLiteral("Cut"), [this, switcher](const ApiParams &p) {
+        return transition(p, [switcher] { switcher->cut(); });
+    });
+    add(QStringLiteral("QuickPlay"), quickPlay);
+    add(QStringLiteral("Fade"), quickPlay);
+    add(QStringLiteral("Transition"), [this](const ApiParams &p) { return namedTransition(p); });
+    add(QStringLiteral("PreviewInput"), [this, switcher](const ApiParams &p) {
+        return requireInput(p, [switcher](InputId id) { switcher->selectPreview(id); });
+    });
+    add(QStringLiteral("CutDirect"), [this, switcher](const ApiParams &p) {
+        return requireInput(p, [switcher](InputId id) { switcher->cutDirect(id); });
+    });
+    add(QStringLiteral("FadeToBlack"), [switcher](const ApiParams &) {
+        switcher->toggleFadeToBlack();
+        return ApiResult::success();
+    });
+}
+
+// OverlayInput1 (liga/desliga), OverlayInput1In, OverlayInput1Out... e OverlayInputAllOff.
+void ApiFunctions::addOverlayFunctions()
+{
+    OverlayController *overlays = m_targets.overlays;
+    for (int channel = 0; channel < OverlayChannelCount; ++channel) {
+        const QString name = QStringLiteral("OverlayInput%1").arg(channel + 1);
+        add(name, [this, channel](const ApiParams &p) { return toggleOverlay(channel, p); });
+        add(name + QStringLiteral("In"), [this, channel](const ApiParams &p) { return overlayIn(channel, p); });
+        add(name + QStringLiteral("Out"), [overlays, channel](const ApiParams &) {
+            overlays->clear(channel);
+            return ApiResult::success();
+        });
+    }
+    add(QStringLiteral("OverlayInputAllOff"), [overlays](const ApiParams &) {
+        for (int each = 0; each < OverlayChannelCount; ++each)
+            overlays->clear(each);
+        return ApiResult::success();
+    });
+}
+
+void ApiFunctions::addOutputFunctions()
+{
+    OutputController *output = m_targets.output;
+    add(QStringLiteral("StartRecording"), [this, output](const ApiParams &) {
+        return startOutput(output->recording(), &OutputController::toggleRecording);
+    });
+    add(QStringLiteral("StopRecording"), [this, output](const ApiParams &) {
+        return stopOutput(output->recording(), &OutputController::toggleRecording);
+    });
+    add(QStringLiteral("StartStreaming"), [this, output](const ApiParams &) {
+        return startOutput(output->streaming(), &OutputController::toggleStreaming);
+    });
+    add(QStringLiteral("StopStreaming"), [this, output](const ApiParams &) {
+        return stopOutput(output->streaming(), &OutputController::toggleStreaming);
+    });
+}
+
+void ApiFunctions::addMediaFunctions()
+{
+    add(QStringLiteral("NextItem"), [this](const ApiParams &p) { return stepItem(p, +1); });
+    add(QStringLiteral("PreviousItem"), [this](const ApiParams &p) { return stepItem(p, -1); });
+}
+
+ApiFunctions::InputParam ApiFunctions::inputParam(const ApiParams &params) const
+{
+    InputParam param;
+    const auto value = params.constFind(InputKey);
+    if (value == params.cend())
+        return param;
+    param.given = true;
+    // "input=" vazio é erro, não "sem input": senão a função agiria no preview ao vivo.
+    if (value->trimmed().isEmpty()) {
+        param.error = tr("O parâmetro input está vazio.");
+        return param;
+    }
+    param.id = ApiInputs::resolve(*m_targets.inputs, *value);
+    if (param.id == NoInput)
+        param.error = tr("Input não encontrado: %1").arg(*value);
+    return param;
+}
+
+ApiResult ApiFunctions::requireInput(const ApiParams &params, const std::function<void(InputId)> &action)
+{
+    const InputParam input = inputParam(params);
+    if (!input.given)
+        return ApiResult::failure(tr("Esta função precisa do parâmetro input."));
+    if (!input.error.isEmpty())
+        return ApiResult::failure(input.error);
+    if (m_targets.switcher->transitioning())
+        return busy();
+    action(input.id);
+    return ApiResult::success();
+}
+
+// Com input, ele vai para o preview e a transição o leva ao ar (Cut&Input=2 no vMix).
+ApiResult ApiFunctions::transition(const ApiParams &params, const std::function<void()> &start)
+{
+    const InputParam input = inputParam(params);
+    if (!input.error.isEmpty())
+        return ApiResult::failure(input.error);
+    SwitcherController *switcher = m_targets.switcher;
+    if (switcher->busy() || (input.given && switcher->transitioning()))
+        return busy();
+    if (input.given)
+        switcher->selectPreview(input.id);
+    start();
+    return ApiResult::success();
+}
+
+ApiResult ApiFunctions::namedTransition(const ApiParams &params)
+{
+    const QString wanted = params.value(TransitionKey).trimmed();
+    for (const SwitcherController::Transition &known : m_targets.switcher->transitions()) {
+        if (known.name.compare(wanted, Qt::CaseInsensitive) == 0) {
+            SwitcherController *switcher = m_targets.switcher;
+            return transition(params, [switcher, name = known.name] { switcher->runTransition(name); });
+        }
+    }
+    return ApiResult::failure(tr("Transição desconhecida: %1").arg(wanted));
+}
+
+// Como no atalho: o input pedido (ou o do preview) entra no overlay; se já está, sai.
+ApiResult ApiFunctions::toggleOverlay(int channel, const ApiParams &params)
+{
+    const InputParam input = inputParam(params);
+    if (!input.error.isEmpty())
+        return ApiResult::failure(input.error);
+    const InputId target = input.given ? input.id : m_targets.switcher->previewId();
+    OverlayController *overlays = m_targets.overlays;
+    if (target == NoInput)
+        overlays->clear(channel);
+    else
+        overlays->toggle(channel, target);
+    return ApiResult::success();
+}
+
+ApiResult ApiFunctions::overlayIn(int channel, const ApiParams &params)
+{
+    const InputParam input = inputParam(params);
+    if (!input.error.isEmpty())
+        return ApiResult::failure(input.error);
+    const InputId target = input.given ? input.id : m_targets.switcher->previewId();
+    if (target == NoInput)
+        return ApiResult::failure(tr("Nenhum input no preview para colocar no overlay."));
+    OverlayController *overlays = m_targets.overlays;
+    if (overlays->channels()[std::size_t(channel)] != target)
+        overlays->toggle(channel, target);
+    return ApiResult::success();
+}
+
+// O pedido pode ser recusado na hora (sem destino, sem pasta): a recusa vira o erro da função.
+ApiResult ApiFunctions::startOutput(bool active, void (OutputController::*toggle)())
+{
+    if (active)
+        return ApiResult::success();
+    OutputController *output = m_targets.output;
+    QString refusal;
+    const QMetaObject::Connection watch = QObject::connect(
+        output, &OutputController::failed, output, [&refusal](const QString &message) { refusal = message; });
+    (output->*toggle)();
+    QObject::disconnect(watch);
+    return refusal.isEmpty() ? ApiResult::success() : ApiResult::failure(refusal);
+}
+
+ApiResult ApiFunctions::stopOutput(bool active, void (OutputController::*toggle)())
+{
+    if (active)
+        (m_targets.output->*toggle)();
+    return ApiResult::success();
+}
+
+// Próximo/anterior item da Lista ou dos Slides: o input pedido, senão o do program.
+ApiResult ApiFunctions::stepItem(const ApiParams &params, int delta)
+{
+    const InputParam input = inputParam(params);
+    if (!input.error.isEmpty())
+        return ApiResult::failure(input.error);
+    const InputId target = input.given ? input.id : m_targets.switcher->programId();
+    if (target == NoInput)
+        return ApiResult::failure(tr("Nenhum input no ar."));
+    if (delta > 0)
+        m_targets.media->next(target);
+    else
+        m_targets.media->previous(target);
+    return ApiResult::success();
+}
+
+ApiResult ApiFunctions::busy()
+{
+    return ApiResult::failure(tr("Aguarde: uma transição está em andamento."));
+}
+
+} // namespace take

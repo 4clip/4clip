@@ -92,8 +92,8 @@ Popup {
                     id: body
                     x: 28
                     y: 24
-                    // A tabela de saídas pede mais largura que os formulários.
-                    width: Math.min(parent.width - 56, dialog.page === "saidas" ? 1000 : 760)
+                    // A tabela de saídas e as duas colunas da API pedem mais largura que os formulários.
+                    width: Math.min(parent.width - 56, dialog.page === "saidas" || dialog.page === "api" ? 1000 : 760)
                     sourceComponent: dialog.page === "transmissao" ? streamingPage
                                    : dialog.page === "saidas" ? outputsPage
                                    : dialog.page === "gravacao" ? recordingPage
@@ -101,7 +101,8 @@ Popup {
                                    : dialog.page === "atalhos" ? shortcutsPage
                                    : dialog.page === "audio" ? audioPage
                                    : dialog.page === "video" ? videoPage
-                                   : dialog.page === "plugins" ? pluginsPage : generalPage
+                                   : dialog.page === "plugins" ? pluginsPage
+                                   : dialog.page === "api" ? apiPage : generalPage
                 }
             }
         }
@@ -137,4 +138,5 @@ Popup {
     Component { id: videoPage; VideoSettingsPage {} }
     Component { id: outputsPage; OutputsPage {} }
     Component { id: pluginsPage; PluginsPage {} }
+    Component { id: apiPage; ApiSettingsPage {} }
 }

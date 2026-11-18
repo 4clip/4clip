@@ -15,6 +15,8 @@ option(TAKE_WARNINGS_AS_ERRORS "Tratar avisos do compilador como erro (use no CI
 option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fetch-libobs.sh)" OFF)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
+# API (etapa 5): WebSocket e HTTP na rede local.
+find_package(Qt6 6.8 REQUIRED COMPONENTS Network WebSockets HttpServer)
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
 include(cmake/TakeCompilerOptions.cmake)
@@ -109,6 +111,16 @@ qt_add_qml_module(takeui
         qml/AudioBusesCard.qml
         qml/AudioBusRow.qml
         qml/VideoSettingsPage.qml
+        qml/ApiSettingsPage.qml
+        qml/ApiCard.qml
+        qml/ApiWebSocketCard.qml
+        qml/ApiHttpCard.qml
+        qml/ApiPortField.qml
+        qml/ApiTokenField.qml
+        qml/ApiClientsCard.qml
+        qml/ApiPermissionsCard.qml
+        qml/ApiPairingCard.qml
+        qml/CopyButton.qml
         qml/StreamDestinationAdder.qml
         qml/StreamDestinationCard.qml
         qml/StreamKeyField.qml
@@ -250,6 +262,8 @@ qt_add_qml_module(takeui
         src/media/SlideDeck.h
         src/engine/SimulatedEngine.cpp
         src/engine/SimulatedEngine.h
+        src/models/ApiClientModel.cpp
+        src/models/ApiClientModel.h
         src/models/AudioModel.cpp
         src/models/AudioModel.h
         src/models/ExternalOutputModel.cpp
@@ -343,6 +357,27 @@ qt_add_qml_module(takeui
         src/app/ShortcutKeyFilter.h
         src/app/LanguageController.cpp
         src/app/LanguageController.h
+        src/api/ApiController.cpp
+        src/api/ApiController.h
+        src/api/ApiFunctions.cpp
+        src/api/ApiFunctions.h
+        src/api/ApiInputs.cpp
+        src/api/ApiInputs.h
+        src/api/ApiProtocol.cpp
+        src/api/ApiProtocol.h
+        src/api/ApiServer.cpp
+        src/api/ApiServer.h
+        src/api/ApiSettings.cpp
+        src/api/ApiSettings.h
+        src/api/ApiState.cpp
+        src/api/ApiState.h
+        src/api/ApiTargets.h
+        src/api/ApiToken.cpp
+        src/api/ApiToken.h
+        src/api/HttpApiServer.cpp
+        src/api/HttpApiServer.h
+        src/api/WebSocketApiServer.cpp
+        src/api/WebSocketApiServer.h
 )
 
 # O registrador de tipos QML inclui os cabeçalhos pelo nome do arquivo,
@@ -357,6 +392,7 @@ target_include_directories(takeui PUBLIC
     src/platform
     src/display
     src/app
+    src/api
     src/plugins/api
     src/plugins/host
 )
@@ -365,6 +401,9 @@ target_link_libraries(takeui PUBLIC
     Qt6::Quick
     Qt6::QuickControls2
     Qt6::Pdf
+    Qt6::Network
+    Qt6::WebSockets
+    Qt6::HttpServer
 )
 
 if(APPLE)

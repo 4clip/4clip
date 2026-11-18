@@ -1,0 +1,166 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Layouts
+
+import TakeUi
+
+// "Conectados agora" (mockup ApiWebsocket): aparelhos e programas ligados ao WebSocket, com
+// IP, há quanto tempo e "Desconectar".
+ApiCard {
+    id: card
+
+    required property ApiController api
+    // Relógio da tela para o "há X min" andar sozinho.
+    property double now: Date.now()
+
+    readonly property int minuteMs: 60000
+
+    title: qsTr("Conectados agora")
+    contentSpacing: 10
+
+    // Duração desde a entrada, no formato do mockup ("há 34 min", "há 1 h 02 min").
+    function since(connectedAt) {
+        const minutes = Math.max(0, Math.floor((now - connectedAt.getTime()) / minuteMs))
+        if (minutes < 1)
+            return qsTr("agora")
+        if (minutes < 60)
+            return qsTr("há %n min", "", minutes)
+        return qsTr("há %1 h %2 min").arg(Math.floor(minutes / 60)).arg(String(minutes % 60).padStart(2, "0"))
+    }
+
+    function isLocal(address) {
+        return address === "127.0.0.1" || address === "::1"
+    }
+
+    Timer {
+        interval: card.minuteMs / 2
+        repeat: true
+        running: card.visible && card.api.clients.count > 0
+        onTriggered: card.now = Date.now()
+    }
+
+    // Selo com a contagem, à direita do título.
+    trailing: Rectangle {
+        implicitWidth: Math.max(22, countText.implicitWidth + 16)
+        implicitHeight: 22
+        radius: 11
+        color: card.api.clients.count > 0 ? Theme.successBg : Theme.button
+        Accessible.role: Accessible.StaticText
+        Accessible.name: card.api.clients.count === 1 ? qsTr("1 conectado") : qsTr("%1 conectados").arg(card.api.clients.count)
+
+        Text {
+            id: countText
+            anchors.centerIn: parent
+            text: card.api.clients.count
+            color: card.api.clients.count > 0 ? Theme.success : Theme.textSecondary
+            font.family: Theme.sans
+            font.pixelSize: 12
+            font.weight: Font.Bold
+        }
+    }
+
+    Text {
+        Layout.fillWidth: true
+        visible: card.api.clients.count === 0
+        text: card.api.webSocketRunning ? qsTr("Nenhum aparelho conectado.")
+                                        : qsTr("Ligue o servidor WebSocket para os aparelhos conectarem.")
+        color: Theme.textSecondary
+        font.family: Theme.sans
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
+
+    Repeater {
+        model: card.api.clients
+
+        ClientRow {}
+    }
+
+    component ClientRow: Rectangle {
+        id: row
+
+        required property int clientId
+        required property string name
+        required property string address
+        required property var connectedAt
+
+        readonly property string displayName: name.length > 0 ? name : qsTr("Sem nome")
+
+        Layout.fillWidth: true
+        implicitHeight: Math.max(54, rowContent.implicitHeight + 20)
+        radius: Theme.radiusControl
+        color: Theme.panel
+        border.color: Theme.cardBorder
+
+        RowLayout {
+            id: rowContent
+            anchors.fill: parent
+            anchors.margins: 10
+            spacing: 10
+
+            // Inicial do nome: o hello não diz que tipo de aparelho é.
+            Rectangle {
+                implicitWidth: 32
+                implicitHeight: 32
+                radius: 7
+                color: Theme.button
+                Text {
+                    anchors.centerIn: parent
+                    text: row.displayName.charAt(0).toUpperCase()
+                    color: Theme.textSecondary
+                    font.family: Theme.sans
+                    font.pixelSize: 14
+                    font.weight: Font.DemiBold
+                }
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+                Text {
+                    Layout.fillWidth: true
+                    text: row.displayName
+                    color: Theme.text
+                    font.family: Theme.sans
+                    font.pixelSize: 13
+                    font.weight: Font.DemiBold
+                    elide: Text.ElideRight
+                }
+                // IP em mono, como no mockup; quebra a linha em vez de cortar o IP ou o tempo.
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 4
+
+                    Text {
+                        visible: !card.isLocal(row.address)
+                        text: row.address
+                        color: Theme.textSecondary
+                        font.family: Theme.mono
+                        font.pixelSize: 12
+                    }
+                    Text {
+                        width: Math.min(implicitWidth, parent.width)
+                        text: card.isLocal(row.address) ? qsTr("Neste computador · %1").arg(card.since(row.connectedAt))
+                                                        : qsTr("· %1").arg(card.since(row.connectedAt))
+                        color: Theme.textSecondary
+                        font.family: Theme.sans
+                        font.pixelSize: 12
+                        wrapMode: Text.WordWrap
+                    }
+                }
+            }
+            TButton {
+                implicitHeight: 30
+                leftPadding: 10
+                rightPadding: 10
+                textSize: 12
+                text: qsTr("Desconectar")
+                fill: Theme.dangerBg
+                stroke: Theme.dangerBorder
+                ink: Theme.dangerText
+                Accessible.name: qsTr("Desconectar %1").arg(row.displayName)
+                onClicked: card.api.disconnectClient(row.clientId)
+            }
+        }
+    }
+}

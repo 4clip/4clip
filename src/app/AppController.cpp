@@ -1,5 +1,6 @@
 #include "AppController.h"
 
+#include "ApiController.h"
 #include "AudioModel.h"
 #include "AudioSettingsController.h"
 #include "DisplayHost.h"
@@ -100,6 +101,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     m_videoSettings = new VideoSettingsController({engine, m_inputs, m_output, m_externalOutputs}, this);
     connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
     createPlugins(engine);
+    // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
+    m_api = new ApiController({m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media}},
+                              this);
 
     // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra.
     connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
@@ -127,6 +131,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_groupLibrary->retranslate();
         m_shortcuts->retranslate();
         m_plugins->retranslate();
+        m_api->retranslate();
         emit languageChanged();
     });
 }

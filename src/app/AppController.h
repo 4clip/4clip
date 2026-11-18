@@ -15,6 +15,7 @@ class QQmlEngine;
 
 namespace take {
 
+class ApiController;
 class AudioModel;
 class AudioSettingsController;
 class DisplayHost;
@@ -62,6 +63,7 @@ class WorkspaceController;
 //   App.shortcuts atalhos de teclado (gerais e do preset)
 //   App.displays  superfícies de vídeo nativas (VideoSurface.host)
 //   App.thumbnails miniaturas desenhadas pelo QML (ThumbnailView.host)
+//   App.api       API por WebSocket e HTTP (servidores, token, clientes conectados)
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
 {
@@ -70,6 +72,7 @@ class AppController : public QObject
     QML_SINGLETON
 
     // Tipos das propriedades abaixo são só declarados aqui; o moc precisa deles completos.
+    Q_MOC_INCLUDE("ApiController.h")
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
     Q_MOC_INCLUDE("VideoSettingsController.h")
@@ -131,6 +134,7 @@ class AppController : public QObject
     Q_PROPERTY(take::PluginRegistry *plugins READ plugins CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
+    Q_PROPERTY(take::ApiController *api READ api CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -187,6 +191,7 @@ public:
     PluginRegistry *plugins() const { return m_plugins; }
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
+    ApiController *api() const { return m_api; }
 
     QString lastError() const { return m_lastError; }
     void showError(const QString &message);
@@ -243,6 +248,7 @@ private:
     ShortcutController *m_shortcuts = nullptr;
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
+    ApiController *m_api = nullptr;
     AudioSettingsController *m_audioSettings = nullptr;
     VideoSettingsController *m_videoSettings = nullptr;
 

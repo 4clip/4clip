@@ -63,15 +63,27 @@ KeychainSecretStore::KeychainSecretStore(QString service)
 
 QString KeychainSecretStore::read(const QString &key) const
 {
+    return lookup(key).value;
+}
+
+// errSecItemNotFound é "não existe"; qualquer outro erro (acesso negado, keychain bloqueado,
+// interação não permitida) é falha de leitura, e o segredo pode existir.
+SecretStore::Lookup KeychainSecretStore::lookup(const QString &key) const
+{
     CFHolder<CFMutableDictionaryRef> dict(query(m_service, key));
     CFDictionarySetValue(dict.get(), kSecReturnData, kCFBooleanTrue);
     CFDictionarySetValue(dict.get(), kSecMatchLimit, kSecMatchLimitOne);
     CFHolder<CFTypeRef> result;
-    if (SecItemCopyMatching(dict.get(), result.out()) != errSecSuccess || !result.get())
-        return {};
+    const OSStatus status = SecItemCopyMatching(dict.get(), result.out());
+    if (status == errSecItemNotFound)
+        return {Lookup::Status::Missing, {}};
+    if (status != errSecSuccess || !result.get()) {
+        qCWarning(lcOutput) << "Keychain não deixou ler o segredo:" << status;
+        return {Lookup::Status::Failed, {}};
+    }
     const auto data = static_cast<CFDataRef>(result.get());
-    return QString::fromUtf8(QByteArray(reinterpret_cast<const char *>(CFDataGetBytePtr(data)),
-                                        CFDataGetLength(data)));
+    return {Lookup::Status::Found, QString::fromUtf8(QByteArray(reinterpret_cast<const char *>(CFDataGetBytePtr(data)),
+                                                                CFDataGetLength(data)))};
 }
 
 bool KeychainSecretStore::write(const QString &key, const QString &value)
