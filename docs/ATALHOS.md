@@ -1,13 +1,14 @@
-# Atalhos de teclado
+# Atalhos de teclado e controladores MIDI
 
-Os atalhos valem com a janela do Take (principal ou telão) em primeiro plano. Não disparam:
+Os atalhos de teclado valem com a janela do Take (principal ou telão) em primeiro plano. Não disparam:
 
 - enquanto você digita num campo de texto (a não ser que tenham ⌘ ou ⌃);
 - com um diálogo aberto (Configurações, propriedades, presets…);
 - quando um botão ou a T-bar tem o foco do teclado (pelo Tab): nesse caso Espaço, Enter, setas e
   Esc ficam com o controle.
 
-Na tela principal, aperte **?** para ver a lista dos atalhos que valem agora. Para mudar, use
+Na tela principal, aperte **?** para ver a lista dos atalhos que valem agora. Pads MIDI: veja
+"Pads e controladores MIDI" abaixo. Para mudar, use
 **Configurações › Atalhos e controladores**.
 
 ## Atalhos de fábrica
@@ -51,6 +52,26 @@ acrescenta "Salvar replay" em **Configurações › Atalhos** (ou usa **Restaura
 
 **Restaurar padrões** volta os gerais aos de fábrica; os do preset ficam como estão.
 
-## Controladores (próxima etapa)
+## Pads e controladores MIDI
 
-Stream Deck, pads MIDI e X-keys entram na etapa 5, ligados às mesmas funções.
+Qualquer controlador MIDI USB (APC mini, Launchpad, nanoKONTROL, pedal de teclado…) dispara as
+mesmas funções das teclas. Para ligar um pad:
+
+1. Conecte o aparelho. Ele aparece em **Configurações › Atalhos e controladores**, em
+   **Controladores detectados** (se não aparecer, clique em **Procurar dispositivos**).
+2. Clique em **+ Novo atalho** (ou edite um atalho) e, com "Pressione uma tecla ou toque um pad…"
+   na tela, toque o pad.
+3. Escolha a função e o alvo e salve.
+
+- O atalho guarda o aparelho, o canal e a nota (ou o CC): o mesmo pad em outro aparelho não
+  dispara nada. A tela mostra, por exemplo, "APC mini mk2 · nota C3 (canal 1)", com o dó central
+  (nota 60) em C3.
+- Notas disparam ao apertar (soltar não faz nada). Botões que mandam CC disparam quando o valor
+  passa da metade; um fader ou knob ligado a um atalho dispara uma vez a cada subida pela metade.
+- Os pads valem mesmo com o Take em segundo plano, mas não com um diálogo aberto (a gravação de
+  um pad novo continua valendo).
+- Conflito, "Gerais" e "Só neste preset" funcionam como nas teclas.
+- Desconectou o aparelho? Os atalhos dele continuam salvos e o aparelho aparece como
+  **Desconectado** na lista. Ao conectar de novo, o Take reconecta sozinho e os pads voltam a valer.
+- Por enquanto só no macOS. Stream Deck e X-keys entram numa próxima etapa (etapa 5), ligados às
+  mesmas funções.

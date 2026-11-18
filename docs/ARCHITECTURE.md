@@ -25,6 +25,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ AppPreferencesController     Configurações › Geral: pasta de mídia, confirmar ao fechar,
    │    (MediaFolder, OnAirWatch,  impedir repouso (preferências deste computador, QSettings)
    │     SleepInhibitor)
+   ├─ MidiController               controladores MIDI: pads → atalhos, aparelhos detectados
+   │    (MidiInput, MidiPressDetector)
    ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
    ├─ MissingMediaController       "Localizar…" de arquivos movidos (preset fechado ou aberto)
    │    (OnAirSourceUpdates)       recria a fonte de input no ar só quando ele sai do ar
@@ -290,12 +292,15 @@ duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação 
   build com libobs, um .app com a libobs dentro) grava ISO, salva replay, confere o ISO de um input
   apagado e de outro preset, dois saves seguidos e o encoder compartilhado.
 
-## Atalhos de teclado
+## Atalhos de teclado e controladores MIDI
 
 Uso para o operador: [ATALHOS.md](ATALHOS.md).
 
-- `Shortcut` (core): teclas em texto portável do `QKeySequence` ("Ctrl+1", "Space") → função,
-  número (posição na grade ou canal), input e transição. Os padrões estão em `Shortcut::defaults()`.
+- `Shortcut` (core): entrada → função, número (posição na grade ou canal), input e transição. A
+  entrada é uma tecla em texto portável do `QKeySequence` ("Ctrl+1", "Space") ou um gatilho MIDI
+  ("midi:note:1:60:APC mini mk2", `MidiMessage::toTrigger`), no mesmo campo `keys`: gravação,
+  conflito, escopo e a prioridade do preset valem igual para os dois, sem caminho paralelo. Os
+  padrões estão em `Shortcut::defaults()`.
 - `ShortcutKeyFilter` (app): filtro de eventos instalado na aplicação no `main.cpp`. Vê a tecla
   na janela, ignora repetição, modificador sozinho e o Shift de símbolos ("?"), e deixa passar o
   que é do foco (campo de texto, botão ou T-bar com foco de teclado).
@@ -304,7 +309,19 @@ Uso para o operador: [ATALHOS.md](ATALHOS.md).
   enquanto `ModalState.active`.
 - `ShortcutRunner`: executa a função pelos controladores do switcher. Parar gravação ou
   transmissão emite `stopConfirmationRequested` e a tela principal mostra a confirmação.
-- Dica nos botões: `TButton.shortcutAction` mostra o atalho no tooltip e na acessibilidade.
+- Dica nos botões: `TButton.shortcutAction` mostra o atalho no tooltip e na acessibilidade
+  (só teclas; pads MIDI não entram na dica).
+- `MidiInput` (platform): porta de entrada MIDI. `MacMidiInput` usa o CoreMIDI (cliente, porta
+  MIDI 1.0 ligada a todas as fontes; a cada `kMIDIMsgSetupChanged` refaz as ligações, então um
+  aparelho que volta funciona sem o operador fazer nada) e repassa os bytes da thread do CoreMIDI
+  para a principal. `NullMidiInput` nas outras plataformas, nos testes e com `TAKE_NO_DEVICES`.
+  O aparelho é identificado pelo nome (`kMIDIPropertyName` do device), que sobrevive a reconexões.
+- `MidiPressDetector` (core): quais bytes contam como "apertou o pad" — nota ligada com velocidade
+  > 0 e CC que passa da metade (< 64 → ≥ 64), para fader ou knob não disparar a cada passo.
+- `MidiController` (`App.midi`): liga a porta ao `ShortcutController::handleMidi` (executa ou
+  grava, igual a uma tecla; vale com o Take em segundo plano, mas não com diálogo aberto) e
+  lista os aparelhos para a seção "Controladores detectados" (conectados e os desligados que
+  ainda têm atalhos). Stream Deck e X-keys (HID) ficam para a etapa 5, desligados na tela.
 
 ## Painel de propriedades
 

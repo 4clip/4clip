@@ -1080,6 +1080,89 @@
     </message>
 </context>
 <context>
+    <name>ControllersSection</name>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="16"/>
+        <source>Conecte o cabo USB. O atalho dele continua salvo e volta a funcionar ao reconectar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="17"/>
+        <source>Conecte o cabo USB. Os %1 atalhos dele continuam salvos e voltam a funcionar ao reconectar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="19"/>
+        <source>Use “+ Novo atalho” e toque um pad para ligar uma função.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="20"/>
+        <source>1 atalho ligado. Use “+ Novo atalho” e toque um pad para ligar outro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="21"/>
+        <source>%1 atalhos ligados. Use “+ Novo atalho” e toque um pad para ligar outro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="32"/>
+        <source>CONTROLADORES DETECTADOS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="40"/>
+        <source>Procurado agora há pouco</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="40"/>
+        <source>Procurar dispositivos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="51"/>
+        <source>Controlador MIDI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="53"/>
+        <source>Conectado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="53"/>
+        <source>Desconectado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="61"/>
+        <source>Nenhum controlador MIDI encontrado. Conecte o aparelho pelo USB e clique em “Procurar dispositivos”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="70"/>
+        <source>Elgato · botões com tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="71"/>
+        <source>P.I. Engineering · teclas programáveis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="79"/>
+        <source>Em breve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ControllersSection.qml" line="80"/>
+        <source>Chega numa próxima etapa, ligado às mesmas funções.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CopyButton</name>
     <message>
         <location filename="../qml/CopyButton.qml" line="15"/>
@@ -2591,6 +2674,24 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="121"/>
         <source>tela cheia</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MidiTexts</name>
+    <message>
+        <location filename="../src/controllers/MidiTexts.cpp" line="10"/>
+        <source>nota %1 (canal %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/MidiTexts.cpp" line="13"/>
+        <source>CC %1 (canal %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/MidiTexts.cpp" line="18"/>
+        <source>%1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4572,37 +4673,37 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <name>ShortcutEditor</name>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="51"/>
-        <source>Não deu para salvar: confira as teclas, a função e o alvo.</source>
+        <source>Não deu para salvar: confira a tecla ou pad, a função e o alvo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="81"/>
-        <source>Tecla</source>
+        <source>Tecla ou pad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="82"/>
-        <source>Pressione a tecla ou combinação. Esc cancela.</source>
+        <source>Pressione a tecla ou combinação, ou toque um pad MIDI. Esc cancela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="83"/>
-        <source>Essas teclas já fazem “%1”. As duas ficam ligadas; a do preset vale primeiro.</source>
+        <source>Essa entrada já faz “%1”. As duas ficam ligadas; a do preset vale primeiro.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="90"/>
-        <source>Pressione uma tecla…</source>
+        <source>Pressione uma tecla ou toque um pad…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="91"/>
-        <source>Gravar tecla</source>
+        <source>Gravar tecla ou pad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="94"/>
-        <source>Clique e pressione a tecla do atalho</source>
+        <source>Clique e pressione a tecla do atalho ou toque um pad MIDI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4669,22 +4770,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>ShortcutRow</name>
     <message>
-        <location filename="../qml/ShortcutRow.qml" line="73"/>
+        <location filename="../qml/ShortcutRow.qml" line="104"/>
         <source>Este preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutRow.qml" line="73"/>
+        <location filename="../qml/ShortcutRow.qml" line="104"/>
         <source>Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutRow.qml" line="85"/>
+        <location filename="../qml/ShortcutRow.qml" line="116"/>
         <source>Editar atalho %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutRow.qml" line="96"/>
+        <location filename="../qml/ShortcutRow.qml" line="127"/>
         <source>Remover atalho %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4736,16 +4837,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="40"/>
-        <source>Ligue teclas às funções do Take. Funcionam com a janela do Take em primeiro plano, fora de campos de texto. Aperte ? na tela principal para ver a lista.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ShortcutsPage.qml" line="61"/>
-        <source>Buscar tecla ou função</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/ShortcutsPage.qml" line="64"/>
         <source>Buscar atalho</source>
         <translation type="unfinished"></translation>
@@ -4766,13 +4857,23 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="92"/>
-        <source>TECLA</source>
+        <location filename="../qml/ShortcutsPage.qml" line="40"/>
+        <source>Ligue teclas e pads MIDI às funções do Take. As teclas funcionam com a janela do Take em primeiro plano, fora de campos de texto; os pads, mesmo com o Take em segundo plano. Aperte ? na tela principal para ver a lista.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="61"/>
+        <source>Buscar tecla, pad ou função</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/ShortcutsPage.qml" line="92"/>
         <source>FUNÇÃO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="92"/>
+        <source>TECLA OU CONTROLE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4796,27 +4897,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="137"/>
-        <source>Controladores</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ShortcutsPage.qml" line="138"/>
-        <source>Stream Deck, pads MIDI e X-keys chegam numa próxima etapa.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ShortcutsPage.qml" line="143"/>
-        <source>Procurar controladores</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ShortcutsPage.qml" line="150"/>
+        <location filename="../qml/ShortcutsPage.qml" line="141"/>
         <source>Restaurar padrões</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="156"/>
+        <location filename="../qml/ShortcutsPage.qml" line="147"/>
         <source>Volta os atalhos gerais aos de fábrica. Os do preset ficam como estão.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7576,122 +7662,127 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::ShortcutController</name>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="242"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="243"/>
         <source>Espaço</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="250"/>
-        <source>Salvar preset</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="252"/>
-        <source>Abrir presets</source>
+        <location filename="../src/controllers/ShortcutController.cpp" line="246"/>
+        <source>MIDI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/controllers/ShortcutController.cpp" line="255"/>
+        <source>Salvar preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="257"/>
+        <source>Abrir presets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="260"/>
         <source>Atalho do sistema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="371"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="379"/>
         <source>CUT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="372"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="380"/>
         <source>Quick Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="373"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="381"/>
         <source>Transição</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="374"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="382"/>
         <source>Input no preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="375"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="383"/>
         <source>Input direto no ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="376"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="384"/>
         <source>Input ao ar com Quick Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="377"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="385"/>
         <source>Overlay liga/desliga</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="378"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="386"/>
         <source>Próximo item ou página</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="379"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="387"/>
         <source>Item ou página anterior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="380"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="388"/>
         <source>FTB (tela preta)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="381"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="389"/>
         <source>Gravar / parar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="382"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="390"/>
         <source>Transmitir / encerrar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="383"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="391"/>
         <source>Mostrar os atalhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="384"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="392"/>
         <source>Ação de plugin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="385"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="393"/>
         <source>Salvar replay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="386"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="394"/>
         <source>Ligar/desligar MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="398"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="406"/>
         <source>%1º input da grade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="399"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="407"/>
         <source>Overlay %1, com o input do preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="402"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="410"/>
         <source>Input do preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="405"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="413"/>
         <source>Input no ar</source>
         <translation type="unfinished"></translation>
     </message>

@@ -40,6 +40,8 @@ class OutputHealth;
 class OverlayController;
 class ProgramLoudness;
 class RundownController;
+class MidiController;
+class MidiInput;
 class ShortcutController;
 class ShortcutRunner;
 class PresetsController;
@@ -72,7 +74,8 @@ class WorkspaceController;
 //   App.multiCorder / App.replay  MultiCorder (ISO por input) e replay (últimos segundos)
 //   App.externalOutputs / App.multiview  saídas externas (telão, NDI) e multiview
 //   App.stats     FPS, render, CPU, GPU
-//   App.shortcuts atalhos de teclado (gerais e do preset)
+//   App.shortcuts atalhos de teclado e pads MIDI (gerais e do preset)
+//   App.midi      controladores MIDI detectados (Configurações › Atalhos e controladores)
 //   App.displays  superfícies de vídeo nativas (VideoSurface.host)
 //   App.thumbnails miniaturas desenhadas pelo QML (ThumbnailView.host)
 //   App.api       API por WebSocket e HTTP (servidores, token, clientes conectados)
@@ -106,6 +109,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("OverlayController.h")
     Q_MOC_INCLUDE("MediaController.h")
     Q_MOC_INCLUDE("MediaPackController.h")
+    Q_MOC_INCLUDE("MidiController.h")
     Q_MOC_INCLUDE("MissingMediaController.h")
     Q_MOC_INCLUDE("OutputHealth.h")
     Q_MOC_INCLUDE("PerformanceStats.h")
@@ -153,6 +157,7 @@ class AppController : public QObject
     Q_PROPERTY(take::RundownController *rundown READ rundown CONSTANT)
     Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
     Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
+    Q_PROPERTY(take::MidiController *midi READ midi CONSTANT)
     Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
     Q_PROPERTY(take::MissingMediaController *missingMedia READ missingMedia CONSTANT)
     Q_PROPERTY(take::MediaPackController *mediaPack READ mediaPack CONSTANT)
@@ -218,6 +223,7 @@ public:
     RundownController *rundown() const { return m_rundown; }
     WorkspaceController *workspace() const { return m_workspace; }
     ShortcutController *shortcuts() const { return m_shortcuts; }
+    MidiController *midi() const { return m_midi; }
     PresetsController *presets() const { return m_presets; }
     MissingMediaController *missingMedia() const { return m_missingMedia; }
     MediaPackController *mediaPack() const { return m_mediaPack; }
@@ -253,6 +259,7 @@ private:
     void createPlugins(Engine *engine);
     void createWebhooks(Engine *engine);
     void createPreferences();
+    void createMidi();
     void createPresetMedia(Engine *engine);
     QList<InputId> inputsOnAir() const;
 
@@ -291,6 +298,8 @@ private:
     LanguageController *m_language = nullptr;
     ShortcutRunner *m_shortcutRunner = nullptr;
     ShortcutController *m_shortcuts = nullptr;
+    std::unique_ptr<MidiInput> m_midiInput;
+    MidiController *m_midi = nullptr;
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
     ApiController *m_api = nullptr;

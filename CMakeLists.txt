@@ -181,6 +181,8 @@ qt_add_qml_module(takeui
         qml/MonitorsArea.qml
         qml/SplitHandleBar.qml
         qml/TBarControl.qml
+        qml/ControllerDeviceRow.qml
+        qml/ControllersSection.qml
         qml/ShortcutEditor.qml
         qml/ShortcutRow.qml
         qml/ShortcutTargetField.qml
@@ -253,6 +255,10 @@ qt_add_qml_module(takeui
         src/core/GridReorder.h
         src/core/LoudnessMeter.cpp
         src/core/LoudnessMeter.h
+        src/core/MidiMessage.cpp
+        src/core/MidiMessage.h
+        src/core/MidiPressDetector.cpp
+        src/core/MidiPressDetector.h
         src/core/RundownEditor.cpp
         src/core/RundownEditor.h
         src/core/RundownTime.cpp
@@ -268,6 +274,8 @@ qt_add_qml_module(takeui
         src/core/StreamSettings.cpp
         src/core/StreamSettings.h
         src/platform/MemorySecretStore.h
+        src/platform/MidiInput.cpp
+        src/platform/MidiInput.h
         src/platform/SecretStore.h
         src/platform/SleepInhibitor.cpp
         src/platform/SleepInhibitor.h
@@ -392,6 +400,10 @@ qt_add_qml_module(takeui
         src/controllers/TriggerController.cpp
         src/controllers/WorkspaceController.cpp
         src/controllers/WorkspaceController.h
+        src/controllers/MidiController.cpp
+        src/controllers/MidiController.h
+        src/controllers/MidiTexts.cpp
+        src/controllers/MidiTexts.h
         src/controllers/ShortcutController.cpp
         src/controllers/ShortcutController.h
         src/controllers/ShortcutRunner.cpp
@@ -551,8 +563,10 @@ target_link_libraries(takeui PUBLIC
 
 if(APPLE)
     target_sources(takeui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
+                                  src/platform/MacMidiInput.cpp src/platform/MacMidiInput.h
                                   src/platform/MacSleepInhibitor.cpp src/platform/MacSleepInhibitor.h)
-    target_link_libraries(takeui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit")
+    target_link_libraries(takeui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit"
+                                        "-framework CoreMIDI")
 endif()
 
 take_set_compiler_options(takeui)

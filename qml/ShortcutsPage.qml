@@ -37,7 +37,7 @@ ColumnLayout {
         }
         Text {
             width: parent.width
-            text: qsTr("Ligue teclas às funções do Take. Funcionam com a janela do Take em primeiro plano, fora de campos de texto. Aperte ? na tela principal para ver a lista.")
+            text: qsTr("Ligue teclas e pads MIDI às funções do Take. As teclas funcionam com a janela do Take em primeiro plano, fora de campos de texto; os pads, mesmo com o Take em segundo plano. Aperte ? na tela principal para ver a lista.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 13
@@ -58,7 +58,7 @@ ColumnLayout {
 
         TTextField {
             Layout.fillWidth: true
-            placeholderText: qsTr("Buscar tecla ou função")
+            placeholderText: qsTr("Buscar tecla, pad ou função")
             text: page.query
             onTextEdited: page.query = text
             Accessible.name: qsTr("Buscar atalho")
@@ -89,7 +89,7 @@ ColumnLayout {
             Layout.rightMargin: 102 // os dois botões da linha (36 + 36), espaços e margem
             spacing: 12
             Repeater {
-                model: [{ text: qsTr("TECLA"), width: 150 }, { text: qsTr("FUNÇÃO"), width: 220 },
+                model: [{ text: qsTr("TECLA OU CONTROLE"), width: 200 }, { text: qsTr("FUNÇÃO"), width: 220 },
                         { text: qsTr("INPUT ALVO"), width: -1 }, { text: qsTr("VALE EM"), width: 90 }]
                 Text {
                     required property var modelData
@@ -131,17 +131,8 @@ ColumnLayout {
         }
     }
 
-    // Etapa 5: Stream Deck, MIDI e X-keys detectados aparecem aqui.
-    FormSection {
+    ControllersSection {
         Layout.fillWidth: true
-        title: qsTr("Controladores")
-        info: qsTr("Stream Deck, pads MIDI e X-keys chegam numa próxima etapa.")
-        enabled: false
-        opacity: 0.45
-
-        TButton {
-            text: qsTr("Procurar controladores")
-        }
     }
 
     RowLayout {

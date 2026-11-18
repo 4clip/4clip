@@ -8,7 +8,7 @@
 
 namespace take {
 
-// Um atalho de teclado: teclas → função do switcher. Os gerais valem em qualquer preset (ficam
+// Um atalho: entrada (tecla ou pad MIDI) → função do switcher. Os gerais valem em qualquer preset (ficam
 // neste computador); os "só neste preset" ficam no .take e podem apontar para um input.
 struct Shortcut
 {
@@ -32,7 +32,9 @@ struct Shortcut
     };
 
     QString id;    // estável (edição e remoção)
-    QString keys;  // texto portável do QKeySequence: "Space", "Ctrl+1", "Ctrl+Shift+L"
+    // Entrada: texto portável do QKeySequence ("Space", "Ctrl+1", "Ctrl+Shift+L") ou gatilho
+    // MIDI ("midi:note:1:60:APC mini mk2", veja MidiMessage).
+    QString keys;
     Action action = Action::Cut;
     int number = 0;            // posição na grade (1…) ou canal de overlay (1–4)
     InputId input = NoInput;   // input específico (só em atalhos do preset)

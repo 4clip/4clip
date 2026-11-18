@@ -36,6 +36,8 @@
 #include "StreamingController.h"
 #include "SwitcherController.h"
 #include "SecretStore.h"
+#include "MidiController.h"
+#include "MidiInput.h"
 #include "ShortcutController.h"
 #include "ShortcutRunner.h"
 #include "SleepInhibitor.h"
@@ -133,6 +135,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     m_videoSettings = new VideoSettingsController({engine, m_inputs, m_onAir}, this);
     connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
     createPreferences();
+    createMidi();
     createPresetMedia(engine);
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
@@ -275,6 +278,13 @@ void AppController::createPreferences()
     m_sleepInhibitor = makeSystemSleepInhibitor();
     m_preferences = new AppPreferencesController(
         {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault()}, this);
+}
+
+// Pads MIDI disparam os mesmos atalhos do teclado. CoreMIDI no Mac; nada nos testes e capturas.
+void AppController::createMidi()
+{
+    m_midiInput = makeSystemMidiInput();
+    m_midi = new MidiController(m_midiInput.get(), m_shortcuts, this);
 }
 
 // Localizar… (arquivos movidos) e empacotar mídias, em volta dos presets.

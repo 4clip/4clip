@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Uma linha da lista de atalhos: teclas, função, alvo, escopo e as ações de editar e remover.
+// Uma linha da lista de atalhos: teclas ou pad MIDI, função, alvo, escopo e as ações de editar e
+// remover. O pad mostra um ponto verde com o aparelho conectado.
 Rectangle {
     id: row
 
@@ -24,26 +25,56 @@ Rectangle {
         spacing: 12
 
         Item {
-            Layout.preferredWidth: 150
+            id: keysCell
+            Layout.preferredWidth: 200
             Layout.fillHeight: true
 
-            Rectangle {
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(parent.width, keysLabel.implicitWidth + 16)
-                height: 26
-                radius: 6
-                color: Theme.field
-                border.color: row.shortcut.conflict ? Theme.warning : Theme.fieldBorder
+            readonly property bool isMidi: (row.shortcut.midiDevice || "").length > 0
 
+            Column {
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width
+                spacing: 2
+
+                Rectangle {
+                    width: Math.min(keysCell.width, keysLabel.implicitWidth + (keysCell.isMidi ? 30 : 16))
+                    height: 26
+                    radius: 6
+                    color: Theme.field
+                    border.color: row.shortcut.conflict ? Theme.warning : Theme.fieldBorder
+
+                    // Pad MIDI: verde com o aparelho conectado agora.
+                    Rectangle {
+                        visible: keysCell.isMidi
+                        anchors.left: parent.left
+                        anchors.leftMargin: 9
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 7
+                        height: 7
+                        radius: 3.5
+                        color: App.midi.connectedDevices.indexOf(row.shortcut.midiDevice) >= 0 ? Theme.success : Theme.neutralDot
+                    }
+                    Text {
+                        id: keysLabel
+                        anchors.left: parent.left
+                        anchors.leftMargin: keysCell.isMidi ? 22 : 8
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.min(implicitWidth, keysCell.width - (keysCell.isMidi ? 30 : 16))
+                        text: keysCell.isMidi ? row.shortcut.padText : (row.shortcut.keysText || "")
+                        color: Theme.text
+                        font.family: Theme.mono
+                        font.pixelSize: 12
+                        font.weight: Font.DemiBold
+                        elide: Text.ElideRight
+                    }
+                }
                 Text {
-                    id: keysLabel
-                    anchors.centerIn: parent
-                    width: Math.min(implicitWidth, parent.parent.width - 16)
-                    text: row.shortcut.keysText || ""
-                    color: Theme.text
-                    font.family: Theme.mono
-                    font.pixelSize: 12
-                    font.weight: Font.DemiBold
+                    visible: keysCell.isMidi
+                    width: parent.width
+                    text: row.shortcut.midiDevice || ""
+                    color: Theme.textTertiary
+                    font.family: Theme.sans
+                    font.pixelSize: 11
                     elide: Text.ElideRight
                 }
             }
