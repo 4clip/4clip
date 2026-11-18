@@ -3,6 +3,7 @@
 #include "PresetHistory.h"
 #include "Project.h"
 
+#include <QHash>
 #include <QObject>
 #include <QString>
 #include <QTimer>
@@ -62,6 +63,12 @@ public:
     // Salva no arquivo atual; false se o preset ainda não tem arquivo (use saveAs).
     Q_INVOKABLE bool save();
     Q_INVOKABLE bool saveAs(const QString &path, const QString &name, const QString &description);
+    // Salvar como, com as mídias já copiadas (MediaPackController): `packed` leva cada caminho
+    // original ao empacotado. Vale também para os próximos salvamentos (o automático incluso)
+    // neste mesmo arquivo, até abrir outro: eles guardam os caminhos empacotados sem copiar
+    // nada. Um "Salvar como" para outro arquivo grava os caminhos originais.
+    bool saveAsPacked(const QString &path, const QString &name, const QString &description,
+                      const QHash<QString, QString> &packed);
     Q_INVOKABLE bool openPreset(const QString &path);
     Q_INVOKABLE void newFromTemplate(const QString &key);
     Q_INVOKABLE void setAutoOpen(const QString &path, bool on);
@@ -70,7 +77,8 @@ public:
     // nenhum abre. É a mesma marca do "Abrir ao iniciar" da tela de presets.
     Q_INVOKABLE void setOpenLastAtStartup(bool on);
     Q_INVOKABLE void forget(const QString &path);
-    // [{inputName, file}] dos arquivos que o preset usa e não existem mais.
+    // [{inputName, number, file, fileName, folder}] dos arquivos que o preset usa e não existem
+    // mais. number: posição do input na grade (1 = primeiro).
     Q_INVOKABLE QVariantList missingFiles(const QString &path) const;
     // Caminho livre para salvar um preset com esse nome dentro da pasta.
     Q_INVOKABLE QString suggestedPath(const QString &folder, const QString &name) const;
@@ -79,6 +87,8 @@ public:
     Q_INVOKABLE QString localPath(const QUrl &url) const;
 
     void retranslate() { emit templatesChanged(); }
+    // Um .take dos recentes mudou no disco (Localizar…): a lista e os selos são relidos.
+    void refresh() { emit recentChanged(); }
 
 signals:
     void currentPathChanged();
@@ -98,6 +108,7 @@ private:
 
     bool write(const QString &path, const Project &project, SaveOrigin origin = SaveOrigin::Operator);
     void setCurrentPath(const QString &path);
+    void forgetPacked();
     void autosaveNow();
     QString lastPresetPath() const;
     QString validAutoOpen() const;
@@ -107,6 +118,9 @@ private:
     Hooks m_hooks;
     QString m_currentPath;
     QTimer m_autosaveTimer;
+    // Caminho original → empacotado, só para gravar em m_packedPath (o .take empacotado).
+    QHash<QString, QString> m_packed;
+    QString m_packedPath;
 };
 
 } // namespace take

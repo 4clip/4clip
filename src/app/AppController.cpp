@@ -17,6 +17,8 @@
 #include "Logging.h"
 #include "OutputController.h"
 #include "MediaController.h"
+#include "MediaPackController.h"
+#include "MissingMediaController.h"
 #include "MultiviewController.h"
 #include "OnAirWatch.h"
 #include "OutputHealth.h"
@@ -123,6 +125,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     m_videoSettings = new VideoSettingsController({engine, m_inputs, m_onAir}, this);
     connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
     createPreferences();
+    createPresetMedia(engine);
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
     m_api = new ApiController({m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media}},
@@ -260,6 +263,16 @@ void AppController::createPreferences()
     m_sleepInhibitor = makeSystemSleepInhibitor();
     m_preferences = new AppPreferencesController(
         {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault()}, this);
+}
+
+// Localizar… (arquivos movidos) e empacotar mídias, em volta dos presets.
+void AppController::createPresetMedia(Engine *engine)
+{
+    m_missingMedia = new MissingMediaController(
+        {engine, m_inputs, m_presets, m_switcher, m_overlays, [this] { return m_preferences->mediaFolder(); }}, this);
+    m_mediaPack = new MediaPackController({m_presets, [this] { return currentProject(); }, {}}, this);
+    connect(m_missingMedia, &MissingMediaController::failed, this, &AppController::showError);
+    connect(m_mediaPack, &MediaPackController::failed, this, &AppController::showError);
 }
 
 // Plugins (Configurações › Plugins). Os do Take entram pelo main (registerBuiltinPlugins).

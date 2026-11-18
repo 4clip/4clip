@@ -1,41 +1,35 @@
 #include "MissingMedia.h"
 
+#include "MediaPaths.h"
+
 #include <QFileInfo>
 
 namespace take {
 namespace MissingMedia {
 
-namespace {
-
-const QString FileKey = QStringLiteral("file");
-
-// Caminhos que o input usa: "file" e, nas listas, o "file" de cada item.
-QStringList filesOf(const Input &input)
-{
-    QStringList files;
-    const QString file = input.settings.value(FileKey).toString();
-    if (!file.isEmpty())
-        files.append(file);
-    for (const QVariant &item : input.settings.value(QStringLiteral("items")).toList()) {
-        const QString itemFile = item.toMap().value(FileKey).toString();
-        if (!itemFile.isEmpty())
-            files.append(itemFile);
-    }
-    return files;
-}
-
-} // namespace
-
-QList<MissingFile> find(const Project &project)
+QList<MissingFile> find(const QList<Input> &inputs)
 {
     QList<MissingFile> missing;
-    for (const Input &input : project.inputs) {
-        for (const QString &file : filesOf(input)) {
+    for (const Input &input : inputs) {
+        for (const QString &file : MediaPaths::filesOf(input)) {
             if (!QFileInfo::exists(file))
                 missing.append({input.id, input.name, file});
         }
     }
     return missing;
+}
+
+QList<MissingFile> find(const Project &project)
+{
+    return find(project.inputs);
+}
+
+int countIn(const Input &input)
+{
+    int count = 0;
+    for (const QString &file : MediaPaths::filesOf(input))
+        count += QFileInfo::exists(file) ? 0 : 1;
+    return count;
 }
 
 } // namespace MissingMedia

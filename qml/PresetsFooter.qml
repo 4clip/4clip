@@ -1,21 +1,44 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Dialogs
 import QtQuick.Layouts
 
-// Rodapé da tela de presets: arquivos faltando do preset escolhido, "abrir ao iniciar"
-// e o botão de abrir.
+// Rodapé da tela de presets: arquivos faltando do preset escolhido (cada um com "Localizar…"),
+// "abrir ao iniciar" e o botão de abrir.
 Rectangle {
     id: footer
 
     property var preset: null
     readonly property var missing: preset ? App.presets.missingFiles(preset.path) : []
+    readonly property int shownMissing: 3
+    // Último "Localizar…" e de qual preset ele é (a seleção pode mudar depois).
+    property var result: ({})
+    property string resultPath: ""
+    property string locatingFile: ""
     signal openRequested
 
     implicitHeight: content.implicitHeight + 32
     color: Theme.panel
 
+    function apply(missingFile, chosenUrl) {
+        resultPath = preset.path
+        result = App.missingMedia.locateInPreset(preset.path, missingFile, chosenUrl)
+    }
+
+    function locate(file) {
+        locatingFile = file
+        picker.currentFolder = App.missingMedia.startFolder(preset.path)
+        picker.open()
+    }
+
     Rectangle { width: parent.width; height: 1; color: Theme.panelBorder }
+
+    FileDialog {
+        id: picker
+        title: qsTr("Localizar arquivo")
+        onAccepted: footer.apply(footer.locatingFile, selectedFile)
+    }
 
     ColumnLayout {
         id: content
@@ -26,18 +49,29 @@ Rectangle {
         anchors.rightMargin: 24
         spacing: 12
 
-        // Etapa futura: "Localizar…" para apontar o arquivo novo de cada input.
         Repeater {
-            model: footer.missing.slice(0, 3)
-            Text {
+            model: footer.missing.slice(0, footer.shownMissing)
+            MissingFileNotice {
                 required property var modelData
                 Layout.fillWidth: true
-                text: qsTr("Arquivo faltando em “%1”: %2").arg(modelData.inputName).arg(modelData.file)
-                color: Theme.warning
-                font.family: Theme.sans
-                font.pixelSize: 12
-                elide: Text.ElideMiddle
+                title: qsTr("Input faltando: %1 · %2").arg(modelData.number).arg(modelData.inputName)
+                fileName: modelData.fileName
+                folder: modelData.folder
+                onLocateRequested: footer.locate(modelData.file)
             }
+        }
+        Text {
+            visible: footer.missing.length > footer.shownMissing
+            text: qsTr("e mais %1").arg(footer.missing.length - footer.shownMissing)
+            color: Theme.warningText
+            font.family: Theme.sans
+            font.pixelSize: 12
+        }
+
+        LocateResultNote {
+            Layout.fillWidth: true
+            result: !!footer.preset && footer.resultPath === footer.preset.path ? footer.result : ({})
+            savedText: qsTr("O preset já foi atualizado com o caminho novo.")
         }
 
         RowLayout {
@@ -78,7 +112,7 @@ Rectangle {
 
             TButton {
                 implicitHeight: 40
-                text: qsTr("Abrir preset")
+                text: footer.missing.length > 0 ? qsTr("Abrir mesmo assim") : qsTr("Abrir preset")
                 enabled: !!footer.preset
                 fill: Theme.primary
                 stroke: Theme.primary

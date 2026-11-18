@@ -31,6 +31,8 @@ class InputsController;
 class LanguageController;
 class OutputController;
 class MediaController;
+class MediaPackController;
+class MissingMediaController;
 class MultiviewController;
 class OnAirWatch;
 class OutputHealth;
@@ -72,6 +74,7 @@ class WorkspaceController;
 //   App.thumbnails miniaturas desenhadas pelo QML (ThumbnailView.host)
 //   App.api       API por WebSocket e HTTP (servidores, token, clientes conectados)
 //   App.webhooks  webhooks: cadastro, entregas recentes, teste (Configurações › Webhooks)
+//   App.presets / App.missingMedia / App.mediaPack  presets, Localizar… e empacotar mídias
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
 {
@@ -98,6 +101,8 @@ class AppController : public QObject
     Q_MOC_INCLUDE("MultiviewController.h")
     Q_MOC_INCLUDE("OverlayController.h")
     Q_MOC_INCLUDE("MediaController.h")
+    Q_MOC_INCLUDE("MediaPackController.h")
+    Q_MOC_INCLUDE("MissingMediaController.h")
     Q_MOC_INCLUDE("OutputHealth.h")
     Q_MOC_INCLUDE("PerformanceStats.h")
     Q_MOC_INCLUDE("ProgramLoudness.h")
@@ -142,6 +147,8 @@ class AppController : public QObject
     Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
     Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
     Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
+    Q_PROPERTY(take::MissingMediaController *missingMedia READ missingMedia CONSTANT)
+    Q_PROPERTY(take::MediaPackController *mediaPack READ mediaPack CONSTANT)
     Q_PROPERTY(take::PluginRegistry *plugins READ plugins CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
@@ -201,6 +208,8 @@ public:
     WorkspaceController *workspace() const { return m_workspace; }
     ShortcutController *shortcuts() const { return m_shortcuts; }
     PresetsController *presets() const { return m_presets; }
+    MissingMediaController *missingMedia() const { return m_missingMedia; }
+    MediaPackController *mediaPack() const { return m_mediaPack; }
     PluginRegistry *plugins() const { return m_plugins; }
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
@@ -229,6 +238,7 @@ private:
     void createPlugins(Engine *engine);
     void createWebhooks(Engine *engine);
     void createPreferences();
+    void createPresetMedia(Engine *engine);
     QList<InputId> inputsOnAir() const;
 
     QPointer<Engine> m_engine;
@@ -258,6 +268,8 @@ private:
     WorkspaceController *m_workspace = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;
+    MissingMediaController *m_missingMedia = nullptr;
+    MediaPackController *m_mediaPack = nullptr;
     PluginRegistry *m_plugins = nullptr;
     LanguageController *m_language = nullptr;
     ShortcutRunner *m_shortcutRunner = nullptr;

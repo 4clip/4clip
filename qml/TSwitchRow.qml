@@ -11,6 +11,9 @@ Rectangle {
     property string info: ""
     property string status: ""
     property bool statusIsWarning: false
+    // Estado em fonte mono (contagens e tamanhos, como o "empacotar mídias" do mockup).
+    property bool statusMono: false
+    property color statusColor: statusIsWarning ? Theme.warning : Theme.textSecondary
     property bool checked: false
     signal toggled(bool checked)
 
@@ -53,8 +56,8 @@ Rectangle {
                 Layout.fillWidth: true
                 visible: row.status.length > 0
                 text: row.status
-                color: row.statusIsWarning ? Theme.warning : Theme.textSecondary
-                font.family: Theme.sans
+                color: row.statusColor
+                font.family: row.statusMono ? Theme.mono : Theme.sans
                 font.pixelSize: 12
                 wrapMode: Text.WordWrap
             }

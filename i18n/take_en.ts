@@ -1509,23 +1509,33 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>InputCard</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="90"/>
+        <location filename="../qml/InputCard.qml" line="91"/>
         <source>Mandar %1 ao preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="91"/>
+        <location filename="../qml/InputCard.qml" line="92"/>
         <source>Duplo clique leva ao ar. Cmd ou Shift-clique seleciona; arraste para reordenar ou para uma aba.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="165"/>
+        <location filename="../qml/InputCard.qml" line="166"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="165"/>
+        <location filename="../qml/InputCard.qml" line="166"/>
         <source>PREVIEW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCard.qml" line="188"/>
+        <source>⚠ ARQUIVO FALTANDO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCard.qml" line="188"/>
+        <source>⚠ %1 ARQUIVOS FALTANDO</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1676,6 +1686,24 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>InputMissingFiles</name>
+    <message>
+        <location filename="../qml/InputMissingFiles.qml" line="42"/>
+        <source>Localizar arquivo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputMissingFiles.qml" line="56"/>
+        <source>Arquivo faltando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputMissingFiles.qml" line="71"/>
+        <source>O input já usa o arquivo novo; salve o preset para guardar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>InputsPanel</name>
     <message>
         <location filename="../qml/InputsPanel.qml" line="35"/>
@@ -1763,6 +1791,49 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/LayersTab.qml" line="223"/>
         <source>+ Adicionar camada</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LocateResultNote</name>
+    <message>
+        <location filename="../qml/LocateResultNote.qml" line="49"/>
+        <source>Encontrado em %1, com outro nome: confira se é o arquivo certo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LocateResultNote.qml" line="50"/>
+        <source>Encontrado em %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LocateResultNote.qml" line="55"/>
+        <source>Mais 1 arquivo faltando foi achado junto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LocateResultNote.qml" line="56"/>
+        <source>Mais %1 arquivos faltando foram achados junto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LocateResultNote.qml" line="61"/>
+        <source>Um input trocado está no ar: o arquivo novo entra quando ele sair do ar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LocateResultNote.qml" line="62"/>
+        <source>%1 inputs trocados estão no ar: o arquivo novo entra quando eles saírem do ar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LocateResultNote.qml" line="65"/>
+        <source>Esse arquivo é de outro tipo (por exemplo, imagem no lugar de vídeo). Escolha o arquivo certo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LocateResultNote.qml" line="66"/>
+        <source>Esse arquivo não existe mais. Escolha outro.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2040,6 +2111,77 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>MediaPackProgress</name>
+    <message>
+        <location filename="../qml/MediaPackProgress.qml" line="12"/>
+        <source>Copiando mídias… %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackProgress.qml" line="25"/>
+        <source>Progresso da cópia das mídias</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackProgress.qml" line="36"/>
+        <source>Cancelar cópia</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MediaPackRow</name>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="23"/>
+        <source>Empacotar mídias junto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="24"/>
+        <source>Copia vídeos e imagens para a pasta do preset. Bom para levar o evento num pendrive ou para outro computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="37"/>
+        <source>1 arquivo faltando fica de fora da cópia.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="38"/>
+        <source>%1 arquivos faltando ficam de fora da cópia.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="47"/>
+        <source>Este preset não usa vídeos, imagens nem PDFs para empacotar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="49"/>
+        <source>Sem espaço: cerca de %1 de mídias e só %2 livres no disco.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="51"/>
+        <source>1 arquivo · cerca de %1 · %2 livres no disco</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="52"/>
+        <source>%1 arquivos · cerca de %2 · %3 livres no disco</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="53"/>
+        <source>Desligado: o preset guarda só o caminho de 1 arquivo (cerca de %1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaPackRow.qml" line="54"/>
+        <source>Desligado: o preset guarda só o caminho dos %1 arquivos (cerca de %2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>MediaTransport</name>
     <message>
         <location filename="../qml/MediaTransport.qml" line="112"/>
@@ -2192,6 +2334,24 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="121"/>
         <source>tela cheia</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MissingFileNotice</name>
+    <message>
+        <location filename="../qml/MissingFileNotice.qml" line="52"/>
+        <source>O arquivo %1 não está mais em %2. Ele foi movido ou apagado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MissingFileNotice.qml" line="63"/>
+        <source>Localizar…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MissingFileNotice.qml" line="64"/>
+        <source>Escolher onde está %1 agora</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2929,131 +3089,126 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="13"/>
+        <location filename="../qml/PresetContents.qml" line="21"/>
         <source>Inputs e configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="14"/>
+        <location filename="../qml/PresetContents.qml" line="22"/>
         <source>Inputs, cores, posição, áudio, camadas e gatilhos. Sempre incluído.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="20"/>
+        <location filename="../qml/PresetContents.qml" line="29"/>
         <source>Abas e mixer de áudio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="21"/>
+        <location filename="../qml/PresetContents.qml" line="30"/>
         <source>Abas de inputs e canais do mixer. Sempre incluído.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="29"/>
+        <location filename="../qml/PresetContents.qml" line="39"/>
         <source>Transmissão e destinos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="35"/>
+        <location filename="../qml/PresetContents.qml" line="46"/>
         <source>Atalhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="41"/>
+        <location filename="../qml/PresetContents.qml" line="53"/>
         <source>Layout do multiview</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/PresetContents.qml" line="48"/>
-        <source>Empacotar mídias junto</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/PresetContents.qml" line="49"/>
-        <source>Copia vídeos e imagens para a pasta do preset, para levar o culto num pendrive.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>PresetSaveDialog</name>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="42"/>
-        <location filename="../qml/PresetSaveDialog.qml" line="108"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="60"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="129"/>
         <source>Pasta do preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="48"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="66"/>
         <source>Salvar preset como</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="51"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="69"/>
         <source>Preset do Take (*.take)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="66"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="84"/>
         <source>Salvar preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="67"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="85"/>
         <source>Guarda inputs, abas e configurações para usar no próximo culto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="90"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="111"/>
         <source>Nome do preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="96"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="117"/>
         <source>Pasta</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="98"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="119"/>
         <source>Já existe um preset com esse nome nesta pasta. Salvar vai substituí-lo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="112"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="133"/>
         <source>Escolher…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="120"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="141"/>
         <source>Descrição (opcional)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="124"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="145"/>
         <source>Ex.: 3 câmeras, transmite no YouTube</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="132"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="160"/>
         <source>Salvar automaticamente a cada 5 min</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="133"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="161"/>
         <source>Se o computador desligar no meio do culto, você perde no máximo 5 minutos de ajustes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="158"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="186"/>
+        <source>%1 (pasta com mídias)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetSaveDialog.qml" line="195"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="162"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="200"/>
         <source>Salvar como…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="166"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="206"/>
         <source>Salvar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3061,86 +3216,106 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>PresetsFooter</name>
     <message>
-        <location filename="../qml/PresetsFooter.qml" line="35"/>
-        <source>Arquivo faltando em “%1”: %2</source>
+        <location filename="../qml/PresetsFooter.qml" line="39"/>
+        <source>Localizar arquivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsFooter.qml" line="52"/>
-        <source>Nenhum preset escolhido</source>
+        <location filename="../qml/PresetsFooter.qml" line="57"/>
+        <source>Input faltando: %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsFooter.qml" line="73"/>
-        <source>Abrir este preset ao iniciar</source>
+        <location filename="../qml/PresetsFooter.qml" line="65"/>
+        <source>e mais %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/PresetsFooter.qml" line="74"/>
+        <source>O preset já foi atualizado com o caminho novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="86"/>
+        <source>Nenhum preset escolhido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="107"/>
+        <source>Abrir este preset ao iniciar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="108"/>
         <source>Útil no computador fixo da igreja: o Take já abre pronto para o culto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsFooter.qml" line="81"/>
+        <location filename="../qml/PresetsFooter.qml" line="115"/>
         <source>Abrir preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsFooter.qml" line="115"/>
+        <source>Abrir mesmo assim</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>PresetsHome</name>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="58"/>
-        <location filename="../qml/PresetsHome.qml" line="107"/>
+        <location filename="../qml/PresetsHome.qml" line="65"/>
+        <location filename="../qml/PresetsHome.qml" line="114"/>
         <source>Abrir preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="59"/>
+        <location filename="../qml/PresetsHome.qml" line="66"/>
         <source>Preset do Take (*.take)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="74"/>
+        <location filename="../qml/PresetsHome.qml" line="81"/>
         <source>Presets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="75"/>
+        <location filename="../qml/PresetsHome.qml" line="82"/>
         <source>Escolha o culto de hoje ou comece um novo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="115"/>
+        <location filename="../qml/PresetsHome.qml" line="122"/>
         <source>Buscar preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="120"/>
+        <location filename="../qml/PresetsHome.qml" line="127"/>
         <source>Aberto recentemente</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="121"/>
+        <location filename="../qml/PresetsHome.qml" line="128"/>
         <source>Nome (A–Z)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="122"/>
+        <location filename="../qml/PresetsHome.qml" line="129"/>
         <source>Mais inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="123"/>
+        <location filename="../qml/PresetsHome.qml" line="130"/>
         <source>Ordenar por</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="165"/>
+        <location filename="../qml/PresetsHome.qml" line="172"/>
         <source>Nenhum preset com “%1”. Tente outro nome ou use “Abrir arquivo…”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="166"/>
+        <location filename="../qml/PresetsHome.qml" line="173"/>
         <source>Nenhum preset salvo ainda. Comece por um modelo ao lado e use “Salvar preset” no topo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3238,7 +3413,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="142"/>
-        <location filename="../qml/PropertiesPanel.qml" line="218"/>
+        <location filename="../qml/PropertiesPanel.qml" line="225"/>
         <source>Geral</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3268,17 +3443,17 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="222"/>
+        <location filename="../qml/PropertiesPanel.qml" line="229"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="232"/>
+        <location filename="../qml/PropertiesPanel.qml" line="239"/>
         <source>Abas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="233"/>
+        <location filename="../qml/PropertiesPanel.qml" line="240"/>
         <source>Um input pode estar em várias abas.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6545,6 +6720,38 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>take::MediaCopier</name>
+    <message>
+        <location filename="../src/presets/MediaCopier.cpp" line="89"/>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::MediaCopier::Copy</name>
+    <message>
+        <location filename="../src/presets/MediaCopier.cpp" line="39"/>
+        <location filename="../src/presets/MediaCopier.cpp" line="56"/>
+        <location filename="../src/presets/MediaCopier.cpp" line="78"/>
+        <source>Não foi possível gravar %1 (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/presets/MediaCopier.cpp" line="45"/>
+        <location filename="../src/presets/MediaCopier.cpp" line="53"/>
+        <source>Não foi possível ler %1 (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::MediaPackController</name>
+    <message>
+        <location filename="../src/controllers/MediaPackController.cpp" line="63"/>
+        <source>Não há espaço para empacotar as mídias: faltam %1 no disco de destino.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>take::PluginRegistry</name>
     <message>
         <location filename="../src/plugins/host/PluginRegistry.cpp" line="61"/>
@@ -6555,18 +6762,23 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::PresetFiles</name>
     <message>
-        <location filename="../src/presets/PresetFiles.cpp" line="29"/>
+        <location filename="../src/presets/PresetFiles.cpp" line="37"/>
         <source>Preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/presets/PresetFiles.cpp" line="39"/>
+        <location filename="../src/presets/PresetFiles.cpp" line="58"/>
         <source>Não foi possível salvar o preset em %1 (%2).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/presets/PresetFiles.cpp" line="49"/>
+        <location filename="../src/presets/PresetFiles.cpp" line="68"/>
         <source>Não foi possível abrir %1 (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/presets/PresetFiles.cpp" line="140"/>
+        <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

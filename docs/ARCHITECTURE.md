@@ -23,6 +23,9 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (MediaFolder, OnAirWatch,  impedir repouso (preferências deste computador, QSettings)
    │     SleepInhibitor)
    ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
+   ├─ MissingMediaController       "Localizar…" de arquivos movidos (preset fechado ou aberto)
+   │    (OnAirSourceUpdates)       recria a fonte de input no ar só quando ele sai do ar
+   ├─ MediaPackController          empacotar mídias ao salvar (MediaPackJob, cópia em thread)
    ├─ GroupsController             abas de inputs (criar, renomear, cor, ordem, membros)
    ├─ OutputHealth                 saúde ao vivo: taxa, quadros perdidos, nível, relógio
    ├─ ProgramLoudness              LUFS do program (EBU R128) e faixa para o operador
@@ -178,6 +181,48 @@ escolher a GPU, baixa latência, impacto no computador e teste de desempenho apa
 input (`ObsDisplays`) são reapontados para a cena atual sempre que as cenas são refeitas
 (`loadProject`, input adicionado ou removido).
 
+## Presets: mídias
+
+- Campos de arquivo de um input, num lugar só: `MediaPaths` (`settings.file` de Imagem, Vídeo e
+  Slides; `file` de cada item de `settings.items` da Lista). Arquivos faltando (`MissingMedia`),
+  "Localizar…", caminhos relativos e empacotar passam todos por ele: um tipo novo que guarde
+  arquivo entra ali e ganha tudo isso.
+- **Caminhos no `.take`:** absolutos ou relativos à pasta do `.take` (`/` em qualquer sistema).
+  `PresetFiles::save` grava relativo só o que está numa pasta de mídias empacotadas logo dentro
+  da pasta do `.take` (`<qualquer nome> - mídias/`, `MediaPackPlan::isPackedMedia`: a deste preset,
+  a de outro salvo ao lado ou a de um `.take` renomeado); todo o resto fica absoluto, mesmo numa
+  subpasta comum (copiar só o `.take` para outra pasta do mesmo computador continua valendo). `PresetFiles::load` resolve os relativos contra a
+  pasta do `.take`, então o resto do Take só vê caminhos absolutos. Preset antigo (só absolutos)
+  abre igual; a versão do formato não mudou (`take: 1`).
+- **Localizar…** (`MissingMediaController`, `App.missingMedia`): valida o arquivo escolhido
+  (`MediaRelocation::compare`: existe; mesmo tipo de mídia — imagem, vídeo/áudio ou a mesma
+  extensão, como PDF; outro nome vale com aviso), troca o caminho em todos os inputs que o usam e
+  procura os outros faltando a partir do lugar novo (`MediaRelocation::plan`: mesma estrutura
+  abaixo da pasta raiz que mudou, ou o mesmo nome na pasta nova — este só para nomes que o
+  projeto não usa em pastas diferentes, para não trocar um "abertura.mp4" pelo outro). Com outro
+  nome, o detalhe da grade ("Imagem · logo.png") passa a mostrar o nome novo. Num preset da tela de presets a
+  troca é **gravada no `.take` na hora** (`PresetFiles::relocate`: edita o JSON direto com
+  `QSaveFile`, sem passar pelo `Project`, para não perder inputs de plugin ausente nem campos de
+  versões mais novas); se esse preset é o aberto, os inputs abertos mudam junto. No projeto
+  aberto (painel de propriedades; o cartão mostra "ARQUIVO FALTANDO" pelo papel `missingFiles`
+  do `InputModel`), o input é trocado no modelo e a fonte recriada no motor; o `.take` muda no
+  próximo salvamento. Um input visível agora (program, entrando numa transição, overlay ou camada
+  de um deles) não é recriado na hora (`OnAirSourceUpdates`): a Lista que toca não volta ao
+  começo; a fonte nova entra quando ele sai do ar, e a tela avisa.
+- **Empacotar mídias** (`MediaPackController`, `App.mediaPack`): `MediaPackPlan` lista as mídias
+  existentes e o destino em `<pasta do .take>/<nome do .take> - mídias/` (nome fixo, não
+  traduzido; nomes iguais de pastas diferentes ganham " (2)"; o que já está na pasta fica como
+  está; um arquivo diferente que já existe lá — de outro preset, posto à mão, de um original que
+  mudou — nunca é sobrescrito: a cópia ganha o próximo sufixo livre). O espaço livre (`QStorageInfo`, injetável nos testes) é conferido antes. `MediaPackJob`
+  roda o `MediaCopier` numa `QThread`: cada arquivo vai para `.part` e só é renomeado inteiro
+  (troca atômica), com a data do original; cópia com mesmo tamanho e data (folga de 2 s, do FAT32
+  dos pendrives) não é refeita. Cancelar ou erro no meio
+  não grava o `.take`; no fim, `PresetsController::saveAsPacked` grava com os caminhos
+  empacotados (relativos). O mapa original → empacotado vale só para os próximos salvamentos
+  nesse mesmo `.take` (o automático incluso), que nunca copiam nada; um "Salvar como" comum para
+  outro arquivo grava os originais, e abrir outro preset esquece o mapa. O projeto
+  aberto continua usando os originais (nada é recriado no motor no meio do evento).
+
 ## Atalhos de teclado
 
 Uso para o operador: [ATALHOS.md](ATALHOS.md).
@@ -230,7 +275,7 @@ as camadas e os gatilhos que o usavam.
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
-4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando), "Salvar preset" e Cmd+S, salvamento automático a cada 5 min. Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações, teste de desempenho, "Localizar…" para arquivos movidos e empacotar mídias.
+4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). Falta: MultiCorder (ISO) e replay, login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações, teste de desempenho.
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Falta `hymn.changed`/`bible.changed` (o contrato de plugins ainda não publica eventos). Falta: obs-websocket v5 (porta 4455), permissões por token, pareamento do app mobile (QR).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 

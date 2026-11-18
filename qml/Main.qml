@@ -244,6 +244,9 @@ ApplicationWindow {
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
     //   --open=confirm-stop (confirmação de parar a gravação)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
+    //   --open=save-preset:pack (Salvar preset com "Empacotar mídias junto" ligado)
+    //   --open=presets-locate:<arquivo faltando>|<arquivo novo> (tela de presets depois do
+    //   "Localizar…" no preset escolhido, sem o seletor de arquivo)
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
@@ -274,6 +277,15 @@ ApplicationWindow {
                 presetsHome.open()
             else if (argument === "--open=save-preset")
                 saveDialog.openForCurrent()
+            else if (argument === "--open=save-preset:pack") {
+                saveDialog.openForCurrent()
+                saveDialog.pack = true
+            }
+            else if (argument.startsWith("--open=presets-locate:")) {
+                const files = argument.substring("--open=presets-locate:".length).split("|")
+                presetsHome.open()
+                presetsHome.locate(files[0], Qt.resolvedUrl("file://" + files[1]))
+            }
             else if (argument === "--open=rundown")
                 inputsPanel.view = "rundown"
             else if (argument.startsWith("--open=group:"))

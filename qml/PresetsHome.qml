@@ -45,6 +45,13 @@ Popup {
             close()
     }
 
+    // "Localizar…" já com o arquivo escolhido, no preset selecionado (capturas: --open=presets-locate).
+    function locate(missingFile, chosenUrl) {
+        if (!selected && App.presets.recent.length > 0)
+            selectedPath = App.presets.recent[0].path
+        footer.apply(missingFile, chosenUrl)
+    }
+
     function startFrom(key) {
         App.presets.newFromTemplate(key)
         close()
@@ -171,6 +178,7 @@ Popup {
                 }
 
                 PresetsFooter {
+                    id: footer
                     Layout.fillWidth: true
                     preset: home.selected
                     onOpenRequested: home.openPath(home.selectedPath)

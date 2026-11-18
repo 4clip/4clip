@@ -17,8 +17,11 @@ struct MissingFile
 
 namespace MissingMedia {
 
-// Arquivos de imagem, vídeo, slides e itens de lista do projeto que não existem.
+// Arquivos de imagem, vídeo, slides e itens de lista que não existem (ver MediaPaths).
+QList<MissingFile> find(const QList<Input> &inputs);
 QList<MissingFile> find(const Project &project);
+// Quantos arquivos do input não existem.
+int countIn(const Input &input);
 
 } // namespace MissingMedia
 } // namespace take

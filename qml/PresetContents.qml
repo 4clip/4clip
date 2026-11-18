@@ -8,46 +8,51 @@ FormSection {
 
     title: qsTr("O que o preset guarda")
 
-    TSwitchRow {
+    // Duas colunas, como no mockup: o "Empacotar mídias" logo abaixo continua à vista.
+    GridLayout {
         Layout.fillWidth: true
-        title: qsTr("Inputs e configurações")
-        info: qsTr("Inputs, cores, posição, áudio, camadas e gatilhos. Sempre incluído.")
-        checked: true
-        enabled: false
-    }
-    TSwitchRow {
-        Layout.fillWidth: true
-        title: qsTr("Abas e mixer de áudio")
-        info: qsTr("Abas de inputs e canais do mixer. Sempre incluído.")
-        checked: true
-        enabled: false
-    }
-    // Etapa 4 (transmissão, atalhos, multiview) e etapa 5 (webhooks): entram no preset
-    // junto com as telas deles.
-    TSwitchRow {
-        Layout.fillWidth: true
-        title: qsTr("Transmissão e destinos")
-        enabled: false
-        opacity: 0.45
-    }
-    TSwitchRow {
-        Layout.fillWidth: true
-        title: qsTr("Atalhos")
-        enabled: false
-        opacity: 0.45
-    }
-    TSwitchRow {
-        Layout.fillWidth: true
-        title: qsTr("Layout do multiview")
-        enabled: false
-        opacity: 0.45
-    }
-    // Etapa futura: copiar vídeos e imagens para a pasta do preset (levar num pendrive).
-    TSwitchRow {
-        Layout.fillWidth: true
-        title: qsTr("Empacotar mídias junto")
-        info: qsTr("Copia vídeos e imagens para a pasta do preset, para levar o culto num pendrive.")
-        enabled: false
-        opacity: 0.45
+        columns: 2
+        columnSpacing: 8
+        rowSpacing: 8
+
+        TSwitchRow {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            title: qsTr("Inputs e configurações")
+            info: qsTr("Inputs, cores, posição, áudio, camadas e gatilhos. Sempre incluído.")
+            checked: true
+            enabled: false
+        }
+        TSwitchRow {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            title: qsTr("Abas e mixer de áudio")
+            info: qsTr("Abas de inputs e canais do mixer. Sempre incluído.")
+            checked: true
+            enabled: false
+        }
+        // Etapa 4 (transmissão, atalhos, multiview) e etapa 5 (webhooks): entram no preset
+        // junto com as telas deles.
+        TSwitchRow {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            title: qsTr("Transmissão e destinos")
+            enabled: false
+            opacity: 0.45
+        }
+        TSwitchRow {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            title: qsTr("Atalhos")
+            enabled: false
+            opacity: 0.45
+        }
+        TSwitchRow {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            title: qsTr("Layout do multiview")
+            enabled: false
+            opacity: 0.45
+        }
     }
 }

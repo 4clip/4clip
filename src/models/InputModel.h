@@ -38,6 +38,7 @@ public:
         MediaStateRole,    // valor de MediaState
         FrameRole,         // input de plugin: URL do quadro desenhado pelo plugin ("" = ainda nenhum)
         PluginStatusRole,  // input de plugin: linha curta para o cartão ("Hino 15 · 2/6")
+        MissingFilesRole,  // quantos arquivos do input não existem no disco (movidos ou apagados)
     };
 
     explicit InputModel(QObject *parent = nullptr);
@@ -89,6 +90,10 @@ private:
     QHash<InputId, MediaStatus> m_media;
     QHash<InputId, QString> m_frames;
     QHash<InputId, QString> m_pluginStatus;
+    // Conferido no disco quando o input entra ou muda, não a cada leitura do QML.
+    QHash<InputId, int> m_missingFiles;
+
+    void checkFiles(const Input &input);
 };
 
 } // namespace take

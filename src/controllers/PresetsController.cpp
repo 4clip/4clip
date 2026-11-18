@@ -1,6 +1,7 @@
 #include "PresetsController.h"
 
 #include "Logging.h"
+#include "MediaPaths.h"
 #include "MissingMedia.h"
 #include "PresetFiles.h"
 #include "ProjectTemplates.h"
@@ -9,6 +10,7 @@
 #include <QLocale>
 #include <QUrl>
 
+#include <algorithm>
 #include <utility>
 
 namespace take {
@@ -104,6 +106,22 @@ bool PresetsController::saveAs(const QString &path, const QString &name, const Q
     return true;
 }
 
+bool PresetsController::saveAsPacked(const QString &path, const QString &name, const QString &description,
+                                     const QHash<QString, QString> &packed)
+{
+    const QHash<QString, QString> before = m_packed;
+    const QString beforePath = m_packedPath;
+    if (m_packedPath != path)
+        m_packed.clear();
+    m_packed.insert(packed);
+    m_packedPath = path;
+    if (saveAs(path, name, description))
+        return true;
+    m_packed = before;
+    m_packedPath = beforePath;
+    return false;
+}
+
 bool PresetsController::openPreset(const QString &path)
 {
     Project project;
@@ -113,6 +131,7 @@ bool PresetsController::openPreset(const QString &path)
         emit failed(error);
         return false;
     }
+    forgetPacked();
     m_hooks.open(project);
     for (const QString &warning : std::as_const(warnings))
         emit failed(warning);
@@ -126,6 +145,7 @@ bool PresetsController::openPreset(const QString &path)
 
 void PresetsController::newFromTemplate(const QString &key)
 {
+    forgetPacked();
     m_hooks.open(ProjectTemplates::create(key));
     setCurrentPath({});
 }
@@ -201,8 +221,14 @@ QVariantList PresetsController::missingFiles(const QString &path) const
     if (!PresetFiles::load(path, &project, &error))
         return list;
     for (const MissingFile &missing : MissingMedia::find(project)) {
+        const auto row = std::find_if(project.inputs.cbegin(), project.inputs.cend(),
+                                      [&missing](const Input &input) { return input.id == missing.input; });
+        const QFileInfo file(missing.file);
         list.append(QVariantMap{{QStringLiteral("inputName"), missing.inputName},
-                                {QStringLiteral("file"), missing.file}});
+                                {QStringLiteral("number"), int(row - project.inputs.cbegin()) + 1},
+                                {QStringLiteral("file"), missing.file},
+                                {QStringLiteral("fileName"), file.fileName()},
+                                {QStringLiteral("folder"), file.path()}});
     }
     return list;
 }
@@ -224,8 +250,12 @@ QString PresetsController::localPath(const QUrl &url) const
 
 bool PresetsController::write(const QString &path, const Project &project, SaveOrigin origin)
 {
+    Project stored = project;
+    // As cópias empacotadas valem só para o .take que foi empacotado.
+    if (path == m_packedPath)
+        MediaPaths::mapFiles(stored.inputs, [this](const QString &file) { return m_packed.value(file, file); });
     QString error;
-    if (!PresetFiles::save(path, project, &error)) {
+    if (!PresetFiles::save(path, stored, &error)) {
         emit failed(error);
         return false;
     }
@@ -234,6 +264,12 @@ bool PresetsController::write(const QString &path, const Project &project, SaveO
     emit recentChanged();
     emit saved(path, origin == SaveOrigin::Autosave);
     return true;
+}
+
+void PresetsController::forgetPacked()
+{
+    m_packed.clear();
+    m_packedPath.clear();
 }
 
 void PresetsController::setCurrentPath(const QString &path)

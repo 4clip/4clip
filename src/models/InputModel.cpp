@@ -1,5 +1,7 @@
 #include "InputModel.h"
 
+#include "MissingMedia.h"
+
 #include <QUrl>
 
 #include <algorithm>
@@ -51,6 +53,7 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case MediaStateRole: return m_media.value(input.id).state;
     case FrameRole: return frameUrl(m_frames.value(input.id));
     case PluginStatusRole: return m_pluginStatus.value(input.id);
+    case MissingFilesRole: return m_missingFiles.value(input.id);
     default: return {};
     }
 }
@@ -75,6 +78,7 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {MediaStateRole, "mediaState"},
         {FrameRole, "frame"},
         {PluginStatusRole, "pluginStatus"},
+        {MissingFilesRole, "missingFiles"},
     };
 }
 
@@ -86,7 +90,10 @@ void InputModel::setInputs(QList<Input> inputs)
     m_media.clear();
     m_frames.clear();
     m_pluginStatus.clear();
+    m_missingFiles.clear();
     m_inputs = std::move(inputs);
+    for (const Input &input : std::as_const(m_inputs))
+        checkFiles(input);
     endResetModel();
     if (countChanges)
         emit countChanged();
@@ -97,6 +104,7 @@ void InputModel::append(const Input &input)
     const int row = count();
     beginInsertRows({}, row, row);
     m_inputs.append(input);
+    checkFiles(input);
     endInsertRows();
     emit countChanged();
 }
@@ -107,6 +115,7 @@ bool InputModel::replace(const Input &input)
     if (row < 0)
         return false;
     m_inputs[row] = input;
+    checkFiles(input);
     const QModelIndex changed = index(row);
     emit dataChanged(changed, changed);
     return true;
@@ -122,6 +131,7 @@ bool InputModel::remove(InputId id)
     m_media.remove(id);
     m_frames.remove(id);
     m_pluginStatus.remove(id);
+    m_missingFiles.remove(id);
     m_inputs.removeAt(row);
     endRemoveRows();
     // Os inputs depois do removido sobem uma posição: o número da grade muda.
@@ -220,6 +230,15 @@ void InputModel::setPluginStatus(InputId id, const QString &status)
     m_pluginStatus.insert(id, status);
     const QModelIndex changed = index(row);
     emit dataChanged(changed, changed, {PluginStatusRole});
+}
+
+void InputModel::checkFiles(const Input &input)
+{
+    const int missing = MissingMedia::countIn(input);
+    if (missing > 0)
+        m_missingFiles.insert(input.id, missing);
+    else
+        m_missingFiles.remove(input.id);
 }
 
 QVariantMap InputModel::get(int inputId) const

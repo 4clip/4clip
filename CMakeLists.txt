@@ -102,7 +102,11 @@ qt_add_qml_module(takeui
         qml/PresetsStart.qml
         qml/SettingsDialog.qml
         qml/SettingsGeneralPage.qml
+        qml/LocateResultNote.qml
         qml/MediaFolderField.qml
+        qml/MediaPackProgress.qml
+        qml/MediaPackRow.qml
+        qml/MissingFileNotice.qml
         qml/SettingsNav.qml
         qml/SettingsCard.qml
         qml/SettingsPageHeader.qml
@@ -163,6 +167,7 @@ qt_add_qml_module(takeui
         qml/TabsList.qml
         qml/TabsPage.qml
         qml/InputGrid.qml
+        qml/InputMissingFiles.qml
         qml/MonitorsArea.qml
         qml/SplitHandleBar.qml
         qml/TBarControl.qml
@@ -254,6 +259,10 @@ qt_add_qml_module(takeui
         src/platform/SleepInhibitor.h
         src/platform/SystemSecretStore.cpp
         src/platform/SystemSecretStore.h
+        src/core/MediaPaths.cpp
+        src/core/MediaPaths.h
+        src/core/MediaRelocation.cpp
+        src/core/MediaRelocation.h
         src/core/MissingMedia.cpp
         src/core/MissingMedia.h
         src/core/Multiview.cpp
@@ -270,6 +279,12 @@ qt_add_qml_module(takeui
         src/core/ProjectSerializer.h
         src/core/ProjectTemplates.cpp
         src/core/ProjectTemplates.h
+        src/presets/MediaCopier.cpp
+        src/presets/MediaCopier.h
+        src/presets/MediaPackJob.cpp
+        src/presets/MediaPackJob.h
+        src/presets/MediaPackPlan.cpp
+        src/presets/MediaPackPlan.h
         src/presets/PresetFiles.cpp
         src/presets/PresetFiles.h
         src/presets/PresetHistory.cpp
@@ -375,6 +390,12 @@ qt_add_qml_module(takeui
         src/controllers/AppPreferencesController.h
         src/controllers/MediaFolder.cpp
         src/controllers/MediaFolder.h
+        src/controllers/MediaPackController.cpp
+        src/controllers/MediaPackController.h
+        src/controllers/MissingMediaController.cpp
+        src/controllers/MissingMediaController.h
+        src/controllers/OnAirSourceUpdates.cpp
+        src/controllers/OnAirSourceUpdates.h
         src/controllers/OnAirWatch.cpp
         src/controllers/OnAirWatch.h
         src/controllers/VideoSettingsController.cpp

@@ -4,7 +4,7 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // Diálogo "Salvar preset" (casca C do design/STYLE.md, 720×620): nome, pasta, descrição,
-// o que o preset guarda e salvamento automático.
+// o que o preset guarda, empacotar mídias (cópia com progresso) e salvamento automático.
 Popup {
     id: dialog
 
@@ -12,6 +12,11 @@ Popup {
     readonly property string name: nameField.text.trim()
     readonly property string targetPath: App.presets.suggestedPath(folder, name.length > 0 ? name : App.projectName)
     readonly property bool replaces: targetPath !== App.presets.currentPath && App.presets.exists(targetPath)
+    property bool pack: false
+    // Contagem e tamanhos das mídias: relidos ao abrir e quando o destino muda.
+    property var packInfo: ({})
+    onTargetPathChanged: refreshPack()
+    function refreshPack() { packInfo = App.mediaPack.info(targetPath) }
 
     modal: true
     dim: true
@@ -19,19 +24,32 @@ Popup {
     anchors.centerIn: Overlay.overlay
     width: Math.min(720, (parent ? parent.width : 720) - 48)
     height: Math.min(620, (parent ? parent.height : 620) - 48)
-    closePolicy: Popup.CloseOnEscape
+    // Enquanto copia, só o "Cancelar cópia" fecha o caminho.
+    closePolicy: App.mediaPack.busy ? Popup.NoAutoClose : Popup.CloseOnEscape
 
     function openForCurrent() {
         const current = App.presets.currentPath
         folder = current.length > 0 ? current.substring(0, current.lastIndexOf("/")) : App.presets.defaultFolder
         nameField.text = App.projectName
         descriptionField.text = App.projectDescription
+        pack = false
+        refreshPack()
         open()
     }
 
     function saveTo(path) {
-        if (App.presets.saveAs(path, name, descriptionField.text))
+        if (pack)
+            App.mediaPack.saveAs(path, name, descriptionField.text)
+        else if (App.presets.saveAs(path, name, descriptionField.text))
             close()
+    }
+
+    Connections {
+        target: App.mediaPack
+        function onFinished(saved) {
+            if (saved)
+                dialog.close()
+        }
     }
 
     ModalTracker { watched: dialog }
@@ -65,6 +83,7 @@ Popup {
             Layout.fillWidth: true
             title: qsTr("Salvar preset")
             subtitle: qsTr("Guarda inputs, abas e configurações para usar no próximo culto")
+            enabled: !App.mediaPack.busy
             onCloseRequested: dialog.close()
         }
 
@@ -84,6 +103,8 @@ Popup {
                 y: 20
                 width: parent.width - 40
                 spacing: 18
+                // Enquanto copia, nome, pasta e descrição ficam como estavam ao clicar Salvar.
+                enabled: !App.mediaPack.busy
 
                 FormField {
                     Layout.fillWidth: true
@@ -127,6 +148,13 @@ Popup {
 
                 PresetContents { Layout.fillWidth: true }
 
+                MediaPackRow {
+                    Layout.fillWidth: true
+                    pack: dialog.packInfo
+                    checked: dialog.pack
+                    onToggled: on => dialog.pack = on
+                }
+
                 TSwitchRow {
                     Layout.fillWidth: true
                     title: qsTr("Salvar automaticamente a cada 5 min")
@@ -146,23 +174,35 @@ Popup {
             Layout.rightMargin: 16
             spacing: 10
 
+            MediaPackProgress {
+                Layout.fillWidth: true
+                visible: App.mediaPack.busy
+            }
+
             Text {
                 Layout.fillWidth: true
-                text: dialog.targetPath.split("/").pop()
+                visible: !App.mediaPack.busy
+                // Como no mockup: "Culto.take", ou "Culto (pasta com mídias)" empacotando.
+                text: dialog.pack ? qsTr("%1 (pasta com mídias)").arg(dialog.targetPath.split("/").pop().replace(/\.take$/, ""))
+                                  : dialog.targetPath.split("/").pop()
                 color: Theme.textSecondary
                 font.family: Theme.mono
                 font.pixelSize: 12
                 elide: Text.ElideMiddle
             }
             TButton {
+                visible: !App.mediaPack.busy
                 text: qsTr("Cancelar")
                 onClicked: dialog.close()
             }
             TButton {
+                visible: !App.mediaPack.busy
                 text: qsTr("Salvar como…")
                 onClicked: saveAsPicker.open()
             }
             TButton {
+                visible: !App.mediaPack.busy
+                enabled: !(dialog.pack && dialog.packInfo.files > 0 && !dialog.packInfo.enoughSpace)
                 text: qsTr("Salvar")
                 fill: Theme.primary
                 stroke: Theme.primary

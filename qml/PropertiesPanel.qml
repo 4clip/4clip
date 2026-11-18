@@ -213,6 +213,13 @@ Drawer {
         ColumnLayout {
             spacing: 20
 
+            InputMissingFiles {
+                Layout.fillWidth: true
+                inputId: panel.inputId
+                active: panel.opened
+                onRelocated: editing.draft = App.inputLibrary.draftFor(panel.inputId)
+            }
+
             FormSection {
                 Layout.fillWidth: true
                 title: qsTr("Geral")

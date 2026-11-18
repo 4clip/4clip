@@ -1,5 +1,7 @@
 #include "PresetFiles.h"
 
+#include "MediaPackPlan.h"
+#include "MediaPaths.h"
 #include "MissingMedia.h"
 #include "ProjectSerializer.h"
 
@@ -7,6 +9,9 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QStandardPaths>
@@ -15,6 +20,9 @@ namespace take {
 namespace PresetFiles {
 
 namespace {
+
+const QString FileKey = QStringLiteral("file");
+const QString DetailKey = QStringLiteral("detail");
 
 QString tr(const char *text)
 {
@@ -29,27 +37,112 @@ QString safeFileName(const QString &name)
     return cleaned.isEmpty() ? tr("Preset") : cleaned;
 }
 
-} // namespace
-
-bool save(const QString &path, const Project &project, QString *error)
+QString folderOf(const QString &path)
 {
-    QDir().mkpath(QFileInfo(path).absolutePath());
+    return QFileInfo(path).absolutePath();
+}
+
+// Como o caminho vai para o .take: relativo só para as mídias empacotadas (pasta
+// "… - mídias" ao lado do .take), que viajam junto com ele; o resto, absoluto, para o .take
+// continuar valendo se for copiado sozinho para outra pasta deste computador.
+QString storedPath(const QString &file, const QString &folder)
+{
+    return MediaPackPlan::isPackedMedia(file, folder) ? MediaPaths::relativeTo(file, folder) : file;
+}
+
+bool writeAtomically(const QString &path, const QByteArray &bytes, QString *error)
+{
+    QDir().mkpath(folderOf(path));
     QSaveFile file(path);
-    if (!file.open(QIODevice::WriteOnly) || file.write(ProjectSerializer::toJson(project)) < 0 || !file.commit()) {
+    if (!file.open(QIODevice::WriteOnly) || file.write(bytes) < 0 || !file.commit()) {
         *error = tr("Não foi possível salvar o preset em %1 (%2).").arg(path, file.errorString());
         return false;
     }
     return true;
 }
 
-bool load(const QString &path, Project *project, QString *error, QStringList *warnings)
+bool readAll(const QString &path, QByteArray *bytes, QString *error)
 {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
         *error = tr("Não foi possível abrir %1 (%2).").arg(QFileInfo(path).fileName(), file.errorString());
         return false;
     }
-    return ProjectSerializer::fromJson(file.readAll(), project, error, warnings);
+    *bytes = file.readAll();
+    return true;
+}
+
+// Um input do JSON: troca os caminhos das configurações e, se o arquivo principal mudou de
+// nome, o detalhe da grade.
+bool relocateInput(QJsonObject &input, const QString &folder, const MediaPaths::PathMap &map)
+{
+    QVariantMap settings = input.value(QStringLiteral("settings")).toObject().toVariantMap();
+    const QString before = MediaPaths::resolve(settings.value(FileKey).toString(), folder);
+    if (!MediaPaths::mapFiles(settings, map))
+        return false;
+    input.insert(QStringLiteral("settings"), QJsonObject::fromVariantMap(settings));
+    const QString after = MediaPaths::resolve(settings.value(FileKey).toString(), folder);
+    if (input.contains(DetailKey))
+        input.insert(DetailKey, MediaRelocation::renamedDetail(input.value(DetailKey).toString(), before, after));
+    return true;
+}
+
+// Troca os caminhos nas configurações de cada input do JSON. O que está gravado pode ser
+// relativo: compara já resolvido e grava de volta como save() gravaria.
+bool relocateInputs(QJsonObject &root, const QString &folder, const QList<Relocation> &relocations)
+{
+    const MediaPaths::PathMap moved = MediaRelocation::pathMap(relocations);
+    const auto map = [&](const QString &stored) {
+        const QString absolute = MediaPaths::resolve(stored, folder);
+        const QString target = moved(absolute);
+        return target == absolute ? stored : storedPath(target, folder);
+    };
+    QJsonArray inputs = root.value(QStringLiteral("inputs")).toArray();
+    bool changed = false;
+    for (QJsonValueRef value : inputs) {
+        QJsonObject input = value.toObject();
+        if (!relocateInput(input, folder, map))
+            continue;
+        value = input;
+        changed = true;
+    }
+    root.insert(QStringLiteral("inputs"), inputs);
+    return changed;
+}
+
+} // namespace
+
+bool save(const QString &path, const Project &project, QString *error)
+{
+    Project stored = project;
+    const QString folder = folderOf(path);
+    MediaPaths::mapFiles(stored.inputs, [&folder](const QString &file) { return storedPath(file, folder); });
+    return writeAtomically(path, ProjectSerializer::toJson(stored), error);
+}
+
+bool load(const QString &path, Project *project, QString *error, QStringList *warnings)
+{
+    QByteArray bytes;
+    if (!readAll(path, &bytes, error) || !ProjectSerializer::fromJson(bytes, project, error, warnings))
+        return false;
+    const QString folder = folderOf(path);
+    MediaPaths::mapFiles(project->inputs, [&folder](const QString &file) { return MediaPaths::resolve(file, folder); });
+    return true;
+}
+
+bool relocate(const QString &path, const QList<Relocation> &relocations, QString *error)
+{
+    QByteArray bytes;
+    if (!readAll(path, &bytes, error))
+        return false;
+    QJsonObject root = QJsonDocument::fromJson(bytes).object();
+    if (!root.contains(QStringLiteral("take"))) {
+        *error = tr("Este arquivo não é um preset do Take.");
+        return false;
+    }
+    if (!relocateInputs(root, folderOf(path), relocations))
+        return true;
+    return writeAtomically(path, QJsonDocument(root).toJson(QJsonDocument::Indented), error);
 }
 
 std::optional<PresetSummary> summarize(const QString &path)

@@ -14,6 +14,11 @@ namespace take {
 //     para que reordenar InputKind não estrague presets antigos.
 //   - campos ausentes ficam com o padrão; tipos de input desconhecidos são pulados e
 //     avisados em `warnings` (ex.: preset de um plugin que não está instalado).
+//   - campos de arquivo de mídia (ver MediaPaths): caminho absoluto ou relativo à pasta do
+//     .take ("Culto - mídias/abertura.mp4", com "/" em qualquer sistema). Relativo é só o que
+//     está numa pasta "… - mídias" ao lado do .take (mídias empacotadas): o preset funciona
+//     num pendrive ou em outro computador; o resto fica absoluto. O serializer guarda o texto como vem; quem resolve contra a pasta
+//     é PresetFiles (ao ler) e quem decide gravar relativo também (ao salvar).
 namespace ProjectSerializer {
 
 inline constexpr int CurrentVersion = 1;
