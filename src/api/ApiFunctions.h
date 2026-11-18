@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ApiPermissions.h"
 #include "ApiTargets.h"
 #include "InputId.h"
 
@@ -10,6 +11,7 @@
 #include <QStringList>
 
 #include <functional>
+#include <optional>
 
 namespace take {
 
@@ -18,17 +20,26 @@ using ApiParams = QHash<QString, QString>;
 
 struct ApiResult
 {
+    // Código de erro para máquinas; vazio numa falha comum (o texto explica).
+    static inline const QString ForbiddenCode = QStringLiteral("forbidden");
+
     bool ok = true;
     QString error; // texto para o operador de quem integra, em pt-BR (tr)
+    QString code;
 
     static ApiResult success() { return {}; }
-    static ApiResult failure(const QString &error) { return {false, error}; }
-    // {ok, error?}
+    static ApiResult failure(const QString &error) { return {false, error, {}}; }
+    // O token não tem a permissão (HTTP 403; no WebSocket, code "forbidden").
+    static ApiResult forbidden(const QString &error) { return {false, error, ForbiddenCode}; }
+    bool isForbidden() const { return code == ForbiddenCode; }
+    // {ok, error?, code?}
     QJsonObject toJson() const;
 };
 
 // Funções da API no estilo do vMix (Function=Cut&Input=2), sem rede: o WebSocket e o HTTP
 // chamam execute(). Nome sem diferenciar maiúsculas. Lista e parâmetros em docs/API.md.
+// Cada função declara na tabela a permissão que exige (Inputs, Transmissão...); execute()
+// confere com a do token antes de rodar.
 //
 // Executa pelos mesmos controladores dos botões e atalhos (as regras ficam neles). Diferenças
 // para o ShortcutRunner, de propósito: parar gravação/transmissão não pede confirmação (quem
@@ -41,12 +52,21 @@ class ApiFunctions
 public:
     explicit ApiFunctions(ApiTargets targets);
 
-    ApiResult execute(const QString &name, const ApiParams &params);
+    // Sem a permissão da função: forbidden, e nada roda.
+    ApiResult execute(const QString &name, const ApiParams &params, ApiPermissions granted);
     // Nomes conhecidos, em minúsculas.
     QStringList names() const { return m_functions.keys(); }
+    // A permissão que a função exige; nullopt se ela não existe.
+    std::optional<ApiPermission> permissionOf(const QString &name) const;
 
 private:
     using Function = std::function<ApiResult(const ApiParams &)>;
+
+    struct Entry
+    {
+        ApiPermission permission;
+        Function function;
+    };
 
     // Input do parâmetro "input": NoInput se ausente; erro se veio vazio ou não existe.
     struct InputParam
@@ -56,7 +76,7 @@ private:
         QString error;
     };
 
-    void add(const QString &name, Function function);
+    void add(const QString &name, ApiPermission permission, Function function);
     void addSwitcherFunctions();
     void addOverlayFunctions();
     void addOutputFunctions();
@@ -76,7 +96,7 @@ private:
     static ApiResult busy();
 
     ApiTargets m_targets;
-    QHash<QString, Function> m_functions;
+    QHash<QString, Entry> m_functions;
 };
 
 } // namespace take

@@ -24,6 +24,7 @@ QVariant ApiClientModel::data(const QModelIndex &index, int role) const
     case NameRole: return client.name;
     case AddressRole: return client.address;
     case ConnectedAtRole: return client.connectedAt;
+    case TokenNameRole: return client.tokenName;
     default: return {};
     }
 }
@@ -35,6 +36,7 @@ QHash<int, QByteArray> ApiClientModel::roleNames() const
         {NameRole, "name"},
         {AddressRole, "address"},
         {ConnectedAtRole, "connectedAt"},
+        {TokenNameRole, "tokenName"},
     };
 }
 
@@ -58,6 +60,17 @@ void ApiClientModel::remove(int clientId)
     m_clients.removeAt(row);
     endRemoveRows();
     emit countChanged();
+}
+
+void ApiClientModel::renameToken(const QString &tokenId, const QString &name)
+{
+    for (qsizetype row = 0; row < m_clients.size(); ++row) {
+        ApiClientInfo &client = m_clients[row];
+        if (client.tokenId != tokenId || client.tokenName == name)
+            continue;
+        client.tokenName = name;
+        emit dataChanged(index(int(row)), index(int(row)), {TokenNameRole});
+    }
 }
 
 } // namespace take

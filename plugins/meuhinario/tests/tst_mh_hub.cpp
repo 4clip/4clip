@@ -1,7 +1,9 @@
 #include "FakeHost.h"
 
 #include "Actions.h"
+#include "HymnEvents.h"
 #include "LibraryStore.h"
+#include "MeuHinarioPlugin.h"
 #include "MeuHinarioClient.h"
 #include "PresentationHub.h"
 
@@ -188,6 +190,101 @@ private slots:
         m_host->addInput(1, stateWith(99));
         m_hub->syncInputs();
         QCOMPARE(m_hub->inputView(1).value(QStringLiteral("settingId")).toInt(), 1);
+    }
+
+    // hymn.changed: uma vez por troca de hino ou de estrofe, nunca ao redesenhar nem ao abrir.
+    void hymnChangedOncePerStanza()
+    {
+        m_host->addInput(1, stateWith(1)); // 4 linhas por tela
+        m_host->addInput(2, stateWith(2)); // 2 linhas por tela
+        m_hub->syncInputs();
+        QVERIFY(m_host->events.isEmpty());
+
+        m_hub->presentHymn(15);
+        QCOMPARE(m_host->events.size(), 1);
+        QCOMPARE(m_host->events.constFirst().first, HymnEvents::HymnChanged);
+        const QVariantMap data = m_host->events.constFirst().second;
+        QCOMPARE(data.value(QStringLiteral("number")).toInt(), 15);
+        QCOMPARE(data.value(QStringLiteral("title")).toString(), QStringLiteral("Hino de teste"));
+        QCOMPARE(data.value(QStringLiteral("stanza")).toInt(), 1);
+        QCOMPARE(data.value(QStringLiteral("stanzas")).toInt(), 2);
+        QCOMPARE(data.value(QStringLiteral("text")).toString(), QStringLiteral("a1"));
+        QVERIFY(data.contains(QStringLiteral("hymnal")));
+
+        QVERIFY(m_hub->runAction(Actions::Next, 2)); // câmera: a3/a4, mesma estrofe
+        m_hub->redrawAll();
+        QVERIFY(m_hub->runAction(Actions::Stop, 1));
+        QVERIFY(m_hub->runAction(Actions::Present, 1));
+        QCOMPARE(m_host->events.size(), 1);
+
+        QVERIFY(m_hub->runAction(Actions::Next, 1)); // telão: refrão
+        QCOMPARE(m_host->events.size(), 2);
+        QVERIFY(m_host->events.last().second.value(QStringLiteral("chorus")).toBool());
+        QCOMPARE(m_host->events.last().second.value(QStringLiteral("stanza")).toInt(), 1);
+    }
+
+    // Telão na "main" e retorno em outra apresentação: cada hymn.changed diz de qual veio.
+    void hymnChangedNamesThePresentation()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_host->addInput(2, {{QStringLiteral("setting"), 2}, {QStringLiteral("presentation"), QStringLiteral("back")},
+                             {QStringLiteral("firstHymn"), 42}});
+        m_hub->syncInputs();
+        m_host->events.clear();
+
+        m_hub->presentHymn(15); // vai para a "main"
+        QVERIFY(m_hub->runAction(Actions::Next, 2)); // retorno: hino 42, 2ª tela
+        QVERIFY(m_hub->runAction(Actions::Next, 2)); // retorno: refrão
+        QCOMPARE(m_host->events.size(), 2);
+        QCOMPARE(m_host->events.at(0).second.value(QStringLiteral("presentation")).toString(), QStringLiteral("main"));
+        QCOMPARE(m_host->events.at(0).second.value(QStringLiteral("number")).toInt(), 15);
+        QCOMPARE(m_host->events.at(1).second.value(QStringLiteral("presentation")).toString(), QStringLiteral("back"));
+        QCOMPARE(m_host->events.at(1).second.value(QStringLiteral("number")).toInt(), 42);
+    }
+
+    void hymnChangedWhenTheHymnChangesButNotOnTheEndSlide()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+        m_hub->enqueue(42);
+        QVERIFY(m_hub->runAction(Actions::NextHymn, 1));
+        QCOMPARE(m_host->events.size(), 2);
+        QCOMPARE(m_host->events.last().second.value(QStringLiteral("number")).toInt(), 42);
+
+        QVERIFY(m_hub->runAction(Actions::Next, 1)); // refrão
+        QVERIFY(m_hub->runAction(Actions::Next, 1)); // 2ª estrofe
+        QVERIFY(m_hub->runAction(Actions::Next, 1)); // tela final, vazia
+        QCOMPARE(m_host->events.size(), 4);
+        QCOMPARE(m_host->events.last().second.value(QStringLiteral("stanza")).toInt(), 2);
+    }
+
+    void openingAPresetDoesNotPublish()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_hub->syncInputs();
+        m_hub->presentHymn(42);
+        m_hub->runAction(Actions::Next, 1);
+        const QList<plugin::InputRef> saved = m_host->refs;
+
+        init(); // outro Take abrindo o mesmo preset
+        m_host->refs = saved;
+        m_hub->syncInputs();
+        m_host->addInput(2, stateWith(2)); // um input novo também não é troca
+        m_hub->syncInputs();
+        QVERIFY(m_host->events.isEmpty());
+        QVERIFY(m_hub->runAction(Actions::Next, 1));
+        QCOMPARE(m_host->events.size(), 1);
+    }
+
+    void manifestDeclaresHymnChanged()
+    {
+        const plugin::Manifest manifest = MeuHinarioPlugin().manifest();
+        QCOMPARE(manifest.events.size(), 1);
+        QCOMPARE(manifest.events.constFirst().name, HymnEvents::HymnChanged);
+        QCOMPARE(manifest.events.constFirst().group, QStringLiteral("church"));
+        QCOMPARE(manifest.events.constFirst().example.value(QStringLiteral("stanzas")).toInt(), 4);
+        QCOMPARE(manifest.events.constFirst().example.value(QStringLiteral("presentation")).toString(), QStringLiteral("main"));
     }
 
     void openWindowToggles()

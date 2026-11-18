@@ -2,6 +2,7 @@
 
 #include "PluginHost.h"
 
+#include <QJsonObject>
 #include <QPointer>
 
 #include <functional>
@@ -25,6 +26,10 @@ public:
         QString storageRoot;                       // pasta-mãe; o plugin ganha <root>/<id>
         std::function<QList<InputId>()> onAir;     // program, overlays, preview
         std::function<void()> registrationChanged; // tipos, ações ou páginas mudaram
+        // Evento de plugin já conferido aqui (declarado, JSON): o registro decide se sai.
+        std::function<bool(const QString &pluginId, const QString &event, const QJsonObject &data)> publish;
+        // Nomes de evento do próprio Take, que nenhum plugin declara (PluginEventRules::ReservedName).
+        std::function<bool(const QString &name)> isReservedEvent;
     };
 
     PluginContext(const QString &pluginId, Services services);
@@ -43,6 +48,7 @@ public:
     void setInputFrame(InputId input, const QString &imageFile) override;
     void setInputStatus(InputId input, const QString &status) override;
     QList<InputId> inputsOnAir() const override;
+    bool publishEvent(const QString &name, const QVariantMap &data) override;
 
     // O que o plugin registrou.
     const QList<plugin::InputType> &inputTypes() const { return m_types; }
@@ -50,6 +56,9 @@ public:
     QUrl settingsPage() const { return m_settingsPage; }
     QUrl window() const { return m_window; }
     QObject *controller() const { return m_controller; }
+    // Eventos que o plugin declarou e o host aceitou (PluginEventRules::validEvents).
+    const QList<plugin::Event> &events() const { return m_events; }
+    void setEvents(const QList<plugin::Event> &events);
     const plugin::InputType *typeOf(InputId input) const;
     bool owns(InputId input) const;
     void clearRegistrations();
@@ -64,6 +73,7 @@ private:
     QUrl m_settingsPage;
     QUrl m_window;
     QPointer<QObject> m_controller;
+    QList<plugin::Event> m_events;
 };
 
 } // namespace take

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Webhook.h"
+#include "WebhookCatalog.h"
 #include "WebhookDelivery.h"
 #include "WebhookStore.h"
 #include "WebhookTriggers.h"
@@ -51,8 +52,10 @@ class WebhookController : public QObject, public WebhookTriggers
     // O escolhido sem segredos: {id, name, method, url, events, retries, backoff, timeoutSeconds,
     // autoPause, active, autoPaused, headers [{name}]}; vazio se nenhum.
     Q_PROPERTY(QVariantMap selected READ selected NOTIFY selectedChanged)
-    // Grupos de eventos traduzidos (WebhookEvents::catalog).
+    // Grupos de eventos traduzidos, com os dos plugins ativos (WebhookCatalog::groups).
     Q_PROPERTY(QVariantList catalog READ catalog NOTIFY catalogChanged)
+    // Eventos que podem sair agora (do Take e dos plugins ativos). A lista marca os outros.
+    Q_PROPERTY(QStringList availableEvents READ availableEvents NOTIFY catalogChanged)
     Q_PROPERTY(int maxDeliveries READ maxDeliveries CONSTANT)
     Q_PROPERTY(int retentionDays READ retentionDays CONSTANT)
     Q_PROPERTY(int autoPauseFailures READ autoPauseFailures CONSTANT)
@@ -85,6 +88,7 @@ public:
     void setSelectedId(const QString &id);
     QVariantMap selected() const;
     QVariantList catalog() const;
+    QStringList availableEvents() const { return m_catalog.availableNames(); }
     static int maxDeliveries();
     static int retentionDays();
     static int autoPauseFailures() { return AutoPauseFailures; }
@@ -123,6 +127,11 @@ public:
 
     // Evento detectado (WebhookEventSource::occurred): vai para os webhooks ativos que o assinam.
     void publish(const QString &event, const QJsonObject &data);
+    // Eventos declarados pelos plugins ativos (o catálogo muda junto).
+    void setExternalEvents(const QList<ExternalWebhookEvent> &events);
+    // Evento publicado por um plugin: só sai se estiver entre os declarados (nunca um do Take).
+    void publishExternal(const QString &event, const QJsonObject &data);
+    bool isExternalEvent(const QString &event) const { return m_catalog.isExternal(event); }
     // O idioma mudou: catálogo e horários são texto traduzido.
     void retranslate();
 
@@ -147,8 +156,12 @@ private:
     void store(const Webhook &hook);
     void selectFallback();
     void loadLastDeliveries();
+    QStringList subscribedEvents() const;
+    // Mudou? O catálogo também (Igreja mostra os órfãos): só então catalogChanged.
+    QVariantList orphanEvents() const;
 
     WebhookStore m_store;
+    WebhookCatalog m_catalog;
     InputModel *m_inputs = nullptr;
     WebhookScheduler *m_scheduler = nullptr;
     std::function<QString()> m_projectName;

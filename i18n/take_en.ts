@@ -112,47 +112,52 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="50"/>
+        <location filename="../qml/ApiClientsCard.qml" line="56"/>
         <source>1 conectado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="50"/>
+        <location filename="../qml/ApiClientsCard.qml" line="56"/>
         <source>%1 conectados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="66"/>
+        <location filename="../qml/ApiClientsCard.qml" line="72"/>
         <source>Nenhum aparelho conectado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="67"/>
+        <location filename="../qml/ApiClientsCard.qml" line="73"/>
         <source>Ligue o servidor WebSocket para os aparelhos conectarem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="88"/>
+        <location filename="../qml/ApiClientsCard.qml" line="95"/>
         <source>Sem nome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="143"/>
-        <source>Neste computador · %1</source>
+        <location filename="../qml/ApiClientsCard.qml" line="96"/>
+        <source>Principal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="144"/>
-        <source>· %1</source>
+        <location filename="../qml/ApiClientsCard.qml" line="152"/>
+        <source>Neste computador · %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="157"/>
+        <location filename="../qml/ApiClientsCard.qml" line="153"/>
+        <source>· %1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiClientsCard.qml" line="166"/>
         <source>Desconectar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiClientsCard.qml" line="161"/>
+        <location filename="../qml/ApiClientsCard.qml" line="170"/>
         <source>Desconectar %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -160,42 +165,47 @@
 <context>
     <name>ApiFunctions</name>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="57"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="59"/>
         <source>Função desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="164"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="62"/>
+        <source>Este token não tem permissão para %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="178"/>
         <source>O parâmetro input está vazio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="169"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="183"/>
         <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="177"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="191"/>
         <source>Esta função precisa do parâmetro input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="210"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="224"/>
         <source>Transição desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="235"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="249"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="271"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="285"/>
         <source>Nenhum input no ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="281"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="295"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -234,73 +244,224 @@
     </message>
 </context>
 <context>
+    <name>ApiNewTokenDialog</name>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="54"/>
+        <source>Token criado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="54"/>
+        <source>Novo token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="63"/>
+        <source>Copie agora e cole no aparelho. Este token não aparece de novo; se perder, revogue e crie outro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="64"/>
+        <source>Um token para cada aparelho ou programa. Ele começa só com Leitura; marque o resto na tabela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="74"/>
+        <source>Nome do aparelho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="75"/>
+        <source>Não foi possível guardar o token no cofre do sistema.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="81"/>
+        <source>Ex.: Stream Deck da mesa de som</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="96"/>
+        <source>Token novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="100"/>
+        <source>token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="114"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="120"/>
+        <source>Pronto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiNewTokenDialog.qml" line="120"/>
+        <source>Criar token</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ApiPairingCard</name>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="11"/>
+        <location filename="../qml/ApiPairingCard.qml" line="19"/>
         <source>Parear app mobile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="12"/>
+        <location filename="../qml/ApiPairingCard.qml" line="20"/>
         <source>No app Take Remoto, toque em “Conectar” e aponte a câmera para o código.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="28"/>
-        <source>O código de pareamento chega numa próxima versão.</source>
+        <location filename="../qml/ApiPairingCard.qml" line="25"/>
+        <source>%1:%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="41"/>
+        <location filename="../qml/ApiPairingCard.qml" line="39"/>
+        <source>QR code de pareamento (em breve)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="44"/>
+        <source>QR chega com o app Take Remoto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="60"/>
+        <source>Ou digite o código</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="68"/>
+        <source>Código de pareamento %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="77"/>
+        <source>Válido por %1 minutos · o aparelho recebe %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="81"/>
+        <source>Expira em %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="89"/>
+        <source>Ligue o servidor WebSocket para parear um aparelho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="90"/>
+        <source>%1 pareado. Gere outro código para o próximo aparelho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="91"/>
+        <source>O código venceu sem ser usado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="92"/>
+        <source>Gere um código e digite no app Take Remoto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="100"/>
+        <source>Gerar outro código</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="100"/>
         <source>Gerar código</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiPermissionLabels</name>
+    <message>
+        <location filename="../qml/ApiPermissionLabels.qml" line="8"/>
+        <source>Leitura</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionLabels.qml" line="9"/>
+        <source>Inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionLabels.qml" line="10"/>
+        <source>Transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionLabels.qml" line="11"/>
+        <source>Áudio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionLabels.qml" line="26"/>
+        <source>%1 e %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionLabels.qml" line="26"/>
+        <source>, </source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>ApiPermissionsCard</name>
     <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="15"/>
-        <source>Leitura</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="15"/>
-        <source>Inputs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="15"/>
-        <source>Transmissão</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="15"/>
-        <source>Áudio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="19"/>
+        <location filename="../qml/ApiPermissionsCard.qml" line="24"/>
         <source>Permissões por token</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="20"/>
+        <location filename="../qml/ApiPermissionsCard.qml" line="25"/>
         <source>Dê a cada aparelho só o que ele precisa. Ex.: o Meu Hinário não precisa iniciar a transmissão.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="28"/>
+        <location filename="../qml/ApiPermissionsCard.qml" line="31"/>
         <source>+ Novo token</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="57"/>
+        <location filename="../qml/ApiPermissionsCard.qml" line="43"/>
+        <source>Permissões</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="63"/>
         <source>Token</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPermissionsCard.qml" line="83"/>
-        <source>Principal</source>
+        <location filename="../qml/ApiPermissionsCard.qml" line="127"/>
+        <source>Só o token principal por enquanto. Crie um token para cada aparelho e desmarque o que ele não precisa.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="148"/>
+        <source>Revogar o token %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="149"/>
+        <source>Os aparelhos que usam este token são desconectados na hora e não entram mais. Não dá para desfazer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPermissionsCard.qml" line="150"/>
+        <source>Revogar</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -331,17 +492,22 @@
 <context>
     <name>ApiProtocol</name>
     <message>
-        <location filename="../src/api/ApiProtocol.cpp" line="55"/>
+        <location filename="../src/api/ApiProtocol.cpp" line="58"/>
         <source>Mensagem não é um objeto JSON válido.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiProtocol.cpp" line="61"/>
+        <location filename="../src/api/ApiProtocol.cpp" line="64"/>
         <source>Tipo de mensagem desconhecido: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiProtocol.cpp" line="123"/>
+        <location filename="../src/api/ApiProtocol.cpp" line="67"/>
+        <source>Este token não tem permissão para %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiProtocol.cpp" line="143"/>
         <source>&quot;params&quot; tem que ser um objeto só com textos, números ou booleanos.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -349,37 +515,37 @@
 <context>
     <name>ApiSettingsPage</name>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="29"/>
+        <location filename="../qml/ApiSettingsPage.qml" line="28"/>
         <source>API e WebSocket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="30"/>
+        <location filename="../qml/ApiSettingsPage.qml" line="29"/>
         <source>Permite que o app de celular, o Stream Deck e outros programas da igreja controlem o Take pela rede local.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="39"/>
+        <location filename="../qml/ApiSettingsPage.qml" line="38"/>
         <source>Documentação da API ↗</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="61"/>
+        <location filename="../qml/ApiSettingsPage.qml" line="60"/>
         <source>Aceitar clientes do protocolo obs-websocket v5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="62"/>
+        <location filename="../qml/ApiSettingsPage.qml" line="61"/>
         <source>Apps feitos para o OBS (Touch Portal, plugins de Stream Deck, bots) passam a funcionar com o Take sem mudar nada. Usa a porta 4455 e o mesmo token. Cenas do OBS viram inputs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="88"/>
+        <location filename="../qml/ApiSettingsPage.qml" line="89"/>
         <source>Restaurar padrões</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiSettingsPage.qml" line="93"/>
+        <location filename="../qml/ApiSettingsPage.qml" line="94"/>
         <source>Desliga os servidores e volta às portas %1 e %2. Vale para este computador, não para o preset.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -393,7 +559,7 @@
     </message>
     <message>
         <location filename="../qml/ApiTokenField.qml" line="18"/>
-        <source>Token trocado. Os aparelhos conectados saíram e precisam do token novo.</source>
+        <source>Token trocado. Os aparelhos que usavam o principal saíram e precisam do token novo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -444,6 +610,34 @@
     <message>
         <location filename="../qml/ApiTokenField.qml" line="69"/>
         <source>Gerar novo token</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiTokenRow</name>
+    <message>
+        <location filename="../qml/ApiTokenRow.qml" line="38"/>
+        <source>Principal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenRow.qml" line="42"/>
+        <source>Nome do token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenRow.qml" line="70"/>
+        <source>%1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenRow.qml" line="84"/>
+        <source>Renomear %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiTokenRow.qml" line="90"/>
+        <source>Revogar %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2212,6 +2406,99 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/MediaTransport.qml" line="222"/>
         <source>Próxima página</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MeuHinario</name>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnEvents.cpp" line="29"/>
+        <source>Hino ou estrofe mudou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnEvents.cpp" line="30"/>
+        <source>Quando o hinário troca de hino ou de estrofe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnEvents.cpp" line="35"/>
+        <source>[Título do hino]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnEvents.cpp" line="39"/>
+        <source>[Primeira linha da estrofe]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="51"/>
+        <source>Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="110"/>
+        <source>Hinário</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="111"/>
+        <source>Plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="112"/>
+        <source>Letras do Meu Hinário, tela por tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="126"/>
+        <source>Meu Hinário › %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="130"/>
+        <source>Tela anterior</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="131"/>
+        <source>Apresentar / parar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="132"/>
+        <source>Próxima tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="133"/>
+        <source>Apresentar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="134"/>
+        <source>Parar de apresentar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="135"/>
+        <source>Próximo hino da fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="136"/>
+        <source>Hino anterior da fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="137"/>
+        <source>Voltar à primeira tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="138"/>
+        <source>Abrir janela Hinário</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4049,22 +4336,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="64"/>
+        <location filename="../qml/SettingsDialog.qml" line="73"/>
         <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="65"/>
+        <location filename="../qml/SettingsDialog.qml" line="74"/>
         <source>%1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="133"/>
+        <location filename="../qml/SettingsDialog.qml" line="142"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="139"/>
+        <location filename="../qml/SettingsDialog.qml" line="148"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5721,6 +6008,24 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>WebhookCatalog</name>
+    <message>
+        <location filename="../src/webhooks/WebhookCatalog.cpp" line="30"/>
+        <source>Evento de plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookCatalog.cpp" line="32"/>
+        <source>Evento de um plugin que não está ativo agora.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookCatalog.cpp" line="34"/>
+        <source>Plugin desativado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>WebhookCodeChip</name>
     <message>
         <location filename="../qml/WebhookCodeChip.qml" line="17"/>
@@ -5979,12 +6284,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>WebhookEventRow</name>
     <message>
-        <location filename="../qml/WebhookEventRow.qml" line="64"/>
+        <location filename="../qml/WebhookEventRow.qml" line="65"/>
         <source>Ver exemplo de %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhookEventRow.qml" line="100"/>
+        <location filename="../qml/WebhookEventRow.qml" line="106"/>
         <source>EXEMPLO</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5992,212 +6297,212 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>WebhookEvents</name>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="22"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="25"/>
         <source>Transmissão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="23"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="26"/>
         <source>Gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="24"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="27"/>
         <source>Inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="25"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="28"/>
         <source>Overlays</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="26"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="29"/>
         <source>Igreja</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="27"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="30"/>
         <source>Projeto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="28"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="31"/>
         <source>Sistema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="31"/>
-        <source>Chega com o plugin</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="40"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="43"/>
         <source>Transmissão iniciada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="41"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="44"/>
         <source>Quando você aperta &quot;Iniciar transmissão&quot; e a conexão é confirmada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="43"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="46"/>
         <source>Transmissão encerrada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="44"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="47"/>
         <source>Quando a transmissão termina, pelo operador ou por erro.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="46"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="49"/>
         <source>Transmissão reconectando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="47"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="50"/>
         <source>Quando a internet cai e o Take tenta reconectar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="49"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="52"/>
         <source>Gravação iniciada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="50"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="53"/>
         <source>Quando a gravação local começa.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="52"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="55"/>
         <source>Gravação parada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="53"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="56"/>
         <source>Quando a gravação termina e o arquivo é fechado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="55"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="58"/>
         <source>Input entrou no ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="56"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="59"/>
         <source>Quando um input vai para o program (Cut, Fade ou atalho).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="60"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="63"/>
         <source>Input no preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="61"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="64"/>
         <source>Quando um input é colocado no preview.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="63"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="66"/>
         <source>Input adicionado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="64"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="67"/>
         <source>Quando um input novo é criado no projeto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="66"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="69"/>
         <source>Input removido</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="67"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="70"/>
         <source>Quando um input é excluído do projeto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="69"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="72"/>
         <source>Overlay ligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="70"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="73"/>
         <source>Quando um overlay (1 a 4) entra na tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="72"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="75"/>
         <source>Overlay desligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="73"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="76"/>
         <source>Quando um overlay sai da tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="75"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="95"/>
         <source>Hino ou estrofe mudou</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="76"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="96"/>
         <source>Quando o hinário troca de hino ou de estrofe.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="78"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="98"/>
         <source>Versículo mudou</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="79"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="99"/>
         <source>Quando a Bíblia mostra outra passagem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="81"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="78"/>
         <source>Preset aberto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="82"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="34"/>
+        <source>Nenhum plugin ativo publica</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="79"/>
         <source>Quando um preset é carregado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="84"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="81"/>
         <source>Preset salvo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="85"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="82"/>
         <source>Quando o preset é salvo, manual ou automaticamente.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="87"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="84"/>
         <source>Take aberto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="85"/>
         <source>Quando o programa termina de iniciar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="90"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="87"/>
         <source>Alerta de desempenho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="91"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
         <source>Quando quadros começam a ser perdidos ou a CPU passa de 90%.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6457,28 +6762,41 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhookRow.qml" line="81"/>
+        <location filename="../qml/WebhookRow.qml" line="82"/>
         <source>Nenhuma entrega ainda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhookRow.qml" line="114"/>
+        <location filename="../qml/WebhookRow.qml" line="115"/>
         <source>Ativo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhookRow.qml" line="115"/>
+        <location filename="../qml/WebhookRow.qml" line="116"/>
         <source>Ativo · com falhas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhookRow.qml" line="115"/>
+        <location filename="../qml/WebhookRow.qml" line="116"/>
         <source>Pausado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhookRow.qml" line="133"/>
+        <location filename="../qml/WebhookRow.qml" line="134"/>
         <source>Ativar %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WebhookRowSummary</name>
+    <message>
+        <location filename="../qml/WebhookRowSummary.qml" line="77"/>
+        <source>%1, indisponível: nenhum plugin ativo publica</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WebhookRowSummary.qml" line="91"/>
+        <source>indisponível</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6583,27 +6901,32 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookTexts.cpp" line="47"/>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="41"/>
+        <source>Há um evento que nenhum plugin ativo publica.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="49"/>
         <source>Recebido: %1 em %2 ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookTexts.cpp" line="51"/>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="53"/>
         <source>Sem resposta em %1 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookTexts.cpp" line="53"/>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="55"/>
         <source>O servidor respondeu %1 em %2 ms. %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookTexts.cpp" line="58"/>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="60"/>
         <source>O servidor respondeu %1 em %2 ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookTexts.cpp" line="61"/>
+        <location filename="../src/webhooks/WebhookTexts.cpp" line="63"/>
         <source>Não foi possível conectar: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6624,37 +6947,37 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>WebhooksPage</name>
     <message>
-        <location filename="../qml/WebhooksPage.qml" line="25"/>
+        <location filename="../qml/WebhooksPage.qml" line="29"/>
         <source>Webhooks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhooksPage.qml" line="26"/>
+        <location filename="../qml/WebhooksPage.qml" line="30"/>
         <source>O Take avisa outros sistemas quando algo acontece (transmissão começou, câmera entrou no ar, preset aberto) enviando um POST com JSON para o endereço que você cadastrar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhooksPage.qml" line="36"/>
+        <location filename="../qml/WebhooksPage.qml" line="40"/>
         <source>+ Novo webhook</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhooksPage.qml" line="54"/>
+        <location filename="../qml/WebhooksPage.qml" line="58"/>
         <source>Nenhum webhook cadastrado. Use “Novo webhook” para avisar um painel, um bot ou outro sistema da igreja quando algo acontecer no Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhooksPage.qml" line="84"/>
+        <location filename="../qml/WebhooksPage.qml" line="88"/>
         <source>Excluir o webhook %1?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhooksPage.qml" line="85"/>
+        <location filename="../qml/WebhooksPage.qml" line="89"/>
         <source>O segredo e o histórico de entregas também são apagados. Gatilhos que usam este webhook deixam de enviar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WebhooksPage.qml" line="86"/>
+        <location filename="../qml/WebhooksPage.qml" line="90"/>
         <source>Excluir</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6670,38 +6993,46 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::ApiController</name>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="194"/>
+        <location filename="../src/api/ApiController.cpp" line="201"/>
         <source>Desligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="196"/>
+        <location filename="../src/api/ApiController.cpp" line="203"/>
         <source>Porta %1 em uso</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="198"/>
+        <location filename="../src/api/ApiController.cpp" line="205"/>
         <source>Não foi possível abrir a porta %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="199"/>
+        <location filename="../src/api/ApiController.cpp" line="206"/>
         <source>Sem acesso ao token no cofre do sistema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="204"/>
+        <location filename="../src/api/ApiController.cpp" line="211"/>
         <source>Ligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="205"/>
+        <location filename="../src/api/ApiController.cpp" line="212"/>
         <source>Ligado · 1 conectado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiController.cpp" line="205"/>
+        <location filename="../src/api/ApiController.cpp" line="212"/>
         <source>Ligado · %1 conectados</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ApiPairing</name>
+    <message>
+        <location filename="../src/api/ApiPairing.cpp" line="89"/>
+        <source>App mobile</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6737,12 +7068,17 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/HttpApiServer.cpp" line="168"/>
+        <location filename="../src/api/HttpApiServer.cpp" line="177"/>
         <source>Token de acesso ausente ou inválido.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/HttpApiServer.cpp" line="174"/>
+        <location filename="../src/api/HttpApiServer.cpp" line="183"/>
+        <source>Este token não tem permissão de leitura.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/HttpApiServer.cpp" line="189"/>
         <source>Use GET ou POST.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6975,7 +7311,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::PluginRegistry</name>
     <message>
-        <location filename="../src/plugins/host/PluginRegistry.cpp" line="61"/>
+        <location filename="../src/plugins/host/PluginRegistry.cpp" line="64"/>
         <source>Feito para outra versão do Take (API %1).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7471,39 +7807,64 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="105"/>
-        <source>Token trocado.</source>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="107"/>
+        <source>Token trocado ou revogado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="128"/>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="192"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="131"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="210"/>
         <source>Limite de clientes atingido.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="143"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="146"/>
         <source>Mande mensagens de texto (JSON).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="153"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="156"/>
         <source>Nenhum hello recebido a tempo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="162"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="165"/>
         <source>Muitas conexões esperando o hello.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="183"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="197"/>
         <source>Mande primeiro um hello com o token.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="188"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="206"/>
         <source>Token inválido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="236"/>
+        <source>Tentativas de pareamento demais.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="243"/>
+        <source>O código de pareamento venceu. Gere outro no Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="246"/>
+        <source>Tentativas de pareamento demais. Espere um minuto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="249"/>
+        <source>O Take não conseguiu guardar o token no cofre do sistema.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="253"/>
+        <source>Código de pareamento inválido.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7583,97 +7944,24 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
-    <name>take::meuhinario::MeuHinarioPlugin</name>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="49"/>
-        <source>Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="107"/>
-        <source>Hinário</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="108"/>
-        <source>Plugins</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="109"/>
-        <source>Letras do Meu Hinário, tela por tela</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="123"/>
-        <source>Meu Hinário › %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="127"/>
-        <source>Tela anterior</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="128"/>
-        <source>Apresentar / parar</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="129"/>
-        <source>Próxima tela</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="130"/>
-        <source>Apresentar</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="131"/>
-        <source>Parar de apresentar</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="132"/>
-        <source>Próximo hino da fila</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="133"/>
-        <source>Hino anterior da fila</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="134"/>
-        <source>Voltar à primeira tela</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="135"/>
-        <source>Abrir janela Hinário</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>take::meuhinario::PresentationHub</name>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="338"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="342"/>
         <source>Nenhum hino</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="341"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="345"/>
         <source>Hino %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="342"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="346"/>
         <source>Hino %1 · parado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="355"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="359"/>
         <source>Fim</source>
         <translation type="unfinished"></translation>
     </message>

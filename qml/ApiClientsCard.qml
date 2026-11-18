@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import TakeUi
 
 // "Conectados agora" (mockup ApiWebsocket): aparelhos e programas ligados ao WebSocket, com
-// IP, há quanto tempo e "Desconectar".
+// IP, o token usado, há quanto tempo e "Desconectar".
 ApiCard {
     id: card
 
@@ -27,6 +27,12 @@ ApiCard {
         if (minutes < 60)
             return qsTr("há %n min", "", minutes)
         return qsTr("há %1 h %2 min").arg(Math.floor(minutes / 60)).arg(String(minutes % 60).padStart(2, "0"))
+    }
+
+    // %1 e %2 numa passada só: o nome do token vem do operador ou da rede e pode ter um "%1",
+    // que um .arg encadeado trocaria de novo.
+    function fill(template, first, second) {
+        return template.replace(/%([12])/g, (match, n) => n === "1" ? first : second)
     }
 
     function isLocal(address) {
@@ -84,8 +90,10 @@ ApiCard {
         required property string name
         required property string address
         required property var connectedAt
+        required property string tokenName
 
         readonly property string displayName: name.length > 0 ? name : qsTr("Sem nome")
+        readonly property string tokenLabel: tokenName.length > 0 ? tokenName : qsTr("Principal")
 
         Layout.fillWidth: true
         implicitHeight: Math.max(54, rowContent.implicitHeight + 20)
@@ -140,8 +148,9 @@ ApiCard {
                     }
                     Text {
                         width: Math.min(implicitWidth, parent.width)
-                        text: card.isLocal(row.address) ? qsTr("Neste computador · %1").arg(card.since(row.connectedAt))
-                                                        : qsTr("· %1").arg(card.since(row.connectedAt))
+                        text: card.isLocal(row.address)
+                              ? card.fill(qsTr("Neste computador · %1 · %2"), row.tokenLabel, card.since(row.connectedAt))
+                              : card.fill(qsTr("· %1 · %2"), row.tokenLabel, card.since(row.connectedAt))
                         color: Theme.textSecondary
                         font.family: Theme.sans
                         font.pixelSize: 12

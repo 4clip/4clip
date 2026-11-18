@@ -149,6 +149,45 @@ ar"** (o input de plugin no program ou, se não houver, no preview).
 - O host valida tudo o que vem do QML (id do input existe, é do tipo do plugin) antes de
   chamar o plugin, como já se faz com `InputId`.
 
+### Eventos (webhooks e API)
+
+Um plugin pode avisar outros sistemas do que acontece nele (hino trocado, versículo mostrado).
+Implementado em `src/plugins/api` e `src/plugins/host` (sem mudar `ApiVersion`: `publishEvent`
+tem implementação padrão que recusa, e `Manifest::events` começa vazio).
+
+```cpp
+struct Event {
+    QString name;        // "hymn.changed": minúsculas, números e "_", com ponto; contrato público
+    QString label;       // "Hino ou estrofe mudou" (traduzido)
+    QString when;        // "Quando o hinário troca de hino ou de estrofe." (traduzido)
+    QString group = "church"; // grupo da tela de webhooks (Igreja); desconhecido vai para Igreja
+    QVariantMap example; // `data` de exemplo
+};
+// Manifest::events: os que o plugin publica.
+// PluginHost::publishEvent(name, data) -> bool
+```
+
+- **Só o declarado:** o host recusa (devolve `false` e registra no log) nome fora de
+  `Manifest::events`, nome inválido (`EventName::isValid`, regra única com os webhooks), nome
+  do próprio Take (`stream.started`, `trigger.fired`, `test`: `Services::isReservedEvent`, ligado
+  pelo `AppController` a `WebhookEvents::isReserved`) e `data` que não vira JSON
+  sem perda (texto, número finito, booleano, nulo, listas e mapas deles; nada de data, cor,
+  tamanho…). Declarações inválidas ou repetidas são descartadas ao ativar.
+- **Só ativo:** depois de `deactivate()` o host do plugin não publica mais, e os eventos dele
+  saem do catálogo. Um nome declarado por dois plugins pertence ao primeiro ativo da lista.
+- **Para onde vai:** o `PluginEventBridge` (src/app) leva os declarados ao catálogo dos webhooks
+  (grupo da tela) e cada publicado aos webhooks que o assinam e aos clientes da API, com o
+  **nome declarado** (o ponto separa dos eventos do switcher na API). O catálogo dos webhooks
+  ainda ignora um nome do Take, como segunda barreira.
+- **Quando publicar:** só quando o que o evento descreve mudou de fato (nunca a cada redesenho)
+  e não ao abrir um preset: o estado que já estava não é novidade.
+- Webhook que assina evento de plugin desativado continua salvo e aparece como indisponível
+  (ver [WEBHOOKS.md](../WEBHOOKS.md#eventos-de-plugins)).
+- Rótulos são traduzidos pelo plugin: ao trocar o idioma, o host relê o manifesto. Use
+  `QT_TRANSLATE_NOOP("<Contexto>", ...)` com `QCoreApplication::translate("<Contexto>", ...)`
+  (o Meu Hinário usa "MeuHinario"): um `tr()` local recebe do lupdate o contexto da classe e
+  nunca acha a tradução.
+
 ### Interface
 
 - **QML do plugin** é carregado de recursos do próprio plugin (`qrc:/plugins/<id>/…`) e
@@ -217,6 +256,8 @@ Mesmo contrato, outro transporte:
   incompatível, permissões, remoção de registros ao desativar.
 - Serialização: preset com input de plugin ausente volta idêntico ao salvar.
 - `ShortcutRunner`/`TriggerController` com ação de plugin: alvo válido, inválido, plugin desligado.
+- Eventos (`tst_pluginevents`, `tst_pluginwebhooks`): nome não declarado, dado que não vira
+  JSON, plugin inativo, dono do nome; catálogo dinâmico e entrega de `hymn.changed`.
 - Cada plugin tem seus próprios testes no mesmo `ctest`.
 
 ## Etapas

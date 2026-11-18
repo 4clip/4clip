@@ -227,6 +227,8 @@ ApplicationWindow {
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
     //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
+    //   --open=webhook-edit:<id> (o mesmo, com o diálogo Editar do webhook)
+    //   --open=api-token:<nome> (cria um token extra da API)   --open=api-pairing (gera um código de pareamento)
     //   --open=save-preset:pack (Salvar preset com "Empacotar mídias junto" ligado)
     //   --open=presets-locate:<arquivo faltando>|<arquivo novo> (tela de presets depois do
     //   "Localizar…" no preset escolhido, sem o seletor de arquivo)
@@ -252,8 +254,14 @@ ApplicationWindow {
             }
             else if (argument === "--open=webhook-new")
                 settings.openWebhookNew()
+            else if (argument.startsWith("--open=webhook-edit:"))
+                settings.openWebhookEdit(argument.split(":")[1])
             else if (argument === "--open=settings:abas")
                 settings.openTabs(App.currentGroup) // o mesmo caminho do duplo clique numa aba
+            else if (argument === "--open=api-pairing")
+                App.api.pairing.generate() // código de pareamento na tela (use com --open=settings:api)
+            else if (argument.startsWith("--open=api-token:"))
+                App.api.tokens.create(argument.substring("--open=api-token:".length)) // token extra (capturas)
             else if (argument.startsWith("--open=settings"))
                 settings.openAt(argument.split(":")[1])
             else if (argument === "--open=presets")

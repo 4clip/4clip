@@ -41,6 +41,9 @@ PluginRegistry::PluginRegistry(QSettings *settings, PluginContext::Services serv
 {
     Q_ASSERT(settings && m_services.inputs);
     m_services.registrationChanged = [this] { emit changed(); };
+    m_services.publish = [this](const QString &pluginId, const QString &event, const QJsonObject &data) {
+        return publishFromPlugin(pluginId, event, data);
+    };
     watchInputs();
 }
 
@@ -186,10 +189,26 @@ void PluginRegistry::retranslate()
 {
     for (Entry &entry : m_entries) {
         entry.manifest = entry.plugin->manifest();
-        if (entry.active)
-            entry.plugin->retranslate();
+        if (!entry.active)
+            continue;
+        entry.context->setEvents(entry.manifest.events);
+        entry.plugin->retranslate();
     }
     emit changed();
+}
+
+QList<PluginRegistry::DeclaredEvent> PluginRegistry::events() const
+{
+    QList<DeclaredEvent> result;
+    for (const Entry &entry : m_entries) {
+        if (!entry.active)
+            continue;
+        for (const plugin::Event &event : entry.context->events()) {
+            if (ownerOfEvent(event.name) == &entry)
+                result.append({entry.manifest.id, entry.manifest.name, event});
+        }
+    }
+    return result;
 }
 
 QList<PluginActions::Info> PluginRegistry::actionList() const
@@ -270,11 +289,37 @@ const PluginRegistry::Entry *PluginRegistry::ownerOfAction(const QString &action
     return nullptr;
 }
 
+const PluginRegistry::Entry *PluginRegistry::ownerOfEvent(const QString &event) const
+{
+    for (const Entry &entry : m_entries) {
+        if (!entry.active)
+            continue;
+        const auto &events = entry.context->events();
+        if (std::any_of(events.cbegin(), events.cend(), [&](const plugin::Event &e) { return e.name == event; }))
+            return &entry;
+    }
+    return nullptr;
+}
+
+// O contexto já conferiu nome declarado e JSON; aqui, que o plugin está ativo e é o dono do nome.
+bool PluginRegistry::publishFromPlugin(const QString &pluginId, const QString &event, const QJsonObject &data)
+{
+    const Entry *owner = ownerOfEvent(event);
+    if (!owner || owner->manifest.id != pluginId) {
+        qCWarning(lcApp) << "Evento de plugin recusado:" << pluginId << event << "(inativo ou de outro plugin)";
+        return false;
+    }
+    qCDebug(lcApp) << "Evento de plugin:" << event;
+    emit eventPublished(event, data);
+    return true;
+}
+
 void PluginRegistry::start(Entry &entry)
 {
     if (!entry.problem.isEmpty())
         return;
     entry.context = std::make_unique<PluginContext>(entry.manifest.id, m_services);
+    entry.context->setEvents(entry.manifest.events);
     entry.plugin->activate(*entry.context);
     entry.active = true;
     qCInfo(lcApp) << "Plugin ativado:" << entry.manifest.id << entry.manifest.version;

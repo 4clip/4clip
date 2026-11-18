@@ -9,7 +9,8 @@ planilhas, scripts e outros programas da igreja. São dois jeitos de falar com e
 | Para quê | controle em tempo real e eventos (tally, o que está no ar) | comandos simples por URL, no estilo da API do vMix |
 | Endereço | `ws://IP-do-computador:4600` | `http://IP-do-computador:4601/api/v1` |
 
-Os dois usam o mesmo **token de acesso** e executam as mesmas [funções](#funções).
+Os dois usam os mesmos **tokens de acesso** (com [permissões](#permissões-por-token)) e executam
+as mesmas [funções](#funções).
 
 ## Como ligar
 
@@ -30,8 +31,78 @@ porta ou feche o outro programa. As configurações valem para o computador, nã
   o status "Sem acesso ao token no cofre do sistema", e o token salvo **não** é trocado: libere o
   acesso e ligue o servidor de novo, ou use **Gerar novo** (aí os aparelhos precisam do novo).
 - **Quem tem o token controla tudo.** Não compartilhe em grupos.
-- **Gerar novo** troca o token na hora: todos os clientes conectados pelo WebSocket são
-  desconectados (código 4001) e precisam do token novo.
+- **Gerar novo** troca o token na hora: os clientes conectados pelo WebSocket **com o token
+  principal** são desconectados (código 4001) e precisam do token novo. Quem usa um token extra
+  continua conectado.
+
+## Permissões por token
+
+O token principal pode tudo. Para cada aparelho ou programa dá para criar um **token extra** só
+com o que ele precisa (Configurações › API e WebSocket › Permissões por token › **+ Novo token**).
+O token extra aparece inteiro **uma única vez**, ao ser criado: copie e cole no aparelho. Depois
+ele só aparece mascarado; se perder, revogue e crie outro.
+
+| Permissão (`permissions`) | Coluna na tela | Libera |
+|---|---|---|
+| `read` | Leitura | `state` (WebSocket e HTTP) e os eventos |
+| `inputs` | Inputs | preview, program, transições, overlays, Fade to Black, `NextItem`/`PreviousItem` |
+| `broadcast` | Transmissão | gravar, transmitir, MultiCorder e replay |
+| `audio` | Áudio | reservado para as funções de áudio (ainda nenhuma) |
+
+- Um token novo começa só com Leitura; marque o resto na tabela. Mudar uma permissão vale na hora,
+  inclusive para quem já está conectado.
+- Sem a permissão, nada é executado e a resposta é `forbidden` (WebSocket: `{"type":"result",
+  "ok":false,"code":"forbidden"}` numa função, `{"type":"error","code":"forbidden"}` no `state`;
+  HTTP: 403). A conexão continua.
+- Sem `read`, a conexão não recebe eventos.
+- **Revogar** apaga o token: quem estava conectado com ele cai na hora (código 4001) e ele não
+  entra mais.
+- Renomear muda o nome mostrado em "Conectados agora".
+- Os tokens extras valem para o computador (como o principal): o segredo de cada um fica no
+  cofre do sistema e o nome e as permissões nas configurações do app, nunca no preset.
+- O Take confere o token recebido contra todos os tokens, sempre todos e em tempo constante: o
+  tempo de resposta não diz se um token existe.
+
+## Parear o app mobile
+
+O app Take Remoto ganha um token próprio sem ninguém digitar o token:
+
+1. No Take, **Parear app mobile › Gerar código**. Aparece um código de 6 dígitos (ex.: `482 913`),
+   o endereço do WebSocket e a contagem regressiva. O servidor WebSocket precisa estar ligado.
+2. O app conecta ao WebSocket e, **sem token**, manda o código como primeira mensagem:
+
+```json
+{"type": "pair", "id": "p1", "code": "482913", "client": "iPhone da Ana"}
+```
+
+3. Resposta:
+
+```json
+{"type": "paired", "id": "p1", "token": "stk_...", "permissions": ["read", "inputs", "audio"]}
+```
+
+4. O app guarda o token e manda o `hello` normal (na mesma conexão ou numa nova).
+
+- O código vale por **5 minutos** e **uma vez só**; "Gerar outro código" invalida o anterior.
+- O token criado leva o nome do `client` (sem nome: "App mobile") e as permissões do modelo
+  "App mobile", fixo: Leitura, Inputs e Áudio (tudo menos Transmissão). Não há um token "App
+  mobile" que mude esse modelo; o token novo aparece na tabela de permissões, onde dá para mudar
+  as permissões dele depois de pareado.
+- Espaços no código são ignorados (`"482 913"` vale).
+- Código errado ou vencido responde um erro e conta como tentativa. Com **5 tentativas erradas no
+  último minuto** (somando todas as conexões), o pareamento recusa tudo, até o código certo, até
+  a janela passar ou o operador gerar outro código (o código novo zera a janela). Sem código
+  gerado a tentativa responde `invalid_code` mas não conta na janela. Uma conexão que erra
+  **3 vezes** é fechada (4001).
+- Pela API HTTP não há pareamento.
+- O QR code chega com o app Take Remoto; por enquanto, digite o código.
+
+| `code` do erro | Quando |
+|---|---|
+| `invalid_code` | nenhum código gerado, ou outro código |
+| `code_expired` | o código certo, depois dos 5 minutos |
+| `too_many_attempts` | 5 tentativas erradas no último minuto |
+| `pairing_failed` | o Take não conseguiu guardar o token no cofre do sistema |
 
 ## WebSocket
 
@@ -40,7 +111,8 @@ que volta igual na resposta: use para casar pedido e resposta.
 
 ### 1. Apresentação (`hello`)
 
-A primeira mensagem tem que ser um `hello` com o token, em até 5 segundos:
+A primeira mensagem tem que ser um `hello` com um token válido (o principal ou um extra), em até
+5 segundos (ou um [`pair`](#parear-o-app-mobile)):
 
 ```json
 {"type": "hello", "token": "stk_...", "client": "Stream Deck XL"}
@@ -49,11 +121,13 @@ A primeira mensagem tem que ser um `hello` com o token, em até 5 segundos:
 `client` é o nome que aparece em "Conectados agora". Resposta:
 
 ```json
-{"type": "hello", "ok": true, "server": "Take", "protocol": 1}
+{"type": "hello", "ok": true, "server": "Take", "protocol": 1, "permissions": ["read", "inputs", "broadcast", "audio"]}
 ```
 
-Sem `hello` a tempo, `hello` sem token, token errado ou qualquer outra mensagem antes do `hello`:
-o Take fecha a conexão com o código **4001** e o motivo.
+`permissions`: o que este token pode no momento do `hello` (pode mudar depois, na tela).
+
+Sem `hello` a tempo, `hello` sem token, token errado ou qualquer outra mensagem antes do `hello`
+(exceto `pair`): o Take fecha a conexão com o código **4001** e o motivo.
 
 ### 2. Executar uma função
 
@@ -64,6 +138,7 @@ o Take fecha a conexão com o código **4001** e o motivo.
 ```json
 {"type": "result", "id": "7", "ok": true}
 {"type": "result", "id": "8", "ok": false, "error": "Input não encontrado: 99"}
+{"type": "result", "id": "9", "ok": false, "code": "forbidden", "error": "Este token não tem permissão para Cut."}
 ```
 
 Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
@@ -104,7 +179,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
 
 ### 4. Eventos
 
-Depois do `hello`, o Take empurra eventos sempre que algo muda de fato:
+Depois do `hello`, o Take empurra eventos sempre que algo muda de fato (só para tokens com a
+permissão `read`):
 
 ```json
 {"type": "event", "event": "program", "data": {"input": {"id": 4, "number": 4, "name": "Boas-vindas"}}}
@@ -125,6 +201,17 @@ Depois do `hello`, o Take empurra eventos sempre que algo muda de fato:
 Gravar, transmitir, o MultiCorder e o replay mudam quando o motor confirma, não no instante do
 pedido.
 
+**Eventos de plugins.** Um plugin ativo pode publicar eventos (ex.: o Meu Hinário publica
+`hymn.changed`). Eles chegam com o **nome declarado pelo plugin**, sempre com ponto, então nunca
+se confundem com os acima, e com o mesmo `data` do webhook (ver
+[WEBHOOKS.md](WEBHOOKS.md#eventos)). Não entram no `state`. Plugin desativado não publica.
+No `hymn.changed`, `presentation` diz de qual apresentação veio (`main` ou outra, quando o
+telão e um retorno mostram hinos diferentes).
+
+```json
+{"type": "event", "event": "hymn.changed", "data": {"presentation": "main", "hymnal": "Harpa Cristã", "number": 15, "title": "…", "stanza": 2, "stanzas": 4, "chorus": false, "text": "…"}}
+```
+
 ### 5. Outras mensagens
 
 - `{"type": "ping", "id": 1}` → `{"type": "pong", "id": 1}`.
@@ -141,6 +228,8 @@ pedido.
 | `unknown_type` | `type` desconhecido |
 | `invalid_params` | `params` não é um objeto, ou tem valor que não é texto, número ou booleano (ex.: `"input": {"id": 3}`; mande `"input": "id:3"`) |
 | `binary_not_supported` | mensagem binária (use texto) |
+| `forbidden` | `state` sem a permissão `read` (funções sem permissão respondem `result` com este `code`) |
+| `invalid_code`, `code_expired`, `too_many_attempts`, `pairing_failed` | [pareamento](#parear-o-app-mobile) |
 
 ### Limites e fechamento
 
@@ -159,7 +248,7 @@ pedido.
 | Código de fechamento | Motivo |
 |---|---|
 | 4000 | desconectado pelo operador (botão "Desconectar") |
-| 4001 | sem `hello` em 5 s, token ausente ou errado, ou token trocado |
+| 4001 | sem `hello` em 5 s, token ausente ou errado, token principal trocado, token revogado, 3 códigos de pareamento errados |
 | 4003 | limite de clientes atingido |
 | 1001 | servidor desligado |
 | 1009 | mensagem maior que o limite (4 KB antes do `hello`, 64 KB depois) |
@@ -221,6 +310,7 @@ Responde o mesmo objeto `state` do WebSocket (sem o envelope `type`).
 | 200 | `{"ok": true}` (ou o estado) | deu certo |
 | 400 | `{"ok": false, "error": "..."}` | a função falhou (nome, input ou parâmetro inválido, transição em andamento...) |
 | 401 | `{"ok": false, "error": "Token de acesso ausente ou inválido."}` | sem token ou token errado |
+| 403 | `{"ok": false, "code": "forbidden", "error": "..."}` | o token não tem a permissão da função (ou `read`, no `state`) |
 | 404 | `{"ok": false, "error": "Endereço não encontrado."}` | caminho desconhecido |
 | 405 | `{"ok": false, "error": "Use GET ou POST."}` | outro método (PUT, DELETE...) |
 
@@ -231,7 +321,8 @@ Sem cabeçalhos CORS: páginas da web de outros endereços não conseguem chamar
 
 ## Funções
 
-Nomes como no vMix, sem diferenciar maiúsculas (`Cut`, `cut`, `CUT`).
+Nomes como no vMix, sem diferenciar maiúsculas (`Cut`, `cut`, `CUT`). A coluna "Permissão" diz o
+que o token precisa ter.
 
 ### O parâmetro `input`
 
@@ -247,28 +338,28 @@ program por engano.
 
 ### Lista
 
-| Função | Parâmetros | O que faz |
-|---|---|---|
-| `Cut` | `input` (opcional) | Corte seco do preview para o program. Com `input`, ele vai ao preview antes. |
-| `Fade` | `input` (opcional) | O mesmo que `QuickPlay`. |
-| `QuickPlay` | `input` (opcional) | Leva o preview ao ar com a transição padrão. Com `input`, ele vai ao preview antes. |
-| `Transition` | `transition` (Fade, Merge, Wipe, Stinger), `input` (opcional) | Leva o preview ao ar com a transição pedida. |
-| `PreviewInput` | `input` | Põe o input no preview. |
-| `CutDirect` | `input` | Põe o input direto no program, sem mexer no preview. |
-| `OverlayInput1` … `OverlayInput4` | `input` (opcional; padrão: o do preview) | Liga o input no overlay; se ele já está lá, desliga. |
-| `OverlayInput1In` … `OverlayInput4In` | `input` (opcional; padrão: o do preview) | Liga o input no overlay (se já está, nada muda). |
-| `OverlayInput1Out` … `OverlayInput4Out` | | Desliga o overlay. |
-| `OverlayInputAllOff` | | Desliga os quatro overlays. |
-| `FadeToBlack` | | Liga/desliga o Fade to Black. |
-| `StartRecording` | | Começa a gravar (se já grava, nada muda). Falha se a gravação não está configurada. |
-| `StopRecording` | | Para a gravação, **sem pedir confirmação** ao operador. |
-| `StartStreaming` | | Começa a transmitir. Falha se nenhum destino está pronto (ex.: sem chave). |
-| `StopStreaming` | | Para a transmissão, **sem pedir confirmação** ao operador. |
-| `StartMultiCorder` | | Começa o MultiCorder: cada input marcado em Configurações › Gravação num arquivo próprio (se já grava, nada muda). Falha sem inputs marcados ou sem pasta. |
-| `StopMultiCorder` | | Para o MultiCorder, **sem pedir confirmação** ao operador. A gravação do program continua. |
-| `SaveReplay` | | Grava os últimos segundos guardados pelo replay na pasta das gravações (como a tecla F9). Falha com o replay desligado ou com o replay anterior ainda sendo salvo. |
-| `NextItem` | `input` (opcional; padrão: o do program) | Próximo item da Lista ou próxima página dos Slides. |
-| `PreviousItem` | `input` (opcional; padrão: o do program) | Item ou página anterior. |
+| Função | Parâmetros | Permissão | O que faz |
+|---|---|---|---|
+| `Cut` | `input` (opcional) | `inputs` | Corte seco do preview para o program. Com `input`, ele vai ao preview antes. |
+| `Fade` | `input` (opcional) | `inputs` | O mesmo que `QuickPlay`. |
+| `QuickPlay` | `input` (opcional) | `inputs` | Leva o preview ao ar com a transição padrão. Com `input`, ele vai ao preview antes. |
+| `Transition` | `transition` (Fade, Merge, Wipe, Stinger), `input` (opcional) | `inputs` | Leva o preview ao ar com a transição pedida. |
+| `PreviewInput` | `input` | `inputs` | Põe o input no preview. |
+| `CutDirect` | `input` | `inputs` | Põe o input direto no program, sem mexer no preview. |
+| `OverlayInput1` … `OverlayInput4` | `input` (opcional; padrão: o do preview) | `inputs` | Liga o input no overlay; se ele já está lá, desliga. |
+| `OverlayInput1In` … `OverlayInput4In` | `input` (opcional; padrão: o do preview) | `inputs` | Liga o input no overlay (se já está, nada muda). |
+| `OverlayInput1Out` … `OverlayInput4Out` | | `inputs` | Desliga o overlay. |
+| `OverlayInputAllOff` | | `inputs` | Desliga os quatro overlays. |
+| `FadeToBlack` | | `inputs` | Liga/desliga o Fade to Black. |
+| `StartRecording` | | `broadcast` | Começa a gravar (se já grava, nada muda). Falha se a gravação não está configurada. |
+| `StopRecording` | | `broadcast` | Para a gravação, **sem pedir confirmação** ao operador. |
+| `StartStreaming` | | `broadcast` | Começa a transmitir. Falha se nenhum destino está pronto (ex.: sem chave). |
+| `StopStreaming` | | `broadcast` | Para a transmissão, **sem pedir confirmação** ao operador. |
+| `StartMultiCorder` | | `broadcast` | Começa o MultiCorder: cada input marcado em Configurações › Gravação num arquivo próprio (se já grava, nada muda). Falha sem inputs marcados ou sem pasta. |
+| `StopMultiCorder` | | `broadcast` | Para o MultiCorder, **sem pedir confirmação** ao operador. A gravação do program continua. |
+| `SaveReplay` | | `broadcast` | Grava os últimos segundos guardados pelo replay na pasta das gravações (como a tecla F9). Falha com o replay desligado ou com o replay anterior ainda sendo salvo. |
+| `NextItem` | `input` (opcional; padrão: o do program) | `inputs` | Próximo item da Lista ou próxima página dos Slides. |
+| `PreviousItem` | `input` (opcional; padrão: o do program) | `inputs` | Item ou página anterior. |
 
 `StartMultiCorder` e `StopMultiCorder` têm os nomes das funções do vMix. O vMix não tem um
 "salvar replay" de um passo só (lá se marca entrada e saída e se exporta), então `SaveReplay` é
@@ -285,6 +376,6 @@ por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
 ## Ainda não disponível
 
 - Protocolo obs-websocket v5 (porta 4455), para apps feitos para o OBS.
-- Tokens com permissões por aparelho.
-- Pareamento do app mobile por QR code.
+- QR code no pareamento do app mobile (hoje: o código de 6 dígitos).
+- Funções de áudio (a permissão `audio` já existe).
 - `NextItem`/`PreviousItem` em inputs de plugin (ex.: estrofes do Meu Hinário).

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // Primeira coluna da lista de webhooks: nome com o método, URL em mono e os eventos assinados.
+// Evento que não sai agora (o plugin que o publica está desativado) fica apagado, com o aviso.
 ColumnLayout {
     id: summary
 
@@ -11,6 +12,7 @@ ColumnLayout {
     property string method
     property string url
     property var events: []
+    property var unavailable: [] // dos `events`, os que nenhum plugin ativo publica
 
     spacing: 6
 
@@ -65,18 +67,32 @@ ColumnLayout {
             Rectangle {
                 id: eventChip
                 required property string modelData
-                implicitWidth: eventText.implicitWidth + 14
+                readonly property bool isUnavailable: summary.unavailable.indexOf(modelData) >= 0
+                implicitWidth: chipRow.implicitWidth + 14
                 implicitHeight: 22
                 radius: 5
-                color: Theme.button
+                color: isUnavailable ? "transparent" : Theme.button
                 border.color: Theme.fieldBorder
-                Text {
-                    id: eventText
+                Accessible.role: Accessible.StaticText
+                Accessible.name: isUnavailable ? qsTr("%1, indisponível: nenhum plugin ativo publica").arg(modelData)
+                                               : modelData
+                Row {
+                    id: chipRow
                     anchors.centerIn: parent
-                    text: eventChip.modelData
-                    color: Theme.textButton
-                    font.family: Theme.mono
-                    font.pixelSize: 11
+                    spacing: 5
+                    Text {
+                        text: eventChip.modelData
+                        color: eventChip.isUnavailable ? Theme.textTertiary : Theme.textButton
+                        font.family: Theme.mono
+                        font.pixelSize: 11
+                    }
+                    Text {
+                        visible: eventChip.isUnavailable
+                        text: qsTr("indisponível")
+                        color: Theme.warningText
+                        font.family: Theme.sans
+                        font.pixelSize: 11
+                    }
                 }
             }
         }

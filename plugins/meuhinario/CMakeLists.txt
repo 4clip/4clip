@@ -29,6 +29,8 @@ qt_add_qml_module(meuhinario_plugin
         app/FrameWriter.h
         app/HymnBrowser.cpp
         app/HymnBrowser.h
+        app/HymnEvents.cpp
+        app/HymnEvents.h
         app/HymnSource.cpp
         app/HymnSource.h
         app/InputBinding.cpp

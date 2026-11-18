@@ -26,24 +26,30 @@ public:
     static constexpr int CloseUnauthorized = 4001; // sem hello válido, token errado ou trocado
     static constexpr int CloseServerFull = 4003;   // limite de clientes
 
-    struct Hello
+    // Primeira mensagem de uma conexão: hello (com token) ou pair (com o código de pareamento).
+    struct Greeting
     {
-        bool valid = false; // é um hello (o token ainda precisa ser conferido)
-        QString token;
+        enum class Kind { Other, Hello, Pair };
+        Kind kind = Kind::Other;
+        QString token; // hello (ainda precisa ser conferido)
+        QString code;  // pair
         QString client;
         QJsonValue id;
     };
 
     ApiProtocol(ApiFunctions *functions, const ApiState *state);
 
-    // Resposta a uma mensagem de um cliente já autenticado. Nunca vazia.
-    QJsonObject reply(const QByteArray &message);
+    // Resposta a uma mensagem de um cliente já autenticado, com as permissões do token dele
+    // agora. Nunca vazia.
+    QJsonObject reply(const QByteArray &message, ApiPermissions granted);
 
-    static Hello parseHello(const QByteArray &message);
-    static QJsonObject helloReply(const QJsonValue &id);
+    static Greeting parseGreeting(const QByteArray &message);
+    static QJsonObject helloReply(const QJsonValue &id, ApiPermissions granted);
+    static QJsonObject pairedReply(const QJsonValue &id, const QString &token, ApiPermissions permissions);
     static QJsonObject event(const QString &name, const QJsonObject &data);
     // {type:"error", id?, code, error}. Códigos: invalid_json, unknown_type, invalid_params,
-    // binary_not_supported.
+    // binary_not_supported, forbidden, invalid_code, code_expired, too_many_attempts,
+    // pairing_failed.
     static QJsonObject error(const QJsonValue &id, const QString &code, const QString &text);
 
     // JSON → parâmetros de função: chaves em minúsculas, números e booleanos como texto. Ausente
@@ -51,15 +57,23 @@ public:
     static std::optional<ApiParams> paramsFrom(const QJsonValue &params);
 
 private:
-    using Handler = QJsonObject (ApiProtocol::*)(const QJsonObject &message);
+    using Handler = QJsonObject (ApiProtocol::*)(const QJsonObject &message, ApiPermissions granted);
 
-    QJsonObject runFunction(const QJsonObject &message);
-    QJsonObject sendState(const QJsonObject &message);
-    QJsonObject pong(const QJsonObject &message);
+    // Um tipo de mensagem e a permissão que ele exige (nullopt: qualquer token). "function"
+    // não exige nada aqui: cada função tem a sua, no ApiFunctions.
+    struct Route
+    {
+        Handler handler = nullptr;
+        std::optional<ApiPermission> permission;
+    };
+
+    QJsonObject runFunction(const QJsonObject &message, ApiPermissions granted);
+    QJsonObject sendState(const QJsonObject &message, ApiPermissions granted);
+    QJsonObject pong(const QJsonObject &message, ApiPermissions granted);
 
     ApiFunctions *m_functions = nullptr;
     const ApiState *m_state = nullptr;
-    QHash<QString, Handler> m_handlers;
+    QHash<QString, Route> m_routes;
 };
 
 } // namespace take

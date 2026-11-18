@@ -2,6 +2,8 @@
 
 #include "Engine.h"
 #include "InputModel.h"
+#include "Logging.h"
+#include "PluginEventRules.h"
 #include "PluginInput.h"
 #include "SecretStore.h"
 
@@ -145,6 +147,24 @@ QList<InputId> PluginContext::inputsOnAir() const
     return result;
 }
 
+bool PluginContext::publishEvent(const QString &name, const QVariantMap &data)
+{
+    const bool declared = std::any_of(m_events.cbegin(), m_events.cend(),
+                                      [&](const plugin::Event &event) { return event.name == name; });
+    const std::optional<QJsonObject> json = declared ? PluginEventRules::toJson(data) : std::nullopt;
+    if (!json) {
+        qCWarning(lcApp) << "Evento de plugin recusado:" << m_pluginId << name
+                         << (declared ? "dado que não vira JSON" : "não declarado");
+        return false;
+    }
+    return m_services.publish && m_services.publish(m_pluginId, name, *json);
+}
+
+void PluginContext::setEvents(const QList<plugin::Event> &events)
+{
+    m_events = PluginEventRules::validEvents(events, m_services.isReservedEvent);
+}
+
 const plugin::InputType *PluginContext::typeOf(InputId input) const
 {
     const Input *found = m_services.inputs->find(input);
@@ -169,6 +189,7 @@ void PluginContext::clearRegistrations()
     m_settingsPage.clear();
     m_window.clear();
     m_controller.clear();
+    m_events.clear();
 }
 
 QString PluginContext::secretKey(const QString &key) const

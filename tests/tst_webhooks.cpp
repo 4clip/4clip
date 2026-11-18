@@ -1,6 +1,8 @@
 #include "DeliveryHistory.h"
+#include "EventName.h"
 #include "PerformanceAlarm.h"
 #include "Webhook.h"
+#include "WebhookCatalog.h"
 #include "WebhookEnvelope.h"
 #include "WebhookEvents.h"
 #include "WebhookSecrets.h"
@@ -86,13 +88,17 @@ private slots:
         QCOMPARE(hook.method, Webhook::Method::Post);
     }
 
-    void unknownAndRepeatedEventsAreDropped()
+    // Nome com cara de evento de plugin fica (o plugin pode estar só desativado): quem diz se
+    // ele existe agora é o WebhookCatalog. Nome inválido (EventName), "test" e repetido saem.
+    void invalidAndRepeatedEventsAreDropped()
     {
         QVariantMap map = validMap();
         map.insert(QStringLiteral("events"),
-            QStringList {
-                QStringLiteral("stream.started"), QStringLiteral("nada.disso"), QStringLiteral("stream.started")});
-        QCOMPARE(Webhook::fromMap(map).events, QStringList {QStringLiteral("stream.started")});
+            QStringList {QStringLiteral("stream.started"), QStringLiteral("Nada Disso"), WebhookEvents::TestEvent,
+                WebhookEvents::TriggerEvent, QStringLiteral("hymn.changed"), QStringLiteral("stream.started"),
+                QString(EventName::MaxLength, QLatin1Char('a')) + QStringLiteral(".b")}); // longo demais
+        QCOMPARE(Webhook::fromMap(map).events,
+            (QStringList {QStringLiteral("stream.started"), QStringLiteral("hymn.changed")}));
     }
 
     void invalidDrafts_data()
@@ -167,7 +173,7 @@ private slots:
 
     void catalogHasTheMockupGroups()
     {
-        const QVariantList groups = WebhookEvents::catalog();
+        const QVariantList groups = WebhookCatalog().groups({});
         QStringList keys;
         int events = 0;
         for (const QVariant &group : groups) {
@@ -178,8 +184,9 @@ private slots:
             (QStringList {QStringLiteral("stream"), QStringLiteral("recording"), QStringLiteral("input"),
                 QStringLiteral("overlay"), QStringLiteral("church"), QStringLiteral("project"),
                 QStringLiteral("system")}));
-        QCOMPARE(events, 17);
-        QVERIFY(!WebhookEvents::find(QStringLiteral("hymn.changed"))->available());
+        QCOMPARE(events, 17); // 15 do Take + hymn.changed e bible.changed esperando um plugin
+        QVERIFY(!WebhookEvents::isKnown(QStringLiteral("hymn.changed")));
+        QVERIFY(!WebhookCatalog().isAvailable(QStringLiteral("hymn.changed")));
         QVERIFY(WebhookEvents::find(QStringLiteral("stream.started"))->available());
         QVERIFY(!WebhookEvents::isKnown(WebhookEvents::TestEvent));
     }

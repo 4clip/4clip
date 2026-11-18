@@ -4,9 +4,8 @@ import QtQuick.Layouts
 import TakeUi
 
 // Configurações › API e WebSocket (design/mockup/ApiWebsocket): servidores WebSocket e HTTP,
-// token, clientes conectados. Vale para este computador (QSettings), não para o preset.
-// obs-websocket, permissões por token e pareamento do app mobile ficam desligados (etapa 5,
-// próxima rodada).
+// token principal, permissões por token, pareamento do app mobile e clientes conectados. Vale
+// para este computador (QSettings), não para o preset. obs-websocket fica desligado (etapa 5b).
 ColumnLayout {
     id: page
 
@@ -65,8 +64,6 @@ ColumnLayout {
                 enabled: false
                 opacity: 0.45
             }
-
-            ApiPermissionsCard { Layout.fillWidth: true; api: page.api }
         }
 
         ColumnLayout {
@@ -75,10 +72,14 @@ ColumnLayout {
             Layout.alignment: Qt.AlignTop
             spacing: 16
 
+            ApiPairingCard { Layout.fillWidth: true; api: page.api }
             ApiClientsCard { Layout.fillWidth: true; api: page.api }
-            ApiPairingCard { Layout.fillWidth: true }
         }
     }
+
+    // Na largura toda: na coluna da esquerda as quatro colunas de permissão (96 px no mockup),
+    // o nome e as ações não cabem com a janela de Configurações no tamanho comum.
+    ApiPermissionsCard { Layout.fillWidth: true; api: page.api }
 
     RowLayout {
         Layout.fillWidth: true

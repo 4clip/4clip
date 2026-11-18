@@ -40,6 +40,17 @@ public:
     virtual void setInputStatus(InputId input, const QString &status) = 0;
     // Inputs deste plugin que estão no ar, do mais importante ao menos: program, overlays, preview.
     virtual QList<InputId> inputsOnAir() const = 0;
+
+    // Publica um evento declarado em Manifest::events para os webhooks e a API. `data` só com
+    // valores de JSON (texto, número, booleano, nulo, listas e mapas deles). false: recusado
+    // (nome não declarado, dado que não vira JSON, plugin inativo). Publique só quando o que o
+    // evento descreve mudou de fato. Acrescentado sem mudar ApiVersion: o padrão recusa.
+    virtual bool publishEvent(const QString &name, const QVariantMap &data)
+    {
+        Q_UNUSED(name)
+        Q_UNUSED(data)
+        return false;
+    }
 };
 
 } // namespace take::plugin

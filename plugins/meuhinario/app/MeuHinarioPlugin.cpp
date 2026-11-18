@@ -3,6 +3,7 @@
 #include "AccountService.h"
 #include "Actions.h"
 #include "HymnBrowser.h"
+#include "HymnEvents.h"
 #include "HymnSource.h"
 #include "LibraryStore.h"
 #include "MeuHinarioClient.h"
@@ -16,7 +17,8 @@ namespace take::meuhinario {
 
 namespace {
 
-QString tr(const char *text)
+// Contexto explícito (QT_TRANSLATE_NOOP): o lupdate grava o mesmo que o translate procura.
+QString translated(const char *text)
 {
     return QCoreApplication::translate("MeuHinario", text);
 }
@@ -46,9 +48,10 @@ plugin::Manifest MeuHinarioPlugin::manifest() const
     manifest.name = QStringLiteral("Meu Hinário");
     manifest.version = QStringLiteral("1.0.0");
     manifest.vendor = QStringLiteral("Meu Hinário");
-    manifest.description = tr("Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.");
+    manifest.description = translated(QT_TRANSLATE_NOOP("MeuHinario", "Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta."));
     manifest.permissions = {QStringLiteral("network:meuhinario.com.br"), QStringLiteral("secrets"),
                             QStringLiteral("storage")};
+    manifest.events = {HymnEvents::declaration()};
     return manifest;
 }
 
@@ -104,9 +107,9 @@ void MeuHinarioPlugin::registerAll()
 {
     plugin::InputType type;
     type.typeId = HymnalType;
-    type.name = tr("Hinário");
-    type.category = tr("Plugins");
-    type.hint = tr("Letras do Meu Hinário, tela por tela");
+    type.name = translated(QT_TRANSLATE_NOOP("MeuHinario", "Hinário"));
+    type.category = translated(QT_TRANSLATE_NOOP("MeuHinario", "Plugins"));
+    type.hint = translated(QT_TRANSLATE_NOOP("MeuHinario", "Letras do Meu Hinário, tela por tela"));
     type.formQml = qml("HymnalForm.qml");
     type.tabQml = qml("HymnalTab.qml");
     type.cardActions = {Actions::Previous, Actions::Toggle, Actions::Next, Actions::OpenWindow};
@@ -120,19 +123,19 @@ void MeuHinarioPlugin::registerAll()
 
 void MeuHinarioPlugin::registerActions()
 {
-    const QString prefix = tr("Meu Hinário › %1");
+    const QString prefix = translated(QT_TRANSLATE_NOOP("MeuHinario", "Meu Hinário › %1"));
     const auto add = [&](const QString &id, const QString &label, const char *icon) {
         m_host->registerAction({id, prefix.arg(label), QLatin1String(icon)});
     };
-    add(Actions::Previous, tr("Tela anterior"), "previous");
-    add(Actions::Toggle, tr("Apresentar / parar"), "toggle");
-    add(Actions::Next, tr("Próxima tela"), "next");
-    add(Actions::Present, tr("Apresentar"), "play");
-    add(Actions::Stop, tr("Parar de apresentar"), "stop");
-    add(Actions::NextHymn, tr("Próximo hino da fila"), "nextHymn");
-    add(Actions::PreviousHymn, tr("Hino anterior da fila"), "previousHymn");
-    add(Actions::First, tr("Voltar à primeira tela"), "first");
-    add(Actions::OpenWindow, tr("Abrir janela Hinário"), "search");
+    add(Actions::Previous, translated(QT_TRANSLATE_NOOP("MeuHinario", "Tela anterior")), "previous");
+    add(Actions::Toggle, translated(QT_TRANSLATE_NOOP("MeuHinario", "Apresentar / parar")), "toggle");
+    add(Actions::Next, translated(QT_TRANSLATE_NOOP("MeuHinario", "Próxima tela")), "next");
+    add(Actions::Present, translated(QT_TRANSLATE_NOOP("MeuHinario", "Apresentar")), "play");
+    add(Actions::Stop, translated(QT_TRANSLATE_NOOP("MeuHinario", "Parar de apresentar")), "stop");
+    add(Actions::NextHymn, translated(QT_TRANSLATE_NOOP("MeuHinario", "Próximo hino da fila")), "nextHymn");
+    add(Actions::PreviousHymn, translated(QT_TRANSLATE_NOOP("MeuHinario", "Hino anterior da fila")), "previousHymn");
+    add(Actions::First, translated(QT_TRANSLATE_NOOP("MeuHinario", "Voltar à primeira tela")), "first");
+    add(Actions::OpenWindow, translated(QT_TRANSLATE_NOOP("MeuHinario", "Abrir janela Hinário")), "search");
 }
 
 } // namespace take::meuhinario

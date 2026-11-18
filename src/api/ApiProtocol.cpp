@@ -2,6 +2,7 @@
 
 #include "ApiState.h"
 
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonParseError>
 
@@ -12,6 +13,8 @@ namespace {
 const QString TypeKey = QStringLiteral("type");
 const QString IdKey = QStringLiteral("id");
 const QString HelloType = QStringLiteral("hello");
+const QString PairType = QStringLiteral("pair");
+const QString PermissionsKey = QStringLiteral("permissions");
 
 QJsonObject withId(QJsonObject message, const QJsonValue &id)
 {
@@ -38,16 +41,16 @@ std::optional<QString> paramText(const QJsonValue &value)
 ApiProtocol::ApiProtocol(ApiFunctions *functions, const ApiState *state)
     : m_functions(functions)
     , m_state(state)
-    , m_handlers{
-          {QStringLiteral("function"), &ApiProtocol::runFunction},
-          {QStringLiteral("state"), &ApiProtocol::sendState},
-          {QStringLiteral("ping"), &ApiProtocol::pong},
+    , m_routes{
+          {QStringLiteral("function"), {&ApiProtocol::runFunction, std::nullopt}},
+          {QStringLiteral("state"), {&ApiProtocol::sendState, ApiPermission::Read}},
+          {QStringLiteral("ping"), {&ApiProtocol::pong, std::nullopt}},
       }
 {
     Q_ASSERT(functions && state);
 }
 
-QJsonObject ApiProtocol::reply(const QByteArray &message)
+QJsonObject ApiProtocol::reply(const QByteArray &message, ApiPermissions granted)
 {
     QJsonParseError parseError;
     const QJsonDocument document = QJsonDocument::fromJson(message, &parseError);
@@ -55,30 +58,47 @@ QJsonObject ApiProtocol::reply(const QByteArray &message)
         return error({}, QStringLiteral("invalid_json"), tr("Mensagem não é um objeto JSON válido."));
     const QJsonObject object = document.object();
     const QString type = object.value(TypeKey).toString();
-    const auto handler = m_handlers.constFind(type);
-    if (handler == m_handlers.cend())
+    const auto route = m_routes.constFind(type);
+    if (route == m_routes.cend())
         return error(object.value(IdKey), QStringLiteral("unknown_type"),
                      tr("Tipo de mensagem desconhecido: %1").arg(type));
-    return (this->**handler)(object);
+    if (route->permission && !granted.testFlag(*route->permission))
+        return error(object.value(IdKey), ApiResult::ForbiddenCode,
+                     tr("Este token não tem permissão para %1.").arg(type));
+    return (this->*route->handler)(object, granted);
 }
 
-ApiProtocol::Hello ApiProtocol::parseHello(const QByteArray &message)
+ApiProtocol::Greeting ApiProtocol::parseGreeting(const QByteArray &message)
 {
     const QJsonObject object = QJsonDocument::fromJson(message).object();
-    Hello hello;
-    hello.valid = object.value(TypeKey).toString() == HelloType;
-    hello.token = object.value(QStringLiteral("token")).toString();
-    hello.client = object.value(QStringLiteral("client")).toString().trimmed();
-    hello.id = object.value(IdKey);
-    return hello;
+    const QString type = object.value(TypeKey).toString();
+    Greeting greeting;
+    if (type == HelloType)
+        greeting.kind = Greeting::Kind::Hello;
+    else if (type == PairType)
+        greeting.kind = Greeting::Kind::Pair;
+    greeting.token = object.value(QStringLiteral("token")).toString();
+    greeting.code = object.value(QStringLiteral("code")).toString();
+    greeting.client = object.value(QStringLiteral("client")).toString().trimmed();
+    greeting.id = object.value(IdKey);
+    return greeting;
 }
 
-QJsonObject ApiProtocol::helloReply(const QJsonValue &id)
+QJsonObject ApiProtocol::helloReply(const QJsonValue &id, ApiPermissions granted)
 {
     return withId({{TypeKey, HelloType},
                    {QStringLiteral("ok"), true},
                    {QStringLiteral("server"), QStringLiteral("Take")},
-                   {QStringLiteral("protocol"), 1}},
+                   {QStringLiteral("protocol"), 1},
+                   {PermissionsKey, QJsonArray::fromStringList(apiPermissionKeys(granted))}},
+                  id);
+}
+
+QJsonObject ApiProtocol::pairedReply(const QJsonValue &id, const QString &token, ApiPermissions permissions)
+{
+    return withId({{TypeKey, QStringLiteral("paired")},
+                   {QStringLiteral("token"), token},
+                   {PermissionsKey, QJsonArray::fromStringList(apiPermissionKeys(permissions))}},
                   id);
 }
 
@@ -114,25 +134,25 @@ std::optional<ApiParams> ApiProtocol::paramsFrom(const QJsonValue &params)
     return result;
 }
 
-QJsonObject ApiProtocol::runFunction(const QJsonObject &message)
+QJsonObject ApiProtocol::runFunction(const QJsonObject &message, ApiPermissions granted)
 {
     const QString name = message.value(QStringLiteral("name")).toString();
     const std::optional<ApiParams> params = paramsFrom(message.value(QStringLiteral("params")));
     if (!params)
         return error(message.value(IdKey), QStringLiteral("invalid_params"),
                      tr("\"params\" tem que ser um objeto só com textos, números ou booleanos."));
-    QJsonObject result = m_functions->execute(name, *params).toJson();
+    QJsonObject result = m_functions->execute(name, *params, granted).toJson();
     result.insert(TypeKey, QStringLiteral("result"));
     return withId(result, message.value(IdKey));
 }
 
-QJsonObject ApiProtocol::sendState(const QJsonObject &message)
+QJsonObject ApiProtocol::sendState(const QJsonObject &message, ApiPermissions)
 {
     return withId({{TypeKey, QStringLiteral("state")}, {QStringLiteral("state"), m_state->state()}},
                   message.value(IdKey));
 }
 
-QJsonObject ApiProtocol::pong(const QJsonObject &message)
+QJsonObject ApiProtocol::pong(const QJsonObject &message, ApiPermissions)
 {
     return withId({{TypeKey, QStringLiteral("pong")}}, message.value(IdKey));
 }

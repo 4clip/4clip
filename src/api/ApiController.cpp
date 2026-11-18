@@ -1,7 +1,9 @@
 #include "ApiController.h"
 
 #include "ApiClientModel.h"
+#include "ApiPairing.h"
 #include "ApiState.h"
+#include "ApiTokenRegistry.h"
 #include "HttpApiServer.h"
 #include "Logging.h"
 #include "WebSocketApiServer.h"
@@ -26,8 +28,10 @@ ApiController::ApiController(Parts parts, QObject *parent)
     , m_state(new ApiState(parts.targets, this))
     , m_protocol(&m_functions, m_state)
     , m_clients(new ApiClientModel(this))
-    , m_webSocket(new WebSocketApiServer({&m_protocol, m_state, &m_token}, this))
-    , m_http(new HttpApiServer({&m_functions, m_state, &m_token}, this))
+    , m_tokens(new ApiTokenRegistry({&m_token, parts.settings, parts.secrets, {}}, this))
+    , m_pairing(new ApiPairing({m_tokens, {}}, this))
+    , m_webSocket(new WebSocketApiServer({&m_protocol, m_state, m_tokens, m_pairing}, this))
+    , m_http(new HttpApiServer({&m_functions, m_state, m_tokens}, this))
     , m_address(findAddress())
 {
     m_webSocketChannel.server = m_webSocket;
@@ -41,11 +45,14 @@ ApiController::ApiController(Parts parts, QObject *parent)
     connect(m_webSocket, &WebSocketApiServer::clientConnected, m_clients, &ApiClientModel::add);
     connect(m_webSocket, &WebSocketApiServer::clientDisconnected, m_clients, &ApiClientModel::remove);
     connect(m_clients, &ApiClientModel::countChanged, this, [this] { updateStatus(m_webSocketChannel); });
+    connect(m_tokens, &ApiTokenRegistry::revoked, m_webSocket, &WebSocketApiServer::disconnectToken);
+    connect(m_tokens, &ApiTokenRegistry::renamed, m_clients, &ApiClientModel::renameToken);
     restart(m_webSocketChannel);
     restart(m_httpChannel);
 }
 
-// Os servidores usam o protocolo, as funções e o token (membros): saem antes deles.
+// Os servidores usam o protocolo, as funções e o token (membros): saem antes deles. O registro de
+// tokens e o pareamento são filhos e saem depois, sem usar mais nada.
 ApiController::~ApiController()
 {
     delete m_webSocket;
@@ -97,7 +104,7 @@ QString ApiController::httpAddress() const
 void ApiController::regenerateToken()
 {
     m_token.regenerate();
-    m_webSocket->disconnectAll();
+    m_webSocket->disconnectToken(ApiPrincipalTokenId);
     qCInfo(lcApi) << "Token da API trocado";
     emit tokenChanged();
     retryBlocked(); // um servidor parado por falta de token agora pode ligar

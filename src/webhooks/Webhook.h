@@ -37,6 +37,7 @@ struct Webhook
         InvalidHeader, // nome fora do padrão HTTP ou CR/LF no valor
         ReservedHeader, // Content-Type, User-Agent, Host, Content-Length, X-Take-*
         TooManyHeaders,
+        UnavailableEvent, // de plugin desativado, num webhook que ainda não o assinava
     };
 
     static constexpr int DefaultRetries = 3;
@@ -50,7 +51,7 @@ struct Webhook
     QString name;
     Method method = Method::Post;
     QString url;
-    QStringList events; // nomes técnicos do catálogo (WebhookEvents)
+    QStringList events; // nomes técnicos: do Take (WebhookEvents) ou de plugins (WebhookCatalog)
     int retries = DefaultRetries;
     Backoff backoff = Backoff::Growing;
     int timeoutSeconds = DefaultTimeoutSeconds;
@@ -77,7 +78,8 @@ struct Webhook
     // Chaves: id, name, method ("POST" | "PUT"), url, events, retries, backoff ("growing" |
     // "fixed"), timeoutSeconds, autoPause, active, autoPaused, headers [{name, value}].
     QVariantMap toMap() const;
-    // Escolhas fora das opções voltam ao padrão; eventos desconhecidos ou repetidos saem.
+    // Escolhas fora das opções voltam ao padrão; eventos com nome inválido ou repetidos saem
+    // (os de plugin ficam, mesmo com o plugin desativado: WebhookEvents::isValidName).
     // O resto (URL, cabeçalhos, nome) vem como está: confira com problem().
     static Webhook fromMap(const QVariantMap &map);
 };

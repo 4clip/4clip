@@ -7,7 +7,7 @@
 
 namespace take::meuhinario::test {
 
-// PluginHost de mentira: guarda o que o plugin pediu (estado, quadro, linha do cartão).
+// PluginHost de mentira: guarda o que o plugin pediu (estado, quadro, linha do cartão, eventos).
 class FakeHost final : public plugin::PluginHost
 {
 public:
@@ -35,6 +35,11 @@ public:
     void setInputFrame(InputId input, const QString &file) override { frames.insert(input, file); }
     void setInputStatus(InputId input, const QString &status) override { statuses.insert(input, status); }
     QList<InputId> inputsOnAir() const override { return onAir; }
+    bool publishEvent(const QString &name, const QVariantMap &data) override
+    {
+        events.append({name, data});
+        return true;
+    }
 
     void addInput(InputId id, const QVariantMap &state = {})
     {
@@ -52,6 +57,7 @@ public:
     QHash<InputId, QString> frames;
     QHash<InputId, QString> statuses;
     QList<InputId> onAir;
+    QList<QPair<QString, QVariantMap>> events; // publishEvent, em ordem
 };
 
 } // namespace take::meuhinario::test

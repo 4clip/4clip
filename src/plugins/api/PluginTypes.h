@@ -15,6 +15,17 @@ namespace take::plugin {
 
 inline constexpr int ApiVersion = 1;
 
+// Um evento que o plugin publica (PluginHost::publishEvent) e que chega aos webhooks e à API.
+// Só sai o que o plugin declarou no manifesto, e só enquanto ele está ativo.
+struct Event
+{
+    QString name;  // "hymn.changed": nome técnico, minúsculas com ponto; contrato público
+    QString label; // "Hino ou estrofe mudou" (traduzido)
+    QString when;  // "Quando o hinário troca de hino ou de estrofe." (traduzido)
+    QString group = QStringLiteral("church"); // grupo da tela de webhooks: "church" (Igreja)…
+    QVariantMap example; // `data` de exemplo, como sairia de verdade
+};
+
 struct Manifest
 {
     QString id;          // "br.com.meuhinario": estável, vai no preset
@@ -24,6 +35,7 @@ struct Manifest
     QString description; // já traduzida
     int apiVersion = ApiVersion;
     QStringList permissions; // "network:meuhinario.com.br", "secrets", "storage"
+    QList<Event> events;     // eventos que o plugin publica (vazio: nenhum)
 };
 
 // Um tipo de input oferecido pelo plugin no "Adicionar input".

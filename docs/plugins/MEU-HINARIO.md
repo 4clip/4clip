@@ -70,6 +70,10 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   apresentação ligada, hino atual com a lista de telas (clicar pula) e o botão "Abrir Hinário".
 - **Janela "Hinário"** (trabalho fora do ar, janela solta ao lado do switcher): hinários,
   busca, favoritos e fila do evento. Detalhes em "Janela Hinário" abaixo.
+- **Evento `hymn.changed`** (webhooks e API, ver [WEBHOOKS.md](../WEBHOOKS.md)): sai uma vez
+  quando uma apresentação troca de hino ou de estrofe, com `{presentation, hymnal, number, title,
+  stanza, stanzas, chorus, text}` (`text` = primeira linha da estrofe) (`HymnEvents`; estrofe contada sem o refrão, `StanzaPosition`). Telas
+  dentro da mesma estrofe, parar/mostrar, redesenho e abrir o preset não publicam.
 - **Página em Configurações › Plugins › Meu Hinário:** conta (entrar/sair), sincronização
   (última, agora), hinários offline e espaço usado.
 

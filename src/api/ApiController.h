@@ -16,7 +16,9 @@ class QSettings;
 namespace take {
 
 class ApiClientModel;
+class ApiPairing;
 class ApiState;
+class ApiTokenRegistry;
 class HttpApiServer;
 class SecretStore;
 class WebSocketApiServer;
@@ -36,6 +38,8 @@ class ApiController : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
     Q_MOC_INCLUDE("ApiClientModel.h")
+    Q_MOC_INCLUDE("ApiPairing.h")
+    Q_MOC_INCLUDE("ApiTokenRegistry.h")
 
     Q_PROPERTY(bool webSocketEnabled READ webSocketEnabled WRITE setWebSocketEnabled NOTIFY settingsChanged)
     Q_PROPERTY(int webSocketPort READ webSocketPort WRITE setWebSocketPort NOTIFY settingsChanged)
@@ -55,6 +59,10 @@ class ApiController : public QObject
     // "stk_Q7vL••••••••"; vazio enquanto não há token. O token inteiro só por token().
     Q_PROPERTY(QString maskedToken READ maskedToken NOTIFY tokenChanged)
     Q_PROPERTY(take::ApiClientModel *clients READ clients CONSTANT)
+    // Permissões por token: os tokens extras (tabela, criar, renomear, revogar).
+    Q_PROPERTY(take::ApiTokenRegistry *tokens READ tokens CONSTANT)
+    // Parear app mobile: código de 6 dígitos.
+    Q_PROPERTY(take::ApiPairing *pairing READ pairing CONSTANT)
 
     Q_PROPERTY(int defaultWebSocketPort READ defaultWebSocketPort CONSTANT)
     Q_PROPERTY(int defaultHttpPort READ defaultHttpPort CONSTANT)
@@ -91,6 +99,8 @@ public:
     QString address() const { return m_address; }
     QString maskedToken() const { return m_token.masked(); }
     ApiClientModel *clients() const { return m_clients; }
+    ApiTokenRegistry *tokens() const { return m_tokens; }
+    ApiPairing *pairing() const { return m_pairing; }
 
     static int defaultWebSocketPort() { return ApiSettings::DefaultWebSocketPort; }
     static int defaultHttpPort() { return ApiSettings::DefaultHttpPort; }
@@ -104,7 +114,7 @@ public:
     // O token inteiro, para mostrar ou copiar. Só lê: vazio enquanto nenhum servidor ligou
     // (ou "Gerar novo" não foi usado).
     Q_INVOKABLE QString token() const { return m_token.value(); }
-    // Token novo: todos os clientes conectados saem e precisam do novo.
+    // Token principal novo: quem entrou com ele sai e precisa do novo (os tokens extras seguem).
     Q_INVOKABLE void regenerateToken();
     Q_INVOKABLE void disconnectClient(int clientId);
     // Portas padrão e servidores desligados.
@@ -153,6 +163,8 @@ private:
     ApiState *m_state = nullptr;
     ApiProtocol m_protocol;
     ApiClientModel *m_clients = nullptr;
+    ApiTokenRegistry *m_tokens = nullptr;
+    ApiPairing *m_pairing = nullptr;
     WebSocketApiServer *m_webSocket = nullptr;
     HttpApiServer *m_http = nullptr;
     Channel m_webSocketChannel;

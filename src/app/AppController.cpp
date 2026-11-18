@@ -29,6 +29,7 @@
 #include "PerformanceStats.h"
 #include "QtScreenList.h"
 #include "PresetsController.h"
+#include "PluginEventBridge.h"
 #include "PluginRegistry.h"
 #include "RecordingController.h"
 #include "ReplayController.h"
@@ -43,6 +44,7 @@
 #include "VideoSettingsController.h"
 #include "WebhookController.h"
 #include "WebhookEventSource.h"
+#include "WebhookEvents.h"
 #include "WebhookScheduler.h"
 #include "WorkspaceController.h"
 
@@ -295,6 +297,7 @@ void AppController::createPlugins(Engine *engine)
     services.storageRoot = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
         + QStringLiteral("/plugins");
     services.onAir = [this] { return inputsOnAir(); };
+    services.isReservedEvent = &WebhookEvents::isReserved; // nenhum plugin publica stream.started
     m_plugins = new PluginRegistry(m_settings, std::move(services), this);
     m_shortcutRunner->setPluginActions(m_plugins);
     m_triggers->setPluginActions(m_plugins);
@@ -320,6 +323,7 @@ void AppController::createWebhooks(Engine *engine)
     m_webhookEvents = new WebhookEventSource(std::move(parts), this);
     connect(m_webhookEvents, &WebhookEventSource::occurred, m_webhooks, &WebhookController::publish);
     m_triggers->setWebhooks(m_webhooks);
+    new PluginEventBridge(m_plugins, m_webhooks, m_api->state(), this); // hymn.changed e outros de plugins
     // Agora, e não pela fila de eventos: o main abre o preset de início antes do laço de
     // eventos, e app.started precisa sair antes do preset.loaded dele.
     m_webhookEvents->announceStartup();

@@ -58,6 +58,13 @@ QStringList ApiState::eventNames()
     return names;
 }
 
+void ApiState::publishExternal(const QString &name, const QJsonObject &data)
+{
+    if (eventNames().contains(name))
+        return;
+    emit eventOccurred(name, data);
+}
+
 QJsonObject ApiState::state() const
 {
     QJsonArray inputs;

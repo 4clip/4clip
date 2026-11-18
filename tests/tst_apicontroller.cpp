@@ -1,5 +1,9 @@
 #include "ApiClientModel.h"
 #include "ApiController.h"
+#include "ApiPairing.h"
+#include "ApiProtocol.h"
+#include "ApiTokenModel.h"
+#include "ApiTokenRegistry.h"
 #include "DemoProject.h"
 #include "FakeEngine.h"
 #include "InputModel.h"
@@ -302,6 +306,82 @@ private slots:
         QSignalSpy status(api, &ApiController::webSocketStatusChanged);
         api->retranslate();
         QVERIFY(status.isEmpty());
+    }
+
+    // Liga o WebSocket numa porta livre e conecta um cliente com este token.
+    QWebSocket *connectWith(const QString &secret, const QString &name)
+    {
+        if (!api->webSocketRunning()) {
+            api->setWebSocketPort(freePort());
+            api->setWebSocketEnabled(true);
+        }
+        auto *client = new QWebSocket(QString(), QWebSocketProtocol::VersionLatest, this);
+        QSignalSpy connected(client, &QWebSocket::connected);
+        client->open(QUrl(QStringLiteral("ws://127.0.0.1:%1").arg(api->webSocketPort())));
+        if (!connected.wait())
+            return client;
+        const QJsonObject hello{{QStringLiteral("type"), QStringLiteral("hello")},
+                                {QStringLiteral("token"), secret},
+                                {QStringLiteral("client"), name}};
+        client->sendTextMessage(QString::fromUtf8(QJsonDocument(hello).toJson()));
+        return client;
+    }
+
+    void revokingATokenDropsItsClients()
+    {
+        api->setWebSocketPort(freePort());
+        api->setWebSocketEnabled(true);
+        const QString secret = api->tokens()->create(QStringLiteral("Stream Deck"));
+        QWebSocket *client = connectWith(secret, QStringLiteral("Deck XL"));
+        QTRY_COMPARE(api->clients()->count(), 1);
+        QCOMPARE(api->clients()->index(0).data(ApiClientModel::TokenNameRole).toString(), QStringLiteral("Stream Deck"));
+
+        QSignalSpy disconnected(client, &QWebSocket::disconnected);
+        QVERIFY(api->tokens()->revoke(api->tokens()->tokens().first().id));
+        QCOMPARE(api->clients()->count(), 0); // sai da lista na hora
+        QVERIFY(disconnected.wait());
+        QCOMPARE(int(client->closeCode()), ApiProtocol::CloseUnauthorized);
+    }
+
+    void renamingATokenShowsInConnectedClients()
+    {
+        api->setWebSocketPort(freePort());
+        api->setWebSocketEnabled(true);
+        const QString secret = api->tokens()->create(QStringLiteral("Celular"));
+        connectWith(secret, QStringLiteral("iPhone"));
+        QTRY_COMPARE(api->clients()->count(), 1);
+        QSignalSpy changed(api->clients(), &QAbstractItemModel::dataChanged);
+        QVERIFY(api->tokens()->rename(api->tokens()->tokens().first().id, QStringLiteral("iPhone do louvor")));
+        QCOMPARE(changed.size(), 1);
+        QCOMPARE(api->clients()->index(0).data(ApiClientModel::TokenNameRole).toString(), QStringLiteral("iPhone do louvor"));
+    }
+
+    // Trocar o token principal derruba só quem usava o principal.
+    void newMainTokenKeepsExtraTokenClients()
+    {
+        api->setWebSocketPort(freePort());
+        api->setWebSocketEnabled(true);
+        const QString secret = api->tokens()->create(QStringLiteral("Meu Hinário"));
+        QWebSocket *extra = connectWith(secret, QStringLiteral("Hinário"));
+        QWebSocket *main = connectWith(api->token(), QStringLiteral("Principal"));
+        QTRY_COMPARE(api->clients()->count(), 2);
+        QSignalSpy mainGone(main, &QWebSocket::disconnected);
+        api->regenerateToken();
+        QVERIFY(mainGone.wait());
+        QCOMPARE(api->clients()->count(), 1);
+        QVERIFY(extra->isValid());
+        QCOMPARE(api->clients()->index(0).data(ApiClientModel::NameRole).toString(), QStringLiteral("Hinário"));
+    }
+
+    void extraTokensSurviveARestartOfTheController()
+    {
+        const QString secret = api->tokens()->create(QStringLiteral("Planilha"));
+        delete api;
+        api = makeController();
+        QCOMPARE(api->tokens()->tokens().size(), 1);
+        QCOMPARE(api->tokens()->model()->count(), 1);
+        QVERIFY(api->tokens()->authenticate(secret));
+        QVERIFY(!api->pairing()->active());
     }
 };
 

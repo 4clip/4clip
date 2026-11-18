@@ -44,6 +44,15 @@ Popup {
             webhooks.openNew()
     }
 
+    // Webhooks com o diálogo Editar do webhook `id` aberto (--open=webhook-edit:<id>).
+    function openWebhookEdit(id) {
+        page = "webhooks"
+        open()
+        const webhooks = body.item as WebhooksPage
+        if (webhooks)
+            webhooks.openEdit(id)
+    }
+
     // Gravação de atalho em andamento não sobrevive ao diálogo fechado.
     onClosed: App.shortcuts.cancelRecording()
 

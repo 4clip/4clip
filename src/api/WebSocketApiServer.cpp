@@ -1,8 +1,8 @@
 #include "WebSocketApiServer.h"
 
-#include "ApiProtocol.h"
+#include "ApiPairing.h"
 #include "ApiState.h"
-#include "ApiToken.h"
+#include "ApiTokenRegistry.h"
 #include "Logging.h"
 
 #include <QJsonDocument>
@@ -41,7 +41,7 @@ WebSocketApiServer::WebSocketApiServer(Parts parts, QObject *parent)
     , m_parts(parts)
     , m_server(QStringLiteral("Take"), QWebSocketServer::NonSecureMode)
 {
-    Q_ASSERT(parts.protocol && parts.state && parts.token);
+    Q_ASSERT(parts.protocol && parts.state && parts.tokens);
     m_server.setHandshakeTimeout(HandshakeTimeoutMs);
     m_pingTimer.setInterval(PingIntervalMs);
     connect(&m_pingTimer, &QTimer::timeout, this, &WebSocketApiServer::pingClients);
@@ -99,10 +99,13 @@ bool WebSocketApiServer::disconnectClient(int id)
     return true;
 }
 
-void WebSocketApiServer::disconnectAll()
+void WebSocketApiServer::disconnectToken(const QString &tokenId)
 {
-    for (const int id : m_connections.keys())
-        closeConnection(id, ApiProtocol::CloseUnauthorized, tr("Token trocado."));
+    for (const int id : m_connections.keys()) {
+        const auto connection = m_connections.constFind(id);
+        if (connection != m_connections.cend() && connection->authenticated && connection->info.tokenId == tokenId)
+            closeConnection(id, ApiProtocol::CloseUnauthorized, tr("Token trocado ou revogado."));
+    }
 }
 
 void WebSocketApiServer::setPingInterval(int ms)
@@ -136,7 +139,7 @@ void WebSocketApiServer::acceptWebSocket()
 void WebSocketApiServer::track(QWebSocket *socket)
 {
     const int id = m_nextId++;
-    m_connections.insert(id, {socket, {id, {}, peerAddress(socket), {}}});
+    m_connections.insert(id, {socket, {id, {}, peerAddress(socket), {}, {}, {}}});
     connect(socket, &QWebSocket::textMessageReceived, this, [this, id](const QString &text) { receive(id, text); });
     connect(socket, &QWebSocket::binaryMessageReceived, this, [this, socket] {
         send(socket, ApiProtocol::error({}, QStringLiteral("binary_not_supported"),
@@ -169,21 +172,36 @@ void WebSocketApiServer::receive(int id, const QString &message)
         || connection->socket->state() != QAbstractSocket::ConnectedState)
         return;
     connection->awaitingPong = false;
-    if (!connection->authenticated)
-        authenticate(*connection, message.toUtf8());
-    else
-        send(connection->socket, m_parts.protocol->reply(message.toUtf8()));
-}
-
-void WebSocketApiServer::authenticate(Connection &connection, const QByteArray &message)
-{
-    const int id = connection.info.id;
-    const ApiProtocol::Hello hello = ApiProtocol::parseHello(message);
-    if (!hello.valid) {
-        closeConnection(id, ApiProtocol::CloseUnauthorized, tr("Mande primeiro um hello com o token."));
+    if (!connection->authenticated) {
+        greet(*connection, message.toUtf8());
         return;
     }
-    if (!m_parts.token->matches(hello.token)) {
+    const ApiPermissions granted = m_parts.tokens->permissions(connection->info.tokenId);
+    send(connection->socket, m_parts.protocol->reply(message.toUtf8(), granted));
+}
+
+// Antes do hello só valem hello e pair; qualquer outra coisa fecha.
+void WebSocketApiServer::greet(Connection &connection, const QByteArray &message)
+{
+    const ApiProtocol::Greeting greeting = ApiProtocol::parseGreeting(message);
+    switch (greeting.kind) {
+    case ApiProtocol::Greeting::Kind::Hello: authenticate(connection, greeting); return;
+    case ApiProtocol::Greeting::Kind::Pair:
+        if (m_parts.pairing) {
+            pair(connection, greeting);
+            return;
+        }
+        break;
+    case ApiProtocol::Greeting::Kind::Other: break;
+    }
+    closeConnection(connection.info.id, ApiProtocol::CloseUnauthorized, tr("Mande primeiro um hello com o token."));
+}
+
+void WebSocketApiServer::authenticate(Connection &connection, const ApiProtocol::Greeting &hello)
+{
+    const int id = connection.info.id;
+    const std::optional<ApiGrant> grant = m_parts.tokens->authenticate(hello.token);
+    if (!grant) {
         qCInfo(lcApi) << "Token recusado de" << connection.info.address;
         closeConnection(id, ApiProtocol::CloseUnauthorized, tr("Token inválido."));
         return;
@@ -195,10 +213,50 @@ void WebSocketApiServer::authenticate(Connection &connection, const QByteArray &
     connection.authenticated = true;
     connection.info.name = hello.client; // vazio: a tela mostra "Sem nome" no idioma atual
     connection.info.connectedAt = QDateTime::currentDateTime();
+    connection.info.tokenId = grant->tokenId;
+    connection.info.tokenName = grant->tokenName;
     limitIncoming(connection.socket, MaxMessageBytes);
-    send(connection.socket, ApiProtocol::helloReply(hello.id));
-    qCInfo(lcApi) << "Cliente conectado:" << hello.client << connection.info.address;
+    m_parts.tokens->markUsed(grant->tokenId);
+    send(connection.socket, ApiProtocol::helloReply(hello.id, m_parts.tokens->permissions(grant->tokenId)));
+    qCInfo(lcApi) << "Cliente conectado:" << hello.client << connection.info.address << grant->tokenId;
     emit clientConnected(connection.info);
+}
+
+// O app mobile troca o código por um token e continua na mesma conexão com um hello. Quem erra
+// demais sai (o ApiPairing ainda limita as tentativas de todas as conexões juntas).
+void WebSocketApiServer::pair(Connection &connection, const ApiProtocol::Greeting &request)
+{
+    const ApiPairing::Result result = m_parts.pairing->pair(request.code, request.client);
+    if (result.outcome == ApiPairing::Outcome::Paired) {
+        send(connection.socket, ApiProtocol::pairedReply(request.id, result.token, result.permissions));
+        return;
+    }
+    send(connection.socket, pairingError(request.id, result.outcome));
+    if (++connection.pairFailures >= ApiPairing::MaxAttemptsPerConnection)
+        closeConnection(connection.info.id, ApiProtocol::CloseUnauthorized, tr("Tentativas de pareamento demais."));
+}
+
+QJsonObject WebSocketApiServer::pairingError(const QJsonValue &id, ApiPairing::Outcome outcome)
+{
+    switch (outcome) {
+    case ApiPairing::Outcome::Expired:
+        return ApiProtocol::error(id, QStringLiteral("code_expired"), tr("O código de pareamento venceu. Gere outro no Take."));
+    case ApiPairing::Outcome::TooManyAttempts:
+        return ApiProtocol::error(id, QStringLiteral("too_many_attempts"),
+                                  tr("Tentativas de pareamento demais. Espere um minuto."));
+    case ApiPairing::Outcome::Failed:
+        return ApiProtocol::error(id, QStringLiteral("pairing_failed"),
+                                  tr("O Take não conseguiu guardar o token no cofre do sistema."));
+    case ApiPairing::Outcome::Paired:
+    case ApiPairing::Outcome::InvalidCode: break;
+    }
+    return ApiProtocol::error(id, QStringLiteral("invalid_code"), tr("Código de pareamento inválido."));
+}
+
+bool WebSocketApiServer::canRead(const Connection &connection) const
+{
+    return connection.authenticated
+        && m_parts.tokens->permissions(connection.info.tokenId).testFlag(ApiPermission::Read);
 }
 
 void WebSocketApiServer::forget(int id)
@@ -219,7 +277,7 @@ void WebSocketApiServer::send(QWebSocket *socket, const QJsonObject &message)
 void WebSocketApiServer::broadcast(const QJsonObject &message)
 {
     for (const Connection &connection : std::as_const(m_connections)) {
-        if (connection.authenticated)
+        if (canRead(connection))
             send(connection.socket, message);
     }
 }

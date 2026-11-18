@@ -61,6 +61,7 @@ Rectangle {
                 method: row.method
                 url: row.url
                 events: row.events
+                unavailable: row.events.filter(event => row.webhooks.availableEvents.indexOf(event) < 0)
             }
             background: Rectangle {
                 color: "transparent"

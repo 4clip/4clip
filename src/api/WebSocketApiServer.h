@@ -1,5 +1,8 @@
 #pragma once
 
+#include "ApiClientToken.h"
+#include "ApiPairing.h"
+#include "ApiProtocol.h"
 #include "ApiServer.h"
 
 #include <QDateTime>
@@ -16,9 +19,8 @@ class QWebSocket;
 
 namespace take {
 
-class ApiProtocol;
 class ApiState;
-class ApiToken;
+class ApiTokenRegistry;
 
 // Um aparelho ou programa conectado e autenticado.
 struct ApiClientInfo
@@ -27,13 +29,17 @@ struct ApiClientInfo
     QString name;    // o "client" do hello ("Stream Deck XL", "Take Remoto")
     QString address; // IP de onde veio
     QDateTime connectedAt;
+    QString tokenId;   // o token do hello (ApiPrincipalTokenId para o principal)
+    QString tokenName; // vazio no principal
 
     bool operator==(const ApiClientInfo &) const = default;
 };
 
-// Servidor WebSocket da API (sem TLS: rede local). O primeiro pedido tem que ser um hello com o
-// token em até 5 s; depois o ApiProtocol responde e os eventos do ApiState chegam a todos os
-// autenticados. Abre a porta por um QTcpServer próprio para saber quando ela está ocupada.
+// Servidor WebSocket da API (sem TLS: rede local). O primeiro pedido tem que ser um hello com um
+// token válido (o principal ou um extra) em até 5 s; antes dele, só o pair do app mobile
+// (ApiPairing). Depois o ApiProtocol responde com as permissões do token naquele momento, e os
+// eventos do ApiState chegam aos autenticados com permissão de leitura. Abre a porta por um
+// QTcpServer próprio para saber quando ela está ocupada.
 //
 // Defesas para a rede da igreja, onde qualquer aparelho alcança a porta: antes do hello o frame
 // e a mensagem são limitados a MaxHelloBytes, e só MaxPendingClients esperam o hello (o mais
@@ -57,7 +63,8 @@ public:
     {
         ApiProtocol *protocol = nullptr;
         ApiState *state = nullptr;
-        const ApiToken *token = nullptr;
+        ApiTokenRegistry *tokens = nullptr;
+        ApiPairing *pairing = nullptr; // opcional: sem ele, pair é recusado como antes do hello
     };
 
     explicit WebSocketApiServer(Parts parts, QObject *parent = nullptr);
@@ -71,8 +78,8 @@ public:
     QList<ApiClientInfo> clients() const;
     // false se o id não existe (já saiu).
     bool disconnectClient(int id);
-    // Token trocado: todos saem e precisam do token novo.
-    void disconnectAll();
+    // Token principal trocado ou extra revogado: quem entrou com ele sai na hora.
+    void disconnectToken(const QString &tokenId);
     void setHelloTimeout(int ms) { m_helloTimeoutMs = ms; }
     // Sem pong de um ping até o próximo, o cliente cai. Para testes.
     void setPingInterval(int ms);
@@ -89,6 +96,7 @@ private:
         bool authenticated = false;
         bool closing = false;      // o servidor fechou: não executa nem recebe mais nada
         bool awaitingPong = false; // ping mandado e ainda sem resposta
+        int pairFailures = 0;
     };
 
     void acceptTcp();
@@ -96,7 +104,11 @@ private:
     void track(QWebSocket *socket);
     void makeRoomForPending();
     void receive(int id, const QString &message);
-    void authenticate(Connection &connection, const QByteArray &message);
+    void greet(Connection &connection, const QByteArray &message);
+    void authenticate(Connection &connection, const ApiProtocol::Greeting &hello);
+    void pair(Connection &connection, const ApiProtocol::Greeting &request);
+    bool canRead(const Connection &connection) const;
+    static QJsonObject pairingError(const QJsonValue &id, ApiPairing::Outcome outcome);
     void forget(int id);
     void send(QWebSocket *socket, const QJsonObject &message);
     void broadcast(const QJsonObject &message);

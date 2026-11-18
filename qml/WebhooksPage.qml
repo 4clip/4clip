@@ -16,6 +16,10 @@ ColumnLayout {
         editor.openForNew()
     }
 
+    function openEdit(id) {
+        editor.openForEdit(id)
+    }
+
     RowLayout {
         Layout.fillWidth: true
         spacing: 16

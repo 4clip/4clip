@@ -100,7 +100,7 @@ QVariantMap WebhookController::selected() const
 
 QVariantList WebhookController::catalog() const
 {
-    return WebhookEvents::catalog();
+    return m_catalog.groups(subscribedEvents());
 }
 
 int WebhookController::maxDeliveries()
@@ -149,13 +149,14 @@ QVariantMap WebhookController::webhook(const QString &id) const
 
 QString WebhookController::problem(const QVariantMap &draft) const
 {
-    return WebhookTexts::problem(Webhook::fromMap(draft).problem());
+    const Webhook hook = Webhook::fromMap(draft);
+    return WebhookTexts::problem(m_catalog.problem(hook, m_hooks->find(hook.id)));
 }
 
 QString WebhookController::add(const QVariantMap &draft)
 {
     Webhook hook = Webhook::fromMap(draft);
-    if (hook.problem() != Webhook::Problem::None)
+    if (m_catalog.problem(hook, std::nullopt) != Webhook::Problem::None)
         return {};
     hook.id = WebhookStore::newId();
     hook.active = true;
@@ -164,7 +165,7 @@ QString WebhookController::add(const QVariantMap &draft)
     m_store.secrets().setSecret(hook.id, given.startsWith(SecretPrefix) ? given : generateSecret());
     m_hooks->append(hook);
     m_store.save(m_hooks->webhooks());
-    emit namesChanged();
+    emit namesChanged(); // catálogo igual: um webhook novo só assina eventos disponíveis
     qCInfo(lcWebhooks) << "Webhook criado:" << hook.id;
     setSelectedId(hook.id);
     return hook.id;
@@ -174,9 +175,10 @@ bool WebhookController::update(const QString &id, const QVariantMap &draft)
 {
     const std::optional<Webhook> existing = m_hooks->find(id);
     Webhook hook = Webhook::fromMap(draft);
-    if (!existing || hook.problem() != Webhook::Problem::None)
+    if (!existing || m_catalog.problem(hook, existing) != Webhook::Problem::None)
         return false;
     hook.id = id;
+    const QVariantList orphansBefore = orphanEvents();
     hook.active = existing->active;
     hook.autoPaused = existing->autoPaused;
     const QString given = draft.value(SecretKey).toString();
@@ -185,6 +187,8 @@ bool WebhookController::update(const QString &id, const QVariantMap &draft)
     store(hook);
     if (hook.name != existing->name)
         emit namesChanged();
+    if (orphanEvents() != orphansBefore)
+        emit catalogChanged();
     return true;
 }
 
@@ -193,6 +197,7 @@ void WebhookController::remove(const QString &id)
     const std::optional<Webhook> hook = m_hooks->find(id);
     if (!hook)
         return;
+    const QVariantList orphansBefore = orphanEvents();
     m_dispatcher->cancel(id);
     m_store.forget(*hook);
     m_hooks->remove(id);
@@ -200,6 +205,8 @@ void WebhookController::remove(const QString &id)
     m_log->removeWebhook(id);
     m_failures.remove(id);
     emit namesChanged();
+    if (orphanEvents() != orphansBefore)
+        emit catalogChanged(); // um evento de plugin desativado saiu de Igreja
     qCInfo(lcWebhooks) << "Webhook apagado:" << id;
     if (m_selectedId == id) {
         m_selectedId.clear();
@@ -294,7 +301,7 @@ QString WebhookController::generateSecret() const
 QString WebhookController::examplePayload(const QString &event) const
 {
     WebhookEnvelope envelope {QStringLiteral("dlv_9f31a2c4e7b0"), event, m_scheduler->now(), m_projectName(),
-        m_takeVersion, WebhookEvents::example(event)};
+        m_takeVersion, m_catalog.example(event)};
     return QString::fromUtf8(envelope.body());
 }
 
@@ -315,6 +322,18 @@ void WebhookController::publish(const QString &event, const QJsonObject &data)
         if (hook.active && hook.subscribes(event))
             enqueue(hook.id, event, data);
     }
+}
+
+void WebhookController::setExternalEvents(const QList<ExternalWebhookEvent> &events)
+{
+    if (m_catalog.setExternal(events))
+        emit catalogChanged();
+}
+
+void WebhookController::publishExternal(const QString &event, const QJsonObject &data)
+{
+    if (m_catalog.isExternal(event))
+        publish(event, data);
 }
 
 void WebhookController::retranslate()
@@ -410,6 +429,19 @@ void WebhookController::selectFallback()
 {
     if (m_selectedId.isEmpty() && m_hooks->count() > 0)
         setSelectedId(m_hooks->webhooks().constFirst().id);
+}
+
+QStringList WebhookController::subscribedEvents() const
+{
+    QStringList events;
+    for (const Webhook &hook : m_hooks->webhooks())
+        events.append(hook.events);
+    return events;
+}
+
+QVariantList WebhookController::orphanEvents() const
+{
+    return m_catalog.orphans(subscribedEvents());
 }
 
 void WebhookController::loadLastDeliveries()

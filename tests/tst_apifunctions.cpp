@@ -48,7 +48,7 @@ private:
 
     ApiTargets targets() const { return {inputs, switcher, overlays, output, media, multiCorder, replay}; }
 
-    ApiResult run(const QString &name, const ApiParams &params = {}) { return functions->execute(name, params); }
+    ApiResult run(const QString &name, const ApiParams &params = {}) { return functions->execute(name, params, allApiPermissions()); }
     ApiResult runWithInput(const QString &name, const QString &input) { return run(name, {{QStringLiteral("input"), input}}); }
 
     // Eventos emitidos, por nome.
@@ -374,13 +374,13 @@ private slots:
     {
         ApiProtocol protocol(functions, state);
         const QJsonObject result = protocol.reply(
-            R"({"type":"function","id":"7","name":"PreviewInput","params":{"Input":2}})");
+            R"({"type":"function","id":"7","name":"PreviewInput","params":{"Input":2}})", allApiPermissions());
         QCOMPARE(result.value(QStringLiteral("type")).toString(), QStringLiteral("result"));
         QCOMPARE(result.value(QStringLiteral("id")).toString(), QStringLiteral("7"));
         QCOMPARE(result.value(QStringLiteral("ok")).toBool(), true);
         QCOMPARE(switcher->previewId(), 2);
 
-        const QJsonObject answer = protocol.reply(R"({"type":"state","id":8})");
+        const QJsonObject answer = protocol.reply(R"({"type":"state","id":8})", allApiPermissions());
         QCOMPARE(answer.value(QStringLiteral("id")).toInt(), 8);
         QVERIFY(answer.value(QStringLiteral("state")).toObject().contains(QStringLiteral("inputs")));
     }
@@ -422,7 +422,7 @@ private slots:
     {
         QFETCH(QByteArray, message);
         ApiProtocol protocol(functions, state);
-        const QJsonObject reply = protocol.reply(message);
+        const QJsonObject reply = protocol.reply(message, allApiPermissions());
         QCOMPARE(reply.value(QStringLiteral("type")).toString(), QStringLiteral("error"));
         QCOMPARE(reply.value(QStringLiteral("code")).toString(), QStringLiteral("invalid_params"));
         QCOMPARE(reply.value(QStringLiteral("id")).toString(), QStringLiteral("9"));
@@ -433,16 +433,16 @@ private slots:
     void protocolAcceptsMissingOrNullParams()
     {
         ApiProtocol protocol(functions, state);
-        QVERIFY(protocol.reply(R"({"type":"function","name":"FadeToBlack"})").value(QStringLiteral("ok")).toBool());
-        QVERIFY(protocol.reply(R"({"type":"function","name":"FadeToBlack","params":null})").value(QStringLiteral("ok")).toBool());
+        QVERIFY(protocol.reply(R"({"type":"function","name":"FadeToBlack"})", allApiPermissions()).value(QStringLiteral("ok")).toBool());
+        QVERIFY(protocol.reply(R"({"type":"function","name":"FadeToBlack","params":null})", allApiPermissions()).value(QStringLiteral("ok")).toBool());
     }
 
     void protocolRejectsBadMessages()
     {
         ApiProtocol protocol(functions, state);
-        QCOMPARE(protocol.reply("{nope").value(QStringLiteral("code")).toString(), QStringLiteral("invalid_json"));
-        QCOMPARE(protocol.reply("[1,2]").value(QStringLiteral("code")).toString(), QStringLiteral("invalid_json"));
-        const QJsonObject unknown = protocol.reply(R"({"type":"dance","id":"x"})");
+        QCOMPARE(protocol.reply("{nope", allApiPermissions()).value(QStringLiteral("code")).toString(), QStringLiteral("invalid_json"));
+        QCOMPARE(protocol.reply("[1,2]", allApiPermissions()).value(QStringLiteral("code")).toString(), QStringLiteral("invalid_json"));
+        const QJsonObject unknown = protocol.reply(R"({"type":"dance","id":"x"})", allApiPermissions());
         QCOMPARE(unknown.value(QStringLiteral("type")).toString(), QStringLiteral("error"));
         QCOMPARE(unknown.value(QStringLiteral("code")).toString(), QStringLiteral("unknown_type"));
         QCOMPARE(unknown.value(QStringLiteral("id")).toString(), QStringLiteral("x"));

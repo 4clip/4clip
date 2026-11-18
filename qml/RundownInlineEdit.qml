@@ -12,6 +12,8 @@ Item {
     property int pixelSize: 12
     property int weight: Font.Normal
     property string accessibleName
+    // Limite de caracteres do campo (o padrão do TextInput: sem limite prático).
+    property int maximumLength: 32767
 
     signal committed(string text)
 
@@ -71,6 +73,7 @@ Item {
         font.pixelSize: root.pixelSize
         selectByMouse: true
         clip: true
+        maximumLength: root.maximumLength
         Accessible.name: root.accessibleName
         onAccepted: {
             visible = false

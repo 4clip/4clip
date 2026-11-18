@@ -36,6 +36,8 @@ QJsonObject ApiResult::toJson() const
     QJsonObject json{{QStringLiteral("ok"), ok}};
     if (!ok)
         json.insert(QStringLiteral("error"), error);
+    if (!code.isEmpty())
+        json.insert(QStringLiteral("code"), code);
     return json;
 }
 
@@ -50,19 +52,31 @@ ApiFunctions::ApiFunctions(ApiTargets targets)
     addCaptureFunctions();
 }
 
-ApiResult ApiFunctions::execute(const QString &name, const ApiParams &params)
+ApiResult ApiFunctions::execute(const QString &name, const ApiParams &params, ApiPermissions granted)
 {
-    const auto function = m_functions.constFind(name.trimmed().toLower());
-    if (function == m_functions.cend())
+    const auto entry = m_functions.constFind(name.trimmed().toLower());
+    if (entry == m_functions.cend())
         return ApiResult::failure(tr("Função desconhecida: %1").arg(name));
-    const ApiResult result = (*function)(params);
+    if (!granted.testFlag(entry->permission)) {
+        qCDebug(lcApi) << "Função" << name << "recusada: o token não tem" << apiPermissionKey(entry->permission);
+        return ApiResult::forbidden(tr("Este token não tem permissão para %1.").arg(name));
+    }
+    const ApiResult result = entry->function(params);
     qCDebug(lcApi) << "Função" << name << params << "→" << result.ok << result.error;
     return result;
 }
 
-void ApiFunctions::add(const QString &name, Function function)
+std::optional<ApiPermission> ApiFunctions::permissionOf(const QString &name) const
 {
-    m_functions.insert(name.toLower(), std::move(function));
+    const auto entry = m_functions.constFind(name.trimmed().toLower());
+    if (entry == m_functions.cend())
+        return std::nullopt;
+    return entry->permission;
+}
+
+void ApiFunctions::add(const QString &name, ApiPermission permission, Function function)
+{
+    m_functions.insert(name.toLower(), {permission, std::move(function)});
 }
 
 void ApiFunctions::addSwitcherFunctions()
@@ -71,19 +85,19 @@ void ApiFunctions::addSwitcherFunctions()
     const auto quickPlay = [this, switcher](const ApiParams &p) {
         return transition(p, [switcher] { switcher->quickPlay(); });
     };
-    add(QStringLiteral("Cut"), [this, switcher](const ApiParams &p) {
+    add(QStringLiteral("Cut"), ApiPermission::Inputs, [this, switcher](const ApiParams &p) {
         return transition(p, [switcher] { switcher->cut(); });
     });
-    add(QStringLiteral("QuickPlay"), quickPlay);
-    add(QStringLiteral("Fade"), quickPlay);
-    add(QStringLiteral("Transition"), [this](const ApiParams &p) { return namedTransition(p); });
-    add(QStringLiteral("PreviewInput"), [this, switcher](const ApiParams &p) {
+    add(QStringLiteral("QuickPlay"), ApiPermission::Inputs, quickPlay);
+    add(QStringLiteral("Fade"), ApiPermission::Inputs, quickPlay);
+    add(QStringLiteral("Transition"), ApiPermission::Inputs, [this](const ApiParams &p) { return namedTransition(p); });
+    add(QStringLiteral("PreviewInput"), ApiPermission::Inputs, [this, switcher](const ApiParams &p) {
         return requireInput(p, [switcher](InputId id) { switcher->selectPreview(id); });
     });
-    add(QStringLiteral("CutDirect"), [this, switcher](const ApiParams &p) {
+    add(QStringLiteral("CutDirect"), ApiPermission::Inputs, [this, switcher](const ApiParams &p) {
         return requireInput(p, [switcher](InputId id) { switcher->cutDirect(id); });
     });
-    add(QStringLiteral("FadeToBlack"), [switcher](const ApiParams &) {
+    add(QStringLiteral("FadeToBlack"), ApiPermission::Inputs, [switcher](const ApiParams &) {
         switcher->toggleFadeToBlack();
         return ApiResult::success();
     });
@@ -95,14 +109,14 @@ void ApiFunctions::addOverlayFunctions()
     OverlayController *overlays = m_targets.overlays;
     for (int channel = 0; channel < OverlayChannelCount; ++channel) {
         const QString name = QStringLiteral("OverlayInput%1").arg(channel + 1);
-        add(name, [this, channel](const ApiParams &p) { return toggleOverlay(channel, p); });
-        add(name + QStringLiteral("In"), [this, channel](const ApiParams &p) { return overlayIn(channel, p); });
-        add(name + QStringLiteral("Out"), [overlays, channel](const ApiParams &) {
+        add(name, ApiPermission::Inputs, [this, channel](const ApiParams &p) { return toggleOverlay(channel, p); });
+        add(name + QStringLiteral("In"), ApiPermission::Inputs, [this, channel](const ApiParams &p) { return overlayIn(channel, p); });
+        add(name + QStringLiteral("Out"), ApiPermission::Inputs, [overlays, channel](const ApiParams &) {
             overlays->clear(channel);
             return ApiResult::success();
         });
     }
-    add(QStringLiteral("OverlayInputAllOff"), [overlays](const ApiParams &) {
+    add(QStringLiteral("OverlayInputAllOff"), ApiPermission::Inputs, [overlays](const ApiParams &) {
         for (int each = 0; each < OverlayChannelCount; ++each)
             overlays->clear(each);
         return ApiResult::success();
@@ -112,24 +126,24 @@ void ApiFunctions::addOverlayFunctions()
 void ApiFunctions::addOutputFunctions()
 {
     OutputController *output = m_targets.output;
-    add(QStringLiteral("StartRecording"), [this, output](const ApiParams &) {
+    add(QStringLiteral("StartRecording"), ApiPermission::Broadcast, [this, output](const ApiParams &) {
         return startOutput(output->recording(), &OutputController::toggleRecording);
     });
-    add(QStringLiteral("StopRecording"), [this, output](const ApiParams &) {
+    add(QStringLiteral("StopRecording"), ApiPermission::Broadcast, [this, output](const ApiParams &) {
         return stopOutput(output->recording(), &OutputController::toggleRecording);
     });
-    add(QStringLiteral("StartStreaming"), [this, output](const ApiParams &) {
+    add(QStringLiteral("StartStreaming"), ApiPermission::Broadcast, [this, output](const ApiParams &) {
         return startOutput(output->streaming(), &OutputController::toggleStreaming);
     });
-    add(QStringLiteral("StopStreaming"), [this, output](const ApiParams &) {
+    add(QStringLiteral("StopStreaming"), ApiPermission::Broadcast, [this, output](const ApiParams &) {
         return stopOutput(output->streaming(), &OutputController::toggleStreaming);
     });
 }
 
 void ApiFunctions::addMediaFunctions()
 {
-    add(QStringLiteral("NextItem"), [this](const ApiParams &p) { return stepItem(p, +1); });
-    add(QStringLiteral("PreviousItem"), [this](const ApiParams &p) { return stepItem(p, -1); });
+    add(QStringLiteral("NextItem"), ApiPermission::Inputs, [this](const ApiParams &p) { return stepItem(p, +1); });
+    add(QStringLiteral("PreviousItem"), ApiPermission::Inputs, [this](const ApiParams &p) { return stepItem(p, -1); });
 }
 
 // Nomes do vMix para o MultiCorder; o vMix não tem "salvar replay" num passo só (marca entrada
@@ -137,16 +151,16 @@ void ApiFunctions::addMediaFunctions()
 void ApiFunctions::addCaptureFunctions()
 {
     if (MultiCorderController *multiCorder = m_targets.multiCorder) {
-        add(QStringLiteral("StartMultiCorder"), [multiCorder](const ApiParams &) {
+        add(QStringLiteral("StartMultiCorder"), ApiPermission::Broadcast, [multiCorder](const ApiParams &) {
             return refusalOf(multiCorder, [multiCorder] { multiCorder->start(); });
         });
-        add(QStringLiteral("StopMultiCorder"), [multiCorder](const ApiParams &) {
+        add(QStringLiteral("StopMultiCorder"), ApiPermission::Broadcast, [multiCorder](const ApiParams &) {
             multiCorder->stop();
             return ApiResult::success();
         });
     }
     if (ReplayController *replay = m_targets.replay) {
-        add(QStringLiteral("SaveReplay"), [replay](const ApiParams &) {
+        add(QStringLiteral("SaveReplay"), ApiPermission::Broadcast, [replay](const ApiParams &) {
             return refusalOf(replay, [replay] { replay->save(); });
         });
     }

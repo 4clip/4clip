@@ -29,6 +29,7 @@ PresentationHub::PresentationHub(plugin::PluginHost *host, HymnSource *source, L
     , m_source(source)
     , m_store(store)
     , m_frames(framesDir)
+    , m_events(host)
 {
 }
 
@@ -77,7 +78,9 @@ void PresentationHub::syncInputs()
         m_order.append(ref.id);
         m_bindings.insert(ref.id, InputBinding::fromState(ref.state));
     }
+    m_events.reset(); // o que já estava no preset não é troca de hino
     adoptPresentations(refs);
+    m_events.rememberAll(m_presentations);
     applyFirstHymns(refs);
     for (const QString &presentation : m_presentations.keys())
         commit(presentation);
@@ -307,6 +310,7 @@ void PresentationHub::applyFirstHymns(const QList<plugin::InputRef> &refs)
 void PresentationHub::commit(const QString &presentation)
 {
     const Presentation show = m_presentations.value(presentation);
+    m_events.observe(presentation, show);
     for (InputId input : std::as_const(m_order)) {
         const InputBinding &binding = m_bindings[input];
         if (binding.presentation != presentation)

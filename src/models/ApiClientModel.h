@@ -22,6 +22,7 @@ public:
         NameRole,                        // o nome que o cliente mandou no hello
         AddressRole,                     // IP
         ConnectedAtRole,                 // QDateTime de quando entrou
+        TokenNameRole,                   // nome do token usado; vazio: o principal
     };
 
     explicit ApiClientModel(QObject *parent = nullptr);
@@ -35,6 +36,8 @@ public:
 
     void add(const ApiClientInfo &client);
     void remove(int clientId);
+    // O token foi renomeado em Permissões por token.
+    void renameToken(const QString &tokenId, const QString &name);
 
 signals:
     void countChanged();

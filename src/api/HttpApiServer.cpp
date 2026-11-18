@@ -1,7 +1,7 @@
 #include "HttpApiServer.h"
 
 #include "ApiState.h"
-#include "ApiToken.h"
+#include "ApiTokenRegistry.h"
 #include "Logging.h"
 
 #include <QHttpServer>
@@ -81,7 +81,7 @@ HttpApiServer::HttpApiServer(Parts parts, QObject *parent)
     : QObject(parent)
     , m_parts(parts)
 {
-    Q_ASSERT(parts.functions && parts.state && parts.token);
+    Q_ASSERT(parts.functions && parts.state && parts.tokens);
 }
 
 HttpApiServer::~HttpApiServer() = default;
@@ -140,33 +140,48 @@ void HttpApiServer::addRoutes(QHttpServer *server)
 
 QHttpServerResponse HttpApiServer::function(const QHttpServerRequest &request)
 {
-    if (!authorized(request))
+    const std::optional<ApiGrant> grant = authorize(request);
+    if (!grant)
         return unauthorized();
     const QUrlQuery query = parameters(request);
-    const ApiResult result = m_parts.functions->execute(valueOf(query, NameKey), functionParams(query));
+    const ApiResult result = m_parts.functions->execute(valueOf(query, NameKey), functionParams(query),
+                                                        m_parts.tokens->permissions(grant->tokenId));
     using Status = QHttpServerResponse::StatusCode;
+    if (result.isForbidden())
+        return {result.toJson(), Status::Forbidden};
     return {result.toJson(), result.ok ? Status::Ok : Status::BadRequest};
 }
 
-QHttpServerResponse HttpApiServer::state(const QHttpServerRequest &request) const
+QHttpServerResponse HttpApiServer::state(const QHttpServerRequest &request)
 {
-    if (!authorized(request))
+    const std::optional<ApiGrant> grant = authorize(request);
+    if (!grant)
         return unauthorized();
+    if (!m_parts.tokens->permissions(grant->tokenId).testFlag(ApiPermission::Read))
+        return forbidden();
     return QHttpServerResponse(m_parts.state->state());
 }
 
-bool HttpApiServer::authorized(const QHttpServerRequest &request) const
+std::optional<ApiGrant> HttpApiServer::authorize(const QHttpServerRequest &request)
 {
     const std::optional<QByteArray> bearer = bearerToken(request.value("Authorization"));
-    if (bearer)
-        return m_parts.token->matches(QString::fromUtf8(*bearer));
-    return m_parts.token->matches(valueOf(parameters(request), TokenKey));
+    const QString token = bearer ? QString::fromUtf8(*bearer) : valueOf(parameters(request), TokenKey);
+    std::optional<ApiGrant> grant = m_parts.tokens->authenticate(token);
+    if (grant)
+        m_parts.tokens->markUsed(grant->tokenId);
+    return grant;
 }
 
 QHttpServerResponse HttpApiServer::unauthorized()
 {
     const ApiResult refused = ApiResult::failure(tr("Token de acesso ausente ou inválido."));
     return {refused.toJson(), QHttpServerResponse::StatusCode::Unauthorized};
+}
+
+QHttpServerResponse HttpApiServer::forbidden()
+{
+    const ApiResult refused = ApiResult::forbidden(tr("Este token não tem permissão de leitura."));
+    return {refused.toJson(), QHttpServerResponse::StatusCode::Forbidden};
 }
 
 QHttpServerResponse HttpApiServer::methodNotAllowed()

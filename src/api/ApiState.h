@@ -24,6 +24,9 @@ public:
     // Nomes dos eventos: program, preview, overlays, ftb, recording, streaming, multiCorder,
     // replay, inputs.
     static QStringList eventNames();
+    // Evento publicado por um plugin ativo ("hymn.changed"): vai aos clientes como está, com o
+    // nome declarado (sempre com ponto, então nunca colide com os do switcher). Não entra no state.
+    void publishExternal(const QString &name, const QJsonObject &data);
 
 signals:
     void eventOccurred(const QString &name, const QJsonObject &data);

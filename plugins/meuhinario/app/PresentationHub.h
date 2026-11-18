@@ -1,6 +1,7 @@
 #pragma once
 
 #include "FrameWriter.h"
+#include "HymnEvents.h"
 #include "HymnSource.h"
 #include "InputBinding.h"
 #include "PluginTypes.h"
@@ -18,7 +19,8 @@ namespace take::meuhinario {
 // As apresentações do preset e os inputs Hinário que as mostram. Cada mudança (ação, hino
 // novo, configuração trocada) redesenha os quadros de todos os inputs da apresentação e guarda
 // o estado em cada um deles (preset). Telão e câmera na mesma apresentação andam juntos, cada
-// um com as linhas por tela da sua configuração.
+// um com as linhas por tela da sua configuração. Troca de hino ou de estrofe vira o evento
+// hymn.changed (HymnEvents).
 class PresentationHub : public QObject
 {
     Q_OBJECT
@@ -79,6 +81,7 @@ private:
     HymnSource *m_source = nullptr;
     LibraryStore *m_store = nullptr;
     FrameWriter m_frames;
+    HymnEvents m_events;
     QList<InputId> m_order; // inputs do plugin na ordem da grade
     QHash<InputId, InputBinding> m_bindings;
     QHash<QString, Presentation> m_presentations;

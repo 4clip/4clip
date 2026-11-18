@@ -5,27 +5,31 @@ import QtQuick.Layouts
 
 import TakeUi
 
-// Permissões por token (mockup ApiWebsocket). Etapa 5 (próxima rodada): tokens por aparelho
-// com escopos. Hoje só existe o token principal, que pode tudo; a tabela mostra isso, desligada.
+// Permissões por token (mockup ApiWebsocket): o token principal (pode tudo) e um token por
+// aparelho, cada um com as colunas Leitura, Inputs, Transmissão e Áudio. "+ Novo token" cria e
+// mostra o token uma vez; o lápis renomeia; o ✕ revoga (quem estava conectado com ele cai).
 ApiCard {
     id: card
 
     required property ApiController api
+    readonly property ApiTokenRegistry registry: api.tokens
 
-    readonly property var scopes: [qsTr("Leitura"), qsTr("Inputs"), qsTr("Transmissão"), qsTr("Áudio")]
-    // 96 px como no mockup; menos quando o cartão é estreito, para as quatro colunas caberem.
-    readonly property int scopeColumn: Math.min(96, Math.floor(width * 0.17))
+    readonly property ApiPermissionLabels labels: ApiPermissionLabels {}
+    // Rótulos das colunas, na ordem de App.api.tokens.permissionKeys.
+    readonly property var columns: labels.columns(registry.permissionKeys)
+    readonly property int actionsWidth: 72
+    // 96 px como no mockup; menos quando o cartão é estreito, para as colunas caberem.
+    readonly property int scopeColumn: Math.max(48, Math.min(96, Math.floor((width - actionsWidth - 220) / 4)))
 
     title: qsTr("Permissões por token")
     description: qsTr("Dê a cada aparelho só o que ele precisa. Ex.: o Meu Hinário não precisa iniciar a transmissão.")
     contentSpacing: 10
-    enabled: false
-    opacity: 0.45
 
     trailing: TButton {
         implicitHeight: 36
         textSize: 12
         text: qsTr("+ Novo token")
+        onClicked: newToken.start()
     }
 
     Rectangle {
@@ -35,6 +39,8 @@ ApiCard {
         color: "transparent"
         border.color: Theme.cardBorder
         clip: true
+        Accessible.role: Accessible.Table
+        Accessible.name: qsTr("Permissões")
 
         ColumnLayout {
             id: table
@@ -56,68 +62,99 @@ ApiCard {
                     spacing: 8
                     HeaderText { Layout.fillWidth: true; text: qsTr("Token") }
                     Repeater {
-                        model: card.scopes
+                        model: card.columns
                         HeaderText {
-                            required property string modelData
+                            required property var modelData
                             Layout.preferredWidth: card.scopeColumn
                             horizontalAlignment: Text.AlignHCenter
-                            text: modelData
+                            text: modelData.label
                         }
                     }
+                    Item { Layout.preferredWidth: card.actionsWidth }
                 }
             }
 
-            Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.panelBorder }
-
-            RowLayout {
+            Divider {}
+            ApiTokenRow {
                 Layout.fillWidth: true
                 Layout.leftMargin: 12
                 Layout.rightMargin: 12
-                Layout.minimumHeight: 48
-                spacing: 8
+                tokenId: ""
+                name: ""
+                masked: card.api.maskedToken
+                permissions: []
+                principal: true
+                columns: card.columns
+                scopeColumn: card.scopeColumn
+                actionsWidth: card.actionsWidth
+            }
+
+            Repeater {
+                model: card.registry.model
 
                 ColumnLayout {
+                    id: entry
+                    required property string tokenId
+                    required property string name
+                    required property string masked
+                    required property var permissions
+
                     Layout.fillWidth: true
-                    spacing: 1
-                    Text {
-                        text: qsTr("Principal")
-                        color: Theme.text
-                        font.family: Theme.sans
-                        font.pixelSize: 13
-                        font.weight: Font.DemiBold
-                    }
-                    Text {
-                        text: card.api.maskedToken
-                        color: Theme.textSecondary
-                        font.family: Theme.mono
-                        font.pixelSize: 11
-                    }
-                }
-                Repeater {
-                    model: card.scopes
-                    Item {
-                        Layout.preferredWidth: card.scopeColumn
-                        implicitHeight: 22
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: 22
-                            height: 22
-                            radius: 5
-                            color: Theme.primary
-                            border.color: Theme.accent
-                            border.width: 1.5
-                            Text {
-                                anchors.centerIn: parent
-                                text: "✓"
-                                color: "#FFFFFF"
-                                font.pixelSize: 13
-                                font.weight: Font.Bold
-                            }
-                        }
+                    spacing: 0
+                    Divider {}
+                    ApiTokenRow {
+                        Layout.fillWidth: true
+                        Layout.leftMargin: 12
+                        Layout.rightMargin: 12
+                        tokenId: entry.tokenId
+                        name: entry.name
+                        masked: entry.masked
+                        permissions: entry.permissions
+                        registry: card.registry
+                        columns: card.columns
+                        scopeColumn: card.scopeColumn
+                        actionsWidth: card.actionsWidth
+                        onRevokeRequested: (tokenId, name) => confirmRevoke.ask(tokenId, name)
                     }
                 }
             }
         }
+    }
+
+    Text {
+        Layout.fillWidth: true
+        visible: card.registry.model.count === 0
+        text: qsTr("Só o token principal por enquanto. Crie um token para cada aparelho e desmarque o que ele não precisa.")
+        color: Theme.textSecondary
+        font.family: Theme.sans
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
+
+    ApiNewTokenDialog {
+        id: newToken
+        registry: card.registry
+    }
+
+    ConfirmDialog {
+        id: confirmRevoke
+        property string tokenId
+        property string tokenName
+        function ask(id, name) {
+            tokenId = id
+            tokenName = name
+            open()
+        }
+        title: qsTr("Revogar o token %1?").arg(tokenName)
+        message: qsTr("Os aparelhos que usam este token são desconectados na hora e não entram mais. Não dá para desfazer.")
+        confirmText: qsTr("Revogar")
+        onConfirmed: card.registry.revoke(tokenId)
+    }
+
+    component Divider: Rectangle {
+        Layout.fillWidth: true
+        implicitHeight: 1
+        color: Theme.panelBorder
     }
 
     component HeaderText: Text {

@@ -51,7 +51,7 @@ QStringList knownEvents(const QStringList &names)
 {
     QStringList events;
     for (const QString &name : names) {
-        if (WebhookEvents::isKnown(name) && !events.contains(name))
+        if (WebhookEvents::isValidName(name) && !events.contains(name))
             events.append(name);
     }
     return events;
@@ -106,7 +106,7 @@ Webhook::Problem Webhook::problem() const
     if (events.isEmpty())
         return Problem::NoEvents;
     for (const QString &event : events) {
-        if (!WebhookEvents::isKnown(event))
+        if (!WebhookEvents::isValidName(event))
             return Problem::UnknownEvent;
     }
     return headerProblem(headers);

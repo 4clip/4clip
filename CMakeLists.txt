@@ -127,6 +127,10 @@ qt_add_qml_module(takeui
         qml/ApiTokenField.qml
         qml/ApiClientsCard.qml
         qml/ApiPermissionsCard.qml
+        qml/ApiPermissionBox.qml
+        qml/ApiTokenRow.qml
+        qml/ApiPermissionLabels.qml
+        qml/ApiNewTokenDialog.qml
         qml/ApiPairingCard.qml
         qml/WebhooksPage.qml
         qml/WebhookList.qml
@@ -213,6 +217,8 @@ qt_add_qml_module(takeui
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h
+        src/core/EventName.cpp
+        src/core/EventName.h
         src/core/Input.h
         src/core/AudioSettings.cpp
         src/core/AudioSettings.h
@@ -317,6 +323,8 @@ qt_add_qml_module(takeui
         src/engine/SimulatedEngine.h
         src/models/ApiClientModel.cpp
         src/models/ApiClientModel.h
+        src/models/ApiTokenModel.cpp
+        src/models/ApiTokenModel.h
         src/models/AudioModel.cpp
         src/models/AudioModel.h
         src/models/ExternalOutputModel.cpp
@@ -396,6 +404,8 @@ qt_add_qml_module(takeui
         src/plugins/api/TakePlugin.h
         src/plugins/host/PluginContext.cpp
         src/plugins/host/PluginContext.h
+        src/plugins/host/PluginEventRules.cpp
+        src/plugins/host/PluginEventRules.h
         src/plugins/host/PluginRegistry.cpp
         src/plugins/host/PluginRegistry.h
         src/controllers/AppPreferencesController.cpp
@@ -431,12 +441,20 @@ qt_add_qml_module(takeui
         src/app/ShortcutKeyFilter.h
         src/app/LanguageController.cpp
         src/app/LanguageController.h
+        src/app/PluginEventBridge.cpp
+        src/app/PluginEventBridge.h
+        src/api/ApiClientToken.cpp
+        src/api/ApiClientToken.h
         src/api/ApiController.cpp
         src/api/ApiController.h
         src/api/ApiFunctions.cpp
         src/api/ApiFunctions.h
         src/api/ApiInputs.cpp
         src/api/ApiInputs.h
+        src/api/ApiPairing.cpp
+        src/api/ApiPairing.h
+        src/api/ApiPermissions.cpp
+        src/api/ApiPermissions.h
         src/api/ApiProtocol.cpp
         src/api/ApiProtocol.h
         src/api/ApiServer.cpp
@@ -448,6 +466,10 @@ qt_add_qml_module(takeui
         src/api/ApiTargets.h
         src/api/ApiToken.cpp
         src/api/ApiToken.h
+        src/api/ApiTokenRegistry.cpp
+        src/api/ApiTokenRegistry.h
+        src/api/ApiTokenStorage.cpp
+        src/api/ApiTokenStorage.h
         src/api/HttpApiServer.cpp
         src/api/HttpApiServer.h
         src/api/WebSocketApiServer.cpp
@@ -464,6 +486,8 @@ qt_add_qml_module(takeui
         src/webhooks/SystemWebhookEvents.h
         src/webhooks/Webhook.cpp
         src/webhooks/Webhook.h
+        src/webhooks/WebhookCatalog.cpp
+        src/webhooks/WebhookCatalog.h
         src/webhooks/WebhookController.cpp
         src/webhooks/WebhookController.h
         src/webhooks/WebhookDelivery.cpp

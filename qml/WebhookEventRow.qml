@@ -3,7 +3,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Linha de um evento no diálogo Novo webhook: caixa de marcar, rótulo e nome técnico. Clicar no
-// nome mostra o exemplo à direita ("EXEMPLO"). Indisponível: caixa desligada e o motivo à direita.
+// nome mostra o exemplo à direita ("EXEMPLO"). Indisponível: caixa desligada e o motivo à direita;
+// se o webhook já o assinava (plugin desativado), a caixa ainda deixa desmarcar.
 Rectangle {
     id: row
 
@@ -24,7 +25,7 @@ Rectangle {
 
         CheckBox {
             id: box
-            enabled: row.event.available
+            enabled: row.event.available || row.checked
             checked: row.checked
             padding: 0
             implicitWidth: 28
@@ -97,6 +98,11 @@ Rectangle {
 
         Text {
             visible: row.focused || !row.event.available
+            // O motivo quebra em duas linhas para não engolir o nome do evento.
+            Layout.maximumWidth: 120
+            wrapMode: Text.WordWrap
+            horizontalAlignment: Text.AlignRight
+            lineHeight: 0.95
             text: row.event.available ? qsTr("EXEMPLO") : row.event.reason
             color: row.event.available ? Theme.accentText : Theme.textTertiary
             font.family: Theme.sans

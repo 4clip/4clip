@@ -37,6 +37,8 @@ QString problem(Webhook::Problem problem)
             "WebhookTexts", "Content-Type, User-Agent e os cabeçalhos X-Take-* são definidos pelo Take."));
     case Webhook::Problem::TooManyHeaders:
         return translated(QT_TRANSLATE_NOOP("WebhookTexts", "Use no máximo 10 cabeçalhos extras."));
+    case Webhook::Problem::UnavailableEvent:
+        return translated(QT_TRANSLATE_NOOP("WebhookTexts", "Há um evento que nenhum plugin ativo publica."));
     }
     return {};
 }

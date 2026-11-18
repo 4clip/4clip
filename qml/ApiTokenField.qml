@@ -15,7 +15,7 @@ FormField {
     property bool regenerated: false
 
     label: qsTr("Token de acesso principal")
-    status: regenerated ? qsTr("Token trocado. Os aparelhos conectados saíram e precisam do token novo.")
+    status: regenerated ? qsTr("Token trocado. Os aparelhos que usavam o principal saíram e precisam do token novo.")
                         : qsTr("Quem tiver este token controla tudo. Não compartilhe em grupos.")
     statusIsWarning: regenerated
 

@@ -17,13 +17,6 @@ const QString Prefix = QStringLiteral("stk_");
 constexpr int VisibleChars = 4;
 constexpr int MaskedChars = 8;
 
-// Os dois lados viram SHA-256 antes de comparar: o tempo não depende do tamanho nem do
-// ponto em que os textos diferem.
-QByteArray digest(const QString &text)
-{
-    return QCryptographicHash::hash(text.toUtf8(), QCryptographicHash::Sha256);
-}
-
 } // namespace
 
 ApiToken::ApiToken(SecretStore *secrets)
@@ -54,19 +47,36 @@ bool ApiToken::matches(const QString &candidate) const
 {
     if (m_value.isEmpty())
         return false;
-    const QByteArray expected = digest(m_value);
-    const QByteArray given = digest(candidate);
-    char difference = 0;
-    for (qsizetype i = 0; i < expected.size(); ++i)
-        difference |= char(expected.at(i) ^ given.at(i));
-    return difference == 0;
+    return sameDigest(digest(m_value), digest(candidate));
 }
 
 QString ApiToken::masked() const
 {
-    if (m_value.isEmpty())
+    return mask(m_value);
+}
+
+QString ApiToken::mask(const QString &token)
+{
+    if (token.isEmpty())
         return {};
-    return m_value.left(Prefix.size() + VisibleChars) + QString(MaskedChars, QChar(0x2022));
+    return token.left(Prefix.size() + VisibleChars) + QString(MaskedChars, QChar(0x2022));
+}
+
+// Os dois lados viram SHA-256 antes de comparar: o tempo não depende do tamanho nem do
+// ponto em que os textos diferem.
+QByteArray ApiToken::digest(const QString &text)
+{
+    return QCryptographicHash::hash(text.toUtf8(), QCryptographicHash::Sha256);
+}
+
+bool ApiToken::sameDigest(const QByteArray &expected, const QByteArray &given)
+{
+    if (expected.isEmpty() || expected.size() != given.size())
+        return false;
+    char difference = 0;
+    for (qsizetype i = 0; i < expected.size(); ++i)
+        difference |= char(expected.at(i) ^ given.at(i));
+    return difference == 0;
 }
 
 void ApiToken::load()

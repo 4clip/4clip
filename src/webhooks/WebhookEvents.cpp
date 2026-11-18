@@ -1,8 +1,11 @@
 #include "WebhookEvents.h"
 
+#include "EventName.h"
+
 #include <QCoreApplication>
 #include <QJsonDocument>
 
+#include <algorithm>
 #include <utility>
 
 namespace take::WebhookEvents {
@@ -28,7 +31,7 @@ const QList<Group> Groups {
     {QStringLiteral("system"), QT_TRANSLATE_NOOP("WebhookEvents", "Sistema")},
 };
 
-const char *const PluginReason = QT_TRANSLATE_NOOP("WebhookEvents", "Chega com o plugin");
+const char *const NoPluginReason = QT_TRANSLATE_NOOP("WebhookEvents", "Nenhum plugin ativo publica");
 
 WebhookEventInfo event(const char *name, const char *group, const char *label, const char *when, QByteArray example,
     const char *unavailable = nullptr)
@@ -72,12 +75,6 @@ const QList<WebhookEventInfo> Events {
     event("overlay.off", "overlay", QT_TRANSLATE_NOOP("WebhookEvents", "Overlay desligado"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um overlay sai da tela."),
         R"({"overlay":1,"input":{"id":10,"number":8,"name":"Lower third pregador","type":"title"}})"),
-    event("hymn.changed", "church", QT_TRANSLATE_NOOP("WebhookEvents", "Hino ou estrofe mudou"),
-        QT_TRANSLATE_NOOP("WebhookEvents", "Quando o hinário troca de hino ou de estrofe."),
-        R"({"hymnal":"Harpa Cristã","number":15,"title":"[Título do hino]","stanza":2,"stanzas":4})", PluginReason),
-    event("bible.changed", "church", QT_TRANSLATE_NOOP("WebhookEvents", "Versículo mudou"),
-        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a Bíblia mostra outra passagem."),
-        R"({"version":"ARA","reference":"João 3:16","text":"[Texto do versículo]"})", PluginReason),
     event("preset.loaded", "project", QT_TRANSLATE_NOOP("WebhookEvents", "Preset aberto"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um preset é carregado."),
         R"({"preset":"Evento de domingo","path":"/Users/midia/Documents/Take/Evento de domingo.take","inputs":14})"),
@@ -90,6 +87,17 @@ const QList<WebhookEventInfo> Events {
     event("performance.warning", "system", QT_TRANSLATE_NOOP("WebhookEvents", "Alerta de desempenho"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando quadros começam a ser perdidos ou a CPU passa de 90%."),
         R"({"cpu_percent":93,"gpu_percent":71,"fps":29.1,"render_ms":31.2,"lagged_frames":48})"),
+};
+
+// Eventos que plugins publicam (hino do Meu Hinário, Bíblia). Enquanto nenhum plugin ativo os
+// declara, aparecem desligados no grupo deles, com o motivo; o plugin traz rótulo e exemplo.
+const QList<WebhookEventInfo> Awaited {
+    event("hymn.changed", "church", QT_TRANSLATE_NOOP("WebhookEvents", "Hino ou estrofe mudou"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando o hinário troca de hino ou de estrofe."),
+        R"({"presentation":"main","hymnal":"Harpa Cristã","number":15,"title":"[Título do hino]","stanza":2,"stanzas":4,"chorus":false,"text":"[Primeira linha da estrofe]"})", NoPluginReason),
+    event("bible.changed", "church", QT_TRANSLATE_NOOP("WebhookEvents", "Versículo mudou"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a Bíblia mostra outra passagem."),
+        R"({"version":"ARA","reference":"João 3:16","text":"[Texto do versículo]"})", NoPluginReason),
 };
 
 QJsonObject parse(const QByteArray &json)
@@ -134,19 +142,41 @@ bool isKnown(const QString &name)
     return find(name) != nullptr;
 }
 
-QVariantList catalog()
+bool isValidName(const QString &name)
 {
-    QVariantList list;
+    return isKnown(name) || (!isReserved(name) && EventName::isValid(name));
+}
+
+bool isReserved(const QString &name)
+{
+    return isKnown(name) || name == TestEvent || name == TriggerEvent;
+}
+
+const QList<WebhookEventInfo> &awaited()
+{
+    return Awaited;
+}
+
+QStringList groupKeys()
+{
+    QStringList keys;
+    for (const Group &group : Groups)
+        keys.append(group.key);
+    return keys;
+}
+
+QString groupName(const QString &key)
+{
     for (const Group &group : Groups) {
-        QVariantList events;
-        for (const WebhookEventInfo &info : Events) {
-            if (info.group == group.key)
-                events.append(eventMap(info));
-        }
-        list.append(QVariantMap {{QStringLiteral("key"), group.key}, {QStringLiteral("name"), translated(group.name)},
-            {QStringLiteral("events"), events}});
+        if (group.key == key)
+            return translated(group.name);
     }
-    return list;
+    return {};
+}
+
+QVariantMap describe(const WebhookEventInfo &info)
+{
+    return eventMap(info);
 }
 
 QJsonObject example(const QString &name)
@@ -156,7 +186,11 @@ QJsonObject example(const QString &name)
     if (name == TriggerEvent)
         return parse(R"({"input":{"id":4,"number":1,"name":"Câmera Púlpito","type":"camera"},"when":"onAir"})");
     const WebhookEventInfo *info = find(name);
-    return info ? parse(info->example) : QJsonObject();
+    if (info)
+        return parse(info->example);
+    const auto awaitedInfo = std::find_if(
+        Awaited.cbegin(), Awaited.cend(), [&](const WebhookEventInfo &each) { return each.name == name; });
+    return awaitedInfo != Awaited.cend() ? parse(awaitedInfo->example) : QJsonObject();
 }
 
 } // namespace take::WebhookEvents

@@ -35,6 +35,12 @@ public:
 
     // "stk_" + 32 bytes aleatórios do sistema em base64url.
     static QString generate();
+    // "stk_Q7vL••••••••" de qualquer token (também dos extras); vazio fica vazio.
+    static QString mask(const QString &token);
+    // SHA-256 do texto: o que se compara (e o que os tokens extras guardam na memória).
+    static QByteArray digest(const QString &text);
+    // Comparação em tempo constante de dois digest(); vazio nunca confere.
+    static bool sameDigest(const QByteArray &expected, const QByteArray &given);
 
 private:
     void load();

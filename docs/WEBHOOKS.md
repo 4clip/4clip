@@ -72,8 +72,8 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `input.removed` | Um input foi apagado. | `input` (como era) |
 | `overlay.on` | Um overlay (1 a 4) entrou. | `overlay` (1–4), `input` |
 | `overlay.off` | Um overlay saiu. | `overlay`, `input` (o que saiu) |
-| `hymn.changed` | Ainda indisponível: chega com o plugin. | — |
-| `bible.changed` | Ainda indisponível: chega com o plugin. | — |
+| `hymn.changed` | O hinário trocou de hino ou de estrofe (plugin Meu Hinário ativo). Andar telas dentro da mesma estrofe, parar e mostrar de novo não contam; abrir o preset também não. Cada apresentação publica o seu (telão e retorno ligados a apresentações diferentes). | `presentation` (`main` = a de todos os inputs Hinário; outra quando o input foi ligado a outra), `hymnal`, `number`, `title`, `stanza` (1 = primeira estrofe; no refrão, a da estrofe de antes), `stanzas` (sem contar o refrão), `chorus` (true no refrão), `text` (primeira linha da estrofe; no refrão, a do refrão) |
+| `bible.changed` | Indisponível: nenhum plugin ativo publica (espera um plugin de Bíblia). | — |
 | `preset.loaded` | Um preset (.take) foi aberto. | `preset`, `path`, `inputs` (quantidade) |
 | `preset.saved` | O preset foi salvo. | `preset`, `path`, `autosave` (true no salvamento automático) |
 | `app.started` | O Take terminou de abrir. | `version`, `machine` (nome do computador) |
@@ -82,6 +82,19 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 `recording.started`/`recording.stopped` falam só da gravação do program. O MultiCorder (um
 arquivo por input) e o replay salvo não geram eventos de webhook: quem precisa deles acompanha
 pela API (eventos `multiCorder` e `replay`).
+
+### Eventos de plugins
+
+Os eventos do grupo **Igreja** vêm de plugins (Configurações › Plugins): cada plugin declara os
+que publica, com rótulo, quando e exemplo, e a tela de cadastro mostra os dos plugins ativos.
+
+- Plugin desativado: os eventos dele não saem. Na tela de cadastro, `hymn.changed` e
+  `bible.changed` aparecem desligados com o motivo "Nenhum plugin ativo publica".
+- Um webhook que já assinava o evento **continua salvo** com ele: a lista mostra o evento como
+  "indisponível" e o cadastro (rótulo "Evento de plugin", com o nome técnico embaixo) deixa
+  desmarcá-lo. Webhook novo não pode assinar um evento que
+  nenhum plugin ativo publica. Ao reativar o plugin, os avisos voltam a sair.
+- Um plugin não publica um evento com nome do Take (`stream.started`…): é ignorado.
 
 Fora do catálogo (chegam mesmo sem assinar):
 

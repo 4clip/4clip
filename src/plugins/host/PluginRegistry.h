@@ -4,6 +4,7 @@
 #include "PluginContext.h"
 #include "TakePlugin.h"
 
+#include <QJsonObject>
 #include <QObject>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
@@ -33,6 +34,14 @@ class PluginRegistry : public QObject, public PluginActions
     Q_PROPERTY(QVariantList windows READ windows NOTIFY changed)
 
 public:
+    // Um evento declarado por um plugin ativo (Manifest::events).
+    struct DeclaredEvent
+    {
+        QString pluginId;
+        QString pluginName;
+        plugin::Event event;
+    };
+
     PluginRegistry(QSettings *settings, PluginContext::Services services, QObject *parent = nullptr);
     ~PluginRegistry() override;
 
@@ -57,6 +66,8 @@ public:
     Q_INVOKABLE bool run(const QString &actionId, int inputId);
 
     void retranslate();
+    // Eventos dos plugins ativos. Nome repetido entre plugins: vale o do primeiro da lista.
+    QList<DeclaredEvent> events() const;
 
     // PluginActions
     QList<Info> actionList() const override;
@@ -66,6 +77,8 @@ public:
 
 signals:
     void changed();
+    // Um plugin ativo publicou um evento que ele declarou (PluginHost::publishEvent).
+    void eventPublished(const QString &event, const QJsonObject &data);
 
 private:
     struct Entry
@@ -81,6 +94,8 @@ private:
     const Entry *find(const QString &pluginId) const;
     const Entry *ownerOf(InputId input) const;
     const Entry *ownerOfAction(const QString &actionId) const;
+    const Entry *ownerOfEvent(const QString &event) const;
+    bool publishFromPlugin(const QString &pluginId, const QString &event, const QJsonObject &data);
     void start(Entry &entry);
     void stop(Entry &entry);
     void saveActive(const Entry &entry);
