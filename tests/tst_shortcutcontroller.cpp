@@ -1,0 +1,381 @@
+#include "DemoProject.h"
+#include "FakeEngine.h"
+#include "InputModel.h"
+#include "MediaController.h"
+#include "MemorySecretStore.h"
+#include "OutputController.h"
+#include "OverlayController.h"
+#include "ProjectSerializer.h"
+#include "RecordingController.h"
+#include "ShortcutController.h"
+#include "ShortcutKeyFilter.h"
+#include "ShortcutRunner.h"
+#include "StreamingController.h"
+#include "SwitcherController.h"
+
+#include <QKeyEvent>
+#include <QSettings>
+#include <QSignalSpy>
+#include <QTemporaryDir>
+#include <QTest>
+#include <QWindow>
+
+using namespace take;
+using take::test::FakeEngine;
+
+// Atalhos: padrões, preset por cima dos gerais, conflitos, gravação de teclas e o que cada
+// função faz no switcher.
+class TestShortcutController : public QObject
+{
+    Q_OBJECT
+
+private:
+    QTemporaryDir dir;
+    FakeEngine *engine = nullptr;
+    InputModel *inputs = nullptr;
+    SwitcherController *switcher = nullptr;
+    OverlayController *overlays = nullptr;
+    MemorySecretStore secrets;
+    StreamingController *streaming = nullptr;
+    RecordingController *recording = nullptr;
+    OutputController *output = nullptr;
+    MediaController *media = nullptr;
+    ShortcutRunner *runner = nullptr;
+    QSettings *settings = nullptr;
+    ShortcutController *shortcuts = nullptr;
+    int settingsCount = 0;
+
+    InputId inputAt(int row) const { return inputs->inputs().at(row).id; }
+
+    ShortcutController *makeController()
+    {
+        return new ShortcutController(settings, inputs, runner, this);
+    }
+
+private slots:
+    void init()
+    {
+        engine = new FakeEngine(this);
+        inputs = new InputModel(this);
+        inputs->setInputs(makeDemoProject().inputs);
+        switcher = new SwitcherController(engine, inputs, this);
+        overlays = new OverlayController(engine, inputs, this);
+        streaming = new StreamingController(&secrets, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+        recording->update({{QStringLiteral("folder"), dir.path()}});
+        output = new OutputController(engine, streaming, recording, this);
+        media = new MediaController(engine, inputs, this);
+        runner = new ShortcutRunner({inputs, switcher, overlays, output, media}, this);
+        settings = new QSettings(dir.filePath(QStringLiteral("s%1.ini").arg(++settingsCount)), QSettings::IniFormat, this);
+        shortcuts = makeController();
+    }
+
+    void cleanup()
+    {
+        delete shortcuts;
+        delete runner;
+        delete media;
+        delete output;
+        delete recording;
+        delete streaming;
+        delete overlays;
+        delete switcher;
+        delete inputs;
+        delete settings;
+        delete engine;
+    }
+
+    void startsWithTheDefaults()
+    {
+        QCOMPARE(shortcuts->shortcuts().size(), Shortcut::defaults().size());
+        QCOMPARE(shortcuts->keysFor(QStringLiteral("cut")), ShortcutController::keysText(QStringLiteral("Space")));
+        QVERIFY(!shortcuts->keysFor(QStringLiteral("fadeToBlack")).isEmpty());
+    }
+
+    void digitSendsThatGridPositionToPreview()
+    {
+        QVERIFY(shortcuts->handleKey(QStringLiteral("2")));
+        QCOMPARE(switcher->previewId(), inputAt(1));
+    }
+
+    void positionOutsideTheGridDoesNothing()
+    {
+        const InputId before = switcher->previewId();
+        Shortcut far{QStringLiteral("x"), QStringLiteral("F9"), Shortcut::Action::PreviewInput, 99, NoInput, {}, false};
+        QVERIFY(!runner->run(far));
+        QCOMPARE(switcher->previewId(), before);
+    }
+
+    void unknownKeysAreNotUsed()
+    {
+        QVERIFY(!shortcuts->handleKey(QStringLiteral("Ctrl+Alt+F12")));
+    }
+
+    void suspendedIgnoresShortcutsButStillRecords()
+    {
+        shortcuts->setSuspended(true);
+        QVERIFY(!shortcuts->handleKey(QStringLiteral("2")));
+        shortcuts->startRecording();
+        QVERIFY(shortcuts->handleKey(QStringLiteral("Ctrl+K")));
+        QVERIFY(!shortcuts->recording());
+        QCOMPARE(shortcuts->recordedKeys(), QStringLiteral("Ctrl+K"));
+    }
+
+    void escapeCancelsRecording()
+    {
+        shortcuts->startRecording();
+        QVERIFY(shortcuts->handleKey(QStringLiteral("Esc")));
+        QVERIFY(!shortcuts->recording());
+        QVERIFY(shortcuts->recordedKeys().isEmpty());
+    }
+
+    void recordedKeyDoesNotRunTheShortcut()
+    {
+        const InputId before = switcher->previewId();
+        shortcuts->startRecording();
+        shortcuts->handleKey(QStringLiteral("2"));
+        QCOMPARE(switcher->previewId(), before);
+    }
+
+    void presetShortcutWinsOverGlobal()
+    {
+        Shortcut preset{QStringLiteral("p"), QStringLiteral("2"), Shortcut::Action::PreviewInput, 0, inputAt(3), {}, false};
+        shortcuts->reset({preset});
+        shortcuts->handleKey(QStringLiteral("2"));
+        QCOMPARE(switcher->previewId(), inputAt(3));
+        QVERIFY(shortcuts->presetShortcuts().constFirst().presetScoped);
+    }
+
+    void conflictNamesTheOtherFunction()
+    {
+        QVERIFY(!shortcuts->conflictFor(QStringLiteral("Space"), {}).isEmpty());
+        QVERIFY(shortcuts->conflictFor(QStringLiteral("Space"), QStringLiteral("cut")).isEmpty());
+        QVERIFY(shortcuts->conflictFor(QStringLiteral("F7"), {}).isEmpty());
+    }
+
+    void addRejectsIncompleteShortcuts()
+    {
+        QVERIFY(shortcuts->add({{QStringLiteral("action"), QStringLiteral("cut")}}).isEmpty());
+        QVERIFY(shortcuts->add({{QStringLiteral("keys"), QStringLiteral("F7")},
+                                {QStringLiteral("action"), QStringLiteral("previewInput")}})
+                    .isEmpty());
+        QVERIFY(shortcuts->add({{QStringLiteral("keys"), QStringLiteral("F7")},
+                                {QStringLiteral("action"), QStringLiteral("nada")}})
+                    .isEmpty());
+        QVERIFY(shortcuts->add({{QStringLiteral("keys"), QStringLiteral("F7")},
+                                {QStringLiteral("action"), QStringLiteral("previewInput")},
+                                {QStringLiteral("input"), 9999}})
+                    .isEmpty());
+    }
+
+    void globalShortcutsSurviveRestart()
+    {
+        const QString id = shortcuts->add({{QStringLiteral("keys"), QStringLiteral("F7")},
+                                           {QStringLiteral("action"), QStringLiteral("fadeToBlack")}});
+        QVERIFY(!id.isEmpty());
+        shortcuts->remove(QStringLiteral("cut"));
+        settings->sync();
+        std::unique_ptr<ShortcutController> again(makeController());
+        QVERIFY(!again->conflictFor(QStringLiteral("F7"), {}).isEmpty());
+        QVERIFY(again->conflictFor(QStringLiteral("Space"), {}).isEmpty());
+    }
+
+    void specificInputGoesToThePreset()
+    {
+        const QString id = shortcuts->add({{QStringLiteral("keys"), QStringLiteral("F8")},
+                                           {QStringLiteral("action"), QStringLiteral("takeInput")},
+                                           {QStringLiteral("input"), inputAt(2)}});
+        QVERIFY(!id.isEmpty());
+        QCOMPARE(shortcuts->presetShortcuts().size(), 1);
+        // Outro preset aberto: o atalho não vale mais.
+        shortcuts->reset({});
+        QVERIFY(!shortcuts->handleKey(QStringLiteral("F8")));
+    }
+
+    void updateChangesKeysAndScope()
+    {
+        QVERIFY(shortcuts->update(QStringLiteral("ftb"), {{QStringLiteral("keys"), QStringLiteral("F2")},
+                                                          {QStringLiteral("presetScoped"), true}}));
+        QCOMPARE(shortcuts->presetShortcuts().size(), 1);
+        QCOMPARE(shortcuts->presetShortcuts().constFirst().keys, QStringLiteral("F2"));
+        QVERIFY(shortcuts->conflictFor(QStringLiteral("B"), {}).isEmpty());
+        QCOMPARE(shortcuts->shortcuts().size(), Shortcut::defaults().size());
+    }
+
+    void updateKeepsTheShortcutWhenInvalid()
+    {
+        QVERIFY(!shortcuts->update(QStringLiteral("ftb"), {{QStringLiteral("keys"), QString()}}));
+        QVERIFY(!shortcuts->conflictFor(QStringLiteral("B"), {}).isEmpty());
+    }
+
+    void restoreDefaultsBringsBackRemoved()
+    {
+        shortcuts->remove(QStringLiteral("cut"));
+        shortcuts->restoreDefaults();
+        QVERIFY(!shortcuts->conflictFor(QStringLiteral("Space"), {}).isEmpty());
+    }
+
+    void presetShortcutsRoundTripInTheFile()
+    {
+        Project project = makeDemoProject();
+        project.shortcuts = {{QStringLiteral("p"), QStringLiteral("F3"), Shortcut::Action::CutInput, 0, inputAt(1), {}, true}};
+        Project loaded;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &loaded, &error, nullptr));
+        QCOMPARE(loaded.shortcuts, project.shortcuts);
+    }
+
+    void overlayTogglesThePreviewInput()
+    {
+        switcher->selectPreview(inputAt(2));
+        QVERIFY(shortcuts->handleKey(QStringLiteral("Meta+1")));
+        QCOMPARE(overlays->channels()[0], inputAt(2));
+        QVERIFY(shortcuts->handleKey(QStringLiteral("Meta+1")));
+        QCOMPARE(overlays->channels()[0], NoInput);
+    }
+
+    void stoppingRecordingAsksFirst()
+    {
+        QSignalSpy asked(shortcuts, &ShortcutController::stopConfirmationRequested);
+        shortcuts->handleKey(QStringLiteral("Ctrl+Shift+R"));
+        QVERIFY(output->recording());
+        shortcuts->handleKey(QStringLiteral("Ctrl+Shift+R"));
+        QVERIFY(output->recording());
+        QCOMPARE(asked.size(), 1);
+        QCOMPARE(asked.constFirst().constFirst().toString(), QStringLiteral("recording"));
+    }
+
+    void questionMarkOpensTheCheatSheet()
+    {
+        QSignalSpy asked(shortcuts, &ShortcutController::cheatSheetRequested);
+        QVERIFY(shortcuts->handleKey(QStringLiteral("?")));
+        QCOMPARE(asked.size(), 1);
+    }
+
+    // Bug: fechar as Configurações gravando deixava a gravação ligada e o próximo Espaço não cortava.
+    void closingTheDialogStopsRecording()
+    {
+        shortcuts->setSuspended(true);
+        shortcuts->startRecording();
+        shortcuts->setSuspended(false);
+        QVERIFY(!shortcuts->recording());
+        const InputId before = switcher->previewId();
+        QVERIFY(shortcuts->handleKey(QStringLiteral("2")));
+        QVERIFY(switcher->previewId() != before);
+    }
+
+    void wantsOnlyActiveShortcutsOrRecording()
+    {
+        QVERIFY(shortcuts->wants(QStringLiteral("Space")));
+        QVERIFY(!shortcuts->wants(QStringLiteral("Ctrl+Alt+F12")));
+        shortcuts->setSuspended(true);
+        QVERIFY(!shortcuts->wants(QStringLiteral("Space")));
+        shortcuts->startRecording();
+        QVERIFY(shortcuts->wants(QStringLiteral("Esc")));
+    }
+
+    // Bug: editar o CUT gravava number=1 e o botão perdia a dica do atalho.
+    void editingKeepsTheButtonHint()
+    {
+        QVERIFY(shortcuts->update(QStringLiteral("cut"), {{QStringLiteral("keys"), QStringLiteral("F5")},
+                                                          {QStringLiteral("number"), 1}}));
+        QCOMPARE(shortcuts->keysFor(QStringLiteral("cut")), ShortcutController::keysText(QStringLiteral("F5")));
+    }
+
+    void updateKeepsThePosition()
+    {
+        const QString firstId = shortcuts->shortcuts().constFirst().toMap().value(QStringLiteral("id")).toString();
+        QVERIFY(shortcuts->update(firstId, {{QStringLiteral("keys"), QStringLiteral("F6")}}));
+        QCOMPARE(shortcuts->shortcuts().constFirst().toMap().value(QStringLiteral("id")).toString(), firstId);
+    }
+
+    // Bug: o mesmo id no geral e no preset fazia remover um apagar os dois.
+    void sameIdInBothScopesAreIndependent()
+    {
+        QVERIFY(shortcuts->update(QStringLiteral("cut"), {{QStringLiteral("presetScoped"), true}}));
+        shortcuts->restoreDefaults();
+        shortcuts->remove(QStringLiteral("cut"));
+        QCOMPARE(shortcuts->presetShortcuts().size(), 1);
+        QCOMPARE(shortcuts->shortcuts().size(), Shortcut::defaults().size());
+    }
+
+    void presetIdsCollidingWithGlobalAreRenamed()
+    {
+        Shortcut copy{QStringLiteral("cut"), QStringLiteral("F4"), Shortcut::Action::Cut, 0, NoInput, {}, true};
+        shortcuts->reset({copy});
+        QVERIFY(shortcuts->presetShortcuts().constFirst().id != QStringLiteral("cut"));
+    }
+
+    void overlayChannelMustExist()
+    {
+        const QVariantMap base{{QStringLiteral("keys"), QStringLiteral("F9")},
+                               {QStringLiteral("action"), QStringLiteral("overlayToggle")},
+                               {QStringLiteral("input"), inputAt(0)}};
+        QVariantMap noChannel = base;
+        QVERIFY(shortcuts->add(noChannel).isEmpty());
+        QVariantMap far = base;
+        far.insert(QStringLiteral("number"), 15);
+        QVERIFY(shortcuts->add(far).isEmpty());
+        QVariantMap ok = base;
+        ok.insert(QStringLiteral("number"), 2);
+        QVERIFY(!shortcuts->add(ok).isEmpty());
+    }
+
+    // Bug: um id de input reaproveitado herdava o atalho do input apagado.
+    void removedInputTakesItsShortcutsAlong()
+    {
+        const InputId last = inputs->inputs().constLast().id;
+        QVERIFY(!shortcuts->add({{QStringLiteral("keys"), QStringLiteral("F8")},
+                                 {QStringLiteral("action"), QStringLiteral("cutInput")},
+                                 {QStringLiteral("input"), last}})
+                     .isEmpty());
+        QVERIFY(inputs->remove(last));
+        QVERIFY(shortcuts->presetShortcuts().isEmpty());
+    }
+
+    // Bug: o Esc da gravação fechava o diálogo (atalho do popup) antes de chegar ao gravador.
+    void recordingClaimsKeysBeforeFixedShortcuts()
+    {
+        ShortcutKeyFilter filter(shortcuts);
+        qApp->installEventFilter(&filter);
+        QWindow window;
+        QKeyEvent idle(QEvent::ShortcutOverride, Qt::Key_F12, Qt::NoModifier);
+        idle.ignore();
+        QCoreApplication::sendEvent(&window, &idle);
+        QVERIFY(!idle.isAccepted());
+
+        shortcuts->startRecording();
+        QKeyEvent escape(QEvent::ShortcutOverride, Qt::Key_Escape, Qt::NoModifier);
+        escape.ignore();
+        QCoreApplication::sendEvent(&window, &escape);
+        QVERIFY(escape.isAccepted());
+        QKeyEvent press(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+        QCoreApplication::sendEvent(&window, &press);
+        QVERIFY(!shortcuts->recording());
+        qApp->removeEventFilter(&filter);
+    }
+
+    void reservedKeysAreReportedAsConflict()
+    {
+        QVERIFY(!shortcuts->conflictFor(QStringLiteral("Ctrl+S"), {}).isEmpty());
+    }
+
+    void keyEventsBecomePortableText()
+    {
+        const QKeyEvent keypad(QEvent::KeyPress, Qt::Key_3, Qt::KeypadModifier, QStringLiteral("3"));
+        QCOMPARE(ShortcutKeyFilter::keysOf(keypad), QStringLiteral("3"));
+        const QKeyEvent command(QEvent::KeyPress, Qt::Key_L, Qt::ControlModifier | Qt::ShiftModifier);
+        QCOMPARE(ShortcutKeyFilter::keysOf(command), QStringLiteral("Ctrl+Shift+L"));
+        const QKeyEvent shiftAlone(QEvent::KeyPress, Qt::Key_Shift, Qt::ShiftModifier);
+        QVERIFY(ShortcutKeyFilter::keysOf(shiftAlone).isEmpty());
+        const QKeyEvent question(QEvent::KeyPress, Qt::Key_Question, Qt::ShiftModifier, QStringLiteral("?"));
+        QCOMPARE(ShortcutKeyFilter::keysOf(question), QStringLiteral("?"));
+        const QKeyEvent keypadEnter(QEvent::KeyPress, Qt::Key_Enter, Qt::KeypadModifier);
+        QCOMPARE(ShortcutKeyFilter::keysOf(keypadEnter), QStringLiteral("Return"));
+        const QKeyEvent repeat(QEvent::KeyPress, Qt::Key_Space, Qt::NoModifier, QStringLiteral(" "), true);
+        QVERIFY(ShortcutKeyFilter::keysOf(repeat).isEmpty());
+    }
+};
+
+QTEST_MAIN(TestShortcutController)
+#include "tst_shortcutcontroller.moc"

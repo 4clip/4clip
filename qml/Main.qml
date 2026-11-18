@@ -157,6 +157,29 @@ ApplicationWindow {
         onConfirmed: if (App.output.streaming) App.output.toggleStreaming()
     }
 
+    ShortcutsSheet {
+        id: shortcutsSheet
+        onEditRequested: settings.openAt("atalhos")
+    }
+
+    // Atalhos de teclado (App.shortcuts): com diálogo aberto eles não disparam; parar gravação
+    // ou transmissão pelo atalho passa pelas mesmas confirmações dos botões.
+    Binding {
+        target: App.shortcuts
+        property: "suspended"
+        value: ModalState.active
+    }
+    Connections {
+        target: App.shortcuts
+        function onCheatSheetRequested() { shortcutsSheet.open() }
+        function onStopConfirmationRequested(output: string) {
+            if (output === "recording")
+                confirmStopRecording.open()
+            else
+                confirmStopStreaming.open()
+        }
+    }
+
     PresetSaveDialog { id: saveDialog }
     AboutDialog { id: aboutDialog }
 
@@ -178,7 +201,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
-    //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)   --open=group:<chave da aba>   --open=rundown
+    //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
@@ -206,6 +229,8 @@ ApplicationWindow {
                 App.currentGroup = argument.split(":")[1]
             else if (argument === "--open=confirm-stop")
                 confirmStopRecording.open()
+            else if (argument === "--open=shortcuts")
+                shortcutsSheet.open()
             else if (argument === "--open=about")
                 aboutDialog.open()
             else if (argument.startsWith("--open=properties:"))

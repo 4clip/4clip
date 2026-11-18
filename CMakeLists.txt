@@ -108,6 +108,11 @@ qt_add_qml_module(takeui
         qml/MonitorsArea.qml
         qml/SplitHandleBar.qml
         qml/TBarControl.qml
+        qml/ShortcutEditor.qml
+        qml/ShortcutRow.qml
+        qml/ShortcutTargetField.qml
+        qml/ShortcutsPage.qml
+        qml/ShortcutsSheet.qml
         qml/InputCardActions.qml
         qml/InputCardMedia.qml
         qml/InputCardPointer.qml
@@ -153,6 +158,8 @@ qt_add_qml_module(takeui
         src/core/WorkspaceLayout.h
         src/core/TBar.cpp
         src/core/TBar.h
+        src/core/Shortcut.cpp
+        src/core/Shortcut.h
         src/core/Trigger.cpp
         src/core/Trigger.h
         src/core/GridReorder.cpp
@@ -248,6 +255,10 @@ qt_add_qml_module(takeui
         src/controllers/TriggerController.cpp
         src/controllers/WorkspaceController.cpp
         src/controllers/WorkspaceController.h
+        src/controllers/ShortcutController.cpp
+        src/controllers/ShortcutController.h
+        src/controllers/ShortcutRunner.cpp
+        src/controllers/ShortcutRunner.h
         src/controllers/TriggerController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h
@@ -261,6 +272,8 @@ qt_add_qml_module(takeui
         src/display/VideoSurface.h
         src/app/AppController.cpp
         src/app/AppController.h
+        src/app/ShortcutKeyFilter.cpp
+        src/app/ShortcutKeyFilter.h
         src/app/LanguageController.cpp
         src/app/LanguageController.h
 )

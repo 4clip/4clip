@@ -13,6 +13,13 @@ Button {
     property string subtitle: ""
     property bool alignLeft: false
     property int textSize: 13
+    // Função de atalho deste botão (nome em App.shortcuts.actions, ex.: "cut"): o atalho
+    // aparece ao passar o mouse e na descrição de acessibilidade.
+    property string shortcutAction: ""
+    property int shortcutNumber: 0
+    // Ler `shortcuts` liga a dica às mudanças nos atalhos.
+    readonly property string shortcutKeys: shortcutAction.length > 0 && App.shortcuts.shortcuts.length >= 0
+                                           ? App.shortcuts.keysFor(shortcutAction, shortcutNumber) : ""
 
     implicitHeight: 44
     leftPadding: 14
@@ -22,6 +29,11 @@ Button {
     hoverEnabled: true
     focusPolicy: Qt.TabFocus
     opacity: enabled ? 1.0 : 0.45
+
+    ToolTip.visible: hovered && shortcutKeys.length > 0
+    ToolTip.delay: 600
+    ToolTip.text: qsTr("Atalho: %1").arg(shortcutKeys)
+    Accessible.description: shortcutKeys.length > 0 ? qsTr("Atalho: %1").arg(shortcutKeys) : ""
 
     font.family: Theme.sans
     font.pixelSize: textSize

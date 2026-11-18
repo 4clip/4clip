@@ -1,0 +1,95 @@
+#include "ShortcutRunner.h"
+
+#include "InputModel.h"
+#include "MediaController.h"
+#include "OutputController.h"
+#include "OverlayController.h"
+#include "SwitcherController.h"
+
+namespace take {
+
+ShortcutRunner::ShortcutRunner(Parts parts, QObject *parent)
+    : QObject(parent)
+    , m_parts(parts)
+{
+    Q_ASSERT(parts.inputs && parts.switcher && parts.overlays && parts.output && parts.media);
+}
+
+bool ShortcutRunner::run(const Shortcut &shortcut)
+{
+    SwitcherController *switcher = m_parts.switcher;
+    switch (shortcut.action) {
+    case Shortcut::Action::Cut: switcher->cut(); return true;
+    case Shortcut::Action::QuickPlay: switcher->quickPlay(); return true;
+    case Shortcut::Action::Transition: switcher->runTransition(shortcut.transition); return true;
+    case Shortcut::Action::PreviewInput:
+    case Shortcut::Action::CutInput:
+    case Shortcut::Action::TakeInput: return runInputAction(shortcut);
+    case Shortcut::Action::OverlayToggle: return toggleOverlay(shortcut);
+    case Shortcut::Action::NextItem: m_parts.media->next(switcher->programId()); return true;
+    case Shortcut::Action::PreviousItem: m_parts.media->previous(switcher->programId()); return true;
+    case Shortcut::Action::FadeToBlack: switcher->toggleFadeToBlack(); return true;
+    case Shortcut::Action::ToggleRecording:
+        return toggleOutput(m_parts.output->recording(), QStringLiteral("recording"));
+    case Shortcut::Action::ToggleStreaming:
+        return toggleOutput(m_parts.output->streaming(), QStringLiteral("streaming"));
+    case Shortcut::Action::ShowShortcuts: emit cheatSheetRequested(); return true;
+    }
+    return false;
+}
+
+InputId ShortcutRunner::targetInput(const Shortcut &shortcut) const
+{
+    if (shortcut.input != NoInput)
+        return m_parts.inputs->contains(shortcut.input) ? shortcut.input : NoInput;
+    const QList<Input> &inputs = m_parts.inputs->inputs();
+    const int row = shortcut.number - 1;
+    return row >= 0 && row < inputs.size() ? inputs.at(row).id : NoInput;
+}
+
+bool ShortcutRunner::runInputAction(const Shortcut &shortcut)
+{
+    const InputId input = targetInput(shortcut);
+    if (input == NoInput)
+        return false;
+    if (shortcut.action == Shortcut::Action::PreviewInput)
+        m_parts.switcher->selectPreview(input);
+    else if (shortcut.action == Shortcut::Action::CutInput)
+        m_parts.switcher->cutDirect(input);
+    else
+        m_parts.switcher->take(input);
+    return true;
+}
+
+// Liga o input do atalho (ou o do preview) no overlay; se ele já está lá, desliga.
+bool ShortcutRunner::toggleOverlay(const Shortcut &shortcut)
+{
+    const int channel = shortcut.number - 1;
+    if (channel < 0 || channel >= OverlayChannelCount)
+        return false;
+    const InputId input = shortcut.input != NoInput ? targetInput(shortcut) : m_parts.switcher->previewId();
+    if (input == NoInput) {
+        // Sem input: desliga o canal se ele está ligado.
+        if (m_parts.overlays->channels()[std::size_t(channel)] == NoInput)
+            return false;
+        m_parts.overlays->clear(channel);
+        return true;
+    }
+    m_parts.overlays->toggle(channel, input);
+    return true;
+}
+
+bool ShortcutRunner::toggleOutput(bool active, const QString &output)
+{
+    if (active) {
+        emit stopConfirmationRequested(output);
+        return true;
+    }
+    if (output == QLatin1String("recording"))
+        m_parts.output->toggleRecording();
+    else
+        m_parts.output->toggleStreaming();
+    return true;
+}
+
+} // namespace take

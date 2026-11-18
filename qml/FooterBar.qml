@@ -48,6 +48,7 @@ Rectangle {
             stroke: App.output.recording ? Theme.program : Theme.fieldBorder
             ink: App.output.recording ? Theme.dangerText : Theme.text
             subtitle: App.output.recording ? App.output.recordingTime : ""
+            shortcutAction: "toggleRecording"
             onClicked: App.output.recording ? root.stopRecordingRequested() : App.output.toggleRecording()
         }
 
@@ -57,6 +58,7 @@ Rectangle {
             stroke: App.output.streaming ? Theme.program : Theme.fieldBorder
             ink: App.output.streaming ? Theme.dangerText : Theme.text
             subtitle: App.output.streaming ? App.output.streamingTime : ""
+            shortcutAction: "toggleStreaming"
             onClicked: App.output.streaming ? root.stopStreamingRequested() : App.output.toggleStreaming()
         }
 
@@ -107,6 +109,8 @@ Rectangle {
                 stroke: active ? Theme.accent : Theme.fieldBorder
                 subInk: active ? Theme.accentText : Theme.textTertiary
                 Accessible.name: (active ? qsTr("Tirar overlay %1 do ar") : qsTr("Overlay %1 vazio")).arg(index + 1)
+                shortcutAction: "overlayToggle"
+                shortcutNumber: index + 1
                 onClicked: App.overlays.clear(index)
             }
         }
@@ -118,6 +122,7 @@ Rectangle {
             stroke: App.switcher.fadeToBlack ? Theme.program : Theme.fieldBorder
             ink: "#FFFFFF"
             Accessible.name: App.switcher.fadeToBlack ? qsTr("Voltar a imagem") : qsTr("Fade to black")
+            shortcutAction: "fadeToBlack"
             onClicked: App.switcher.toggleFadeToBlack()
         }
     }

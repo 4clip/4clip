@@ -35,6 +35,9 @@ Popup {
             tabs.selected = groupKey
     }
 
+    // Gravação de atalho em andamento não sobrevive ao diálogo fechado.
+    onClosed: App.shortcuts.cancelRecording()
+
     ModalTracker { watched: dialog }
     Overlay.modal: Rectangle { color: "#99000000" }
 
@@ -92,7 +95,8 @@ Popup {
                     width: Math.min(parent.width - 56, 760)
                     sourceComponent: dialog.page === "transmissao" ? streamingPage
                                    : dialog.page === "gravacao" ? recordingPage
-                                   : dialog.page === "abas" ? tabsPage : generalPage
+                                   : dialog.page === "abas" ? tabsPage
+                                   : dialog.page === "atalhos" ? shortcutsPage : generalPage
                 }
             }
         }
@@ -123,4 +127,5 @@ Popup {
     Component { id: streamingPage; StreamingPage {} }
     Component { id: recordingPage; RecordingPage {} }
     Component { id: tabsPage; TabsPage { selected: App.currentGroup } }
+    Component { id: shortcutsPage; ShortcutsPage {} }
 }

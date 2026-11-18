@@ -18,6 +18,7 @@ ColumnLayout {
         stroke: "#1F5A35"
         ink: Theme.success
         enabled: !App.switcher.busy
+        shortcutAction: "quickPlay"
         onClicked: App.switcher.quickPlay()
     }
 
@@ -27,6 +28,7 @@ ColumnLayout {
         text: qsTr("CUT")
         font.letterSpacing: 1
         enabled: !App.switcher.busy
+        shortcutAction: "cut"
         onClicked: App.switcher.cut()
     }
 

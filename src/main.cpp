@@ -2,6 +2,7 @@
 #include "DemoProject.h"
 #include "LanguageController.h"
 #include "PresetsController.h"
+#include "ShortcutKeyFilter.h"
 #include "SimulatedEngine.h"
 
 #ifdef TAKE_WITH_LIBOBS
@@ -107,6 +108,10 @@ int main(int argc, char *argv[])
     // tela de presets (o QML mostra a tela quando nenhum preset foi aberto).
     if (!controller.presets()->openAtStartup())
         controller.openProject(take::makeDemoProject());
+
+    // Atalhos de teclado valem em todas as janelas do Take (principal e telão).
+    take::ShortcutKeyFilter shortcutKeys(controller.shortcuts());
+    app.installEventFilter(&shortcutKeys);
 
     // Declarado depois do controlador para ser destruído antes dele.
     QQmlApplicationEngine qml;

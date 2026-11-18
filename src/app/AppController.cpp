@@ -23,6 +23,8 @@
 #include "StreamingController.h"
 #include "SwitcherController.h"
 #include "SecretStore.h"
+#include "ShortcutController.h"
+#include "ShortcutRunner.h"
 #include "SystemSecretStore.h"
 #include "TriggerController.h"
 #include "WorkspaceController.h"
@@ -77,6 +79,8 @@ AppController::AppController(Engine *engine, QObject *parent)
                                        }},
                                       this))
     , m_language(new LanguageController(QStringLiteral(":/i18n"), m_settings, this))
+    , m_shortcutRunner(new ShortcutRunner({m_inputs, m_switcher, m_overlays, m_output, m_media}, this))
+    , m_shortcuts(new ShortcutController(m_settings, m_inputs, m_shortcutRunner, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))
 {
@@ -107,6 +111,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_presets->retranslate();
         m_streaming->retranslate();
         m_groupLibrary->retranslate();
+        m_shortcuts->retranslate();
         emit languageChanged();
     });
 }
@@ -144,6 +149,7 @@ void AppController::openProject(const Project &project)
     m_recording->reset(project.recording);
     m_rundown->reset(project.rundown);
     m_workspace->reset(project.layout);
+    m_shortcuts->reset(project.shortcuts);
     m_engine->loadProject(project);
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
@@ -170,6 +176,7 @@ Project AppController::currentProject() const
     project.recording = m_recording->settings();
     project.rundown = m_rundown->rundown();
     project.layout = m_workspace->layout();
+    project.shortcuts = m_shortcuts->presetShortcuts();
     return project;
 }
 

@@ -23,7 +23,7 @@ Rectangle {
             { key: "gravacao", label: qsTr("Gravação"), available: true },
             { key: "saidas", label: qsTr("Saídas externas e multiview"), available: false, stage: "etapa 4" } ] },
         { title: qsTr("Controle"), items: [
-            { key: "atalhos", label: qsTr("Atalhos e controladores"), available: false, stage: "etapa 4" },
+            { key: "atalhos", label: qsTr("Atalhos e controladores"), available: true },
             { key: "webhooks", label: qsTr("Webhooks"), available: false, stage: "etapa 5" },
             { key: "api", label: qsTr("API e WebSocket"), available: false, stage: "etapa 5" } ] },
         { title: qsTr("Organização"), items: [

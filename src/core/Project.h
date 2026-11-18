@@ -3,6 +3,7 @@
 #include "Input.h"
 #include "RecordingSettings.h"
 #include "Rundown.h"
+#include "Shortcut.h"
 #include "StreamSettings.h"
 #include "WorkspaceLayout.h"
 
@@ -60,6 +61,7 @@ struct Project
     RecordingSettings recording;
     Rundown rundown;
     WorkspaceLayout layout; // divisões da janela principal
+    QList<Shortcut> shortcuts; // atalhos "só neste preset" (os gerais ficam neste computador)
 
     InputId program = NoInput;
     InputId preview = NoInput;

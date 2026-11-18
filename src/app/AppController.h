@@ -31,6 +31,8 @@ class OutputHealth;
 class OverlayController;
 class ProgramLoudness;
 class RundownController;
+class ShortcutController;
+class ShortcutRunner;
 class PresetsController;
 class PerformanceStats;
 class RecordingController;
@@ -50,6 +52,7 @@ class WorkspaceController;
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
 //   App.stats     FPS, render, CPU, GPU
+//   App.shortcuts atalhos de teclado (gerais e do preset)
 //   App.displays  superfícies de vídeo nativas (VideoSurface.host)
 //   App.thumbnails miniaturas desenhadas pelo QML (ThumbnailView.host)
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
@@ -76,6 +79,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("PerformanceStats.h")
     Q_MOC_INCLUDE("ProgramLoudness.h")
     Q_MOC_INCLUDE("RundownController.h")
+    Q_MOC_INCLUDE("ShortcutController.h")
     Q_MOC_INCLUDE("PresetsController.h")
     Q_MOC_INCLUDE("RecordingController.h")
     Q_MOC_INCLUDE("StreamingController.h")
@@ -106,6 +110,7 @@ class AppController : public QObject
     Q_PROPERTY(take::MediaController *media READ media CONSTANT)
     Q_PROPERTY(take::RundownController *rundown READ rundown CONSTANT)
     Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
+    Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
     Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
@@ -156,6 +161,7 @@ public:
     MediaController *media() const { return m_media; }
     RundownController *rundown() const { return m_rundown; }
     WorkspaceController *workspace() const { return m_workspace; }
+    ShortcutController *shortcuts() const { return m_shortcuts; }
     PresetsController *presets() const { return m_presets; }
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
@@ -202,6 +208,8 @@ private:
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;
     LanguageController *m_language = nullptr;
+    ShortcutRunner *m_shortcutRunner = nullptr;
+    ShortcutController *m_shortcuts = nullptr;
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
 

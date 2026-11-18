@@ -12,6 +12,7 @@ function(take_add_test name)
 endfunction()
 
 take_add_test(tst_switchercontroller)
+take_add_test(tst_shortcutcontroller)
 take_add_test(tst_overlaycontroller)
 take_add_test(tst_inputmodels)
 take_add_test(tst_outputcontroller)

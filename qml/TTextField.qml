@@ -17,6 +17,11 @@ TextField {
     selectByMouse: true
     font.family: mono ? Theme.mono : Theme.sans
     font.pixelSize: 13
+    // Esc sai do campo: as teclas voltam a ser atalhos do switcher.
+    Keys.onEscapePressed: event => {
+        focus = false
+        event.accepted = false
+    }
 
     background: Rectangle {
         radius: 7

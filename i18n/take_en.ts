@@ -329,82 +329,82 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="55"/>
+        <location filename="../qml/FooterBar.qml" line="56"/>
         <source>●  Transmitir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="64"/>
+        <location filename="../qml/FooterBar.qml" line="66"/>
         <source>MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="70"/>
+        <location filename="../qml/FooterBar.qml" line="72"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="74"/>
+        <location filename="../qml/FooterBar.qml" line="76"/>
         <source>Monitor 2 · telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="74"/>
+        <location filename="../qml/FooterBar.qml" line="76"/>
         <source>Janela (só 1 monitor)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="75"/>
+        <location filename="../qml/FooterBar.qml" line="77"/>
         <source>Desligada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="79"/>
+        <location filename="../qml/FooterBar.qml" line="81"/>
         <source>Desligar tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="79"/>
+        <location filename="../qml/FooterBar.qml" line="81"/>
         <source>Mostrar o program em tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="84"/>
+        <location filename="../qml/FooterBar.qml" line="86"/>
         <source>Playlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="104"/>
+        <location filename="../qml/FooterBar.qml" line="106"/>
         <source>Overlay %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="105"/>
+        <location filename="../qml/FooterBar.qml" line="107"/>
         <source>Vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="109"/>
+        <location filename="../qml/FooterBar.qml" line="111"/>
         <source>Tirar overlay %1 do ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="109"/>
+        <location filename="../qml/FooterBar.qml" line="111"/>
         <source>Overlay %1 vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="115"/>
+        <location filename="../qml/FooterBar.qml" line="119"/>
         <source>FTB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="120"/>
+        <location filename="../qml/FooterBar.qml" line="124"/>
         <source>Voltar a imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="120"/>
+        <location filename="../qml/FooterBar.qml" line="124"/>
         <source>Fade to black</source>
         <translation type="unfinished"></translation>
     </message>
@@ -847,63 +847,42 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="62"/>
-        <source>PREVIEW</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="64"/>
-        <location filename="../qml/Main.qml" line="104"/>
-        <source>Nenhum input</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="101"/>
-        <source>PROGRAM</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="103"/>
-        <source>NO TELÃO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="164"/>
+        <location filename="../qml/Main.qml" line="142"/>
         <source>Parar a gravação?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="165"/>
+        <location filename="../qml/Main.qml" line="143"/>
         <source>A gravação está em %1. Parar agora fecha o arquivo; uma nova gravação começa outro arquivo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="167"/>
+        <location filename="../qml/Main.qml" line="145"/>
         <source>Continuar gravando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="168"/>
+        <location filename="../qml/Main.qml" line="146"/>
         <source>Parar a gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="174"/>
+        <location filename="../qml/Main.qml" line="152"/>
         <source>Encerrar a transmissão?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="175"/>
+        <location filename="../qml/Main.qml" line="153"/>
         <source>Vocês estão ao vivo há %1. Encerrar desliga a transmissão em todos os destinos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="177"/>
+        <location filename="../qml/Main.qml" line="155"/>
         <source>Continuar ao vivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="178"/>
+        <location filename="../qml/Main.qml" line="156"/>
         <source>Encerrar transmissão</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1072,6 +1051,30 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/MediaTransport.qml" line="222"/>
         <source>Próxima página</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MonitorsArea</name>
+    <message>
+        <location filename="../qml/MonitorsArea.qml" line="47"/>
+        <source>PREVIEW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MonitorsArea.qml" line="49"/>
+        <location filename="../qml/MonitorsArea.qml" line="95"/>
+        <source>Nenhum input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MonitorsArea.qml" line="92"/>
+        <source>PROGRAM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MonitorsArea.qml" line="94"/>
+        <source>NO TELÃO</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2145,22 +2148,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="52"/>
+        <location filename="../qml/SettingsDialog.qml" line="55"/>
         <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="53"/>
+        <location filename="../qml/SettingsDialog.qml" line="56"/>
         <source>%1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="110"/>
+        <location filename="../qml/SettingsDialog.qml" line="114"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="116"/>
+        <location filename="../qml/SettingsDialog.qml" line="120"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2268,6 +2271,282 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/SettingsNav.qml" line="31"/>
         <source>Presets</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutEditor</name>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="51"/>
+        <source>Não deu para salvar: confira as teclas, a função e o alvo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="81"/>
+        <source>Tecla</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="82"/>
+        <source>Pressione a tecla ou combinação. Esc cancela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="83"/>
+        <source>Essas teclas já fazem “%1”. As duas ficam ligadas; a do preset vale primeiro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="90"/>
+        <source>Pressione uma tecla…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="91"/>
+        <source>Gravar tecla</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="94"/>
+        <source>Clique e pressione a tecla do atalho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="101"/>
+        <source>Função</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="107"/>
+        <source>Função do atalho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="120"/>
+        <source>Transição</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="126"/>
+        <source>Escolha uma transição</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="127"/>
+        <source>Transição do atalho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="135"/>
+        <source>Canal de overlay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="147"/>
+        <source>Overlay %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="166"/>
+        <source>Só neste preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="167"/>
+        <source>Guardado no preset aberto. Sem isso, o atalho vale em qualquer preset deste computador. Atalho com input específico é sempre do preset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="186"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="194"/>
+        <source>Salvar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutEditor.qml" line="194"/>
+        <source>Adicionar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutRow</name>
+    <message>
+        <location filename="../qml/ShortcutRow.qml" line="73"/>
+        <source>Este preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutRow.qml" line="73"/>
+        <source>Todos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutRow.qml" line="85"/>
+        <source>Editar atalho %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutRow.qml" line="96"/>
+        <source>Remover atalho %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutTargetField</name>
+    <message>
+        <location filename="../qml/ShortcutTargetField.qml" line="21"/>
+        <source>Input alvo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutTargetField.qml" line="30"/>
+        <source>O do preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutTargetField.qml" line="30"/>
+        <location filename="../qml/ShortcutTargetField.qml" line="50"/>
+        <source>Posição na grade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutTargetField.qml" line="37"/>
+        <source>Input específico</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutTargetField.qml" line="48"/>
+        <source>%1º input da grade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutTargetField.qml" line="62"/>
+        <source>Escolha um input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutTargetField.qml" line="63"/>
+        <source>Input do atalho</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutsPage</name>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="32"/>
+        <source>Atalhos e controladores</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="40"/>
+        <source>Ligue teclas às funções do Take. Funcionam com a janela do Take em primeiro plano, fora de campos de texto. Aperte ? na tela principal para ver a lista.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="61"/>
+        <source>Buscar tecla ou função</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="64"/>
+        <source>Buscar atalho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="67"/>
+        <source>1 atalho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="68"/>
+        <source>%1 atalhos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="74"/>
+        <source>+ Novo atalho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="92"/>
+        <source>TECLA</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="92"/>
+        <source>FUNÇÃO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="93"/>
+        <source>INPUT ALVO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="93"/>
+        <source>VALE EM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="125"/>
+        <source>Nenhum atalho para “%1”. Use “+ Novo atalho” para criar um.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="126"/>
+        <source>Nenhum atalho ainda. Use “+ Novo atalho” para criar um.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="137"/>
+        <source>Controladores</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="138"/>
+        <source>Stream Deck, pads MIDI e X-keys chegam numa próxima etapa.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="143"/>
+        <source>Procurar controladores</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="150"/>
+        <source>Restaurar padrões</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="156"/>
+        <source>Volta os atalhos gerais aos de fábrica. Os do preset ficam como estão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutsSheet</name>
+    <message>
+        <location filename="../qml/ShortcutsSheet.qml" line="38"/>
+        <source>Atalhos de teclado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsSheet.qml" line="39"/>
+        <source>Valem com a janela do Take em primeiro plano, fora de campos de texto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsSheet.qml" line="113"/>
+        <source>Editar atalhos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsSheet.qml" line="121"/>
+        <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2655,6 +2934,33 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>TBarControl</name>
+    <message>
+        <location filename="../qml/TBarControl.qml" line="19"/>
+        <source>T-bar de transição</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TBarControl.qml" line="21"/>
+        <source>Transição em %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TBarControl.qml" line="22"/>
+        <source>Setas movem a barra; Enter completa a transição</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TButton</name>
+    <message>
+        <location filename="../qml/TButton.qml" line="35"/>
+        <location filename="../qml/TButton.qml" line="36"/>
+        <source>Atalho: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>TabEditor</name>
     <message>
         <location filename="../qml/TabEditor.qml" line="34"/>
@@ -2801,27 +3107,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>TransitionPanel</name>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="13"/>
+        <location filename="../qml/TransitionPanel.qml" line="16"/>
         <source>Quick Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="24"/>
+        <location filename="../qml/TransitionPanel.qml" line="28"/>
         <source>CUT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="49"/>
+        <location filename="../qml/TransitionPanel.qml" line="54"/>
         <source>%1 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="70"/>
-        <source>T-bar de transição</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/TransitionPanel.qml" line="84"/>
+        <location filename="../qml/TransitionPanel.qml" line="72"/>
         <source>Última: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2991,7 +3292,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="81"/>
+        <location filename="../src/main.cpp" line="82"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3195,12 +3496,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="207"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="209"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="211"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="213"/>
         <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3395,6 +3696,114 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/controllers/RundownController.cpp" line="192"/>
         <source>Bloco %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ShortcutController</name>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="213"/>
+        <source>Espaço</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="221"/>
+        <source>Salvar preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="223"/>
+        <source>Abrir presets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="226"/>
+        <source>Atalho do sistema</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="332"/>
+        <source>CUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="333"/>
+        <source>Quick Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="334"/>
+        <source>Transição</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="335"/>
+        <source>Input no preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="336"/>
+        <source>Input direto no ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="337"/>
+        <source>Input ao ar com Quick Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="338"/>
+        <source>Overlay liga/desliga</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="339"/>
+        <source>Próximo item ou página</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="340"/>
+        <source>Item ou página anterior</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="341"/>
+        <source>FTB (tela preta)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="342"/>
+        <source>Gravar / parar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="343"/>
+        <source>Transmitir / encerrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="344"/>
+        <source>Mostrar os atalhos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="356"/>
+        <source>%1º input da grade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="357"/>
+        <source>Overlay %1, com o input do preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="360"/>
+        <source>Input do preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="362"/>
+        <source>Input no ar</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

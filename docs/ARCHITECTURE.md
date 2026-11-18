@@ -70,6 +70,22 @@ desagrupar, mover, soltar sobre outro item) estão em `RundownEditor` (domínio,
 manda o próximo item ao ar quando a mídia do atual termina. Itens de inputs apagados saem
 sozinhos; abrir outro preset zera as marcas.
 
+## Atalhos de teclado
+
+Uso para o operador: [ATALHOS.md](ATALHOS.md).
+
+- `Shortcut` (core): teclas em texto portável do `QKeySequence` ("Ctrl+1", "Space") → função,
+  número (posição na grade ou canal), input e transição. Os padrões estão em `Shortcut::defaults()`.
+- `ShortcutKeyFilter` (app): filtro de eventos instalado na aplicação no `main.cpp`. Vê a tecla
+  na janela, ignora repetição, modificador sozinho e o Shift de símbolos ("?"), e deixa passar o
+  que é do foco (campo de texto, botão ou T-bar com foco de teclado).
+- `ShortcutController` (`App.shortcuts`): gerais no `QSettings`, do preset em `Project.shortcuts`
+  (o do preset vale primeiro), gravação de teclas, conflitos e a lista para o QML. Fica suspenso
+  enquanto `ModalState.active`.
+- `ShortcutRunner`: executa a função pelos controladores do switcher. Parar gravação ou
+  transmissão emite `stopConfirmationRequested` e a tela principal mostra a confirmação.
+- Dica nos botões: `TButton.shortcutAction` mostra o atalho no tooltip e na acessibilidade.
+
 ## Painel de propriedades
 
 As abas Imagem, Posição, Áudio e Camadas ficam no `Input` (`ImageAdjust`, `Placement`,

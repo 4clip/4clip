@@ -72,6 +72,9 @@ Rectangle {
                 Layout.preferredWidth: 200
                 implicitHeight: 30
                 placeholderText: qsTr("Buscar input")
+                // Esc ou Enter saem da busca: as teclas voltam a ser atalhos do switcher.
+                Keys.onEscapePressed: focus = false
+                onAccepted: focus = false
                 placeholderTextColor: Theme.textTertiary
                 color: Theme.text
                 font.family: Theme.sans
