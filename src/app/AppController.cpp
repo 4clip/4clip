@@ -25,6 +25,7 @@
 #include "SecretStore.h"
 #include "SystemSecretStore.h"
 #include "TriggerController.h"
+#include "WorkspaceController.h"
 
 #include <QJSEngine>
 #include <QSettings>
@@ -66,6 +67,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_loudness(new ProgramLoudness(engine, this))
     , m_media(new MediaController(engine, m_inputs, this))
     , m_rundown(new RundownController(m_inputs, m_switcher, this))
+    , m_workspace(new WorkspaceController(this))
     , m_settings(createSettings(this))
     , m_presets(new PresetsController(PresetHistory(m_settings),
                                       {[this] { return currentProject(); },
@@ -141,6 +143,7 @@ void AppController::openProject(const Project &project)
     m_streaming->reset(project.streaming);
     m_recording->reset(project.recording);
     m_rundown->reset(project.rundown);
+    m_workspace->reset(project.layout);
     m_engine->loadProject(project);
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
@@ -166,6 +169,7 @@ Project AppController::currentProject() const
     project.streaming = m_streaming->settings();
     project.recording = m_recording->settings();
     project.rundown = m_rundown->rundown();
+    project.layout = m_workspace->layout();
     return project;
 }
 

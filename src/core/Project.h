@@ -4,6 +4,7 @@
 #include "RecordingSettings.h"
 #include "Rundown.h"
 #include "StreamSettings.h"
+#include "WorkspaceLayout.h"
 
 #include <QColor>
 #include <QList>
@@ -58,6 +59,7 @@ struct Project
     StreamSettings streaming; // sem as chaves: elas ficam no cofre do sistema
     RecordingSettings recording;
     Rundown rundown;
+    WorkspaceLayout layout; // divisões da janela principal
 
     InputId program = NoInput;
     InputId preview = NoInput;

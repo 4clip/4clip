@@ -17,7 +17,12 @@ ColumnLayout {
 
     spacing: 6
 
+    // Altura de tudo menos o quadro (título, legenda e barras de baixo).
+    readonly property real chromeHeight: header.implicitHeight + captionText.implicitHeight
+                                         + footerHolder.implicitHeight + spacing * 3
+
     RowLayout {
+        id: header
         Layout.fillWidth: true
         spacing: 8
 
@@ -88,6 +93,7 @@ ColumnLayout {
     }
 
     Text {
+        id: captionText
         text: root.caption
         color: Theme.textSecondary
         font.family: Theme.sans

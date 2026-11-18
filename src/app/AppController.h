@@ -38,6 +38,7 @@ class SecretStore;
 class StreamingController;
 class SwitcherController;
 class TriggerController;
+class WorkspaceController;
 
 // Raiz de composição, exposta ao QML como o singleton `App`.
 //
@@ -79,6 +80,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("RecordingController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
+    Q_MOC_INCLUDE("WorkspaceController.h")
 
     Q_PROPERTY(QString projectName READ projectName NOTIFY projectChanged)
     Q_PROPERTY(QString projectDescription READ projectDescription NOTIFY projectChanged)
@@ -103,6 +105,7 @@ class AppController : public QObject
     Q_PROPERTY(take::ProgramLoudness *loudness READ loudness CONSTANT)
     Q_PROPERTY(take::MediaController *media READ media CONSTANT)
     Q_PROPERTY(take::RundownController *rundown READ rundown CONSTANT)
+    Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
     Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
@@ -152,6 +155,7 @@ public:
     ProgramLoudness *loudness() const { return m_loudness; }
     MediaController *media() const { return m_media; }
     RundownController *rundown() const { return m_rundown; }
+    WorkspaceController *workspace() const { return m_workspace; }
     PresetsController *presets() const { return m_presets; }
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
@@ -194,6 +198,7 @@ private:
     ProgramLoudness *m_loudness = nullptr;
     MediaController *m_media = nullptr;
     RundownController *m_rundown = nullptr;
+    WorkspaceController *m_workspace = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;
     LanguageController *m_language = nullptr;

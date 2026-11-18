@@ -7,6 +7,9 @@ ColumnLayout {
 
     spacing: 8
 
+    // Altura mínima: tudo no tamanho natural, com a T-bar no mínimo dela.
+    readonly property real minimumHeight: implicitHeight - tbar.implicitHeight + tbar.Layout.minimumHeight
+
     TButton {
         Layout.fillWidth: true
         implicitHeight: 40

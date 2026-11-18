@@ -35,6 +35,7 @@ take_add_test(tst_programloudness)
 take_add_test(tst_mediacontroller)
 take_add_test(tst_outputhealth)
 take_add_test(tst_rundowncontroller)
+take_add_test(tst_workspacecontroller)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

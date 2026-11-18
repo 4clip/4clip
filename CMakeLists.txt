@@ -105,6 +105,8 @@ qt_add_qml_module(takeui
         qml/TabsList.qml
         qml/TabsPage.qml
         qml/InputGrid.qml
+        qml/MonitorsArea.qml
+        qml/SplitHandleBar.qml
         qml/TBarControl.qml
         qml/InputCardActions.qml
         qml/InputCardMedia.qml
@@ -147,6 +149,8 @@ qt_add_qml_module(takeui
         src/core/LayerRules.h
         src/core/Placement.cpp
         src/core/Placement.h
+        src/core/WorkspaceLayout.cpp
+        src/core/WorkspaceLayout.h
         src/core/TBar.cpp
         src/core/TBar.h
         src/core/Trigger.cpp
@@ -242,6 +246,8 @@ qt_add_qml_module(takeui
         src/controllers/StreamingController.h
         src/controllers/SwitcherController.h
         src/controllers/TriggerController.cpp
+        src/controllers/WorkspaceController.cpp
+        src/controllers/WorkspaceController.h
         src/controllers/TriggerController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h

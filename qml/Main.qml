@@ -31,115 +31,93 @@ ApplicationWindow {
             Layout.fillWidth: true
         }
 
-        // Linha de monitores + mixer: altura fixa pelos monitores. Sem o fillHeight: false,
-        // o fillHeight do mixer "sobe" para esta linha e ela rouba a altura da grade de inputs.
-        RowLayout {
+        // Monitores + mixer em cima, grade de inputs embaixo. As divisões se arrastam; dois
+        // cliques numa divisão voltam ao automático. Os tamanhos ficam no preset (App.workspace).
+        SplitView {
+            id: verticalSplit
             Layout.fillWidth: true
-            Layout.fillHeight: false
-            spacing: 8
+            Layout.fillHeight: true
+            orientation: Qt.Vertical
+            handle: SplitHandleBar { vertical: false }
 
-            Rectangle {
-                Layout.fillWidth: true
-                Layout.preferredHeight: monitors.implicitHeight + 24
-                radius: Theme.radiusCard
-                color: Theme.panel
-                border.color: Theme.panelBorder
+            readonly property real available: height - 8
+            property real sizeAtPress: 0
 
-                RowLayout {
-                    id: monitors
-                    x: 12
-                    y: 12
-                    width: parent.width - 24
-                    spacing: 12
+            function applyTop() {
+                if (!resizing)
+                    topRow.SplitView.preferredHeight = App.workspace.topHeight(available, monitorsArea.wantedHeight)
+            }
 
-                    readonly property int transitionWidth: 140
-                    readonly property real monitorWidth: Math.max(240, Math.floor((width - transitionWidth - spacing * 2) / 2))
+            onAvailableChanged: applyTop()
+            // Soltar: o controlador decide se foi arraste (grava), clique ou duplo clique (volta ao
+            // automático). Depois a tela segue o valor guardado (que pode ter sido limitado).
+            onResizingChanged: {
+                if (resizing) {
+                    sizeAtPress = topRow.height
+                    return
+                }
+                App.workspace.topReleased(sizeAtPress, topRow.height, available, Date.now(),
+                                          Qt.styleHints.mouseDoubleClickInterval)
+                applyTop()
+            }
+            Component.onCompleted: applyTop()
 
-                    MonitorPanel {
-                        Layout.preferredWidth: monitors.monitorWidth
-                        frameWidth: monitors.monitorWidth
-                        Layout.alignment: Qt.AlignTop
-                        label: qsTr("PREVIEW")
-                        tone: Theme.preview
-                        title: App.inputs.label(App.switcher.previewId) || qsTr("Nenhum input")
-                        caption: App.inputs.get(App.switcher.previewId).detail || ""
-                        footer: PreviewBar { Layout.fillWidth: true }
+            SplitView {
+                id: topRow
+                orientation: Qt.Horizontal
+                // Cabe a coluna das transições (Quick Play, CUT, transições e a T-bar).
+                SplitView.minimumHeight: monitorsArea.minimumHeight
+                handle: SplitHandleBar { vertical: true }
 
-                        VideoView {
-                            anchors.fill: parent
-                            inputId: App.switcher.previewId
-                        }
+                readonly property real autoMixerWidth: 300
+                property real sizeAtPress: 0
 
-                        // Vídeo real (libobs): miniatura enquanto não há janela nativa, depois a janela.
-                        // Os dois ficam inertes no motor simulado e o placeholder acima aparece.
-                        ThumbnailView {
-                            anchors.fill: parent
-                            visible: !previewSurface.active
-                            host: App.thumbnails
-                            target: VideoTarget.Preview
-                        }
+                function applyMixer() {
+                    if (!resizing)
+                        mixer.SplitView.preferredWidth = App.workspace.mixerWidth(width, autoMixerWidth)
+                }
 
-                        VideoSurface {
-                            id: previewSurface
-                            anchors.fill: parent
-                            host: App.displays
-                            target: VideoTarget.Preview
-                            // Janela nativa fica por cima de diálogos: some enquanto houver um aberto.
-                            suspended: ModalState.active
-                        }
+                onWidthChanged: applyMixer()
+                onResizingChanged: {
+                    if (resizing) {
+                        sizeAtPress = mixer.width
+                        return
                     }
+                    App.workspace.mixerReleased(sizeAtPress, mixer.width, width, Date.now(),
+                                                Qt.styleHints.mouseDoubleClickInterval)
+                    applyMixer()
+                }
+                Component.onCompleted: applyMixer()
 
-                    TransitionPanel {
-                        Layout.preferredWidth: monitors.transitionWidth
-                        Layout.fillHeight: true
-                    }
+                MonitorsArea {
+                    id: monitorsArea
+                    SplitView.fillWidth: true
+                    SplitView.minimumWidth: 640
+                    onWantedHeightChanged: verticalSplit.applyTop()
+                }
 
-                    MonitorPanel {
-                        Layout.preferredWidth: monitors.monitorWidth
-                        frameWidth: monitors.monitorWidth
-                        Layout.alignment: Qt.AlignTop
-                        label: qsTr("PROGRAM")
-                        tone: Theme.program
-                        badge: App.output.fullscreenOutput ? qsTr("NO TELÃO") : ""
-                        title: App.inputs.label(App.switcher.programId) || qsTr("Nenhum input")
-                        caption: App.inputs.get(App.switcher.programId).detail || ""
-                        footer: ProgramBar { Layout.fillWidth: true }
-
-                        ProgramComposite {
-                            anchors.fill: parent
-                        }
-
-                        ThumbnailView {
-                            anchors.fill: parent
-                            visible: !programSurface.active
-                            host: App.thumbnails
-                            target: VideoTarget.Program
-                        }
-
-                        VideoSurface {
-                            id: programSurface
-                            anchors.fill: parent
-                            host: App.displays
-                            target: VideoTarget.Program
-                            suspended: ModalState.active
-                        }
-                    }
+                AudioMixer {
+                    id: mixer
+                    SplitView.minimumWidth: 200
                 }
             }
 
-            AudioMixer {
-                Layout.preferredWidth: 300
-                Layout.fillHeight: true
+            InputsPanel {
+                id: inputsPanel
+                SplitView.fillHeight: true
+                SplitView.minimumHeight: 200
+                onAddInputRequested: group => addDialog.openForNew(group)
+                onPropertiesRequested: id => properties.openFor(id)
+                onManageTabsRequested: groupKey => settings.openTabs(groupKey)
             }
-        }
 
-        InputsPanel {
-            id: inputsPanel
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            onAddInputRequested: group => addDialog.openForNew(group)
-            onPropertiesRequested: id => properties.openFor(id)
-            onManageTabsRequested: groupKey => settings.openTabs(groupKey)
+            Connections {
+                target: App.workspace
+                function onChanged() {
+                    verticalSplit.applyTop()
+                    topRow.applyMixer()
+                }
+            }
         }
 
         FooterBar {
