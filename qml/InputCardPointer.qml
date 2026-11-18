@@ -21,10 +21,7 @@ Item {
             App.switcher.selectPreview(pointer.inputId)
             pointer.clicked(pointer.inputId)
         }
-        onDoubleTapped: {
-            App.switcher.selectPreview(pointer.inputId)
-            App.switcher.quickPlay()
-        }
+        onDoubleTapped: App.switcher.take(pointer.inputId)
     }
 
     // Cmd-clique no macOS (Ctrl nos outros sistemas).

@@ -105,6 +105,7 @@ qt_add_qml_module(takeui
         qml/TabsList.qml
         qml/TabsPage.qml
         qml/InputGrid.qml
+        qml/TBarControl.qml
         qml/InputCardActions.qml
         qml/InputCardMedia.qml
         qml/InputCardPointer.qml
@@ -146,6 +147,8 @@ qt_add_qml_module(takeui
         src/core/LayerRules.h
         src/core/Placement.cpp
         src/core/Placement.h
+        src/core/TBar.cpp
+        src/core/TBar.h
         src/core/Trigger.cpp
         src/core/Trigger.h
         src/core/GridReorder.cpp

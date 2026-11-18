@@ -45,8 +45,18 @@ ObsProgramBus::~ObsProgramBus()
 void ObsProgramBus::setProgram(obs_source_t *scene)
 {
     m_manualRunning = false;
+    if (scene && scene == m_manualTarget) {
+        m_manualTarget = nullptr;
+        return; // a transição manual já está terminando nessa cena
+    }
+    m_manualTarget = nullptr;
     obs_transition_set(m_active, scene);
 }
+
+namespace {
+constexpr float ManualTorque = 8.0f; // os valores do OBS Studio para a T-bar
+constexpr float ManualClamp = 0.05f;
+} // namespace
 
 bool ObsProgramBus::startAuto(TransitionKind kind, int durationMs, obs_source_t *destination)
 {
@@ -58,13 +68,22 @@ bool ObsProgramBus::startAuto(TransitionKind kind, int durationMs, obs_source_t 
 void ObsProgramBus::setManual(TransitionKind kind, double position, obs_source_t *destination)
 {
     if (!m_manualRunning) {
+        m_manualTarget = nullptr;
         activate(transitionFor(kind));
         obs_transition_start(m_active, OBS_TRANSITION_MODE_MANUAL, 0, destination);
+        // Suaviza saltos do mouse: a imagem persegue a posição da barra em vez de pular.
+        obs_transition_set_manual_torque(m_active, ManualTorque, ManualClamp);
         m_manualRunning = true;
     }
     obs_transition_set_manual_time(m_active, static_cast<float>(position));
-    if (position >= 1.0)
+    // Na libobs, tempo 1 termina a transição na cena nova e tempo 0 a encerra na antiga
+    // (obs_transition_set). Nos dois casos a próxima posição > 0 precisa começar outra.
+    if (position >= 1.0) {
         m_manualRunning = false;
+        m_manualTarget = destination;
+    } else if (position <= 0.0) {
+        m_manualRunning = false;
+    }
 }
 
 double ObsProgramBus::position() const

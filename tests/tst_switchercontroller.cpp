@@ -172,6 +172,125 @@ private slots:
         QCOMPARE(switcher->lastTransition(), QStringLiteral("Fade"));
     }
 
+    // --- T-bar com o mouse (moveTBar/releaseTBar) ---------------------------------------
+
+    // Bug: soltar em 97% deixava a transição parada e os botões de transição desligados.
+    void releasingNearTheEndCompletes()
+    {
+        switcher->moveTBar(0.95);
+        switcher->releaseTBar();
+
+        QVERIFY(!switcher->transitioning());
+        QCOMPARE(switcher->programId(), 4);
+        QCOMPARE(switcher->previewId(), 1);
+        QCOMPARE(engine->manualPositions.constLast(), 1.0);
+        QCOMPARE(switcher->tbarHandle(), 1.0); // a barra descansa embaixo
+    }
+
+    // Bug: voltar a barra para cima não cancelava; o preview ficava meio misturado.
+    void releasingNearTheStartCancels()
+    {
+        switcher->moveTBar(0.4);
+        switcher->moveTBar(0.05);
+        switcher->releaseTBar();
+
+        QVERIFY(!switcher->transitioning());
+        QCOMPARE(switcher->programId(), 1);
+        QCOMPARE(switcher->previewId(), 4);
+        QCOMPARE(engine->manualPositions.constLast(), 0.0);
+        QCOMPARE(engine->programSource, 1);
+        QCOMPARE(switcher->tbarHandle(), 0.0);
+    }
+
+    void releasingInTheMiddleHoldsAndCutCompletes()
+    {
+        switcher->moveTBar(0.5);
+        switcher->releaseTBar();
+        QVERIFY(switcher->transitioning());
+        QVERIFY(!switcher->busy()); // os botões continuam ativos
+
+        switcher->cut();
+
+        QVERIFY(!switcher->transitioning());
+        QCOMPARE(switcher->programId(), 4);
+        QVERIFY(engine->startedTransitions.isEmpty()); // completou a manual, não abriu outra
+    }
+
+    // Bug: a barra pulava de volta para o topo; agora a próxima vai no sentido contrário.
+    void nextManualTransitionGoesTheOtherWay()
+    {
+        switcher->moveTBar(1.0); // arrastou até o fim: completa na hora
+        QVERIFY(!switcher->transitioning());
+        QCOMPARE(switcher->tbarHandle(), 1.0);
+        switcher->releaseTBar();
+
+        switcher->moveTBar(0.7); // subindo 30%
+        QVERIFY(switcher->transitioning());
+        QCOMPARE(switcher->transitionPosition(), 0.3);
+        QCOMPARE(switcher->tbarHandle(), 0.7);
+
+        switcher->moveTBar(0.0);
+        QVERIFY(!switcher->transitioning());
+        QCOMPARE(switcher->programId(), 1); // voltou o que estava antes
+        QCOMPARE(switcher->tbarHandle(), 0.0);
+    }
+
+    // Bug: chegar ao fim e mexer um pouco sem soltar começava uma transição de volta.
+    void completingDuringADragWaitsForRelease()
+    {
+        switcher->moveTBar(1.0);
+        QCOMPARE(switcher->programId(), 4);
+        switcher->moveTBar(0.9); // ainda segurando, mexeu para cima
+        QVERIFY(!switcher->transitioning());
+
+        switcher->releaseTBar();
+        switcher->moveTBar(0.9); // novo gesto: agora sobe 10%
+        QVERIFY(switcher->transitioning());
+    }
+
+    // Bug: remover o input com a barra no meio deixava a alça desenhada no meio.
+    void forgettingTheIncomingInputPutsTheBarBack()
+    {
+        switcher->moveTBar(0.5);
+        switcher->releaseTBar();
+        QSignalSpy handle(switcher, &SwitcherController::tbarHandleChanged);
+
+        switcher->forgetInput(4);
+
+        QVERIFY(!switcher->transitioning());
+        QVERIFY(handle.count() >= 1);
+        QCOMPARE(switcher->tbarHandle(), 0.0);
+    }
+
+    // Bug: duplo clique num cartão com a barra no meio punha no ar o preview antigo.
+    void doubleClickTakeIsIgnoredWhileTheBarIsHeld()
+    {
+        switcher->moveTBar(0.5);
+        switcher->releaseTBar();
+
+        switcher->take(2);
+
+        QVERIFY(switcher->transitioning());
+        QCOMPARE(switcher->programId(), 1);
+        QCOMPARE(switcher->incomingId(), 4);
+    }
+
+    void doubleClickTakePutsTheInputOnAir()
+    {
+        switcher->take(2);
+        engine->finish();
+        QCOMPARE(switcher->programId(), 2);
+    }
+
+    void automaticTransitionIsBusyAndKeepsTheBar()
+    {
+        switcher->quickPlay();
+        QVERIFY(switcher->busy());
+        switcher->moveTBar(0.5); // ignorado durante a automática
+        engine->finish();
+        QCOMPARE(switcher->tbarHandle(), 0.0);
+    }
+
     void fadeToBlackTogglesAndInformsEngine()
     {
         QSignalSpy spy(switcher, &SwitcherController::fadeToBlackChanged);

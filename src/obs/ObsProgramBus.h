@@ -49,6 +49,9 @@ private:
     std::map<TransitionKind, OBSSourceAutoRelease> m_transitions;
     obs_source_t *m_active = nullptr; // um dos m_transitions
     bool m_manualRunning = false;
+    // Cena para onde uma transição manual foi completada (posição 1): a libobs termina a mistura
+    // sozinha (suavizada); o setProgram dessa mesma cena não pode cortar no meio dela.
+    obs_source_t *m_manualTarget = nullptr;
     OBSSourceAutoRelease m_black;
     FinishedCallback m_onFinished;
 };

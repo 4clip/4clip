@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Engine.h"
+#include "TBar.h"
 #include "Input.h"
 
 #include <QList>
@@ -32,6 +33,11 @@ class SwitcherController : public QObject
     Q_PROPERTY(QString lastTransition READ lastTransition NOTIFY lastTransitionChanged)
     Q_PROPERTY(QVariantList transitions READ transitionsForQml CONSTANT)
     Q_PROPERTY(bool fadeToBlack READ fadeToBlack NOTIFY fadeToBlackChanged)
+    // Transição automática em andamento: os botões de transição esperam ela acabar. Uma
+    // transição manual parada no meio não bloqueia: CUT, Quick Play ou outra completam.
+    Q_PROPERTY(bool busy READ busy NOTIFY transitioningChanged)
+    // Onde desenhar a alça da T-bar: 0 = topo, 1 = base (ver TBar).
+    Q_PROPERTY(double tbarHandle READ tbarHandle NOTIFY tbarHandleChanged)
 
 public:
     struct Transition
@@ -56,13 +62,22 @@ public:
     QString lastTransition() const { return m_lastTransition; }
     const QList<Transition> &transitions() const { return m_transitions; }
     bool fadeToBlack() const { return m_fadeToBlack; }
+    bool busy() const { return m_transitioning && m_drive == Drive::Automatic; }
+    double tbarHandle() const;
 
     Q_INVOKABLE void selectPreview(int inputId);
     Q_INVOKABLE void cut();
     Q_INVOKABLE void quickPlay();
     Q_INVOKABLE void runTransition(const QString &name);
     Q_INVOKABLE void cutDirect(int inputId);
+    // Duplo clique num input: preview + Quick Play. Ignorado durante uma transição.
+    Q_INVOKABLE void take(int inputId);
+    // Andamento da transição manual (0 a 1); chegar a 1 completa.
     Q_INVOKABLE void setTBar(double position);
+    // A alça foi arrastada até `handle` (0 topo, 1 base) / foi solta (completa, cancela ou
+    // segura, ver TBar::release).
+    Q_INVOKABLE void moveTBar(double handle);
+    Q_INVOKABLE void releaseTBar();
     Q_INVOKABLE void toggleFadeToBlack();
 
 signals:
@@ -72,6 +87,7 @@ signals:
     void transitionPositionChanged();
     void lastTransitionChanged();
     void fadeToBlackChanged();
+    void tbarHandleChanged();
 
 private:
     // Automatic: o motor anima e avisa o fim. Manual: a T-bar dita a posição e o fim.
@@ -81,6 +97,8 @@ private:
     const Transition *transitionNamed(const QString &name) const;
     void begin(const Transition &transition, Drive drive);
     void finish();
+    void completeManual();
+    void cancelManual();
     void setPosition(double position);
     void setLastTransition(const QString &name);
 
@@ -97,6 +115,8 @@ private:
     double m_transitionPosition = 0.0;
     QString m_lastTransition;
     bool m_fadeToBlack = false;
+    TBar m_tbar;
+    bool m_tbarLatched = false; // completou neste gesto; espera soltar a alça
 };
 
 } // namespace take

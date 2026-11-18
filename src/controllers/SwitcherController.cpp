@@ -52,6 +52,7 @@ void SwitcherController::reset(InputId program, InputId preview)
     if (wasTransitioning) {
         emit transitioningChanged();
         emit transitionPositionChanged();
+        emit tbarHandleChanged(); // a alça volta para onde descansa
     }
     emit programIdChanged();
     emit previewIdChanged();
@@ -93,6 +94,16 @@ void SwitcherController::runTransition(const QString &name)
         qCWarning(lcSwitcher) << "Transição desconhecida:" << name;
 }
 
+void SwitcherController::take(int inputId)
+{
+    // Com uma transição em andamento (inclusive a T-bar parada no meio) não leva outro input
+    // ao ar: completar a da T-bar poria no ar o preview antigo, não o input pedido.
+    if (m_transitioning || !m_inputs->contains(inputId))
+        return;
+    selectPreview(inputId);
+    quickPlay();
+}
+
 void SwitcherController::cutDirect(int inputId)
 {
     if (m_transitioning || m_programId == inputId || !m_inputs->contains(inputId))
@@ -101,6 +112,35 @@ void SwitcherController::cutDirect(int inputId)
     m_engine->setProgramSource(inputId);
     emit programIdChanged();
     setLastTransition(QStringLiteral("Cut"));
+}
+
+void SwitcherController::moveTBar(double handle)
+{
+    // Uma transição já completou neste gesto: até soltar, a barra não começa outra de volta.
+    if (m_tbarLatched)
+        return;
+    const bool atBottomBefore = m_tbar.atBottom();
+    setTBar(m_tbar.positionFor(handle));
+    // Chegou ao fim durante o arraste (a barra virou de lado): trava até soltar.
+    m_tbarLatched = m_tbar.atBottom() != atBottomBefore;
+}
+
+void SwitcherController::releaseTBar()
+{
+    m_tbarLatched = false;
+    if (!m_transitioning || m_drive != Drive::Manual)
+        return;
+    switch (TBar::release(m_transitionPosition)) {
+    case TBar::Release::Complete: completeManual(); break;
+    case TBar::Release::Cancel: cancelManual(); break;
+    case TBar::Release::Hold: break;
+    }
+}
+
+double SwitcherController::tbarHandle() const
+{
+    const bool manual = m_transitioning && m_drive == Drive::Manual;
+    return manual ? m_tbar.handleFor(m_transitionPosition) : m_tbar.restingHandle();
 }
 
 void SwitcherController::setTBar(double position)
@@ -122,7 +162,35 @@ void SwitcherController::setTBar(double position)
     m_engine->setTransitionPosition(m_activeKind, position);
     setPosition(position);
     if (position >= 1.0)
-        finish();
+        completeManual();
+}
+
+// A barra chegou (ou foi solta perto) do fim: o preview vai ao ar e a barra descansa ali.
+void SwitcherController::completeManual()
+{
+    if (!m_transitioning || m_drive != Drive::Manual)
+        return;
+    if (m_transitionPosition < 1.0)
+        m_engine->setTransitionPosition(m_activeKind, 1.0);
+    m_tbar.flip();
+    finish();
+}
+
+// Voltou (ou foi solta perto) do começo: nada muda no ar, o preview continua no preview.
+void SwitcherController::cancelManual()
+{
+    if (!m_transitioning || m_drive != Drive::Manual)
+        return;
+    if (m_transitionPosition > 0.0)
+        m_engine->setTransitionPosition(m_activeKind, 0.0);
+    m_engine->setProgramSource(m_programId);
+    m_transitioning = false;
+    m_drive = Drive::Automatic;
+    m_incomingId = NoInput;
+    m_transitionPosition = 0.0;
+    emit transitioningChanged();
+    emit transitionPositionChanged();
+    emit tbarHandleChanged();
 }
 
 void SwitcherController::toggleFadeToBlack()
@@ -154,6 +222,11 @@ const SwitcherController::Transition *SwitcherController::transitionNamed(const 
 
 void SwitcherController::begin(const Transition &transition, Drive drive)
 {
+    // T-bar parada no meio: CUT, Quick Play ou outra transição completam a troca.
+    if (m_transitioning && m_drive == Drive::Manual && drive == Drive::Automatic) {
+        completeManual();
+        return;
+    }
     if (m_transitioning || m_previewId == NoInput)
         return;
 
@@ -192,6 +265,7 @@ void SwitcherController::finish()
     emit previewIdChanged();
     emit transitioningChanged();
     emit transitionPositionChanged();
+    emit tbarHandleChanged();
 }
 
 void SwitcherController::setPosition(double position)
@@ -200,6 +274,8 @@ void SwitcherController::setPosition(double position)
         return;
     m_transitionPosition = position;
     emit transitionPositionChanged();
+    if (m_drive == Drive::Manual)
+        emit tbarHandleChanged();
 }
 
 void SwitcherController::setLastTransition(const QString &name)
