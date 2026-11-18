@@ -1,4 +1,5 @@
 #include "DemoProject.h"
+#include "Engine.h"
 #include "GroupModel.h"
 #include "InputFilterModel.h"
 #include "InputModel.h"
@@ -27,6 +28,38 @@ private:
     }
 
 private slots:
+    void moveChangesOrderAndNumbersWithoutReset()
+    {
+        InputModel model;
+        model.setInputs(makeDemoProject().inputs);
+        QSignalSpy moved(&model, &QAbstractItemModel::rowsMoved);
+        QSignalSpy reset(&model, &QAbstractItemModel::modelReset);
+
+        QVERIFY(model.move(9, 0)); // "Logo da igreja" vira o primeiro
+        QCOMPARE(model.inputs().first().id, 9);
+        QCOMPARE(model.label(9), QStringLiteral("1 · Logo da igreja"));
+        QCOMPARE(moved.size(), 1);
+        QCOMPARE(reset.size(), 0);
+
+        QVERIFY(model.move(9, model.count() - 1));
+        QCOMPARE(model.inputs().last().id, 9);
+        QVERIFY(!model.move(9, model.count()));
+        QVERIFY(!model.move(999, 0));
+        QVERIFY(!model.move(9, model.count() - 1)); // já está lá
+    }
+
+    void mediaStatusNotifiesOnlyOnChange()
+    {
+        InputModel model;
+        model.setInputs(makeDemoProject().inputs);
+        QSignalSpy changed(&model, &QAbstractItemModel::dataChanged);
+        model.setMediaStatus(6, 1000, 18000, int(MediaState::Playing));
+        model.setMediaStatus(6, 1000, 18000, int(MediaState::Playing));
+        QCOMPARE(changed.size(), 1);
+        const QModelIndex row = model.index(5); // input 6, "Vinheta de abertura"
+        QCOMPARE(model.data(row, InputModel::MediaDurationRole).toInt(), 18000);
+    }
+
     void init()
     {
         project = makeDemoProject();

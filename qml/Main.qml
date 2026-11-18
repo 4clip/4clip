@@ -63,6 +63,7 @@ ApplicationWindow {
                         tone: Theme.preview
                         title: App.inputs.label(App.switcher.previewId) || qsTr("Nenhum input")
                         caption: App.inputs.get(App.switcher.previewId).detail || ""
+                        footer: PreviewBar { Layout.fillWidth: true }
 
                         VideoView {
                             anchors.fill: parent
@@ -102,6 +103,7 @@ ApplicationWindow {
                         badge: App.output.fullscreenOutput ? qsTr("NO TELÃO") : ""
                         title: App.inputs.label(App.switcher.programId) || qsTr("Nenhum input")
                         caption: App.inputs.get(App.switcher.programId).detail || ""
+                        footer: ProgramBar { Layout.fillWidth: true }
 
                         ProgramComposite {
                             anchors.fill: parent
@@ -132,6 +134,7 @@ ApplicationWindow {
         }
 
         InputsPanel {
+            id: inputsPanel
             Layout.fillWidth: true
             Layout.fillHeight: true
             onAddInputRequested: group => addDialog.openForNew(group)
@@ -197,7 +200,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
-    //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)   --open=group:<chave da aba>
+    //   --open=confirm-stop (confirmação de parar a gravação)   --open=about (Sobre o Take)   --open=group:<chave da aba>   --open=rundown
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
     Component.onCompleted: {
@@ -219,6 +222,8 @@ ApplicationWindow {
                 presetsHome.open()
             else if (argument === "--open=save-preset")
                 saveDialog.openForCurrent()
+            else if (argument === "--open=rundown")
+                inputsPanel.view = "rundown"
             else if (argument.startsWith("--open=group:"))
                 App.currentGroup = argument.split(":")[1]
             else if (argument === "--open=confirm-stop")

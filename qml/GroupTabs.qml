@@ -5,6 +5,8 @@ import QtQuick.Layouts
 
 // Abas de inputs (como as abas do vMix). Um input pode estar em várias abas.
 // "Todos" é a ausência de filtro; as demais vêm de App.groups.
+// Soltar cartões da grade numa aba põe esses inputs nela (em "Todos" não faz nada).
+// O arraste leva os ids nas chaves: "take/inputs" e um "take/input/<id>" por cartão.
 RowLayout {
     id: root
 
@@ -12,6 +14,19 @@ RowLayout {
     signal manageRequested(string key)
 
     spacing: 6
+
+    readonly property string dragKey: "take/inputs"
+    readonly property string inputKeyPrefix: "take/input/"
+
+    function droppedIds(keys: list<string>): list<int> {
+        return keys.filter(k => k.startsWith(root.inputKeyPrefix))
+                   .map(k => parseInt(k.slice(root.inputKeyPrefix.length)))
+    }
+
+    function addToGroup(key: string, keys: list<string>) {
+        for (const id of root.droppedIds(keys))
+            App.groupLibrary.setMember(key, id, true)
+    }
 
     component Tab: TButton {
         id: tab
@@ -21,16 +36,28 @@ RowLayout {
         required property color dotColor
         required property int count
         readonly property bool current: App.currentGroup === key
+        readonly property bool dropping: dropArea.containsDrag
 
         implicitHeight: 30
         leftPadding: 10
         rightPadding: 10
-        fill: current ? Theme.selected : Theme.button
-        stroke: current ? Theme.accent : Theme.fieldBorder
-        Accessible.name: qsTr("Aba %1, %n input(s)", "", count).arg(label)
+        fill: current || dropping ? Theme.selected : Theme.button
+        stroke: current || dropping ? Theme.accent : Theme.fieldBorder
+        Accessible.name: count === 1 ? qsTr("Aba %1, 1 input").arg(label) : qsTr("Aba %1, %2 inputs").arg(label).arg(count)
         Accessible.description: qsTr("Clique duas vezes para editar a aba")
         onClicked: App.currentGroup = key
         onDoubleClicked: root.manageRequested(key)
+
+        DropArea {
+            id: dropArea
+            anchors.fill: parent
+            enabled: tab.key !== ""
+            keys: [root.dragKey]
+            onDropped: drop => {
+                root.addToGroup(tab.key, drop.keys)
+                drop.accept(Qt.CopyAction)
+            }
+        }
 
         contentItem: Row {
             spacing: 7

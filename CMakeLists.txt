@@ -104,6 +104,24 @@ qt_add_qml_module(takeui
         qml/TabMembers.qml
         qml/TabsList.qml
         qml/TabsPage.qml
+        qml/InputGrid.qml
+        qml/InputCardActions.qml
+        qml/InputCardMedia.qml
+        qml/InputCardPointer.qml
+        qml/LoudnessReadout.qml
+        qml/MediaTransport.qml
+        qml/NextTransitionLabel.qml
+        qml/OutputHealthBar.qml
+        qml/PreviewBar.qml
+        qml/ProgramBar.qml
+        qml/ProgramStatusLine.qml
+        qml/RundownPanel.qml
+        qml/RundownAddMenu.qml
+        qml/RundownBlockHeader.qml
+        qml/RundownCard.qml
+        qml/RundownInlineEdit.qml
+        qml/RundownItem.qml
+        qml/RundownToggle.qml
         qml/ImageTab.qml
         qml/PositionTab.qml
         qml/AudioTab.qml
@@ -130,6 +148,16 @@ qt_add_qml_module(takeui
         src/core/Placement.h
         src/core/Trigger.cpp
         src/core/Trigger.h
+        src/core/GridReorder.cpp
+        src/core/GridReorder.h
+        src/core/LoudnessMeter.cpp
+        src/core/LoudnessMeter.h
+        src/core/RundownEditor.cpp
+        src/core/RundownEditor.h
+        src/core/RundownTime.cpp
+        src/core/RundownTime.h
+        src/core/Rundown.cpp
+        src/core/Rundown.h
         src/core/RecordingSettings.cpp
         src/core/RecordingSettings.h
         src/core/StreamDestination.cpp
@@ -176,7 +204,23 @@ qt_add_qml_module(takeui
         src/models/InputFilterModel.h
         src/models/InputModel.cpp
         src/models/InputModel.h
+        src/models/RundownModel.cpp
+        src/models/RundownModel.h
         src/controllers/GroupsController.cpp
+        src/controllers/InputSelection.cpp
+        src/controllers/InputSelection.h
+        src/controllers/MediaController.cpp
+        src/controllers/MediaController.h
+        src/controllers/OutputHealth.cpp
+        src/controllers/OutputHealth.h
+        src/controllers/ProgramLoudness.cpp
+        src/controllers/ProgramLoudness.h
+        src/controllers/RundownController.cpp
+        src/controllers/RundownController.h
+        src/controllers/RundownPlayback.cpp
+        src/controllers/RundownPlayback.h
+        src/controllers/RundownSelection.cpp
+        src/controllers/RundownSelection.h
         src/controllers/GroupsController.h
         src/controllers/InputsController.cpp
         src/controllers/InputsController.h
@@ -259,6 +303,8 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsInputScenes.cpp
         src/obs/ObsLayerStack.cpp
         src/obs/ObsLayout.cpp
+        src/obs/ObsMediaMonitor.cpp
+        src/obs/ObsLoudness.cpp
         src/obs/ObsPlacement.cpp
         src/obs/ObsProgramBus.cpp
         src/obs/ObsRecorder.cpp
@@ -279,6 +325,8 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsInputScenes.h
         src/obs/ObsLayerStack.h
         src/obs/ObsLayout.h
+        src/obs/ObsMediaMonitor.h
+        src/obs/ObsLoudness.h
         src/obs/ObsPlacement.h
         src/obs/ObsProgramBus.h
         src/obs/ObsRecorder.h

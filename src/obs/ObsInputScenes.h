@@ -48,6 +48,11 @@ public:
     void setAudio(InputId input, const InputAudio &audio);
     void setLayers(InputId input, const QList<InputLayer> &layers, const VideoFormat &format);
 
+    // Fonte de mídia controlável do input (vídeo, item de vídeo da lista), sem transferir posse;
+    // nullptr se ele não tem. E os inputs que têm uma, com a fonte.
+    obs_source_t *mediaSource(InputId input) const;
+    std::vector<std::pair<InputId, obs_source_t *>> mediaSources() const;
+
     // Fonte da cena do input (sem transferir posse) ou nullptr se o input não existe.
     obs_source_t *sceneSource(InputId input) const;
 

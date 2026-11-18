@@ -44,6 +44,8 @@ public:
     Q_INVOKABLE bool update(int inputId, const QVariantMap &draft);
     Q_INVOKABLE int duplicate(int inputId);
     Q_INVOKABLE void remove(int inputId);
+    // Leva o input para a posição `position` (0 = primeiro) da grade completa (aba Todos).
+    Q_INVOKABLE bool reorder(int inputId, int position);
 
     // Lista/Playlist e Slides: próximo e anterior item (página).
     Q_INVOKABLE void next(int inputId);

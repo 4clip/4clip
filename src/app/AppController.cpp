@@ -12,7 +12,11 @@
 #include "LanguageController.h"
 #include "Logging.h"
 #include "OutputController.h"
+#include "MediaController.h"
+#include "OutputHealth.h"
 #include "OverlayController.h"
+#include "ProgramLoudness.h"
+#include "RundownController.h"
 #include "PerformanceStats.h"
 #include "PresetsController.h"
 #include "RecordingController.h"
@@ -58,6 +62,10 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
     , m_groupLibrary(new GroupsController(m_groups, m_inputs, this))
+    , m_health(new OutputHealth(engine, m_output, this))
+    , m_loudness(new ProgramLoudness(engine, this))
+    , m_media(new MediaController(engine, m_inputs, this))
+    , m_rundown(new RundownController(m_inputs, m_switcher, this))
     , m_settings(createSettings(this))
     , m_presets(new PresetsController(PresetHistory(m_settings),
                                       {[this] { return currentProject(); },
@@ -79,6 +87,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(m_audio, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
     connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
     connect(engine, &Engine::sequencePositionChanged, m_inputs, &InputModel::setSequencePosition);
+    connect(engine, &Engine::mediaStatusChanged, m_inputs, &InputModel::setMediaStatus);
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);
@@ -131,6 +140,7 @@ void AppController::openProject(const Project &project)
     m_audio->setChannels(project.audioChannels);
     m_streaming->reset(project.streaming);
     m_recording->reset(project.recording);
+    m_rundown->reset(project.rundown);
     m_engine->loadProject(project);
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
@@ -155,6 +165,7 @@ Project AppController::currentProject() const
     project.overlays = m_overlays->channels();
     project.streaming = m_streaming->settings();
     project.recording = m_recording->settings();
+    project.rundown = m_rundown->rundown();
     return project;
 }
 

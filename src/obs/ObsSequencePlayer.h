@@ -46,6 +46,9 @@ public:
     int count() const { return m_cursor.count(); }
     // Fontes do player (para a aba Áudio aplicar ganho e filtros), sem transferir posse.
     std::vector<obs_source_t *> sources() const;
+    // A fonte de vídeo/áudio só quando o item atual é vídeo ou áudio; nullptr numa imagem
+    // (os controles de mídia não podem agir sobre o vídeo anterior, escondido).
+    obs_source_t *currentMediaSource() const;
 
 private:
     static void onMediaEnded(void *data, calldata_t *params);
@@ -55,6 +58,7 @@ private:
     void showImage(const MediaItem &item);
     void showMedia(const MediaItem &item);
     void advanceAutomatically();
+    bool currentIsMedia() const;
 
     QList<MediaItem> m_items;
     Options m_options;

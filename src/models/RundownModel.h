@@ -1,0 +1,103 @@
+#pragma once
+
+#include "Rundown.h"
+
+#include <QAbstractListModel>
+#include <QList>
+#include <QtQml/qqmlregistration.h>
+
+namespace take {
+
+class InputModel;
+
+// O que a tela destaca em cada item: no ar, em preview, a seguir e selecionado.
+struct RundownMarks
+{
+    RundownItemId onAir = NoRundownItem;
+    RundownItemId preview = NoRundownItem;
+    RundownItemId next = NoRundownItem;
+    QList<RundownItemId> selected;
+
+    bool operator==(const RundownMarks &) const = default;
+};
+
+// Itens da programação em ordem, com o que o QML desenha: nome e número do input, duração,
+// o pedaço do bloco (primeiro/último, nome, horário) e as marcas.
+// Duração prevista: a da mídia do input, se conhecida; senão a do item (editável).
+// Compacto: quando cabem só `fullCapacity` itens inteiros, ficam inteiros os mais perto do
+// item no ar (ou em preview, ou do começo), preferindo os que vêm depois.
+class RundownModel : public QAbstractListModel
+{
+    Q_OBJECT
+    QML_ELEMENT
+    QML_UNCREATABLE("Criado pelo RundownController")
+    Q_PROPERTY(int fullCapacity READ fullCapacity WRITE setFullCapacity NOTIFY fullCapacityChanged)
+
+public:
+    enum Role {
+        ItemIdRole = Qt::UserRole + 1,
+        InputIdRole,
+        NumberRole, // número do input na grade
+        NameRole,
+        DurationRole,   // texto "4:30"
+        HasMediaRole,   // duração vem da mídia (não editável)
+        BlockIdRole,    // NoBlock fora de bloco
+        BlockNameRole,
+        BlockTimeRole,  // "20:02–20:06"
+        BlockAutoAdvanceRole,
+        BlockFirstRole,
+        BlockLastRole,
+        BlockSizeRole,
+        BlockFullCountRole, // itens do bloco que não estão compactos
+        CompactRole,
+        OnAirRole,
+        PreviewRole,
+        NextRole,
+        SelectedRole,
+    };
+
+    explicit RundownModel(const InputModel *inputs, QObject *parent = nullptr);
+
+    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
+    QVariant data(const QModelIndex &index, int role) const override;
+    QHash<int, QByteArray> roleNames() const override;
+
+    // Leva as linhas à programação nova com inserções, remoções e movimentos (sem reset).
+    void sync(const Rundown &rundown);
+    void setMarks(const RundownMarks &marks);
+    int fullCapacity() const { return m_fullCapacity; }
+    void setFullCapacity(int capacity);
+    QList<RundownItemId> order() const;
+
+signals:
+    void fullCapacityChanged();
+
+private:
+    struct Block
+    {
+        int first = 0;
+        int last = 0;
+    };
+
+    void syncRows(const QList<RundownItem> &items);
+    void placeAfterPredecessor(const QList<RundownItem> &items, int target);
+    QList<RundownItemId> settledIds(const QList<RundownItem> &items) const;
+    void refreshInputs();
+    void refreshTiming();
+    void refreshCompact();
+    void emitRoles(const QList<int> &roles);
+    int mediaDurationMs(InputId input) const;
+    QVariant inputData(InputId input, int role) const;
+    QVariant blockData(int row, int role) const;
+    Block blockRange(int row) const;
+
+    const InputModel *m_inputs = nullptr;
+    Rundown m_rundown;
+    QList<int> m_durationsMs;
+    QList<qint64> m_startsMs; // desde a hora de início
+    QList<bool> m_compact;
+    RundownMarks m_marks;
+    int m_fullCapacity = 1000;
+};
+
+} // namespace take

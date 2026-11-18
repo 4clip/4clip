@@ -26,7 +26,11 @@ class InputModel;
 class InputsController;
 class LanguageController;
 class OutputController;
+class MediaController;
+class OutputHealth;
 class OverlayController;
+class ProgramLoudness;
+class RundownController;
 class PresetsController;
 class PerformanceStats;
 class RecordingController;
@@ -66,7 +70,11 @@ class AppController : public QObject
     Q_MOC_INCLUDE("LanguageController.h")
     Q_MOC_INCLUDE("OutputController.h")
     Q_MOC_INCLUDE("OverlayController.h")
+    Q_MOC_INCLUDE("MediaController.h")
+    Q_MOC_INCLUDE("OutputHealth.h")
     Q_MOC_INCLUDE("PerformanceStats.h")
+    Q_MOC_INCLUDE("ProgramLoudness.h")
+    Q_MOC_INCLUDE("RundownController.h")
     Q_MOC_INCLUDE("PresetsController.h")
     Q_MOC_INCLUDE("RecordingController.h")
     Q_MOC_INCLUDE("StreamingController.h")
@@ -91,6 +99,10 @@ class AppController : public QObject
     Q_PROPERTY(take::StreamingController *streaming READ streaming CONSTANT)
     Q_PROPERTY(take::RecordingController *recording READ recording CONSTANT)
     Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
+    Q_PROPERTY(take::OutputHealth *health READ health CONSTANT)
+    Q_PROPERTY(take::ProgramLoudness *loudness READ loudness CONSTANT)
+    Q_PROPERTY(take::MediaController *media READ media CONSTANT)
+    Q_PROPERTY(take::RundownController *rundown READ rundown CONSTANT)
     Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
@@ -136,6 +148,10 @@ public:
     StreamingController *streaming() const { return m_streaming; }
     RecordingController *recording() const { return m_recording; }
     PerformanceStats *stats() const { return m_stats; }
+    OutputHealth *health() const { return m_health; }
+    ProgramLoudness *loudness() const { return m_loudness; }
+    MediaController *media() const { return m_media; }
+    RundownController *rundown() const { return m_rundown; }
     PresetsController *presets() const { return m_presets; }
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
@@ -174,6 +190,10 @@ private:
     InputsController *m_inputLibrary = nullptr;
     TriggerController *m_triggers = nullptr;
     GroupsController *m_groupLibrary = nullptr;
+    OutputHealth *m_health = nullptr;
+    ProgramLoudness *m_loudness = nullptr;
+    MediaController *m_media = nullptr;
+    RundownController *m_rundown = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;
     LanguageController *m_language = nullptr;

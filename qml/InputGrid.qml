@@ -1,0 +1,241 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls.Basic
+
+// Grade de cartões de inputs da aba atual, com o cartão de adicionar no fim.
+//
+// Mouse: clique manda ao preview (e desfaz a seleção), duplo clique leva ao ar, Cmd/Shift-clique
+// só seleciona, Esc limpa a seleção. Arrastar a miniatura leva o cartão — ou a seleção inteira,
+// se ele faz parte dela — para outra posição da grade (uma linha mostra onde cai) ou para uma
+// aba da barra de abas (GroupTabs). Numa aba filtrada, a posição vale entre os cartões visíveis;
+// a conta na grade completa é do InputSelection/GridReorder.
+Flickable {
+    id: scroller
+
+    signal addInputRequested(string group)
+    signal propertiesRequested(int inputId)
+
+    // Rótulo da aba atual, para o cartão de adicionar ("na aba Louvor").
+    function currentGroupLabel() {
+        const options = App.groups.options
+        for (let i = 0; i < options.length; ++i) {
+            if (options[i].id === App.currentGroup)
+                return options[i].name
+        }
+        return qsTr("Todos")
+    }
+
+    // Ids sendo arrastados (vazio fora do arraste) e onde cairiam entre os cartões visíveis.
+    property list<int> draggedIds: []
+    property int dropIndex: -1
+    readonly property string dragKey: "take/inputs"
+
+    function beginDrag(inputId: int) {
+        draggedIds = selection.dragged(inputId)
+        dropIndex = -1
+    }
+
+    function endDrag() {
+        if (ghost.Drag.active)
+            ghost.Drag.drop()
+        draggedIds = []
+        dropIndex = -1
+    }
+
+    function reorderDragged() {
+        const steps = selection.reorderSteps(draggedIds, dropIndex)
+        for (const step of steps)
+            App.inputLibrary.reorder(step.inputId, step.position)
+    }
+
+    // Antes de qual cartão visível o ponto (x, y) da grade cai; depois do último = cards.count.
+    function dropIndexAt(x: real, y: real): int {
+        for (let i = 0; i < cards.count; ++i) {
+            const card = cards.itemAt(i)
+            if (y < card.y + card.height + spacing && x < card.x + card.width + spacing)
+                return x < card.x + card.width / 2 ? i : i + 1
+        }
+        return cards.count
+    }
+
+    InputSelection {
+        id: selection
+        inputs: App.inputs
+        visible: App.visibleInputs
+    }
+
+    Shortcut {
+        sequence: "Esc"
+        enabled: selection.count > 0
+        onActivated: selection.clear()
+    }
+
+    // Arrastar com o mouse é dos cartões; a roda e o trackpad continuam rolando a grade.
+    acceptedButtons: Qt.NoButton
+    contentWidth: width
+    contentHeight: grid.implicitHeight
+    clip: true
+    boundsBehavior: Flickable.StopAtBounds
+    ScrollBar.vertical: ScrollBar {}
+
+    readonly property int spacing: 8
+    readonly property int columns: Math.max(3, Math.floor((width + spacing) / (180 + spacing)))
+    readonly property real cardWidth: Math.floor((width - spacing * (columns - 1)) / columns)
+
+    Flow {
+        id: grid
+        width: scroller.width
+        spacing: scroller.spacing
+
+        Repeater {
+            id: cards
+            model: App.visibleInputs
+            delegate: InputCard {
+                width: scroller.cardWidth
+                selected: selection.ids.includes(inputId)
+                opacity: scroller.draggedIds.includes(inputId) ? 0.5 : 1
+                onPropertiesRequested: id => scroller.propertiesRequested(id)
+                onClicked: id => selection.setAnchor(id)
+                onToggleRequested: id => selection.toggle(id)
+                onExtendRequested: id => selection.extendTo(id)
+                onDragStarted: id => scroller.beginDrag(id)
+                onDragMoved: point => ghost.follow(point)
+                onDragFinished: scroller.endDrag()
+            }
+        }
+
+        // Cartão de adicionar input: abre o diálogo já na aba atual.
+        Rectangle {
+            id: addCard
+            width: scroller.cardWidth
+            height: 2 + Math.round((scroller.cardWidth - 4) * 9 / 16) + Theme.inputCardFooter
+            radius: Theme.radiusCard
+            color: "transparent"
+            border.color: addHover.hovered ? Theme.accent : Theme.fieldBorder
+
+            HoverHandler { id: addHover; cursorShape: Qt.PointingHandCursor }
+            TapHandler { onTapped: scroller.addInputRequested(App.currentGroup) }
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("Adicionar input")
+
+            Column {
+                anchors.centerIn: parent
+                spacing: 4
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: "+"
+                    color: Theme.textSecondary
+                    font.family: Theme.sans
+                    font.pixelSize: 22
+                }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: qsTr("Adicionar input")
+                    color: Theme.textButton
+                    font.family: Theme.sans
+                    font.pixelSize: 12
+                    font.weight: Font.DemiBold
+                }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: qsTr("na aba %1").arg(scroller.currentGroupLabel())
+                    color: Theme.textTertiary
+                    font.family: Theme.sans
+                    font.pixelSize: 11
+                }
+            }
+        }
+    }
+
+    // Reordenar: a grade inteira recebe o arraste e calcula a posição pelo ponteiro.
+    DropArea {
+        anchors.fill: grid
+        keys: [scroller.dragKey]
+        onEntered: drag => scroller.dropIndex = scroller.dropIndexAt(drag.x, drag.y)
+        onPositionChanged: drag => scroller.dropIndex = scroller.dropIndexAt(drag.x, drag.y)
+        onExited: scroller.dropIndex = -1
+        // A posição é recalculada no próprio soltar (não confia no último movimento).
+        onDropped: drop => {
+            scroller.dropIndex = scroller.dropIndexAt(drop.x, drop.y)
+            if (scroller.dropIndex < 0 || scroller.draggedIds.length === 0)
+                return
+            scroller.reorderDragged()
+            drop.accept(Qt.MoveAction)
+        }
+    }
+
+    DropIndicator {
+        index: scroller.dropIndex
+        cardHeight: addCard.height
+    }
+
+    DragGhost {
+        id: ghost
+        ids: scroller.draggedIds
+        keys: [scroller.dragKey].concat(scroller.draggedIds.map(id => "take/input/" + id))
+    }
+
+    // Linha vertical entre dois cartões, onde o arraste vai cair.
+    component DropIndicator: Rectangle {
+        id: indicator
+
+        property int index: -1
+        property real cardHeight: 0
+        readonly property Item before: index >= 0 && index < cards.count ? cards.itemAt(index) : null
+        readonly property Item after: index > 0 && index <= cards.count ? cards.itemAt(index - 1) : null
+
+        visible: scroller.draggedIds.length > 0 && (before !== null || after !== null)
+        width: 3
+        height: cardHeight
+        radius: 1.5
+        color: Theme.accent
+        x: before ? before.x - (scroller.spacing + width) / 2 : (after ? after.x + after.width + (scroller.spacing - width) / 2 : 0)
+        y: before ? before.y : (after ? after.y : 0)
+    }
+
+    // Etiqueta que segue o ponteiro durante o arraste, por cima de tudo (passa sobre as abas).
+    component DragGhost: Rectangle {
+        id: dragGhost
+
+        property list<int> ids: []
+        property list<string> keys: []
+
+        function follow(scenePoint: point) {
+            x = scenePoint.x - width / 2
+            y = scenePoint.y - height / 2
+        }
+
+        parent: Overlay.overlay
+        visible: ids.length > 0
+        width: label.implicitWidth + 20
+        height: 28
+        radius: Theme.radiusControl
+        color: Theme.selected
+        border.color: Theme.accent
+        Drag.active: visible
+        Drag.keys: keys
+        Drag.hotSpot.x: width / 2
+        Drag.hotSpot.y: height / 2
+
+        Text {
+            id: label
+            anchors.centerIn: parent
+            text: dragGhost.ids.length === 1 ? App.inputs.label(dragGhost.ids[0]) : qsTr("%1 inputs").arg(dragGhost.ids.length)
+            color: Theme.text
+            font.family: Theme.sans
+            font.pixelSize: 12
+            font.weight: Font.DemiBold
+        }
+    }
+
+    Text {
+        visible: cards.count === 0 && App.searchText.length > 0
+        anchors.top: grid.bottom
+        anchors.topMargin: 12
+        text: qsTr("Nenhum input encontrado para “%1”.").arg(App.searchText)
+        color: Theme.textSecondary
+        font.family: Theme.sans
+        font.pixelSize: 12
+    }
+}

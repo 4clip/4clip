@@ -29,6 +29,12 @@ take_add_test(tst_streamingcontroller)
 take_add_test(tst_videosurface)
 take_add_test(tst_recordingcontroller)
 take_add_test(tst_groupscontroller)
+take_add_test(tst_inputselection)
+take_add_test(tst_loudnessmeter)
+take_add_test(tst_programloudness)
+take_add_test(tst_mediacontroller)
+take_add_test(tst_outputhealth)
+take_add_test(tst_rundowncontroller)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

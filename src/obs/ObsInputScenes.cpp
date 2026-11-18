@@ -102,6 +102,32 @@ obs_source_t *ObsInputScenes::sceneSource(InputId input) const
     return it != m_entries.end() ? obs_scene_get_source(it->second.outer) : nullptr;
 }
 
+obs_source_t *ObsInputScenes::mediaSource(InputId input) const
+{
+    const auto it = m_entries.find(input);
+    if (it == m_entries.end())
+        return nullptr;
+    // Lista e Slides: só a mídia do item atual (numa imagem, nenhuma).
+    if (it->second.player)
+        return it->second.player->currentMediaSource();
+    for (obs_source_t *source : audioSources(it->second)) {
+        if (obs_source_get_output_flags(source) & OBS_SOURCE_CONTROLLABLE_MEDIA)
+            return source;
+    }
+    return nullptr;
+}
+
+std::vector<std::pair<InputId, obs_source_t *>> ObsInputScenes::mediaSources() const
+{
+    std::vector<std::pair<InputId, obs_source_t *>> result;
+    for (const auto &[id, entry] : m_entries) {
+        Q_UNUSED(entry)
+        if (obs_source_t *source = mediaSource(id))
+            result.emplace_back(id, source);
+    }
+    return result;
+}
+
 ObsInputScenes::Entry *ObsInputScenes::find(InputId input)
 {
     const auto it = m_entries.find(input);

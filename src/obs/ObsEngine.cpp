@@ -5,6 +5,8 @@
 #include "ObsAudioMixer.h"
 #include "ObsDisplays.h"
 #include "ObsInputScenes.h"
+#include "ObsLoudness.h"
+#include "ObsMediaMonitor.h"
 #include "ObsProgramBus.h"
 #include "ObsRecorder.h"
 #include "ObsRuntime.h"
@@ -26,6 +28,7 @@ constexpr double UnknownGpu = -1.0;
 constexpr int ThumbnailIntervalMs = 100; // 10 quadros por segundo bastam para a grade
 const QSize ThumbnailSize(320, 180);
 constexpr int FadeToBlackMs = 500;
+constexpr int MediaPollIntervalMs = 250; // tempo restante e barra de progresso fluidos o bastante
 
 } // namespace
 
@@ -42,6 +45,8 @@ struct ObsEngine::Parts
     std::unique_ptr<ObsAudioMixer> audio;
     std::unique_ptr<ObsRecorder> recorder;
     std::unique_ptr<ObsStreamer> streamer;
+    std::unique_ptr<ObsLoudness> loudness;
+    ObsMediaMonitor media;
     os_cpu_usage_info_t *cpuUsage = nullptr;
 
     ~Parts()
@@ -72,6 +77,9 @@ ObsEngine::ObsEngine(QObject *parent)
     m_thumbnailTimer.setInterval(ThumbnailIntervalMs);
     connect(&m_thumbnailTimer, &QTimer::timeout, this, &ObsEngine::publishThumbnails);
 
+    m_mediaTimer.setInterval(MediaPollIntervalMs);
+    connect(&m_mediaTimer, &QTimer::timeout, this, &ObsEngine::publishMedia);
+
     m_blackFade.setDuration(FadeToBlackMs);
     m_blackFade.setEasingCurve(QEasingCurve::InOutQuad);
     connect(&m_blackFade, &QVariantAnimation::valueChanged, this,
@@ -83,6 +91,7 @@ ObsEngine::~ObsEngine()
     // Para os timers antes de soltar as peças que eles consultam.
     m_progressTimer.stop();
     m_statsTimer.stop();
+    m_mediaTimer.stop();
     m_thumbnailTimer.stop();
     m_blackFade.stop();
 }
@@ -115,8 +124,14 @@ bool ObsEngine::initialize(QString *error)
             this, [this, active, failure] { reportStreamingState(active, failure); }, Qt::QueuedConnection);
     });
 
+    m_obs->loudness = std::make_unique<ObsLoudness>([this](double momentary, double shortTerm) {
+        QMetaObject::invokeMethod(
+            this, [this, momentary, shortTerm] { emit programLoudness(momentary, shortTerm); }, Qt::QueuedConnection);
+    });
+
     m_obs->cpuUsage = os_cpu_usage_info_start();
     m_statsTimer.start();
+    m_mediaTimer.start();
     return true;
 }
 
@@ -345,6 +360,38 @@ void ObsEngine::publishStats()
     const double renderMs = static_cast<double>(obs_get_average_frame_time_ns()) / 1'000'000.0;
     const double cpu = m_obs->cpuUsage ? os_cpu_usage_info_query(m_obs->cpuUsage) : 0.0;
     emit statsUpdated(fps, renderMs, cpu, UnknownGpu);
+
+    OutputStats output = m_obs->streamer->stats();
+    output.laggedFrames = obs_get_lagged_frames();
+    emit outputStatsUpdated(output);
+}
+
+void ObsEngine::publishMedia()
+{
+    QSet<InputId> withMedia;
+    for (const ObsMediaMonitor::Report &report : m_obs->media.poll(m_obs->scenes.mediaSources())) {
+        withMedia.insert(report.input);
+        emit mediaStatusChanged(report.input, report.positionMs, report.durationMs, int(report.state));
+    }
+    // Quem tinha mídia e não tem mais (lista que passou para uma imagem, input removido):
+    // avisa que não há mídia, senão a tela fica com o tempo do vídeo anterior.
+    for (InputId input : std::as_const(m_inputsWithMedia)) {
+        if (!withMedia.contains(input))
+            emit mediaStatusChanged(input, 0, 0, int(MediaState::None));
+    }
+    m_inputsWithMedia = withMedia;
+}
+
+void ObsEngine::mediaCommand(InputId input, MediaCommand command)
+{
+    if (obs_source_t *source = m_obs->scenes.mediaSource(input))
+        ObsMediaMonitor::command(source, command);
+}
+
+void ObsEngine::seekMedia(InputId input, int positionMs)
+{
+    if (obs_source_t *source = m_obs->scenes.mediaSource(input))
+        ObsMediaMonitor::seek(source, positionMs);
 }
 
 void ObsEngine::publishThumbnails()

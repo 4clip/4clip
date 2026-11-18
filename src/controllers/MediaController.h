@@ -1,0 +1,74 @@
+#pragma once
+
+#include "Engine.h"
+
+#include <QObject>
+#include <QVariantMap>
+#include <QtQml/qqmlregistration.h>
+
+namespace take {
+
+class InputModel;
+struct Input;
+
+// Controles de mídia sob os monitores: tocar/pausar, recomeçar, avançar, voltar e ir para um
+// ponto (Vídeo e Lista), página anterior/próxima (Slides). Valida os ids vindos do QML.
+//
+// Avançar e voltar:
+//   Lista/Slides  próximo/anterior item da sequência (Engine::stepSequence). Na Lista, "voltar"
+//                 depois dos primeiros segundos recomeça o item atual, como num player de música.
+//   Vídeo único   "avançar" vai para o fim (a mídia termina, ou volta ao início se repete);
+//                 "voltar" recomeça.
+//
+// O estado vem dos papéis de mídia/sequência do InputModel; `changed(id)` avisa o QML para reler
+// `status(id)`.
+class MediaController : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+    QML_UNCREATABLE("Criado pelo App")
+
+public:
+    // "Voltar" na Lista recomeça o item se ele já tocou mais que isto.
+    static constexpr int RestartThresholdMs = 3000;
+
+    MediaController(Engine *engine, InputModel *inputs, QObject *parent = nullptr);
+
+    Q_INVOKABLE void playPause(int inputId);
+    Q_INVOKABLE void restart(int inputId);
+    Q_INVOKABLE void seek(int inputId, int positionMs);
+    Q_INVOKABLE void next(int inputId);
+    Q_INVOKABLE void previous(int inputId);
+
+    // Para a barra sob o monitor. Vazio se o input não tem mídia. Chaves:
+    //   timeline (bool), stepping (bool, tem itens), slides (bool), playing (bool), looping (bool),
+    //   seekable (bool), durationMs, progress (0..1), elapsedText ("0:12"), remainingText ("-0:28"),
+    //   itemNumber (1 = primeiro), itemCount.
+    Q_INVOKABLE QVariantMap status(int inputId) const;
+
+    // "0:07", "12:34", "1:02:03". Negativo vira 0.
+    static QString formatTime(int ms);
+
+signals:
+    void changed(int inputId);
+
+private:
+    struct Media
+    {
+        const Input *input = nullptr;
+        int positionMs = 0;
+        int durationMs = 0;
+        MediaState state = MediaState::None;
+        int itemIndex = -1; // posição na Lista/Slides (0 = primeiro)
+        int itemCount = 0;
+    };
+
+    Media media(InputId id) const; // input == nullptr se não existe ou não tem mídia
+    void onDataChanged(int firstRow, int lastRow, const QList<int> &roles);
+    void announceAll();
+
+    Engine *m_engine = nullptr;
+    InputModel *m_inputs = nullptr;
+};
+
+} // namespace take

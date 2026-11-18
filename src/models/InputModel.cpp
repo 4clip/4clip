@@ -35,6 +35,9 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case SettingsRole: return input.settings;
     case SequenceIndexRole: return m_sequences.value(input.id, {-1, 0}).first;
     case SequenceCountRole: return m_sequences.value(input.id, {-1, 0}).second;
+    case MediaPositionRole: return m_media.value(input.id).positionMs;
+    case MediaDurationRole: return m_media.value(input.id).durationMs;
+    case MediaStateRole: return m_media.value(input.id).state;
     default: return {};
     }
 }
@@ -54,6 +57,9 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {SettingsRole, "settings"},
         {SequenceIndexRole, "sequenceIndex"},
         {SequenceCountRole, "sequenceCount"},
+        {MediaPositionRole, "mediaPosition"},
+        {MediaDurationRole, "mediaDuration"},
+        {MediaStateRole, "mediaState"},
     };
 }
 
@@ -62,6 +68,7 @@ void InputModel::setInputs(QList<Input> inputs)
     const bool countChanges = inputs.size() != m_inputs.size();
     beginResetModel();
     m_sequences.clear();
+    m_media.clear();
     m_inputs = std::move(inputs);
     endResetModel();
     if (countChanges)
@@ -95,6 +102,7 @@ bool InputModel::remove(InputId id)
         return false;
     beginRemoveRows({}, row, row);
     m_sequences.remove(id);
+    m_media.remove(id);
     m_inputs.removeAt(row);
     endRemoveRows();
     // Os inputs depois do removido sobem uma posição: o número da grade muda.
@@ -112,6 +120,30 @@ void InputModel::setSequencePosition(InputId id, int index, int count)
     m_sequences.insert(id, {index, count});
     const QModelIndex changed = this->index(row);
     emit dataChanged(changed, changed, {SequenceIndexRole, SequenceCountRole});
+}
+
+void InputModel::setMediaStatus(InputId id, int positionMs, int durationMs, int state)
+{
+    const int row = rowOf(id);
+    const MediaStatus status{positionMs, durationMs, state};
+    if (row < 0 || m_media.value(id) == status)
+        return;
+    m_media.insert(id, status);
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed, {MediaPositionRole, MediaDurationRole, MediaStateRole});
+}
+
+bool InputModel::move(InputId id, int toRow)
+{
+    const int from = rowOf(id);
+    if (from < 0 || toRow < 0 || toRow >= count() || from == toRow)
+        return false;
+    beginMoveRows({}, from, from, {}, toRow > from ? toRow + 1 : toRow);
+    m_inputs.move(from, toRow);
+    endMoveRows();
+    // Os números da grade (posição) mudam entre as duas linhas.
+    emit dataChanged(index(std::min(from, toRow)), index(std::max(from, toRow)), {NumberRole});
+    return true;
 }
 
 InputId InputModel::nextId() const

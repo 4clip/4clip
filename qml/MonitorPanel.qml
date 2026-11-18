@@ -12,6 +12,8 @@ ColumnLayout {
     property string badge: ""
     property real frameWidth: 320
     default property alias content: frame.data
+    // Barra sob a legenda (controles de mídia, estado da saída).
+    property alias footer: footerHolder.data
 
     spacing: 6
 
@@ -92,5 +94,11 @@ ColumnLayout {
         font.pixelSize: 12
         elide: Text.ElideRight
         Layout.fillWidth: true
+    }
+
+    ColumnLayout {
+        id: footerHolder
+        Layout.fillWidth: true
+        spacing: 0
     }
 }

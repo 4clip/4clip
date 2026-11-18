@@ -2,6 +2,7 @@
 
 #include "Engine.h"
 
+#include <QSet>
 #include <QTimer>
 #include <QVariantAnimation>
 
@@ -35,6 +36,8 @@ public:
     void setInputAudio(InputId input, const InputAudio &audio) override;
     void setInputLayers(InputId input, const QList<InputLayer> &layers) override;
     void stepSequence(InputId input, int delta) override;
+    void mediaCommand(InputId input, MediaCommand command) override;
+    void seekMedia(InputId input, int positionMs) override;
     void setPreviewSource(InputId input) override;
     void setProgramSource(InputId input) override;
     void startTransition(TransitionKind kind, int durationMs) override;
@@ -67,6 +70,7 @@ private:
     void reportRecordingState(bool active, const QString &error);
     void reportStreamingState(bool active, const QString &error);
     void publishStats();
+    void publishMedia();
     void publishThumbnails();
     static bool devicesDisabled();
     static Input withoutDevicesIfRequested(Input input);
@@ -75,9 +79,11 @@ private:
     std::unique_ptr<Parts> m_obs;
     VideoFormat m_format;
     RecordingTarget m_recordingTarget;
+    QSet<InputId> m_inputsWithMedia; // na última leitura de mídia
     InputId m_preview = NoInput;
     QTimer m_progressTimer;
     QTimer m_statsTimer;
+    QTimer m_mediaTimer;
     QTimer m_thumbnailTimer;
     QVariantAnimation m_blackFade;
 };

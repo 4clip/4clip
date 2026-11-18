@@ -85,7 +85,7 @@ Rectangle {
             enabled: false // etapa 3
         }
 
-        Item { Layout.fillWidth: true }
+        OutputHealthBar { Layout.fillWidth: true }
 
         Repeater {
             model: App.overlays.channels

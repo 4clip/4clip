@@ -14,6 +14,7 @@ namespace {
 constexpr int ReconnectRetries = 120; // 120 × 5 s = 10 minutos tentando
 constexpr int ReconnectDelaySeconds = 5;
 constexpr int KeyframeSeconds = 2; // exigido por YouTube e Facebook
+constexpr double BitsPerByte = 8.0;
 
 QString tr(const char *text)
 {
@@ -81,6 +82,8 @@ struct ObsStreamer::Session
     OBSEncoderAutoRelease video;
     OBSEncoderAutoRelease audio;
     OBSOutputAutoRelease output;
+    quint64 lastBytes = 0;
+    bool sampled = false; // a primeira amostra só guarda a referência
 };
 
 ObsStreamer::ObsStreamer(StateCallback onState)
@@ -177,6 +180,39 @@ void ObsStreamer::onStopped(void *data, calldata_t *params)
 void ObsStreamer::report(const QString &error)
 {
     m_onState(anyActive(), error);
+}
+
+OutputStats ObsStreamer::stats()
+{
+    OutputStats stats;
+    quint64 totalBytes = 0;
+    for (const std::unique_ptr<Session> &session : m_sessions) {
+        if (!obs_output_active(session->output))
+            continue;
+        const quint64 bytes = obs_output_get_total_bytes(session->output);
+        if (obs_output_reconnecting(session->output) || (session->sampled && bytes <= session->lastBytes))
+            ++stats.stalledTargets;
+        session->lastBytes = bytes;
+        session->sampled = true;
+        totalBytes += bytes;
+        stats.droppedFrames += obs_output_get_frames_dropped(session->output);
+        stats.totalFrames += obs_output_get_total_frames(session->output);
+    }
+    stats.streamKbps = sampleKbps(totalBytes);
+    return stats;
+}
+
+// Bytes por milissegundo × 8 = kbit/s. Total menor que o anterior (destinos recriados ao
+// transmitir de novo, ou um que parou) não dá taxa válida: a amostra vale 0 e recomeça dali.
+double ObsStreamer::sampleKbps(quint64 totalBytes)
+{
+    const qint64 elapsedMs = m_sinceLastSample.isValid() ? m_sinceLastSample.restart() : 0;
+    if (!m_sinceLastSample.isValid())
+        m_sinceLastSample.start();
+    const bool comparable = elapsedMs > 0 && totalBytes >= m_lastTotalBytes;
+    const double kbps = comparable ? double(totalBytes - m_lastTotalBytes) * BitsPerByte / double(elapsedMs) : 0.0;
+    m_lastTotalBytes = totalBytes;
+    return kbps;
 }
 
 bool ObsStreamer::anyActive() const

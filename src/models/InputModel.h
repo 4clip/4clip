@@ -33,6 +33,9 @@ public:
         SettingsRole,
         SequenceIndexRole, // posição atual em Lista/Slides (0 = primeiro); -1 se não é sequência
         SequenceCountRole,
+        MediaPositionRole, // ms; mídia tocando no input (vídeo, item de lista)
+        MediaDurationRole, // ms; 0 = sem mídia ou duração desconhecida
+        MediaStateRole,    // valor de MediaState
     };
 
     explicit InputModel(QObject *parent = nullptr);
@@ -50,6 +53,9 @@ public:
     int countOfKind(InputKind::Value kind) const;
     // Posição de uma sequência, informada pelo motor (estado de execução, não vai para o preset).
     void setSequencePosition(InputId id, int index, int count);
+    void setMediaStatus(InputId id, int positionMs, int durationMs, int state);
+    // Leva o input para a posição `toRow` da grade (número muda). false se inválido.
+    bool move(InputId id, int toRow);
     const QList<Input> &inputs() const { return m_inputs; }
     const Input *find(InputId id) const;
     int rowOf(InputId id) const;
@@ -68,6 +74,14 @@ signals:
 private:
     QList<Input> m_inputs;
     QHash<InputId, QPair<int, int>> m_sequences; // id -> (índice, total)
+    struct MediaStatus
+    {
+        int positionMs = 0;
+        int durationMs = 0;
+        int state = 0;
+        bool operator==(const MediaStatus &) const = default;
+    };
+    QHash<InputId, MediaStatus> m_media;
 };
 
 } // namespace take

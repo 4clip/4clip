@@ -424,26 +424,28 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 </context>
 <context>
     <name>GroupTabs</name>
-    <message numerus="yes">
-        <location filename="../qml/GroupTabs.qml" line="30"/>
-        <source>Aba %1, %n input(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+    <message>
+        <location filename="../qml/GroupTabs.qml" line="46"/>
+        <source>Aba %1, 1 input</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="31"/>
+        <location filename="../qml/GroupTabs.qml" line="46"/>
+        <source>Aba %1, %2 inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/GroupTabs.qml" line="47"/>
         <source>Clique duas vezes para editar a aba</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="65"/>
+        <location filename="../qml/GroupTabs.qml" line="92"/>
         <source>Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="83"/>
+        <location filename="../qml/GroupTabs.qml" line="110"/>
         <source>Gerenciar abas</source>
         <translation type="unfinished"></translation>
     </message>
@@ -576,42 +578,55 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>InputCard</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="108"/>
+        <location filename="../qml/InputCard.qml" line="88"/>
+        <source>Mandar %1 ao preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCard.qml" line="89"/>
+        <source>Duplo clique leva ao ar. Cmd ou Shift-clique seleciona; arraste para reordenar ou para uma aba.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCard.qml" line="153"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="108"/>
+        <location filename="../qml/InputCard.qml" line="153"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>InputCardActions</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="188"/>
+        <location filename="../qml/InputCardActions.qml" line="33"/>
         <source>Tirar %1 do overlay %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="188"/>
+        <location filename="../qml/InputCardActions.qml" line="33"/>
         <source>Colocar %1 no overlay %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="205"/>
+        <location filename="../qml/InputCardActions.qml" line="50"/>
         <source>Tirar mudo de %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="205"/>
+        <location filename="../qml/InputCardActions.qml" line="50"/>
         <source>Mutar %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="215"/>
+        <location filename="../qml/InputCardActions.qml" line="60"/>
         <source>Cut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="220"/>
+        <location filename="../qml/InputCardActions.qml" line="65"/>
         <source>Cortar %1 direto para o program</source>
         <translation type="unfinished"></translation>
     </message>
@@ -621,6 +636,35 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/InputForm.qml" line="73"/>
         <source>Este tipo ainda não está disponível.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>InputGrid</name>
+    <message>
+        <location filename="../qml/InputGrid.qml" line="26"/>
+        <source>Todos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputGrid.qml" line="120"/>
+        <location filename="../qml/InputGrid.qml" line="134"/>
+        <source>Adicionar input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputGrid.qml" line="142"/>
+        <source>na aba %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputGrid.qml" line="224"/>
+        <source>%1 inputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputGrid.qml" line="236"/>
+        <source>Nenhum input encontrado para “%1”.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -683,34 +727,23 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>InputsPanel</name>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="22"/>
-        <source>Todos</source>
+        <location filename="../qml/InputsPanel.qml" line="35"/>
+        <source>Inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/InputsPanel.qml" line="42"/>
+        <source>Programação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputsPanel.qml" line="62"/>
         <source>Clique para mandar ao preview · duplo clique leva ao ar · Cut manda direto ao program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="53"/>
+        <location filename="../qml/InputsPanel.qml" line="74"/>
         <source>Buscar input</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/InputsPanel.qml" line="110"/>
-        <location filename="../qml/InputsPanel.qml" line="124"/>
-        <source>Adicionar input</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/InputsPanel.qml" line="132"/>
-        <source>na aba %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/InputsPanel.qml" line="145"/>
-        <source>Nenhum input encontrado para “%1”.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -783,6 +816,30 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>LoudnessReadout</name>
+    <message>
+        <location filename="../qml/LoudnessReadout.qml" line="26"/>
+        <location filename="../qml/LoudnessReadout.qml" line="68"/>
+        <source>%1 LUFS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LoudnessReadout.qml" line="32"/>
+        <source>Loudness do program: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LoudnessReadout.qml" line="33"/>
+        <source>Loudness do program: sem áudio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/LoudnessReadout.qml" line="74"/>
+        <source>Loudness do program nos últimos 3 segundos (EBU R128). Plataformas como YouTube normalizam em torno de %1 LUFS: verde está na faixa boa (%2 a %3), amarelo está baixo e vermelho está alto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
         <location filename="../qml/Main.qml" line="14"/>
@@ -796,57 +853,57 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="64"/>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="104"/>
         <source>Nenhum input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="102"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>NO TELÃO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="161"/>
+        <location filename="../qml/Main.qml" line="164"/>
         <source>Parar a gravação?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="162"/>
+        <location filename="../qml/Main.qml" line="165"/>
         <source>A gravação está em %1. Parar agora fecha o arquivo; uma nova gravação começa outro arquivo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="164"/>
+        <location filename="../qml/Main.qml" line="167"/>
         <source>Continuar gravando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="165"/>
+        <location filename="../qml/Main.qml" line="168"/>
         <source>Parar a gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="171"/>
+        <location filename="../qml/Main.qml" line="174"/>
         <source>Encerrar a transmissão?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="172"/>
+        <location filename="../qml/Main.qml" line="175"/>
         <source>Vocês estão ao vivo há %1. Encerrar desliga a transmissão em todos os destinos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="174"/>
+        <location filename="../qml/Main.qml" line="177"/>
         <source>Continuar ao vivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="175"/>
+        <location filename="../qml/Main.qml" line="178"/>
         <source>Encerrar transmissão</source>
         <translation type="unfinished"></translation>
     </message>
@@ -951,6 +1008,121 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/MediaFileForm.qml" line="91"/>
         <source>Volta ao começo quando terminar (vinhetas de fundo, músicas de espera).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MediaTransport</name>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="112"/>
+        <source>Posição da mídia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="163"/>
+        <source>Item anterior ou recomeçar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="163"/>
+        <source>Recomeçar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="169"/>
+        <source>Pausar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="169"/>
+        <source>Tocar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="175"/>
+        <source>Próximo item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="175"/>
+        <source>Ir para o fim</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="184"/>
+        <source>Repetição ligada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="184"/>
+        <source>Repetição desligada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="196"/>
+        <location filename="../qml/MediaTransport.qml" line="214"/>
+        <source>%1 / %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="208"/>
+        <source>Página anterior</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="222"/>
+        <source>Próxima página</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NextTransitionLabel</name>
+    <message>
+        <location filename="../qml/NextTransitionLabel.qml" line="19"/>
+        <source>→ %1 %2 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/NextTransitionLabel.qml" line="25"/>
+        <source>Próxima transição: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OutputHealthBar</name>
+    <message>
+        <location filename="../qml/OutputHealthBar.qml" line="53"/>
+        <source>Saída boa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputHealthBar.qml" line="54"/>
+        <source>Saída pede atenção</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputHealthBar.qml" line="55"/>
+        <source>Saída com problema</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputHealthBar.qml" line="78"/>
+        <source>Quadros perdidos: %1 (%2%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputHealthBar.qml" line="80"/>
+        <source>Quadros perdidos: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputHealthBar.qml" line="84"/>
+        <source>Quadros perdidos são imagens que não chegaram ao destino porque a rede ou o encoder não deram conta. Acima de 1% o indicador fica amarelo; acima de 5%, vermelho, e quem assiste já vê engasgos. Taxa em zero por alguns segundos também fica vermelha: o envio parou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputHealthBar.qml" line="102"/>
+        <source>Relógio: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1453,6 +1625,44 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>ProgramStatusLine</name>
+    <message>
+        <location filename="../qml/ProgramStatusLine.qml" line="28"/>
+        <source>Fade to black ligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ProgramStatusLine.qml" line="28"/>
+        <source>Fade to black desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ProgramStatusLine.qml" line="39"/>
+        <source>FTB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ProgramStatusLine.qml" line="49"/>
+        <source>Telão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ProgramStatusLine.qml" line="55"/>
+        <source>Gravando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ProgramStatusLine.qml" line="61"/>
+        <source>Ao vivo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ProgramStatusLine.qml" line="67"/>
+        <source>Sem saída externa</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PropertiesPanel</name>
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="131"/>
@@ -1778,6 +1988,139 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/RecordingSplitField.qml" line="51"/>
         <source>Duração de cada parte</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RundownAddMenu</name>
+    <message>
+        <location filename="../qml/RundownAddMenu.qml" line="33"/>
+        <source>Clique nos inputs na ordem em que vão ao ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownAddMenu.qml" line="61"/>
+        <source>Adicionar %1 à programação</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RundownBlockHeader</name>
+    <message>
+        <location filename="../qml/RundownBlockHeader.qml" line="20"/>
+        <source>Nome do bloco</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RundownCard</name>
+    <message>
+        <location filename="../qml/RundownCard.qml" line="156"/>
+        <source>Tirar %1 da programação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCard.qml" line="186"/>
+        <source>NO AR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCard.qml" line="186"/>
+        <source>PREVIEW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCard.qml" line="186"/>
+        <source>A SEGUIR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCard.qml" line="210"/>
+        <source>Duração prevista de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RundownItem</name>
+    <message>
+        <location filename="../qml/RundownItem.qml" line="102"/>
+        <source>Avançar sozinho no bloco %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RundownPanel</name>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="50"/>
+        <source>Programação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="57"/>
+        <source>1 item · início</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="57"/>
+        <source>%1 itens · início</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="67"/>
+        <source>Hora de início da programação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="73"/>
+        <source>Arraste para reordenar · solte sobre outro item para agrupar · %1-clique seleciona vários</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="89"/>
+        <source>Agrupar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="94"/>
+        <source>Desagrupar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="99"/>
+        <source>Próximo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="101"/>
+        <source>Levar o próximo item ao ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="106"/>
+        <source>+ Adicionar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="183"/>
+        <source>Monte o roteiro do evento: clique em Adicionar e escolha os inputs na ordem em que vão ao ar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="206"/>
+        <source>Adicionar item à programação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="223"/>
+        <source>Adicionar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RundownToggle</name>
+    <message>
+        <location filename="../qml/RundownToggle.qml" line="15"/>
+        <source>Avançar sozinho: quando a mídia de um item termina, o próximo do bloco vai ao ar</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2852,12 +3195,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="206"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="207"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="210"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="211"/>
         <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3044,6 +3387,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/controllers/RecordingController.cpp" line="130"/>
         <source>Não foi possível gravar na pasta %1. Escolha outra em Ajustes › Gravação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::RundownController</name>
+    <message>
+        <location filename="../src/controllers/RundownController.cpp" line="192"/>
+        <source>Bloco %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

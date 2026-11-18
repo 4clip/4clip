@@ -12,15 +12,9 @@ Rectangle {
     signal propertiesRequested(int inputId)
     signal manageTabsRequested(string groupKey)
 
-    // Rótulo da aba atual, para o cartão de adicionar ("na aba Louvor").
-    function currentGroupLabel() {
-        const options = App.groups.options
-        for (let i = 0; i < options.length; ++i) {
-            if (options[i].id === App.currentGroup)
-                return options[i].name
-        }
-        return qsTr("Todos")
-    }
+    // "grid" (cartões) ou "rundown" (Programação).
+    property string view: "grid"
+
 
     radius: Theme.radiusCard
     color: Theme.panel
@@ -35,10 +29,36 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 12
 
-            GroupTabs { onManageRequested: key => root.manageTabsRequested(key) }
+            TChoiceButton {
+                implicitHeight: 30
+                textSize: 12
+                text: qsTr("Inputs")
+                chosen: root.view === "grid"
+                onClicked: root.view = "grid"
+            }
+            TChoiceButton {
+                implicitHeight: 30
+                textSize: 12
+                text: qsTr("Programação")
+                chosen: root.view === "rundown"
+                onClicked: root.view = "rundown"
+            }
+
+            Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 22; color: Theme.panelBorder }
+
+            GroupTabs {
+                visible: root.view === "grid"
+                onManageRequested: key => root.manageTabsRequested(key)
+            }
+
+            Item {
+                Layout.fillWidth: true
+                visible: root.view !== "grid"
+            }
 
             Text {
                 Layout.fillWidth: true
+                visible: root.view === "grid"
                 text: qsTr("Clique para mandar ao preview · duplo clique leva ao ar · Cut manda direto ao program")
                 color: Theme.textTertiary
                 font.family: Theme.sans
@@ -48,6 +68,7 @@ Rectangle {
 
             TextField {
                 id: search
+                visible: root.view === "grid"
                 Layout.preferredWidth: 200
                 implicitHeight: 30
                 placeholderText: qsTr("Buscar input")
@@ -67,86 +88,24 @@ Rectangle {
             }
         }
 
-        Flickable {
-            id: scroller
+        // Inputs: a grade de cartões. Programação: o roteiro do evento.
+        Loader {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            contentWidth: width
-            contentHeight: grid.implicitHeight
-            clip: true
-            boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
-
-            readonly property int spacing: 8
-            readonly property int columns: Math.max(3, Math.floor((width + spacing) / (180 + spacing)))
-            readonly property real cardWidth: Math.floor((width - spacing * (columns - 1)) / columns)
-
-            Flow {
-                id: grid
-                width: scroller.width
-                spacing: scroller.spacing
-
-                Repeater {
-                    id: cards
-                    model: App.visibleInputs
-                    delegate: InputCard {
-                        width: scroller.cardWidth
-                        onPropertiesRequested: id => root.propertiesRequested(id)
-                    }
-                }
-
-                // Cartão de adicionar input: abre o diálogo já na aba atual.
-                Rectangle {
-                    id: addCard
-                    width: scroller.cardWidth
-                    height: 2 + Math.round((scroller.cardWidth - 4) * 9 / 16) + Theme.inputCardFooter
-                    radius: Theme.radiusCard
-                    color: "transparent"
-                    border.color: addHover.hovered ? Theme.accent : Theme.fieldBorder
-
-                    HoverHandler { id: addHover; cursorShape: Qt.PointingHandCursor }
-                    TapHandler { onTapped: root.addInputRequested(App.currentGroup) }
-                    Accessible.role: Accessible.Button
-                    Accessible.name: qsTr("Adicionar input")
-
-                    Column {
-                        anchors.centerIn: parent
-                        spacing: 4
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            text: "+"
-                            color: Theme.textSecondary
-                            font.family: Theme.sans
-                            font.pixelSize: 22
-                        }
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            text: qsTr("Adicionar input")
-                            color: Theme.textButton
-                            font.family: Theme.sans
-                            font.pixelSize: 12
-                            font.weight: Font.DemiBold
-                        }
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            text: qsTr("na aba %1").arg(root.currentGroupLabel())
-                            color: Theme.textTertiary
-                            font.family: Theme.sans
-                            font.pixelSize: 11
-                        }
-                    }
-                }
-            }
-
-            Text {
-                visible: cards.count === 0 && App.searchText.length > 0
-                anchors.top: grid.bottom
-                anchors.topMargin: 12
-                text: qsTr("Nenhum input encontrado para “%1”.").arg(App.searchText)
-                color: Theme.textSecondary
-                font.family: Theme.sans
-                font.pixelSize: 12
-            }
+            sourceComponent: root.view === "rundown" ? rundownView : gridView
         }
+    }
+
+    Component {
+        id: gridView
+        InputGrid {
+            onAddInputRequested: group => root.addInputRequested(group)
+            onPropertiesRequested: id => root.propertiesRequested(id)
+        }
+    }
+
+    Component {
+        id: rundownView
+        RundownPanel {}
     }
 }

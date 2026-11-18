@@ -70,6 +70,22 @@ struct RecordingTarget
     int splitMegabytes = 0; // 0 = não divide por tamanho
 };
 
+// Mídia que toca dentro de um input (vídeo, áudio, item de lista).
+enum class MediaState { None, Playing, Paused, Stopped, Ended };
+enum class MediaCommand { PlayPause, Restart, Stop };
+
+// Saúde das saídas ao vivo, medida pelo motor uma vez por segundo.
+struct OutputStats
+{
+    double streamKbps = 0.0;    // taxa de envio somada dos destinos no ar
+    long long droppedFrames = 0; // quadros que não saíram (rede/encoder), desde o início
+    long long totalFrames = 0;
+    long long laggedFrames = 0; // quadros que o render não conseguiu fazer a tempo
+    // Destinos no ar que não enviaram nada desde a última amostra ou estão reconectando.
+    // Com vários destinos, a soma da taxa esconde um que caiu.
+    int stalledTargets = 0;
+};
+
 using DisplayId = int;
 inline constexpr DisplayId NoDisplay = 0;
 
@@ -145,6 +161,19 @@ public:
         Q_UNUSED(delta)
     }
 
+    // Mídia do input (vídeo, lista): tocar/pausar, recomeçar, parar e ir para um ponto. O estado
+    // real chega por mediaStatusChanged (também quando a mídia avança sozinha).
+    virtual void mediaCommand(InputId input, MediaCommand command)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(command)
+    }
+    virtual void seekMedia(InputId input, int positionMs)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(positionMs)
+    }
+
     // Dispositivos disponíveis para um tipo de input (câmeras, telas). Vazio se não se aplica.
     virtual QList<DeviceInfo> devices(InputKind::Value kind) const
     {
@@ -216,6 +245,14 @@ signals:
     void thumbnailReady(int key, const QImage &image);
     // index começa em 0; count = itens da sequência.
     void sequencePositionChanged(int input, int index, int count);
+    // Posição e duração da mídia de um input, algumas vezes por segundo enquanto toca.
+    // state: valor de MediaState. Duração 0 = desconhecida (ao vivo, imagem).
+    void mediaStatusChanged(int input, int positionMs, int durationMs, int state);
+    // Saúde das saídas (taxa, quadros perdidos), uma vez por segundo.
+    void outputStatsUpdated(const take::OutputStats &stats);
+    // Loudness do program (EBU R128), em LUFS: momentânea (400 ms) e curta (3 s).
+    // Valor muito baixo (< -70) = silêncio.
+    void programLoudness(double momentaryLufs, double shortTermLufs);
     // Falha que o operador precisa ver (ex.: câmera desconectada, transmissão caiu).
     void errorOccurred(const QString &message);
 };

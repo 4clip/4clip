@@ -129,6 +129,11 @@ void InputsController::remove(int inputId)
     qCInfo(lcSwitcher) << "Input removido:" << inputId;
 }
 
+bool InputsController::reorder(int inputId, int position)
+{
+    return m_inputs->move(inputId, position);
+}
+
 void InputsController::next(int inputId)
 {
     if (m_inputs->contains(inputId))

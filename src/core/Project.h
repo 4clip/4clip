@@ -2,6 +2,7 @@
 
 #include "Input.h"
 #include "RecordingSettings.h"
+#include "Rundown.h"
 #include "StreamSettings.h"
 
 #include <QColor>
@@ -56,6 +57,7 @@ struct Project
     QList<AudioChannel> audioChannels;
     StreamSettings streaming; // sem as chaves: elas ficam no cofre do sistema
     RecordingSettings recording;
+    Rundown rundown;
 
     InputId program = NoInput;
     InputId preview = NoInput;

@@ -10,6 +10,15 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ SwitcherController           preview, program, transições, T-bar, FTB
    ├─ OverlayController            overlays 1–4
    ├─ OutputController             gravação, transmissão, tela cheia no telão
+   ├─ StreamingController          destinos de transmissão (chaves no SecretStore)
+   ├─ RecordingController          formato, pasta, nome e divisão da gravação
+   ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
+   ├─ GroupsController             abas de inputs (criar, renomear, cor, ordem, membros)
+   ├─ OutputHealth                 saúde ao vivo: taxa, quadros perdidos, nível, relógio
+   ├─ ProgramLoudness              LUFS do program (EBU R128) e faixa para o operador
+   ├─ MediaController              tocar/pausar, ir a um ponto, item anterior/próximo
+   ├─ RundownController            Programação: itens, blocos, horário, seleção e avanço
+   │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback)
    ├─ PerformanceStats             FPS, render, CPU, GPU
    └─ modelos                      InputModel (+ InputFilterModel), GroupModel, AudioModel
         │  comandos (setProgramSource, startTransition...) / sinais (progresso, stats, níveis)
@@ -34,6 +43,32 @@ Regras principais:
 - **O motor só executa e informa.** Trocar o simulado pela libobs não muda comportamento nem interface.
 - **Projeto entra por um lugar só:** `AppController::openProject(const Project&)`, chamado pelo `PresetsController` (arquivo `.take` lido pelo `ProjectSerializer`, ou um modelo de `ProjectTemplates`). O caminho inverso é `AppController::currentProject()`, que monta o Project a partir dos modelos e do switcher para salvar.
 - **Ids estáveis** (`InputId`) em todo lugar; o número mostrado na grade é só a posição.
+
+## Motor: sinais e threads
+
+Comandos são chamados na thread do Qt. Os sinais do `ObsEngine` sempre chegam na thread do
+Qt: o que vem de threads da libobs (fim de transição, estado das saídas, loudness) passa por
+`QMetaObject::invokeMethod(..., Qt::QueuedConnection)`.
+
+| Sinal                     | Frequência                 | Origem na libobs                                   |
+|---------------------------|----------------------------|----------------------------------------------------|
+| `statsUpdated`            | 1×/s                       | fps, tempo de render, CPU                          |
+| `outputStatsUpdated`      | 1×/s                       | bytes, quadros perdidos e destinos travados (`ObsStreamer`) |
+| `mediaStatusChanged`      | 4×/s (timer de 250 ms)     | posição/duração/estado da mídia atual (`ObsMediaMonitor`); "sem mídia" quando ela some |
+| `programLoudness`         | ~5×/s                      | áudio cru da mixagem 0 medido pelo `LoudnessMeter` (`ObsLoudness`) |
+| `sequencePositionChanged` | a cada troca de item       | `ObsSequencePlayer`                                |
+
+Só o que está no ar toca: a libobs recomeça o vídeo ao entrar no ar, então os controles de
+mídia sob o preview só mostram tempo (os slides trocam de página no preview normalmente).
+
+## Programação
+
+A `Rundown` fica no `Project` (preset): itens que apontam para inputs, blocos de itens
+consecutivos com nome e "avançar sozinho", hora de início. As regras de edição (agrupar,
+desagrupar, mover, soltar sobre outro item) estão em `RundownEditor` (domínio, testado);
+`RundownPlayback` segue o program e o preview do switcher para marcar NO AR / PREVIEW e
+manda o próximo item ao ar quando a mídia do atual termina. Itens de inputs apagados saem
+sozinhos; abrir outro preset zera as marcas.
 
 ## Painel de propriedades
 

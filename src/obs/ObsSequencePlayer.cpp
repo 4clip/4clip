@@ -44,6 +44,17 @@ std::vector<obs_source_t *> ObsSequencePlayer::sources() const
     return result;
 }
 
+obs_source_t *ObsSequencePlayer::currentMediaSource() const
+{
+    return currentIsMedia() ? m_video.Get() : nullptr;
+}
+
+bool ObsSequencePlayer::currentIsMedia() const
+{
+    const int index = m_cursor.currentItem();
+    return index >= 0 && m_items.at(index).type != MediaItem::Type::Image;
+}
+
 void ObsSequencePlayer::step(int delta)
 {
     if (m_cursor.step(delta))
@@ -54,8 +65,14 @@ void ObsSequencePlayer::onMediaEnded(void *data, calldata_t *)
 {
     // Vem da thread de mídia da libobs: o avanço acontece na thread do Qt.
     auto *player = static_cast<ObsSequencePlayer *>(data);
-    QMetaObject::invokeMethod(&player->m_imageTimer, [player] { player->advanceAutomatically(); },
-                              Qt::QueuedConnection);
+    // Só avança se o item atual é a mídia que terminou (não uma imagem depois dela).
+    QMetaObject::invokeMethod(
+        &player->m_imageTimer,
+        [player] {
+            if (player->currentIsMedia())
+                player->advanceAutomatically();
+        },
+        Qt::QueuedConnection);
 }
 
 void ObsSequencePlayer::addSources(obs_scene_t *scene, const VideoFormat &format)

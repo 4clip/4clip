@@ -3,7 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Cartão de input da grade. Clique na miniatura: manda para o preview.
+// Cartão de input da grade. Clique na miniatura: manda para o preview; duplo clique: leva ao ar.
+// Cmd/Ctrl-clique e Shift-clique só selecionam (não mexem no preview); arrastar a miniatura leva
+// o cartão (ou a seleção) para outra posição ou para uma aba. Quem decide é a grade (InputGrid).
 // "Cut": manda direto para o program. 1–4: liga ou desliga como overlay.
 Rectangle {
     id: card
@@ -15,18 +17,40 @@ Rectangle {
     required property bool muted
     required property int sequenceIndex
     required property int sequenceCount
+    required property int mediaPosition
+    required property int mediaDuration
+    required property int mediaState
+
+    // Marcado com Cmd/Shift-clique (a grade guarda a seleção).
+    property bool selected: false
+    // Tempo restante e progresso da mídia (App.media.status); vazio sem mídia.
+    property var media: ({})
 
     readonly property bool isProgram: App.switcher.programId === inputId
     readonly property bool isPreview: App.switcher.previewId === inputId
 
     // Clique no nome ou botão direito em qualquer parte do cartão.
     signal propertiesRequested(int inputId)
+    // Clique simples (já mandou ao preview), Cmd-clique e Shift-clique.
+    signal clicked(int inputId)
+    signal toggleRequested(int inputId)
+    signal extendRequested(int inputId)
+    // Arraste da miniatura, em coordenadas da cena.
+    signal dragStarted(int inputId)
+    signal dragMoved(point scenePosition)
+    signal dragFinished()
+
+    function refreshMedia() { media = App.media.status(inputId) }
+    onMediaPositionChanged: refreshMedia()
+    onMediaDurationChanged: refreshMedia()
+    onMediaStateChanged: refreshMedia()
+    Component.onCompleted: refreshMedia()
 
     implicitHeight: thumb.y + thumb.height + Theme.inputCardFooter
     radius: Theme.radiusCard
     color: Theme.card
     readonly property int frameWidth: isProgram || isPreview ? 2 : 1
-    readonly property color frameColor: isProgram ? Theme.program : (isPreview ? Theme.preview : Theme.cardBorder)
+    readonly property color frameColor: isProgram ? Theme.program : (isPreview ? Theme.preview : (selected ? Theme.accent : Theme.cardBorder))
 
     component Tag: Rectangle {
         property string label
@@ -47,6 +71,7 @@ Rectangle {
         }
     }
 
+
     // Recuo fixo (a borda mais grossa, do selecionado): assim todos os cartões têm a mesma
     // altura e a grade não desalinha quando o program ou o preview mudam.
     readonly property int thumbInset: 2
@@ -58,6 +83,12 @@ Rectangle {
         y: card.thumbInset
         width: parent.width - 2 * card.thumbInset
         height: Math.round(width * 9 / 16)
+
+        Accessible.role: Accessible.Button
+        Accessible.name: qsTr("Mandar %1 ao preview").arg(card.name)
+        Accessible.description: qsTr("Duplo clique leva ao ar. Cmd ou Shift-clique seleciona; arraste para reordenar ou para uma aba.")
+        Accessible.selected: card.selected
+        Accessible.onPressAction: App.switcher.selectPreview(card.inputId)
 
         VideoView {
             anchors.fill: parent
@@ -82,6 +113,20 @@ Rectangle {
             count: card.sequenceCount
         }
 
+        InputCardMedia {
+            anchors.fill: parent
+            status: card.media
+            barColor: card.isProgram ? Theme.program : Theme.accent
+        }
+
+        // Realce discreto da seleção: um véu na cor de destaque.
+        Rectangle {
+            anchors.fill: parent
+            visible: card.selected
+            color: Theme.accent
+            opacity: 0.16
+        }
+
         Rectangle {
             anchors.left: parent.left
             anchors.top: parent.top
@@ -89,7 +134,7 @@ Rectangle {
             width: 20
             height: 20
             radius: 4
-            color: "#CC0B0C0F"
+            color: card.selected ? Theme.primary : "#CC0B0C0F"
             Text {
                 anchors.centerIn: parent
                 text: card.number
@@ -109,19 +154,16 @@ Rectangle {
             fill: card.isProgram ? Theme.programLabel : Theme.previewLabel
         }
 
-        TapHandler {
-            onTapped: App.switcher.selectPreview(card.inputId)
-            onDoubleTapped: {
-                App.switcher.selectPreview(card.inputId)
-                App.switcher.quickPlay()
-            }
-        }
-
-        HoverHandler { cursorShape: Qt.PointingHandCursor }
-
-        TapHandler {
-            acceptedButtons: Qt.RightButton
-            onTapped: card.propertiesRequested(card.inputId)
+        InputCardPointer {
+            anchors.fill: parent
+            inputId: card.inputId
+            onClicked: id => card.clicked(id)
+            onToggleRequested: id => card.toggleRequested(id)
+            onExtendRequested: id => card.extendRequested(id)
+            onDragStarted: id => card.dragStarted(id)
+            onDragMoved: point => card.dragMoved(point)
+            onDragFinished: card.dragFinished()
+            onPropertiesRequested: id => card.propertiesRequested(id)
         }
     }
 
@@ -165,61 +207,12 @@ Rectangle {
             }
         }
 
-        RowLayout {
+        InputCardActions {
             Layout.fillWidth: true
-            spacing: 3
-
-            Repeater {
-                model: 4
-
-                delegate: TButton {
-                    required property int index
-                    readonly property bool active: App.overlays.channels[index] === card.inputId
-
-                    implicitWidth: 20
-                    implicitHeight: 20
-                    leftPadding: 0
-                    rightPadding: 0
-                    textSize: 10
-                    text: index + 1
-                    fill: active ? Theme.primary : Theme.button
-                    stroke: active ? Theme.accent : Theme.fieldBorder
-                    ink: active ? "#FFFFFF" : Theme.textButton
-                    Accessible.name: (active ? qsTr("Tirar %1 do overlay %2") : qsTr("Colocar %1 no overlay %2")).arg(card.name).arg(index + 1)
-                    onClicked: App.overlays.toggle(index, card.inputId)
-                }
-            }
-
-            Item { Layout.fillWidth: true }
-
-            TButton {
-                implicitWidth: 22
-                implicitHeight: 20
-                leftPadding: 0
-                rightPadding: 0
-                textSize: 10
-                text: card.muted ? "×" : "♪"
-                fill: card.muted ? Theme.dangerBg : Theme.button
-                stroke: card.muted ? Theme.dangerBorder : Theme.fieldBorder
-                ink: card.muted ? Theme.dangerText : Theme.textButton
-                Accessible.name: (card.muted ? qsTr("Tirar mudo de %1") : qsTr("Mutar %1")).arg(card.name)
-                onClicked: App.inputs.toggleMute(card.inputId)
-            }
-
-            TButton {
-                implicitWidth: 34
-                implicitHeight: 20
-                leftPadding: 0
-                rightPadding: 0
-                textSize: 10
-                text: qsTr("Cut")
-                fill: Theme.dangerBg
-                stroke: Theme.dangerBorder
-                ink: Theme.dangerText
-                enabled: !card.isProgram && !App.switcher.transitioning
-                Accessible.name: qsTr("Cortar %1 direto para o program").arg(card.name)
-                onClicked: App.switcher.cutDirect(card.inputId)
-            }
+            inputId: card.inputId
+            name: card.name
+            muted: card.muted
+            isProgram: card.isProgram
         }
     }
 
