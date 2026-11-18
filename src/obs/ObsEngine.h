@@ -96,8 +96,8 @@ private:
     void setHardwareDecoding(bool on);
     void setScaleQuality(VideoProcessing::ScaleQuality quality);
     void retargetDisplays();
-    void reportRecordingState(bool active, const QString &error);
-    void reportStreamingState(bool active, const QString &error);
+    void createRecorder();
+    void reportOutputState(void (Engine::*changed)(bool), bool active, const QString &error);
     void publishStats();
     void publishMedia();
     void publishThumbnails();

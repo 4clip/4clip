@@ -17,6 +17,12 @@ option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fe
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
 # API (etapa 5): WebSocket e HTTP na rede local.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Network WebSockets HttpServer)
+# Envio para a nuvem: leitura e resumo dos pedaços fora da thread da interface; OAuth do Google.
+find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent NetworkAuth)
+# Identidade do Take como app desktop no Google (Drive). Vazio: o Drive aparece desligado, a não
+# ser que as variáveis de ambiente de mesmo nome existam ao rodar.
+set(TAKE_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
+set(TAKE_GOOGLE_CLIENT_SECRET "" CACHE STRING "Client secret do app desktop do Google (opcional)")
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
 include(cmake/TakeCompilerOptions.cmake)
@@ -166,6 +172,20 @@ qt_add_qml_module(takeui
         qml/StreamingPage.qml
         qml/StreamingUsage.qml
         qml/NoticeBanner.qml
+        qml/CloudBandwidthField.qml
+        qml/CloudConnectionTest.qml
+        qml/CloudDriveFolderField.qml
+        qml/CloudDriveForm.qml
+        qml/CloudGoogleAccountRow.qml
+        qml/CloudLocalCleanupField.qml
+        qml/CloudPresetDestination.qml
+        qml/CloudProgressBar.qml
+        qml/CloudQueueRow.qml
+        qml/CloudS3Form.qml
+        qml/CloudSecretField.qml
+        qml/RecordingCloudCard.qml
+        qml/RecordingCloudQueueCard.qml
+        qml/RecordingCloudRulesCard.qml
         qml/RecordingDiskCard.qml
         qml/RecordingDiskEstimate.qml
         qml/RecordingFileFields.qml
@@ -369,10 +389,75 @@ qt_add_qml_module(takeui
         src/models/PerformanceResultModel.h
         src/models/RundownModel.cpp
         src/models/RundownModel.h
+        src/models/UploadQueueModel.cpp
+        src/models/UploadQueueModel.h
         src/models/WebhookDeliveryModel.cpp
         src/models/WebhookDeliveryModel.h
         src/models/WebhookModel.cpp
         src/models/WebhookModel.h
+        src/cloud/AccessTokenSource.h
+        src/cloud/BandwidthLimiter.cpp
+        src/cloud/BandwidthLimiter.h
+        src/cloud/CloudClock.cpp
+        src/cloud/CloudClock.h
+        src/cloud/CloudDestination.h
+        src/cloud/CloudMessage.cpp
+        src/cloud/CloudMessage.h
+        src/cloud/CloudSettings.cpp
+        src/cloud/CloudSettings.h
+        src/cloud/CloudSettingsController.cpp
+        src/cloud/CloudSettingsController.h
+        src/cloud/CloudUploadController.cpp
+        src/cloud/CloudUploadController.h
+        src/cloud/DriveAuth.cpp
+        src/cloud/DriveAuth.h
+        src/cloud/DriveClient.cpp
+        src/cloud/DriveClient.h
+        src/cloud/DriveConfig.cpp
+        src/cloud/DriveConfig.h
+        src/cloud/DriveDestination.cpp
+        src/cloud/DriveDestination.h
+        src/cloud/DriveFolders.cpp
+        src/cloud/DriveFolders.h
+        src/cloud/DriveUploadState.cpp
+        src/cloud/DriveUploadState.h
+        src/cloud/FileChunkReader.cpp
+        src/cloud/FileChunkReader.h
+        src/cloud/FileDigest.cpp
+        src/cloud/FileDigest.h
+        src/cloud/GoogleAccountController.cpp
+        src/cloud/GoogleAccountController.h
+        src/cloud/GoogleApp.cpp
+        src/cloud/GoogleApp.h
+        src/cloud/LocalCleanup.cpp
+        src/cloud/LocalCleanup.h
+        src/cloud/PacedBody.cpp
+        src/cloud/PacedBody.h
+        src/cloud/RequestLane.h
+        src/cloud/S3Client.cpp
+        src/cloud/S3Client.h
+        src/cloud/S3Config.cpp
+        src/cloud/S3Config.h
+        src/cloud/S3Destination.cpp
+        src/cloud/S3Destination.h
+        src/cloud/S3UploadState.cpp
+        src/cloud/S3UploadState.h
+        src/cloud/S3Xml.cpp
+        src/cloud/S3Xml.h
+        src/cloud/SigV4Signer.cpp
+        src/cloud/SigV4Signer.h
+        src/cloud/UploadDispatcher.cpp
+        src/cloud/UploadDispatcher.h
+        src/cloud/UploadGate.cpp
+        src/cloud/UploadGate.h
+        src/cloud/UploadJob.cpp
+        src/cloud/UploadJob.h
+        src/cloud/UploadQueue.cpp
+        src/cloud/UploadQueue.h
+        src/cloud/UploadQueueStore.cpp
+        src/cloud/UploadQueueStore.h
+        src/cloud/UploadRunner.cpp
+        src/cloud/UploadRunner.h
         src/controllers/GroupsController.cpp
         src/controllers/InputSelection.cpp
         src/controllers/InputSelection.h
@@ -409,6 +494,8 @@ qt_add_qml_module(takeui
         src/controllers/AudioSettingsController.h
         src/controllers/ComputerImpact.cpp
         src/controllers/ComputerImpact.h
+        src/controllers/CloudUploadFeed.cpp
+        src/controllers/CloudUploadFeed.h
         src/controllers/PerformanceStats.cpp
         src/controllers/PerformanceStats.h
         src/controllers/PerformanceTestController.cpp
@@ -524,6 +611,8 @@ qt_add_qml_module(takeui
         src/api/HttpApiServer.h
         src/api/WebSocketApiServer.cpp
         src/api/WebSocketApiServer.h
+        src/webhooks/CloudWebhookEvents.cpp
+        src/webhooks/CloudWebhookEvents.h
         src/webhooks/DeliveryHistory.cpp
         src/webhooks/DeliveryHistory.h
         src/webhooks/OutputWebhookEvents.cpp
@@ -586,6 +675,7 @@ target_include_directories(takeui PUBLIC
     src/app
     src/api
     src/webhooks
+    src/cloud
     src/plugins/api
     src/plugins/host
 )
@@ -595,6 +685,8 @@ target_link_libraries(takeui PUBLIC
     Qt6::QuickControls2
     Qt6::Pdf
     Qt6::Network
+    Qt6::Concurrent
+    Qt6::NetworkAuth
     Qt6::WebSockets
     Qt6::HttpServer
 )
@@ -608,6 +700,16 @@ if(APPLE)
 endif()
 
 take_set_compiler_options(takeui)
+
+# Só o GoogleApp.cpp recebe a identidade do Google (mudar o client ID não recompila o resto).
+set(take_google_definitions "")
+if(TAKE_GOOGLE_CLIENT_ID)
+    list(APPEND take_google_definitions "TAKE_GOOGLE_CLIENT_ID=\"${TAKE_GOOGLE_CLIENT_ID}\"")
+endif()
+if(TAKE_GOOGLE_CLIENT_SECRET)
+    list(APPEND take_google_definitions "TAKE_GOOGLE_CLIENT_SECRET=\"${TAKE_GOOGLE_CLIENT_SECRET}\"")
+endif()
+set_source_files_properties(src/cloud/GoogleApp.cpp PROPERTIES COMPILE_DEFINITIONS "${take_google_definitions}")
 
 # ---------------------------------------------------------------------------
 # Plugins. take_plugin_api: só os cabeçalhos do contrato (src/plugins/api) e o InputId.

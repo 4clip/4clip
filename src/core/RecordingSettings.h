@@ -49,6 +49,9 @@ struct RecordingSettings
     int splitGigabytes = 4;
     int splitMinutes = 60;
     MultiCorderSettings multiCorder;
+    // Envio para a nuvem deste preset: vazio = o destino escolhido neste computador; "s3" ou
+    // "drive" troca o destino (as credenciais continuam as do computador); "none" não envia.
+    QString cloudDestination;
 
     bool operator==(const RecordingSettings &) const = default;
 
@@ -80,8 +83,8 @@ struct RecordingSettings
     int replayMegabytes() const;
 
     // Chaves: folder, container ("mp4"|"mov"), quality ("high"|"economy"|"hevc"|"edit"),
-    // namePattern, split ("none"|"size"|"time"), splitGigabytes, splitMinutes e as de
-    // MultiCorderSettings::writeTo.
+    // namePattern, split ("none"|"size"|"time"), splitGigabytes, splitMinutes, cloudDestination
+    // (só quando escolhido: presets antigos não a têm) e as de MultiCorderSettings::writeTo.
     QVariantMap toMap() const;
     static RecordingSettings fromMap(const QVariantMap &map);
 };

@@ -2,6 +2,7 @@
 
 #include <QRegularExpression>
 
+#include <algorithm>
 #include <array>
 #include <utility>
 
@@ -38,6 +39,17 @@ const Names<RecordingSettings::Split, 3> SplitNames{{
     {RecordingSettings::Split::BySize, QLatin1String("size")},
     {RecordingSettings::Split::ByTime, QLatin1String("time")},
 }};
+
+// Destinos que um preset pode pedir (ids do CloudSettings); outro valor volta ao do computador.
+const std::array<QLatin1String, 3> CloudDestinationIds{
+    QLatin1String("s3"), QLatin1String("drive"), QLatin1String("none")};
+
+QString cloudDestinationFrom(const QVariant &value)
+{
+    const QString id = value.toString();
+    const auto found = std::find(CloudDestinationIds.cbegin(), CloudDestinationIds.cend(), id);
+    return found != CloudDestinationIds.cend() ? id : QString();
+}
 
 template<typename Value, std::size_t Size>
 QString nameOf(const Names<Value, Size> &names, Value value)
@@ -195,6 +207,8 @@ QVariantMap RecordingSettings::toMap() const
         {QStringLiteral("splitGigabytes"), splitGigabytes},
         {QStringLiteral("splitMinutes"), splitMinutes},
     };
+    if (!cloudDestination.isEmpty())
+        map.insert(QStringLiteral("cloudDestination"), cloudDestination);
     multiCorder.writeTo(map);
     return map;
 }
@@ -209,6 +223,7 @@ RecordingSettings RecordingSettings::fromMap(const QVariantMap &map)
     settings.split = valueOf(SplitNames, map.value(QStringLiteral("split")), settings.split);
     settings.splitGigabytes = map.value(QStringLiteral("splitGigabytes"), settings.splitGigabytes).toInt();
     settings.splitMinutes = map.value(QStringLiteral("splitMinutes"), settings.splitMinutes).toInt();
+    settings.cloudDestination = cloudDestinationFrom(map.value(QStringLiteral("cloudDestination")));
     settings.multiCorder = MultiCorderSettings::fromMap(map);
     return settings;
 }

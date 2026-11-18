@@ -1072,6 +1072,466 @@
     </message>
 </context>
 <context>
+    <name>CloudBandwidthField</name>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="13"/>
+        <source>Limite de banda do envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="14"/>
+        <source>Deixe uma folga para a transmissão e para a rede da igreja. Vazio envia o mais rápido que a internet deixar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="32"/>
+        <source>Sem limite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="34"/>
+        <source>Limite de banda do envio em Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudBandwidthField.qml" line="42"/>
+        <source>Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudConnectionTest</name>
+    <message>
+        <location filename="../qml/CloudConnectionTest.qml" line="30"/>
+        <source>Testando…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudConnectionTest.qml" line="30"/>
+        <source>Testar conexão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudConnectionTest.qml" line="45"/>
+        <source>✓ %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudDriveFolderField</name>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="15"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="49"/>
+        <source>Pasta no Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="16"/>
+        <source>O Take só vê as pastas que ele mesmo criou no seu Drive. Crie uma pasta aqui, por exemplo Gravações da igreja.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="17"/>
+        <source>Buscando as pastas…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="18"/>
+        <source>Nenhuma pasta escolhida.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="48"/>
+        <source>Escolha a pasta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="54"/>
+        <source>Atualizar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="67"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="68"/>
+        <source>Nome da pasta nova</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudDriveFolderField.qml" line="74"/>
+        <source>Criar pasta</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudGoogleAccountRow</name>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="43"/>
+        <source>Conta do Google</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="53"/>
+        <source>Termine a conexão no navegador…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="54"/>
+        <source>Conectada. O Take só vê as pastas que ele mesmo criou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="55"/>
+        <source>Não conectada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="68"/>
+        <source>Conectar conta do Google</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="77"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="83"/>
+        <source>Desconectar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudLocalCleanupField</name>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="20"/>
+        <source>Apagar a cópia do computador depois de enviada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="21"/>
+        <source>Só apaga arquivos que a nuvem confirmou por inteiro. Arquivos que falharam ou ainda não subiram nunca são apagados.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="22"/>
+        <source>Desligado: as gravações ficam no computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="23"/>
+        <source>Apaga 1 dia depois de confirmado o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="24"/>
+        <source>Apaga %1 dias depois de confirmado o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="34"/>
+        <source>Apagar depois de</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="46"/>
+        <source>Dias até apagar a cópia do computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="54"/>
+        <source>dia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="54"/>
+        <source>dias</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudPresetDestination</name>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="16"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="28"/>
+        <source>Destino deste preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="17"/>
+        <source>Guardado no preset. Use para mandar um evento para outro destino ou para não enviar as gravações dele.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="18"/>
+        <source>As gravações deste preset não vão subir: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="23"/>
+        <source>O deste computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="24"/>
+        <source>S3 e compatíveis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="25"/>
+        <source>Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="26"/>
+        <source>Não enviar as gravações deste preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudProgressBar</name>
+    <message>
+        <location filename="../qml/CloudProgressBar.qml" line="14"/>
+        <source>Progresso do envio: %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudQueueRow</name>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="39"/>
+        <source>%1 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="40"/>
+        <source>%1 MB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="44"/>
+        <source>ISO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="44"/>
+        <source>Replay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="44"/>
+        <source>Program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="45"/>
+        <source>Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="45"/>
+        <source>S3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="46"/>
+        <source>%1 · %2 · %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="47"/>
+        <location filename="../qml/CloudQueueRow.qml" line="85"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="51"/>
+        <source>Falhou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="52"/>
+        <source>Enviado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="53"/>
+        <location filename="../qml/CloudQueueRow.qml" line="109"/>
+        <source>Tentando de novo em breve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="55"/>
+        <source>Enviando %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="56"/>
+        <source>Pausado em %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="57"/>
+        <source>Na fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="122"/>
+        <source>Tentar de novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="123"/>
+        <source>Tentar enviar %1 de novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="133"/>
+        <source>Abrir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="134"/>
+        <source>Abrir %1 no Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="147"/>
+        <source>Tirar %1 da fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="148"/>
+        <source>Cancelar o envio de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudS3Form</name>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="25"/>
+        <location filename="../qml/CloudS3Form.qml" line="33"/>
+        <source>Endereço do servidor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="26"/>
+        <source>Deixe vazio para a AWS (usa a região). Para Backblaze B2, Cloudflare R2, Wasabi ou MinIO, cole o endereço S3 que o serviço mostra.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="45"/>
+        <location filename="../qml/CloudS3Form.qml" line="51"/>
+        <source>Balde (bucket)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="58"/>
+        <location filename="../qml/CloudS3Form.qml" line="65"/>
+        <source>Região</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="59"/>
+        <source>Vazio usa us-east-1. No Cloudflare R2, use auto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="73"/>
+        <location filename="../qml/CloudS3Form.qml" line="81"/>
+        <source>Pasta no balde (prefixo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="74"/>
+        <source>{preset} vira o nome do preset e {data} a data da gravação (aaaa-mm-dd). O nome do arquivo vem depois.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="88"/>
+        <location filename="../qml/CloudS3Form.qml" line="93"/>
+        <source>Chave de acesso</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="105"/>
+        <location filename="../qml/CloudS3Form.qml" line="114"/>
+        <source>Endereço do balde</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="106"/>
+        <source>Automático serve para quase todos. MinIO e alguns serviços pedem o balde no caminho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="110"/>
+        <source>Automático</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="111"/>
+        <source>No caminho (servidor/balde/arquivo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudS3Form.qml" line="112"/>
+        <source>No nome do servidor (balde.servidor/arquivo)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudSecretField</name>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="15"/>
+        <location filename="../qml/CloudSecretField.qml" line="35"/>
+        <source>Segredo da chave</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="16"/>
+        <source>Fica guardado no cofre do sistema deste computador, nunca no preset nem nas configurações.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="17"/>
+        <source>O cofre do sistema não guardou o segredo. Tente de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="18"/>
+        <source>Segredo guardado neste computador. Digite outro para trocar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="34"/>
+        <source>Cole o segredo aqui</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="48"/>
+        <source>Ocultar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="48"/>
+        <source>Mostrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudSecretField.qml" line="53"/>
+        <source>Apagar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudSettingsController</name>
+    <message>
+        <location filename="../src/cloud/CloudSettingsController.cpp" line="104"/>
+        <source>Escolha um destino de nuvem.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ComputerImpactCard</name>
     <message>
         <location filename="../qml/ComputerImpactCard.qml" line="17"/>
@@ -1422,6 +1882,108 @@
     </message>
 </context>
 <context>
+    <name>DriveAuth</name>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="92"/>
+        <source>Conecte a conta do Google para enviar ao Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="203"/>
+        <source>Não foi possível renovar o acesso ao Google.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="219"/>
+        <source>O Google não aceita mais o acesso do Take. Conecte a conta de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DriveConfig</name>
+    <message>
+        <location filename="../src/cloud/DriveConfig.cpp" line="15"/>
+        <source>Escolha a pasta do Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DriveDestination</name>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="41"/>
+        <source>Sem conexão com o Google Drive: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="45"/>
+        <source>Não há espaço livre no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="50"/>
+        <source>O Google Drive respondeu %1%2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="79"/>
+        <source>O Google Drive não devolveu o arquivo criado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="86"/>
+        <source>A sessão de envio expirou no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="91"/>
+        <source>O Google Drive recusou um pedaço; o envio continua de onde parou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="97"/>
+        <source>Faltam pedaços para concluir o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="163"/>
+        <source>O Google Drive não abriu a sessão de envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="195"/>
+        <source>Pedaço fora do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="225"/>
+        <source>O arquivo enviado sumiu do Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="246"/>
+        <source>O arquivo no Google Drive não confere com o local.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="287"/>
+        <source>A pasta escolhida não está mais no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DriveFolders</name>
+    <message>
+        <location filename="../src/cloud/DriveFolders.cpp" line="27"/>
+        <source>Sem conexão com o Google Drive: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveFolders.cpp" line="29"/>
+        <source>O Google Drive respondeu %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ErrorBanner</name>
     <message>
         <location filename="../qml/ErrorBanner.qml" line="33"/>
@@ -1431,6 +1993,27 @@
     <message>
         <location filename="../qml/ErrorBanner.qml" line="37"/>
         <source>Fechar aviso</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FileChunkReader</name>
+    <message>
+        <location filename="../src/cloud/FileChunkReader.cpp" line="54"/>
+        <source>Não foi possível ler %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/FileChunkReader.cpp" line="59"/>
+        <source>O arquivo %1 ficou menor do que era.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FileDigest</name>
+    <message>
+        <location filename="../src/cloud/FileDigest.cpp" line="49"/>
+        <source>Não foi possível ler %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1554,6 +2137,14 @@
     <message>
         <location filename="../qml/FooterBar.qml" line="141"/>
         <source>Fade to black</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>GoogleAppCredentials</name>
+    <message>
+        <location filename="../src/cloud/GoogleApp.cpp" line="45"/>
+        <source>Falta configurar o client ID do Google nesta versão do Take.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4106,6 +4697,165 @@
     </message>
 </context>
 <context>
+    <name>RecordingCloudCard</name>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="20"/>
+        <source>Enviar para a nuvem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="21"/>
+        <source>Cada gravação sobe sozinha para o seu armazenamento na nuvem depois que o arquivo fecha. A cópia no computador continua.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="25"/>
+        <source>Desligado: as gravações ficam só neste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="29"/>
+        <source>Esperando a transmissão terminar para enviar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="31"/>
+        <source>Envio pausado. Retome na fila de envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="32"/>
+        <source>Ligado: envia para o S3 (%1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="33"/>
+        <source>Ligado: envia para a pasta %1 do Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="39"/>
+        <source>Enviar as gravações para a nuvem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="40"/>
+        <source>Vale para este computador, não para o preset. O program sobe sempre; ISO e replay só com as opções das regras de envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="51"/>
+        <source>Destino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="59"/>
+        <source>S3 e compatíveis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudCard.qml" line="66"/>
+        <source>Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RecordingCloudQueueCard</name>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="20"/>
+        <source>Fila de envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="21"/>
+        <source>Nenhum arquivo na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="22"/>
+        <source>1 arquivo na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="23"/>
+        <source>%1 arquivos na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="32"/>
+        <source>Envio desligado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="34"/>
+        <source>Envio pausado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="35"/>
+        <source>Esperando a transmissão terminar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="36"/>
+        <source>Envia um arquivo por vez.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="45"/>
+        <source>Retomar envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="45"/>
+        <source>Pausar envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RecordingCloudRulesCard</name>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="14"/>
+        <source>Regras de envio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="15"/>
+        <source>A transmissão vem primeiro: o envio nunca disputa a internet com ela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="20"/>
+        <source>Enviar só quando a transmissão parar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="22"/>
+        <source>Recomendado. Com a transmissão no ar, o envio espera.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="23"/>
+        <source>Envia durante a transmissão. Use um limite de banda abaixo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="32"/>
+        <source>Enviar também os arquivos ISO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="33"/>
+        <source>Os arquivos do MultiCorder sobem depois que ele para. Ocupam bem mais espaço que o program.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingCloudRulesCard.qml" line="41"/>
+        <source>Enviar também os replays salvos</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RecordingDiskCard</name>
     <message>
         <location filename="../qml/RecordingDiskCard.qml" line="31"/>
@@ -4302,77 +5052,77 @@
 <context>
     <name>RecordingPage</name>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="49"/>
+        <location filename="../qml/RecordingPage.qml" line="50"/>
         <source>Gravação do program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="53"/>
+        <location filename="../qml/RecordingPage.qml" line="54"/>
         <source>Qualidade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="31"/>
+        <location filename="../qml/RecordingPage.qml" line="32"/>
         <source>Gravação e MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="39"/>
+        <location filename="../qml/RecordingPage.qml" line="40"/>
         <source>Grave o program (o que vai ao ar) e, se quiser, cada câmera em um arquivo separado para editar depois. Vale a partir da próxima gravação.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="54"/>
+        <location filename="../qml/RecordingPage.qml" line="55"/>
         <source>Ocupa %1 GB por hora de evento.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="59"/>
+        <location filename="../qml/RecordingPage.qml" line="60"/>
         <source>Alta · H.264 · 12 Mbps (recomendado)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="60"/>
+        <location filename="../qml/RecordingPage.qml" line="61"/>
         <source>Econômica · H.264 · 6 Mbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="61"/>
+        <location filename="../qml/RecordingPage.qml" line="62"/>
         <source>Alta eficiência · HEVC · 8 Mbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="62"/>
+        <location filename="../qml/RecordingPage.qml" line="63"/>
         <source>Edição · ProRes 422 Proxy · 45 Mbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="64"/>
+        <location filename="../qml/RecordingPage.qml" line="65"/>
         <source>Qualidade da gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="71"/>
+        <location filename="../qml/RecordingPage.qml" line="72"/>
         <source>Formato</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="72"/>
+        <location filename="../qml/RecordingPage.qml" line="73"/>
         <source>MP4 abre em qualquer computador e celular. MOV é melhor para editar no Final Cut ou DaVinci.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="73"/>
+        <location filename="../qml/RecordingPage.qml" line="74"/>
         <source>ProRes só grava em MOV.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="81"/>
+        <location filename="../qml/RecordingPage.qml" line="82"/>
         <source>MP4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingPage.qml" line="89"/>
+        <location filename="../qml/RecordingPage.qml" line="90"/>
         <source>MOV</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4638,6 +5388,77 @@
     <message>
         <location filename="../qml/RundownToggle.qml" line="15"/>
         <source>Avançar sozinho: quando a mídia de um item termina, o próximo do bloco vai ao ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>S3Config</name>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="123"/>
+        <source>Endereço do servidor inválido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="125"/>
+        <source>O endereço usa http, sem criptografia. Use https (http só para um servidor na rede local).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="127"/>
+        <source>Informe o balde (bucket).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="129"/>
+        <source>Informe a chave de acesso e o segredo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>S3Destination</name>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="40"/>
+        <source>Sem conexão com o servidor: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="43"/>
+        <source>O envio em partes expirou no servidor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="46"/>
+        <source>O servidor não tem todas as partes do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="50"/>
+        <source>O relógio deste computador está diferente do servidor; o Take ajustou e tenta de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="54"/>
+        <source>O servidor respondeu %1%2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="107"/>
+        <source>O servidor não abriu o envio em partes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="158"/>
+        <source>Pedaço fora das partes do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="174"/>
+        <source>Faltam partes para concluir o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="194"/>
+        <source>O arquivo no servidor não confere com o local.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6035,6 +6856,27 @@
     </message>
 </context>
 <context>
+    <name>UploadDispatcher</name>
+    <message>
+        <location filename="../src/cloud/UploadDispatcher.cpp" line="43"/>
+        <source>Destino de nuvem desconhecido: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>UploadRunner</name>
+    <message>
+        <location filename="../src/cloud/UploadRunner.cpp" line="56"/>
+        <source>O arquivo %1 não existe mais.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/UploadRunner.cpp" line="84"/>
+        <source>O arquivo %1 mudou durante o envio; o envio recomeça do zero.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>VideoProcessingCard</name>
     <message>
         <location filename="../qml/VideoProcessingCard.qml" line="13"/>
@@ -6659,86 +7501,106 @@
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="58"/>
-        <source>Input entrou no ar</source>
+        <source>Gravação enviada para a nuvem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="59"/>
-        <source>Quando um input vai para o program (Cut, Fade ou atalho).</source>
+        <source>Quando um arquivo gravado termina de subir para a nuvem e é conferido.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="63"/>
-        <source>Input no preview</source>
+        <source>Falha no envio para a nuvem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="64"/>
-        <source>Quando um input é colocado no preview.</source>
+        <source>Quando o envio de um arquivo gravado desiste depois das tentativas automáticas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="66"/>
-        <source>Input adicionado</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="67"/>
-        <source>Quando um input novo é criado no projeto.</source>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="68"/>
+        <source>Input entrou no ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="69"/>
-        <source>Input removido</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="70"/>
-        <source>Quando um input é excluído do projeto.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="72"/>
-        <source>Overlay ligado</source>
+        <source>Quando um input vai para o program (Cut, Fade ou atalho).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="73"/>
-        <source>Quando um overlay (1 a 4) entra na tela.</source>
+        <source>Input no preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="75"/>
-        <source>Overlay desligado</source>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="74"/>
+        <source>Quando um input é colocado no preview.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="76"/>
+        <source>Input adicionado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="77"/>
+        <source>Quando um input novo é criado no projeto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="79"/>
+        <source>Input removido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="80"/>
+        <source>Quando um input é excluído do projeto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="82"/>
+        <source>Overlay ligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="83"/>
+        <source>Quando um overlay (1 a 4) entra na tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="85"/>
+        <source>Overlay desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="86"/>
         <source>Quando um overlay sai da tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="95"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="105"/>
         <source>Hino ou estrofe mudou</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="96"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="106"/>
         <source>Quando o hinário troca de hino ou de estrofe.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="98"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="108"/>
         <source>Versículo mudou</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="99"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="109"/>
         <source>Quando a Bíblia mostra outra passagem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="78"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
         <source>Preset aberto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6748,37 +7610,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="79"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="89"/>
         <source>Quando um preset é carregado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="81"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="91"/>
         <source>Preset salvo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="82"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="92"/>
         <source>Quando o preset é salvo, manual ou automaticamente.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="84"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="94"/>
         <source>Take aberto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="85"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="95"/>
         <source>Quando o programa termina de iniciar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="87"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="97"/>
         <source>Alerta de desempenho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="98"/>
         <source>Quando quadros começam a ser perdidos ou a CPU passa de 90%.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7321,6 +8183,55 @@
     </message>
 </context>
 <context>
+    <name>take::CloudSettingsController</name>
+    <message>
+        <location filename="../src/cloud/CloudSettingsController.cpp" line="154"/>
+        <source>Conexão funcionando.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::CloudUploadController</name>
+    <message>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="128"/>
+        <source>Gravação enviada para a nuvem: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="134"/>
+        <source>Não foi possível enviar %1 para a nuvem: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::DriveAuth</name>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="103"/>
+        <source>Não foi possível abrir a porta local para a resposta do Google.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="122"/>
+        <source>Conta conectada. Pode fechar esta janela e voltar ao Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="133"/>
+        <source>A conexão com o Google não terminou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="197"/>
+        <source>O Google não concluiu a conexão. Tente de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="211"/>
+        <source>O Google recusou a conexão: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>take::Engine</name>
     <message>
         <location filename="../src/engine/Engine.h" line="322"/>
@@ -7575,17 +8486,17 @@
 <context>
     <name>take::MultiCorderController</name>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="142"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="143"/>
         <source>Nenhum input marcado para o MultiCorder. Marque os inputs em Ajustes › Gravação.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="234"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="240"/>
         <source>um input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="235"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="241"/>
         <source>MultiCorder: %1 não está gravando (%2).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7864,6 +8775,14 @@
     </message>
 </context>
 <context>
+    <name>take::S3Config</name>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="114"/>
+        <source>Sem preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>take::ShortcutController</name>
     <message>
         <location filename="../src/controllers/ShortcutController.cpp" line="243"/>
@@ -8030,7 +8949,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="244"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="253"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
     </message>

@@ -66,6 +66,8 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `stream.reconnecting` | Um destino parou de enviar depois de ter enviado (uma vez por queda). | `stalled_destinations` (quantos), `attempt` (quedas nesta transmissão) |
 | `recording.started` | A gravação começou. | `file`, `format` |
 | `recording.stopped` | A gravação terminou. | `file`, `duration_s`, `size_mb` (do primeiro arquivo, se existir) |
+| `recording.uploaded` | Um arquivo de gravação chegou à nuvem e foi conferido (program, ISO do MultiCorder ou replay salvo, conforme as regras de envio). | `file`, `kind` (`program`, `iso`, `replay`), `preset`, `size_bytes`, `size_mb`, `provider` (`s3`, `drive`); no S3 `bucket` e `key`; no Drive `folder`, `file_id` e `link` |
+| `recording.upload_failed` | O envio de um arquivo desistiu (credencial recusada, arquivo sumiu, tentativas automáticas esgotadas). "Tentar de novo" na fila envia outra vez. | `file`, `kind`, `preset`, `size_bytes`, `size_mb`, `provider`, `error` (no idioma do Take) |
 | `input.program` | Um input foi para o program (Cut, transição, atalho, API). | `input`, `previous`, `transition` (`cut`, `fade`, `merge`, `wipe`, `stinger`), `duration_ms` (0 no Cut; na T-bar, a duração configurada da transição) |
 | `input.preview` | Um input foi para o preview. | `input` |
 | `input.added` | Um input foi criado. | `input` |
@@ -80,8 +82,9 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `performance.warning` | CPU em 90% ou mais, ou quadros perdidos no render, por 3 s seguidos. Depois de avisar, só avisa de novo após 1 min estável. | `cpu_percent`, `gpu_percent` (`null` quando o motor não mede a GPU, como o libobs hoje), `fps`, `render_ms`, `lagged_frames` |
 
 `recording.started`/`recording.stopped` falam só da gravação do program. O MultiCorder (um
-arquivo por input) e o replay salvo não geram eventos de webhook: quem precisa deles acompanha
-pela API (eventos `multiCorder` e `replay`).
+arquivo por input) e o replay salvo não geram esses dois: quem precisa deles acompanha pela API
+(eventos `multiCorder` e `replay`). Já `recording.uploaded` e `recording.upload_failed` saem para
+os três quando o arquivo vai para a nuvem (`kind` diz qual).
 
 ### `watch_url` em `stream.started`
 

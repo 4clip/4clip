@@ -67,6 +67,15 @@ take_add_test(tst_multicorderedges)
 take_add_test(tst_replaycontroller)
 take_add_test(tst_performancetest)
 take_add_test(tst_draftpreview)
+take_add_test(tst_sigv4)
+take_add_test(tst_s3config)
+take_add_test(tst_s3upload)
+take_add_test(tst_uploadqueue)
+take_add_test(tst_bandwidthlimiter)
+take_add_test(tst_cloudupload)
+take_add_test(tst_driveupload)
+take_add_test(tst_cloudfeed)
+take_add_test(tst_cloudsettings)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

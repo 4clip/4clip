@@ -19,6 +19,9 @@ class ApiController;
 class AppPreferencesController;
 class AudioModel;
 class AudioSettingsController;
+class CloudClock;
+class CloudSettingsController;
+class CloudUploadController;
 class DisplayHost;
 class ThumbnailHost;
 class Engine;
@@ -77,6 +80,8 @@ class WorkspaceController;
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
 //   App.multiCorder / App.replay  MultiCorder (ISO por input) e replay (últimos segundos)
+//   App.cloudSettings / App.cloudUpload  envio para a nuvem: opções, destinos (S3, Google Drive)
+//                 e conta do Google; a fila de envio
 //   App.externalOutputs / App.multiview  saídas externas (telão, NDI) e multiview
 //   App.stats     FPS, render, CPU, GPU
 //   App.shortcuts atalhos de teclado e pads MIDI (gerais e do preset)
@@ -99,6 +104,8 @@ class AppController : public QObject
     Q_MOC_INCLUDE("AppPreferencesController.h")
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
+    Q_MOC_INCLUDE("CloudSettingsController.h")
+    Q_MOC_INCLUDE("CloudUploadController.h")
     Q_MOC_INCLUDE("VideoSettingsController.h")
     Q_MOC_INCLUDE("DisplayHost.h")
     Q_MOC_INCLUDE("ThumbnailHost.h")
@@ -155,6 +162,8 @@ class AppController : public QObject
     Q_PROPERTY(take::MultiCorderController *multiCorder READ multiCorder CONSTANT)
     Q_PROPERTY(take::ReplayController *replay READ replay CONSTANT)
     Q_PROPERTY(take::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
+    Q_PROPERTY(take::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
+    Q_PROPERTY(take::CloudUploadController *cloudUpload READ cloudUpload CONSTANT)
     Q_PROPERTY(take::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
     Q_PROPERTY(take::MultiviewController *multiview READ multiview CONSTANT)
     Q_PROPERTY(take::StreamingController *streaming READ streaming CONSTANT)
@@ -226,6 +235,8 @@ public:
     MultiCorderController *multiCorder() const { return m_multiCorder; }
     ReplayController *replay() const { return m_replay; }
     DraftPreviewController *draftPreview() const { return m_draftPreview; }
+    CloudSettingsController *cloudSettings() const { return m_cloudSettings; }
+    CloudUploadController *cloudUpload() const { return m_cloudUpload; }
     ExternalOutputController *externalOutputs() const { return m_externalOutputs; }
     MultiviewController *multiview() const { return m_multiview; }
     StreamingController *streaming() const { return m_streaming; }
@@ -277,6 +288,7 @@ private:
     void createExternalOutputs(Engine *engine);
     void createPlugins(Engine *engine);
     void createWebhooks(Engine *engine);
+    void createCloudUpload(Engine *engine);
     void createPreferences();
     void createPerformanceTest(Engine *engine);
     void createMidi();
@@ -299,6 +311,9 @@ private:
     MultiCorderController *m_multiCorder = nullptr;
     ReplayController *m_replay = nullptr;
     DraftPreviewController *m_draftPreview = nullptr;
+    std::unique_ptr<CloudClock> m_cloudClock;
+    CloudSettingsController *m_cloudSettings = nullptr;
+    CloudUploadController *m_cloudUpload = nullptr;
     ScreenList *m_screens = nullptr;
     ExternalOutputController *m_externalOutputs = nullptr;
     MultiviewController *m_multiview = nullptr;

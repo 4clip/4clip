@@ -8,12 +8,14 @@
 namespace take {
 
 class ApiState;
+class CloudUploadController;
+class CloudWebhookEvents;
 class InputModel;
 class SwitcherController;
 class SwitcherWebhookEvents;
 
 // Todos os eventos de webhook que o Take detecta, num sinal só. Cada área tem a sua peça
-// (switcher pelo ApiState, saídas, projeto e sistema); evento novo entra na peça da área e
+// (switcher pelo ApiState, saídas, projeto e sistema, nuvem); evento novo entra na peça da área e
 // no catálogo (WebhookEvents).
 class WebhookEventSource : public QObject
 {
@@ -27,6 +29,7 @@ public:
         const SwitcherController *switcher = nullptr;
         OutputWebhookEvents::Parts output;
         SystemWebhookEvents::Parts system;
+        CloudUploadController *cloud = nullptr; // opcional: recording.uploaded e upload_failed
     };
 
     explicit WebhookEventSource(Parts parts, QObject *parent = nullptr);
@@ -44,6 +47,7 @@ private:
     SwitcherWebhookEvents *m_switcher = nullptr;
     OutputWebhookEvents *m_output = nullptr;
     SystemWebhookEvents *m_system = nullptr;
+    CloudWebhookEvents *m_cloud = nullptr;
 };
 
 } // namespace take

@@ -6,6 +6,7 @@
 #include "RecordingController.h"
 
 #include <algorithm>
+#include <utility>
 
 namespace take {
 
@@ -152,6 +153,9 @@ void MultiCorderController::begin()
     m_names.clear();
     for (InputId id : marked)
         m_names.insert(id, m_inputs->find(id)->name);
+    m_files.clear();
+    for (const IsoTarget &file : files)
+        m_files.append(file.path);
     m_engine->startIsoRecording(files, m_recording->isoEncoding());
 }
 
@@ -223,6 +227,8 @@ void MultiCorderController::applyState(bool active)
     }
     emit activeChanged();
     emit timeChanged();
+    if (!active && !m_files.isEmpty())
+        emit recorded(std::exchange(m_files, {}));
 }
 
 // O nome é o do input quando o MultiCorder começou: apagado (ou com o id já reaproveitado por
