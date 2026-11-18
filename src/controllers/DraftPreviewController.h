@@ -1,0 +1,110 @@
+#pragma once
+
+#include "DraftPreview.h"
+#include "Engine.h"
+
+#include <QObject>
+#include <QPointer>
+#include <QTimer>
+#include <QVariantMap>
+#include <QtQml/qqmlregistration.h>
+
+#include <optional>
+
+namespace take {
+
+class InputModel;
+
+// Prévia ao vivo do diálogo "Adicionar input". O QML manda o rascunho a cada mudança (show) e
+// chama clear ao fechar, cancelar ou adicionar. Regras:
+//   - só um rascunho por vez: o motor tem no máximo uma fonte de prévia;
+//   - debounce: o motor só recebe o rascunho depois de `debounceMs` sem mudanças, e só se a
+//     fonte mudou (nome, aba e "mandar para o preview" não recriam a prévia);
+//   - validação na hora: sem nada escolhido, arquivo inexistente, tipo sem prévia ou motor sem
+//     prévia, a fonte anterior é solta e o motor não cria outra (o aviso vai em `problem`);
+//   - aparelho já em uso: uma câmera que já é input do projeto não abre segunda sessão; a
+//     prévia mostra a miniatura daquele input (Sharing, `sharedInput`);
+//   - limpeza garantida: clear e o destrutor soltam a fonte (a câmera desliga).
+class DraftPreviewController : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+    QML_UNCREATABLE("Criado pelo App")
+    Q_MOC_INCLUDE("InputModel.h")
+
+    Q_PROPERTY(take::DraftPreviewController::Status status READ status NOTIFY statusChanged)
+    // Aviso do rascunho em Problem (vazio nos outros estados).
+    Q_PROPERTY(QString problem READ problem NOTIFY statusChanged)
+    Q_PROPERTY(take::DraftPreviewController::Feed feed READ feed NOTIFY statusChanged)
+    // Em Sharing: o input do projeto que já usa o aparelho (NoInput nos outros estados).
+    Q_PROPERTY(int sharedInput READ sharedInput NOTIFY statusChanged)
+    Q_PROPERTY(QString sharedName READ sharedName NOTIFY statusChanged)
+    // O rascunho tem linha do tempo (vídeo): o diálogo mostra os controles de reprodução.
+    Q_PROPERTY(bool timeline READ timeline NOTIFY statusChanged)
+
+public:
+    enum Status {
+        Empty,       // nada escolhido (ou diálogo fechado)
+        Pending,     // fonte nova a caminho do motor (debounce)
+        Showing,     // o motor mostra a prévia (VideoTarget.Draft)
+        Problem,     // escolhido, mas não abre: `problem` diz por quê
+        Unsupported, // tipo sem prévia ao vivo, ou motor sem prévia
+        Sharing,     // aparelho já é o input `sharedInput`: mostra a miniatura dele
+    };
+    Q_ENUM(Status)
+
+    // DraftPreview::Feed para o QML (escolhe o cabeçalho da prévia).
+    enum Feed { CaptureFeed, FileFeed, GeneratedFeed };
+    Q_ENUM(Feed)
+
+    static constexpr int DefaultDebounceMs = 300;
+
+    DraftPreviewController(Engine *engine, const InputModel *inputs, QObject *parent = nullptr,
+                           int debounceMs = DefaultDebounceMs);
+    ~DraftPreviewController() override;
+
+    Status status() const { return m_state.status; }
+    QString problem() const { return m_state.problem; }
+    Feed feed() const;
+    int sharedInput() const { return m_state.sharedInput; }
+    QString sharedName() const;
+    bool timeline() const;
+
+    // Rascunho no formato do InputDraft (o mesmo de App.inputLibrary.add).
+    Q_INVOKABLE void show(const QVariantMap &draft);
+    Q_INVOKABLE void clear();
+
+    // Idioma trocado: refaz o aviso com o rascunho atual.
+    void retranslate();
+
+signals:
+    void statusChanged();
+
+private:
+    struct State
+    {
+        Status status = Empty;
+        QString problem;
+        InputId sharedInput = NoInput;
+        InputKind::Value kind = InputKind::Camera;
+        bool operator==(const State &) const = default;
+    };
+
+    void evaluate();
+    void holdBack(const State &state);
+    void schedule();
+    InputId sharedInputFor(const Input &draft) const;
+    void pushToEngine();
+    void dropEngineSource();
+    void setState(const State &state);
+    State stateWith(Status status, const QString &problem = {}) const;
+
+    QPointer<Engine> m_engine;
+    QPointer<const InputModel> m_inputs;
+    QTimer m_debounce;
+    std::optional<Input> m_draft;   // o último rascunho recebido (sem ele: diálogo fechado)
+    std::optional<Input> m_onEngine; // a fonte que o motor mostra agora
+    State m_state;
+};
+
+} // namespace take

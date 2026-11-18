@@ -38,6 +38,7 @@ SystemWebhookEvents::SystemWebhookEvents(Parts parts, QObject *parent)
     , m_inputs(parts.inputs)
     , m_projectName(std::move(parts.projectName))
     , m_takeVersion(std::move(parts.takeVersion))
+    , m_benchmarking(std::move(parts.benchmarking))
 {
     Q_ASSERT(parts.engine && m_presets && m_stats && m_inputs && m_projectName);
     connect(m_presets, &PresetsController::opened, this, &SystemWebhookEvents::onOpened);
@@ -68,6 +69,10 @@ void SystemWebhookEvents::onStats()
 {
     const PerformanceSample sample {
         m_stats->fps(), m_stats->renderMs(), m_stats->cpu(), m_stats->gpu(), m_laggedFrames};
+    if (m_benchmarking && m_benchmarking()) {
+        m_alarm.ignore(sample);
+        return;
+    }
     if (!m_alarm.add(sample))
         return;
     emit occurred(QStringLiteral("performance.warning"),

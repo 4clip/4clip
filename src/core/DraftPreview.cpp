@@ -1,0 +1,100 @@
+#include "DraftPreview.h"
+
+#include "InputCatalog.h"
+#include "InputDraft.h"
+
+namespace take {
+namespace DraftPreview {
+
+namespace {
+
+QString setting(const Input &draft, const char *key)
+{
+    return draft.settings.value(QString::fromLatin1(key)).toString();
+}
+
+bool usesFile(InputKind::Value kind)
+{
+    return kind == InputKind::Image || kind == InputKind::Video || kind == InputKind::Slides;
+}
+
+// Se o operador já escolheu de onde vem a imagem do input.
+bool hasSource(const Input &draft)
+{
+    switch (draft.kind) {
+    case InputKind::Camera: return !setting(draft, "device").isEmpty();
+    case InputKind::Screen: return !setting(draft, "display").isEmpty();
+    case InputKind::List: return !draft.settings.value(QStringLiteral("items")).toList().isEmpty();
+    case InputKind::Title: return !draft.slide.isEmpty();
+    default: return usesFile(draft.kind) && !setting(draft, "file").isEmpty();
+    }
+}
+
+bool hasLivePreview(InputKind::Value kind)
+{
+    return kind != InputKind::Plugin && InputCatalog::isAvailable(kind);
+}
+
+// Aparelho que só aceita uma sessão de captura por vez (chave em Input::settings), ou vazio.
+QString exclusiveDeviceKey(InputKind::Value kind)
+{
+    return kind == InputKind::Camera ? QStringLiteral("device") : QString();
+}
+
+} // namespace
+
+Check check(const Input &draft)
+{
+    if (!hasLivePreview(draft.kind))
+        return {Status::Unsupported, {}};
+    if (!hasSource(draft))
+        return {Status::Empty, {}};
+    const QString problem = InputDraft::validateSource(draft);
+    return problem.isEmpty() ? Check{Status::Ready, {}} : Check{Status::Problem, problem};
+}
+
+Feed feedOf(InputKind::Value kind)
+{
+    switch (kind) {
+    case InputKind::Camera:
+    case InputKind::Screen:
+    case InputKind::Network: return Feed::Capture;
+    case InputKind::Image:
+    case InputKind::Video: return Feed::File;
+    default: return Feed::Generated;
+    }
+}
+
+InputId sharedCapture(const Input &draft, const QList<Input> &inputs)
+{
+    const QString key = exclusiveDeviceKey(draft.kind);
+    const QString device = draft.settings.value(key).toString();
+    if (key.isEmpty() || device.isEmpty())
+        return NoInput;
+    for (const Input &input : inputs) {
+        if (input.kind == draft.kind && input.settings.value(key).toString() == device)
+            return input.id;
+    }
+    return NoInput;
+}
+
+Input sourceOf(const Input &draft)
+{
+    Input source;
+    source.kind = draft.kind;
+    source.name = InputKind::displayName(draft.kind);
+    source.detail = draft.detail;
+    source.slide = draft.slide;
+    source.settings = draft.settings;
+    source.muted = true;
+    return source;
+}
+
+bool sameSource(const Input &a, const Input &b)
+{
+    return a.kind == b.kind && a.settings == b.settings && a.slide.title == b.slide.title
+           && a.slide.body == b.slide.body;
+}
+
+} // namespace DraftPreview
+} // namespace take

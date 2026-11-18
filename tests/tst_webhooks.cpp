@@ -366,6 +366,17 @@ private slots:
         QVERIFY(!alarm.add({30.0, 10.0, 20.0, 20.0, 14}));
         QVERIFY(alarm.add({30.0, 10.0, 20.0, 20.0, 20}));
     }
+
+    void ignoredSamplesRebaseTheLaggedFrames()
+    {
+        PerformanceAlarm alarm;
+        QVERIFY(!alarm.add({30.0, 10.0, 20.0, 20.0, 5}));
+        alarm.ignore({30.0, 10.0, 95.0, 20.0, 40});
+        alarm.ignore({30.0, 10.0, 95.0, 20.0, 80});
+        // De volta ao normal: os 75 atrasados do momento ignorado não contam.
+        for (int i = 0; i < PerformanceAlarm::BadSamplesToWarn; ++i)
+            QVERIFY(!alarm.add({30.0, 10.0, 20.0, 20.0, 80}));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestWebhooks)

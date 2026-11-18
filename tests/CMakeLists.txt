@@ -63,6 +63,8 @@ take_add_test(tst_pluginwebhooks)
 take_add_test(tst_multicorder)
 take_add_test(tst_multicorderedges)
 take_add_test(tst_replaycontroller)
+take_add_test(tst_performancetest)
+take_add_test(tst_draftpreview)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller
@@ -87,6 +89,27 @@ if(TAKE_WITH_LIBOBS)
     add_test(NAME tst_obscaptures COMMAND tst_obscaptures)
     # CFFIXED_USER_HOME: as pastas "do usuário" (configuração dos módulos da libobs) ficam no build.
     set_tests_properties(tst_obscaptures PROPERTIES TIMEOUT 120 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Prévia do "Adicionar input" com a libobs de verdade (mesmo empacotamento do anterior).
+    qt_add_executable(tst_obsdraftpreview MACOSX_BUNDLE tst_obsdraftpreview.cpp)
+    target_link_libraries(tst_obsdraftpreview PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsdraftpreview)
+    # Vídeo curto (azul, com som) para o caso de vídeo e o de isolamento do áudio.
+    target_compile_definitions(tst_obsdraftpreview PRIVATE
+        TAKE_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
+    take_bundle_libobs(tst_obsdraftpreview)
+    add_test(NAME tst_obsdraftpreview COMMAND tst_obsdraftpreview)
+    set_tests_properties(tst_obsdraftpreview PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Teste de desempenho com a libobs de verdade: um formato curto, mede e solta tudo.
+    qt_add_executable(tst_obsperformance MACOSX_BUNDLE tst_obsperformance.cpp)
+    target_link_libraries(tst_obsperformance PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsperformance)
+    take_bundle_libobs(tst_obsperformance)
+    add_test(NAME tst_obsperformance COMMAND tst_obsperformance)
+    set_tests_properties(tst_obsperformance PROPERTIES TIMEOUT 90 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     foreach(helper IN LISTS TAKE_OBS_HELPERS)

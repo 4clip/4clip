@@ -22,6 +22,9 @@ QVariantMap fromInput(const Input &input);
 
 // Vazio quando o input pode ser criado; senão, o motivo em português para o operador.
 QString validate(const Input &input);
+// Como validate, sem a regra do nome: só se a fonte escolhida abre (a prévia do diálogo aparece
+// antes de o operador digitar um nome).
+QString validateSource(const Input &input);
 
 // Nome padrão quando o operador não digita um: "Câmera 2", "Imagem 1"...
 QString defaultName(InputKind::Value kind, int sequence);

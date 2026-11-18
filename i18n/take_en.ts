@@ -27,53 +27,53 @@
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="75"/>
-        <location filename="../qml/AddInputDialog.qml" line="214"/>
+        <location filename="../qml/AddInputDialog.qml" line="96"/>
+        <location filename="../qml/AddInputDialog.qml" line="234"/>
         <source>Adicionar input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="95"/>
+        <location filename="../qml/AddInputDialog.qml" line="116"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="155"/>
+        <location filename="../qml/AddInputDialog.qml" line="175"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="156"/>
+        <location filename="../qml/AddInputDialog.qml" line="176"/>
         <source>Aparece na grade e no controle remoto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="166"/>
+        <location filename="../qml/AddInputDialog.qml" line="186"/>
         <source>Adicionar à aba</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="170"/>
+        <location filename="../qml/AddInputDialog.qml" line="190"/>
         <source>Só em Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="178"/>
+        <location filename="../qml/AddInputDialog.qml" line="198"/>
         <source>Mandar direto para o preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="179"/>
+        <location filename="../qml/AddInputDialog.qml" line="199"/>
         <source>Fica pronto para o próximo corte.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="201"/>
+        <location filename="../qml/AddInputDialog.qml" line="221"/>
         <source>Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="209"/>
+        <location filename="../qml/AddInputDialog.qml" line="229"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1072,6 +1072,121 @@
     </message>
 </context>
 <context>
+    <name>ComputerImpactCard</name>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="17"/>
+        <source>Folga confortável para o evento inteiro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="18"/>
+        <source>Ok, mas evite adicionar muitos efeitos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="19"/>
+        <source>No limite: risco de quadros perdidos ao vivo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="26"/>
+        <source>Impacto no computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="33"/>
+        <source>Este projeto usa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="42"/>
+        <location filename="../qml/ComputerImpactCard.qml" line="93"/>
+        <source>~%1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="42"/>
+        <location filename="../qml/ComputerImpactCard.qml" line="93"/>
+        <source>—</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="50"/>
+        <source>da GPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="65"/>
+        <source>Uso estimado da GPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="81"/>
+        <source>Faça o teste de desempenho para estimar a GPU e a CPU deste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="93"/>
+        <source>CPU extra estimada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="94"/>
+        <source>Inputs no projeto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="95"/>
+        <source>Câmeras no projeto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="97"/>
+        <source>Transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="98"/>
+        <source>Nenhum destino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="99"/>
+        <source>1 destino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="100"/>
+        <source>%1 destinos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="102"/>
+        <source>Gravação + ISO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="102"/>
+        <source>1 + %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="104"/>
+        <source>Disco por hora</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="105"/>
+        <source>~%1 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerImpactCard.qml" line="111"/>
+        <source>Estimativa baseada no último teste de desempenho deste computador. Muda conforme o formato escolhido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ConfirmDialog</name>
     <message>
         <location filename="../qml/ConfirmDialog.qml" line="13"/>
@@ -1163,15 +1278,63 @@
 <context>
     <name>DraftPreview</name>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="63"/>
-        <source>%1
-
-O quadro ao vivo aparece no cartão depois de adicionar.</source>
+        <location filename="../qml/DraftPreview.qml" line="36"/>
+        <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="64"/>
+        <location filename="../qml/DraftPreview.qml" line="36"/>
+        <source>PREVIEW AO VIVO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="45"/>
+        <source>Sem sinal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="47"/>
+        <source>Recebendo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="48"/>
+        <source>Só aqui, não vai ao ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="80"/>
+        <source>Sem imagem do input %1 agora.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="81"/>
+        <source>Preparando a prévia…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="83"/>
+        <source>A prévia aparece no cartão depois de adicionar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="84"/>
         <source>Escolha a fonte ao lado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="96"/>
+        <source>Esta câmera já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="113"/>
+        <source>Pausar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="117"/>
+        <source>Voltar ao ponto de entrada</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3072,6 +3235,99 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/OutputsPage.qml" line="79"/>
         <source>Tela cheia ocupa o monitor inteiro (o cursor some). Para sair dela sem mouse, desative aqui, use o botão Tela cheia do rodapé ou aperte Esc na saída.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PerformanceTestCard</name>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="19"/>
+        <source>Com muita folga</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="20"/>
+        <source>Com folga</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="21"/>
+        <source>Aguenta, sem sobra</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="22"/>
+        <source>Não recomendado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="25"/>
+        <source>Pare a gravação, a transmissão, o MultiCorder, o telão e as saídas externas para testar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="26"/>
+        <source>Desligue o replay (Configurações › Gravação) para testar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="29"/>
+        <source>Teste de desempenho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="30"/>
+        <source>Renderiza cenas de exemplo por 30 segundos e diz quais formatos este computador aguenta com folga.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="79"/>
+        <source>Estimado pela taxa do program e sem medir a codificação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="80"/>
+        <source>Estimado: o teste roda na taxa do program.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="81"/>
+        <source>Sem medir a codificação: o encoder da gravação não ligou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="90"/>
+        <source>Último teste: %1 às %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="110"/>
+        <source>Andamento do teste de desempenho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="121"/>
+        <source>Testando %1… 1 s restante</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="122"/>
+        <source>Testando %1… %2 s restantes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="133"/>
+        <source>Cancelar teste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="133"/>
+        <source>Testar desempenho (30 s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PerformanceTestCard.qml" line="149"/>
+        <source>Faça fora do horário do evento: a imagem do program pode travar durante o teste.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5068,57 +5324,57 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="144"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="151"/>
         <source>Encoder de vídeo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="147"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="154"/>
         <source>Hardware · Apple VideoToolbox (recomendado)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="148"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="155"/>
         <source>Software · x264 (usa mais CPU)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="150"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="157"/>
         <source>Encoder do destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="157"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="164"/>
         <source>Áudio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="160"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="167"/>
         <source>AAC · 128 kbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="161"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="168"/>
         <source>AAC · 160 kbps (padrão)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="162"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="169"/>
         <source>AAC · 256 kbps (louvor com banda)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="164"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="171"/>
         <source>Áudio do destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="177"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="184"/>
         <source>Pronto para transmitir.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="187"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="194"/>
         <source>Testar conexão</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5213,6 +5469,29 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <location filename="../qml/StreamQualityChoice.qml" line="23"/>
         <source>480p · 1,5 Mbps</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamWatchUrlField</name>
+    <message>
+        <location filename="../qml/StreamWatchUrlField.qml" line="15"/>
+        <source>Endereço público da transmissão</source>
+        <translation>Public stream address</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamWatchUrlField.qml" line="16"/>
+        <source>Opcional. É o endereço onde as pessoas assistem, como a página do canal ou do vídeo. O site da igreja recebe esse endereço quando a transmissão começa (webhook stream.started, campo watch_url).</source>
+        <translation>Optional. The address where people watch, such as the channel or video page. The church website receives this address when the stream starts (stream.started webhook, watch_url field).</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamWatchUrlField.qml" line="17"/>
+        <source>Use um endereço que comece com http:// ou https://. O endereço anterior continua valendo.</source>
+        <translation>Use an address that starts with http:// or https://. The previous address is still in effect.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamWatchUrlField.qml" line="26"/>
+        <source>Endereço público do destino %1</source>
+        <translation>Public address of destination %1</translation>
     </message>
 </context>
 <context>
@@ -5471,29 +5750,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../qml/TransitionPanel.qml" line="28"/>
-<context>
-    <name>StreamWatchUrlField</name>
-    <message>
-        <location filename="../qml/StreamWatchUrlField.qml" line="15"/>
-        <source>Endereço público da transmissão</source>
-        <translation>Public stream address</translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamWatchUrlField.qml" line="16"/>
-        <source>Opcional. É o endereço onde as pessoas assistem, como a página do canal ou do vídeo. O site da igreja recebe esse endereço quando a transmissão começa (webhook stream.started, campo watch_url).</source>
-        <translation>Optional. The address where people watch, such as the channel or video page. The church website receives this address when the stream starts (stream.started webhook, watch_url field).</translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamWatchUrlField.qml" line="17"/>
-        <source>Use um endereço que comece com http:// ou https://. O endereço anterior continua valendo.</source>
-        <translation>Use an address that starts with http:// or https://. The previous address is still in effect.</translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamWatchUrlField.qml" line="26"/>
-        <source>Endereço público do destino %1</source>
-        <translation>Public address of destination %1</translation>
-    </message>
-</context>
         <source>CUT</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5689,95 +5945,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/TriggersTab.qml" line="123"/>
         <source>+ Adicionar gatilho</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>VideoPerformancePanel</name>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="20"/>
-        <source>Impacto no computador</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="33"/>
-        <source>Este projeto usa</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="39"/>
-        <source>— da GPU</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="52"/>
-        <source>Uso estimado da GPU</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="54"/>
-        <source>CPU estimada</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="54"/>
-        <location filename="../qml/VideoPerformancePanel.qml" line="55"/>
-        <source>—</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="55"/>
-        <source>Disco por hora</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="58"/>
-        <source>Inputs no projeto</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="60"/>
-        <source>Transmissão</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="61"/>
-        <source>Nenhum destino</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="62"/>
-        <source>1 destino</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="63"/>
-        <source>%1 destinos</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="68"/>
-        <source>A estimativa de GPU, CPU e disco chega com o teste de desempenho.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="81"/>
-        <source>Teste de desempenho</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="82"/>
-        <source>Renderiza cenas de exemplo por 30 segundos e diz quais formatos este computador aguenta com folga.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="90"/>
-        <source>Testar desempenho (30 s)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoPerformancePanel.qml" line="94"/>
-        <source>Chega com o teste de desempenho. Faça fora do horário do evento: a imagem do program pode travar durante o teste.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7008,7 +7175,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="110"/>
+        <location filename="../src/main.cpp" line="112"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7070,8 +7237,13 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="309"/>
+        <location filename="../src/engine/Engine.h" line="322"/>
         <source>Este motor não guarda replay.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/engine/Engine.h" line="335"/>
+        <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7158,6 +7330,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
     <message>
         <location filename="../src/core/InputDraft.cpp" line="65"/>
+        <location filename="../src/core/InputDraft.cpp" line="85"/>
         <source>Arquivo não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7172,32 +7345,32 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="127"/>
+        <location filename="../src/core/InputDraft.cpp" line="159"/>
         <source>Dê um nome ao input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="131"/>
+        <location filename="../src/core/InputDraft.cpp" line="93"/>
         <source>Escolha uma câmera.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="133"/>
+        <location filename="../src/core/InputDraft.cpp" line="95"/>
         <source>Escolha a tela que será capturada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="136"/>
+        <location filename="../src/core/InputDraft.cpp" line="84"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="142"/>
+        <location filename="../src/core/InputDraft.cpp" line="104"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="144"/>
+        <location filename="../src/core/InputDraft.cpp" line="106"/>
         <source>Input de plugin sem plugin ou tipo definido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7360,6 +7533,14 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <location filename="../src/presets/PresetFiles.cpp" line="140"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::PresetLinkController</name>
+    <message>
+        <location filename="../src/controllers/PresetLinkController.cpp" line="62"/>
+        <source>O Take está no ar: o link não trocou o preset para “%1”. Para trocar, abra-o pela tela de presets.</source>
+        <translation>Take is on air: the link did not switch the preset to “%1”. To switch, open it from the presets screen.</translation>
     </message>
 </context>
 <context>
@@ -7535,14 +7716,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
         <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
         <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
         <translation type="unfinished"></translation>
-<context>
-    <name>take::PresetLinkController</name>
-    <message>
-        <location filename="../src/controllers/PresetLinkController.cpp" line="62"/>
-        <source>O Take está no ar: o link não trocou o preset para “%1”. Para trocar, abra-o pela tela de presets.</source>
-        <translation>Take is on air: the link did not switch the preset to “%1”. To switch, open it from the presets screen.</translation>
-    </message>
-</context>
     </message>
     <message>
         <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
@@ -7730,43 +7903,43 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::SimulatedEngine</name>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="47"/>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="53"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="49"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="55"/>
         <source>Simulado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="98"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="100"/>
         <source>Câmera simulada 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="99"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="101"/>
         <source>Câmera simulada 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="101"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="103"/>
         <source>Tela simulada (1920×1080)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="109"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="111"/>
         <source>Alto-falantes simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="110"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="112"/>
         <source>Fones simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="193"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="195"/>
         <source>o input foi apagado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="223"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="244"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7787,12 +7960,12 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::StreamDestination</name>
     <message>
-        <location filename="../src/core/StreamDestination.cpp" line="94"/>
+        <location filename="../src/core/StreamDestination.cpp" line="95"/>
         <source>Informe a URL do servidor, começando com rtmp:// ou rtmps://.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/StreamDestination.cpp" line="96"/>
+        <location filename="../src/core/StreamDestination.cpp" line="97"/>
         <source>Falta a chave de transmissão.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7800,27 +7973,27 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::StreamingController</name>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="116"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="124"/>
         <source>%1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="122"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="130"/>
         <source>Nenhum destino de transmissão ligado. Configure em Ajustes › Transmissão.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="138"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="146"/>
         <source>YouTube</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="139"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="147"/>
         <source>Facebook Live</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="140"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="148"/>
         <source>RTMP personalizado</source>
         <translation type="unfinished"></translation>
     </message>

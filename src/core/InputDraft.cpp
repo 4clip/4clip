@@ -77,6 +77,38 @@ QString validateSlides(const Input &input)
     return {};
 }
 
+QString validateFile(const Input &input)
+{
+    const QString file = setting(input, "file");
+    if (file.isEmpty())
+        return tr("Escolha um arquivo que exista neste computador.");
+    return QFileInfo::exists(file) ? QString() : tr("Arquivo não encontrado: %1").arg(QFileInfo(file).fileName());
+}
+
+// De onde vem a imagem: câmera, tela, arquivo, lista, texto ou plugin (sem a regra do nome).
+QString sourceProblem(const Input &input)
+{
+    switch (input.kind) {
+    case InputKind::Camera:
+        return setting(input, "device").isEmpty() ? tr("Escolha uma câmera.") : QString();
+    case InputKind::Screen:
+        return setting(input, "display").isEmpty() ? tr("Escolha a tela que será capturada.") : QString();
+    case InputKind::Image:
+    case InputKind::Video:
+        return validateFile(input);
+    case InputKind::List:
+        return validateList(input);
+    case InputKind::Slides:
+        return validateSlides(input);
+    case InputKind::Title:
+        return input.slide.isEmpty() ? tr("Escreva o texto que vai aparecer na tela.") : QString();
+    case InputKind::Plugin:
+        return PluginInput::isValid(input) ? QString() : tr("Input de plugin sem plugin ou tipo definido.");
+    default:
+        return {};
+    }
+}
+
 } // namespace
 
 Input toInput(const QVariantMap &draft, InputId id)
@@ -125,26 +157,14 @@ QString validate(const Input &input)
         return InputCatalog::info(input.kind).unavailableReason;
     if (input.name.isEmpty())
         return tr("Dê um nome ao input.");
+    return sourceProblem(input);
+}
 
-    switch (input.kind) {
-    case InputKind::Camera:
-        return setting(input, "device").isEmpty() ? tr("Escolha uma câmera.") : QString();
-    case InputKind::Screen:
-        return setting(input, "display").isEmpty() ? tr("Escolha a tela que será capturada.") : QString();
-    case InputKind::Image:
-    case InputKind::Video:
-        return fileExists(input) ? QString() : tr("Escolha um arquivo que exista neste computador.");
-    case InputKind::List:
-        return validateList(input);
-    case InputKind::Slides:
-        return validateSlides(input);
-    case InputKind::Title:
-        return input.slide.isEmpty() ? tr("Escreva o texto que vai aparecer na tela.") : QString();
-    case InputKind::Plugin:
-        return PluginInput::isValid(input) ? QString() : tr("Input de plugin sem plugin ou tipo definido.");
-    default:
-        return {};
-    }
+QString validateSource(const Input &input)
+{
+    if (!InputCatalog::isAvailable(input.kind))
+        return InputCatalog::info(input.kind).unavailableReason;
+    return sourceProblem(input);
 }
 
 QString defaultName(InputKind::Value kind, int sequence)

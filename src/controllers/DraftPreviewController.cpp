@@ -1,0 +1,160 @@
+#include "DraftPreviewController.h"
+
+#include "InputDraft.h"
+#include "InputModel.h"
+#include "Logging.h"
+
+namespace take {
+
+namespace {
+
+// Estados da regra que não chegam ao motor (Ready vira Pending/Showing no controlador).
+DraftPreviewController::Status statusFor(DraftPreview::Status status)
+{
+    switch (status) {
+    case DraftPreview::Status::Problem: return DraftPreviewController::Problem;
+    case DraftPreview::Status::Unsupported: return DraftPreviewController::Unsupported;
+    case DraftPreview::Status::Empty:
+    case DraftPreview::Status::Ready: return DraftPreviewController::Empty;
+    }
+    return DraftPreviewController::Empty;
+}
+
+} // namespace
+
+DraftPreviewController::DraftPreviewController(Engine *engine, const InputModel *inputs, QObject *parent,
+                                               int debounceMs)
+    : QObject(parent)
+    , m_engine(engine)
+    , m_inputs(inputs)
+{
+    Q_ASSERT(engine);
+    m_debounce.setSingleShot(true);
+    m_debounce.setInterval(debounceMs);
+    connect(&m_debounce, &QTimer::timeout, this, &DraftPreviewController::pushToEngine);
+}
+
+DraftPreviewController::~DraftPreviewController()
+{
+    dropEngineSource();
+}
+
+DraftPreviewController::Feed DraftPreviewController::feed() const
+{
+    switch (DraftPreview::feedOf(m_state.kind)) {
+    case DraftPreview::Feed::Capture: return CaptureFeed;
+    case DraftPreview::Feed::File: return FileFeed;
+    case DraftPreview::Feed::Generated: return GeneratedFeed;
+    }
+    return GeneratedFeed;
+}
+
+QString DraftPreviewController::sharedName() const
+{
+    const Input *input = m_inputs ? m_inputs->find(m_state.sharedInput) : nullptr;
+    return input ? input->name : QString();
+}
+
+bool DraftPreviewController::timeline() const
+{
+    return m_state.kind == InputKind::Video;
+}
+
+void DraftPreviewController::show(const QVariantMap &draft)
+{
+    m_draft = DraftPreview::sourceOf(InputDraft::toInput(draft, NoInput));
+    evaluate();
+}
+
+void DraftPreviewController::clear()
+{
+    m_draft.reset();
+    m_debounce.stop();
+    dropEngineSource();
+    setState(stateWith(Empty));
+}
+
+void DraftPreviewController::retranslate()
+{
+    if (m_draft)
+        evaluate();
+}
+
+void DraftPreviewController::evaluate()
+{
+    const DraftPreview::Check check = DraftPreview::check(*m_draft);
+    if (check.status != DraftPreview::Status::Ready) {
+        holdBack(stateWith(statusFor(check.status), check.problem));
+        return;
+    }
+    if (const InputId shared = sharedInputFor(*m_draft); shared != NoInput) {
+        State state = stateWith(Sharing);
+        state.sharedInput = shared;
+        holdBack(state);
+        return;
+    }
+    if (!m_engine || !m_engine->supportsDraftPreview()) {
+        holdBack(stateWith(Unsupported));
+        return;
+    }
+    schedule();
+}
+
+// Não há fonte a mostrar: a anterior sai na hora (sem esperar o debounce).
+void DraftPreviewController::holdBack(const State &state)
+{
+    m_debounce.stop();
+    dropEngineSource();
+    setState(state);
+}
+
+void DraftPreviewController::schedule()
+{
+    if (m_onEngine && DraftPreview::sameSource(*m_onEngine, *m_draft)) {
+        m_debounce.stop(); // voltou ao que já está na tela: nada a refazer
+        setState(stateWith(Showing));
+        return;
+    }
+    m_debounce.start();
+    setState(stateWith(Pending));
+}
+
+InputId DraftPreviewController::sharedInputFor(const Input &draft) const
+{
+    return m_inputs ? DraftPreview::sharedCapture(draft, m_inputs->inputs()) : NoInput;
+}
+
+void DraftPreviewController::pushToEngine()
+{
+    if (!m_draft || !m_engine)
+        return;
+    qCDebug(lcApp) << "Prévia do rascunho:" << InputKind::displayName(m_draft->kind);
+    m_engine->setDraftPreview(*m_draft);
+    m_onEngine = m_draft;
+    setState(stateWith(Showing));
+}
+
+void DraftPreviewController::dropEngineSource()
+{
+    if (!m_onEngine)
+        return;
+    m_onEngine.reset();
+    if (m_engine)
+        m_engine->clearDraftPreview();
+}
+
+DraftPreviewController::State DraftPreviewController::stateWith(Status status, const QString &problem) const
+{
+    // Sem rascunho (diálogo fechado), o tipo fica o último: o cabeçalho não pisca ao fechar.
+    return {status, problem, NoInput, m_draft ? m_draft->kind : m_state.kind};
+}
+
+void DraftPreviewController::setState(const State &state)
+{
+    if (m_state == state)
+        return;
+    m_state = state;
+    emit statusChanged();
+}
+
+} // namespace take

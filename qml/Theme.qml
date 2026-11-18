@@ -42,6 +42,9 @@ QtObject {
     readonly property color dangerBg: "#2A1717"
     readonly property color dangerBorder: "#5A2A2A"
     readonly property color dangerText: "#FFB4AB"
+    // Barras e pontos de nível (impacto e teste de desempenho): verde, amarelo (warning) e vermelho.
+    readonly property color levelGood: "#22C55E"
+    readonly property color levelBad: "#F04438"
 
     // Fontes do design (Inter, JetBrains Mono) quando instaladas; senão, as do sistema.
     // Etapa futura: embutir as duas fontes (licença OFL) no app.

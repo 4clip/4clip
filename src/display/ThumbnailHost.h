@@ -26,6 +26,8 @@ public:
     explicit ThumbnailHost(Engine *engine, QObject *parent = nullptr);
 
     bool available() const;
+    // Se uma view da chave recebe quadros: a prévia do rascunho pode existir sem as outras.
+    bool availableFor(int key) const;
 
     void subscribe(int key, ThumbnailView *view);
     void unsubscribe(int key, ThumbnailView *view);

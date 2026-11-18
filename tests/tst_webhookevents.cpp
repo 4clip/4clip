@@ -39,6 +39,7 @@ private:
     QTemporaryDir dir;
     std::unique_ptr<QSettings> settings;
     FakeEngine *engine = nullptr;
+    bool benchmarking = false; // teste de desempenho rodando
     InputModel *inputs = nullptr;
     SwitcherController *switcher = nullptr;
     OverlayController *overlays = nullptr;
@@ -93,7 +94,8 @@ private:
         parts.inputs = inputs;
         parts.switcher = switcher;
         parts.output = {engine, output, streaming, nullptr, [this] { return clock; }};
-        parts.system = {engine, presets, stats, inputs, [this] { return current.name; }, QStringLiteral("1.4.2")};
+        parts.system = {engine, presets, stats, inputs, [this] { return current.name; }, QStringLiteral("1.4.2"),
+            [this] { return benchmarking; }};
         source = new WebhookEventSource(std::move(parts), this);
         connect(source, &WebhookEventSource::occurred, this,
             [this](const QString &name, const QJsonObject &data) { events.append({name, data}); });
@@ -231,8 +233,6 @@ private slots:
         QVERIFY(names().contains(QStringLiteral("input.program")));
     }
 
-    void streamingStartsReconnectsAndStops()
-    {
     void streamStartedCarriesThePublicAddress()
     {
         const QString first = streaming->addDestination(QStringLiteral("custom"));
@@ -262,6 +262,8 @@ private slots:
         QVERIFY(data.value(QStringLiteral("watch_url")).isNull());
     }
 
+    void streamingStartsReconnectsAndStops()
+    {
         const QString id = streaming->addDestination(QStringLiteral("youtube"));
         streaming->setKey(id, QStringLiteral("chave"));
         output->toggleStreaming();
@@ -306,6 +308,23 @@ private slots:
         QCOMPARE(names(), QStringList {QStringLiteral("performance.warning")});
         QCOMPARE(events.first().data.value(QStringLiteral("cpu_percent")).toDouble(), 96.0);
         QCOMPARE(events.first().data.value(QStringLiteral("gpu_percent")).toDouble(), 40.0);
+    }
+
+    // O teste de desempenho carrega o computador de propósito: nem a CPU alta nem os quadros
+    // atrasados dele viram aviso, nem logo depois que ele acaba.
+    void performanceTestDoesNotWarn()
+    {
+        benchmarking = true;
+        OutputStats lagging;
+        for (int i = 0; i < 10; ++i) {
+            lagging.laggedFrames += 4;
+            emit engine->outputStatsUpdated(lagging);
+            emit engine->statsUpdated(30.0, 12.0, 96.0, 40.0);
+        }
+        benchmarking = false;
+        for (int i = 0; i < 3; ++i)
+            emit engine->statsUpdated(30.0, 12.0, 20.0, 10.0);
+        QVERIFY(names().isEmpty());
     }
 
     // O motor libobs manda -1 quando não mede a GPU.

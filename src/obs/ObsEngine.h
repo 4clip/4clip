@@ -9,6 +9,8 @@
 
 namespace take {
 
+class ObsPerformanceTest;
+
 // Motor de vídeo real, sobre a libobs. Só traduz comandos do Engine em chamadas
 // da libobs; as regras do switcher continuam nos controladores.
 //
@@ -56,6 +58,9 @@ public:
     void startReplayBuffer(int seconds, const OutputEncoding &encoding) override;
     void stopReplayBuffer() override;
     void saveReplay(const QString &path) override;
+    // Teste de desempenho: ObsPerformanceTest, ligado em ObsEnginePerformance.cpp.
+    void startPerformanceTest(const PerformanceTestRequest &request) override;
+    void cancelPerformanceTest() override;
     void setAudioVolume(int channel, double db) override;
     void setAudioMuted(int channel, bool muted) override;
     QList<DeviceInfo> audioOutputDevices() const override;
@@ -76,6 +81,9 @@ public:
     bool supportsThumbnails() const override { return true; }
     void setThumbnailKeys(const QList<int> &keys) override;
 
+    void setDraftPreview(const Input &draft) override;
+    void clearDraftPreview() override;
+
 private:
     struct Parts;
 
@@ -95,6 +103,9 @@ private:
     void publishThumbnails();
 
     std::unique_ptr<Parts> m_obs;
+    // Criado no primeiro teste. Depois de m_obs: sai antes do obs_shutdown. O deleter vem de
+    // ObsEnginePerformance.cpp, então este arquivo não precisa do tipo completo.
+    std::unique_ptr<ObsPerformanceTest, void (*)(ObsPerformanceTest *)> m_benchmark{nullptr, nullptr};
     VideoFormat m_format;
     VideoProcessing m_processing;
     RecordingTarget m_recordingTarget;

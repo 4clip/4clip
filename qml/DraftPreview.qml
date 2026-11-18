@@ -1,71 +1,152 @@
 import QtQuick
+import QtQuick.Layouts
+import QtQuick.Shapes
 
-// Prévia do input antes de adicionar: texto e imagem aparecem de verdade; câmera, tela
-// e vídeo mostram o que foi escolhido (o quadro ao vivo aparece no cartão depois).
-Rectangle {
+// Prévia ao vivo do diálogo "Adicionar input" (mockups Add*.dc.html, coluna da direita): o
+// quadro que o motor faz do rascunho (App.draftPreview, VideoTarget.Draft), fora do ar. Uma
+// câmera que já é input do projeto não abre de novo: mostra a miniatura daquele input. Quem
+// manda o rascunho e limpa ao fechar é o AddInputDialog; aqui só se mostra o estado.
+ColumnLayout {
     id: root
 
-    property InputDraftState form
-    readonly property bool isText: form.kind === InputKind.Title
-    readonly property string file: form.setting("file", "")
+    readonly property int status: App.draftPreview.status
+    readonly property bool sharing: status === DraftPreviewController.Sharing
+    readonly property bool live: status === DraftPreviewController.Showing
+                                 || status === DraftPreviewController.Pending || sharing
+    readonly property bool capture: App.draftPreview.feed === DraftPreviewController.CaptureFeed
+    // Imagem e vídeo: "PREVIEW" (AddImage, AddVideo); sem prévia ao vivo também, para não prometer.
+    readonly property bool plainTitle: App.draftPreview.feed === DraftPreviewController.FileFeed
+                                       || status === DraftPreviewController.Unsupported
 
-    implicitHeight: Math.round(width * 9 / 16)
-    radius: 6
-    color: isText ? "#0F1A2E" : "#000000"
-    border.color: Theme.panelBorder
-    clip: true
+    spacing: 10
 
-    Image {
-        visible: root.form.kind === InputKind.Image && root.file.length > 0
-        anchors.fill: parent
-        anchors.margins: 1
-        source: visible ? "file://" + root.file : ""
-        fillMode: root.form.setting("fit", "contain") === "fill" ? Image.Stretch : Image.PreserveAspectFit
-        asynchronous: true
-    }
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 8
 
-    Column {
-        visible: root.isText
-        anchors.centerIn: parent
-        width: parent.width * 0.86
-        spacing: 6
-
+        Rectangle {
+            implicitWidth: 8
+            implicitHeight: 8
+            radius: 4
+            color: root.status === DraftPreviewController.Showing || root.sharing ? Theme.preview
+                 : root.status === DraftPreviewController.Problem ? Theme.warning
+                 : Theme.neutralDot
+        }
         Text {
-            width: parent.width
-            text: root.form.value("slideTitle", "")
+            text: root.plainTitle ? qsTr("PREVIEW") : qsTr("PREVIEW AO VIVO")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 11
-            font.weight: Font.DemiBold
-            font.letterSpacing: 1
-            horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideRight
+            font.weight: Font.Bold
+            font.letterSpacing: 1.2
         }
+        Item { Layout.fillWidth: true }
         Text {
-            width: parent.width
-            text: root.form.value("slideText", "")
-            color: "#FFFFFF"
+            text: root.status === DraftPreviewController.Problem ? (root.capture ? qsTr("Sem sinal") : "")
+                : !root.live ? ""
+                : root.capture ? qsTr("Recebendo")
+                : qsTr("Só aqui, não vai ao ar")
+            color: root.status === DraftPreviewController.Problem ? Theme.warningText
+                 : root.capture ? Theme.success
+                 : Theme.textSecondary
             font.family: Theme.sans
-            font.pixelSize: 15
-            font.weight: Font.DemiBold
+            font.pixelSize: 12
+        }
+    }
+
+    Rectangle {
+        Layout.fillWidth: true
+        Layout.preferredHeight: Math.round(width * 9 / 16)
+        radius: Theme.radiusControl
+        color: root.status === DraftPreviewController.Problem ? Theme.field : Theme.card
+        border.color: Theme.cardBorder
+        clip: true
+
+        ThumbnailView {
+            id: frame
+            anchors.fill: parent
+            anchors.margins: 1
+            visible: root.live
+            host: App.thumbnails
+            target: root.sharing ? VideoTarget.Input : VideoTarget.Draft
+            inputId: App.draftPreview.sharedInput
+        }
+
+        Text {
+            visible: !(root.live && frame.hasImage)
+            anchors.centerIn: parent
+            width: parent.width - 32
+            text: root.status === DraftPreviewController.Problem ? App.draftPreview.problem
+                : root.sharing ? qsTr("Sem imagem do input %1 agora.").arg(App.draftPreview.sharedName)
+                : root.live ? qsTr("Preparando a prévia…")
+                : root.status === DraftPreviewController.Unsupported
+                  ? qsTr("A prévia aparece no cartão depois de adicionar.")
+                  : qsTr("Escolha a fonte ao lado.")
+            color: root.status === DraftPreviewController.Problem ? Theme.warningText : Theme.textSecondary
+            font.family: Theme.sans
+            font.pixelSize: 12
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
-            maximumLineCount: 4
-            elide: Text.ElideRight
         }
     }
 
     Text {
-        visible: !root.isText && !(root.form.kind === InputKind.Image && root.file.length > 0)
-        anchors.centerIn: parent
-        width: parent.width - 32
-        text: root.form.value("sourceLabel", "").length > 0
-              ? qsTr("%1\n\nO quadro ao vivo aparece no cartão depois de adicionar.").arg(root.form.value("sourceLabel", ""))
-              : qsTr("Escolha a fonte ao lado.")
+        Layout.fillWidth: true
+        visible: root.sharing
+        text: qsTr("Esta câmera já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera de novo.")
+              .arg(App.draftPreview.sharedName)
         color: Theme.textSecondary
         font.family: Theme.sans
         font.pixelSize: 12
-        horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
+    }
+
+    // Controles do vídeo (AddVideo.dc.html). TODO(etapa 3): tocar/pausar e voltar ao ponto de
+    // entrada do vídeo do rascunho, com a regra no DraftPreviewController; hoje ele toca em
+    // loop e mudo, então os botões ficam desligados.
+    RowLayout {
+        Layout.fillWidth: true
+        visible: App.draftPreview.timeline && root.live
+        spacing: 8
+
+        IconButton {
+            accessibleName: qsTr("Pausar")
+            iconPath: "M7 5h4v14H7zM13 5h4v14h-4z"
+        }
+        IconButton {
+            accessibleName: qsTr("Voltar ao ponto de entrada")
+            iconPath: "M6 5v14h2V5zM18 5l-9 7 9 7z"
+        }
+        Item { Layout.fillWidth: true }
+    }
+
+    // Botão de ícone 36 × 36 no estilo do TButton; o desenho vem de um caminho SVG 24 × 24.
+    component IconButton: TButton {
+        id: button
+
+        property string iconPath
+        property string accessibleName
+
+        enabled: false
+        implicitWidth: 36
+        implicitHeight: 36
+        leftPadding: 0
+        rightPadding: 0
+        Accessible.name: accessibleName
+
+        Shape {
+            anchors.centerIn: parent
+            width: 24
+            height: 24
+            scale: 16 / 24
+            preferredRendererType: Shape.CurveRenderer
+
+            ShapePath {
+                strokeWidth: 0
+                strokeColor: "transparent"
+                fillColor: Theme.text
+                PathSvg { path: button.iconPath }
+            }
+        }
     }
 }

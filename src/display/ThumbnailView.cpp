@@ -114,7 +114,7 @@ void ThumbnailView::unsubscribeCurrent()
 
 bool ThumbnailView::wantsFrames() const
 {
-    return m_host && m_host->available() && window() && isVisible()
+    return m_host && m_host->availableFor(currentKey()) && window() && isVisible()
         && (m_target != VideoTarget::Input || m_inputId != NoInput);
 }
 

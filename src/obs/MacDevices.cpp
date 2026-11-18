@@ -85,5 +85,14 @@ QList<DeviceInfo> displays() { return {}; }
 
 #endif
 
+QList<DeviceInfo> forKind(InputKind::Value kind)
+{
+    switch (kind) {
+    case InputKind::Camera: return cameras();
+    case InputKind::Screen: return displays();
+    default: return {};
+    }
+}
+
 } // namespace MacDevices
 } // namespace take

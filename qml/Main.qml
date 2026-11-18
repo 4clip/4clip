@@ -234,7 +234,8 @@ ApplicationWindow {
     //   --open=presets-locate:<arquivo faltando>|<arquivo novo> (tela de presets depois do
     //   "Localizar…" no preset escolhido, sem o seletor de arquivo)
     // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
-    //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List)
+    //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List; --open=add-input:Image:<arquivo>
+    //   ou --open=add-input:Title:<texto> já preenchem a fonte, para capturar a prévia)
     Component.onCompleted: {
         const opens = Qt.application.arguments.filter(argument => argument.startsWith("--open="))
         if (opens.length === 0 && App.presets.currentPath.length === 0)
@@ -245,6 +246,9 @@ ApplicationWindow {
                 const kind = argument.split(":")[1]
                 if (kind !== undefined && InputKind[kind] !== undefined)
                     addDialog.chooseKind(InputKind[kind])
+                const value = argument.split(":").slice(2).join(":") // arquivo ou texto (capturas)
+                if (value.length > 0)
+                    addDialog.prefill(value)
             }
             else if (argument.startsWith("--open=plugin-action:"))
                 App.plugins.run(argument.substring("--open=plugin-action:".length), -1)
@@ -284,6 +288,8 @@ ApplicationWindow {
                 App.currentGroup = argument.split(":")[1]
             else if (argument.startsWith("--open=confirm-stop"))
                 stops.ask(argument.split(":")[1] || "recording")
+            else if (argument === "--open=performance-test")
+                App.performanceTest.start() // teste de desempenho rodando (use com --open=settings:video)
             else if (argument === "--open=multicorder")
                 App.multiCorder.start() // botão MultiCorder do rodapé ligado, para capturas
             else if (argument === "--open=confirm-close")

@@ -30,6 +30,9 @@ public:
         InputModel *inputs = nullptr;
         std::function<QString()> projectName;
         QString takeVersion;
+        // Verdadeiro enquanto o teste de desempenho roda: a carga é de propósito e não gera
+        // performance.warning (vazio = nunca).
+        std::function<bool()> benchmarking;
     };
 
     explicit SystemWebhookEvents(Parts parts, QObject *parent = nullptr);
@@ -51,6 +54,7 @@ private:
     InputModel *m_inputs = nullptr;
     std::function<QString()> m_projectName;
     QString m_takeVersion;
+    std::function<bool()> m_benchmarking;
     PerformanceAlarm m_alarm;
     qint64 m_laggedFrames = 0;
 };

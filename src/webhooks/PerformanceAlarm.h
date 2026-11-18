@@ -26,6 +26,9 @@ public:
 
     // true quando esta amostra deve gerar o aviso.
     bool add(const PerformanceSample &sample);
+    // Amostra de um momento em que a carga é de propósito (teste de desempenho): não conta
+    // para o aviso e vira a nova base dos quadros perdidos.
+    void ignore(const PerformanceSample &sample);
 
 private:
     bool isBad(const PerformanceSample &sample) const;

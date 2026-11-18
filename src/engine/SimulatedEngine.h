@@ -2,9 +2,11 @@
 
 #include "Engine.h"
 #include "SequenceCursor.h"
+#include "SimulatedPerformanceTest.h"
 
 #include <QElapsedTimer>
 #include <QHash>
+#include <QImage>
 #include <QList>
 #include <QTimer>
 
@@ -45,12 +47,21 @@ public:
     void startReplayBuffer(int, const OutputEncoding &) override { setReplayBuffer(true); }
     void stopReplayBuffer() override { setReplayBuffer(false); }
     void saveReplay(const QString &path) override;
+    // Números fixos e rápidos (SimulatedPerformanceTest), para a tela funcionar sem a libobs.
+    void startPerformanceTest(const PerformanceTestRequest &request) override { m_performanceTest->start(request); }
+    void cancelPerformanceTest() override { m_performanceTest->cancel(); }
     // NDI e câmera virtual "funcionam" (confirmados logo depois); placa SDI não há.
     bool supportsEngineOutput(EngineOutputKind kind) const override;
     void startEngineOutput(int slot, const EngineOutputRequest &request) override;
     void stopEngineOutput(int slot) override;
     void setAudioVolume(int, double) override {}
     void setAudioMuted(int channel, bool muted) override;
+    // Prévia do "Adicionar input": um quadro desenhado (SimulatedDraftFrame) na miniatura
+    // DraftThumbnailKey; as outras miniaturas continuam sem quadro (placeholders do QML).
+    void setDraftPreview(const Input &draft) override;
+    void clearDraftPreview() override;
+    bool supportsDraftPreview() const override { return true; }
+    void setThumbnailKeys(const QList<int> &keys) override;
 
 private:
     // Lista e Slides: só a posição (sem mídia de verdade), para a interface funcionar.
@@ -76,6 +87,8 @@ private:
     QList<InputId> m_isoInputs; // inputs com ISO gravando (só o estado)
     QList<Meter> m_meters;
     QHash<InputId, SequenceCursor> m_sequences;
+    SimulatedPerformanceTest *m_performanceTest = new SimulatedPerformanceTest(this);
+    QImage m_draftFrame; // nulo sem prévia
 };
 
 } // namespace take

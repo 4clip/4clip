@@ -7,6 +7,8 @@ QML (qml/)                         apresentação, fiel a design/mockup
    │  lê propriedades e chama Q_INVOKABLE de App.<área>
 AppController (src/app/)           raiz de composição (singleton `App`): cria, liga, abre projetos
    ├─ InputsController             adicionar, editar, duplicar, remover inputs (rascunho → InputDraft)
+   ├─ DraftPreviewController       prévia ao vivo do "Adicionar input": debounce, um rascunho
+   │    (DraftPreview)             por vez, validação, limpeza ao fechar
    ├─ SwitcherController           preview, program, transições, T-bar, FTB
    ├─ OverlayController            overlays 1–4
    ├─ OutputController             gravação, transmissão, tela cheia no telão
@@ -27,9 +29,9 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (MediaFolder, OnAirWatch,  impedir repouso (preferências deste computador, QSettings)
    │     SleepInhibitor)
    ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
+   ├─ PresetLinkController         links take://open?preset=<nome>: qual preset abrir (OpenLink)
    ├─ MissingMediaController       "Localizar…" de arquivos movidos (preset fechado ou aberto)
    │    (OnAirSourceUpdates)       recria a fonte de input no ar só quando ele sai do ar
-   ├─ PresetLinkController         links take://open?preset=<nome>: qual preset abrir (OpenLink)
    ├─ MediaPackController          empacotar mídias ao salvar (MediaPackJob, cópia em thread)
    ├─ GroupsController             abas de inputs (criar, renomear, cor, ordem, membros)
    ├─ OutputHealth                 saúde ao vivo: taxa, quadros perdidos, nível, relógio
@@ -38,6 +40,10 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ RundownController            Programação: itens, blocos, horário, seleção e avanço
    │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback)
    ├─ PerformanceStats             FPS, render, CPU, GPU
+   ├─ PerformanceTestController    teste de desempenho: formatos, andamento, recusa no ar, último
+   │    (PerformanceTestStore,     resultado deste computador (QSettings)
+   │     PerformanceResultModel)
+   ├─ ComputerImpact               impacto no computador: GPU/CPU estimadas pelo último teste
    ├─ ApiController (src/api/)     API na rede local: WebSocket e HTTP, token, clientes
    │    (ApiFunctions, ApiState, ApiProtocol, WebSocketApiServer, HttpApiServer, ApiClientModel,
    │     ApiTokenRegistry, ApiPairing: permissões por token e pareamento do app mobile)
@@ -183,10 +189,72 @@ os inputs de Vídeo e Lista (`VideoProcessing::needsNewSource`), que recomeçam.
 libobs ativa (`obs_video_active`), o motor recusa a troca como recusa a de formato. A escala da
 transmissão para outra resolução (`obs_encoder_set_scaled_size`) ainda não segue a escolha. `Engine::gpuName()`
 mostra a placa (no `ObsEngine`, `gs_get_renderer` do contexto gráfico; no simulado, "Simulado");
-escolher a GPU, baixa latência, impacto no computador e teste de desempenho aparecem desligados
+escolher a GPU e baixa latência aparecem desligados
 (etapa 4). Displays de um
 input (`ObsDisplays`) são reapontados para a cena atual sempre que as cenas são refeitas
 (`loadProject`, input adicionado ou removido).
+
+## Teste de desempenho e impacto no computador
+
+Configurações › Vídeo, cartões TESTE DE DESEMPENHO e IMPACTO NO COMPUTADOR.
+
+- `PerformanceTestController` (`App.performanceTest`) pede ao motor
+  `Engine::startPerformanceTest({720p30, 1080p30, 1080p60, 4K30}, 7 s cada, encoder da gravação)`
+  e segue `performanceTestProgress` (formato, fração, segundos restantes), `performanceTestMeasured`
+  (um `FormatMeasurement` por formato) e `performanceTestFinished`. Só começa com nada no ar
+  (`OnAirWatch`: gravação, transmissão, MultiCorder, telão, saídas externas) e com o replay
+  desligado (`blocker`: "onAir" ou "replay"); se algo entra no ar no meio, cancela. Só um teste
+  inteiro vira resultado: cancelado, falho ou incompleto não apaga o anterior. O último resultado
+  fica no QSettings deste computador (`PerformanceTestStore`: `performanceTest/testedAt` e
+  `performanceTest/samples`), não no preset.
+- Veredito por formato (`PerformanceRating`, core): carga = custo do quadro / tempo do quadro
+  (1000 / fps). < 35 % "Com muita folga", < 60 % "Com folga", < 85 % "Aguenta, sem sobra", senão
+  "Não recomendado". Quadros perdidos na medida pioram: > 0,5 % no máximo "Aguenta, sem sobra",
+  > 2 % "Não recomendado"; 1 ou 2 quadros isolados não contam.
+- `FormatMeasurement` separa o que é GPU do resto: `gpuMs` (só o tempo de GPU da cena),
+  `frameCostMs` (o gargalo: o maior entre a GPU e o acréscimo no tique da thread de vídeo, que vai
+  para o veredito), `measuredFps` (a cadência em que rodou, a do program) e `encoded` (o encoder
+  ficou ligado). Formato com taxa acima da do program (1080p60 com o program em 30) é
+  `isExtrapolated()`: o custo por quadro é medido, mas nada saiu a 60; o cartão escreve
+  "Estimado". Sem encoder, o cartão escreve "Sem medir a codificação".
+- `ComputerImpact` (`App.computerImpact`) usa `ImpactEstimate` (core): a amostra da mesma altura e
+  taxa mais próxima do formato do projeto; sem a mesma altura (1440p, 576p, vertical), a de número
+  de pixels mais próximo, com o custo na proporção dos pixels. GPU = tempo de GPU da amostra
+  (`gpuMs`; `frameCostMs` em resultados antigos) × escala de pixels × fps do projeto; CPU = CPU da
+  amostra × escala × fps do projeto / fps da amostra — é a CPU que o teste acrescentou ao Take
+  aberto, por isso o cartão diz "CPU extra estimada"; as duas × (1 + 0,03 por input além dos 6 da
+  cena de teste + 0,05 por câmera + 0,15 por destino de transmissão + 0,35 por ISO), limitadas a
+  100 %. Nível pela GPU: ≥ 70 % no limite (vermelho), ≥ 40 % moderado (amarelo). Sem teste, GPU e
+  CPU ficam "—". Inputs, câmeras do projeto ("Câmeras no projeto": o modelo não sabe se o aparelho
+  está aberto), destinos, ISOs e o disco por hora (`RecordingController`, program + ISOs) são os do
+  projeto.
+- Enquanto o teste roda, `SystemWebhookEvents` não gera `performance.warning` (a carga é de
+  propósito; `PerformanceAlarm::ignore` rebaseia os quadros atrasados).
+- `SimulatedEngine`: `SimulatedPerformanceTest`, números fixos (720p 5,5 ms, 1080p 12,5 ms, 4K
+  32 ms por quadro), 0,4 s por formato.
+- libobs (`ObsPerformanceTest`, ligado no `ObsEngine`): 1 s de base (tempo médio do tique da
+  thread de vídeo e CPU do processo sem o teste); depois, por formato, uma `ObsBenchScene`: canvas
+  privado (`obs_canvas_create_private`, um mix a mais no laço de render com o tamanho do formato e
+  a cadência do program; o program não muda) com duas cenas carregadas (imagem cobrindo o quadro,
+  três caixas semitransparentes, duas imagens menores, tudo em movimento) e um `fade_transition`
+  reiniciado a cada segundo; o encoder da gravação (`ObsEncoders::createVideo`) no vídeo do canvas
+  (com um AAC só do teste, sem tocar nos encoders do program) e uma `ffmpeg_muxer` gravando um .mov
+  (aceita H.264, HEVC e ProRes) num `QTemporaryDir` apagado no fim (sem saída ativa a libobs não
+  liga o encoder). Se a saída não fica ativa até o fim da medida (`obs_output_active`), a medida sai
+  com `encoded = false`. 30 % do tempo para estabilizar e o resto medindo (`ObsBenchMeter`): tempo
+  de GPU da cena pelo `ObsGpuProfiler` — dois marcadores (fontes privadas) nos canais 0 e 2 do
+  canvas, com a transição no 1; a thread de vídeo desenha os canais em ordem e os marcadores abrem
+  e fecham uma consulta `GL_TIME_ELAPSED`, lida 8 quadros depois sem esperar a GPU (nada segura o
+  contexto gráfico; o `gs_timer` da libobs devolve 0 no OpenGL do macOS e o perfilador de fontes
+  não mede GPU no OpenGL); custo do quadro = o maior entre esse tempo de GPU e o quanto o tique da
+  thread de vídeo subiu sobre a base; quadros = tiques, atrasados (`obs_get_lagged_frames`) e
+  pulados pelo encoder (`video_output_get_skipped_frames` do vídeo do canvas); CPU do processo
+  menos a base. Como o canvas sai na cadência do program, a CPU é levada para a taxa do formato
+  (o custo por quadro já é por quadro). Cancelar, fechar ou `obs_reset_video` (troca de formato,
+  outro preset com outro formato) param a saída, soltam encoder, cenas e canvas na hora e avisam
+  `performanceTestFinished(false)`. `tests/tst_obsperformance` (build com libobs) roda um formato
+  curto (tempo de GPU medido, encoder ligado até o fim, também em ProRes), cancela (o program fica
+  igual) e troca o formato no meio.
 
 ## Presets: mídias
 
@@ -298,6 +366,25 @@ Uso para o operador: [ATALHOS.md](ATALHOS.md).
 
 - `Shortcut` (core): teclas em texto portável do `QKeySequence` ("Ctrl+1", "Space") → função,
   número (posição na grade ou canal), input e transição. Os padrões estão em `Shortcut::defaults()`.
+- Link `take://open?preset=<nome>` ([API.md](API.md), "Abrir o Take por link"): o esquema é
+  registrado no `Info.plist` (`CFBundleURLTypes`) e o macOS entrega o link como `QFileOpenEvent`.
+  `IncomingLinks` (app, criado no `main.cpp` antes do motor) junta os caminhos de chegada;
+  o `OpenUrlEventFilter` dele guarda os links até a
+  interface existir e os passa ao `PresetLinkController`. `OpenLink` (core) valida a URL, que vem
+  de fora: só `take://open`, tamanho limitado, nome sem caracteres de controle e usado apenas para
+  comparar com os nomes dos presets recentes (nunca como caminho). O controlador decide: preset
+  conhecido abre pelo mesmo `PresetsController::openPreset` da tela de presets; o que já está
+  aberto não é recarregado; nome ausente ou desconhecido pede a tela de presets; com algo no ar
+  (`OnAirWatch`) o preset não é trocado e sai um aviso. O QML (`PresetLinkConnections.qml`) só traz a janela para
+  frente e abre/fecha a tela de presets pelos sinais.
+  Windows e Linux: o sistema inicia outro processo com o link como argumento. `LinkRelay` (app)
+  acha o link nos argumentos e o entrega por socket local (`QLocalServer`, só deste usuário, uma
+  linha por conexão, tamanho limitado) ao Take que já escuta; o segundo processo sai antes de
+  criar motor ou janela. Sem ninguém escutando, o próprio processo abre o link. O registro do
+  esquema fica em `UrlSchemeRegistration` (platform): no Windows grava em
+  `HKCU\Software\Classes\take` ao iniciar; no Linux é o `MimeType` do `.desktop`. O código do
+  Windows foi escrito sem máquina Windows para compilar e testar: a escrita das chaves tem teste
+  (num `QSettings` de arquivo), a abertura pelo navegador no Windows ainda precisa ser conferida.
 - `ShortcutKeyFilter` (app): filtro de eventos instalado na aplicação no `main.cpp`. Vê a tecla
   na janela, ignora repetição, modificador sozinho e o Shift de símbolos ("?"), e deixa passar o
   que é do foco (campo de texto, botão ou T-bar com foco de teclado).
@@ -318,6 +405,48 @@ Gatilhos (`Trigger`) não vão ao motor: o `TriggerController` observa o program
 controladores de overlay e de saídas. Ao remover um input, `InputsController` tira dos outros
 as camadas e os gatilhos que o usavam.
 
+## Prévia ao vivo do Adicionar input
+
+A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de adicionar.
+
+- `AddInputDialog.qml` manda o rascunho a `App.draftPreview.show` quando abre e a cada mudança,
+  e chama `clear` ao fechar (cancelar, Esc, × ou depois de adicionar). `DraftPreview.qml` só
+  mostra o estado (`status`, `problem`, `feed`) e a `ThumbnailView` com `VideoTarget.Draft`. O
+  cabeçalho segue os mockups pelo `feed` (`DraftPreview::feedOf`): câmera/tela/rede "PREVIEW AO
+  VIVO" com "Recebendo"/"Sem sinal"; imagem/vídeo "PREVIEW" com "Só aqui, não vai ao ar"; os
+  outros "PREVIEW AO VIVO"; sem prévia ao vivo, só "PREVIEW".
+- `DraftPreviewController` aplica as regras (com teste em `tst_draftpreview`): debounce de
+  300 ms; só manda ao motor quando a fonte muda (`DraftPreview::sameSource`: digitar o nome não
+  recria a câmera); sem nada escolhido, fonte que não abre (`InputDraft::validateSource`, a mesma
+  regra do Adicionar, sem a do nome), tipo sem prévia (plugin) ou motor sem `supportsDraftPreview`,
+  solta a fonte na hora e não cria outra; `clear` e o destrutor soltam.
+- Aparelho já em uso: uma câmera que já é input do projeto (`DraftPreview::sharedCapture`, mesmo
+  `device`) não abre segunda sessão AVCapture (placas de captura e câmeras exclusivas podem falhar
+  ou reconfigurar a câmera que está no ar). O estado vira `Sharing` e a prévia mostra a miniatura
+  daquele input (`sharedInput`).
+- `Engine::setDraftPreview(Input)` / `clearDraftPreview()`: uma fonte temporária fora do projeto
+  (não entra no `InputModel`, na grade, em program/preview/overlays/multiview/gravação nem no
+  mixer; sem som). Aparece em `DisplayTarget::Kind::Draft` e na miniatura `DraftThumbnailKey`.
+  `supportsDraftPreview()` deixa a `ThumbnailView` da prévia pedir quadros mesmo quando o motor
+  não faz as outras miniaturas.
+- Miniatura (~10 fps) e não `VideoSurface`: o diálogo é modal e o `ModalTracker` suspende as
+  janelas nativas enquanto ele está aberto. O `ObsDisplays` também sabe desenhar `Draft`.
+- `SimulatedEngine`: quadro desenhado por `SimulatedDraftFrame` (imagem e título de verdade;
+  câmera, tela, vídeo e slides como cartão com a fonte escolhida).
+- libobs: `ObsDraftPreview` (ver tabela abaixo). A cena do rascunho recebe `obs_source_inc_showing`
+  (visão auxiliar: "showing", nunca "active", então fora da mixagem e das saídas) e o par
+  `dec_showing` no `clear`; sem isso o `ffmpeg_source` não toca. Vídeo em loop e mudo, iniciado
+  por `obs_source_media_restart` (com `restart_on_activate` a fonte só começaria ao ficar ativa).
+  Como `obs_source_update` só vale no tick seguinte, depois das ações de mídia, cada `update`
+  aplicado numa mídia do rascunho a recomeça (senão o item de vídeo da Lista ficaria parado).
+  Câmera passa pelo `ObsDeviceGate` e só fica aberta enquanto o diálogo está aberto; camadas e
+  gatilhos do rascunho são ignorados. `tst_obsdraftpreview` cobre imagem, título, vídeo, Lista
+  com vídeo, isolamento (mostrada mas não ativa, fora dos canais, todo áudio mudo e sem
+  monitoramento) e limpeza, com `tests/fixtures/azul-com-som.mp4`.
+- Ainda não: tocar/pausar e voltar ao início do vídeo do rascunho (botões desligados sob a
+  prévia); prévia de Bíblia e Hinário (plugins: "A prévia aparece no cartão depois de
+  adicionar"); a câmera em uso só foi validada no FakeEngine, falta conferir com aparelho real.
+
 ## Como o modelo do vMix vira libobs (etapa 2)
 
 | Take / vMix            | libobs                                                        |
@@ -334,19 +463,21 @@ as camadas e os gatilhos que o usavam.
 | FTB                    | transição para uma cena preta                                 |
 | Gravar / Transmitir    | `obs_output` (ffmpeg_muxer / rtmp_output) + encoders; um rtmp_output com encoders próprios por destino |
 | MultiCorder (ISO)      | por input: `obs_view` com a cena do input + `obs_view_add2` (vídeo próprio) + encoder de vídeo + `ffmpeg_muxer`; o AAC do program para todos |
+| Teste de desempenho    | por formato, `obs_canvas_create_private` (mix próprio no formato) com cenas de teste e `fade_transition`, encoder da gravação + `ffmpeg_muxer` para .mov temporário; tempo de GPU por consultas `GL_TIME_ELAPSED` entre marcadores nos canais do canvas (`ObsGpuProfiler`), `obs_get_average_frame_time_ns`, quadros atrasados/pulados, `os_cpu_usage_info` |
 | Replay                 | `replay_buffer` (obs-ffmpeg) com os encoders do program (`ObsProgramEncoders`); `save` e `get_last_replay` pelo proc_handler |
 | Chave de transmissão   | Keychain do macOS (`KeychainSecretStore`), pelo id do destino |
 | Tela cheia (telão)     | janela Qt no monitor escolhido renderizando o canal de saída  |
 | Multiview              | janela Qt com um `obs_display` por quadro (program, preview, inputs) |
 | NDI / SDI / câm. virtual | etapa 4: `obs_output` dos plugins (DistroAV, DeckLink) e `virtualcam_output`, um por saída externa |
 | Preview no app         | `obs_display` desenhando dentro de um item QML (janela nativa) |
+| Prévia do "Adicionar input" | cena própria fora das cenas dos inputs (`ObsDraftPreview`, um `ObsInputScenes` só dela, mesma `ObsSourceFactory`), nunca num canal de saída; fontes mudas e sem monitoramento |
 
 ## Roteiro
 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
-3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF), prévia ao vivo no diálogo. Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
-4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações, teste de desempenho.
+3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
+4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações.
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Falta: obs-websocket v5 (porta 4455), QR do pareamento (chega com o app Take Remoto), funções de áudio na API.
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 
@@ -366,25 +497,6 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   `parseGreeting` separa `hello` de `pair`.
 - `WebSocketApiServer`: QWebSocketServer sem TLS sobre um QTcpServer próprio (sabe quando a
   porta está ocupada). `hello` com token em até 5 s, senão fecha com 4001; até 32 clientes
-- Link `take://open?preset=<nome>` ([API.md](API.md), "Abrir o Take por link"): o esquema é
-  registrado no `Info.plist` (`CFBundleURLTypes`) e o macOS entrega o link como `QFileOpenEvent`.
-  `IncomingLinks` (app, criado no `main.cpp` antes do motor) junta os caminhos de chegada;
-  o `OpenUrlEventFilter` dele guarda os links até a
-  interface existir e os passa ao `PresetLinkController`. `OpenLink` (core) valida a URL, que vem
-  de fora: só `take://open`, tamanho limitado, nome sem caracteres de controle e usado apenas para
-  comparar com os nomes dos presets recentes (nunca como caminho). O controlador decide: preset
-  conhecido abre pelo mesmo `PresetsController::openPreset` da tela de presets; o que já está
-  aberto não é recarregado; nome ausente ou desconhecido pede a tela de presets; com algo no ar
-  (`OnAirWatch`) o preset não é trocado e sai um aviso. O QML (`PresetLinkConnections.qml`) só traz a janela para
-  frente e abre/fecha a tela de presets pelos sinais.
-  Windows e Linux: o sistema inicia outro processo com o link como argumento. `LinkRelay` (app)
-  acha o link nos argumentos e o entrega por socket local (`QLocalServer`, só deste usuário, uma
-  linha por conexão, tamanho limitado) ao Take que já escuta; o segundo processo sai antes de
-  criar motor ou janela. Sem ninguém escutando, o próprio processo abre o link. O registro do
-  esquema fica em `UrlSchemeRegistration` (platform): no Windows grava em
-  `HKCU\Software\Classes\take` ao iniciar; no Linux é o `MimeType` do `.desktop`. O código do
-  Windows foi escrito sem máquina Windows para compilar e testar: a escrita das chaves tem teste
-  (num `QSettings` de arquivo), a abertura pelo navegador no Windows ainda precisa ser conferida.
   autenticados e 8 esperando o hello (o mais antigo sai); frame e mensagem de até 4 KB antes do
   hello e 64 KB depois. A conexão guarda o id do token e lê as permissões dele a cada pedido;
   eventos vão aos autenticados com Leitura. Conexão fechada pelo servidor não executa mais

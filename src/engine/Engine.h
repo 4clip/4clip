@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Input.h"
+#include "FormatMeasurement.h"
 #include "Project.h"
 
 #include <QImage>
@@ -27,6 +28,7 @@ struct DisplayTarget
         Preview, // o input em preview
         Program, // a saída final: program + overlays + FTB
         Input,   // um input específico (miniaturas, multiview)
+        Draft,   // a prévia do rascunho do diálogo "Adicionar input" (setDraftPreview)
     };
 
     Kind kind = Kind::Program;
@@ -80,6 +82,15 @@ struct OutputEncoding
     bool operator==(const OutputEncoding &) const = default;
 };
 
+// Teste de desempenho: os formatos, na ordem, cada um por cerca de `secondsPerFormat`, com o
+// encoder da gravação (o mesmo codec e taxa).
+struct PerformanceTestRequest
+{
+    QList<VideoFormat> formats;
+    int secondsPerFormat = 7;
+    OutputEncoding encoding;
+};
+
 // Um arquivo do MultiCorder: a imagem limpa de um input (com as camadas dele, sem transições,
 // overlays nem FTB) e o som do program.
 struct IsoTarget
@@ -130,6 +141,7 @@ inline constexpr DisplayId NoDisplay = 0;
 // Chave de uma miniatura: o id do input, ou uma das chaves especiais abaixo.
 inline constexpr int ProgramThumbnailKey = -100;
 inline constexpr int PreviewThumbnailKey = -101;
+inline constexpr int DraftThumbnailKey = -102;
 
 inline int thumbnailKey(const DisplayTarget &target)
 {
@@ -137,6 +149,7 @@ inline int thumbnailKey(const DisplayTarget &target)
     case DisplayTarget::Kind::Program: return ProgramThumbnailKey;
     case DisplayTarget::Kind::Preview: return PreviewThumbnailKey;
     case DisplayTarget::Kind::Input: return target.input;
+    case DisplayTarget::Kind::Draft: return DraftThumbnailKey;
     }
     return ProgramThumbnailKey;
 }
@@ -309,6 +322,21 @@ public:
         emit replayFailed(tr("Este motor não guarda replay."));
     }
 
+    // Teste de desempenho: renderiza uma cena de teste em cada formato pedido, fora do program
+    // (nada do que está no ar muda; a imagem pode travar se o computador não der conta), e mede
+    // o custo de um quadro e o processador. Durante: performanceTestProgress; um
+    // performanceTestMeasured por formato, na ordem; no fim performanceTestFinished(true). Cancelar,
+    // trocar o formato do projeto ou uma falha (motivo em errorOccurred) terminam com
+    // performanceTestFinished(false), sem mais amostras. Um teste de cada vez: pedido com outro
+    // rodando é ignorado. Quem decide quando pode testar (nada no ar) é o controlador.
+    virtual void startPerformanceTest(const PerformanceTestRequest &request)
+    {
+        Q_UNUSED(request)
+        emit errorOccurred(tr("Este motor não faz teste de desempenho."));
+        emit performanceTestFinished(false);
+    }
+    virtual void cancelPerformanceTest() {}
+
     // Saídas de áudio do computador (para ouvir na técnica). Vazio se o motor não tem.
     virtual QList<DeviceInfo> audioOutputDevices() const { return {}; }
     // Configurações › Áudio: saída de monitoramento, atraso e mono dos canais do mixer.
@@ -346,6 +374,18 @@ public:
     // produz as chaves pedidas e entrega cada quadro por thumbnailReady.
     virtual bool supportsThumbnails() const { return false; }
     virtual void setThumbnailKeys(const QList<int> &keys) { Q_UNUSED(keys) }
+
+    // Prévia do diálogo "Adicionar input": uma fonte TEMPORÁRIA feita de `draft` com a mesma
+    // fábrica de addInput (o que aparece é o que será adicionado), mas fora do projeto: não
+    // entra em program, preview, overlays, multiview, gravação, saídas nem no mixer, e não toca
+    // som. Só existe uma: um novo setDraftPreview troca a anterior; clearDraftPreview solta tudo
+    // (a câmera do rascunho desliga). Aparece em DisplayTarget::Kind::Draft e na miniatura
+    // DraftThumbnailKey. O id do rascunho é ignorado. Quem decide quando chamar (debounce,
+    // validação, limpeza) é o DraftPreviewController.
+    virtual void setDraftPreview(const Input &draft) { Q_UNUSED(draft) }
+    virtual void clearDraftPreview() {}
+    // true quando o motor produz a miniatura DraftThumbnailKey (mesmo sem as outras miniaturas).
+    virtual bool supportsDraftPreview() const { return supportsThumbnails(); }
 
     // Saídas externas do motor (NDI, SDI, câmera virtual). `slot` é a saída externa (0 a
     // ExternalOutputCount-1); um novo start no mesmo slot troca o que ele mostra. O estado real
@@ -395,6 +435,11 @@ signals:
     void replayBufferStateChanged(bool active);
     void replaySaved(const QString &path);
     void replayFailed(const QString &reason);
+    // Teste de desempenho: formato `formatIndex` do pedido em andamento, quanto do teste inteiro
+    // já foi (0 a 1) e os segundos que faltam.
+    void performanceTestProgress(int formatIndex, double fraction, int secondsLeft);
+    void performanceTestMeasured(const take::FormatMeasurement &sample);
+    void performanceTestFinished(bool completed);
     // Falha que o operador precisa ver (ex.: câmera desconectada, transmissão caiu).
     void errorOccurred(const QString &message);
 };

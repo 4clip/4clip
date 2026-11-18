@@ -19,6 +19,12 @@ bool PerformanceAlarm::add(const PerformanceSample &sample)
     return true;
 }
 
+void PerformanceAlarm::ignore(const PerformanceSample &sample)
+{
+    m_lastLagged = sample.laggedFrames;
+    m_badStreak = 0;
+}
+
 bool PerformanceAlarm::isBad(const PerformanceSample &sample) const
 {
     const bool lagging = m_lastLagged >= 0 && sample.laggedFrames > m_lastLagged;

@@ -118,6 +118,8 @@ qt_add_qml_module(takeui
         qml/AudioBusRow.qml
         qml/VideoSettingsPage.qml
         qml/VideoPerformancePanel.qml
+        qml/ComputerImpactCard.qml
+        qml/PerformanceTestCard.qml
         qml/VideoProcessingCard.qml
         qml/WarningNote.qml
         qml/ApiSettingsPage.qml
@@ -160,9 +162,9 @@ qt_add_qml_module(takeui
         qml/StreamDestinationCard.qml
         qml/StreamKeyField.qml
         qml/StreamQualityChoice.qml
+        qml/StreamWatchUrlField.qml
         qml/StreamingPage.qml
         qml/StreamingUsage.qml
-        qml/StreamWatchUrlField.qml
         qml/NoticeBanner.qml
         qml/RecordingDiskCard.qml
         qml/RecordingDiskEstimate.qml
@@ -219,6 +221,8 @@ qt_add_qml_module(takeui
     SOURCES
         src/core/DemoProject.cpp
         src/core/DemoProject.h
+        src/core/DraftPreview.cpp
+        src/core/DraftPreview.h
         src/core/EventName.cpp
         src/core/EventName.h
         src/core/Input.h
@@ -226,6 +230,10 @@ qt_add_qml_module(takeui
         src/core/AudioSettings.h
         src/core/ImageAdjust.cpp
         src/core/ImageAdjust.h
+        src/core/FormatMeasurement.cpp
+        src/core/FormatMeasurement.h
+        src/core/ImpactEstimate.cpp
+        src/core/ImpactEstimate.h
         src/core/InputAudio.cpp
         src/core/InputAudio.h
         src/core/InputId.h
@@ -235,6 +243,8 @@ qt_add_qml_module(takeui
         src/core/InputReferences.h
         src/core/LayerRules.cpp
         src/core/LayerRules.h
+        src/core/PerformanceRating.cpp
+        src/core/PerformanceRating.h
         src/core/Placement.cpp
         src/core/Placement.h
         src/core/PluginInput.cpp
@@ -267,6 +277,8 @@ qt_add_qml_module(takeui
         src/core/RecordingSettings.h
         src/core/StreamDestination.cpp
         src/core/StreamDestination.h
+        src/core/OpenLink.cpp
+        src/core/OpenLink.h
         src/core/StreamSettings.cpp
         src/core/StreamSettings.h
         src/platform/MemorySecretStore.h
@@ -275,10 +287,10 @@ qt_add_qml_module(takeui
         src/platform/SleepInhibitor.h
         src/platform/SystemSecretStore.cpp
         src/platform/SystemSecretStore.h
+        src/platform/UrlSchemeRegistration.cpp
+        src/platform/UrlSchemeRegistration.h
         src/core/MediaPaths.cpp
         src/core/MediaPaths.h
-        src/core/OpenLink.cpp
-        src/core/OpenLink.h
         src/core/MediaRelocation.cpp
         src/core/MediaRelocation.h
         src/core/MissingMedia.cpp
@@ -287,8 +299,6 @@ qt_add_qml_module(takeui
         src/core/Multiview.h
         src/core/OutputRouting.cpp
         src/core/OutputRouting.h
-        src/platform/UrlSchemeRegistration.cpp
-        src/platform/UrlSchemeRegistration.h
         src/core/OutputSettings.cpp
         src/core/OutputSettings.h
         src/core/OutputSource.cpp
@@ -325,8 +335,12 @@ qt_add_qml_module(takeui
         src/engine/Engine.h
         src/media/SlideDeck.cpp
         src/media/SlideDeck.h
+        src/engine/SimulatedDraftFrame.cpp
+        src/engine/SimulatedDraftFrame.h
         src/engine/SimulatedEngine.cpp
         src/engine/SimulatedEngine.h
+        src/engine/SimulatedPerformanceTest.cpp
+        src/engine/SimulatedPerformanceTest.h
         src/models/ApiClientModel.cpp
         src/models/ApiClientModel.h
         src/models/ApiTokenModel.cpp
@@ -343,6 +357,8 @@ qt_add_qml_module(takeui
         src/models/InputModel.h
         src/models/MultiviewModel.cpp
         src/models/MultiviewModel.h
+        src/models/PerformanceResultModel.cpp
+        src/models/PerformanceResultModel.h
         src/models/RundownModel.cpp
         src/models/RundownModel.h
         src/models/WebhookDeliveryModel.cpp
@@ -354,6 +370,8 @@ qt_add_qml_module(takeui
         src/controllers/InputSelection.h
         src/controllers/MediaController.cpp
         src/controllers/MediaController.h
+        src/controllers/DraftPreviewController.cpp
+        src/controllers/DraftPreviewController.h
         src/controllers/EngineOutputSync.cpp
         src/controllers/EngineOutputSync.h
         src/controllers/ExternalOutputController.cpp
@@ -381,9 +399,17 @@ qt_add_qml_module(takeui
         src/controllers/OverlayController.h
         src/controllers/AudioSettingsController.cpp
         src/controllers/AudioSettingsController.h
+        src/controllers/ComputerImpact.cpp
+        src/controllers/ComputerImpact.h
         src/controllers/PerformanceStats.cpp
         src/controllers/PerformanceStats.h
+        src/controllers/PerformanceTestController.cpp
+        src/controllers/PerformanceTestController.h
+        src/controllers/PerformanceTestStore.cpp
+        src/controllers/PerformanceTestStore.h
         src/controllers/SwitcherController.cpp
+        src/controllers/PresetLinkController.cpp
+        src/controllers/PresetLinkController.h
         src/controllers/PresetsController.cpp
         src/controllers/PresetsController.h
         src/controllers/MultiCorderController.cpp
@@ -408,8 +434,6 @@ qt_add_qml_module(takeui
         src/plugins/api/PluginTypes.h
         src/plugins/api/PluginHost.h
         src/plugins/api/TakePlugin.h
-        src/controllers/PresetLinkController.cpp
-        src/controllers/PresetLinkController.h
         src/plugins/host/PluginContext.cpp
         src/plugins/host/PluginContext.h
         src/plugins/host/PluginEventRules.cpp
@@ -445,6 +469,12 @@ qt_add_qml_module(takeui
         src/display/VideoSurface.h
         src/app/AppController.cpp
         src/app/AppController.h
+        src/app/IncomingLinks.cpp
+        src/app/IncomingLinks.h
+        src/app/LinkRelay.cpp
+        src/app/LinkRelay.h
+        src/app/OpenUrlEventFilter.cpp
+        src/app/OpenUrlEventFilter.h
         src/app/ShortcutKeyFilter.cpp
         src/app/ShortcutKeyFilter.h
         src/app/LanguageController.cpp
@@ -469,12 +499,6 @@ qt_add_qml_module(takeui
         src/api/ApiServer.h
         src/api/ApiSettings.cpp
         src/api/ApiSettings.h
-        src/app/IncomingLinks.cpp
-        src/app/IncomingLinks.h
-        src/app/LinkRelay.cpp
-        src/app/LinkRelay.h
-        src/app/OpenUrlEventFilter.cpp
-        src/app/OpenUrlEventFilter.h
         src/api/ApiState.cpp
         src/api/ApiState.h
         src/api/ApiTargets.h
@@ -598,10 +622,15 @@ if(TAKE_WITH_LIBOBS)
         src/obs/MacDevices.cpp
         src/obs/ObsAudioFilters.cpp
         src/obs/ObsAudioMixer.cpp
+        src/obs/ObsBenchMeter.cpp
+        src/obs/ObsBenchScene.cpp
         src/obs/ObsDeviceGate.cpp
         src/obs/ObsDisplays.cpp
+        src/obs/ObsDraftPreview.cpp
         src/obs/ObsEncoders.cpp
         src/obs/ObsEngine.cpp
+        src/obs/ObsEnginePerformance.cpp
+        src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
         src/obs/ObsInputScenes.cpp
         src/obs/ObsIsoRecorder.cpp
@@ -609,6 +638,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsLayout.cpp
         src/obs/ObsScaleFilter.cpp
         src/obs/ObsMediaMonitor.cpp
+        src/obs/ObsPerformanceTest.cpp
         src/obs/ObsLoudness.cpp
         src/obs/ObsPlacement.cpp
         src/obs/ObsProgramBus.cpp
@@ -627,10 +657,14 @@ if(TAKE_WITH_LIBOBS)
         src/obs/MacDevices.h
         src/obs/ObsAudioFilters.h
         src/obs/ObsAudioMixer.h
+        src/obs/ObsBenchMeter.h
+        src/obs/ObsBenchScene.h
         src/obs/ObsDeviceGate.h
         src/obs/ObsDisplays.h
+        src/obs/ObsDraftPreview.h
         src/obs/ObsEncoders.h
         src/obs/ObsEngine.h
+        src/obs/ObsGpuProfiler.h
         src/obs/ObsImageFilters.h
         src/obs/ObsInputScenes.h
         src/obs/ObsIsoRecorder.h
@@ -638,6 +672,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsLayout.h
         src/obs/ObsScaleFilter.h
         src/obs/ObsMediaMonitor.h
+        src/obs/ObsPerformanceTest.h
         src/obs/ObsLoudness.h
         src/obs/ObsPlacement.h
         src/obs/ObsProgramBus.h

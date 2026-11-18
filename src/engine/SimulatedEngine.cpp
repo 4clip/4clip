@@ -2,6 +2,7 @@
 
 #include "Logging.h"
 #include "MediaItem.h"
+#include "SimulatedDraftFrame.h"
 #include "SlideDeck.h"
 
 #include <QRandomGenerator>
@@ -16,6 +17,7 @@ constexpr int TransitionFrameMs = 16;
 constexpr int StatsIntervalMs = 1000;
 constexpr int MeterIntervalMs = 50;
 constexpr double SilenceDb = -60.0;
+const QSize DraftFrameSize(640, 360);
 
 double randomBetween(double low, double high)
 {
@@ -213,6 +215,25 @@ void SimulatedEngine::setReplayBuffer(bool on)
 {
     m_replayBuffer = on;
     emit replayBufferStateChanged(on);
+}
+
+void SimulatedEngine::setDraftPreview(const Input &draft)
+{
+    m_draftFrame = SimulatedDraftFrame::render(draft, DraftFrameSize);
+    emit thumbnailReady(DraftThumbnailKey, m_draftFrame);
+}
+
+void SimulatedEngine::clearDraftPreview()
+{
+    m_draftFrame = {};
+    emit thumbnailReady(DraftThumbnailKey, m_draftFrame);
+}
+
+// Uma view da prévia que aparece depois do quadro pronto recebe o último na hora.
+void SimulatedEngine::setThumbnailKeys(const QList<int> &keys)
+{
+    if (keys.contains(DraftThumbnailKey) && !m_draftFrame.isNull())
+        emit thumbnailReady(DraftThumbnailKey, m_draftFrame);
 }
 
 void SimulatedEngine::saveReplay(const QString &path)

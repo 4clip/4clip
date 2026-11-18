@@ -134,6 +134,10 @@ void ObsDisplays::render(const Display &display) const
         if (const OBSSource source = inputSource(display))
             obs_source_video_render(source);
         return;
+    case DisplayTarget::Kind::Draft:
+        if (const OBSSource draft = draftSource())
+            obs_source_video_render(draft);
+        return;
     }
 }
 
@@ -141,6 +145,21 @@ OBSSource ObsDisplays::previewSource() const
 {
     const std::lock_guard lock(m_previewMutex);
     return m_preview;
+}
+
+// A cena antiga é solta fora do mutex (ver retarget).
+void ObsDisplays::setDraft(obs_source_t *scene)
+{
+    OBSSource previous;
+    const std::lock_guard lock(m_previewMutex);
+    previous = std::move(m_draft);
+    m_draft = scene;
+}
+
+OBSSource ObsDisplays::draftSource() const
+{
+    const std::lock_guard lock(m_previewMutex);
+    return m_draft;
 }
 
 void ObsDisplays::retarget(const SceneLookup &sceneFor)

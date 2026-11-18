@@ -27,13 +27,16 @@
 #include "ProgramLoudness.h"
 #include "RundownController.h"
 #include "PerformanceStats.h"
+#include "PerformanceTestController.h"
+#include "ComputerImpact.h"
 #include "QtScreenList.h"
+#include "PresetLinkController.h"
 #include "PresetsController.h"
 #include "PluginEventBridge.h"
-#include "PresetLinkController.h"
 #include "PluginRegistry.h"
 #include "RecordingController.h"
 #include "ReplayController.h"
+#include "DraftPreviewController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
 #include "SecretStore.h"
@@ -98,6 +101,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_output(new OutputController(engine, m_streaming, m_recording, this))
     , m_multiCorder(new MultiCorderController({engine, m_inputs, m_recording, m_output}, this))
     , m_replay(new ReplayController(engine, m_recording, this))
+    , m_draftPreview(new DraftPreviewController(engine, m_inputs, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
@@ -133,13 +137,14 @@ AppController::AppController(Engine *engine, QObject *parent)
     m_onAir->watchMultiCorder(m_multiCorder);
     m_videoSettings = new VideoSettingsController({engine, m_inputs, m_onAir}, this);
     connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
-    createPreferences();
-    createPresetMedia(engine);
-    createPlugins(engine);
-    // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
     // Links take://open: com algo no ar o preset não é trocado por link.
     m_presetLink = new PresetLinkController({m_presets, [this] { return m_onAir->onAir(); }}, this);
     connect(m_presetLink, &PresetLinkController::refused, this, &AppController::showNotice);
+    createPreferences();
+    createPerformanceTest(engine);
+    createPresetMedia(engine);
+    createPlugins(engine);
+    // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
     m_api = new ApiController(
         {m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay}},
         this);
@@ -169,6 +174,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     // Textos traduzidos no C++ e lidos pelo QML precisam avisar quando o idioma muda.
     connect(m_language, &LanguageController::changed, this, [this] {
         m_inputLibrary->retranslate();
+        m_draftPreview->retranslate();
         m_presets->retranslate();
         m_streaming->retranslate();
         m_groupLibrary->retranslate();
@@ -281,6 +287,16 @@ void AppController::createPreferences()
         {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault()}, this);
 }
 
+// Configurações › Vídeo: o teste usa o mesmo "algo no ar" (e o replay) e o encoder da gravação;
+// o impacto estima pelo último teste e pelo que o projeto tem.
+void AppController::createPerformanceTest(Engine *engine)
+{
+    m_performanceTest = new PerformanceTestController(
+        {engine, m_settings, m_onAir, m_replay, [this] { return m_recording->programEncoding(); }, {}}, this);
+    m_computerImpact =
+        new ComputerImpact({m_performanceTest, m_videoSettings, m_inputs, m_streaming, m_recording}, this);
+}
+
 // Localizar… (arquivos movidos) e empacotar mídias, em volta dos presets.
 void AppController::createPresetMedia(Engine *engine)
 {
@@ -323,7 +339,8 @@ void AppController::createWebhooks(Engine *engine)
     parts.inputs = m_inputs;
     parts.switcher = m_switcher;
     parts.output = {engine, m_output, m_streaming, m_videoSettings, [] { return QDateTime::currentDateTime(); }};
-    parts.system = {engine, m_presets, m_stats, m_inputs, projectName, version};
+    parts.system = {engine, m_presets, m_stats, m_inputs, projectName, version,
+                    [this] { return m_performanceTest && m_performanceTest->running(); }};
     m_webhookEvents = new WebhookEventSource(std::move(parts), this);
     connect(m_webhookEvents, &WebhookEventSource::occurred, m_webhooks, &WebhookController::publish);
     m_triggers->setWebhooks(m_webhooks);

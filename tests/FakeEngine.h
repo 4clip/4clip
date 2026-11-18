@@ -93,6 +93,14 @@ public:
     void stopReplayBuffer() override { ++replayStops; }
     void confirmReplayStopped() { emit replayBufferStateChanged(false); }
     void saveReplay(const QString &path) override { replaySaves.append(path); }
+    // Teste de desempenho: só guarda os pedidos (o teste emite os sinais do motor).
+    void startPerformanceTest(const PerformanceTestRequest &request) override { performanceTests.append(request); }
+    void cancelPerformanceTest() override
+    {
+        ++performanceCancels;
+        if (answerPerformanceCancel)
+            emit performanceTestFinished(false);
+    }
 
     bool supportsDisplays() const override { return displays; }
     DisplayId createDisplay(WId, QSize, DisplayTarget) override
@@ -106,6 +114,9 @@ public:
     QList<DeviceInfo> audioOutputDevices() const override { return outputDevices; }
     void setAudioSettings(const AudioSettings &settings) override { audioSettingsCalls.append(settings); }
     void reapplyAudioMonitoring() override { ++reapplyMonitoringCalls; }
+    void setDraftPreview(const Input &draft) override { draftPreviews.append(draft); }
+    void clearDraftPreview() override { ++draftClears; }
+    bool supportsDraftPreview() const override { return draftPreview; }
     // Fica com o formato pedido, ou com o anterior se refuseVideoFormat (placa que não aceita).
     void setVideoFormat(const VideoFormat &format, const QList<Input> &inputs) override
     {
@@ -168,6 +179,9 @@ public:
     QList<DeviceInfo> outputDevices{{QStringLiteral("usb-1-2"), QStringLiteral("Interface USB")}};
     QList<AudioSettings> audioSettingsCalls;
     int reapplyMonitoringCalls = 0;
+    QList<Input> draftPreviews; // cada setDraftPreview recebido
+    int draftClears = 0;
+    bool draftPreview = false; // true: finge produzir a prévia do "Adicionar input"
     QList<QPair<VideoFormat, QList<Input>>> videoFormatCalls;
     VideoFormat videoFormat;
     bool refuseVideoFormat = false;
@@ -186,6 +200,9 @@ public:
     QList<QPair<int, OutputEncoding>> replayStarts;
     int replayStops = 0;
     QStringList replaySaves;
+    QList<PerformanceTestRequest> performanceTests;
+    int performanceCancels = 0;
+    bool answerPerformanceCancel = true; // false: o motor demora a confirmar o cancelamento
     RecordingTarget recordingTarget;
     bool displays = false; // true: finge desenhar em janelas nativas
     DisplayId lastDisplay = NoDisplay;

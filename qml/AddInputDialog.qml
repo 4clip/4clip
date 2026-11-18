@@ -38,6 +38,17 @@ Popup {
         editing.draft = draft
     }
 
+    // Desenvolvimento (capturas, --open=add-input:Tipo:valor): a fonte do rascunho já escolhida,
+    // como se o operador tivesse escolhido o arquivo ou digitado o texto do título.
+    function prefill(value) {
+        if (editing.kind === InputKind.Title) {
+            editing.set("slideText", value)
+            return
+        }
+        editing.setSetting("file", value)
+        editing.set("sourceLabel", editing.fileName(value))
+    }
+
     function addInput() {
         const id = App.inputLibrary.add(editing.draft)
         if (id < 0)
@@ -49,6 +60,16 @@ Popup {
 
     InputDraftState { id: editing }
     ModalTracker { watched: dialog }
+
+    // Prévia ao vivo: o rascunho vai ao motor (com debounce no C++) só com o diálogo aberto;
+    // fechar, cancelar ou adicionar solta a fonte temporária (a câmera desliga).
+    onOpened: App.draftPreview.show(editing.draft)
+    onClosed: App.draftPreview.clear()
+    Connections {
+        target: editing
+        enabled: dialog.visible
+        function onDraftChanged() { App.draftPreview.show(editing.draft) }
+    }
 
     Overlay.modal: Rectangle { color: "#99000000" }
 
@@ -147,7 +168,6 @@ Popup {
 
                 DraftPreview {
                     Layout.fillWidth: true
-                    form: editing
                 }
 
                 FormField {

@@ -46,8 +46,11 @@ class PresetLinkController;
 class PresetsController;
 class PluginRegistry;
 class PerformanceStats;
+class PerformanceTestController;
+class ComputerImpact;
 class RecordingController;
 class ReplayController;
+class DraftPreviewController;
 class ScreenList;
 class SecretStore;
 class SleepInhibitor;
@@ -65,6 +68,7 @@ class WorkspaceController;
 // Não guarda regra de negócio: cria os modelos e controladores, liga cada um ao
 // motor e abre projetos. Cada área da interface fala com o seu controlador:
 //   App.inputLibrary  adicionar, editar, duplicar e remover inputs
+//   App.draftPreview  prévia ao vivo do diálogo "Adicionar input" (VideoTarget.Draft)
 //   App.language  idioma da interface (escolha guardada, troca ao vivo)
 //   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso)
 //   App.switcher  preview, program, transições, FTB
@@ -78,11 +82,11 @@ class WorkspaceController;
 //   App.thumbnails miniaturas desenhadas pelo QML (ThumbnailView.host)
 //   App.api       API por WebSocket e HTTP (servidores, token, clientes conectados)
 //   App.webhooks  webhooks: cadastro, entregas recentes, teste (Configurações › Webhooks)
+//   App.presetLink links take://open?preset=<nome> (abrir o Take com um preset)
 //   App.presets / App.missingMedia / App.mediaPack  presets, Localizar… e empacotar mídias
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
 {
-//   App.presetLink links take://open?preset=<nome> (abrir o Take com um preset)
     Q_OBJECT
     QML_NAMED_ELEMENT(App)
     QML_SINGLETON
@@ -111,16 +115,19 @@ class AppController : public QObject
     Q_MOC_INCLUDE("MissingMediaController.h")
     Q_MOC_INCLUDE("OutputHealth.h")
     Q_MOC_INCLUDE("PerformanceStats.h")
+    Q_MOC_INCLUDE("PerformanceTestController.h")
+    Q_MOC_INCLUDE("ComputerImpact.h")
     Q_MOC_INCLUDE("ProgramLoudness.h")
     Q_MOC_INCLUDE("RundownController.h")
     Q_MOC_INCLUDE("ShortcutController.h")
+    Q_MOC_INCLUDE("PresetLinkController.h")
     Q_MOC_INCLUDE("PresetsController.h")
     Q_MOC_INCLUDE("PluginRegistry.h")
     Q_MOC_INCLUDE("RecordingController.h")
     Q_MOC_INCLUDE("ReplayController.h")
+    Q_MOC_INCLUDE("DraftPreviewController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
-    Q_MOC_INCLUDE("PresetLinkController.h")
     Q_MOC_INCLUDE("WorkspaceController.h")
     Q_MOC_INCLUDE("WebhookController.h")
 
@@ -143,6 +150,7 @@ class AppController : public QObject
     Q_PROPERTY(take::OutputController *output READ output CONSTANT)
     Q_PROPERTY(take::MultiCorderController *multiCorder READ multiCorder CONSTANT)
     Q_PROPERTY(take::ReplayController *replay READ replay CONSTANT)
+    Q_PROPERTY(take::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
     Q_PROPERTY(take::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
     Q_PROPERTY(take::MultiviewController *multiview READ multiview CONSTANT)
     Q_PROPERTY(take::StreamingController *streaming READ streaming CONSTANT)
@@ -150,6 +158,9 @@ class AppController : public QObject
     Q_PROPERTY(take::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
     Q_PROPERTY(take::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
     Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
+    // Configurações › Vídeo: teste de desempenho e impacto no computador.
+    Q_PROPERTY(take::PerformanceTestController *performanceTest READ performanceTest CONSTANT)
+    Q_PROPERTY(take::ComputerImpact *computerImpact READ computerImpact CONSTANT)
     Q_PROPERTY(take::OutputHealth *health READ health CONSTANT)
     Q_PROPERTY(take::ProgramLoudness *loudness READ loudness CONSTANT)
     Q_PROPERTY(take::MediaController *media READ media CONSTANT)
@@ -157,6 +168,7 @@ class AppController : public QObject
     Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
     Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
     Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
+    Q_PROPERTY(take::PresetLinkController *presetLink READ presetLink CONSTANT)
     Q_PROPERTY(take::MissingMediaController *missingMedia READ missingMedia CONSTANT)
     Q_PROPERTY(take::MediaPackController *mediaPack READ mediaPack CONSTANT)
     Q_PROPERTY(take::PluginRegistry *plugins READ plugins CONSTANT)
@@ -168,7 +180,6 @@ class AppController : public QObject
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
     // Aviso curto que não é falha ("Replay salvo: arquivo.mp4"); some sozinho na tela.
-    Q_PROPERTY(take::PresetLinkController *presetLink READ presetLink CONSTANT)
     Q_PROPERTY(QString notice READ notice NOTIFY noticeChanged)
 
     // Aba atual (chave da aba; vazio = "Todos") e texto da busca da grade.
@@ -209,6 +220,7 @@ public:
     OutputController *output() const { return m_output; }
     MultiCorderController *multiCorder() const { return m_multiCorder; }
     ReplayController *replay() const { return m_replay; }
+    DraftPreviewController *draftPreview() const { return m_draftPreview; }
     ExternalOutputController *externalOutputs() const { return m_externalOutputs; }
     MultiviewController *multiview() const { return m_multiview; }
     StreamingController *streaming() const { return m_streaming; }
@@ -216,6 +228,8 @@ public:
     AudioSettingsController *audioSettings() const { return m_audioSettings; }
     VideoSettingsController *videoSettings() const { return m_videoSettings; }
     PerformanceStats *stats() const { return m_stats; }
+    PerformanceTestController *performanceTest() const { return m_performanceTest; }
+    ComputerImpact *computerImpact() const { return m_computerImpact; }
     OutputHealth *health() const { return m_health; }
     ProgramLoudness *loudness() const { return m_loudness; }
     MediaController *media() const { return m_media; }
@@ -223,6 +237,7 @@ public:
     WorkspaceController *workspace() const { return m_workspace; }
     ShortcutController *shortcuts() const { return m_shortcuts; }
     PresetsController *presets() const { return m_presets; }
+    PresetLinkController *presetLink() const { return m_presetLink; }
     MissingMediaController *missingMedia() const { return m_missingMedia; }
     MediaPackController *mediaPack() const { return m_mediaPack; }
     PluginRegistry *plugins() const { return m_plugins; }
@@ -237,7 +252,6 @@ public:
     QString notice() const { return m_notice; }
     void showNotice(const QString &message);
     Q_INVOKABLE void dismissNotice();
-    PresetLinkController *presetLink() const { return m_presetLink; }
 
     QString currentGroup() const { return m_currentGroup; }
     void setCurrentGroup(const QString &groupKey);
@@ -258,6 +272,7 @@ private:
     void createPlugins(Engine *engine);
     void createWebhooks(Engine *engine);
     void createPreferences();
+    void createPerformanceTest(Engine *engine);
     void createPresetMedia(Engine *engine);
     QList<InputId> inputsOnAir() const;
 
@@ -276,10 +291,13 @@ private:
     OutputController *m_output = nullptr;
     MultiCorderController *m_multiCorder = nullptr;
     ReplayController *m_replay = nullptr;
+    DraftPreviewController *m_draftPreview = nullptr;
     ScreenList *m_screens = nullptr;
     ExternalOutputController *m_externalOutputs = nullptr;
     MultiviewController *m_multiview = nullptr;
     PerformanceStats *m_stats = nullptr;
+    PerformanceTestController *m_performanceTest = nullptr;
+    ComputerImpact *m_computerImpact = nullptr;
     InputsController *m_inputLibrary = nullptr;
     TriggerController *m_triggers = nullptr;
     GroupsController *m_groupLibrary = nullptr;
@@ -290,6 +308,7 @@ private:
     WorkspaceController *m_workspace = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;
+    PresetLinkController *m_presetLink = nullptr;
     MissingMediaController *m_missingMedia = nullptr;
     MediaPackController *m_mediaPack = nullptr;
     PluginRegistry *m_plugins = nullptr;
@@ -308,7 +327,6 @@ private:
     std::unique_ptr<SleepInhibitor> m_sleepInhibitor;
     AppPreferencesController *m_preferences = nullptr;
 
-    PresetLinkController *m_presetLink = nullptr;
     QString m_projectName;
     QString m_projectDescription;
     QString m_currentGroup;

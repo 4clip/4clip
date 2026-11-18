@@ -5,6 +5,7 @@
 #include "ObsAudioMixer.h"
 #include "ObsDeviceGate.h"
 #include "ObsDisplays.h"
+#include "ObsDraftPreview.h"
 #include "ObsInputScenes.h"
 #include "ObsIsoRecorder.h"
 #include "ObsLoudness.h"
@@ -47,6 +48,7 @@ struct ObsEngine::Parts
     ObsInputScenes scenes;
     std::unique_ptr<ObsProgramBus> bus;
     ObsDisplays displays;
+    ObsDraftPreview draft{factory, displays}; // prévia do "Adicionar input", fora de `scenes`
     std::unique_ptr<ObsThumbnails> thumbnails;
     std::unique_ptr<ObsAudioMixer> audio;
     ObsProgramEncoders encoders; // gravação, replay e MultiCorder seguram referências
@@ -233,6 +235,7 @@ bool ObsEngine::resetVideo(const VideoFormat &format)
 {
     if (VideoFormats::same(format, m_format))
         return true;
+    cancelPerformanceTest(); // a saída do teste seguraria o vídeo (obs_reset_video recusaria)
     QString error;
     if (!m_obs->video->apply(format, &m_format, &error)) {
         emit errorOccurred(error);
@@ -240,6 +243,16 @@ bool ObsEngine::resetVideo(const VideoFormat &format)
     }
     m_obs->bus->setFormat(m_format);
     return true;
+}
+
+void ObsEngine::setDraftPreview(const Input &draft)
+{
+    m_obs->draft.show(draft, m_format);
+}
+
+void ObsEngine::clearDraftPreview()
+{
+    m_obs->draft.clear();
 }
 
 void ObsEngine::retargetDisplays()
@@ -270,11 +283,7 @@ void ObsEngine::removeInput(InputId input)
 
 QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
 {
-    switch (kind) {
-    case InputKind::Camera: return MacDevices::cameras();
-    case InputKind::Screen: return MacDevices::displays();
-    default: return {};
-    }
+    return MacDevices::forKind(kind);
 }
 
 void ObsEngine::setInputImage(InputId input, const ImageAdjust &image)
@@ -524,6 +533,8 @@ void ObsEngine::seekMedia(InputId input, int positionMs)
 void ObsEngine::publishThumbnails()
 {
     const auto sourceFor = [this](int key) {
+        if (key == DraftThumbnailKey)
+            return m_obs->draft.source();
         return m_obs->scenes.sceneSource(key == PreviewThumbnailKey ? m_preview : key);
     };
     for (const auto &[key, image] : m_obs->thumbnails->capture(sourceFor))

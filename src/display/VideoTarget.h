@@ -15,6 +15,7 @@ enum Value {
     Preview,
     Program,
     Input,
+    Draft, // prévia do diálogo "Adicionar input" (Engine::setDraftPreview)
 };
 Q_ENUM_NS(Value)
 

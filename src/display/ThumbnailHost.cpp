@@ -17,6 +17,13 @@ bool ThumbnailHost::available() const
     return m_engine && m_engine->supportsThumbnails();
 }
 
+bool ThumbnailHost::availableFor(int key) const
+{
+    if (key == DraftThumbnailKey)
+        return m_engine && m_engine->supportsDraftPreview();
+    return available();
+}
+
 void ThumbnailHost::subscribe(int key, ThumbnailView *view)
 {
     QList<QPointer<ThumbnailView>> &views = m_views[key];
@@ -50,7 +57,7 @@ void ThumbnailHost::deliver(int key, const QImage &image)
 
 void ThumbnailHost::publishKeys()
 {
-    if (available())
+    if (available() || availableFor(DraftThumbnailKey))
         m_engine->setThumbnailKeys(m_views.keys());
 }
 
