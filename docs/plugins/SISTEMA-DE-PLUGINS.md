@@ -1,8 +1,9 @@
 # Sistema de plugins do Take — desenho
 
-Estado: desenho aprovado em 17/11/2026, ainda sem código. Primeiro cliente: o plugin do
-Meu Hinário ([MEU-HINARIO.md](MEU-HINARIO.md)). Corresponde à etapa 6 do roteiro em
-[ARCHITECTURE.md](../ARCHITECTURE.md).
+Estado: desenho aprovado em 17/11/2026; contrato e plugins compilados junto implementados em
+18/11/2026. Plugins instaláveis e loja decididos em 18/11/2026, ainda sem código. Primeiro
+cliente: o plugin do Meu Hinário ([MEU-HINARIO.md](MEU-HINARIO.md)). Corresponde à etapa 6 do
+roteiro em [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## Objetivo
 
@@ -26,14 +27,16 @@ ler dados de outros plugins ou decidir o que vai ao ar. O switcher continua send
 | Qt plugin C++ dinâmico (`QPluginLoader`, `.dylib`) | Poder total, sem latência | Preso à mesma versão do Qt e do compilador; assinatura e notarização no macOS; um crash derruba o switcher no ar; licença GPL contamina o plugin |
 | Só QML (pasta com `.qml` + JS) | Simples de distribuir | Sem SQLite, sem Keychain, sem servidor local; lógica em JS fora dos testes do Take; continua no mesmo processo |
 | Processo separado (WebSocket/HTTP local) | Isolamento real; qualquer linguagem; licença livre; o crash do plugin não derruba o Take | Precisa da API da etapa 5; UI dentro do Take tem que ser declarativa ou web |
-| **Contrato C++ estático, compilado junto (escolhido para começar)** | Rápido de fazer; testável com o `FakeEngine`; sem ABI frágil; o Meu Hinário é do mesmo autor | Não aceita plugins de terceiros sem recompilar; isolamento só por disciplina |
+| Contrato C++ estático, compilado junto (primeira etapa, já feita) | Rápido de fazer; testável com o `FakeEngine`; sem ABI frágil | Não aceita plugins de terceiros sem recompilar; isolamento só por disciplina |
+| **Processo separado com SDK Qt + Qt Remote Objects, QML no pacote (decisão de 18/11/2026)** | O mesmo contrato `TakePlugin`; crash do plugin não derruba o switcher; instala depois, pela loja; interface com os componentes do Take | Mais uma peça (o SDK); QML de terceiros roda no processo do Take e precisa de revisão |
 
-**Decisão:** definir agora um contrato pequeno (`TakePlugin` + `PluginHost`) e trazer os
-plugins próprios compilados junto com o Take, ativáveis em Configurações › Plugins. O contrato é
-escrito para ser **transportável**: tudo o que passa entre plugin e host é dado simples
-(`QVariantMap`, ids, strings), sem ponteiros para objetos do núcleo. Quando a API da etapa 5
-existir, o mesmo contrato ganha um adaptador por WebSocket para **plugins de terceiros em
-processo separado** (seção "Plugins externos"). Plugin `.dylib` fica fora de vez.
+**Decisão:** o contrato pequeno (`TakePlugin` + `PluginHost`) já existe e é **transportável**:
+tudo o que passa entre plugin e host é dado simples (`QVariantMap`, ids, strings), sem
+ponteiros para objetos do núcleo. A primeira etapa trouxe o Meu Hinário compilado junto. O
+destino é **todo plugin, inclusive o Meu Hinário, instalado depois** como pacote `.takeplugin`,
+rodando em **processo separado** e distribuído pela loja ([LOJA.md](LOJA.md)); ver
+"Plugins instaláveis". Plugin `.dylib` fica fora de vez: um crash derrubaria o switcher no ar e
+o plugin ficaria preso à versão do Qt e do compilador do Take.
 
 ## Camadas
 
@@ -228,6 +231,10 @@ Na fase de plugins compilados juntos, o isolamento é de **escopo**, não de pro
   fica no último quadro e o operador continua cortando normalmente.
 
 Plugins de terceiros só entram **por processo separado** (abaixo), nunca compilados juntos.
+No processo separado o host continua conferindo as permissões de tudo o que passa por ele
+(segredos, servidor local, eventos, inputs). O que o processo faz por conta própria (rede,
+disco) o Take **não consegue impedir**: isso é declarado no manifesto, mostrado na instalação e
+conferido na revisão da loja.
 
 ## Versionamento
 
@@ -238,17 +245,65 @@ Plugins de terceiros só entram **por processo separado** (abaixo), nunca compil
   interpreta o `state`.
 - Ids de ação e de tipo são contrato público: nunca reaproveitar com outro significado.
 
-## Plugins externos (depois da etapa 5)
+## Plugins instaláveis (processo separado)
 
-Mesmo contrato, outro transporte:
+Mesmo contrato, outro transporte. O código do plugin quase não muda: o `MeuHinarioPlugin`
+continua implementando `TakePlugin`; o que muda é quem fornece o `PluginHost`.
 
-- Pasta `Application Support/Take/plugins/<id>/` com `plugin.json` (o manifesto) e o
-  executável. O Take inicia o processo com um token de uma vez e uma porta local.
-- Mensagens JSON pelo WebSocket da API: `registerInputType`, `registerAction`,
-  `setInputSource`, e na volta `action`, `inputAdded`…
-- UI: formulários **declarativos** (campos, listas, botões) desenhados pelo próprio Take com
-  seus componentes; nada de QML nem HTML arbitrário dentro da janela do Take.
-- O processo pode cair e ser reiniciado sem afetar o switcher.
+```
+Take (processo do switcher)                    Plugin (processo próprio)
+PluginRegistry ── ExternalPlugin ◄── Qt Remote Objects (socket local) ──► SDK: RemotePluginHost
+   (igual a um plugin interno)           réplicas dos controladores ◄──── TakePlugin do autor
+QML do pacote ── só fala com as réplicas                                  controladores (QObject)
+```
+
+- **SDK** (`take-plugin-sdk`, biblioteca Qt): `RemotePluginHost` implementa `PluginHost`
+  mandando cada chamada ao Take; `runPlugin(argc, argv, plugin)` é o `main` do executável.
+  O alvo `take_plugin_api` atual vira a parte pública do SDK.
+- **No Take:** `ExternalPlugin` implementa `TakePlugin` para o `PluginRegistry`, inicia e
+  vigia o processo (`QProcess`), entrega um token de uma vez e o nome do socket local. O
+  restante do Take não distingue plugin interno de externo.
+- **Transporte: Qt Remote Objects** (já no Qt 6.12 do projeto). Os controladores que o plugin
+  registra (`registerController`) ficam no processo do plugin e chegam ao QML do Take como
+  **réplicas dinâmicas**: propriedades, sinais, métodos e modelos de lista
+  (`QAbstractItemModelReplica`). Chamadas do host ao plugin (`runAction`, `inputsChanged`…)
+  são métodos de um objeto remoto.
+- **Quadro:** continua por arquivo PNG (`setInputFrame`), que já atravessa processos. Quando o
+  obs-browser chegar, a fonte web local (`localServer`) também funciona de fora.
+- **Interface:** o QML vem **dentro do pacote** e é carregado pelo Take (fora de `qrc:`). Pode
+  importar só `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts`, `TakeUi` (Theme, TButton…) e
+  `Take.Plugin` (as réplicas). A lista é conferida na instalação e na revisão da loja. Plugins
+  simples podem dispensar QML: formulário **declarativo** no manifesto, desenhado pelo Take.
+- **Queda:** se o processo cair, o input fica no último quadro, o cartão mostra "Plugin
+  reiniciando", e o Take reinicia o processo (até 3 vezes por minuto; depois avisa e para).
+  Nada muda no ar.
+
+### Pacote `.takeplugin`
+
+Zip assinado:
+
+```
+plugin.json               manifesto: id, nome, versão, faixa de ApiVersion, plataformas,
+                          permissões, eventos, tipos de input, ações
+bin/macos-arm64/<exe>     executável por plataforma (assinado e notarizado no macOS;
+bin/windows-x64/<exe>.exe Authenticode no Windows)
+qml/                      interface (opcional)
+i18n/                     traduções .qm
+icon.svg
+SIGNATURE                 assinatura ed25519 da loja sobre o hash do conteúdo
+```
+
+### Instalação e atualização
+
+- Instala em `Application Support/Take/plugins/<id>/<versão>/`; versões ficam lado a lado e o
+  Take aponta para a ativa (voltar atrás é trocar o ponteiro).
+- **Pela loja** (Configurações › Plugins › Loja): baixa, confere sha256 e a assinatura com a
+  chave pública da loja embutida no Take, mostra as permissões e instala.
+- **De arquivo** (desenvolvimento): aceita pacote sem assinatura da loja, com aviso claro.
+- **Atualização nunca com o plugin no ar:** o Take baixa e aplica quando nenhum input do
+  plugin estiver no program; o operador vê "Atualização pronta".
+- **Preset com plugin não instalado:** o cartão "Plugin X não instalado" ganha o botão Instalar.
+- **Recolhida pela loja** (versão com defeito): o Take avisa e oferece a versão anterior.
 
 ## Testes
 
@@ -271,4 +326,9 @@ Mesmo contrato, outro transporte:
 4. **Interface do plugin:** abas de propriedades, página de configuração e janela própria
    carregadas do plugin.
 5. **Meu Hinário** em cima disso ([MEU-HINARIO.md](MEU-HINARIO.md)).
-6. **Plugins externos** por processo separado, depois da API da etapa 5.
+6. **SDK e `ExternalPlugin`:** Qt Remote Objects, réplicas no QML, reinício do processo;
+   o Meu Hinário vira o primeiro plugin externo e sai do `main.cpp` e do CMake do app (fica
+   uma opção de build só para os testes).
+7. **Pacote `.takeplugin` e "Instalar de arquivo"** em Configurações › Plugins.
+8. **Loja:** assinatura, catálogo, tela Loja no Take e atualização fora do ar
+   ([LOJA.md](LOJA.md)).

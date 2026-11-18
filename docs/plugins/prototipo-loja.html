@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take Plugins</title>
+<meta name="description" content="Protótipo da loja de plugins do Take: vitrine e página do plugin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root {
+  --bg: #0B0C0F; --surface: #14161B; --card: #1A1D23; --field: #0E1013;
+  --line: #23262E; --line-2: #333844;
+  --fg: #E6E8EC; --fg-2: #9BA1AC; --fg-3: #7D8490;
+  --accent: #4F8BFF; --accent-text: #8AB4FF; --primary: #3B6FE0; --selected: #17233D;
+  --live: #F04438; --live-label: #C8261B; --pvw: #22C55E; --pvw-label: #15803D;
+  --ok-text: #4ADE80; --warn: #EAB308; --warn-text: #FACC15;
+  --font-display: "Archivo", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r-window: 14px; --r-card: 10px; --r-btn: 8px;
+  --wrap: 1320px; --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { color: #B5CEFF; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--font-mono); font-size: .86em; letter-spacing: 0; }
+.eyebrow { font: 600 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Botões */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: var(--r-btn);
+  font: 600 14px/1 var(--font-body); border: 1px solid var(--line-2); background: #1E2128; color: #C9CDD4; transition: border-color .15s, background .15s; }
+.btn:hover { color: #fff; border-color: #4A5060; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: #4A7DF0; border-color: #4A7DF0; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn .key { font: 500 11px/1 var(--font-mono); padding: 4px 6px; border-radius: 5px; background: rgba(255,255,255,.12); }
+
+/* Navegação */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(11,12,15,.92); border-bottom: 1px solid var(--line); }
+@supports (backdrop-filter: blur(1px)) { .nav { background: rgba(11,12,15,.78); backdrop-filter: saturate(1.4) blur(14px); } }
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: flex; align-items: baseline; gap: 10px; color: var(--fg); }
+.brand b { font: 800 22px/1 var(--font-display); font-stretch: 118%; letter-spacing: -.04em; }
+.brand b i { font-style: normal; color: var(--live); }
+.brand span { font: 600 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); padding: 5px 7px; border: 1px solid var(--line-2); border-radius: 5px; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a { color: var(--fg-2); font-weight: 500; font-size: 14px; padding: 8px 12px; border-radius: 7px; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--fg); background: #15171C; }
+.nav-search { margin-left: auto; display: flex; min-width: 0; align-items: center; gap: 10px; width: 280px; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--field); color: var(--fg-3); }
+.nav-search input { all: unset; flex: 1; min-width: 0; width: 100%; font-size: 14px; color: var(--fg); }
+.nav-search input::placeholder { color: var(--fg-3); }
+.nav-search kbd { font: 500 11px/1 var(--font-mono); color: var(--fg-3); border: 1px solid var(--line-2); border-radius: 5px; padding: 3px 5px; }
+
+/* Tally e selos */
+.tally { display: inline-flex; align-items: center; gap: 7px; font: 600 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.tally::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.tally.live { color: #FF8A80; } .tally.live::before { background: var(--live); box-shadow: 0 0 0 3px rgba(240,68,56,.18); }
+.tally.pvw { color: var(--ok-text); } .tally.pvw::before { background: var(--pvw); }
+.tally.upd { color: var(--warn-text); } .tally.upd::before { background: var(--warn); }
+.tag { font: 600 10.5px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2); border: 1px dashed var(--line-2); padding: 4px 6px; border-radius: 4px; }
+
+/* Quadro 16:9 (saída do plugin) */
+.frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.out-screen { position: absolute; inset: 0; display: grid; place-content: center; gap: .5em; text-align: center; padding: 8%;
+  background: radial-gradient(120% 90% at 50% 110%, #1B2436 0%, #0A0D14 60%); font: 600 clamp(9px, 1.9cqi, 30px)/1.25 var(--font-body); color: #fff; container-type: inline-size; }
+.frame { container-type: inline-size; }
+.out-screen p { margin: 0; font-size: 4.6cqi; letter-spacing: -.01em; }
+.out-screen small { margin-top: 1.4em; font: 500 1.8cqi/1 var(--font-mono); color: rgba(255,255,255,.55); letter-spacing: .14em; text-transform: uppercase; }
+.out-camera { position: absolute; inset: 0;
+  background:
+    radial-gradient(28% 40% at 50% 38%, #3A3128 0%, transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, #2B2620 0%, transparent 70%),
+    linear-gradient(180deg, #17140F 0%, #0E0C0A 100%); }
+.out-camera .person { position: absolute; left: 50%; bottom: 0; width: 26%; aspect-ratio: 1 / 1.25; transform: translateX(-50%);
+  background: radial-gradient(42% 30% at 50% 22%, #4A3E33 0 98%, transparent 100%), radial-gradient(70% 52% at 50% 100%, #2E2822 0 98%, transparent 100%); opacity: .9; }
+.out-camera .third { position: absolute; left: 8%; right: 8%; bottom: 8%; padding: 2.2cqi 3cqi; background: rgba(8,10,14,.82); border-left: .5cqi solid var(--accent); text-align: left; }
+.out-camera .third p { margin: 0; color: #fff; font: 600 3.1cqi/1.3 var(--font-body); }
+.out-scoreboard { position: absolute; inset: 0; background: linear-gradient(180deg, #0F1A12, #07100A); }
+.out-scoreboard .bug { position: absolute; left: 5%; top: 7%; display: grid; grid-template-columns: auto auto auto; align-items: stretch; font: 700 4.4cqi/1 var(--font-display); font-stretch: 110%; }
+.out-scoreboard .bug span { padding: 1.4cqi 2cqi; background: #101216; color: #fff; }
+.out-scoreboard .bug .sc { background: #fff; color: #0B0C0F; font-family: var(--font-mono); }
+.out-scoreboard .bug .clk { background: var(--live-label); }
+.out-notice { position: absolute; inset: 0; background: linear-gradient(180deg, #131722, #0B0D12); }
+.out-notice .crawl { position: absolute; left: 0; right: 0; bottom: 9%; display: flex; align-items: center; height: 9cqi; background: #fff; color: #0B0C0F; font: 600 3cqi/1 var(--font-body); }
+.out-notice .crawl b { height: 100%; display: grid; place-items: center; padding: 0 3cqi; background: var(--primary); color: #fff; font: 700 2.6cqi/1 var(--font-mono); letter-spacing: .1em; }
+.out-notice .crawl span { padding-left: 3cqi; white-space: nowrap; }
+.out-bible { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 10%; background: radial-gradient(100% 80% at 50% 0%, #241C12, #0C0A07 70%); container-type: inline-size; }
+.out-bible p { margin: 0; color: #F4EBDD; font: 500 5.4cqi/1.35 Georgia, "Times New Roman", serif; }
+.out-bible small { margin-top: 2.4cqi; color: #C9B48F; font: 600 2.2cqi/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+
+/* Herói com multiview */
+.hero { padding-block: clamp(40px, 7vw, 88px) 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: end; }
+.hero h1 { margin: 22px 0 0; font: 800 clamp(44px, 7.4vw, 116px)/.9 var(--font-display); font-stretch: 116%; letter-spacing: -.05em; }
+.hero h1 .line { display: block; animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero h1 .line + .line { animation-delay: .08s; }
+.hero h1 em { font-style: normal; color: var(--live); }
+.hero .lead { max-width: 30em; margin: 26px 0 30px; color: var(--fg-2); font-size: 17px; }
+.hero .lead strong { color: var(--fg); font-weight: 600; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+@keyframes rise { from { transform: translateY(26px); opacity: .2; } }
+
+.multiview { position: relative; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 6px; padding: 6px; background: #050608; border: 1px solid var(--line); border-radius: var(--r-window); animation: rise 1s .18s cubic-bezier(.2,.7,.2,1) both; }
+.multiview .mv { position: relative; border-radius: 4px; overflow: hidden; outline: 2px solid transparent; outline-offset: -2px; color: inherit; }
+.multiview .mv.pgm { grid-row: span 2; outline-color: var(--live); }
+.multiview .mv.pvw { outline-color: var(--pvw); }
+.mv-label { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 7px 9px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.82)); font: 600 12px/1 var(--font-body); color: #fff; }
+.mv-label .n { font: 600 11px/1 var(--font-mono); color: var(--fg-2); }
+.mv-label .tally { margin-left: auto; }
+.mv-tag { position: absolute; top: 8px; left: 8px; padding: 4px 7px; border-radius: 4px; font: 700 10.5px/1 var(--font-mono); letter-spacing: .12em; color: #fff; }
+.mv.pgm .mv-tag { background: var(--live-label); }
+.mv.pvw .mv-tag { background: var(--pvw-label); }
+.mv:hover { outline-color: var(--accent); }
+
+.statusbar { margin-top: clamp(36px, 5vw, 64px); border-block: 1px solid var(--line); }
+.statusbar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 52px; font: 500 12.5px/1 var(--font-mono); color: var(--fg-2); }
+.statusbar b { color: var(--fg); font-weight: 600; }
+.statusbar .sep { width: 1px; height: 16px; background: var(--line-2); }
+
+/* Seções */
+section { padding-block: clamp(56px, 8vw, 112px); }
+.section-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(28px, 4vw, 64px); align-items: end; margin-bottom: 36px; }
+h2 { margin: 14px 0 0; font: 750 clamp(30px, 4.2vw, 58px)/.98 var(--font-display); font-stretch: 112%; letter-spacing: -.04em; }
+.section-head p { margin: 0; max-width: 34em; color: var(--fg-2); font-size: 16px; }
+
+/* Categorias */
+.cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 22px; }
+.cats button { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--fg-2); font-weight: 500; font-size: 14px; }
+.cats button span { font: 500 11px/1 var(--font-mono); color: var(--fg-3); }
+.cats button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.cats button[aria-pressed="true"] span { color: #4B5160; }
+
+/* Destaque */
+.feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: 1px solid var(--line); border-radius: var(--r-window); overflow: hidden; background: var(--surface); }
+.feature .shot { position: relative; padding: clamp(14px, 2.4vw, 28px); background: #0D0F13; border-right: 1px solid var(--line); }
+.feature .shot .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.feature .shot .pair .frame { border-radius: 6px; }
+.feature .shot figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font: 500 12px/1.3 var(--font-mono); color: var(--fg-3); }
+.feature .shot .take { margin-bottom: 10px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.feature .info { display: flex; flex-direction: column; padding: clamp(22px, 3vw, 40px); }
+.plug-id { display: flex; align-items: center; gap: 14px; }
+.icon-tile { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 12px; background: #1F2A44; color: #B5CEFF; border: 1px solid #2D3B5C; }
+.icon-tile svg { width: 28px; height: 28px; }
+.icon-tile.sm { width: 40px; height: 40px; border-radius: 9px; } .icon-tile.sm svg { width: 20px; height: 20px; }
+.icon-tile.green { background: #13291C; color: #86EFAC; border-color: #1D4029; }
+.icon-tile.amber { background: #2E2510; color: #FDE68A; border-color: #4A3B14; }
+.icon-tile.sand { background: #2A2116; color: #F2D9B1; border-color: #453622; }
+.plug-id h3 { margin: 0; font: 750 26px/1 var(--font-display); font-stretch: 110%; letter-spacing: -.03em; }
+.publisher { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--fg-2); font-size: 13.5px; }
+.publisher svg { width: 15px; height: 15px; color: var(--accent-text); }
+.feature .pitch { margin: 26px 0 10px; font: 600 22px/1.3 var(--font-body); letter-spacing: -.01em; }
+.feature .pitch + p { margin: 0; color: var(--fg-2); }
+.meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 28px 0; border-block: 1px solid var(--line); }
+.meta div { padding: 14px 0; }
+.meta div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.meta dt { font: 600 10.5px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); }
+.meta dd { margin: 8px 0 0; font: 600 14px/1.2 var(--font-mono); }
+.facts { list-style: none; margin: 0 0 28px; padding: 0; }
+.facts li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; padding: 10px 0; font-size: 14px; }
+.facts li + li { border-top: 1px dashed var(--line); }
+.facts b { font: 600 12.5px/1.6 var(--font-mono); color: var(--fg); }
+.facts span { color: var(--fg-2); }
+.feature .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+
+/* Grade de plugins (cartões como inputs) */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.input-card { grid-column: span 4; display: flex; flex-direction: column; border-radius: var(--r-card); border: 1px solid var(--line); background: var(--card); color: inherit; overflow: hidden; transition: border-color .15s, transform .15s; }
+.input-card.wide { grid-column: span 6; }
+.input-card:hover { border-color: #3A4050; color: inherit; }
+.input-card:hover .frame { outline-color: var(--pvw); }
+.input-card .frame { outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .12s; }
+.input-card .body { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; }
+.input-card h4 { margin: 0; font: 650 16px/1.2 var(--font-body); letter-spacing: -.01em; }
+.input-card p { margin: 3px 0 0; font-size: 13px; color: var(--fg-2); }
+.input-card .num { font: 600 12px/1 var(--font-mono); color: var(--fg-3); }
+.grid-side { grid-column: span 5; display: grid; gap: 16px; }
+.input-card.row { grid-column: auto; flex-direction: row; }
+.input-card.row .frame { flex: none; width: 46%; aspect-ratio: auto; min-height: 100%; }
+.input-card.row .stack { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.input-card.row .body { grid-template-columns: auto minmax(0, 1fr); align-items: start; flex: 1; }
+.input-card.feature-card { grid-column: span 7; }
+.input-card .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); font: 500 12px/1 var(--font-mono); color: var(--fg-3); }
+
+/* Desenvolvedores */
+.dev { background: var(--surface); border-block: 1px solid var(--line); }
+.pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.step { position: relative; padding: 22px 22px 0 0; }
+.step + .step { padding-left: 22px; border-left: 1px solid var(--line); }
+.step .big { font: 800 clamp(48px, 6vw, 84px)/.8 var(--font-display); font-stretch: 120%; letter-spacing: -.06em; color: #2A2E38; }
+.step.on .big { color: var(--fg); }
+.step h4 { margin: 18px 0 6px; font: 650 17px/1.2 var(--font-body); }
+.step p { margin: 0; color: var(--fg-2); font-size: 14px; }
+.step .tally { position: absolute; top: 22px; right: 22px; }
+.dev-split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); margin-top: 56px; align-items: start; }
+.log { margin: 0; padding: 18px 20px; border-radius: var(--r-card); background: #08090B; border: 1px solid var(--line); font: 500 12.5px/1.75 var(--font-mono); color: var(--fg-2); overflow-x: auto; white-space: pre; }
+.log .ok { color: var(--ok-text); } .log .wa { color: var(--warn-text); } .log .dim { color: var(--fg-3); } .log .hl { color: var(--fg); }
+.dev-copy h3 { margin: 0 0 14px; font: 750 30px/1.05 var(--font-display); font-stretch: 110%; letter-spacing: -.035em; }
+.dev-copy p { margin: 0 0 14px; color: var(--fg-2); }
+.dev-copy ul { margin: 18px 0 26px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.dev-copy li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.dev-copy li b { font: 600 12px/1.6 var(--font-mono); color: var(--fg); }
+.dev-copy li span { color: var(--fg-2); }
+
+footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var(--fg-3); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+footer nav { display: flex; gap: 20px; }
+footer a { color: var(--fg-2); }
+
+/* Página do plugin */
+.crumbs { padding-top: 28px; font: 500 12.5px/1 var(--font-mono); color: var(--fg-3); }
+.crumbs a { color: var(--fg-2); }
+.p-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; padding-block: 28px 32px; border-bottom: 1px solid var(--line); }
+.p-head .plug-id { gap: 20px; }
+.p-head .icon-tile { width: 76px; height: 76px; border-radius: 16px; } .p-head .icon-tile svg { width: 38px; height: 38px; }
+.p-head h1 { margin: 0; font: 800 clamp(40px, 6vw, 84px)/.9 var(--font-display); font-stretch: 116%; letter-spacing: -.05em; }
+.p-head .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.p-meta { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.p-meta div { padding: 16px 0; }
+.p-meta div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.p-meta dt { font: 600 10.5px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); }
+.p-meta dd { margin: 9px 0 0; font: 600 14px/1.25 var(--font-mono); }
+.p-body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 64px); padding-block: 40px 96px; }
+.gallery .main { border-radius: var(--r-card); overflow: hidden; border: 1px solid var(--line); background: #000; }
+.gallery .main .frame { border-radius: 0; }
+.gallery .main img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.gallery .cap { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px 0; font: 500 12.5px/1.4 var(--font-mono); color: var(--fg-3); }
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.thumbs button { padding: 0; border: 0; background: none; border-radius: 6px; overflow: hidden; outline: 2px solid transparent; outline-offset: 2px; text-align: left; }
+.thumbs button[aria-pressed="true"] { outline-color: var(--live); }
+.thumbs button:hover { outline-color: var(--line-2); }
+.thumbs button[aria-pressed="true"]:hover { outline-color: var(--live); }
+.thumbs .t-label { display: block; padding: 7px 2px 0; font: 500 11.5px/1.2 var(--font-mono); color: var(--fg-3); }
+.thumbs button[aria-pressed="true"] .t-label { color: var(--fg); }
+.thumbs .frame, .thumbs img { border-radius: 6px; }
+.thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+.prose h2 { font-size: clamp(26px, 3vw, 38px); margin-top: 64px; }
+.prose > p { color: var(--fg-2); max-width: 40em; font-size: 16px; }
+.prose > p strong { color: var(--fg); font-weight: 600; }
+.steps { counter-reset: s; margin: 24px 0 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; padding: 18px 0; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s, decimal-leading-zero); font: 600 13px/1.6 var(--font-mono); color: var(--fg-3); }
+.steps b { display: block; font-weight: 600; }
+.steps span { color: var(--fg-2); font-size: 14.5px; }
+.steps .ui { font: 600 12.5px/1 var(--font-mono); color: var(--fg); padding: 3px 6px; border-radius: 5px; background: #1E2128; border: 1px solid var(--line-2); white-space: nowrap; }
+.perm { margin-top: 24px; border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
+.perm > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 16px 18px; }
+.perm > div + div { border-top: 1px solid var(--line); }
+.perm svg { width: 20px; height: 20px; margin-top: 2px; color: var(--fg-2); }
+.perm b { font-weight: 600; }
+.perm p { margin: 3px 0 0; color: var(--fg-2); font-size: 14px; }
+.perm code { font: 500 12.5px var(--font-mono); color: var(--accent-text); }
+.versions { margin-top: 20px; border-top: 1px solid var(--line); }
+.version { display: grid; grid-template-columns: 110px 120px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.version .v { font: 600 15px/1.3 var(--font-mono); }
+.version .d { font: 500 12.5px/1.6 var(--font-mono); color: var(--fg-3); }
+.version p { margin: 0; color: var(--fg-2); font-size: 14px; }
+aside .box { padding: 22px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+aside .box + .box { margin-top: 16px; }
+aside h3 { margin: 0 0 14px; font: 600 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
+.compat { list-style: none; margin: 0; padding: 0; }
+.compat li { display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.compat li:last-child { border-bottom: 0; padding-bottom: 0; }
+.compat li span:last-child { font: 600 12.5px/1.5 var(--font-mono); }
+aside .box p { margin: 12px 0 0; color: var(--fg-2); font-size: 14px; }
+.hash { display: block; margin-top: 12px; padding: 10px 12px; border-radius: 7px; background: var(--field); border: 1px solid var(--line); font: 500 11.5px/1.5 var(--font-mono); color: var(--fg-2); word-break: break-all; }
+.sticky { position: sticky; top: 88px; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 1080px) {
+  .hero-grid, .section-head, .feature, .dev-split, .p-body { grid-template-columns: minmax(0, 1fr); }
+  .feature .shot { border-right: 0; border-bottom: 1px solid var(--line); }
+  .input-card, .input-card.wide, .input-card.feature-card, .grid-side { grid-column: span 12; }
+  .nav-search { width: 200px; }
+  .p-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-meta div:nth-child(4) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .p-meta div:nth-child(5) { border-top: 1px solid var(--line); }
+  .sticky { position: static; }
+}
+@media (max-width: 720px) {
+  body { font-size: 14.5px; }
+  .nav-links, .nav-search kbd { display: none; }
+  .nav .wrap { gap: 12px; }
+  .nav-search { width: auto; flex: 1; }
+  .input-card.row { flex-direction: column; } .input-card.row .frame { width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
+  .pipeline { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(3) { padding-left: 0; border-left: 0; }
+  .step:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 22px; }
+  .meta { grid-template-columns: 1fr 1fr; }
+  .meta div:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .p-head { grid-template-columns: minmax(0, 1fr); }
+  .p-head .actions { justify-content: flex-start; }
+  .p-meta { grid-template-columns: 1fr 1fr; }
+  .p-meta div { padding-left: 0 !important; border-left: 0 !important; }
+  .p-meta div:nth-child(even) { padding-left: 16px !important; border-left: 1px solid var(--line) !important; }
+  .p-meta div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .version { grid-template-columns: 1fr; gap: 4px; }
+  .dev-copy li { grid-template-columns: 1fr; gap: 2px; }
+  .multiview { grid-template-columns: 1fr 1fr; }
+  .multiview .mv.pgm { grid-column: span 2; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M9 8h7M9 11.5h5"></path></symbol>
+  <symbol id="i-score" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM12 6v12M7 10v4M15.5 10h2v2h-2v2h2"></path></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 15h16l-2-3V9a6 6 0 0 0-12 0v3zM10 19a2 2 0 0 0 4 0"></path></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 4h11a2 2 0 0 1 2 2v1h-4M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7M7 4a2 2 0 0 1 2 2v12M12 9h4M12 13h4"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9L3.3 15.2l.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2zM8.5 12l2.3 2.3 4.7-4.6"></path></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z"></path></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 14a5 5 0 1 0-4.6-3L3 17.9V21h3.1v-2h2v-2h2l1.8-1.8a5 5 0 0 0 2.6-1.2zM16.5 8.5h.01"></path></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7z"></path></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#/" aria-label="Take Plugins, início"><b>Take<i>.</i></b><span>Plugins</span></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#/" data-nav="home">Vitrine</a>
+      <a href="#/#desenvolvedores" data-nav="dev">Para desenvolvedores</a>
+      <a href="#/">Documentação do SDK</a>
+    </nav>
+    <label class="nav-search">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-search"></use></svg>
+      <span class="visually-hidden">Buscar plugins</span>
+      <input type="search" placeholder="Buscar plugins">
+      <kbd>/</kbd>
+    </label>
+  </div>
+</header>
+
+<main>
+<!-- ============================ VITRINE ============================ -->
+<div id="view-home">
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Loja de plugins do Take</span>
+        <h1><span class="line">Mais coisas</span><span class="line"><em>no ar</em>.</span></h1>
+        <p class="lead">Letras de hinos, Bíblia, placar, avisos. <strong>Cada plugin vira um input do Take</strong>: entra no preview, vai ao ar com um corte e anda com as mesmas teclas de sempre.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#/plugins/meu-hinario">Ver o Meu Hinário</a>
+          <a class="btn" href="#/#vitrine">Todos os plugins</a>
+        </div>
+      </div>
+
+      <div class="multiview" role="group" aria-label="Plugins em destaque">
+        <a class="mv pgm" href="#/plugins/meu-hinario">
+          <div class="frame"><div class="out-screen"><p>[Primeira linha da estrofe]</p><p>[Segunda linha da estrofe]</p><p>[Terceira linha da estrofe]</p><small>Hino 15 · 2/6</small></div></div>
+          <span class="mv-tag">PGM</span>
+          <span class="mv-label"><span class="n">1</span>Meu Hinário · telão<span class="tally live">No ar</span></span>
+        </a>
+        <a class="mv pvw" href="#/plugins/meu-hinario">
+          <div class="frame"><div class="out-camera"><div class="person"></div><div class="third"><p>[Primeira linha da estrofe]</p><p>[Segunda linha da estrofe]</p></div></div></div>
+          <span class="mv-tag">PVW</span>
+          <span class="mv-label"><span class="n">2</span>Meu Hinário · câmera</span>
+        </a>
+        <a class="mv" href="#/#vitrine">
+          <div class="frame"><div class="out-bible"><p>[Texto do versículo]</p><small>João 3:16 · BPM</small></div></div>
+          <span class="mv-label"><span class="n">3</span>Bíblia</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <div class="wrap">
+      <span><b>4</b> plugins</span><span class="sep" aria-hidden="true"></span>
+      <span>Take <b>1.x</b></span><span class="sep" aria-hidden="true"></span>
+      <span>macOS · Windows</span><span class="sep" aria-hidden="true"></span>
+      <span>Toda versão revisada e assinada antes de chegar à sua igreja</span>
+    </div>
+  </div>
+
+  <section id="vitrine">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Vitrine</span><h2>Escolha o que vai ao ar.</h2></div>
+        <p>Instalar é um clique no Take, e o plugin aparece em <span class="mono">Adicionar input</span>. Atualizações nunca chegam com o plugin no ar.</p>
+      </div>
+
+      <div class="cats" role="group" aria-label="Categorias">
+        <button type="button" aria-pressed="true">Todos <span>4</span></button>
+        <button type="button" aria-pressed="false">Letras e Bíblia <span>2</span></button>
+        <button type="button" aria-pressed="false">Placar e esporte <span>1</span></button>
+        <button type="button" aria-pressed="false">Avisos <span>1</span></button>
+        <button type="button" aria-pressed="false">Integrações <span>0</span></button>
+        <button type="button" aria-pressed="false">Utilidades <span>0</span></button>
+      </div>
+
+      <article class="feature">
+        <figure class="shot" style="margin:0">
+          <div class="take"><img src="../../site/img/principal.png" alt="Tela principal do Take com o input do Meu Hinário na grade"></div>
+          <div class="pair">
+            <div class="frame"><div class="out-screen"><p>[Primeira linha da estrofe]</p><p>[Segunda linha da estrofe]</p><small>Telão · 4 linhas</small></div></div>
+            <div class="frame"><div class="out-camera"><div class="person"></div><div class="third"><p>[Primeira linha da estrofe]</p></div></div></div>
+          </div>
+          <figcaption><span>Telão e câmera com estilos diferentes, andando juntos</span><span>1 / 4</span></figcaption>
+        </figure>
+        <div class="info">
+          <div class="plug-id">
+            <span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"></use></svg></span>
+            <div>
+              <h3>Meu Hinário</h3>
+              <span class="publisher">Meu Hinário <svg aria-label="Desenvolvedor verificado" role="img"><use href="#i-check"></use></svg></span>
+            </div>
+          </div>
+          <p class="pitch">Busque qualquer hino e mostre a letra no telão e na câmera ao mesmo tempo.</p>
+          <p>Seus hinários e as configurações de apresentação da sua conta, funcionando sem internet depois de baixados.</p>
+          <dl class="meta">
+            <div><dt>Versão</dt><dd>1.0.0</dd></div>
+            <div><dt>Tamanho</dt><dd>2,4 MB</dd></div>
+            <div><dt>Situação</dt><dd><span class="tally pvw">Compatível</span></dd></div>
+          </dl>
+          <ul class="facts">
+            <li><b>Sem internet</b><span>Baixe os hinários antes do evento.</span></li>
+            <li><b>Telão + câmera</b><span>Estilos diferentes, sempre no mesmo trecho.</span></li>
+            <li><b>→ ←</b><span>Avançam a estrofe que está no ar.</span></li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="#/plugins/meu-hinario"><svg aria-hidden="true"><use href="#i-open"></use></svg>Abrir no Take</a>
+            <a class="btn" href="#/plugins/meu-hinario">Detalhes</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid">
+        <a class="input-card feature-card" href="#/#vitrine">
+          <div class="frame"><div class="out-bible"><p>[Texto do versículo]</p><small>Salmos 23:1 · BPM</small></div></div>
+          <div class="body">
+            <span class="icon-tile sm sand"><svg aria-hidden="true"><use href="#i-scroll"></use></svg></span>
+            <div><h4>Bíblia</h4><p>Passagens prontas em slides, com a referência no canto.</p></div>
+            <span class="num">2</span>
+          </div>
+          <div class="foot"><span>Meu Hinário</span><span class="tag">Exemplo</span></div>
+        </a>
+        <div class="grid-side">
+          <a class="input-card row" href="#/#vitrine">
+            <div class="frame"><div class="out-scoreboard"><div class="bug"><span>CASA</span><span class="sc">2 – 1</span><span class="clk">38:12</span></div></div></div>
+            <div class="stack">
+              <div class="body">
+                <span class="icon-tile sm green"><svg aria-hidden="true"><use href="#i-score"></use></svg></span>
+                <div><h4>Placar</h4><p>Placar e cronômetro para o torneio da juventude.</p></div>
+              </div>
+              <div class="foot"><span>[Desenvolvedor]</span><span class="tag">Exemplo</span></div>
+            </div>
+          </a>
+          <a class="input-card row" href="#/#vitrine">
+            <div class="frame"><div class="out-notice"><div class="crawl"><b>AVISO</b><span>[Texto do aviso]</span></div></div></div>
+            <div class="stack">
+              <div class="body">
+                <span class="icon-tile sm amber"><svg aria-hidden="true"><use href="#i-bell"></use></svg></span>
+                <div><h4>Avisos</h4><p>Faixa de avisos com fila e horário.</p></div>
+              </div>
+              <div class="foot"><span>[Desenvolvedor]</span><span class="tag">Exemplo</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev" id="desenvolvedores">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Para desenvolvedores</span><h2>Do seu código para o telão de uma igreja.</h2></div>
+        <p>Um plugin é um programa pequeno feito com o SDK do Take. Ele roda separado do switcher: se ele cair, nada sai do ar.</p>
+      </div>
+
+      <div class="pipeline">
+        <div class="step on"><div class="big">01</div><h4>Envie</h4><p>Suba o <span class="mono">.takeplugin</span> com os executáveis de macOS e Windows.</p></div>
+        <div class="step on"><div class="big">02</div><h4>Validação</h4><p>Manifesto, compatibilidade, assinatura do executável e o QML conferidos na hora.</p><span class="tally pvw">ok</span></div>
+        <div class="step on"><div class="big">03</div><h4>Revisão</h4><p>Uma pessoa confere permissões e comportamento. Resposta com o motivo, sempre.</p><span class="tally upd">em revisão</span></div>
+        <div class="step"><div class="big">04</div><h4>Publicado</h4><p>A loja assina e publica. Beta ou estável, com lançamento gradual se quiser.</p></div>
+      </div>
+
+      <div class="dev-split">
+<pre class="log" aria-label="Exemplo de validação de um envio"><span class="dim">$ take-plugin publish meuhinario-1.0.0.takeplugin</span>
+<span class="hl">br.com.meuhinario 1.0.0</span>  <span class="dim">· ApiVersion 1 · 2,4 MB</span>
+<span class="ok">✓</span> manifesto válido; id dentro de <span class="hl">br.com.meuhinario</span>
+<span class="ok">✓</span> macos-arm64   assinado e notarizado
+<span class="ok">✓</span> windows-x64   Authenticode
+<span class="ok">✓</span> QML: QtQuick, QtQuick.Layouts, TakeUi, Take.Plugin
+<span class="ok">✓</span> permissões: rede (meuhinario.com.br), segredos, dados
+<span class="wa">•</span> enviado para revisão  <span class="dim">sha256 9f2c…a41e</span></pre>
+        <div class="dev-copy">
+          <h3>Feito para quem já usa Qt.</h3>
+          <p>O SDK é uma biblioteca Qt. Você implementa a interface <span class="mono">TakePlugin</span> e o SDK cuida do resto: conversa com o Take, reinício e atualizações.</p>
+          <ul>
+            <li><b>Inputs</b><span>Tipos novos no “Adicionar input”, com quadro, estado no preset e controles no cartão.</span></li>
+            <li><b>Ações</b><span>Em atalhos, gatilhos e na API do Take. As setas → ← já funcionam.</span></li>
+            <li><b>Interface</b><span>QML com os componentes do próprio Take: parece parte do app.</span></li>
+            <li><b>Eventos</b><span>Publique o que acontece no plugin para webhooks e a API.</span></li>
+          </ul>
+          <a class="btn" href="#/">Ler a documentação do SDK</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= PÁGINA DO PLUGIN ======================= -->
+<div id="view-plugin" hidden>
+  <div class="wrap">
+    <div class="crumbs"><a href="#/">Vitrine</a> / <a href="#/">Letras e Bíblia</a> / Meu Hinário</div>
+
+    <div class="p-head">
+      <div class="plug-id">
+        <span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"></use></svg></span>
+        <div>
+          <h1>Meu Hinário</h1>
+          <span class="publisher">Meu Hinário <svg aria-label="Desenvolvedor verificado" role="img"><use href="#i-check"></use></svg> · <span class="mono">br.com.meuhinario</span></span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#/">Baixar o Take</a>
+        <a class="btn primary" href="#/plugins/meu-hinario"><svg aria-hidden="true"><use href="#i-open"></use></svg>Abrir no Take</a>
+      </div>
+    </div>
+
+    <dl class="p-meta">
+      <div><dt>Versão</dt><dd>1.0.0</dd></div>
+      <div><dt>Publicada em</dt><dd>18/11/2026</dd></div>
+      <div><dt>Tamanho</dt><dd>2,4 MB</dd></div>
+      <div><dt>Plataformas</dt><dd>macOS · Windows</dd></div>
+      <div><dt>Take</dt><dd><span class="tally pvw">1.0 ou mais novo</span></dd></div>
+    </dl>
+
+    <div class="p-body">
+      <div>
+        <div class="gallery">
+          <div class="main" id="gallery-main"></div>
+          <div class="cap"><span id="gallery-cap"></span><span id="gallery-pos"></span></div>
+          <div class="thumbs" role="group" aria-label="Capturas"></div>
+        </div>
+
+        <div class="prose">
+          <h2>O que faz.</h2>
+          <p><strong>Busque qualquer hino do catálogo do Meu Hinário</strong> e mostre a letra como input do Take. O telão e a câmera podem ter estilos diferentes, configurados na sua conta, e avançam juntos: telão com 4 linhas, câmera com 2, sempre no mesmo trecho.</p>
+          <p>Baixe seus hinários antes do evento e tudo funciona <strong>sem internet</strong>. As setas → ← avançam a letra que está no ar, como em Slides.</p>
+
+          <h2>Como usar.</h2>
+          <ol class="steps">
+            <li><div><b>Instale e entre na conta</b><span>Em <span class="ui">Configurações › Plugins › Meu Hinário</span>, clique em Entrar e aprove o código no navegador.</span></div></li>
+            <li><div><b>Adicione o input</b><span><span class="ui">Adicionar input › Plugins › Hinário</span>. Escolha a configuração de apresentação: telão ou câmera.</span></div></li>
+            <li><div><b>Escolha o hino</b><span>Na janela <span class="ui">Hinário</span>, que pode ficar aberta ao lado, busque pelo número, título ou trecho.</span></div></li>
+            <li><div><b>Vá ao ar</b><span>Corte como qualquer input. <span class="ui">→</span> avança a estrofe, <span class="ui">←</span> volta.</span></div></li>
+          </ol>
+
+          <h2>O que ele pode acessar.</h2>
+          <div class="perm">
+            <div><svg aria-hidden="true"><use href="#i-globe"></use></svg><div><b>Internet: só <code>meuhinario.com.br</code></b><p>Para buscar hinos e baixar seus hinários e configurações.</p></div></div>
+            <div><svg aria-hidden="true"><use href="#i-key"></use></svg><div><b>Guardar o login</b><p>O acesso à sua conta fica no Keychain do computador, nunca no preset.</p></div></div>
+            <div><svg aria-hidden="true"><use href="#i-disk"></use></svg><div><b>Pasta de dados própria</b><p>Os hinários baixados, para usar sem internet.</p></div></div>
+            <div><svg aria-hidden="true"><use href="#i-bolt"></use></svg><div><b>Eventos</b><p>Avisa os webhooks quando o hino ou a estrofe muda (<code>hymn.changed</code>).</p></div></div>
+          </div>
+
+          <h2>Versões.</h2>
+          <div class="versions">
+            <div class="version"><span class="v">1.0.0</span><span class="d">18/11/2026<br>estável</span><p>Primeira versão: busca, hinários da conta, telão e câmera sincronizados, ações em atalhos e gatilhos.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="sticky">
+          <div class="box">
+            <h3>Compatibilidade</h3>
+            <ul class="compat">
+              <li><span>Take</span><span>1.0+</span></li>
+              <li><span>macOS</span><span>Apple Silicon</span></li>
+              <li><span>Windows</span><span>x64</span></li>
+              <li><span>Conta Meu Hinário</span><span>gratuita</span></li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Desenvolvedor</h3>
+            <div class="plug-id"><span class="icon-tile sm"><svg aria-hidden="true"><use href="#i-book"></use></svg></span><div><b>Meu Hinário</b><br><a href="https://meuhinario.com.br">meuhinario.com.br</a></div></div>
+            <p>Verificado pela loja. Responde a problemas pelo site.</p>
+          </div>
+          <div class="box">
+            <h3>Pacote</h3>
+            <p style="margin:0">Assinado pela loja. O Take confere antes de instalar.</p>
+            <span class="hash">sha256 9f2c0b7e…[hash do pacote]…a41e</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Protótipo da loja de plugins do Take · 18/11/2026</span>
+    <nav aria-label="Rodapé"><a href="#/">Termos para desenvolvedores</a><a href="#/">Privacidade</a><a href="#/">Take</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const shots = [
+    { label: 'Telão', cap: 'Telão: 4 linhas, fundo da configuração', html: '<div class="frame"><div class="out-screen"><p>[Primeira linha da estrofe]</p><p>[Segunda linha da estrofe]</p><p>[Terceira linha da estrofe]</p><p>[Quarta linha da estrofe]</p><small>Hino 15 · 2/6</small></div></div>' },
+    { label: 'Câmera', cap: 'Câmera: lower third com 2 linhas, no mesmo trecho', html: '<div class="frame"><div class="out-camera"><div class="person"></div><div class="third"><p>[Primeira linha da estrofe]</p><p>[Segunda linha da estrofe]</p></div></div></div>' },
+    { label: 'No Take', cap: 'O input do hinário na grade do Take', html: '<img src="../../site/img/principal.png" alt="Tela principal do Take">' },
+    { label: 'Propriedades', cap: 'Aba Hinário no painel de propriedades', html: '<img src="../../site/img/propriedades.png" alt="Painel de propriedades do Take">' },
+  ];
+  const main = document.getElementById('gallery-main');
+  const cap = document.getElementById('gallery-cap');
+  const pos = document.getElementById('gallery-pos');
+  const thumbs = document.querySelector('.thumbs');
+  shots.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = s.html + '<span class="t-label">' + s.label + '</span>';
+    b.addEventListener('click', () => show(i));
+    thumbs.appendChild(b);
+  });
+  // Troca seca, como um CUT.
+  function show(i) {
+    main.innerHTML = shots[i].html;
+    cap.textContent = shots[i].cap;
+    pos.textContent = (i + 1) + ' / ' + shots.length;
+    thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+  }
+  show(0);
+
+  document.querySelectorAll('.cats button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.cats button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  }));
+
+  function route() {
+    const h = location.hash;
+    const plugin = h.startsWith('#/plugins/');
+    document.getElementById('view-home').hidden = plugin;
+    document.getElementById('view-plugin').hidden = !plugin;
+    document.querySelectorAll('[data-nav]').forEach(a => a.removeAttribute('aria-current'));
+    if (!plugin) {
+      document.querySelector('[data-nav="home"]').setAttribute('aria-current', 'page');
+      const anchor = h.split('#')[2];
+      const el = anchor && document.getElementById(anchor);
+      if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+      e.preventDefault();
+      document.querySelector('.nav-search input').focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
