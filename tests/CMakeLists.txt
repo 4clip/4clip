@@ -61,6 +61,11 @@ take_add_test(tst_pluginwebhooks)
 take_add_test(tst_multicorder)
 take_add_test(tst_multicorderedges)
 take_add_test(tst_replaycontroller)
+take_add_test(tst_sigv4)
+take_add_test(tst_s3upload)
+take_add_test(tst_uploadqueue)
+take_add_test(tst_bandwidthlimiter)
+take_add_test(tst_cloudupload)
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller

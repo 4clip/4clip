@@ -7045,10 +7045,36 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>take::CloudUploadController</name>
+    <message>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="82"/>
+        <source>Escolha um destino de nuvem.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="86"/>
+        <source>Conexão funcionando.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>take::Engine</name>
     <message>
         <location filename="../src/engine/Engine.h" line="309"/>
         <source>Este motor não guarda replay.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::FileChunkReader</name>
+    <message>
+        <location filename="../src/cloud/FileChunkReader.cpp" line="53"/>
+        <source>Não foi possível ler %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/FileChunkReader.cpp" line="57"/>
+        <source>O arquivo %1 ficou menor do que era.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7574,6 +7600,72 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>take::S3Config</name>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="95"/>
+        <source>Sem preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="103"/>
+        <source>Informe o balde (bucket).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="105"/>
+        <source>Informe a chave de acesso e o segredo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="108"/>
+        <source>Endereço do servidor inválido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::S3Destination</name>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="26"/>
+        <source>Sem conexão com o servidor: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="28"/>
+        <source>O envio em partes expirou no servidor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="30"/>
+        <source>O relógio deste computador está errado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="32"/>
+        <source>O servidor respondeu %1%2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="90"/>
+        <source>O servidor não abriu o envio em partes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="132"/>
+        <source>Pedaço fora das partes do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="147"/>
+        <source>Faltam partes para concluir o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="166"/>
+        <source>O arquivo no servidor não confere com o local.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>take::ShortcutController</name>
     <message>
         <location filename="../src/controllers/ShortcutController.cpp" line="242"/>
@@ -7791,6 +7883,27 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/controllers/StreamingController.cpp" line="140"/>
         <source>RTMP personalizado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::UploadDispatcher</name>
+    <message>
+        <location filename="../src/cloud/UploadDispatcher.cpp" line="39"/>
+        <source>Destino de nuvem desconhecido: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::UploadRunner</name>
+    <message>
+        <location filename="../src/cloud/UploadRunner.cpp" line="50"/>
+        <source>O arquivo %1 não existe mais.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/UploadRunner.cpp" line="56"/>
+        <source>O arquivo %1 mudou depois de entrar na fila.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

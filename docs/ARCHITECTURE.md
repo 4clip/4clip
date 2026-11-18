@@ -290,6 +290,48 @@ duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação 
   build com libobs, um .app com a libobs dentro) grava ISO, salva replay, confere o ISO de um input
   apagado e de outro preset, dois saves seguidos e o encoder compartilhado.
 
+## Envio para a nuvem
+
+Envio automático das gravações (S3 e compatíveis; Google Drive na próxima etapa), em `src/cloud/`.
+A gravação continua no disco local; o envio vem depois, de um arquivo fechado por vez.
+
+- `CloudDestination`: interface do provedor (abrir sessão, retomar a partir de um estado JSON
+  salvo, enviar um pedaço num offset, concluir conferindo a integridade, desistir, testar a
+  conexão, cancelar o pedido em andamento). Respostas `CloudResult`: Ok, Retry (passageiro),
+  Restart (sessão sumiu no provedor), Failed, Cancelled. Provedor novo = uma classe nova
+  registrada no `UploadDispatcher`.
+- S3: `SigV4Signer` (assinatura AWS SigV4 feita à mão, pura, testada contra os exemplos publicados
+  pela AWS), `S3Config` (endpoint, balde, região, prefixo com `{preset}`/`{data}`, endereço no
+  caminho ou no nome do servidor, automático), `S3Client` (pedidos assinados pelo
+  `QNetworkAccessManager` injetado), `S3Xml`, `S3UploadState` (chave, uploadId, partes) e
+  `S3Destination`: sempre multipart (partes de 8 MiB; mínimo 5 MiB do S3), `Content-MD5` e
+  SHA-256 por parte, retomada por ListParts (o servidor manda: só as partes contíguas do tamanho
+  certo valem), CompleteMultipartUpload e HEAD no fim conferindo tamanho e ETag.
+- `UploadJob` (arquivo, tipo program/ISO/replay, destino, estado pendente/enviando/pausado/
+  enviado/falhou, bytes confirmados, estado de retomada, tentativas, erro, onde ficou, quando
+  confirmou) e `UploadQueue`, gravada a cada mudança por `UploadQueueStore` (JSON com
+  `QSaveFile`, sem segredos). O que enviava quando o app fechou volta como pausado e retoma.
+- `UploadRunner` leva um arquivo até o provedor: `FileChunkReader` lê cada pedaço e calcula MD5 e
+  SHA-256 no QThreadPool (QtConcurrent), `BandwidthLimiter` (token bucket, relógio injetável,
+  0 = sem limite) diz quanto esperar e a espera é agendada, nunca bloqueada. O limite vale por
+  pedaço (média), não dentro de um pedido.
+- `UploadDispatcher`: um envio por vez, novas tentativas com espera crescente (30 s, 2 min,
+  10 min, 30 min, 1 h; depois de 6 falhas, falhou), recomeço quando a sessão some, arquivo que
+  sumiu vira falha clara, "tentar de novo" e remover (desiste da sessão no provedor).
+- `UploadGate`: envio ligado e, com "enviar só quando a transmissão parar" (padrão ligado),
+  nenhuma transmissão no ar. A transmissão que começa no meio pausa o envio na hora (o pedido em
+  andamento é abortado) e ele retoma de onde parou quando ela termina.
+- `LocalCleanup`: apaga a cópia local só depois de confirmada e só com "apagar local após N dias"
+  ligado (padrão: nunca), contando da confirmação.
+- `CloudSettings`/`CloudSettingsStore`: opções deste computador no QSettings (`cloud/…`), o
+  segredo do S3 no `SecretStore` (`cloud/s3/secret`). `CloudUploadController` compõe tudo e recebe
+  as gravações fechadas (`enqueue`) e o estado da transmissão (`setStreaming`); `CloudClock` é o
+  relógio e a agenda injetáveis. Testes: `tst_sigv4`, `tst_s3upload` e `tst_cloudupload` (S3 falso
+  em 127.0.0.1, `tests/FakeS3Server.h`), `tst_uploadqueue`, `tst_bandwidthlimiter`.
+- Falta (próximas etapas): Google Drive, sinal do motor para cada parte fechada da gravação
+  dividida, ligação no `AppController` (`App.cloudUpload`), destino por preset, webhook
+  `recording.uploaded`, aviso na tela e a seção "Enviar para a nuvem" em Configurações › Gravação.
+
 ## Atalhos de teclado
 
 Uso para o operador: [ATALHOS.md](ATALHOS.md).

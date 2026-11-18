@@ -17,6 +17,8 @@ option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fe
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
 # API (etapa 5): WebSocket e HTTP na rede local.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Network WebSockets HttpServer)
+# Envio para a nuvem: leitura e resumo dos pedaços fora da thread da interface.
+find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent)
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
 include(cmake/TakeCompilerOptions.cmake)
@@ -343,6 +345,43 @@ qt_add_qml_module(takeui
         src/models/WebhookDeliveryModel.h
         src/models/WebhookModel.cpp
         src/models/WebhookModel.h
+        src/cloud/BandwidthLimiter.cpp
+        src/cloud/BandwidthLimiter.h
+        src/cloud/CloudClock.cpp
+        src/cloud/CloudClock.h
+        src/cloud/CloudDestination.h
+        src/cloud/CloudSettings.cpp
+        src/cloud/CloudSettings.h
+        src/cloud/CloudUploadController.cpp
+        src/cloud/CloudUploadController.h
+        src/cloud/FileChunkReader.cpp
+        src/cloud/FileChunkReader.h
+        src/cloud/LocalCleanup.cpp
+        src/cloud/LocalCleanup.h
+        src/cloud/S3Client.cpp
+        src/cloud/S3Client.h
+        src/cloud/S3Config.cpp
+        src/cloud/S3Config.h
+        src/cloud/S3Destination.cpp
+        src/cloud/S3Destination.h
+        src/cloud/S3UploadState.cpp
+        src/cloud/S3UploadState.h
+        src/cloud/S3Xml.cpp
+        src/cloud/S3Xml.h
+        src/cloud/SigV4Signer.cpp
+        src/cloud/SigV4Signer.h
+        src/cloud/UploadDispatcher.cpp
+        src/cloud/UploadDispatcher.h
+        src/cloud/UploadGate.cpp
+        src/cloud/UploadGate.h
+        src/cloud/UploadJob.cpp
+        src/cloud/UploadJob.h
+        src/cloud/UploadQueue.cpp
+        src/cloud/UploadQueue.h
+        src/cloud/UploadQueueStore.cpp
+        src/cloud/UploadQueueStore.h
+        src/cloud/UploadRunner.cpp
+        src/cloud/UploadRunner.h
         src/controllers/GroupsController.cpp
         src/controllers/InputSelection.cpp
         src/controllers/InputSelection.h
@@ -536,6 +575,7 @@ target_include_directories(takeui PUBLIC
     src/app
     src/api
     src/webhooks
+    src/cloud
     src/plugins/api
     src/plugins/host
 )
@@ -545,6 +585,7 @@ target_link_libraries(takeui PUBLIC
     Qt6::QuickControls2
     Qt6::Pdf
     Qt6::Network
+    Qt6::Concurrent
     Qt6::WebSockets
     Qt6::HttpServer
 )
