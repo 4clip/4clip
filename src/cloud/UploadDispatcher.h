@@ -6,6 +6,8 @@
 #include <QHash>
 #include <QObject>
 
+#include <functional>
+
 namespace take {
 
 class CloudClock;
@@ -28,6 +30,9 @@ public:
         UploadQueue *queue = nullptr;
         UploadGate *gate = nullptr;
         CloudClock *clock = nullptr;
+        // O destino tem o que precisa para enviar (credencial, conta, pasta). Vazio: sempre.
+        // Arquivos de um destino que não está pronto esperam na fila, sem gastar tentativas.
+        std::function<bool(const QString &destinationId)> destinationReady;
     };
 
     explicit UploadDispatcher(const Dependencies &dependencies, QObject *parent = nullptr);
@@ -62,6 +67,7 @@ private:
     UploadQueue *m_queue = nullptr;
     UploadGate *m_gate = nullptr;
     CloudClock *m_clock = nullptr;
+    std::function<bool(const QString &)> m_destinationReady;
     UploadRunner m_runner;
     QHash<QString, CloudDestination *> m_destinations;
     // Tentativa agendada mais próxima (uma espera por horário). Limpo quando a espera dispara:

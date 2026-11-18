@@ -65,12 +65,13 @@ void UploadQueue::remove(const QString &id)
     emit jobRemoved(row);
 }
 
-std::optional<UploadJob> UploadQueue::nextReady(const QDateTime &now) const
+std::optional<UploadJob> UploadQueue::nextReady(const QDateTime &now,
+                                                const std::function<bool(const UploadJob &)> &accepts) const
 {
     // Quem já começou (pausado) vai primeiro: termina o que tem partes no provedor.
     for (const UploadJob::State state : {UploadJob::State::Paused, UploadJob::State::Pending}) {
         for (const UploadJob &job : m_jobs) {
-            if (job.state == state && job.isReady(now))
+            if (job.state == state && job.isReady(now) && (!accepts || accepts(job)))
                 return job;
         }
     }

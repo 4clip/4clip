@@ -72,6 +72,8 @@ public:
     // O destino pedido pelo preset (vazio: o deste computador; "none": nenhum), se está pronto
     // para enviar; vazio se não.
     QString readyDestination(const QString &requested) const;
+    // O destino `id` tem o que precisa para enviar agora.
+    bool isDestinationReady(const QString &id) const { return problemOf(id).isEmpty(); }
     void retranslate();
 
     // Troca os campos presentes em `fields` (os de CloudSettings::toMap).

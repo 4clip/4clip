@@ -344,7 +344,8 @@ A gravação continua no disco local; o envio vem depois, de um arquivo fechado 
 - `UploadDispatcher`: um envio por vez, novas tentativas com espera crescente (30 s, 2 min,
   10 min, 30 min, 1 h; 6 falhas seguidas e falhou; o envio que avança entre uma falha e outra zera
   a conta), recomeços do zero contados à parte (o primeiro na hora, o segundo espera; depois de 2,
-  falhou: cada um reenvia o arquivo inteiro), arquivo que sumiu vira falha clara, "tentar de
+  falhou: cada um reenvia o arquivo inteiro), arquivo que sumiu vira falha clara, arquivo de um destino que ainda não está
+  pronto (sem segredo, conta ou pasta) espera na fila sem gastar tentativas, "tentar de
   novo" e remover (desiste da sessão no provedor). A espera que dispara antes da hora (timer
   "coarse", ajuste do relógio) é agendada de novo.
 - `UploadGate`: envio ligado e, com "enviar só quando a transmissão parar" (padrão ligado),

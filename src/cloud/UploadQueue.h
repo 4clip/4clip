@@ -6,6 +6,8 @@
 #include <QList>
 #include <QObject>
 
+#include <functional>
+
 #include <optional>
 
 namespace take {
@@ -31,8 +33,10 @@ public:
     void update(const UploadJob &job);
     void remove(const QString &id);
 
-    // O primeiro que pode começar agora.
-    std::optional<UploadJob> nextReady(const QDateTime &now) const;
+    // O primeiro que pode começar agora. `accepts` (opcional) pula os que ainda não podem, como
+    // os de um destino sem credencial: esses esperam na fila em vez de falhar.
+    std::optional<UploadJob> nextReady(const QDateTime &now,
+                                       const std::function<bool(const UploadJob &)> &accepts = {}) const;
     // A tentativa agendada mais próxima (inválido se não há nenhuma).
     QDateTime nextAttemptAt() const;
 

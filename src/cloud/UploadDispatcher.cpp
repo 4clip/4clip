@@ -15,6 +15,7 @@ UploadDispatcher::UploadDispatcher(const Dependencies &dependencies, QObject *pa
     , m_queue(dependencies.queue)
     , m_gate(dependencies.gate)
     , m_clock(dependencies.clock)
+    , m_destinationReady(dependencies.destinationReady)
     , m_runner(this)
 {
     connect(m_gate, &UploadGate::changed, this, &UploadDispatcher::onGateChanged);
@@ -31,7 +32,9 @@ void UploadDispatcher::kick()
 {
     if (!m_gate->isOpen() || m_runner.isRunning())
         return;
-    std::optional<UploadJob> job = m_queue->nextReady(m_clock->now());
+    std::optional<UploadJob> job = m_queue->nextReady(m_clock->now(), [this](const UploadJob &candidate) {
+        return !m_destinationReady || m_destinationReady(candidate.destinationId);
+    });
     if (!job)
         return scheduleWakeUp();
     CloudDestination *destination = m_destinations.value(job->destinationId);

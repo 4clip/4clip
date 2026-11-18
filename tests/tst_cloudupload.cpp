@@ -95,6 +95,27 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(rig->onlyJob().state, UploadJob::State::Uploaded, NetworkWaitMs);
     }
 
+    // O Take abre e o cofre não entrega o segredo (ou o operador o apagou): o que estava na fila
+    // espera, sem virar "Falhou" nem gastar tentativas, e sobe quando o destino fica pronto.
+    void queueWaitsWhileTheDestinationIsIncomplete()
+    {
+        rig->configure(rig->cloudSettings());
+        rig->controller->setStreaming(true);
+        const QString path = enqueue(1000);
+        rig->closeApp();
+        rig->secrets.remove(CloudSettingsStore::s3SecretKey());
+        rig->createController();
+
+        QTest::qWait(100);
+        QVERIFY(rig->server.requests.isEmpty());
+        QCOMPARE(rig->onlyJob().state, UploadJob::State::Pending);
+        QCOMPARE(rig->onlyJob().attempts, 0);
+
+        rig->setup->saveS3Secret(rig->server.secret);
+        QTRY_COMPARE_WITH_TIMEOUT(rig->onlyJob().state, UploadJob::State::Uploaded, NetworkWaitMs);
+        QCOMPARE(rig->server.objects.value(rig->onlyJob().location.path).data, CloudRig::contents(path));
+    }
+
     void streamStartingMidUploadPausesAndResumes()
     {
         rig->configure(rig->cloudSettings());

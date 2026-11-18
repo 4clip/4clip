@@ -15,7 +15,9 @@ CloudUploadController::CloudUploadController(const Dependencies &dependencies, Q
     , m_clock(dependencies.clock)
     , m_queue(UploadQueueStore(dependencies.queueFile), this)
     , m_gate(this)
-    , m_dispatcher({&m_queue, &m_gate, dependencies.clock}, this)
+    , m_dispatcher({&m_queue, &m_gate, dependencies.clock,
+                    [settings = dependencies.settings](const QString &id) { return settings->isDestinationReady(id); }},
+                   this)
     , m_cleanup(&m_queue)
 {
     for (CloudDestination *destination : m_settings->destinations())
