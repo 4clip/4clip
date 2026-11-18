@@ -5,6 +5,7 @@
 #include "ApiTokenStorage.h"
 #include "MemorySecretStore.h"
 
+#include <QCryptographicHash>
 #include <QFile>
 #include <QSettings>
 #include <QSignalSpy>
@@ -34,6 +35,27 @@ public:
 private:
     MemorySecretStore m_memory;
 };
+
+// Uma derivação em duas partes como a do obs-websocket: sha256(segredo + salt), depois + desafio.
+QByteArray sha(const QByteArray &bytes)
+{
+    return QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toBase64();
+}
+
+QByteArray prepared(const QString &secret)
+{
+    return sha((secret + QStringLiteral("salt")).toUtf8());
+}
+
+QByteArray finished(const QByteArray &prepared)
+{
+    return sha(prepared + "desafio");
+}
+
+QByteArray answer(const QString &secret)
+{
+    return finished(prepared(secret));
+}
 
 } // namespace
 
@@ -236,6 +258,41 @@ private slots:
         QCOMPARE(tokens->tokens().first().lastUsedAt, now);
         QCOMPARE(changed.size(), 2);
         tokens->markUsed(ApiPrincipalTokenId); // o principal não tem linha: nada quebra
+    }
+    void derivedAuthenticationFindsPrincipalAndDeviceTokens()
+    {
+        const QString device = tokens->issue(QStringLiteral("Companion"), ApiPermission::Read);
+        const QObject owner;
+        tokens->prepareDerived(&owner, prepared);
+        const auto principalGrant = tokens->authenticateDerived(&owner, finished, answer(principal->value()));
+        QVERIFY(principalGrant);
+        QCOMPARE(principalGrant->tokenId, ApiPrincipalTokenId);
+        const auto extra = tokens->authenticateDerived(&owner, finished, answer(device));
+        QVERIFY(extra);
+        QCOMPARE(extra->tokenName, QStringLiteral("Companion"));
+        QVERIFY(!tokens->authenticateDerived(&owner, finished, answer(QStringLiteral("stk_errado"))));
+        QVERIFY(!tokens->authenticateDerived(&owner, finished, QByteArray()));
+        const QObject stranger; // sem preparação própria, nada confere
+        QVERIFY(!tokens->authenticateDerived(&stranger, finished, answer(device)));
+        tokens->revoke(extra->tokenId);
+        QVERIFY(!tokens->authenticateDerived(&owner, finished, answer(device)));
+        tokens->prepareDerived(&owner, {});
+        QVERIFY(!tokens->authenticateDerived(&owner, finished, answer(principal->value())));
+    }
+
+    // Um login vindo da rede não consulta o cofre (o Keychain é síncrono e na thread da tela, e
+    // qualquer um poderia repetir): os segredos são lidos ao preparar, e um token criado depois
+    // já nasce preparado.
+    void derivedAuthenticationNeverReadsTheSecretStore()
+    {
+        const QString before = tokens->issue(QStringLiteral("Antes"), ApiPermission::Read);
+        const QObject owner;
+        tokens->prepareDerived(&owner, prepared);
+        const QString after = tokens->issue(QStringLiteral("Depois"), ApiPermission::Read);
+        for (const ApiClientToken &token : tokens->tokens())
+            secrets->remove(ApiTokenStorage::secretKey(token.id));
+        QVERIFY(tokens->authenticateDerived(&owner, finished, answer(before)));
+        QVERIFY(tokens->authenticateDerived(&owner, finished, answer(after)));
     }
 };
 

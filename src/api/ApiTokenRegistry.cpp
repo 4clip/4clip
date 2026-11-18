@@ -18,7 +18,7 @@ ApiTokenRegistry::ApiTokenRegistry(Parts parts, QObject *parent)
     Q_ASSERT(parts.principal);
     for (const ApiTokenStorage::Stored &stored : m_storage.load()) {
         const QByteArray digest = stored.secret.isEmpty() ? QByteArray() : ApiToken::digest(stored.secret);
-        m_entries.append({stored.token, digest});
+        m_entries.append({stored.token, digest, {}});
         m_model->append({stored.token, ApiToken::mask(stored.secret)});
     }
 }
@@ -43,6 +43,45 @@ std::optional<ApiGrant> ApiTokenRegistry::authenticate(const QString &candidate)
     const Entry *match = nullptr;
     for (const Entry &entry : m_entries) {
         const bool same = ApiToken::sameDigest(entry.digest, given);
+        match = same ? &entry : match;
+    }
+    if (principal)
+        return ApiGrant{ApiPrincipalTokenId, {}};
+    if (match)
+        return ApiGrant{match->token.id, match->token.name};
+    return std::nullopt;
+}
+
+void ApiTokenRegistry::prepareDerived(const QObject *owner, Preparation prepare)
+{
+    m_preparations.remove(owner);
+    for (Entry &entry : m_entries)
+        entry.prepared.remove(owner);
+    if (!prepare)
+        return;
+    for (Entry &entry : m_entries) {
+        const QString secret = m_storage.secret(entry.token.id);
+        if (!secret.isEmpty())
+            entry.prepared.insert(owner, prepare(secret));
+    }
+    m_preparations.insert(owner, std::move(prepare));
+}
+
+std::optional<ApiGrant> ApiTokenRegistry::authenticateDerived(const QObject *owner, const Derivation &finish,
+                                                              const QByteArray &given) const
+{
+    const Preparation prepare = m_preparations.value(owner);
+    if (!prepare)
+        return std::nullopt;
+    const QByteArray expected = ApiToken::digest(QString::fromLatin1(given));
+    const auto matches = [&](const QByteArray &prepared) {
+        return !prepared.isEmpty() && ApiToken::sameDigest(ApiToken::digest(QString::fromLatin1(finish(prepared))), expected);
+    };
+    const QString principalSecret = m_principal->value();
+    const bool principal = !principalSecret.isEmpty() && matches(prepare(principalSecret));
+    const Entry *match = nullptr;
+    for (const Entry &entry : m_entries) {
+        const bool same = matches(entry.prepared.value(owner));
         match = same ? &entry : match;
     }
     if (principal)
@@ -82,7 +121,7 @@ QString ApiTokenRegistry::issue(const QString &name, ApiPermissions permissions)
     ApiClientToken token{QUuid::createUuid().toString(QUuid::WithoutBraces), clean, permissions, now(), {}};
     if (!m_storage.add(token, secret))
         return {};
-    m_entries.append({token, ApiToken::digest(secret)});
+    m_entries.append({token, ApiToken::digest(secret), prepared(secret)});
     m_model->append({token, ApiToken::mask(secret)});
     qCInfo(lcApi) << "Token extra da API criado:" << token.id << apiPermissionKeys(permissions);
     return secret;
@@ -133,6 +172,15 @@ bool ApiTokenRegistry::revoke(const QString &tokenId)
     qCInfo(lcApi) << "Token extra da API revogado:" << tokenId;
     emit revoked(tokenId);
     return true;
+}
+
+// Um token novo, já preparado para cada servidor que pediu.
+QHash<const QObject *, QByteArray> ApiTokenRegistry::prepared(const QString &secret) const
+{
+    QHash<const QObject *, QByteArray> result;
+    for (auto it = m_preparations.cbegin(); it != m_preparations.cend(); ++it)
+        result.insert(it.key(), it.value()(secret));
+    return result;
 }
 
 ApiTokenRegistry::Entry *ApiTokenRegistry::find(const QString &tokenId)

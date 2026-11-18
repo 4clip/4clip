@@ -47,39 +47,48 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: 2
 
-                RowLayout {
+                // Título e status na mesma linha; título longo (o do obs-websocket) empurra o
+                // status para a linha de baixo em vez de cortá-lo.
+                Flow {
+                    id: titleFlow
                     Layout.fillWidth: true
                     spacing: 8
 
                     Text {
+                        id: titleText
+                        width: Math.min(implicitWidth, titleFlow.width)
                         text: card.title
                         color: Theme.text
                         font.family: Theme.sans
                         font.pixelSize: 14
                         font.weight: Font.DemiBold
+                        wrapMode: Text.WordWrap
                     }
-                    Rectangle {
+                    Row {
                         visible: card.status.length > 0
-                        implicitWidth: 7
-                        implicitHeight: 7
-                        radius: 4
-                        color: card.statusDot
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        visible: card.status.length > 0
-                        text: card.status
-                        color: card.statusInk
-                        font.family: Theme.sans
-                        font.pixelSize: 12
-                        font.weight: Font.DemiBold
-                        elide: Text.ElideRight
-                        Accessible.role: Accessible.StaticText
-                        Accessible.name: qsTr("Status: %1").arg(card.status)
-                    }
-                    Item {
-                        Layout.fillWidth: true
-                        visible: card.status.length === 0
+                        // A altura de uma linha do título: o status fica centrado nela.
+                        height: titleText.contentHeight / Math.max(1, titleText.lineCount)
+                        spacing: 8
+
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 7
+                            height: 7
+                            radius: 4
+                            color: card.statusDot
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: Math.min(implicitWidth, titleFlow.width - 15)
+                            text: card.status
+                            color: card.statusInk
+                            font.family: Theme.sans
+                            font.pixelSize: 12
+                            font.weight: Font.DemiBold
+                            elide: Text.ElideRight
+                            Accessible.role: Accessible.StaticText
+                            Accessible.name: qsTr("Status: %1").arg(card.status)
+                        }
                     }
                 }
                 Text {

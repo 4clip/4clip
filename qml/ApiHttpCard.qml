@@ -37,7 +37,7 @@ ApiCard {
         Layout.preferredWidth: 120
         port: card.api.httpPort
         defaultPort: card.api.defaultHttpPort
-        otherPort: card.api.webSocketPort
+        otherPorts: [card.api.webSocketPort, card.api.obsWebSocket.port]
         minPort: card.api.minPort
         maxPort: card.api.maxPort
         accessibleName: qsTr("Porta da API HTTP")

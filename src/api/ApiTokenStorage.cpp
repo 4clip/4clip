@@ -68,6 +68,12 @@ void ApiTokenStorage::remove(const QString &id)
     m_secrets->remove(secretKey(id));
 }
 
+QString ApiTokenStorage::secret(const QString &id) const
+{
+    const SecretStore::Lookup found = m_secrets->lookup(secretKey(id));
+    return found.status == SecretStore::Lookup::Status::Found ? found.value : QString();
+}
+
 QString ApiTokenStorage::secretKey(const QString &id)
 {
     return TokensGroup + QLatin1Char('/') + id;

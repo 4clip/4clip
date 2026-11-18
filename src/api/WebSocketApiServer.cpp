@@ -1,11 +1,11 @@
 #include "WebSocketApiServer.h"
 
 #include "ApiPairing.h"
+#include "ApiSocketTools.h"
 #include "ApiState.h"
 #include "ApiTokenRegistry.h"
 #include "Logging.h"
 
-#include <QJsonDocument>
 #include <QTimer>
 #include <QWebSocket>
 
@@ -14,32 +14,11 @@
 
 namespace take {
 
-namespace {
-
-// Um cliente que não responde ao fechamento é derrubado depois disto.
-constexpr int CloseGraceMs = 1000;
-
-QString peerAddress(const QWebSocket *socket)
-{
-    bool isIpv4 = false;
-    const quint32 ipv4 = socket->peerAddress().toIPv4Address(&isIpv4);
-    return isIpv4 ? QHostAddress(ipv4).toString() : socket->peerAddress().toString();
-}
-
-// O frame também: sem isso o Qt junta um frame inteiro (de qualquer tamanho) antes de olhar o
-// tamanho da mensagem. Acima do limite, o Qt fecha com 1009.
-void limitIncoming(QWebSocket *socket, int bytes)
-{
-    socket->setMaxAllowedIncomingFrameSize(quint64(bytes));
-    socket->setMaxAllowedIncomingMessageSize(quint64(bytes));
-}
-
-} // namespace
-
 WebSocketApiServer::WebSocketApiServer(Parts parts, QObject *parent)
     : QObject(parent)
     , m_parts(parts)
     , m_server(QStringLiteral("Take"), QWebSocketServer::NonSecureMode)
+    , m_ids(parts.ids ? parts.ids : &m_ownIds)
 {
     Q_ASSERT(parts.protocol && parts.state && parts.tokens);
     m_server.setHandshakeTimeout(HandshakeTimeoutMs);
@@ -125,10 +104,10 @@ void WebSocketApiServer::acceptWebSocket()
     while (m_server.hasPendingConnections()) {
         QWebSocket *socket = m_server.nextPendingConnection();
         socket->setParent(this);
-        limitIncoming(socket, MaxHelloBytes);
+        ApiSocketTools::limitIncoming(socket, MaxHelloBytes);
         if (authenticatedCount() >= MaxClients) {
             connect(socket, &QWebSocket::disconnected, socket, &QObject::deleteLater);
-            closeSocket(socket, ApiProtocol::CloseServerFull, tr("Limite de clientes atingido."));
+            ApiSocketTools::closeSocket(socket, ApiProtocol::CloseServerFull, tr("Limite de clientes atingido."));
             continue;
         }
         makeRoomForPending();
@@ -138,8 +117,8 @@ void WebSocketApiServer::acceptWebSocket()
 
 void WebSocketApiServer::track(QWebSocket *socket)
 {
-    const int id = m_nextId++;
-    m_connections.insert(id, {socket, {id, {}, peerAddress(socket), {}, {}, {}}});
+    const int id = m_ids->next();
+    m_connections.insert(id, {socket, {id, {}, ApiSocketTools::peerAddress(socket), {}, {}, {}, ApiClientInfo::TakeProtocol}});
     connect(socket, &QWebSocket::textMessageReceived, this, [this, id](const QString &text) { receive(id, text); });
     connect(socket, &QWebSocket::binaryMessageReceived, this, [this, socket] {
         send(socket, ApiProtocol::error({}, QStringLiteral("binary_not_supported"),
@@ -215,7 +194,7 @@ void WebSocketApiServer::authenticate(Connection &connection, const ApiProtocol:
     connection.info.connectedAt = QDateTime::currentDateTime();
     connection.info.tokenId = grant->tokenId;
     connection.info.tokenName = grant->tokenName;
-    limitIncoming(connection.socket, MaxMessageBytes);
+    ApiSocketTools::limitIncoming(connection.socket, MaxMessageBytes);
     m_parts.tokens->markUsed(grant->tokenId);
     send(connection.socket, ApiProtocol::helloReply(hello.id, m_parts.tokens->permissions(grant->tokenId)));
     qCInfo(lcApi) << "Cliente conectado:" << hello.client << connection.info.address << grant->tokenId;
@@ -270,8 +249,7 @@ void WebSocketApiServer::forget(int id)
 
 void WebSocketApiServer::send(QWebSocket *socket, const QJsonObject &message)
 {
-    if (socket)
-        socket->sendTextMessage(QString::fromUtf8(QJsonDocument(message).toJson(QJsonDocument::Compact)));
+    ApiSocketTools::sendJson(socket, message);
 }
 
 void WebSocketApiServer::broadcast(const QJsonObject &message)
@@ -327,17 +305,9 @@ void WebSocketApiServer::closeConnection(int id, int code, const QString &reason
     connection->closing = true;
     const bool wasClient = std::exchange(connection->authenticated, false);
     const QPointer<QWebSocket> socket = connection->socket; // fechar pode tirar da lista na hora
-    closeSocket(socket, code, reason);
+    ApiSocketTools::closeSocket(socket, code, reason);
     if (wasClient)
         emit clientDisconnected(id);
-}
-
-void WebSocketApiServer::closeSocket(QWebSocket *socket, int code, const QString &reason)
-{
-    if (!socket)
-        return;
-    socket->close(QWebSocketProtocol::CloseCode(code), reason);
-    QTimer::singleShot(CloseGraceMs, socket, [socket] { socket->abort(); });
 }
 
 } // namespace take

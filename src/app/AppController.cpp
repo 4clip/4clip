@@ -154,7 +154,8 @@ AppController::AppController(Engine *engine, QObject *parent)
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
     m_api = new ApiController(
-        {m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay}},
+        {m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay},
+         m_audio, m_stats},
         this);
     createCloudUpload(engine);
     createWebhooks(engine);

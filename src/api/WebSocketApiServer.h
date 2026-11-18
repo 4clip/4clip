@@ -1,11 +1,11 @@
 #pragma once
 
+#include "ApiClientInfo.h"
 #include "ApiClientToken.h"
 #include "ApiPairing.h"
 #include "ApiProtocol.h"
 #include "ApiServer.h"
 
-#include <QDateTime>
 #include <QHash>
 #include <QJsonObject>
 #include <QList>
@@ -21,19 +21,6 @@ namespace take {
 
 class ApiState;
 class ApiTokenRegistry;
-
-// Um aparelho ou programa conectado e autenticado.
-struct ApiClientInfo
-{
-    int id = 0;
-    QString name;    // o "client" do hello ("Stream Deck XL", "Take Remoto")
-    QString address; // IP de onde veio
-    QDateTime connectedAt;
-    QString tokenId;   // o token do hello (ApiPrincipalTokenId para o principal)
-    QString tokenName; // vazio no principal
-
-    bool operator==(const ApiClientInfo &) const = default;
-};
 
 // Servidor WebSocket da API (sem TLS: rede local). O primeiro pedido tem que ser um hello com um
 // token válido (o principal ou um extra) em até 5 s; antes dele, só o pair do app mobile
@@ -65,6 +52,7 @@ public:
         ApiState *state = nullptr;
         ApiTokenRegistry *tokens = nullptr;
         ApiPairing *pairing = nullptr; // opcional: sem ele, pair é recusado como antes do hello
+        ApiClientIds *ids = nullptr;   // opcional: sem ele, um contador próprio
     };
 
     explicit WebSocketApiServer(Parts parts, QObject *parent = nullptr);
@@ -116,14 +104,14 @@ private:
     qsizetype authenticatedCount() const;
     QList<int> pendingIds() const;
     void closeConnection(int id, int code, const QString &reason);
-    static void closeSocket(QWebSocket *socket, int code, const QString &reason);
 
     Parts m_parts;
     QTcpServer m_tcp;
     QWebSocketServer m_server;
     QTimer m_pingTimer;
     QHash<int, Connection> m_connections;
-    int m_nextId = 1;
+    ApiClientIds m_ownIds;
+    ApiClientIds *m_ids = nullptr;
     int m_helloTimeoutMs = HelloTimeoutMs;
 };
 

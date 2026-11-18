@@ -130,8 +130,10 @@ qt_add_qml_module(takeui
         qml/WarningNote.qml
         qml/ApiSettingsPage.qml
         qml/ApiCard.qml
+        qml/ApiAddressField.qml
         qml/ApiWebSocketCard.qml
         qml/ApiHttpCard.qml
+        qml/ApiObsWebSocketCard.qml
         qml/ApiPortField.qml
         qml/ApiTokenField.qml
         qml/ApiClientsCard.qml
@@ -580,6 +582,9 @@ qt_add_qml_module(takeui
         src/app/LanguageController.h
         src/app/PluginEventBridge.cpp
         src/app/PluginEventBridge.h
+        src/api/ApiChannel.cpp
+        src/api/ApiChannel.h
+        src/api/ApiClientInfo.h
         src/api/ApiClientToken.cpp
         src/api/ApiClientToken.h
         src/api/ApiController.cpp
@@ -598,6 +603,8 @@ qt_add_qml_module(takeui
         src/api/ApiServer.h
         src/api/ApiSettings.cpp
         src/api/ApiSettings.h
+        src/api/ApiSocketTools.cpp
+        src/api/ApiSocketTools.h
         src/api/ApiState.cpp
         src/api/ApiState.h
         src/api/ApiTargets.h
@@ -611,6 +618,32 @@ qt_add_qml_module(takeui
         src/api/HttpApiServer.h
         src/api/WebSocketApiServer.cpp
         src/api/WebSocketApiServer.h
+        src/api/obsws/ObsWebSocketServer.cpp
+        src/api/obsws/ObsWebSocketServer.h
+        src/api/obsws/ObsWsAudioRequests.cpp
+        src/api/obsws/ObsWsAudioRequests.h
+        src/api/obsws/ObsWsAuth.cpp
+        src/api/obsws/ObsWsAuth.h
+        src/api/obsws/ObsWsBatch.cpp
+        src/api/obsws/ObsWsBatch.h
+        src/api/obsws/ObsWsCodes.h
+        src/api/obsws/ObsWsEvents.cpp
+        src/api/obsws/ObsWsEvents.h
+        src/api/obsws/ObsWsGeneralRequests.cpp
+        src/api/obsws/ObsWsGeneralRequests.h
+        src/api/obsws/ObsWsMessages.cpp
+        src/api/obsws/ObsWsMessages.h
+        src/api/obsws/ObsWsNames.cpp
+        src/api/obsws/ObsWsNames.h
+        src/api/obsws/ObsWsOutputRequests.cpp
+        src/api/obsws/ObsWsOutputRequests.h
+        src/api/obsws/ObsWsRequestData.cpp
+        src/api/obsws/ObsWsRequestData.h
+        src/api/obsws/ObsWsRequests.cpp
+        src/api/obsws/ObsWsRequests.h
+        src/api/obsws/ObsWsResult.h
+        src/api/obsws/ObsWsSceneRequests.cpp
+        src/api/obsws/ObsWsSceneRequests.h
         src/webhooks/CloudWebhookEvents.cpp
         src/webhooks/CloudWebhookEvents.h
         src/webhooks/DeliveryHistory.cpp
@@ -674,6 +707,7 @@ target_include_directories(takeui PUBLIC
     src/display
     src/app
     src/api
+    src/api/obsws
     src/webhooks
     src/cloud
     src/plugins/api
