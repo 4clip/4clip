@@ -16,7 +16,7 @@ enum class ApiPermission {
     Read = 0x1,      // "Leitura": state e eventos
     Inputs = 0x2,    // "Inputs": preview, program, transições, overlays, FTB, itens de Lista/Slides
     Broadcast = 0x4, // "Transmissão": gravar, transmitir, MultiCorder, replay
-    Audio = 0x8,     // "Áudio": volume e mudo (nenhuma função ainda; a coluna já vale para o token)
+    Audio = 0x8,     // "Áudio": volume, mudo, envio aos buses e liga/desliga dos buses
 };
 Q_DECLARE_FLAGS(ApiPermissions, ApiPermission)
 Q_DECLARE_OPERATORS_FOR_FLAGS(ApiPermissions)

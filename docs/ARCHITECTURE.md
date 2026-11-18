@@ -23,7 +23,11 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │                               do MultiCorder e do replay, que ficam no mesmo RecordingSettings)
    ├─ MultiCorderController        MultiCorder (ISO): inputs marcados, ligar/desligar, junto com REC
    ├─ ReplayController             replay: liga/desliga com a opção do preset, salvar (F9, API)
-   ├─ AudioSettingsController      Configurações › Áudio: monitoramento, sincronia, mono, referência
+   ├─ AudioSettingsController      Configurações › Áudio: monitoramento, sincronia, mono, referência,
+   │    (AudioOutputGuard,         buses A–E (nome, ativo, saída física), fones; saídas que somem
+   │     AudioDeviceWatch)         ou ficam caladas
+   ├─ AudioRouting                 envio dos canais do mixer ao Master e aos buses ativos; uso dos buses
+   ├─ SampleRateController         taxa de amostragem (deste computador; vale ao reabrir)
    ├─ VideoSettingsController      Configurações › Vídeo: formato e processamento do preset (travado no ar)
    ├─ AppPreferencesController     Configurações › Geral: pasta de mídia, confirmar ao fechar,
    │    (MediaFolder, OnAirWatch,  impedir repouso (preferências deste computador, QSettings)
@@ -166,8 +170,66 @@ Configurações › Geral guarda no QSettings do computador o que não é do pro
 `AudioSettings` fica no preset (`audioSettings` no `.take`) e chega ao motor por
 `loadProject` e `Engine::setAudioSettings`: na libobs, o `ObsAudioMixer` aplica saída de
 monitoramento, atraso (sync offset) e mono forçado às fontes dos canais do mixer. O nível de
-referência só muda os medidores do mixer. Buses A–G, roteamento, limiter, fones e taxa de
-amostragem aparecem desligados (etapa 4).
+referência só muda os medidores do mixer.
+
+### Buses, roteamento e saídas de áudio
+
+- **Mixagens** (`core/AudioMixes`): a libobs mistura até 6 saídas (`MAX_AUDIO_MIXES`). A 0 é o
+  Master (transmissão, gravação, replay, MultiCorder e loudness usam só ela); 1–5 são os buses
+  A–E. O mockup mostra A–G; a tela mostra A–E e explica o porquê.
+- **Preset**: `AudioSettings::buses` (nome, ativo, saída física) e os fones (`headphonesDevice`,
+  `headphonesMix`); `AudioChannel::mixes` (bits M, A–E; `"mixes": ["M","A"]` no `.take`). Preset
+  antigo sem `mixes`: o canal vai ao Master e os `busA`/`busB` marcados continuam marcados; sem
+  `buses`, todos desligados (o som não muda).
+- **Roteamento** (`AudioRouting`, `App.audioRouting`): o canal guarda o que o operador marcou e o
+  motor recebe só o Master e os buses ativos (`Engine::setAudioMixes`, só quando muda; também
+  depois de `loadProject`). Desligar um bus tira-o do motor sem apagar as marcas. Bus desligado e
+  a faixa do Master recusam envio. Conta os canais e os fones de cada bus (coluna Uso).
+  Na libobs: `obs_source_set_audio_mixers` em cada fonte de canal (`ObsAudioMixer::setMixes`). As
+  cenas dos inputs têm só o Master (`ObsInputScenes`): o som dos inputs nunca vai aos buses.
+- **Saídas** (`AudioSettings::outputRoutes`): cada bus ativo com saída física e os fones (Master
+  ou bus ativo) viram uma rota {mixagem, dispositivo}, mandada por `Engine::setAudioOutputs`. No
+  motor, `AudioMixOutputs` (src/engine) tem por rota um `AudioRing`, uma captura (`AudioTap`) e
+  uma `AudioSinkPort` (src/platform). Rota que continua não corta; rota nova abre.
+  - Captura na libobs: `ObsAudioTap` registra `obs_add_raw_audio_callback(mix, conversão, ...)`
+    pedindo float planar estéreo na taxa do motor. O callback roda na thread de áudio da libobs e
+    só copia para o anel (SPSC, sem trava e sem alocar; ~85 ms; se a placa atrasar, descarta).
+    `obs_remove_raw_audio_callback` no destrutor garante que ninguém escreve num anel solto.
+  - Porta: `QtAudioSink` (Qt Multimedia, id do dispositivo = UID do CoreAudio, o mesmo da libobs)
+    com a API de callback do `QAudioSink` (`start(callback)` com `QSpan<float>`): o callback roda
+    na thread de tempo real da placa e lê o anel direto. O modo pull com `QIODevice` não serve:
+    o Qt chama `readData` na thread do app, e uma travada da interface cortaria o som.
+  - Deriva de relógio: a libobs escreve pelo relógio do computador e a placa lê pelo dela.
+    `AudioRingReader` (src/engine) segura a média do nível do anel perto de ~32 ms: fora da faixa,
+    um bloco consome um quadro a mais ou a menos, esticado por interpolação linear, em vez de
+    cortar áudio (anel cheio) ou tocar silêncio (anel vazio). Anel vazio (o motor parou): silêncio
+    até juntar o alvo de novo.
+  - Com `TAKE_NO_DEVICES`, `SilentAudioSink` (aceita e não toca); nos testes, uma falsa. Nunca
+    toca nos alto-falantes de quem roda testes e capturas.
+  - É independente do monitoramento da libobs (um dispositivo só, global, e só dos canais).
+    Monitoramento e fones no mesmo dispositivo tocariam os canais duas vezes com atrasos
+    diferentes (eco): `AudioSettings::monitoringDevice` desliga o monitoramento e a tela avisa.
+  - Fones numa mixagem indisponível (bus desligado) voltam ao Master (`AudioSettings::clamped`):
+    nunca fones calados com a tela dizendo outra mixagem.
+- **Saídas vigiadas** (`AudioOutputGuard`, a cada 3 s; o sistema não avisa):
+  - Dispositivo que some (`AudioDeviceWatch`): monitoramento, saídas dos buses ativos e fones.
+    Sumiu: aviso pelo canal de erro (um por uso); voltou: `Engine::reapplyAudioDevices(dispositivos)`.
+  - Saída calada com o dispositivo presente (`Engine::silentAudioOutputs`: recusou abrir ou a placa
+    parou com erro, como USB que solta e volta entre duas conferências, troca de taxa no sistema
+    ou repouso): recria uma vez; continuando calada, avisa uma vez e espera o operador.
+  - Só o que toca no dispositivo afetado é recriado: o monitoramento só se for o dispositivo dele,
+    as outras rotas continuam sem corte. Escolher de novo a mesma saída também recria.
+- **Limiter do Master**: desligado. A libobs só aplica filtros em fontes, não na soma de uma
+  mixagem; um limiter por fonte não segura a soma. "Master em mono" virou mono nos canais pelo
+  mesmo motivo. O volume e o mudo do Master valem também nos buses (não há volume por mixagem).
+- **Taxa de amostragem** (`SampleRateController`, QSettings `audio/sampleRate`, 44,1 ou 48 kHz):
+  `obs_reset_audio` não pode rodar com fontes de áudio vivas, então a taxa só vale ao iniciar
+  (`ObsEngine::Options::audioSampleRate` → `ObsRuntime`); a tela avisa "Vale ao reabrir o Take".
+- **Transmissão e gravação**: os destinos não têm escolha de mixagem; todos usam o Master
+  (`obs_audio_encoder_create(..., mixer 0)`), como antes.
+- **Medidor do Master**: o mais alto dos canais que vão ao Master de fato (bit M e sem mudo); o
+  medidor da libobs mede a fonte antes do mudo e do roteamento.
+- **API**: `ApiAudioFunctions` (nomes do vMix) e o `audio` do state/evento (`ApiAudioState`).
 
 O formato de vídeo (`VideoFormat`) muda sem reabrir o projeto: `VideoSettingsController`
 pede `Engine::setVideoFormat(formato, inputs)` e só adota o formato quando o motor confirma
@@ -614,7 +676,7 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações.
-5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Falta: obs-websocket v5 (porta 4455), QR do pareamento (chega com o app Take Remoto), funções de áudio na API.
+5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Falta: obs-websocket v5 (porta 4455), QR do pareamento (chega com o app Take Remoto).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 
 ## API

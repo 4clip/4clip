@@ -1,5 +1,6 @@
 #include "ApiFunctions.h"
 
+#include "ApiAudioFunctions.h"
 #include "ApiInputs.h"
 #include "InputModel.h"
 #include "Logging.h"
@@ -50,7 +51,10 @@ ApiFunctions::ApiFunctions(ApiTargets targets)
     addOutputFunctions();
     addMediaFunctions();
     addCaptureFunctions();
+    addAudioFunctions();
 }
+
+ApiFunctions::~ApiFunctions() = default;
 
 ApiResult ApiFunctions::execute(const QString &name, const ApiParams &params, ApiPermissions granted)
 {
@@ -164,6 +168,14 @@ void ApiFunctions::addCaptureFunctions()
             return refusalOf(replay, [replay] { replay->save(); });
         });
     }
+}
+
+void ApiFunctions::addAudioFunctions()
+{
+    if (!m_targets.audio.available())
+        return;
+    m_audio = std::make_unique<ApiAudioFunctions>(m_targets.audio);
+    m_audio->addTo([this](const QString &name, Function function) { add(name, ApiPermission::Audio, std::move(function)); });
 }
 
 ApiFunctions::InputParam ApiFunctions::inputParam(const ApiParams &params) const

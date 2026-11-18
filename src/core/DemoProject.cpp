@@ -1,5 +1,6 @@
 #include "DemoProject.h"
 
+#include <initializer_list>
 #include <utility>
 
 namespace take {
@@ -31,6 +32,15 @@ Input withSettings(Input input, QVariantMap settings)
 {
     input.settings = std::move(settings);
     return input;
+}
+
+// Master e os buses pedidos (mixagens 1–5). Os buses começam desligados no exemplo.
+AudioMixes::Mask masterAnd(std::initializer_list<int> buses)
+{
+    AudioMixes::Mask mask = AudioMixes::MasterOnly;
+    for (int mix : buses)
+        mask |= AudioMixes::bit(mix);
+    return mask;
 }
 
 } // namespace
@@ -69,10 +79,10 @@ Project makeDemoProject()
     };
 
     project.audioChannels = {
-        {u8("Master"), -4.2, false, true, true, {}, true},
-        {u8("Mic Púlpito"), -6.0, false, true, false, QStringLiteral("default")},
-        {u8("Mic Coral"), -9.5, false, true, true, {}},
-        {u8("Mesa banda"), -7.1, false, true, true, {}},
+        {u8("Master"), -4.2, false, AudioMixes::MasterOnly, {}, true},
+        {u8("Mic Púlpito"), -6.0, false, masterAnd({1}), QStringLiteral("default")},
+        {u8("Mic Coral"), -9.5, false, masterAnd({1, 2}), {}},
+        {u8("Mesa banda"), -7.1, false, masterAnd({1, 2}), {}},
     };
 
     project.program = 1;

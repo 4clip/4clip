@@ -1,0 +1,61 @@
+#pragma once
+
+// Peças do ObsEngine. Fica num cabeçalho próprio (só para os .cpp do ObsEngine) para a ligação
+// de áreas inteiras (áudio, teste de desempenho) morar fora de ObsEngine.cpp.
+
+#include "AudioMixOutputs.h"
+#include "ObsAudioMixer.h"
+#include "ObsDisplays.h"
+#include "ObsDraftPreview.h"
+#include "ObsEngine.h"
+#include "ObsInputScenes.h"
+#include "ObsIsoRecorder.h"
+#include "ObsLoudness.h"
+#include "ObsMediaMonitor.h"
+#include "ObsProgramBus.h"
+#include "ObsProgramEncoders.h"
+#include "ObsRecorder.h"
+#include "ObsReplayBuffer.h"
+#include "ObsRuntime.h"
+#include "ObsSourceFactory.h"
+#include "ObsStreamer.h"
+#include "ObsThumbnails.h"
+#include "ObsVideoReset.h"
+
+#include <memory>
+
+#include <util/platform.h>
+
+namespace take {
+
+// Peças da libobs. A ordem dos membros importa: são destruídos de baixo para cima e o
+// runtime (obs_shutdown) precisa ser o último, depois de soltas todas as fontes.
+struct ObsEngine::Parts
+{
+    ObsRuntime runtime;
+    std::unique_ptr<ObsSourceFactory> factory;
+    ObsInputScenes scenes;
+    std::unique_ptr<ObsProgramBus> bus;
+    ObsDisplays displays;
+    ObsDraftPreview draft{factory, displays}; // prévia do "Adicionar input", fora de `scenes`
+    std::unique_ptr<ObsThumbnails> thumbnails;
+    std::unique_ptr<ObsAudioMixer> audio;
+    std::unique_ptr<AudioMixOutputs> audioOutputs; // buses e fones em dispositivos (raw callbacks)
+    ObsProgramEncoders encoders; // gravação, replay e MultiCorder seguram referências
+    std::unique_ptr<ObsRecorder> recorder;
+    std::unique_ptr<ObsStreamer> streamer;
+    std::unique_ptr<ObsIsoRecorder> iso;     // views seguram cenas: sai antes das cenas
+    std::unique_ptr<ObsReplayBuffer> replay;
+    std::unique_ptr<ObsVideoReset> video;
+    std::unique_ptr<ObsLoudness> loudness;
+    ObsMediaMonitor media;
+    os_cpu_usage_info_t *cpuUsage = nullptr;
+
+    ~Parts()
+    {
+        if (cpuUsage)
+            os_cpu_usage_info_destroy(cpuUsage);
+    }
+};
+
+} // namespace take

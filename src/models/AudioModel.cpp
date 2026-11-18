@@ -28,8 +28,8 @@ QVariant AudioModel::data(const QModelIndex &index, int role) const
     case LevelLeftRole: return strip.levelLeftDb;
     case LevelRightRole: return strip.levelRightDb;
     case MutedRole: return strip.channel.muted;
-    case BusARole: return strip.channel.busA;
-    case BusBRole: return strip.channel.busB;
+    case MixesRole: return int(strip.channel.mixes);
+    case MasterRole: return strip.channel.master;
     default: return {};
     }
 }
@@ -42,8 +42,8 @@ QHash<int, QByteArray> AudioModel::roleNames() const
         {LevelLeftRole, "levelLeft"},
         {LevelRightRole, "levelRight"},
         {MutedRole, "muted"},
-        {BusARole, "busA"},
-        {BusBRole, "busB"},
+        {MixesRole, "mixes"},
+        {MasterRole, "isMaster"},
     };
 }
 
@@ -83,28 +83,41 @@ void AudioModel::setVolume(int row, double db)
 
 void AudioModel::toggleMute(int row)
 {
-    if (!validRow(row))
-        return;
+    if (validRow(row))
+        setMuted(row, !m_strips[row].channel.muted);
+}
 
-    bool &muted = m_strips[row].channel.muted;
-    muted = !muted;
+void AudioModel::setMuted(int row, bool muted)
+{
+    if (!validRow(row) || m_strips[row].channel.muted == muted)
+        return;
+    m_strips[row].channel.muted = muted;
     notify(row, {MutedRole});
     emit muteChanged(row, muted);
 }
 
-void AudioModel::toggleBus(int row, const QString &bus)
+int AudioModel::masterRow() const
 {
-    if (!validRow(row))
-        return;
-
-    AudioChannel &channel = m_strips[row].channel;
-    if (bus == QLatin1String("A")) {
-        channel.busA = !channel.busA;
-        notify(row, {BusARole});
-    } else if (bus == QLatin1String("B")) {
-        channel.busB = !channel.busB;
-        notify(row, {BusBRole});
+    for (int row = 0; row < m_strips.size(); ++row) {
+        if (m_strips.at(row).channel.master)
+            return row;
     }
+    return -1;
+}
+
+AudioMixes::Mask AudioModel::mixes(int row) const
+{
+    return validRow(row) ? m_strips.at(row).channel.mixes : AudioMixes::Mask(0);
+}
+
+void AudioModel::setMixes(int row, AudioMixes::Mask mixes)
+{
+    const AudioMixes::Mask valid = mixes & AudioMixes::All;
+    if (!validRow(row) || m_strips[row].channel.mixes == valid)
+        return;
+    m_strips[row].channel.mixes = valid;
+    notify(row, {MixesRole});
+    emit mixesChanged(row, valid);
 }
 
 void AudioModel::setLevels(int row, double leftDb, double rightDb)

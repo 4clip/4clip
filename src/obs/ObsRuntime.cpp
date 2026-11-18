@@ -130,7 +130,7 @@ void ObsRuntime::readRenderer()
 bool ObsRuntime::resetAudio(QString *error)
 {
     obs_audio_info audio = {};
-    audio.samples_per_sec = 48000;
+    audio.samples_per_sec = uint32_t(m_sampleRate);
     audio.speakers = SPEAKERS_STEREO;
     if (!obs_reset_audio(&audio)) {
         *error = QCoreApplication::translate("ObsRuntime", "Não foi possível iniciar o áudio da libobs.");

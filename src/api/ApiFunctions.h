@@ -11,9 +11,12 @@
 #include <QStringList>
 
 #include <functional>
+#include <memory>
 #include <optional>
 
 namespace take {
+
+class ApiAudioFunctions;
 
 // Parâmetros de uma função, com as chaves em minúsculas ("input", "transition").
 using ApiParams = QHash<QString, QString>;
@@ -51,6 +54,7 @@ class ApiFunctions
 
 public:
     explicit ApiFunctions(ApiTargets targets);
+    ~ApiFunctions();
 
     // Sem a permissão da função: forbidden, e nada roda.
     ApiResult execute(const QString &name, const ApiParams &params, ApiPermissions granted);
@@ -82,6 +86,7 @@ private:
     void addOutputFunctions();
     void addMediaFunctions();
     void addCaptureFunctions();
+    void addAudioFunctions();
 
     InputParam inputParam(const ApiParams &params) const;
     ApiResult requireInput(const ApiParams &params, const std::function<void(InputId)> &action);
@@ -97,6 +102,7 @@ private:
 
     ApiTargets m_targets;
     QHash<QString, Entry> m_functions;
+    std::unique_ptr<ApiAudioFunctions> m_audio; // funções de áudio (ApiTargets::audio)
 };
 
 } // namespace take

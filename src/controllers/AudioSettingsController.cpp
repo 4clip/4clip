@@ -3,18 +3,33 @@
 #include "Engine.h"
 #include "Logging.h"
 
-#include <algorithm>
-
 namespace take {
+
+namespace {
+
+const QString MonitorDeviceKey = QStringLiteral("monitorDevice");
+const QString HeadphonesDeviceKey = QStringLiteral("headphonesDevice");
+const QString OutputDeviceKey = QStringLiteral("outputDevice");
+
+QVariantMap busMap(int mix, const AudioBus &bus)
+{
+    return {{QStringLiteral("letter"), AudioMixes::letter(mix)},
+            {QStringLiteral("mix"), mix},
+            {QStringLiteral("name"), bus.name},
+            {QStringLiteral("active"), bus.active},
+            {OutputDeviceKey, bus.outputDevice}};
+}
+
+} // namespace
 
 AudioSettingsController::AudioSettingsController(Engine *engine, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
+    , m_guard(engine)
 {
     Q_ASSERT(engine);
-    // Não há aviso do sistema quando uma interface USB entra ou sai: confere de tempos em tempos.
-    m_deviceWatch.setInterval(DeviceCheckIntervalMs);
-    connect(&m_deviceWatch, &QTimer::timeout, this, &AudioSettingsController::checkMonitorDevice);
+    connect(&m_guard, &AudioOutputGuard::devicesChanged, this, &AudioSettingsController::devicesChanged);
+    connect(&m_guard, &AudioOutputGuard::errorOccurred, this, &AudioSettingsController::errorOccurred);
 }
 
 void AudioSettingsController::reset(const AudioSettings &settings)
@@ -22,19 +37,38 @@ void AudioSettingsController::reset(const AudioSettings &settings)
     const AudioSettings clamped = settings.clamped();
     if (clamped == m_settings)
         return;
+    const bool busesDiffer = clamped.buses != m_settings.buses;
     m_settings = clamped;
-    m_monitorAvailable = monitorAvailable();
-    updateDeviceWatch();
+    sendOutputs();
     emit changed();
-    emit devicesChanged(); // o dispositivo guardado pode não existir aqui
-    if (!m_monitorAvailable)
-        reportMissingMonitor();
+    if (busesDiffer)
+        emit busesChanged();
+    emit devicesChanged(); // um dispositivo guardado pode não existir aqui
+    m_guard.follow(m_settings);
 }
 
 void AudioSettingsController::refreshDevices()
 {
-    if (!checkMonitorDevice())
+    if (!m_guard.check())
         emit devicesChanged();
+}
+
+QVariantList AudioSettingsController::buses() const
+{
+    QVariantList list;
+    for (int mix = AudioMixes::FirstBus; mix < AudioMixes::Count; ++mix)
+        list.append(busMap(mix, m_settings.bus(mix)));
+    return list;
+}
+
+QVariantList AudioSettingsController::activeBuses() const
+{
+    QVariantList list;
+    for (int mix = AudioMixes::FirstBus; mix < AudioMixes::Count; ++mix) {
+        if (m_settings.bus(mix).active)
+            list.append(busMap(mix, m_settings.bus(mix)));
+    }
+    return list;
 }
 
 QVariantList AudioSettingsController::outputDevices() const
@@ -44,10 +78,14 @@ QVariantList AudioSettingsController::outputDevices() const
         return list;
     for (const DeviceInfo &device : m_engine->audioOutputDevices())
         list.append(QVariantMap{{QStringLiteral("id"), device.id}, {QStringLiteral("name"), device.name}});
-    if (!m_settings.monitorDevice.isEmpty() && !knownDevice(m_settings.monitorDevice)) {
-        list.append(QVariantMap{{QStringLiteral("id"), m_settings.monitorDevice},
-                                {QStringLiteral("name"), m_settings.monitorDevice},
-                                {QStringLiteral("missing"), true}});
+    // Os escolhidos que este computador não tem (agora): guardados no preset, marcados.
+    QStringList stored{m_settings.monitorDevice, m_settings.headphonesDevice};
+    for (const AudioBus &bus : m_settings.buses)
+        stored.append(bus.outputDevice);
+    stored.removeDuplicates();
+    for (const QString &id : std::as_const(stored)) {
+        if (!id.isEmpty() && !knownDevice(id))
+            list.append(QVariantMap{{QStringLiteral("id"), id}, {QStringLiteral("name"), id}, {QStringLiteral("missing"), true}});
     }
     return list;
 }
@@ -55,28 +93,52 @@ QVariantList AudioSettingsController::outputDevices() const
 void AudioSettingsController::update(const QVariantMap &fields)
 {
     QVariantMap merged = m_settings.toMap();
-    for (auto it = fields.cbegin(); it != fields.cend(); ++it)
-        merged.insert(it.key(), it.value());
-    AudioSettings next = AudioSettings::fromMap(merged);
-    if (next.monitorDevice != m_settings.monitorDevice && !next.monitorDevice.isEmpty()
-        && !knownDevice(next.monitorDevice)) {
-        qCWarning(lcApp) << "Saída de áudio desconhecida ignorada:" << next.monitorDevice;
-        next.monitorDevice = m_settings.monitorDevice;
+    for (auto it = fields.cbegin(); it != fields.cend(); ++it) {
+        if (it.key() != QLatin1String("buses")) // buses mudam por updateBus
+            merged.insert(it.key(), it.value());
     }
-    // Escolher de novo a mesma saída recria o monitoramento (ela pode ter caído e voltado).
-    const auto chosen = fields.constFind(QStringLiteral("monitorDevice"));
-    const bool chosenAgain = chosen != fields.cend() && chosen->toString() == m_settings.monitorDevice;
+    AudioSettings next = AudioSettings::fromMap(merged);
+    next.monitorDevice = keptDevice(next.monitorDevice, m_settings.monitorDevice);
+    next.headphonesDevice = keptDevice(next.headphonesDevice, m_settings.headphonesDevice);
+    const AudioSettings previous = m_settings;
     apply(next);
-    if (chosenAgain)
-        reapplyMonitor();
+    // Escolher de novo a mesma saída recria as saídas (ela pode ter caído e voltado).
+    reapplyIfChosenAgain(fields, MonitorDeviceKey, previous.monitorDevice);
+    reapplyIfChosenAgain(fields, HeadphonesDeviceKey, previous.headphonesDevice);
 }
 
-void AudioSettingsController::reapplyMonitor()
+void AudioSettingsController::updateBus(const QString &letter, const QVariantMap &fields)
 {
-    if (m_settings.monitorDevice.isEmpty() || checkMonitorDevice())
-        return; // nada a monitorar, ou a mudança de estado já recriou
-    if (m_monitorAvailable && m_engine)
-        m_engine->reapplyAudioMonitoring();
+    const int mix = AudioMixes::fromLetter(letter);
+    if (!AudioMixes::isBus(mix))
+        return;
+    AudioSettings next = m_settings;
+    AudioBus &bus = next.bus(mix);
+    const QString previousOutput = bus.outputDevice;
+    if (fields.contains(QStringLiteral("name")))
+        bus.name = fields.value(QStringLiteral("name")).toString().trimmed();
+    if (fields.contains(QStringLiteral("active")))
+        bus.active = fields.value(QStringLiteral("active")).toBool();
+    if (fields.contains(OutputDeviceKey))
+        bus.outputDevice = keptDevice(fields.value(OutputDeviceKey).toString(), bus.outputDevice);
+    apply(next);
+    reapplyIfChosenAgain(fields, OutputDeviceKey, previousOutput);
+}
+
+void AudioSettingsController::setBusActive(int mix, bool active)
+{
+    if (!AudioMixes::isBus(mix))
+        return;
+    AudioSettings next = m_settings;
+    next.bus(mix).active = active;
+    apply(next);
+}
+
+void AudioSettingsController::reapplyIfChosenAgain(const QVariantMap &fields, const QString &key, const QString &current)
+{
+    const auto chosen = fields.constFind(key);
+    if (chosen != fields.cend() && !current.isEmpty() && chosen->toString() == current)
+        m_guard.retry(current);
 }
 
 void AudioSettingsController::restoreDefaults()
@@ -84,63 +146,45 @@ void AudioSettingsController::restoreDefaults()
     apply(AudioSettings{});
 }
 
-bool AudioSettingsController::monitorAvailable() const
-{
-    return m_settings.monitorDevice.isEmpty() || knownDevice(m_settings.monitorDevice);
-}
-
 bool AudioSettingsController::knownDevice(const QString &id) const
 {
-    if (!m_engine)
-        return false;
-    const QList<DeviceInfo> devices = m_engine->audioOutputDevices();
-    return std::any_of(devices.cbegin(), devices.cend(), [&](const DeviceInfo &device) { return device.id == id; });
+    return m_guard.presentDevices().contains(id);
+}
+
+// O operador só escolhe saídas que o computador tem; um id desconhecido mantém a atual.
+QString AudioSettingsController::keptDevice(const QString &chosen, const QString &current) const
+{
+    if (chosen == current || chosen.isEmpty() || knownDevice(chosen))
+        return chosen;
+    qCWarning(lcApp) << "Saída de áudio desconhecida ignorada:" << chosen;
+    return current;
 }
 
 void AudioSettingsController::apply(const AudioSettings &settings)
 {
-    if (settings == m_settings)
+    const AudioSettings next = settings.clamped();
+    if (next == m_settings)
         return;
-    const bool deviceChanged = settings.monitorDevice != m_settings.monitorDevice;
-    m_settings = settings;
+    const bool busesDiffer = next.buses != m_settings.buses;
+    m_settings = next;
     if (m_engine)
         m_engine->setAudioSettings(m_settings);
+    sendOutputs();
     qCDebug(lcApp) << "Configurações de áudio:" << m_settings.toMap();
     emit changed();
-    if (deviceChanged) {
-        m_monitorAvailable = monitorAvailable();
-        updateDeviceWatch();
-        emit devicesChanged();
-    }
+    if (busesDiffer)
+        emit busesChanged();
+    m_guard.follow(m_settings);
 }
 
-bool AudioSettingsController::checkMonitorDevice()
+void AudioSettingsController::sendOutputs()
 {
-    const bool available = monitorAvailable();
-    if (available == m_monitorAvailable)
-        return false;
-    m_monitorAvailable = available;
-    qCInfo(lcApp) << "Saída de monitoramento" << (available ? "voltou:" : "sumiu:") << m_settings.monitorDevice;
+    const QList<AudioOutputRoute> routes = m_settings.outputRoutes();
+    if (routes == m_sentRoutes)
+        return;
+    m_sentRoutes = routes;
     if (m_engine)
-        m_engine->reapplyAudioMonitoring();
-    emit devicesChanged();
-    if (!available)
-        reportMissingMonitor();
-    return true;
-}
-
-void AudioSettingsController::reportMissingMonitor()
-{
-    emit errorOccurred(tr("A saída de monitoramento não foi encontrada: a técnica está sem retorno. "
-                          "Reconecte o dispositivo ou escolha outro em Configurações › Áudio."));
-}
-
-void AudioSettingsController::updateDeviceWatch()
-{
-    if (m_settings.monitorDevice.isEmpty())
-        m_deviceWatch.stop();
-    else if (!m_deviceWatch.isActive())
-        m_deviceWatch.start();
+        m_engine->setAudioOutputs(routes);
 }
 
 } // namespace take

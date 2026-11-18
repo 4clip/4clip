@@ -29,8 +29,9 @@ Rectangle {
                 font.letterSpacing: 1.2
             }
             Item { Layout.fillWidth: true }
+            // M (Master) e os buses ativos, como no mockup ("Buses M · A · B").
             Text {
-                text: qsTr("Buses M · A · B")
+                text: qsTr("Buses %1").arg(["M"].concat(App.audioSettings.activeBuses.map(bus => bus.letter)).join(" · "))
                 color: Theme.textTertiary
                 font.family: Theme.sans
                 font.pixelSize: 11

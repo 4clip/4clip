@@ -19,6 +19,8 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
 find_package(Qt6 6.8 REQUIRED COMPONENTS Network WebSockets HttpServer)
 # Envio para a nuvem: leitura e resumo dos pedaços fora da thread da interface; OAuth do Google.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent NetworkAuth)
+# Saídas físicas dos buses e dos fones (QAudioSink, src/platform/QtAudioSink).
+find_package(Qt6 6.8 REQUIRED COMPONENTS Multimedia)
 # Identidade do Take como app desktop no Google (Drive). Vazio: o Drive aparece desligado, a não
 # ser que as variáveis de ambiente de mesmo nome existam ao rodar.
 set(TAKE_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
@@ -54,6 +56,8 @@ qt_add_qml_module(takeui
         qml/TransitionPanel.qml
         qml/AudioMixer.qml
         qml/ChannelStrip.qml
+        qml/ChannelBuses.qml
+        qml/ChannelBusesMenu.qml
         qml/InputsPanel.qml
         qml/GroupTabs.qml
         qml/InputCard.qml
@@ -122,6 +126,10 @@ qt_add_qml_module(takeui
         qml/AudioMasterCard.qml
         qml/AudioBusesCard.qml
         qml/AudioBusRow.qml
+        qml/AudioOutputCombo.qml
+        qml/AudioRoutingCard.qml
+        qml/AudioRoutingHeader.qml
+        qml/AudioRoutingRow.qml
         qml/VideoSettingsPage.qml
         qml/VideoPerformancePanel.qml
         qml/ComputerImpactCard.qml
@@ -250,6 +258,8 @@ qt_add_qml_module(takeui
         src/core/Input.h
         src/core/AudioSettings.cpp
         src/core/AudioSettings.h
+        src/core/AudioMixes.cpp
+        src/core/AudioMixes.h
         src/core/ImageAdjust.cpp
         src/core/ImageAdjust.h
         src/core/FormatMeasurement.cpp
@@ -308,6 +318,9 @@ qt_add_qml_module(takeui
         src/core/StreamSettings.cpp
         src/core/StreamSettings.h
         src/platform/MemorySecretStore.h
+        src/platform/AudioSinkPort.h
+        src/platform/QtAudioSink.cpp
+        src/platform/QtAudioSink.h
         src/platform/MidiInput.cpp
         src/platform/MidiInput.h
         src/platform/SecretStore.h
@@ -360,6 +373,12 @@ qt_add_qml_module(takeui
         src/core/SequenceCursor.h
         src/core/Logging.h
         src/core/Project.h
+        src/engine/AudioMixOutputs.cpp
+        src/engine/AudioMixOutputs.h
+        src/engine/AudioRing.cpp
+        src/engine/AudioRing.h
+        src/engine/AudioRingReader.cpp
+        src/engine/AudioRingReader.h
         src/engine/Engine.h
         src/media/SlideDeck.cpp
         src/media/SlideDeck.h
@@ -492,6 +511,14 @@ qt_add_qml_module(takeui
         src/controllers/OverlayController.h
         src/controllers/AudioSettingsController.cpp
         src/controllers/AudioSettingsController.h
+        src/controllers/AudioDeviceWatch.cpp
+        src/controllers/AudioDeviceWatch.h
+        src/controllers/AudioOutputGuard.cpp
+        src/controllers/AudioOutputGuard.h
+        src/controllers/AudioRouting.cpp
+        src/controllers/AudioRouting.h
+        src/controllers/SampleRateController.cpp
+        src/controllers/SampleRateController.h
         src/controllers/ComputerImpact.cpp
         src/controllers/ComputerImpact.h
         src/controllers/CloudUploadFeed.cpp
@@ -580,6 +607,10 @@ qt_add_qml_module(takeui
         src/app/LanguageController.h
         src/app/PluginEventBridge.cpp
         src/app/PluginEventBridge.h
+        src/api/ApiAudioFunctions.cpp
+        src/api/ApiAudioFunctions.h
+        src/api/ApiAudioState.cpp
+        src/api/ApiAudioState.h
         src/api/ApiClientToken.cpp
         src/api/ApiClientToken.h
         src/api/ApiController.cpp
@@ -689,6 +720,7 @@ target_link_libraries(takeui PUBLIC
     Qt6::NetworkAuth
     Qt6::WebSockets
     Qt6::HttpServer
+    Qt6::Multimedia
 )
 
 if(APPLE)
@@ -738,6 +770,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/MacDevices.cpp
         src/obs/ObsAudioFilters.cpp
         src/obs/ObsAudioMixer.cpp
+        src/obs/ObsAudioTap.cpp
         src/obs/ObsBenchMeter.cpp
         src/obs/ObsBenchScene.cpp
         src/obs/ObsDeviceGate.cpp
@@ -745,6 +778,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsDraftPreview.cpp
         src/obs/ObsEncoders.cpp
         src/obs/ObsEngine.cpp
+        src/obs/ObsEngineAudio.cpp
         src/obs/ObsEnginePerformance.cpp
         src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
@@ -773,6 +807,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/MacDevices.h
         src/obs/ObsAudioFilters.h
         src/obs/ObsAudioMixer.h
+        src/obs/ObsAudioTap.h
         src/obs/ObsBenchMeter.h
         src/obs/ObsBenchScene.h
         src/obs/ObsDeviceGate.h
@@ -780,6 +815,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsDraftPreview.h
         src/obs/ObsEncoders.h
         src/obs/ObsEngine.h
+        src/obs/ObsEngineParts.h
         src/obs/ObsGpuProfiler.h
         src/obs/ObsImageFilters.h
         src/obs/ObsInputScenes.h

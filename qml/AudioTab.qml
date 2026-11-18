@@ -65,7 +65,8 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: 6
 
-            // Etapa 4 (saídas, buses e monitoração): ainda não há buses no domínio.
+            // Etapa 4: o som dos inputs vai só ao Master; aos buses vão os canais do mixer
+            // (Configurações › Áudio › Roteamento). Envio por input fica para depois.
             Repeater {
                 model: ["M", "A", "B", "C"]
 

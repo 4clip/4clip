@@ -48,6 +48,9 @@ take_add_test(tst_outputrouting)
 take_add_test(tst_externaloutputcontroller)
 take_add_test(tst_multiviewcontroller)
 take_add_test(tst_audiovideosettings)
+take_add_test(tst_audiobuses)
+take_add_test(tst_audiooutputs)
+take_add_test(tst_apiaudio)
 take_add_test(tst_apppreferences)
 take_add_test(tst_apifunctions)
 take_add_test(tst_apiservers)
@@ -112,6 +115,17 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obsdraftpreview)
     add_test(NAME tst_obsdraftpreview COMMAND tst_obsdraftpreview)
     set_tests_properties(tst_obsdraftpreview PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Buses e fones com a libobs de verdade: raw callback de cada mixagem num anel, com portas
+    # de saída falsas (nunca toca som). Vídeo com som da pasta fixtures no program.
+    qt_add_executable(tst_obsaudio MACOSX_BUNDLE tst_obsaudio.cpp)
+    target_link_libraries(tst_obsaudio PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsaudio)
+    target_compile_definitions(tst_obsaudio PRIVATE TAKE_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
+    take_bundle_libobs(tst_obsaudio)
+    add_test(NAME tst_obsaudio COMMAND tst_obsaudio)
+    set_tests_properties(tst_obsaudio PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Teste de desempenho com a libobs de verdade: um formato curto, mede e solta tudo.

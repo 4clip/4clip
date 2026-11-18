@@ -1,12 +1,14 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Configurações › Áudio (design/mockup/SettingsAudio): saída de monitoramento, padrões do
-// Master e, na etapa 4, buses auxiliares e roteamento. Vale na hora.
+import TakeUi
+
+// Configurações › Áudio (design/mockup/SettingsAudio): saídas (monitoramento, fones, taxa),
+// padrões do Master, buses auxiliares A–E e roteamento dos canais do mixer. Vale na hora.
 ColumnLayout {
     id: page
 
-    readonly property var audio: App.audioSettings
+    readonly property AudioSettingsController audio: App.audioSettings
 
     spacing: 16
 
@@ -15,7 +17,7 @@ ColumnLayout {
     SettingsPageHeader {
         Layout.fillWidth: true
         title: qsTr("Áudio")
-        description: qsTr("Para onde o som sai e quais inputs vão para cada bus. O Master é o que vai para a transmissão e a gravação, a menos que você escolha outro bus.")
+        description: qsTr("Para onde o som sai e quais canais do mixer vão para cada bus. A transmissão e a gravação usam sempre o Master.")
     }
 
     AudioDevicesCard {
@@ -28,7 +30,15 @@ ColumnLayout {
         audio: page.audio
     }
 
-    AudioBusesCard { Layout.fillWidth: true }
+    AudioBusesCard {
+        Layout.fillWidth: true
+        audio: page.audio
+    }
+
+    AudioRoutingCard {
+        Layout.fillWidth: true
+        audio: page.audio
+    }
 
     RowLayout {
         Layout.fillWidth: true

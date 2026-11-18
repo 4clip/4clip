@@ -19,10 +19,11 @@ public:
     explicit ApiState(ApiTargets targets, QObject *parent = nullptr);
 
     // {program, preview, overlays[4], ftb, recording, streaming, multiCorder, replay,
-    //  inputs:[{id, number, name, kind, state}]} (multiCorder e replay só com os controladores)
+    //  inputs:[{id, number, name, kind, state}], audio} (multiCorder, replay e audio só com os
+    //  controladores; audio em ApiAudioState)
     QJsonObject state() const;
     // Nomes dos eventos: program, preview, overlays, ftb, recording, streaming, multiCorder,
-    // replay, inputs.
+    // replay, inputs, audio.
     static QStringList eventNames();
     // Evento publicado por um plugin ativo ("hymn.changed"): vai aos clientes como está, com o
     // nome declarado (sempre com ponto, então nunca colide com os do switcher). Não entra no state.
@@ -41,6 +42,7 @@ private:
 
     void watchControllers();
     void watchInputs();
+    void watchAudio();
     // Recalcula todos os eventos e emite os que mudaram.
     void refresh();
 
@@ -54,6 +56,7 @@ private:
     QJsonObject replayData() const;
     void watchCaptures();
     QJsonObject inputsData() const;
+    QJsonObject audioData() const;
     QJsonValue overlayList() const;
     // {id, number, name, kind} do input na linha `row` da grade.
     QJsonObject inputAt(int row) const;

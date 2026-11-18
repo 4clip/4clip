@@ -79,6 +79,35 @@
     </message>
 </context>
 <context>
+    <name>ApiAudioFunctions</name>
+    <message>
+        <location filename="../src/api/ApiAudioFunctions.cpp" line="50"/>
+        <location filename="../src/api/ApiAudioFunctions.cpp" line="55"/>
+        <source>Este preset não tem Master no mixer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiAudioFunctions.cpp" line="76"/>
+        <source>Esta função precisa do parâmetro input (nome ou número do canal no mixer).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiAudioFunctions.cpp" line="86"/>
+        <source>Canal de áudio não encontrado: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiAudioFunctions.cpp" line="101"/>
+        <source>O parâmetro value precisa ser um número de 0 a 100.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiAudioFunctions.cpp" line="118"/>
+        <source>O parâmetro value precisa ser M (Master) ou um bus de A a E.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ApiCard</name>
     <message>
         <location filename="../qml/ApiCard.qml" line="78"/>
@@ -165,47 +194,47 @@
 <context>
     <name>ApiFunctions</name>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="59"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="63"/>
         <source>Função desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="62"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="66"/>
         <source>Este token não tem permissão para %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="178"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="190"/>
         <source>O parâmetro input está vazio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="183"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="195"/>
         <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="191"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="203"/>
         <source>Esta função precisa do parâmetro input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="224"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="236"/>
         <source>Transição desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="249"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="261"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="285"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="297"/>
         <source>Nenhum input no ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="295"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="307"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -682,32 +711,57 @@
 <context>
     <name>AudioBusRow</name>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="49"/>
+        <location filename="../qml/AudioBusRow.qml" line="69"/>
         <source>Bus %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="50"/>
+        <location filename="../qml/AudioBusRow.qml" line="70"/>
         <source>Nome do bus %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="56"/>
+        <location filename="../qml/AudioBusRow.qml" line="79"/>
         <source>Nenhuma (uso interno)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="58"/>
+        <location filename="../qml/AudioBusRow.qml" line="80"/>
         <source>Saída do bus %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="63"/>
+        <location filename="../qml/AudioBusRow.qml" line="26"/>
         <source>Sem uso no momento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="74"/>
+        <location filename="../qml/AudioBusRow.qml" line="17"/>
+        <source>Desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioBusRow.qml" line="21"/>
+        <source>1 canal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioBusRow.qml" line="21"/>
+        <source>%1 canais</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioBusRow.qml" line="23"/>
+        <source>fones</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioBusRow.qml" line="25"/>
+        <source>saída física</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioBusRow.qml" line="97"/>
         <source>Ativar bus %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -715,122 +769,132 @@
 <context>
     <name>AudioBusesCard</name>
     <message>
-        <location filename="../qml/AudioBusesCard.qml" line="18"/>
-        <source>Buses auxiliares (A–G)</source>
+        <location filename="../qml/AudioBusesCard.qml" line="15"/>
+        <source>Buses auxiliares (A–E)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusesCard.qml" line="19"/>
-        <source>Mixagens separadas do Master: por exemplo, só a mesa para a transmissão ou o retorno do palco sem a vinheta.</source>
+        <location filename="../qml/AudioBusesCard.qml" line="16"/>
+        <source>Mixagens separadas do Master, tocadas numa saída física ou nos fones: por exemplo, só a mesa para o retorno do palco.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusesCard.qml" line="49"/>
+        <location filename="../qml/AudioBusesCard.qml" line="20"/>
+        <source>A libobs mistura até 6 saídas: o Master e 5 buses. A transmissão e a gravação usam o Master; um bus toca na saída física escolhida ou nos fones.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioBusesCard.qml" line="54"/>
         <source>Bus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusesCard.qml" line="50"/>
+        <location filename="../qml/AudioBusesCard.qml" line="55"/>
         <source>Nome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusesCard.qml" line="51"/>
+        <location filename="../qml/AudioBusesCard.qml" line="56"/>
         <source>Saída física</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusesCard.qml" line="52"/>
+        <location filename="../qml/AudioBusesCard.qml" line="57"/>
         <source>Uso</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusesCard.qml" line="53"/>
+        <location filename="../qml/AudioBusesCard.qml" line="58"/>
         <source>Ativo</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioBusesCard.qml" line="84"/>
-        <source>Roteamento</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioBusesCard.qml" line="85"/>
-        <source>Clique numa célula para enviar o input àquele bus. Colunas apagadas são buses desativados.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioBusesCard.qml" line="92"/>
-        <source>Hoje todos os inputs vão só para o Master.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioBusesCard.qml" line="101"/>
-        <source>Só Master para todos</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>AudioDevicesCard</name>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="15"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="50"/>
         <source>Nenhuma (só transmissão e gravação)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="18"/>
-        <source>%1 (desconectada)</source>
+        <location filename="../qml/AudioDevicesCard.qml" line="17"/>
+        <source>Master</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="22"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="19"/>
+        <source>Bus %1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="20"/>
+        <source>Bus %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="24"/>
         <source>Dispositivos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="37"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="39"/>
         <source>Onde você ouve os canais do mixer na técnica. O som continua indo para a transmissão e a gravação.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="53"/>
-        <location filename="../qml/AudioDevicesCard.qml" line="62"/>
-        <source>Saída dos fones</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="54"/>
-        <source>Recebe o &quot;Solo nos fones&quot; de cada input.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="36"/>
-        <location filename="../qml/AudioDevicesCard.qml" line="43"/>
-        <source>Saída de monitoramento</source>
+        <location filename="../qml/AudioDevicesCard.qml" line="42"/>
+        <source>Mesmo dispositivo dos fones: o monitoramento fica desligado e você ouve o que os fones ouvem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/AudioDevicesCard.qml" line="60"/>
-        <source>Mesma do monitoramento</source>
+        <location filename="../qml/AudioDevicesCard.qml" line="68"/>
+        <source>Saída dos fones</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="71"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="61"/>
+        <source>Um dispositivo para ouvir o Master ou um bus ativo, separado do monitoramento.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="67"/>
+        <source>Nenhuma</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="78"/>
+        <source>O que ouvir nos fones</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="89"/>
+        <source>48 kHz é o padrão de vídeo. Use o mesmo da mesa de som. Vale para este computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="90"/>
+        <source>Vale ao reabrir o Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="38"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="51"/>
+        <source>Saída de monitoramento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioDevicesCard.qml" line="88"/>
         <source>Taxa de amostragem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="72"/>
-        <source>48 kHz é o padrão de vídeo. Use o mesmo da mesa de som.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="81"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="99"/>
         <source>44,1 kHz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="87"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="106"/>
         <source>48 kHz</source>
         <translation type="unfinished"></translation>
     </message>
@@ -853,73 +917,73 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="36"/>
+        <location filename="../qml/AudioMasterCard.qml" line="38"/>
         <source>Limiter no Master</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="37"/>
-        <source>Protege a transmissão contra picos e distorção</source>
+        <location filename="../qml/AudioMasterCard.qml" line="39"/>
+        <source>Ainda não disponível: a libobs não aplica filtros na soma do Master, só em cada fonte.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="44"/>
+        <location filename="../qml/AudioMasterCard.qml" line="46"/>
         <source>Mutar microfone das câmeras novas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="45"/>
+        <location filename="../qml/AudioMasterCard.qml" line="47"/>
         <source>Quase sempre o som vem da mesa, não da câmera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="52"/>
+        <location filename="../qml/AudioMasterCard.qml" line="55"/>
         <source>Canais do mixer em mono</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="53"/>
+        <location filename="../qml/AudioMasterCard.qml" line="56"/>
         <source>Útil se a mesa manda só um lado do estéreo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="66"/>
+        <location filename="../qml/AudioMasterCard.qml" line="69"/>
         <source>Volume de referência (nível alvo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="67"/>
+        <location filename="../qml/AudioMasterCard.qml" line="70"/>
         <source>Os medidores ficam amarelos acima deste nível. -18 dBFS é o padrão de broadcast.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="68"/>
-        <location filename="../qml/AudioMasterCard.qml" line="89"/>
+        <location filename="../qml/AudioMasterCard.qml" line="71"/>
+        <location filename="../qml/AudioMasterCard.qml" line="92"/>
         <source>%1 dBFS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="76"/>
+        <location filename="../qml/AudioMasterCard.qml" line="79"/>
         <source>Atraso de sincronia do mixer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="77"/>
+        <location filename="../qml/AudioMasterCard.qml" line="80"/>
         <source>Atrasa o som da mesa e dos microfones para acompanhar a imagem das câmeras.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="78"/>
+        <location filename="../qml/AudioMasterCard.qml" line="81"/>
         <source>%1 ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="87"/>
+        <location filename="../qml/AudioMasterCard.qml" line="90"/>
         <source>Teto do limiter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="88"/>
+        <location filename="../qml/AudioMasterCard.qml" line="91"/>
         <source>Nenhum som do Master passa deste nível. Evita estouro quando a música fica forte.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -932,25 +996,87 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMixer.qml" line="33"/>
-        <source>Buses M · A · B</source>
+        <location filename="../qml/AudioMixer.qml" line="34"/>
+        <source>Buses %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>AudioOutputCombo</name>
+    <message>
+        <location filename="../qml/AudioOutputCombo.qml" line="20"/>
+        <source>%1 (desconectada)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>AudioRoutingCard</name>
+    <message>
+        <location filename="../qml/AudioRoutingCard.qml" line="17"/>
+        <source>Roteamento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioRoutingCard.qml" line="18"/>
+        <source>Clique numa célula para enviar o canal do mixer àquele bus. Colunas apagadas são buses desativados.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioRoutingCard.qml" line="26"/>
+        <source>O som dos inputs (câmeras, vídeos, listas) vai só para o Master. Também dá para mudar isso no mixer da tela principal, nos botões de bus de cada canal.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioRoutingCard.qml" line="35"/>
+        <source>Só Master para todos</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>AudioRoutingHeader</name>
+    <message>
+        <location filename="../qml/AudioRoutingHeader.qml" line="28"/>
+        <source>Canal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioRoutingHeader.qml" line="47"/>
+        <source>Bus %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioRoutingHeader.qml" line="47"/>
+        <source>Master</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>AudioRoutingRow</name>
+    <message>
+        <location filename="../qml/AudioRoutingRow.qml" line="75"/>
+        <source>Enviar %1 para o Master</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioRoutingRow.qml" line="76"/>
+        <source>Enviar %1 para o bus %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>AudioSettingsPage</name>
     <message>
-        <location filename="../qml/AudioSettingsPage.qml" line="17"/>
+        <location filename="../qml/AudioSettingsPage.qml" line="19"/>
         <source>Áudio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioSettingsPage.qml" line="18"/>
-        <source>Para onde o som sai e quais inputs vão para cada bus. O Master é o que vai para a transmissão e a gravação, a menos que você escolha outro bus.</source>
+        <location filename="../qml/AudioSettingsPage.qml" line="20"/>
+        <source>Para onde o som sai e quais canais do mixer vão para cada bus. A transmissão e a gravação usam sempre o Master.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioSettingsPage.qml" line="37"/>
+        <location filename="../qml/AudioSettingsPage.qml" line="47"/>
         <source>Restaurar padrões</source>
         <translation type="unfinished"></translation>
     </message>
@@ -993,53 +1119,94 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="79"/>
+        <location filename="../qml/AudioTab.qml" line="80"/>
         <source>Enviar para o bus %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="88"/>
+        <location filename="../qml/AudioTab.qml" line="89"/>
         <source>Efeitos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="92"/>
+        <location filename="../qml/AudioTab.qml" line="93"/>
         <source>Noise gate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="93"/>
+        <location filename="../qml/AudioTab.qml" line="94"/>
         <source>Corta ruído abaixo de -45 dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="100"/>
+        <location filename="../qml/AudioTab.qml" line="101"/>
         <source>Compressor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="101"/>
+        <location filename="../qml/AudioTab.qml" line="102"/>
         <source>Razão 3:1, limiar -18 dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="109"/>
+        <location filename="../qml/AudioTab.qml" line="110"/>
         <source>Equalizador</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="110"/>
+        <location filename="../qml/AudioTab.qml" line="111"/>
         <source>10 bandas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="117"/>
+        <location filename="../qml/AudioTab.qml" line="118"/>
         <source>Solo nos fones</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="118"/>
+        <location filename="../qml/AudioTab.qml" line="119"/>
         <source>Ouvir só este input</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ChannelBuses</name>
+    <message>
+        <location filename="../qml/ChannelBuses.qml" line="30"/>
+        <source>Envio de %1 aos buses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelBuses.qml" line="32"/>
+        <source>Vai para: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelBuses.qml" line="33"/>
+        <source>Não vai para nenhuma mixagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ChannelBusesMenu</name>
+    <message>
+        <location filename="../qml/ChannelBusesMenu.qml" line="33"/>
+        <source>Envio de %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelBusesMenu.qml" line="60"/>
+        <source>Enviar %1 para o Master</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelBusesMenu.qml" line="61"/>
+        <source>Enviar %1 para o bus %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelBusesMenu.qml" line="71"/>
+        <source>Ligue buses em Configurações › Áudio.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1063,11 +1230,6 @@
     <message>
         <location filename="../qml/ChannelStrip.qml" line="122"/>
         <source>Mutar %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/ChannelStrip.qml" line="146"/>
-        <source>Bus %1 de %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8123,7 +8285,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="112"/>
+        <location filename="../src/main.cpp" line="118"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8175,10 +8337,48 @@
     </message>
 </context>
 <context>
-    <name>take::AudioSettingsController</name>
+    <name>take::AudioOutputGuard</name>
     <message>
-        <location filename="../src/controllers/AudioSettingsController.cpp" line="134"/>
+        <location filename="../src/controllers/AudioOutputGuard.cpp" line="132"/>
         <source>A saída de monitoramento não foi encontrada: a técnica está sem retorno. Reconecte o dispositivo ou escolha outro em Configurações › Áudio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AudioOutputGuard.cpp" line="137"/>
+        <source>A saída física do bus %1 não foi encontrada: ele está sem som. Reconecte o dispositivo ou escolha outro em Configurações › Áudio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AudioOutputGuard.cpp" line="142"/>
+        <source>A saída dos fones não foi encontrada. Reconecte o dispositivo ou escolha outro em Configurações › Áudio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AudioOutputGuard.cpp" line="150"/>
+        <source>A saída física do bus %1 parou ou não abriu: ele está sem som. Reconecte o dispositivo ou escolha a saída de novo em Configurações › Áudio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AudioOutputGuard.cpp" line="154"/>
+        <source>A saída dos fones parou ou não abriu: os fones estão sem som. Reconecte o dispositivo ou escolha a saída de novo em Configurações › Áudio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::AudioRouting</name>
+    <message>
+        <location filename="../src/controllers/AudioRouting.cpp" line="49"/>
+        <source>Canal ou bus inválido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AudioRouting.cpp" line="51"/>
+        <source>O Master não tem roteamento: ele já é a soma dos canais.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AudioRouting.cpp" line="53"/>
+        <source>O bus %1 está desligado. Ative-o em Configurações › Áudio.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8543,17 +8743,17 @@
 <context>
     <name>take::ProjectSerializer</name>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="169"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="186"/>
         <source>O input &quot;%1&quot; é de um tipo que este Take não conhece e ficou de fora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="212"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="229"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="216"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="233"/>
         <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8566,166 +8766,166 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="53"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="52"/>
         <source>Novo preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="61"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="60"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="96"/>
         <source>Evento com 2 câmeras</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="63"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="62"/>
         <source>Câmeras</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="64"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="63"/>
         <source>Câmera Púlpito</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="64"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="82"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="63"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="81"/>
         <source>Câmera · padrão do sistema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="67"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="66"/>
         <source>Câmera Geral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="67"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="82"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="66"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="81"/>
         <source>Câmera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="68"/>
         <source>Pregador</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="68"/>
         <source>Título · lower third</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
         <source>[NOME DO PREGADOR]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
         <source>[Tema da mensagem]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="71"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
         <source>Logo da igreja</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="71"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
         <source>Imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="72"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="71"/>
         <source>Mesa de som</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="81"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="80"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
         <source>Transmissão simples</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="84"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="83"/>
         <source>Vinheta de abertura</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="84"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="83"/>
         <source>Vídeo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="85"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="84"/>
         <source>Microfone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="96"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="95"/>
         <source>Novo preset vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="96"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="95"/>
         <source>1080p30, sem inputs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
         <source>Púlpito e geral, mesa de som, logo e lower third do pregador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
         <source>2 câmeras</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
         <source>Áudio da mesa</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
         <source>Lower third</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
         <source>Uma câmera e um vídeo de abertura. Bom para começar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
         <source>1 câmera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
         <source>Vinheta</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
         <source>Exemplo: evento de domingo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
         <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
         <source>3 câmeras</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
         <source>Abas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
         <source>Exemplo</source>
         <translation type="unfinished"></translation>
     </message>

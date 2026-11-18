@@ -35,11 +35,14 @@ public:
 
     void setVolume(int channel, double db);
     void setMuted(int channel, bool muted);
+    // Mixagens do canal (AudioMixes: bit 0 = Master, 1–5 = buses A–E): obs_source_set_audio_mixers.
+    void setMixes(int channel, uint32_t mixes);
     // Monitoramento, atraso e mono valem para todos os canais com fonte.
     // Uma saída de monitoramento que o computador não tem fica guardada, mas desligada.
     void setSettings(const AudioSettings &settings);
-    // Recria o monitoramento: a saída pode ter voltado (interface reconectada) ou caído.
-    void reapplyMonitoring();
+    // Recria o monitoramento se a saída dele é um destes dispositivos: pode ter voltado
+    // (interface reconectada) ou caído.
+    void reapplyMonitoring(const QStringList &devices);
 
     // Saídas de áudio do computador onde a libobs consegue monitorar.
     static QList<DeviceInfo> outputDevices();
@@ -51,7 +54,9 @@ private:
         int index = 0;
         uint32_t outputChannel = 0;
         double volumeDb = 0.0;
-        bool muted = false;
+        // Lidos também na thread de áudio (medidor do Master).
+        std::atomic<bool> muted{false};
+        std::atomic<uint32_t> mixes{0};
         OBSSourceAutoRelease source;
         OBSVolMeter meter;
         std::atomic<float> leftDb{-60.0f};
@@ -59,6 +64,7 @@ private:
     };
 
     static void onMeter(void *data, const float magnitude[], const float peak[], const float inputPeak[]);
+    Strip *strip(int channel) const;
     void report(const Strip &strip) const;
     void reportMaster() const;
     std::unique_ptr<Strip> createStrip(int index, const AudioChannel &channel, uint32_t outputChannel);
@@ -73,7 +79,7 @@ private:
     double m_masterDb = 0.0;
     AudioSettings m_settings;
     bool m_monitoring = false; // a saída escolhida existe e a libobs aceitou
-    bool m_masterMuted = false;
+    std::atomic<bool> m_masterMuted{false}; // lido também na thread de áudio
 };
 
 } // namespace take

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "AudioSinkPort.h"
 #include "Engine.h"
 
 #include <QTimer>
@@ -11,6 +12,15 @@ namespace take {
 
 class ObsPerformanceTest;
 
+struct ObsEngineOptions
+{
+    // Taxa do áudio da libobs: só vale ao iniciar (SampleRateController).
+    int audioSampleRate = DefaultAudioSampleRate;
+    // Onde as mixagens tocam (buses com saída física, fones). Vazio: as do sistema
+    // (systemAudioSinks). Os testes passam portas falsas.
+    AudioSinkFactory audioSinks;
+};
+
 // Motor de vídeo real, sobre a libobs. Só traduz comandos do Engine em chamadas
 // da libobs; as regras do switcher continuam nos controladores.
 //
@@ -21,8 +31,10 @@ class ObsEngine final : public Engine
     Q_OBJECT
 
 public:
+    using Options = ObsEngineOptions;
+
     // nullptr se a libobs não iniciar; o motivo vem em `error`.
-    static std::unique_ptr<ObsEngine> create(QString *error, QObject *parent = nullptr);
+    static std::unique_ptr<ObsEngine> create(QString *error, const Options &options = {}, QObject *parent = nullptr);
     ~ObsEngine() override;
 
     QString name() const override;
@@ -61,11 +73,16 @@ public:
     // Teste de desempenho: ObsPerformanceTest, ligado em ObsEnginePerformance.cpp.
     void startPerformanceTest(const PerformanceTestRequest &request) override;
     void cancelPerformanceTest() override;
+    // Áudio: ligado em ObsEngineAudio.cpp.
     void setAudioVolume(int channel, double db) override;
     void setAudioMuted(int channel, bool muted) override;
+    void setAudioMixes(int channel, AudioMixes::Mask mixes) override;
     QList<DeviceInfo> audioOutputDevices() const override;
     void setAudioSettings(const AudioSettings &settings) override;
-    void reapplyAudioMonitoring() override;
+    void setAudioOutputs(const QList<AudioOutputRoute> &routes) override;
+    void reapplyAudioDevices(const QStringList &devices) override;
+    QList<AudioOutputRoute> silentAudioOutputs() const override;
+    int audioSampleRate() const override;
 
     // TODO(etapa 4): NDI (plugin DistroAV), placa SDI/HDMI (plugin DeckLink) e câmera virtual
     // (extensão de sistema do macOS) ainda não vêm na libobs do Take. Sem suporte, a tela de
@@ -88,7 +105,8 @@ private:
     struct Parts;
 
     explicit ObsEngine(QObject *parent);
-    bool initialize(QString *error);
+    bool initialize(const Options &options, QString *error);
+    void createAudio(const AudioSinkFactory &sinks);
 
     void finishTransition();
     bool resetVideo(const VideoFormat &format);

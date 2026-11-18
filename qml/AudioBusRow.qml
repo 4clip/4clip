@@ -1,11 +1,30 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Linha da tabela de buses auxiliares (etapa 4: ainda desligada).
+import TakeUi
+
+// Linha da tabela de buses auxiliares: letra, nome, saída física, uso e ativo.
 Rectangle {
     id: row
 
-    required property string modelData
+    required property var modelData // {letter, mix, name, active, outputDevice}
+    required property var usage     // {letter, channels, headphones} (AudioRouting.busUsage)
+    required property AudioSettingsController audio
+
+    // "2 canais · fones · saída física"; o Master e a gravação/transmissão não usam buses.
+    function usageText() {
+        if (!modelData.active)
+            return qsTr("Desligado")
+        const parts = []
+        const channels = usage ? usage.channels : 0
+        if (channels > 0)
+            parts.push(channels === 1 ? qsTr("1 canal") : qsTr("%1 canais").arg(channels))
+        if (usage && usage.headphones)
+            parts.push(qsTr("fones"))
+        if (modelData.outputDevice.length > 0)
+            parts.push(qsTr("saída física"))
+        return parts.length > 0 ? parts.join(" · ") : qsTr("Sem uso no momento")
+    }
 
     implicitHeight: 48
     color: "transparent"
@@ -30,11 +49,11 @@ Rectangle {
                 width: 28
                 height: 28
                 radius: 6
-                color: Theme.panelBorder
+                color: row.modelData.active ? Theme.selected : Theme.panelBorder
                 Text {
                     anchors.centerIn: parent
-                    text: row.modelData
-                    color: Theme.textSecondary
+                    text: row.modelData.letter
+                    color: row.modelData.active ? Theme.accentTextStrong : Theme.textSecondary
                     font.family: Theme.sans
                     font.pixelSize: 12
                     font.weight: Font.Bold
@@ -46,21 +65,24 @@ Rectangle {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.horizontalStretchFactor: 10
-            text: qsTr("Bus %1").arg(row.modelData)
-            Accessible.name: qsTr("Nome do bus %1").arg(row.modelData)
+            text: row.modelData.name
+            placeholderText: qsTr("Bus %1").arg(row.modelData.letter)
+            Accessible.name: qsTr("Nome do bus %1").arg(row.modelData.letter)
+            onEditingFinished: row.audio.updateBus(row.modelData.letter, { name: text })
         }
-        TComboBox {
+        AudioOutputCombo {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.horizontalStretchFactor: 13
-            model: [{ id: "", name: qsTr("Nenhuma (uso interno)") }]
-            currentIndex: 0
-            Accessible.name: qsTr("Saída do bus %1").arg(row.modelData)
+            audio: row.audio
+            deviceId: row.modelData.outputDevice
+            noneLabel: qsTr("Nenhuma (uso interno)")
+            Accessible.name: qsTr("Saída do bus %1").arg(row.modelData.letter)
+            onChosen: id => row.audio.updateBus(row.modelData.letter, { outputDevice: id })
         }
-        // Etapa 4: o uso de cada bus (transmissão, gravação, retorno) vem com o roteamento.
         Text {
             Layout.preferredWidth: 140
-            text: qsTr("Sem uso no momento")
+            text: row.usageText()
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12
@@ -71,7 +93,9 @@ Rectangle {
             Layout.fillHeight: true
             TSwitch {
                 anchors.verticalCenter: parent.verticalCenter
-                Accessible.name: qsTr("Ativar bus %1").arg(row.modelData)
+                checked: row.modelData.active
+                Accessible.name: qsTr("Ativar bus %1").arg(row.modelData.letter)
+                onToggled: row.audio.updateBus(row.modelData.letter, { active: checked })
             }
         }
     }

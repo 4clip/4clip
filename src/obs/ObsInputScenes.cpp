@@ -14,6 +14,12 @@
 
 namespace take {
 
+namespace {
+
+constexpr uint32_t ProgramAudioMixes = AudioMixes::MasterOnly;
+
+} // namespace
+
 void ObsInputScenes::setCallbacks(SequenceCallback onSequence, ErrorCallback onError)
 {
     m_onSequence = std::move(onSequence);
@@ -182,6 +188,9 @@ ObsInputScenes::Entry ObsInputScenes::buildScene(const Input &input, const ObsSo
     // "without specifying a canvas" no log é esperado e inofensivo).
     const QByteArray name = input.name.toUtf8();
     entry.outer = obs_scene_create_private(name.constData());
+    // O som dos inputs vai só para o Master (mixagem 0); os buses A–E recebem só os canais do
+    // mixer roteados para eles (AudioRouting). Sem isto a libobs mandaria a cena a todas.
+    obs_source_set_audio_mixers(obs_scene_get_source(entry.outer), ProgramAudioMixes);
     entry.content = obs_scene_create_private((name + " · conteúdo").constData());
     entry.contentItem = obs_scene_add(entry.outer, obs_scene_get_source(entry.content));
     fillScene(entry, input, factory, format);
@@ -193,6 +202,10 @@ void ObsInputScenes::applyOwnTabs(Entry &entry, const Input &input, const VideoF
     ObsImageFilters::apply(obs_scene_get_source(entry.content), input.image);
     ObsPlacement::apply(entry.contentItem, input.placement, format);
     ObsAudioFilters::apply(audioSources(entry), input.audio);
+    // Também nas fontes: uma fonte que aparece duas vezes na árvore (program e overlay, ou
+    // camada) é somada direto pela libobs, com as mixagens dela, e não pela cena.
+    for (obs_source_t *source : audioSources(entry))
+        obs_source_set_audio_mixers(source, ProgramAudioMixes);
 }
 
 std::vector<obs_source_t *> ObsInputScenes::audioSources(const Entry &entry)

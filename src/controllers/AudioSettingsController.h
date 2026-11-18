@@ -1,10 +1,10 @@
 #pragma once
 
+#include "AudioOutputGuard.h"
 #include "AudioSettings.h"
 
 #include <QObject>
 #include <QPointer>
-#include <QTimer>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -14,9 +14,9 @@ namespace take {
 class Engine;
 
 // Configurações › Áudio: saída de monitoramento, atraso de sincronia e mono dos canais do
-// mixer, e o nível de referência dos medidores. Cada mudança vai ao motor na hora.
-// Também vigia a saída de monitoramento: avisa quando ela não existe (preset de outro
-// computador, interface desligada) e pede ao motor para recriá-la quando volta.
+// mixer, nível de referência, buses A–E (nome, ativo, saída física) e saída dos fones. Cada
+// mudança vai ao motor na hora (setAudioSettings e, para buses e fones, setAudioOutputs).
+// As saídas escolhidas são vigiadas pelo AudioOutputGuard (sumiu, voltou, ficou calada).
 class AudioSettingsController : public QObject
 {
     Q_OBJECT
@@ -26,50 +26,61 @@ class AudioSettingsController : public QObject
     // Campos de AudioSettings::toMap.
     Q_PROPERTY(QVariantMap settings READ settingsMap NOTIFY changed)
     Q_PROPERTY(int referenceDb READ referenceDb NOTIFY changed)
-    // [{id, name}] das saídas de áudio do computador. O dispositivo escolhido que sumiu
+    // [{letter, mix, name, active, outputDevice}] dos buses A–E; name vazio: "Bus A" na tela.
+    // Avisa só quando os buses mudam (não a cada passo do atraso de sincronia).
+    Q_PROPERTY(QVariantList buses READ buses NOTIFY busesChanged)
+    // Só os ativos (os botões de roteamento do mixer e a escolha da mixagem dos fones).
+    Q_PROPERTY(QVariantList activeBuses READ activeBuses NOTIFY busesChanged)
+    // Monitoramento e fones no mesmo dispositivo: o monitoramento fica desligado (AudioSettings).
+    Q_PROPERTY(bool monitorSharesHeadphones READ monitorSharesHeadphones NOTIFY changed)
+    // [{id, name}] das saídas de áudio do computador. Um dispositivo escolhido que sumiu
     // (interface desconectada) continua na lista, marcado com missing: true.
     Q_PROPERTY(QVariantList outputDevices READ outputDevices NOTIFY devicesChanged)
 
 public:
     explicit AudioSettingsController(Engine *engine, QObject *parent = nullptr);
 
-    // Projeto aberto: o motor já recebeu as configurações em loadProject.
+    // Projeto aberto: o motor recebe as saídas dos buses e fones (o resto vem em loadProject).
     void reset(const AudioSettings &settings);
     const AudioSettings &settings() const { return m_settings; }
 
     QVariantMap settingsMap() const { return m_settings.toMap(); }
     int referenceDb() const { return m_settings.referenceDb; }
+    QVariantList buses() const;
+    QVariantList activeBuses() const;
+    bool monitorSharesHeadphones() const { return m_settings.monitorSharesHeadphones(); }
     QVariantList outputDevices() const;
 
-    // Troca os campos presentes em `fields`. Valores fora da faixa são ajustados; um
-    // dispositivo que o computador não tem é ignorado.
+    // Troca os campos presentes em `fields` (menos buses). Valores fora da faixa são
+    // ajustados; um dispositivo que o computador não tem é ignorado. Fones numa mixagem
+    // indisponível ouvem o Master (AudioSettings::clamped).
     Q_INVOKABLE void update(const QVariantMap &fields);
+    // Campos name, active e outputDevice do bus "A".."E". Letra desconhecida é ignorada.
+    // Desligar o bus que os fones ouvem leva os fones ao Master.
+    Q_INVOKABLE void updateBus(const QString &letter, const QVariantMap &fields);
+    void setBusActive(int mix, bool active);
     Q_INVOKABLE void restoreDefaults();
     // As saídas de áudio podem ter mudado fora do Take (interface USB conectada).
     Q_INVOKABLE void refreshDevices();
 
-    static constexpr int DeviceCheckIntervalMs = 3000;
-
 signals:
     void changed();
+    void busesChanged();
     void devicesChanged();
-    // Problema que o operador precisa ver (saída de monitoramento sumiu).
+    // Problema que o operador precisa ver (uma saída escolhida sumiu ou ficou calada).
     void errorOccurred(const QString &message);
 
 private:
     bool knownDevice(const QString &id) const;
-    bool monitorAvailable() const;
+    QString keptDevice(const QString &chosen, const QString &current) const;
     void apply(const AudioSettings &settings);
-    // Devolve true se a saída sumiu ou voltou desde a última conferência.
-    bool checkMonitorDevice();
-    void reapplyMonitor();
-    void reportMissingMonitor();
-    void updateDeviceWatch();
+    void sendOutputs();
+    void reapplyIfChosenAgain(const QVariantMap &fields, const QString &key, const QString &current);
 
     QPointer<Engine> m_engine;
     AudioSettings m_settings;
-    bool m_monitorAvailable = true;
-    QTimer m_deviceWatch;
+    QList<AudioOutputRoute> m_sentRoutes;
+    AudioOutputGuard m_guard;
 };
 
 } // namespace take

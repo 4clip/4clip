@@ -4,12 +4,96 @@
 
 namespace take {
 
+namespace {
+
+const QString BusesKey = QStringLiteral("buses");
+const QString NameKey = QStringLiteral("name");
+const QString ActiveKey = QStringLiteral("active");
+const QString OutputDeviceKey = QStringLiteral("outputDevice");
+
+QVariantList busesToList(const std::array<AudioBus, AudioMixes::BusCount> &buses)
+{
+    QVariantList list;
+    for (const AudioBus &bus : buses)
+        list.append(QVariantMap{{NameKey, bus.name}, {ActiveKey, bus.active}, {OutputDeviceKey, bus.outputDevice}});
+    return list;
+}
+
+std::array<AudioBus, AudioMixes::BusCount> busesFromList(const QVariantList &list)
+{
+    std::array<AudioBus, AudioMixes::BusCount> buses;
+    for (qsizetype index = 0; index < list.size() && index < qsizetype(buses.size()); ++index) {
+        const QVariantMap map = list.at(index).toMap();
+        AudioBus &bus = buses[std::size_t(index)];
+        bus.name = map.value(NameKey).toString().trimmed();
+        bus.active = map.value(ActiveKey).toBool();
+        bus.outputDevice = map.value(OutputDeviceKey).toString();
+    }
+    return buses;
+}
+
+} // namespace
+
 AudioSettings AudioSettings::clamped() const
 {
     AudioSettings result = *this;
     result.syncOffsetMs = qBound(MinSyncOffsetMs, syncOffsetMs, MaxSyncOffsetMs);
     result.referenceDb = qBound(MinReferenceDb, referenceDb, MaxReferenceDb);
+    if (!result.mixAvailable(headphonesMix))
+        result.headphonesMix = AudioMixes::Master;
     return result;
+}
+
+bool AudioSettings::mixAvailable(int mix) const
+{
+    if (mix == AudioMixes::Master)
+        return true;
+    return AudioMixes::isBus(mix) && bus(mix).active;
+}
+
+bool AudioSettings::monitorSharesHeadphones() const
+{
+    return !monitorDevice.isEmpty() && monitorDevice == headphonesDevice;
+}
+
+QString AudioSettings::monitoringDevice() const
+{
+    return monitorSharesHeadphones() ? QString() : monitorDevice;
+}
+
+AudioMixes::Mask AudioSettings::availableMixes() const
+{
+    AudioMixes::Mask mask = 0;
+    for (int mix = AudioMixes::Master; mix < AudioMixes::Count; ++mix) {
+        if (mixAvailable(mix))
+            mask |= AudioMixes::bit(mix);
+    }
+    return mask;
+}
+
+QList<AudioOutputRoute> AudioSettings::outputRoutes() const
+{
+    QList<AudioOutputRoute> routes;
+    for (int mix = AudioMixes::FirstBus; mix < AudioMixes::Count; ++mix) {
+        if (bus(mix).active && !bus(mix).outputDevice.isEmpty())
+            routes.append({mix, bus(mix).outputDevice});
+    }
+    // Fones no mesmo dispositivo e na mesma mixagem de um bus: já toca, não dobra o volume.
+    const AudioOutputRoute headphones{headphonesMix, headphonesDevice};
+    if (!headphonesDevice.isEmpty() && mixAvailable(headphonesMix) && !routes.contains(headphones))
+        routes.append(headphones);
+    return routes;
+}
+
+QStringList AudioSettings::usedDevices() const
+{
+    QStringList devices;
+    if (!monitorDevice.isEmpty())
+        devices.append(monitorDevice);
+    for (const AudioOutputRoute &route : outputRoutes())
+        devices.append(route.device);
+    devices.removeDuplicates();
+    return devices;
 }
 
 QVariantMap AudioSettings::toMap() const
@@ -19,6 +103,9 @@ QVariantMap AudioSettings::toMap() const
         {QStringLiteral("syncOffsetMs"), syncOffsetMs},
         {QStringLiteral("mono"), mono},
         {QStringLiteral("referenceDb"), referenceDb},
+        {BusesKey, busesToList(buses)},
+        {QStringLiteral("headphonesDevice"), headphonesDevice},
+        {QStringLiteral("headphonesMix"), headphonesMix},
     };
 }
 
@@ -29,6 +116,9 @@ AudioSettings AudioSettings::fromMap(const QVariantMap &map)
     settings.syncOffsetMs = map.value(QStringLiteral("syncOffsetMs"), settings.syncOffsetMs).toInt();
     settings.mono = map.value(QStringLiteral("mono"), settings.mono).toBool();
     settings.referenceDb = map.value(QStringLiteral("referenceDb"), settings.referenceDb).toInt();
+    settings.buses = busesFromList(map.value(BusesKey).toList());
+    settings.headphonesDevice = map.value(QStringLiteral("headphonesDevice")).toString();
+    settings.headphonesMix = map.value(QStringLiteral("headphonesMix"), settings.headphonesMix).toInt();
     return settings.clamped();
 }
 

@@ -80,13 +80,9 @@ void ObsAudioMixer::setVolume(int channel, double db)
     if (channel == m_masterIndex) {
         m_masterDb = db;
         applyAll();
-        return;
-    }
-    for (const std::unique_ptr<Strip> &strip : m_strips) {
-        if (strip->index == channel) {
-            strip->volumeDb = db;
-            apply(*strip);
-        }
+    } else if (Strip *found = strip(channel)) {
+        found->volumeDb = db;
+        apply(*found);
     }
 }
 
@@ -95,14 +91,25 @@ void ObsAudioMixer::setMuted(int channel, bool muted)
     if (channel == m_masterIndex) {
         m_masterMuted = muted;
         applyAll();
-        return;
+    } else if (Strip *found = strip(channel)) {
+        found->muted = muted;
+        apply(*found);
     }
-    for (const std::unique_ptr<Strip> &strip : m_strips) {
-        if (strip->index == channel) {
-            strip->muted = muted;
-            apply(*strip);
-        }
+}
+
+void ObsAudioMixer::setMixes(int channel, uint32_t mixes)
+{
+    if (Strip *found = strip(channel)) {
+        found->mixes = mixes;
+        apply(*found);
     }
+}
+
+ObsAudioMixer::Strip *ObsAudioMixer::strip(int channel) const
+{
+    const auto found = std::find_if(m_strips.cbegin(), m_strips.cend(),
+                                    [channel](const std::unique_ptr<Strip> &each) { return each->index == channel; });
+    return found != m_strips.cend() ? found->get() : nullptr;
 }
 
 void ObsAudioMixer::setSettings(const AudioSettings &settings)
@@ -112,8 +119,10 @@ void ObsAudioMixer::setSettings(const AudioSettings &settings)
     applyAll();
 }
 
-void ObsAudioMixer::reapplyMonitoring()
+void ObsAudioMixer::reapplyMonitoring(const QStringList &devices)
 {
+    if (!devices.contains(m_settings.monitoringDevice()))
+        return;
     applyMonitorDevice();
     // Mesmo id: a libobs não recria os monitores sozinha, e os antigos podem ter morrido
     // com o dispositivo.
@@ -125,7 +134,7 @@ void ObsAudioMixer::reapplyMonitoring()
 void ObsAudioMixer::applyMonitorDevice()
 {
     m_monitoring = false;
-    const QString &id = m_settings.monitorDevice;
+    const QString id = m_settings.monitoringDevice();
     if (id.isEmpty())
         return;
     // A libobs aceita qualquer id e o monitor só falha no log dela.
@@ -177,7 +186,11 @@ void ObsAudioMixer::reportMaster() const
         return;
     float left = SilenceDb;
     float right = SilenceDb;
+    // Só o que vai mesmo ao Master: canal com o bit do Master e sem mudo. O medidor da libobs
+    // mede a fonte antes do mudo e do roteamento.
     for (const std::unique_ptr<Strip> &strip : m_strips) {
+        if (m_masterMuted.load() || strip->muted.load() || !(strip->mixes.load() & AudioMixes::bit(AudioMixes::Master)))
+            continue;
         left = std::max(left, strip->leftDb.load());
         right = std::max(right, strip->rightDb.load());
     }
@@ -202,6 +215,7 @@ std::unique_ptr<ObsAudioMixer::Strip> ObsAudioMixer::createStrip(int index, cons
     strip->outputChannel = outputChannel;
     strip->volumeDb = channel.volumeDb;
     strip->muted = channel.muted;
+    strip->mixes = channel.mixes;
     strip->source = std::move(source);
     strip->meter = obs_volmeter_create(OBS_FADER_LOG);
     obs_volmeter_attach_source(strip->meter, strip->source);
@@ -215,6 +229,7 @@ void ObsAudioMixer::apply(Strip &strip) const
 {
     obs_source_set_volume(strip.source, obs_db_to_mul(static_cast<float>(strip.volumeDb + m_masterDb)));
     obs_source_set_muted(strip.source, strip.muted || m_masterMuted);
+    obs_source_set_audio_mixers(strip.source, strip.mixes);
     obs_source_set_sync_offset(strip.source, m_settings.syncOffsetMs * NanosecondsPerMs);
     const uint32_t flags = obs_source_get_flags(strip.source);
     obs_source_set_flags(strip.source, m_settings.mono ? flags | OBS_SOURCE_FLAG_FORCE_MONO

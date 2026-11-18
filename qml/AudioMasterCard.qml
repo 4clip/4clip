@@ -30,11 +30,13 @@ SettingsCard {
                 enabled: false
                 opacity: 0.45
             }
-            // Etapa 4: precisa de um bus Master de verdade na libobs.
+            // Desligado de propósito: a libobs só põe filtros em fontes, não na soma de uma
+            // mixagem. Um limiter em cada fonte não segura a soma; um de verdade precisa do Take
+            // somar o Master antes dos encoders (etapa futura).
             TSwitchRow {
                 Layout.fillWidth: true
                 title: qsTr("Limiter no Master")
-                info: qsTr("Protege a transmissão contra picos e distorção")
+                info: qsTr("Ainda não disponível: a libobs não aplica filtros na soma do Master, só em cada fonte.")
                 enabled: false
                 opacity: 0.45
             }
@@ -46,7 +48,8 @@ SettingsCard {
                 enabled: false
                 opacity: 0.45
             }
-            // Só os canais do mixer; "Master em mono" (mockup) quando houver o bus (etapa 4).
+            // Só os canais do mixer: a libobs não tem mono na soma de uma mixagem, então o
+            // "Master em mono" do mockup vira mono nos canais.
             TSwitchRow {
                 Layout.fillWidth: true
                 title: qsTr("Canais do mixer em mono")
@@ -82,7 +85,7 @@ SettingsCard {
                 value: card.settings.syncOffsetMs
                 onMoved: value => card.audio.update({ syncOffsetMs: Math.round(value) })
             }
-            // Etapa 4: junto com o limiter no Master.
+            // Desligado junto com o limiter no Master (ver acima).
             TSliderRow {
                 label: qsTr("Teto do limiter")
                 info: qsTr("Nenhum som do Master passa deste nível. Evita estouro quando a música fica forte.")

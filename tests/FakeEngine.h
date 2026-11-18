@@ -130,7 +130,19 @@ public:
     void setAudioMuted(int channel, bool muted) override { muteCalls.append({channel, muted}); }
     QList<DeviceInfo> audioOutputDevices() const override { return outputDevices; }
     void setAudioSettings(const AudioSettings &settings) override { audioSettingsCalls.append(settings); }
-    void reapplyAudioMonitoring() override { ++reapplyMonitoringCalls; }
+    void reapplyAudioDevices(const QStringList &devices) override
+    {
+        ++reapplyMonitoringCalls;
+        reapplyCalls.append(devices);
+        for (const QString &device : devices) {
+            if (!refusingDevices.contains(device))
+                silentOutputs.removeIf([&](const AudioOutputRoute &route) { return route.device == device; });
+        }
+    }
+    QList<AudioOutputRoute> silentAudioOutputs() const override { return silentOutputs; }
+    void setAudioMixes(int channel, AudioMixes::Mask mixes) override { mixesCalls.append({channel, int(mixes)}); }
+    void setAudioOutputs(const QList<AudioOutputRoute> &routes) override { outputsCalls.append(routes); }
+    int audioSampleRate() const override { return sampleRate; }
     void setDraftPreview(const Input &draft) override { draftPreviews.append(draft); }
     void clearDraftPreview() override { ++draftClears; }
     bool supportsDraftPreview() const override { return draftPreview; }
@@ -195,7 +207,13 @@ public:
     QList<QPair<int, bool>> muteCalls;
     QList<DeviceInfo> outputDevices{{QStringLiteral("usb-1-2"), QStringLiteral("Interface USB")}};
     QList<AudioSettings> audioSettingsCalls;
-    int reapplyMonitoringCalls = 0;
+    int reapplyMonitoringCalls = 0; // reapplyAudioDevices: monitoramento e saídas
+    QList<QStringList> reapplyCalls;      // os dispositivos de cada reapplyAudioDevices
+    QList<AudioOutputRoute> silentOutputs; // saídas caladas; reapply as recria
+    QStringList refusingDevices;           // nestes, recriar não adianta (continuam caladas)
+    QList<QPair<int, int>> mixesCalls; // {canal, AudioMixes::Mask}
+    QList<QList<AudioOutputRoute>> outputsCalls;
+    int sampleRate = DefaultAudioSampleRate;
     QList<Input> draftPreviews; // cada setDraftPreview recebido
     int draftClears = 0;
     bool draftPreview = false; // true: finge produzir a prévia do "Adicionar input"

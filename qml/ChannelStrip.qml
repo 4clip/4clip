@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Canal do mixer: nome, volume em dB, medidores L/R, fader, mudo e buses A/B.
+// Canal do mixer: nome, volume em dB, medidores L/R, fader, mudo e envio aos buses ativos.
 Rectangle {
     id: strip
 
@@ -13,8 +13,8 @@ Rectangle {
     required property real levelLeft
     required property real levelRight
     required property bool muted
-    required property bool busA
-    required property bool busB
+    required property int mixes
+    required property bool isMaster
 
     readonly property real minDb: -60
     readonly property real maxDb: 10
@@ -123,30 +123,12 @@ Rectangle {
             onClicked: App.audio.toggleMute(strip.index)
         }
 
-        RowLayout {
+        ChannelBuses {
             Layout.fillWidth: true
-            spacing: 4
-
-            Repeater {
-                model: ["A", "B"]
-
-                delegate: TButton {
-                    required property string modelData
-                    readonly property bool active: modelData === "A" ? strip.busA : strip.busB
-
-                    Layout.fillWidth: true
-                    implicitHeight: 22
-                    leftPadding: 0
-                    rightPadding: 0
-                    textSize: 10
-                    text: modelData
-                    fill: active ? Theme.selected : Theme.button
-                    stroke: active ? Theme.accent : Theme.fieldBorder
-                    ink: active ? Theme.accentTextStrong : Theme.textTertiary
-                    Accessible.name: qsTr("Bus %1 de %2").arg(modelData).arg(strip.name)
-                    onClicked: App.audio.toggleBus(strip.index, modelData)
-                }
-            }
+            row: strip.index
+            channelName: strip.name
+            mixes: strip.mixes
+            isMaster: strip.isMaster
         }
     }
 }

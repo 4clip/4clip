@@ -342,9 +342,27 @@ public:
     // Configurações › Áudio: saída de monitoramento, atraso e mono dos canais do mixer.
     // loadProject já aplica as do projeto; este comando é para quando só elas mudaram.
     virtual void setAudioSettings(const AudioSettings &settings) { Q_UNUSED(settings) }
-    // Recria o monitoramento com as configurações atuais: a saída voltou (interface
-    // reconectada), caiu, ou o operador a escolheu de novo.
-    virtual void reapplyAudioMonitoring() {}
+    // Recria o que toca nestes dispositivos (o monitoramento, se for um deles, e as saídas de
+    // setAudioOutputs): voltou (interface reconectada), caiu, ou o operador o escolheu de novo.
+    // O que toca em outros dispositivos continua sem corte.
+    virtual void reapplyAudioDevices(const QStringList &devices) { Q_UNUSED(devices) }
+    // Roteamento de um canal do mixer (AudioMixes: bit 0 = Master, bits 1–5 = buses A–E).
+    // loadProject usa o `mixes` de cada canal; quem decide o que vale (só buses ativos) é o
+    // AudioRouting. O som dos inputs (vídeo, câmera) vai sempre só para o Master.
+    virtual void setAudioMixes(int channel, AudioMixes::Mask mixes)
+    {
+        Q_UNUSED(channel)
+        Q_UNUSED(mixes)
+    }
+    // Toca cada mixagem pedida num dispositivo de saída (buses com saída física, fones), fora
+    // do monitoramento da libobs. Troca a lista toda; rota que já tocava continua sem corte.
+    // Dispositivo que não existe fica calado até reapplyAudioDevices.
+    virtual void setAudioOutputs(const QList<AudioOutputRoute> &routes) { Q_UNUSED(routes) }
+    // Rotas de setAudioOutputs que deviam tocar e estão caladas: o dispositivo recusou abrir ou
+    // a placa parou com erro (USB que soltou e voltou, troca de taxa no sistema, repouso).
+    virtual QList<AudioOutputRoute> silentAudioOutputs() const { return {}; }
+    // Taxa de amostragem do áudio do motor, em Hz. Só muda ao reabrir o Take.
+    virtual int audioSampleRate() const { return DefaultAudioSampleRate; }
 
     // Superfícies de vídeo nativas. Motores que não desenham vídeo (simulado, testes)
     // ficam com estes padrões e a interface mostra placeholders.

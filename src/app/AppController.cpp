@@ -3,6 +3,7 @@
 #include "ApiController.h"
 #include "AppPreferencesController.h"
 #include "AudioModel.h"
+#include "AudioRouting.h"
 #include "AudioSettingsController.h"
 #include "CloudClock.h"
 #include "CloudSettingsController.h"
@@ -40,6 +41,7 @@
 #include "PluginRegistry.h"
 #include "RecordingController.h"
 #include "ReplayController.h"
+#include "SampleRateController.h"
 #include "DraftPreviewController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
@@ -71,14 +73,6 @@ namespace {
 
 AppController *s_instance = nullptr;
 
-// TAKE_SETTINGS=arquivo.ini guarda as configurações (idioma, presets recentes) num arquivo
-// à parte: capturas e testes manuais sem mexer nas configurações de quem usa o Take.
-QSettings *createSettings(QObject *parent)
-{
-    const QString path = qEnvironmentVariable("TAKE_SETTINGS");
-    return path.isEmpty() ? new QSettings(parent) : new QSettings(path, QSettings::IniFormat, parent);
-}
-
 // Arquivo de dados do Take (histórico dos webhooks, fila de envio). Com TAKE_SETTINGS, numa
 // pasta ao lado do .ini (capturas e testes manuais não sujam os dados de quem usa o Take).
 QString dataFile(const QString &area, const QString &name)
@@ -92,6 +86,14 @@ QString dataFile(const QString &area, const QString &name)
 }
 
 } // namespace
+
+// TAKE_SETTINGS=arquivo.ini guarda as configurações (idioma, presets recentes) num arquivo
+// à parte: capturas e testes manuais sem mexer nas configurações de quem usa o Take.
+QSettings *AppController::createSettings(QObject *parent)
+{
+    const QString path = qEnvironmentVariable("TAKE_SETTINGS");
+    return path.isEmpty() ? new QSettings(parent) : new QSettings(path, QSettings::IniFormat, parent);
+}
 
 AppController::AppController(Engine *engine, QObject *parent)
     : QObject(parent)
@@ -147,22 +149,21 @@ AppController::AppController(Engine *engine, QObject *parent)
     // Links take://open: com algo no ar o preset não é trocado por link.
     m_presetLink = new PresetLinkController({m_presets, [this] { return m_onAir->onAir(); }}, this);
     connect(m_presetLink, &PresetLinkController::refused, this, &AppController::showNotice);
+    createAudio(engine);
     createPreferences();
     createPerformanceTest(engine);
     createMidi();
     createPresetMedia(engine);
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
-    m_api = new ApiController(
-        {m_settings, m_secrets.get(), {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay}},
-        this);
+    m_api = new ApiController({m_settings,
+                               m_secrets.get(),
+                               {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay,
+                                {m_audio, m_audioRouting, m_audioSettings}}},
+                              this);
     createCloudUpload(engine);
     createWebhooks(engine);
 
-    // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra.
-    connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
-    connect(m_audio, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
-    connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
     connect(engine, &Engine::sequencePositionChanged, m_inputs, &InputModel::setSequencePosition);
     connect(engine, &Engine::mediaStatusChanged, m_inputs, &InputModel::setMediaStatus);
 
@@ -242,6 +243,7 @@ void AppController::openProject(const Project &project)
     m_workspace->reset(project.layout);
     m_shortcuts->reset(project.shortcuts);
     m_engine->loadProject(project);
+    m_audioRouting->reset(); // só o Master e os buses ativos valem no motor
     m_recording->reset(project.recording); // depois do motor: o replay do preset liga no vídeo novo
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
@@ -291,6 +293,17 @@ void AppController::createExternalOutputs(Engine *engine)
     });
     connect(m_externalOutputs, &ExternalOutputController::screenOutputActiveChanged, m_output,
             [this] { m_output->setFullscreenOutput(m_externalOutputs->screenOutputActive()); });
+}
+
+// Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra. O
+// roteamento para os buses passa pelo AudioRouting (só buses ativos chegam ao motor).
+void AppController::createAudio(Engine *engine)
+{
+    connect(m_audio, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
+    connect(m_audio, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
+    connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
+    m_audioRouting = new AudioRouting(engine, m_audio, m_audioSettings, this);
+    m_sampleRate = new SampleRateController(m_settings, engine->audioSampleRate(), this);
 }
 
 // Configurações › Geral. Confirmar ao fechar usa o mesmo "algo no ar" que trava o formato.

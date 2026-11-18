@@ -26,6 +26,11 @@ public:
     ObsRuntime(const ObsRuntime &) = delete;
     ObsRuntime &operator=(const ObsRuntime &) = delete;
 
+    // Taxa de amostragem do áudio (44,1 ou 48 kHz). Vale só antes de start: obs_reset_audio
+    // não pode rodar com fontes de áudio vivas.
+    void setAudioSampleRate(int hz) { m_sampleRate = hz; }
+    int audioSampleRate() const { return m_sampleRate; }
+
     // Em caso de falha devolve false e explica em `error`, em português, para o operador.
     bool start(const Paths &paths, const VideoFormat &format, QString *error);
     bool resetVideo(const VideoFormat &format, QString *error);
@@ -41,6 +46,7 @@ private:
     Paths m_paths;
     bool m_started = false;
     QString m_renderer;
+    int m_sampleRate = DefaultAudioSampleRate;
 };
 
 } // namespace take

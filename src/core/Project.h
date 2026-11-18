@@ -1,5 +1,6 @@
 #pragma once
 
+#include "AudioMixes.h"
 #include "AudioSettings.h"
 #include "Input.h"
 #include "OutputSettings.h"
@@ -43,8 +44,8 @@ struct AudioChannel
     QString name;
     double volumeDb = 0.0;
     bool muted = false;
-    bool busA = true;
-    bool busB = false;
+    // Para onde o canal vai: Master e buses A–E (AudioMixes). Só o Master por padrão.
+    AudioMixes::Mask mixes = AudioMixes::MasterOnly;
     // Dispositivo de entrada (id do sistema, ou "default" para o padrão). Vazio: canal sem fonte.
     QString device;
     // O Master não tem fonte própria: o volume e o mudo dele valem para todos os canais.

@@ -2,31 +2,15 @@
 
 #include "Logging.h"
 #include "MacDevices.h"
-#include "ObsAudioMixer.h"
 #include "ObsDeviceGate.h"
-#include "ObsDisplays.h"
-#include "ObsDraftPreview.h"
-#include "ObsInputScenes.h"
-#include "ObsIsoRecorder.h"
-#include "ObsLoudness.h"
+#include "ObsEngineParts.h"
 #include "ObsMediaMonitor.h"
-#include "ObsProgramBus.h"
-#include "ObsProgramEncoders.h"
-#include "ObsRecorder.h"
-#include "ObsReplayBuffer.h"
-#include "ObsRuntime.h"
-#include "ObsStreamer.h"
-#include "ObsSourceFactory.h"
-#include "ObsThumbnails.h"
-#include "ObsVideoReset.h"
 #include "VideoFormats.h"
 
 #include <QStringList>
 
 #include <functional>
 #include <utility>
-
-#include <util/platform.h>
 
 namespace take {
 
@@ -42,39 +26,10 @@ constexpr int MediaPollIntervalMs = 250; // tempo restante e barra de progresso 
 
 } // namespace
 
-// Peças da libobs. A ordem dos membros importa: são destruídos de baixo para cima e o
-// runtime (obs_shutdown) precisa ser o último, depois de soltas todas as fontes.
-struct ObsEngine::Parts
-{
-    ObsRuntime runtime;
-    std::unique_ptr<ObsSourceFactory> factory;
-    ObsInputScenes scenes;
-    std::unique_ptr<ObsProgramBus> bus;
-    ObsDisplays displays;
-    ObsDraftPreview draft{factory, displays}; // prévia do "Adicionar input", fora de `scenes`
-    std::unique_ptr<ObsThumbnails> thumbnails;
-    std::unique_ptr<ObsAudioMixer> audio;
-    ObsProgramEncoders encoders; // gravação, replay e MultiCorder seguram referências
-    std::unique_ptr<ObsRecorder> recorder;
-    std::unique_ptr<ObsStreamer> streamer;
-    std::unique_ptr<ObsIsoRecorder> iso;     // views seguram cenas: sai antes das cenas
-    std::unique_ptr<ObsReplayBuffer> replay;
-    std::unique_ptr<ObsVideoReset> video;
-    std::unique_ptr<ObsLoudness> loudness;
-    ObsMediaMonitor media;
-    os_cpu_usage_info_t *cpuUsage = nullptr;
-
-    ~Parts()
-    {
-        if (cpuUsage)
-            os_cpu_usage_info_destroy(cpuUsage);
-    }
-};
-
-std::unique_ptr<ObsEngine> ObsEngine::create(QString *error, QObject *parent)
+std::unique_ptr<ObsEngine> ObsEngine::create(QString *error, const Options &options, QObject *parent)
 {
     std::unique_ptr<ObsEngine> engine(new ObsEngine(parent));
-    if (!engine->initialize(error))
+    if (!engine->initialize(options, error))
         return nullptr;
     return engine;
 }
@@ -111,8 +66,9 @@ ObsEngine::~ObsEngine()
     m_blackFade.stop();
 }
 
-bool ObsEngine::initialize(QString *error)
+bool ObsEngine::initialize(const Options &options, QString *error)
 {
+    m_obs->runtime.setAudioSampleRate(options.audioSampleRate);
     if (!m_obs->runtime.start(ObsRuntime::Paths::fromBundle(), m_format, error))
         return false;
 
@@ -125,10 +81,7 @@ bool ObsEngine::initialize(QString *error)
         QMetaObject::invokeMethod(this, &ObsEngine::finishTransition, Qt::QueuedConnection);
     });
     m_obs->thumbnails = std::make_unique<ObsThumbnails>(ThumbnailSize);
-    m_obs->audio = std::make_unique<ObsAudioMixer>([this](int channel, double left, double right) {
-        QMetaObject::invokeMethod(
-            this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
-    });
+    createAudio(options.audioSinks);
     createRecorder();
 
     m_obs->streamer = std::make_unique<ObsStreamer>([this](bool active, const QString &failure) {
@@ -424,31 +377,6 @@ void ObsEngine::stopReplayBuffer()
 void ObsEngine::saveReplay(const QString &path)
 {
     m_obs->replay->save(path);
-}
-
-void ObsEngine::setAudioVolume(int channel, double db)
-{
-    m_obs->audio->setVolume(channel, db);
-}
-
-void ObsEngine::setAudioMuted(int channel, bool muted)
-{
-    m_obs->audio->setMuted(channel, muted);
-}
-
-QList<DeviceInfo> ObsEngine::audioOutputDevices() const
-{
-    return ObsAudioMixer::outputDevices();
-}
-
-void ObsEngine::setAudioSettings(const AudioSettings &settings)
-{
-    m_obs->audio->setSettings(settings);
-}
-
-void ObsEngine::reapplyAudioMonitoring()
-{
-    m_obs->audio->reapplyMonitoring();
 }
 
 void ObsEngine::setThumbnailKeys(const QList<int> &keys)

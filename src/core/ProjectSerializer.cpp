@@ -119,12 +119,30 @@ QJsonArray audioToJson(const QList<AudioChannel> &channels)
         array.append(QJsonObject{{QStringLiteral("name"), channel.name},
                                  {QStringLiteral("volumeDb"), channel.volumeDb},
                                  {QStringLiteral("muted"), channel.muted},
-                                 {QStringLiteral("busA"), channel.busA},
-                                 {QStringLiteral("busB"), channel.busB},
+                                 {QStringLiteral("mixes"), QJsonArray::fromStringList(AudioMixes::letters(channel.mixes))},
                                  {QStringLiteral("device"), channel.device},
                                  {QStringLiteral("master"), channel.master}});
     }
     return array;
+}
+
+// "mixes": ["M", "A"]. Preset antigo (sem "mixes"): o canal ia só para o Master; os buses A/B
+// marcados nele continuam marcados (e só valem quando o bus for ativado).
+AudioMixes::Mask channelMixes(const QJsonObject &json)
+{
+    const QJsonValue mixes = json.value(QStringLiteral("mixes"));
+    if (mixes.isArray()) {
+        QStringList letters;
+        for (const QJsonValue &each : mixes.toArray())
+            letters.append(each.toString());
+        return AudioMixes::fromLetters(letters);
+    }
+    AudioMixes::Mask mask = AudioMixes::MasterOnly;
+    if (json.value(QStringLiteral("busA")).toBool())
+        mask |= AudioMixes::bit(AudioMixes::FirstBus);
+    if (json.value(QStringLiteral("busB")).toBool())
+        mask |= AudioMixes::bit(AudioMixes::FirstBus + 1);
+    return mask;
 }
 
 QList<AudioChannel> audioFromJson(const QJsonArray &array)
@@ -136,8 +154,7 @@ QList<AudioChannel> audioFromJson(const QJsonArray &array)
         channel.name = json.value(QStringLiteral("name")).toString();
         channel.volumeDb = json.value(QStringLiteral("volumeDb")).toDouble();
         channel.muted = json.value(QStringLiteral("muted")).toBool();
-        channel.busA = json.value(QStringLiteral("busA")).toBool(true);
-        channel.busB = json.value(QStringLiteral("busB")).toBool();
+        channel.mixes = channelMixes(json);
         channel.device = json.value(QStringLiteral("device")).toString();
         channel.master = json.value(QStringLiteral("master")).toBool();
         channels.append(channel);

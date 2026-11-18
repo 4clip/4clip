@@ -3,19 +3,21 @@ import QtQuick.Layouts
 
 import TakeUi
 
-// Configurações › Áudio › Dispositivos: onde a técnica ouve e a taxa de amostragem.
+// Configurações › Áudio › Dispositivos: onde a técnica ouve, a saída dos fones e a taxa de
+// amostragem (deste computador).
 SettingsCard {
     id: card
 
     required property AudioSettingsController audio
     readonly property var settings: audio.settings
+    readonly property SampleRateController sampleRate: App.sampleRate
 
-    // "Nenhuma" primeiro; uma saída guardada que sumiu aparece marcada.
-    function deviceChoices() {
-        const choices = [{ id: "", name: qsTr("Nenhuma (só transmissão e gravação)") }]
-        for (const device of audio.outputDevices)
-            choices.push({ id: device.id,
-                           name: device.missing ? qsTr("%1 (desconectada)").arg(device.name) : device.name })
+    // O que os fones podem ouvir: o Master e os buses ativos.
+    function mixChoices() {
+        const choices = [{ id: 0, name: qsTr("Master") }]
+        for (const bus of audio.activeBuses)
+            choices.push({ id: bus.mix, name: bus.name.length > 0 ? qsTr("Bus %1 · %2").arg(bus.letter).arg(bus.name)
+                                                                  : qsTr("Bus %1").arg(bus.letter) })
         return choices
     }
 
@@ -31,46 +33,62 @@ SettingsCard {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.alignment: Qt.AlignTop
-            // Hoje só os canais do mixer são monitorados; vira "Saída do Master" (mockup)
-            // quando houver um bus Master na libobs (etapa 4).
+            // Monitoramento da libobs: só os canais do mixer. O Master inteiro (com o som dos
+            // inputs) se ouve pela saída dos fones.
             label: qsTr("Saída de monitoramento")
             info: qsTr("Onde você ouve os canais do mixer na técnica. O som continua indo para a transmissão e a gravação.")
+            // Mesmo dispositivo dos fones: tocar os dois daria eco (AudioSettings::monitoringDevice).
+            status: card.audio.monitorSharesHeadphones
+                    ? qsTr("Mesmo dispositivo dos fones: o monitoramento fica desligado e você ouve o que os fones ouvem.")
+                    : ""
+            statusIsWarning: true
 
-            TComboBox {
+            AudioOutputCombo {
                 Layout.fillWidth: true
-                model: card.deviceChoices()
-                currentIndex: count > 0 ? indexOfValue(card.settings.monitorDevice) : -1
+                audio: card.audio
+                deviceId: card.settings.monitorDevice
+                noneLabel: qsTr("Nenhuma (só transmissão e gravação)")
                 Accessible.name: qsTr("Saída de monitoramento")
-                onActivated: card.audio.update({ monitorDevice: currentValue })
+                onChosen: id => card.audio.update({ monitorDevice: id })
             }
         }
 
-        // Etapa 4: o "Solo nos fones" de cada input precisa dos buses na libobs.
         FormField {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.alignment: Qt.AlignTop
             label: qsTr("Saída dos fones")
-            info: qsTr("Recebe o \"Solo nos fones\" de cada input.")
-            enabled: false
-            opacity: 0.45
+            info: qsTr("Um dispositivo para ouvir o Master ou um bus ativo, separado do monitoramento.")
 
+            AudioOutputCombo {
+                Layout.fillWidth: true
+                audio: card.audio
+                deviceId: card.settings.headphonesDevice
+                noneLabel: qsTr("Nenhuma")
+                Accessible.name: qsTr("Saída dos fones")
+                onChosen: id => card.audio.update({ headphonesDevice: id })
+            }
             TComboBox {
                 Layout.fillWidth: true
-                model: [{ id: "master", name: qsTr("Mesma do monitoramento") }]
-                currentIndex: 0
-                Accessible.name: qsTr("Saída dos fones")
+                enabled: card.settings.headphonesDevice.length > 0
+                model: card.mixChoices()
+                // O controlador garante que a mixagem guardada está na lista (bus desligado: Master).
+                // Ler `count` refaz a conta quando a lista chega.
+                currentIndex: count > 0 ? indexOfValue(card.settings.headphonesMix) : -1
+                Accessible.name: qsTr("O que ouvir nos fones")
+                onActivated: index => card.audio.update({ headphonesMix: valueAt(index) })
             }
         }
 
-        // Etapa 4: trocar a taxa exige reiniciar o áudio da libobs; hoje é sempre 48 kHz.
+        // Vale ao reabrir: a libobs só troca a taxa sem nada no ar e sem fontes de áudio vivas.
         FormField {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.alignment: Qt.AlignTop
             label: qsTr("Taxa de amostragem")
-            info: qsTr("48 kHz é o padrão de vídeo. Use o mesmo da mesa de som.")
-            enabled: false
+            info: qsTr("48 kHz é o padrão de vídeo. Use o mesmo da mesa de som. Vale para este computador.")
+            status: card.sampleRate.restartNeeded ? qsTr("Vale ao reabrir o Take.") : ""
+            statusIsWarning: true
 
             RowLayout {
                 Layout.fillWidth: true
@@ -79,13 +97,15 @@ SettingsCard {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     text: qsTr("44,1 kHz")
-                    opacity: 0.45
+                    chosen: card.sampleRate.chosen === 44100
+                    onClicked: card.sampleRate.choose(44100)
                 }
                 TChoiceButton {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     text: qsTr("48 kHz")
-                    chosen: true
+                    chosen: card.sampleRate.chosen === 48000
+                    onClicked: card.sampleRate.choose(48000)
                 }
             }
         }

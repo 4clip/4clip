@@ -34,7 +34,6 @@ AudioChannel master()
 {
     AudioChannel channel;
     channel.name = tr("Master");
-    channel.busB = true;
     channel.master = true;
     return channel;
 }

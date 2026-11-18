@@ -6,6 +6,7 @@
 #include "PluginRegistry.h"
 #include "PresetLinkController.h"
 #include "PresetsController.h"
+#include "SampleRateController.h"
 #include "ShortcutKeyFilter.h"
 #include "SimulatedEngine.h"
 
@@ -20,6 +21,7 @@
 #include <QQuickStyle>
 #include <QQuickItem>
 #include <QQuickWindow>
+#include <QSettings>
 #include <QTimer>
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -106,8 +108,12 @@ std::unique_ptr<take::Engine> createEngine(QString *error)
 {
 #ifdef TAKE_WITH_LIBOBS
     if (qEnvironmentVariable("TAKE_ENGINE") != QLatin1String("simulated")) {
+        // A taxa de amostragem escolhida em Configurações › Áudio vale ao iniciar.
+        const std::unique_ptr<QSettings> settings(take::AppController::createSettings());
+        take::ObsEngine::Options options;
+        options.audioSampleRate = take::SampleRateController::saved(*settings);
         QString obsError;
-        if (auto obs = take::ObsEngine::create(&obsError))
+        if (auto obs = take::ObsEngine::create(&obsError, options))
             return obs;
         *error = QCoreApplication::translate("main", "A libobs não iniciou (%1). O Take abriu com o motor simulado.")
                      .arg(obsError);

@@ -18,7 +18,9 @@ namespace take {
 class ApiController;
 class AppPreferencesController;
 class AudioModel;
+class AudioRouting;
 class AudioSettingsController;
+class SampleRateController;
 class CloudClock;
 class CloudSettingsController;
 class CloudUploadController;
@@ -103,6 +105,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("ApiController.h")
     Q_MOC_INCLUDE("AppPreferencesController.h")
     Q_MOC_INCLUDE("AudioModel.h")
+    Q_MOC_INCLUDE("AudioRouting.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
     Q_MOC_INCLUDE("CloudSettingsController.h")
     Q_MOC_INCLUDE("CloudUploadController.h")
@@ -136,6 +139,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("PluginRegistry.h")
     Q_MOC_INCLUDE("RecordingController.h")
     Q_MOC_INCLUDE("ReplayController.h")
+    Q_MOC_INCLUDE("SampleRateController.h")
     Q_MOC_INCLUDE("DraftPreviewController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
@@ -169,6 +173,8 @@ class AppController : public QObject
     Q_PROPERTY(take::StreamingController *streaming READ streaming CONSTANT)
     Q_PROPERTY(take::RecordingController *recording READ recording CONSTANT)
     Q_PROPERTY(take::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
+    Q_PROPERTY(take::AudioRouting *audioRouting READ audioRouting CONSTANT)
+    Q_PROPERTY(take::SampleRateController *sampleRate READ sampleRate CONSTANT)
     Q_PROPERTY(take::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
     Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
     // Configurações › Vídeo: teste de desempenho e impacto no computador.
@@ -209,6 +215,10 @@ public:
     static AppController *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
     static void setInstance(AppController *instance);
 
+    // As preferências deste computador (QSettings; com TAKE_SETTINGS=arquivo.ini, nele). O main
+    // lê a taxa de amostragem antes de existir o AppController.
+    static QSettings *createSettings(QObject *parent = nullptr);
+
     void openProject(const Project &project);
     // O projeto como está agora (para salvar o preset): modelos + estado do switcher.
     Project currentProject() const;
@@ -242,6 +252,8 @@ public:
     StreamingController *streaming() const { return m_streaming; }
     RecordingController *recording() const { return m_recording; }
     AudioSettingsController *audioSettings() const { return m_audioSettings; }
+    AudioRouting *audioRouting() const { return m_audioRouting; }
+    SampleRateController *sampleRate() const { return m_sampleRate; }
     VideoSettingsController *videoSettings() const { return m_videoSettings; }
     PerformanceStats *stats() const { return m_stats; }
     PerformanceTestController *performanceTest() const { return m_performanceTest; }
@@ -292,6 +304,7 @@ private:
     void createPreferences();
     void createPerformanceTest(Engine *engine);
     void createMidi();
+    void createAudio(Engine *engine);
     void createPresetMedia(Engine *engine);
     QList<InputId> inputsOnAir() const;
 
@@ -346,6 +359,8 @@ private:
     WebhookEventSource *m_webhookEvents = nullptr;
     WebhookController *m_webhooks = nullptr;
     AudioSettingsController *m_audioSettings = nullptr;
+    AudioRouting *m_audioRouting = nullptr;
+    SampleRateController *m_sampleRate = nullptr;
     VideoSettingsController *m_videoSettings = nullptr;
     OnAirWatch *m_onAir = nullptr;
     std::unique_ptr<SleepInhibitor> m_sleepInhibitor;

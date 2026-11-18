@@ -1,6 +1,9 @@
 #include "ApiState.h"
 
+#include "ApiAudioState.h"
 #include "ApiInputs.h"
+#include "AudioModel.h"
+#include "AudioSettingsController.h"
 #include "InputModel.h"
 #include "MultiCorderController.h"
 #include "OutputController.h"
@@ -32,6 +35,7 @@ ApiState::ApiState(ApiTargets targets, QObject *parent)
         m_last.insert(each.name, (this->*each.producer)());
     watchControllers();
     watchInputs();
+    watchAudio();
 }
 
 const QList<ApiState::Event> &ApiState::events()
@@ -46,6 +50,7 @@ const QList<ApiState::Event> &ApiState::events()
         {QStringLiteral("multiCorder"), &ApiState::multiCorderData},
         {QStringLiteral("replay"), &ApiState::replayData},
         {QStringLiteral("inputs"), &ApiState::inputsData},
+        {QStringLiteral("audio"), &ApiState::audioData},
     };
     return table;
 }
@@ -86,6 +91,8 @@ QJsonObject ApiState::state() const
         json.insert(QStringLiteral("multiCorder"), m_targets.multiCorder->active());
     if (m_targets.replay)
         json.insert(QStringLiteral("replay"), m_targets.replay->active());
+    if (m_targets.audio.available())
+        json.insert(QStringLiteral("audio"), audioData());
     return json;
 }
 
@@ -137,6 +144,24 @@ void ApiState::watchInputs()
                 if (relevant)
                     refresh();
             });
+}
+
+// Volume, mudo, nome e buses; os medidores (LevelLeft/LevelRight) mudam o tempo todo e não
+// interessam aqui.
+void ApiState::watchAudio()
+{
+    if (!m_targets.audio.available())
+        return;
+    AudioModel *channels = m_targets.audio.channels;
+    connect(channels, &QAbstractItemModel::modelReset, this, &ApiState::refresh);
+    connect(channels, &QAbstractItemModel::dataChanged, this,
+            [this](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
+                static const QList<int> shown{AudioModel::NameRole, AudioModel::VolumeDbRole, AudioModel::MutedRole,
+                                              AudioModel::MixesRole};
+                if (roles.isEmpty() || std::any_of(roles.cbegin(), roles.cend(), [](int role) { return shown.contains(role); }))
+                    refresh();
+            });
+    connect(m_targets.audio.settings, &AudioSettingsController::changed, this, &ApiState::refresh);
 }
 
 void ApiState::refresh()
@@ -197,6 +222,11 @@ QJsonObject ApiState::inputsData() const
     for (int row = 0; row < m_targets.inputs->count(); ++row)
         inputs.append(inputAt(row));
     return {{InputsKey, inputs}};
+}
+
+QJsonObject ApiState::audioData() const
+{
+    return ApiAudioState::data(m_targets.audio);
 }
 
 QJsonValue ApiState::overlayList() const

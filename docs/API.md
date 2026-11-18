@@ -47,7 +47,7 @@ ele só aparece mascarado; se perder, revogue e crie outro.
 | `read` | Leitura | `state` (WebSocket e HTTP) e os eventos |
 | `inputs` | Inputs | preview, program, transições, overlays, Fade to Black, `NextItem`/`PreviousItem` |
 | `broadcast` | Transmissão | gravar, transmitir, MultiCorder e replay |
-| `audio` | Áudio | reservado para as funções de áudio (ainda nenhuma) |
+| `audio` | Áudio | volume, mudo e envio aos buses dos canais do mixer, Master e liga/desliga dos buses |
 
 - Um token novo começa só com Leitura; marque o resto na tabela. Mudar uma permissão vale na hora,
   inclusive para quem já está conectado.
@@ -164,7 +164,17 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
     "inputs": [
       {"id": 1, "number": 1, "name": "Câmera Púlpito", "kind": "camera", "state": "program"},
       {"id": 2, "number": 2, "name": "Câmera Geral", "kind": "camera", "state": "off"}
-    ]
+    ],
+    "audio": {
+      "channels": [
+        {"number": 1, "name": "Master", "master": true, "volume": 62, "volumeDb": -4.2, "muted": false, "buses": []},
+        {"number": 2, "name": "Mic Púlpito", "master": false, "volume": 50, "volumeDb": -6, "muted": false, "buses": ["M", "A"]}
+      ],
+      "buses": [
+        {"bus": "A", "name": "Retorno do palco", "active": true},
+        {"bus": "B", "name": "", "active": false}
+      ]
+    }
   }
 }
 ```
@@ -174,6 +184,11 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   grade (1 = primeiro). `kind`: `camera`, `screen`, `network`, `video`, `image`, `list`,
   `slides`, `title`, `browser`, `plugin`.
 - `state` de cada input é o tally: `program` (no ar, inclusive como overlay), `preview` ou `off`.
+- `audio`: os canais do mixer na ordem da tela (`number` 1 = a primeira faixa da esquerda) e os
+  cinco buses A–E (`name` vazio: o operador não deu nome; a tela mostra "Bus A"). `volume` é a
+  escala do vMix (0–100; 100 = 0 dB; acima de 0 dB continua 100) e `volumeDb` o valor exato do
+  fader. `buses` do canal são as marcas de envio (`M` = Master): um bus desligado pode estar
+  marcado e só vale quando for ativado. O Master não tem envio. Os medidores não aparecem.
 - `multiCorder`: o MultiCorder (um arquivo por input) está gravando. `replay`: o replay está
   guardando os últimos segundos do program (dá para usar `SaveReplay`).
 
@@ -197,6 +212,7 @@ permissão `read`):
 | `multiCorder` | `{"active": true \| false}` |
 | `replay` | `{"active": true \| false}`: o replay começou ou parou de guardar os últimos segundos |
 | `inputs` | `{"inputs": [{"id", "number", "name", "kind"}]}`: a lista mudou (input novo, removido, renomeado, reordenado) |
+| `audio` | o mesmo `audio` do `state`: mudou volume, mudo, nome ou envio de um canal, ou um bus foi ligado, desligado ou renomeado (nunca pelos medidores) |
 
 Gravar, transmitir, o MultiCorder e o replay mudam quando o motor confirma, não no instante do
 pedido.
@@ -361,6 +377,33 @@ program por engano.
 | `NextItem` | `input` (opcional; padrão: o do program) | `inputs` | Próximo item da Lista ou próxima página dos Slides. |
 | `PreviousItem` | `input` (opcional; padrão: o do program) | `inputs` | Item ou página anterior. |
 
+### Áudio
+
+O `input` das funções de áudio é um **canal do mixer** (não um input da grade): o nome do canal
+(sem diferenciar maiúsculas) ou o número da faixa, da esquerda para a direita, começando em 1
+(contando o Master). O som dos inputs (vídeo, câmera) vai sempre ao Master e não tem fader na
+API. Todas exigem a permissão `audio`.
+
+| Função | Parâmetros | O que faz |
+|---|---|---|
+| `SetVolume` | `input`, `value` (0–100) | Volume do canal na escala do vMix: 100 = 0 dB (nível original), 50 ≈ -6 dB, 0 = mínimo do fader (-60 dB, **não** é silêncio; para calar use `AudioOff`). |
+| `Audio` | `input` | Liga/desliga o som do canal (mudo). |
+| `AudioOn` / `AudioOff` | `input` | Tira o mudo / põe no mudo (se já está, nada muda). |
+| `AudioBus` | `input`, `value` (`M` ou `A`–`E`) | Envia o canal ao Master ou ao bus; se já envia, tira. |
+| `AudioBusOn` / `AudioBusOff` | `input`, `value` (`M` ou `A`–`E`) | Envia / tira (se já está assim, nada muda). Enviar a um bus desligado falha. |
+| `SetMasterVolume` | `value` (0–100) | Volume da faixa Master: vale para todos os canais do mixer. O som dos inputs da grade (vídeo, câmera) **não** muda. |
+| `MasterAudio` | | Liga/desliga o som da faixa Master: mudo de todos os canais do mixer. O som dos inputs da grade continua indo para a transmissão e a gravação. |
+| `MasterAudioOn` / `MasterAudioOff` | | Tira o mudo / põe no mudo da faixa Master (só os canais do mixer, como acima). |
+| `BusAAudio` … `BusEAudio` | | Liga/desliga o bus (Configurações › Áudio › Ativo). |
+| `BusAAudioOn` … `BusEAudioOff` | | Liga / desliga o bus (se já está, nada muda). |
+
+- Os buses são A–E: a libobs mistura até 6 saídas, o Master e 5 buses (o vMix tem A–G).
+- Não há volume por bus (`SetBusAVolume` do vMix) nem fade de volume (`SetVolumeFade`): a libobs
+  não tem volume por mixagem; o nível de um canal num bus é o do fader dele. O volume e o mudo
+  do Master também valem nos buses.
+- A transmissão e a gravação usam sempre o Master. Um bus toca na saída física escolhida em
+  Configurações › Áudio ou nos fones.
+
 `StartMultiCorder` e `StopMultiCorder` têm os nomes das funções do vMix. O vMix não tem um
 "salvar replay" de um passo só (lá se marca entrada e saída e se exporta), então `SaveReplay` é
 do Take.
@@ -417,5 +460,5 @@ por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
 
 - Protocolo obs-websocket v5 (porta 4455), para apps feitos para o OBS.
 - QR code no pareamento do app mobile (hoje: o código de 6 dígitos).
-- Funções de áudio (a permissão `audio` já existe).
+- Volume por bus, fade de volume e envio dos inputs da grade aos buses (hoje só os canais do mixer).
 - `NextItem`/`PreviousItem` em inputs de plugin (ex.: estrofes do Meu Hinário).
