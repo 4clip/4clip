@@ -8,7 +8,7 @@ import TakeUi
 ColumnLayout {
     id: form
 
-    required property CloudUploadController cloud
+    required property CloudSettingsController cloud
     readonly property GoogleAccountController google: cloud.google
 
     spacing: 12

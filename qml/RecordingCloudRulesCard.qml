@@ -8,7 +8,7 @@ import TakeUi
 SettingsCard {
     id: card
 
-    readonly property CloudUploadController cloud: App.cloudUpload
+    readonly property CloudSettingsController cloud: App.cloudSettings
     readonly property var settings: cloud.settings
 
     title: qsTr("Regras de envio")

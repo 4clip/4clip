@@ -1,5 +1,7 @@
 #pragma once
 
+#include "CloudMessage.h"
+
 #include <QByteArray>
 #include <QDateTime>
 #include <QJsonObject>
@@ -52,13 +54,13 @@ struct CloudResult
     };
 
     Status status = Status::Ok;
-    QString error;
+    CloudMessage error;
     QJsonObject state;        // estado de retomada atualizado (serializável, sem segredos)
     qint64 confirmedBytes = 0; // bytes que o provedor já confirmou, do começo do arquivo
     CloudLocation location;   // preenchido por finish()
 
     bool ok() const { return status == Status::Ok; }
-    static CloudResult failure(Status status, QString error)
+    static CloudResult failure(Status status, CloudMessage error)
     {
         CloudResult result;
         result.status = status;

@@ -21,26 +21,22 @@ public:
     // Estado real da saída. Atenção: pode vir de uma thread da libobs.
     // `error` vem preenchido quando a gravação parou por falha.
     using StateCallback = std::function<void(bool active, const QString &error)>;
-    // Arquivo fechado (também de uma thread da libobs).
-    using FileCallback = std::function<void(const QString &path)>;
+    // Arquivo fechado (também de uma thread da libobs). Pode ser copiado depois de `settleMs`.
+    using FileCallback = std::function<void(const QString &path, int settleMs)>;
 
     struct Callbacks
     {
         StateCallback onState;
-        // A gravação dividida passou para a parte seguinte. O ffmpeg-mux ainda termina de
-        // escrever a anterior por um instante depois deste aviso.
-        FileCallback onPartClosed;
-        // A gravação parou sem erro; o processo do ffmpeg-mux já saiu.
-        FileCallback onLastClosed;
+        // Uma parte da gravação dividida (no "file_changed", com PartSettleMs: o ffmpeg-mux ainda
+        // termina de escrever a anterior por um instante) ou o último arquivo ao parar (sem
+        // espera: o processo do ffmpeg-mux já saiu). O último vem também quando a gravação parou
+        // com erro, se o arquivo ficou no disco com conteúdo (fragmentado, ainda dá para usar),
+        // como no MultiCorder: é quando a cópia na nuvem mais importa.
+        FileCallback onFileClosed;
     };
 
-    // Espera antes de avisar uma parte fechada da gravação dividida (o ffmpeg-mux ainda
-    // termina de escrever o arquivo anterior depois do "file_changed").
+    // Espera antes de copiar uma parte fechada da gravação dividida.
     static constexpr int PartSettleMs = 3000;
-
-    // Avisos que viram os sinais recordingStateChanged, recordingFileClosed e errorOccurred do
-    // motor, levados à thread do Qt.
-    static Callbacks reportingTo(Engine *engine);
 
     ObsRecorder(ObsProgramEncoders &encoders, Callbacks callbacks);
     ~ObsRecorder();

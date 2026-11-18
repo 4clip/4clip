@@ -50,11 +50,13 @@ FileChunkReader::Result FileChunkReader::readNow(const QString &filePath, qint64
     Result result;
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly)) {
-        result.error = tr("Não foi possível ler %1: %2").arg(filePath, file.errorString());
+        result.error = CloudMessage::of("FileChunkReader",
+            QT_TRANSLATE_NOOP("FileChunkReader", "Não foi possível ler %1: %2"), {filePath, file.errorString()});
         return result;
     }
     if (!file.seek(offset) || (result.chunk.data = file.read(length)).size() != length) {
-        result.error = tr("O arquivo %1 ficou menor do que era.").arg(filePath);
+        result.error = CloudMessage::of("FileChunkReader",
+            QT_TRANSLATE_NOOP("FileChunkReader", "O arquivo %1 ficou menor do que era."), {filePath});
         return result;
     }
     result.chunk.offset = offset;

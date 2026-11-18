@@ -9,9 +9,10 @@
 namespace take {
 
 // Destino S3 (e compatíveis) com envio multipart retomável: CreateMultipartUpload,
-// UploadPart com Content-MD5 e SHA-256, ListParts para retomar, CompleteMultipartUpload e um
-// HEAD no fim conferindo tamanho e ETag. Sempre multipart, mesmo arquivo pequeno (uma parte
-// só): um caminho único, com retomada igual para todos.
+// UploadPart com Content-MD5 e SHA-256, ListParts para retomar (ou as partes guardadas, se a
+// chave não pode listar), CompleteMultipartUpload e um HEAD no fim conferindo tamanho e ETag.
+// Sempre multipart, mesmo arquivo pequeno (uma parte só): um caminho único, com retomada igual
+// para todos. cancel() só derruba o envio; testar conexão e desistir de um envio seguem.
 class S3Destination : public QObject, public CloudDestination
 {
     Q_OBJECT
@@ -29,8 +30,15 @@ public:
         qint64 partSize = DefaultPartSize;
     };
 
-    S3Destination(QNetworkAccessManager *network, CloudClock *clock, QObject *parent = nullptr);
-    S3Destination(QNetworkAccessManager *network, CloudClock *clock, Options options, QObject *parent = nullptr);
+    struct Dependencies
+    {
+        QNetworkAccessManager *network = nullptr;
+        CloudClock *clock = nullptr;
+        BandwidthLimiter *limiter = nullptr; // vazio: sem limite
+        Options options {};
+    };
+
+    explicit S3Destination(const Dependencies &dependencies, QObject *parent = nullptr);
 
     void setConfig(const S3Config &config) { m_client.setConfig(config); }
     const S3Config &config() const { return m_client.config(); }

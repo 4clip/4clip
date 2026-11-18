@@ -42,19 +42,29 @@ void FileDigest::cancel()
     m_watcher = nullptr;
 }
 
+namespace {
+
+CloudMessage unreadable(const QFile &file)
+{
+    return CloudMessage::of("FileDigest", QT_TRANSLATE_NOOP("FileDigest", "Não foi possível ler %1: %2"),
+        {file.fileName(), file.errorString()});
+}
+
+} // namespace
+
 FileDigest::Result FileDigest::md5Now(const QString &filePath)
 {
     Result result;
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly)) {
-        result.error = tr("Não foi possível ler %1: %2").arg(filePath, file.errorString());
+        result.error = unreadable(file);
         return result;
     }
     QCryptographicHash hash(QCryptographicHash::Md5);
     while (!file.atEnd()) {
         const QByteArray block = file.read(ReadBlockSize);
         if (block.isEmpty() && file.error() != QFileDevice::NoError) {
-            result.error = tr("Não foi possível ler %1: %2").arg(filePath, file.errorString());
+            result.error = unreadable(file);
             return result;
         }
         hash.addData(block);

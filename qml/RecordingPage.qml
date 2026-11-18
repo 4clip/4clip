@@ -118,12 +118,12 @@ ColumnLayout {
 
     RecordingCloudRulesCard {
         Layout.fillWidth: true
-        visible: App.cloudUpload.settings.enabled === true
+        visible: App.cloudSettings.settings.enabled === true
     }
 
     RecordingCloudQueueCard {
         Layout.fillWidth: true
-        visible: App.cloudUpload.settings.enabled === true || App.cloudUpload.uploads.count > 0
+        visible: App.cloudSettings.settings.enabled === true || App.cloudUpload.uploads.count > 0
     }
 
     RecordingDiskCard { Layout.fillWidth: true }

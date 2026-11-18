@@ -1084,17 +1084,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudBandwidthField.qml" line="31"/>
+        <location filename="../qml/CloudBandwidthField.qml" line="32"/>
         <source>Sem limite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudBandwidthField.qml" line="33"/>
+        <location filename="../qml/CloudBandwidthField.qml" line="34"/>
         <source>Limite de banda do envio em Mbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudBandwidthField.qml" line="37"/>
+        <location filename="../qml/CloudBandwidthField.qml" line="42"/>
         <source>Mbps</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1102,17 +1102,17 @@
 <context>
     <name>CloudConnectionTest</name>
     <message>
-        <location filename="../qml/CloudConnectionTest.qml" line="29"/>
+        <location filename="../qml/CloudConnectionTest.qml" line="30"/>
         <source>Testando…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudConnectionTest.qml" line="29"/>
+        <location filename="../qml/CloudConnectionTest.qml" line="30"/>
         <source>Testar conexão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudConnectionTest.qml" line="40"/>
+        <location filename="../qml/CloudConnectionTest.qml" line="45"/>
         <source>✓ %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1121,7 +1121,7 @@
     <name>CloudDriveFolderField</name>
     <message>
         <location filename="../qml/CloudDriveFolderField.qml" line="15"/>
-        <location filename="../qml/CloudDriveFolderField.qml" line="43"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="49"/>
         <source>Pasta no Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1141,23 +1141,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudDriveFolderField.qml" line="42"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="48"/>
         <source>Escolha a pasta</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudDriveFolderField.qml" line="48"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="54"/>
         <source>Atualizar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudDriveFolderField.qml" line="61"/>
-        <location filename="../qml/CloudDriveFolderField.qml" line="62"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="67"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="68"/>
         <source>Nome da pasta nova</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudDriveFolderField.qml" line="68"/>
+        <location filename="../qml/CloudDriveFolderField.qml" line="74"/>
         <source>Criar pasta</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1165,42 +1165,37 @@
 <context>
     <name>CloudGoogleAccountRow</name>
     <message>
-        <location filename="../qml/CloudGoogleAccountRow.qml" line="41"/>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="43"/>
         <source>Conta do Google</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudGoogleAccountRow.qml" line="49"/>
-        <source>Indisponível nesta versão do Take.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/CloudGoogleAccountRow.qml" line="51"/>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="53"/>
         <source>Termine a conexão no navegador…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudGoogleAccountRow.qml" line="52"/>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="54"/>
         <source>Conectada. O Take só vê as pastas que ele mesmo criou.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudGoogleAccountRow.qml" line="53"/>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="55"/>
         <source>Não conectada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudGoogleAccountRow.qml" line="66"/>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="68"/>
         <source>Conectar conta do Google</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudGoogleAccountRow.qml" line="75"/>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="77"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudGoogleAccountRow.qml" line="81"/>
+        <location filename="../qml/CloudGoogleAccountRow.qml" line="83"/>
         <source>Desconectar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1238,17 +1233,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudLocalCleanupField.qml" line="45"/>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="46"/>
         <source>Dias até apagar a cópia do computador</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudLocalCleanupField.qml" line="49"/>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="54"/>
         <source>dia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudLocalCleanupField.qml" line="49"/>
+        <location filename="../qml/CloudLocalCleanupField.qml" line="54"/>
         <source>dias</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1256,33 +1251,38 @@
 <context>
     <name>CloudPresetDestination</name>
     <message>
-        <location filename="../qml/CloudPresetDestination.qml" line="11"/>
-        <location filename="../qml/CloudPresetDestination.qml" line="21"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="16"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="28"/>
         <source>Destino deste preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudPresetDestination.qml" line="12"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="17"/>
         <source>Guardado no preset. Use para mandar um evento para outro destino ou para não enviar as gravações dele.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudPresetDestination.qml" line="16"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="18"/>
+        <source>As gravações deste preset não vão subir: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudPresetDestination.qml" line="23"/>
         <source>O deste computador</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudPresetDestination.qml" line="17"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="24"/>
         <source>S3 e compatíveis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudPresetDestination.qml" line="18"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="25"/>
         <source>Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudPresetDestination.qml" line="19"/>
+        <location filename="../qml/CloudPresetDestination.qml" line="26"/>
         <source>Não enviar as gravações deste preset</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1298,103 +1298,109 @@
 <context>
     <name>CloudQueueRow</name>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="35"/>
+        <location filename="../qml/CloudQueueRow.qml" line="39"/>
         <source>%1 GB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="36"/>
+        <location filename="../qml/CloudQueueRow.qml" line="40"/>
         <source>%1 MB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="40"/>
+        <location filename="../qml/CloudQueueRow.qml" line="44"/>
         <source>ISO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="40"/>
+        <location filename="../qml/CloudQueueRow.qml" line="44"/>
         <source>Replay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="40"/>
+        <location filename="../qml/CloudQueueRow.qml" line="44"/>
         <source>Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="41"/>
+        <location filename="../qml/CloudQueueRow.qml" line="45"/>
         <source>Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="41"/>
+        <location filename="../qml/CloudQueueRow.qml" line="45"/>
         <source>S3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="42"/>
+        <location filename="../qml/CloudQueueRow.qml" line="46"/>
         <source>%1 · %2 · %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="43"/>
-        <location filename="../qml/CloudQueueRow.qml" line="81"/>
+        <location filename="../qml/CloudQueueRow.qml" line="47"/>
+        <location filename="../qml/CloudQueueRow.qml" line="85"/>
         <source>%1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="47"/>
+        <location filename="../qml/CloudQueueRow.qml" line="51"/>
         <source>Falhou</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="48"/>
+        <location filename="../qml/CloudQueueRow.qml" line="52"/>
         <source>Enviado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="49"/>
+        <location filename="../qml/CloudQueueRow.qml" line="53"/>
+        <location filename="../qml/CloudQueueRow.qml" line="109"/>
         <source>Tentando de novo em breve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="51"/>
+        <location filename="../qml/CloudQueueRow.qml" line="55"/>
         <source>Enviando %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="52"/>
+        <location filename="../qml/CloudQueueRow.qml" line="56"/>
         <source>Pausado em %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="53"/>
+        <location filename="../qml/CloudQueueRow.qml" line="57"/>
         <source>Na fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="100"/>
+        <location filename="../qml/CloudQueueRow.qml" line="122"/>
         <source>Tentar de novo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="107"/>
+        <location filename="../qml/CloudQueueRow.qml" line="123"/>
+        <source>Tentar enviar %1 de novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/CloudQueueRow.qml" line="133"/>
         <source>Abrir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="108"/>
+        <location filename="../qml/CloudQueueRow.qml" line="134"/>
         <source>Abrir %1 no Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="120"/>
+        <location filename="../qml/CloudQueueRow.qml" line="147"/>
         <source>Tirar %1 da fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudQueueRow.qml" line="121"/>
+        <location filename="../qml/CloudQueueRow.qml" line="148"/>
         <source>Cancelar o envio de %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1502,18 +1508,26 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudSecretField.qml" line="47"/>
+        <location filename="../qml/CloudSecretField.qml" line="48"/>
         <source>Ocultar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudSecretField.qml" line="47"/>
+        <location filename="../qml/CloudSecretField.qml" line="48"/>
         <source>Mostrar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CloudSecretField.qml" line="52"/>
+        <location filename="../qml/CloudSecretField.qml" line="53"/>
         <source>Apagar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CloudSettingsController</name>
+    <message>
+        <location filename="../src/cloud/CloudSettingsController.cpp" line="104"/>
+        <source>Escolha um destino de nuvem.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1622,10 +1636,104 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
+    <name>DriveAuth</name>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="92"/>
+        <source>Conecte a conta do Google para enviar ao Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="203"/>
+        <source>Não foi possível renovar o acesso ao Google.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveAuth.cpp" line="219"/>
+        <source>O Google não aceita mais o acesso do Take. Conecte a conta de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DriveConfig</name>
     <message>
         <location filename="../src/cloud/DriveConfig.cpp" line="15"/>
         <source>Escolha a pasta do Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DriveDestination</name>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="41"/>
+        <source>Sem conexão com o Google Drive: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="45"/>
+        <source>Não há espaço livre no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="50"/>
+        <source>O Google Drive respondeu %1%2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="79"/>
+        <source>O Google Drive não devolveu o arquivo criado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="86"/>
+        <source>A sessão de envio expirou no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="91"/>
+        <source>O Google Drive recusou um pedaço; o envio continua de onde parou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="97"/>
+        <source>Faltam pedaços para concluir o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="163"/>
+        <source>O Google Drive não abriu a sessão de envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="195"/>
+        <source>Pedaço fora do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="225"/>
+        <source>O arquivo enviado sumiu do Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="246"/>
+        <source>O arquivo no Google Drive não confere com o local.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveDestination.cpp" line="287"/>
+        <source>A pasta escolhida não está mais no Google Drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DriveFolders</name>
+    <message>
+        <location filename="../src/cloud/DriveFolders.cpp" line="27"/>
+        <source>Sem conexão com o Google Drive: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/DriveFolders.cpp" line="29"/>
+        <source>O Google Drive respondeu %1.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1639,6 +1747,27 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/ErrorBanner.qml" line="37"/>
         <source>Fechar aviso</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FileChunkReader</name>
+    <message>
+        <location filename="../src/cloud/FileChunkReader.cpp" line="54"/>
+        <source>Não foi possível ler %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/FileChunkReader.cpp" line="59"/>
+        <source>O arquivo %1 ficou menor do que era.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FileDigest</name>
+    <message>
+        <location filename="../src/cloud/FileDigest.cpp" line="49"/>
+        <source>Não foi possível ler %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1768,7 +1897,7 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>GoogleAppCredentials</name>
     <message>
-        <location filename="../src/cloud/GoogleApp.cpp" line="44"/>
+        <location filename="../src/cloud/GoogleApp.cpp" line="45"/>
         <source>Falta configurar o client ID do Google nesta versão do Take.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4213,62 +4342,62 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>RecordingCloudCard</name>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="18"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="20"/>
         <source>Enviar para a nuvem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="19"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="21"/>
         <source>Cada gravação sobe sozinha para o seu armazenamento na nuvem depois que o arquivo fecha. A cópia no computador continua.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="23"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="25"/>
         <source>Desligado: as gravações ficam só neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="27"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="29"/>
         <source>Esperando a transmissão terminar para enviar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="29"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="31"/>
         <source>Envio pausado. Retome na fila de envio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="30"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="32"/>
         <source>Ligado: envia para o S3 (%1).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="31"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="33"/>
         <source>Ligado: envia para a pasta %1 do Google Drive.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="37"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="39"/>
         <source>Enviar as gravações para a nuvem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="38"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="40"/>
         <source>Vale para este computador, não para o preset. O program sobe sempre; ISO e replay só com as opções das regras de envio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="49"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="51"/>
         <source>Destino</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="57"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="59"/>
         <source>S3 e compatíveis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudCard.qml" line="64"/>
+        <location filename="../qml/RecordingCloudCard.qml" line="66"/>
         <source>Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4276,52 +4405,52 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>RecordingCloudQueueCard</name>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="17"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="20"/>
         <source>Fila de envio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="18"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="21"/>
         <source>Nenhum arquivo na fila.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="19"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="22"/>
         <source>1 arquivo na fila.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="20"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="23"/>
         <source>%1 arquivos na fila.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="28"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="34"/>
         <source>Envio pausado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="29"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="35"/>
         <source>Esperando a transmissão terminar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="30"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="32"/>
         <source>Envio desligado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="31"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="36"/>
         <source>Envia um arquivo por vez.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="40"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="45"/>
         <source>Retomar envio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingCloudQueueCard.qml" line="40"/>
+        <location filename="../qml/RecordingCloudQueueCard.qml" line="45"/>
         <source>Pausar envio</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4902,6 +5031,77 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/RundownToggle.qml" line="15"/>
         <source>Avançar sozinho: quando a mídia de um item termina, o próximo do bloco vai ao ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>S3Config</name>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="123"/>
+        <source>Endereço do servidor inválido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="125"/>
+        <source>O endereço usa http, sem criptografia. Use https (http só para um servidor na rede local).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="127"/>
+        <source>Informe o balde (bucket).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Config.cpp" line="129"/>
+        <source>Informe a chave de acesso e o segredo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>S3Destination</name>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="40"/>
+        <source>Sem conexão com o servidor: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="43"/>
+        <source>O envio em partes expirou no servidor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="46"/>
+        <source>O servidor não tem todas as partes do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="50"/>
+        <source>O relógio deste computador está diferente do servidor; o Take ajustou e tenta de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="54"/>
+        <source>O servidor respondeu %1%2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="107"/>
+        <source>O servidor não abriu o envio em partes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="158"/>
+        <source>Pedaço fora das partes do envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="174"/>
+        <source>Faltam partes para concluir o envio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/S3Destination.cpp" line="194"/>
+        <source>O arquivo no servidor não confere com o local.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6287,6 +6487,27 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../qml/TriggersTab.qml" line="123"/>
         <source>+ Adicionar gatilho</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>UploadDispatcher</name>
+    <message>
+        <location filename="../src/cloud/UploadDispatcher.cpp" line="40"/>
+        <source>Destino de nuvem desconhecido: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>UploadRunner</name>
+    <message>
+        <location filename="../src/cloud/UploadRunner.cpp" line="56"/>
+        <source>O arquivo %1 não existe mais.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cloud/UploadRunner.cpp" line="84"/>
+        <source>O arquivo %1 mudou durante o envio; o envio recomeça do zero.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7686,25 +7907,22 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     </message>
 </context>
 <context>
-    <name>take::CloudUploadController</name>
+    <name>take::CloudSettingsController</name>
     <message>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="112"/>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="167"/>
-        <source>Escolha um destino de nuvem.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="173"/>
+        <location filename="../src/cloud/CloudSettingsController.cpp" line="154"/>
         <source>Conexão funcionando.</source>
         <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>take::CloudUploadController</name>
     <message>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="215"/>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="126"/>
         <source>Gravação enviada para a nuvem: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cloud/CloudUploadController.cpp" line="221"/>
+        <location filename="../src/cloud/CloudUploadController.cpp" line="132"/>
         <source>Não foi possível enviar %1 para a nuvem: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7712,120 +7930,28 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::DriveAuth</name>
     <message>
-        <location filename="../src/cloud/DriveAuth.cpp" line="87"/>
-        <source>Conecte a conta do Google para enviar ao Google Drive.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveAuth.cpp" line="98"/>
+        <location filename="../src/cloud/DriveAuth.cpp" line="103"/>
         <source>Não foi possível abrir a porta local para a resposta do Google.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cloud/DriveAuth.cpp" line="117"/>
+        <location filename="../src/cloud/DriveAuth.cpp" line="122"/>
         <source>Conta conectada. Pode fechar esta janela e voltar ao Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cloud/DriveAuth.cpp" line="128"/>
+        <location filename="../src/cloud/DriveAuth.cpp" line="133"/>
         <source>A conexão com o Google não terminou.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cloud/DriveAuth.cpp" line="192"/>
+        <location filename="../src/cloud/DriveAuth.cpp" line="197"/>
         <source>O Google não concluiu a conexão. Tente de novo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cloud/DriveAuth.cpp" line="197"/>
-        <source>Não foi possível renovar o acesso ao Google.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveAuth.cpp" line="205"/>
+        <location filename="../src/cloud/DriveAuth.cpp" line="211"/>
         <source>O Google recusou a conexão: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveAuth.cpp" line="213"/>
-        <source>O Google não aceita mais o acesso do Take. Conecte a conta de novo.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::DriveDestination</name>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="35"/>
-        <source>Sem conexão com o Google Drive: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="38"/>
-        <source>Não há espaço livre no Google Drive.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="43"/>
-        <source>O Google Drive respondeu %1%2.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="71"/>
-        <source>O Google Drive não devolveu o arquivo criado.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="77"/>
-        <source>A sessão de envio expirou no Google Drive.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="81"/>
-        <source>O Google Drive recusou um pedaço; o envio continua de onde parou.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="147"/>
-        <source>O Google Drive não abriu a sessão de envio.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="178"/>
-        <source>Pedaço fora do envio.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="189"/>
-        <location filename="../src/cloud/DriveDestination.cpp" line="198"/>
-        <source>Faltam pedaços para concluir o envio.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="207"/>
-        <source>O arquivo enviado sumiu do Google Drive.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="227"/>
-        <source>O arquivo no Google Drive não confere com o local.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveDestination.cpp" line="264"/>
-        <source>A pasta escolhida não está mais no Google Drive.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::DriveFolders</name>
-    <message>
-        <location filename="../src/cloud/DriveFolders.cpp" line="26"/>
-        <source>Sem conexão com o Google Drive: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/DriveFolders.cpp" line="27"/>
-        <source>O Google Drive respondeu %1.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7834,28 +7960,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/engine/Engine.h" line="309"/>
         <source>Este motor não guarda replay.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::FileChunkReader</name>
-    <message>
-        <location filename="../src/cloud/FileChunkReader.cpp" line="53"/>
-        <source>Não foi possível ler %1: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/FileChunkReader.cpp" line="57"/>
-        <source>O arquivo %1 ficou menor do que era.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::FileDigest</name>
-    <message>
-        <location filename="../src/cloud/FileDigest.cpp" line="50"/>
-        <location filename="../src/cloud/FileDigest.cpp" line="57"/>
-        <source>Não foi possível ler %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8383,66 +8487,8 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
 <context>
     <name>take::S3Config</name>
     <message>
-        <location filename="../src/cloud/S3Config.cpp" line="95"/>
+        <location filename="../src/cloud/S3Config.cpp" line="114"/>
         <source>Sem preset</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Config.cpp" line="103"/>
-        <source>Informe o balde (bucket).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Config.cpp" line="105"/>
-        <source>Informe a chave de acesso e o segredo.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Config.cpp" line="108"/>
-        <source>Endereço do servidor inválido.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::S3Destination</name>
-    <message>
-        <location filename="../src/cloud/S3Destination.cpp" line="26"/>
-        <source>Sem conexão com o servidor: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Destination.cpp" line="28"/>
-        <source>O envio em partes expirou no servidor.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Destination.cpp" line="30"/>
-        <source>O relógio deste computador está errado.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Destination.cpp" line="32"/>
-        <source>O servidor respondeu %1%2.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Destination.cpp" line="90"/>
-        <source>O servidor não abriu o envio em partes.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Destination.cpp" line="132"/>
-        <source>Pedaço fora das partes do envio.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Destination.cpp" line="147"/>
-        <source>Faltam partes para concluir o envio.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/S3Destination.cpp" line="166"/>
-        <source>O arquivo no servidor não confere com o local.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8664,27 +8710,6 @@ O quadro ao vivo aparece no cartão depois de adicionar.</source>
     <message>
         <location filename="../src/controllers/StreamingController.cpp" line="140"/>
         <source>RTMP personalizado</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::UploadDispatcher</name>
-    <message>
-        <location filename="../src/cloud/UploadDispatcher.cpp" line="39"/>
-        <source>Destino de nuvem desconhecido: %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::UploadRunner</name>
-    <message>
-        <location filename="../src/cloud/UploadRunner.cpp" line="50"/>
-        <source>O arquivo %1 não existe mais.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/cloud/UploadRunner.cpp" line="56"/>
-        <source>O arquivo %1 mudou depois de entrar na fila.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

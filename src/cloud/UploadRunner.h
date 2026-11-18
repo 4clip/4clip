@@ -4,22 +4,21 @@
 #include "FileChunkReader.h"
 #include "UploadJob.h"
 
+#include <QDateTime>
 #include <QObject>
 
 namespace take {
 
-class BandwidthLimiter;
-class CloudClock;
-
 // Leva um arquivo da fila até o provedor: abre ou retoma a sessão, lê cada pedaço fora da
-// thread da interface, espera o limite de banda (agendado, sem bloquear), envia e, no fim,
-// conclui e confere. Um arquivo por vez. Não decide tentativas: isso é do UploadDispatcher.
+// thread da interface, envia (o limite de banda vale no fio, no cliente do provedor) e, no fim,
+// confere que o arquivo local não mudou durante o envio, conclui e confere o que ficou lá. Um
+// arquivo por vez. Não decide tentativas: isso é do UploadDispatcher.
 class UploadRunner : public QObject
 {
     Q_OBJECT
 
 public:
-    UploadRunner(CloudClock *clock, BandwidthLimiter *limiter, QObject *parent = nullptr);
+    explicit UploadRunner(QObject *parent = nullptr);
 
     bool isRunning() const { return m_running; }
     QString jobId() const { return m_running ? m_job.id : QString(); }
@@ -37,6 +36,9 @@ signals:
 
 private:
     bool checkFile();
+    // O arquivo mudou desde o começo deste envio (a gravação ainda escrevia o fim dele).
+    bool fileChanged() const;
+    void restartChangedFile();
     void open();
     void accept(const CloudResult &result);
     void sendNext();
@@ -47,11 +49,10 @@ private:
     // Resposta que ainda vale (não chegou depois de um stop()).
     CloudDestination::Done guarded(std::function<void(const CloudResult &)> next);
 
-    CloudClock *m_clock = nullptr;
-    BandwidthLimiter *m_limiter = nullptr;
     FileChunkReader m_reader;
     CloudDestination *m_destination = nullptr;
     UploadJob m_job;
+    QDateTime m_modifiedAt; // do arquivo, ao começar este envio
     bool m_running = false;
     quint64 m_generation = 0;
 };

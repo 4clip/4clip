@@ -21,7 +21,7 @@ public:
     struct Result
     {
         UploadChunk chunk;
-        QString error; // vazio = lido inteiro
+        CloudMessage error; // vazio = lido inteiro
     };
     using Done = std::function<void(const Result &)>;
 

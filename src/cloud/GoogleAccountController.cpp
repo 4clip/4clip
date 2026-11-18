@@ -25,7 +25,7 @@ bool GoogleAccountController::available() const
 
 QString GoogleAccountController::unavailableReason() const
 {
-    return available() ? QString() : m_auth->problem();
+    return available() ? QString() : m_auth->problem().text();
 }
 
 bool GoogleAccountController::connected() const
@@ -71,7 +71,7 @@ void GoogleAccountController::refreshFolders()
             return;
         setLoadingFolders(false);
         if (!result.ok())
-            return emit failed(result.error);
+            return emit failed(result.error.text());
         setFolders(folders);
     });
 }
@@ -85,7 +85,7 @@ void GoogleAccountController::createFolder(const QString &name)
         if (!guard)
             return;
         if (!result.ok())
-            return emit failed(result.error);
+            return emit failed(result.error.text());
         QList<DriveFolder> folders = m_folders;
         folders.append(folder);
         setFolders(folders);

@@ -23,6 +23,7 @@ const QString StateKey = QStringLiteral("state");
 const QString SentKey = QStringLiteral("bytesSent");
 const QString ResumeKey = QStringLiteral("resume");
 const QString AttemptsKey = QStringLiteral("attempts");
+const QString RestartsKey = QStringLiteral("restarts");
 const QString NextKey = QStringLiteral("nextAttemptAt");
 const QString ErrorKey = QStringLiteral("error");
 const QString LocationKey = QStringLiteral("location");
@@ -112,8 +113,9 @@ QJsonObject UploadJob::toJson() const
         {SentKey, bytesSent},
         {ResumeKey, resumeState},
         {AttemptsKey, attempts},
+        {RestartsKey, restarts},
         {NextKey, dateText(nextAttemptAt)},
-        {ErrorKey, error},
+        {ErrorKey, error.toJson()},
         {LocationKey, locationJson(location)},
         {ConfirmedKey, dateText(confirmedAt)},
         {LocalDeletedKey, localDeleted},
@@ -136,8 +138,9 @@ std::optional<UploadJob> UploadJob::fromJson(const QJsonObject &json)
     job.bytesSent = json.value(SentKey).toInteger();
     job.resumeState = json.value(ResumeKey).toObject();
     job.attempts = json.value(AttemptsKey).toInt();
+    job.restarts = json.value(RestartsKey).toInt();
     job.nextAttemptAt = QDateTime::fromString(json.value(NextKey).toString(), Qt::ISODateWithMs);
-    job.error = json.value(ErrorKey).toString();
+    job.error = CloudMessage::fromJson(json.value(ErrorKey));
     job.location = locationFrom(json.value(LocationKey).toObject());
     job.confirmedAt = QDateTime::fromString(json.value(ConfirmedKey).toString(), Qt::ISODateWithMs);
     job.localDeleted = json.value(LocalDeletedKey).toBool();

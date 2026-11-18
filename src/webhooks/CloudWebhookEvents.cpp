@@ -31,10 +31,11 @@ QJsonObject fileData(const UploadJob &job)
 
 CloudWebhookEvents::CloudWebhookEvents(CloudUploadController *cloud, QObject *parent)
     : QObject(parent)
-    , m_cloud(cloud)
 {
-    connect(cloud, &CloudUploadController::uploaded, this, [this](const QString &id) { publish(UploadedEvent, id); });
-    connect(cloud, &CloudUploadController::uploadFailed, this, [this](const QString &id) { publish(FailedEvent, id); });
+    connect(cloud, &CloudUploadController::uploaded, this,
+        [this](const UploadJob &job) { emit occurred(UploadedEvent, uploadedData(job)); });
+    connect(cloud, &CloudUploadController::uploadFailed, this,
+        [this](const UploadJob &job) { emit occurred(FailedEvent, failedData(job)); });
 }
 
 QJsonObject CloudWebhookEvents::uploadedData(const UploadJob &job)
@@ -55,16 +56,8 @@ QJsonObject CloudWebhookEvents::uploadedData(const UploadJob &job)
 QJsonObject CloudWebhookEvents::failedData(const UploadJob &job)
 {
     QJsonObject data = fileData(job);
-    data.insert(QStringLiteral("error"), job.error);
+    data.insert(QStringLiteral("error"), job.error.text());
     return data;
-}
-
-void CloudWebhookEvents::publish(const QString &event, const QString &jobId)
-{
-    const std::optional<UploadJob> job = m_cloud ? m_cloud->queue()->job(jobId) : std::nullopt;
-    if (!job)
-        return;
-    emit occurred(event, event == UploadedEvent ? uploadedData(*job) : failedData(*job));
 }
 
 } // namespace take

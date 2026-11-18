@@ -25,7 +25,11 @@ struct UploadJob
     };
 
     // Tentativas automáticas antes de virar Failed (o operador ainda pode "tentar de novo").
+    // Contam as falhas seguidas: o envio que avança entre uma queda e outra zera a conta.
     static constexpr int MaxAutomaticAttempts = 6;
+    // Recomeços do zero (sessão sumiu, conferência final não bateu) antes de virar Failed. À
+    // parte e baixo: cada recomeço reenvia o arquivo inteiro.
+    static constexpr int MaxAutomaticRestarts = 2;
 
     QString id;
     QString filePath;
@@ -39,8 +43,9 @@ struct UploadJob
     qint64 bytesSent = 0;
     QJsonObject resumeState; // do provedor (CloudResult::state)
     int attempts = 0;        // falhas seguidas
+    int restarts = 0;        // recomeços do zero seguidos
     QDateTime nextAttemptAt; // vazio = já pode
-    QString error;
+    CloudMessage error;      // traduzido só ao mostrar
     CloudLocation location;
     QDateTime confirmedAt;
     bool localDeleted = false;

@@ -1,7 +1,12 @@
 #include "LocalCleanup.h"
 #include "UploadQueue.h"
+#include "UploadQueueModel.h"
 
+#include <QCoreApplication>
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QTranslator>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -18,6 +23,17 @@ UploadJob job(const QString &path, UploadJob::State state = UploadJob::State::Pe
     created.state = state;
     return created;
 }
+
+// "Inglês" de mentira para os testes: o mesmo texto com um prefixo.
+class PrefixTranslator final : public QTranslator
+{
+public:
+    bool isEmpty() const override { return false; }
+    QString translate(const char *, const char *sourceText, const char *, int) const override
+    {
+        return QStringLiteral("EN ") + QString::fromUtf8(sourceText);
+    }
+};
 
 } // namespace
 
@@ -52,7 +68,8 @@ private slots:
         sending.resumeState = {{QStringLiteral("uploadId"), QStringLiteral("abc")}};
         sending.attempts = 2;
         sending.nextAttemptAt = Now.addSecs(120);
-        sending.error = QStringLiteral("Sem conexão");
+        sending.restarts = 1;
+        sending.error = CloudMessage::of("S3Destination", "Sem conexão com o servidor: %1", {QStringLiteral("tempo esgotado")});
         UploadJob sent = job(QStringLiteral("/gravacoes/b.mp4"), UploadJob::State::Uploaded);
         sent.kind = UploadJob::Kind::Replay;
         sent.location = {QStringLiteral("s3"), QStringLiteral("balde"), QStringLiteral("x/b.mp4"), QStringLiteral("http://l")};
@@ -73,14 +90,52 @@ private slots:
         QCOMPARE(first.bytesSent, 2);
         QCOMPARE(first.resumeState, sending.resumeState);
         QCOMPARE(first.attempts, 2);
+        QCOMPARE(first.restarts, 1);
         QCOMPARE(first.nextAttemptAt, Now.addSecs(120));
-        QCOMPARE(first.error, sending.error);
+        QVERIFY(first.error == sending.error);
+        QCOMPARE(first.error.text(), QStringLiteral("Sem conexão com o servidor: tempo esgotado"));
         const UploadJob second = reopened.jobs().at(1);
         QCOMPARE(second.state, UploadJob::State::Uploaded);
         QCOMPARE(second.kind, UploadJob::Kind::Replay);
         QCOMPARE(second.location.path, QStringLiteral("x/b.mp4"));
         QCOMPARE(second.location.link, QStringLiteral("http://l"));
         QCOMPARE(second.confirmedAt, Now);
+    }
+
+    // O erro vai para o disco sem traduzir (contexto, texto-fonte e valores) e a tela traduz na
+    // hora: trocar o idioma retraduz a fila, avisando só o papel do erro.
+    void errorIsStoredUntranslatedAndRetranslatedOnLanguageChange()
+    {
+        UploadQueue queue {UploadQueueStore(file())};
+        UploadJob failed = job(QStringLiteral("/gravacoes/a.mp4"), UploadJob::State::Failed);
+        failed.error = CloudMessage::of("UploadRunner", "O arquivo %1 não existe mais.", {QStringLiteral("/gravacoes/a.mp4")});
+        queue.add(failed);
+        QFile saved(file());
+        QVERIFY(saved.open(QIODevice::ReadOnly));
+        const QJsonArray jobs = QJsonDocument::fromJson(saved.readAll()).object().value(QStringLiteral("jobs")).toArray();
+        const QJsonObject error = jobs.first().toObject().value(QStringLiteral("error")).toObject();
+        QCOMPARE(error.value(QStringLiteral("source")).toString(), QStringLiteral("O arquivo %1 não existe mais."));
+
+        UploadQueueModel model(&queue);
+        QCOMPARE(model.index(0).data(UploadQueueModel::ErrorRole).toString(), QStringLiteral("O arquivo /gravacoes/a.mp4 não existe mais."));
+        QSignalSpy changed(&model, &QAbstractItemModel::dataChanged);
+        PrefixTranslator english;
+        QCoreApplication::installTranslator(&english);
+        model.retranslate();
+        const QString translated = model.index(0).data(UploadQueueModel::ErrorRole).toString();
+        QCoreApplication::removeTranslator(&english);
+        QCOMPARE(changed.size(), 1);
+        QCOMPARE(changed.first().at(2).value<QList<int>>(), QList<int> {UploadQueueModel::ErrorRole});
+        QCOMPARE(translated, QStringLiteral("EN O arquivo /gravacoes/a.mp4 não existe mais."));
+    }
+
+    void oldQueueWithATranslatedErrorStillOpens()
+    {
+        QJsonObject json = job(QStringLiteral("/a.mp4"), UploadJob::State::Failed).toJson();
+        json.insert(QStringLiteral("error"), QStringLiteral("O servidor respondeu 403."));
+        const std::optional<UploadJob> loaded = UploadJob::fromJson(json);
+        QVERIFY(loaded);
+        QCOMPARE(loaded->error.text(), QStringLiteral("O servidor respondeu 403."));
     }
 
     void unreadableFileIsAnEmptyQueue()

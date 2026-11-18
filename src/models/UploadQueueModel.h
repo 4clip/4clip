@@ -30,9 +30,9 @@ public:
         ProgressRole,    // 0 a 1
         SizeBytesRole,   // double (arquivos de mais de 2 GB)
         SentBytesRole,   // double
-        ErrorRole,       // última falha (vazio sem falha)
+        ErrorRole,       // última falha, no idioma atual (vazio sem falha)
         DestinationRole, // "s3" | "drive"
-        LinkRole,        // endereço para abrir (Drive), vazio no S3
+        LinkRole,        // endereço para abrir (Drive); vazio no S3, que é privado
         PlaceRole,       // onde ficou: "balde/chave" (S3) ou o nome da pasta (Drive)
         PresetRole,
         WaitingRetryRole, // esperando a próxima tentativa automática
@@ -45,6 +45,8 @@ public:
     QHash<int, QByteArray> roleNames() const override;
 
     int count() const { return int(m_jobs.size()); }
+    // O idioma mudou: o erro de cada linha é traduzido de novo.
+    void retranslate();
 
 signals:
     void countChanged();

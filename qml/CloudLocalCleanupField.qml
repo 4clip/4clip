@@ -8,7 +8,7 @@ import TakeUi
 ColumnLayout {
     id: field
 
-    required property CloudUploadController cloud
+    required property CloudSettingsController cloud
     readonly property bool on: cloud.settings.deleteLocal === true
     readonly property int days: cloud.settings.deleteLocalDays || 30
 
@@ -38,12 +38,17 @@ ColumnLayout {
             font.weight: Font.DemiBold
         }
         TTextField {
+            id: daysInput
             Layout.preferredWidth: 80
             mono: true
             text: String(field.days)
             validator: IntValidator { bottom: 1; top: 3650 }
             Accessible.name: qsTr("Dias até apagar a cópia do computador")
             onEditingFinished: field.cloud.update({ deleteLocalDays: Number(text) })
+            // "0" ou vazio não valem (e não disparam editingFinished): ao sair do campo, ele volta
+            // ao valor que ficou valendo (depois do editingFinished, por isso o callLater).
+            function showSaved() { text = Qt.binding(() => String(field.days)) }
+            onActiveFocusChanged: if (!activeFocus) Qt.callLater(daysInput.showSaved)
         }
         Text {
             text: field.days === 1 ? qsTr("dia") : qsTr("dias")

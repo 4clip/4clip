@@ -52,8 +52,10 @@ public:
     QByteArray stringToSign(const QByteArray &canonicalRequest, const QDateTime &time) const;
     QByteArray signingKey(const QDate &date) const;
 
-    // Codificação de URI da AWS: só A–Z a–z 0–9 - _ . ~ ficam; o resto vira %XX (UTF-8, maiúsculas).
-    static QByteArray uriEncode(const QByteArray &utf8, bool keepSlash);
+    // Codificação de URI da AWS: só A–Z a–z 0–9 - _ . ~ ficam; o resto vira %XX (UTF-8,
+    // maiúsculas). No caminho a barra também fica; num nome ou valor da query, vira %2F.
+    static QByteArray encodePath(const QByteArray &utf8);
+    static QByteArray encodeQueryValue(const QByteArray &utf8);
     static QByteArray canonicalUri(const QUrl &url);
     static QByteArray canonicalQuery(const QUrl &url);
     static QByteArray hostHeader(const QUrl &url);
@@ -61,6 +63,9 @@ public:
     static QByteArray sha256Hex(const QByteArray &data);
 
 private:
+    enum class Slash { Keep, Encode };
+
+    static QByteArray uriEncode(const QByteArray &utf8, Slash slash);
     QByteArray scope(const QDate &date) const;
     static QByteArray signedHeaderNames(const HttpHeaders &headers);
 

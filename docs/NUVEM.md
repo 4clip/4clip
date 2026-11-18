@@ -26,8 +26,12 @@ outro destino ou pedir para não enviar (campo "Destino deste preset").
 - **Retomada:** o arquivo sobe em pedaços de 8 MiB. No S3 é um envio multipart (o Take guarda o
   número do envio e as partes já confirmadas); no Drive é um envio retomável (o Take guarda o
   endereço da sessão). Se a internet cair, o envio tenta de novo depois de 30 s, 2 min, 10 min,
-  30 min e 1 h. Depois de 6 falhas seguidas, o arquivo aparece como **Falhou**, com o motivo e o
-  botão **Tentar de novo**.
+  30 min e 1 h. Depois de 6 falhas seguidas (sem nada avançar entre elas), o arquivo aparece como
+  **Falhou**, com o motivo e o botão **Tentar de novo**. Se o envio avança entre uma queda e outra,
+  a conta recomeça: um arquivo grande numa internet instável não desiste no meio.
+- **Recomeço do zero:** se a sessão de envio sumiu no serviço, ou se a conferência do fim não
+  bate, o arquivo sobe de novo inteiro. Isso acontece no máximo duas vezes (a segunda espera
+  30 s); depois, o arquivo fica como **Falhou**.
 - **Conferência no fim:** cada pedaço vai com a sua soma de verificação. No S3, o Take confere o
   tamanho e o ETag do arquivo pronto; no Drive, o tamanho e o MD5. Só depois disso o arquivo fica
   como **Enviado**.
@@ -38,7 +42,8 @@ outro destino ou pedir para não enviar (campo "Destino deste preset").
   espera; se a transmissão começar no meio de um envio, ele pausa na hora e continua quando ela
   terminar. É o recomendado para quase todas as igrejas.
 - Se desligar essa opção, use um **limite de banda** (em Mbps). Deixe folga: se a sua internet
-  sobe 20 Mbps e a transmissão usa 6, um limite de 5 a 8 Mbps é seguro. Vazio = sem limite.
+  sobe 20 Mbps e a transmissão usa 6, um limite de 5 a 8 Mbps é seguro. Vazio = sem limite. O
+  limite vale a cada instante (o envio sai em blocos pequenos no ritmo escolhido), não só na média.
 - **Pausar envio** (na fila) para tudo até você retomar ou até fechar o Take.
 
 ### Apagar a cópia do computador
@@ -65,7 +70,7 @@ Campos da tela:
 
 | Campo | O que pôr |
 |---|---|
-| Endereço do servidor | Vazio para a Amazon (o Take usa a região). Nos outros serviços, o endereço S3 que eles mostram (tabela abaixo). |
+| Endereço do servidor | Vazio para a Amazon (o Take usa a região). Nos outros serviços, o endereço S3 que eles mostram (tabela abaixo). Sem `https://` na frente, o Take usa https. `http://` só vale para um servidor na rede local (ex.: MinIO). |
 | Balde (bucket) | O nome do balde, criado antes no painel do serviço. |
 | Região | A região do balde. Vazio = `us-east-1`. |
 | Pasta no balde (prefixo) | Onde os arquivos ficam dentro do balde. `{preset}` vira o nome do preset e `{data}` a data da gravação (aaaa-mm-dd). Padrão: `{preset}/{data}`. |

@@ -64,7 +64,7 @@ public:
     // Esquece a conta neste computador (e pede ao Google para revogar o acesso).
     void disconnectAccount();
 
-    QString problem() const override;
+    CloudMessage problem() const override;
     void accessToken(Done done) override;
     void invalidateAccessToken() override { m_expiresAtMs = 0; }
 

@@ -11,9 +11,14 @@
 #include <QTcpSocket>
 #include <QTimeZone>
 #include <QUrl>
+#include <QLocale>
+#include <QSet>
 #include <QUrlQuery>
 
+#include <cstdlib>
+#include <functional>
 #include <memory>
+#include <utility>
 
 namespace take::test {
 
@@ -54,8 +59,17 @@ public:
     int badSignatures = 0;
     int listPageSize = 1000;
     int failPart = 0;      // número da parte que responde 500 (uma vez)
+    QSet<int> failParts;   // cada uma responde 500 uma vez
     int hangPart = 0;      // número da parte que fica sem resposta
     int corruptSizeBy = 0; // o HEAD mente o tamanho (teste da conferência)
+    QByteArray completeErrorCode; // o Complete responde 200 com este <Error> (uma vez)
+    bool denyListParts = false;   // chave só de escrita: ListParts dá 403 AccessDenied
+    bool keepAlive = false;       // conexão continua aberta depois da resposta (como o S3 de verdade)
+    bool holdBucketList = false;  // o GET do balde (testar conexão) espera releaseHeld()
+    bool holdAborts = false;      // o DELETE ?uploadId espera releaseHeld()
+    QDateTime serverNow;          // válido: recusa assinatura com mais de 15 min de diferença
+    qint64 bytesReceived = 0;     // tudo o que chegou pela rede (cabeçalhos e corpos)
+    std::function<void(const Request &)> onRequest; // chamado quando cada pedido chega
 
     FakeS3Server()
     {
@@ -78,6 +92,16 @@ public:
         return found;
     }
     QList<Request> partUploads() const { return requestsOf("PUT", QStringLiteral("partNumber")); }
+    qsizetype heldCount() const { return m_held.size(); }
+    // Responde os pedidos guardados (holdBucketList, holdAborts) cujo cliente ainda espera.
+    void releaseHeld()
+    {
+        const QList<Held> held = std::exchange(m_held, {});
+        for (const Held &each : held) {
+            if (each.socket && each.socket->state() == QAbstractSocket::ConnectedState)
+                write(each.socket, route(each.request), each.request.method == "HEAD");
+        }
+    }
 
 private:
     struct Reply
@@ -93,17 +117,48 @@ private:
         auto buffer = std::make_shared<QByteArray>();
         QObject::connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
         QObject::connect(socket, &QTcpSocket::readyRead, socket, [this, socket, buffer] {
-            buffer->append(socket->readAll());
+            const QByteArray data = socket->readAll();
+            bytesReceived += data.size();
+            buffer->append(data);
             QByteArray target;
             Request request;
             if (!parse(*buffer, request, target))
                 return;
             buffer->clear();
             requests.append(request);
-            const Reply reply = verify(request, target) ? route(request) : Reply {403, error("SignatureDoesNotMatch"), {}, false};
+            if (onRequest)
+                onRequest(request);
+            if (isSkewed(request))
+                return write(socket, {403, error("RequestTimeTooSkewed"), {{"Date", httpDate(serverNow)}}, false}, false);
+            if (!verify(request, target))
+                return write(socket, {403, error("SignatureDoesNotMatch"), {}, false}, request.method == "HEAD");
+            if (isHeld(request))
+                return m_held.append({socket, request});
+            const Reply reply = route(request);
             if (!reply.hang)
                 write(socket, reply, request.method == "HEAD");
         });
+    }
+
+    bool isHeld(const Request &request) const
+    {
+        const bool bucketList = request.method == "GET" && request.key.isEmpty();
+        const bool abort = request.method == "DELETE" && request.query.hasQueryItem(QStringLiteral("uploadId"));
+        return (holdBucketList && bucketList) || (holdAborts && abort);
+    }
+
+    bool isSkewed(const Request &request) const
+    {
+        if (!serverNow.isValid())
+            return false;
+        const QDateTime signedAt = QDateTime::fromString(QString::fromLatin1(request.headers.value("x-amz-date")),
+            u"yyyyMMdd'T'HHmmss'Z'");
+        return std::abs(QDateTime(signedAt.date(), signedAt.time(), QTimeZone::UTC).secsTo(serverNow)) > 15 * 60;
+    }
+
+    static QByteArray httpDate(const QDateTime &time)
+    {
+        return QLocale::c().toString(time.toUTC(), u"ddd, dd MMM yyyy HH:mm:ss 'GMT'").toLatin1();
     }
 
     static bool parse(const QByteArray &data, Request &request, QByteArray &target)
@@ -171,8 +226,12 @@ private:
             return {404, error("NoSuchUpload"), {}, false};
         if (request.method == "PUT")
             return part(request, uploads[uploadId]);
+        if (request.method == "GET" && denyListParts)
+            return {403, error("AccessDenied"), {}, false};
         if (request.method == "GET")
             return listParts(request, uploads[uploadId]);
+        if (request.method == "POST" && !completeErrorCode.isEmpty())
+            return {200, error(std::exchange(completeErrorCode, {})), {}, false};
         if (request.method == "POST")
             return complete(request, uploadId);
         uploads.remove(uploadId);
@@ -193,8 +252,9 @@ private:
         const int number = request.query.queryItemValue(QStringLiteral("partNumber")).toInt();
         if (number == hangPart)
             return {200, {}, {}, true};
-        if (number == failPart) {
-            failPart = 0;
+        if (number == failPart || failParts.remove(number)) {
+            if (number == failPart)
+                failPart = 0;
             return {500, error("InternalError"), {}, false};
         }
         const QByteArray md5 = QCryptographicHash::hash(request.body, QCryptographicHash::Md5);
@@ -261,7 +321,7 @@ private:
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>" + code + "</Code><Message>" + code + "</Message></Error>";
     }
 
-    static void write(QTcpSocket *socket, const Reply &reply, bool head)
+    void write(QTcpSocket *socket, const Reply &reply, bool head) const
     {
         QByteArray response = "HTTP/1.1 " + QByteArray::number(reply.status) + " Status\r\n";
         bool hasLength = false;
@@ -271,14 +331,22 @@ private:
         }
         if (!hasLength)
             response += "Content-Length: " + QByteArray::number(reply.body.size()) + "\r\n";
-        response += "Connection: close\r\n\r\n";
+        response += keepAlive ? "Connection: keep-alive\r\n\r\n" : "Connection: close\r\n\r\n";
         if (!head)
             response += reply.body;
         socket->write(response);
-        socket->disconnectFromHost();
+        if (!keepAlive)
+            socket->disconnectFromHost();
     }
 
+    struct Held
+    {
+        QPointer<QTcpSocket> socket;
+        Request request;
+    };
+
     QTcpServer m_server;
+    QList<Held> m_held;
     int m_nextUpload = 0;
     QHash<QString, QByteArray> m_contentTypes;
 };

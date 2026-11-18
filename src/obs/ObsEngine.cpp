@@ -22,6 +22,9 @@
 
 #include <QStringList>
 
+#include <functional>
+#include <utility>
+
 #include <util/platform.h>
 
 namespace take {
@@ -124,11 +127,12 @@ bool ObsEngine::initialize(QString *error)
         QMetaObject::invokeMethod(
             this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
     });
-    m_obs->recorder = std::make_unique<ObsRecorder>(m_obs->encoders, ObsRecorder::reportingTo(this));
+    createRecorder();
 
     m_obs->streamer = std::make_unique<ObsStreamer>([this](bool active, const QString &failure) {
         QMetaObject::invokeMethod(
-            this, [this, active, failure] { reportStreamingState(active, failure); }, Qt::QueuedConnection);
+            this, [this, active, failure] { reportOutputState(&Engine::streamingStateChanged, active, failure); },
+            Qt::QueuedConnection);
     });
 
     m_obs->iso = std::make_unique<ObsIsoRecorder>(m_obs->encoders, ObsIsoRecorder::reportingTo(this));
@@ -474,11 +478,29 @@ void ObsEngine::finishTransition()
     emit transitionFinished();
 }
 
-void ObsEngine::reportStreamingState(bool active, const QString &error)
+// Gravação do program. Os callbacks chegam em threads da libobs: os sinais saem daqui, na
+// thread do Qt (a parte da gravação dividida, depois da espera que o ObsRecorder pede).
+void ObsEngine::createRecorder()
+{
+    const auto later = [this](std::function<void()> task) {
+        QMetaObject::invokeMethod(this, std::move(task), Qt::QueuedConnection);
+    };
+    ObsRecorder::Callbacks callbacks;
+    callbacks.onState = [=, this](bool on, const QString &error) {
+        later([=, this] { reportOutputState(&Engine::recordingStateChanged, on, error); });
+    };
+    callbacks.onFileClosed = [=, this](const QString &path, int settleMs) {
+        later([=, this] { QTimer::singleShot(settleMs, this, [=, this] { emit recordingFileClosed(path); }); });
+    };
+    m_obs->recorder = std::make_unique<ObsRecorder>(m_obs->encoders, std::move(callbacks));
+}
+
+// Gravação ou transmissão mudou de estado (e, se parou por falha, o motivo vai antes).
+void ObsEngine::reportOutputState(void (Engine::*changed)(bool), bool active, const QString &error)
 {
     if (!error.isEmpty())
         emit errorOccurred(error);
-    emit streamingStateChanged(active);
+    emit (this->*changed)(active);
 }
 
 void ObsEngine::publishStats()

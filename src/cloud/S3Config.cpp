@@ -1,6 +1,7 @@
 #include "S3Config.h"
 
 #include <QCoreApplication>
+#include <QHostAddress>
 
 namespace take {
 
@@ -17,6 +18,22 @@ const QString DefaultRegion = QStringLiteral("us-east-1");
 QString tr(const char *text)
 {
     return QCoreApplication::translate("S3Config", text);
+}
+
+CloudMessage message(const char *text)
+{
+    return CloudMessage::of("S3Config", text);
+}
+
+// http só sai da rede da igreja se o servidor estiver nela (MinIO local): na internet, as
+// gravações e os pedidos assinados iriam em texto claro.
+bool isLocalHost(const QString &host)
+{
+    const QHostAddress address(host);
+    if (address.isNull())
+        return host == u"localhost" || host.endsWith(QLatin1String(".localhost"))
+            || host.endsWith(QLatin1String(".local"));
+    return address.isLoopback() || address.isPrivateUse() || address.isLinkLocal() || address.isUniqueLocalUnicast();
 }
 
 bool isAwsHost(const QString &host)
@@ -61,7 +78,9 @@ QUrl S3Config::endpointUrl() const
     const QString text = endpoint.trimmed();
     if (text.isEmpty())
         return QUrl(QStringLiteral("https://s3.%1.amazonaws.com").arg(effectiveRegion()));
-    const QUrl url = QUrl::fromUserInput(text);
+    // Sem esquema (como o B2, o R2 e o Wasabi mostram o endereço), https: nunca http sozinho.
+    const QString withScheme = text.contains(QLatin1String("://")) ? text : QStringLiteral("https://") + text;
+    const QUrl url = QUrl::fromUserInput(withScheme);
     return url.adjusted(QUrl::RemovePath | QUrl::RemoveQuery | QUrl::RemoveFragment | QUrl::RemoveUserInfo);
 }
 
@@ -97,15 +116,17 @@ QString S3Config::objectKey(const QString &fileName, const QString &presetName, 
     return cleanPath(folder + QLatin1Char('/') + fileName);
 }
 
-QString S3Config::problem() const
+CloudMessage S3Config::problem() const
 {
-    if (bucket.trimmed().isEmpty())
-        return tr("Informe o balde (bucket).");
-    if (accessKey.trimmed().isEmpty() || secretKey.isEmpty())
-        return tr("Informe a chave de acesso e o segredo.");
     const QUrl url = endpointUrl();
     if (!url.isValid() || url.host().isEmpty() || (url.scheme() != u"https" && url.scheme() != u"http"))
-        return tr("Endereço do servidor inválido.");
+        return message(QT_TRANSLATE_NOOP("S3Config", "Endereço do servidor inválido."));
+    if (url.scheme() == u"http" && !isLocalHost(url.host()))
+        return message(QT_TRANSLATE_NOOP("S3Config", "O endereço usa http, sem criptografia. Use https (http só para um servidor na rede local)."));
+    if (bucket.trimmed().isEmpty())
+        return message(QT_TRANSLATE_NOOP("S3Config", "Informe o balde (bucket)."));
+    if (accessKey.trimmed().isEmpty() || secretKey.isEmpty())
+        return message(QT_TRANSLATE_NOOP("S3Config", "Informe a chave de acesso e o segredo."));
     return {};
 }
 

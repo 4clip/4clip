@@ -23,8 +23,10 @@ CloudResult failureOf(const DriveResponse &response)
     if (response.hasTokenFailure())
         return CloudResult::failure(response.token.status, response.token.error);
     if (response.status == 0)
-        return CloudResult::failure(CloudResult::Status::Retry, DriveFolders::tr("Sem conexão com o Google Drive: %1").arg(response.networkError));
-    return CloudResult::failure(CloudResult::Status::Failed, DriveFolders::tr("O Google Drive respondeu %1.").arg(response.status));
+        return CloudResult::failure(CloudResult::Status::Retry, CloudMessage::of("DriveFolders",
+            QT_TRANSLATE_NOOP("DriveFolders", "Sem conexão com o Google Drive: %1"), {response.networkError}));
+    return CloudResult::failure(CloudResult::Status::Failed, CloudMessage::of("DriveFolders",
+        QT_TRANSLATE_NOOP("DriveFolders", "O Google Drive respondeu %1."), {QString::number(response.status)}));
 }
 
 } // namespace
@@ -32,7 +34,7 @@ CloudResult failureOf(const DriveResponse &response)
 DriveFolders::DriveFolders(QNetworkAccessManager *network, AccessTokenSource *tokens, const GoogleEndpoints &endpoints,
     QObject *parent)
     : QObject(parent)
-    , m_client(network, tokens)
+    , m_client({network, tokens, nullptr, nullptr})
     , m_api(endpoints.api)
 { }
 

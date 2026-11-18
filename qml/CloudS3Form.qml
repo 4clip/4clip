@@ -9,7 +9,7 @@ import TakeUi
 ColumnLayout {
     id: form
 
-    required property CloudUploadController cloud
+    required property CloudSettingsController cloud
     readonly property var s3: cloud.settings.s3 || ({})
 
     spacing: 12

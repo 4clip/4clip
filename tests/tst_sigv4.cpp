@@ -111,9 +111,9 @@ private slots:
 
     void encodesKeysWithSpacesAndAccents()
     {
-        QCOMPARE(SigV4Signer::uriEncode(QStringLiteral("Evento de domingo/Gravação 1~a$.mp4").toUtf8(), true),
+        QCOMPARE(SigV4Signer::encodePath(QStringLiteral("Evento de domingo/Gravação 1~a$.mp4").toUtf8()),
             QByteArray("Evento%20de%20domingo/Grava%C3%A7%C3%A3o%201~a%24.mp4"));
-        QCOMPARE(SigV4Signer::uriEncode("a/b+c=d", false), QByteArray("a%2Fb%2Bc%3Dd"));
+        QCOMPARE(SigV4Signer::encodeQueryValue("a/b+c=d"), QByteArray("a%2Fb%2Bc%3Dd"));
         const QUrl url(QStringLiteral("http://127.0.0.1:9000/balde/Evento de domingo/Gravação 1.mp4?uploadId=a%2Bb"));
         QCOMPARE(SigV4Signer::canonicalUri(url), QByteArray("/balde/Evento%20de%20domingo/Grava%C3%A7%C3%A3o%201.mp4"));
         QCOMPARE(SigV4Signer::canonicalQuery(url), QByteArray("uploadId=a%2Bb"));

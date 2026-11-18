@@ -14,7 +14,8 @@ namespace take {
 // Destino Google Drive com envio resumable: abre a sessão (POST uploadType=resumable), envia
 // pedaços múltiplos de 256 KiB (PUT com Content-Range; 308 + Range diz o que chegou), retoma
 // perguntando "bytes */total" e recomeça quando a sessão expira. No fim confere tamanho e
-// md5Checksum do arquivo criado contra o MD5 local, e devolve o webViewLink.
+// md5Checksum do arquivo criado contra o MD5 local, e devolve o webViewLink. cancel() só derruba
+// o envio; testar conexão e desistir de uma sessão seguem.
 class DriveDestination : public QObject, public CloudDestination
 {
     Q_OBJECT
@@ -34,6 +35,8 @@ public:
         QNetworkAccessManager *network = nullptr;
         AccessTokenSource *tokens = nullptr;
         GoogleEndpoints endpoints;
+        CloudClock *clock = nullptr;         // com o limiter: ritmo do envio
+        BandwidthLimiter *limiter = nullptr; // vazio: sem limite
         Options options {};
     };
 
@@ -53,7 +56,7 @@ public:
     void cancel() override;
 
 private:
-    QString problem() const;
+    CloudMessage problem() const;
     QUrl apiUrl(const QString &path, const QString &fields) const;
     void queryStatus(const DriveUploadState &state, Done done);
     void verify(const UploadSource &source, const QString &fileId, Done done);

@@ -15,7 +15,7 @@ UploadDispatcher::UploadDispatcher(const Dependencies &dependencies, QObject *pa
     , m_queue(dependencies.queue)
     , m_gate(dependencies.gate)
     , m_clock(dependencies.clock)
-    , m_runner(dependencies.clock, dependencies.limiter, this)
+    , m_runner(this)
 {
     connect(m_gate, &UploadGate::changed, this, &UploadDispatcher::onGateChanged);
     connect(&m_runner, &UploadRunner::progressed, this, &UploadDispatcher::onProgress);
@@ -36,11 +36,12 @@ void UploadDispatcher::kick()
         return scheduleWakeUp();
     CloudDestination *destination = m_destinations.value(job->destinationId);
     if (!destination) {
-        markFailed(*job, tr("Destino de nuvem desconhecido: %1.").arg(job->destinationId));
+        markFailed(*job, CloudMessage::of("UploadDispatcher",
+            QT_TRANSLATE_NOOP("UploadDispatcher", "Destino de nuvem desconhecido: %1."), {job->destinationId}));
         return kickLater();
     }
     job->state = UploadJob::State::Uploading;
-    job->error.clear();
+    job->error = {};
     m_queue->update(*job);
     m_runner.start(*job, destination);
 }
@@ -52,8 +53,9 @@ void UploadDispatcher::retry(const QString &jobId)
         return;
     job->state = job->bytesSent > 0 ? UploadJob::State::Paused : UploadJob::State::Pending;
     job->attempts = 0;
+    job->restarts = 0;
     job->nextAttemptAt = {};
-    job->error.clear();
+    job->error = {};
     m_queue->update(*job);
     kick();
 }
@@ -92,18 +94,25 @@ void UploadDispatcher::pauseCurrent()
 void UploadDispatcher::onProgress(UploadJob job)
 {
     job.state = UploadJob::State::Uploading;
+    // O provedor confirmou mais bytes: as falhas de antes não eram seguidas.
+    const std::optional<UploadJob> before = m_queue->job(job.id);
+    if (before && job.bytesSent > before->bytesSent) {
+        job.attempts = 0;
+        job.nextAttemptAt = {};
+    }
     m_queue->update(job);
 }
 
 void UploadDispatcher::onFinished(UploadJob job, const CloudResult &result)
 {
+    // As contas de tentativas são daqui: a cópia do envio é de quando ele começou.
+    if (const std::optional<UploadJob> stored = m_queue->job(job.id)) {
+        job.attempts = stored->attempts;
+        job.restarts = stored->restarts;
+    }
     switch (result.status) {
     case CloudResult::Status::Ok: markUploaded(job, result.location); break;
-    case CloudResult::Status::Restart:
-        job.resumeState = {};
-        job.bytesSent = 0;
-        scheduleRetry(job, result);
-        break;
+    case CloudResult::Status::Restart: scheduleRestart(job, result); break;
     case CloudResult::Status::Retry: scheduleRetry(job, result); break;
     case CloudResult::Status::Failed: markFailed(job, result.error); break;
     case CloudResult::Status::Cancelled:
@@ -121,27 +130,44 @@ void UploadDispatcher::markUploaded(UploadJob &job, const CloudLocation &locatio
     job.confirmedAt = m_clock->now();
     job.bytesSent = job.size;
     job.attempts = 0;
+    job.restarts = 0;
     job.nextAttemptAt = {};
-    job.error.clear();
+    job.error = {};
     m_queue->update(job);
     qCInfo(lcCloud) << "Enviado:" << job.filePath << "→" << location.container << location.path;
     emit uploaded(job);
 }
 
+// Falha passageira: espera para não insistir à toa e continua de onde parou.
 void UploadDispatcher::scheduleRetry(UploadJob &job, const CloudResult &result)
 {
     ++job.attempts;
     if (job.attempts >= UploadJob::MaxAutomaticAttempts)
         return markFailed(job, result.error);
+    waitFor(job, result, UploadJob::retryDelayMs(job.attempts));
+}
+
+// Recomeço do zero (o arquivo inteiro de novo). O primeiro vai na hora (a sessão expirou); o
+// segundo espera, e passar de MaxAutomaticRestarts é falha: a divergência não passa sozinha.
+void UploadDispatcher::scheduleRestart(UploadJob &job, const CloudResult &result)
+{
+    job.resumeState = {};
+    job.bytesSent = 0;
+    ++job.restarts;
+    if (job.restarts > UploadJob::MaxAutomaticRestarts)
+        return markFailed(job, result.error);
+    waitFor(job, result, job.restarts > 1 ? UploadJob::retryDelayMs(job.restarts - 1) : 0);
+}
+
+void UploadDispatcher::waitFor(UploadJob &job, const CloudResult &result, qint64 delayMs)
+{
     job.state = job.bytesSent > 0 ? UploadJob::State::Paused : UploadJob::State::Pending;
     job.error = result.error;
-    // A sessão que sumiu recomeça na hora; falha de rede espera para não insistir à toa.
-    const bool waits = result.status == CloudResult::Status::Retry;
-    job.nextAttemptAt = waits ? m_clock->now().addMSecs(UploadJob::retryDelayMs(job.attempts)) : QDateTime();
+    job.nextAttemptAt = delayMs > 0 ? m_clock->now().addMSecs(delayMs) : QDateTime();
     m_queue->update(job);
 }
 
-void UploadDispatcher::markFailed(UploadJob &job, const QString &error)
+void UploadDispatcher::markFailed(UploadJob &job, const CloudMessage &error)
 {
     job.state = UploadJob::State::Failed;
     job.error = error;
@@ -156,7 +182,10 @@ void UploadDispatcher::scheduleWakeUp()
     if (!next.isValid() || next == m_wakeUpAt)
         return;
     m_wakeUpAt = next;
-    m_clock->schedule(std::max<qint64>(0, m_clock->now().msecsTo(next)), this, [this] { kick(); });
+    m_clock->schedule(std::max<qint64>(0, m_clock->now().msecsTo(next)), this, [this] {
+        m_wakeUpAt = {};
+        kick();
+    });
 }
 
 void UploadDispatcher::kickLater()

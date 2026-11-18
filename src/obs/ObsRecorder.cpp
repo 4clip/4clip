@@ -4,7 +4,7 @@
 #include "ObsProgramEncoders.h"
 
 #include <QCoreApplication>
-#include <QTimer>
+#include <QFileInfo>
 
 #include <utility>
 
@@ -30,27 +30,6 @@ QString tr(const char *text)
 }
 
 } // namespace
-
-ObsRecorder::Callbacks ObsRecorder::reportingTo(Engine *engine)
-{
-    Callbacks callbacks;
-    callbacks.onState = [engine](bool active, const QString &failure) {
-        QMetaObject::invokeMethod(engine, [engine, active, failure] {
-            if (!failure.isEmpty())
-                emit engine->errorOccurred(failure);
-            emit engine->recordingStateChanged(active);
-        }, Qt::QueuedConnection);
-    };
-    callbacks.onPartClosed = [engine](const QString &path) {
-        QMetaObject::invokeMethod(engine, [engine, path] {
-            QTimer::singleShot(PartSettleMs, engine, [engine, path] { emit engine->recordingFileClosed(path); });
-        }, Qt::QueuedConnection);
-    };
-    callbacks.onLastClosed = [engine](const QString &path) {
-        QMetaObject::invokeMethod(engine, [engine, path] { emit engine->recordingFileClosed(path); }, Qt::QueuedConnection);
-    };
-    return callbacks;
-}
 
 ObsRecorder::ObsRecorder(ObsProgramEncoders &encoders, Callbacks callbacks)
     : m_encoders(encoders)
@@ -156,8 +135,8 @@ void ObsRecorder::onStopped(void *data, calldata_t *params)
     const long long code = calldata_int(params, "code");
     const QString error = code == OBS_OUTPUT_SUCCESS ? QString() : tr("A gravação parou com erro (código %1).").arg(code);
     const QString last = recorder->takeCurrentFile({});
-    if (error.isEmpty() && !last.isEmpty())
-        recorder->m_callbacks.onLastClosed(last);
+    if (!last.isEmpty() && (error.isEmpty() || QFileInfo(last).size() > 0))
+        recorder->m_callbacks.onFileClosed(last, 0);
     recorder->m_callbacks.onState(false, error);
 }
 
@@ -168,7 +147,7 @@ void ObsRecorder::onFileChanged(void *data, calldata_t *params)
     const char *next = calldata_string(params, "next_file");
     const QString closed = recorder->takeCurrentFile(next ? QString::fromUtf8(next) : QString());
     if (!closed.isEmpty())
-        recorder->m_callbacks.onPartClosed(closed);
+        recorder->m_callbacks.onFileClosed(closed, PartSettleMs);
 }
 
 bool ObsRecorder::prepareEncoders(const RecordingTarget &target, QString *error)

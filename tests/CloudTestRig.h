@@ -1,9 +1,11 @@
 #pragma once
 
 #include "CloudClock.h"
+#include "CloudSettingsController.h"
 #include "CloudUploadController.h"
 #include "FakeS3Server.h"
 #include "MemorySecretStore.h"
+#include "UploadQueueStore.h"
 
 #include <QFile>
 #include <QNetworkAccessManager>
@@ -19,12 +21,14 @@
 namespace take::test {
 
 // Relógio do envio sem esperar de verdade: espera zero roda no laço de eventos; as outras
-// ficam guardadas até advance().
+// ficam guardadas até advance(). `earlyMs` faz cada espera disparar antes da hora, como o
+// QTimer "coarse" do sistema (até 5% antes) ou um ajuste do relógio de parede.
 class FakeCloudClock final : public CloudClock
 {
 public:
     QDateTime current {QDate(2026, 11, 15), QTime(10, 0)};
     qint64 monotonic = 0;
+    qint64 earlyMs = 0;
 
     QDateTime now() const override { return current; }
     qint64 monotonicMs() const override { return monotonic; }
@@ -34,7 +38,7 @@ public:
             QTimer::singleShot(0, context, std::move(task));
             return;
         }
-        m_tasks.append({monotonic + delayMs, context, std::move(task)});
+        m_tasks.append({monotonic + std::max<qint64>(1, delayMs - earlyMs), context, std::move(task)});
     }
     void advance(qint64 ms)
     {
@@ -76,7 +80,8 @@ struct CloudRig
     MemorySecretStore secrets;
     std::unique_ptr<QSettings> settings {
         std::make_unique<QSettings>(dir.filePath(QStringLiteral("settings.ini")), QSettings::IniFormat)};
-    std::unique_ptr<CloudUploadController> controller;
+    std::unique_ptr<CloudSettingsController> setup; // App.cloudSettings
+    std::unique_ptr<CloudUploadController> controller; // App.cloudUpload
 
     QString queueFile() const { return dir.filePath(QStringLiteral("fila/uploads.json")); }
 
@@ -93,16 +98,30 @@ struct CloudRig
 
     void createController()
     {
+        closeApp();
         // Sem client ID do Google e com os endereços dele num lugar fechado: nada sai daqui.
         const QUrl closed(QStringLiteral("http://127.0.0.1:9"));
-        controller = std::make_unique<CloudUploadController>(CloudUploadController::Dependencies {settings.get(),
-            &secrets, &network, &clock, queueFile(), {PartSize}, {}, {closed, closed, closed, closed, closed}, {}, {}});
+        setup = std::make_unique<CloudSettingsController>(CloudSettingsController::Dependencies {settings.get(),
+            &secrets, &network, &clock, {PartSize}, {}, {closed, closed, closed, closed, closed}, {}, {}});
+        controller = std::make_unique<CloudUploadController>(CloudUploadController::Dependencies {setup.get(), &clock, queueFile()});
+    }
+
+    // Fechar o Take: a fila primeiro, depois as opções.
+    void closeApp()
+    {
+        controller.reset();
+        setup.reset();
     }
 
     void configure(const CloudSettings &cloud)
     {
-        controller->setS3Secret(server.secret);
-        controller->setSettings(cloud);
+        setup->saveS3Secret(server.secret);
+        setup->setSettings(cloud);
+    }
+
+    bool enqueue(const QString &path, UploadJob::Kind kind, const QString &preset) const
+    {
+        return controller->enqueue({path, kind, preset, {}});
     }
 
     // Arquivo com bytes que mudam a cada posição (partes trocadas não passariam).
@@ -124,7 +143,9 @@ struct CloudRig
         return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
     }
 
-    UploadJob onlyJob() const { return controller->queue()->jobs().value(0); }
+    // A fila como ficou gravada no disco (a fila grava a cada mudança).
+    QList<UploadJob> jobs() const { return UploadQueueStore(queueFile()).load(); }
+    UploadJob onlyJob() const { return jobs().value(0); }
 };
 
 } // namespace take::test

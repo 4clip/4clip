@@ -2,7 +2,6 @@
 
 #include <QJsonObject>
 #include <QObject>
-#include <QPointer>
 
 namespace take {
 
@@ -24,11 +23,6 @@ public:
 
 signals:
     void occurred(const QString &event, const QJsonObject &data);
-
-private:
-    void publish(const QString &event, const QString &jobId);
-
-    QPointer<CloudUploadController> m_cloud;
 };
 
 } // namespace take

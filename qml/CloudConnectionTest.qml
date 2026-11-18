@@ -4,11 +4,12 @@ import QtQuick.Layouts
 import TakeUi
 
 // "Testar conexão": confere o destino escolhido (credenciais, balde ou pasta) sem enviar nada
-// de gravação. A resposta chega por App.cloudUpload.connectionTested; aqui só fica a última.
+// de gravação. A resposta chega por App.cloudSettings.connectionTested; aqui só fica a última,
+// que some quando o destino muda.
 RowLayout {
     id: test
 
-    required property CloudUploadController cloud
+    required property CloudSettingsController cloud
     // Última resposta (texto do C++, já traduzido) e se deu certo.
     property string result: ""
     property bool ok: false
@@ -21,14 +22,18 @@ RowLayout {
             test.ok = ok
             test.result = message
         }
-        function onSettingsChanged() { test.result = "" }
+        function onDestinationChanged() { test.result = "" }
     }
 
     TButton {
         implicitHeight: 36
         text: test.cloud.testing ? qsTr("Testando…") : qsTr("Testar conexão")
-        enabled: !test.cloud.testing
+        // Drive sem client ID nesta versão: não há o que testar (o motivo aparece na conta).
+        enabled: !test.cloud.testing && (test.cloud.settings.destination !== "drive" || test.cloud.google.available)
         onClicked: {
+            // O botão não pega foco no clique: tirar o foco do campo em edição confirma o valor
+            // digitado (editingFinished) antes do teste.
+            forceActiveFocus()
             test.result = ""
             test.cloud.testConnection()
         }

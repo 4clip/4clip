@@ -1,6 +1,7 @@
 #pragma once
 
-#include <QCoreApplication>
+#include "CloudMessage.h"
+
 #include <QString>
 #include <QUrl>
 
@@ -25,15 +26,12 @@ struct GoogleEndpoints
 // quem protege a conta é o PKCE.
 struct GoogleAppCredentials
 {
-    Q_DECLARE_TR_FUNCTIONS(GoogleAppCredentials)
-
-public:
     QString clientId;
     QString clientSecret;
 
     bool isConfigured() const { return !clientId.isEmpty(); }
     // Por que o Google Drive não aparece ligado; vazio quando está configurado.
-    QString problem() const;
+    CloudMessage problem() const;
 
     static GoogleAppCredentials fromBuild();
 };

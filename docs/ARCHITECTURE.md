@@ -297,16 +297,26 @@ A gravação continua no disco local; o envio vem depois, de um arquivo fechado 
 
 - `CloudDestination`: interface do provedor (abrir sessão, retomar a partir de um estado JSON
   salvo, enviar um pedaço num offset, concluir conferindo a integridade, desistir, testar a
-  conexão, cancelar o pedido em andamento). Respostas `CloudResult`: Ok, Retry (passageiro),
-  Restart (sessão sumiu no provedor), Failed, Cancelled. Provedor novo = uma classe nova
-  registrada no `UploadDispatcher`.
+  conexão, cancelar o envio em andamento). Respostas `CloudResult`: Ok, Retry (passageiro),
+  Restart (sessão sumiu no provedor ou a conferência não bateu: recomeça do zero), Failed,
+  Cancelled. Provedor novo = uma classe nova devolvida por `CloudSettingsController::destinations`.
+  Os pedidos têm uma `RequestLane`: `cancel()` (pausa) só derruba os de Transfer, os do arquivo
+  que sobe; testar conexão e desistir de um envio (Control) seguem até o fim.
+- Erros para o operador são `CloudMessage` (contexto e texto-fonte do `tr()` mais os valores):
+  a fila guarda assim, e o texto sai no idioma atual só ao mostrar (`UploadQueueModel::retranslate`
+  avisa só o papel do erro). Quem cria marca o texto com `QT_TRANSLATE_NOOP`.
 - S3: `SigV4Signer` (assinatura AWS SigV4 feita à mão, pura, testada contra os exemplos publicados
   pela AWS), `S3Config` (endpoint, balde, região, prefixo com `{preset}`/`{data}`, endereço no
   caminho ou no nome do servidor, automático), `S3Client` (pedidos assinados pelo
   `QNetworkAccessManager` injetado), `S3Xml`, `S3UploadState` (chave, uploadId, partes) e
   `S3Destination`: sempre multipart (partes de 8 MiB; mínimo 5 MiB do S3), `Content-MD5` e
   SHA-256 por parte, retomada por ListParts (o servidor manda: só as partes contíguas do tamanho
-  certo valem), CompleteMultipartUpload e HEAD no fim conferindo tamanho e ETag.
+  certo valem; chave só de escrita, com 403 no ListParts, segue com as partes guardadas e, se o
+  Complete recusar com InvalidPart, recomeça), CompleteMultipartUpload e HEAD no fim conferindo
+  tamanho e ETag. Endereço sem esquema é https; http só para servidor na rede local (loopback,
+  rede privada, `.local`). Erros passageiros vêm também no corpo XML, em qualquer status
+  (InternalError, SlowDown, ServiceUnavailable, RequestTimeout); RequestTimeTooSkewed faz o
+  `S3Client` assinar com a hora do servidor (cabeçalho Date) e tentar de novo.
 - Google Drive: `GoogleApp` (`GoogleEndpoints`, injetáveis; `GoogleAppCredentials`: client ID da
   opção de build `TAKE_GOOGLE_CLIENT_ID`/`TAKE_GOOGLE_CLIENT_SECRET` ou das variáveis de ambiente de
   mesmo nome, que vencem; sem ele o Drive fica indisponível com o motivo), `DriveAuth` (OAuth 2.0 de
@@ -325,42 +335,56 @@ A gravação continua no disco local; o envio vem depois, de um arquivo fechado 
   confirmou) e `UploadQueue`, gravada a cada mudança por `UploadQueueStore` (JSON com
   `QSaveFile`, sem segredos). O que enviava quando o app fechou volta como pausado e retoma.
 - `UploadRunner` leva um arquivo até o provedor: `FileChunkReader` lê cada pedaço e calcula MD5 e
-  SHA-256 no QThreadPool (QtConcurrent), `BandwidthLimiter` (token bucket, relógio injetável,
-  0 = sem limite) diz quanto esperar e a espera é agendada, nunca bloqueada. O limite vale por
-  pedaço (média), não dentro de um pedido.
+  SHA-256 no QThreadPool (QtConcurrent) e, antes de concluir, confere de novo tamanho e data do
+  arquivo local: se a gravação ainda escrevia o fim dele, desiste da sessão e recomeça com o
+  tamanho novo. O limite de banda vale no fio: o corpo dos pedidos de Transfer é um `PacedBody`
+  (QIODevice que o Qt lê aos poucos; cada bloco de 16 KiB espera a vez no `BandwidthLimiter`,
+  token bucket com 1 s de folga e relógio injetável, 0 = sem limite). Nada bloqueia: a espera é
+  agendada no `CloudClock` e a leitura devolve 0 até o readyRead.
 - `UploadDispatcher`: um envio por vez, novas tentativas com espera crescente (30 s, 2 min,
-  10 min, 30 min, 1 h; depois de 6 falhas, falhou), recomeço quando a sessão some, arquivo que
-  sumiu vira falha clara, "tentar de novo" e remover (desiste da sessão no provedor).
+  10 min, 30 min, 1 h; 6 falhas seguidas e falhou; o envio que avança entre uma falha e outra zera
+  a conta), recomeços do zero contados à parte (o primeiro na hora, o segundo espera; depois de 2,
+  falhou: cada um reenvia o arquivo inteiro), arquivo que sumiu vira falha clara, "tentar de
+  novo" e remover (desiste da sessão no provedor). A espera que dispara antes da hora (timer
+  "coarse", ajuste do relógio) é agendada de novo.
 - `UploadGate`: envio ligado e, com "enviar só quando a transmissão parar" (padrão ligado),
   nenhuma transmissão no ar. A transmissão que começa no meio pausa o envio na hora (o pedido em
   andamento é abortado) e ele retoma de onde parou quando ela termina.
 - `LocalCleanup`: apaga a cópia local só depois de confirmada e só com "apagar local após N dias"
   ligado (padrão: nunca), contando da confirmação.
 - `CloudSettings`/`CloudSettingsStore`: opções deste computador no QSettings (`cloud/…`), o
-  segredo do S3 no `SecretStore` (`cloud/s3/secret`). `CloudUploadController` compõe tudo e recebe
-  as gravações fechadas (`enqueue`) e o estado da transmissão (`setStreaming`); `CloudClock` é o
-  relógio e a agenda injetáveis. Testes: `tst_sigv4`, `tst_s3upload` e `tst_cloudupload` (S3 falso
-  em 127.0.0.1, `tests/FakeS3Server.h`), `tst_driveupload` (Google falso em 127.0.0.1, OAuth e
-  Drive, `tests/FakeGoogleServer.h`), `tst_uploadqueue`, `tst_bandwidthlimiter`.
+  segredo do S3 no `SecretStore` (`cloud/s3/secret`). Dois controladores: `CloudSettingsController`
+  (`App.cloudSettings`) guarda e aplica as opções e monta os destinos (S3, Drive com a conta do
+  Google) e o limite de banda deles; `CloudUploadController` (`App.cloudUpload`) é a fila: recebe
+  as gravações fechadas (`enqueue`) e o estado da transmissão (`setStreaming`), sobe pelo
+  `UploadDispatcher` e apaga as cópias vencidas. `CloudClock` é o relógio e a agenda injetáveis.
+  Testes: `tst_sigv4`, `tst_s3config`, `tst_s3upload` e `tst_cloudupload` (S3 falso em 127.0.0.1,
+  `tests/FakeS3Server.h`), `tst_cloudsettings`, `tst_driveupload` (Google falso em 127.0.0.1, OAuth e Drive,
+  `tests/FakeGoogleServer.h`), `tst_uploadqueue`, `tst_bandwidthlimiter`.
 - Ligação com o resto do Take: o motor avisa `Engine::recordingFileClosed(path)` para cada parte
-  que a gravação dividida fecha e para o último arquivo ao parar sem erro (no `ObsRecorder`, o
-  sinal `file_changed` da `ffmpeg_muxer`, calldata `next_file`: o anterior é o que fechou; o
-  `ObsEngine` espera 3 s antes de avisar a parte, porque o ffmpeg-mux ainda termina de escrevê-la).
+  que a gravação dividida fecha e para o último arquivo ao parar (também quando para com erro, se o
+  arquivo ficou no disco com conteúdo, como o MultiCorder faz com as faixas ISO). No `ObsRecorder`
+  vem do sinal `file_changed` da `ffmpeg_muxer` (calldata `next_file`: o anterior é o que fechou) e
+  do `stop`; ele só tem os callbacks da libobs, e o `ObsEngine` emite os sinais na thread do Qt,
+  esperando `ObsRecorder::PartSettleMs` (3 s) antes de avisar a parte, porque o ffmpeg-mux ainda
+  termina de escrevê-la (se ainda assim o arquivo crescer, o `UploadRunner` recomeça).
   O `MultiCorderController` avisa `recorded(paths)` ao parar. `CloudUploadFeed`
   (`src/controllers`) leva essas gravações, os replays salvos (`replaySaved`) e o estado da
   transmissão (`OutputController::streaming`) ao `CloudUploadController`, com o preset aberto e o
   destino que ele escolheu (`RecordingSettings::cloudDestination`: vazio = o deste computador,
   `s3`, `drive` ou `none`; presets antigos não têm o campo). Só entra na fila o que o envio
   ligado aceita (program sempre; ISO e replay pelas opções) e com o destino pronto.
-- Tela (`App.cloudUpload`): `settings`/`update(fields)` (`CloudSettings::toMap`/`withFields`),
-  `saveS3Secret`, `testConnection` (+ `testing`, `connectionTested`), `status` (ready, disabled,
-  streaming, paused), `pause`/`resume` do operador (`UploadGate::Reason::Paused`),
-  `chooseDriveFolder`, `retry`/`remove`, `destinationProblem`; `uploads` é o `UploadQueueModel`
-  (`dataChanged` só com os papéis que mudaram) e `google` o `GoogleAccountController` (conectar,
-  desconectar, listar e criar pastas; pasta criada vira o destino). Avisos: `notice` vai para
-  `App.notice` (enviado ou desistiu); webhooks `recording.uploaded` (arquivo, tipo, preset,
-  tamanho, provedor e balde/chave do S3 ou pasta/id/link do Drive) e `recording.upload_failed`
-  (com o erro), por `CloudWebhookEvents`. A fila fica em `AppData/cloud/uploads.json` (com
+- Tela: `App.cloudSettings` tem `settings`/`update(fields)` (`CloudSettings::toMap`/`withFields`),
+  `saveS3Secret`/`hasS3Secret`, `destinationProblems` (o que falta em cada destino, também para o
+  destino escolhido pelo preset), `testConnection` (+ `testing`, `connectionTested`; o resultado
+  some com `destinationChanged`), `chooseDriveFolder` e `google`, o `GoogleAccountController`
+  (conectar, desconectar, listar e criar pastas; pasta criada vira o destino). `App.cloudUpload`
+  tem `status` (ready, disabled, streaming, paused), `paused` e `pause`/`resume` do operador
+  (`UploadGate::Reason::Paused`), `retry`/`remove` e `uploads`, o `UploadQueueModel`
+  (`dataChanged` só com os papéis que mudaram; link só no Drive, o S3 é privado). Avisos: `notice`
+  vai para `App.notice` (enviado ou desistiu); `uploaded(job)`/`uploadFailed(job)` levam aos
+  webhooks `recording.uploaded` (arquivo, tipo, preset, tamanho, provedor e balde/chave do S3 ou
+  pasta/id/link do Drive) e `recording.upload_failed` (com o erro), por `CloudWebhookEvents`. A fila fica em `AppData/cloud/uploads.json` (com
   `TAKE_SETTINGS`, numa pasta ao lado do .ini) e continua ao abrir. Teste: `tst_cloudfeed`.
 - Tela: três cartões em Configurações › Gravação (`qml/RecordingPage.qml`), sem regra no QML.
   `RecordingCloudCard` liga o envio, escolhe o destino (`CloudS3Form` com `CloudSecretField`;

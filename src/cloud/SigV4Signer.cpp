@@ -95,12 +95,22 @@ QByteArray SigV4Signer::signingKey(const QDate &date) const
     return hmac(serviceKey, "aws4_request");
 }
 
-QByteArray SigV4Signer::uriEncode(const QByteArray &utf8, bool keepSlash)
+QByteArray SigV4Signer::encodePath(const QByteArray &utf8)
+{
+    return uriEncode(utf8, Slash::Keep);
+}
+
+QByteArray SigV4Signer::encodeQueryValue(const QByteArray &utf8)
+{
+    return uriEncode(utf8, Slash::Encode);
+}
+
+QByteArray SigV4Signer::uriEncode(const QByteArray &utf8, Slash slash)
 {
     QByteArray encoded;
     encoded.reserve(utf8.size() * 3);
     for (const char c : utf8) {
-        if (isUnreserved(c) || (keepSlash && c == '/')) {
+        if (isUnreserved(c) || (slash == Slash::Keep && c == '/')) {
             encoded += c;
             continue;
         }
@@ -115,7 +125,7 @@ QByteArray SigV4Signer::uriEncode(const QByteArray &utf8, bool keepSlash)
 QByteArray SigV4Signer::canonicalUri(const QUrl &url)
 {
     const QByteArray path = QByteArray::fromPercentEncoding(url.path(QUrl::FullyEncoded).toLatin1());
-    return path.isEmpty() ? QByteArrayLiteral("/") : uriEncode(path, true);
+    return path.isEmpty() ? QByteArrayLiteral("/") : encodePath(path);
 }
 
 QByteArray SigV4Signer::canonicalQuery(const QUrl &url)
@@ -128,7 +138,7 @@ QByteArray SigV4Signer::canonicalQuery(const QUrl &url)
         const qsizetype equals = part.indexOf('=');
         const QByteArray name = QByteArray::fromPercentEncoding(equals < 0 ? part : part.left(equals));
         const QByteArray value = equals < 0 ? QByteArray() : QByteArray::fromPercentEncoding(part.mid(equals + 1));
-        pairs.append({uriEncode(name, false), uriEncode(value, false)});
+        pairs.append({encodeQueryValue(name), encodeQueryValue(value)});
     }
     std::sort(pairs.begin(), pairs.end());
     QByteArrayList joined;

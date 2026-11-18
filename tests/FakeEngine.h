@@ -2,6 +2,7 @@
 
 #include "Engine.h"
 
+#include <QFileInfo>
 #include <QHash>
 #include <QList>
 #include <QPair>
@@ -70,6 +71,16 @@ public:
     }
     // A gravação dividida fechou uma parte (por tempo ou tamanho).
     void closeRecordingPart(const QString &path) { emit recordingFileClosed(path); }
+    // A gravação parou com erro (encoder, disco). Como o ObsEngine: o arquivo que ficou no disco
+    // com conteúdo é avisado como fechado, antes do erro.
+    void failRecording(const QString &error)
+    {
+        recording = false;
+        if (QFileInfo(recordingTarget.path).size() > 0)
+            emit recordingFileClosed(recordingTarget.path);
+        emit errorOccurred(error);
+        emit recordingStateChanged(false);
+    }
     void setStreaming(bool on) override
     {
         streaming = on;

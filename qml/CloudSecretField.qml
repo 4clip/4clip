@@ -8,7 +8,7 @@ import TakeUi
 FormField {
     id: field
 
-    required property CloudUploadController cloud
+    required property CloudSettingsController cloud
     // O cofre recusou o último segredo (estado da tela até a próxima tentativa).
     property bool refused: false
 
@@ -37,6 +37,7 @@ FormField {
                 if (text.length > 0) {
                     field.save(text)
                     text = ""
+                    showSecret.checked = false // o próximo segredo começa escondido
                 }
             }
         }

@@ -55,7 +55,7 @@ QVariant UploadQueueModel::value(const UploadJob &job, int role)
     case ProgressRole: return job.size > 0 ? double(job.bytesSent) / double(job.size) : 0.0;
     case SizeBytesRole: return double(job.size);
     case SentBytesRole: return double(job.bytesSent);
-    case ErrorRole: return job.error;
+    case ErrorRole: return job.error.text();
     case DestinationRole: return job.destinationId;
     case LinkRole: return job.location.link;
     case PlaceRole: return place(job.location);
@@ -93,6 +93,12 @@ QList<int> UploadQueueModel::changedRoles(const UploadJob &before, const UploadJ
             roles.append(role);
     }
     return roles;
+}
+
+void UploadQueueModel::retranslate()
+{
+    if (!m_jobs.isEmpty())
+        emit dataChanged(index(0), index(count() - 1), {ErrorRole});
 }
 
 void UploadQueueModel::onAdded(qsizetype row)

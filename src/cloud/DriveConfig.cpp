@@ -9,10 +9,10 @@ const QString FolderNameKey = QStringLiteral("folderName");
 
 } // namespace
 
-QString DriveConfig::problem() const
+CloudMessage DriveConfig::problem() const
 {
     if (folderId.isEmpty())
-        return tr("Escolha a pasta do Google Drive.");
+        return CloudMessage::of("DriveConfig", QT_TRANSLATE_NOOP("DriveConfig", "Escolha a pasta do Google Drive."));
     return {};
 }
 

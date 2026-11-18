@@ -5,6 +5,7 @@
 #include "AudioModel.h"
 #include "AudioSettingsController.h"
 #include "CloudClock.h"
+#include "CloudSettingsController.h"
 #include "CloudUploadController.h"
 #include "CloudUploadFeed.h"
 #include "DisplayHost.h"
@@ -179,6 +180,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_api->retranslate();
         m_webhooks->retranslate();
         m_videoSettings->retranslate();
+        m_cloudSettings->retranslate();
         m_cloudUpload->retranslate();
         emit languageChanged();
     });
@@ -190,7 +192,8 @@ AppController::~AppController()
     m_triggers->setWebhooks(nullptr);
     delete m_webhookEvents;
     delete m_webhooks;
-    delete m_cloudUpload; // antes do relógio dele (m_cloudClock)
+    delete m_cloudUpload; // antes das opções e do relógio dele (m_cloudClock)
+    delete m_cloudSettings;
     if (s_instance == this)
         s_instance = nullptr;
 }
@@ -343,13 +346,14 @@ void AppController::createWebhooks(Engine *engine)
 void AppController::createCloudUpload(Engine *engine)
 {
     m_cloudClock = std::make_unique<QtCloudClock>();
-    CloudUploadController::Dependencies dependencies;
-    dependencies.settings = m_settings;
-    dependencies.secrets = m_secrets.get();
-    dependencies.network = new QNetworkAccessManager(this);
-    dependencies.clock = m_cloudClock.get();
-    dependencies.queueFile = dataFile(QStringLiteral("cloud"), QStringLiteral("uploads.json"));
-    m_cloudUpload = new CloudUploadController(dependencies, this);
+    CloudSettingsController::Dependencies options;
+    options.settings = m_settings;
+    options.secrets = m_secrets.get();
+    options.network = new QNetworkAccessManager(this);
+    options.clock = m_cloudClock.get();
+    m_cloudSettings = new CloudSettingsController(options, this);
+    const QString queueFile = dataFile(QStringLiteral("cloud"), QStringLiteral("uploads.json"));
+    m_cloudUpload = new CloudUploadController({m_cloudSettings, m_cloudClock.get(), queueFile}, this);
     new CloudUploadFeed({engine, m_output, m_multiCorder, m_recording, m_cloudUpload}, this);
 }
 

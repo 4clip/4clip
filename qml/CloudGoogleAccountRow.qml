@@ -16,7 +16,6 @@ Rectangle {
     radius: Theme.radiusControl
     color: Theme.panel
     border.color: Theme.cardBorder
-    opacity: google.available ? 1 : 0.45
 
     Connections {
         target: row.google
@@ -25,6 +24,9 @@ Rectangle {
             if (row.google.connecting)
                 row.failure = ""
         }
+        // A lista de pastas chegou (ou uma pasta foi criada): a falha anterior já passou.
+        function onFoldersChanged() { row.failure = "" }
+        function onFolderCreated() { row.failure = "" }
     }
 
     RowLayout {
@@ -46,12 +48,12 @@ Rectangle {
             }
             Text {
                 Layout.fillWidth: true
-                text: !row.google.available ? qsTr("Indisponível nesta versão do Take.")
+                text: !row.google.available ? row.google.unavailableReason
                     : row.failure.length > 0 ? row.failure
                     : row.google.connecting ? qsTr("Termine a conexão no navegador…")
                     : row.google.connected ? qsTr("Conectada. O Take só vê as pastas que ele mesmo criou.")
                                            : qsTr("Não conectada.")
-                color: row.failure.length > 0 ? Theme.warning
+                color: row.failure.length > 0 || !row.google.available ? Theme.warningText
                      : row.google.connected ? Theme.success : Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 12

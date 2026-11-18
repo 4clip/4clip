@@ -1,7 +1,5 @@
 #include "UploadRunner.h"
 
-#include "BandwidthLimiter.h"
-#include "CloudClock.h"
 #include "Logging.h"
 
 #include <QFileInfo>
@@ -12,10 +10,17 @@
 
 namespace take {
 
-UploadRunner::UploadRunner(CloudClock *clock, BandwidthLimiter *limiter, QObject *parent)
+namespace {
+
+CloudMessage message(const char *text, const QString &filePath)
+{
+    return CloudMessage::of("UploadRunner", text, {filePath});
+}
+
+} // namespace
+
+UploadRunner::UploadRunner(QObject *parent)
     : QObject(parent)
-    , m_clock(clock)
-    , m_limiter(limiter)
     , m_reader(this)
 { }
 
@@ -47,17 +52,36 @@ bool UploadRunner::checkFile()
 {
     const QFileInfo file(m_job.filePath);
     if (!file.exists()) {
-        end(CloudResult::failure(CloudResult::Status::Failed, tr("O arquivo %1 não existe mais.").arg(m_job.filePath)));
+        end(CloudResult::failure(CloudResult::Status::Failed,
+            message(QT_TRANSLATE_NOOP("UploadRunner", "O arquivo %1 não existe mais."), m_job.filePath)));
         return false;
     }
+    m_modifiedAt = file.lastModified();
     if (file.size() == m_job.size)
         return true;
     if (!m_job.resumeState.isEmpty()) {
-        end(CloudResult::failure(CloudResult::Status::Failed, tr("O arquivo %1 mudou depois de entrar na fila.").arg(m_job.filePath)));
+        restartChangedFile();
         return false;
     }
     m_job.size = file.size();
     return true;
+}
+
+bool UploadRunner::fileChanged() const
+{
+    const QFileInfo file(m_job.filePath);
+    return file.size() != m_job.size || file.lastModified() != m_modifiedAt;
+}
+
+// O que já subiu é de um arquivo que não existe mais assim: desiste da sessão no provedor (sem
+// deixar partes órfãs cobradas) e recomeça com o tamanho novo.
+void UploadRunner::restartChangedFile()
+{
+    qCWarning(lcCloud) << "O arquivo mudou durante o envio; recomeçando:" << m_job.filePath;
+    if (!m_job.resumeState.isEmpty())
+        m_destination->abort(m_job.resumeState, [](const CloudResult &) { });
+    end(CloudResult::failure(CloudResult::Status::Restart,
+        message(QT_TRANSLATE_NOOP("UploadRunner", "O arquivo %1 mudou durante o envio; o envio recomeça do zero."), m_job.filePath)));
 }
 
 void UploadRunner::open()
@@ -94,13 +118,7 @@ void UploadRunner::readChunk(qint64 length)
             return;
         if (!read.error.isEmpty())
             return end(CloudResult::failure(CloudResult::Status::Failed, read.error));
-        const qint64 waitMs = m_limiter->reserve(read.chunk.data.size());
-        if (waitMs <= 0)
-            return sendChunk(read.chunk);
-        m_clock->schedule(waitMs, this, [this, generation, chunk = read.chunk] {
-            if (generation == m_generation)
-                sendChunk(chunk);
-        });
+        sendChunk(read.chunk);
     });
 }
 
@@ -114,6 +132,8 @@ void UploadRunner::sendChunk(const UploadChunk &chunk)
 
 void UploadRunner::complete()
 {
+    if (fileChanged())
+        return restartChangedFile();
     m_destination->finish(m_job.source(), m_job.resumeState, guarded([this](const CloudResult &result) {
         m_job.location = result.location;
         end(result);
@@ -125,7 +145,7 @@ void UploadRunner::end(const CloudResult &result)
     m_running = false;
     ++m_generation;
     if (!result.ok())
-        qCWarning(lcCloud) << "Envio de" << m_job.filePath << "parou:" << result.error;
+        qCWarning(lcCloud) << "Envio de" << m_job.filePath << "parou:" << result.error.text();
     emit finished(m_job, result);
 }
 

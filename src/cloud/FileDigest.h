@@ -1,5 +1,7 @@
 #pragma once
 
+#include "CloudMessage.h"
+
 #include <QObject>
 #include <QPointer>
 
@@ -22,7 +24,7 @@ public:
     {
         QByteArray md5Hex; // minúsculas
         qint64 size = 0;
-        QString error;     // vazio = lido inteiro
+        CloudMessage error; // vazio = lido inteiro
     };
     using Done = std::function<void(const Result &)>;
 

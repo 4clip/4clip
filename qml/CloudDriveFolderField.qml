@@ -8,7 +8,7 @@ import TakeUi
 FormField {
     id: field
 
-    required property CloudUploadController cloud
+    required property CloudSettingsController cloud
     readonly property GoogleAccountController google: cloud.google
     readonly property var chosen: cloud.settings.drive || ({})
 
@@ -25,6 +25,12 @@ FormField {
         if (id.length > 0 && !list.some(folder => folder.id === id))
             list.unshift({ id: id, name: field.chosen.folderName || id })
         return list
+    }
+
+    // O nome digitado só some quando a pasta foi criada (se falhar, dá para tentar de novo).
+    Connections {
+        target: field.google
+        function onFolderCreated() { newFolder.text = "" }
     }
 
     onVisibleChanged: if (visible) field.google.refreshFolders()
@@ -67,10 +73,7 @@ FormField {
             implicitHeight: 36
             text: qsTr("Criar pasta")
             enabled: newFolder.text.trim().length > 0
-            onClicked: {
-                field.google.createFolder(newFolder.text.trim())
-                newFolder.text = ""
-            }
+            onClicked: field.google.createFolder(newFolder.text.trim())
         }
     }
 }

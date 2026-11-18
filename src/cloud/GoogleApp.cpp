@@ -37,11 +37,12 @@ GoogleEndpoints GoogleEndpoints::production()
     };
 }
 
-QString GoogleAppCredentials::problem() const
+CloudMessage GoogleAppCredentials::problem() const
 {
     if (isConfigured())
         return {};
-    return tr("Falta configurar o client ID do Google nesta versão do Take.");
+    return CloudMessage::of("GoogleAppCredentials",
+        QT_TRANSLATE_NOOP("GoogleAppCredentials", "Falta configurar o client ID do Google nesta versão do Take."));
 }
 
 GoogleAppCredentials GoogleAppCredentials::fromBuild()

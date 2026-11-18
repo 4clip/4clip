@@ -371,8 +371,12 @@ qt_add_qml_module(takeui
         src/cloud/CloudClock.cpp
         src/cloud/CloudClock.h
         src/cloud/CloudDestination.h
+        src/cloud/CloudMessage.cpp
+        src/cloud/CloudMessage.h
         src/cloud/CloudSettings.cpp
         src/cloud/CloudSettings.h
+        src/cloud/CloudSettingsController.cpp
+        src/cloud/CloudSettingsController.h
         src/cloud/CloudUploadController.cpp
         src/cloud/CloudUploadController.h
         src/cloud/DriveAuth.cpp
@@ -397,6 +401,9 @@ qt_add_qml_module(takeui
         src/cloud/GoogleApp.h
         src/cloud/LocalCleanup.cpp
         src/cloud/LocalCleanup.h
+        src/cloud/PacedBody.cpp
+        src/cloud/PacedBody.h
+        src/cloud/RequestLane.h
         src/cloud/S3Client.cpp
         src/cloud/S3Client.h
         src/cloud/S3Config.cpp

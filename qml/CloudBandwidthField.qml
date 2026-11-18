@@ -7,7 +7,7 @@ import TakeUi
 FormField {
     id: field
 
-    required property CloudUploadController cloud
+    required property CloudSettingsController cloud
     readonly property int kbps: cloud.settings.bandwidthKbps || 0
 
     label: qsTr("Limite de banda do envio")
@@ -25,6 +25,7 @@ FormField {
         spacing: 8
 
         TTextField {
+            id: mbpsInput
             Layout.preferredWidth: 140
             mono: true
             text: field.mbpsText(field.kbps)
@@ -32,6 +33,10 @@ FormField {
             validator: DoubleValidator { bottom: 0; top: 10000; decimals: 1; notation: DoubleValidator.StandardNotation }
             Accessible.name: qsTr("Limite de banda do envio em Mbps")
             onEditingFinished: field.cloud.update({ bandwidthKbps: field.kbpsFrom(text) })
+            // Ao sair do campo, mostra o que ficou valendo ("0" vira vazio, "Sem limite"; texto
+            // inválido volta). Depois do editingFinished, por isso o callLater.
+            function showSaved() { text = Qt.binding(() => field.mbpsText(field.kbps)) }
+            onActiveFocusChanged: if (!activeFocus) Qt.callLater(mbpsInput.showSaved)
         }
         Text {
             text: qsTr("Mbps")

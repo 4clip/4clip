@@ -22,6 +22,8 @@ Rectangle {
     required property string presetName
     required property bool waitingRetry
     required property int index
+    // A última linha arredonda os cantos de baixo, dentro da moldura da lista.
+    property bool last: false
 
     readonly property bool failed: uploadState === "failed"
     readonly property bool done: uploadState === "uploaded"
@@ -29,6 +31,8 @@ Rectangle {
 
     implicitHeight: content.implicitHeight + 20
     color: index % 2 === 0 ? "transparent" : Qt.alpha(Theme.panel, 0.6)
+    bottomLeftRadius: last ? Theme.radiusControl - 1 : 0
+    bottomRightRadius: last ? Theme.radiusControl - 1 : 0
 
     function size(bytes) {
         const gigabytes = bytes / 1e9
@@ -85,28 +89,51 @@ Rectangle {
                     elide: Text.ElideRight
                 }
             }
+            // Estado e ação em colunas de largura fixa: "Enviado" fica no mesmo lugar em toda
+            // linha, com ou sem botão ao lado.
             Text {
+                Layout.preferredWidth: Math.ceil(stateWidth.width) + 4
+                Layout.minimumWidth: Layout.preferredWidth
+                horizontalAlignment: Text.AlignRight
                 text: row.stateText()
                 color: row.failed ? Theme.dangerText : row.done ? Theme.success
                      : row.waitingRetry ? Theme.warningText : Theme.textButton
-                font.family: Theme.sans
-                font.pixelSize: 12
-                font.weight: Font.DemiBold
+                font: stateWidth.font
+                wrapMode: Text.WordWrap
+
+                TextMetrics {
+                    id: stateWidth
+                    font.family: Theme.sans
+                    font.pixelSize: 12
+                    font.weight: Font.DemiBold
+                    text: qsTr("Tentando de novo em breve")
+                }
             }
-            TButton {
-                implicitHeight: 36
-                visible: row.failed || row.waitingRetry
-                textSize: 12
-                text: qsTr("Tentar de novo")
-                onClicked: row.cloud.retry(row.jobId)
-            }
-            TButton {
-                implicitHeight: 36
-                visible: row.done && row.link.length > 0
-                textSize: 12
-                text: qsTr("Abrir")
-                Accessible.name: qsTr("Abrir %1 no Google Drive").arg(row.fileName)
-                onClicked: Qt.openUrlExternally(row.link)
+            Item {
+                Layout.preferredWidth: Math.max(retryButton.implicitWidth, openButton.implicitWidth)
+                Layout.preferredHeight: 36
+
+                TButton {
+                    id: retryButton
+                    anchors.right: parent.right
+                    implicitHeight: 36
+                    visible: row.failed || row.waitingRetry
+                    textSize: 12
+                    text: qsTr("Tentar de novo")
+                    Accessible.name: qsTr("Tentar enviar %1 de novo").arg(row.fileName)
+                    onClicked: row.cloud.retry(row.jobId)
+                }
+                // Só no Drive: o S3 é privado, e o endereço sem assinatura daria acesso negado.
+                TButton {
+                    id: openButton
+                    anchors.right: parent.right
+                    implicitHeight: 36
+                    visible: row.done && row.destination === "drive" && row.link.length > 0
+                    textSize: 12
+                    text: qsTr("Abrir")
+                    Accessible.name: qsTr("Abrir %1 no Google Drive").arg(row.fileName)
+                    onClicked: Qt.openUrlExternally(row.link)
+                }
             }
             TButton {
                 implicitWidth: 36

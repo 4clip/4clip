@@ -12,7 +12,10 @@ SettingsCard {
     id: card
 
     readonly property CloudUploadController cloud: App.cloudUpload
+    readonly property CloudSettingsController setup: App.cloudSettings
     readonly property int total: cloud.uploads.count
+    // O que falta no destino deste computador: com isso a fila não anda.
+    readonly property string problem: setup.destinationProblems[setup.settings.destination] || ""
 
     title: qsTr("Fila de envio")
     description: card.total === 0 ? qsTr("Nenhum arquivo na fila.")
@@ -25,11 +28,13 @@ SettingsCard {
 
         Text {
             Layout.fillWidth: true
-            text: card.cloud.status === "paused" ? qsTr("Envio pausado.")
+            readonly property bool waiting: card.cloud.status !== "ready" || card.problem.length > 0
+            text: card.cloud.status === "disabled" ? qsTr("Envio desligado.")
+                : card.problem.length > 0 ? card.problem
+                : card.cloud.status === "paused" ? qsTr("Envio pausado.")
                 : card.cloud.status === "streaming" ? qsTr("Esperando a transmissão terminar.")
-                : card.cloud.status === "disabled" ? qsTr("Envio desligado.")
-                                                   : qsTr("Envia um arquivo por vez.")
-            color: card.cloud.status === "ready" ? Theme.textSecondary : Theme.warningText
+                                                    : qsTr("Envia um arquivo por vez.")
+            color: waiting ? Theme.warningText : Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12
             wrapMode: Text.WordWrap
@@ -42,25 +47,30 @@ SettingsCard {
         }
     }
 
+    // As linhas ficam 1 px para dentro, sem pintar por cima da borda; a última arredonda os
+    // cantos de baixo junto com a moldura.
     Rectangle {
         Layout.fillWidth: true
         visible: card.total > 0
-        implicitHeight: list.implicitHeight
+        implicitHeight: list.implicitHeight + 2 * list.y
         radius: Theme.radiusControl
         color: "transparent"
         border.color: Theme.cardBorder
-        clip: true
 
         ColumnLayout {
             id: list
-            width: parent.width
+            x: 1
+            y: 1
+            width: parent.width - 2 * x
             spacing: 0
 
             Repeater {
                 model: card.cloud.uploads
                 CloudQueueRow {
+                    id: queueRow
                     Layout.fillWidth: true
                     cloud: card.cloud
+                    last: queueRow.index === card.total - 1
                 }
             }
         }

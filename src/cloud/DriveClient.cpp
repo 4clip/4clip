@@ -1,5 +1,7 @@
 #include "DriveClient.h"
 
+#include "PacedBody.h"
+
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QNetworkAccessManager>
@@ -63,10 +65,12 @@ QString DriveResponse::errorMessage() const
     return json().value(QStringLiteral("error")).toObject().value(QStringLiteral("message")).toString();
 }
 
-DriveClient::DriveClient(QNetworkAccessManager *network, AccessTokenSource *tokens, QObject *parent)
+DriveClient::DriveClient(const Dependencies &dependencies, QObject *parent)
     : QObject(parent)
-    , m_network(network)
-    , m_tokens(tokens)
+    , m_network(dependencies.network)
+    , m_tokens(dependencies.tokens)
+    , m_clock(dependencies.clock)
+    , m_limiter(dependencies.limiter)
 { }
 
 DriveClient::~DriveClient()
@@ -93,7 +97,7 @@ void DriveClient::requestToken(const DriveCall &call, OnUnauthorized onUnauthori
         if (!self)
             return;
         DriveResponse response;
-        response.cancelled = generation != self->m_generation;
+        response.cancelled = call.lane == RequestLane::Transfer && generation != self->m_generation;
         if (!token.ok())
             response.token = token;
         if (response.cancelled || !token.ok())
@@ -105,10 +109,13 @@ void DriveClient::requestToken(const DriveCall &call, OnUnauthorized onUnauthori
 
 void DriveClient::sendWithToken(const DriveCall &call, const QString &token, OnUnauthorized onUnauthorized, Done done)
 {
-    QNetworkReply *reply = m_network->sendCustomRequest(networkRequest(call, token), call.method, call.body);
+    QNetworkReply *reply = start(call, token);
     m_pending.append(reply);
+    if (call.lane == RequestLane::Transfer)
+        m_transfers.append(reply);
     connect(reply, &QNetworkReply::finished, this, [this, reply, call, onUnauthorized, done = std::move(done)]() mutable {
         m_pending.removeAll(reply);
+        m_transfers.removeAll(reply);
         const bool cancelled = reply->property(CancelledProperty).toBool();
         DriveResponse response = responseOf(reply, cancelled);
         reply->deleteLater();
@@ -122,11 +129,22 @@ void DriveClient::sendWithToken(const DriveCall &call, const QString &token, OnU
     });
 }
 
+QNetworkReply *DriveClient::start(const DriveCall &call, const QString &token)
+{
+    const QNetworkRequest request = networkRequest(call, token);
+    if (call.lane != RequestLane::Transfer || call.body.isEmpty() || !m_limiter)
+        return m_network->sendCustomRequest(request, call.method, call.body);
+    auto *body = new PacedBody(call.body, m_limiter, m_clock);
+    QNetworkReply *reply = m_network->sendCustomRequest(request, call.method, body);
+    body->setParent(reply); // o Qt lê o corpo até o pedido terminar
+    return reply;
+}
+
 void DriveClient::cancel()
 {
     ++m_generation;
-    const QList<QPointer<QNetworkReply>> pending = std::exchange(m_pending, {});
-    for (const QPointer<QNetworkReply> &reply : pending) {
+    const QList<QPointer<QNetworkReply>> transfers = std::exchange(m_transfers, {});
+    for (const QPointer<QNetworkReply> &reply : transfers) {
         if (!reply)
             continue;
         reply->setProperty(CancelledProperty, true);

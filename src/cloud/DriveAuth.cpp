@@ -20,9 +20,14 @@ namespace {
 const QString LoopbackHost = QStringLiteral("127.0.0.1");
 const QString InvalidGrant = QStringLiteral("invalid_grant");
 
-AccessToken tokenFailure(CloudResult::Status status, const QString &error)
+AccessToken tokenFailure(CloudResult::Status status, const CloudMessage &error)
 {
     return {{}, status, error};
+}
+
+CloudMessage message(const char *text)
+{
+    return CloudMessage::of("DriveAuth", text);
 }
 
 } // namespace
@@ -79,19 +84,19 @@ void DriveAuth::connectFlow()
         [this](const QString &error, const QString &description, const QUrl &) { onServerError(error, description); });
 }
 
-QString DriveAuth::problem() const
+CloudMessage DriveAuth::problem() const
 {
     if (!isAvailable())
         return m_app.problem();
     if (!isConnected())
-        return tr("Conecte a conta do Google para enviar ao Google Drive.");
+        return message(QT_TRANSLATE_NOOP("DriveAuth", "Conecte a conta do Google para enviar ao Google Drive."));
     return {};
 }
 
 void DriveAuth::connectAccount()
 {
     if (!isAvailable())
-        return emit connectFailed(m_app.problem());
+        return emit connectFailed(m_app.problem().text());
     if (isConnecting())
         return;
     if (!openLoopback())
@@ -194,7 +199,8 @@ void DriveAuth::endFailedRequest()
     if (m_mode != Mode::Refreshing)
         return;
     setMode(Mode::Idle);
-    answerWaiting(tokenFailure(CloudResult::Status::Retry, tr("Não foi possível renovar o acesso ao Google.")));
+    answerWaiting(tokenFailure(CloudResult::Status::Retry,
+        message(QT_TRANSLATE_NOOP("DriveAuth", "Não foi possível renovar o acesso ao Google."))));
 }
 
 void DriveAuth::onServerError(const QString &error, const QString &description)
@@ -210,7 +216,7 @@ void DriveAuth::onServerError(const QString &error, const QString &description)
     setMode(Mode::Idle);
     forgetAccount();
     answerWaiting(tokenFailure(CloudResult::Status::Failed,
-        tr("O Google não aceita mais o acesso do Take. Conecte a conta de novo.")));
+        message(QT_TRANSLATE_NOOP("DriveAuth", "O Google não aceita mais o acesso do Take. Conecte a conta de novo."))));
 }
 
 void DriveAuth::disconnectAccount()

@@ -2,7 +2,6 @@
 #include "CloudUploadFeed.h"
 #include "CloudWebhookEvents.h"
 #include "FakeEngine.h"
-#include "GoogleAccountController.h"
 #include "InputModel.h"
 #include "MultiCorderController.h"
 #include "OutputController.h"
@@ -68,7 +67,11 @@ private:
     CloudUploadFeed *feed = nullptr;
 
     CloudUploadController *cloud() const { return rig->controller.get(); }
-    const QList<UploadJob> &jobs() const { return rig->controller->queue()->jobs(); }
+    QString problemHere() const
+    {
+        return rig->setup->destinationProblems().value(rig->setup->settings().destinationId).toString();
+    }
+    QList<UploadJob> jobs() const { return rig->jobs(); }
 
     void createFeed()
     {
@@ -83,9 +86,12 @@ private:
 
     void waitUploaded(int count)
     {
-        QTRY_VERIFY_WITH_TIMEOUT(std::count_if(jobs().cbegin(), jobs().cend(), [](const UploadJob &job) {
-            return job.state == UploadJob::State::Uploaded;
-        }) == count, NetworkWaitMs);
+        const auto uploaded = [this] {
+            const QList<UploadJob> all = jobs();
+            return std::count_if(all.cbegin(), all.cend(),
+                [](const UploadJob &job) { return job.state == UploadJob::State::Uploaded; });
+        };
+        QTRY_COMPARE_WITH_TIMEOUT(uploaded(), qsizetype(count), NetworkWaitMs);
     }
 
 private slots:
@@ -158,6 +164,25 @@ private slots:
         QCOMPARE(jobs().first().filePath, QFileInfo(last).absoluteFilePath());
     }
 
+    // Encoder ou disco falhou no meio: o arquivo que ficou (fragmentado, ainda aproveitável)
+    // sobe como o ISO que para com erro. Arquivo vazio não sobe.
+    void recordingThatStopsWithAnErrorStillUploadsTheFile()
+    {
+        const QString last = rig->makeFile(QStringLiteral("falhou-no-meio.mp4"), 500);
+        engine->setRecordingTarget(target(last));
+        engine->setRecording(true);
+        engine->failRecording(QStringLiteral("O encoder parou."));
+        QCOMPARE(jobs().size(), 1);
+        QCOMPARE(jobs().first().filePath, QFileInfo(last).absoluteFilePath());
+        waitUploaded(1);
+
+        const QString empty = rig->makeFile(QStringLiteral("vazio.mp4"), 0);
+        engine->setRecordingTarget(target(empty));
+        engine->setRecording(true);
+        engine->failRecording(QStringLiteral("O disco encheu."));
+        QCOMPARE(jobs().size(), 1);
+    }
+
     void missingFileAndDisabledUploadAreIgnored()
     {
         engine->closeRecordingPart(rig->dir.filePath(QStringLiteral("nao-existe.mp4")));
@@ -173,7 +198,7 @@ private slots:
         CloudSettings cloud = rig->cloudSettings();
         cloud.s3.bucket.clear();
         rig->configure(cloud);
-        QVERIFY(!rig->controller->destinationProblem().isEmpty());
+        QVERIFY(!problemHere().isEmpty());
         engine->closeRecordingPart(rig->makeFile(QStringLiteral("parte.mp4"), 10));
         QVERIFY(jobs().isEmpty());
     }
@@ -249,10 +274,13 @@ private slots:
     void operatorPausesAndResumes()
     {
         QSignalSpy status(rig->controller.get(), &CloudUploadController::statusChanged);
+        QSignalSpy paused(rig->controller.get(), &CloudUploadController::pausedChanged);
         rig->controller->pause();
+        rig->controller->pause(); // já pausado: nada muda
         QVERIFY(rig->controller->paused());
         QCOMPARE(rig->controller->status(), QStringLiteral("paused"));
         QCOMPARE(status.size(), 1);
+        QCOMPARE(paused.size(), 1);
         engine->closeRecordingPart(rig->makeFile(QStringLiteral("parte.mp4"), 100));
         QTest::qWait(100);
         QVERIFY(rig->server.requests.isEmpty());
@@ -277,6 +305,10 @@ private slots:
         rig->configure(cloud);
         engine->closeRecordingPart(rig->makeFile(QStringLiteral("a.mp4"), 10));
         QVERIFY(jobs().isEmpty()); // Drive sem conta conectada: não está pronto
+        // A tela mostra o que falta em cada destino (o do preset pode não ser o deste computador).
+        const QVariantMap problems = rig->setup->destinationProblems();
+        QVERIFY(!problems.value(CloudSettings::driveId()).toString().isEmpty());
+        QVERIFY(problems.value(CloudSettings::s3Id()).toString().isEmpty());
         recording->update({{QStringLiteral("cloudDestination"), QStringLiteral("s3")}});
         engine->closeRecordingPart(rig->makeFile(QStringLiteral("b.mp4"), 10));
         QCOMPARE(jobs().size(), 1);
@@ -311,7 +343,7 @@ private slots:
         QCOMPARE(notices.size(), 1);
         QVERIFY(notices.first().first().toString().contains(QStringLiteral("evento-ok.mp4")));
 
-        rig->controller->setS3Secret(QStringLiteral("segredo errado")); // 403: não se resolve sozinho
+        rig->setup->saveS3Secret(QStringLiteral("segredo errado")); // 403: não se resolve sozinho
         engine->closeRecordingPart(rig->makeFile(QStringLiteral("falha.mp4"), 10));
         QTRY_COMPARE_WITH_TIMEOUT(jobs().last().state, UploadJob::State::Failed, NetworkWaitMs);
         QCOMPARE(notices.size(), 2);
@@ -366,7 +398,7 @@ private slots:
         CloudWebhookEvents events(rig->controller.get());
         connect(&events, &CloudWebhookEvents::occurred, &webhooks, &WebhookController::publish);
 
-        rig->controller->setS3Secret(QStringLiteral("segredo errado"));
+        rig->setup->saveS3Secret(QStringLiteral("segredo errado"));
         engine->closeRecordingPart(rig->makeFile(QStringLiteral("parte.mp4"), 10));
         QTRY_COMPARE_WITH_TIMEOUT(server.requests.size(), 1, NetworkWaitMs);
         const QJsonObject body = QJsonDocument::fromJson(server.requests.first().body).object();
@@ -435,51 +467,6 @@ private slots:
         QVERIFY(rig->server.requests.isEmpty());
         setStreaming(false);
         waitUploaded(1);
-    }
-
-    // --- Opções pela tela ---
-
-    void updateChangesOnlyTheGivenFields()
-    {
-        QSignalSpy changed(rig->controller.get(), &CloudUploadController::settingsChanged);
-        rig->controller->update({{QStringLiteral("bandwidthKbps"), 5000},
-            {QStringLiteral("s3"), QVariantMap {{QStringLiteral("prefix"), QStringLiteral("{preset}")}}}});
-        QCOMPARE(changed.size(), 1);
-        const CloudSettings &settings = rig->controller->settings();
-        QCOMPARE(settings.bandwidthKbps, 5000);
-        QCOMPARE(settings.s3.prefix, QStringLiteral("{preset}"));
-        QCOMPARE(settings.s3.bucket, rig->server.bucket); // o resto do S3 ficou
-        QVERIFY(rig->controller->hasS3Secret());
-        QVERIFY(!rig->settings->allKeys().join(QLatin1Char(' ')).contains(QStringLiteral("secret")));
-        rig->controller->update({{QStringLiteral("bandwidthKbps"), 5000}});
-        QCOMPARE(changed.size(), 1); // nada mudou
-        rig->controller->update({{QStringLiteral("destination"), QStringLiteral("ftp")},
-            {QStringLiteral("bandwidthKbps"), -3}, {QStringLiteral("deleteLocalDays"), 0}});
-        QCOMPARE(rig->controller->settings().destinationId, QStringLiteral("s3"));
-        QCOMPARE(rig->controller->settings().bandwidthKbps, 0);
-        QCOMPARE(rig->controller->settings().deleteLocal.days, 1);
-    }
-
-    void choosingADriveFolderMakesTheDriveTheDestination()
-    {
-        rig->controller->chooseDriveFolder(QStringLiteral("pasta1"), QStringLiteral("Gravações"));
-        QCOMPARE(rig->controller->settings().destinationId, QStringLiteral("drive"));
-        QCOMPARE(rig->controller->settings().drive.folderName, QStringLiteral("Gravações"));
-        QVERIFY(!rig->controller->google()->available()); // sem client ID nos testes
-        QVERIFY(!rig->controller->google()->unavailableReason().isEmpty());
-        QVERIFY(!rig->controller->destinationProblem().isEmpty());
-    }
-
-    void testConnectionReportsThroughTheProperty()
-    {
-        QSignalSpy testing(rig->controller.get(), &CloudUploadController::testingChanged);
-        QSignalSpy tested(rig->controller.get(), &CloudUploadController::connectionTested);
-        rig->controller->testConnection();
-        QVERIFY(rig->controller->testing());
-        QTRY_COMPARE_WITH_TIMEOUT(tested.size(), 1, NetworkWaitMs);
-        QVERIFY(tested.first().first().toBool());
-        QVERIFY(!rig->controller->testing());
-        QCOMPARE(testing.size(), 2);
     }
 };
 

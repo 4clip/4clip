@@ -1,5 +1,6 @@
 #include "CloudTestRig.h"
 #include "FakeGoogleServer.h"
+#include "GoogleAccountController.h"
 
 #include <QNetworkReply>
 #include <QSignalSpy>
@@ -26,24 +27,34 @@ struct DriveRig
     MemorySecretStore secrets;
     std::unique_ptr<QSettings> settings {
         std::make_unique<QSettings>(dir.filePath(QStringLiteral("settings.ini")), QSettings::IniFormat)};
+    std::unique_ptr<CloudSettingsController> setup;
     std::unique_ptr<CloudUploadController> controller;
     QList<QUrl> browserOpened;
     QString folderId = server.addFolder(QStringLiteral("Take"));
 
+    QString queueFile() const { return dir.filePath(QStringLiteral("fila.json")); }
+
     void createController(const GoogleAppCredentials &app)
     {
-        controller = std::make_unique<CloudUploadController>(CloudUploadController::Dependencies {settings.get(),
-            &secrets, &network, &clock, dir.filePath(QStringLiteral("fila.json")), {}, app, server.endpoints(),
+        closeApp();
+        setup = std::make_unique<CloudSettingsController>(CloudSettingsController::Dependencies {settings.get(),
+            &secrets, &network, &clock, {}, app, server.endpoints(),
             [this](const QUrl &url) { browserOpened.append(url); }, {ChunkSize}});
+        controller = std::make_unique<CloudUploadController>(CloudUploadController::Dependencies {setup.get(), &clock, queueFile()});
     }
     void createController() { createController(server.credentials()); }
-    DriveAuth *account() const { return controller->googleAccount(); }
+    void closeApp()
+    {
+        controller.reset();
+        setup.reset();
+    }
+    GoogleAccountController *account() const { return setup->google(); }
 
     // Conecta a conta de ponta a ponta: o app abre o "navegador", o Google falso devolve o code
     // ao retorno local e o app troca o code pelo token.
     bool connectAccount()
     {
-        QSignalSpy connected(account(), &DriveAuth::connectedChanged);
+        QSignalSpy connected(account(), &GoogleAccountController::connectedChanged);
         account()->connectAccount();
         if (browserOpened.isEmpty())
             return false;
@@ -52,7 +63,7 @@ struct DriveRig
             return false;
         QNetworkReply *reply = network.get(QNetworkRequest(redirect));
         QObject::connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
-        return connected.wait(NetworkWaitMs) && account()->isConnected();
+        return connected.wait(NetworkWaitMs) && account()->connected();
     }
 
     void enableDrive()
@@ -61,7 +72,7 @@ struct DriveRig
         cloud.enabled = true;
         cloud.destinationId = QStringLiteral("drive");
         cloud.drive = {folderId, QStringLiteral("Take")};
-        controller->setSettings(cloud);
+        setup->setSettings(cloud);
     }
 
     QString makeFile(const QString &name, qint64 size) const
@@ -76,7 +87,7 @@ struct DriveRig
         return path;
     }
 
-    UploadJob onlyJob() const { return controller->queue()->jobs().value(0); }
+    UploadJob onlyJob() const { return UploadQueueStore(queueFile()).load().value(0); }
 };
 
 } // namespace
@@ -94,7 +105,7 @@ private:
     QString enqueue(const QString &name, qint64 size)
     {
         const QString path = rig->makeFile(name, size);
-        return rig->controller->enqueue(path, UploadJob::Kind::Program, Preset) ? path : QString();
+        return rig->controller->enqueue({path, UploadJob::Kind::Program, Preset, {}}) ? path : QString();
     }
 
     QByteArray uploadedData() const
@@ -127,7 +138,7 @@ private slots:
         const QUrlQuery query(rig->browserOpened.constLast());
         QCOMPARE(query.queryItemValue(QStringLiteral("code_challenge_method")), QStringLiteral("S256"));
         QCOMPARE(rig->secrets.read(DriveAuth::refreshTokenKey()), rig->server.refreshToken);
-        QVERIFY(!rig->account()->isConnecting());
+        QVERIFY(!rig->account()->connecting());
         rig->enableDrive();
         rig->settings->sync();
         QVERIFY(!contents(rig->settings->fileName()).contains(rig->server.refreshToken.toUtf8()));
@@ -136,7 +147,7 @@ private slots:
 
     void refusesAnAuthorizationCodeWithoutTheRightVerifier()
     {
-        QSignalSpy failed(rig->account(), &DriveAuth::connectFailed);
+        QSignalSpy failed(rig->account(), &GoogleAccountController::failed);
         rig->account()->connectAccount();
         QVERIFY(!rig->browserOpened.isEmpty());
         QUrl redirect = rig->server.authorize(rig->browserOpened.constLast());
@@ -147,7 +158,7 @@ private slots:
         QNetworkReply *reply = rig->network.get(QNetworkRequest(redirect));
         connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
         QVERIFY(failed.wait(NetworkWaitMs));
-        QVERIFY(!rig->account()->isConnected());
+        QVERIFY(!rig->account()->connected());
         QCOMPARE(rig->server.pkceChecks, 0);
         QVERIFY(rig->secrets.read(DriveAuth::refreshTokenKey()).isEmpty());
     }
@@ -207,9 +218,9 @@ private slots:
         const QString path = enqueue(QStringLiteral("Gravação 3.mp4"), 2 * ChunkSize + 10);
         QTRY_VERIFY_WITH_TIMEOUT(rig->onlyJob().attempts == 1, NetworkWaitMs);
 
-        rig->controller.reset(); // fecha o app: o refresh token fica no cofre, a sessão na fila
+        rig->closeApp(); // fecha o app: o refresh token fica no cofre, a sessão na fila
         rig->createController();
-        QVERIFY(rig->account()->isConnected());
+        QVERIFY(rig->account()->connected());
         const int refreshesBefore = rig->server.refreshes;
         rig->clock.advance(UploadJob::retryDelayMs(1));
         QTRY_COMPARE_WITH_TIMEOUT(rig->onlyJob().state, UploadJob::State::Uploaded, NetworkWaitMs);
@@ -239,20 +250,20 @@ private slots:
     {
         QVERIFY(rig->connectAccount());
         rig->enableDrive();
-        QSignalSpy tested(rig->controller.get(), &CloudUploadController::connectionTested);
-        rig->controller->testConnection();
+        QSignalSpy tested(rig->setup.get(), &CloudSettingsController::connectionTested);
+        rig->setup->testConnection();
         QVERIFY(tested.wait(NetworkWaitMs));
         QCOMPARE(tested.takeFirst().first().toBool(), true);
         QCOMPARE(rig->server.refreshes, 0);
 
         rig->clock.advance(DriveAuth::DefaultLifetimeMs);
-        rig->controller->testConnection();
+        rig->setup->testConnection();
         QVERIFY(tested.wait(NetworkWaitMs));
         QCOMPARE(tested.takeFirst().first().toBool(), true);
         QCOMPARE(rig->server.refreshes, 1);
 
         rig->server.validTokens.clear(); // o Drive recusa o token antes da hora
-        rig->controller->testConnection();
+        rig->setup->testConnection();
         QVERIFY(tested.wait(NetworkWaitMs));
         QCOMPARE(tested.takeFirst().first().toBool(), true);
         QCOMPARE(rig->server.refreshes, 2);
@@ -269,9 +280,9 @@ private slots:
 
         QVERIFY(failed.wait(NetworkWaitMs));
         QCOMPARE(rig->onlyJob().state, UploadJob::State::Failed);
-        QCOMPARE(rig->onlyJob().error, QStringLiteral("O Google não aceita mais o acesso do Take. Conecte a conta de novo."));
+        QCOMPARE(rig->onlyJob().error.text(), QStringLiteral("O Google não aceita mais o acesso do Take. Conecte a conta de novo."));
         QCOMPARE(rig->server.requestsTo(QStringLiteral("/upload/")).size(), 0);
-        QVERIFY(!rig->account()->isConnected());
+        QVERIFY(!rig->account()->connected());
         QVERIFY(rig->secrets.read(DriveAuth::refreshTokenKey()).isEmpty());
     }
 
@@ -282,8 +293,13 @@ private slots:
         rig->server.corruptMd5 = true;
         QVERIFY(!enqueue(QStringLiteral("Gravação 6.mp4"), ChunkSize / 2).isEmpty());
 
+        // Dois recomeços (o segundo espera) e depois falha: o arquivo inteiro não sobe 6 vezes.
+        QTRY_COMPARE_WITH_TIMEOUT(rig->onlyJob().restarts, UploadJob::MaxAutomaticRestarts, NetworkWaitMs);
+        QTest::qWait(100);
+        rig->clock.advance(UploadJob::retryDelayMs(1));
         QTRY_COMPARE_WITH_TIMEOUT(rig->onlyJob().state, UploadJob::State::Failed, NetworkWaitMs);
-        QVERIFY(rig->onlyJob().error.contains(u"não confere"));
+        QCOMPARE(rig->server.requestsTo(QStringLiteral("/upload/drive/v3/files"), "POST").size(), UploadJob::MaxAutomaticRestarts + 1);
+        QVERIFY(rig->onlyJob().error.text().contains(u"não confere"));
         QTRY_VERIFY_WITH_TIMEOUT(rig->server.filesIn(rig->folderId).isEmpty(), NetworkWaitMs); // a cópia errada foi apagada
     }
 
@@ -299,25 +315,16 @@ private slots:
     void createsAndListsFolders()
     {
         QVERIFY(rig->connectAccount());
-        QSignalSpy done(this, &QObject::objectNameChanged);
-        DriveFolder created;
-        rig->controller->driveFolders()->create(QStringLiteral("Gravações"), [&](const DriveFolder &folder, const CloudResult &result) {
-            QVERIFY(result.ok());
-            created = folder;
-            setObjectName(QStringLiteral("criada"));
-        });
-        QVERIFY(done.wait(NetworkWaitMs));
-        QCOMPARE(created.name, QStringLiteral("Gravações"));
+        QSignalSpy created(rig->account(), &GoogleAccountController::folderCreated);
+        rig->account()->createFolder(QStringLiteral("Gravações"));
+        QVERIFY(created.wait(NetworkWaitMs));
+        QCOMPARE(created.first().at(1).toString(), QStringLiteral("Gravações"));
+        QCOMPARE(rig->setup->settings().destinationId, QStringLiteral("drive")); // a pasta criada vira o destino
 
-        QList<DriveFolder> listed;
-        rig->controller->driveFolders()->list([&](const QList<DriveFolder> &folders, const CloudResult &result) {
-            QVERIFY(result.ok());
-            listed = folders;
-            setObjectName(QStringLiteral("listadas"));
-        });
-        QVERIFY(done.wait(NetworkWaitMs));
-        QCOMPARE(listed.size(), 2);
-        QVERIFY(listed.contains(created));
+        QSignalSpy listed(rig->account(), &GoogleAccountController::foldersChanged);
+        rig->account()->refreshFolders();
+        QVERIFY(listed.wait(NetworkWaitMs));
+        QCOMPARE(rig->account()->folders().size(), 2);
         const QUrlQuery query(rig->server.requests.constLast().query);
         QVERIFY(query.queryItemValue(QStringLiteral("q"), QUrl::FullyDecoded).contains(u"application/vnd.google-apps.folder"));
     }
@@ -327,8 +334,8 @@ private slots:
         QVERIFY(rig->connectAccount());
         rig->enableDrive();
         rig->server.files.remove(rig->folderId);
-        QSignalSpy tested(rig->controller.get(), &CloudUploadController::connectionTested);
-        rig->controller->testConnection();
+        QSignalSpy tested(rig->setup.get(), &CloudSettingsController::connectionTested);
+        rig->setup->testConnection();
         QVERIFY(tested.wait(NetworkWaitMs));
         QCOMPARE(tested.first().at(0).toBool(), false);
         QVERIFY(tested.first().at(1).toString().contains(u"pasta"));
@@ -337,16 +344,16 @@ private slots:
     void disconnectForgetsTheTokenAndRevokesIt()
     {
         QVERIFY(rig->connectAccount());
-        QSignalSpy changed(rig->account(), &DriveAuth::connectedChanged);
+        QSignalSpy changed(rig->account(), &GoogleAccountController::connectedChanged);
         rig->account()->disconnectAccount();
         QCOMPARE(changed.size(), 1);
-        QVERIFY(!rig->account()->isConnected());
+        QVERIFY(!rig->account()->connected());
         QVERIFY(rig->secrets.read(DriveAuth::refreshTokenKey()).isEmpty());
         QTRY_COMPARE_WITH_TIMEOUT(rig->server.revoked, QStringList {rig->server.refreshToken}, NetworkWaitMs);
 
         rig->enableDrive();
-        QSignalSpy tested(rig->controller.get(), &CloudUploadController::connectionTested);
-        rig->controller->testConnection();
+        QSignalSpy tested(rig->setup.get(), &CloudSettingsController::connectionTested);
+        rig->setup->testConnection();
         QVERIFY(tested.wait(NetworkWaitMs));
         QCOMPARE(tested.first().at(0).toBool(), false);
     }
@@ -354,19 +361,19 @@ private slots:
     void withoutAClientIdTheDriveIsUnavailable()
     {
         rig->createController(GoogleAppCredentials {});
-        QVERIFY(!rig->account()->isAvailable());
-        QCOMPARE(rig->account()->problem(), QStringLiteral("Falta configurar o client ID do Google nesta versão do Take."));
+        QVERIFY(!rig->account()->available());
+        QCOMPARE(rig->account()->unavailableReason(), QStringLiteral("Falta configurar o client ID do Google nesta versão do Take."));
 
-        QSignalSpy failed(rig->account(), &DriveAuth::connectFailed);
+        QSignalSpy failed(rig->account(), &GoogleAccountController::failed);
         rig->account()->connectAccount();
         QCOMPARE(failed.size(), 1);
         QVERIFY(rig->browserOpened.isEmpty());
 
         rig->enableDrive();
-        QSignalSpy tested(rig->controller.get(), &CloudUploadController::connectionTested);
-        rig->controller->testConnection();
+        QSignalSpy tested(rig->setup.get(), &CloudSettingsController::connectionTested);
+        rig->setup->testConnection();
         QVERIFY(tested.wait(NetworkWaitMs));
-        QCOMPARE(tested.first().at(1).toString(), rig->account()->problem());
+        QCOMPARE(tested.first().at(1).toString(), rig->account()->unavailableReason());
         QVERIFY(rig->server.requests.isEmpty());
     }
 
@@ -385,11 +392,10 @@ private slots:
     void driveFolderIsSavedPerComputer()
     {
         rig->enableDrive();
-        rig->controller.reset();
         rig->createController();
-        QCOMPARE(rig->controller->settings().drive.folderId, rig->folderId);
-        QCOMPARE(rig->controller->settings().drive.folderName, QStringLiteral("Take"));
-        QCOMPARE(rig->controller->settings().destinationId, QStringLiteral("drive"));
+        QCOMPARE(rig->setup->settings().drive.folderId, rig->folderId);
+        QCOMPARE(rig->setup->settings().drive.folderName, QStringLiteral("Take"));
+        QCOMPARE(rig->setup->settings().destinationId, QStringLiteral("drive"));
     }
 };
 

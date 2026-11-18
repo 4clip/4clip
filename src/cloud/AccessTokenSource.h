@@ -13,7 +13,7 @@ struct AccessToken
 {
     QString value;
     CloudResult::Status status = CloudResult::Status::Ok; // Retry: rede; Failed: conta desconectada
-    QString error;
+    CloudMessage error;
 
     bool ok() const { return status == CloudResult::Status::Ok && !value.isEmpty(); }
 };
@@ -28,7 +28,7 @@ public:
     virtual ~AccessTokenSource() = default;
 
     // O que impede pedir um token agora (client ID faltando, conta desconectada); vazio se nada.
-    virtual QString problem() const = 0;
+    virtual CloudMessage problem() const = 0;
     // Token válido (renovado se venceu). `done` chega uma vez, depois de o método voltar.
     virtual void accessToken(Done done) = 0;
     // O provedor recusou o token (401): o próximo pedido renova.

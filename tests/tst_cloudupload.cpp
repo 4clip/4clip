@@ -1,4 +1,5 @@
 #include "CloudTestRig.h"
+#include "PacedBody.h"
 
 #include <QSignalSpy>
 #include <QTest>
@@ -24,8 +25,8 @@ private:
 
     QString enqueue(qint64 size, UploadJob::Kind kind = UploadJob::Kind::Program)
     {
-        const QString path = rig->makeFile(QStringLiteral("parte-%1.mp4").arg(rig->controller->queue()->jobs().size()), size);
-        return rig->controller->enqueue(path, kind, QStringLiteral("Evento")) ? path : QString();
+        const QString path = rig->makeFile(QStringLiteral("parte-%1.mp4").arg(rig->jobs().size()), size);
+        return rig->enqueue(path, kind, QStringLiteral("Evento")) ? path : QString();
     }
 
 private slots:
@@ -43,8 +44,8 @@ private slots:
         cloud.enabled = false;
         rig->configure(cloud);
         QVERIFY(enqueue(1000).isEmpty());
-        QVERIFY(rig->controller->queue()->jobs().isEmpty());
-        QCOMPARE(rig->controller->gate()->reason(), UploadGate::Reason::Disabled);
+        QVERIFY(rig->jobs().isEmpty());
+        QCOMPARE(rig->controller->status(), QStringLiteral("disabled"));
     }
 
     void onlyProgramUploadsUnlessIsoAndReplayAreOn()
@@ -65,16 +66,16 @@ private slots:
         rig->configure(rig->cloudSettings());
         rig->controller->setStreaming(true);
         const QString path = enqueue(10);
-        QVERIFY(!rig->controller->enqueue(path, UploadJob::Kind::Program, QStringLiteral("Evento")));
-        QCOMPARE(rig->controller->queue()->jobs().size(), 1);
+        QVERIFY(!rig->enqueue(path, UploadJob::Kind::Program, QStringLiteral("Evento")));
+        QCOMPARE(rig->jobs().size(), 1);
     }
 
     void waitsForTheStreamToStopByDefault()
     {
         rig->configure(rig->cloudSettings());
-        QVERIFY(rig->controller->settings().onlyWhenNotStreaming);
+        QVERIFY(rig->setup->settings().onlyWhenNotStreaming);
         rig->controller->setStreaming(true);
-        QCOMPARE(rig->controller->gate()->reason(), UploadGate::Reason::Streaming);
+        QCOMPARE(rig->controller->status(), QStringLiteral("streaming"));
         enqueue(1000);
         QTest::qWait(100);
         QVERIFY(rig->server.requests.isEmpty());
@@ -113,24 +114,30 @@ private slots:
         QCOMPARE(rig->server.objects.value(rig->onlyJob().location.path).data, CloudRig::contents(path));
     }
 
-    void bandwidthLimitWaitsForTheClock()
+    // O limite vale no fio, não só na média: com o relógio parado sai só a folga de 1 s, e cada
+    // passo do relógio libera só a banda daquele passo (mais um bloco pequeno). Antes, cada
+    // parte de 64 KiB esperava a vez e saía inteira de uma vez, na velocidade toda do link.
+    void bandwidthLimitHoldsOnTheWire()
     {
+        constexpr qint64 Rate = 32'000; // 256 kbps
+        constexpr qint64 StepMs = 250;
+        constexpr qint64 Slack = PacedBody::BlockBytes + 4096; // um bloco e os cabeçalhos
         CloudSettings cloud = rig->cloudSettings();
-        cloud.bandwidthKbps = 256; // 32 000 bytes/s: cada parte de 64 KiB espera ~2 s
+        cloud.bandwidthKbps = 256;
         rig->configure(cloud);
         enqueue(2 * CloudRig::PartSize);
-        // A limpeza local de hora em hora é a outra espera.
-        QTRY_COMPARE_WITH_TIMEOUT(rig->clock.waiting(), 2, NetworkWaitMs);
-        QTest::qWait(50);
-        QVERIFY(rig->server.partUploads().isEmpty());
+        QTRY_VERIFY_WITH_TIMEOUT(!rig->server.partUploads().isEmpty() || rig->server.bytesReceived > 2000, NetworkWaitMs);
+        QTest::qWait(200);
+        qint64 before = rig->server.bytesReceived;
+        QVERIFY2(before <= Rate + Slack, qPrintable(QString::number(before)));
 
-        rig->clock.advance(1100);
-        QTRY_COMPARE_WITH_TIMEOUT(rig->server.partUploads().size(), 1, NetworkWaitMs);
-        QTRY_COMPARE_WITH_TIMEOUT(rig->clock.waiting(), 2, NetworkWaitMs);
-        rig->clock.advance(1000);
-        QTest::qWait(50);
-        QCOMPARE(rig->server.partUploads().size(), 1);
-        rig->clock.advance(1100);
+        for (int step = 0; step < 40 && rig->onlyJob().state != UploadJob::State::Uploaded; ++step) {
+            rig->clock.advance(StepMs);
+            QTest::qWait(30);
+            const qint64 now = rig->server.bytesReceived;
+            QVERIFY2(now - before <= Rate * StepMs / 1000 + Slack, qPrintable(QString::number(now - before)));
+            before = now;
+        }
         QTRY_COMPARE_WITH_TIMEOUT(rig->onlyJob().state, UploadJob::State::Uploaded, NetworkWaitMs);
     }
 
@@ -142,7 +149,7 @@ private slots:
         QVERIFY(!CloudRig::contents(rig->settings->fileName()).contains(rig->server.secret.toUtf8()));
 
         const CloudSettings loaded = CloudSettingsStore(rig->settings.get(), &rig->secrets).load();
-        QCOMPARE(loaded.s3, rig->controller->settings().s3);
+        QCOMPARE(loaded.s3, rig->setup->settings().s3);
         QVERIFY(loaded.enabled);
         QVERIFY(loaded.onlyWhenNotStreaming);
         QVERIFY(!loaded.deleteLocal.enabled);

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "CloudMessage.h"
+
 #include <QDateTime>
 #include <QString>
 #include <QUrl>
@@ -15,7 +17,8 @@ struct S3Config
     // (https://balde.host/chave). Automático: no nome só na AWS com balde sem pontos.
     enum class Addressing { Auto, Path, VirtualHost };
 
-    QString endpoint; // vazio: AWS pela região (https://s3.<região>.amazonaws.com)
+    // Vazio: AWS pela região (https://s3.<região>.amazonaws.com). Sem esquema: https.
+    QString endpoint;
     QString bucket;
     QString region;   // vazio: us-east-1
     QString prefix = QStringLiteral("{preset}/{data}");
@@ -32,8 +35,8 @@ struct S3Config
     QUrl objectUrl(const QString &key) const;
     // Chave do arquivo: prefixo com {preset} e {data} (aaaa-mm-dd) trocados, mais o nome.
     QString objectKey(const QString &fileName, const QString &presetName, const QDateTime &recordedAt) const;
-    // O que falta para enviar (texto para a tela); vazio quando está completo.
-    QString problem() const;
+    // O que falta para enviar; vazio quando está completo. http só para servidor na rede local.
+    CloudMessage problem() const;
 
     // Sem o segredo. Chaves: endpoint, bucket, region, prefix, accessKey, addressing.
     QVariantMap toMap() const;

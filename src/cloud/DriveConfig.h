@@ -1,6 +1,7 @@
 #pragma once
 
-#include <QCoreApplication>
+#include "CloudMessage.h"
+
 #include <QString>
 #include <QVariantMap>
 
@@ -10,16 +11,13 @@ namespace take {
 // tela). A conta fica no DriveAuth; o token, no SecretStore.
 struct DriveConfig
 {
-    Q_DECLARE_TR_FUNCTIONS(DriveConfig)
-
-public:
     QString folderId;
     QString folderName;
 
     bool operator==(const DriveConfig &) const = default;
 
-    // O que falta para enviar (texto para a tela); vazio quando está completo.
-    QString problem() const;
+    // O que falta para enviar; vazio quando está completo.
+    CloudMessage problem() const;
 
     // Chaves: folderId, folderName.
     QVariantMap toMap() const;
