@@ -35,6 +35,9 @@ public:
     bool streaming() const { return m_streaming; }
     QString recordingTime() const { return formatElapsed(m_recordingSeconds); }
     QString streamingTime() const { return formatElapsed(m_streamingSeconds); }
+    // Segundos desde que a saída começou (0 parada): a precisão do relógio da barra.
+    int recordingSeconds() const { return m_recordingSeconds; }
+    int streamingSeconds() const { return m_streamingSeconds; }
     bool fullscreenOutput() const { return m_fullscreenOutput; }
     void setFullscreenOutput(bool on);
     // Primeiro arquivo da gravação pedida por último (vazio antes de gravar).

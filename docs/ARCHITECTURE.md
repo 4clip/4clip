@@ -50,9 +50,10 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (PerformanceTestStore,     resultado deste computador (QSettings)
    │     PerformanceResultModel)
    ├─ ComputerImpact               impacto no computador: GPU/CPU estimadas pelo último teste
-   ├─ ApiController (src/api/)     API na rede local: WebSocket e HTTP, token, clientes
-   │    (ApiFunctions, ApiState, ApiProtocol, WebSocketApiServer, HttpApiServer, ApiClientModel,
-   │     ApiTokenRegistry, ApiPairing: permissões por token e pareamento do app mobile)
+   ├─ ApiController (src/api/)     API na rede local: WebSocket, HTTP e obs-websocket, token, clientes
+   │    (ApiChannel, ApiFunctions, ApiState, ApiProtocol, WebSocketApiServer, HttpApiServer,
+   │     ObsWebSocketServer (src/api/obsws/), ApiClientModel, ApiTokenRegistry, ApiPairing:
+   │     permissões por token e pareamento do app mobile)
    ├─ WebhookController            webhooks: cadastro, eventos, fila, tentativas, histórico
    │    (src/webhooks/; WebhookEventSource, WebhookDispatcher, WebhookModel, WebhookDeliveryModel)
    └─ modelos                      InputModel (+ InputFilterModel), GroupModel, AudioModel
@@ -676,7 +677,7 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações.
-5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Falta: obs-websocket v5 (porta 4455), QR do pareamento (chega com o app Take Remoto).
+5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Falta: QR do pareamento (chega com o app Take Remoto).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 
 ## API
@@ -718,8 +719,28 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   que não deixa ler (`SecretStore::lookup` → `Failed`) nunca leva a gerar outro token por cima:
   os servidores ficam parados com status.
 - `ApiController` (`App.api`): `ApiSettings` no QSettings do computador (não no preset), liga os
-  servidores, status ("Porta 4600 em uso" sem derrubar o app), endereço, token mascarado,
-  `ApiClientModel`.
+  servidores, token mascarado, `ApiClientModel` (os clientes dos dois servidores WebSocket, com o
+  `protocol` de cada um; ids únicos entre eles por um `ApiClientIds` compartilhado, e
+  `disconnectClient` vai ao servidor dono do id). Revogar ou trocar um token derruba quem entrou
+  com ele nos dois servidores.
+- `ApiChannel` (`App.api.obsWebSocket`; o WebSocket e o HTTP também, por dentro): um servidor como
+  a tela o vê: ligado, porta, endereço, status ("Porta 4600 em uso" sem derrubar o app, "Ligado ·
+  2 conectados" contando os clientes do seu protocolo). Mudar pede ao `ApiController`, que grava e
+  manda o canal reiniciar; nenhuma porta pode ser a de outro canal (`ApiSettings::acceptsPort`), e
+  um canal parado por porta em uso ou sem token tenta de novo quando outro muda. Servidor novo =
+  um campo de ligar e um de porta no `ApiSettings` e um `ApiChannel` no `ApiController`.
+- `src/api/obsws/` (prefixo `ObsWs`): o obs-websocket 5. `ObsWebSocketServer` é o transporte
+  (Hello com desafio, Identify com a senha = token principal ou extra por
+  `ApiTokenRegistry::authenticateDerived`, que compara com o secret salgado preparado no
+  `listen` por `prepareDerived`, sem ler o cofre a cada Identify; limites, inclusive de lotes em
+  andamento, e ping; os utilitários de socket são os do
+  `ApiSocketTools`, compartilhados com o `WebSocketApiServer`). `ObsWsAuth` faz o desafio
+  (SHA-256 + base64), `ObsWsMessages` monta e valida as mensagens (códigos de fechamento em
+  `ObsWsCodes.h`). `ObsWsRequests` é a tabela `requestType` → permissão + handler, com os grupos
+  `ObsWsGeneralRequests`, `ObsWsSceneRequests` (cenas = inputs, pelas funções do `ApiFunctions`),
+  `ObsWsOutputRequests` e `ObsWsAudioRequests` (entradas = canais do `AudioModel`); pedido novo =
+  uma linha no grupo. `ObsWsNames` dá nomes únicos e UUIDs v5 estáveis. `ObsWsEvents` traduz os
+  eventos do `ApiState` e do `AudioModel`; `ObsWsBatch` roda os lotes (Sleep sem travar o laço).
 
 ## Webhooks
 

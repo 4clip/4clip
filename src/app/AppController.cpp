@@ -159,7 +159,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     m_api = new ApiController({m_settings,
                                m_secrets.get(),
                                {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay,
-                                {m_audio, m_audioRouting, m_audioSettings}}},
+                                {m_audio, m_audioRouting, m_audioSettings}},
+                               m_audio,
+                               m_stats},
                               this);
     createCloudUpload(engine);
     createWebhooks(engine);

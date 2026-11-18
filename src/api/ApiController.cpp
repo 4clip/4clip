@@ -6,6 +6,7 @@
 #include "ApiTokenRegistry.h"
 #include "HttpApiServer.h"
 #include "Logging.h"
+#include "ObsWebSocketServer.h"
 #include "WebSocketApiServer.h"
 
 #include <QNetworkInterface>
@@ -30,89 +31,103 @@ ApiController::ApiController(Parts parts, QObject *parent)
     , m_clients(new ApiClientModel(this))
     , m_tokens(new ApiTokenRegistry({&m_token, parts.settings, parts.secrets, {}}, this))
     , m_pairing(new ApiPairing({m_tokens, {}}, this))
-    , m_webSocket(new WebSocketApiServer({&m_protocol, m_state, m_tokens, m_pairing}, this))
+    , m_webSocket(new WebSocketApiServer({&m_protocol, m_state, m_tokens, m_pairing, &m_clientIds}, this))
     , m_http(new HttpApiServer({&m_functions, m_state, m_tokens}, this))
+    , m_obsWebSocket(new ObsWebSocketServer(
+          {&m_functions, m_state, m_tokens, parts.targets, parts.audio, parts.stats, &m_clientIds}, this))
     , m_address(findAddress())
 {
-    m_webSocketChannel.server = m_webSocket;
-    m_webSocketChannel.enabled = &ApiSettings::webSocketEnabled;
-    m_webSocketChannel.port = &ApiSettings::webSocketPort;
-    m_webSocketChannel.changed = &ApiController::webSocketStatusChanged;
-    m_httpChannel.server = m_http;
-    m_httpChannel.enabled = &ApiSettings::httpEnabled;
-    m_httpChannel.port = &ApiSettings::httpPort;
-    m_httpChannel.changed = &ApiController::httpStatusChanged;
-    connect(m_webSocket, &WebSocketApiServer::clientConnected, m_clients, &ApiClientModel::add);
-    connect(m_webSocket, &WebSocketApiServer::clientDisconnected, m_clients, &ApiClientModel::remove);
-    connect(m_clients, &ApiClientModel::countChanged, this, [this] { updateStatus(m_webSocketChannel); });
-    connect(m_tokens, &ApiTokenRegistry::revoked, m_webSocket, &WebSocketApiServer::disconnectToken);
-    connect(m_tokens, &ApiTokenRegistry::renamed, m_clients, &ApiClientModel::renameToken);
-    restart(m_webSocketChannel);
-    restart(m_httpChannel);
+    m_webSocketChannel = makeChannel({m_webSocket, &ApiSettings::webSocketEnabled, &ApiSettings::webSocketPort,
+                                      ApiSettings::DefaultWebSocketPort, QStringLiteral("ws://%1:%2"),
+                                      ApiClientInfo::TakeProtocol});
+    m_httpChannel = makeChannel({m_http, &ApiSettings::httpEnabled, &ApiSettings::httpPort,
+                                 ApiSettings::DefaultHttpPort, QStringLiteral("http://%1:%2/api/v1"), {}});
+    m_obsWebSocketChannel = makeChannel({m_obsWebSocket, &ApiSettings::obsWebSocketEnabled,
+                                         &ApiSettings::obsWebSocketPort, ApiSettings::DefaultObsWebSocketPort,
+                                         QStringLiteral("ws://%1:%2"), ApiClientInfo::ObsWebSocketProtocol});
+    connect(m_webSocketChannel, &ApiChannel::statusChanged, this, &ApiController::webSocketStatusChanged);
+    connect(m_httpChannel, &ApiChannel::statusChanged, this, &ApiController::httpStatusChanged);
+    connectServers();
+    for (ApiChannel *channel : channels())
+        channel->restart();
 }
 
-// Os servidores usam o protocolo, as funções e o token (membros): saem antes deles. O registro de
-// tokens e o pareamento são filhos e saem depois, sem usar mais nada.
+// Os canais leem os servidores e os servidores usam o protocolo, as funções e o token (membros):
+// saem nessa ordem, antes deles. O registro de tokens e o pareamento são filhos e saem depois,
+// sem usar mais nada.
 ApiController::~ApiController()
 {
+    qDeleteAll(channels());
     delete m_webSocket;
     delete m_http;
+    delete m_obsWebSocket;
 }
 
 void ApiController::setWebSocketEnabled(bool on)
 {
-    ApiSettings next = m_config;
-    next.webSocketEnabled = on;
-    apply(next);
+    m_webSocketChannel->setEnabled(on);
 }
 
 void ApiController::setWebSocketPort(int port)
 {
-    if (!ApiSettings::isValidPort(port) || portTakenByOther(&ApiSettings::webSocketPort, port))
-        return;
-    ApiSettings next = m_config;
-    next.webSocketPort = port;
-    apply(next);
+    m_webSocketChannel->setPort(port);
 }
 
-void ApiController::setHttpEnabled(bool on)
+bool ApiController::webSocketRunning() const
 {
-    ApiSettings next = m_config;
-    next.httpEnabled = on;
-    apply(next);
+    return m_webSocketChannel->running();
 }
 
-void ApiController::setHttpPort(int port)
+QString ApiController::webSocketStatus() const
 {
-    if (!ApiSettings::isValidPort(port) || portTakenByOther(&ApiSettings::httpPort, port))
-        return;
-    ApiSettings next = m_config;
-    next.httpPort = port;
-    apply(next);
+    return m_webSocketChannel->status();
 }
 
 QString ApiController::webSocketAddress() const
 {
-    return QStringLiteral("ws://%1:%2").arg(m_address).arg(m_config.webSocketPort);
+    return m_webSocketChannel->address();
+}
+
+void ApiController::setHttpEnabled(bool on)
+{
+    m_httpChannel->setEnabled(on);
+}
+
+void ApiController::setHttpPort(int port)
+{
+    m_httpChannel->setPort(port);
+}
+
+bool ApiController::httpRunning() const
+{
+    return m_httpChannel->running();
+}
+
+QString ApiController::httpStatus() const
+{
+    return m_httpChannel->status();
 }
 
 QString ApiController::httpAddress() const
 {
-    return QStringLiteral("http://%1:%2/api/v1").arg(m_address).arg(m_config.httpPort);
+    return m_httpChannel->address();
 }
 
 void ApiController::regenerateToken()
 {
     m_token.regenerate();
     m_webSocket->disconnectToken(ApiPrincipalTokenId);
+    m_obsWebSocket->disconnectToken(ApiPrincipalTokenId);
     qCInfo(lcApi) << "Token da API trocado";
     emit tokenChanged();
     retryBlocked(); // um servidor parado por falta de token agora pode ligar
 }
 
+// Os ids são únicos entre os dois servidores WebSocket (m_clientIds): só um deles tem o cliente.
 void ApiController::disconnectClient(int clientId)
 {
-    m_webSocket->disconnectClient(clientId);
+    if (!m_webSocket->disconnectClient(clientId))
+        m_obsWebSocket->disconnectClient(clientId);
 }
 
 void ApiController::restoreDefaults()
@@ -126,13 +141,42 @@ void ApiController::refreshAddress()
     if (address == m_address)
         return;
     m_address = address;
+    for (ApiChannel *channel : channels())
+        channel->setHost(address);
     emit addressChanged();
 }
 
 void ApiController::retranslate()
 {
-    updateStatus(m_webSocketChannel);
-    updateStatus(m_httpChannel);
+    for (ApiChannel *channel : channels())
+        channel->updateStatus();
+}
+
+ApiChannel *ApiController::makeChannel(const ApiChannel::Spec &spec)
+{
+    auto *channel = new ApiChannel({spec, &m_config, m_clients, [this] { return ensureToken(); },
+                                    [this](const ApiSettings &next) { apply(next); }},
+                                   this);
+    channel->setHost(m_address);
+    return channel;
+}
+
+QList<ApiChannel *> ApiController::channels() const
+{
+    return {m_webSocketChannel, m_httpChannel, m_obsWebSocketChannel};
+}
+
+// Os dois servidores WebSocket mostram os clientes na mesma lista; token revogado derruba
+// quem entrou com ele em qualquer um deles.
+void ApiController::connectServers()
+{
+    connect(m_webSocket, &WebSocketApiServer::clientConnected, m_clients, &ApiClientModel::add);
+    connect(m_webSocket, &WebSocketApiServer::clientDisconnected, m_clients, &ApiClientModel::remove);
+    connect(m_obsWebSocket, &ObsWebSocketServer::clientConnected, m_clients, &ApiClientModel::add);
+    connect(m_obsWebSocket, &ObsWebSocketServer::clientDisconnected, m_clients, &ApiClientModel::remove);
+    connect(m_tokens, &ApiTokenRegistry::revoked, m_webSocket, &WebSocketApiServer::disconnectToken);
+    connect(m_tokens, &ApiTokenRegistry::revoked, m_obsWebSocket, &ObsWebSocketServer::disconnectToken);
+    connect(m_tokens, &ApiTokenRegistry::renamed, m_clients, &ApiClientModel::renameToken);
 }
 
 void ApiController::apply(const ApiSettings &next)
@@ -143,73 +187,18 @@ void ApiController::apply(const ApiSettings &next)
     m_config = next;
     save();
     emit settingsChanged();
-    for (Channel *channel : {&m_webSocketChannel, &m_httpChannel}) {
-        if (previous.*channel->enabled != next.*channel->enabled || previous.*channel->port != next.*channel->port)
-            restart(*channel);
-    }
+    for (ApiChannel *channel : channels())
+        channel->settingsApplied(previous);
     retryBlocked();
     if (previous.webSocketPort != next.webSocketPort || previous.httpPort != next.httpPort)
         emit addressChanged();
 }
 
-void ApiController::restart(Channel &channel)
-{
-    channel.server->close();
-    channel.outcome = {};
-    if (m_config.*channel.enabled) {
-        channel.outcome = ensureToken() ? channel.server->listen(m_config.*channel.port)
-                                        : ListenOutcome{ListenOutcome::Kind::NoToken, {}};
-    }
-    updateStatus(channel);
-}
-
-// Um canal ligado que não abriu (porta em uso, sem token) tenta de novo quando o outro muda:
-// a porta pode ter sido solta por ele, ou o token pode ter sido criado.
+// Um canal ligado que não abriu (porta em uso, sem token) tenta de novo quando outro muda.
 void ApiController::retryBlocked()
 {
-    for (Channel *channel : {&m_webSocketChannel, &m_httpChannel}) {
-        const bool blocked = channel->outcome.kind == ListenOutcome::Kind::PortInUse
-            || channel->outcome.kind == ListenOutcome::Kind::NoToken;
-        if (m_config.*channel->enabled && blocked)
-            restart(*channel);
-    }
-}
-
-// Os dois servidores na mesma porta: o segundo nunca abriria, e por causa do próprio Take.
-bool ApiController::portTakenByOther(int ApiSettings::*port, int value) const
-{
-    const int ApiSettings::*other
-        = port == &ApiSettings::webSocketPort ? &ApiSettings::httpPort : &ApiSettings::webSocketPort;
-    return m_config.*other == value;
-}
-
-void ApiController::updateStatus(Channel &channel)
-{
-    const bool running = channel.server->isListening();
-    const QString status = statusText(channel);
-    if (running == channel.running && status == channel.status)
-        return;
-    channel.running = running;
-    channel.status = status;
-    emit(this->*channel.changed)();
-}
-
-QString ApiController::statusText(const Channel &channel) const
-{
-    const int port = m_config.*channel.port;
-    if (!(m_config.*channel.enabled))
-        return tr("Desligado");
-    switch (channel.outcome.kind) {
-    case ListenOutcome::Kind::PortInUse: return tr("Porta %1 em uso").arg(port);
-    case ListenOutcome::Kind::Failed:
-        return tr("Não foi possível abrir a porta %1: %2").arg(port).arg(channel.outcome.detail);
-    case ListenOutcome::Kind::NoToken: return tr("Sem acesso ao token no cofre do sistema");
-    case ListenOutcome::Kind::Listening: break;
-    }
-    const int clients = channel.server == m_webSocket ? m_clients->count() : 0;
-    if (clients == 0)
-        return tr("Ligado");
-    return clients == 1 ? tr("Ligado · 1 conectado") : tr("Ligado · %1 conectados").arg(clients);
+    for (ApiChannel *channel : channels())
+        channel->retryIfBlocked();
 }
 
 // false se o cofre não deixou ler o token: o servidor fica parado em vez de criar outro token

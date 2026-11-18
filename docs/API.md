@@ -12,6 +12,8 @@ planilhas, scripts e outros programas da igreja. São dois jeitos de falar com e
 Os dois usam os mesmos **tokens de acesso** (com [permissões](#permissões-por-token)) e executam
 as mesmas [funções](#funções).
 
+Apps feitos para o OBS também conectam, pelo protocolo deles: veja [obs-websocket v5](#obs-websocket-v5).
+
 ## Como ligar
 
 1. No Take, abra **Configurações › API e WebSocket**.
@@ -47,7 +49,7 @@ ele só aparece mascarado; se perder, revogue e crie outro.
 | `read` | Leitura | `state` (WebSocket e HTTP) e os eventos |
 | `inputs` | Inputs | preview, program, transições, overlays, Fade to Black, `NextItem`/`PreviousItem` |
 | `broadcast` | Transmissão | gravar, transmitir, MultiCorder e replay |
-| `audio` | Áudio | volume, mudo e envio aos buses dos canais do mixer, Master e liga/desliga dos buses |
+| `audio` | Áudio | volume, mudo e envio aos buses dos canais do mixer, Master e liga/desliga dos buses; também pelo [obs-websocket](#obs-websocket-v5) (`SetInputMute`, `ToggleInputMute`, `SetInputVolume`) |
 
 - Um token novo começa só com Leitura; marque o resto na tabela. Mudar uma permissão vale na hora,
   inclusive para quem já está conectado.
@@ -458,7 +460,113 @@ por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
 
 - Abrir pelo link um preset que não está nos recentes, e outros comandos (`take://plugin/<id>`).
 
-- Protocolo obs-websocket v5 (porta 4455), para apps feitos para o OBS.
 - QR code no pareamento do app mobile (hoje: o código de 6 dígitos).
 - Volume por bus, fade de volume e envio dos inputs da grade aos buses (hoje só os canais do mixer).
 - `NextItem`/`PreviousItem` em inputs de plugin (ex.: estrofes do Meu Hinário).
+
+## obs-websocket v5
+
+Apps e plugins feitos para o OBS (Touch Portal, plugins de Stream Deck, Streamer.bot, Bitfocus
+Companion no módulo do OBS, bots) controlam o Take sem mudar nada: o Take fala o protocolo
+[obs-websocket 5](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md)
+(JSON, `rpcVersion` 1, sem TLS: rede local).
+
+### Como ligar
+
+1. Em **Configurações › API e WebSocket**, ligue **Aceitar clientes do protocolo obs-websocket v5**.
+2. No app, configure o servidor do OBS com o **endereço** do cartão (`ws://IP-do-computador:4455`;
+   a porta pode ser trocada, de 1024 a 65535, desde que não seja a do WebSocket nem a do HTTP).
+3. Como **senha**, use o token principal ou um [token extra](#permissões-por-token). O Take sempre
+   exige senha. Quem entra com um token tem as permissões dele, lidas a cada pedido.
+
+O cliente aparece em **Conectados agora** com o selo `obs-websocket` (o protocolo não manda o nome
+do app). Revogar o token, gerar outro token principal ou **Desconectar** derruba a conexão com o
+código 4011 (`SessionInvalidated`).
+
+### Como o Take aparece para o app
+
+| No OBS | No Take |
+|---|---|
+| Cena | Input da grade. O nome é o do input; do segundo nome repetido em diante, ganha ` (N)` com o número do input na grade (se outro input já tem esse nome, N sobe até achar um livre: os nomes nunca se repetem). O `sceneUuid` é fixo por input (não muda ao renomear). |
+| Cena do program / preview | O que está no ar / no preview. Sem nada, `sceneName` e `sceneUuid` vêm como texto vazio (`""`), não `null`: na especificação são String. O modo estúdio está sempre ligado. |
+| Ordem das cenas | Como no OBS, a lista vem de trás para frente: o último item é o primeiro input da grade. |
+| Entrada de áudio | Canal do mixer (`inputKind` `take_audio_channel`). O `inputUuid` vem da posição do canal: reordenar os canais muda o uuid. |
+| Transmissão / gravação | As saídas do Take (as mesmas de **Transmitir** e **Gravar**). |
+
+### Pedidos suportados
+
+`requestType` diferencia maiúsculas, como no OBS. Pedido que não está aqui responde **204**
+(`UnknownRequestType`); o Take nunca inventa uma resposta. A lista também sai em
+`GetVersion.availableRequests`.
+
+| Pedido | Permissão | O que faz no Take |
+|---|---|---|
+| `GetVersion` | Leitura | Versões e pedidos disponíveis (abaixo). |
+| `GetStats` | Leitura | Mensagens da sessão; com as medidas do Take, também `cpuUsage`, `activeFps` e `averageFrameRenderTime`. Campos que o Take não mede ficam de fora. |
+| `GetStudioModeEnabled` | Leitura | Sempre `true`. |
+| `Sleep` | Leitura | Só dentro de um lote `SerialRealtime` (fora dele: 206). |
+| `GetSceneList` | Leitura | Inputs, program e preview. |
+| `GetCurrentProgramScene` / `GetCurrentPreviewScene` | Leitura | O input no ar / no preview. |
+| `SetCurrentProgramScene` | Inputs | Corta direto para o input (`CutDirect`). |
+| `SetCurrentPreviewScene` | Inputs | Põe o input no preview (`PreviewInput`). |
+| `TriggerStudioModeTransition` | Inputs | Transição do preview para o program (`QuickPlay`). |
+| `StartStream` / `StopStream` / `ToggleStream` | Transmissão | Liga e desliga a transmissão. |
+| `StartRecord` / `StopRecord` / `ToggleRecord` | Transmissão | Liga e desliga a gravação (`StopRecord` traz `outputPath` quando o Take sabe o arquivo). |
+| `GetStreamStatus` / `GetRecordStatus` | Leitura | `outputActive`, `outputDuration` (ms) e `outputTimecode`; na gravação, `outputPaused: false` (o Take não pausa). Bytes e reconexão ficam de fora. |
+| `GetInputList` | Leitura | Os canais do mixer. Com `inputKind` diferente de `take_audio_channel`, lista vazia. |
+| `GetInputMute` / `SetInputMute` / `ToggleInputMute` | Leitura / Áudio / Áudio | Mudo do canal. |
+| `GetInputVolume` / `SetInputVolume` | Leitura / Áudio | Volume em `inputVolumeMul` ou `inputVolumeDb` (exatamente um dos dois). |
+
+Cenas por `sceneName` ou `sceneUuid` (com os dois, vale o uuid); entradas por `inputName` ou
+`inputUuid`. Respostas de erro seguem o OBS: campo faltando **300**, tipo errado **401**, texto
+vazio **403**, não existe **600**, saída já ligada **500**, saída já desligada **501**, a ação
+falhou no Take (transição em andamento, por exemplo) **702** com o motivo em `comment`.
+
+- **Sem permissão:** o protocolo não tem um status de "proibido"; o Take responde **703**
+  (`CannotAct`) com `comment` "Este token não tem a permissão …".
+- **Volume:** `inputVolumeMul` de 0 a 20 ou `inputVolumeDb` de −100 a 26, como no OBS (fora disso:
+  402; os dois juntos: 404; nenhum: 300). Dentro da faixa do OBS mas fora da do mixer do Take, o
+  valor é limitado ao mínimo ou ao máximo do canal; `inputVolumeMul` 0 vira o mínimo.
+- **`GetVersion`:** `obsVersion` é o nível de compatibilidade que o Take imita (`30.2.0`), não um
+  OBS de verdade; `obsWebSocketVersion` `5.5.0`; `takeVersion` é a versão do Take;
+  `supportedImageFormats` vem vazio (o Take não manda capturas por aqui).
+
+### Eventos
+
+Chegam a quem se identificou com o bit em `eventSubscriptions` (sem o campo: todos os de baixo
+volume, `0x7FF`) **e** tem a permissão Leitura no token naquele momento. `Reidentify` (op 3) troca
+a inscrição.
+
+| Evento | Inscrição | Quando |
+|---|---|---|
+| `CurrentProgramSceneChanged` | Scenes (`1 << 2`) | Outro input foi ao ar (renomear ou mover o que está no ar não conta: isso sai em `SceneListChanged`). |
+| `CurrentPreviewSceneChanged` | Scenes (`1 << 2`) | Outro input no preview (idem). |
+| `SceneListChanged` | Scenes (`1 << 2`) | Inputs criados, apagados, renomeados ou reordenados. |
+| `StreamStateChanged` | Outputs (`1 << 6`) | Transmissão ligou ou desligou (`OBS_WEBSOCKET_OUTPUT_STARTED` / `_STOPPED`). |
+| `RecordStateChanged` | Outputs (`1 << 6`) | Gravação ligou ou desligou (com `outputPath` quando há). |
+| `InputMuteStateChanged` | Inputs (`1 << 3`) | Mudo de um canal mudou. |
+| `InputVolumeChanged` | Inputs (`1 << 3`) | Volume de um canal mudou. |
+
+Os níveis medidos (`InputVolumeMeters`, de alto volume) não existem no Take.
+
+### Lotes (`RequestBatch`, op 8)
+
+- `executionType` 0 (`SerialRealtime`, padrão) e 2 (`Parallel`) rodam em série, na ordem (os
+  pedidos do Take são instantâneos, o resultado é o mesmo); 1 (`SerialFrame`) responde **206** em
+  cada pedido; −1 ou outro valor fecha a conexão com 4005.
+- `haltOnFailure` para no primeiro pedido que falhar.
+- `Sleep` com `sleepMillis` de 0 a 50000, sem travar o Take. Se a conexão cair no meio, o lote
+  para e não responde.
+- Até **64** pedidos por lote; acima disso a conexão fecha com 4005.
+- Até **4** lotes em andamento por conexão (um `Sleep` longo prende o lote); um quinto fecha a
+  conexão com 4005.
+
+### Conexão e fechamento
+
+- Só mensagens de texto JSON (subprotocolo `obswebsocket.json`); binário ou MsgPack fecha com 4002.
+- O `Identify` (op 1) precisa chegar em até 5 s depois do `Hello`: sem ele, 4007; senha errada ou
+  ausente, 4009; `rpcVersion` diferente de 1, 4010; outro pedido antes dele, 4007; `Identify`
+  repetido, 4008.
+- Até 32 clientes identificados (o próximo fecha com 4000) e 8 esperando o `Identify`. Mensagem de
+  até 4 KB antes do `Identify` e 256 KB depois.
+- Desligar o servidor fecha as conexões com 1001.

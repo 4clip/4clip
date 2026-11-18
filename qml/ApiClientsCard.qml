@@ -5,8 +5,8 @@ import QtQuick.Layouts
 
 import TakeUi
 
-// "Conectados agora" (mockup ApiWebsocket): aparelhos e programas ligados ao WebSocket, com
-// IP, o token usado, há quanto tempo e "Desconectar".
+// "Conectados agora" (mockup ApiWebsocket): aparelhos e programas ligados ao WebSocket do Take
+// ou ao obs-websocket, com o protocolo, IP, o token usado, há quanto tempo e "Desconectar".
 ApiCard {
     id: card
 
@@ -39,6 +39,11 @@ ApiCard {
         return address === "127.0.0.1" || address === "::1"
     }
 
+    // Nome do protocolo (marca, sem tradução): "obs-websocket" ou a API do próprio Take.
+    function protocolLabel(protocol) {
+        return protocol === "obs-websocket" ? "obs-websocket" : "Take"
+    }
+
     Timer {
         interval: card.minuteMs / 2
         repeat: true
@@ -69,8 +74,9 @@ ApiCard {
     Text {
         Layout.fillWidth: true
         visible: card.api.clients.count === 0
-        text: card.api.webSocketRunning ? qsTr("Nenhum aparelho conectado.")
-                                        : qsTr("Ligue o servidor WebSocket para os aparelhos conectarem.")
+        text: card.api.webSocketRunning || card.api.obsWebSocket.running
+              ? qsTr("Nenhum aparelho conectado.")
+              : qsTr("Ligue o servidor WebSocket ou o obs-websocket para os aparelhos conectarem.")
         color: Theme.textSecondary
         font.family: Theme.sans
         font.pixelSize: 12
@@ -91,8 +97,11 @@ ApiCard {
         required property string address
         required property var connectedAt
         required property string tokenName
+        required property string protocol
 
-        readonly property string displayName: name.length > 0 ? name : qsTr("Sem nome")
+        readonly property bool isObs: protocol === "obs-websocket"
+        // O obs-websocket não manda o nome do cliente.
+        readonly property string displayName: name.length > 0 ? name : isObs ? qsTr("App para OBS") : qsTr("Sem nome")
         readonly property string tokenLabel: tokenName.length > 0 ? tokenName : qsTr("Principal")
 
         Layout.fillWidth: true
@@ -139,6 +148,7 @@ ApiCard {
                     Layout.fillWidth: true
                     spacing: 4
 
+                    ProtocolBadge { label: card.protocolLabel(row.protocol) }
                     Text {
                         visible: !card.isLocal(row.address)
                         text: row.address
@@ -170,6 +180,29 @@ ApiCard {
                 Accessible.name: qsTr("Desconectar %1").arg(row.displayName)
                 onClicked: card.api.disconnectClient(row.clientId)
             }
+        }
+    }
+
+    // Selo pequeno com o protocolo por onde o cliente entrou.
+    component ProtocolBadge: Rectangle {
+        id: badge
+
+        property string label
+
+        implicitWidth: badgeText.implicitWidth + 12
+        implicitHeight: 18
+        radius: 9
+        color: Theme.button
+        Accessible.role: Accessible.StaticText
+        Accessible.name: qsTr("Protocolo: %1").arg(label)
+
+        Text {
+            id: badgeText
+            anchors.centerIn: parent
+            text: badge.label
+            color: Theme.textSecondary
+            font.family: Theme.mono
+            font.pixelSize: 11
         }
     }
 }

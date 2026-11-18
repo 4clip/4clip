@@ -29,6 +29,8 @@ public:
     bool add(const ApiClientToken &token, const QString &secret);
     void save(const ApiClientToken &token);
     void remove(const QString &id);
+    // O segredo do token lido do cofre agora; vazio se não existe ou o cofre não deixou ler.
+    QString secret(const QString &id) const;
 
     static QString secretKey(const QString &id);
 

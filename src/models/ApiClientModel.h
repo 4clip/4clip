@@ -1,6 +1,6 @@
 #pragma once
 
-#include "WebSocketApiServer.h"
+#include "ApiClientInfo.h"
 
 #include <QAbstractListModel>
 #include <QList>
@@ -23,6 +23,7 @@ public:
         AddressRole,                     // IP
         ConnectedAtRole,                 // QDateTime de quando entrou
         TokenNameRole,                   // nome do token usado; vazio: o principal
+        ProtocolRole,                    // ApiClientInfo::TakeProtocol ou ObsWebSocketProtocol
     };
 
     explicit ApiClientModel(QObject *parent = nullptr);
@@ -33,6 +34,8 @@ public:
 
     int count() const { return int(m_clients.size()); }
     const QList<ApiClientInfo> &clients() const { return m_clients; }
+    // Quantos entraram por este protocolo (ApiClientInfo::TakeProtocol, ObsWebSocketProtocol).
+    int countFor(const QString &protocol) const;
 
     void add(const ApiClientInfo &client);
     void remove(int clientId);

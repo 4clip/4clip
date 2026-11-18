@@ -2,24 +2,25 @@ import QtQuick
 import QtQuick.Layouts
 
 // Porta de um servidor da API: só aceita a faixa válida e aplica ao terminar a edição.
-// Saiu do campo com um valor incompleto? Volta para a porta em uso. A porta do outro servidor
+// Saiu do campo com um valor incompleto? Volta para a porta em uso. A porta de outro servidor
 // é recusada pelo App.api; aqui só avisa enquanto o operador digita.
 FormField {
     id: field
 
     property int port
     property int defaultPort
-    required property int otherPort
+    // Portas dos outros servidores da API.
+    required property list<int> otherPorts
     required property int minPort
     required property int maxPort
     property string accessibleName: qsTr("Porta")
     signal portEdited(int value)
 
     label: qsTr("Porta")
-    readonly property bool clashes: input.acceptableInput && Number(input.text) === otherPort
+    readonly property bool clashes: input.acceptableInput && otherPorts.includes(Number(input.text))
 
     status: !input.acceptableInput ? qsTr("De %1 a %2").arg(minPort).arg(maxPort)
-          : clashes ? qsTr("Já usada pelo outro servidor")
+          : clashes ? qsTr("Já usada por outro servidor")
           : qsTr("Padrão %1").arg(defaultPort)
     statusIsWarning: !input.acceptableInput || clashes
 

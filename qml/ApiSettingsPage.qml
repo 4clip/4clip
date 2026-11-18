@@ -3,9 +3,9 @@ import QtQuick.Layouts
 
 import TakeUi
 
-// Configurações › API e WebSocket (design/mockup/ApiWebsocket): servidores WebSocket e HTTP,
-// token principal, permissões por token, pareamento do app mobile e clientes conectados. Vale
-// para este computador (QSettings), não para o preset. obs-websocket fica desligado (etapa 5b).
+// Configurações › API e WebSocket (design/mockup/ApiWebsocket): servidores WebSocket, HTTP e
+// obs-websocket, token principal, permissões por token, pareamento do app mobile e clientes
+// conectados. Vale para este computador (QSettings), não para o preset.
 ColumnLayout {
     id: page
 
@@ -53,17 +53,7 @@ ColumnLayout {
 
             ApiWebSocketCard { Layout.fillWidth: true; api: page.api }
             ApiHttpCard { Layout.fillWidth: true; api: page.api }
-
-            // Etapa 5 (próxima rodada): protocolo obs-websocket v5 na porta 4455.
-            ApiCard {
-                Layout.fillWidth: true
-                title: qsTr("Aceitar clientes do protocolo obs-websocket v5")
-                description: qsTr("Apps feitos para o OBS (Touch Portal, plugins de Stream Deck, bots) passam a funcionar com o Take sem mudar nada. Usa a porta 4455 e o mesmo token. Cenas do OBS viram inputs.")
-                switchable: true
-                expanded: false
-                enabled: false
-                opacity: 0.45
-            }
+            ApiObsWebSocketCard { Layout.fillWidth: true; api: page.api }
         }
 
         ColumnLayout {
@@ -91,8 +81,9 @@ ColumnLayout {
         }
         Text {
             Layout.fillWidth: true
-            text: qsTr("Desliga os servidores e volta às portas %1 e %2. Vale para este computador, não para o preset.")
+            text: qsTr("Desliga os servidores e volta às portas %1, %2 e %3. Vale para este computador, não para o preset.")
                   .arg(page.api.defaultWebSocketPort).arg(page.api.defaultHttpPort)
+                  .arg(page.api.obsWebSocket.defaultPort)
             color: Theme.textTertiary
             font.family: Theme.sans
             font.pixelSize: 12

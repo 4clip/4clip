@@ -25,6 +25,7 @@ QVariant ApiClientModel::data(const QModelIndex &index, int role) const
     case AddressRole: return client.address;
     case ConnectedAtRole: return client.connectedAt;
     case TokenNameRole: return client.tokenName;
+    case ProtocolRole: return client.protocol;
     default: return {};
     }
 }
@@ -37,7 +38,14 @@ QHash<int, QByteArray> ApiClientModel::roleNames() const
         {AddressRole, "address"},
         {ConnectedAtRole, "connectedAt"},
         {TokenNameRole, "tokenName"},
+        {ProtocolRole, "protocol"},
     };
+}
+
+int ApiClientModel::countFor(const QString &protocol) const
+{
+    return int(std::count_if(m_clients.cbegin(), m_clients.cend(),
+                             [&protocol](const ApiClientInfo &client) { return client.protocol == protocol; }));
 }
 
 void ApiClientModel::add(const ApiClientInfo &client)

@@ -2,6 +2,8 @@
 
 #include <QVariantMap>
 
+#include <array>
+
 namespace take {
 
 // Configurações › API e WebSocket. Valem para o computador (QSettings do app), não para o
@@ -10,6 +12,8 @@ struct ApiSettings
 {
     static constexpr int DefaultWebSocketPort = 4600;
     static constexpr int DefaultHttpPort = 4601;
+    // A porta que os apps do OBS já trazem configurada.
+    static constexpr int DefaultObsWebSocketPort = 4455;
     // Abaixo de 1024 o sistema pede privilégio de administrador.
     static constexpr int MinPort = 1024;
     static constexpr int MaxPort = 65535;
@@ -18,15 +22,27 @@ struct ApiSettings
     int webSocketPort = DefaultWebSocketPort;
     bool httpEnabled = false;
     int httpPort = DefaultHttpPort;
+    bool obsWebSocketEnabled = false;
+    int obsWebSocketPort = DefaultObsWebSocketPort;
 
     bool operator==(const ApiSettings &) const = default;
 
-    static bool isValidPort(int port) { return port >= MinPort && port <= MaxPort; }
+    // As portas dos três servidores, para conferir que nenhum usa a de outro.
+    static std::array<int ApiSettings::*, 3> ports();
 
-    // Chaves: webSocketEnabled, webSocketPort, httpEnabled, httpPort.
-    // Porta fora da faixa volta ao padrão.
+    static bool isValidPort(int port) { return port >= MinPort && port <= MaxPort; }
+    // Válida e livre: dois servidores na mesma porta, o segundo nunca abriria, e por causa do
+    // próprio Take.
+    bool acceptsPort(int ApiSettings::*port, int value) const;
+
+    // Chaves: webSocketEnabled, webSocketPort, httpEnabled, httpPort, obsWebSocketEnabled,
+    // obsWebSocketPort. Porta fora da faixa volta ao padrão; porta repetida vai para a próxima
+    // livre (separatePorts).
     QVariantMap toMap() const;
     static ApiSettings fromMap(const QVariantMap &map);
+
+private:
+    void separatePorts();
 };
 
 } // namespace take

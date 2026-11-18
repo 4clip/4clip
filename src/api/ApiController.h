@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ApiChannel.h"
+#include "ApiClientInfo.h"
 #include "ApiFunctions.h"
 #include "ApiProtocol.h"
 #include "ApiServer.h"
@@ -19,19 +21,23 @@ class ApiClientModel;
 class ApiPairing;
 class ApiState;
 class ApiTokenRegistry;
+class AudioModel;
 class HttpApiServer;
+class ObsWebSocketServer;
+class PerformanceStats;
 class SecretStore;
 class WebSocketApiServer;
 
-// Configurações › API e WebSocket (App.api): liga e desliga os servidores WebSocket e HTTP,
-// guarda as portas no QSettings do computador, mostra o status, o endereço, o token (mascarado)
-// e os clientes conectados. Porta ocupada vira status, nunca derruba o app.
+// Configurações › API e WebSocket (App.api): liga e desliga os servidores WebSocket, HTTP e
+// obs-websocket, guarda as portas no QSettings do computador, mostra o status, o endereço, o
+// token (mascarado) e os clientes conectados. Porta ocupada vira status, nunca derruba o app.
 //
-// Por que a API pública passa de 20 membros: é a fachada da tela para o QML, e a maior parte são
-// leitores e setters de Q_PROPERTY (dois canais iguais, mais as constantes de porta). A lógica
-// mora nas peças: ApiSettings (valores e validação), ApiToken (cofre), os servidores, o
-// ApiClientModel e o ApiFunctions/ApiState. Se a tela ganhar mais um canal (obs-websocket, etapa
-// 5b), o Channel abaixo vira classe própria em vez de mais propriedades aqui.
+// Cada servidor é um ApiChannel (ligar, porta, status, endereço). O obs-websocket aparece para o
+// QML só como canal (obsWebSocket); o WebSocket e o HTTP mantêm as propriedades antigas, que só
+// repassam ao canal. Por que a API pública passa de 20 membros: é a fachada da tela para o QML,
+// e a maior parte são esses repasses e as constantes de porta. A lógica mora nas peças:
+// ApiSettings (valores e validação), ApiChannel, ApiToken (cofre), os servidores, o
+// ApiClientModel e o ApiFunctions/ApiState.
 class ApiController : public QObject
 {
     Q_OBJECT
@@ -54,6 +60,9 @@ class ApiController : public QObject
     Q_PROPERTY(QString httpStatus READ httpStatus NOTIFY httpStatusChanged)
     Q_PROPERTY(QString httpAddress READ httpAddress NOTIFY addressChanged) // http://IP:porta/api/v1
 
+    // Servidor obs-websocket 5 (apps feitos para o OBS): ws://IP:porta, a senha é um token.
+    Q_PROPERTY(take::ApiChannel *obsWebSocket READ obsWebSocket CONSTANT)
+
     // IP deste computador na rede local (primeiro IPv4 que não é loopback).
     Q_PROPERTY(QString address READ address NOTIFY addressChanged)
     // "stk_Q7vL••••••••"; vazio enquanto não há token. O token inteiro só por token().
@@ -75,6 +84,8 @@ public:
         QSettings *settings = nullptr;
         SecretStore *secrets = nullptr;
         ApiTargets targets;
+        AudioModel *audio = nullptr;       // opcional: entradas de áudio do obs-websocket
+        PerformanceStats *stats = nullptr; // opcional: GetStats do obs-websocket
     };
 
     explicit ApiController(Parts parts, QObject *parent = nullptr);
@@ -84,17 +95,19 @@ public:
     void setWebSocketEnabled(bool on);
     int webSocketPort() const { return m_config.webSocketPort; }
     void setWebSocketPort(int port);
-    bool webSocketRunning() const { return m_webSocketChannel.running; }
-    QString webSocketStatus() const { return m_webSocketChannel.status; }
+    bool webSocketRunning() const;
+    QString webSocketStatus() const;
     QString webSocketAddress() const;
 
     bool httpEnabled() const { return m_config.httpEnabled; }
     void setHttpEnabled(bool on);
     int httpPort() const { return m_config.httpPort; }
     void setHttpPort(int port);
-    bool httpRunning() const { return m_httpChannel.running; }
-    QString httpStatus() const { return m_httpChannel.status; }
+    bool httpRunning() const;
+    QString httpStatus() const;
     QString httpAddress() const;
+
+    ApiChannel *obsWebSocket() const { return m_obsWebSocketChannel; }
 
     QString address() const { return m_address; }
     QString maskedToken() const { return m_token.masked(); }
@@ -133,24 +146,11 @@ signals:
     void tokenChanged();
 
 private:
-    // Um servidor e o que a tela mostra dele.
-    struct Channel
-    {
-        ApiServer *server = nullptr;
-        bool ApiSettings::*enabled = nullptr;
-        int ApiSettings::*port = nullptr;
-        void (ApiController::*changed)() = nullptr;
-        ListenOutcome outcome;
-        bool running = false;
-        QString status;
-    };
-
+    ApiChannel *makeChannel(const ApiChannel::Spec &spec);
+    QList<ApiChannel *> channels() const;
+    void connectServers();
     void apply(const ApiSettings &next);
-    void restart(Channel &channel);
     void retryBlocked();
-    bool portTakenByOther(int ApiSettings::*port, int value) const;
-    void updateStatus(Channel &channel);
-    QString statusText(const Channel &channel) const;
     bool ensureToken();
     void save() const;
     static ApiSettings load(QSettings *settings);
@@ -165,11 +165,14 @@ private:
     ApiClientModel *m_clients = nullptr;
     ApiTokenRegistry *m_tokens = nullptr;
     ApiPairing *m_pairing = nullptr;
+    ApiClientIds m_clientIds; // ids únicos entre o WebSocket e o obs-websocket
     WebSocketApiServer *m_webSocket = nullptr;
     HttpApiServer *m_http = nullptr;
-    Channel m_webSocketChannel;
-    Channel m_httpChannel;
+    ObsWebSocketServer *m_obsWebSocket = nullptr;
     QString m_address;
+    ApiChannel *m_webSocketChannel = nullptr;
+    ApiChannel *m_httpChannel = nullptr;
+    ApiChannel *m_obsWebSocketChannel = nullptr;
 };
 
 } // namespace take
