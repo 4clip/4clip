@@ -1,6 +1,7 @@
 #pragma once
 
 #include "MediaFolder.h"
+#include "ThemePreference.h"
 
 #include <QObject>
 #include <QPointer>
@@ -14,9 +15,11 @@ namespace take {
 
 class OnAirWatch;
 class SleepInhibitor;
+class SystemColorScheme;
 
 // Configurações › Geral: preferências deste computador (não vão no preset). Pasta padrão de
-// mídia, confirmar antes de fechar com algo no ar e impedir o repouso do computador. O idioma
+// mídia, confirmar antes de fechar com algo no ar, impedir o repouso do computador e o tema
+// (em `theme`). O idioma
 // fica no LanguageController e "abrir ao iniciar" no PresetsController.
 class AppPreferencesController : public QObject
 {
@@ -40,6 +43,7 @@ class AppPreferencesController : public QObject
     // Fechar a janela principal precisa de confirmação: opção ligada, algo no ar e o operador
     // ainda não confirmou. Muda ao vivo: o diálogo aberto fecha se nada mais está no ar.
     Q_PROPERTY(bool closeNeedsConfirmation READ closeNeedsConfirmation NOTIFY closeNeedsConfirmationChanged)
+    Q_PROPERTY(take::ThemePreference *theme READ theme CONSTANT)
 
 public:
     // Motivo que o macOS mostra para quem procura quem impede o repouso (pmset -g assertions).
@@ -51,6 +55,7 @@ public:
         SleepInhibitor *sleep = nullptr;
         const OnAirWatch *onAir = nullptr;
         QString defaultMediaFolder; // a do sistema (MediaFolder::systemDefault no app)
+        SystemColorScheme *colorScheme = nullptr; // o tema "Do sistema" segue este
     };
 
     explicit AppPreferencesController(const Services &services, QObject *parent = nullptr);
@@ -74,6 +79,8 @@ public:
     // vazio ou a pasta do arquivo não existe mais. A pasta de mídia é conferida na hora (o disco
     // pode ter saído ou voltado desde a última vez que a página Geral abriu).
     Q_INVOKABLE QUrl startFolderFor(const QString &file) const;
+
+    ThemePreference *theme() const { return m_theme; }
 
     bool closeNeedsConfirmation() const;
     // O operador confirmou: o próximo fechamento passa direto.
@@ -104,6 +111,7 @@ private:
     SleepInhibitor *m_sleep = nullptr;
     const OnAirWatch *m_onAir = nullptr;
     MediaFolder m_folder;
+    ThemePreference *m_theme = nullptr;
     Snapshot m_snapshot;
     bool m_confirmClose = true;
     bool m_preventSleep = true;

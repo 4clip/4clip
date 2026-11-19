@@ -61,6 +61,7 @@ class DraftPreviewController;
 class ScreenList;
 class SecretStore;
 class SleepInhibitor;
+class SystemColorScheme;
 class StreamingController;
 class SwitcherController;
 class TriggerController;
@@ -77,7 +78,7 @@ class WorkspaceController;
 //   App.inputLibrary  adicionar, editar, duplicar e remover inputs
 //   App.draftPreview  prévia ao vivo do diálogo "Adicionar input" (VideoTarget.Draft)
 //   App.language  idioma da interface (escolha guardada, troca ao vivo)
-//   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso)
+//   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso, tema)
 //   App.switcher  preview, program, transições, FTB
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
@@ -364,6 +365,7 @@ private:
     VideoSettingsController *m_videoSettings = nullptr;
     OnAirWatch *m_onAir = nullptr;
     std::unique_ptr<SleepInhibitor> m_sleepInhibitor;
+    std::unique_ptr<SystemColorScheme> m_colorScheme;
     AppPreferencesController *m_preferences = nullptr;
 
     QString m_projectName;
