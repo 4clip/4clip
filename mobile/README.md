@@ -1,6 +1,6 @@
 # Take Remoto
 
-App iOS e Android para controlar o Take pela rede local durante eventos ao vivo. Inclui conexão por mDNS, QR, código ou token; estado em tempo real; controle de inputs e mixer; prévias JPEG; e controle do Meu Hinário por número, estrofes e fila.
+App iOS e Android para controlar o Take pela rede local durante eventos ao vivo. Inclui conexão por mDNS, QR, código ou token; estado em tempo real; controle de inputs e mixer; prévias JPEG; e controle do Meu Hinário com busca por título ou número, estrofes e fila editável.
 
 O app usa Expo SDK 58, React Native, TypeScript strict, Expo Router e Zustand. O módulo mDNS é nativo, portanto o app roda em um **development client**, não no Expo Go.
 
@@ -59,7 +59,7 @@ npx eslint .
 npx jest
 ```
 
-Os testes unitários do cliente WebSocket e do store usam sockets falsos. A suíte ponta a ponta inicia o Take falso numa porta local livre e usa `ws` com o `TakeClient` real; ela verifica pareamento, identidade, permissões, mudanças de estado, reconexão, fechamento 4001 e funções do Hinário. A suíte da prévia cobre JPEG, `Retry-After`, `not_available`, `404` por miniatura e erros de autorização. `--detectOpenHandles` confirma que os testes fecham conexões e timers.
+Os testes unitários do cliente WebSocket e do store usam sockets falsos. A suíte ponta a ponta inicia o Take falso numa porta local livre e usa `ws` com o `TakeClient` real; ela verifica pareamento, identidade, permissões, mudanças de estado, reconexão, fechamento 4001, busca do hinário por título/número, abertura e inclusão de hinos, e remoção e reordenação da fila. A suíte da prévia cobre JPEG, `Retry-After`, `not_available`, `404` por miniatura e erros de autorização. `--detectOpenHandles` confirma que os testes fecham conexões e timers.
 
 ### Take falso e teste no celular
 
@@ -81,7 +81,7 @@ endpoint de snapshot para a prévia HTTP.
 Comandos de teclado do Take falso: `cut` troca o preview pelo program, `drop` derruba os sockets
 sem aviso para exercitar reconexão, `close 4001` fecha clientes autenticados, `revoke` revoga os
 tokens e fecha com 4001, `stream on` / `stream off` altera a transmissão e `project <nome>` troca
-o nome do evento e emite `project`. Para portas alternativas, use `npm run fake-take -- --port 4602 --http-port 4603`. `--pair-code 123456` fixa o código; `--pairing-fails` simula falha ao criar o token; `--no-hymnal` desativa o plugin e `--no-snapshots` simula o motor sem imagens (`503` com `Retry-After: 30`).
+o nome do evento e emite `project`. Para portas alternativas, use `npm run fake-take -- --port 4602 --http-port 4603`. `--pair-code 123456` fixa o código; `--pairing-fails` simula falha ao criar o token; `--no-hymnal` desativa o plugin e `--no-snapshots` simula o motor sem imagens (`503` com `Retry-After: 30`). O catálogo de exemplo cobre busca sem acentos e sem diferenciar maiúsculas, além das funções de abrir, pôr na fila, tirar e reordenar hinos.
 
 Para regenerar o ícone, ícone adaptativo e splash a partir do SVG: `npm run icons`. O script usa `@resvg/resvg-wasm` e não depende de binários nativos.
 
@@ -95,7 +95,7 @@ Para regenerar o ícone, ícone adaptativo e splash a partir do SVG: `npm run ic
 - `src/pairing/`: parser e validação dos links `take://pair`.
 - `src/storage/`: tokens por computador no SecureStore e lista dos Takes usados, incluindo apelidos e portas HTTP.
 - `src/components/`: botões, cartões de input, quadros, badges, fader, ícones SVG e estrutura de tela.
-- `src/screens/`: Inputs, Áudio, Hinário com seções para estrofes, fila e número, conexão dividida
+- `src/screens/`: Inputs, Áudio, Hinário com seções para estrofes, busca e fila editável, conexão dividida
   por forma de acesso e polling da prévia enquanto a tela está focada.
 - `src/theme/`: paleta, tipografia, raios e espaçamentos do tema escuro.
 - `src/i18n/`: catálogo pt-BR, catálogo inglês com as mesmas chaves e seleção pelo idioma do aparelho.

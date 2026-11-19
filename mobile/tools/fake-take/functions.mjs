@@ -9,6 +9,7 @@ const BROADCAST_FUNCTIONS = new Set([
 
 export function permissionForFunction(name) {
   const normalized = name.toLowerCase();
+  if (normalized === 'hymnsearch') return 'read';
   if (AUDIO_FUNCTIONS.has(normalized)) return 'audio';
   if (INPUT_FUNCTIONS.has(normalized)) return 'inputs';
   if (HYMN_FUNCTIONS.has(normalized)) return 'inputs';
