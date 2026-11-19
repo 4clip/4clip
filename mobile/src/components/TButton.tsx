@@ -1,0 +1,57 @@
+import { Pressable, StyleSheet, Text, type PressableProps, type ViewStyle } from 'react-native';
+import { colors, radius, typography } from '../theme/tokens';
+
+type Variant = 'primary' | 'secondary' | 'danger' | 'success' | 'quiet';
+
+interface TButtonProps extends Omit<PressableProps, 'children'> {
+  label: string;
+  variant?: Variant;
+  icon?: React.ReactNode;
+  compact?: boolean;
+  style?: ViewStyle;
+}
+
+const buttonColors: Record<Variant, { backgroundColor: string; borderColor: string; color: string }> = {
+  primary: { backgroundColor: colors.primary, borderColor: colors.primary, color: colors.white },
+  secondary: { backgroundColor: colors.chip, borderColor: colors.borderStrong, color: colors.text },
+  danger: { backgroundColor: colors.dangerBackground, borderColor: colors.dangerBorder, color: colors.danger },
+  success: { backgroundColor: colors.successButton, borderColor: colors.successButtonBorder, color: colors.successButtonText },
+  quiet: { backgroundColor: 'transparent', borderColor: 'transparent', color: colors.textSecondary },
+};
+
+export function TButton({ label, variant = 'secondary', icon, compact = false, style, disabled, ...props }: TButtonProps) {
+  const palette = buttonColors[variant];
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={props.accessibilityLabel || label}
+      disabled={disabled}
+      style={({ pressed }) => [
+        styles.base,
+        compact && styles.compact,
+        { backgroundColor: palette.backgroundColor, borderColor: palette.borderColor, opacity: disabled ? 0.45 : pressed ? 0.78 : 1 },
+        style,
+      ]}
+      {...props}
+    >
+      {icon}
+      <Text style={[styles.label, { color: palette.color }, compact && styles.compactLabel]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  base: {
+    minHeight: 48,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  compact: { minHeight: 44, paddingHorizontal: 10 },
+  label: { fontFamily: typography.semibold, fontSize: 14 },
+  compactLabel: { fontSize: 12 },
+});

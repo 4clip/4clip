@@ -1,0 +1,6 @@
+node_modules/
+.expo/
+dist/
+coverage/
+*.tsbuildinfo
+expo-env.d.ts
