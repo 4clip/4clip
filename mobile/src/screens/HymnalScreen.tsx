@@ -78,7 +78,7 @@ export function HymnalScreen() {
               {hymn.chorus ? (
                 // Aguarda API do Meu Hinário: o plugin só informa o refrão atual.
                 <Pressable accessibilityRole="button" accessibilityLabel={t.hymnal.chorus} accessibilityState={{ disabled: true, selected: true }} disabled style={[styles.stanzaRow, styles.stanzaSelected]}>
-                  <View style={[styles.stanzaNumber, styles.stanzaNumberSelected]}><Text style={[styles.stanzaNumberText, styles.stanzaNumberTextSelected]}>R</Text></View>
+                  <View style={[styles.stanzaNumber, styles.stanzaNumberSelected]}><Text style={[styles.stanzaNumberText, styles.stanzaNumberTextSelected]}>{t.hymnal.chorusShort}</Text></View>
                   <View style={styles.stanzaCopy}><Text style={[styles.stanzaName, styles.stanzaNameSelected]}>{t.hymnal.chorus}</Text><Text numberOfLines={1} style={styles.stanzaPreview}>{hymn.text}</Text></View>
                   <Text style={styles.currentTag}>{t.hymnal.current}</Text>
                 </Pressable>

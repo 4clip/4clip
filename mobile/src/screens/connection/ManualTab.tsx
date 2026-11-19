@@ -33,7 +33,7 @@ export function ManualTab({ host, port, httpPort, token, setHost, setPort, setHt
       </Pressable>
       {advanced ? <View style={styles.advancedFields}>
         <Text style={styles.fieldLabel}>{t.connection.httpPort}</Text>
-        <TextInput accessibilityLabel={t.connection.httpPort} value={httpPort} onChangeText={(value) => setHttpPort(value.replace(/\D/g, '').slice(0, 5))} keyboardType="number-pad" placeholder="4601" placeholderTextColor={colors.textTertiary} style={styles.textInput} />
+        <TextInput accessibilityLabel={t.connection.httpPort} value={httpPort} onChangeText={(value) => setHttpPort(value.replace(/\D/g, '').slice(0, 5))} keyboardType="number-pad" placeholder={t.connection.placeholders.httpPort} placeholderTextColor={colors.textTertiary} style={styles.textInput} />
         <Text style={styles.helpText}>{t.connection.httpPortHint}</Text>
       </View> : null}
       <TButton label={t.connection.connectManual} variant="primary" onPress={onConnect} />
