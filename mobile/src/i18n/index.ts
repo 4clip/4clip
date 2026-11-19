@@ -9,6 +9,7 @@ export const knownErrorCodes = [
   'network_error', 'missing_token', 'invalid_link', 'missing_host', 'invalid_host', 'invalid_port',
   'missing_code', 'invalid_code_format', 'hello_failed', 'token_save_failed', 'send_failed',
   'forbidden', 'timeout', 'mdns_unavailable', 'camera_denied', 'storage_failed',
+  'not_available',
 ] as const;
 
 export type { AppErrorCode } from './types';

@@ -1,6 +1,6 @@
 # Take Remoto
 
-App iOS e Android para controlar o Take pela rede local durante eventos ao vivo. A primeira etapa inclui conexão por rede, QR, código ou token; estado em tempo real; controle de inputs e mixer; e leitura do evento `hymn.changed`.
+App iOS e Android para controlar o Take pela rede local durante eventos ao vivo. Inclui conexão por mDNS, QR, código ou token; estado em tempo real; controle de inputs e mixer; prévias JPEG; e controle do Meu Hinário por número, estrofes e fila.
 
 O app usa Expo SDK 58, React Native, TypeScript strict, Expo Router e Zustand. O módulo mDNS é nativo, portanto o app roda em um **development client**, não no Expo Go.
 
@@ -59,7 +59,7 @@ npx eslint .
 npx jest
 ```
 
-Os testes unitários do cliente WebSocket e do store usam sockets falsos. A suíte ponta a ponta inicia o Take falso numa porta local livre e usa `ws` com o `TakeClient` real; ela verifica pareamento, permissões, mudanças de estado, reconexão e fechamento 4001. `--detectOpenHandles` confirma que os testes fecham conexões e timers. A verificação da prévia também testa `fetch` falso; reducer, parser do QR, armazenamento e limitador de fader rodam localmente.
+Os testes unitários do cliente WebSocket e do store usam sockets falsos. A suíte ponta a ponta inicia o Take falso numa porta local livre e usa `ws` com o `TakeClient` real; ela verifica pareamento, identidade, permissões, mudanças de estado, reconexão, fechamento 4001 e funções do Hinário. A suíte da prévia cobre JPEG, `Retry-After`, `not_available`, `404` por miniatura e erros de autorização. `--detectOpenHandles` confirma que os testes fecham conexões e timers.
 
 ### Take falso e teste no celular
 
@@ -71,7 +71,8 @@ npm run fake-take
 
 Ele abre WebSocket na porta 4600 e HTTP na 4601. O terminal mostra o IP da máquina, o token
 principal, um token somente leitura, o código de pareamento (válido por 5 minutos) e o link
-`take://pair`. O código só pode ser usado uma vez. Para testar num aparelho, conecte-o à mesma
+`take://pair` com a porta HTTP. O primeiro pedido de cada alvo de snapshot responde `503` com
+`Retry-After: 1`; os próximos entregam JPEG. O código só pode ser usado uma vez. Para testar num aparelho, conecte-o à mesma
 rede Wi-Fi do computador, abra **Conexão › Código**, informe o IP mostrado e a porta 4600, e digite
 o código. Para conexão manual, use o token principal; o token somente leitura permite confirmar
 que os controles sem permissão ficam bloqueados. O servidor também entrega um JPEG pequeno no
@@ -79,9 +80,8 @@ endpoint de snapshot para a prévia HTTP.
 
 Comandos de teclado do Take falso: `cut` troca o preview pelo program, `drop` derruba os sockets
 sem aviso para exercitar reconexão, `close 4001` fecha clientes autenticados, `revoke` revoga os
-tokens e fecha com 4001, e `stream on` / `stream off` altera o estado de transmissão. Para portas
-alternativas, use `npm run fake-take -- --port 4602 --http-port 4603`. `--pair-code 123456` fixa
-o código para demonstrações; `--pairing-fails` simula uma falha ao criar o token pareado.
+tokens e fecha com 4001, `stream on` / `stream off` altera a transmissão e `project <nome>` troca
+o nome do evento e emite `project`. Para portas alternativas, use `npm run fake-take -- --port 4602 --http-port 4603`. `--pair-code 123456` fixa o código; `--pairing-fails` simula falha ao criar o token; `--no-hymnal` desativa o plugin e `--no-snapshots` simula o motor sem imagens (`503` com `Retry-After: 30`).
 
 Para regenerar o ícone, ícone adaptativo e splash a partir do SVG: `npm run icons`. O script usa `@resvg/resvg-wasm` e não depende de binários nativos.
 
@@ -89,14 +89,14 @@ Para regenerar o ícone, ícone adaptativo e splash a partir do SVG: `npm run ic
 
 - `app/`: abas e rotas do Expo Router.
 - `src/api/`: protocolo WebSocket, cliente, registro de pedidos, heartbeat, política de reconexão,
-  códigos de fechamento, reducer e detecção da prévia HTTP sem React.
+  códigos de fechamento, reducer e consulta da prévia HTTP sem React.
 - `src/store/`: ligação entre cliente e telas com Zustand.
-- `src/discovery/`: descoberta mDNS e implementação vazia de fallback.
+- `src/discovery/`: descoberta mDNS, validação da versão do protocolo e implementação vazia de fallback.
 - `src/pairing/`: parser e validação dos links `take://pair`.
 - `src/storage/`: tokens por computador no SecureStore e lista dos Takes usados, incluindo apelidos e portas HTTP.
 - `src/components/`: botões, cartões de input, quadros, badges, fader, ícones SVG e estrutura de tela.
-- `src/screens/`: Inputs, Áudio, Hinário, conexão dividida por forma de acesso e polling da prévia
-  enquanto a tela está focada.
+- `src/screens/`: Inputs, Áudio, Hinário com seções para estrofes, fila e número, conexão dividida
+  por forma de acesso e polling da prévia enquanto a tela está focada.
 - `src/theme/`: paleta, tipografia, raios e espaçamentos do tema escuro.
 - `src/i18n/`: catálogo pt-BR, catálogo inglês com as mesmas chaves e seleção pelo idioma do aparelho.
 - `assets/`: SVG de origem e PNGs de ícone, ícone adaptativo e splash.

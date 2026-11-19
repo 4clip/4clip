@@ -63,6 +63,7 @@ function handleFunction(context, message, contexts, options) {
 function executeFunction(context, message, contexts, options, name, params) {
   const result = runFunction({
     state: options.state,
+    options,
     items: context.items,
     emit: (event, data) => emitEvent(contexts, event, data),
   }, name, params);

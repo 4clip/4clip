@@ -10,6 +10,7 @@ interface TakeMessageHandlerOptions {
   clientName: string;
   saveToken: (host: string, port: number, token: string) => Promise<void>;
   getTarget: () => TakeTarget | null;
+  updateTarget: (details: { host?: string; httpPort?: number | null; wsPort?: number | null }) => void;
   setToken: (token: string) => void;
   getStatus: () => ConnectionStatus;
   setPermissions: (permissions: Permission[]) => void;
@@ -70,15 +71,7 @@ export class TakeMessageHandler {
     }
     this.options.setPermissions(message.permissions ?? []);
     this.emit('permissions', [...(message.permissions ?? [])]);
-    const state = this.options.getState();
-    const nextState = {
-      ...state,
-      ...(message.projectName ? { projectName: message.projectName } : {}),
-      ...(message.computerName ? { computerName: message.computerName } : {}),
-    };
-    this.options.setState(nextState);
-    this.emit('state', nextState);
-    this.emit('serverInfo', { ...(message.projectName ? { projectName: message.projectName } : {}), ...(message.computerName ? { computerName: message.computerName } : {}) });
+    this.updateServerInfo(message);
     void this.options.requestState().catch((error: unknown) => {
       this.emit('log', String(error));
       this.options.abandonSocket();
@@ -94,11 +87,33 @@ export class TakeMessageHandler {
   }
 
   private handleState(message: Extract<TakeServerMessage, { type: 'state' }>): void {
+    this.updateServerInfo(message.state);
     const state = reduceTakeState(this.options.getState(), message);
     this.options.setState(state);
     this.emit('state', state);
     if (message.id) this.options.requests.resolveState(String(message.id), state);
     if (['connecting', 'pairing', 'reconnecting'].includes(this.options.getStatus())) this.options.onConnected();
+  }
+
+  private updateServerInfo(value: { project?: unknown; host?: unknown; httpPort?: unknown; wsPort?: unknown }): void {
+    const info = {
+      ...(typeof value.project === 'string' ? { project: value.project } : {}),
+      ...(typeof value.host === 'string' ? { host: value.host } : {}),
+      ...(typeof value.httpPort === 'number' || value.httpPort === null ? { httpPort: value.httpPort } : {}),
+      ...(typeof value.wsPort === 'number' || value.wsPort === null ? { wsPort: value.wsPort } : {}),
+    };
+    if (!Object.keys(info).length) return;
+    const targetDetails = {
+      ...(typeof info.host === 'string' ? { host: info.host } : {}),
+      ...('httpPort' in info ? { httpPort: info.httpPort } : {}),
+      ...('wsPort' in info ? { wsPort: info.wsPort } : {}),
+    };
+    if (Object.keys(targetDetails).length) this.options.updateTarget(targetDetails);
+    const state = this.options.getState();
+    const nextState = { ...state, ...info };
+    this.options.setState(nextState);
+    this.emit('state', nextState);
+    this.emit('serverInfo', info);
   }
 
   private handleEvent(message: TakeEvent): void {

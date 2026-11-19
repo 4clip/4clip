@@ -1,7 +1,7 @@
 export type PairLinkErrorCode = 'invalid_link' | 'missing_host' | 'invalid_host' | 'invalid_port' | 'missing_code' | 'invalid_code_format';
 
 export type PairLinkResult =
-  | { ok: true; target: { host: string; port: number; code: string; name?: string } }
+  | { ok: true; target: { host: string; port: number; httpPort: number | null; code: string; name?: string } }
   | { ok: false; code: PairLinkErrorCode };
 
 function validHostname(host: string): boolean {
@@ -69,12 +69,19 @@ export function parseTakePairLink(value: string): PairLinkResult {
   const codes = url.searchParams.getAll('code');
   const ports = url.searchParams.getAll('port');
   const names = url.searchParams.getAll('name');
+  const httpPorts = url.searchParams.getAll('http');
   if (hosts.length === 0 || hosts[0].trim() === '') return { ok: false, code: 'missing_host' };
   if (hosts.length !== 1 || !isValidTakeHost(hosts[0])) return { ok: false, code: 'invalid_host' };
   if (ports.length > 1) return { ok: false, code: 'invalid_port' };
+  if (httpPorts.length > 1) return { ok: false, code: 'invalid_port' };
 
   const port = ports.length === 0 ? 4600 : Number(ports[0]);
   if (!Number.isInteger(port) || port < 1 || port > 65535 || ports.some((item) => !/^\d+$/.test(item))) {
+    return { ok: false, code: 'invalid_port' };
+  }
+
+  const httpPort = httpPorts.length === 0 ? null : Number(httpPorts[0]);
+  if (httpPorts.length && (httpPort === null || !Number.isInteger(httpPort) || httpPort < 1 || httpPort > 65535 || !/^\d+$/.test(httpPorts[0]))) {
     return { ok: false, code: 'invalid_port' };
   }
 
@@ -86,6 +93,6 @@ export function parseTakePairLink(value: string): PairLinkResult {
   const name = names[0]?.trim();
   return {
     ok: true,
-    target: { host: hosts[0], port, code, ...(name ? { name } : {}) },
+    target: { host: hosts[0], port, httpPort, code, ...(name ? { name } : {}) },
   };
 }

@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import * as Device from 'expo-device';
 import { TakeClient, type CallResult, type TakeClientOptions, type TakeSocket } from '../api/TakeClient';
 import { emptyTakeState } from '../api/reducer';
-import { DEFAULT_HTTP_PORT, type ConnectionStatus, type Permission, type TakeState, type TakeTarget } from '../api/protocol';
+import { type ConnectionStatus, type Permission, type TakeState, type TakeTarget } from '../api/protocol';
 import { createDiscovery, type DiscoveredTake, type Discovery } from '../discovery/Discovery';
 import { parseTakePairLink } from '../pairing/parseTakeLink';
 import {
@@ -129,6 +129,17 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
     currentClient.on('status', (status) => { if (client === currentClient) set({ status }) });
     currentClient.on('permissions', (permissions) => { if (client === currentClient) set({ permissions }) });
     currentClient.on('state', (state) => { if (client === currentClient) set({ state }) });
+    currentClient.on('serverInfo', (details) => {
+      if (client !== currentClient) return;
+      const current = get().target;
+      if (!current) return;
+      set({ target: {
+        ...current,
+        ...(details.host ? { name: details.host } : {}),
+        ...('httpPort' in details ? { httpPort: details.httpPort ?? null } : {}),
+        ...(typeof details.wsPort === 'number' ? { port: details.wsPort } : {}),
+      } });
+    });
     currentClient.on('latency', (latencyMs) => { if (client === currentClient) set({ latencyMs }) });
     currentClient.on('error', ({ code, message }) => { if (client === currentClient) set({ errorCode: code, errorMessage: message }) });
     currentClient.on('log', (message) => { if (client === currentClient) console.warn(message) });
@@ -153,7 +164,7 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
       set({ errorCode: parsed.code, errorMessage: null });
       return false;
     }
-    await get().connect({ ...parsed.target, httpPort: DEFAULT_HTTP_PORT, pairingCode: parsed.target.code });
+    await get().connect({ ...parsed.target, pairingCode: parsed.target.code });
     return true;
   },
 
@@ -208,7 +219,8 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
     if (!client) throw new Error('O Take está desconectado.');
     const result = await client.call(name, params);
     if (!result.ok) {
-      const message = result.error || (result.code === 'forbidden' ? t.common.forbidden : t.common.actionFailed);
+      const message = result.code === 'not_available' ? t.errors.not_available
+        : result.error || (result.code === 'forbidden' ? t.common.forbidden : t.common.actionFailed);
       setToast(message);
     }
     return result;

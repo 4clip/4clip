@@ -26,7 +26,7 @@ export function ScreenShell({ title, children, contentContainerStyle, footerCont
     : status === 'connecting' ? t.connection.connecting
       : status === 'pairing' ? t.connection.pairing
         : status === 'reconnecting' ? t.connection.reconnecting : t.connection.disconnected;
-  const subtitle = state.computerName || target?.name || target?.host || t.connection.none;
+  const computer = state.host || target?.name || target?.host || t.connection.none;
 
   return (
     <SafeAreaView edges={['top']} style={styles.safeArea}>
@@ -39,9 +39,10 @@ export function ScreenShell({ title, children, contentContainerStyle, footerCont
           <Text style={styles.title}>{title}</Text>
           <View style={styles.subtitleLine}>
             <View style={[styles.statusDot, { backgroundColor: connected ? colors.preview : status === 'reconnecting' ? colors.warning : colors.textTertiary }]} />
-            <Text numberOfLines={1} style={styles.subtitle}>{subtitle}</Text>
+            <Text numberOfLines={1} style={styles.subtitle}>{computer}</Text>
             {latency !== null && connected ? <Text style={styles.latency}>{t.connection.latency(latency)}</Text> : null}
           </View>
+          {state.project ? <Text numberOfLines={1} style={styles.projectSubtitle}>{state.project}</Text> : null}
         </View>
         <View style={[styles.statusPill, connected ? styles.connectedPill : status === 'reconnecting' ? styles.reconnectingPill : styles.disconnectedPill]} accessibilityLabel={t.accessibility.connectionStatus(statusText)}>
           <View style={[styles.statusDot, { backgroundColor: connected ? colors.success : status === 'reconnecting' ? colors.warning : colors.textTertiary }]} />
@@ -94,6 +95,7 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontFamily: typography.semibold, fontSize: 16 },
   subtitleLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   subtitle: { maxWidth: 150, color: colors.textSecondary, fontFamily: typography.body, fontSize: 11 },
+  projectSubtitle: { color: colors.textSecondary, fontFamily: typography.body, fontSize: 10 },
   latency: { color: colors.textSecondary, fontFamily: typography.mono, fontSize: 10 },
   statusPill: { minHeight: 28, paddingHorizontal: 8, borderRadius: radius.pill, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 5, maxWidth: 104 },
   connectedPill: { backgroundColor: colors.successBackground, borderColor: colors.successBorder },

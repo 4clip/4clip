@@ -2,6 +2,7 @@ import type {
   AudioBus,
   AudioChannel,
   HymnChanged,
+  HymnalState,
   TakeAudio,
   TakeInput,
   TakeState,
@@ -21,6 +22,7 @@ export const emptyTakeState: TakeState = {
   audio: { channels: [], buses: [] },
   transitions: [],
   hymn: null,
+  hymnal: null,
 };
 
 type UnknownRecord = Record<string, unknown>;
@@ -70,9 +72,19 @@ function applyFullState(state: TakeState, raw: unknown): TakeState {
     inputs: applyTallies(inputs, program, preview, overlays),
     audio: audioState(next.audio),
     transitions: Array.isArray(next.transitions) ? (next.transitions as Transition[]) : [],
-    ...(typeof next.projectName === 'string' ? { projectName: next.projectName } : {}),
-    ...(typeof next.computerName === 'string' ? { computerName: next.computerName } : {}),
+    hymn: isHymnalState(next.hymnal) ? state.hymn : null,
+    ...(typeof next.project === 'string' ? { project: next.project } : {}),
+    ...(typeof next.host === 'string' ? { host: next.host } : {}),
+    ...(typeof next.httpPort === 'number' || next.httpPort === null ? { httpPort: next.httpPort } : {}),
+    ...(typeof next.wsPort === 'number' || next.wsPort === null ? { wsPort: next.wsPort } : {}),
+    hymnal: isHymnalState(next.hymnal) ? next.hymnal : null,
   };
+}
+
+function isHymnalState(value: unknown): value is HymnalState {
+  if (value === null || typeof value !== 'object') return false;
+  const hymnal = value as Partial<HymnalState>;
+  return typeof hymnal.presentation === 'string' && Array.isArray(hymnal.queue);
 }
 
 function hymnFrom(data: UnknownRecord): HymnChanged | null {
@@ -86,6 +98,7 @@ function hymnFrom(data: UnknownRecord): HymnChanged | null {
     stanzas: typeof data.stanzas === 'number' ? data.stanzas : 0,
     chorus: Boolean(data.chorus),
     text: String(data.text ?? ''),
+    lines: String(data.lines ?? data.text ?? ''),
   };
 }
 
@@ -129,6 +142,12 @@ export function reduceTakeState(state: TakeState, message: unknown): TakeState {
       break;
     case 'transitions':
       next = { ...state, transitions: Array.isArray(data.transitions) ? (data.transitions as Transition[]) : [] };
+      break;
+    case 'project':
+      if (typeof data.project === 'string') next = { ...state, project: data.project };
+      break;
+    case 'hymnal':
+      next = { ...state, hymnal: data.hymnal === null ? null : isHymnalState(data.hymnal) ? data.hymnal : state.hymnal, ...(data.hymnal === null ? { hymn: null } : {}) };
       break;
     case 'hymn.changed': {
       const hymn = hymnFrom(data);

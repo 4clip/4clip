@@ -4,8 +4,10 @@ export const COMPUTER_NAME = 'Take de demonstração';
 export function createInitialState() {
   const inputs = createInputs();
   return {
-    projectName: PROJECT_NAME,
-    computerName: COMPUTER_NAME,
+    project: PROJECT_NAME,
+    host: COMPUTER_NAME,
+    httpPort: null,
+    wsPort: null,
     program: inputs[0],
     preview: inputs[2],
     overlays: [null, null, null, null],
@@ -17,6 +19,7 @@ export function createInitialState() {
     inputs,
     audio: createAudio(),
     transitions: createTransitions(),
+    hymnal: createHymnalState(),
   };
 }
 
@@ -77,17 +80,56 @@ export function refreshTallies(state) {
 }
 
 export function currentHymn(stanza = 1) {
-  const chorus = stanza === 3;
+  return hymnChanged(createHymnalState({ stanza, chorus: stanza === 3 }));
+}
+
+const HYMNS = new Map([
+  [15, { hymnal: 'Harpa Cristã', title: 'Conversão', stanzas: [
+    'Oh! quão cego andei e perdido vaguei,\nLonge, longe do meu Salvador.',
+    'Mas do céu veio um dia uma luz,\nQue me trouxe para Jesus.',
+    'Agora, em paz, eu sigo a Jesus,\nQue me guia em seu amor.',
+    'Quando a noite chegar ao fim,\nCantarei ao meu Salvador.',
+  ], chorus: 'Foi na cruz, foi na cruz,\nQue um dia eu vi\nMeu pecado castigado em Jesus.' }],
+  [291, { hymnal: 'Harpa Cristã', title: 'Rocha eterna', stanzas: [
+    'Rocha eterna, meu Jesus,\nQuero em ti me esconder.',
+    'Quando a tempestade vem,\nTu me guardas com poder.',
+    'És abrigo e salvação,\nFirme rocha em meu viver.',
+  ], chorus: 'Em Jesus seguro estou,\nSeu amor me sustentou.' }],
+]);
+
+export function lookupHymn(number) {
+  return HYMNS.get(number) ?? null;
+}
+
+export function createHymnalState(options = {}) {
+  const number = options.number ?? 15;
+  const hymn = HYMNS.get(number);
+  const stanza = options.stanza ?? 1;
+  const chorus = Boolean(options.chorus);
+  const end = Boolean(options.end);
+  const queue = options.queue ?? [
+    { hymnal: 'Harpa Cristã', number: 15, title: 'Conversão', current: number === 15 },
+    { hymnal: 'Harpa Cristã', number: 291, title: 'Rocha eterna', current: number === 291 },
+  ];
+  const lines = !hymn || end ? '' : chorus ? hymn.chorus : hymn.stanzas[Math.max(0, stanza - 1)] ?? '';
   return {
-    presentation: 'main',
-    hymnal: 'Harpa Cristã',
-    number: 15,
-    title: 'Conversão',
-    stanza,
-    stanzas: 4,
-    chorus,
-    text: chorus
-      ? 'Foi na cruz, foi na cruz,\nQue um dia eu vi\nMeu pecado castigado em Jesus.'
-      : `Estrofe ${stanza}: Oh! quão cego andei e perdido vaguei,\nLonge, longe do meu Salvador.`,
+    presentation: 'main', input: 8, hymnal: hymn?.hymnal ?? null, number: hymn ? number : null,
+    title: hymn?.title ?? null, stanza, stanzas: hymn?.stanzas.length ?? 0, chorus, end,
+    text: lines.split('\n')[0] ?? '', lines, hidden: Boolean(options.hidden), queue: queue.map((item) => ({ ...item })),
+  };
+}
+
+export function hymnChanged(hymnal) {
+  if (!hymnal || hymnal.number === null) return null;
+  return {
+    presentation: hymnal.presentation,
+    hymnal: hymnal.hymnal ?? '',
+    number: hymnal.number,
+    title: hymnal.title ?? '',
+    stanza: hymnal.stanza,
+    stanzas: hymnal.stanzas,
+    chorus: hymnal.chorus,
+    text: hymnal.text,
+    lines: hymnal.lines,
   };
 }

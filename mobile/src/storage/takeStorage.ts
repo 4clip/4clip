@@ -5,7 +5,7 @@ export interface KnownTake {
   name: string;
   host: string;
   port: number;
-  httpPort: number;
+  httpPort: number | null;
   lastUsed: number;
 }
 
@@ -41,9 +41,10 @@ export async function getKnownTakes(): Promise<KnownTake[]> {
       if (typeof take.name !== 'string' || typeof take.host !== 'string' ||
         typeof take.port !== 'number' || typeof take.lastUsed !== 'number') return [];
       const savedHttpPort = take.httpPort;
-      const httpPort = typeof savedHttpPort === 'number' && Number.isInteger(savedHttpPort) && savedHttpPort >= 1 && savedHttpPort <= 65535
-        ? savedHttpPort
-        : DEFAULT_HTTP_PORT;
+      const httpPort = savedHttpPort === null ? null
+        : typeof savedHttpPort === 'number' && Number.isInteger(savedHttpPort) && savedHttpPort >= 1 && savedHttpPort <= 65535
+          ? savedHttpPort
+          : DEFAULT_HTTP_PORT;
       return [{ name: take.name, host: take.host, port: take.port, httpPort, lastUsed: take.lastUsed }];
     });
   } catch {

@@ -1,5 +1,6 @@
 import { AUDIO_FUNCTIONS, runAudioFunction } from './audio.mjs';
 import { INPUT_FUNCTIONS, runInputFunction } from './inputs.mjs';
+import { HYMN_FUNCTIONS, runHymnFunction } from './hymnal.mjs';
 
 const BROADCAST_FUNCTIONS = new Set([
   'startrecording', 'stoprecording', 'startstreaming', 'stopstreaming',
@@ -10,6 +11,7 @@ export function permissionForFunction(name) {
   const normalized = name.toLowerCase();
   if (AUDIO_FUNCTIONS.has(normalized)) return 'audio';
   if (INPUT_FUNCTIONS.has(normalized)) return 'inputs';
+  if (HYMN_FUNCTIONS.has(normalized)) return 'inputs';
   if (BROADCAST_FUNCTIONS.has(normalized)) return 'broadcast';
   return null;
 }
@@ -17,6 +19,7 @@ export function permissionForFunction(name) {
 export function runFunction(context, name, params) {
   const normalized = name.toLowerCase();
   if (INPUT_FUNCTIONS.has(normalized)) return runInputFunction(context, name, params);
+  if (HYMN_FUNCTIONS.has(normalized)) return runHymnFunction({ ...context, options: context.options }, name, params);
   if (AUDIO_FUNCTIONS.has(normalized)) return runAudioFunction(context, name, params);
   if (BROADCAST_FUNCTIONS.has(normalized)) return runBroadcastFunction(context, normalized);
   return { ok: false, error: `Função desconhecida: ${name}` };

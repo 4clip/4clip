@@ -2,6 +2,32 @@ export interface DiscoveredTake {
   name: string;
   host: string;
   port: number;
+  httpPort: number | null;
+  compatible: boolean;
+}
+
+export interface ZeroconfService {
+  name?: string;
+  host?: string;
+  port?: number;
+  txt?: Record<string, string | number | null | undefined>;
+}
+
+export function mapDiscoveredTake(service: ZeroconfService): DiscoveredTake | null {
+  if (!service.host || !service.port) return null;
+  const txt = service.txt ?? {};
+  const protocol = String(txt.protocol ?? '');
+  const rawHttpPort = txt.http == null ? null : Number(txt.http);
+  const httpPort = rawHttpPort !== null && Number.isInteger(rawHttpPort) && rawHttpPort >= 1 && rawHttpPort <= 65535
+    ? rawHttpPort
+    : null;
+  return {
+    name: String(txt.name || service.name || service.host),
+    host: service.host,
+    port: service.port,
+    httpPort,
+    compatible: protocol === '1',
+  };
 }
 
 export interface Discovery {
@@ -41,14 +67,8 @@ export class MdnsDiscovery implements Discovery {
       const instance = new Zeroconf();
       this.instance = instance;
       instance.on('resolved', (raw) => {
-        const service = raw as { name?: string; host?: string; port?: number; txt?: Record<string, string> };
-        if (!service.host || !service.port) return;
-        const txt = service.txt ?? {};
-        const take: DiscoveredTake = {
-          name: txt.name || service.name || service.host,
-          host: service.host,
-          port: service.port,
-        };
+        const take = mapDiscoveredTake(raw as ZeroconfService);
+        if (!take) return;
         this.takes.set(`${take.host}:${take.port}`, take);
         onChange([...this.takes.values()]);
       });

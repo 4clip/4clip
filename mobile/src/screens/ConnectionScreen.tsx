@@ -68,7 +68,7 @@ export function ConnectionScreen() {
     const address = validAddress(host, port, setLocalError);
     const normalizedCode = code.replace(/\s/g, '');
     if (!address) return;
-    const parsedHttpPort = parseHttpPort(httpPort, setLocalError);
+    const parsedHttpPort = parseHttpPort(httpPort, setLocalError, false);
     if (parsedHttpPort === null) return;
     if (!/^\d{6}$/.test(normalizedCode)) return setLocalError(t.errors.invalid_code_format);
     setLocalError(null);
@@ -91,13 +91,14 @@ export function ConnectionScreen() {
   };
 
   const selectTake = async (take: NetworkTake) => {
+    if (take.compatible === false) return;
     if (take.discovered) {
       let savedToken: string | null;
       try { savedToken = await getToken(take.host, take.port) } catch { savedToken = null }
       if (!savedToken) {
         setHost(take.host);
         setPort(String(take.port));
-        setHttpPort(String(take.httpPort));
+        setHttpPort(take.httpPort === null ? '' : String(take.httpPort));
         setMethod('code');
         setLocalError(null);
         return;
@@ -131,12 +132,23 @@ export function ConnectionScreen() {
   );
 }
 
-function mergeTakes(discovered: { name: string; host: string; port: number }[], known: KnownTake[]): NetworkTake[] {
+function mergeTakes(discovered: { name: string; host: string; port: number; httpPort: number | null; compatible: boolean }[], known: KnownTake[]): NetworkTake[] {
   const entries = new Map<string, NetworkTake>();
-  for (const take of discovered) entries.set(`${take.host}:${take.port}`, { ...take, httpPort: DEFAULT_HTTP_PORT, lastUsed: 0, discovered: true, known: false });
+  for (const take of discovered) entries.set(`${take.host}:${take.port}`, { ...take, lastUsed: 0, discovered: true, known: false });
   for (const take of known) {
     const key = `${take.host}:${take.port}`;
-    entries.set(key, { ...take, discovered: entries.get(key)?.discovered ?? false, known: true });
+    const discoveredTake = entries.get(key);
+    entries.set(key, {
+      ...take,
+      ...(discoveredTake ? {
+        host: discoveredTake.host,
+        port: discoveredTake.port,
+        httpPort: discoveredTake.httpPort,
+        compatible: discoveredTake.compatible,
+      } : {}),
+      discovered: Boolean(discoveredTake),
+      known: true,
+    });
   }
   return [...entries.values()];
 }
@@ -155,9 +167,9 @@ function validAddress(host: string, port: string, setError: (message: string | n
   return { host: normalizedHost, port: normalizedPort };
 }
 
-function parseHttpPort(value: string, setError: (message: string | null) => void): number | null {
+function parseHttpPort(value: string, setError: (message: string | null) => void, useDefault = true): number | null {
   const normalized = value.trim();
-  if (!normalized) return DEFAULT_HTTP_PORT;
+  if (!normalized) return useDefault ? DEFAULT_HTTP_PORT : null;
   const port = Number(normalized);
   if (!/^\d+$/.test(normalized) || !Number.isInteger(port) || port < 1 || port > 65535) {
     setError(t.errors.invalid_port);

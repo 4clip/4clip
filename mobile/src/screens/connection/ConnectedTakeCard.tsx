@@ -24,12 +24,12 @@ export function ConnectedTakeCard({ status, target, state, latency, permissions,
       <View style={styles.connectedHead}>
         <View style={styles.connectedIcon}><Icon name="computer" size={22} color={colors.success} /></View>
         <View style={styles.connectedName}>
-          <Text numberOfLines={1} style={styles.takeName}>{state.computerName || target.name || target.host}</Text>
+          <Text numberOfLines={1} style={styles.takeName}>{state.host || target.name || target.host}</Text>
           <Text style={styles.address}>{target.host}:{target.port} · {t.connection.latency(latency)}</Text>
         </View>
         {status === 'reconnecting' ? <Text style={styles.loadingText}>{t.connection.reconnecting}</Text> : null}
       </View>
-      {state.projectName ? <View style={styles.projectTag}><Text style={styles.projectLabel}>{t.connection.project}</Text><Text numberOfLines={1} style={styles.projectName}>{state.projectName}</Text></View> : null}
+      {state.project ? <View style={styles.projectTag}><Text style={styles.projectLabel}>{t.connection.project}</Text><Text numberOfLines={1} style={styles.project}>{state.project}</Text></View> : null}
       <View style={styles.permissionSection}>
         <SectionLabel>{t.connection.permissionsTitle}</SectionLabel>
         <View style={styles.permissionList}>

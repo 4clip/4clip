@@ -135,6 +135,18 @@ describe('useTakeStore', () => {
     expect(useTakeStore.getState().knownTakes).toEqual([known]);
   });
 
+  it('prioriza a porta HTTP recebida no state e atualiza o Take conhecido', async () => {
+    await useTakeStore.getState().connect({ host: known.host, port: known.port, httpPort: known.httpPort, token: 'stk_test' });
+    const socket = sockets.at(-1)!;
+    socket.open();
+    socket.receive({ type: 'hello', ok: true, permissions: ['read'], host: 'Take identificado', httpPort: null, wsPort: known.port });
+    const request = socket.last('state');
+    socket.receive({ type: 'state', id: request?.id, state: { ...emptyTakeState, host: 'Take identificado', httpPort: 4700, wsPort: known.port } });
+    await Promise.resolve();
+    expect(useTakeStore.getState().target).toMatchObject({ name: 'Take identificado', httpPort: 4700 });
+    expect(storage.rememberTake).toHaveBeenCalledWith(expect.objectContaining({ name: 'Take identificado', httpPort: 4700 }));
+  });
+
   it('consulta permissões pelo estado atual do store', async () => {
     await connectAndGreet();
     expect(useTakeStore.getState().hasPermission('inputs')).toBe(true);
