@@ -1,0 +1,27 @@
+// Canal entre o Take (fonte, src/plugins/external) e um plugin em processo separado (réplica,
+// src/plugins/sdk). Ver docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis".
+// Tudo é dado simples: mapas e listas do BridgeCodec, ids de input como int.
+// O plugin se apresenta com hello(); o Take ignora qualquer outra chamada antes de aceitá-lo.
+
+class PluginBridge
+{
+    PROP(QVariantList inputs READONLY);      // InputRef como mapas {id, name, typeId, state}
+    PROP(QVariantList inputsOnAir READONLY); // ids, do mais importante ao menos
+    PROP(QString storagePath READONLY);
+
+    SIGNAL(deactivateRequested());
+    SIGNAL(retranslateRequested());
+    SIGNAL(runActionRequested(int requestId, const QString &actionId, int input));
+
+    SLOT(bool hello(int apiVersion));
+    SLOT(void registerInputType(const QVariantMap &type));
+    SLOT(void registerAction(const QVariantMap &action));
+    SLOT(void setInputState(int input, const QVariantMap &state));
+    SLOT(void setInputFrame(int input, const QString &imageFile));
+    SLOT(void setInputStatus(int input, const QString &status));
+    SLOT(bool publishEvent(const QString &name, const QVariantMap &data));
+    SLOT(QString readSecret(const QString &key));
+    SLOT(bool writeSecret(const QString &key, const QString &value));
+    SLOT(void removeSecret(const QString &key));
+    SLOT(void actionFinished(int requestId, bool done));
+};

@@ -25,7 +25,7 @@ class PluginRegistry : public QObject, public PluginActions
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
 
-    // [{id, name, version, vendor, description, permissions, active, settingsPage, problem}]
+    // [{id, name, version, vendor, description, permissions, active, settingsPage, problem, external}]
     Q_PROPERTY(QVariantList plugins READ plugins NOTIFY changed)
     // Tipos de input dos plugins ativos, para o "Adicionar input":
     // [{plugin, typeId, name, category, hint, formQml}]
@@ -42,11 +42,32 @@ public:
         plugin::Event event;
     };
 
+    // De onde veio o plugin: vem com o Take ou foi instalado (pacote .takeplugin, processo
+    // separado). O registro trata os dois igual; a origem só vai para a tela.
+    enum class Origin { Builtin, External };
+
+    struct Source
+    {
+        Origin origin = Origin::Builtin;
+        // Motivo (traduzido) de não ativar, vindo de quem instalou: sem assinatura sem a opção
+        // de desenvolvedor, arquivos alterados, outra plataforma. Vazio: nenhum.
+        QString problem;
+    };
+
     PluginRegistry(QSettings *settings, PluginContext::Services services, QObject *parent = nullptr);
     ~PluginRegistry() override;
 
-    // Plugins que vêm com o Take; chame antes de activateSaved().
-    void add(std::unique_ptr<plugin::TakePlugin> plugin);
+    // Chame antes de activateSaved() para os que já existem ao abrir o Take; um plugin
+    // instalado depois entra a qualquer momento. Id repetido: fica o primeiro (veja contains).
+    void add(std::unique_ptr<plugin::TakePlugin> plugin); // um plugin que vem com o Take
+    void add(std::unique_ptr<plugin::TakePlugin> plugin, const Source &source);
+    // Desativa (sem mudar a escolha guardada) e tira do registro. false se não havia.
+    bool remove(const QString &pluginId);
+    bool contains(const QString &pluginId) const { return find(pluginId) != nullptr; }
+    bool isActive(const QString &pluginId) const;
+    // Problema vindo de quem instalou. Com problema o plugin para; sem ele, volta se estava
+    // ativo da última vez (a escolha guardada não muda).
+    void setProblem(const QString &pluginId, const QString &problem);
     // Ativa os que estavam ativos da última vez.
     void activateSaved();
 
@@ -87,7 +108,11 @@ private:
         std::unique_ptr<PluginContext> context;
         plugin::Manifest manifest;
         bool active = false;
-        QString problem; // motivo de não ativar (versão da API)
+        Origin origin = Origin::Builtin;
+        QString apiProblem;    // feito para outra versão da API
+        QString sourceProblem; // vindo de quem instalou (Source::problem)
+
+        QString problem() const { return sourceProblem.isEmpty() ? apiProblem : sourceProblem; }
     };
 
     Entry *find(const QString &pluginId);
@@ -99,6 +124,7 @@ private:
     void start(Entry &entry);
     void stop(Entry &entry);
     void saveActive(const Entry &entry);
+    bool wasActive(const Entry &entry) const;
     void watchInputs();
     void scheduleInputsChanged();
     void notifyInputsChanged();

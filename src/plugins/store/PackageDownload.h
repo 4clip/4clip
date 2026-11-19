@@ -1,0 +1,52 @@
+#pragma once
+
+#include "StoreTypes.h"
+
+#include <QCryptographicHash>
+#include <QObject>
+#include <QPointer>
+#include <QTemporaryFile>
+
+class QNetworkAccessManager;
+
+namespace take::store {
+
+class StoreReply;
+
+// Baixa um .takeplugin para um arquivo temporário conferindo, enquanto chega, o tamanho
+// declarado pela loja (nunca mais que isso) e o sha256. Só entrega o arquivo se os dois
+// conferem; em qualquer falha o arquivo é apagado. A assinatura é conferida na instalação.
+class PackageDownload : public QObject
+{
+    Q_OBJECT
+
+public:
+    PackageDownload(StoreRelease release, const QString &directory, QObject *parent = nullptr);
+    ~PackageDownload() override;
+
+    // `url` já resolvida e permitida. Pode emitir failed() antes de voltar.
+    void start(QNetworkAccessManager &network, const QUrl &url);
+
+signals:
+    void progress(qint64 received, qint64 total);
+    // O arquivo passa a ser de quem recebe: apague depois de instalar.
+    void finished(const QString &filePath);
+    void failed(const QString &reason);
+
+private:
+    bool isSuccessResponse() const;
+    void checkDeclaredLength();
+    void receive();
+    QString consume(const QByteArray &chunk); // motivo da falha ou vazio
+    static QString tooLarge();
+    void complete();
+    QString verify() const;
+
+    StoreRelease m_release;
+    QTemporaryFile m_file;
+    QCryptographicHash m_hash{QCryptographicHash::Sha256};
+    qint64 m_received = 0;
+    StoreReply *m_reply = nullptr;
+};
+
+} // namespace take::store

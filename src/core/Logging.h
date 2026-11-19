@@ -12,3 +12,4 @@ Q_DECLARE_LOGGING_CATEGORY(lcApi)
 Q_DECLARE_LOGGING_CATEGORY(lcWebhooks)
 Q_DECLARE_LOGGING_CATEGORY(lcMidi)
 Q_DECLARE_LOGGING_CATEGORY(lcCloud)
+Q_DECLARE_LOGGING_CATEGORY(lcPlugins) // plugins instalados: pacotes, atualizações e loja

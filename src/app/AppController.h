@@ -52,6 +52,8 @@ class ShortcutRunner;
 class PresetLinkController;
 class PresetsController;
 class PluginRegistry;
+class ExternalPluginsController;
+class PluginStoreController;
 class PerformanceStats;
 class PerformanceTestController;
 class ComputerImpact;
@@ -140,6 +142,8 @@ class AppController : public QObject
     Q_MOC_INCLUDE("PresetLinkController.h")
     Q_MOC_INCLUDE("PresetsController.h")
     Q_MOC_INCLUDE("PluginRegistry.h")
+    Q_MOC_INCLUDE("ExternalPluginsController.h")
+    Q_MOC_INCLUDE("PluginStoreController.h")
     Q_MOC_INCLUDE("RecordingController.h")
     Q_MOC_INCLUDE("ReplayController.h")
     Q_MOC_INCLUDE("SampleRateController.h")
@@ -197,6 +201,8 @@ class AppController : public QObject
     Q_PROPERTY(take::MissingMediaController *missingMedia READ missingMedia CONSTANT)
     Q_PROPERTY(take::MediaPackController *mediaPack READ mediaPack CONSTANT)
     Q_PROPERTY(take::PluginRegistry *plugins READ plugins CONSTANT)
+    Q_PROPERTY(take::ExternalPluginsController *externalPlugins READ externalPlugins CONSTANT)
+    Q_PROPERTY(take::PluginStoreController *pluginStore READ pluginStore CONSTANT)
     Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
     Q_PROPERTY(take::ApiController *api READ api CONSTANT)
@@ -276,6 +282,8 @@ public:
     MissingMediaController *missingMedia() const { return m_missingMedia; }
     MediaPackController *mediaPack() const { return m_mediaPack; }
     PluginRegistry *plugins() const { return m_plugins; }
+    ExternalPluginsController *externalPlugins() const { return m_externalPlugins; }
+    PluginStoreController *pluginStore() const { return m_pluginStore; }
     DisplayHost *displays() const { return m_displays; }
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
     ApiController *api() const { return m_api; }
@@ -305,6 +313,7 @@ signals:
 private:
     void createExternalOutputs(Engine *engine);
     void createPlugins(Engine *engine);
+    void createInstalledPlugins();
     void createWebhooks(Engine *engine);
     void createCloudUpload(Engine *engine);
     void createPreferences();
@@ -354,6 +363,8 @@ private:
     MissingMediaController *m_missingMedia = nullptr;
     MediaPackController *m_mediaPack = nullptr;
     PluginRegistry *m_plugins = nullptr;
+    ExternalPluginsController *m_externalPlugins = nullptr;
+    PluginStoreController *m_pluginStore = nullptr;
     LanguageController *m_language = nullptr;
     ShortcutRunner *m_shortcutRunner = nullptr;
     ShortcutController *m_shortcuts = nullptr;

@@ -57,19 +57,61 @@ PluginRegistry::~PluginRegistry()
 
 void PluginRegistry::add(std::unique_ptr<plugin::TakePlugin> plugin)
 {
+    add(std::move(plugin), Source{});
+}
+
+void PluginRegistry::add(std::unique_ptr<plugin::TakePlugin> plugin, const Source &source)
+{
     Entry entry;
     entry.manifest = plugin->manifest();
     entry.plugin = std::move(plugin);
+    entry.origin = source.origin;
+    entry.sourceProblem = source.problem;
     if (entry.manifest.apiVersion != plugin::ApiVersion)
-        entry.problem = tr("Feito para outra versão do Take (API %1).").arg(entry.manifest.apiVersion);
+        entry.apiProblem = tr("Feito para outra versão do Take (API %1).").arg(entry.manifest.apiVersion);
+    if (contains(entry.manifest.id))
+        qCWarning(lcApp) << "Plugin com id repetido (fica o primeiro):" << entry.manifest.id;
     m_entries.push_back(std::move(entry));
+    emit changed();
+}
+
+bool PluginRegistry::remove(const QString &pluginId)
+{
+    const auto it = std::find_if(m_entries.begin(), m_entries.end(),
+                                 [&](const Entry &entry) { return entry.manifest.id == pluginId; });
+    if (it == m_entries.end())
+        return false;
+    if (it->active)
+        stop(*it);
+    m_entries.erase(it);
+    qCInfo(lcApp) << "Plugin retirado:" << pluginId;
+    emit changed();
+    return true;
+}
+
+bool PluginRegistry::isActive(const QString &pluginId) const
+{
+    const Entry *entry = find(pluginId);
+    return entry && entry->active;
+}
+
+void PluginRegistry::setProblem(const QString &pluginId, const QString &problem)
+{
+    Entry *entry = find(pluginId);
+    if (!entry || entry->sourceProblem == problem)
+        return;
+    entry->sourceProblem = problem;
+    if (entry->active && !entry->problem().isEmpty())
+        stop(*entry);
+    else if (!entry->active && wasActive(*entry))
+        start(*entry);
     emit changed();
 }
 
 void PluginRegistry::activateSaved()
 {
     for (Entry &entry : m_entries) {
-        if (m_settings->value(activeKey(entry.manifest.id), false).toBool())
+        if (!entry.active && wasActive(entry))
             start(entry);
     }
     emit changed();
@@ -316,7 +358,7 @@ bool PluginRegistry::publishFromPlugin(const QString &pluginId, const QString &e
 
 void PluginRegistry::start(Entry &entry)
 {
-    if (!entry.problem.isEmpty())
+    if (!entry.problem().isEmpty())
         return;
     entry.context = std::make_unique<PluginContext>(entry.manifest.id, m_services);
     entry.context->setEvents(entry.manifest.events);
@@ -337,6 +379,11 @@ void PluginRegistry::stop(Entry &entry)
 void PluginRegistry::saveActive(const Entry &entry)
 {
     m_settings->setValue(activeKey(entry.manifest.id), entry.active);
+}
+
+bool PluginRegistry::wasActive(const Entry &entry) const
+{
+    return m_settings->value(activeKey(entry.manifest.id), false).toBool();
 }
 
 // Projeto aberto, input adicionado ou removido: os plugins são avisados uma vez só, depois
@@ -377,7 +424,8 @@ QVariantMap PluginRegistry::describe(const Entry &entry)
             {QStringLiteral("permissions"), manifest.permissions},
             {QStringLiteral("active"), entry.active},
             {QStringLiteral("settingsPage"), entry.active ? entry.context->settingsPage() : QUrl()},
-            {QStringLiteral("problem"), entry.problem}};
+            {QStringLiteral("problem"), entry.problem()},
+            {QStringLiteral("external"), entry.origin == Origin::External}};
 }
 
 } // namespace take

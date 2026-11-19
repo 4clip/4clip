@@ -1,7 +1,8 @@
 # Sistema de plugins do Take — desenho
 
 Estado: desenho aprovado em 17/11/2026; contrato e plugins compilados junto implementados em
-18/11/2026. Plugins instaláveis e loja decididos em 18/11/2026, ainda sem código. Primeiro
+18/11/2026. Plugins instaláveis (processo separado, pacote assinado) e cliente da loja
+implementados em 18/11/2026 (ver "Implementação dos plugins instaláveis"). Primeiro
 cliente: o plugin do Meu Hinário ([MEU-HINARIO.md](MEU-HINARIO.md)). Corresponde à etapa 6 do
 roteiro em [ARCHITECTURE.md](../ARCHITECTURE.md).
 
@@ -295,8 +296,13 @@ SIGNATURE                 assinatura ed25519 da loja sobre o hash do conteúdo
 
 ### Instalação e atualização
 
-- Instala em `Application Support/Take/plugins/<id>/<versão>/`; versões ficam lado a lado e o
-  Take aponta para a ativa (voltar atrás é trocar o ponteiro).
+- Instala em `Application Support/Take/plugin-packages/<id>/<versão>/` (AppDataLocation; os dados
+  do plugin ficam à parte, em `plugins/<id>`); versões ficam lado a lado e
+  `plugin-packages/<id>/install.json` aponta a ativa (voltar atrás é trocar o ponteiro).
+  `TAKE_PLUGIN_PACKAGES_DIR=<pasta>` troca a raiz (capturas e testes).
+- Configuração (QSettings): `plugins/allowUnsigned` (opção de desenvolvedor "Permitir plugins sem
+  assinatura"), `plugins/trustedKeys` (chaves extras, `"<keyId>:<chave pública base64>"`) e
+  `plugins/storeUrl` (endereço da loja; vazio = loja não configurada).
 - **Pela loja** (Configurações › Plugins › Loja): baixa, confere sha256 e a assinatura com a
   chave pública da loja embutida no Take, mostra as permissões e instala.
 - **De arquivo** (desenvolvimento): aceita pacote sem assinatura da loja, com aviso claro.
@@ -304,6 +310,72 @@ SIGNATURE                 assinatura ed25519 da loja sobre o hash do conteúdo
   plugin estiver no program; o operador vê "Atualização pronta".
 - **Preset com plugin não instalado:** o cartão "Plugin X não instalado" ganha o botão Instalar.
 - **Recolhida pela loja** (versão com defeito): o Take avisa e oferece a versão anterior.
+
+### Implementação dos plugins instaláveis (18/11/2026)
+
+Pastas e alvos (nenhum deles liga no `takeui`; o `takeui` liga neles):
+
+| Pasta | Alvo | O que faz |
+|---|---|---|
+| `src/plugins/packages` | `take_plugin_packages` | zip, `plugin.json`, hash do conteúdo, assinatura ed25519 (OpenSSL), instalação |
+| `src/plugins/remote` | `take_plugin_remote`, `…_bridge_source`, `…_bridge_replica` | `PluginBridge.rep` (Qt Remote Objects) e codificação dos tipos do contrato |
+| `src/plugins/external` | `take_plugin_external` | `ExternalPlugin` (um `TakePlugin` para o registro), canal, processo, reinício, regras do host |
+| `src/plugins/sdk` | `take_plugin_sdk` | `RemotePluginHost` e `runPlugin()` para quem escreve plugin ([SDK.md](SDK.md)) |
+| `src/plugins/store` | `take_plugin_store` | cliente da loja: catálogo, detalhes, download conferido |
+| `src/plugins/ui` | (no `takeui`) | `ExternalPluginsController` (`App.externalPlugins`) e `PluginStoreController` (`App.pluginStore`) |
+| `plugins/exemplo-externo` | `take-plugin-exemplo` | plugin de exemplo `app.take.exemplo` e o pacote `exemplo-externo.takeplugin` |
+| `tools/pluginpack` | `take-plugin-pack` | monta, assina e gera chaves de pacotes |
+
+**Canal.** Para cada plugin ativo o Take abre um `QLocalServer` com nome aleatório (só o
+usuário), inicia o executável sem shell, com ambiente mínimo (`PATH`, `HOME`, `TMPDIR`, `LANG`,
+`TAKE_PLUGIN_ID`, `TAKE_PLUGIN_STORAGE`) e com a pasta da versão como diretório de trabalho, e
+manda pela **entrada padrão** duas linhas: o nome do servidor e um token de 32 bytes em hex. O
+canal de escrita fecha em seguida. O Take aceita uma conexão só, fecha o servidor, lê a
+primeira linha (até 128 bytes, 5 s) e compara o token em tempo constante; só então o socket
+passa ao Qt Remote Objects (`addHostSideConnection`). O plugin chama `hello(apiVersion)`;
+antes disso tudo é ignorado.
+
+**O que o host confere** (`BridgeRules`, além do `PluginContext`): ação e tipo de input só se
+declarados no `plugin.json`; `setInputFrame` só com arquivo existente dentro da pasta de dados
+do plugin; segredos só com a permissão `secrets`; inputs só do próprio plugin; registro repetido
+depois de reiniciar substitui. As outras permissões (`network:<host>`, `localServer`,
+`storage`) são declaradas e mostradas ao operador, mas o Take **não** impede o processo de usar
+rede ou disco por conta própria.
+
+**Ações** chegam ao plugin como sinal (`runActionRequested`) e o Take responde `true` sem esperar:
+a thread da interface nunca espera o plugin. `inputsOnAir` vai como propriedade, atualizada em
+`inputsChanged()` e antes de cada ação.
+
+**Queda e reinício** (`RestartPolicy`): até 3 reinícios por 60 s; na 4ª queda o plugin fica
+"Parou" com o motivo e só volta quando o operador o liga de novo. Enquanto reinicia, os inputs
+do plugin mostram "Plugin reiniciando" e mantêm o último quadro. Desligar pede
+`deactivateRequested` e mata o processo depois de um prazo curto, por `QTimer`. A única espera
+do host é no destrutor ao sair do Take (até 1 s).
+
+**Hash do conteúdo e `SIGNATURE`.** O hash é o sha256 de um texto com, para cada arquivo do
+pacote menos `SIGNATURE` e `.DS_Store`, ordenado pelos bytes UTF-8 do caminho, as linhas
+`<caminho>\n<sha256 hex do arquivo>\n`. `SIGNATURE` é JSON
+`{"algorithm": "ed25519", "keyId": "...", "signature": "<base64>"}`, assinatura sobre os 32 bytes
+do hash. Pacote com `SIGNATURE` inválida nunca instala. Sem `SIGNATURE`, o pacote é "sem
+assinatura": só instala e só roda com a opção de desenvolvedor "Permitir plugins sem
+assinatura" ligada; da loja, a assinatura é sempre obrigatória. A chave pública da loja ainda
+não existe: a lista embutida está vazia (`TrustedPluginKeys`, `TODO(loja)`) e chaves extras
+entram por `plugins/trustedKeys`.
+
+**Ao abrir o Take** (`InstalledPlugins`): para a versão ativa de cada plugin, recalcula o hash
+dos arquivos e compara com o `install.json` ("Os arquivos do plugin foram alterados depois da
+instalação." impede de rodar) e confere de novo a assinatura dos assinados.
+
+**Zip** (`ZipReader`): recusa caminho absoluto, `..`, `\`, `:`, nomes duplicados (como o disco
+os vê), symlinks, criptografia, zip64, mais de 2000 entradas, entrada acima de 128 MiB, total
+acima de 512 MiB e CRC ou tamanho que não conferem.
+
+**Ainda não feito:** QML do pacote e réplicas dos controladores (`registerSettingsPage`,
+`registerWindow` e `registerController` só registram no log no SDK); o Meu Hinário como plugin
+externo; o botão Instalar no cartão "Plugin X não instalado"; o link `take://plugin/<id>`;
+estatística de instalações e relatório de falhas (o Take não chama `POST /installs` nem
+`/crash-reports`); apagar dados e segredos ao desinstalar (hoje ficam); distribuição do
+executável do plugin com o Qt embutido e assinatura/notarização do sistema.
 
 ## Testes
 

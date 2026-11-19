@@ -1,0 +1,129 @@
+#include "ExternalPlugin.h"
+
+#include "ExternalLogging.h"
+#include "ExternalPluginStatus.h"
+#include "HostBridge.h"
+
+#include <utility>
+
+namespace take {
+
+using State = ExternalPluginStatus::State;
+
+ExternalPlugin::ExternalPlugin(ExternalPluginSpec spec, ExternalPluginOptions options, QObject *parent)
+    : QObject(parent)
+    , m_spec(std::move(spec))
+    , m_options(std::move(options))
+    , m_policy(m_options.clock)
+    , m_status(new ExternalPluginStatus(this))
+{
+    m_restartTimer.setSingleShot(true);
+    m_restartTimer.setInterval(m_options.restartDelayMs);
+    connect(&m_restartTimer, &QTimer::timeout, this, &ExternalPlugin::startSession);
+}
+
+ExternalPlugin::~ExternalPlugin() = default;
+
+void ExternalPlugin::activate(plugin::PluginHost &host)
+{
+    m_host = &host;
+    m_policy.reset();
+    m_status->begin();
+    startSession();
+}
+
+void ExternalPlugin::deactivate()
+{
+    m_restartTimer.stop();
+    m_host = nullptr;
+    m_status->setState(State::Stopped);
+    PluginSession *session = m_session;
+    m_session.clear();
+    if (!session)
+        return;
+    session->disconnect(this);
+    connect(session, &PluginSession::output, m_status, &ExternalPluginStatus::appendOutput);
+    connect(session, &PluginSession::ended, session, &QObject::deleteLater);
+    session->detachHost();
+    session->stop();
+}
+
+void ExternalPlugin::inputsChanged()
+{
+    if (m_session && m_session->bridge())
+        m_session->bridge()->refreshFromHost();
+}
+
+bool ExternalPlugin::runAction(const QString &actionId, InputId input)
+{
+    if (!isReady() || !m_session->bridge()->hasAction(actionId))
+        return false;
+    m_session->bridge()->requestAction(actionId, input);
+    return true;
+}
+
+void ExternalPlugin::retranslate()
+{
+    m_status->retranslate();
+    if (isReady())
+        emit m_session->bridge()->retranslateRequested();
+}
+
+void ExternalPlugin::startSession()
+{
+    if (!m_host)
+        return;
+    auto *session = new PluginSession(m_spec, m_host, {m_options.handshakeTimeoutMs, m_options.stopGraceMs}, this);
+    m_session = session;
+    connect(session, &PluginSession::output, m_status, &ExternalPluginStatus::appendOutput);
+    connect(session, &PluginSession::ready, this, [this] { m_status->setState(State::Running); });
+    connect(session, &PluginSession::ended, this,
+            [this, session](PluginSession::End end) { sessionEnded(session, end); });
+    session->start();
+}
+
+void ExternalPlugin::sessionEnded(PluginSession *session, PluginSession::End end)
+{
+    session->deleteLater();
+    m_status->flushOutput();
+    if (session != m_session)
+        return;
+    m_session.clear();
+    if (end == PluginSession::End::FailedToStart) {
+        m_status->fail(ExternalPluginStatus::Failure::FailedToStart);
+        showOnInputs(tr("Plugin parado"));
+        return;
+    }
+    restartOrFail();
+}
+
+// Queda: os inputs mantêm o último quadro; o operador só vê o aviso no cartão.
+void ExternalPlugin::restartOrFail()
+{
+    if (!m_policy.crashed()) {
+        qCWarning(lcPluginsExternal) << "Plugin externo parou de vez:" << m_spec.manifest.id;
+        m_status->fail(ExternalPluginStatus::Failure::TooManyCrashes);
+        showOnInputs(tr("Plugin parado"));
+        return;
+    }
+    qCWarning(lcPluginsExternal) << "Plugin externo caiu; reiniciando:" << m_spec.manifest.id;
+    m_status->countRestart();
+    m_status->setState(State::Restarting);
+    showOnInputs(tr("Plugin reiniciando"));
+    m_restartTimer.start();
+}
+
+void ExternalPlugin::showOnInputs(const QString &status)
+{
+    if (!m_host)
+        return;
+    for (const plugin::InputRef &input : m_host->inputs())
+        m_host->setInputStatus(input.id, status);
+}
+
+bool ExternalPlugin::isReady() const
+{
+    return m_session && m_session->isReady();
+}
+
+} // namespace take

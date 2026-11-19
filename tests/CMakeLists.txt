@@ -159,3 +159,16 @@ if(TAKE_WITH_LIBOBS)
                  COMMAND test -x "$<TARGET_BUNDLE_CONTENT_DIR:take>/MacOS/${helper}")
     endforeach()
 endif()
+add_subdirectory(plugins)
+
+# Plugins instalados (App.externalPlugins e App.pluginStore) com o plugin de exemplo de verdade:
+# o executável, o plugin.json e o pacote que o build monta (exemplo-externo-pacote).
+foreach(test tst_externalplugins tst_pluginstore)
+    take_add_test(${test})
+    target_sources(${test} PRIVATE InstalledPluginsFixture.h)
+    target_compile_definitions(${test} PRIVATE
+        TAKE_EXEMPLO_EXE="$<TARGET_FILE:take-plugin-exemplo>"
+        TAKE_EXEMPLO_MANIFEST="${PROJECT_SOURCE_DIR}/plugins/exemplo-externo/plugin.json"
+        TAKE_EXEMPLO_PACKAGE="${CMAKE_BINARY_DIR}/plugins/exemplo-externo/exemplo-externo.takeplugin")
+    add_dependencies(${test} take-plugin-exemplo exemplo-externo-pacote)
+endforeach()
