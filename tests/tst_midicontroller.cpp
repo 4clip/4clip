@@ -97,7 +97,7 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(makeDemoProject().inputs);
-        switcher = new SwitcherController(engine, inputs, this);
+        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         overlays = new OverlayController(engine, inputs, this);
         streaming = new StreamingController(&secrets, this);
         recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);

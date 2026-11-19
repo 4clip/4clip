@@ -253,7 +253,7 @@ bool PresetsController::write(const QString &path, const Project &project, SaveO
     Project stored = project;
     // As cópias empacotadas valem só para o .take que foi empacotado.
     if (path == m_packedPath)
-        MediaPaths::mapFiles(stored.inputs, [this](const QString &file) { return m_packed.value(file, file); });
+        MediaPaths::mapFiles(stored, [this](const QString &file) { return m_packed.value(file, file); });
     QString error;
     if (!PresetFiles::save(path, stored, &error)) {
         emit failed(error);

@@ -35,6 +35,7 @@ private:
     QTemporaryDir dir;
     FakeEngine *engine = nullptr;
     InputModel *inputs = nullptr;
+    TransitionsController *transitions = nullptr;
     SwitcherController *switcher = nullptr;
     OverlayController *overlays = nullptr;
     MemorySecretStore secrets;
@@ -62,7 +63,8 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(makeDemoProject().inputs);
-        switcher = new SwitcherController(engine, inputs, this);
+        transitions = new TransitionsController(this);
+        switcher = new SwitcherController(engine, inputs, transitions, this);
         overlays = new OverlayController(engine, inputs, this);
         streaming = new StreamingController(&secrets, this);
         recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
@@ -231,6 +233,27 @@ private slots:
         QString error;
         QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &loaded, &error, nullptr));
         QCOMPARE(loaded.shortcuts, project.shortcuts);
+    }
+
+    void transitionShortcutsUseButtonNamesAndOldKindNames()
+    {
+        transitions->setButton(1, TransitionSpec::of(TransitionKind::Stinger, 700));
+        switcher->reset(inputAt(0), inputAt(1));
+        const auto transitionShortcut = [](const QString &name) {
+            return Shortcut{QStringLiteral("t"), QStringLiteral("F5"), Shortcut::Action::Transition, 0, NoInput, name, false, {}};
+        };
+        // "Stinger" gravado antes da numeração = o primeiro Stinger ("Stinger 1").
+        QVERIFY(runner->run(transitionShortcut(QStringLiteral("Stinger"))));
+        QCOMPARE(engine->startedTransitions.constLast().durationMs, 700);
+        QCOMPARE(switcher->lastTransition(), QStringLiteral("Stinger 1"));
+        engine->finish();
+        QVERIFY(runner->run(transitionShortcut(QStringLiteral("stinger 2"))));
+        QCOMPARE(switcher->lastTransition(), QStringLiteral("Stinger 2"));
+        engine->finish();
+        // O Merge virou Stinger: o atalho dele não faz nada e não consome a tecla.
+        const int started = int(engine->startedTransitions.size());
+        QVERIFY(!runner->run(transitionShortcut(QStringLiteral("Merge"))));
+        QCOMPARE(int(engine->startedTransitions.size()), started);
     }
 
     void overlayTogglesThePreviewInput()

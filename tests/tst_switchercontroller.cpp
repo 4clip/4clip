@@ -24,7 +24,7 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(makeDemoProject().inputs);
-        switcher = new SwitcherController(engine, inputs, this);
+        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         switcher->reset(1, 4); // program: Câmera Púlpito, preview: Boas-vindas
     }
 
@@ -86,8 +86,8 @@ private slots:
         QVERIFY(switcher->transitioning());
         QCOMPARE(switcher->incomingId(), 4);
         QCOMPARE(engine->startedTransitions.size(), 1);
-        QCOMPARE(engine->startedTransitions.constFirst().first, TransitionKind::Wipe);
-        QCOMPARE(engine->startedTransitions.constFirst().second, 800);
+        QCOMPARE(engine->startedTransitions.constFirst().kind, TransitionKind::Wipe);
+        QCOMPARE(engine->startedTransitions.constFirst().durationMs, 800);
         QCOMPARE(switcher->programId(), 1); // ainda não trocou
 
         engine->progress(0.5);
@@ -120,7 +120,7 @@ private slots:
     void quickPlayUsesDefaultTransition()
     {
         switcher->quickPlay();
-        QCOMPARE(engine->startedTransitions.constFirst().first, TransitionKind::Fade);
+        QCOMPARE(engine->startedTransitions.constFirst().kind, TransitionKind::Fade);
         QCOMPARE(switcher->lastTransition(), QStringLiteral("Fade"));
     }
 

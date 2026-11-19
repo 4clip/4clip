@@ -4,6 +4,7 @@
 
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 namespace take {
 
@@ -22,6 +23,8 @@ QList<MissingFile> find(const QList<Input> &inputs);
 QList<MissingFile> find(const Project &project);
 // Quantos arquivos do input não existem.
 int countIn(const Input &input);
+// Vídeos e trilhas de stinger dos botões de transição que não existem.
+QStringList missingIn(const TransitionButtons &buttons);
 
 } // namespace MissingMedia
 } // namespace take

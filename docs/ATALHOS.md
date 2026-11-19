@@ -18,7 +18,7 @@ No Windows e no Linux, troque ⌘ por Ctrl e ⌃ por Meta (tecla Windows).
 | Tecla | Função | Alvo |
 |---|---|---|
 | Espaço | CUT | troca preview e program na hora |
-| Enter | Quick Play | o preview vai ao ar com a transição padrão |
+| Enter | Quick Play | o preview vai ao ar com a transição padrão (o 1º botão de transição) ou com a transição própria do input |
 | 1 … 9 | Input no preview | 1º … 9º input da grade |
 | ⌘1 … ⌘9 | Input direto no ar | 1º … 9º input da grade |
 | ⌃1 … ⌃4 | Overlay liga/desliga | overlay 1 … 4, com o input do preview |
@@ -35,7 +35,11 @@ Os números seguem a ordem da grade na aba **Todos**, não a aba aberta.
 
 Além das de fábrica, um atalho novo pode:
 
-- rodar uma **transição** específica com o preview;
+- rodar uma **transição** específica com o preview: um dos 4 botões de transição, pelo nome que
+  aparece no painel (`Fade`, `Wipe`, `Stinger 2`...). Quando dois botões têm o mesmo tipo, eles
+  são numerados; um atalho gravado antes com só o tipo (`Stinger`) roda o primeiro deles. O
+  atalho guarda o nome: se o botão mudar de tipo em Configurações › Transições, o atalho que
+  usava o nome antigo não faz nada até ser editado;
 - levar um input **ao ar com Quick Play**;
 - apontar para um **input específico** em vez da posição na grade;
 - **ligar/desligar o MultiCorder** (sem tecla de fábrica; parar pede confirmação, como a gravação).

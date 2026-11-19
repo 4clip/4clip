@@ -17,6 +17,7 @@
 #include "RecordingController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
+#include "TransitionsController.h"
 #include "WebSocketApiServer.h"
 
 #include <QJsonDocument>
@@ -44,7 +45,8 @@ public:
     QDateTime now = QDateTime(QDate(2026, 11, 18), QTime(19, 0));
     FakeEngine *engine = new FakeEngine(this);
     InputModel *inputs = new InputModel(this);
-    SwitcherController *switcher = new SwitcherController(engine, inputs, this);
+    TransitionsController *transitions = new TransitionsController([](const QString &) { return true; }, this);
+    SwitcherController *switcher = new SwitcherController(engine, inputs, transitions, this);
     OverlayController *overlays = new OverlayController(engine, inputs, this);
     StreamingController *streaming = new StreamingController(&secrets, this);
     RecordingController *recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
@@ -69,7 +71,7 @@ public:
         inputs->setInputs(demo.inputs);
         switcher->reset(demo.program, demo.preview);
         token->ensure();
-        const ApiTargets targets{inputs, switcher, overlays, output, media};
+        const ApiTargets targets = apiTargets();
         tokens = new ApiTokenRegistry({token.get(), settings.get(), &secrets, [this] { return now; }}, this);
         pairing = new ApiPairing({tokens, [this] { return now; }}, this);
         functions = std::make_unique<ApiFunctions>(targets);
@@ -87,8 +89,16 @@ public:
     {
         for (QObject *each : std::initializer_list<QObject *>{webSocket, http, network, state, pairing, tokens, media,
                                                               output, recording, streaming, overlays, switcher,
-                                                              inputs, engine})
+                                                              transitions, inputs, engine})
             delete each;
+    }
+
+    // Os controladores da API, com os botões de transição.
+    ApiTargets apiTargets() const
+    {
+        ApiTargets targets{inputs, switcher, overlays, output, media};
+        targets.transitions = transitions;
+        return targets;
     }
 
     QWebSocket *connectClient()

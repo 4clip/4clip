@@ -1,44 +1,20 @@
 #include "ObsProgramBus.h"
 
-#include "Logging.h"
-
 #include <algorithm>
 #include <cmath>
-#include <utility>
 
 namespace take {
 
-namespace {
-
-// Tipos de transição da libobs para cada transição do Take. Merge e Stinger ainda
-// não têm equivalente próprio (stinger precisa de um vídeo) e usam fade por enquanto.
-const char *obsTransitionType(TransitionKind kind)
+ObsProgramBus::ObsProgramBus(const ObsSourceFactory &factory, const VideoFormat &format, ObsTransitionSet &transitions)
+    : m_transitions(transitions)
+    , m_black(factory.solidColor(QStringLiteral("Take · preto"), Qt::black, format))
 {
-    switch (kind) {
-    case TransitionKind::Cut: return "cut_transition";
-    case TransitionKind::Wipe: return "wipe_transition";
-    case TransitionKind::Fade:
-    case TransitionKind::Merge:
-    case TransitionKind::Stinger: return "fade_transition";
-    }
-    return "fade_transition";
-}
-
-} // namespace
-
-ObsProgramBus::ObsProgramBus(const ObsSourceFactory &factory, const VideoFormat &format, FinishedCallback onFinished)
-    : m_black(factory.solidColor(QStringLiteral("Take · preto"), Qt::black, format))
-    , m_onFinished(std::move(onFinished))
-{
-    createTransitions();
-    activate(transitionFor(TransitionKind::Fade));
+    activate(m_transitions.fade());
 }
 
 ObsProgramBus::~ObsProgramBus()
 {
-    for (auto &[kind, transition] : m_transitions)
-        signal_handler_disconnect(obs_source_get_signal_handler(transition), "transition_stop", onTransitionStop, this);
-    for (uint32_t channel = ProgramChannel; channel <= FadeToBlackChannel; ++channel)
+    for (uint32_t channel = ProgramChannel; channel <= StingerTrackChannel; ++channel)
         obs_set_output_source(channel, nullptr);
 }
 
@@ -58,18 +34,24 @@ constexpr float ManualTorque = 8.0f; // os valores do OBS Studio para a T-bar
 constexpr float ManualClamp = 0.05f;
 } // namespace
 
-bool ObsProgramBus::startAuto(TransitionKind kind, int durationMs, obs_source_t *destination)
+bool ObsProgramBus::startAuto(const TransitionSpec &spec, obs_source_t *destination)
 {
-    activate(transitionFor(kind));
+    const ObsTransitionSet::Automatic transition = m_transitions.automatic(spec);
+    activate(transition.source);
     m_manualRunning = false;
-    return obs_transition_start(m_active, OBS_TRANSITION_MODE_AUTO, static_cast<uint32_t>(durationMs), destination);
+    // Stinger: a libobs usa a duração do vídeo (duração fixa) e ignora a pedida.
+    const bool started = obs_transition_start(m_active, OBS_TRANSITION_MODE_AUTO,
+                                              static_cast<uint32_t>(transition.durationMs), destination);
+    if (started && spec.kind == TransitionKind::Stinger)
+        playTrack(transition.track);
+    return started;
 }
 
-void ObsProgramBus::setManual(TransitionKind kind, double position, obs_source_t *destination)
+void ObsProgramBus::setManual(const TransitionSpec &spec, double position, obs_source_t *destination)
 {
     if (!m_manualRunning) {
         m_manualTarget = nullptr;
-        activate(transitionFor(kind));
+        activate(m_transitions.manual(spec));
         obs_transition_start(m_active, OBS_TRANSITION_MODE_MANUAL, 0, destination);
         // Suaviza saltos do mouse: a imagem persegue a posição da barra em vez de pular.
         obs_transition_set_manual_torque(m_active, ManualTorque, ManualClamp);
@@ -117,36 +99,6 @@ void ObsProgramBus::setFormat(const VideoFormat &format)
     obs_source_update(m_black, settings); // junta com o que já há: a cor (e o alfa) ficam
 }
 
-void ObsProgramBus::onTransitionStop(void *data, calldata_t *)
-{
-    auto *bus = static_cast<ObsProgramBus *>(data);
-    if (bus->m_onFinished)
-        bus->m_onFinished();
-}
-
-void ObsProgramBus::createTransitions()
-{
-    for (TransitionKind kind : {TransitionKind::Cut, TransitionKind::Fade, TransitionKind::Wipe}) {
-        OBSSourceAutoRelease transition = obs_source_create_private(obsTransitionType(kind), "Take · transição", nullptr);
-        if (!transition) {
-            qCWarning(lcEngine) << "Transição indisponível na libobs:" << obsTransitionType(kind);
-            continue;
-        }
-        signal_handler_connect(obs_source_get_signal_handler(transition), "transition_stop", onTransitionStop, this);
-        m_transitions.emplace(kind, std::move(transition));
-    }
-}
-
-obs_source_t *ObsProgramBus::transitionFor(TransitionKind kind) const
-{
-    const char *type = obsTransitionType(kind);
-    for (const auto &[candidate, transition] : m_transitions) {
-        if (qstrcmp(obsTransitionType(candidate), type) == 0)
-            return transition;
-    }
-    return m_transitions.empty() ? nullptr : m_transitions.begin()->second.Get();
-}
-
 void ObsProgramBus::activate(obs_source_t *transition)
 {
     if (!transition || transition == m_active)
@@ -159,6 +111,17 @@ void ObsProgramBus::activate(obs_source_t *transition)
     }
     m_active = transition;
     obs_set_output_source(ProgramChannel, transition);
+}
+
+// A trilha entra no canal dela (só som, Master) e toca do começo; sem trilha, a anterior sai.
+void ObsProgramBus::playTrack(obs_source_t *track)
+{
+    OBSSourceAutoRelease current = obs_get_output_source(StingerTrackChannel);
+    if (track && current.Get() == track) {
+        obs_source_media_restart(track);
+        return;
+    }
+    obs_set_output_source(StingerTrackChannel, track);
 }
 
 } // namespace take

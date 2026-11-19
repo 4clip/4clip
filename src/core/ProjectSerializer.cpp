@@ -70,7 +70,7 @@ QList<Group> groupsFromJson(const QJsonArray &array)
 
 QJsonObject inputToJson(const Input &input)
 {
-    return {
+    QJsonObject json{
         {QStringLiteral("id"), input.id},
         {QStringLiteral("name"), input.name},
         {QStringLiteral("kind"), kindName(input.kind)},
@@ -86,6 +86,10 @@ QJsonObject inputToJson(const Input &input)
         {QStringLiteral("layers"), QJsonArray::fromVariantList(InputLayer::toList(input.layers))},
         {QStringLiteral("triggers"), QJsonArray::fromVariantList(Trigger::toList(input.triggers))},
     };
+    // Só quando o input tem transição própria: sem a chave, usa a padrão.
+    if (input.transition)
+        json.insert(QStringLiteral("transition"), QJsonObject::fromVariantMap(input.transition->toMap()));
+    return json;
 }
 
 std::optional<Input> inputFromJson(const QJsonObject &json)
@@ -109,6 +113,7 @@ std::optional<Input> inputFromJson(const QJsonObject &json)
     input.audio = InputAudio::fromMap(json.value(QStringLiteral("audio")).toObject().toVariantMap());
     input.layers = InputLayer::fromList(json.value(QStringLiteral("layers")).toArray().toVariantList());
     input.triggers = Trigger::fromList(json.value(QStringLiteral("triggers")).toArray().toVariantList());
+    input.transition = Transitions::optionalFromMap(json.value(QStringLiteral("transition")).toObject().toVariantMap());
     return input;
 }
 
@@ -213,6 +218,7 @@ QByteArray toJson(const Project &project)
         {QStringLiteral("layout"), QJsonObject::fromVariantMap(project.layout.toMap())},
         {QStringLiteral("outputs"), QJsonObject::fromVariantMap(project.outputs.toMap())},
         {QStringLiteral("shortcuts"), QJsonArray::fromVariantList(Shortcut::toList(project.shortcuts))},
+        {QStringLiteral("transitions"), QJsonArray::fromVariantList(TransitionButtonList::toList(project.transitions))},
         {QStringLiteral("program"), project.program},
         {QStringLiteral("preview"), project.preview},
         {QStringLiteral("overlays"), overlaysToJson(project)},
@@ -251,6 +257,8 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     result.layout = WorkspaceLayout::fromMap(root.value(QStringLiteral("layout")).toObject().toVariantMap());
     result.outputs = OutputSettings::fromMap(root.value(QStringLiteral("outputs")).toObject().toVariantMap());
     result.shortcuts = Shortcut::fromList(root.value(QStringLiteral("shortcuts")).toArray().toVariantList(), true);
+    // Preset antigo (sem "transitions"): os botões de fábrica.
+    result.transitions = TransitionButtonList::fromList(root.value(QStringLiteral("transitions")).toArray().toVariantList());
     result.program = root.value(QStringLiteral("program")).toInt(NoInput);
     result.preview = root.value(QStringLiteral("preview")).toInt(NoInput);
     readOverlays(root.value(QStringLiteral("overlays")).toArray(), &result);

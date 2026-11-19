@@ -24,7 +24,7 @@ bool ShortcutRunner::run(const Shortcut &shortcut)
     switch (shortcut.action) {
     case Shortcut::Action::Cut: switcher->cut(); return true;
     case Shortcut::Action::QuickPlay: switcher->quickPlay(); return true;
-    case Shortcut::Action::Transition: switcher->runTransition(shortcut.transition); return true;
+    case Shortcut::Action::Transition: return runTransition(shortcut.transition);
     case Shortcut::Action::PreviewInput:
     case Shortcut::Action::CutInput:
     case Shortcut::Action::TakeInput: return runInputAction(shortcut);
@@ -42,6 +42,17 @@ bool ShortcutRunner::run(const Shortcut &shortcut)
     case Shortcut::Action::ToggleMultiCorder: return toggleMultiCorder();
     }
     return false;
+}
+
+// Pelo nome do botão ("Stinger 2") ou só do tipo, como os atalhos gravados antes da numeração
+// ("Stinger" = o primeiro Stinger). Um botão que mudou de tipo leva o nome junto: o atalho de
+// "Merge" não faz nada se nenhum botão é Merge.
+bool ShortcutRunner::runTransition(const QString &name)
+{
+    if (!m_parts.switcher->hasTransition(name))
+        return false;
+    m_parts.switcher->runTransition(name);
+    return true;
 }
 
 InputId ShortcutRunner::targetInput(const Shortcut &shortcut) const

@@ -45,6 +45,7 @@
 #include "DraftPreviewController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
+#include "TransitionsController.h"
 #include "SecretStore.h"
 #include "MidiController.h"
 #include "MidiInput.h"
@@ -102,7 +103,8 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_visibleInputs(new InputFilterModel(this))
     , m_groups(new GroupModel(m_inputs, this))
     , m_audio(new AudioModel(this))
-    , m_switcher(new SwitcherController(engine, m_inputs, this))
+    , m_transitions(new TransitionsController(this))
+    , m_switcher(new SwitcherController(engine, m_inputs, m_transitions, this))
     , m_overlays(new OverlayController(engine, m_inputs, this))
     , m_secrets(makeSystemSecretStore())
     , m_streaming(new StreamingController(m_secrets.get(), this))
@@ -159,7 +161,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     m_api = new ApiController({m_settings,
                                m_secrets.get(),
                                {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay,
-                                {m_audio, m_audioRouting, m_audioSettings}},
+                                {m_audio, m_audioRouting, m_audioSettings}, m_transitions},
                                m_audio,
                                m_stats},
                               this);
@@ -183,6 +185,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(m_replay, &ReplayController::failed, this, &AppController::showError);
     connect(m_replay, &ReplayController::saved, this, &AppController::showNotice);
     connect(m_cloudUpload, &CloudUploadController::notice, this, &AppController::showNotice);
+    // Stinger que não pôde rodar (arquivo sumido, ou a libobs não abriu): virou Fade.
+    connect(m_transitions, &TransitionsController::warning, this, &AppController::showNotice);
+    connect(engine, &Engine::transitionFallback, this, &AppController::showNotice);
 
     // Textos traduzidos no C++ e lidos pelo QML precisam avisar quando o idioma muda.
     connect(m_language, &LanguageController::changed, this, [this] {
@@ -244,6 +249,7 @@ void AppController::openProject(const Project &project)
     m_rundown->reset(project.rundown);
     m_workspace->reset(project.layout);
     m_shortcuts->reset(project.shortcuts);
+    m_transitions->reset(project.transitions);
     m_engine->loadProject(project);
     m_audioRouting->reset(); // só o Master e os buses ativos valem no motor
     m_recording->reset(project.recording); // depois do motor: o replay do preset liga no vídeo novo
@@ -279,6 +285,7 @@ Project AppController::currentProject() const
     project.layout = m_workspace->layout();
     project.outputs = {m_externalOutputs->settings(), m_multiview->settings()};
     project.shortcuts = m_shortcuts->presetShortcuts();
+    project.transitions = m_transitions->buttons();
     return project;
 }
 

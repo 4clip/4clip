@@ -74,12 +74,22 @@ bool MediaPackPlan::isPackedMedia(const QString &file, const QString &presetFold
 
 MediaPackPlan MediaPackPlan::make(const QList<Input> &inputs, const QString &presetPath)
 {
+    return make(MediaPaths::filesOf(inputs), presetPath);
+}
+
+MediaPackPlan MediaPackPlan::make(const Project &project, const QString &presetPath)
+{
+    return make(MediaPaths::filesOf(project), presetPath);
+}
+
+MediaPackPlan MediaPackPlan::make(const QStringList &mediaFiles, const QString &presetPath)
+{
     MediaPackPlan plan;
     plan.folder = folderFor(presetPath);
     const QString inside = plan.folder + QLatin1Char('/');
     QStringList existing;
     QSet<QString> taken;
-    for (const QString &file : MediaPaths::filesOf(inputs)) {
+    for (const QString &file : mediaFiles) {
         if (!QFileInfo(file).isFile())
             plan.missing.append(file);
         else

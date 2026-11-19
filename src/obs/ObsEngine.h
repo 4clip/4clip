@@ -7,6 +7,7 @@
 #include <QVariantAnimation>
 
 #include <memory>
+#include <optional>
 
 namespace take {
 
@@ -57,8 +58,8 @@ public:
     void seekMedia(InputId input, int positionMs) override;
     void setPreviewSource(InputId input) override;
     void setProgramSource(InputId input) override;
-    void startTransition(TransitionKind kind, int durationMs) override;
-    void setTransitionPosition(TransitionKind kind, double position) override;
+    void startTransition(const TransitionSpec &spec) override;
+    void setTransitionPosition(const TransitionSpec &spec, double position) override;
     void setOverlay(int slot, InputId input) override;
     void setFadeToBlack(bool on) override;
     void setRecording(bool on) override;
@@ -108,6 +109,18 @@ private:
     bool initialize(const Options &options, QString *error);
     void createAudio(const AudioSinkFactory &sinks);
 
+    // Transições: ligadas em ObsEngineTransitions.cpp.
+    struct PendingTransition
+    {
+        TransitionSpec spec;
+        InputId destination = NoInput;
+    };
+    void createTransitions();
+    void launchTransition(const PendingTransition &request);
+    void retryPendingTransition();
+    void cancelPendingTransition();
+    void fallBackToFade(const PendingTransition &request);
+    void runTransition(const TransitionSpec &spec, InputId destination);
     void finishTransition();
     bool resetVideo(const VideoFormat &format);
     void rebuildSources(const QList<Input> &inputs);
@@ -129,6 +142,8 @@ private:
     RecordingTarget m_recordingTarget;
     InputId m_preview = NoInput;
     QTimer m_progressTimer;
+    QTimer m_transitionWait; // stinger cujo vídeo ainda está abrindo
+    std::optional<PendingTransition> m_pendingTransition;
     QTimer m_statsTimer;
     QTimer m_mediaTimer;
     QTimer m_thumbnailTimer;

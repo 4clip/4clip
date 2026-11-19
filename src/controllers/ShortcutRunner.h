@@ -48,6 +48,7 @@ signals:
 private:
     // Input do atalho: o específico, senão o da posição `number` na grade (1 = primeiro).
     InputId targetInput(const Shortcut &shortcut) const;
+    bool runTransition(const QString &name);
     bool runInputAction(const Shortcut &shortcut);
     bool toggleOverlay(const Shortcut &shortcut);
     bool toggleOutput(bool active, const QString &output);

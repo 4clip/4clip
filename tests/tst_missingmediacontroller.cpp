@@ -91,7 +91,7 @@ private slots:
         settings = std::make_unique<QSettings>(dir->filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
-        switcher = new SwitcherController(engine, inputs, this);
+        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         overlays = new OverlayController(engine, inputs, this);
         PresetsController::Hooks hooks{[this] {
                                            Project project;

@@ -16,7 +16,8 @@ Rectangle {
         { title: qsTr("Projeto"), items: [
             { key: "geral", label: qsTr("Geral"), available: true },
             { key: "video", label: qsTr("Vídeo e saída"), available: true },
-            { key: "audio", label: qsTr("Áudio"), available: true } ] },
+            { key: "audio", label: qsTr("Áudio"), available: true },
+            { key: "transicoes", label: qsTr("Transições"), available: true } ] },
         { title: qsTr("Saída"), items: [
             { key: "transmissao", label: qsTr("Transmissão"), available: true },
             { key: "contas", label: qsTr("Contas conectadas"), available: false, stage: "etapa 4" },

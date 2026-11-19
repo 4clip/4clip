@@ -112,11 +112,13 @@ QList<DeviceInfo> SimulatedEngine::audioOutputDevices() const
             {QStringLiteral("sim-headphones"), tr("Fones simulados")}};
 }
 
-void SimulatedEngine::startTransition(TransitionKind kind, int durationMs)
+// Sem vídeo de verdade: o Stinger anima pelo tempo configurado, como os outros tipos.
+void SimulatedEngine::startTransition(const TransitionSpec &spec)
 {
     m_transitionTimer.stop();
 
-    if (kind == TransitionKind::Cut || durationMs <= 0) {
+    const int durationMs = spec.durationMs;
+    if (spec.kind == TransitionKind::Cut || durationMs <= 0) {
         emit transitionProgress(1.0);
         emit transitionFinished();
         return;
@@ -128,7 +130,7 @@ void SimulatedEngine::startTransition(TransitionKind kind, int durationMs)
     emit transitionProgress(0.0);
 }
 
-void SimulatedEngine::setTransitionPosition(TransitionKind, double position)
+void SimulatedEngine::setTransitionPosition(const TransitionSpec &, double position)
 {
     m_transitionTimer.stop();
     emit transitionProgress(std::clamp(position, 0.0, 1.0));

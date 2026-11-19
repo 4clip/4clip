@@ -14,7 +14,8 @@ namespace take {
 //   settings (mapa; chaves por tipo, ver Input::settings), sourceLabel (texto para o
 //   "detalhe" da grade: nome da câmera, do monitor ou do arquivo),
 //   image, placement, audio (mapas), layers, triggers (listas): abas do painel de
-//   propriedades, no formato de ImageAdjust, Placement, InputAudio, InputLayer e Trigger.
+//   propriedades, no formato de ImageAdjust, Placement, InputAudio, InputLayer e Trigger;
+//   transition (mapa de TransitionSpec; vazio = usa a transição padrão).
 namespace InputDraft {
 
 Input toInput(const QVariantMap &draft, InputId id);

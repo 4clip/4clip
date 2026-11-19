@@ -33,8 +33,8 @@ public:
     QList<DeviceInfo> audioOutputDevices() const override;
     void setPreviewSource(InputId) override {}
     void setProgramSource(InputId) override {}
-    void startTransition(TransitionKind kind, int durationMs) override;
-    void setTransitionPosition(TransitionKind kind, double position) override;
+    void startTransition(const TransitionSpec &spec) override;
+    void setTransitionPosition(const TransitionSpec &spec, double position) override;
     void setOverlay(int, InputId) override {}
     void setFadeToBlack(bool) override {}
     // Sem saídas reais: confirma o pedido na hora. Nenhum arquivo é criado, mas o fim avisa o

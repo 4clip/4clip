@@ -2,6 +2,7 @@
 
 #include "ApiAudioState.h"
 #include "ApiInputs.h"
+#include "ApiTransitionState.h"
 #include "AudioModel.h"
 #include "AudioSettingsController.h"
 #include "InputModel.h"
@@ -10,6 +11,7 @@
 #include "OverlayController.h"
 #include "ReplayController.h"
 #include "SwitcherController.h"
+#include "TransitionsController.h"
 
 #include <QJsonArray>
 
@@ -51,6 +53,7 @@ const QList<ApiState::Event> &ApiState::events()
         {QStringLiteral("replay"), &ApiState::replayData},
         {QStringLiteral("inputs"), &ApiState::inputsData},
         {QStringLiteral("audio"), &ApiState::audioData},
+        {QStringLiteral("transitions"), &ApiState::transitionsData},
     };
     return table;
 }
@@ -93,6 +96,8 @@ QJsonObject ApiState::state() const
         json.insert(QStringLiteral("replay"), m_targets.replay->active());
     if (m_targets.audio.available())
         json.insert(QStringLiteral("audio"), audioData());
+    if (m_targets.transitions)
+        json.insert(QStringLiteral("transitions"), transitionsData().value(QStringLiteral("transitions")));
     return json;
 }
 
@@ -116,6 +121,8 @@ void ApiState::watchControllers()
     connect(m_targets.overlays, &OverlayController::channelsChanged, this, &ApiState::refresh);
     connect(m_targets.output, &OutputController::recordingChanged, this, &ApiState::refresh);
     connect(m_targets.output, &OutputController::streamingChanged, this, &ApiState::refresh);
+    if (m_targets.transitions)
+        connect(m_targets.transitions, &TransitionsController::buttonsChanged, this, &ApiState::refresh);
     watchCaptures();
 }
 
@@ -227,6 +234,11 @@ QJsonObject ApiState::inputsData() const
 QJsonObject ApiState::audioData() const
 {
     return ApiAudioState::data(m_targets.audio);
+}
+
+QJsonObject ApiState::transitionsData() const
+{
+    return ApiTransitionState::data(m_targets.transitions);
 }
 
 QJsonValue ApiState::overlayList() const

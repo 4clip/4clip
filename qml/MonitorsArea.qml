@@ -12,6 +12,9 @@ Rectangle {
     // Menor altura em que a coluna das transições ainda cabe inteira.
     readonly property real minimumHeight: transitionColumn.minimumHeight + 2 * padding
 
+    // Configurações › Transições, pedido pela coluna das transições.
+    signal transitionSettingsRequested
+
     clip: true
     radius: Theme.radiusCard
     color: Theme.panel
@@ -79,6 +82,7 @@ Rectangle {
             Layout.fillWidth: false
             Layout.preferredWidth: monitors.transitionWidth
             Layout.fillHeight: true
+            onSettingsRequested: area.transitionSettingsRequested()
         }
 
         MonitorPanel {

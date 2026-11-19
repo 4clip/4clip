@@ -2,6 +2,7 @@
 
 #include "ApiAudioFunctions.h"
 #include "ApiInputs.h"
+#include "ApiTransitionFunctions.h"
 #include "InputModel.h"
 #include "Logging.h"
 #include "MediaController.h"
@@ -52,6 +53,7 @@ ApiFunctions::ApiFunctions(ApiTargets targets)
     addMediaFunctions();
     addCaptureFunctions();
     addAudioFunctions();
+    addTransitionFunctions();
 }
 
 ApiFunctions::~ApiFunctions() = default;
@@ -178,6 +180,15 @@ void ApiFunctions::addAudioFunctions()
     m_audio->addTo([this](const QString &name, Function function) { add(name, ApiPermission::Audio, std::move(function)); });
 }
 
+void ApiFunctions::addTransitionFunctions()
+{
+    if (!m_targets.transitions)
+        return;
+    m_transitions = std::make_unique<ApiTransitionFunctions>(
+        m_targets.transitions, [this](const ApiParams &p, const QString &name) { return runNamed(p, name); });
+    m_transitions->addTo([this](const QString &name, Function function) { add(name, ApiPermission::Inputs, std::move(function)); });
+}
+
 ApiFunctions::InputParam ApiFunctions::inputParam(const ApiParams &params) const
 {
     InputParam param;
@@ -224,16 +235,18 @@ ApiResult ApiFunctions::transition(const ApiParams &params, const std::function<
     return ApiResult::success();
 }
 
+// "Fade", "Stinger 2"... ou só o tipo ("Stinger" = o primeiro Stinger), como nos atalhos.
 ApiResult ApiFunctions::namedTransition(const ApiParams &params)
 {
-    const QString wanted = params.value(TransitionKey).trimmed();
-    for (const SwitcherController::Transition &known : m_targets.switcher->transitions()) {
-        if (known.name.compare(wanted, Qt::CaseInsensitive) == 0) {
-            SwitcherController *switcher = m_targets.switcher;
-            return transition(params, [switcher, name = known.name] { switcher->runTransition(name); });
-        }
-    }
-    return ApiResult::failure(tr("Transição desconhecida: %1").arg(wanted));
+    return runNamed(params, params.value(TransitionKey).trimmed());
+}
+
+ApiResult ApiFunctions::runNamed(const ApiParams &params, const QString &name)
+{
+    SwitcherController *switcher = m_targets.switcher;
+    if (!switcher->hasTransition(name))
+        return ApiResult::failure(tr("Transição desconhecida: %1").arg(name));
+    return transition(params, [switcher, name] { switcher->runTransition(name); });
 }
 
 // Como no atalho: o input pedido (ou o do preview) entra no overlay; se já está, sai.

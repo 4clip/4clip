@@ -250,6 +250,11 @@ Drawer {
                 Layout.fillWidth: true
                 form: editing
             }
+
+            InputTransitionField {
+                Layout.fillWidth: true
+                form: editing
+            }
         }
     }
 

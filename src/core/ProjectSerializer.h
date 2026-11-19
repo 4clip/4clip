@@ -12,6 +12,8 @@ namespace take {
 //   - "take": versão do formato (CurrentVersion). Arquivo de versão mais nova é recusado.
 //   - tipos de input gravados pelo nome do enum ("Camera", "Video"...), não pelo número,
 //     para que reordenar InputKind não estrague presets antigos.
+//   - "transitions": os 4 botões do painel (TransitionButtonList); a transição própria de um
+//     input vai em "transition" dentro dele, só quando existe.
 //   - campos ausentes ficam com o padrão; tipos de input desconhecidos são pulados e
 //     avisados em `warnings` (ex.: preset de um plugin que não está instalado).
 //   - campos de arquivo de mídia (ver MediaPaths): caminho absoluto ou relativo à pasta do

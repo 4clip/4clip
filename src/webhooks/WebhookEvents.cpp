@@ -69,7 +69,7 @@ const QList<WebhookEventInfo> Events {
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um input vai para o program (Cut, Fade ou atalho)."),
         R"({"input":{"id":4,"number":1,"name":"Câmera Púlpito","type":"camera"},)"
         R"("previous":{"id":7,"number":2,"name":"Câmera Geral","type":"camera"},)"
-        R"("transition":"fade","duration_ms":500})"),
+        R"("transition":"fade","transition_name":"Fade","duration_ms":500})"),
     event("input.preview", "input", QT_TRANSLATE_NOOP("WebhookEvents", "Input no preview"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um input é colocado no preview."),
         R"({"input":{"id":9,"number":5,"name":"Hinário","type":"plugin"}})"),

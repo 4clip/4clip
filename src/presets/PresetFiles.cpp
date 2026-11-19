@@ -116,7 +116,7 @@ bool save(const QString &path, const Project &project, QString *error)
 {
     Project stored = project;
     const QString folder = folderOf(path);
-    MediaPaths::mapFiles(stored.inputs, [&folder](const QString &file) { return storedPath(file, folder); });
+    MediaPaths::mapFiles(stored, [&folder](const QString &file) { return storedPath(file, folder); });
     return writeAtomically(path, ProjectSerializer::toJson(stored), error);
 }
 
@@ -126,7 +126,7 @@ bool load(const QString &path, Project *project, QString *error, QStringList *wa
     if (!readAll(path, &bytes, error) || !ProjectSerializer::fromJson(bytes, project, error, warnings))
         return false;
     const QString folder = folderOf(path);
-    MediaPaths::mapFiles(project->inputs, [&folder](const QString &file) { return MediaPaths::resolve(file, folder); });
+    MediaPaths::mapFiles(*project, [&folder](const QString &file) { return MediaPaths::resolve(file, folder); });
     return true;
 }
 
@@ -159,7 +159,7 @@ std::optional<PresetSummary> summarize(const QString &path)
     summary.inputCount = int(project.inputs.size());
     summary.formatLabel = project.format.label();
     summary.modified = QFileInfo(path).lastModified();
-    summary.missingFiles = int(MissingMedia::find(project).size());
+    summary.missingFiles = int(MissingMedia::find(project).size() + MissingMedia::missingIn(project.transitions).size());
     return summary;
 }
 

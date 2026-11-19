@@ -1,9 +1,15 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Coluna central entre preview e program: Quick Play, CUT, transições e T-bar.
 ColumnLayout {
     id: root
+
+    // Configurações › Transições (engrenagem ou botão direito numa transição).
+    signal settingsRequested
 
     spacing: 8
 
@@ -39,23 +45,22 @@ ColumnLayout {
         columnSpacing: 6
 
         Repeater {
-            model: App.switcher.transitions
+            model: App.transitions.buttons
 
-            delegate: TButton {
+            delegate: TransitionTile {
                 required property var modelData
-                readonly property bool current: App.switcher.lastTransition === modelData.name
 
                 Layout.fillWidth: true
-                implicitHeight: 40
-                leftPadding: 4
-                rightPadding: 4
-                textSize: 12
-                text: modelData.name
-                subtitle: qsTr("%1 s").arg(Number(modelData.durationMs / 1000).toLocaleString(Qt.locale(), "f", 1))
-                fill: current ? Theme.selected : Theme.button
-                stroke: current ? Theme.accent : Theme.fieldBorder
+                button: modelData
+                chosen: App.switcher.lastTransition === modelData.name
                 enabled: !App.switcher.busy
                 onClicked: App.switcher.runTransition(modelData.name)
+
+                // Botão direito: abre a configuração das transições.
+                TapHandler {
+                    acceptedButtons: Qt.RightButton
+                    onTapped: root.settingsRequested()
+                }
             }
         }
     }
@@ -67,11 +72,32 @@ ColumnLayout {
         Layout.minimumHeight: 70
     }
 
-    Text {
-        Layout.alignment: Qt.AlignHCenter
-        text: qsTr("Última: %1").arg(App.switcher.lastTransition)
-        color: Theme.textSecondary
-        font.family: Theme.sans
-        font.pixelSize: 11
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 4
+
+        Text {
+            Layout.fillWidth: true
+            text: qsTr("Última: %1").arg(App.switcher.lastTransition)
+            color: Theme.textSecondary
+            font.family: Theme.sans
+            font.pixelSize: 11
+            elide: Text.ElideRight
+        }
+
+        TButton {
+            implicitWidth: 36
+            implicitHeight: 28
+            leftPadding: 0
+            rightPadding: 0
+            text: "⚙"
+            textSize: 14
+            ink: Theme.textSecondary
+            ToolTip.visible: hovered
+            ToolTip.delay: 600
+            ToolTip.text: qsTr("Configurar transições")
+            Accessible.name: qsTr("Configurar transições")
+            onClicked: root.settingsRequested()
+        }
     }
 }

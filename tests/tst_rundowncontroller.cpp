@@ -64,7 +64,7 @@ private slots:
         for (int id = 1; id <= 5; ++id)
             list.append(input(id, QStringLiteral("Input %1").arg(id)));
         inputs->setInputs(list);
-        switcher = new SwitcherController(engine, inputs, this);
+        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         rundown = new RundownController(inputs, switcher, this);
         switcher->reset(NoInput, NoInput);
     }

@@ -10,6 +10,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ DraftPreviewController       prévia ao vivo do "Adicionar input": debounce, um rascunho
    │    (DraftPreview)             por vez, validação, limpeza ao fechar
    ├─ SwitcherController           preview, program, transições, T-bar, FTB
+   ├─ TransitionsController        os 4 botões de transição (tipo, duração, Wipe, Stinger);
+   │                               Stinger sem vídeo vira Fade (PlayableTransition)
    ├─ OverlayController            overlays 1–4
    ├─ OutputController             gravação, transmissão, tela cheia no telão
    ├─ ExternalOutputController     saídas externas 1–4: fonte, destino (monitor, janela, NDI,
@@ -544,6 +546,148 @@ Threads e segredos, em resumo:
   resto das opções; a fila (`uploads.json`) guarda o estado de retomada (uploadId e partes do S3,
   URL da sessão do Drive), nunca um segredo. O access token do Google vive só na memória.
 
+## Transições
+
+Para o operador: Configurações › Transições (os 4 botões) e "Transição ao entrar" no input. Para
+quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHOOKS.md).
+
+### Domínio (`src/core`)
+
+- `TransitionSpec` (`Transition.h`): tipo (`TransitionKind`: Cut, Fade, Merge, Wipe, Stinger),
+  duração, direção do Wipe (`WipeDirection`: de onde a imagem nova entra) e `StingerSettings`
+  (vídeo com alfa, ponto de corte em ms ou %, trilha opcional tocada no Master). Limites em
+  `normalized()`: Cut sempre 0 ms, os outros entre `MinDurationMs` e `MaxDurationMs`, ponto de
+  corte entre 0 e 100 % (ou até `MaxCutPointMs`). Mapa tolerante (`toMap`/`fromMap`): campo
+  faltando fica com o padrão. Os enums só crescem no fim (os nomes vão para o preset).
+- `TransitionButtons` (`TransitionButtons.h`): os 4 botões do painel (`Project::transitions`,
+  chave `"transitions"` do .take). Preset antigo, lista curta ou tipo desconhecido = os de
+  fábrica daquela posição (Fade 500, Merge 1000, Wipe 800 da esquerda, Stinger 1200 sem vídeo).
+  Nome exibido = o nome do tipo do vMix (não traduzido), numerado quando repetido ("Stinger 1",
+  "Stinger 2"). `TransitionButtonList::indexNamed` aceita o nome do botão e também o nome só do
+  tipo ("Stinger" = o primeiro Stinger), para atalhos e chamadas de API gravados antes da
+  numeração; `indexOfKind` dá o n-ésimo botão de um tipo (Stinger1..4 do vMix).
+- `Input::transition` (opcional, chave `"transition"` dentro do input e do rascunho): a transição
+  própria do input, usada quando ele entra por Quick Play (e pelo duplo clique, que usa o Quick
+  Play), como no vMix.
+- `PlayableTransition` (`TransitionFallback.h`): o que de fato roda. Stinger sem vídeo vira Fade
+  com a mesma duração, sem aviso (o botão mostra `needsVideo`); vídeo que sumiu do disco vira
+  Fade com `Fallback::MissingVideo`. Recebe uma função "o arquivo existe?" (os testes trocam o
+  disco por uma lista).
+- Os vídeos e trilhas de stinger são mídia do preset (`MediaPaths::filesOf(Project)`): caminho
+  relativo nas mídias empacotadas, "Empacotar mídias" (`MediaPackPlan::make(Project)`) e a
+  contagem de arquivos faltando (`MissingMedia::missingIn(TransitionButtons)`); os do stinger
+  próprio de um input entram pelo `filesOf(Input)`.
+
+### Controladores
+
+- `TransitionsController` (`App.transitions`): a configuração dos 4 botões. `buttons` (um mapa
+  por botão para o QML), edição por botão (`setKind`, `setDuration`, `setWipeDirection`,
+  `setStingerVideo`/`Audio`, `setCutPoint`/`Unit`) com validação e limites, `setButton` e
+  `swapButtons` para a API. `buttonsChanged`/`changed` só quando um valor muda de fato
+  (`changed` marca o preset como modificado; `reset` ao abrir preset não marca). `forAir(spec)`
+  aplica o `PlayableTransition` e emite `warning` quando o vídeo do stinger sumiu (o App mostra
+  como aviso).
+- `SwitcherController`: preview, program e T-bar; lê os botões do `TransitionsController` (um
+  lugar só). Quick Play e `take()` usam a transição própria do input que entra, senão o botão 1;
+  `runTransition(nome)` o botão com esse nome. A T-bar usa a configuração atual do último botão
+  usado (ou a spec do input, se veio dele; depois de um Cut, o botão 1). `lastTransition` é o
+  nome exibido e `lastTransitionSpec` a configuração; os dois já estão certos quando
+  `programIdChanged` sai (webhooks e API leem deles).
+
+### Telas (`qml/`)
+
+- Configurações › Transições (`TransitionsPage`): os 4 botões em cima (`TransitionTile`, o mesmo
+  do painel) e o editor do escolhido embaixo (`TransitionKindChoice` + `TransitionSpecFields`, com
+  `StingerFields` e `TransitionFileField`). Toda edição passa por `App.transitions.setField(botão,
+  campo, valor)`; os campos são os de `TransitionEdit` (`src/core`), o mesmo vocabulário da
+  transição do input.
+- Painel (`TransitionPanel`): nome e duração de cada botão ("auto" no Stinger, "sem vídeo" ou
+  "vídeo sumiu" em amarelo); engrenagem e botão direito abrem Configurações › Transições.
+  O rótulo sob o preview (`NextTransitionLabel`) lê `App.switcher.quickPlayTransition`: a
+  transição própria do input em preview ou o botão 1.
+- Propriedades do input › Geral › "Transição ao entrar" (`InputTransitionField`): "Padrão" ou um
+  tipo com os mesmos campos. O QML só guarda no rascunho o que `App.transitions.editOwn` devolve
+  (escolher um tipo parte do primeiro botão desse tipo) e mostra `describeOwn`.
+
+### Contrato do motor (`Engine.h`)
+
+- `startTransition(spec)`: anima de preview para program com a spec já passada pelo `forAir`
+  (nunca um Stinger sem vídeo). Fim pelo `transitionFinished`; com Stinger, a duração efetiva
+  vem do vídeo, não de `spec.durationMs`.
+- `setTransitionPosition(spec, posição)`: T-bar (0..1), a mesma spec do começo ao fim do gesto.
+- `transitionFallback(motivo)`: o motor não conseguiu executar a pedida (ex.: a libobs não abriu
+  o vídeo do stinger) e fez Fade com `spec.durationMs`. Nunca tela preta. O App mostra como aviso.
+- `SimulatedEngine` anima por `spec.durationMs`; `tests/FakeEngine.h` registra as specs
+  (`startedTransitions`, `manualSpecs`) e simula o fallback (`fallbackReason`).
+
+### Na libobs (`src/obs`)
+
+- `ObsTransitionSet` dá a fonte da libobs de cada spec, já configurada: Cut `cut_transition`,
+  Fade `fade_transition`, Merge `take_merge_transition`, Wipe `wipe_transition` (luma wipe) e
+  Stinger `obs_stinger_transition` (uma por vídeo, `ObsStinger`, guardadas até 8). Tipo que a
+  libobs não tem vira Fade. Uma transição não tem mixagens próprias (a libobs ignora
+  `obs_source_set_audio_mixers` em fonte sem `OBS_SOURCE_AUDIO`): o som sai nas mixagens das
+  fontes de dentro. As cenas dos inputs só têm o Master, e o `ObsStinger` põe só o Master no
+  vídeo do stinger (a cada vez que ele é recriado) e na trilha: nada do stinger vai aos buses
+  A–E. O fim (`transition_stop`) de qualquer uma chega ao `ObsEngine` pelo `ObsTransitionSet`.
+- `ObsProgramBus` (canal 0) troca a transição ativa por `activate`: a nova começa mostrando o que
+  já está no ar (`obs_transition_set`) e só então entra no canal, sem piscar. Canal 6: a trilha do
+  stinger.
+- **Merge** (`ObsMergeTransition`): transição própria do Take (`obs_register_source`, tipo
+  transição), dissolução aditiva num shader curto (sem `.effect` para empacotar): a nova imagem
+  chega inteira na metade e a antiga só sai depois, então o meio é a soma das duas. Por quê: o
+  Merge do vMix funde elementos parecidos das duas imagens (pede saber das camadas) e nada do
+  obs-transitions (luma wipe, fade_to_color, slide, swipe) se parece com isso; a dissolução
+  aditiva é o efeito de mesa de corte mais próximo e fica visivelmente diferente do Fade. O som
+  cruza como no Fade.
+- **Wipe**: luma wipe com `linear-h.png`/`linear-v.png` e `luma_invert` (Left = entra pela
+  esquerda, Right pela direita, Up por cima, Down por baixo). O update só roda quando a direção
+  muda (cada um relê a imagem do disco); como todo update de fonte com vídeo, a libobs o aplica
+  no quadro seguinte (o primeiro quadro de um Wipe com direção nova ainda é quase todo a imagem
+  antiga, então não aparece).
+- **Stinger** (`ObsStinger`): `path` e ponto de corte sempre em ms (`tp_type` 0). Em % ele é
+  convertido com a duração do vídeo, lida do `ffmpeg_source` interno do stinger
+  (`obs_source_enum_full_tree` + `obs_source_media_get_duration`) depois que ele abre o arquivo
+  numa thread da libobs. Cada `obs_source_update` do stinger recria esse `ffmpeg_source`, e a
+  libobs adia o update de fontes com vídeo para o próximo quadro: começar antes disso usaria o
+  ponto de corte antigo, e antes de o vídeo novo abrir, duração 0 (corte seco). Por isso
+  `ObsTransitionSet::prepare` só diz Ready quando o vídeo já é o novo (outro uuid) e está aberto,
+  e o `ObsEngine`
+  (`ObsEngineTransitions.cpp`) espera por ele a cada 10 ms antes de chamar `obs_transition_start`.
+  A primeira vez de um vídeo (ou de um ponto de corte novo) atrasa alguns quadros; depois é
+  imediato. Duração efetiva = a do vídeo + 250 ms de folga do próprio obs-transitions (duração
+  fixa da libobs; o fim chega pelo `transitionFinished`).
+- Queda para Fade (`Engine::transitionFallback`): arquivo que não existe na hora, ou que não abre
+  em `ObsStinger::OpenTimeoutMs` (3 s; corrompido, formato sem suporte). O stinger que falhou é
+  descartado para tentar de novo na próxima vez.
+- Som do stinger: o som do vídeo entra no som da transição (Master). A trilha à parte é um
+  `ffmpeg_source` privado (só Master) que entra no canal 6 ao começar o stinger (ou recomeça, se
+  já está nele); um stinger sem trilha tira a anterior do canal.
+- T-bar: `setManual` com a fonte de `ObsTransitionSet::manual`. O Stinger na T-bar vira Fade: o
+  vídeo dele toca no próprio ritmo e não acompanha a barra (o OBS Studio também desliga a T-bar
+  com stinger).
+- Teste: `tests/tst_obstransitions` (build com libobs) gera com o ffmpeg um vídeo ProRes 4444 com alfa
+  e confere direção do Wipe, Merge, corte no ponto do stinger, duração do vídeo, som só no
+  Master e a queda para Fade (arquivo sumido e arquivo ilegível). Sem ffmpeg, os casos de
+  stinger pulam.
+
+### Integrações
+
+- Atalhos (`Shortcut::Action::Transition`): guardam o nome do botão; o `ShortcutRunner` roda pelo
+  `SwitcherController::runTransition` e não consome a tecla se nenhum botão tem esse nome. Nomes
+  antigos ("Stinger") continuam valendo pelo `indexNamed`.
+- API (`src/api`): `Transition` por nome no `ApiFunctions`; `ApiTransitionFunctions` registra
+  `Transition1..4`, `Stinger1..4`, `SetTransitionEffect1..4` e `SetTransitionDuration1..4` (vMix),
+  todas com a permissão Inputs; rodar vai pelo mesmo caminho do `Transition`, configurar pelo
+  `TransitionsController`. `ApiTransitionState` dá o `transitions` do state e do evento de mesmo
+  nome. As duas partes dependem de `ApiTargets::transitions` (opcional).
+- obs-websocket: `ObsWsTransitionRequests` (transições do OBS = os 4 botões; a atual = o botão 1;
+  `SetCurrentSceneTransition` troca o pedido de lugar com o botão 1). `ObsWsNames::transitions`
+  dá o uuid pelo nome do botão. `ObsWsEvents` traduz o evento `transitions` do `ApiState` em
+  `CurrentSceneTransitionChanged` e `CurrentSceneTransitionDurationChanged`, só para o botão 1.
+- Webhooks: `input.program` leva `transition` (o tipo, valores fixos), `transition_name` (o nome
+  do botão) e `duration_ms` (a configurada), do `lastTransition`/`lastTransitionSpec`.
+
 ## Atalhos de teclado e controladores MIDI
 
 Uso para o operador: [ATALHOS.md](ATALHOS.md).
@@ -674,7 +818,7 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
 ## Roteiro
 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
-2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Wipe; Merge e Stinger como fade até existirem as configurações delas), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
+2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Merge, Wipe com direção, Stinger com ponto de corte e trilha; ver "Transições"), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações.
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Falta: QR do pareamento (chega com o app Take Remoto).
@@ -689,7 +833,11 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   (`ApiInputs`). Função nova = uma linha na tabela de `ApiFunctions`, com a permissão que exige;
   `execute()` recebe as permissões do token e responde `forbidden` sem rodar nada.
 - `ApiState`: `state()` e os eventos (program, preview, overlays, ftb, recording, streaming,
-  inputs), emitidos só quando o conteúdo muda. Evento novo = uma linha na tabela de `ApiState`.
+  multiCorder, replay, inputs, audio, transitions), emitidos só quando o conteúdo muda. Evento
+  novo = uma linha na tabela de `ApiState`. Grupos de funções e de dados com controlador próprio
+  ficam em arquivos à parte (`ApiAudioFunctions`/`ApiAudioState`,
+  `ApiTransitionFunctions`/`ApiTransitionState`), ligados só quando o `ApiTargets` traz o
+  controlador.
 - `ApiProtocol`: mensagens JSON com `type` e `id` de pedido (`function`, `state`, `ping`; respostas
   `result`, `state`, `pong`, `error`). Tipo novo (ex.: os de plugins externos) = um handler na
   tabela, com a permissão que exige (`state` → Leitura), sem mexer no servidor. Antes do hello,
@@ -738,6 +886,7 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   (SHA-256 + base64), `ObsWsMessages` monta e valida as mensagens (códigos de fechamento em
   `ObsWsCodes.h`). `ObsWsRequests` é a tabela `requestType` → permissão + handler, com os grupos
   `ObsWsGeneralRequests`, `ObsWsSceneRequests` (cenas = inputs, pelas funções do `ApiFunctions`),
+  `ObsWsTransitionRequests` (transições = os botões do `TransitionsController`),
   `ObsWsOutputRequests` e `ObsWsAudioRequests` (entradas = canais do `AudioModel`); pedido novo =
   uma linha no grupo. `ObsWsNames` dá nomes únicos e UUIDs v5 estáveis. `ObsWsEvents` traduz os
   eventos do `ApiState` e do `AudioModel`; `ObsWsBatch` roda os lotes (Sleep sem travar o laço).
@@ -760,7 +909,7 @@ Para quem integra: [WEBHOOKS.md](WEBHOOKS.md). Por dentro (`src/webhooks/`):
   evento assinado de plugin desativado continua no webhook, marcado como indisponível.
 - `WebhookEventSource`: um sinal com todos os eventos. `SwitcherWebhookEvents` traduz os eventos
   do `ApiState` (a mesma detecção de mudança da API; compara só ids; a transição do
-  `input.program` vem do `SwitcherController`), `OutputWebhookEvents` segue
+  `input.program`, tipo, nome do botão e duração, vem do `SwitcherController`), `OutputWebhookEvents` segue
   o `OutputController` e o `outputStatsUpdated` do motor (reconexão; o `watch_url` de
   `stream.started` é `StreamSettings::watchUrl()`, o endereço público do primeiro destino ligado
   que tem um, ou `null`), `SystemWebhookEvents` os

@@ -108,7 +108,7 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(makeInputs());
-        switcher = new SwitcherController(engine, inputs, this);
+        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         switcher->reset(Pulpit, Hymn);
         overlays = new OverlayController(engine, inputs, this);
         streaming = new StreamingController(&secrets, this);
@@ -148,7 +148,7 @@ private slots:
     {
         setTriggers(Hymn, {overlayIn(Trigger::When::OnAir, 1, Logo)});
 
-        switcher->runTransition(switcher->transitions().constFirst().name);
+        switcher->runTransition(QStringLiteral("Fade"));
         QCOMPARE(overlays->channels()[1], NoInput);
 
         engine->finish();

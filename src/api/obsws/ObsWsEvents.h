@@ -23,6 +23,9 @@ class AudioModel;
 //   inputs     → SceneListChanged {scenes}, se a lista de cenas mudou   (Scenes)
 //   streaming  → StreamStateChanged {outputActive, outputState}         (Outputs)
 //   recording  → RecordStateChanged {outputActive, outputState, outputPath?} (Outputs)
+//   transitions → CurrentSceneTransitionChanged {transitionName, transitionUuid}, se o botão 1
+//                 é outra transição; CurrentSceneTransitionDurationChanged {transitionDuration},
+//                 se a duração dele mudou e não é fixa (Transitions)
 //   mudo       → InputMuteStateChanged {inputName, inputUuid, inputMuted}     (Inputs)
 //   volume     → InputVolumeChanged {inputName, inputUuid, inputVolumeMul, inputVolumeDb} (Inputs)
 class ObsWsEvents : public QObject
@@ -43,6 +46,7 @@ private:
     void sceneList();
     void output(const QString &type, const QJsonObject &data);
     void recording(const QJsonObject &data);
+    void transitions();
     void audioChanged(int first, int last, const QList<int> &roles);
     // {inputName, inputUuid} do canal mais `fields`.
     void audioEvent(int row, const QString &type, const QJsonObject &fields);
@@ -53,6 +57,8 @@ private:
     QJsonArray m_scenes; // a última lista mandada, para só avisar quando muda
     InputId m_programId = NoInput;
     InputId m_previewId = NoInput;
+    QJsonObject m_transition;      // {transitionName, transitionUuid} do botão 1, o último avisado
+    QJsonValue m_transitionDuration; // a duração dele, a última avisada
 };
 
 } // namespace take

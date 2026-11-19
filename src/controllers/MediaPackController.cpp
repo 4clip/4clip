@@ -43,7 +43,7 @@ MediaPackController::~MediaPackController()
 
 QVariantMap MediaPackController::info(const QString &presetPath) const
 {
-    const MediaPackPlan plan = MediaPackPlan::make(m_snapshot().inputs, presetPath);
+    const MediaPackPlan plan = MediaPackPlan::make(m_snapshot(), presetPath);
     const qint64 free = m_freeBytes(plan.folder);
     return {{QStringLiteral("files"), int(plan.files.size())},
             {QStringLiteral("missing"), int(plan.missing.size())},
@@ -57,7 +57,7 @@ bool MediaPackController::saveAs(const QString &path, const QString &name, const
 {
     if (busy())
         return false;
-    const MediaPackPlan plan = MediaPackPlan::make(m_snapshot().inputs, path);
+    const MediaPackPlan plan = MediaPackPlan::make(m_snapshot(), path);
     const qint64 free = m_freeBytes(plan.folder);
     if (plan.bytesToCopy() > free) {
         emit failed(tr("Não há espaço para empacotar as mídias: faltam %1 no disco de destino.")

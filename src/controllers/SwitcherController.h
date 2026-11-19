@@ -1,23 +1,28 @@
 #pragma once
 
 #include "Engine.h"
-#include "TBar.h"
 #include "Input.h"
+#include "TBar.h"
+#include "TransitionsController.h"
 
 #include <QList>
 #include <QObject>
 #include <QPointer>
 #include <QVariantList>
+#include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
 namespace take {
 
 class InputModel;
 
-// Preview, program e transições (Cut, Quick Play, Fade/Merge/Wipe/Stinger, T-bar e FTB).
-// Regras como no vMix:
+// Preview, program e transições (Cut, Quick Play, os 4 botões, T-bar e FTB). O que cada botão
+// roda vem do TransitionsController. Regras como no vMix:
 //  - ao fim de uma transição, o que estava no ar volta para o preview;
 //  - "Cut" no cartão de um input manda direto para o program sem mexer no preview;
+//  - Quick Play (e o duplo clique) usa a transição própria do input que vai entrar, se ele
+//    tiver uma; senão, o primeiro botão;
+//  - a T-bar usa a última transição com duração (a configuração atual dela);
 //  - durante uma transição, novos comandos de transição são ignorados.
 class SwitcherController : public QObject
 {
@@ -31,7 +36,11 @@ class SwitcherController : public QObject
     Q_PROPERTY(bool transitioning READ transitioning NOTIFY transitioningChanged)
     Q_PROPERTY(double transitionPosition READ transitionPosition NOTIFY transitionPositionChanged)
     Q_PROPERTY(QString lastTransition READ lastTransition NOTIFY lastTransitionChanged)
-    Q_PROPERTY(QVariantList transitions READ transitionsForQml CONSTANT)
+    // Os botões de transição, como TransitionsController::buttons (mesmo formato).
+    Q_PROPERTY(QVariantList transitions READ transitionsForQml NOTIFY transitionsChanged)
+    // A transição que o Quick Play usaria agora: a própria do input em preview ou o botão 1.
+    // {name, kind, durationMs} (o rótulo "→ Fade 0,5 s" sob o preview).
+    Q_PROPERTY(QVariantMap quickPlayTransition READ quickPlayTransition NOTIFY quickPlayTransitionChanged)
     Q_PROPERTY(bool fadeToBlack READ fadeToBlack NOTIFY fadeToBlackChanged)
     // Transição automática em andamento: os botões de transição esperam ela acabar. Uma
     // transição manual parada no meio não bloqueia: CUT, Quick Play ou outra completam.
@@ -40,14 +49,8 @@ class SwitcherController : public QObject
     Q_PROPERTY(double tbarHandle READ tbarHandle NOTIFY tbarHandleChanged)
 
 public:
-    struct Transition
-    {
-        QString name;
-        TransitionKind kind;
-        int durationMs;
-    };
-
-    SwitcherController(Engine *engine, const InputModel *inputs, QObject *parent = nullptr);
+    SwitcherController(Engine *engine, const InputModel *inputs, TransitionsController *transitions,
+                       QObject *parent = nullptr);
 
     // Estado inicial ao abrir um projeto. Não anima nada.
     void reset(InputId program, InputId preview);
@@ -59,8 +62,12 @@ public:
     InputId incomingId() const { return m_transitioning ? m_incomingId : NoInput; }
     bool transitioning() const { return m_transitioning; }
     double transitionPosition() const { return m_transitionPosition; }
-    QString lastTransition() const { return m_lastTransition; }
-    const QList<Transition> &transitions() const { return m_transitions; }
+    QString lastTransition() const { return m_last.name; }
+    // A transição configurada que levou o program atual ao ar (Cut: duração 0).
+    const TransitionSpec &lastTransitionSpec() const { return m_last.spec; }
+    // Há um botão com esse nome (ver TransitionButtonList::indexNamed)?
+    bool hasTransition(const QString &name) const { return m_transitions->indexNamed(name).has_value(); }
+    QVariantMap quickPlayTransition() const { return m_quickPlayShown; }
     bool fadeToBlack() const { return m_fadeToBlack; }
     bool busy() const { return m_transitioning && m_drive == Drive::Automatic; }
     double tbarHandle() const;
@@ -86,6 +93,8 @@ signals:
     void transitioningChanged();
     void transitionPositionChanged();
     void lastTransitionChanged();
+    void transitionsChanged();
+    void quickPlayTransitionChanged();
     void fadeToBlackChanged();
     void tbarHandleChanged();
 
@@ -93,27 +102,42 @@ private:
     // Automatic: o motor anima e avisa o fim. Manual: a T-bar dita a posição e o fim.
     enum class Drive { Automatic, Manual };
 
-    QVariantList transitionsForQml() const;
-    const Transition *transitionNamed(const QString &name) const;
-    void begin(const Transition &transition, Drive drive);
+    static constexpr int NoButton = -1;
+
+    // Uma transição escolhida: o nome exibido, a configuração e de qual botão veio.
+    struct Choice
+    {
+        QString name;
+        TransitionSpec spec;
+        int button = NoButton;
+    };
+
+    QVariantList transitionsForQml() const { return m_transitions->buttonsForQml(); }
+    Choice buttonChoice(int index) const;
+    Choice quickPlayChoice() const;
+    Choice tbarChoice() const;
+    void begin(const Choice &choice, Drive drive);
     void finish();
     void completeManual();
     void cancelManual();
     void setPosition(double position);
-    void setLastTransition(const QString &name);
+    void setLast(const Choice &choice);
+    void onButtonsChanged();
+    void refreshQuickPlayTransition();
 
     QPointer<Engine> m_engine;
     const InputModel *m_inputs = nullptr;
-    QList<Transition> m_transitions;
+    TransitionsController *m_transitions = nullptr;
 
     InputId m_previewId = NoInput;
     InputId m_programId = NoInput;
     InputId m_incomingId = NoInput;
     bool m_transitioning = false;
     Drive m_drive = Drive::Automatic;
-    TransitionKind m_activeKind = TransitionKind::Fade;
+    TransitionSpec m_active; // o que o motor está rodando (Stinger sem vídeo já virou Fade)
     double m_transitionPosition = 0.0;
-    QString m_lastTransition;
+    Choice m_last;
+    QVariantMap m_quickPlayShown;
     bool m_fadeToBlack = false;
     TBar m_tbar;
     bool m_tbarLatched = false; // completou neste gesto; espera soltar a alça
