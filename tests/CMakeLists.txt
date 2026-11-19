@@ -24,6 +24,7 @@ take_add_test(tst_outputcontroller)
 take_add_test(tst_inputscontroller)
 take_add_test(tst_streaminput)
 take_add_test(tst_inputsignals)
+take_add_test(tst_browserinput)
 take_add_test(tst_portinuse)
 # tst_portinuse ocupa a porta 9000 de verdade, e as portas sugeridas pulam porta ocupada.
 set_tests_properties(tst_inputsignals tst_portinuse tst_inputscontroller PROPERTIES RESOURCE_LOCK listener_ports)
@@ -72,6 +73,7 @@ take_add_test(tst_obswebsocketprotocol)
 take_add_test(tst_obswebsocketserver)
 take_add_test(tst_apiobswebsocketchannel)
 take_add_test(tst_pluginregistry)
+take_add_test(tst_pluginwebpages)
 take_add_test(tst_webhooks)
 take_add_test(tst_webhookdelivery)
 take_add_test(tst_webhookevents)
@@ -202,6 +204,21 @@ if(TAKE_WITH_LIBOBS)
     add_test(NAME tst_obssnapshot COMMAND tst_obssnapshot)
     set_tests_properties(tst_obssnapshot PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Input Navegador e páginas de plugin com o obs-browser + CEF do OBS.app, pelo ObsEngine:
+    # pixels de uma página local, overlay transparente, recarregar, WebPage de plugin (servidor
+    # em 127.0.0.1), o panel.html do Meu Hinário pelo PanelServer e fechar o motor com páginas
+    # abertas sem travar.
+    if(TAKE_WITH_BROWSER)
+        qt_add_executable(tst_obsbrowser MACOSX_BUNDLE tst_obsbrowser.cpp)
+        target_link_libraries(tst_obsbrowser PRIVATE takeobs meuhinario_plugin Qt6::Test Qt6::Network)
+        take_set_compiler_options(tst_obsbrowser)
+        take_bundle_libobs(tst_obsbrowser)
+        take_bundle_obs_browser(tst_obsbrowser)
+        add_test(NAME tst_obsbrowser COMMAND tst_obsbrowser)
+        set_tests_properties(tst_obsbrowser PROPERTIES TIMEOUT 120 ENVIRONMENT
+            "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+    endif()
 
     foreach(helper IN LISTS TAKE_OBS_HELPERS)
         add_test(NAME bundle_has_${helper}

@@ -27,53 +27,63 @@
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="105"/>
-        <location filename="../qml/AddInputDialog.qml" line="243"/>
+        <location filename="../qml/AddInputDialog.qml" line="112"/>
+        <location filename="../qml/AddInputDialog.qml" line="258"/>
         <source>Adicionar input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="125"/>
+        <location filename="../qml/AddInputDialog.qml" line="132"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="184"/>
+        <location filename="../qml/AddInputDialog.qml" line="187"/>
+        <source>SEM FUNDO</source>
+        <translation>NO BACKGROUND</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddInputDialog.qml" line="198"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="185"/>
+        <location filename="../qml/AddInputDialog.qml" line="199"/>
         <source>Aparece na grade e no controle remoto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="195"/>
+        <location filename="../qml/AddInputDialog.qml" line="209"/>
         <source>Adicionar à aba</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="199"/>
+        <location filename="../qml/AddInputDialog.qml" line="213"/>
         <source>Só em Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="207"/>
+        <location filename="../qml/AddInputDialog.qml" line="221"/>
         <source>Mandar direto para o preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="208"/>
+        <location filename="../qml/AddInputDialog.qml" line="222"/>
         <source>Fica pronto para o próximo corte.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="230"/>
+        <location filename="../qml/AddInputDialog.qml" line="244"/>
+        <source>Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.</source>
+        <translation>Pages with a transparent background work best as Overlay 1–4, on top of the camera.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddInputDialog.qml" line="245"/>
         <source>Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="238"/>
+        <location filename="../qml/AddInputDialog.qml" line="253"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -227,52 +237,58 @@
 <context>
     <name>ApiFunctions</name>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="69"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="71"/>
         <source>Função desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="72"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="74"/>
         <source>Este token não tem permissão para %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="216"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="237"/>
         <source>O parâmetro input está vazio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="221"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="242"/>
         <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="229"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="220"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="250"/>
         <source>Esta função precisa do parâmetro input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="262"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="224"/>
+        <source>O input %1 não é um Navegador.</source>
+        <translation>Input %1 is not a Browser.</translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="283"/>
         <source>Duração inválida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="278"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="299"/>
         <source>Transição desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="304"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="325"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="340"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="361"/>
         <source>Nenhum input no ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="350"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="371"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1341,6 +1357,307 @@
     </message>
 </context>
 <context>
+    <name>BrowserForm</name>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="18"/>
+        <source>Recarregar página</source>
+        <translation>Reload page</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="40"/>
+        <source>Comportamento</source>
+        <translation>Behavior</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="44"/>
+        <source>Fundo transparente</source>
+        <translation>Transparent background</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="45"/>
+        <source>Mostra só o conteúdo da página, sem o fundo branco. Bom para overlays por cima da câmera.</source>
+        <translation>Shows only the page content, without the white background. Good for overlays on top of the camera.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="51"/>
+        <source>Áudio da página</source>
+        <translation>Page audio</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="52"/>
+        <source>Envia o som da página para o program; o volume fica na aba Áudio. Desligado evita surpresas.</source>
+        <translation>Sends the page's sound to program; the volume is in the Audio tab. Off avoids surprises.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="61"/>
+        <source>Permitir interação</source>
+        <translation>Allow interaction</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="62"/>
+        <source>Em breve: clicar e rolar a página direto pelo preview deste input.</source>
+        <translation>Coming soon: click and scroll the page straight from this input's preview.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="67"/>
+        <source>Recarregar ao entrar no ar</source>
+        <translation>Reload when going on air</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="68"/>
+        <source>Reinicia animações e contadores sempre que o input vai ao ar.</source>
+        <translation>Restarts animations and counters every time the input goes on air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="74"/>
+        <source>Pausar quando fora do ar</source>
+        <translation>Pause when off air</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="75"/>
+        <source>Economiza CPU enquanto o input não está em preview nem program: a página fecha e abre de novo quando ele volta. Enquanto isso, o cartão fica sem imagem.</source>
+        <translation>Saves CPU while the input is in neither preview nor program: the page closes and opens again when it comes back. Meanwhile the card has no picture.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="83"/>
+        <source>CSS personalizado (opcional)</source>
+        <translation>Custom CSS (optional)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="84"/>
+        <source>Aplicado por cima da página. Útil para esconder elementos, trocar fonte ou deixar o fundo transparente. Vale ao sair do campo.</source>
+        <translation>Applied on top of the page. Useful to hide elements, change the font or make the background transparent. Takes effect when you leave the field.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="99"/>
+        <source>CSS personalizado</source>
+        <translation>Custom CSS</translation>
+    </message>
+</context>
+<context>
+    <name>BrowserPreviewInfo</name>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="24"/>
+        <source>Recarregar página</source>
+        <translation>Reload page</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="39"/>
+        <source>Ferramentas (F12)</source>
+        <translation>Tools (F12)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="49"/>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="49"/>
+        <source>Navegador</source>
+        <translation>Browser</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="50"/>
+        <source>Tamanho</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="51"/>
+        <source>Quadros</source>
+        <translation>Frames</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="51"/>
+        <source>%1 fps</source>
+        <translation>%1 fps</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="52"/>
+        <source>Áudio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="52"/>
+        <source>Da página</source>
+        <translation>From the page</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="52"/>
+        <source>Desligado</source>
+        <translation>Off</translation>
+    </message>
+</context>
+<context>
+    <name>BrowserShortcuts</name>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="15"/>
+        <source>Atalhos prontos</source>
+        <translation>Ready-made shortcuts</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="33"/>
+        <location filename="../qml/BrowserShortcuts.qml" line="34"/>
+        <source>Overlay do Hinário</source>
+        <translation>Hymnal overlay</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="33"/>
+        <source>Meu Hinário · localhost</source>
+        <translation>Meu Hinário · localhost</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="36"/>
+        <source>Placar / contagem</source>
+        <translation>Scoreboard / countdown</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="36"/>
+        <source>Contador antes do evento</source>
+        <translation>Countdown before the event</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="37"/>
+        <source>Contagem regressiva</source>
+        <translation>Countdown</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="39"/>
+        <source>Chat do YouTube</source>
+        <translation>YouTube chat</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="39"/>
+        <source>Mensagens da transmissão</source>
+        <translation>Stream messages</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="40"/>
+        <source>Chat da live</source>
+        <translation>Live chat</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="42"/>
+        <source>Outra página</source>
+        <translation>Other page</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="42"/>
+        <source>Digite o endereço abaixo</source>
+        <translation>Type the address below</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="43"/>
+        <source>Página da igreja</source>
+        <translation>Church page</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserShortcuts.qml" line="69"/>
+        <source>Atalho: %1</source>
+        <translation>Shortcut: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BrowserSizeFields</name>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="14"/>
+        <source>1920×1080 (Full HD)</source>
+        <translation>1920×1080 (Full HD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="15"/>
+        <source>1280×720 (HD)</source>
+        <translation>1280×720 (HD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="16"/>
+        <source>1080×1920 (vertical)</source>
+        <translation>1080×1920 (vertical)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="17"/>
+        <source>3840×2160 (4K)</source>
+        <translation>3840×2160 (4K)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="23"/>
+        <source>%1×%2 (personalizado)</source>
+        <translation>%1×%2 (custom)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="25"/>
+        <source>Tamanho e quadros</source>
+        <translation>Size and frames</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="26"/>
+        <source>Para overlays, deixe igual à resolução do projeto (1920×1080). 15 fps basta para chat e placar e economiza CPU.</source>
+        <translation>For overlays, keep it equal to the project resolution (1920×1080). 15 fps is enough for chat and scoreboards and saves CPU.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="46"/>
+        <source>Tamanho da página</source>
+        <translation>Page size</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="59"/>
+        <source>Quadros por segundo</source>
+        <translation>Frames per second</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="65"/>
+        <source>30 fps</source>
+        <translation>30 fps</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="66"/>
+        <source>60 fps</source>
+        <translation>60 fps</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="67"/>
+        <source>15 fps (leve)</source>
+        <translation>15 fps (light)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="76"/>
+        <source>Zoom da página</source>
+        <translation>Page zoom</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserSizeFields.qml" line="81"/>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+</context>
+<context>
+    <name>BrowserUrlField</name>
+    <message>
+        <location filename="../qml/BrowserUrlField.qml" line="15"/>
+        <source>Endereço da página (URL)</source>
+        <translation>Page address (URL)</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserUrlField.qml" line="16"/>
+        <source>Páginas deste computador usam http://localhost. Troque [PORTA] pelo número mostrado no app que gera o overlay. Um arquivo .html deste computador também vale (file://).</source>
+        <translation>Pages on this computer use http://localhost. Replace [PORTA] with the number shown in the app that makes the overlay. An .html file on this computer also works (file://).</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserUrlField.qml" line="46"/>
+        <source>Endereço da página</source>
+        <translation>Page address</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserUrlField.qml" line="55"/>
+        <source>Carregar</source>
+        <translation>Load</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserUrlField.qml" line="55"/>
+        <source>Carregar no preview</source>
+        <translation>Load in preview</translation>
+    </message>
+</context>
+<context>
     <name>ChannelBuses</name>
     <message>
         <location filename="../qml/ChannelBuses.qml" line="30"/>
@@ -2154,67 +2471,67 @@
 <context>
     <name>DraftPreview</name>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="37"/>
+        <location filename="../qml/DraftPreview.qml" line="38"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="37"/>
+        <location filename="../qml/DraftPreview.qml" line="38"/>
         <source>PREVIEW AO VIVO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="52"/>
+        <location filename="../qml/DraftPreview.qml" line="71"/>
         <source>Sem sinal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="54"/>
+        <location filename="../qml/DraftPreview.qml" line="73"/>
         <source>Recebendo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="55"/>
+        <location filename="../qml/DraftPreview.qml" line="74"/>
         <source>Só aqui, não vai ao ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="87"/>
+        <location filename="../qml/DraftPreview.qml" line="106"/>
         <source>Sem imagem do input %1 agora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="88"/>
+        <location filename="../qml/DraftPreview.qml" line="107"/>
         <source>Preparando a prévia…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="90"/>
+        <location filename="../qml/DraftPreview.qml" line="109"/>
         <source>A prévia aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="91"/>
+        <location filename="../qml/DraftPreview.qml" line="110"/>
         <source>Escolha a fonte ao lado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="103"/>
+        <location filename="../qml/DraftPreview.qml" line="122"/>
         <source>Esta fonte já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera ou a porta de novo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="115"/>
+        <location filename="../qml/DraftPreview.qml" line="134"/>
         <source>A porta escolhida está em uso por outro programa. Feche-o ou escolha outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="131"/>
+        <location filename="../qml/DraftPreview.qml" line="150"/>
         <source>Pausar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="135"/>
+        <location filename="../qml/DraftPreview.qml" line="154"/>
         <source>Voltar ao ponto de entrada</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3031,7 +3348,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputForm.qml" line="98"/>
+        <location filename="../qml/InputForm.qml" line="104"/>
         <source>Este tipo ainda não está disponível.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11167,6 +11484,44 @@
     </message>
 </context>
 <context>
+    <name>take::BrowserUrl</name>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="41"/>
+        <source>Arquivo não encontrado: %1</source>
+        <translation>File not found: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="62"/>
+        <source>Digite o endereço da página.</source>
+        <translation>Type the page address.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="64"/>
+        <source>Troque %1 no endereço pelo valor de verdade (por exemplo, o número da porta).</source>
+        <translation>Replace %1 in the address with the real value (for example, the port number).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="67"/>
+        <source>Endereço inválido. Confira o que foi digitado.</source>
+        <translation>Invalid address. Check what was typed.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="71"/>
+        <source>Use um endereço http://, https:// ou file:// (página deste computador).</source>
+        <translation>Use an http://, https:// or file:// address (a page on this computer).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="73"/>
+        <source>Falta o servidor no endereço, como em http://localhost:3000.</source>
+        <translation>The address is missing the server, as in http://localhost:3000.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="75"/>
+        <source>Para uma página deste computador, use file:// ou o caminho do arquivo.</source>
+        <translation>For a page on this computer, use file:// or the file path.</translation>
+    </message>
+</context>
+<context>
     <name>take::CloudSettingsController</name>
     <message>
         <location filename="../src/cloud/CloudSettingsController.cpp" line="154"/>
@@ -11218,12 +11573,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="331"/>
+        <location filename="../src/engine/Engine.h" line="346"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="344"/>
+        <location filename="../src/engine/Engine.h" line="359"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11352,17 +11707,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="37"/>
-        <source>O navegador do OBS traz outro Qt junto; ele entra quando compilarmos a libobs (etapa de empacotamento).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="45"/>
+        <location filename="../src/core/InputCatalog.cpp" line="44"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="49"/>
+        <location filename="../src/core/InputCatalog.cpp" line="48"/>
         <source>Tipo desconhecido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11370,58 +11720,58 @@
 <context>
     <name>take::InputDraft</name>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="62"/>
+        <location filename="../src/core/InputDraft.cpp" line="63"/>
         <source>Adicione pelo menos um arquivo à lista.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="67"/>
+        <location filename="../src/core/InputDraft.cpp" line="68"/>
         <source>Tipo de arquivo não suportado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="69"/>
-        <location filename="../src/core/InputDraft.cpp" line="89"/>
+        <location filename="../src/core/InputDraft.cpp" line="70"/>
+        <location filename="../src/core/InputDraft.cpp" line="90"/>
         <source>Arquivo não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="78"/>
+        <location filename="../src/core/InputDraft.cpp" line="79"/>
         <source>Escolha um arquivo PDF que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="80"/>
+        <location filename="../src/core/InputDraft.cpp" line="81"/>
         <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="182"/>
+        <location filename="../src/core/InputDraft.cpp" line="188"/>
         <source>Dê um nome ao input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="97"/>
+        <location filename="../src/core/InputDraft.cpp" line="98"/>
         <source>Escolha uma câmera.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="99"/>
+        <location filename="../src/core/InputDraft.cpp" line="100"/>
         <source>Escolha a tela que será capturada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="88"/>
+        <location filename="../src/core/InputDraft.cpp" line="89"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="108"/>
+        <location filename="../src/core/InputDraft.cpp" line="109"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="110"/>
+        <location filename="../src/core/InputDraft.cpp" line="111"/>
         <source>Input de plugin sem plugin ou tipo definido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11429,47 +11779,47 @@
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="65"/>
+        <location filename="../src/controllers/InputsController.cpp" line="66"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="66"/>
+        <location filename="../src/controllers/InputsController.cpp" line="67"/>
         <source>PiP canto direito alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="67"/>
+        <location filename="../src/controllers/InputsController.cpp" line="68"/>
         <source>PiP canto esquerdo alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="68"/>
+        <location filename="../src/controllers/InputsController.cpp" line="69"/>
         <source>PiP canto direito baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="69"/>
+        <location filename="../src/controllers/InputsController.cpp" line="70"/>
         <source>PiP canto esquerdo baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="70"/>
+        <location filename="../src/controllers/InputsController.cpp" line="71"/>
         <source>Metade esquerda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="71"/>
+        <location filename="../src/controllers/InputsController.cpp" line="72"/>
         <source>Metade direita</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="124"/>
+        <location filename="../src/controllers/InputsController.cpp" line="125"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="287"/>
+        <location filename="../src/controllers/InputsController.cpp" line="290"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12438,22 +12788,22 @@
 <context>
     <name>take::meuhinario::PresentationHub</name>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="398"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="396"/>
         <source>Nenhum hino</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="401"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="399"/>
         <source>Hino %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="402"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="400"/>
         <source>Hino %1 · parado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="415"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="413"/>
         <source>Fim</source>
         <translation type="unfinished"></translation>
     </message>

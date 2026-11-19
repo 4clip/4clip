@@ -1,5 +1,6 @@
 #include "SimulatedDraftFrame.h"
 
+#include "BrowserSource.h"
 #include "MediaItem.h"
 
 #include <QImageReader>
@@ -37,6 +38,12 @@ constexpr double LensScale = 0.42;
 constexpr double DetailTop = 0.44;
 constexpr double DetailHeight = 0.36;
 constexpr double DetailText = 0.09;
+// Navegador (AddBrowser): fundo da página (claro) ou "sem fundo" (escuro), janela e endereço.
+const QColor PageBackground(0xF3, 0xF4, 0xF6);
+const QColor PageText(0x1F, 0x29, 0x37);
+const QColor TransparentPageBackground(0x2A, 0x2E, 0x36);
+const QColor TransparentPageText(0xC9, 0xCD, 0xD4);
+constexpr double WindowBarScale = 0.28; // barra de cima da janela, sobre a altura do corpo
 
 QString setting(const Input &draft, const char *key)
 {
@@ -119,6 +126,24 @@ void drawSourceCard(QPainter &painter, const Input &draft, QSize size)
                  draft.detail, qRound(height * DetailText), SecondaryText);
 }
 
+// Sem motor de verdade não há página: a janela de navegador e o endereço, no fundo que ela teria.
+void drawBrowserCard(QPainter &painter, const Input &draft, QSize size)
+{
+    const bool transparent = BrowserSource::fromSettings(draft.settings).transparent;
+    painter.fillRect(QRect(QPoint(0, 0), size), transparent ? TransparentPageBackground : PageBackground);
+    const QColor ink = transparent ? TransparentPageText : PageText;
+    const double height = size.height();
+    const QRectF body(size.width() / 2.0 - height * CameraWidth / 2, height * CameraTop, height * CameraWidth,
+                      height * CameraHeight);
+    painter.setPen(QPen(ink, height * CameraStroke));
+    painter.drawRoundedRect(body, height * CameraCorner, height * CameraCorner);
+    const double bar = body.top() + body.height() * WindowBarScale;
+    painter.drawLine(QPointF(body.left(), bar), QPointF(body.right(), bar));
+    const double margin = size.width() * (1 - TextWidth) / 2;
+    drawCentered(painter, QRectF(margin, height * DetailTop, size.width() - 2 * margin, height * DetailHeight),
+                 setting(draft, "url"), qRound(height * DetailText), ink);
+}
+
 } // namespace
 
 QImage render(const Input &draft, QSize size)
@@ -131,6 +156,8 @@ QImage render(const Input &draft, QSize size)
         return frame;
     if (InputKind::isTextBased(draft.kind))
         drawTitle(painter, draft, size);
+    else if (draft.kind == InputKind::Browser)
+        drawBrowserCard(painter, draft, size);
     else
         drawSourceCard(painter, draft, size);
     return frame;

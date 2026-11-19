@@ -33,8 +33,7 @@ QList<InputKindInfo> all()
         {InputKind::List, media, {}},
         {InputKind::Slides, presentation, {}},
         {InputKind::Title, presentation, {}},
-        {InputKind::Browser, presentation,
-         tr("O navegador do OBS traz outro Qt junto; ele entra quando compilarmos a libobs (etapa de empacotamento).")},
+        {InputKind::Browser, presentation, {}},
     };
 }
 

@@ -33,6 +33,14 @@ public:
         }
     }
     void setInputFrame(InputId input, const QString &file) override { frames.insert(input, file); }
+    bool showsWebPages() const override { return webPagesShown; }
+    bool setInputWebPage(InputId input, const plugin::WebPage &page) override
+    {
+        if (!webPagesShown)
+            return false;
+        pages.insert(input, page);
+        return true;
+    }
     void setInputStatus(InputId input, const QString &status) override { statuses.insert(input, status); }
     QList<InputId> inputsOnAir() const override { return onAir; }
     bool publishEvent(const QString &name, const QVariantMap &data) override
@@ -64,6 +72,8 @@ public:
     QHash<QString, QString> secrets;
     QList<plugin::InputRef> refs;
     QHash<InputId, QString> frames;
+    bool webPagesShown = false;             // true: finge o motor com fonte web (obs-browser)
+    QHash<InputId, plugin::WebPage> pages; // setInputWebPage, a última de cada input
     QHash<InputId, QString> statuses;
     QList<InputId> onAir;
     QList<QPair<QString, QVariantMap>> events; // publishEvent, em ordem

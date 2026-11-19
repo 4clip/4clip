@@ -17,6 +17,7 @@
 #include "ObsRecorder.h"
 #include "ObsReplayBuffer.h"
 #include "ObsRuntime.h"
+#include "ObsShownInputs.h"
 #include "ObsSourceFactory.h"
 #include "ObsStreamSignals.h"
 #include "ObsStreamer.h"
@@ -41,6 +42,7 @@ struct ObsEngine::Parts
     std::unique_ptr<ObsProgramBus> bus;
     ObsDisplays displays;
     ObsDraftPreview draft{factory, displays}; // prévia do "Adicionar input", fora de `scenes`
+    ObsShownInputs shown; // segura cenas de `scenes`: sai antes delas
     std::unique_ptr<ObsThumbnails> thumbnails;
     std::unique_ptr<ObsAudioMixer> audio;
     std::unique_ptr<AudioMixOutputs> audioOutputs; // buses e fones em dispositivos (raw callbacks)

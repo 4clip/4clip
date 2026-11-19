@@ -130,6 +130,41 @@ void PluginContext::setInputFrame(InputId input, const QString &imageFile)
     m_services.engine->setInputFrame(input, imageFile);
 }
 
+bool PluginContext::showsWebPages() const
+{
+    return m_services.engine->supportsWebPages();
+}
+
+// Só uma página deste computador (http em 127.0.0.1, porta explícita), com a permissão
+// "localServer" no manifesto: nada de página da internet no lugar de um quadro de plugin. A
+// porta não é conferida: os plugins com página rodam no processo do Take (código de confiança,
+// que já pode abrir o que quiser), e os de processo separado ainda só mandam quadros.
+bool PluginContext::isLocalPage(const QUrl &url) const
+{
+    return m_permissions.contains(QStringLiteral("localServer")) && url.scheme() == QLatin1String("http")
+        && url.host() == QLatin1String("127.0.0.1") && url.port() > 0;
+}
+
+bool PluginContext::setInputWebPage(InputId input, const plugin::WebPage &page)
+{
+    const bool clearing = page.url.isEmpty();
+    if (!owns(input) || !showsWebPages() || (!clearing && !isLocalPage(page.url))) {
+        qCWarning(lcApp) << "Página de plugin recusada:" << m_pluginId << input << page.url.toString(QUrl::RemoveQuery);
+        return false;
+    }
+    BrowserSource source;
+    source.url = clearing ? QString() : page.url.toString();
+    source.size = page.size.isValid() ? page.size.boundedTo({BrowserSource::MaxSide, BrowserSource::MaxSide})
+                                            .expandedTo({BrowserSource::MinSide, BrowserSource::MinSide})
+                                      : BrowserSource::DefaultSize;
+    source.transparent = page.transparent;
+    m_webPageInputs.removeAll(input);
+    if (!clearing)
+        m_webPageInputs.append(input);
+    m_services.engine->setInputWebPage(input, source);
+    return true;
+}
+
 void PluginContext::setInputStatus(InputId input, const QString &status)
 {
     if (owns(input))
@@ -212,6 +247,12 @@ void PluginContext::clearRegistrations()
     m_controller.clear();
     m_events.clear();
     m_states.clear();
+    // Desativado, o plugin não serve mais as páginas: os inputs voltam ao último quadro (o
+    // plugin manda o quadro também com página). Id que já é de outro plugin (outro preset) fica.
+    for (InputId input : std::exchange(m_webPageInputs, {})) {
+        if (owns(input))
+            m_services.engine->setInputWebPage(input, {});
+    }
 }
 
 QString PluginContext::secretKey(const QString &key) const

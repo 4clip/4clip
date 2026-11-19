@@ -1,5 +1,6 @@
 #include "InputDraft.h"
 
+#include "BrowserUrl.h"
 #include "InputCatalog.h"
 #include "MediaItem.h"
 #include "PluginInput.h"
@@ -110,16 +111,21 @@ QString sourceProblem(const Input &input)
         return PluginInput::isValid(input) ? QString() : tr("Input de plugin sem plugin ou tipo definido.");
     case InputKind::Stream:
         return StreamUrl::problem(StreamSource::fromSettings(input.settings), input.secret);
+    case InputKind::Browser:
+        return BrowserUrl::problem(setting(input, "url"));
     default:
         return {};
     }
 }
 
-// Stream: o detalhe sai do endereço (o QML não precisa montar "SRT · recebe na porta 9000").
+// Stream e Navegador: o detalhe sai do endereço (o QML não precisa montar "SRT · recebe na
+// porta 9000" nem "Navegador · localhost:3000").
 QString sourceLabelOf(const Input &input, const QVariantMap &draft)
 {
     if (input.kind == InputKind::Stream)
         return StreamUrl::label(StreamSource::fromSettings(input.settings));
+    if (input.kind == InputKind::Browser)
+        return BrowserUrl::label(setting(input, "url"));
     return draft.value(SourceLabelKey).toString();
 }
 

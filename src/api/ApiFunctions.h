@@ -99,6 +99,8 @@ private:
     void addAudioFunctions();
     void addTransitionFunctions();
     void addPluginFunctions();
+    void addBrowserFunctions();
+    ApiResult reloadBrowser(const ApiParams &params);
 
     InputParam inputParam(const ApiParams &params) const;
     ApiResult requireInput(const ApiParams &params, const std::function<void(InputId)> &action);

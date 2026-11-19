@@ -1,6 +1,8 @@
 #include "ObsSourceFactory.h"
 
+#include "BrowserUrl.h"
 #include "MacDevices.h"
+#include "ObsBrowserSource.h"
 #include "ObsStreamSource.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
@@ -58,6 +60,7 @@ std::vector<ObsLayer> ObsSourceFactory::layersFor(const Input &input, const Vide
     case InputKind::Plugin: return pluginLayers(input);
     case InputKind::Video: return videoLayers(input, format);
     case InputKind::Stream: return streamLayers(input, format);
+    case InputKind::Browser: return browserLayers(input, format);
     default:
         return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "arquivo ainda não escolhido"),
                                  format);
@@ -229,6 +232,26 @@ std::vector<ObsLayer> ObsSourceFactory::streamLayers(const Input &input, const V
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
     layers.push_back({ObsStreamSource::create(input, m_hardwareDecoding), LayerFit::Contain});
+    return layers;
+}
+
+// Página transparente (overlay) sem fundo, para entrar por cima do program; com fundo, preto em
+// volta de uma página de outra proporção (vertical). Sem o obs-browser no pacote ou com endereço
+// que não abre (preset editado à mão), placeholder.
+std::vector<ObsLayer> ObsSourceFactory::browserLayers(const Input &input, const VideoFormat &format) const
+{
+    const BrowserSource page = BrowserSource::fromSettings(input.settings);
+    if (const QString problem = BrowserUrl::problem(page.url); !problem.isEmpty()) {
+        qCWarning(lcEngine).noquote() << "Navegador" << input.name << "não abre:" << problem;
+        return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "endereço inválido"), format);
+    }
+    if (!ObsBrowserSource::available())
+        return placeholderLayers(
+            input, QCoreApplication::translate("ObsSourceFactory", "navegador não incluído neste pacote"), format);
+    std::vector<ObsLayer> layers;
+    if (!page.transparent)
+        layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
+    layers.push_back({ObsBrowserSource::create(page, input.name), LayerFit::Whole});
     return layers;
 }
 

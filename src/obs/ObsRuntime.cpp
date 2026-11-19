@@ -1,10 +1,12 @@
 #include "ObsRuntime.h"
 
+#include "CefAppSupport.h"
 #include "Logging.h"
 #include "StreamUrl.h"
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFileInfo>
 #include <QStandardPaths>
 #include <QStringList>
 
@@ -51,6 +53,15 @@ QStringList allowedPlugins()
     return QString::fromLatin1(TAKE_OBS_PLUGINS).split(QLatin1Char(','), Qt::SkipEmptyParts);
 }
 
+// O obs-browser passa estes argumentos ao CEF (CefMainArgs). Só o caminho do executável: as
+// opções do Qt (-platform, -qwindowgeometry) não são do Chromium.
+void passProgramPathToPlugins()
+{
+    static const QByteArray program = QCoreApplication::applicationFilePath().toUtf8();
+    const char *const argv[] = {program.constData()};
+    obs_set_cmdline_args(1, argv);
+}
+
 } // namespace
 
 ObsRuntime::Paths ObsRuntime::Paths::fromBundle()
@@ -77,6 +88,7 @@ bool ObsRuntime::start(const Paths &paths, const VideoFormat &format, QString *e
     base_set_log_handler(forwardLog, nullptr);
 
     QDir().mkpath(paths.moduleConfig);
+    passProgramPathToPlugins();
     if (!obs_startup("pt-BR", paths.moduleConfig.toUtf8().constData(), nullptr)) {
         *error = QCoreApplication::translate("ObsRuntime", "Não foi possível iniciar a libobs.");
         return false;
@@ -87,6 +99,7 @@ bool ObsRuntime::start(const Paths &paths, const VideoFormat &format, QString *e
     if (!resetAudio(error) || !resetVideo(format, error))
         return false;
     readRenderer();
+    CefAppSupport::install();
     loadPlugins();
     qCInfo(lcEngine) << "libobs" << obs_get_version_string() << "iniciada em" << format.label();
     return true;
@@ -148,6 +161,11 @@ void ObsRuntime::loadPlugins()
         const QString bundle = m_paths.plugins + QLatin1Char('/') + name + QStringLiteral(".plugin/Contents");
         const QByteArray binary = (bundle + QStringLiteral("/MacOS/") + name).toUtf8();
         const QByteArray data = (bundle + QStringLiteral("/Resources")).toUtf8();
+        // Plugins opcionais (obs-browser) só vêm nos pacotes que os copiam.
+        if (!QFileInfo::exists(QString::fromUtf8(binary))) {
+            qCDebug(lcEngine) << "Plugin fora do pacote:" << name;
+            continue;
+        }
 
         obs_module_t *module = nullptr;
         const int result = obs_open_module(&module, binary.constData(), data.constData());

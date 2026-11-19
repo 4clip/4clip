@@ -41,6 +41,8 @@ public:
     // passa a mostrar a cena atual do seu input, ou nada.
     using SceneLookup = std::function<obs_source_t *(InputId input)>;
     void retarget(const SceneLookup &sceneFor);
+    // Inputs com display próprio (DisplayTarget::Kind::Input).
+    QList<InputId> inputTargets() const;
 
 private:
     struct Display

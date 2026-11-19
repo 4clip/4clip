@@ -82,10 +82,10 @@ private slots:
 
     void unavailableKindIsRefused()
     {
-        const QVariantMap draft{{QStringLiteral("kind"), int(InputKind::Browser)},
-                                {QStringLiteral("name"), QStringLiteral("Chat")}};
+        const QVariantMap draft{{QStringLiteral("kind"), int(InputKind::Network)},
+                                {QStringLiteral("name"), QStringLiteral("Câmera NDI")}};
         QCOMPARE(library->add(draft), NoInput);
-        QVERIFY(library->check(draft).contains(QStringLiteral("navegador")));
+        QVERIFY(library->check(draft).contains(QStringLiteral("NDI")));
     }
 
     void mediaRequiresAnExistingFile()

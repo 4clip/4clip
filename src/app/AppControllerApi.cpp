@@ -21,7 +21,7 @@ void AppController::createApi()
     ApiController::Parts parts{m_settings,
                                m_secrets.get(),
                                {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay,
-                                {m_audio, m_audioRouting, m_audioSettings}, m_transitions, m_plugins},
+                                {m_audio, m_audioRouting, m_audioSettings}, m_transitions, m_plugins, m_browser},
                                m_audio,
                                m_stats};
     parts.announcer = makeSystemServiceAnnouncer();

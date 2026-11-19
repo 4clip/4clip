@@ -54,6 +54,10 @@ public:
     void setInputLayers(InputId input, const QList<InputLayer> &layers) override;
     void stepSequence(InputId input, int delta) override;
     void setInputFrame(InputId input, const QString &imageFile) override;
+    // Navegador e páginas de plugin: ligados em ObsEngineBrowser.cpp.
+    void setInputWebPage(InputId input, const BrowserSource &page) override;
+    bool supportsWebPages() const override;
+    void reloadBrowser(InputId input) override;
     void mediaCommand(InputId input, MediaCommand command) override;
     void seekMedia(InputId input, int positionMs) override;
     void setPreviewSource(InputId input) override;
@@ -129,6 +133,8 @@ private:
     void setHardwareDecoding(bool on);
     void setScaleQuality(VideoProcessing::ScaleQuality quality);
     void retargetDisplays();
+    // O que o Take desenha fora do program mudou (preview, grade, displays, rascunho, cenas).
+    void refreshShown();
     void createRecorder();
     void reportOutputState(void (Engine::*changed)(bool), bool active, const QString &error);
     void publishStats();

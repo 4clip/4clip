@@ -13,6 +13,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(TAKE_BUILD_TESTS "Compilar os testes automatizados" ON)
 option(TAKE_WARNINGS_AS_ERRORS "Tratar avisos do compilador como erro (use no CI)" OFF)
 option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fetch-libobs.sh)" OFF)
+# Fonte de navegador (input Navegador e páginas de plugin) com o obs-browser e o Chromium
+# Embedded Framework do OBS.app: uns 260 MB a mais no pacote. Só vale com TAKE_WITH_LIBOBS.
+# Desligar numa pasta de build que já tinha o navegador tira os arquivos do .app no próximo link.
+option(TAKE_WITH_BROWSER "Levar a fonte de navegador (obs-browser + CEF, ~260 MB) no Take.app" ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
 # API (etapa 5): WebSocket e HTTP na rede local.
@@ -98,6 +102,11 @@ qt_add_qml_module(takeui
         qml/SlideForm.qml
         qml/InputForm.qml
         qml/StreamForm.qml
+        qml/BrowserForm.qml
+        qml/BrowserPreviewInfo.qml
+        qml/BrowserShortcuts.qml
+        qml/BrowserSizeFields.qml
+        qml/BrowserUrlField.qml
         qml/StreamPassphraseField.qml
         qml/StreamSenderAddress.qml
         qml/StreamSignalStatus.qml
@@ -325,6 +334,10 @@ qt_add_qml_module(takeui
         src/core/AudioSettings.h
         src/core/AudioMixes.cpp
         src/core/AudioMixes.h
+        src/core/BrowserSource.cpp
+        src/core/BrowserSource.h
+        src/core/BrowserUrl.cpp
+        src/core/BrowserUrl.h
         src/core/ImageAdjust.cpp
         src/core/ImageAdjust.h
         src/core/FormatMeasurement.cpp
@@ -481,6 +494,8 @@ qt_add_qml_module(takeui
         src/engine/Engine.h
         src/engine/ListenerPortProbe.cpp
         src/engine/ListenerPortProbe.h
+        src/engine/PluginOutputs.cpp
+        src/engine/PluginOutputs.h
         src/media/SlideDeck.cpp
         src/media/SlideDeck.h
         src/engine/SimulatedDraftFrame.cpp
@@ -585,6 +600,8 @@ qt_add_qml_module(takeui
         src/controllers/InputSelection.h
         src/controllers/MediaController.cpp
         src/controllers/MediaController.h
+        src/controllers/BrowserController.cpp
+        src/controllers/BrowserController.h
         src/controllers/DraftPreviewController.cpp
         src/controllers/DraftPreviewController.h
         src/controllers/EngineOutputSync.cpp
@@ -1031,12 +1048,14 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsAudioTap.cpp
         src/obs/ObsBenchMeter.cpp
         src/obs/ObsBenchScene.cpp
+        src/obs/ObsBrowserSource.cpp
         src/obs/ObsDeviceGate.cpp
         src/obs/ObsDisplays.cpp
         src/obs/ObsDraftPreview.cpp
         src/obs/ObsEncoders.cpp
         src/obs/ObsEngine.cpp
         src/obs/ObsEngineAudio.cpp
+        src/obs/ObsEngineBrowser.cpp
         src/obs/ObsEngineSignals.cpp
         src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp
@@ -1060,6 +1079,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsVideoReset.cpp
         src/obs/ObsRuntime.cpp
         src/obs/ObsSequencePlayer.cpp
+        src/obs/ObsShownInputs.cpp
         src/obs/ObsSourceFactory.cpp
         src/obs/ObsStinger.cpp
         src/obs/ObsStingerCache.cpp
@@ -1072,12 +1092,15 @@ if(TAKE_WITH_LIBOBS)
     )
     add_library(takeobs STATIC
         ${TAKE_OBS_SOURCES}
+        src/obs/CefAppSupport.h
+        src/obs/CefAppSupport.mm
         src/obs/MacDevices.h
         src/obs/ObsAudioFilters.h
         src/obs/ObsAudioMixer.h
         src/obs/ObsAudioTap.h
         src/obs/ObsBenchMeter.h
         src/obs/ObsBenchScene.h
+        src/obs/ObsBrowserSource.h
         src/obs/ObsDeviceGate.h
         src/obs/ObsDisplays.h
         src/obs/ObsDraftPreview.h
@@ -1104,6 +1127,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsVideoReset.h
         src/obs/ObsRuntime.h
         src/obs/ObsSequencePlayer.h
+        src/obs/ObsShownInputs.h
         src/obs/ObsSourceFactory.h
         src/obs/ObsStinger.h
         src/obs/ObsStingerCache.h
@@ -1123,7 +1147,11 @@ if(TAKE_WITH_LIBOBS)
     if(APPLE)
         target_link_libraries(takeobs PRIVATE "-framework AVFoundation" "-framework AppKit" "-framework CoreGraphics" "-framework Foundation")
     endif()
-    list(JOIN TAKE_OBS_PLUGINS "," take_obs_plugin_list)
+    set(take_obs_loaded_plugins ${TAKE_OBS_PLUGINS})
+    if(TAKE_WITH_BROWSER)
+        list(APPEND take_obs_loaded_plugins ${TAKE_OBS_BROWSER_PLUGIN})
+    endif()
+    list(JOIN take_obs_loaded_plugins "," take_obs_plugin_list)
     target_compile_definitions(takeobs PRIVATE TAKE_OBS_PLUGINS="${take_obs_plugin_list}")
     take_set_compiler_options(takeobs)
 endif()
@@ -1151,6 +1179,10 @@ set_target_properties(take PROPERTIES
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
     WIN32_EXECUTABLE TRUE
 )
+if(TAKE_WITH_LIBOBS)
+    # Depois das propriedades: o script usa o identificador do pacote nos auxiliares do CEF.
+    take_bundle_obs_browser(take)
+endif()
 
 # Ícones do app, gerados por tools/make-icon.sh a partir dos SVGs de design/logo.
 # macOS: .icns no bundle (Dock, Finder). Windows: .ico no executável, pelo arquivo .rc.

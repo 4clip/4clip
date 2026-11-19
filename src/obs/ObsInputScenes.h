@@ -1,8 +1,10 @@
 #pragma once
 
+#include "BrowserSource.h"
 #include "Input.h"
 #include "ObsSequencePlayer.h"
 #include "ObsSourceFactory.h"
+#include "PluginOutputs.h"
 #include "Project.h"
 #include "VideoProcessing.h"
 
@@ -43,8 +45,14 @@ public:
 
     void stepSequence(InputId input, int delta);
     // Input de plugin: troca o arquivo da imagem na mesma fonte (sem recriar a cena). O último
-    // quadro de cada input é lembrado e reaplicado quando a cena é refeita.
+    // quadro de cada input é lembrado e reaplicado quando a cena é refeita, enquanto o input for
+    // do mesmo plugin (PluginOutputs).
     void setFrame(InputId input, const QString &imageFile);
+    // Input de plugin: página web (fonte web local) no lugar do quadro, por cima da imagem, que
+    // fica vazia. Lembrada como os quadros; página vazia tira a fonte e volta ao quadro.
+    void setWebPage(InputId input, const BrowserSource &page, const VideoFormat &format);
+    // Input Navegador: recarrega as páginas do input (sem recriar a fonte).
+    void reloadBrowser(InputId input);
 
     // Abas das propriedades, aplicadas sem recriar fontes.
     void setImage(InputId input, const ImageAdjust &image);
@@ -62,6 +70,9 @@ public:
     // Fontes com contador de sinal (inputs Stream), sem transferir posse.
     std::vector<std::pair<InputId, obs_source_t *>> probedSources() const;
 
+    // Input Navegador com "Pausar fora do ar": a página só roda no preview e no program.
+    bool pausesOffAir(InputId input) const;
+
     // Fonte da cena do input (sem transferir posse) ou nullptr se o input não existe.
     obs_source_t *sceneSource(InputId input) const;
 
@@ -73,6 +84,10 @@ private:
         obs_sceneitem_t *contentItem = nullptr; // dentro de `outer`, sem posse
         std::vector<ObsLayer> layers;           // fontes do próprio input, na cena conteúdo
         std::unique_ptr<ObsSequencePlayer> player; // só Lista e Slides
+        ObsLayer webPage;                          // só input de plugin com página (setWebPage)
+        obs_sceneitem_t *webPageItem = nullptr;    // dentro de `content`, sem posse
+        QString plugin;                            // id do plugin (só input de plugin)
+        bool pausesOffAir = false;                 // input Navegador com "Pausar fora do ar"
     };
 
     Entry *find(InputId input);
@@ -85,14 +100,17 @@ private:
     std::unique_ptr<ObsSequencePlayer> makePlayer(obs_scene_t *scene, const Input &input, const ObsSourceFactory &factory,
                                                   const VideoFormat &format) const;
     QList<MediaItem> slidePages(const Input &input, const VideoFormat &format) const;
-    static void addLayer(obs_scene_t *scene, const ObsLayer &layer, const VideoFormat &format);
+    static obs_sceneitem_t *addLayer(obs_scene_t *scene, const ObsLayer &layer, const VideoFormat &format);
     static void removeAllItems(obs_scene_t *scene);
 
     void applyFrame(Entry &entry, InputId input) const;
+    void applyPluginSource(Entry &entry, InputId input, const VideoFormat &format) const;
+    static void showWebPage(Entry &entry, const BrowserSource &page, const QString &name, const VideoFormat &format);
+    static void dropWebPage(Entry &entry);
     void applyScaleFilter(const Entry &entry) const;
 
     std::unordered_map<InputId, Entry> m_entries;
-    std::unordered_map<InputId, QString> m_frames; // quadros de inputs de plugin
+    PluginOutputs m_pluginOutputs; // quadros e páginas dos inputs de plugin
     SequenceCallback m_onSequence;
     ErrorCallback m_onError;
     obs_scale_type m_scaleFilter = OBS_SCALE_BICUBIC;

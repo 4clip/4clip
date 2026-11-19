@@ -5,6 +5,7 @@
 #include "ApiTransitionState.h"
 #include "AudioModel.h"
 #include "AudioSettingsController.h"
+#include "BrowserSource.h"
 #include "InputModel.h"
 #include "InputSignal.h"
 #include "MultiCorderController.h"
@@ -170,6 +171,8 @@ QJsonObject ApiState::inputAt(int row) const
         {QStringLiteral("name"), input.name},
         {QStringLiteral("kind"), ApiInputs::kindKey(input.kind)},
     };
+    if (input.kind == InputKind::Browser) // a página que o input mostra
+        json.insert(QStringLiteral("url"), BrowserSource::fromSettings(input.settings).url);
     // Só os inputs que recebem pela rede: "connecting", "live", "lost" ou "failed" (com o motivo
     // em "reason", ex.: "port_in_use").
     const auto signal = InputSignal::Value(m_targets.inputs->signalOf(input.id));

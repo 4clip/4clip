@@ -27,7 +27,8 @@ bool hasSource(const Input &draft)
     case InputKind::Screen: return !setting(draft, "display").isEmpty();
     case InputKind::List: return !draft.settings.value(QStringLiteral("items")).toList().isEmpty();
     case InputKind::Title: return !draft.slide.isEmpty();
-    case InputKind::Stream: return !setting(draft, "url").isEmpty();
+    case InputKind::Stream:
+    case InputKind::Browser: return !setting(draft, "url").isEmpty();
     default: return usesFile(draft.kind) && !setting(draft, "file").isEmpty();
     }
 }

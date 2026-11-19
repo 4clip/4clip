@@ -126,8 +126,10 @@ void ObsEngine::loadProject(const Project &requested)
     setScaleQuality(project.processing.scaleQuality);
     m_obs->iso->abort(); // os views do MultiCorder seguram as cenas que o rebuild solta
     const bool formatRefused = !resetVideo(project.format);
+    m_obs->shown.clear(); // solta as cenas antigas junto com o rebuild
     m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
+    refreshShown();
     const QStringList silent = m_obs->audio->load(project.audioChannels, project.audio);
     if (!silent.isEmpty())
         emit errorOccurred(tr("Sem dispositivo de áudio para: %1.").arg(silent.join(QStringLiteral(", "))));
@@ -221,11 +223,13 @@ void ObsEngine::addInput(const Input &input)
 {
     m_obs->scenes.add(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     retargetDisplays();
+    refreshShown();
 }
 
 void ObsEngine::updateInput(const Input &input)
 {
     m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
+    refreshShown(); // "Pausar fora do ar" pode ter mudado
 }
 
 void ObsEngine::removeInput(InputId input)
@@ -236,6 +240,7 @@ void ObsEngine::removeInput(InputId input)
     m_obs->iso->dropInput(input); // o view do ISO seguraria a cena (e a câmera) do input
     m_obs->scenes.remove(input);
     retargetDisplays(); // solta a cena (e a câmera dela) que um display do input ainda segurava
+    refreshShown();
 }
 
 QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
@@ -277,6 +282,7 @@ void ObsEngine::setPreviewSource(InputId input)
 {
     m_preview = input;
     m_obs->displays.setPreview(m_obs->scenes.sceneSource(input));
+    refreshShown();
 }
 
 void ObsEngine::setOverlay(int slot, InputId input)
@@ -364,11 +370,15 @@ void ObsEngine::setThumbnailKeys(const QList<int> &keys)
         m_thumbnailTimer.stop();
     else if (!m_thumbnailTimer.isActive())
         m_thumbnailTimer.start();
+    refreshShown();
 }
 
 DisplayId ObsEngine::createDisplay(WId nativeView, QSize pixelSize, DisplayTarget target)
 {
-    return m_obs->displays.create(nativeView, pixelSize, target, m_obs->scenes.sceneSource(target.input));
+    const DisplayId display =
+        m_obs->displays.create(nativeView, pixelSize, target, m_obs->scenes.sceneSource(target.input));
+    refreshShown();
+    return display;
 }
 
 void ObsEngine::resizeDisplay(DisplayId display, QSize pixelSize)
@@ -379,6 +389,7 @@ void ObsEngine::resizeDisplay(DisplayId display, QSize pixelSize)
 void ObsEngine::destroyDisplay(DisplayId display)
 {
     m_obs->displays.destroy(display);
+    refreshShown();
 }
 
 void ObsEngine::setDisplayEnabled(DisplayId display, bool enabled)

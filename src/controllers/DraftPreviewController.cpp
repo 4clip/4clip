@@ -78,6 +78,15 @@ void DraftPreviewController::clear()
     setState(stateWith(Empty));
 }
 
+void DraftPreviewController::reload()
+{
+    if (!m_onEngine || !m_draft || !m_engine || m_debounce.isActive())
+        return;
+    m_engine->clearDraftPreview();
+    m_onEngine.reset();
+    pushToEngine();
+}
+
 void DraftPreviewController::retranslate()
 {
     if (m_draft)

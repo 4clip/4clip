@@ -45,6 +45,10 @@ Popup {
             editing.set("slideText", value)
             return
         }
+        if (editing.kind === InputKind.Browser) {
+            editing.setSetting("url", value)
+            return
+        }
         if (editing.kind === InputKind.Stream) { // como colar na aba de URL
             editing.set("settings", StreamUrls.withPastedUrl(editing.value("settings", {}), value))
             return
@@ -54,8 +58,11 @@ Popup {
     }
 
     // A prévia sai antes: a câmera ou a porta do SRT do rascunho fica livre para o input novo (o
-    // motor espera a fonte da prévia fechar antes de abrir a do input).
+    // motor espera a fonte da prévia fechar antes de abrir a do input). Antes de tudo, o campo
+    // com foco entrega o texto (o CSS do Navegador vale ao sair do campo, e o botão não tira o
+    // foco ao ser clicado).
     function addInput() {
+        dialog.contentItem.forceActiveFocus()
         App.draftPreview.clear()
         const id = App.inputLibrary.add(editing.draft)
         if (id < 0) {
@@ -177,6 +184,13 @@ Popup {
 
                 DraftPreview {
                     Layout.fillWidth: true
+                    tag: editing.kind === InputKind.Browser && editing.setting("transparent", true) ? qsTr("SEM FUNDO") : ""
+                }
+
+                BrowserPreviewInfo {
+                    visible: editing.kind === InputKind.Browser
+                    Layout.fillWidth: true
+                    form: editing
                 }
 
                 FormField {
@@ -227,7 +241,8 @@ Popup {
             Text {
                 Layout.fillWidth: true
                 text: editing.problem.length > 0 ? editing.problem
-                                              : qsTr("Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.")
+                    : editing.kind === InputKind.Browser ? qsTr("Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.")
+                    : qsTr("Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.")
                 color: editing.problem.length > 0 ? Theme.warning : Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 12

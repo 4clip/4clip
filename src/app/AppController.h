@@ -62,6 +62,7 @@ class PerformanceTestController;
 class ComputerImpact;
 class RecordingController;
 class ReplayController;
+class BrowserController;
 class DraftPreviewController;
 class ScreenList;
 class SecretStore;
@@ -86,6 +87,7 @@ class WorkspaceController;
 // motor e abre projetos. Cada área da interface fala com o seu controlador:
 //   App.inputLibrary  adicionar, editar, duplicar e remover inputs
 //   App.draftPreview  prévia ao vivo do diálogo "Adicionar input" (VideoTarget.Draft)
+//   App.browser   input Navegador: recarregar a página
 //   App.language  idioma da interface (escolha guardada, troca ao vivo)
 //   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso, tema)
 //   App.switcher  preview, program, transições, FTB
@@ -120,6 +122,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("AudioRouting.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
+    Q_MOC_INCLUDE("BrowserController.h")
     Q_MOC_INCLUDE("CloudSettingsController.h")
     Q_MOC_INCLUDE("CloudUploadController.h")
     Q_MOC_INCLUDE("VideoSettingsController.h")
@@ -186,6 +189,7 @@ class AppController : public QObject
     Q_PROPERTY(take::MultiCorderController *multiCorder READ multiCorder CONSTANT)
     Q_PROPERTY(take::ReplayController *replay READ replay CONSTANT)
     Q_PROPERTY(take::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
+    Q_PROPERTY(take::BrowserController *browser READ browser CONSTANT)
     Q_PROPERTY(take::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
     Q_PROPERTY(take::CloudUploadController *cloudUpload READ cloudUpload CONSTANT)
     Q_PROPERTY(take::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
@@ -271,6 +275,7 @@ public:
     MultiCorderController *multiCorder() const { return m_multiCorder; }
     ReplayController *replay() const { return m_replay; }
     DraftPreviewController *draftPreview() const { return m_draftPreview; }
+    BrowserController *browser() const { return m_browser; }
     CloudSettingsController *cloudSettings() const { return m_cloudSettings; }
     CloudUploadController *cloudUpload() const { return m_cloudUpload; }
     ExternalOutputController *externalOutputs() const { return m_externalOutputs; }
@@ -364,6 +369,7 @@ private:
     MultiCorderController *m_multiCorder = nullptr;
     ReplayController *m_replay = nullptr;
     DraftPreviewController *m_draftPreview = nullptr;
+    BrowserController *m_browser = nullptr;
     std::unique_ptr<CloudClock> m_cloudClock;
     CloudSettingsController *m_cloudSettings = nullptr;
     CloudUploadController *m_cloudUpload = nullptr;

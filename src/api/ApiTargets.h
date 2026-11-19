@@ -5,6 +5,7 @@ namespace take {
 class AudioModel;
 class AudioRouting;
 class AudioSettingsController;
+class BrowserController;
 class InputModel;
 class MediaController;
 class MultiCorderController;
@@ -44,6 +45,8 @@ struct ApiTargets
     // Opcional: sem ele, não existem PluginAction e as funções do hinário (Hymn…), nem os estados
     // de plugins ("hymnal") no state.
     PluginRegistry *plugins = nullptr;
+    // Opcional: sem ele, não existe BrowserReload.
+    BrowserController *browser = nullptr;
 };
 
 } // namespace take

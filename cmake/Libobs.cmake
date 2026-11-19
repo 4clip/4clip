@@ -11,8 +11,8 @@
 set(TAKE_OBS_APP "${PROJECT_SOURCE_DIR}/external/obs/OBS.app" CACHE PATH "OBS.app com libobs.framework e plugins")
 set(TAKE_OBS_SOURCE "${PROJECT_SOURCE_DIR}/external/obs-studio-src" CACHE PATH "Código-fonte do obs-studio (cabeçalhos)")
 
-# Plugins carregados pelo Take. Lista explícita: plugins do OBS com interface Qt
-# (frontend-tools, obs-browser, painéis decklink) trariam outro Qt para dentro do app.
+# Plugins copiados para todo pacote com libobs (take_bundle_libobs). Lista explícita: plugins
+# do OBS com interface Qt própria (frontend-tools, painéis decklink) ficam de fora.
 set(TAKE_OBS_PLUGINS
     coreaudio-encoder
     image-source
@@ -27,6 +27,15 @@ set(TAKE_OBS_PLUGINS
     rtmp-services
     text-freetype2
 )
+
+# Fonte de navegador (TAKE_WITH_BROWSER): fora da lista acima, porque depende do CEF e do
+# obs-frontend-api.dylib, que só take_bundle_obs_browser copia (num pacote sem eles o plugin
+# não carregaria e deixaria um aviso a cada abertura). Ele liga com @rpath/QtCore|QtGui|
+# QtWidgets 6.x (feito no Qt 6.11.1, compatível para frente) e usa o Qt do Take: um Qt só fica
+# no processo (conferido com DYLD_PRINT_LIBRARIES no Take.app e no tst_obsbrowser: nenhum Qt do
+# OBS.app carregado). O ObsRuntime carrega TAKE_OBS_PLUGINS mais este, e pula plugin ausente do
+# pacote (os testes obs sem navegador).
+set(TAKE_OBS_BROWSER_PLUGIN obs-browser)
 
 # Programas auxiliares que a libobs procura ao lado do executável (Contents/MacOS).
 # obs-ffmpeg-mux: processo separado que grava o arquivo (ffmpeg_muxer). Sem ele, gravar falha
@@ -109,4 +118,43 @@ function(take_bundle_libobs target)
 
     set_property(TARGET ${target} APPEND PROPERTY BUILD_RPATH "@executable_path/../Frameworks")
     set_property(TARGET ${target} APPEND PROPERTY INSTALL_RPATH "@executable_path/../Frameworks")
+endfunction()
+
+# Fonte de navegador (obs-browser + Chromium Embedded Framework, ~260 MB depois de tirar as
+# traduções que o Take não usa) no .app. Os auxiliares do CEF ganham o nome do executável
+# ("Take Helper (GPU).app"), que é onde o CEF os procura. Os carimbos que evitam recopiar e
+# reassinar o CEF a cada link ficam fora do .app. Com TAKE_WITH_BROWSER=OFF, tira do .app o que
+# um build anterior com ON deixou: o input Navegador vira placeholder e os plugins voltam aos
+# quadros desenhados.
+function(take_bundle_obs_browser target)
+    set(contents "$<TARGET_BUNDLE_CONTENT_DIR:${target}>")
+    set(stamps "${CMAKE_CURRENT_BINARY_DIR}/obs-browser-stamps/${target}")
+    if(NOT TAKE_WITH_BROWSER)
+        take_remove_obs_browser(${target} "${contents}" "${stamps}")
+        return()
+    endif()
+    get_target_property(identifier ${target} MACOSX_BUNDLE_GUI_IDENTIFIER)
+    if(NOT identifier)
+        set(identifier "app.take.${target}")
+    endif()
+    add_custom_command(TARGET ${target} POST_BUILD
+        COMMAND sh "${PROJECT_SOURCE_DIR}/cmake/bundle-obs-browser.sh" "${TAKE_OBS_APP}" "${contents}"
+                "$<TARGET_FILE_NAME:${target}>" "${identifier}" "${stamps}"
+        COMMENT "Copiando a fonte de navegador (CEF) para ${target}.app"
+        VERBATIM)
+endfunction()
+
+function(take_remove_obs_browser target contents stamps)
+    set(frameworks "${contents}/Frameworks")
+    set(exe "$<TARGET_FILE_NAME:${target}>")
+    add_custom_command(TARGET ${target} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E rm -rf
+                "${contents}/PlugIns/${TAKE_OBS_BROWSER_PLUGIN}.plugin"
+                "${frameworks}/Chromium Embedded Framework.framework"
+                "${frameworks}/obs-frontend-api.dylib" "${frameworks}/libobs-frontend-api.1.dylib"
+                "${frameworks}/${exe} Helper.app" "${frameworks}/${exe} Helper (GPU).app"
+                "${frameworks}/${exe} Helper (Plugin).app" "${frameworks}/${exe} Helper (Renderer).app"
+                "${stamps}"
+        COMMENT "Tirando a fonte de navegador de ${target}.app (TAKE_WITH_BROWSER=OFF)"
+        VERBATIM)
 endfunction()

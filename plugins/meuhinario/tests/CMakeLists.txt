@@ -20,3 +20,11 @@ set_target_properties(tst_mh_titlesearch PROPERTIES MACOSX_BUNDLE FALSE WIN32_EX
 take_set_compiler_options(tst_mh_titlesearch)
 add_test(NAME tst_mh_titlesearch COMMAND tst_mh_titlesearch)
 set_tests_properties(tst_mh_titlesearch PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# panel.html por fonte web local: servidor em 127.0.0.1 e o estado pelo WebSocket.
+qt_add_executable(tst_mh_panel tst_mh_panel.cpp FakeHost.h)
+target_link_libraries(tst_mh_panel PRIVATE meuhinario_plugin Qt6::Test Qt6::Network Qt6::WebSockets)
+set_target_properties(tst_mh_panel PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+take_set_compiler_options(tst_mh_panel)
+add_test(NAME tst_mh_panel COMMAND tst_mh_panel)
+set_tests_properties(tst_mh_panel PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

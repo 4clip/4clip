@@ -136,8 +136,26 @@ controlador repassa ao `Engine` como uma configuração comum de input:
 | `Empty` | cena vazia transparente | estado inicial, plugin ausente |
 
 A fonte web local é a **mesma capacidade** de que o input Navegador precisa: ela entra no motor
-uma vez só e serve aos dois. O host só aceita `url` em `http://127.0.0.1:<porta>/` aberta
-pelo próprio plugin via `localServer`, ou em hosts declarados no manifesto.
+uma vez só e serve aos dois. O host só aceita `url` em `http://127.0.0.1:<porta>/`, de um
+plugin com a permissão `localServer`. A porta não é conferida: quem pede página roda no processo
+do Take (código de confiança, que já pode abrir qualquer porta local); se os plugins de processo
+separado ganharem páginas, o host passa a aceitar só as portas que ele mesmo abriu para eles.
+
+**Como ficou (WebPage):** o contrato tem `plugin::WebPage { url, size (padrão 1920×1080),
+transparent (padrão true) }` e dois métodos novos no `PluginHost`, com padrão que recusa (sem
+mudar `ApiVersion`): `showsWebPages()` (o motor tem a fonte de navegador; sem ela, o plugin
+continua com `setInputFrame`) e `setInputWebPage(input, page) -> bool`. O `PluginContext` aceita
+só inputs do próprio plugin, `http` em `127.0.0.1` com porta explícita e a permissão
+`localServer` no manifesto; tamanho fora de 16–3840 vai ao limite; `url` vazia volta ao quadro.
+O motor recebe um `BrowserSource` (`Engine::setInputWebPage`) e, no `ObsEngine`, põe o mesmo
+`browser_source` do input Navegador por cima da imagem do plugin, que fica vazia; a página é
+lembrada por input, com o plugin dono, e volta quando a cena é refeita; se outro preset usa o
+mesmo id para outro plugin (ou outro tipo), a lembrança é esquecida (`PluginOutputs`). Desativar
+o plugin tira as páginas dos inputs dele, que voltam ao último quadro: o Meu Hinário manda o
+quadro PNG também quando mostra a página, justamente para isso. Os plugins instalados (processo separado) ainda não têm esse caminho na ponte
+(`HostBridge`): continuam com quadros PNG. Testes: `tst_pluginwebpages` (regras do host) e
+`tst_obsbrowser` (página de um servidor em 127.0.0.1 e o `panel.html` do Meu Hinário no
+lugar do quadro, com a libobs). `Image`, `Text` e `Empty` como spec continuam no desenho.
 
 ### Ações (atalhos, gatilhos, API)
 
@@ -296,8 +314,9 @@ QML do pacote ── só fala com as réplicas                                  
   **réplicas dinâmicas**: propriedades, sinais, métodos e modelos de lista
   (`QAbstractItemModelReplica`). Chamadas do host ao plugin (`runAction`, `inputsChanged`…)
   são métodos de um objeto remoto.
-- **Quadro:** continua por arquivo PNG (`setInputFrame`), que já atravessa processos. Quando o
-  obs-browser chegar, a fonte web local (`localServer`) também funciona de fora.
+- **Quadro:** continua por arquivo PNG (`setInputFrame`), que já atravessa processos. A fonte web
+  local (`setInputWebPage`) já existe para os plugins internos; levá-la pela ponte (o servidor
+  `localServer` do plugin externo também em 127.0.0.1) ainda falta.
 - **Interface:** o QML vem **dentro do pacote** e é carregado pelo Take (fora de `qrc:`). Pode
   importar só `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts`, `TakeUi` (Theme, TButton…) e
   `Take.Plugin` (as réplicas). A lista é conferida na instalação e na revisão da loja. Plugins
@@ -421,6 +440,7 @@ executável do plugin com o Qt embutido e assinatura/notarização do sistema.
 
 1. **Capacidade "fonte web local" no motor** (compartilhada com o input Navegador):
    libobs com obs-browser, `browser_source` no `ObsEngine`, placeholder no `SimulatedEngine`.
+   Feito (ver "Como ficou (WebPage)" acima).
 2. **Núcleo de plugins:** `src/plugins/api`, `PluginRegistry`, `InputKind::Plugin`,
    serialização com plugin ausente, Configurações › Plugins, `FakePlugin` e testes.
 3. **Ações:** `PluginAction` em atalhos e gatilhos; → / ← valendo para inputs de plugin;

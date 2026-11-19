@@ -30,7 +30,7 @@ PresentationHub::PresentationHub(plugin::PluginHost *host, HymnSource *source, L
     , m_source(source)
     , m_store(store)
     , m_known(store)
-    , m_frames(framesDir)
+    , m_output(host, framesDir)
     , m_events(host)
 {
 }
@@ -72,7 +72,7 @@ void PresentationHub::syncInputs()
     const QList<plugin::InputRef> refs = m_host->inputs();
     for (InputId gone : m_bindings.keys()) {
         if (std::none_of(refs.cbegin(), refs.cend(), [gone](const plugin::InputRef &ref) { return ref.id == gone; }))
-            m_frames.forget(gone);
+            m_output.forget(gone);
     }
     m_order.clear();
     m_bindings.clear();
@@ -385,9 +385,7 @@ void PresentationHub::redraw(InputId input)
     const PresentationSetting setting = settingFor(binding.settingId);
     RenderOptions options;
     options.hidden = !show.visible() || show.hymn().id <= 0;
-    const QString frame = m_frames.write(input, setting, show.currentSlide(setting.linesPerSlide), options);
-    if (!frame.isEmpty())
-        m_host->setInputFrame(input, frame);
+    m_output.show(input, setting, show.currentSlide(setting.linesPerSlide), options);
     m_host->setInputStatus(input, statusOf(input));
 }
 

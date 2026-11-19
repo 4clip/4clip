@@ -1,5 +1,6 @@
 #include "InputsController.h"
 
+#include "BrowserSource.h"
 #include "InputCatalog.h"
 #include "InputDraft.h"
 #include "InputModel.h"
@@ -192,6 +193,8 @@ QVariantMap InputsController::newDraft(int kind) const
         stream.url = StreamUrl::listenerUrl(freeListenerPort(NoInput));
         input.settings = stream.toSettings();
     }
+    if (value == InputKind::Browser) // 1920×1080, 30 fps, fundo transparente (AddBrowser)
+        input.settings = BrowserSource().toSettings();
     return InputDraft::fromInput(input);
 }
 

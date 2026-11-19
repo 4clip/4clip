@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saída · Meu Hinário</title>
+<style>
+@font-face{font-family:"VAGRundschriftD V2";src:url("/assets/font/ea7d85c89c9ed3d0d1240a5d3d14471a.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Arial,Helvetica,sans-serif}#stage{height:100%;width:100%;display:flex;align-items:center;justify-content:center;background:transparent}#lyric{box-sizing:border-box;white-space:pre-wrap;text-align:center;line-height:1.3;font-weight:600;color:white;width:90%;padding:4%;overflow-wrap:anywhere}#stage.lower-third{align-items:flex-end}#stage.lower-third #lyric{margin:0 0 4%;padding:1.5% 4%;width:92%;background:#000000b0;border-radius:8px;text-shadow:0 2px 3px #000}
+#stage.with-overlay{box-sizing:border-box;padding-bottom:30vh}#overlay,.overlay-part{box-sizing:border-box;position:absolute;left:4%;right:4%;bottom:4%;height:22%;padding:1.25%;color:white;display:none;align-items:center;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.3;font-weight:600;border-radius:8px}
+</style></head>
+<body><div id="stage"><p id="lyric"></p></div><div id="overlay"><img id="overlay-image" alt=""><span id="overlay-text"></span></div>
+<script>
+(() => {
+    const params = new URLSearchParams(location.search);
+    const projection = params.get('destination') === 'projection';
+    const preview=params.get('transport')==='preview';
+    const browser = params.get('transport') === 'browser';
+    const panel = location.pathname.split('/').filter(Boolean).pop();
+    const stage = document.getElementById('stage');
+    const overlay=document.getElementById('overlay');
+    const overlayText=document.getElementById('overlay-text');
+    const overlayImage=document.getElementById('overlay-image');
+    const lyric = document.getElementById('lyric');
+    if(params.get('font')==='classic') {
+        lyric.style.fontFamily='"VAGRundschriftD V2", Arial, sans-serif';
+        document.fonts?.addEventListener('loadingdone',()=>{if(state)receive(state);});
+    }
+    let revision = -1;
+    let session = '';
+    let transport;
+    let state;
+    let hasBanners=false;
+    const bannerNodes=[{box:overlay,text:overlayText,image:overlayImage}];
+    const overlayNumber=(content,key,fallback,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(content?.[key]))?Number(content[key]):fallback));
+    const overlayValue=content=>typeof content?.text==='string'?content.text:[content?.kind==='notice'?content.message:content?.name,content?.kind==='speaker'?content.role:'',content?.theme,content?.reference,content?.identity].filter(v=>typeof v==='string'&&v).join(' · ');
+    const hasBanner=content=>!!overlayValue(content).trim()||!!(content?.image||content?.imageUrl);
+    const safeOverlayImage=image=>/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(image)||/^http:\/\/127\.0\.0\.1:\d+\/storage\/presentation\/local-\d+$/.test(image);
+    function bannerNode(index){
+        if(bannerNodes[index])return bannerNodes[index];
+        const box=document.createElement('div'),text=document.createElement('span'),image=document.createElement('img');
+        box.className='overlay-part';image.alt='';box.appendChild(image);box.appendChild(text);document.body.appendChild(box);
+        return bannerNodes[index]={box,text,image};
+    }
+
+    function send(message) {
+        if(preview){parent.postMessage(message,location.origin);return;}
+        if (browser) transport.postMessage(message);
+        else if (transport?.readyState === WebSocket.OPEN) transport.send(JSON.stringify(message));
+    }
+    function fit() {
+        if (!state) return;
+        let size = Math.max(16, Math.min(120, Number(state.fontSize) || 64)) * innerWidth / 1920;
+        lyric.style.fontSize = size + 'px';
+        const maxHeight = innerHeight * (hasBanners ? (state.style === 'lower-third' ? .28 : .55) : (state.style === 'lower-third' ? .4 : .85));
+        while (lyric.scrollHeight > maxHeight && size > 12) { size -= 1; lyric.style.fontSize = size + 'px'; }
+    }
+    function renderBanner(content,visible,node){
+        const overlay=node.box,overlayText=node.text,overlayImage=node.image;
+
+            const number=(key,fallback,min,max)=>overlayNumber(content,key,fallback,min,max);
+            const color=(value,fallback)=>/^#[\da-f]{6}$/i.test(value)?value:fallback;
+            const scale=innerWidth/1920;
+            const height=number('height',22,5,80),width=number('width',92,10,100);
+            const x=number('x',(100-width)/2,0,100-width),y=number('y',96-height,0,100-height);
+            overlay.style.display=visible?'flex':'none';
+            overlay.style.left=x+'%';overlay.style.right='auto';overlay.style.width=width+'%';overlay.style.top=y+'%';overlay.style.bottom='auto';overlay.style.height=height+'%';
+            overlay.style.padding=number('padding',24,0,80)*scale+'px';
+            overlay.style.borderRadius=number('radius',8,0,96)*scale+'px';
+            const opacity=number('opacity',100,0,100);
+            overlay.style.background=color(content?.color,'#176b49')+(opacity===100?'':Math.round(opacity*2.55).toString(16).padStart(2,'0'));
+            overlay.style.color=color(content?.textColor,'#ffffff');
+            overlay.style.fontFamily=typeof content?.fontFamily==='string'&&content.fontFamily.length<=200?content.fontFamily:'Arial';
+            overlay.style.fontWeight=content?.bold===false?'400':'600';
+            overlay.style.fontStyle=content?.italic===true?'italic':'normal';
+            overlayText.textContent=visible?overlayValue(content):'';
+            const baseSize=number('fontSize',48,12,160);
+            const runs=content?.runs;
+            if(visible&&Array.isArray(runs)&&runs.length<=2000&&runs.every(run=>run&&typeof run.text==='string')&&runs.map(run=>run.text).join('')===content.text){
+                const spans=runs.map(run=>{
+                    const span=document.createElement('span');span.textContent=run.text;
+                    const size=typeof run.fontSize==='number'&&Number.isFinite(run.fontSize)?Math.max(12,Math.min(160,run.fontSize)):baseSize;
+                    span.style.fontSize=(size/baseSize)+'em';
+                    span.style.color=color(run.textColor,color(content.textColor,'#ffffff'));
+                    span.style.fontFamily=typeof run.fontFamily==='string'&&run.fontFamily.length<=200?run.fontFamily:overlay.style.fontFamily;
+                    span.style.fontWeight=typeof run.bold==='boolean'?(run.bold?'600':'400'):overlay.style.fontWeight;
+                    span.style.fontStyle=typeof run.italic==='boolean'?(run.italic?'italic':'normal'):overlay.style.fontStyle;
+                    return span;
+                });
+                overlayText.replaceChildren(...spans);
+            }
+            overlayText.style.flex='1';overlayText.style.minWidth='0';
+            overlayText.style.textAlign=['center','right'].includes(content?.align)?content.align:'left';
+            const image=content?.imageUrl||content?.image||'';
+            const safeImage=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(image)||/^http:\/\/127\.0\.0\.1:\d+\/storage\/presentation\/local-\d+$/.test(image);
+            const placement=content?.imagePlacement||'background';
+            overlay.style.backgroundImage=safeImage&&placement==='background'?'url("'+image+'")':'';
+            overlay.style.backgroundSize=content?.imageFit==='contain'?'contain':'cover';
+            overlay.style.backgroundRepeat='no-repeat';overlay.style.backgroundPosition='center';
+            overlayImage.style.display=visible&&safeImage&&placement!=='background'?'block':'none';
+            overlayImage.src=safeImage&&placement!=='background'?image:'';
+            overlayImage.style.width='20%';overlayImage.style.height='100%';
+            overlayImage.style.objectFit=content?.imageFit==='contain'?'contain':'cover';
+            overlayImage.style.marginRight=placement==='left'?24*scale+'px':'0';
+            overlayImage.style.marginLeft=placement==='right'?24*scale+'px':'0';
+            overlay.style.flexDirection=placement==='right'?'row-reverse':'row';
+            let size=number('fontSize',48,12,160)*scale;overlay.style.fontSize=size+'px';
+            while(overlayText.scrollHeight>overlay.clientHeight-number('padding',24,0,80)*scale*2+1 && size>8*scale){size-=scale;overlay.style.fontSize=size+'px';}
+
+    }
+    function receive(message) {
+        if (message?.type !== 'state' || typeof message.text !== 'string' || !Number.isInteger(message.revision)) return;
+        if (message.session === session && message.revision < revision) return;
+        if (projection && message.projection && typeof message.projection === 'object') message = { ...message, ...message.projection, text: message.text, reference: message.reference, hidden: message.hidden, session: message.session, revision: message.revision };
+        session = message.session; revision = message.revision; state = message;
+        stage.className = message.style === 'lower-third' ? 'lower-third' : '';
+        const transparent = message.style === 'lower-third' && !browser;
+        const background = transparent ? 'transparent' : /^#[\da-f]{6}$/i.test(message.background) ? message.background : '#142921';
+        document.documentElement.style.backgroundColor = background;
+        document.body.style.backgroundColor = background;
+        stage.style.backgroundColor = background;
+        stage.style.backgroundImage = !transparent && /^\/storage\/[a-zA-Z0-9/_ .-]+$/.test(message.backgroundImage || '') ? 'url("' + message.backgroundImage + '")' : '';
+        stage.style.backgroundSize = 'cover';
+        lyric.style.color = /^#[\da-f]{6}$/i.test(message.color) ? message.color : '#ffffff';
+        if (message.appearance && typeof message.appearance === 'object') {
+            const a = message.appearance;
+            const number = (value, fallback, min, max) => Math.max(min, Math.min(max, Number.isFinite(Number(value)) ? Number(value) : fallback));
+            const color = (value, fallback) => /^#[\da-f]{6}$/i.test(value) ? value : fallback;
+            const scale = innerWidth / 1920;
+            stage.style.alignItems = a.boxPosition === 'top' ? 'flex-start' : a.boxPosition === 'bottom' ? 'flex-end' : 'center';
+            stage.style.backgroundSize = a.backgroundFit === 'contain' ? 'contain' : 'cover';
+            stage.style.backgroundPosition = ['top','bottom'].includes(a.backgroundPosition) ? a.backgroundPosition : 'center';
+            stage.style.backgroundRepeat = 'no-repeat';
+            lyric.style.margin = '4% 0';
+            lyric.style.width = number(a.boxWidth, 90, 30, 100) + '%';
+            lyric.style.padding = number(a.boxPadding, 32, 0, 150) * scale + 'px';
+            lyric.style.background = a.boxEnabled ? color(a.boxColor, '#000000') + Math.round(number(a.boxOpacity, 70, 0, 100) * 2.55).toString(16).padStart(2, '0') : 'transparent';
+            lyric.style.border = number(a.borderWidth, 0, 0, 20) * scale + 'px solid ' + color(a.borderColor, '#ffffff');
+            lyric.style.borderRadius = number(a.borderRadius, 8, 0, 100) * scale + 'px';
+            lyric.style.textAlign = ['left','right'].includes(a.textAlign) ? a.textAlign : 'center';
+            lyric.style.textShadow = a.textShadow ? '0 2px 3px #000' : 'none';
+        } else {
+            for (const property of ['margin','width','padding','background','border','borderRadius','textAlign','textShadow']) lyric.style[property] = '';
+            stage.style.alignItems = '';
+        }
+        lyric.textContent = message.hidden ? '' : message.text + (typeof message.reference === 'string' && message.reference ? '\n\n' + message.reference : '');
+        lyric.style.display = message.hidden ? 'none' : 'block';
+        const content=message.overlay?.content;
+        const visible=message.overlay?.visible===true && content && ['speaker','notice','free'].includes(content.kind);
+        const banners=Array.isArray(content?.elements)?content.elements.slice(0,12).filter(item=>item&&['speaker','notice','free'].includes(item.kind)):[content||{}];
+        hasBanners=!!visible&&banners.some(hasBanner);
+        const intervals=visible?banners.filter(hasBanner).map(item=>{
+            const height=overlayNumber(item,'height',22,5,80),y=overlayNumber(item,'y',96-height,0,100-height);
+            return [Math.max(0,y-4),Math.min(100,y+height+4)];
+        }).sort((a,b)=>a[0]-b[0]):[];
+        let cursor=0,start=0,end=0;
+        for(const interval of intervals){if(interval[0]-cursor>end-start){start=cursor;end=interval[0];}cursor=Math.max(cursor,interval[1]);}
+        if(100-cursor>end-start){start=cursor;end=100;}
+        stage.style.paddingTop=hasBanners&&start?start+'vh':'';
+        stage.style.paddingBottom=hasBanners&&end<100?(100-end)+'vh':'';
+        stage.classList?.toggle('with-overlay',hasBanners);
+        if(hasBanners&&end<=start)lyric.style.display='none';
+        const pageImage=content?.pageImageUrl||content?.pageImage||'';
+        if(visible&&safeOverlayImage(pageImage)){
+            stage.style.backgroundImage='url("'+pageImage+'")';
+            stage.style.backgroundSize=content.pageImageFit==='contain'?'contain':'cover';
+            stage.style.backgroundPosition='center';stage.style.backgroundRepeat='no-repeat';
+        }
+        banners.forEach((item,index)=>renderBanner(item,!!visible&&hasBanner(item),bannerNode(index)));
+        while(bannerNodes.length>Math.max(1,banners.length))bannerNodes.pop().box.remove();
+        if(!banners.length)renderBanner({},false,bannerNodes[0]);
+        fit();
+        send({ type: 'ack' , session, revision });
+    }
+    function connect() {
+        if(preview){addEventListener('message',event=>{if(event.source===parent && event.origin===location.origin)receive(event.data);});return;}
+        if (browser) {
+            transport = new BroadcastChannel('meuhinario-' + panel);
+            transport.onmessage = event => receive(event.data);
+            send({ type: 'ready' });
+        } else {
+            transport = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + location.pathname + '/ws');
+            transport.onmessage = event => { try { receive(JSON.parse(event.data)); } catch (_) {} };
+            transport.onopen = () => send({ type: 'ready' });
+            transport.onclose = () => setTimeout(connect, 1500);
+        }
+    }
+    if (browser) {
+        addEventListener('keydown', event => {
+            if (event.key === 'Escape') { event.preventDefault(); window.close(); }
+        });
+        addEventListener('message', async event => {
+            if (event.source !== window.opener || event.origin !== location.origin || event.data?.type !== 'fullscreen') return;
+            try {
+                await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+            } catch (_) { send({ type: 'fullscreen-denied' }); }
+        });
+        let enteredFullscreen = false;
+        addEventListener('fullscreenchange', () => {
+            const active = !!document.fullscreenElement;
+            send({ type: 'fullscreen-status', active });
+            if (enteredFullscreen && !active) window.close();
+            enteredFullscreen = active;
+        });
+        addEventListener('dblclick', () => document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}));
+    }
+    addEventListener('resize', () => { if (state) receive(state); else fit(); });
+    connect();
+})();
+</script></body></html>

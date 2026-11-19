@@ -52,7 +52,7 @@ plugin::Manifest MeuHinarioPlugin::manifest() const
     manifest.vendor = QStringLiteral("Meu Hinário");
     manifest.description = translated(QT_TRANSLATE_NOOP("MeuHinario", "Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta."));
     manifest.permissions = {QStringLiteral("network:meuhinario.com.br"), QStringLiteral("secrets"),
-                            QStringLiteral("storage")};
+                            QStringLiteral("storage"), QStringLiteral("localServer")};
     manifest.events = {HymnEvents::declaration()};
     return manifest;
 }

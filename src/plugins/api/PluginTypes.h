@@ -3,6 +3,7 @@
 #include "InputId.h"
 
 #include <QList>
+#include <QSize>
 #include <QString>
 #include <QStringList>
 #include <QUrl>
@@ -66,6 +67,18 @@ struct Action
     // o que só faz sentido na frente do computador (abrir janela) e, por padrão, nas ações dos
     // plugins instalados: o plugin decide o que expõe à rede.
     bool remote = false;
+};
+
+// Página web que um input do plugin mostra no lugar do quadro (fonte web local, como o
+// panel.html do Meu Hinário). `url` só em http://127.0.0.1:<porta>/, com a permissão
+// "localServer" (o servidor local do plugin; a porta não é conferida). Página transparente deixa
+// ver o que está por baixo (lower third); a própria página pinta o fundo quando quer um. Mande
+// também o quadro (setInputFrame): é o que fica se o plugin for desativado.
+struct WebPage
+{
+    QUrl url; // vazia: volta ao quadro (setInputFrame)
+    QSize size = QSize(1920, 1080);
+    bool transparent = true;
 };
 
 // Um input do plugin no projeto aberto.

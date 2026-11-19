@@ -271,11 +271,23 @@ O que existe e o que mudou em relação ao desenho acima:
   (`POST /api/v1/device-codes`, `POST /api/v1/device-codes/token`, página `/dispositivo`) e
   `GET /api/v1/hymnals/{id}/package`. Testes Pest. Falta: listar/revogar dispositivos na
   conta, limpeza dos códigos expirados, `?since=` e ETag no pacote. Deploy é manual.
-- **Desenho da letra:** ainda não é o `panel.html`. Enquanto o Take não tem fonte web
-  (obs-browser), o plugin desenha a tela com QPainter (`domain/SlideRenderer`, imitando o
-  `panel.html`: fundo, lower third transparente, caixa, borda, sombra, refrão, encolher para
-  caber) e entrega um PNG por tela (`app/FrameWriter`) via `PluginHost::setInputFrame`. Trocar
-  pela fonte web depois não muda o resto do plugin.
+- **Desenho da letra:** com o motor libobs e o obs-browser no pacote (`showsWebPages`), é o
+  próprio `panel.html` do Meu Hinário numa fonte web local: `app/SlideOutput` pede ao host, uma
+  vez por input, a página `http://127.0.0.1:<porta>/panel/<token>` (transparente, 1920×1080)
+  do `app/PanelServer` (servidor local só em 127.0.0.1, porta do sistema, token aleatório de
+  128 bits por input, permissão `localServer` no manifesto) e manda cada tela como a mensagem
+  `state` (`domain/PanelMessage`: texto, referência, oculto, estilo, fundo, imagem de fundo em
+  `/storage/…` só a registrada, cor do refrão, `fontSize`, `appearance`) pelo WebSocket
+  `/panel/<token>/ws`, com `session` por execução e `revision` crescente; uma conexão nova
+  recebe o estado atual na hora. A cópia está em `resources/panel.html` (do commit `bac1e41` do
+  Meu Hinário, licença MIT, mesmo autor), dentro do plugin por `qt_add_resources`; a fonte
+  "classic" (VAGRundschrift) não vem junto, então `font=classic` cai para Arial. Sem a fonte de
+  navegador (motor simulado, `TAKE_WITH_BROWSER=OFF`) ou se o host recusar a página, fica o
+  desenho em QPainter (`domain/SlideRenderer`, imitando o `panel.html`) com um PNG por tela
+  (`app/FrameWriter`) via `PluginHost::setInputFrame`. O PNG sai também com a página: o host o
+  guarda por baixo dela e volta a ele se o plugin for desativado. Testes: `tst_mh_panelmessage`,
+  `tst_mh_panel` (servidor, página, WebSocket, input removido fecha a conexão) e o
+  `tst_obsbrowser` do Take (o `panel.html` pintando o fundo pedido na libobs).
 - **Cache:** arquivos JSON (`library/LibraryStore`), não SQLite. Token no Keychain
   (`plugin/br.com.meuhinario/token`), nunca no disco.
 - **Catálogo sem conta:** a busca e os hinos públicos funcionam sem login; a conta traz os
@@ -286,4 +298,5 @@ O que existe e o que mudou em relação ao desenho acima:
   `ctest`, mais `tests/tst_pluginregistry` para o núcleo.
 - **Não conferido:** login real no navegador contra o servidor de produção (precisa da
   migration em produção), o quadro no motor libobs (testado no motor simulado e no
-  `FakeEngine`), e o visual comparado com o `panel.html` lado a lado.
+  `FakeEngine`), e o hinário real (hinos da conta) pelo `panel.html` no Take.app: o caminho foi
+  testado com um estado escrito à mão.

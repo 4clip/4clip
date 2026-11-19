@@ -51,6 +51,8 @@ public:
     QList<plugin::InputRef> inputs() const override;
     void setInputState(InputId input, const QVariantMap &state) override;
     void setInputFrame(InputId input, const QString &imageFile) override;
+    bool showsWebPages() const override;
+    bool setInputWebPage(InputId input, const plugin::WebPage &page) override;
     void setInputStatus(InputId input, const QString &status) override;
     QList<InputId> inputsOnAir() const override;
     bool publishEvent(const QString &name, const QVariantMap &data) override;
@@ -65,6 +67,8 @@ public:
     // Eventos que o plugin declarou e o host aceitou (PluginEventRules::validEvents).
     const QList<plugin::Event> &events() const { return m_events; }
     void setEvents(const QList<plugin::Event> &events);
+    // Permissões do manifesto ("localServer" libera setInputWebPage).
+    void setPermissions(const QStringList &permissions) { m_permissions = permissions; }
     // Estado público publicado (publishState), por chave.
     const QHash<QString, QJsonObject> &states() const { return m_states; }
     const plugin::InputType *typeOf(InputId input) const;
@@ -73,6 +77,7 @@ public:
 
 private:
     QString secretKey(const QString &key) const;
+    bool isLocalPage(const QUrl &url) const;
 
     QString m_pluginId;
     Services m_services;
@@ -83,6 +88,8 @@ private:
     QPointer<QObject> m_controller;
     QList<plugin::Event> m_events;
     QHash<QString, QJsonObject> m_states;
+    QStringList m_permissions;
+    QList<InputId> m_webPageInputs; // inputs com página: voltam ao quadro ao desativar
 };
 
 } // namespace take

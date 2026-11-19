@@ -18,6 +18,7 @@ ColumnLayout {
     // Imagem e vídeo: "PREVIEW" (AddImage, AddVideo); sem prévia ao vivo também, para não prometer.
     readonly property bool plainTitle: App.draftPreview.feed === DraftPreviewController.FileFeed
                                        || status === DraftPreviewController.Unsupported
+    property string tag: ""
 
     spacing: 10
 
@@ -42,13 +43,31 @@ ColumnLayout {
             font.letterSpacing: 1.2
         }
         Item { Layout.fillWidth: true }
+        // Selo curto do tipo (Navegador com fundo transparente: "SEM FUNDO").
+        Rectangle {
+            visible: root.tag.length > 0
+            implicitWidth: tagText.implicitWidth + 12
+            implicitHeight: 20
+            radius: 4
+            color: Theme.button
+            Text {
+                id: tagText
+                anchors.centerIn: parent
+                text: root.tag
+                color: Theme.textButton
+                font.family: Theme.sans
+                font.pixelSize: 10
+                font.weight: Font.Bold
+            }
+        }
         // Stream: o sinal que o motor mede (conectando, recebendo, sem sinal).
         InputSignalBadge {
             visible: root.streaming && root.live
             signalState: App.draftPreview.signalState
         }
+        // Com selo (Navegador sem fundo), o cabeçalho fica como no mockup: só o selo.
         Text {
-            visible: !root.streaming
+            visible: !root.streaming && root.tag.length === 0
             text: root.status === DraftPreviewController.Problem ? (root.capture ? qsTr("Sem sinal") : "")
                 : !root.live ? ""
                 : root.capture ? qsTr("Recebendo")

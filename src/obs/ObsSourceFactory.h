@@ -18,6 +18,7 @@ enum class LayerFit {
     Fill,     // estica até o quadro todo (fundos)
     Contain,  // cabe inteira numa área com margem, centralizada (texto, imagens)
     TopRight, // tamanho natural, no canto superior direito da área segura (selos, logos)
+    Whole,    // cabe inteira no quadro todo, sem margem (páginas do navegador)
 };
 
 struct ObsLayer
@@ -57,6 +58,7 @@ private:
     std::vector<ObsLayer> pluginLayers(const Input &input) const;
     std::vector<ObsLayer> videoLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> streamLayers(const Input &input, const VideoFormat &format) const;
+    std::vector<ObsLayer> browserLayers(const Input &input, const VideoFormat &format) const;
     static LayerFit imageFit(const Input &input);
     OBSSourceAutoRelease create(const char *type, const QString &name, obs_data_t *settings) const;
 

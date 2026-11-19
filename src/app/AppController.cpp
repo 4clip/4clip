@@ -5,6 +5,7 @@
 #include "AudioModel.h"
 #include "AudioRouting.h"
 #include "AudioSettingsController.h"
+#include "BrowserController.h"
 #include "CloudClock.h"
 #include "CloudSettingsController.h"
 #include "CloudUploadController.h"
@@ -118,6 +119,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_multiCorder(new MultiCorderController({engine, m_inputs, m_recording, m_output}, this))
     , m_replay(new ReplayController(engine, m_recording, this))
     , m_draftPreview(new DraftPreviewController(engine, m_inputs, this))
+    , m_browser(new BrowserController(engine, m_inputs, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))

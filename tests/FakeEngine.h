@@ -44,6 +44,9 @@ public:
     void seekMedia(InputId input, int positionMs) override { seeks.append({input, positionMs}); }
     void stepSequence(InputId input, int delta) override { sequenceSteps.append({input, delta}); }
     void setInputFrame(InputId input, const QString &imageFile) override { inputFrames.insert(input, imageFile); }
+    void setInputWebPage(InputId input, const BrowserSource &page) override { webPages.insert(input, page); }
+    bool supportsWebPages() const override { return webPagesSupported; }
+    void reloadBrowser(InputId input) override { browserReloads.append(input); }
     void setPreviewSource(InputId input) override { previewSource = input; }
     void setProgramSource(InputId input) override { programSource = input; }
 
@@ -206,6 +209,9 @@ public:
     QList<QPair<InputId, QList<InputLayer>>> layerCalls;
     QList<QPair<InputId, int>> sequenceSteps;
     QHash<InputId, QString> inputFrames;
+    QHash<InputId, BrowserSource> webPages; // a última página de cada input de plugin
+    bool webPagesSupported = false;         // true: finge a fonte web local (obs-browser)
+    QList<InputId> browserReloads;
     QList<QPair<InputId, MediaCommand>> mediaCommands;
     QList<QPair<InputId, int>> seeks;
     InputId previewSource = NoInput;

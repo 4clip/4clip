@@ -1,11 +1,11 @@
 #pragma once
 
-#include "FrameWriter.h"
 #include "HymnEvents.h"
 #include "HymnSource.h"
 #include "InputBinding.h"
 #include "KnownHymns.h"
 #include "PluginTypes.h"
+#include "SlideOutput.h"
 
 #include <QHash>
 #include <QObject>
@@ -99,7 +99,7 @@ private:
     HymnSource *m_source = nullptr;
     LibraryStore *m_store = nullptr;
     KnownHymns m_known; // dados da fila do state, sem reler o disco a cada tela
-    FrameWriter m_frames;
+    SlideOutput m_output; // panel.html (fonte web local) ou quadro PNG
     HymnEvents m_events;
     QList<InputId> m_order; // inputs do plugin na ordem da grade
     QHash<InputId, InputBinding> m_bindings;

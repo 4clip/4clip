@@ -36,6 +36,17 @@ public:
     virtual void setInputState(InputId input, const QVariantMap &state) = 0;
     // Quadro desenhado pelo plugin (PNG/arquivo de imagem 16:9) que o input mostra.
     virtual void setInputFrame(InputId input, const QString &imageFile) = 0;
+    // O motor desenha páginas web (fonte de navegador). Sem isso, o plugin continua com
+    // setInputFrame. Acrescentado sem mudar ApiVersion: o padrão é false.
+    virtual bool showsWebPages() const { return false; }
+    // Página web no lugar do quadro (ver WebPage). false: recusada (input de outro plugin,
+    // endereço fora de 127.0.0.1, plugin sem "localServer", motor sem páginas web).
+    virtual bool setInputWebPage(InputId input, const WebPage &page)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(page)
+        return false;
+    }
     // Linha curta no cartão da grade ("Hino 15 · 2/6").
     virtual void setInputStatus(InputId input, const QString &status) = 0;
     // Inputs deste plugin que estão no ar, do mais importante ao menos: program, overlays, preview.

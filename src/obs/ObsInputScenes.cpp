@@ -1,6 +1,7 @@
 #include "ObsInputScenes.h"
 
 #include "ObsAudioFilters.h"
+#include "ObsBrowserSource.h"
 #include "ObsImageFilters.h"
 #include "ObsLayerStack.h"
 #include "ObsLayout.h"
@@ -8,6 +9,7 @@
 #include "ObsScaleFilter.h"
 #include "ObsSignalProbe.h"
 #include "ObsStreamSource.h"
+#include "PluginInput.h"
 #include "SlideDeck.h"
 
 #include <QSize>
@@ -40,10 +42,11 @@ void ObsInputScenes::rebuild(const QList<Input> &inputs, const ObsSourceFactory 
 
 void ObsInputScenes::add(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format)
 {
+    m_pluginOutputs.adopt(input);
     const auto [it, inserted] = m_entries.insert_or_assign(input.id, buildScene(input, factory, format));
     Q_UNUSED(inserted)
     if (input.kind == InputKind::Plugin)
-        applyFrame(it->second, input.id);
+        applyPluginSource(it->second, input.id, format);
     applyOwnTabs(it->second, input, format);
     setLayers(input.id, input.layers, format);
 }
@@ -56,6 +59,7 @@ void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory,
         return;
     }
     Entry &entry = it->second;
+    m_pluginOutputs.adopt(input);
     // As fontes antigas saem antes de as novas abrirem: um stream que escuta numa porta só
     // reabre depois de a fonte anterior soltá-la.
     const auto oldStreams = ObsStreamSource::watch(layerSources(entry));
@@ -63,33 +67,86 @@ void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory,
     ObsStreamSource::waitUntilReleased(oldStreams);
     fillScene(entry, input, factory, format);
     if (input.kind == InputKind::Plugin)
-        applyFrame(entry, input.id);
+        applyPluginSource(entry, input.id, format);
     applyOwnTabs(entry, input, format);
     setLayers(input.id, input.layers, format);
 }
 
 void ObsInputScenes::setFrame(InputId input, const QString &imageFile)
 {
-    m_frames[input] = imageFile;
-    if (Entry *entry = find(input))
+    Entry *entry = find(input);
+    m_pluginOutputs.setFrame(input, entry ? entry->plugin : QString(), imageFile);
+    if (entry)
         applyFrame(*entry, input);
 }
 
+// Com página, a imagem fica vazia: uma página transparente (lower third) não mostra o quadro
+// antigo por baixo.
 void ObsInputScenes::applyFrame(Entry &entry, InputId input) const
 {
-    const auto frame = m_frames.find(input);
-    if (frame == m_frames.end() || entry.layers.empty())
+    const bool hasFrame = m_pluginOutputs.hasFrame(input);
+    if (entry.layers.empty() || (!hasFrame && !entry.webPage.source))
         return;
+    const QString file = entry.webPage.source ? QString() : m_pluginOutputs.frame(input);
     OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_string(settings, "file", frame->second.toUtf8().constData());
+    obs_data_set_string(settings, "file", file.toUtf8().constData());
     obs_source_update(entry.layers.front().source, settings);
+}
+
+void ObsInputScenes::setWebPage(InputId input, const BrowserSource &page, const VideoFormat &format)
+{
+    Entry *entry = find(input);
+    m_pluginOutputs.setPage(input, entry ? entry->plugin : QString(), page);
+    if (entry)
+        applyPluginSource(*entry, input, format);
+}
+
+void ObsInputScenes::applyPluginSource(Entry &entry, InputId input, const VideoFormat &format) const
+{
+    if (m_pluginOutputs.hasPage(input))
+        showWebPage(entry, m_pluginOutputs.page(input),
+                    QString::fromUtf8(obs_source_get_name(obs_scene_get_source(entry.outer))), format);
+    else
+        dropWebPage(entry);
+    applyFrame(entry, input);
+}
+
+void ObsInputScenes::showWebPage(Entry &entry, const BrowserSource &page, const QString &name,
+                                 const VideoFormat &format)
+{
+    if (entry.webPage.source) {
+        ObsBrowserSource::update(entry.webPage.source, page);
+        return;
+    }
+    entry.webPage = {ObsBrowserSource::create(page, name + QStringLiteral(" · página")), LayerFit::Whole};
+    entry.webPageItem = addLayer(entry.content, entry.webPage, format);
+    if (entry.webPage.source)
+        obs_source_set_audio_mixers(entry.webPage.source, ProgramAudioMixes);
+}
+
+void ObsInputScenes::dropWebPage(Entry &entry)
+{
+    if (!entry.webPage.source)
+        return;
+    if (entry.webPageItem)
+        obs_sceneitem_remove(entry.webPageItem);
+    entry.webPageItem = nullptr;
+    entry.webPage = {};
+}
+
+void ObsInputScenes::reloadBrowser(InputId input)
+{
+    if (Entry *entry = find(input)) {
+        for (obs_source_t *source : layerSources(*entry))
+            ObsBrowserSource::reload(source);
+    }
 }
 
 // Removido o input (ou trocada a prévia), a porta de um stream fica livre na volta: o input ou
 // rascunho seguinte pode abrir a mesma.
 void ObsInputScenes::remove(InputId input)
 {
-    m_frames.erase(input);
+    m_pluginOutputs.forget(input);
     const auto it = m_entries.find(input);
     if (it == m_entries.end())
         return;
@@ -163,6 +220,12 @@ void ObsInputScenes::applyScaleFilter(const Entry &entry) const
     ObsScaleFilter::apply(entry.content, m_scaleFilter);
 }
 
+bool ObsInputScenes::pausesOffAir(InputId input) const
+{
+    const auto it = m_entries.find(input);
+    return it != m_entries.end() && it->second.pausesOffAir;
+}
+
 obs_source_t *ObsInputScenes::sceneSource(InputId input) const
 {
     const auto it = m_entries.find(input);
@@ -214,6 +277,8 @@ void ObsInputScenes::releaseSources(Entry &entry)
     entry.player.reset();
     removeAllItems(entry.content);
     entry.layers.clear();
+    entry.webPage = {};
+    entry.webPageItem = nullptr;
 }
 
 std::vector<obs_source_t *> ObsInputScenes::layerSources(const Entry &entry)
@@ -273,6 +338,8 @@ std::vector<obs_source_t *> ObsInputScenes::audioSources(const Entry &entry)
 void ObsInputScenes::fillScene(Entry &entry, const Input &input, const ObsSourceFactory &factory,
                                const VideoFormat &format) const
 {
+    entry.plugin = input.kind == InputKind::Plugin ? PluginInput::pluginOf(input) : QString();
+    entry.pausesOffAir = input.kind == InputKind::Browser && BrowserSource::fromSettings(input.settings).stopOffAir;
     entry.layers = factory.layersFor(input, format);
     for (const ObsLayer &layer : entry.layers)
         addLayer(entry.content, layer, format);
@@ -317,17 +384,19 @@ QList<MediaItem> ObsInputScenes::slidePages(const Input &input, const VideoForma
     return items;
 }
 
-void ObsInputScenes::addLayer(obs_scene_t *scene, const ObsLayer &layer, const VideoFormat &format)
+obs_sceneitem_t *ObsInputScenes::addLayer(obs_scene_t *scene, const ObsLayer &layer, const VideoFormat &format)
 {
     if (!layer.source)
-        return;
+        return nullptr;
 
     obs_sceneitem_t *item = obs_scene_add(scene, layer.source);
     switch (layer.fit) {
-    case LayerFit::Fill: ObsLayout::fitInto(item, format, 0.0f, OBS_BOUNDS_STRETCH); return;
-    case LayerFit::Contain: ObsLayout::fitInto(item, format, ObsLayout::SafeMargin, OBS_BOUNDS_SCALE_INNER); return;
-    case LayerFit::TopRight: ObsLayout::pinTopRight(item, format); return;
+    case LayerFit::Fill: ObsLayout::fitInto(item, format, 0.0f, OBS_BOUNDS_STRETCH); break;
+    case LayerFit::Contain: ObsLayout::fitInto(item, format, ObsLayout::SafeMargin, OBS_BOUNDS_SCALE_INNER); break;
+    case LayerFit::TopRight: ObsLayout::pinTopRight(item, format); break;
+    case LayerFit::Whole: ObsLayout::fitInto(item, format, 0.0f, OBS_BOUNDS_SCALE_INNER); break;
     }
+    return item;
 }
 
 void ObsInputScenes::removeAllItems(obs_scene_t *scene)

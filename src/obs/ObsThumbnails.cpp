@@ -51,6 +51,14 @@ void ObsThumbnails::setKeys(const QList<int> &keys)
     }
 }
 
+QList<int> ObsThumbnails::keys() const
+{
+    QList<int> keys;
+    for (const auto &[key, slot] : m_slots)
+        keys.append(key);
+    return keys;
+}
+
 QList<QPair<int, QImage>> ObsThumbnails::capture(const SourceForKey &sourceFor)
 {
     QList<QPair<int, QImage>> frames;

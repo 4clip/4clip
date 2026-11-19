@@ -13,6 +13,7 @@ add_library(meuhinario_domain STATIC
     BackgroundPainter.h BackgroundPainter.cpp
     TextBoxPainter.h TextBoxPainter.cpp
     SlideRenderer.h SlideRenderer.cpp
+    PanelMessage.h PanelMessage.cpp
     StanzaPosition.h StanzaPosition.cpp
 )
 target_include_directories(meuhinario_domain PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

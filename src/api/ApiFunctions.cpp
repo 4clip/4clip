@@ -4,6 +4,7 @@
 #include "ApiInputs.h"
 #include "ApiPluginFunctions.h"
 #include "ApiTransitionFunctions.h"
+#include "BrowserController.h"
 #include "InputModel.h"
 #include "Logging.h"
 #include "MediaController.h"
@@ -58,6 +59,7 @@ ApiFunctions::ApiFunctions(ApiTargets targets)
     addAudioFunctions();
     addTransitionFunctions();
     addPluginFunctions();
+    addBrowserFunctions();
 }
 
 ApiFunctions::~ApiFunctions() = default;
@@ -202,6 +204,25 @@ void ApiFunctions::addPluginFunctions()
     m_plugins = std::make_unique<ApiPluginFunctions>(m_targets.plugins, m_targets.inputs);
     m_plugins->addTo([this](const QString &name, Function function) { add(name, ApiPermission::Inputs, std::move(function)); });
     m_plugins->addQueriesTo([this](const QString &name, Function function) { add(name, ApiPermission::Read, std::move(function)); });
+}
+
+// Recarregar a página não mexe no que está no ar: vale também durante uma transição.
+void ApiFunctions::addBrowserFunctions()
+{
+    if (m_targets.browser)
+        add(QStringLiteral("BrowserReload"), ApiPermission::Inputs, [this](const ApiParams &p) { return reloadBrowser(p); });
+}
+
+ApiResult ApiFunctions::reloadBrowser(const ApiParams &params)
+{
+    const InputParam input = inputParam(params);
+    if (!input.given)
+        return ApiResult::failure(tr("Esta função precisa do parâmetro input."));
+    if (!input.error.isEmpty())
+        return ApiResult::failure(input.error);
+    if (!m_targets.browser->reload(input.id))
+        return ApiResult::failure(tr("O input %1 não é um Navegador.").arg(m_targets.inputs->find(input.id)->name));
+    return ApiResult::success();
 }
 
 ApiFunctions::InputParam ApiFunctions::inputParam(const ApiParams &params) const

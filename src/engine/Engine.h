@@ -1,5 +1,6 @@
 #pragma once
 
+#include "BrowserSource.h"
 #include "Input.h"
 #include "InputSignal.h"
 #include "FormatMeasurement.h"
@@ -239,6 +240,20 @@ public:
         Q_UNUSED(input)
         Q_UNUSED(imageFile)
     }
+
+    // Input de plugin: uma página web (fonte web local do plugin, WebPage do PluginHost) no lugar
+    // do quadro, pelo mesmo caminho do input Navegador. Lembrada por input e reaplicada quando a
+    // cena é refeita; página vazia volta ao quadro (setInputFrame). Só nos motores com
+    // supportsWebPages; nos outros o plugin continua mandando quadros.
+    virtual void setInputWebPage(InputId input, const BrowserSource &page)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(page)
+    }
+    virtual bool supportsWebPages() const { return false; }
+    // Input Navegador: recarrega a página (sem cache), sem recriar a fonte (o input no ar não
+    // pisca para o preto). Sem efeito em outros tipos.
+    virtual void reloadBrowser(InputId input) { Q_UNUSED(input) }
 
     // Mídia do input (vídeo, lista): tocar/pausar, recomeçar, parar e ir para um ponto. O estado
     // real chega por mediaStatusChanged (também quando a mídia avança sozinha).

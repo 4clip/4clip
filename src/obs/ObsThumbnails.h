@@ -31,6 +31,7 @@ public:
 
     void setKeys(const QList<int> &keys);
     bool isEmpty() const { return m_slots.empty(); }
+    QList<int> keys() const;
 
     QList<QPair<int, QImage>> capture(const SourceForKey &sourceFor);
 

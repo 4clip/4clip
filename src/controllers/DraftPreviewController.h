@@ -76,6 +76,9 @@ public:
     // Rascunho no formato do InputDraft (o mesmo de App.inputLibrary.add).
     Q_INVOKABLE void show(const QVariantMap &draft);
     Q_INVOKABLE void clear();
+    // Refaz a fonte que está na prévia agora ("Recarregar página" do Navegador). Sem prévia na
+    // tela (esperando o debounce, sem fonte), nada acontece.
+    Q_INVOKABLE void reload();
 
     // Idioma trocado: refaz o aviso com o rascunho atual.
     void retranslate();

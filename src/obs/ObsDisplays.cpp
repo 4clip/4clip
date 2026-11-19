@@ -179,6 +179,16 @@ void ObsDisplays::retarget(const SceneLookup &sceneFor)
     }
 }
 
+QList<InputId> ObsDisplays::inputTargets() const
+{
+    QList<InputId> inputs;
+    for (const auto &[id, display] : m_displays) {
+        if (display->target.kind == DisplayTarget::Kind::Input)
+            inputs.append(display->target.input);
+    }
+    return inputs;
+}
+
 OBSSource ObsDisplays::inputSource(const Display &display) const
 {
     const std::lock_guard lock(m_sourceMutex);

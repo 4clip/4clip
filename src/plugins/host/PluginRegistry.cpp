@@ -235,6 +235,7 @@ void PluginRegistry::retranslate()
         if (!entry.active)
             continue;
         entry.context->setEvents(entry.manifest.events);
+        entry.context->setPermissions(entry.manifest.permissions);
         entry.plugin->retranslate();
     }
     emit changed();
@@ -410,6 +411,7 @@ void PluginRegistry::start(Entry &entry)
         return;
     entry.context = std::make_unique<PluginContext>(entry.manifest.id, m_services);
     entry.context->setEvents(entry.manifest.events);
+        entry.context->setPermissions(entry.manifest.permissions);
     entry.plugin->activate(*entry.context);
     entry.active = true;
     qCInfo(lcApp) << "Plugin ativado:" << entry.manifest.id << entry.manifest.version;

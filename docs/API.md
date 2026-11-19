@@ -240,7 +240,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
       {"id": 1, "number": 1, "name": "Câmera Púlpito", "kind": "camera", "state": "program"},
       {"id": 2, "number": 2, "name": "Câmera Geral", "kind": "camera", "state": "off"},
       {"id": 6, "number": 3, "name": "Congregação Centro", "kind": "stream", "state": "off", "signal": "live"},
-      {"id": 7, "number": 4, "name": "Celular", "kind": "stream", "state": "off", "signal": "failed", "reason": "port_in_use"}
+      {"id": 7, "number": 4, "name": "Celular", "kind": "stream", "state": "off", "signal": "failed", "reason": "port_in_use"},
+      {"id": 8, "number": 5, "name": "Contagem", "kind": "browser", "state": "off", "url": "http://localhost:3000/placar"}
     ],
     "audio": {
       "channels": [
@@ -287,6 +288,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   sinal (SRT listener, `udp://@`, `rist://@`) está em uso por outro programa. O Take confere de
   novo a cada 2 s e, quando a porta solta, volta sozinho a `connecting`. Motivos novos podem
   aparecer: trate um `reason` desconhecido como falha genérica.
+- `url`: só nos inputs `browser` (Navegador), o endereço da página como o operador digitou
+  (http, https ou um arquivo deste computador). Para recarregar a página, `BrowserReload`.
 - `state` de cada input é o tally: `program` (no ar, inclusive como overlay), `preview` ou `off`.
 - `audio`: os canais do mixer na ordem da tela (`number` 1 = a primeira faixa da esquerda) e os
   cinco buses A–E (`name` vazio: o operador não deu nome; a tela mostra "Bus A"). `volume` é a
@@ -331,7 +334,7 @@ permissão `read`):
 | `streaming` | `{"active": true \| false}` |
 | `multiCorder` | `{"active": true \| false}` |
 | `replay` | `{"active": true \| false}`: o replay começou ou parou de guardar os últimos segundos |
-| `inputs` | `{"inputs": [{"id", "number", "name", "kind", "signal"?, "reason"?}]}`: a lista mudou (input novo, removido, renomeado, reordenado) ou o `signal` de um input `stream` mudou |
+| `inputs` | `{"inputs": [{"id", "number", "name", "kind", "signal"?, "reason"?, "url"?}]}`: a lista mudou (input novo, removido, renomeado, reordenado, editado), o `signal` de um input `stream` mudou ou o endereço (`url`) de um input `browser` mudou |
 | `audio` | o mesmo `audio` do `state`: mudou volume, mudo, nome ou envio de um canal, ou um bus foi ligado, desligado ou renomeado (nunca pelos medidores) |
 | `transitions` | `{"transitions": [...]}`, o mesmo do `state`: um botão de transição mudou de tipo ou de duração |
 | `project` | `{"project": "Evento de domingo"}`: um preset foi aberto (sempre, mesmo com o nome igual: reabrir o mesmo ou outro com o mesmo nome também avisa, porque os inputs podem ser outros) ou o preset aberto foi renomeado (só quando o nome muda) |
@@ -559,6 +562,7 @@ program por engano.
 | `SaveReplay` | | `broadcast` | Grava os últimos segundos guardados pelo replay na pasta das gravações (como a tecla F9). Falha com o replay desligado ou com o replay anterior ainda sendo salvo. |
 | `NextItem` | `input` (opcional; padrão: o do program) | `inputs` | Próximo item da Lista ou próxima página dos Slides. |
 | `PreviousItem` | `input` (opcional; padrão: o do program) | `inputs` | Item ou página anterior. |
+| `BrowserReload` | `input` | `inputs` | Recarrega a página de um input Navegador (sem cache), no ar ou não, sem refazer a fonte: o input no ar não pisca para o preto. Vale também durante uma transição. Falha se o input não é Navegador. |
 
 ### Áudio
 
