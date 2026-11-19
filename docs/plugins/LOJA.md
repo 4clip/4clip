@@ -1,6 +1,7 @@
 # Loja de plugins do Take — desenho
 
-Estado: direção aprovada em 18/11/2026, ainda sem código. Depende dos plugins instaláveis
+Estado: direção aprovada em 18/11/2026. O lado do Take (cliente e tela) foi implementado em
+18/11/2026; o servidor da loja ainda não existe. Depende dos plugins instaláveis
 ([SISTEMA-DE-PLUGINS.md](SISTEMA-DE-PLUGINS.md#plugins-instaláveis-processo-separado)).
 Protótipo visual: [prototipo-loja.html](prototipo-loja.html).
 
@@ -80,6 +81,51 @@ POST /api/v1/crash-reports             só com consentimento; sem dados do event
   Duas chaves públicas válidas ao mesmo tempo permitem rotação sem quebrar Takes antigos.
 - A chave privada nunca fica no banco nem no disco do servidor web: serviço de chaves (KMS) ou,
   no mínimo, um segredo isolado usado só pelo job de assinatura.
+
+### Integração no Take (implementada)
+
+- `take_plugin_store` (`src/plugins/store`): `GET /api/v1/catalog` e `GET /api/v1/plugins/{id}`
+  com `take`, `platform` e `channel` na query e `Accept-Language` com o idioma do Take. Itens
+  inválidos do catálogo são descartados e o resto continua valendo; `publisher` pode vir como
+  texto ou objeto `{name, site, verified}`.
+- Endereço da loja em Configurações › Plugins › Loja (`plugins/storeUrl`; vazio = "Loja não
+  configurada"). Só https; http só para `127.0.0.1`, `localhost` e `::1` (desenvolvimento e
+  testes). Redirecionamento só para algo tão seguro quanto.
+- Download do pacote: limite de tamanho (o `size` do catálogo, teto 256 MiB), sha256 conferido
+  durante o download, depois a assinatura (obrigatória) e a instalação.
+- Sem loja no ar, a tela mostra "Loja indisponível" com o motivo e a instalação de arquivo
+  continua funcionando.
+- O Take não manda estatística nem relatório de falhas (ainda).
+
+Formato dos detalhes (`GET /api/v1/plugins/{id}`), definido pelo Take:
+
+```json
+{
+  "id": "br.com.meuhinario",
+  "name": "Meu Hinário",
+  "summary": "Busque qualquer hino e mostre a letra no telão e na câmera ao mesmo tempo.",
+  "description": "Parágrafos em texto simples, separados por linha em branco.",
+  "icon": "/media/meuhinario/icon.png",
+  "category": "letras-e-biblia",
+  "publisher": { "name": "Meu Hinário", "site": "https://meuhinario.com.br", "verified": true },
+  "howTo": [{ "title": "Adicione o input", "text": "Adicionar input › Plugins › Hinário." }],
+  "permissions": [{ "permission": "network:meuhinario.com.br",
+                    "reason": "Para buscar hinos e baixar seus hinários e configurações." }],
+  "compatibility": { "takeMin": "1.0.0", "platforms": ["macos-arm64", "windows-x64"],
+                     "requirements": ["Conta Meu Hinário gratuita"] },
+  "screenshots": [{ "url": "/media/meuhinario/telao.png", "caption": "Telão: 4 linhas" }],
+  "versions": [{ "version": "1.0.0", "releasedAt": "2026-11-18T00:00:00Z",
+                 "channel": "stable", "notes": "Primeira versão.", "recalled": false }],
+  "latest": { "version": "1.0.0", "apiMin": 1, "apiMax": 1, "size": 1234567,
+              "sha256": "<64 hex>", "url": "/files/…", "signature": "<base64>",
+              "releasedAt": "2026-11-18T00:00:00Z" }
+}
+```
+
+Obrigatórios: `id` e `name`. `latest` fica ausente quando não há pacote para a plataforma (a
+página aparece sem Instalar). Textos simples, sem HTML. O texto de cada permissão em linguagem
+simples é do Take; a loja manda só a justificativa (`reason`). A assinatura e o hash do
+conteúdo seguem [SISTEMA-DE-PLUGINS.md](SISTEMA-DE-PLUGINS.md#implementação-dos-plugins-instaláveis-18112026).
 
 ## Modelo de dados (início)
 

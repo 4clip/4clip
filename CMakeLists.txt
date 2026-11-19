@@ -247,6 +247,23 @@ qt_add_qml_module(takeui
         qml/SlidesForm.qml
         qml/SequenceControls.qml
         qml/PluginsPage.qml
+        qml/ExternalPluginCard.qml
+        qml/PluginBuiltinCard.qml
+        qml/PluginDeveloperCard.qml
+        qml/PluginInstallDialog.qml
+        qml/PluginLogView.qml
+        qml/PluginPermissionList.qml
+        qml/PluginStatePill.qml
+        qml/PluginStoreAddress.qml
+        qml/PluginStoreBadge.qml
+        qml/PluginStoreCard.qml
+        qml/PluginStoreDetails.qml
+        qml/PluginStoreFact.qml
+        qml/PluginStoreFacts.qml
+        qml/PluginStoreHowTo.qml
+        qml/PluginStoreNotice.qml
+        qml/PluginStoreSection.qml
+        qml/PluginsInstalledSection.qml
         qml/PluginWindows.qml
         qml/PluginCardActions.qml
         qml/PluginInputForm.qml
