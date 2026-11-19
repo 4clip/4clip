@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tour do primeiro evento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1040px; box-sizing: border-box; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #0B0C0F">
+
+  <!-- ===== Tela principal (esboço, como no Main) ===== -->
+  <div aria-hidden="true" style="position: absolute; inset: 0">
+    <!-- barra de cima -->
+    <div style="position: absolute; left: 0; top: 0; width: 1600px; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #14161B; border-bottom: 1px solid #23262E">
+      <span style="font-weight: 700; font-size: 18px">T<span style="color: #F04438">.</span> Take</span>
+      <span style="height: 32px; padding: 0 12px; border-radius: 7px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; font-size: 12.5px">Treino · primeiro evento ▾</span>
+      <span style="color: #7D8490; font-size: 12px">1080p30</span>
+      <span style="flex: 1"></span>
+      <span style="height: 28px; padding: 0 12px; border-radius: 14px; background: #1E2128; color: #9BA1AC; display: flex; align-items: center; font-size: 11px; font-family: 'JetBrains Mono', monospace">● REC 00:00:00</span>
+      <span style="height: 28px; padding: 0 12px; border-radius: 14px; background: #1E2128; color: #9BA1AC; display: flex; align-items: center; font-size: 11px; font-family: 'JetBrains Mono', monospace">● AO VIVO 00:00:00</span>
+    </div>
+
+    <!-- monitores -->
+    <div style="position: absolute; left: 16px; top: 72px; width: 1320px; height: 380px; box-sizing: border-box; border-radius: 10px; background: #14161B; border: 1px solid #23262E">
+      <div style="position: absolute; left: 20px; top: 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #4ADE80">● PREVIEW</div>
+      <div style="position: absolute; left: 20px; top: 40px; width: 540px; height: 304px; box-sizing: border-box; border-radius: 6px; border: 2px solid #22C55E; background: {{previewBg}}; display: flex; align-items: center; justify-content: center; color: #B5CEFF; font-size: 15px; font-weight: 600">{{previewLabel}}</div>
+      <div style="position: absolute; left: 580px; top: 40px; width: 140px; display: flex; flex-direction: column; gap: 8px">
+        <div style="height: 40px; border-radius: 7px; background: #12291B; border: 1px solid #1F5133; color: #4ADE80; font-weight: 600; display: flex; align-items: center; justify-content: center">Quick Play</div>
+        <div style="height: 40px; border-radius: 7px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; font-weight: 700; display: flex; align-items: center; justify-content: center">CUT</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px">
+          <div style="height: 40px; border-radius: 7px; background: #17233D; border: 1px solid #4F8BFF; color: #E6E8EC; font-size: 11px; display: flex; align-items: center; justify-content: center">Fade</div>
+          <div style="height: 40px; border-radius: 7px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; font-size: 11px; display: flex; align-items: center; justify-content: center">Merge</div>
+        </div>
+      </div>
+      <div style="position: absolute; left: 740px; top: 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #FFB4AB">● PROGRAM</div>
+      <div style="position: absolute; left: 740px; top: 40px; width: 540px; height: 304px; box-sizing: border-box; border-radius: 6px; border: 2px solid #F04438; background: #181B22; overflow: hidden">
+        <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: {{programFg}}; font-size: 15px; font-weight: 600">{{programLabel}}</div>
+        <sc-if value="{{overlayOn}}" hint-placeholder-val="{{false}}">
+          <div style="position: absolute; left: 24px; bottom: 24px; padding: 8px 14px; border-radius: 4px; background: #17233D; border-left: 3px solid #4F8BFF">
+            <div style="font-size: 13px; font-weight: 600; color: #FFFFFF">[Nome do pregador]</div>
+            <div style="font-size: 11px; color: #B5CEFF">[Tema da mensagem]</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- mixer -->
+    <div style="position: absolute; left: 1352px; top: 72px; width: 232px; height: 380px; box-sizing: border-box; border-radius: 10px; background: #14161B; border: 1px solid #23262E; padding: 14px">
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ÁUDIO</div>
+      <div style="display: flex; gap: 10px; margin-top: 14px; height: 300px">
+        <sc-for list="{{faders}}" as="f" hint-placeholder-count="3">
+          <div style="flex: 1; border-radius: 7px; background: #1A1D23; border: 1px solid #262A33; position: relative">
+            <div style="position: absolute; left: 10px; bottom: 40px; width: 6px; height: {{f.level}}; border-radius: 3px; background: #22C55E"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 10px; color: #9BA1AC">{{f.name}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- grade de inputs -->
+    <div style="position: absolute; left: 16px; top: 468px; width: 1568px; height: 476px; box-sizing: border-box; border-radius: 10px; background: #14161B; border: 1px solid #23262E; padding: 14px">
+      <div style="display: flex; gap: 8px; align-items: center">
+        <span style="height: 30px; padding: 0 12px; border-radius: 7px; background: #17233D; border: 1px solid #4F8BFF; color: #B5CEFF; display: flex; align-items: center; font-size: 12px">Todos</span>
+        <span style="height: 30px; padding: 0 12px; border-radius: 7px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; font-size: 12px">Câmeras</span>
+        <span style="color: #7D8490; font-size: 12px; margin-left: 8px">Clique para mandar ao preview · duplo clique leva ao ar</span>
+      </div>
+      <div style="display: flex; gap: 12px; margin-top: 14px">
+        <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+          <div style="width: 200px; height: 178px; box-sizing: border-box; border-radius: 9px; background: #1A1D23; border: 2px solid {{c.border}}; overflow: hidden">
+            <div style="height: 104px; background: {{c.thumb}}; position: relative">
+              <sc-if value="{{c.hasTag}}" hint-placeholder-val="{{false}}">
+                <span style="position: absolute; right: 8px; top: 8px; padding: 2px 6px; border-radius: 4px; background: {{c.tagBg}}; color: #FFFFFF; font-size: 9px; font-weight: 700; letter-spacing: 1px">{{c.tag}}</span>
+              </sc-if>
+            </div>
+            <div style="padding: 10px 12px">
+              <div style="font-weight: 600; font-size: 13px">{{c.name}}</div>
+              <div style="color: #9BA1AC; font-size: 11px; margin-top: 2px">{{c.detail}}</div>
+            </div>
+          </div>
+        </sc-for>
+        <div style="width: 200px; height: 178px; box-sizing: border-box; border-radius: 9px; border: 1px dashed #333844; color: #9BA1AC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+          <span style="font-size: 20px">+</span><span style="font-size: 12px">Adicionar input</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- rodapé -->
+    <div style="position: absolute; left: 0; top: 960px; width: 1600px; height: 80px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #14161B; border-top: 1px solid #23262E">
+      <span style="width: 92px; height: 48px; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; justify-content: center">+ Input</span>
+      <span style="width: 92px; height: 48px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; justify-content: center">Ajustes</span>
+      <span style="width: 100px; height: 48px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; justify-content: center">● Gravar</span>
+      <span style="width: 120px; height: 48px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; justify-content: center">● Transmitir</span>
+      <span style="flex: 1"></span>
+      <sc-for list="{{overlays}}" as="o" hint-placeholder-count="4">
+        <span style="width: 120px; height: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; background: {{o.bg}}; border: 1px solid {{o.border}}; display: flex; flex-direction: column; justify-content: center">
+          <span style="font-size: 12px; color: #E6E8EC">{{o.name}}</span>
+          <span style="font-size: 10px; color: {{o.subFg}}">{{o.sub}}</span>
+        </span>
+      </sc-for>
+      <span style="width: 64px; height: 48px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; font-weight: 600; display: flex; align-items: center; justify-content: center">FTB</span>
+    </div>
+  </div>
+
+  <!-- ===== Camada do tour ===== -->
+  <!-- véu escuro com o recorte do elemento do passo -->
+  <sc-if value="{{hasTarget}}" hint-placeholder-val="{{true}}">
+    <div aria-hidden="true" style="position: absolute; left: {{target.x}}; top: {{target.y}}; width: {{target.w}}; height: {{target.h}}; border-radius: 10px; box-shadow: 0 0 0 2px #4F8BFF, 0 0 0 6px rgba(79,139,255,0.25), 0 0 0 4000px rgba(5,6,8,0.72); pointer-events: none"></div>
+  </sc-if>
+  <sc-if value="{{noTarget}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(5,6,8,0.72)"></div>
+  </sc-if>
+
+  <!-- faixa de modo treino -->
+  <div role="status" style="position: absolute; left: 50%; top: 66px; transform: translateX(-50%); height: 32px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; background: #241F10; border: 1px solid #4A3F14; color: #FACC15; font-size: 12px; display: flex; align-items: center; gap: 8px">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h0"></path></svg>
+    Modo treino: nada vai ao ar e nenhum preset seu é alterado
+  </div>
+
+  <!-- cartão do passo -->
+  <section role="dialog" aria-label="{{cardAria}}" style="position: absolute; left: {{card.x}}; top: {{card.y}}; width: 380px; box-sizing: border-box; padding: 18px 20px 16px; border-radius: 12px; background: #1A1D23; border: 1px solid #333844; box-shadow: 0 16px 40px rgba(0,0,0,0.5)">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #8AB4FF">{{stepLabel}}</span>
+      <span style="flex: 1"></span>
+      <button type="button" onClick="{{skip}}" style="height: 28px; padding: 0 8px; border-radius: 6px; background: transparent; border: none; color: #9BA1AC; font-size: 12px">Sair do tour</button>
+    </div>
+    <div style="height: 4px; border-radius: 2px; background: #262A33; margin-top: 10px; overflow: hidden">
+      <div style="width: {{progress}}; height: 4px; background: #4F8BFF"></div>
+    </div>
+    <h2 style="margin: 14px 0 0; font-size: 18px; font-weight: 600; line-height: 1.3">{{step.title}}</h2>
+    <p style="margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: #9BA1AC">{{step.body}}</p>
+
+    <sc-if value="{{step.hasAction}}" hint-placeholder-val="{{true}}">
+      <div style="margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: #17233D; border: 1px solid #2B4A86; display: flex; gap: 10px; align-items: center">
+        <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: #4F8BFF; flex: 0 0 auto"></span>
+        <span style="flex: 1; font-size: 12.5px; color: #B5CEFF">{{step.action}}</span>
+      </div>
+      <div style="margin-top: 8px; font-size: 11.5px; color: #7D8490">O tour avança sozinho quando você fizer isso.</div>
+    </sc-if>
+
+    <sc-if value="{{isLast}}" hint-placeholder-val="{{false}}">
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{nextLinks}}" as="l" hint-placeholder-count="3">
+          <a href="{{l.href}}" style="height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 12.5px">
+            <span style="flex: 1">{{l.name}}</span><span aria-hidden="true" style="color: #7D8490">›</span>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <div style="display: flex; gap: 8px; margin-top: 16px">
+      <sc-if value="{{hasBack}}" hint-placeholder-val="{{true}}">
+        <button type="button" onClick="{{back}}" style="height: 36px; padding: 0 14px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; font-size: 12.5px">Voltar</button>
+      </sc-if>
+      <span style="flex: 1"></span>
+      <sc-if value="{{step.hasAction}}" hint-placeholder-val="{{true}}">
+        <button type="button" onClick="{{next}}" title="Só no protótipo: simula a ação do passo" style="height: 36px; padding: 0 14px; border-radius: 8px; background: #1E2128; border: 1px dashed #4A505C; color: #9BA1AC; font-size: 12.5px">Simular a ação</button>
+      </sc-if>
+      <sc-if value="{{step.isInfo}}" hint-placeholder-val="{{false}}">
+        <button type="button" onClick="{{next}}" style="height: 36px; padding: 0 16px; border-radius: 8px; background: #3B6FE0; border: none; color: #FFFFFF; font-size: 12.5px; font-weight: 600">Entendi</button>
+      </sc-if>
+      <sc-if value="{{isLast}}" hint-placeholder-val="{{false}}">
+        <a href="PresetsHome.dc.html" style="height: 36px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-size: 12.5px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Criar meu evento</a>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- lista de passos (lateral, para o protótipo) -->
+  <nav aria-label="Passos do tour" style="position: absolute; right: 24px; top: 66px; display: flex; gap: 6px">
+    <sc-for list="{{dots}}" as="d" hint-placeholder-count="9">
+      <button type="button" aria-label="{{d.label}}" aria-current="{{d.current}}" onClick="{{d.go}}" style="width: 30px; height: 30px; padding: 0; border-radius: 15px; border: 1px solid {{d.border}}; background: {{d.bg}}; color: {{d.fg}}; font-size: 11px; font-weight: 600">{{d.n}}</button>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0 };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const px = (n) => n + 'px';
+    // Retângulos dos elementos na tela (mesmas medidas do esboço acima).
+    const R = {
+      addInput: { x: 16, y: 976, w: 92, h: 48 },
+      grid: { x: 30, y: 512, w: 424, h: 182 },
+      cardTitle: { x: 242, y: 512, w: 212, h: 182 },
+      preview: { x: 36, y: 112, w: 540, h: 304 },
+      transition: { x: 596, y: 112, w: 140, h: 144 },
+      program: { x: 756, y: 112, w: 540, h: 304 },
+      overlay: { x: 1094, y: 976, w: 120, h: 48 },
+      outputs: { x: 216, y: 976, w: 228, h: 48 }
+    };
+    const steps = [
+      { title: 'Vamos montar seu primeiro evento', body: 'Em 5 minutos você vai pôr uma câmera no ar, colocar um nome por cima e saber onde ligar a transmissão. Pode sair quando quiser.', target: null, card: { x: 610, y: 380 }, info: true },
+      { title: 'Adicione a primeira câmera', body: 'Todo conteúdo do Take é um input. Comece pela câmera: escolha qual é e veja a imagem antes de adicionar.', action: 'Clique em “+ Input” e escolha Câmera', target: R.addInput, card: { x: 124, y: 640 } },
+      { title: 'Agora um título', body: 'Títulos e lower thirds mostram o nome de quem fala. Adicione um com o nome do pregador; ele entra na grade como a câmera.', action: 'Adicione um “Título e lower third”', target: R.grid, card: { x: 470, y: 520 } },
+      { title: 'Mande a câmera ao preview', body: 'Clique no cartão da câmera. Ela aparece no preview, à esquerda, com a borda verde. Só você vê o preview.', action: 'Clique no cartão “Câmera Púlpito”', target: R.preview, card: { x: 600, y: 440 } },
+      { title: 'Ponha no ar', body: 'CUT troca na hora. Quick Play troca com a transição marcada (Fade). O que está no preview vai para o program.', action: 'Aperte Quick Play ou CUT', target: R.transition, card: { x: 760, y: 120 } },
+      { title: 'Isto é o program', body: 'O program, com a borda vermelha, é o que vai para o telão, a transmissão e a gravação. Repare na etiqueta PROGRAM no cartão da câmera.', target: R.program, card: { x: 860, y: 440 }, info: true },
+      { title: 'Nome por cima, sem trocar a câmera', body: 'Os overlays entram por cima do que está no ar. Ligue o Overlay 1 com o título e desligue no mesmo botão.', action: 'Ligue o Overlay 1 com o título', target: R.overlay, card: { x: 860, y: 540 } },
+      { title: 'Gravar e transmitir', body: 'Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Ajustes › Transmissão.', target: R.outputs, card: { x: 216, y: 560 }, info: true },
+      { title: 'Pronto para o seu primeiro evento', body: 'Você já sabe o caminho: input no preview, Quick Play ou CUT, overlay por cima. Agora crie o preset do seu evento ou veja mais:', target: null, card: { x: 610, y: 330 }, last: true }
+    ];
+    const i = Math.max(0, Math.min(s.step, steps.length - 1));
+    const st = steps[i];
+    const go = (n) => () => this.setState({ step: n });
+    const t = st.target;
+
+    const preview = i >= 3;
+    const onAir = i >= 5; // o passo 5 (índice 4) pede o Quick Play; depois dele a câmera está no ar
+    const overlayOn = i >= 7;
+    const hasCamera = i >= 2;
+    const hasTitle = i >= 3;
+    const cards = [];
+    if (hasCamera) cards.push({ name: 'Câmera Púlpito', detail: 'Câmera · FaceTime HD', thumb: '#181B22', border: onAir ? '#F04438' : (preview ? '#22C55E' : '#262A33'), hasTag: preview, tag: onAir ? 'PROGRAM' : 'PREVIEW', tagBg: onAir ? '#C8261B' : '#15803D' });
+    if (hasTitle) cards.push({ name: 'Pregador', detail: 'Título · lower third', thumb: '#0E1626', border: overlayOn ? '#4F8BFF' : '#262A33', hasTag: overlayOn, tag: 'OVERLAY 1', tagBg: '#3B6FE0' });
+
+    return {
+      step: { title: st.title, body: st.body, action: st.action || '', hasAction: !!st.action, isInfo: !!st.info },
+      stepLabel: st.last ? 'FIM DO TOUR' : 'PASSO ' + (i + 1) + ' DE ' + steps.length,
+      cardAria: 'Tour, passo ' + (i + 1) + ': ' + st.title,
+      progress: Math.round(((i + 1) / steps.length) * 100) + '%',
+      hasTarget: !!t,
+      noTarget: !t,
+      target: t ? { x: px(t.x), y: px(t.y), w: px(t.w), h: px(t.h) } : { x: '0px', y: '0px', w: '0px', h: '0px' },
+      card: { x: px(st.card.x), y: px(st.card.y) },
+      isLast: !!st.last,
+      hasBack: i > 0,
+      back: go(i - 1),
+      next: go(i + 1),
+      skip: go(steps.length - 1),
+      previewLabel: preview ? 'Câmera Púlpito' : '',
+      previewBg: preview ? '#181B22' : '#0E1013',
+      programLabel: onAir ? 'Câmera Púlpito' : 'Nada no ar',
+      programFg: onAir ? '#E6E8EC' : '#7D8490',
+      overlayOn,
+      cards,
+      faders: [{ name: 'Master', level: '160px' }, { name: 'Mic', level: onAir ? '190px' : '40px' }, { name: 'Câmera', level: onAir ? '120px' : '20px' }],
+      overlays: [1, 2, 3, 4].map((n) => {
+        const on = n === 1 && overlayOn;
+        return { name: 'Overlay ' + n, sub: on ? 'Pregador' : 'Vazio', bg: on ? '#17233D' : '#1E2128', border: on ? '#4F8BFF' : '#333844', subFg: on ? '#B5CEFF' : '#7D8490' };
+      }),
+      nextLinks: [
+        { name: 'Ver os atalhos do teclado', href: 'Shortcuts.dc.html' },
+        { name: 'Configurar a transmissão', href: 'Streaming.dc.html' },
+        { name: 'Conectar o celular (Take Remoto)', href: 'ApiWebsocket.dc.html' }
+      ],
+      dots: steps.map((x, n) => ({
+        n: n + 1,
+        label: 'Passo ' + (n + 1) + ': ' + x.title,
+        current: n === i ? 'step' : 'false',
+        bg: n === i ? '#3B6FE0' : (n < i ? '#17233D' : '#1E2128'),
+        border: n === i ? '#3B6FE0' : (n < i ? '#4F8BFF' : '#333844'),
+        fg: n === i ? '#FFFFFF' : (n < i ? '#B5CEFF' : '#9BA1AC'),
+        go: go(n)
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

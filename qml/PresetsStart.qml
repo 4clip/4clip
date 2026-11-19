@@ -10,6 +10,13 @@ Rectangle {
 
     signal openFileRequested
     signal templateChosen(string key)
+    // "Fazer o tour": o tour do primeiro evento num preset de treino.
+    signal tourRequested
+
+    // Foco (com o contorno) em "Novo preset vazio": fim do tour, "Criar meu evento".
+    function focusNew() {
+        newEmpty.forceActiveFocus(Qt.TabFocusReason)
+    }
 
     color: Theme.panel
 
@@ -30,6 +37,7 @@ Rectangle {
             SectionLabel { label: qsTr("Começar") }
 
             StartButton {
+                id: newEmpty
                 title: qsTr("Novo preset vazio")
                 caption: qsTr("1080p30, sem inputs")
                 onClicked: column.templateChosen("empty")
@@ -52,6 +60,20 @@ Rectangle {
                     tags: modelData.tags
                     onClicked: column.templateChosen(modelData.key)
                 }
+            }
+
+            // Link discreto para quem ainda não conhece o Take; em destaque até o tour ser feito.
+            TButton {
+                Layout.topMargin: 12
+                implicitHeight: 36
+                leftPadding: 0
+                textSize: 12
+                text: qsTr("Fazer o tour")
+                Accessible.name: qsTr("Fazer o tour do primeiro evento")
+                fill: "transparent"
+                stroke: "transparent"
+                ink: App.onboarding.tourCompleted ? Theme.textSecondary : Theme.accentText
+                onClicked: column.tourRequested()
             }
         }
     }

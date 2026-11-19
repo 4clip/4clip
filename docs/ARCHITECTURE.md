@@ -1181,6 +1181,58 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
     testes). Testes: `tst_externalplugins`, `tst_pluginstore` (loja falsa em 127.0.0.1) e os
     `tst_pkg_*`, `tst_ext_*`, `tst_store_*` das bibliotecas.
 
+## Boas-vindas e tour do primeiro evento
+
+Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.html` (nove passos).
+
+- **`OnboardingController`** (`App.onboarding`): preferências deste computador (QSettings, como
+  `App.preferences`): "Mostrar ao abrir o Take" (`showOnStartup`, ligado de início),
+  boas-vindas já vistas e `tourCompleted` (o link "Fazer o tour" da tela de presets fica em
+  destaque até lá). `welcomeAtStartup()` decide se as boas-vindas aparecem ao
+  abrir (sempre na primeira vez; depois, com a caixa marcada); elas vêm antes da tela de
+  presets. `showWelcome()` (Configurações › Geral) pede à janela principal que as mostre.
+- **`TourController`** (`App.tour`): passo atual, tipo (`InfoStep`, `ActionStep`, `FinalStep`),
+  alvo destacado e `start` / `next` / `back` / `leave` / `finish` / `openLink`. Os links do
+  último passo (`openLink`) saem do treino antes de pedir a página de Configurações: o que o
+  operador configurar vai para o preset dele, não para o de treino. Recusa de `start` sai por
+  `refused`, e a janela principal fecha o diálogo que pediu o tour para o aviso aparecer. A tabela dos passos (tipo e
+  alvo) fica em `TourSteps.cpp`; os textos, em `qml/TourStepTexts.qml` (idioma ao vivo).
+- **`TourProgress`**: o que o operador já fez, lido dos sinais reais: `InputModel` (câmera e
+  título adicionados), `SwitcherController` (câmera no preview, câmera no program) e
+  `OverlayController` (título no overlay 1). Ação feita fica feita: voltar não desfaz, e uma
+  ação feita antes da hora pula o passo dela. Pôr a câmera direto no program cumpre também o
+  passo do preview (`TourSteps::implied`).
+- **Modo treino** (`TrainingSession` + `TrainingMode`, `App.training`): o tour só começa com
+  nada no ar (`OnAirWatch`). Ele salva o preset aberto (se tem arquivo e o salvamento
+  automático está ligado: fechar o Take no meio do tour não perde nada), guarda o projeto e o
+  caminho dele, liga o
+  `TrainingMode` e abre `makeTrainingProject()` ("Treino · primeiro evento") só na memória por
+  `PresetsController::reopen` (sem arquivo, sem salvamento automático, fora dos recentes, sem
+  `opened`). Ao sair, devolve o projeto como estava (alterações não salvas inclusas) com o
+  caminho dele; sem caminho, a tela de presets aparece. Trocar de preset no meio do tour
+  (abrir um, começar de um modelo, link take://) encerra o treino nele: o
+  `PresetsController::aboutToReplace` chega ao `TourController::abandon` antes de o projeto
+  novo entrar, e o `preset.loaded` dele sai normalmente. O nome do preset de treino acompanha
+  a troca de idioma (`TrainingSession::retranslate`).
+- **O que o modo treino desliga** (regra no C++, cada controlador pergunta ao `TrainingMode`
+  na hora de ligar; toda recusa sai por `TrainingMode::refused`, um aviso só, ligado ao
+  `showNotice`; o modo chega por `setTrainingMode`, opcional): `OutputController` (gravar, transmitir, telão em tela cheia),
+  `MultiCorderController`, `ReplayController` (o buffer para e volta sozinho depois; salvar
+  recusa), `ExternalOutputController` (nenhuma saída liga; desligar vale) e
+  `WebhookController` (nenhum evento sai; "Enviar teste" vale) e `PresetsController` (salvar e
+  "Salvar como" recusam; o salvamento automático para). O Cmd+S fica desligado no treino. O QML só lê
+  `App.training.active` para desligar os botões e mostrar "Desligado no modo treino".
+- **QML:** `WelcomeDialog` (slides `WelcomeArt*` desenhados em QML, setas trocam, Esc pula),
+  `TourOverlay` (véu de quatro retângulos em volta do recorte: o clique no alvo passa, o resto
+  fica bloqueado; liga `ModalState.videoCovered` para as janelas nativas de vídeo não ficarem
+  por cima, sem contar como diálogo: os atalhos do switcher seguem valendo; Tab circula só
+  pelos botões do cartão),
+  `TourCard` (posição: à direita do alvo, à esquerda, acima ou abaixo; sem alvo, no centro) e
+  `TourTarget { name; item }`, declarado ao lado do elemento real, que se registra no singleton
+  `TourTargets`. `OnboardingLayer` junta o véu, as boas-vindas e o `OnboardingConnections`,
+  que liga os sinais à janela principal. Capturas:
+  `--open=welcome[:1-5]` e `--open=tour[:1-9]`.
+
 ## Licença
 
 A libobs é GPL v2. Como o Take vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.

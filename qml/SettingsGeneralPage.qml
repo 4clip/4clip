@@ -153,4 +153,26 @@ ColumnLayout {
             }
         }
     }
+
+    // Boas-vindas e tour (design/mockup/Onboarding e OnboardingTour) podem ser revistos.
+    SettingsCard {
+        Layout.fillWidth: true
+        title: qsTr("Primeiros passos")
+        description: qsTr("O tour usa um preset de treino: nada vai ao ar e nenhum preset seu é alterado.")
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 8
+
+            TButton {
+                text: qsTr("Rever as boas-vindas")
+                onClicked: App.onboarding.showWelcome()
+            }
+            TButton {
+                text: qsTr("Fazer o tour do primeiro evento")
+                onClicked: App.tour.start()
+            }
+            Item { Layout.fillWidth: true }
+        }
+    }
 }

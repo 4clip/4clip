@@ -73,7 +73,7 @@ Rectangle {
                 host: App.displays
                 target: VideoTarget.Preview
                 // Janela nativa fica por cima de diálogos: some enquanto houver um aberto.
-                suspended: ModalState.active
+                suspended: ModalState.videoSuspended
             }
         }
 
@@ -116,10 +116,14 @@ Rectangle {
                 anchors.fill: parent
                 host: App.displays
                 target: VideoTarget.Program
-                suspended: ModalState.active
+                suspended: ModalState.videoSuspended
             }
         }
 
         Item { Layout.fillWidth: true }
     }
+
+    // Alvos do tour do primeiro evento (TourOverlay).
+    TourTarget { name: "transitions"; item: transitionColumn }
+    TourTarget { name: "program"; item: programPanel }
 }

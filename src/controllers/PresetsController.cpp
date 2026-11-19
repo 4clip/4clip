@@ -5,6 +5,7 @@
 #include "MissingMedia.h"
 #include "PresetFiles.h"
 #include "ProjectTemplates.h"
+#include "TrainingMode.h"
 
 #include <QFileInfo>
 #include <QLocale>
@@ -90,13 +91,22 @@ bool PresetsController::openAtStartup()
     return !path.isEmpty() && openPreset(path);
 }
 
+void PresetsController::setTrainingMode(TrainingMode *training)
+{
+    m_training = training;
+}
+
 bool PresetsController::save()
 {
+    if (refusedByTraining(m_training))
+        return false;
     return !m_currentPath.isEmpty() && write(m_currentPath, m_hooks.snapshot());
 }
 
 bool PresetsController::saveAs(const QString &path, const QString &name, const QString &description)
 {
+    if (refusedByTraining(m_training))
+        return false;
     if (m_beforeSaveAs)
         m_beforeSaveAs();
     Project project = m_hooks.snapshot();
@@ -133,6 +143,7 @@ bool PresetsController::openPreset(const QString &path)
         emit failed(error);
         return false;
     }
+    emit aboutToReplace();
     forgetPacked();
     m_hooks.open(project);
     for (const QString &warning : std::as_const(warnings))
@@ -147,9 +158,18 @@ bool PresetsController::openPreset(const QString &path)
 
 void PresetsController::newFromTemplate(const QString &key)
 {
+    emit aboutToReplace();
     forgetPacked();
     m_hooks.open(ProjectTemplates::create(key));
     setCurrentPath({});
+}
+
+// As mídias empacotadas continuam valendo: elas só se aplicam ao .take que foi empacotado, e o
+// projeto de treino não tem arquivo.
+void PresetsController::reopen(const Project &project, const QString &path)
+{
+    m_hooks.open(project);
+    setCurrentPath(path);
 }
 
 void PresetsController::setAutoOpen(const QString &path, bool on)
@@ -284,7 +304,7 @@ void PresetsController::setCurrentPath(const QString &path)
 
 void PresetsController::autosaveNow()
 {
-    if (autosave() && !m_currentPath.isEmpty())
+    if (autosave() && !m_currentPath.isEmpty() && !inTraining(m_training))
         write(m_currentPath, m_hooks.snapshot(), SaveOrigin::Autosave);
 }
 

@@ -11,6 +11,7 @@ namespace take {
 
 class RecordingController;
 class StreamingController;
+class TrainingMode;
 
 // Saídas: gravação, transmissão e program em tela cheia no telão.
 // Gravar e transmitir são pedidos ao motor; o estado só muda quando o motor confirma.
@@ -40,6 +41,8 @@ public:
     int streamingSeconds() const { return m_streamingSeconds; }
     bool fullscreenOutput() const { return m_fullscreenOutput; }
     void setFullscreenOutput(bool on);
+    // Modo treino: gravar, transmitir e o telão recusam ligar (desligar continua valendo).
+    void setTrainingMode(TrainingMode *training);
     // Primeiro arquivo da gravação pedida por último (vazio antes de gravar).
     QString recordingFile() const { return m_recordingFile; }
 
@@ -63,10 +66,12 @@ private:
     void applyStreamingState(bool active);
     void startStreaming();
     void startRecording();
+    bool refusedInTraining();
 
     QPointer<Engine> m_engine;
     StreamingController *m_streamingConfig = nullptr;
     RecordingController *m_recordingConfig = nullptr;
+    QPointer<TrainingMode> m_training;
     QTimer m_clock;
     bool m_recording = false;
     bool m_streaming = false;

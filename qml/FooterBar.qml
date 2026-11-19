@@ -11,6 +11,10 @@ Rectangle {
     // "recording", "streaming" ou "multiCorder".
     signal stopRequested(string output)
 
+    // Modo treino (tour): as saídas recusam ligar no C++; aqui os botões só mostram o motivo.
+    readonly property bool training: App.training.active
+    readonly property string trainingNote: qsTr("Desligado no modo treino")
+
     implicitHeight: 60
     radius: Theme.radiusCard
     color: Theme.panel
@@ -22,6 +26,7 @@ Rectangle {
         spacing: 8
 
         TButton {
+            id: addButton
             text: qsTr("+  Input")
             fill: Theme.primary
             stroke: Theme.primary
@@ -38,21 +43,25 @@ Rectangle {
         Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 28; color: Theme.panelBorder }
 
         TButton {
+            id: recordButton
             text: qsTr("●  Gravar")
+            enabled: !root.training || App.output.recording
             fill: App.output.recording ? Theme.dangerBg : Theme.button
             stroke: App.output.recording ? Theme.program : Theme.fieldBorder
             ink: App.output.recording ? Theme.dangerText : Theme.text
-            subtitle: App.output.recording ? App.output.recordingTime : ""
+            subtitle: App.output.recording ? App.output.recordingTime : root.training ? root.trainingNote : ""
             shortcutAction: "toggleRecording"
             onClicked: App.output.recording ? root.stopRequested("recording") : App.output.toggleRecording()
         }
 
         TButton {
+            id: streamButton
             text: qsTr("●  Transmitir")
+            enabled: !root.training || App.output.streaming
             fill: App.output.streaming ? Theme.dangerBg : Theme.button
             stroke: App.output.streaming ? Theme.program : Theme.fieldBorder
             ink: App.output.streaming ? Theme.dangerText : Theme.text
-            subtitle: App.output.streaming ? App.output.streamingTime : ""
+            subtitle: App.output.streaming ? App.output.streamingTime : root.training ? root.trainingNote : ""
             shortcutAction: "toggleStreaming"
             onClicked: App.output.streaming ? root.stopRequested("streaming") : App.output.toggleStreaming()
         }
@@ -60,10 +69,12 @@ Rectangle {
         // Cada input marcado em Ajustes › Gravação num arquivo próprio (ISO).
         TButton {
             text: qsTr("MultiCorder")
+            enabled: !root.training || App.multiCorder.active
             fill: App.multiCorder.active ? Theme.dangerBg : Theme.button
             stroke: App.multiCorder.active ? Theme.program : Theme.fieldBorder
             ink: App.multiCorder.active ? Theme.dangerText : Theme.text
             subtitle: App.multiCorder.active ? App.multiCorder.time : ""
+            Accessible.description: root.training ? root.trainingNote : ""
             shortcutAction: "toggleMultiCorder"
             Accessible.name: App.multiCorder.active ? qsTr("Parar o MultiCorder") : qsTr("Iniciar o MultiCorder")
             onClicked: App.multiCorder.active ? root.stopRequested("multiCorder") : App.multiCorder.start()
@@ -89,6 +100,8 @@ Rectangle {
             }
 
             text: qsTr("Tela cheia")
+            // Modo treino: desligada (o motivo aparece em Gravar e Transmitir).
+            enabled: !root.training || App.output.fullscreenOutput
             alignLeft: true
             leftPadding: 12
             subtitle: caption()
@@ -143,4 +156,7 @@ Rectangle {
             onClicked: App.switcher.toggleFadeToBlack()
         }
     }
+
+    TourTarget { name: "addInput"; item: addButton }
+    TourTarget { name: "outputs"; item: recordButton; through: streamButton }
 }

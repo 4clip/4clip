@@ -4,6 +4,7 @@
 #include "Logging.h"
 #include "OutputController.h"
 #include "RecordingController.h"
+#include "TrainingMode.h"
 
 #include <algorithm>
 #include <utility>
@@ -138,6 +139,8 @@ void MultiCorderController::begin()
 {
     if (m_active)
         return;
+    if (refusedByTraining(m_training))
+        return;
     const QList<InputId> marked = markedInputs();
     if (marked.isEmpty()) {
         emit failed(tr("Nenhum input marcado para o MultiCorder. Marque os inputs em Ajustes › Gravação."));
@@ -262,6 +265,11 @@ void MultiCorderController::tick()
 {
     ++m_seconds;
     emit timeChanged();
+}
+
+void MultiCorderController::setTrainingMode(TrainingMode *training)
+{
+    m_training = training;
 }
 
 } // namespace take

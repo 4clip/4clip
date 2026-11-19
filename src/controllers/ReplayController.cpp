@@ -2,6 +2,7 @@
 
 #include "Logging.h"
 #include "RecordingController.h"
+#include "TrainingMode.h"
 
 #include <QFileInfo>
 
@@ -27,6 +28,17 @@ ReplayController::Request ReplayController::wanted() const
     return {m_recording->settings().multiCorder.replaySeconds, m_recording->programEncoding()};
 }
 
+void ReplayController::setTrainingMode(TrainingMode *training)
+{
+    // Trocar de modo (ou tirar, com nullptr) não deixa a ligação antiga para trás.
+    if (m_training)
+        m_training->disconnect(this);
+    m_training = training;
+    if (training)
+        connect(training, &TrainingMode::activeChanged, this, &ReplayController::sync);
+    sync();
+}
+
 void ReplayController::settingsChanged()
 {
     const int megabytes = m_recording->settings().replayMegabytes();
@@ -41,7 +53,7 @@ void ReplayController::settingsChanged()
 // recomeça quando o motor confirmar a parada (applyState).
 void ReplayController::sync()
 {
-    if (!m_recording->settings().multiCorder.replayEnabled) {
+    if (!m_recording->settings().multiCorder.replayEnabled || inTraining(m_training)) {
         m_refused.reset();
         if (m_state == State::Starting || m_state == State::Running)
             stopBuffer();
@@ -89,6 +101,8 @@ void ReplayController::applyState(bool active)
 
 bool ReplayController::save()
 {
+    if (refusedByTraining(m_training))
+        return false;
     if (!active()) {
         emit failed(tr("O replay está desligado. Ligue em Ajustes › Gravação."));
         return false;
