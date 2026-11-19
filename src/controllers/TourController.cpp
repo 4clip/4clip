@@ -2,6 +2,7 @@
 
 #include "Logging.h"
 #include "TourProgress.h"
+#include "TourRehearsal.h"
 #include "TrainingSession.h"
 
 namespace take {
@@ -98,8 +99,11 @@ void TourController::openLink(const QString &page)
 
 void TourController::showStep(int step)
 {
-    if (m_active && TourSteps::valid(step))
-        goTo(step);
+    if (!m_active || !TourSteps::valid(step))
+        return;
+    if (m_rehearsal)
+        m_rehearsal->playBefore(TourSteps::Step(step));
+    goTo(step);
 }
 
 void TourController::abandon()

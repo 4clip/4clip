@@ -229,6 +229,17 @@ Flickable {
         }
     }
 
+    // Só as colunas e a altura visível que os cartões ocupam (com o de adicionar): o recorte do
+    // tour fica justo nos cartões e o cartão do passo cabe ao lado, como no mockup.
+    Item {
+        id: usedArea
+        readonly property int usedColumns: Math.min(cards.count + 1, scroller.columns)
+        y: scroller.contentY
+        width: usedColumns * (scroller.cardWidth + scroller.spacing) - scroller.spacing
+        height: Math.max(0, Math.min(grid.height - scroller.contentY, scroller.height))
+    }
+    TourTarget { name: "inputGrid"; item: usedArea }
+
     Text {
         visible: cards.count === 0 && App.searchText.length > 0
         anchors.top: grid.bottom

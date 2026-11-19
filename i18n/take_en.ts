@@ -2417,127 +2417,127 @@
 <context>
     <name>FooterBar</name>
     <message>
-        <location filename="../qml/FooterBar.qml" line="30"/>
+        <location filename="../qml/FooterBar.qml" line="32"/>
         <source>+  Input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="38"/>
+        <location filename="../qml/FooterBar.qml" line="40"/>
         <source>Ajustes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="40"/>
+        <location filename="../qml/FooterBar.qml" line="42"/>
         <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="47"/>
+        <location filename="../qml/FooterBar.qml" line="49"/>
         <source>●  Gravar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="59"/>
+        <location filename="../qml/FooterBar.qml" line="62"/>
         <source>●  Transmitir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="71"/>
+        <location filename="../qml/FooterBar.qml" line="75"/>
         <source>MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="102"/>
+        <location filename="../qml/FooterBar.qml" line="106"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="96"/>
+        <location filename="../qml/FooterBar.qml" line="100"/>
         <source>Janela (só 1 monitor)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="16"/>
+        <location filename="../qml/FooterBar.qml" line="18"/>
         <source>Desligado no modo treino</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="79"/>
+        <location filename="../qml/FooterBar.qml" line="83"/>
         <source>Parar o MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="79"/>
+        <location filename="../qml/FooterBar.qml" line="83"/>
         <source>Iniciar o MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="93"/>
+        <location filename="../qml/FooterBar.qml" line="97"/>
         <source>Desligada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="95"/>
+        <location filename="../qml/FooterBar.qml" line="99"/>
         <source>Monitor %1 · telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="97"/>
+        <location filename="../qml/FooterBar.qml" line="101"/>
         <source>Numa janela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="98"/>
+        <location filename="../qml/FooterBar.qml" line="102"/>
         <source>Não está na tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="111"/>
+        <location filename="../qml/FooterBar.qml" line="115"/>
         <source>Desligar tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="111"/>
+        <location filename="../qml/FooterBar.qml" line="115"/>
         <source>Mostrar o program em tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="116"/>
+        <location filename="../qml/FooterBar.qml" line="120"/>
         <source>Playlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="136"/>
+        <location filename="../qml/FooterBar.qml" line="140"/>
         <source>Overlay %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="137"/>
+        <location filename="../qml/FooterBar.qml" line="141"/>
         <source>Vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="141"/>
+        <location filename="../qml/FooterBar.qml" line="145"/>
         <source>Tirar overlay %1 do ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="141"/>
+        <location filename="../qml/FooterBar.qml" line="145"/>
         <source>Overlay %1 vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="149"/>
+        <location filename="../qml/FooterBar.qml" line="153"/>
         <source>FTB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="154"/>
+        <location filename="../qml/FooterBar.qml" line="158"/>
         <source>Voltar a imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="154"/>
+        <location filename="../qml/FooterBar.qml" line="158"/>
         <source>Fade to black</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3060,7 +3060,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="236"/>
+        <location filename="../qml/InputGrid.qml" line="247"/>
         <source>Nenhum input encontrado para “%1”.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8752,12 +8752,12 @@
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="27"/>
-        <source>Os overlays entram por cima do que está no ar. Ligue o Overlay 1 com o título e desligue no mesmo botão.</source>
+        <source>Os overlays entram por cima do que está no ar. Clique no botão 1 do cartão do título para pô-lo no Overlay 1; o mesmo botão tira.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="28"/>
-        <source>Ligue o Overlay 1 com o título</source>
+        <source>No cartão do título, clique no botão 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10639,47 +10639,47 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="114"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="115"/>
         <source>TRANSIÇÕES</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="123"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="124"/>
         <source>Fade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="123"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="124"/>
         <source>0,5 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="124"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="125"/>
         <source>Merge</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="124"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="125"/>
         <source>1,0 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="125"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="126"/>
         <source>Wipe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="125"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="126"/>
         <source>0,8 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="126"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="127"/>
         <source>Stinger</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtPieces.qml" line="126"/>
+        <location filename="../qml/WelcomeArtPieces.qml" line="127"/>
         <source>vídeo</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10765,47 +10765,47 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="70"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="73"/>
         <source>Quick Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="71"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="74"/>
         <source>CUT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="72"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="75"/>
         <source>Fade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="79"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="82"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="101"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="104"/>
         <source>Câmera Púlpito</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="102"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="105"/>
         <source>Boas-vindas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="103"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="106"/>
         <source>Câmera Geral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="104"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="107"/>
         <source>Vinheta</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeArtSwitcher.qml" line="105"/>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="108"/>
         <source>Avisos</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10813,12 +10813,12 @@
 <context>
     <name>WelcomeDialog</name>
     <message>
-        <location filename="../qml/WelcomeDialog.qml" line="74"/>
+        <location filename="../qml/WelcomeDialog.qml" line="89"/>
         <source>Boas-vindas ao Take</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeDialog.qml" line="80"/>
+        <location filename="../qml/WelcomeDialog.qml" line="95"/>
         <source>%1 de %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10836,27 +10836,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeFooter.qml" line="76"/>
+        <location filename="../qml/WelcomeFooter.qml" line="77"/>
         <source>Mostrar ao abrir o Take</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeFooter.qml" line="86"/>
+        <location filename="../qml/WelcomeFooter.qml" line="87"/>
         <source>Voltar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeFooter.qml" line="93"/>
+        <location filename="../qml/WelcomeFooter.qml" line="94"/>
         <source>Explorar sozinho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeFooter.qml" line="102"/>
+        <location filename="../qml/WelcomeFooter.qml" line="103"/>
         <source>Começar o tour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeFooter.qml" line="102"/>
+        <location filename="../qml/WelcomeFooter.qml" line="103"/>
         <source>Avançar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12251,6 +12251,14 @@
     <message>
         <location filename="../src/controllers/StreamingController.cpp" line="148"/>
         <source>RTMP personalizado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::TourRehearsal</name>
+    <message>
+        <location filename="../src/controllers/TourRehearsal.cpp" line="48"/>
+        <source>Nome do pregador</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

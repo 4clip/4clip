@@ -114,6 +114,7 @@ RowLayout {
                         Layout.fillWidth: true
                         spacing: 1
                         Text {
+                            Layout.fillWidth: true
                             text: way.modelData.name
                             color: Theme.text
                             font.family: Theme.sans
@@ -121,6 +122,7 @@ RowLayout {
                             font.weight: Font.DemiBold
                         }
                         Text {
+                            Layout.fillWidth: true
                             text: way.modelData.detail
                             color: Theme.textSecondary
                             font.family: Theme.sans

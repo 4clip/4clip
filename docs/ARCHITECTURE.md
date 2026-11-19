@@ -1221,17 +1221,24 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   recusa), `ExternalOutputController` (nenhuma saída liga; desligar vale) e
   `WebhookController` (nenhum evento sai; "Enviar teste" vale) e `PresetsController` (salvar e
   "Salvar como" recusam; o salvamento automático para). O Cmd+S fica desligado no treino. O QML só lê
-  `App.training.active` para desligar os botões e mostrar "Desligado no modo treino".
-- **QML:** `WelcomeDialog` (slides `WelcomeArt*` desenhados em QML, setas trocam, Esc pula),
+  `App.training.active` para desligar os botões; o motivo ("Desligado no modo treino") vai
+  para o leitor de tela, não como legenda (ela alargava os botões e cortava o relógio).
+- **QML:** `WelcomeDialog` (slides `WelcomeArt*` desenhados em QML, setas trocam, Esc fecha,
+  "Pular apresentação" vai ao último slide),
   `TourOverlay` (véu de quatro retângulos em volta do recorte: o clique no alvo passa, o resto
   fica bloqueado; liga `ModalState.videoCovered` para as janelas nativas de vídeo não ficarem
   por cima, sem contar como diálogo: os atalhos do switcher seguem valendo; Tab circula só
   pelos botões do cartão),
   `TourCard` (posição: à direita do alvo, à esquerda, acima ou abaixo; sem alvo, no centro) e
   `TourTarget { name; item }`, declarado ao lado do elemento real, que se registra no singleton
-  `TourTargets`. `OnboardingLayer` junta o véu, as boas-vindas e o `OnboardingConnections`,
+  `TourTargets` (`topBar` e `footerBar` não são passos: o véu usa para pôr a faixa do modo
+  treino abaixo da barra de cima ou, se ali ela cobrir o recorte ou o cartão, acima do
+  rodapé). `OnboardingLayer` junta o véu, as boas-vindas e o `OnboardingConnections`,
   que liga os sinais à janela principal. Capturas:
-  `--open=welcome[:1-5]` e `--open=tour[:1-9]`.
+  `--open=welcome[:1-5]` e `--open=tour[:1-9]`; no tour, `TourController::showStep` pede ao
+  `TourRehearsal` (só desenvolvimento) as ações dos passos anteriores, feitas pelos mesmos
+  controladores da tela (câmera e título de exemplo, câmera no preview e no program, título
+  no Overlay 1), para o passo aparecer como no meio do tour.
 
 ## Licença
 

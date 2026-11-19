@@ -10,6 +10,7 @@
 #include "ReplayController.h"
 #include "TourController.h"
 #include "TourProgress.h"
+#include "TourRehearsal.h"
 #include "TrainingMode.h"
 #include "TrainingSession.h"
 #include "WebhookController.h"
@@ -51,6 +52,7 @@ void AppController::createOnboarding()
     connect(m_language, &LanguageController::changed, session, &TrainingSession::retranslate);
     auto *progress = new TourProgress({m_inputs, m_switcher, m_overlays}, this);
     m_tour = new TourController(session, progress, this);
+    m_tour->setRehearsal(new TourRehearsal({m_inputLibrary, m_switcher, m_overlays}, this));
     connect(m_tour, &TourController::completed, m_onboarding, &OnboardingController::markTourCompleted);
     // Trocar de preset no meio do tour (tela de presets, modelo, link take://) encerra o treino
     // antes de o projeto novo entrar: o preset.loaded dele chega aos webhooks.

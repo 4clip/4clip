@@ -108,6 +108,7 @@ ColumnLayout {
         }
 
         ColumnLayout {
+            Layout.fillWidth: false // 160 px fixos; a sobra vai para os overlays
             Layout.preferredWidth: 160
             Layout.alignment: Qt.AlignTop
             spacing: 8

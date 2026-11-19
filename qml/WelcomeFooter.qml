@@ -64,8 +64,9 @@ Item {
 
         Item { Layout.fillWidth: true }
 
-        ApiPermissionBox {
+        TCheckBox {
             id: showBox
+            boxSize: 16
             on: App.onboarding.showOnStartup
             Accessible.name: showLabel.text
             onChangeRequested: on => App.onboarding.showOnStartup = on

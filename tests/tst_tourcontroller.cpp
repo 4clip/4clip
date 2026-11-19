@@ -1,5 +1,6 @@
 #include "DemoProject.h"
 #include "FakeEngine.h"
+#include "InputsController.h"
 #include "InputModel.h"
 #include "OverlayController.h"
 #include "PresetFiles.h"
@@ -7,6 +8,7 @@
 #include "SwitcherController.h"
 #include "TourController.h"
 #include "TourProgress.h"
+#include "TourRehearsal.h"
 #include "TrainingMode.h"
 #include "TrainingProject.h"
 #include "TrainingSession.h"
@@ -457,6 +459,35 @@ private slots:
         tour->showStep(-1);
         tour->showStep(TourSteps::Count);
         QCOMPARE(tour->step(), int(TourSteps::TitleOverlay));
+    }
+
+    // Capturas (--open=tour:<passo>): o passo aparece com as ações de antes feitas e a dele não.
+    void showStepWithRehearsalPlaysOnlyTheEarlierActions()
+    {
+        InputsController library(engine, inputs, switcher, overlays);
+        TourRehearsal rehearsal({&library, switcher, overlays});
+        tour->setRehearsal(&rehearsal);
+        tour->start();
+        tour->showStep(TourSteps::TitleOverlay);
+        QCOMPARE(tour->step(), int(TourSteps::TitleOverlay));
+        QCOMPARE(inputs->countOfKind(InputKind::Camera), 1);
+        QCOMPARE(inputs->countOfKind(InputKind::Title), 1);
+        QCOMPARE(inputs->find(switcher->programId())->kind, InputKind::Camera);
+        QCOMPARE(overlays->channels()[0], NoInput);
+        QVERIFY(!tour->actionDone());
+    }
+
+    void showStepWithRehearsalLeavesTheStepsOwnActionUndone()
+    {
+        InputsController library(engine, inputs, switcher, overlays);
+        TourRehearsal rehearsal({&library, switcher, overlays});
+        tour->setRehearsal(&rehearsal);
+        tour->start();
+        tour->showStep(TourSteps::CameraToPreview);
+        QCOMPARE(tour->step(), int(TourSteps::CameraToPreview));
+        QCOMPARE(inputs->count(), 2);
+        QCOMPARE(switcher->previewId(), NoInput);
+        QVERIFY(!tour->actionDone());
     }
 };
 

@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 // Camada do tour sobre a janela principal (design/mockup/OnboardingTour): véu escuro com um
-// recorte no elemento do passo (TourTarget), contorno de acento, faixa do modo treino e o
-// cartão do passo perto do alvo. O véu é feito de quatro retângulos em volta do recorte: o
+// recorte no elemento do passo (TourTarget), contorno de acento, faixa do modo treino (abaixo
+// da barra de cima, fora do recorte) e o cartão do passo perto do alvo. O véu é feito de quatro retângulos em volta do recorte: o
 // clique no elemento destacado passa (o operador faz a ação de verdade) e o resto fica
 // bloqueado (o teclado fica no cartão: Tab circula pelos botões dele). Diálogos (Popup) abrem
 // por cima de tudo, como sempre. Os atalhos do switcher continuam valendo (o passo 5 ensina o
@@ -19,8 +19,10 @@ Item {
     property var hole: null
     readonly property rect cut: hole ? hole : Qt.rect(0, height, 0, 0)
     readonly property point cardAt: cardPosition()
-    // A faixa do modo treino fica na altura da barra de cima (nunca é alvo do tour).
-    readonly property int bandTop: 16
+    readonly property int bandGap: 10
+    // Faixa do modo treino: logo abaixo da barra de cima, como no mockup; se ali ela cobrir o
+    // recorte ou o cartão (passo 5, transições), vai para logo acima do rodapé.
+    property real bandY: margin
 
     visible: App.tour.active
 
@@ -32,6 +34,31 @@ Item {
                                     rect.width + 2 * holePadding, rect.height + 2 * holePadding) : null
         if (String(next) !== String(hole))
             hole = next
+        bandY = bandPosition()
+    }
+
+    function edge(name) {
+        const target = TourTargets.find(name)
+        return target ? target.rectIn(overlay) : null
+    }
+
+    function overlaps(a, b) {
+        return b !== null && a.x < b.x + b.width && b.x < a.x + a.width
+               && a.y < b.y + b.height && b.y < a.y + a.height
+    }
+
+    function bandFits(y) {
+        const area = Qt.rect(band.x, y, band.width, band.height)
+        return !overlaps(area, hole) && !overlaps(area, Qt.rect(card.x, card.y, card.width, card.height))
+    }
+
+    function bandPosition() {
+        const top = edge("topBar")
+        const below = top ? top.y + top.height + bandGap : margin
+        if (bandFits(below))
+            return below
+        const bottom = edge("footerBar")
+        return bottom ? bottom.y - bandGap - band.height : height - margin - band.height
     }
 
     function clamp(value, low, high) {
@@ -115,8 +142,9 @@ Item {
     }
 
     TrainingBand {
+        id: band
         anchors.horizontalCenter: parent.horizontalCenter
-        y: overlay.bandTop
+        y: overlay.bandY
         visible: App.training.active
     }
 

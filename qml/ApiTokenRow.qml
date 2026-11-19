@@ -62,7 +62,7 @@ RowLayout {
             Layout.preferredWidth: row.scopeColumn
             implicitHeight: 36
 
-            ApiPermissionBox {
+            TCheckBox {
                 anchors.centerIn: parent
                 on: row.principal || row.permissions.indexOf(cell.modelData.key) >= 0
                 // O principal pode tudo: as caixas só mostram isso.

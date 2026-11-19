@@ -63,6 +63,9 @@ Rectangle {
             }
 
             ColumnLayout {
+                // Largura fixa como no mockup: sem isso a coluna herda fillWidth dos botões e
+                // divide a sobra com os monitores na proporção 1 : 70 : 1.
+                Layout.fillWidth: false
                 Layout.preferredWidth: 70
                 Layout.alignment: Qt.AlignTop
                 Layout.topMargin: 18

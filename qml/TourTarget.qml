@@ -12,12 +12,10 @@ QtObject {
     required property Item item
     // Opcional: o recorte vai do `item` até este outro elemento.
     property Item through: null
-    // Desligado (ex.: a grade escondida pela Programação): o cartão fica no centro.
-    property bool available: true
 
     // Retângulo do alvo nas coordenadas de `space`; null se não está na tela agora.
     function rectIn(space) {
-        if (!available || !item || !item.visible || item.width <= 0)
+        if (!item || !item.visible || item.width <= 0)
             return null
         const first = item.mapToItem(space, 0, 0, item.width, item.height)
         if (!through || !through.visible)

@@ -11,7 +11,9 @@ Rectangle {
     // "recording", "streaming" ou "multiCorder".
     signal stopRequested(string output)
 
-    // Modo treino (tour): as saídas recusam ligar no C++; aqui os botões só mostram o motivo.
+    // Modo treino (tour): as saídas recusam ligar no C++; aqui os botões ficam desligados e o
+    // motivo vai para o leitor de tela (o passo 8 do tour o explica). Como legenda, ele alargava
+    // Gravar e Transmitir e cortava o relógio do rodapé.
     readonly property bool training: App.training.active
     readonly property string trainingNote: qsTr("Desligado no modo treino")
 
@@ -49,7 +51,8 @@ Rectangle {
             fill: App.output.recording ? Theme.dangerBg : Theme.button
             stroke: App.output.recording ? Theme.program : Theme.fieldBorder
             ink: App.output.recording ? Theme.dangerText : Theme.text
-            subtitle: App.output.recording ? App.output.recordingTime : root.training ? root.trainingNote : ""
+            subtitle: App.output.recording ? App.output.recordingTime : ""
+            Accessible.description: root.training ? root.trainingNote : ""
             shortcutAction: "toggleRecording"
             onClicked: App.output.recording ? root.stopRequested("recording") : App.output.toggleRecording()
         }
@@ -61,7 +64,8 @@ Rectangle {
             fill: App.output.streaming ? Theme.dangerBg : Theme.button
             stroke: App.output.streaming ? Theme.program : Theme.fieldBorder
             ink: App.output.streaming ? Theme.dangerText : Theme.text
-            subtitle: App.output.streaming ? App.output.streamingTime : root.training ? root.trainingNote : ""
+            subtitle: App.output.streaming ? App.output.streamingTime : ""
+            Accessible.description: root.training ? root.trainingNote : ""
             shortcutAction: "toggleStreaming"
             onClicked: App.output.streaming ? root.stopRequested("streaming") : App.output.toggleStreaming()
         }
@@ -159,4 +163,6 @@ Rectangle {
 
     TourTarget { name: "addInput"; item: addButton }
     TourTarget { name: "outputs"; item: recordButton; through: streamButton }
+    // Sem passo: o TourOverlay usa para pôr a faixa do modo treino fora do caminho.
+    TourTarget { name: "footerBar"; item: root }
 }

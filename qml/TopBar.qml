@@ -163,4 +163,7 @@ Rectangle {
             root.savedAt = Qt.formatTime(new Date(), "HH:mm")
         }
     }
+
+    // Sem passo: o TourOverlay põe a faixa do modo treino logo abaixo desta barra.
+    TourTarget { name: "topBar"; item: root }
 }

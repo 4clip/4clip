@@ -100,8 +100,8 @@ Rectangle {
         }
     }
 
-    // Tour do primeiro evento: os passos da câmera e do título acontecem na grade.
-    TourTarget { name: "inputGrid"; item: body; available: root.view === "grid" }
+    // Tour do primeiro evento: os passos da câmera e do título acontecem na grade (o alvo
+    // "inputGrid" fica no InputGrid; aqui só se volta à grade quando o tour começa).
     Connections {
         target: App.tour
         function onActiveChanged() {

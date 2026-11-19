@@ -188,7 +188,7 @@ qt_add_qml_module(takeui
         qml/ApiTokenField.qml
         qml/ApiClientsCard.qml
         qml/ApiPermissionsCard.qml
-        qml/ApiPermissionBox.qml
+        qml/TCheckBox.qml
         qml/ApiTokenRow.qml
         qml/ApiPermissionLabels.qml
         qml/ApiNewTokenDialog.qml
@@ -723,6 +723,8 @@ qt_add_qml_module(takeui
         src/controllers/TourController.h
         src/controllers/TourProgress.cpp
         src/controllers/TourProgress.h
+        src/controllers/TourRehearsal.cpp
+        src/controllers/TourRehearsal.h
         src/controllers/TourSteps.cpp
         src/controllers/TourSteps.h
         src/controllers/TrainingMode.cpp

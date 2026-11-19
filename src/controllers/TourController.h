@@ -1,8 +1,10 @@
 #pragma once
 
+#include "TourRehearsal.h"
 #include "TourSteps.h"
 
 #include <QObject>
+#include <QPointer>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
@@ -57,8 +59,11 @@ public:
     // Configurações ("atalhos", "transmissao", "api"). O que o operador configurar lá vale para
     // o preset dele, não para o de treino, que some ao sair.
     Q_INVOKABLE void openLink(const QString &page);
-    // Desenvolvimento (--open=tour:<passo>, capturas): mostra um passo sem as ações dele.
+    // Desenvolvimento (--open=tour:<passo>, capturas): mostra um passo logo depois de start(),
+    // com as ações dos passos anteriores feitas pelo TourRehearsal (se houver) e a dele por fazer.
     Q_INVOKABLE void showStep(int step);
+    // Opcional (sem ele, showStep só troca de passo, como nos testes do tour).
+    void setRehearsal(TourRehearsal *rehearsal) { m_rehearsal = rehearsal; }
 
     // O operador trocou de preset no meio do tour (tela de presets, modelo, link take://): o
     // novo fica e o treino termina antes de ele entrar (PresetsController::aboutToReplace).
@@ -85,6 +90,7 @@ private:
 
     TrainingSession *m_training = nullptr;
     TourProgress *m_progress = nullptr;
+    QPointer<TourRehearsal> m_rehearsal;
     int m_step = 0;
     bool m_active = false;
 };
