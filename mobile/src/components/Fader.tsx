@@ -80,7 +80,7 @@ export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: Fade
   const thumbStyle = useAnimatedStyle(() => ({ bottom: `${value.value}%` }));
   const changeByAccessibility = (delta: number) => {
     if (locked) return;
-    const next = Math.max(0, Math.min(100, displayValue + delta));
+    const next = Math.max(0, Math.min(100, displayValue + delta * 2));
     value.value = next;
     setDisplayValue(next);
     limiter.current?.finish(next);
@@ -110,9 +110,10 @@ export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: Fade
           <Animated.View
             accessible
             accessibilityRole="adjustable"
+            accessibilityState={{ disabled: locked }}
             accessibilityLabel={ptBR.audio.channelAccessible(channel.name, displayValue, ptBR.audio.db(channel.volumeDb), channel.muted)}
             accessibilityValue={{ min: 0, max: 100, now: displayValue, text: channel.muted ? ptBR.audio.muteStatus : ptBR.audio.db(channel.volumeDb) }}
-            accessibilityActions={[{ name: 'increment', label: ptBR.audio.db(1) }, { name: 'decrement', label: ptBR.audio.db(-1) }]}
+            accessibilityActions={[{ name: 'increment', label: ptBR.audio.db(2) }, { name: 'decrement', label: ptBR.audio.db(-2) }]}
             onAccessibilityAction={(event) => changeByAccessibility(event.nativeEvent.actionName === 'increment' ? 1 : -1)}
             style={[styles.track, locked && styles.trackLocked]}
           >
@@ -161,7 +162,7 @@ const styles = StyleSheet.create({
   dbValue: { color: colors.text, fontFamily: typography.mono, fontSize: 11, minWidth: 40, textAlign: 'right' },
   mutedText: { color: colors.danger },
   scaleLabel: { color: colors.textTertiary, fontFamily: typography.mono, fontSize: 9 },
-  track: { width: 34, height: TRACK_HEIGHT, justifyContent: 'flex-end', alignItems: 'center' },
+  track: { width: 44, height: TRACK_HEIGHT, justifyContent: 'flex-end', alignItems: 'center' },
   trackLocked: { opacity: 0.62 },
   trackBase: { position: 'absolute', top: 0, bottom: 0, width: 8, borderRadius: radius.pill, backgroundColor: colors.faderTrack },
   trackFill: { position: 'absolute', bottom: 0, width: 8, borderRadius: radius.pill, backgroundColor: colors.accent },

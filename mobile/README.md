@@ -51,18 +51,20 @@ npx eslint .
 npx jest
 ```
 
-Os testes do cliente WebSocket usam sockets falsos e não acessam a rede. Os testes do reducer, do parser do QR e do limitador de fader também são locais.
+Os testes do cliente WebSocket e do store usam sockets falsos. A verificação da prévia usa `fetch` falso; os testes do reducer, do parser do QR e do limitador de fader também são locais.
 
 ## Estrutura
 
 - `app/`: abas e rotas do Expo Router.
-- `src/api/`: protocolo WebSocket, cliente, reconexão e reducer sem React.
+- `src/api/`: protocolo WebSocket, cliente, registro de pedidos, heartbeat, política de reconexão,
+  códigos de fechamento, reducer e detecção da prévia HTTP sem React.
 - `src/store/`: ligação entre cliente e telas com Zustand.
 - `src/discovery/`: descoberta mDNS e implementação vazia de fallback.
 - `src/pairing/`: parser e validação dos links `take://pair`.
 - `src/storage/`: tokens por computador no SecureStore e lista dos Takes usados.
-- `src/components/`: botões, quadros, badges, fader, ícones SVG e estrutura de tela.
-- `src/screens/`: Inputs, Áudio, Hinário e Conexão.
+- `src/components/`: botões, cartões de input, quadros, badges, fader, ícones SVG e estrutura de tela.
+- `src/screens/`: Inputs, Áudio, Hinário, conexão dividida por forma de acesso e polling da prévia
+  enquanto a tela está focada.
 - `src/theme/`: paleta, tipografia, raios e espaçamentos do tema escuro.
 - `src/i18n/pt-BR.ts`: textos apresentados pelo app em um único módulo.
 - `docs/PEDIDOS-AO-TAKE.md`: extensões necessárias no Take e formatos sugeridos.

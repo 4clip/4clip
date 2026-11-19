@@ -1,17 +1,22 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import type { TakeInput } from '../api/protocol';
+import type { SnapshotSource } from '../api/SnapshotSource';
 import { ptBR } from '../i18n/pt-BR';
 import { Icon, type IconName } from './Icon';
 import { colors, radius, typography } from '../theme/tokens';
 
-export interface SnapshotSource {
-  getSnapshot(inputId: number): Promise<string | null>;
-}
-
 export class EmptySnapshotSource implements SnapshotSource {
+  async connect(): Promise<boolean> {
+    return false;
+  }
+
   async getSnapshot(): Promise<null> {
     return null;
   }
+
+  startPolling(): () => void { return () => undefined }
+  stopPolling(): void {}
+  disconnect(): void {}
 }
 
 interface PreviewFrameProps {
@@ -19,6 +24,7 @@ interface PreviewFrameProps {
   mode: 'preview' | 'program';
   overlays?: number[];
   ftb?: boolean;
+  snapshotUri?: string;
 }
 
 const kindPresentation: Record<string, { icon: IconName; background: string }> = {
@@ -34,14 +40,19 @@ const kindPresentation: Record<string, { icon: IconName; background: string }> =
   browser: { icon: 'screen', background: colors.videoOther },
 };
 
-export function PreviewFrame({ input, mode, overlays = [], ftb = false }: PreviewFrameProps) {
+export function PreviewFrame({ input, mode, overlays = [], ftb = false, snapshotUri }: PreviewFrameProps) {
   const accent = mode === 'program' ? colors.live : colors.preview;
   const presentation = input ? kindPresentation[input.kind] ?? kindPresentation.plugin : kindPresentation.plugin;
   return (
     <View style={styles.container} accessibilityLabel={`${mode === 'program' ? ptBR.common.program : ptBR.common.preview}: ${input?.name ?? (mode === 'program' ? ptBR.inputs.programEmpty : ptBR.inputs.previewEmpty)}`}>
+      <View style={styles.frameLabelRow}>
+        <View style={[styles.modeDot, { backgroundColor: accent }]} />
+        <Text style={styles.modeLabel}>{mode === 'program' ? ptBR.common.program : ptBR.common.preview}</Text>
+      </View>
       <View style={[styles.frame, { borderColor: accent, backgroundColor: input ? presentation.background : colors.surfaceRaised }]}>
-        {input ? <Icon name={presentation.icon} size={25} color={colors.textButton} /> : null}
-        <Text numberOfLines={2} style={styles.frameLabel}>{input?.name ?? (mode === 'program' ? ptBR.inputs.programEmpty : ptBR.inputs.previewEmpty)}</Text>
+        {snapshotUri && input ? <Image source={{ uri: snapshotUri }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}
+        {!snapshotUri && input ? <Icon name={presentation.icon} size={25} color={colors.textButton} /> : null}
+        {!snapshotUri ? <Text numberOfLines={2} style={styles.frameLabel}>{input?.name ?? (mode === 'program' ? ptBR.inputs.programEmpty : ptBR.inputs.previewEmpty)}</Text> : null}
         {mode === 'program' && overlays.length > 0 ? (
           <View style={styles.overlays}>
             {overlays.map((number) => <Text key={number} style={styles.overlayTag}>{ptBR.inputs.overlayLabel(number, null)}</Text>)}
@@ -58,6 +69,9 @@ export function PreviewFrame({ input, mode, overlays = [], ftb = false }: Previe
 
 const styles = StyleSheet.create({
   container: { flex: 1, minWidth: 0, gap: 6 },
+  frameLabelRow: { minHeight: 18, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  modeDot: { width: 8, height: 8, borderRadius: 4 },
+  modeLabel: { color: colors.textSecondary, fontFamily: typography.bold, fontSize: 11, letterSpacing: 1.1 },
   frame: {
     aspectRatio: 16 / 9,
     borderWidth: 2,

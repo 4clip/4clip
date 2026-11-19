@@ -16,6 +16,7 @@ export type IconName =
   | 'close'
   | 'chevron'
   | 'forward'
+  | 'back'
   | 'cut'
   | 'fade'
   | 'lock'
@@ -70,6 +71,8 @@ export function Icon({ name, size = 20, color = colors.text }: IconProps) {
       return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...common}><Path d="m9 5 7 7-7 7" /></Svg>;
     case 'forward':
       return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...common}><Path d="M5 12h14m-6-6 6 6-6 6" /></Svg>;
+    case 'back':
+      return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...common}><Path d="M19 12H5m6 6-6-6 6-6" /></Svg>;
     case 'cut':
       return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...common}><Circle cx="6" cy="6" r="3" /><Circle cx="6" cy="18" r="3" /><Path d="m8.1 8.1 11.8 11.8M14.8 9.2l5.1-5.1M8.1 15.9l3-3" /></Svg>;
     case 'fade':
