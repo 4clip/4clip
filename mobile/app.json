@@ -3,6 +3,7 @@
     "name": "Take Remoto",
     "slug": "take-remoto",
     "version": "1.0.0",
+    "icon": "./assets/icon.png",
     "scheme": "take",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -20,21 +21,56 @@
       ],
       "expo-secure-store",
       "expo-font",
-      "expo-splash-screen"
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B0C0F"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": ["pt-BR", "en"],
+            "android": ["pt-BR", "en"]
+          }
+        }
+      ]
     ],
     "ios": {
+      "bundleIdentifier": "app.take.remoto",
       "supportsTablet": false,
       "infoPlist": {
         "NSLocalNetworkUsageDescription": "O Take Remoto procura e controla computadores Take na mesma rede local.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        },
         "NSBonjourServices": [
           "_take._tcp"
         ]
       }
     },
     "android": {
+      "package": "app.take.remoto",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B0C0F"
+      },
       "permissions": [
         "INTERNET",
         "ACCESS_NETWORK_STATE",
+        "ACCESS_WIFI_STATE",
         "CHANGE_WIFI_MULTICAST_STATE"
       ]
     },
