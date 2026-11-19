@@ -41,6 +41,7 @@ private:
     FakeEngine *engine = nullptr;
     bool benchmarking = false; // teste de desempenho rodando
     InputModel *inputs = nullptr;
+    TransitionsController *transitions = nullptr;
     SwitcherController *switcher = nullptr;
     OverlayController *overlays = nullptr;
     MemorySecretStore secrets;
@@ -110,7 +111,8 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(current.inputs);
-        switcher = new SwitcherController(engine, inputs, this);
+        transitions = new TransitionsController(this);
+        switcher = new SwitcherController(engine, inputs, transitions, this);
         switcher->reset(current.program, current.preview);
         overlays = new OverlayController(engine, inputs, this);
         overlays->reset(current.overlays);
@@ -169,6 +171,20 @@ private slots:
         switcher->cutDirect(9);
         QCOMPARE(last(QStringLiteral("input.program")).data.value(QStringLiteral("transition")).toString(),
             QStringLiteral("cut"));
+    }
+
+    void numberedButtonsKeepTheKindAndSendTheName()
+    {
+        transitions->setButton(0, TransitionSpec::of(TransitionKind::Stinger, 900)); // vira "Stinger 1"
+        switcher->runTransition(QStringLiteral("Stinger 2"));
+        engine->finish();
+        const QJsonObject program = last(QStringLiteral("input.program")).data;
+        QCOMPARE(program.value(QStringLiteral("transition")).toString(), QStringLiteral("stinger"));
+        QCOMPARE(program.value(QStringLiteral("transition_name")).toString(), QStringLiteral("Stinger 2"));
+        QCOMPARE(program.value(QStringLiteral("duration_ms")).toInt(), 1200);
+        switcher->cut();
+        QCOMPARE(last(QStringLiteral("input.program")).data.value(QStringLiteral("transition_name")).toString(),
+            QStringLiteral("Cut"));
     }
 
     void renamingTheProgramInputIsNotAnEvent()

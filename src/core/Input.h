@@ -6,11 +6,14 @@
 #include "InputKind.h"
 #include "InputLayer.h"
 #include "Placement.h"
+#include "Transition.h"
 #include "Trigger.h"
 
 #include <QString>
 #include <QStringList>
 #include <QVariantMap>
+
+#include <optional>
 
 namespace take {
 
@@ -48,6 +51,10 @@ struct Input
     InputAudio audio;         // Áudio: ganho, atraso, efeitos
     QList<InputLayer> layers; // Camadas: outros inputs por cima deste
     QList<Trigger> triggers;  // Gatilhos: ações ao entrar ou sair do ar
+
+    // Transição própria ao entrar no ar por Quick Play (e pelo duplo clique), como no vMix.
+    // Vazio: usa a padrão (o primeiro botão de transição).
+    std::optional<TransitionSpec> transition;
 };
 
 } // namespace take

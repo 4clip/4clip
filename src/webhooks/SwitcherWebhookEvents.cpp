@@ -70,17 +70,16 @@ void SwitcherWebhookEvents::onProgram(InputId current)
 }
 
 // Quando o program muda, lastTransition já é a que o levou ao ar ("Cut" no CUT e no cutDirect).
-// Na T-bar, duration_ms é a duração configurada da transição; o tempo real foi a mão do operador.
+// transition é o tipo ("fade", "stinger"...: valores fixos para quem filtra) e transition_name o
+// nome do botão ("Stinger 2"; o tipo quando veio da transição própria do input). duration_ms é a
+// configurada: na T-bar o tempo real foi a mão do operador, e no Stinger ele vem do vídeo.
 QJsonObject SwitcherWebhookEvents::programData(InputId current, InputId previous) const
 {
-    const QString transition = m_switcher->lastTransition();
-    int durationMs = 0;
-    for (const SwitcherController::Transition &known : m_switcher->transitions()) {
-        if (known.name == transition)
-            durationMs = known.durationMs;
-    }
+    const TransitionSpec &spec = m_switcher->lastTransitionSpec();
     return {{InputKey, describe(current)}, {QStringLiteral("previous"), describe(previous)},
-        {QStringLiteral("transition"), transition.toLower()}, {QStringLiteral("duration_ms"), durationMs}};
+        {QStringLiteral("transition"), Transitions::kindName(spec.kind).toLower()},
+        {QStringLiteral("transition_name"), m_switcher->lastTransition()},
+        {QStringLiteral("duration_ms"), spec.durationMs}};
 }
 
 void SwitcherWebhookEvents::onPreview(InputId current)

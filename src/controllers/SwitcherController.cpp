@@ -3,26 +3,30 @@
 #include "InputModel.h"
 #include "Logging.h"
 
-#include <QVariantMap>
 
 #include <algorithm>
 
 namespace take {
 
-SwitcherController::SwitcherController(Engine *engine, const InputModel *inputs, QObject *parent)
+SwitcherController::SwitcherController(Engine *engine, const InputModel *inputs, TransitionsController *transitions,
+                                       QObject *parent)
     : QObject(parent)
     , m_engine(engine)
     , m_inputs(inputs)
-    , m_transitions{
-          {QStringLiteral("Fade"), TransitionKind::Fade, 500},
-          {QStringLiteral("Merge"), TransitionKind::Merge, 1000},
-          {QStringLiteral("Wipe"), TransitionKind::Wipe, 800},
-          {QStringLiteral("Stinger"), TransitionKind::Stinger, 1200},
-      }
-    , m_lastTransition(m_transitions.constFirst().name)
+    , m_transitions(transitions)
 {
     Q_ASSERT(engine);
     Q_ASSERT(inputs);
+    Q_ASSERT(transitions);
+    m_last = buttonChoice(0);
+
+    connect(transitions, &TransitionsController::buttonsChanged, this, &SwitcherController::onButtonsChanged);
+    connect(this, &SwitcherController::previewIdChanged, this, &SwitcherController::refreshQuickPlayTransition);
+    connect(this, &SwitcherController::transitionsChanged, this, &SwitcherController::refreshQuickPlayTransition);
+    // A transição própria do input em preview pode mudar nas propriedades dele.
+    connect(inputs, &InputModel::dataChanged, this, &SwitcherController::refreshQuickPlayTransition);
+    connect(inputs, &InputModel::modelReset, this, &SwitcherController::refreshQuickPlayTransition);
+    refreshQuickPlayTransition();
 
     connect(engine, &Engine::transitionProgress, this, [this](double position) {
         // Na T-bar a posição vem do operador; o eco do motor é ignorado.
@@ -77,19 +81,18 @@ void SwitcherController::selectPreview(int inputId)
 
 void SwitcherController::cut()
 {
-    begin({QStringLiteral("Cut"), TransitionKind::Cut, 0}, Drive::Automatic);
+    begin({Transitions::kindName(TransitionKind::Cut), TransitionSpec::cut()}, Drive::Automatic);
 }
 
 void SwitcherController::quickPlay()
 {
-    // Como no vMix: Quick Play usa a transição padrão (a primeira da lista).
-    begin(m_transitions.constFirst(), Drive::Automatic);
+    begin(quickPlayChoice(), Drive::Automatic);
 }
 
 void SwitcherController::runTransition(const QString &name)
 {
-    if (const Transition *transition = transitionNamed(name))
-        begin(*transition, Drive::Automatic);
+    if (const auto index = m_transitions->indexNamed(name))
+        begin(buttonChoice(*index), Drive::Automatic);
     else
         qCWarning(lcSwitcher) << "Transição desconhecida:" << name;
 }
@@ -111,7 +114,7 @@ void SwitcherController::cutDirect(int inputId)
     m_programId = inputId;
     m_engine->setProgramSource(inputId);
     // Antes de avisar o program: quem ouve programIdChanged lê a transição que o levou ao ar.
-    setLastTransition(QStringLiteral("Cut"));
+    setLast({Transitions::kindName(TransitionKind::Cut), TransitionSpec::cut()});
     emit programIdChanged();
 }
 
@@ -151,16 +154,14 @@ void SwitcherController::setTBar(double position)
     if (!m_transitioning) {
         if (position <= 0.0)
             return;
-        // A T-bar usa a última transição com duração; depois de um Cut, usa a padrão.
-        const Transition *transition = transitionNamed(m_lastTransition);
-        begin(transition ? *transition : m_transitions.constFirst(), Drive::Manual);
+        begin(tbarChoice(), Drive::Manual);
     }
 
     // Uma transição automática em andamento não é controlada pela T-bar.
     if (m_drive != Drive::Manual)
         return;
 
-    m_engine->setTransitionPosition(m_activeKind, position);
+    m_engine->setTransitionPosition(m_active, position);
     setPosition(position);
     if (position >= 1.0)
         completeManual();
@@ -172,7 +173,7 @@ void SwitcherController::completeManual()
     if (!m_transitioning || m_drive != Drive::Manual)
         return;
     if (m_transitionPosition < 1.0)
-        m_engine->setTransitionPosition(m_activeKind, 1.0);
+        m_engine->setTransitionPosition(m_active, 1.0);
     m_tbar.flip();
     finish();
 }
@@ -183,7 +184,7 @@ void SwitcherController::cancelManual()
     if (!m_transitioning || m_drive != Drive::Manual)
         return;
     if (m_transitionPosition > 0.0)
-        m_engine->setTransitionPosition(m_activeKind, 0.0);
+        m_engine->setTransitionPosition(m_active, 0.0);
     m_engine->setProgramSource(m_programId);
     m_transitioning = false;
     m_drive = Drive::Automatic;
@@ -201,27 +202,32 @@ void SwitcherController::toggleFadeToBlack()
     emit fadeToBlackChanged();
 }
 
-QVariantList SwitcherController::transitionsForQml() const
+SwitcherController::Choice SwitcherController::buttonChoice(int index) const
 {
-    QVariantList result;
-    result.reserve(m_transitions.size());
-    for (const Transition &transition : m_transitions) {
-        result.append(QVariantMap{
-            {QStringLiteral("name"), transition.name},
-            {QStringLiteral("durationMs"), transition.durationMs},
-        });
-    }
-    return result;
+    return {m_transitions->nameAt(index), m_transitions->button(index), index};
 }
 
-const SwitcherController::Transition *SwitcherController::transitionNamed(const QString &name) const
+// Como no vMix: a transição própria do input que vai entrar; senão, a padrão (o 1º botão).
+SwitcherController::Choice SwitcherController::quickPlayChoice() const
 {
-    const auto it = std::find_if(m_transitions.cbegin(), m_transitions.cend(),
-                                 [&name](const Transition &transition) { return transition.name == name; });
-    return it != m_transitions.cend() ? &*it : nullptr;
+    const Input *incoming = m_inputs->find(m_previewId);
+    if (incoming && incoming->transition)
+        return {Transitions::kindName(incoming->transition->kind), *incoming->transition};
+    return buttonChoice(0);
 }
 
-void SwitcherController::begin(const Transition &transition, Drive drive)
+// A última transição com duração, com a configuração atual do botão dela; depois de um Cut,
+// a padrão.
+SwitcherController::Choice SwitcherController::tbarChoice() const
+{
+    if (m_last.button != NoButton)
+        return buttonChoice(m_last.button);
+    if (m_last.spec.kind != TransitionKind::Cut)
+        return m_last;
+    return buttonChoice(0);
+}
+
+void SwitcherController::begin(const Choice &choice, Drive drive)
 {
     // T-bar parada no meio: CUT, Quick Play ou outra transição completam a troca.
     if (m_transitioning && m_drive == Drive::Manual && drive == Drive::Automatic) {
@@ -231,19 +237,19 @@ void SwitcherController::begin(const Transition &transition, Drive drive)
     if (m_transitioning || m_previewId == NoInput)
         return;
 
-    qCDebug(lcSwitcher) << "Transição" << transition.name << "de" << m_programId << "para" << m_previewId;
+    qCDebug(lcSwitcher) << "Transição" << choice.name << "de" << m_programId << "para" << m_previewId;
 
     m_incomingId = m_previewId;
-    m_activeKind = transition.kind;
+    m_active = m_transitions->forAir(choice.spec);
     m_drive = drive;
     m_transitioning = true;
     m_transitionPosition = 0.0;
     emit transitioningChanged();
     emit transitionPositionChanged();
-    setLastTransition(transition.name);
+    setLast(choice);
 
     if (drive == Drive::Automatic)
-        m_engine->startTransition(transition.kind, transition.durationMs);
+        m_engine->startTransition(m_active);
 }
 
 void SwitcherController::finish()
@@ -279,12 +285,34 @@ void SwitcherController::setPosition(double position)
         emit tbarHandleChanged();
 }
 
-void SwitcherController::setLastTransition(const QString &name)
+void SwitcherController::setLast(const Choice &choice)
 {
-    if (m_lastTransition == name)
+    const bool renamed = m_last.name != choice.name;
+    m_last = choice;
+    if (renamed)
+        emit lastTransitionChanged();
+}
+
+// Um botão mudou: a última transição que veio dele passa a ter o nome e a configuração novos.
+void SwitcherController::onButtonsChanged()
+{
+    if (m_last.button != NoButton)
+        setLast(buttonChoice(m_last.button));
+    emit transitionsChanged();
+}
+
+void SwitcherController::refreshQuickPlayTransition()
+{
+    const Choice choice = quickPlayChoice();
+    const QVariantMap shown{
+        {QStringLiteral("name"), choice.name},
+        {QStringLiteral("kind"), Transitions::kindName(choice.spec.kind)},
+        {QStringLiteral("durationMs"), choice.spec.durationMs},
+    };
+    if (shown == m_quickPlayShown)
         return;
-    m_lastTransition = name;
-    emit lastTransitionChanged();
+    m_quickPlayShown = shown;
+    emit quickPlayTransitionChanged();
 }
 
 } // namespace take

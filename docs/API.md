@@ -176,7 +176,13 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
         {"bus": "A", "name": "Retorno do palco", "active": true},
         {"bus": "B", "name": "", "active": false}
       ]
-    }
+    },
+    "transitions": [
+      {"number": 1, "name": "Fade", "kind": "Fade", "durationMs": 500},
+      {"number": 2, "name": "Stinger 1", "kind": "Stinger", "durationMs": 1200},
+      {"number": 3, "name": "Wipe", "kind": "Wipe", "durationMs": 800},
+      {"number": 4, "name": "Stinger 2", "kind": "Stinger", "durationMs": 1200}
+    ]
   }
 }
 ```
@@ -193,6 +199,11 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   marcado e só vale quando for ativado. O Master não tem envio. Os medidores não aparecem.
 - `multiCorder`: o MultiCorder (um arquivo por input) está gravando. `replay`: o replay está
   guardando os últimos segundos do program (dá para usar `SaveReplay`).
+- `transitions`: os 4 botões de transição do painel (Configurações › Transições), na ordem.
+  `number` 1 é a transição padrão (a do Quick Play). `name` é o que `Transition` e os atalhos
+  aceitam: o nome do tipo, numerado quando dois botões têm o mesmo tipo. `kind`: `Cut`, `Fade`,
+  `Merge`, `Wipe` ou `Stinger`. `durationMs` é 0 no Cut; no Stinger é a configurada (a duração
+  real vem do vídeo; sem o vídeo, o Stinger roda como Fade com essa duração).
 
 ### 4. Eventos
 
@@ -215,6 +226,7 @@ permissão `read`):
 | `replay` | `{"active": true \| false}`: o replay começou ou parou de guardar os últimos segundos |
 | `inputs` | `{"inputs": [{"id", "number", "name", "kind"}]}`: a lista mudou (input novo, removido, renomeado, reordenado) |
 | `audio` | o mesmo `audio` do `state`: mudou volume, mudo, nome ou envio de um canal, ou um bus foi ligado, desligado ou renomeado (nunca pelos medidores) |
+| `transitions` | `{"transitions": [...]}`, o mesmo do `state`: um botão de transição mudou de tipo ou de duração |
 
 Gravar, transmitir, o MultiCorder e o replay mudam quando o motor confirma, não no instante do
 pedido.
@@ -361,7 +373,11 @@ program por engano.
 | `Cut` | `input` (opcional) | `inputs` | Corte seco do preview para o program. Com `input`, ele vai ao preview antes. |
 | `Fade` | `input` (opcional) | `inputs` | O mesmo que `QuickPlay`. |
 | `QuickPlay` | `input` (opcional) | `inputs` | Leva o preview ao ar com a transição padrão. Com `input`, ele vai ao preview antes. |
-| `Transition` | `transition` (Fade, Merge, Wipe, Stinger), `input` (opcional) | `inputs` | Leva o preview ao ar com a transição pedida. |
+| `Transition` | `transition` (nome do botão), `input` (opcional) | `inputs` | Leva o preview ao ar com o botão de transição desse nome, sem diferenciar maiúsculas: `Fade`, `Wipe`, `Stinger 2`... (o `name` do `state`). Só o tipo (`Stinger`) vale o primeiro botão desse tipo. |
+| `Transition1` … `Transition4` | `input` (opcional) | `inputs` | Leva o preview ao ar com o 1º … 4º botão de transição. |
+| `Stinger1` … `Stinger4` | `input` (opcional) | `inputs` | Leva o preview ao ar com o 1º … 4º botão do tipo Stinger (falha se não houver). |
+| `SetTransitionEffect1` … `SetTransitionEffect4` | `value` (`Cut`, `Fade`, `Merge`, `Wipe`, `Stinger`) | `inputs` | Troca o tipo do botão. Os outros efeitos do vMix (Zoom, Fly...) falham. |
+| `SetTransitionDuration1` … `SetTransitionDuration4` | `value` (ms) | `inputs` | Troca a duração do botão, ajustada a 100–10000 ms. Num botão Cut, falha. |
 | `PreviewInput` | `input` | `inputs` | Põe o input no preview. |
 | `CutDirect` | `input` | `inputs` | Põe o input direto no program, sem mexer no preview. |
 | `OverlayInput1` … `OverlayInput4` | `input` (opcional; padrão: o do preview) | `inputs` | Liga o input no overlay; se ele já está lá, desliga. |
@@ -412,6 +428,14 @@ do Take.
 
 Durante uma transição automática, funções de transição e de troca de preview/program falham com
 "Aguarde: uma transição está em andamento." Tente de novo depois.
+
+**Transições.** Os 4 botões são os de Configurações › Transições e são gravados no preset:
+`SetTransitionEffect` e `SetTransitionDuration` mudam o preset aberto (ele fica "modificado").
+Um input com transição própria ("Transição ao entrar") usa ela em `QuickPlay`/`Fade`;
+`Transition`, `TransitionN` e `StingerN` sempre usam o botão pedido. O nome de um botão segue o
+tipo: se o botão "Merge" virar Stinger, `Transition&transition=Merge` passa a falhar. Um Stinger
+sem vídeo, ou com o vídeo apagado do disco, roda como Fade com a mesma duração (no segundo caso,
+o Take mostra um aviso ao operador).
 
 ## Abrir o Take por link
 
@@ -491,6 +515,8 @@ código 4011 (`SessionInvalidated`).
 | Cena do program / preview | O que está no ar / no preview. Sem nada, `sceneName` e `sceneUuid` vêm como texto vazio (`""`), não `null`: na especificação são String. O modo estúdio está sempre ligado. |
 | Ordem das cenas | Como no OBS, a lista vem de trás para frente: o último item é o primeiro input da grade. |
 | Entrada de áudio | Canal do mixer (`inputKind` `take_audio_channel`). O `inputUuid` vem da posição do canal: reordenar os canais muda o uuid. |
+| Transição | Um dos 4 botões de transição, com o mesmo nome (`Fade`, `Stinger 2`...). O `transitionUuid` vem do nome: acompanha o botão se ele mudar de lugar e muda se ele mudar de tipo. `transitionKind`: `cut_transition`, `fade_transition`, `take_merge_transition` (o Merge não existe no OBS), `wipe_transition`, `obs_stinger_transition`. |
+| Transição atual | O botão 1: a que o Quick Play e o `TriggerStudioModeTransition` usam (um input com transição própria usa a dele). |
 | Transmissão / gravação | As saídas do Take (as mesmas de **Transmitir** e **Gravar**). |
 
 ### Pedidos suportados
@@ -510,6 +536,11 @@ código 4011 (`SessionInvalidated`).
 | `SetCurrentProgramScene` | Inputs | Corta direto para o input (`CutDirect`). |
 | `SetCurrentPreviewScene` | Inputs | Põe o input no preview (`PreviewInput`). |
 | `TriggerStudioModeTransition` | Inputs | Transição do preview para o program (`QuickPlay`). |
+| `GetTransitionKindList` | Leitura | Os `transitionKind` que o Take tem. |
+| `GetSceneTransitionList` | Leitura | Os 4 botões e a transição atual (`currentSceneTransitionName`/`Uuid`/`Kind`). |
+| `GetCurrentSceneTransition` | Leitura | O botão 1. `transitionDuration` é `null` quando fixa (Cut; Stinger, cuja duração vem do vídeo). `transitionSettings` no formato do preset do Take (`wipeDirection` no Wipe; `video`, `cutPointUnit`, `cutPoint` e `audio` no Stinger) ou `null`. |
+| `SetCurrentSceneTransition` | Inputs | Por `transitionName` (ou `transitionUuid`): o botão pedido **troca de lugar** com o botão 1 e passa a ser o do Quick Play; nenhum botão se perde. O preset fica modificado. |
+| `SetCurrentSceneTransitionDuration` | Inputs | Duração do botão 1: `transitionDuration` de 50 a 20000 ms (faixa do OBS; fora: 402), ajustada a 100–10000. Num Cut ou Stinger: **604**. |
 | `StartStream` / `StopStream` / `ToggleStream` | Transmissão | Liga e desliga a transmissão. |
 | `StartRecord` / `StopRecord` / `ToggleRecord` | Transmissão | Liga e desliga a gravação (`StopRecord` traz `outputPath` quando o Take sabe o arquivo). |
 | `GetStreamStatus` / `GetRecordStatus` | Leitura | `outputActive`, `outputDuration` (ms) e `outputTimecode`; na gravação, `outputPaused: false` (o Take não pausa). Bytes e reconexão ficam de fora. |
@@ -546,6 +577,8 @@ a inscrição.
 | `RecordStateChanged` | Outputs (`1 << 6`) | Gravação ligou ou desligou (com `outputPath` quando há). |
 | `InputMuteStateChanged` | Inputs (`1 << 3`) | Mudo de um canal mudou. |
 | `InputVolumeChanged` | Inputs (`1 << 3`) | Volume de um canal mudou. |
+| `CurrentSceneTransitionChanged` | Transitions (`1 << 4`) | O botão 1 virou outra transição (outro tipo, ou `SetCurrentSceneTransition`). |
+| `CurrentSceneTransitionDurationChanged` | Transitions (`1 << 4`) | A duração do botão 1 mudou (não sai quando ela é fixa). |
 
 Os níveis medidos (`InputVolumeMeters`, de alto volume) não existem no Take.
 

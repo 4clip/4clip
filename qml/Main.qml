@@ -107,6 +107,7 @@ ApplicationWindow {
                     SplitView.fillWidth: true
                     SplitView.minimumWidth: 640
                     onWantedHeightChanged: verticalSplit.applyTop()
+                    onTransitionSettingsRequested: settings.openAt("transicoes")
                 }
 
                 AudioMixer {
@@ -227,6 +228,7 @@ ApplicationWindow {
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
     //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
+    //   --open=transicoes:<1-4> (Configurações › Transições com esse botão em edição)
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
     //   --open=webhook-edit:<id> (o mesmo, com o diálogo Editar do webhook)
     //   --open=api-token:<nome> (cria um token extra da API)   --open=api-pairing (gera um código de pareamento)
@@ -261,6 +263,8 @@ ApplicationWindow {
                 settings.openWebhookNew()
             else if (argument.startsWith("--open=webhook-edit:"))
                 settings.openWebhookEdit(argument.split(":")[1])
+            else if (argument.startsWith("--open=transicoes:"))
+                settings.openTransitions(parseInt(argument.split(":")[1]) - 1) // botão 1–4 em edição
             else if (argument === "--open=settings:abas")
                 settings.openTabs(App.currentGroup) // o mesmo caminho do duplo clique numa aba
             else if (argument === "--open=api-pairing")

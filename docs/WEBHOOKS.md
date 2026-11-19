@@ -39,6 +39,7 @@ O método é `POST` ou `PUT` (escolha no cadastro). O corpo:
     "input": { "id": 4, "number": 1, "name": "Câmera Púlpito", "type": "camera" },
     "previous": { "id": 7, "number": 2, "name": "Câmera Geral", "type": "camera" },
     "transition": "fade",
+    "transition_name": "Fade",
     "duration_ms": 500
   }
 }
@@ -68,7 +69,7 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `recording.stopped` | A gravação terminou. | `file`, `duration_s`, `size_mb` (do primeiro arquivo, se existir) |
 | `recording.uploaded` | Um arquivo de gravação chegou à nuvem e foi conferido (program, ISO do MultiCorder ou replay salvo, conforme as regras de envio). | `file`, `kind` (`program`, `iso`, `replay`), `preset`, `size_bytes`, `size_mb`, `provider` (`s3`, `drive`); no S3 `bucket` e `key`; no Drive `folder`, `file_id` e `link` |
 | `recording.upload_failed` | O envio de um arquivo desistiu (credencial recusada, arquivo sumiu, tentativas automáticas esgotadas). "Tentar de novo" na fila envia outra vez. | `file`, `kind`, `preset`, `size_bytes`, `size_mb`, `provider`, `error` (no idioma do Take) |
-| `input.program` | Um input foi para o program (Cut, transição, atalho, API). | `input`, `previous`, `transition` (`cut`, `fade`, `merge`, `wipe`, `stinger`), `duration_ms` (0 no Cut; na T-bar, a duração configurada da transição) |
+| `input.program` | Um input foi para o program (Cut, transição, atalho, API). | `input`, `previous`, `transition` (o tipo: `cut`, `fade`, `merge`, `wipe`, `stinger`), `transition_name` (o nome do botão de transição, como no painel e na API: `Fade`, `Stinger 2`...; `Cut` no corte; o tipo quando veio da transição própria do input), `duration_ms` (a duração configurada: 0 no Cut; na T-bar o tempo real foi a mão do operador; no Stinger, o real vem do vídeo) |
 | `input.preview` | Um input foi para o preview. | `input` |
 | `input.added` | Um input foi criado. | `input` |
 | `input.removed` | Um input foi apagado. | `input` (como era) |

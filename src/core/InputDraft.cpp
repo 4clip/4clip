@@ -25,6 +25,7 @@ const QString PlacementKey = QStringLiteral("placement");
 const QString AudioKey = QStringLiteral("audio");
 const QString LayersKey = QStringLiteral("layers");
 const QString TriggersKey = QStringLiteral("triggers");
+const QString TransitionKey = QStringLiteral("transition");
 
 QString tr(const char *text)
 {
@@ -127,6 +128,7 @@ Input toInput(const QVariantMap &draft, InputId id)
     input.audio = InputAudio::fromMap(draft.value(AudioKey).toMap());
     input.layers = InputLayer::fromList(draft.value(LayersKey).toList());
     input.triggers = Trigger::fromList(draft.value(TriggersKey).toList());
+    input.transition = Transitions::optionalFromMap(draft.value(TransitionKey).toMap());
     return input;
 }
 
@@ -148,6 +150,7 @@ QVariantMap fromInput(const Input &input)
         {AudioKey, input.audio.toMap()},
         {LayersKey, InputLayer::toList(input.layers)},
         {TriggersKey, Trigger::toList(input.triggers)},
+        {TransitionKey, Transitions::optionalToMap(input.transition)},
     };
 }
 

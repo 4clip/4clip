@@ -34,7 +34,7 @@ public:
 
     ~ObsWsTestRig() { delete server; }
 
-    ApiTargets targets() const { return {api.inputs, api.switcher, api.overlays, api.output, api.media}; }
+    ApiTargets targets() const { return api.apiTargets(); }
 
     // Conecta e devolve o cliente; o Hello fica em `hello`.
     QWebSocket *connectClient(QJsonObject *hello = nullptr)

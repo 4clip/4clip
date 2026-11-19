@@ -12,6 +12,8 @@ function(take_add_test name)
 endfunction()
 
 take_add_test(tst_switchercontroller)
+take_add_test(tst_transitionscontroller)
+take_add_test(tst_transitions)
 take_add_test(tst_shortcutcontroller)
 take_add_test(tst_midimessage)
 take_add_test(tst_midicontroller)
@@ -51,6 +53,7 @@ take_add_test(tst_audiovideosettings)
 take_add_test(tst_audiobuses)
 take_add_test(tst_audiooutputs)
 take_add_test(tst_apiaudio)
+take_add_test(tst_apitransitions)
 take_add_test(tst_apppreferences)
 take_add_test(tst_themepreference)
 take_add_test(tst_apifunctions)
@@ -139,6 +142,16 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obsperformance)
     add_test(NAME tst_obsperformance COMMAND tst_obsperformance)
     set_tests_properties(tst_obsperformance PROPERTIES TIMEOUT 90 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Transições com a libobs de verdade: Wipe com direção, Merge, Stinger (vídeo com alfa feito
+    # pelo ffmpeg no próprio teste; sem ffmpeg esses casos pulam) e a queda para Fade.
+    qt_add_executable(tst_obstransitions MACOSX_BUNDLE tst_obstransitions.cpp)
+    target_link_libraries(tst_obstransitions PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obstransitions)
+    take_bundle_libobs(tst_obstransitions)
+    add_test(NAME tst_obstransitions COMMAND tst_obstransitions)
+    set_tests_properties(tst_obstransitions PROPERTIES TIMEOUT 120 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     foreach(helper IN LISTS TAKE_OBS_HELPERS)

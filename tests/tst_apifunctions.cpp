@@ -67,7 +67,7 @@ private slots:
         inputs = new InputModel(this);
         const Project demo = makeDemoProject();
         inputs->setInputs(demo.inputs);
-        switcher = new SwitcherController(engine, inputs, this);
+        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         switcher->reset(demo.program, demo.preview);
         overlays = new OverlayController(engine, inputs, this);
         streaming = new StreamingController(&secrets, this);
@@ -154,7 +154,7 @@ private slots:
     {
         for (const QString &name : {QStringLiteral("Fade"), QStringLiteral("QuickPlay")}) {
             QVERIFY(runWithInput(name, QStringLiteral("Câmera Coral")).ok);
-            QCOMPARE(engine->startedTransitions.constLast().first, TransitionKind::Fade);
+            QCOMPARE(engine->startedTransitions.constLast().kind, TransitionKind::Fade);
             engine->finish();
             QCOMPARE(switcher->programId(), 3);
             QVERIFY(runWithInput(QStringLiteral("CutDirect"), QStringLiteral("1")).ok);
@@ -164,7 +164,7 @@ private slots:
     void transitionByNameIgnoresCase()
     {
         QVERIFY(run(QStringLiteral("Transition"), {{QStringLiteral("transition"), QStringLiteral("wipe")}}).ok);
-        QCOMPARE(engine->startedTransitions.constLast().first, TransitionKind::Wipe);
+        QCOMPARE(engine->startedTransitions.constLast().kind, TransitionKind::Wipe);
         engine->finish();
         QCOMPARE(switcher->programId(), 4);
     }

@@ -6,6 +6,7 @@
 #include "ObsWsAudioRequests.h"
 #include "ObsWsCodes.h"
 #include "ObsWsSceneRequests.h"
+#include "ObsWsTransitionRequests.h"
 #include "OutputController.h"
 #include "SwitcherController.h"
 
@@ -28,6 +29,8 @@ ObsWsEvents::ObsWsEvents(ApiState *state, ApiTargets targets, AudioModel *audio,
     , m_scenes(ObsWsSceneRequests::sceneList(*targets.inputs))
     , m_programId(targets.switcher->programId())
     , m_previewId(targets.switcher->previewId())
+    , m_transition(ObsWsTransitionRequests::currentFields(targets.transitions))
+    , m_transitionDuration(ObsWsTransitionRequests::currentDuration(targets.transitions))
 {
     connect(state, &ApiState::eventOccurred, this, &ObsWsEvents::translate);
     if (audio) {
@@ -50,6 +53,8 @@ void ObsWsEvents::translate(const QString &name, const QJsonObject &data)
         output(QStringLiteral("StreamStateChanged"), data);
     else if (name == QLatin1String("recording"))
         recording(data);
+    else if (name == QLatin1String("transitions"))
+        transitions();
 }
 
 // data: {input: {id, number, name} | null}. O ApiState também avisa quando o input no ar só foi
@@ -93,6 +98,19 @@ void ObsWsEvents::recording(const QJsonObject &data)
     if (!path.isEmpty())
         eventData.insert(QStringLiteral("outputPath"), path);
     emit occurred(ObsWs::EventSubscription::Outputs, QStringLiteral("RecordStateChanged"), eventData);
+}
+
+// O "transitions" do ApiState muda com qualquer botão; o OBS só avisa da transição atual (o botão 1).
+void ObsWsEvents::transitions()
+{
+    const QJsonObject current = ObsWsTransitionRequests::currentFields(m_targets.transitions);
+    if (current != std::exchange(m_transition, current))
+        emit occurred(ObsWs::EventSubscription::Transitions, QStringLiteral("CurrentSceneTransitionChanged"), current);
+    // Duração fixa (Cut, Stinger) é null: não há o que avisar.
+    const QJsonValue duration = ObsWsTransitionRequests::currentDuration(m_targets.transitions);
+    if (duration != std::exchange(m_transitionDuration, duration) && !duration.isNull())
+        emit occurred(ObsWs::EventSubscription::Transitions, QStringLiteral("CurrentSceneTransitionDurationChanged"),
+                      {{QStringLiteral("transitionDuration"), duration}});
 }
 
 void ObsWsEvents::audioChanged(int first, int last, const QList<int> &roles)

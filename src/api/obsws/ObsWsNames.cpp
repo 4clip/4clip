@@ -49,6 +49,14 @@ ObsWsNames ObsWsNames::scenes(const InputModel &inputs)
     return {names, keys};
 }
 
+ObsWsNames ObsWsNames::transitions(const QStringList &buttonNames)
+{
+    QStringList keys;
+    for (const QString &name : buttonNames)
+        keys.append(QStringLiteral("transition:%1").arg(name));
+    return {buttonNames, keys};
+}
+
 ObsWsNames ObsWsNames::audioInputs(const AudioModel *audio)
 {
     QStringList names;

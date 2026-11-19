@@ -17,6 +17,7 @@ namespace take {
 namespace {
 
 constexpr int ProgressIntervalMs = 16;
+constexpr int TransitionWaitIntervalMs = 10; // o vídeo do stinger abrindo: confere a cada quadro
 constexpr int StatsIntervalMs = 1000;
 constexpr double UnknownGpu = -1.0;
 constexpr int ThumbnailIntervalMs = 100; // 10 quadros por segundo bastam para a grade
@@ -40,6 +41,8 @@ ObsEngine::ObsEngine(QObject *parent)
 {
     m_progressTimer.setInterval(ProgressIntervalMs);
     connect(&m_progressTimer, &QTimer::timeout, this, [this] { emit transitionProgress(m_obs->bus->position()); });
+    m_transitionWait.setInterval(TransitionWaitIntervalMs);
+    connect(&m_transitionWait, &QTimer::timeout, this, &ObsEngine::retryPendingTransition);
 
     m_statsTimer.setInterval(StatsIntervalMs);
     connect(&m_statsTimer, &QTimer::timeout, this, &ObsEngine::publishStats);
@@ -60,6 +63,7 @@ ObsEngine::~ObsEngine()
 {
     // Para os timers antes de soltar as peças que eles consultam.
     m_progressTimer.stop();
+    m_transitionWait.stop();
     m_statsTimer.stop();
     m_mediaTimer.stop();
     m_thumbnailTimer.stop();
@@ -77,9 +81,7 @@ bool ObsEngine::initialize(const Options &options, QString *error)
         [this](InputId input, int index, int count) { emit sequencePositionChanged(input, index, count); },
         [this](const QString &message) { emit errorOccurred(message); });
     // Callbacks da libobs chegam em outras threads: tudo volta para a thread do Qt.
-    m_obs->bus = std::make_unique<ObsProgramBus>(*m_obs->factory, m_format, [this] {
-        QMetaObject::invokeMethod(this, &ObsEngine::finishTransition, Qt::QueuedConnection);
-    });
+    createTransitions();
     m_obs->thumbnails = std::make_unique<ObsThumbnails>(ThumbnailSize);
     createAudio(options.audioSinks);
     createRecorder();
@@ -276,31 +278,6 @@ void ObsEngine::setPreviewSource(InputId input)
     m_obs->displays.setPreview(m_obs->scenes.sceneSource(input));
 }
 
-void ObsEngine::setProgramSource(InputId input)
-{
-    m_obs->bus->setProgram(m_obs->scenes.sceneSource(input));
-}
-
-void ObsEngine::startTransition(TransitionKind kind, int durationMs)
-{
-    // O destino é sempre o preview: o controlador já decidiu que a transição pode acontecer.
-    obs_source_t *destination = m_obs->scenes.sceneSource(m_preview);
-    const bool animated = kind != TransitionKind::Cut && durationMs > 0;
-
-    if (animated && m_obs->bus->startAuto(kind, durationMs, destination)) {
-        emit transitionProgress(0.0);
-        m_progressTimer.start();
-        return;
-    }
-    m_obs->bus->setProgram(destination);
-    finishTransition();
-}
-
-void ObsEngine::setTransitionPosition(TransitionKind kind, double position)
-{
-    m_obs->bus->setManual(kind, position, m_obs->scenes.sceneSource(m_preview));
-}
-
 void ObsEngine::setOverlay(int slot, InputId input)
 {
     m_obs->bus->setOverlay(slot, m_obs->scenes.sceneSource(input));
@@ -406,13 +383,6 @@ void ObsEngine::destroyDisplay(DisplayId display)
 void ObsEngine::setDisplayEnabled(DisplayId display, bool enabled)
 {
     m_obs->displays.setEnabled(display, enabled);
-}
-
-void ObsEngine::finishTransition()
-{
-    m_progressTimer.stop();
-    emit transitionProgress(1.0);
-    emit transitionFinished();
 }
 
 // Gravação do program. Os callbacks chegam em threads da libobs: os sinais saem daqui, na

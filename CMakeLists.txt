@@ -54,6 +54,13 @@ qt_add_qml_module(takeui
         qml/ProgramComposite.qml
         qml/MonitorPanel.qml
         qml/TransitionPanel.qml
+        qml/TransitionTile.qml
+        qml/TransitionKindChoice.qml
+        qml/TransitionSpecFields.qml
+        qml/TransitionFileField.qml
+        qml/StingerFields.qml
+        qml/TransitionsPage.qml
+        qml/InputTransitionField.qml
         qml/AudioMixer.qml
         qml/ChannelStrip.qml
         qml/ChannelBuses.qml
@@ -287,6 +294,14 @@ qt_add_qml_module(takeui
         src/core/WorkspaceLayout.h
         src/core/TBar.cpp
         src/core/TBar.h
+        src/core/Transition.cpp
+        src/core/Transition.h
+        src/core/TransitionButtons.cpp
+        src/core/TransitionButtons.h
+        src/core/TransitionEdit.cpp
+        src/core/TransitionEdit.h
+        src/core/TransitionFallback.cpp
+        src/core/TransitionFallback.h
         src/core/Shortcut.cpp
         src/core/Shortcut.h
         src/core/Trigger.cpp
@@ -534,6 +549,7 @@ qt_add_qml_module(takeui
         src/controllers/PerformanceTestStore.cpp
         src/controllers/PerformanceTestStore.h
         src/controllers/SwitcherController.cpp
+        src/controllers/TransitionsController.cpp
         src/controllers/PresetLinkController.cpp
         src/controllers/PresetLinkController.h
         src/controllers/PresetsController.cpp
@@ -547,6 +563,7 @@ qt_add_qml_module(takeui
         src/controllers/StreamingController.cpp
         src/controllers/StreamingController.h
         src/controllers/SwitcherController.h
+        src/controllers/TransitionsController.h
         src/controllers/TriggerController.cpp
         src/controllers/WorkspaceController.cpp
         src/controllers/WorkspaceController.h
@@ -649,6 +666,10 @@ qt_add_qml_module(takeui
         src/api/ApiTokenRegistry.h
         src/api/ApiTokenStorage.cpp
         src/api/ApiTokenStorage.h
+        src/api/ApiTransitionFunctions.cpp
+        src/api/ApiTransitionFunctions.h
+        src/api/ApiTransitionState.cpp
+        src/api/ApiTransitionState.h
         src/api/HttpApiServer.cpp
         src/api/HttpApiServer.h
         src/api/WebSocketApiServer.cpp
@@ -679,6 +700,8 @@ qt_add_qml_module(takeui
         src/api/obsws/ObsWsResult.h
         src/api/obsws/ObsWsSceneRequests.cpp
         src/api/obsws/ObsWsSceneRequests.h
+        src/api/obsws/ObsWsTransitionRequests.cpp
+        src/api/obsws/ObsWsTransitionRequests.h
         src/webhooks/CloudWebhookEvents.cpp
         src/webhooks/CloudWebhookEvents.h
         src/webhooks/DeliveryHistory.cpp
@@ -817,6 +840,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEncoders.cpp
         src/obs/ObsEngine.cpp
         src/obs/ObsEngineAudio.cpp
+        src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp
         src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
@@ -826,6 +850,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsLayout.cpp
         src/obs/ObsScaleFilter.cpp
         src/obs/ObsMediaMonitor.cpp
+        src/obs/ObsMergeTransition.cpp
         src/obs/ObsPerformanceTest.cpp
         src/obs/ObsLoudness.cpp
         src/obs/ObsPlacement.cpp
@@ -837,8 +862,10 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsRuntime.cpp
         src/obs/ObsSequencePlayer.cpp
         src/obs/ObsSourceFactory.cpp
+        src/obs/ObsStinger.cpp
         src/obs/ObsStreamer.cpp
         src/obs/ObsThumbnails.cpp
+        src/obs/ObsTransitionSet.cpp
     )
     add_library(takeobs STATIC
         ${TAKE_OBS_SOURCES}
@@ -862,6 +889,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsLayout.h
         src/obs/ObsScaleFilter.h
         src/obs/ObsMediaMonitor.h
+        src/obs/ObsMergeTransition.h
         src/obs/ObsPerformanceTest.h
         src/obs/ObsLoudness.h
         src/obs/ObsPlacement.h
@@ -873,8 +901,10 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsRuntime.h
         src/obs/ObsSequencePlayer.h
         src/obs/ObsSourceFactory.h
+        src/obs/ObsStinger.h
         src/obs/ObsStreamer.h
         src/obs/ObsThumbnails.h
+        src/obs/ObsTransitionSet.h
     )
     # No macOS os cabeçalhos da libobs usam o tipo `id` do Objective-C.
     if(APPLE)

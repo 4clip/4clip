@@ -64,6 +64,7 @@ class SleepInhibitor;
 class SystemColorScheme;
 class StreamingController;
 class SwitcherController;
+class TransitionsController;
 class TriggerController;
 class VideoSettingsController;
 class WebhookController;
@@ -80,6 +81,7 @@ class WorkspaceController;
 //   App.language  idioma da interface (escolha guardada, troca ao vivo)
 //   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso, tema)
 //   App.switcher  preview, program, transições, FTB
+//   App.transitions  os 4 botões de transição (Configurações › Transições)
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
 //   App.multiCorder / App.replay  MultiCorder (ISO por input) e replay (últimos segundos)
@@ -144,6 +146,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("DraftPreviewController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
+    Q_MOC_INCLUDE("TransitionsController.h")
     Q_MOC_INCLUDE("WorkspaceController.h")
     Q_MOC_INCLUDE("WebhookController.h")
 
@@ -162,6 +165,7 @@ class AppController : public QObject
     Q_PROPERTY(take::InputsController *inputLibrary READ inputLibrary CONSTANT)
     Q_PROPERTY(take::GroupsController *groupLibrary READ groupLibrary CONSTANT)
     Q_PROPERTY(take::SwitcherController *switcher READ switcher CONSTANT)
+    Q_PROPERTY(take::TransitionsController *transitions READ transitions CONSTANT)
     Q_PROPERTY(take::OverlayController *overlays READ overlays CONSTANT)
     Q_PROPERTY(take::OutputController *output READ output CONSTANT)
     Q_PROPERTY(take::MultiCorderController *multiCorder READ multiCorder CONSTANT)
@@ -241,6 +245,7 @@ public:
     LanguageController *language() const { return m_language; }
     AppPreferencesController *preferences() const { return m_preferences; }
     SwitcherController *switcher() const { return m_switcher; }
+    TransitionsController *transitions() const { return m_transitions; }
     OverlayController *overlays() const { return m_overlays; }
     OutputController *output() const { return m_output; }
     MultiCorderController *multiCorder() const { return m_multiCorder; }
@@ -316,6 +321,7 @@ private:
     GroupModel *m_groups = nullptr;
     AudioModel *m_audio = nullptr;
 
+    TransitionsController *m_transitions = nullptr;
     SwitcherController *m_switcher = nullptr;
     OverlayController *m_overlays = nullptr;
     std::unique_ptr<SecretStore> m_secrets;

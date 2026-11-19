@@ -52,7 +52,7 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(makeInputs());
-        switcher = new SwitcherController(engine, inputs, this);
+        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         switcher->reset(Pulpit, Choir);
         multiview = new MultiviewController(inputs, switcher, this);
     }

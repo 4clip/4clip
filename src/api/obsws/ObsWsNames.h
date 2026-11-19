@@ -16,7 +16,9 @@ class InputModel;
 // (o número do input na grade, ou do canal no mixer); se outra linha já se chama assim, N sobe
 // até achar um nome livre, e o nome original de uma linha nunca muda por causa de outra. O uuid
 // é um UUID v5 da chave estável ("input:<id>"; "audio:<linha>", que muda se os canais forem
-// reordenados).
+// reordenados). Cada botão de transição é uma transição do OBS, com o nome do botão ("Fade",
+// "Stinger 2") e o uuid desse nome ("transition:<nome>"), que acompanha o botão se ele trocar de
+// posição e muda se ele trocar de tipo.
 class ObsWsNames
 {
 public:
@@ -30,6 +32,8 @@ public:
     static ObsWsNames scenes(const InputModel &inputs);
     // Sem modelo (nullptr): nenhuma entrada.
     static ObsWsNames audioInputs(const AudioModel *audio);
+    // Os nomes dos botões de transição, já únicos (TransitionButtonList::names).
+    static ObsWsNames transitions(const QStringList &buttonNames);
 
     const QList<Entry> &entries() const { return m_entries; }
     // A linha com este uuid (se veio) ou nome; -1 se nenhuma. O uuid vence, como no OBS.

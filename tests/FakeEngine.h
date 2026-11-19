@@ -47,16 +47,23 @@ public:
     void setPreviewSource(InputId input) override { previewSource = input; }
     void setProgramSource(InputId input) override { programSource = input; }
 
-    void startTransition(TransitionKind kind, int durationMs) override
+    // Com `fallbackReason` preenchido, simula o motor que não abriu o tipo pedido e caiu para Fade.
+    void startTransition(const TransitionSpec &spec) override
     {
-        startedTransitions.append({kind, durationMs});
-        if (kind == TransitionKind::Cut || durationMs <= 0) {
+        startedTransitions.append(spec);
+        if (!fallbackReason.isEmpty())
+            emit transitionFallback(fallbackReason);
+        if (spec.kind == TransitionKind::Cut || spec.durationMs <= 0) {
             emit transitionProgress(1.0);
             emit transitionFinished();
         }
     }
 
-    void setTransitionPosition(TransitionKind, double position) override { manualPositions.append(position); }
+    void setTransitionPosition(const TransitionSpec &spec, double position) override
+    {
+        manualSpecs.append(spec);
+        manualPositions.append(position);
+    }
     void setOverlay(int slot, InputId input) override { overlayCalls.append({slot, input}); }
     void setFadeToBlack(bool on) override { fadeToBlack = on; }
     // Parar avisa o arquivo de setRecordingTarget como fechado (o último da gravação).
@@ -200,7 +207,9 @@ public:
     QList<QPair<InputId, int>> seeks;
     InputId previewSource = NoInput;
     InputId programSource = NoInput;
-    QList<QPair<TransitionKind, int>> startedTransitions;
+    QList<TransitionSpec> startedTransitions;
+    QString fallbackReason;
+    QList<TransitionSpec> manualSpecs; // a spec de cada setTransitionPosition
     QList<double> manualPositions;
     QList<QPair<int, InputId>> overlayCalls;
     QList<QPair<int, double>> volumeCalls;

@@ -35,6 +35,15 @@ Popup {
             tabs.selected = groupKey
     }
 
+    // Transições com o botão `index` (0–3) em edição (--open=transicoes:<n>, capturas).
+    function openTransitions(index) {
+        page = "transicoes"
+        open()
+        const transitions = body.item as TransitionsPage
+        if (transitions)
+            transitions.selected = index
+    }
+
     // Webhooks já com o diálogo Novo webhook aberto (--open=webhook-new).
     function openWebhookNew() {
         page = "webhooks"
@@ -122,6 +131,7 @@ Popup {
                                    : dialog.page === "atalhos" ? shortcutsPage
                                    : dialog.page === "audio" ? audioPage
                                    : dialog.page === "video" ? videoPage
+                                   : dialog.page === "transicoes" ? transitionsPage
                                    : dialog.page === "plugins" ? pluginsPage
                                    : dialog.page === "webhooks" ? webhooksPage
                                    : dialog.page === "api" ? apiPage : generalPage
@@ -162,4 +172,5 @@ Popup {
     Component { id: pluginsPage; PluginsPage {} }
     Component { id: apiPage; ApiSettingsPage {} }
     Component { id: webhooksPage; WebhooksPage {} }
+    Component { id: transitionsPage; TransitionsPage {} }
 }

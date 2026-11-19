@@ -3,6 +3,7 @@
 #include "Input.h"
 #include "FormatMeasurement.h"
 #include "Project.h"
+#include "Transition.h"
 
 #include <QImage>
 #include <QList>
@@ -12,14 +13,6 @@
 #include <QWindow>
 
 namespace take {
-
-enum class TransitionKind {
-    Cut,
-    Fade,
-    Merge,
-    Wipe,
-    Stinger,
-};
 
 // O que uma superfície de vídeo mostra.
 struct DisplayTarget
@@ -269,10 +262,19 @@ public:
     virtual void setPreviewSource(InputId input) = 0;
     virtual void setProgramSource(InputId input) = 0;
 
-    // Transição automática do preview para o program. Ao terminar, emite transitionFinished().
-    virtual void startTransition(TransitionKind kind, int durationMs) = 0;
-    // Posição manual da T-bar (0 a 1). Quem encerra a transição manual é o SwitcherController.
-    virtual void setTransitionPosition(TransitionKind kind, double position) = 0;
+    // Transição automática do preview para o program, como `spec` pede (tipo, duração, direção
+    // do Wipe, vídeo/ponto de corte/trilha do Stinger). Emite transitionProgress durante e
+    // transitionFinished() ao terminar. Cut (ou duração 0) troca na hora: progresso 1 e fim.
+    // Stinger: a duração efetiva vem do vídeo; o program troca no ponto de corte; o fim é o
+    // fim do vídeo. spec.durationMs só vale se ele cair para Fade.
+    // O motor não decide regra: o controlador já trocou stinger sem vídeo (ou com o arquivo
+    // sumido) por Fade. Se mesmo assim o motor não conseguir rodar o tipo pedido (o vídeo não
+    // abriu), roda Fade com spec.durationMs e emite transitionFallback(motivo): nunca tela
+    // preta, e transitionFinished() chega do mesmo jeito.
+    virtual void startTransition(const TransitionSpec &spec) = 0;
+    // Posição manual da T-bar (0 a 1) com a transição `spec` (a mesma em toda a transição).
+    // Quem encerra a transição manual é o SwitcherController.
+    virtual void setTransitionPosition(const TransitionSpec &spec, double position) = 0;
 
     // slot de 0 a OverlayChannelCount-1; NoInput limpa o overlay.
     virtual void setOverlay(int slot, InputId input) = 0;
@@ -423,6 +425,9 @@ public:
 signals:
     void transitionProgress(double position);
     void transitionFinished();
+    // A transição pedida não pôde rodar como configurada e virou Fade (ver startTransition).
+    // `reason` é texto para o operador, já traduzido.
+    void transitionFallback(const QString &reason);
     void recordingStateChanged(bool active);
     // Um arquivo da gravação do program ficou completo: a parte que a gravação dividida fechou
     // (por tempo ou tamanho) e, ao parar, o último. Parar com erro também avisa o último, se ele

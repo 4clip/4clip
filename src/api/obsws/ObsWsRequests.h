@@ -20,6 +20,7 @@ class ObsWsAudioRequests;
 class ObsWsGeneralRequests;
 class ObsWsOutputRequests;
 class ObsWsSceneRequests;
+class ObsWsTransitionRequests;
 class PerformanceStats;
 struct ApiResult;
 
@@ -34,7 +35,7 @@ struct ObsWsCall
 // Os pedidos do obs-websocket que o Take entende: requestType (com maiúsculas, como no OBS) →
 // a permissão do token que ele exige e quem responde. Sem a permissão, 703 CannotAct (o
 // protocolo não tem um status de "proibido"); tipo desconhecido, 204. Os pedidos ficam em grupos
-// (geral, cenas, saídas, áudio), cada um registrando os seus aqui; um pedido novo é uma entrada
+// (geral, cenas, transições, saídas, áudio), cada um registrando os seus aqui; um pedido novo é uma entrada
 // a mais num grupo. Lista e mapeamento em docs/API.md.
 class ObsWsRequests
 {
@@ -46,7 +47,7 @@ public:
     struct Parts
     {
         ApiFunctions *functions = nullptr;
-        ApiTargets targets;                // inputs, switcher e output são usados
+        ApiTargets targets;                // inputs, switcher e output; transitions é opcional
         AudioModel *audio = nullptr;       // opcional: sem ele, nenhuma entrada de áudio
         PerformanceStats *stats = nullptr; // opcional: sem ele, GetStats só traz os da sessão
     };
@@ -74,6 +75,7 @@ private:
     QStringList m_names;
     std::unique_ptr<ObsWsGeneralRequests> m_general;
     std::unique_ptr<ObsWsSceneRequests> m_scenes;
+    std::unique_ptr<ObsWsTransitionRequests> m_transitions;
     std::unique_ptr<ObsWsOutputRequests> m_outputs;
     std::unique_ptr<ObsWsAudioRequests> m_audio;
 };

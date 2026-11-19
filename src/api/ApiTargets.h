@@ -12,6 +12,7 @@ class OutputController;
 class OverlayController;
 class ReplayController;
 class SwitcherController;
+class TransitionsController;
 
 // O mixer de áudio para a API: canais (volume, mudo), roteamento para os buses e os buses.
 struct ApiAudioTargets
@@ -36,6 +37,9 @@ struct ApiTargets
     MultiCorderController *multiCorder = nullptr;
     ReplayController *replay = nullptr;
     ApiAudioTargets audio = {}; // "= {}": quem não usa áudio omite o campo sem aviso
+    // Opcional: sem ele, não existem Transition1..4, Stinger1..4, SetTransitionEffect/Duration1..4,
+    // o "transitions" do state nem as transições do obs-websocket. O `Transition` por nome existe sempre.
+    TransitionsController *transitions = nullptr;
 };
 
 } // namespace take

@@ -20,6 +20,7 @@
 #include "ObsSourceFactory.h"
 #include "ObsStreamer.h"
 #include "ObsThumbnails.h"
+#include "ObsTransitionSet.h"
 #include "ObsVideoReset.h"
 
 #include <memory>
@@ -35,6 +36,7 @@ struct ObsEngine::Parts
     ObsRuntime runtime;
     std::unique_ptr<ObsSourceFactory> factory;
     ObsInputScenes scenes;
+    std::unique_ptr<ObsTransitionSet> transitions; // antes do bus: ele usa as fontes daqui
     std::unique_ptr<ObsProgramBus> bus;
     ObsDisplays displays;
     ObsDraftPreview draft{factory, displays}; // prévia do "Adicionar input", fora de `scenes`

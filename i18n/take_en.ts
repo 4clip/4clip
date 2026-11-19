@@ -252,22 +252,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="236"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="232"/>
         <source>Transição desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="261"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="258"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="297"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="294"/>
         <source>Nenhum input no ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="307"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="304"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8618,12 +8618,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="322"/>
+        <location filename="../src/engine/Engine.h" line="324"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="335"/>
+        <location filename="../src/engine/Engine.h" line="337"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8700,58 +8700,58 @@
 <context>
     <name>take::InputDraft</name>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="58"/>
+        <location filename="../src/core/InputDraft.cpp" line="59"/>
         <source>Adicione pelo menos um arquivo à lista.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="63"/>
+        <location filename="../src/core/InputDraft.cpp" line="64"/>
         <source>Tipo de arquivo não suportado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="65"/>
-        <location filename="../src/core/InputDraft.cpp" line="85"/>
+        <location filename="../src/core/InputDraft.cpp" line="66"/>
+        <location filename="../src/core/InputDraft.cpp" line="86"/>
         <source>Arquivo não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="74"/>
+        <location filename="../src/core/InputDraft.cpp" line="75"/>
         <source>Escolha um arquivo PDF que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="76"/>
+        <location filename="../src/core/InputDraft.cpp" line="77"/>
         <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="159"/>
+        <location filename="../src/core/InputDraft.cpp" line="162"/>
         <source>Dê um nome ao input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="93"/>
+        <location filename="../src/core/InputDraft.cpp" line="94"/>
         <source>Escolha uma câmera.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="95"/>
+        <location filename="../src/core/InputDraft.cpp" line="96"/>
         <source>Escolha a tela que será capturada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="84"/>
+        <location filename="../src/core/InputDraft.cpp" line="85"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="104"/>
+        <location filename="../src/core/InputDraft.cpp" line="105"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="106"/>
+        <location filename="../src/core/InputDraft.cpp" line="107"/>
         <source>Input de plugin sem plugin ou tipo definido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9024,17 +9024,17 @@
 <context>
     <name>take::ProjectSerializer</name>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="186"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="191"/>
         <source>O input &quot;%1&quot; é de um tipo que este Take não conhece e ficou de fora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="229"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="235"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="233"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="239"/>
         <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9425,12 +9425,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="195"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="197"/>
         <source>o input foi apagado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="253"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="255"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9486,6 +9486,14 @@
     <message>
         <location filename="../src/controllers/StreamingController.cpp" line="148"/>
         <source>RTMP personalizado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::TransitionsController</name>
+    <message>
+        <location filename="../src/controllers/TransitionsController.cpp" line="79"/>
+        <source>O vídeo do stinger (%1) não foi encontrado. A transição foi feita com Fade.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -32,5 +32,15 @@ int countIn(const Input &input)
     return count;
 }
 
+QStringList missingIn(const TransitionButtons &buttons)
+{
+    QStringList missing;
+    for (const QString &file : MediaPaths::filesOf(buttons)) {
+        if (!QFileInfo::exists(file))
+            missing.append(file);
+    }
+    return missing;
+}
+
 } // namespace MissingMedia
 } // namespace take

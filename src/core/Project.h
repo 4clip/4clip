@@ -8,6 +8,7 @@
 #include "Rundown.h"
 #include "Shortcut.h"
 #include "StreamSettings.h"
+#include "TransitionButtons.h"
 #include "VideoProcessing.h"
 #include "WorkspaceLayout.h"
 
@@ -69,6 +70,7 @@ struct Project
     WorkspaceLayout layout; // divisões da janela principal
     OutputSettings outputs; // saídas externas (telão, NDI...) e multiview
     QList<Shortcut> shortcuts; // atalhos "só neste preset" (os gerais ficam neste computador)
+    TransitionButtons transitions = TransitionButtonList::defaults(); // botões do painel de transições
 
     InputId program = NoInput;
     InputId preview = NoInput;

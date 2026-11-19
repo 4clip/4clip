@@ -17,6 +17,7 @@
 namespace take {
 
 class ApiAudioFunctions;
+class ApiTransitionFunctions;
 
 // Parâmetros de uma função, com as chaves em minúsculas ("input", "transition").
 using ApiParams = QHash<QString, QString>;
@@ -87,11 +88,14 @@ private:
     void addMediaFunctions();
     void addCaptureFunctions();
     void addAudioFunctions();
+    void addTransitionFunctions();
 
     InputParam inputParam(const ApiParams &params) const;
     ApiResult requireInput(const ApiParams &params, const std::function<void(InputId)> &action);
     ApiResult transition(const ApiParams &params, const std::function<void()> &start);
     ApiResult namedTransition(const ApiParams &params);
+    // O botão de transição com esse nome leva o preview ao ar; nome desconhecido falha.
+    ApiResult runNamed(const ApiParams &params, const QString &name);
     ApiResult toggleOverlay(int channel, const ApiParams &params);
     ApiResult overlayIn(int channel, const ApiParams &params);
     ApiResult startOutput(bool active, void (OutputController::*toggle)());
@@ -103,6 +107,7 @@ private:
     ApiTargets m_targets;
     QHash<QString, Entry> m_functions;
     std::unique_ptr<ApiAudioFunctions> m_audio; // funções de áudio (ApiTargets::audio)
+    std::unique_ptr<ApiTransitionFunctions> m_transitions; // botões de transição (ApiTargets::transitions)
 };
 
 } // namespace take

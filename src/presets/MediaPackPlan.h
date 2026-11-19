@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Input.h"
+#include "Project.h"
 
 #include <QHash>
 #include <QList>
@@ -42,6 +43,9 @@ struct MediaPackPlan
     // (a deste preset ou a de outro salvo ao lado, ou de um .take renomeado).
     static bool isPackedMedia(const QString &file, const QString &presetFolder);
     static MediaPackPlan make(const QList<Input> &inputs, const QString &presetPath);
+    // Os arquivos dos inputs e os stingers dos botões de transição.
+    static MediaPackPlan make(const Project &project, const QString &presetPath);
+    static MediaPackPlan make(const QStringList &files, const QString &presetPath);
 
     qint64 totalBytes() const;
     qint64 bytesToCopy() const;
