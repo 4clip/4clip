@@ -64,6 +64,7 @@ public:
         manualSpecs.append(spec);
         manualPositions.append(position);
     }
+    void preloadStingers(const QList<StingerSettings> &stingers) override { stingerPreloads.append(stingers); }
     void setOverlay(int slot, InputId input) override { overlayCalls.append({slot, input}); }
     void setFadeToBlack(bool on) override { fadeToBlack = on; }
     // Parar avisa o arquivo de setRecordingTarget como fechado (o último da gravação).
@@ -213,6 +214,7 @@ public:
     QString fallbackReason;
     QList<TransitionSpec> manualSpecs; // a spec de cada setTransitionPosition
     QList<double> manualPositions;
+    QList<QList<StingerSettings>> stingerPreloads; // cada preloadStingers, em ordem
     QList<QPair<int, InputId>> overlayCalls;
     QList<QPair<int, double>> volumeCalls;
     QList<QPair<int, bool>> muteCalls;

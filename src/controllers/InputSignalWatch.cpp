@@ -14,7 +14,10 @@ InputSignalWatch::InputSignalWatch(Engine *engine, InputModel *inputs, Clock clo
 {
     Q_ASSERT(engine && inputs);
     connect(engine, &Engine::inputSignalChanged, this, &InputSignalWatch::onEngineSignal);
-    connect(inputs, &QAbstractItemModel::modelReset, this, [this] { m_lostSince.clear(); });
+    connect(inputs, &QAbstractItemModel::modelReset, this, [this] {
+        m_lostSince.clear();
+        m_failed.clear();
+    });
     connect(inputs, &QAbstractItemModel::rowsRemoved, this, &InputSignalWatch::forgetMissing);
 }
 
@@ -33,16 +36,30 @@ void InputSignalWatch::onEngineSignal(int inputId, int signal)
         qCInfo(lcSwitcher) << "Sinal de volta no input" << inputId << "depois de" << downtimeMs << "ms";
         emit signalRestored(inputId, downtimeMs);
     }
+    noteFailure(inputId, signal);
+}
+
+// "Reconectar" com a porta ainda tomada passa por Connecting e volta à mesma falha: é a mesma
+// falha, sem outro aviso. Só depois de o sinal chegar (Live) uma falha nova avisa de novo.
+void InputSignalWatch::noteFailure(int inputId, int signal)
+{
+    if (signal == InputSignal::Live) {
+        m_failed.remove(inputId);
+        return;
+    }
+    const QString reason = InputSignal::reason(InputSignal::Value(signal));
+    if (reason.isEmpty() || m_failed.value(inputId, InputSignal::None) == signal)
+        return;
+    m_failed.insert(inputId, signal);
+    qCInfo(lcSwitcher) << "Sinal falhou no input" << inputId << reason;
+    emit signalFailed(inputId, signal);
 }
 
 void InputSignalWatch::forgetMissing()
 {
-    for (auto it = m_lostSince.begin(); it != m_lostSince.end();) {
-        if (m_inputs->contains(it.key()))
-            ++it;
-        else
-            it = m_lostSince.erase(it);
-    }
+    const auto missing = [this](auto item) { return !m_inputs->contains(item.key()); };
+    m_lostSince.removeIf(missing);
+    m_failed.removeIf(missing);
 }
 
 } // namespace take

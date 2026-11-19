@@ -2,7 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 
 // Painel de propriedades de um input Stream: o sinal agora e "Reconectar" (refaz a conexão;
-// é o jeito de voltar quando "Reconectar sozinho" está desligado).
+// é o jeito de voltar quando "Reconectar sozinho" está desligado, ou de conferir de novo uma
+// porta que estava em uso por outro programa).
 RowLayout {
     id: root
 
@@ -39,6 +40,8 @@ RowLayout {
     Text {
         Layout.fillWidth: true
         text: root.signalState === InputSignal.Live ? qsTr("Recebendo sinal.")
+            : root.signalState === InputSignal.PortInUse
+              ? qsTr("A porta %1 está em uso por outro programa. Feche-o ou escolha outra porta.").arg(root.port)
             : root.signalState === InputSignal.Lost
               ? (root.reconnect ? qsTr("O sinal caiu. Tentando de novo…") : qsTr("O sinal caiu."))
             : root.listener ? qsTr("Aguardando conexão na porta %1.").arg(root.port)
@@ -52,6 +55,7 @@ RowLayout {
     TButton {
         implicitHeight: 36
         text: qsTr("Reconectar")
+        Accessible.name: qsTr("Reconectar o stream")
         onClicked: App.inputLibrary.reconnect(root.inputId)
     }
 }

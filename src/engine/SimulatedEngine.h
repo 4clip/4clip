@@ -36,6 +36,8 @@ public:
     void setProgramSource(InputId) override {}
     void startTransition(const TransitionSpec &spec) override;
     void setTransitionPosition(const TransitionSpec &spec, double position) override;
+    // Sem vídeo de verdade não há o que abrir: só registra no log.
+    void preloadStingers(const QList<StingerSettings> &stingers) override;
     void setOverlay(int, InputId) override {}
     void setFadeToBlack(bool) override {}
     // Sem saídas reais: confirma o pedido na hora. Nenhum arquivo é criado, mas o fim avisa o

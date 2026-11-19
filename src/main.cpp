@@ -75,6 +75,8 @@ void scrollFlickables(QQuickItem *item, qreal offset)
 
 // Ferramenta de desenvolvimento: com TAKE_SCREENSHOT=arquivo.png, salva a janela principal
 // e fecha. Serve para comparar com o mockup e para checagens visuais automáticas.
+// TAKE_SCREENSHOT_DELAY_MS espera mais antes de capturar (estados que levam alguns segundos,
+// como a porta em uso, conferida de novo depois de ListenerPortProbe::RetryMs).
 void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
 {
     const QString path = qEnvironmentVariable("TAKE_SCREENSHOT");
@@ -86,7 +88,8 @@ void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
         return;
 
     constexpr int SettleMs = 1500; // tempo para layouts, fontes e primeiras medições
-    QTimer::singleShot(SettleMs, window, [window, path] {
+    const int delayMs = qMax(SettleMs, qEnvironmentVariableIntValue("TAKE_SCREENSHOT_DELAY_MS"));
+    QTimer::singleShot(delayMs, window, [window, path] {
         if (qEnvironmentVariableIsSet("TAKE_SCREENSHOT_SCROLL"))
             scrollFlickables(window->contentItem(), qEnvironmentVariableIntValue("TAKE_SCREENSHOT_SCROLL"));
         bool saved = window->grabWindow().save(path);

@@ -9,6 +9,7 @@
 #include <obs.hpp>
 
 #include <map>
+#include <optional>
 
 namespace take {
 
@@ -32,6 +33,10 @@ public:
     Probe probe(const QString &path);
     // O stinger deste arquivo não abriu: Failed até o arquivo mudar.
     void markFailed(const QString &path);
+    // Duração já medida (Ready, arquivo igual no disco), sem abrir nada; senão vazio.
+    std::optional<int> knownDurationMs(const QString &path) const;
+    // Desiste de medir um vídeo que ainda abre (fecha o arquivo), sem marcá-lo como Failed.
+    void forgetOpening(const QString &path);
 
 private:
     struct Stamp

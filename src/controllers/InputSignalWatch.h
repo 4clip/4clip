@@ -19,6 +19,9 @@ class InputModel;
 //   - caiu: estava ao vivo e ficou sem sinal; um input que nunca conectou não "cai";
 //   - voltou: depois de cair, ao vivo de novo (mesmo passando por "conectando", como no
 //     "Reconectar"), com o tempo que ficou fora; conectar a primeira vez não é "voltou";
+//   - falhou: entrou num estado de falha (hoje PortInUse: a porta está com outro programa), uma
+//     vez por falha: "Reconectar" com a porta ainda tomada não avisa de novo, só uma falha
+//     depois de o sinal chegar; sair da falha não é "voltou" (o sinal ainda não tinha chegado);
 //   - input removido ou projeto reaberto: esquece (nada de "voltou" depois).
 class InputSignalWatch : public QObject
 {
@@ -36,13 +39,17 @@ public:
 signals:
     void signalLost(int inputId);
     void signalRestored(int inputId, qint64 downtimeMs);
+    // `signal`: o estado de falha (InputSignal::reason dá o motivo).
+    void signalFailed(int inputId, int signal);
 
 private:
+    void noteFailure(int inputId, int signal);
     void forgetMissing();
 
     QPointer<InputModel> m_inputs;
     Clock m_clock;
     QHash<InputId, QDateTime> m_lostSince;
+    QHash<InputId, int> m_failed; // a última falha avisada, até o sinal chegar
 };
 
 } // namespace take

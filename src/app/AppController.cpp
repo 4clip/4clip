@@ -49,6 +49,7 @@
 #include "DraftPreviewController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
+#include "StingerPreload.h"
 #include "TransitionsController.h"
 #include "SecretStore.h"
 #include "MidiController.h"
@@ -155,6 +156,8 @@ AppController::AppController(Engine *engine, QObject *parent)
     // Links take://open: com algo no ar o preset não é trocado por link.
     m_presetLink = new PresetLinkController({m_presets, [this] { return m_onAir->onAir(); }}, this);
     connect(m_presetLink, &PresetLinkController::refused, this, &AppController::showNotice);
+    // Stingers do preset abertos antes do primeiro uso (botões e transições dos inputs).
+    m_stingerPreload = new StingerPreload({engine, m_inputs, m_transitions, {}}, this);
     createAudio(engine);
     createPreferences();
     createPerformanceTest(engine);

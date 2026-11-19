@@ -1,4 +1,5 @@
 #include "ObsEncoders.h"
+#include "ListenerPortProbe.h"
 #include "ObsEngine.h"
 #include "StreamSource.h"
 
@@ -265,6 +266,50 @@ private slots:
         QVERIFY(waitForSignal(Manual, InputSignal::Live, ConnectTimeoutMs));
         stopMpegtsSender(sender);
         engine->removeInput(Manual);
+    }
+
+    // Outro programa com a porta: o input não fica "conectando" para sempre. Vira PortInUse e,
+    // quando a porta solta, liga sozinho e recebe quem chama.
+    void busyPortIsReportedAndRecovers()
+    {
+        auto other = std::make_unique<QUdpSocket>();
+        QVERIFY(other->bind(QHostAddress::AnyIPv4, 0, QAbstractSocket::DontShareAddress));
+        const int port = other->localPort();
+        constexpr InputId Busy = 6;
+        engine->addInput(streamInput(Busy, QStringLiteral("srt://127.0.0.1:%1").arg(port),
+                                     StreamSource::SrtMode::Listener, passphrase()));
+        QVERIFY(waitForSignal(Busy, InputSignal::PortInUse, ListenerPortProbe::RetryMs * 3));
+
+        other.reset(); // o outro programa fechou
+        QVERIFY(waitForSignal(Busy, InputSignal::Connecting, ListenerPortProbe::RetryMs * 3));
+        auto sender = startMpegtsSender(senderUrl(port, QStringLiteral("caller"), passphrase()));
+        QVERIFY(sender);
+        QVERIFY(waitForSignal(Busy, InputSignal::Live, ConnectTimeoutMs));
+        stopMpegtsSender(sender);
+        QVERIFY(waitForSignal(Busy, InputSignal::Lost, LostTimeoutMs));
+        engine->removeInput(Busy);
+    }
+
+    // "Reconectar" com a porta ainda presa pela fonte anterior do próprio input não é outro
+    // programa: nunca vira PortInUse.
+    void ownPortIsNotReportedAsBusy()
+    {
+        const int port = freeUdpPort();
+        constexpr InputId Own = 7;
+        const Input input = streamInput(Own, QStringLiteral("srt://127.0.0.1:%1").arg(port),
+                                        StreamSource::SrtMode::Listener, passphrase());
+        QList<int> seen;
+        const auto connection = connect(engine.get(), &Engine::inputSignalChanged, this,
+                                        [&seen](int id, int value) { if (id == Own) seen.append(value); });
+        engine->addInput(input);
+        QTest::qWait(500);
+        engine->updateInput(input);
+        engine->updateInput(input);
+        QTest::qWait(ListenerPortProbe::RetryMs * 2);
+        disconnect(connection);
+        QVERIFY2(!seen.contains(int(InputSignal::PortInUse)), qPrintable(QString::number(seen.size())));
+        QCOMPARE(signalOf.value(Own, -1), int(InputSignal::Connecting));
+        engine->removeInput(Own);
     }
 
     // O input escuta com outra senha; quem chama com a certa é recusado e nada chega. (Nesta

@@ -5,6 +5,7 @@
 #include "InputModel.h"
 #include "InputReferences.h"
 #include "InputSecrets.h"
+#include "ListenerPortProbe.h"
 #include "LayerRules.h"
 #include "Logging.h"
 #include "MediaItem.h"
@@ -129,7 +130,7 @@ int InputsController::duplicate(int inputId)
     const StreamSource stream = StreamSource::fromSettings(settings);
     if (const int port = StreamUrl::listenerPort(stream); original->kind == InputKind::Stream && port > 0)
         settings.insert(QStringLiteral("url"),
-                        StreamUrl::withPort(stream.url, StreamUrl::freeListenerPort(port, m_inputs->inputs())));
+                        StreamUrl::withPort(stream.url, firstFreePort(port, m_inputs->inputs())));
     draft.insert(QStringLiteral("settings"), settings);
     draft.insert(QStringLiteral("passphrase"), original->secret);
     return add(draft);
@@ -198,7 +199,13 @@ int InputsController::freeListenerPort(int inputId) const
 {
     QList<Input> others = m_inputs->inputs();
     others.removeIf([inputId](const Input &input) { return input.id == inputId; });
-    return StreamUrl::freeListenerPort(StreamSource::DefaultListenerPort, others);
+    return firstFreePort(StreamSource::DefaultListenerPort, others);
+}
+
+// Pula também a porta que outro programa já ocupa: o input nasceria "porta em uso".
+int InputsController::firstFreePort(int from, const QList<Input> &inputs)
+{
+    return StreamUrl::freeListenerPort(from, inputs, &ListenerPortProbe::inUse);
 }
 
 QString InputsController::check(const QVariantMap &draft, int inputId) const

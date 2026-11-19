@@ -273,6 +273,12 @@ public:
     // abriu), roda Fade com spec.durationMs e emite transitionFallback(motivo): nunca tela
     // preta, e transitionFinished() chega do mesmo jeito.
     virtual void startTransition(const TransitionSpec &spec) = 0;
+    // Stingers que o preset aberto usa (botões e transições próprias dos inputs), sem repetidos.
+    // O motor abre o vídeo (e a trilha) de cada um em segundo plano, para o primeiro uso não
+    // esperar a abertura, e solta os que pré-carregou antes e saíram da lista (menos o que está
+    // no ar). Não bloqueia nem muda o que está no ar; um vídeo que não abre fica para a queda
+    // para Fade do startTransition. Quem decide a lista é o StingerPreload; lista vazia solta tudo.
+    virtual void preloadStingers(const QList<StingerSettings> &stingers) { Q_UNUSED(stingers) }
     // Posição manual da T-bar (0 a 1) com a transição `spec` (a mesma em toda a transição).
     // Quem encerra a transição manual é o SwitcherController.
     virtual void setTransitionPosition(const TransitionSpec &spec, double position) = 0;
@@ -446,7 +452,10 @@ signals:
     void mediaStatusChanged(int input, int positionMs, int durationMs, int state);
     // Sinal de um input que recebe pela rede (Stream), valor de InputSignal: Connecting ao criar
     // ou refazer a fonte, Live quando quadros (vídeo ou som) chegam, Lost quando param por alguns
-    // segundos (a fonte continua tentando, se o input pede). Só avisa quando muda. `input` é
+    // segundos (a fonte continua tentando, se o input pede), PortInUse quando a porta em que ele
+    // escuta está com outro programa (sempre depois de Connecting: só quando continua ocupada na
+    // conferência seguinte, ListenerPortProbe::RetryMs depois; a fonte espera e tenta de novo a
+    // cada RetryMs e, livre, volta a Connecting). Só avisa quando muda. `input` é
     // DraftThumbnailKey para a prévia do "Adicionar input". Input removido: sem aviso.
     void inputSignalChanged(int input, int signal);
     // Saúde das saídas (taxa, quadros perdidos), uma vez por segundo.

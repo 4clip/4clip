@@ -25,6 +25,22 @@ void ObsVideoDurations::markFailed(const QString &path)
     found.media = nullptr;
 }
 
+std::optional<int> ObsVideoDurations::knownDurationMs(const QString &path) const
+{
+    const auto found = m_entries.find(path);
+    if (found == m_entries.end() || found->second.state != ObsStinger::State::Ready
+        || !(found->second.stamp == stampOf(path)))
+        return std::nullopt;
+    return found->second.durationMs;
+}
+
+void ObsVideoDurations::forgetOpening(const QString &path)
+{
+    const auto found = m_entries.find(path);
+    if (found != m_entries.end() && found->second.state == ObsStinger::State::Opening)
+        m_entries.erase(found);
+}
+
 ObsVideoDurations::Stamp ObsVideoDurations::stampOf(const QString &path)
 {
     const QFileInfo info(path);

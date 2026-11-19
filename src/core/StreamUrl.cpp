@@ -185,13 +185,16 @@ const Input *portTakenBy(const Input &input, const QList<Input> &inputs)
     return nullptr;
 }
 
-int freeListenerPort(int from, const QList<Input> &inputs)
+int freeListenerPort(int from, const QList<Input> &inputs, const std::function<bool(int)> &busyElsewhere)
 {
     int port = from;
-    const auto taken = [&inputs](int candidate) {
-        return std::any_of(inputs.cbegin(), inputs.cend(), [candidate](const Input &input) {
-            return input.kind == InputKind::Stream && listenerPort(StreamSource::fromSettings(input.settings)) == candidate;
-        });
+    const auto taken = [&inputs, &busyElsewhere](int candidate) {
+        return std::any_of(inputs.cbegin(), inputs.cend(),
+                           [candidate](const Input &input) {
+                               return input.kind == InputKind::Stream
+                                      && listenerPort(StreamSource::fromSettings(input.settings)) == candidate;
+                           })
+               || (busyElsewhere && busyElsewhere(candidate));
     };
     while (port < MaxPort && taken(port))
         ++port;

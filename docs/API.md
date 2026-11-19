@@ -239,7 +239,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
     "inputs": [
       {"id": 1, "number": 1, "name": "Câmera Púlpito", "kind": "camera", "state": "program"},
       {"id": 2, "number": 2, "name": "Câmera Geral", "kind": "camera", "state": "off"},
-      {"id": 6, "number": 3, "name": "Congregação Centro", "kind": "stream", "state": "off", "signal": "live"}
+      {"id": 6, "number": 3, "name": "Congregação Centro", "kind": "stream", "state": "off", "signal": "live"},
+      {"id": 7, "number": 4, "name": "Celular", "kind": "stream", "state": "off", "signal": "failed", "reason": "port_in_use"}
     ],
     "audio": {
       "channels": [
@@ -280,7 +281,12 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   `video`, `image`, `list`, `slides`, `title`, `browser`, `plugin`.
 - `signal`: só nos inputs `stream`, o sinal medido agora: `connecting` (ainda não chegou nada;
   no SRT listener, esperando quem envia), `live` (recebendo) ou `lost` (chegava e parou; o Take
-  tenta reconectar se o input pede). Ao mudar, sai o evento `inputs`.
+  tenta reconectar se o input pede) ou `failed` (não tem como receber; o motivo vem em `reason`).
+  Ao mudar, sai o evento `inputs`.
+- `reason`: só com `signal` `failed`. Hoje um só: `port_in_use`, a porta em que o input espera o
+  sinal (SRT listener, `udp://@`, `rist://@`) está em uso por outro programa. O Take confere de
+  novo a cada 2 s e, quando a porta solta, volta sozinho a `connecting`. Motivos novos podem
+  aparecer: trate um `reason` desconhecido como falha genérica.
 - `state` de cada input é o tally: `program` (no ar, inclusive como overlay), `preview` ou `off`.
 - `audio`: os canais do mixer na ordem da tela (`number` 1 = a primeira faixa da esquerda) e os
   cinco buses A–E (`name` vazio: o operador não deu nome; a tela mostra "Bus A"). `volume` é a
@@ -325,7 +331,7 @@ permissão `read`):
 | `streaming` | `{"active": true \| false}` |
 | `multiCorder` | `{"active": true \| false}` |
 | `replay` | `{"active": true \| false}`: o replay começou ou parou de guardar os últimos segundos |
-| `inputs` | `{"inputs": [{"id", "number", "name", "kind", "signal"?}]}`: a lista mudou (input novo, removido, renomeado, reordenado) ou o `signal` de um input `stream` mudou |
+| `inputs` | `{"inputs": [{"id", "number", "name", "kind", "signal"?, "reason"?}]}`: a lista mudou (input novo, removido, renomeado, reordenado) ou o `signal` de um input `stream` mudou |
 | `audio` | o mesmo `audio` do `state`: mudou volume, mudo, nome ou envio de um canal, ou um bus foi ligado, desligado ou renomeado (nunca pelos medidores) |
 | `transitions` | `{"transitions": [...]}`, o mesmo do `state`: um botão de transição mudou de tipo ou de duração |
 | `project` | `{"project": "Evento de domingo"}`: um preset foi aberto (sempre, mesmo com o nome igual: reabrir o mesmo ou outro com o mesmo nome também avisa, porque os inputs podem ser outros) ou o preset aberto foi renomeado (só quando o nome muda) |

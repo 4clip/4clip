@@ -8,12 +8,13 @@ QML (qml/)                         apresentação, fiel a design/mockup
 AppController (src/app/)           raiz de composição (singleton `App`): cria, liga, abre projetos
    ├─ InputsController             adicionar, editar, duplicar, remover inputs (rascunho → InputDraft);
    │    (InputSecrets)             senha do SRT no Keychain, "Reconectar" de um Stream
-   ├─ InputSignalWatch             sinal dos inputs Stream (motor → papel `signalState`); caiu/voltou
+   ├─ InputSignalWatch             sinal dos inputs Stream (motor → papel `signalState`); caiu/voltou/falhou
    ├─ DraftPreviewController       prévia ao vivo do "Adicionar input": debounce, um rascunho
    │    (DraftPreview)             por vez, validação, limpeza ao fechar
    ├─ SwitcherController           preview, program, transições, T-bar, FTB
    ├─ TransitionsController        os 4 botões de transição (tipo, duração, Wipe, Stinger);
    │                               Stinger sem vídeo vira Fade (PlayableTransition)
+   ├─ StingerPreload               quais stingers do preset o motor abre antes do 1º uso
    ├─ OverlayController            overlays 1–4
    ├─ OutputController             gravação, transmissão, tela cheia no telão
    ├─ ExternalOutputController     saídas externas 1–4: fonte, destino (monitor, janela, NDI,
@@ -630,6 +631,8 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
 - `setTransitionPosition(spec, posição)`: T-bar (0..1), a mesma spec do começo ao fim do gesto.
 - `transitionFallback(motivo)`: o motor não conseguiu executar a pedida (ex.: a libobs não abriu
   o vídeo do stinger) e fez Fade com `spec.durationMs`. Nunca tela preta. O App mostra como aviso.
+- `preloadStingers(lista)`: abre em segundo plano os stingers do preset (lista do
+  `StingerPreload`) e solta os que saíram dela; não muda nada no ar.
 - `SimulatedEngine` anima por `spec.durationMs`; `tests/FakeEngine.h` registra as specs
   (`startedTransitions`, `manualSpecs`) e simula o fallback (`fallbackReason`).
 
@@ -637,7 +640,7 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
 
 - `ObsTransitionSet` dá a fonte da libobs de cada spec, já configurada: Cut `cut_transition`,
   Fade `fade_transition`, Merge `take_merge_transition`, Wipe `wipe_transition` (luma wipe) e
-  Stinger `obs_stinger_transition` (uma por vídeo e ponto de corte, `ObsStinger`, guardadas até 8). Tipo que a
+  Stinger `obs_stinger_transition` (uma por vídeo e ponto de corte, `ObsStinger`, guardadas pelo `ObsStingerCache`). Tipo que a
   libobs não tem vira Fade. Uma transição não tem mixagens próprias (a libobs ignora
   `obs_source_set_audio_mixers` em fonte sem `OBS_SOURCE_AUDIO`): o som sai nas mixagens das
   fontes de dentro. As cenas dos inputs só têm o Master, e o `ObsStinger` põe só o Master no
@@ -661,16 +664,38 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
   **nunca** recebe `obs_source_update` depois de criado. Cada update recria o `ffmpeg_source`
   interno na thread de vídeo da libobs (e libera o antigo lá), enquanto o Take lê esse filho na
   thread do Qt (duração aberta, mixagens): com update, ele poderia ler uma fonte já liberada.
-  Por isso `ObsTransitionSet` guarda um stinger por vídeo **e** ponto de corte (até 8). A
+  Por isso o `ObsStingerCache` (dentro do `ObsTransitionSet`) guarda um stinger por vídeo **e**
+  ponto de corte (até 10: os 8 da pré-carga e 2 vagas para o uso fora dela). A
   duração para o corte em % vem antes, de `ObsVideoDurations`: um `ffmpeg_source` só para ler a
   duração, uma vez por arquivo (enquanto ele não muda no disco, por data e tamanho). Arquivo que
   não abre fica marcado como falho até mudar: o próximo aperto cai para Fade na hora, sem deixar
   o switcher ocupado esperando de novo. O filho do stinger é lido com referência própria
   (`obs_source_get_ref` dentro do `obs_source_enum_full_tree`). `prepare` diz Opening até o
   vídeo do stinger abrir, e o `ObsEngine` (`ObsEngineTransitions.cpp`) espera por ele a cada
-  10 ms antes de chamar `obs_transition_start`. A primeira vez de um vídeo atrasa alguns
-  quadros; depois é imediato. Duração efetiva = a do vídeo + 250 ms de folga do próprio
+  10 ms antes de chamar `obs_transition_start`. Sem pré-carga, a primeira vez de um vídeo
+  atrasaria alguns quadros; por isso os stingers do preset são abertos antes (ver
+  "Pré-carga dos stingers" abaixo). Duração efetiva = a do vídeo + 250 ms de folga do próprio
   obs-transitions (duração fixa da libobs; o fim chega pelo `transitionFinished`).
+- **Pré-carga dos stingers**: o `StingerPreload` (controlador) decide a lista: os stingers dos
+  botões e das transições próprias dos inputs, nessa ordem, sem repetidos e só os que rodariam
+  como Stinger (`PlayableTransition`: com vídeo existente). Refaz ao abrir o preset e ao editar
+  um botão ou a transição de um input (mudanças juntadas por 300 ms; só envia se a lista mudou;
+  tempo de mídia e sinal não contam) e manda `Engine::preloadStingers`. O `ObsStingerCache`
+  guarda até 8 da lista (um por vídeo e ponto de corte; a trilha não muda o que abrir) e abre cada
+  um pelo mesmo caminho do uso (cache por caminho e corte, duração de `ObsVideoDurations`, arquivo
+  ilegível lembrado como falho), no máximo 2 ao mesmo tempo: abrir tudo junto, com os inputs do
+  preset abrindo também, faria um disco lento estourar o prazo de 3 s e o arquivo bom ficaria
+  marcado como falho o evento todo. O `ObsEngine` confere a cada 50 ms quem já abriu, sem travar
+  a interface nem o vídeo (a libobs abre nas threads dela). Uma lista nova solta na hora o que
+  ela não usa (e fecha a medição de duração dos vídeos dela que ainda abriam); o que está no ar
+  ou é o da transição em curso/à espera sai no fim da transição seguinte. Um stinger aberto no
+  uso fora da lista (o nono de um preset, um vídeo que apareceu depois) fica guardado como antes
+  e sai só pelo limite; a troca por espaço (`evictIdleStinger`) nunca tira o que está no ar ou em
+  uso e, com as 2 vagas a mais, nunca tira um da lista. `SimulatedEngine` só registra;
+  `FakeEngine` guarda as listas (`stingerPreloads`). Testes: `tst_stingerpreload` e
+  `tst_obstransitions` (o pré-carregado começa na hora; um vídeo novo espera; a lista nova solta
+  o antigo; um stinger fora da lista continua guardado; com a lista cheia, o nono não despeja
+  nenhum da lista).
 - Queda para Fade (`Engine::transitionFallback`): arquivo que não existe na hora, ou que não abre
   em `ObsStinger::OpenTimeoutMs` (3 s na primeira vez; corrompido, formato sem suporte). O
   `SwitcherController` ouve o sinal e passa a informar Fade (`activeTransition`, webhook).
@@ -792,12 +817,31 @@ UDP. NDI continua "em breve" no trilho (precisa do runtime do NDI; entra com as 
   outra chave com a mesma senha; "Salvar como" também (`InputSecrets::fork`, pelo
   `PresetsController::setBeforeSaveAs`: os dois presets não dividem a senha); remover não apaga
   (o preset salvo ainda pode trazer o input).
-- Sinal: `Engine::inputSignalChanged(input, InputSignal)` (Connecting, Live, Lost; o rascunho
-  usa `DraftThumbnailKey`). `InputSignalWatch` leva ao papel `signalState` do `InputModel` e
-  decide "caiu" (de Live para Lost) e "voltou" (Live depois de cair, com o tempo fora), que viram
-  os webhooks `input.signal_lost`/`input.signal_restored` (`InputSignalWebhookEvents`). A API
-  mostra `signal` nos inputs `stream` do `state` (evento `inputs`). `DraftPreviewController`
-  expõe o sinal da prévia (`signalState`).
+- Sinal: `Engine::inputSignalChanged(input, InputSignal)` (Connecting, Live, Lost, PortInUse; o
+  rascunho usa `DraftThumbnailKey`). `InputSignalWatch` leva ao papel `signalState` do
+  `InputModel` e decide "caiu" (de Live para Lost), "voltou" (Live depois de cair, com o tempo
+  fora) e "falhou" (entrou num estado com motivo, `InputSignal::reason`; uma vez por falha:
+  "Reconectar" com a porta ainda tomada não repete, só uma falha depois de Live), que viram os webhooks
+  `input.signal_lost`/`input.signal_restored`/`input.signal_failed` (`InputSignalWebhookEvents`).
+  A API mostra `signal` (`InputSignal::key`; as falhas dividem `failed`) e `reason` nos inputs
+  `stream` do `state` (evento `inputs`). `DraftPreviewController` expõe o sinal da prévia
+  (`signalState`). Cartão, prévia do "Adicionar input" e propriedades usam o `InputSignalBadge`
+  (PORTA EM USO em vermelho); as propriedades (`StreamSignalStatus`) dizem a porta e têm
+  "Reconectar". Multiview e tally não mostram o sinal.
+- Porta ocupada (PortInUse): um input que escuta (SRT listener, `udp://@`, `rist://@`;
+  `StreamUrl::listenerPort`) numa porta UDP que outro programa já tem ficaria "Conectando" para
+  sempre (o FFmpeg tenta abrir e falha calado). `ListenerPortProbe::inUse` tenta abrir a porta
+  (todas as interfaces, sem compartilhar) **antes** de o Take abri-la: com a fonte do Take
+  aberta a porta também está ocupada, então a checagem nunca roda com ela. A fonte nasce parada,
+  com o endereço guardado (`ObsStreamSource::waitsForPort`), e `ObsStreamSignals` confere a cada
+  `ListenerPortProbe::RetryMs` (2 s): livre, liga a fonte (`startIfPortFree`) e segue como
+  Connecting; ainda ocupada, PortInUse. A primeira espera fica em Connecting: a fonte anterior do
+  próprio input ("Reconectar", troca de porta) pode levar um instante para soltar a porta, e isso
+  não é outro programa. Dois inputs do Take nunca escutam na mesma porta (`portTakenBy`) e a
+  prévia de um listener cuja porta é de um input usa a fonte dele (`DraftPreview`), então o
+  próprio Take não causa falso positivo. A porta sugerida para um listener novo ou uma cópia
+  (`InputsController::freeListenerPort`) pula também a que outro programa já ocupa, e a prévia
+  do "Adicionar input" explica o selo PORTA EM USO.
 - libobs: `ObsStreamSource` cria uma `ffmpeg_source` com `is_local_file=false`, `input`,
   `input_format`, `ffmpeg_options`, `reconnect_delay_sec`, `buffering_mb`, `hw_decode` (a
   preferência de VideoProcessing; trocar refaz os Stream), `close_when_inactive=false`,
@@ -812,7 +856,13 @@ UDP. NDI continua "em breve" no trilho (precisa do runtime do NDI; entra com as 
   Qt e espera o stream antigo fechar (`ObsStreamSource::waitUntilReleased`, até 1,5 s) antes de
   abrir o novo, senão um listener na mesma porta falharia.
 - Simulado: `SimulatedSignals` (caller conecta em 1,2 s; listener em 4 s; servidor terminado
-  em `.invalid` conecta e cai, para as capturas).
+  em `.invalid` conecta e cai, para as capturas; porta de escuta ocupada de verdade por outro
+  programa: o mesmo contrato do ObsEngine, Connecting e PortInUse se continuar ocupada na
+  conferência seguinte, e tenta de novo a cada 2 s; cada fonte nova avisa o primeiro estado).
+- Testes: `tst_portinuse` (FakeEngine: modelo, "falhou" uma vez por falha, webhook, API, a
+  checagem da porta, a porta sugerida, o motor simulado voltando sozinho e a prévia refeita) e `tst_obsstream` (libobs: porta
+  ocupada por um `QUdpSocket` vira PortInUse e, solta, recebe; "Reconectar" seguido não acusa a
+  própria porta).
 - Telas: `StreamForm` (abas SRT e "RTMP, HLS ou outro endereço", buffer, reconectar,
   `StreamRetryChoice`), `StreamSrtFields` (listener/caller, servidor e porta, Stream ID,
   latência com os limites do domínio, `StreamPassphraseField`, `StreamSenderAddress` com o
@@ -905,7 +955,7 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Merge, Wipe com direção, Stinger com ponto de corte e trilha; ver "Transições"), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
-3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto) e Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI (precisa do runtime do NDI), Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF); no Stream, do mockup AddNetwork: "Receber o áudio do stream" (desligado no formulário; hoje, Mudo na aba Áudio), "Escutar em" uma interface só (o listener escuta em todas) e aviso de porta já ocupada por outro programa (o input fica "Conectando"). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
+3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto) e Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI (precisa do runtime do NDI), Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF); no Stream, do mockup AddNetwork: "Receber o áudio do stream" (desligado no formulário; hoje, Mudo na aba Áudio), "Escutar em" uma interface só (o listener escuta em todas). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), verificar atualizações. Tema claro e "Do sistema": feitos (ver Configurações › Geral acima).
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Para o app Take Remoto (`mobile/`): QR do pareamento (gerador próprio em `src/core/QrCode`), anúncio mDNS `_take._tcp` (Bonjour no macOS; Windows 10+ por `DnsServiceRegister` e Linux por Avahi escritos, **ainda não compilados nem testados**), nome do preset e do computador no hello/state (evento `project`), snapshot JPEG pelo HTTP (das miniaturas) e funções do hinário (`HymnNext`, `HymnStanza`…, busca `HymnSearch` no cache local, fila com `HymnQueueAdd`/`HymnQueueRemove`/`HymnQueueMove` e `PluginAction`, com o `hymnal` no state). Falta: compilar e conferir o anúncio mDNS no Windows e no Linux (inclusive o nome com ponto no Windows e o link com a libavahi-common).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.

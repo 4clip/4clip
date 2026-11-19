@@ -452,6 +452,8 @@ qt_add_qml_module(takeui
         src/engine/AudioRingReader.cpp
         src/engine/AudioRingReader.h
         src/engine/Engine.h
+        src/engine/ListenerPortProbe.cpp
+        src/engine/ListenerPortProbe.h
         src/media/SlideDeck.cpp
         src/media/SlideDeck.h
         src/engine/SimulatedDraftFrame.cpp
@@ -621,6 +623,8 @@ qt_add_qml_module(takeui
         src/controllers/ReplayController.h
         src/controllers/StreamingController.cpp
         src/controllers/StreamingController.h
+        src/controllers/StingerPreload.cpp
+        src/controllers/StingerPreload.h
         src/controllers/StreamUrls.cpp
         src/controllers/StreamUrls.h
         src/controllers/SwitcherController.h
@@ -1016,6 +1020,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsSequencePlayer.cpp
         src/obs/ObsSourceFactory.cpp
         src/obs/ObsStinger.cpp
+        src/obs/ObsStingerCache.cpp
         src/obs/ObsVideoDurations.cpp
         src/obs/ObsStreamer.cpp
         src/obs/ObsStreamSignals.cpp
@@ -1059,6 +1064,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsSequencePlayer.h
         src/obs/ObsSourceFactory.h
         src/obs/ObsStinger.h
+        src/obs/ObsStingerCache.h
         src/obs/ObsVideoDurations.h
         src/obs/ObsStreamer.h
         src/obs/ObsStreamSignals.h

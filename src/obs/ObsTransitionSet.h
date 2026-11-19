@@ -1,15 +1,15 @@
 #pragma once
 
 #include "ObsStinger.h"
-#include "ObsVideoDurations.h"
+#include "ObsStingerCache.h"
 #include "Transition.h"
+
+#include <QList>
 
 #include <obs.hpp>
 
 #include <functional>
 #include <map>
-#include <memory>
-#include <utility>
 
 namespace take {
 
@@ -21,7 +21,7 @@ namespace take {
 //   Wipe     wipe_transition (luma wipe), uma por direção (linear-h/linear-v e luma_invert), já
 //            configuradas: um update na hora de rodar só valeria no quadro seguinte
 //   Stinger  obs_stinger_transition, uma por vídeo e ponto de corte (ObsStinger), guardadas para
-//            a próxima vez
+//            a próxima vez e pré-carregadas (ObsStingerCache)
 // Tipo que a libobs não tem vira Fade. Uma transição não tem mixagens próprias (a libobs ignora
 // obs_source_set_audio_mixers nela): o som vai às mixagens das fontes de dentro. As cenas dos
 // inputs só têm o Master, e o ObsStinger faz o mesmo com o vídeo e a trilha do stinger.
@@ -53,28 +53,28 @@ public:
     obs_source_t *manual(const TransitionSpec &spec);
     obs_source_t *fade() const;
 
-private:
-    static constexpr int MaxStingers = 8; // 4 botões e alguns inputs com stinger próprio
+    // Pré-carga (Engine::preloadStingers): ver ObsStingerCache. Chame continuePreload() até
+    // devolver false.
+    void preload(const QList<StingerSettings> &stingers) { m_stingers.preload(stingers); }
+    bool continuePreload() { return m_stingers.continuePreload(); }
+    // Fim de cada transição: solta o stinger que a lista não usa mais e estava no ar.
+    void releaseUnwanted() { m_stingers.releaseDeferred(); }
 
+private:
     static void onTransitionStop(void *data, calldata_t *params);
 
     void listen(obs_source_t *transition);
     void forget(obs_source_t *transition);
-    using StingerKey = std::pair<QString, int>; // vídeo e ponto de corte em ms
 
     obs_source_t *create(const char *type, obs_data_t *settings);
     void createWipes();
     obs_source_t *fixed(TransitionKind kind) const;
     obs_source_t *wipe(WipeDirection direction) const;
-    ObsStinger &stinger(const StingerKey &key);
-    void dropStinger(const StingerKey &key);
-    void evictIdleStinger();
 
     StopCallback m_onStop;
     std::map<TransitionKind, OBSSourceAutoRelease> m_fixed; // Cut, Fade, Merge
     std::map<WipeDirection, OBSSourceAutoRelease> m_wipes;
-    ObsVideoDurations m_durations;
-    std::map<StingerKey, std::unique_ptr<ObsStinger>> m_stingers;
+    ObsStingerCache m_stingers;
 };
 
 } // namespace take

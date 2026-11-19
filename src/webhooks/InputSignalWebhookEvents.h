@@ -8,8 +8,8 @@ namespace take {
 class InputModel;
 class InputSignalWatch;
 
-// input.signal_lost e input.signal_restored: traduz o InputSignalWatch (que decide quando o
-// sinal de um input Stream caiu e voltou) no `data` dos webhooks.
+// input.signal_lost, input.signal_restored e input.signal_failed: traduz o InputSignalWatch (que
+// decide quando o sinal de um input Stream caiu, voltou ou falhou) no `data` dos webhooks.
 class InputSignalWebhookEvents : public QObject
 {
     Q_OBJECT
@@ -23,6 +23,8 @@ signals:
 private:
     // {input, protocol, reconnecting}: reconnecting diz se o Take tenta voltar sozinho.
     QJsonObject lostData(int inputId) const;
+    // {input, reason, port}: reason como na API ("port_in_use"); port, a porta em que ele escuta.
+    QJsonObject failedData(int inputId, int signal) const;
 
     const InputModel *m_inputs = nullptr;
 };

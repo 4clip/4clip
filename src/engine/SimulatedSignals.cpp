@@ -1,6 +1,6 @@
 #include "SimulatedSignals.h"
 
-#include "StreamSource.h"
+#include "ListenerPortProbe.h"
 #include "StreamUrl.h"
 
 #include <QTimer>
@@ -22,31 +22,77 @@ void SimulatedSignals::track(int id, const Input &input)
         forget(id);
         return;
     }
+    ++m_generation[id];
+    m_reported.remove(id); // fonte nova: o primeiro estado sempre é avisado (como no ObsEngine)
     const StreamSource source = StreamSource::fromSettings(input.settings);
-    const bool listener = StreamUrl::protocolOf(source.url) == StreamUrl::Protocol::Srt
-        && source.srtMode == StreamSource::SrtMode::Listener;
+    const int port = StreamUrl::listenerPort(source);
+    if (port > 0 && ListenerPortProbe::inUse(port))
+        waitForPort(id, source, port);
+    else
+        connectTo(id, source);
+}
+
+void SimulatedSignals::connectTo(int id, const StreamSource &source)
+{
+    const bool listener = StreamUrl::listenerPort(source) > 0;
     const bool drops = StreamUrl::hostOf(source.url).endsWith(QLatin1String(".invalid"));
     const int liveAfterMs = drops ? DroppingConnectMs : listener ? ListenerWaitMs : ConnectMs;
-
-    ++m_generation[id];
     schedule(id, 0, InputSignal::Connecting);
     schedule(id, liveAfterMs, InputSignal::Live);
     if (drops)
         schedule(id, liveAfterMs + DropAfterMs, InputSignal::Lost);
 }
 
+// Mesmo contrato do ObsEngine: Connecting e, se a porta continuar ocupada na conferência
+// seguinte, PortInUse (ver ListenerPortProbe).
+void SimulatedSignals::waitForPort(int id, const StreamSource &source, int port)
+{
+    schedule(id, 0, InputSignal::Connecting);
+    checkPortLater(id, source, port);
+}
+
+void SimulatedSignals::checkPortLater(int id, const StreamSource &source, int port)
+{
+    const int generation = m_generation.value(id);
+    QTimer::singleShot(ListenerPortProbe::RetryMs, this, [this, id, generation, source, port] {
+        if (!isCurrent(id, generation))
+            return;
+        if (!ListenerPortProbe::inUse(port)) {
+            connectTo(id, source);
+            return;
+        }
+        report(id, InputSignal::PortInUse);
+        checkPortLater(id, source, port);
+    });
+}
+
 void SimulatedSignals::forget(int id)
 {
     m_generation.remove(id);
+    m_reported.remove(id);
+}
+
+// Só avisa quando muda (contrato do Engine::inputSignalChanged).
+void SimulatedSignals::report(int id, InputSignal::Value signal)
+{
+    if (m_reported.value(id, InputSignal::None) == signal)
+        return;
+    m_reported.insert(id, signal);
+    emit changed(id, int(signal));
 }
 
 void SimulatedSignals::schedule(int id, int delayMs, InputSignal::Value signal)
 {
     const int generation = m_generation.value(id);
     QTimer::singleShot(delayMs, this, [this, id, generation, signal] {
-        if (m_generation.contains(id) && m_generation.value(id) == generation)
-            emit changed(id, int(signal));
+        if (isCurrent(id, generation))
+            report(id, signal);
     });
+}
+
+bool SimulatedSignals::isCurrent(int id, int generation) const
+{
+    return m_generation.contains(id) && m_generation.value(id) == generation;
 }
 
 } // namespace take

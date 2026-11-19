@@ -108,6 +108,17 @@ ColumnLayout {
         wrapMode: Text.WordWrap
     }
 
+    // Stream que escuta numa porta já tomada (o selo diz PORTA EM USO): o que fazer.
+    Text {
+        Layout.fillWidth: true
+        visible: root.streaming && App.draftPreview.signalState === InputSignal.PortInUse
+        text: qsTr("A porta escolhida está em uso por outro programa. Feche-o ou escolha outra porta.")
+        color: Theme.dangerText
+        font.family: Theme.sans
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
+
     // Controles do vídeo (AddVideo.dc.html). TODO(etapa 3): tocar/pausar e voltar ao ponto de
     // entrada do vídeo do rascunho, com a regra no DraftPreviewController; hoje ele toca em
     // loop e mudo, então os botões ficam desligados.

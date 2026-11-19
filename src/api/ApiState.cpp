@@ -170,10 +170,13 @@ QJsonObject ApiState::inputAt(int row) const
         {QStringLiteral("name"), input.name},
         {QStringLiteral("kind"), ApiInputs::kindKey(input.kind)},
     };
-    // Só os inputs que recebem pela rede: "connecting", "live" ou "lost".
-    const QString signal = InputSignal::key(InputSignal::Value(m_targets.inputs->signalOf(input.id)));
-    if (!signal.isEmpty())
-        json.insert(QStringLiteral("signal"), signal);
+    // Só os inputs que recebem pela rede: "connecting", "live", "lost" ou "failed" (com o motivo
+    // em "reason", ex.: "port_in_use").
+    const auto signal = InputSignal::Value(m_targets.inputs->signalOf(input.id));
+    if (const QString key = InputSignal::key(signal); !key.isEmpty())
+        json.insert(QStringLiteral("signal"), key);
+    if (const QString reason = InputSignal::reason(signal); !reason.isEmpty())
+        json.insert(QStringLiteral("reason"), reason);
     return json;
 }
 

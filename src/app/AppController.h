@@ -68,6 +68,7 @@ class SleepInhibitor;
 class SystemColorScheme;
 class StreamingController;
 class SwitcherController;
+class StingerPreload;
 class TransitionsController;
 class TriggerController;
 class VideoSettingsController;
@@ -337,6 +338,7 @@ private:
     AudioModel *m_audio = nullptr;
 
     TransitionsController *m_transitions = nullptr;
+    StingerPreload *m_stingerPreload = nullptr;
     SwitcherController *m_switcher = nullptr;
     OverlayController *m_overlays = nullptr;
     std::unique_ptr<SecretStore> m_secrets;

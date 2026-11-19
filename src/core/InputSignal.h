@@ -16,11 +16,17 @@ enum Value {
     Connecting, // ainda não chegou nada (conectando, ou esperando quem envia no modo listener)
     Live,       // quadros chegando
     Lost,       // chegavam e pararam (o motor tenta reconectar se o input pede)
+    // A porta em que o input escuta (SRT listener, udp://@, rist://@) está em uso por outro
+    // programa: nada pode chegar. O motor tenta abrir de novo sozinho e volta a Connecting.
+    PortInUse,
 };
 Q_ENUM_NS(Value)
 
-// "connecting", "live", "lost" (API e webhooks); vazio para None.
+// "connecting", "live", "lost" ou "failed" (API e webhooks); vazio para None. As falhas
+// dividem a chave "failed" e se distinguem pelo motivo (reason).
 QString key(Value signal);
+// Motivo de uma falha ("port_in_use"); vazio quando o estado não é falha.
+QString reason(Value signal);
 
 } // namespace InputSignal
 } // namespace take

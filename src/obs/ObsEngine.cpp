@@ -64,6 +64,7 @@ ObsEngine::~ObsEngine()
     // Para os timers antes de soltar as peças que eles consultam.
     m_progressTimer.stop();
     m_transitionWait.stop();
+    m_preloadWait.stop();
     m_statsTimer.stop();
     m_mediaTimer.stop();
     m_thumbnailTimer.stop();

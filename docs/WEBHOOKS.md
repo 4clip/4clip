@@ -74,6 +74,7 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `input.added` | Um input foi criado. | `input` |
 | `input.removed` | Um input foi apagado. | `input` (como era) |
 | `input.signal_lost` | Um input Stream (SRT, RTMP, HLS...) que estava recebendo parou de receber sinal (nem quadro de imagem nem bloco de som) por 3 segundos. Um input que nunca conectou não "cai". | `input`, `protocol` (`srt`, `rtmp`, `hls`...), `reconnecting` (true: o Take tenta voltar sozinho, no intervalo escolhido no input; false: parou de tentar, só com "Reconectar") |
+| `input.signal_failed` | Um input Stream não tem como receber: a porta em que ele espera o sinal (SRT listener, `udp://@`, `rist://@`) está em uso por outro programa (conferida duas vezes, 2 s entre elas, para não acusar a porta que o próprio input ainda está soltando ao "Reconectar"). Uma vez por falha: "Reconectar" ou refazer a fonte com a porta ainda ocupada não gera outro; só uma falha depois de o input voltar a receber. O Take tenta de novo a cada 2 s e, quando a porta solta, o input volta a esperar sem outro evento (não é `input.signal_restored`: o sinal ainda não tinha chegado). | `input`, `reason` (`port_in_use`; o mesmo da API), `port` |
 | `input.signal_restored` | O mesmo input voltou a receber depois de cair (inclusive depois de "Reconectar"). Conectar a primeira vez não conta. | `input`, `downtime_s` (segundos sem sinal) |
 | `overlay.on` | Um overlay (1 a 4) entrou. | `overlay` (1–4), `input` |
 | `overlay.off` | Um overlay saiu. | `overlay`, `input` (o que saiu) |

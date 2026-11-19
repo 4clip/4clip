@@ -60,6 +60,7 @@ public:
     void setProgramSource(InputId input) override;
     void startTransition(const TransitionSpec &spec) override;
     void setTransitionPosition(const TransitionSpec &spec, double position) override;
+    void preloadStingers(const QList<StingerSettings> &stingers) override;
     void setOverlay(int slot, InputId input) override;
     void setFadeToBlack(bool on) override;
     void setRecording(bool on) override;
@@ -122,6 +123,7 @@ private:
     void fallBackToFade(const PendingTransition &request);
     void runTransition(const TransitionSpec &spec, InputId destination);
     void finishTransition();
+    void continuePreload();
     bool resetVideo(const VideoFormat &format);
     void rebuildSources(const QList<Input> &inputs);
     void setHardwareDecoding(bool on);
@@ -145,6 +147,7 @@ private:
     InputId m_preview = NoInput;
     QTimer m_progressTimer;
     QTimer m_transitionWait; // stinger cujo vídeo ainda está abrindo
+    QTimer m_preloadWait;    // stingers pré-carregados ainda abrindo
     std::optional<PendingTransition> m_pendingTransition;
     QTimer m_statsTimer;
     QTimer m_mediaTimer;

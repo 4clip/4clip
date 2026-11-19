@@ -1,6 +1,7 @@
 #include "AudioRing.h"
 #include "AudioSinkPort.h"
 #include "ObsEngine.h"
+#include "ObsStinger.h"
 
 #include <QElapsedTimer>
 #include <QFile>
@@ -230,6 +231,20 @@ private:
         return run;
     }
 
+    // Dispara `spec` com Red no ar e diz se a transição começou na hora (sem esperar o vídeo
+    // abrir); espera o fim antes de voltar.
+    bool startsAtOnce(const TransitionSpec &spec)
+    {
+        resetToRed();
+        QSignalSpy progress(engine.get(), &Engine::transitionProgress);
+        QSignalSpy finished(engine.get(), &Engine::transitionFinished);
+        engine->startTransition(spec);
+        const bool atOnce = !progress.isEmpty();
+        finished.wait(TransitionTimeoutMs);
+        engine->setProgramSource(Blue);
+        return atOnce;
+    }
+
     static TransitionSpec stinger(const QString &video, CutPointUnit unit, int cutPoint)
     {
         TransitionSpec spec = TransitionSpec::of(TransitionKind::Stinger, 300); // vale só no Fade
@@ -397,6 +412,67 @@ private slots:
         const StingerRun again = runAutomatic(stinger(broken, CutPointUnit::Percent, 50));
         QCOMPARE(again.fallbacks, 1);
         QVERIFY2(again.fallbackMs >= 0 && again.fallbackMs < 500, qPrintable(QString::number(again.fallbackMs)));
+    }
+
+    // Um stinger pré-carregado começa na hora (transitionProgress já no startTransition); um
+    // vídeo ainda não aberto espera. Uma lista nova sem ele solta o pré-carregado.
+    void preloadedStingerStartsWithoutWaiting()
+    {
+        requireFfmpeg();
+        const TransitionSpec cold = stinger(stingerVideo(QStringLiteral("frio.mov"), false), CutPointUnit::Percent, 50);
+        const TransitionSpec warm =
+            stinger(stingerVideo(QStringLiteral("pre-carregado.mov"), false), CutPointUnit::Percent, 50);
+        QVERIFY(cold.stinger.hasVideo() && warm.stinger.hasVideo());
+
+        QVERIFY(!startsAtOnce(cold)); // sem pré-carga: espera o vídeo abrir
+
+        engine->preloadStingers({warm.stinger, warm.stinger}); // repetido: abre uma vez só
+        QTest::qWait(ObsStinger::OpenTimeoutMs);
+        QVERIFY(startsAtOnce(warm));
+
+        QTest::qWait(300); // o stinger que acabou de rodar sai do ar
+        engine->preloadStingers({cold.stinger}); // o preset novo não usa mais o `warm`
+        QTest::qWait(ObsStinger::OpenTimeoutMs);
+        QVERIFY(startsAtOnce(cold));
+        QVERIFY(!startsAtOnce(warm));
+        engine->preloadStingers({});
+    }
+
+    // Um stinger fora da lista, aberto no uso, fica guardado como antes da pré-carga: o fim da
+    // transição seguinte (com outro stinger) não o solta.
+    void stingerOutsideTheListStaysCached()
+    {
+        requireFfmpeg();
+        const TransitionSpec listed = stinger(stingerVideo(QStringLiteral("da-lista.mov"), false), CutPointUnit::Percent, 50);
+        const TransitionSpec outside = stinger(stingerVideo(QStringLiteral("fora.mov"), false), CutPointUnit::Percent, 50);
+        engine->preloadStingers({listed.stinger});
+        QTest::qWait(ObsStinger::OpenTimeoutMs);
+
+        QVERIFY(!startsAtOnce(outside)); // primeiro uso: abre
+        QVERIFY(startsAtOnce(listed));
+        QVERIFY(startsAtOnce(outside));
+        engine->preloadStingers({});
+    }
+
+    // Lista cheia (8 pontos de corte do mesmo vídeo) e um nono stinger usado: nenhum da lista é
+    // despejado para abrir o nono, e o nono continua guardado entre um uso e outro.
+    void fullListKeepsEveryPreloadedStinger()
+    {
+        requireFfmpeg();
+        const QString video = stingerVideo(QStringLiteral("cheio.mov"), false);
+        QVERIFY(!video.isEmpty());
+        QList<StingerSettings> list;
+        for (int percent = 10; percent <= 80; percent += 10)
+            list.append(stinger(video, CutPointUnit::Percent, percent).stinger);
+        engine->preloadStingers(list);
+        QTest::qWait(2 * ObsStinger::OpenTimeoutMs);
+
+        const TransitionSpec ninth = stinger(video, CutPointUnit::Percent, 90);
+        QVERIFY(!startsAtOnce(ninth));
+        QVERIFY(startsAtOnce(stinger(video, CutPointUnit::Percent, 10)));
+        QVERIFY(startsAtOnce(ninth));
+        QVERIFY(startsAtOnce(stinger(video, CutPointUnit::Percent, 80)));
+        engine->preloadStingers({});
     }
 
     // A trilha é só som: um arquivo com imagem (capa de MP3, vídeo) não aparece no program.

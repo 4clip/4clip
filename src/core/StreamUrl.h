@@ -6,6 +6,8 @@
 #include <QList>
 #include <QString>
 
+#include <functional>
+
 namespace take {
 
 // Endereços de input Stream: que protocolo é, se dá para abrir e como aparece para o operador.
@@ -36,8 +38,9 @@ QString redactAll(const QString &text);
 int listenerPort(const StreamSource &source);
 // Outro input Stream que já escuta na mesma porta deste (dois não abrem a mesma porta), ou nulo.
 const Input *portTakenBy(const Input &input, const QList<Input> &inputs);
-// A primeira porta a partir de `from` em que nenhum input escuta (novo listener, cópia).
-int freeListenerPort(int from, const QList<Input> &inputs);
+// A primeira porta a partir de `from` em que nenhum input escuta (novo listener, cópia) e que
+// `busyElsewhere` não acusa (outro programa nela; vazio: não confere).
+int freeListenerPort(int from, const QList<Input> &inputs, const std::function<bool(int)> &busyElsewhere = {});
 
 // O mesmo endereço noutra porta (servidor, caminho e parâmetros como streamid continuam).
 QString withPort(const QString &url, int port);

@@ -39,7 +39,7 @@ public:
         FrameRole,         // input de plugin: URL do quadro desenhado pelo plugin ("" = ainda nenhum)
         PluginStatusRole,  // input de plugin: linha curta para o cartão ("Hino 15 · 2/6")
         MissingFilesRole,  // quantos arquivos do input não existem no disco (movidos ou apagados)
-        SignalRole,        // Stream: valor de InputSignal (conectando, ao vivo, sem sinal); None nos outros
+        SignalRole,        // Stream: valor de InputSignal (conectando, ao vivo, sem sinal, porta em uso); None nos outros
     };
     Q_ENUM(Role)
 

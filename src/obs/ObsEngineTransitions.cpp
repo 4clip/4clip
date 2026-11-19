@@ -6,12 +6,22 @@
 
 namespace take {
 
+namespace {
+
+// Pré-carga em segundo plano: a libobs abre os vídeos nas threads dela; aqui só se confere, de
+// tempos em tempos, quem já abriu (sem travar a interface nem o vídeo).
+constexpr int PreloadPollIntervalMs = 50;
+
+} // namespace
+
 void ObsEngine::createTransitions()
 {
     // O fim de uma transição chega numa thread da libobs: volta para a thread do Qt.
     m_obs->transitions = std::make_unique<ObsTransitionSet>(
         [this] { QMetaObject::invokeMethod(this, &ObsEngine::finishTransition, Qt::QueuedConnection); });
     m_obs->bus = std::make_unique<ObsProgramBus>(*m_obs->factory, m_format, *m_obs->transitions);
+    m_preloadWait.setInterval(PreloadPollIntervalMs);
+    connect(&m_preloadWait, &QTimer::timeout, this, &ObsEngine::continuePreload);
 }
 
 void ObsEngine::setProgramSource(InputId input)
@@ -25,6 +35,20 @@ void ObsEngine::startTransition(const TransitionSpec &spec)
     cancelPendingTransition();
     // O destino é sempre o preview: o controlador já decidiu que a transição pode acontecer.
     launchTransition({spec, m_preview});
+}
+
+void ObsEngine::preloadStingers(const QList<StingerSettings> &stingers)
+{
+    m_obs->transitions->preload(stingers);
+    continuePreload();
+}
+
+void ObsEngine::continuePreload()
+{
+    if (m_obs->transitions->continuePreload())
+        m_preloadWait.start();
+    else
+        m_preloadWait.stop();
 }
 
 void ObsEngine::setTransitionPosition(const TransitionSpec &spec, double position)
@@ -92,6 +116,7 @@ void ObsEngine::runTransition(const TransitionSpec &spec, InputId destinationInp
 void ObsEngine::finishTransition()
 {
     m_progressTimer.stop();
+    m_obs->transitions->releaseUnwanted(); // o stinger anterior, se o preset não o usa mais
     emit transitionProgress(1.0);
     emit transitionFinished();
 }

@@ -1,6 +1,7 @@
 #include "InputSignalWebhookEvents.h"
 
 #include "InputModel.h"
+#include "InputSignal.h"
 #include "InputSignalWatch.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
@@ -27,6 +28,9 @@ InputSignalWebhookEvents::InputSignalWebhookEvents(InputSignalWatch *watch, cons
                       {{InputKey, WebhookPayloads::input(*m_inputs, inputId)},
                        {QStringLiteral("downtime_s"), double(downtimeMs / MsPerSecond)}});
     });
+    connect(watch, &InputSignalWatch::signalFailed, this, [this](int inputId, int signal) {
+        emit occurred(QStringLiteral("input.signal_failed"), failedData(inputId, signal));
+    });
 }
 
 QJsonObject InputSignalWebhookEvents::lostData(int inputId) const
@@ -36,6 +40,15 @@ QJsonObject InputSignalWebhookEvents::lostData(int inputId) const
     return {{InputKey, WebhookPayloads::input(*m_inputs, inputId)},
             {QStringLiteral("protocol"), StreamUrl::protocolName(source.url).toLower()},
             {QStringLiteral("reconnecting"), source.reconnect}};
+}
+
+QJsonObject InputSignalWebhookEvents::failedData(int inputId, int signal) const
+{
+    const Input *input = m_inputs->find(inputId);
+    const StreamSource source = input ? StreamSource::fromSettings(input->settings) : StreamSource();
+    return {{InputKey, WebhookPayloads::input(*m_inputs, inputId)},
+            {QStringLiteral("reason"), InputSignal::reason(InputSignal::Value(signal))},
+            {QStringLiteral("port"), StreamUrl::listenerPort(source)}};
 }
 
 } // namespace take

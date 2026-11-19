@@ -14,7 +14,10 @@ namespace take {
 
 // Lê o contador de sinal (ObsSignalProbe) de cada fonte de stream e devolve só o que mudou:
 // fonte nova (input criado ou refeito) começa em Connecting e é avisada; quem sumiu é esquecido
-// sem aviso. A regra de estado é do SignalTracker; aqui só a leitura da libobs.
+// sem aviso. A regra de estado é do SignalTracker; aqui só a leitura da libobs. Uma fonte que
+// espera a porta (ObsStreamSource::waitsForPort) confere de novo a cada ListenerPortProbe::RetryMs:
+// livre, liga e segue como Connecting; ainda ocupada, vira PortInUse (a primeira espera fica em
+// Connecting: pode ser a fonte anterior do próprio input soltando a porta).
 class ObsStreamSignals
 {
 public:
@@ -29,7 +32,11 @@ private:
         obs_source_t *source = nullptr; // só para comparar (fonte refeita = outra)
         SignalTracker tracker;
         InputSignal::Value reported = InputSignal::None;
+        qint64 nextPortCheckMs = 0;
+        bool portBusy = false; // conferida e ainda ocupada
     };
+
+    static bool blockedByPort(Watched &watched, qint64 nowMs);
 
     std::unordered_map<int, Watched> m_watched;
 };

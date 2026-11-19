@@ -2204,12 +2204,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="120"/>
+        <location filename="../qml/DraftPreview.qml" line="115"/>
+        <source>A porta escolhida está em uso por outro programa. Feche-o ou escolha outra porta.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="131"/>
         <source>Pausar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="124"/>
+        <location filename="../qml/DraftPreview.qml" line="135"/>
         <source>Voltar ao ponto de entrada</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3155,32 +3160,42 @@
 <context>
     <name>InputSignalBadge</name>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="20"/>
+        <location filename="../qml/InputSignalBadge.qml" line="22"/>
         <source>Sinal: recebendo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="20"/>
+        <location filename="../qml/InputSignalBadge.qml" line="23"/>
+        <source>Sinal: porta em uso por outro programa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="24"/>
         <source>Sinal: sem sinal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="20"/>
+        <location filename="../qml/InputSignalBadge.qml" line="24"/>
         <source>Sinal: conectando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="25"/>
+        <location filename="../qml/InputSignalBadge.qml" line="29"/>
         <source>● RECEBENDO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="25"/>
+        <location filename="../qml/InputSignalBadge.qml" line="30"/>
+        <source>● PORTA EM USO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="31"/>
         <source>● SEM SINAL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="25"/>
+        <location filename="../qml/InputSignalBadge.qml" line="31"/>
         <source>● CONECTANDO</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8133,33 +8148,43 @@
 <context>
     <name>StreamSignalStatus</name>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="41"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="42"/>
         <source>Recebendo sinal.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="43"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="44"/>
+        <source>A porta %1 está em uso por outro programa. Feche-o ou escolha outra porta.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="46"/>
         <source>O sinal caiu. Tentando de novo…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="43"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="46"/>
         <source>O sinal caiu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="44"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="47"/>
         <source>Aguardando conexão na porta %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="45"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="48"/>
         <source>Conectando…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="54"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="57"/>
         <source>Reconectar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="58"/>
+        <source>Reconectar o stream</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9646,46 +9671,56 @@
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
-        <source>Overlay ligado</source>
+        <source>Porta do stream em uso</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="89"/>
-        <source>Quando um overlay (1 a 4) entra na tela.</source>
+        <source>Quando um input Stream não consegue receber: a porta em que ele espera o sinal está em uso por outro programa.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="91"/>
-        <source>Overlay desligado</source>
+        <source>Overlay ligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="92"/>
-        <source>Quando um overlay sai da tela.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="111"/>
-        <source>Hino ou estrofe mudou</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="112"/>
-        <source>Quando o hinário troca de hino ou de estrofe.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="114"/>
-        <source>Versículo mudou</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="115"/>
-        <source>Quando a Bíblia mostra outra passagem.</source>
+        <source>Quando um overlay (1 a 4) entra na tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="94"/>
+        <source>Overlay desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="95"/>
+        <source>Quando um overlay sai da tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="114"/>
+        <source>Hino ou estrofe mudou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="115"/>
+        <source>Quando o hinário troca de hino ou de estrofe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="117"/>
+        <source>Versículo mudou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="118"/>
+        <source>Quando a Bíblia mostra outra passagem.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="97"/>
         <source>Preset aberto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9705,37 +9740,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="95"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="98"/>
         <source>Quando um preset é carregado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="97"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="100"/>
         <source>Preset salvo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="98"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="101"/>
         <source>Quando o preset é salvo, manual ou automaticamente.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="100"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="103"/>
         <source>Take aberto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="101"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="104"/>
         <source>Quando o programa termina de iniciar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="103"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="106"/>
         <source>Alerta de desempenho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="104"/>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="107"/>
         <source>Quando quadros começam a ser perdidos ou a CPU passa de 90%.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10398,12 +10433,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="325"/>
+        <location filename="../src/engine/Engine.h" line="331"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="338"/>
+        <location filename="../src/engine/Engine.h" line="344"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10609,47 +10644,47 @@
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="64"/>
+        <location filename="../src/controllers/InputsController.cpp" line="65"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="65"/>
+        <location filename="../src/controllers/InputsController.cpp" line="66"/>
         <source>PiP canto direito alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="66"/>
+        <location filename="../src/controllers/InputsController.cpp" line="67"/>
         <source>PiP canto esquerdo alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="67"/>
+        <location filename="../src/controllers/InputsController.cpp" line="68"/>
         <source>PiP canto direito baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="68"/>
+        <location filename="../src/controllers/InputsController.cpp" line="69"/>
         <source>PiP canto esquerdo baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="69"/>
+        <location filename="../src/controllers/InputsController.cpp" line="70"/>
         <source>Metade esquerda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="70"/>
+        <location filename="../src/controllers/InputsController.cpp" line="71"/>
         <source>Metade direita</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="123"/>
+        <location filename="../src/controllers/InputsController.cpp" line="124"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="280"/>
+        <location filename="../src/controllers/InputsController.cpp" line="287"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11317,12 +11352,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="207"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="212"/>
         <source>o input foi apagado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="267"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="272"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
     </message>

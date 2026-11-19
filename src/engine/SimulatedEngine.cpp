@@ -145,6 +145,11 @@ void SimulatedEngine::setTransitionPosition(const TransitionSpec &, double posit
     emit transitionProgress(std::clamp(position, 0.0, 1.0));
 }
 
+void SimulatedEngine::preloadStingers(const QList<StingerSettings> &stingers)
+{
+    qCDebug(lcEngine) << "Stingers para pré-carregar no motor simulado:" << stingers.size();
+}
+
 void SimulatedEngine::setAudioMuted(int channel, bool muted)
 {
     if (channel >= 0 && channel < m_meters.size())

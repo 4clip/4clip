@@ -1,6 +1,8 @@
 #include "ObsStreamSignals.h"
 
+#include "ListenerPortProbe.h"
 #include "ObsSignalProbe.h"
+#include "ObsStreamSource.h"
 
 #include <unordered_set>
 
@@ -15,8 +17,11 @@ std::vector<ObsStreamSignals::Change> ObsStreamSignals::poll(const std::vector<s
         seen.insert(key);
         Watched &watched = m_watched[key];
         if (watched.source != source)
-            watched = Watched{source, SignalTracker(), InputSignal::None};
-        const InputSignal::Value state = watched.tracker.observe(ObsSignalProbe::frames(source).value_or(0), nowMs);
+            watched = Watched{source, SignalTracker(), InputSignal::None, nowMs + ListenerPortProbe::RetryMs};
+        const bool waiting = blockedByPort(watched, nowMs);
+        const InputSignal::Value state = waiting && watched.portBusy
+                                             ? InputSignal::PortInUse
+                                             : watched.tracker.observe(ObsSignalProbe::frames(source).value_or(0), nowMs);
         if (state != watched.reported) {
             watched.reported = state;
             changes.emplace_back(key, state);
@@ -24,6 +29,21 @@ std::vector<ObsStreamSignals::Change> ObsStreamSignals::poll(const std::vector<s
     }
     std::erase_if(m_watched, [&seen](const auto &entry) { return !seen.contains(entry.first); });
     return changes;
+}
+
+bool ObsStreamSignals::blockedByPort(Watched &watched, qint64 nowMs)
+{
+    if (!ObsStreamSource::waitsForPort(watched.source))
+        return false;
+    if (nowMs < watched.nextPortCheckMs)
+        return true;
+    watched.nextPortCheckMs = nowMs + ListenerPortProbe::RetryMs;
+    if (!ObsStreamSource::startIfPortFree(watched.source)) {
+        watched.portBusy = true;
+        return true;
+    }
+    watched.tracker = SignalTracker(); // a fonte começa agora: conectando
+    return false;
 }
 
 } // namespace take

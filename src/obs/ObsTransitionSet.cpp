@@ -41,6 +41,7 @@ constexpr WipeLuma WipeLumas[] = {
 
 ObsTransitionSet::ObsTransitionSet(StopCallback onStop)
     : m_onStop(std::move(onStop))
+    , m_stingers([this](obs_source_t *source) { listen(source); }, [this](obs_source_t *source) { forget(source); })
 {
     ObsMergeTransition::registerType();
     for (const FixedType &fixed : FixedTypes) {
@@ -56,37 +57,23 @@ ObsTransitionSet::~ObsTransitionSet()
         forget(transition);
     for (auto &[direction, transition] : m_wipes)
         forget(transition);
-    for (auto &[key, stinger] : m_stingers)
-        forget(stinger->source());
 }
 
-// Arquivo que não abre fica marcado (ObsVideoDurations) até mudar no disco: o próximo aperto cai
-// para Fade na hora, sem esperar o vídeo de novo.
 ObsStinger::State ObsTransitionSet::prepare(const TransitionSpec &spec)
 {
-    if (spec.kind != TransitionKind::Stinger)
+    if (spec.kind != TransitionKind::Stinger) {
+        m_stingers.clearInUse();
         return ObsStinger::State::Ready;
-    const QString &path = spec.stinger.videoPath;
-    const ObsVideoDurations::Probe video = m_durations.probe(path);
-    if (video.state != ObsStinger::State::Ready)
-        return video.state;
-    const StingerKey key{path, ObsStinger::cutPointMs(spec.stinger, video.durationMs)};
-    const ObsStinger::State state = stinger(key).prepare(spec.stinger.audioPath);
-    if (state == ObsStinger::State::Failed) {
-        m_durations.markFailed(path);
-        dropStinger(key);
     }
-    return state;
+    return m_stingers.prepare(spec.stinger);
 }
 
 ObsTransitionSet::Automatic ObsTransitionSet::automatic(const TransitionSpec &spec)
 {
     if (spec.kind == TransitionKind::Stinger) {
-        const ObsVideoDurations::Probe video = m_durations.probe(spec.stinger.videoPath);
-        const StingerKey key{spec.stinger.videoPath, ObsStinger::cutPointMs(spec.stinger, video.durationMs)};
-        const auto found = video.state == ObsStinger::State::Ready ? m_stingers.find(key) : m_stingers.end();
-        if (found != m_stingers.end() && found->second->source())
-            return {found->second->source(), video.durationMs, found->second.get()};
+        const auto [stinger, durationMs] = m_stingers.ready(spec.stinger);
+        if (stinger)
+            return {stinger->source(), durationMs, stinger};
         return {fade(), spec.durationMs, nullptr};
     }
     if (spec.kind == TransitionKind::Wipe)
@@ -166,44 +153,6 @@ obs_source_t *ObsTransitionSet::wipe(WipeDirection direction) const
 {
     const auto found = m_wipes.find(direction);
     return found != m_wipes.end() ? found->second.Get() : fade();
-}
-
-ObsStinger &ObsTransitionSet::stinger(const StingerKey &key)
-{
-    const auto found = m_stingers.find(key);
-    if (found != m_stingers.end())
-        return *found->second;
-    evictIdleStinger();
-    auto created = std::make_unique<ObsStinger>(key.first, key.second);
-    if (created->source())
-        listen(created->source());
-    return *m_stingers.emplace(key, std::move(created)).first->second;
-}
-
-void ObsTransitionSet::dropStinger(const StingerKey &key)
-{
-    const auto found = m_stingers.find(key);
-    if (found == m_stingers.end())
-        return;
-    obs_source_t *source = found->second->source();
-    if (source && obs_source_active(source))
-        return;
-    forget(source);
-    m_stingers.erase(found);
-}
-
-// Sem limite, cada vídeo de stinger usado ficaria aberto. Sai um que não está no ar.
-void ObsTransitionSet::evictIdleStinger()
-{
-    if (static_cast<int>(m_stingers.size()) < MaxStingers)
-        return;
-    for (const auto &[key, stinger] : m_stingers) {
-        if (!stinger->source() || !obs_source_active(stinger->source())) {
-            const StingerKey idle = key; // dropStinger apaga o item de onde `key` vem
-            dropStinger(idle);
-            return;
-        }
-    }
 }
 
 } // namespace take
