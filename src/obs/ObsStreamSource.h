@@ -1,0 +1,30 @@
+#pragma once
+
+#include "Input.h"
+
+#include <obs.hpp>
+
+#include <vector>
+
+namespace take {
+
+// A fonte da libobs de um input Stream: uma ffmpeg_source de rede (is_local_file=false) com o
+// endereço, as opções e a espera de reconexão do StreamPlayback, e o contador de sinal
+// (ObsSignalProbe). Começa a receber ao ser criada (close_when_inactive e restart_on_activate
+// desligados): um stream fora do ar continua chegando, pronto para o corte.
+namespace ObsStreamSource {
+
+OBSSourceAutoRelease create(const Input &input, bool hardwareDecoding);
+
+// O sinal caiu: se o input não reconecta sozinho (StreamPlayback::stopsWhenLost), a fonte para
+// de tentar (fica sem endereço até "Reconectar" refazê-la). Sem efeito nas outras fontes.
+void stopIfManual(obs_source_t *source);
+
+// Fontes de stream prestes a sair (input refeito ou removido, prévia trocada), para esperar a
+// libobs soltá-las de fato (`waitUntilReleased`) antes de abrir outra: a libobs destrói fontes
+// numa thread própria, e um listener novo na mesma porta falharia enquanto o antigo a segura.
+std::vector<OBSWeakSourceAutoRelease> watch(const std::vector<obs_source_t *> &sources);
+void waitUntilReleased(const std::vector<OBSWeakSourceAutoRelease> &watched);
+
+} // namespace ObsStreamSource
+} // namespace take

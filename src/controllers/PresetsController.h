@@ -60,6 +60,10 @@ public:
     // Abre o preset marcado para abrir ao iniciar. false se não há (ou não abriu).
     bool openAtStartup();
 
+    // Chamado no "Salvar como" antes de copiar o projeto: o que no projeto aberto não pode ser
+    // dividido entre o preset antigo e o novo (as chaves das senhas no cofre) ganha cópia própria.
+    void setBeforeSaveAs(std::function<void()> beforeSaveAs) { m_beforeSaveAs = std::move(beforeSaveAs); }
+
     // Salva no arquivo atual; false se o preset ainda não tem arquivo (use saveAs).
     Q_INVOKABLE bool save();
     Q_INVOKABLE bool saveAs(const QString &path, const QString &name, const QString &description);
@@ -116,6 +120,7 @@ private:
 
     PresetHistory m_history;
     Hooks m_hooks;
+    std::function<void()> m_beforeSaveAs;
     QString m_currentPath;
     QTimer m_autosaveTimer;
     // Caminho original → empacotado, só para gravar em m_packedPath (o .take empacotado).

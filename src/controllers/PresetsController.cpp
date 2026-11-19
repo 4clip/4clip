@@ -97,6 +97,8 @@ bool PresetsController::save()
 
 bool PresetsController::saveAs(const QString &path, const QString &name, const QString &description)
 {
+    if (m_beforeSaveAs)
+        m_beforeSaveAs();
     Project project = m_hooks.snapshot();
     project.name = name.trimmed().isEmpty() ? project.name : name.trimmed();
     project.description = description.trimmed();

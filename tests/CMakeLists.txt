@@ -21,6 +21,8 @@ take_add_test(tst_overlaycontroller)
 take_add_test(tst_inputmodels)
 take_add_test(tst_outputcontroller)
 take_add_test(tst_inputscontroller)
+take_add_test(tst_streaminput)
+take_add_test(tst_inputsignals)
 take_add_test(tst_languagecontroller)
 take_add_test(tst_sequencecursor)
 take_add_test(tst_slidedeck)
@@ -122,6 +124,16 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obsdraftpreview)
     add_test(NAME tst_obsdraftpreview COMMAND tst_obsdraftpreview)
     set_tests_properties(tst_obsdraftpreview PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Input Stream (SRT) com a libobs de verdade, só em 127.0.0.1: o program sai por uma
+    # ffmpeg_output e volta por um input Stream (caller e listener, senha, queda e volta).
+    qt_add_executable(tst_obsstream MACOSX_BUNDLE tst_obsstream.cpp)
+    target_link_libraries(tst_obsstream PRIVATE takeobs Qt6::Test Qt6::Network)
+    take_set_compiler_options(tst_obsstream)
+    take_bundle_libobs(tst_obsstream)
+    add_test(NAME tst_obsstream COMMAND tst_obsstream)
+    set_tests_properties(tst_obsstream PROPERTIES TIMEOUT 240 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Buses e fones com a libobs de verdade: raw callback de cada mixagem num anel, com portas

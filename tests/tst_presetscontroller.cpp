@@ -79,6 +79,21 @@ private slots:
         QCOMPARE(presets->recent().first().toMap().value(QStringLiteral("path")).toString(), file);
     }
 
+    void saveAsRunsTheHookBeforeCopyingTheProject()
+    {
+        int calls = 0;
+        presets->setBeforeSaveAs([this, &calls] {
+            ++calls;
+            current.inputs.removeLast(); // o que o gancho muda já vai para o arquivo novo
+        });
+        const QString file = path(QStringLiteral("quarta"));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Evento quarta"), {}));
+        QCOMPARE(calls, 1);
+        QCOMPARE(PresetFiles::summarize(file)->inputCount, int(current.inputs.size()));
+        QVERIFY(presets->save());
+        QCOMPARE(calls, 1); // salvar no mesmo arquivo não divide nada
+    }
+
     void saveGoesToTheCurrentFile()
     {
         const QString file = path(QStringLiteral("a"));

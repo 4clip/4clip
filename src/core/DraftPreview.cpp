@@ -2,6 +2,7 @@
 
 #include "InputCatalog.h"
 #include "InputDraft.h"
+#include "StreamUrl.h"
 
 namespace take {
 namespace DraftPreview {
@@ -26,6 +27,7 @@ bool hasSource(const Input &draft)
     case InputKind::Screen: return !setting(draft, "display").isEmpty();
     case InputKind::List: return !draft.settings.value(QStringLiteral("items")).toList().isEmpty();
     case InputKind::Title: return !draft.slide.isEmpty();
+    case InputKind::Stream: return !setting(draft, "url").isEmpty();
     default: return usesFile(draft.kind) && !setting(draft, "file").isEmpty();
     }
 }
@@ -58,7 +60,8 @@ Feed feedOf(InputKind::Value kind)
     switch (kind) {
     case InputKind::Camera:
     case InputKind::Screen:
-    case InputKind::Network: return Feed::Capture;
+    case InputKind::Network:
+    case InputKind::Stream: return Feed::Capture;
     case InputKind::Image:
     case InputKind::Video: return Feed::File;
     default: return Feed::Generated;
@@ -67,6 +70,9 @@ Feed feedOf(InputKind::Value kind)
 
 InputId sharedCapture(const Input &draft, const QList<Input> &inputs)
 {
+    // SRT listener: a porta só abre uma vez (o rascunho não tiraria a do input que já escuta).
+    if (const Input *listener = StreamUrl::portTakenBy(draft, inputs))
+        return listener->id;
     const QString key = exclusiveDeviceKey(draft.kind);
     const QString device = draft.settings.value(key).toString();
     if (key.isEmpty() || device.isEmpty())
@@ -86,13 +92,14 @@ Input sourceOf(const Input &draft)
     source.detail = draft.detail;
     source.slide = draft.slide;
     source.settings = draft.settings;
+    source.secret = draft.secret;
     source.muted = true;
     return source;
 }
 
 bool sameSource(const Input &a, const Input &b)
 {
-    return a.kind == b.kind && a.settings == b.settings && a.slide.title == b.slide.title
+    return a.kind == b.kind && a.settings == b.settings && a.secret == b.secret && a.slide.title == b.slide.title
            && a.slide.body == b.slide.body;
 }
 

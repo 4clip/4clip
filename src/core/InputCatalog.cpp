@@ -25,7 +25,9 @@ QList<InputKindInfo> all()
     return {
         {InputKind::Camera, capture, {}},
         {InputKind::Screen, capture, {}},
-        {InputKind::Network, capture, tr("NDI e SRT entram junto com as saídas de rede (etapa 4).")},
+        {InputKind::Stream, capture, {}},
+        {InputKind::Network, capture,
+         tr("O NDI precisa do runtime do NDI instalado neste computador; ele entra junto com as saídas NDI (etapa 4).")},
         {InputKind::Video, media, {}},
         {InputKind::Image, media, {}},
         {InputKind::List, media, {}},

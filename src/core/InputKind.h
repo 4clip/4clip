@@ -15,7 +15,7 @@ QML_ELEMENT
 enum Value {
     Camera,
     Screen,
-    Network,
+    Network, // NDI (o nome fica "Network": vai gravado nos presets)
     Video,
     Image,
     List,
@@ -23,6 +23,7 @@ enum Value {
     Title,
     Browser,
     Plugin, // tipo oferecido por um plugin: settings "plugin" e "type" dizem qual (ver PluginInput)
+    Stream, // SRT, RTMP, HLS... pela rede (ver StreamSource)
 };
 Q_ENUM_NS(Value)
 
@@ -31,9 +32,12 @@ QString displayName(Value kind);
 // Tipos cujo conteúdo é texto desenhado pelo Take (título, lower third).
 bool isTextBased(Value kind);
 
-// Tipos que podem trazer som (câmera, rede, vídeo, lista, navegador). A captura de tela
+// Tipos que podem trazer som (câmera, NDI, stream, vídeo, lista, navegador). A captura de tela
 // ainda não captura o áudio do sistema.
 bool hasAudio(Value kind);
+// Traz quadro novo a cada tique, vindo de fora (câmera, stream da rede): pesa no computador
+// mesmo fora do ar (Impacto no computador).
+bool bringsLiveFrames(Value kind);
 
 } // namespace InputKind
 } // namespace take

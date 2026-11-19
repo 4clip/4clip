@@ -18,6 +18,7 @@
 #include "ObsReplayBuffer.h"
 #include "ObsRuntime.h"
 #include "ObsSourceFactory.h"
+#include "ObsStreamSignals.h"
 #include "ObsStreamer.h"
 #include "ObsThumbnails.h"
 #include "ObsTransitionSet.h"
@@ -51,6 +52,7 @@ struct ObsEngine::Parts
     std::unique_ptr<ObsVideoReset> video;
     std::unique_ptr<ObsLoudness> loudness;
     ObsMediaMonitor media;
+    ObsStreamSignals streamSignals;
     os_cpu_usage_info_t *cpuUsage = nullptr;
 
     ~Parts()

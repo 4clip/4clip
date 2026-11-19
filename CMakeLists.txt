@@ -97,6 +97,13 @@ qt_add_qml_module(takeui
         qml/MediaFileForm.qml
         qml/SlideForm.qml
         qml/InputForm.qml
+        qml/StreamForm.qml
+        qml/StreamPassphraseField.qml
+        qml/StreamSenderAddress.qml
+        qml/StreamSignalStatus.qml
+        qml/StreamSrtFields.qml
+        qml/StreamUrlFields.qml
+        qml/StreamRetryChoice.qml
         qml/DraftPreview.qml
         qml/InputKindRail.qml
         qml/AddInputDialog.qml
@@ -233,8 +240,10 @@ qt_add_qml_module(takeui
         qml/ShortcutsPage.qml
         qml/ShortcutsSheet.qml
         qml/InputCardActions.qml
+        qml/InputCardBadges.qml
         qml/InputCardMedia.qml
         qml/InputCardPointer.qml
+        qml/InputSignalBadge.qml
         qml/LoudnessReadout.qml
         qml/MediaTransport.qml
         qml/NextTransitionLabel.qml
@@ -302,6 +311,8 @@ qt_add_qml_module(takeui
         src/core/InputId.h
         src/core/InputLayer.cpp
         src/core/InputLayer.h
+        src/core/InputSignal.cpp
+        src/core/InputSignal.h
         src/core/InputReferences.cpp
         src/core/InputReferences.h
         src/core/LayerRules.cpp
@@ -356,6 +367,14 @@ qt_add_qml_module(takeui
         src/core/OpenLink.h
         src/core/StreamSettings.cpp
         src/core/StreamSettings.h
+        src/core/StreamPlayback.cpp
+        src/core/StreamPlayback.h
+        src/core/StreamSource.cpp
+        src/core/StreamSource.h
+        src/core/SrtAddress.cpp
+        src/core/SrtAddress.h
+        src/core/StreamUrl.cpp
+        src/core/StreamUrl.h
         src/platform/MemorySecretStore.h
         src/platform/AudioSinkPort.h
         src/platform/QtAudioSink.cpp
@@ -412,6 +431,8 @@ qt_add_qml_module(takeui
         src/core/MediaItem.h
         src/core/SequenceCursor.cpp
         src/core/SequenceCursor.h
+        src/core/SignalTracker.cpp
+        src/core/SignalTracker.h
         src/core/Logging.h
         src/core/Project.h
         src/engine/AudioMixOutputs.cpp
@@ -427,6 +448,8 @@ qt_add_qml_module(takeui
         src/engine/SimulatedDraftFrame.h
         src/engine/SimulatedEngine.cpp
         src/engine/SimulatedEngine.h
+        src/engine/SimulatedSignals.cpp
+        src/engine/SimulatedSignals.h
         src/engine/SimulatedPerformanceTest.cpp
         src/engine/SimulatedPerformanceTest.h
         src/models/ApiClientModel.cpp
@@ -546,6 +569,10 @@ qt_add_qml_module(takeui
         src/controllers/GroupsController.h
         src/controllers/InputsController.cpp
         src/controllers/InputsController.h
+        src/controllers/InputSecrets.cpp
+        src/controllers/InputSecrets.h
+        src/controllers/InputSignalWatch.cpp
+        src/controllers/InputSignalWatch.h
         src/controllers/OutputController.cpp
         src/controllers/OutputController.h
         src/controllers/OverlayController.cpp
@@ -584,6 +611,8 @@ qt_add_qml_module(takeui
         src/controllers/ReplayController.h
         src/controllers/StreamingController.cpp
         src/controllers/StreamingController.h
+        src/controllers/StreamUrls.cpp
+        src/controllers/StreamUrls.h
         src/controllers/SwitcherController.h
         src/controllers/TransitionsController.h
         src/controllers/TriggerController.cpp
@@ -753,6 +782,8 @@ qt_add_qml_module(takeui
         src/webhooks/CloudWebhookEvents.h
         src/webhooks/DeliveryHistory.cpp
         src/webhooks/DeliveryHistory.h
+        src/webhooks/InputSignalWebhookEvents.cpp
+        src/webhooks/InputSignalWebhookEvents.h
         src/webhooks/OutputWebhookEvents.cpp
         src/webhooks/OutputWebhookEvents.h
         src/webhooks/PerformanceAlarm.cpp
@@ -907,6 +938,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEncoders.cpp
         src/obs/ObsEngine.cpp
         src/obs/ObsEngineAudio.cpp
+        src/obs/ObsEngineSignals.cpp
         src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp
         src/obs/ObsGpuProfiler.cpp
@@ -916,6 +948,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsLayerStack.cpp
         src/obs/ObsLayout.cpp
         src/obs/ObsScaleFilter.cpp
+        src/obs/ObsSignalProbe.cpp
         src/obs/ObsMediaMonitor.cpp
         src/obs/ObsMergeTransition.cpp
         src/obs/ObsPerformanceTest.cpp
@@ -932,6 +965,8 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsStinger.cpp
         src/obs/ObsVideoDurations.cpp
         src/obs/ObsStreamer.cpp
+        src/obs/ObsStreamSignals.cpp
+        src/obs/ObsStreamSource.cpp
         src/obs/ObsThumbnails.cpp
         src/obs/ObsTransitionSet.cpp
     )
@@ -956,6 +991,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsLayerStack.h
         src/obs/ObsLayout.h
         src/obs/ObsScaleFilter.h
+        src/obs/ObsSignalProbe.h
         src/obs/ObsMediaMonitor.h
         src/obs/ObsMergeTransition.h
         src/obs/ObsPerformanceTest.h
@@ -972,6 +1008,8 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsStinger.h
         src/obs/ObsVideoDurations.h
         src/obs/ObsStreamer.h
+        src/obs/ObsStreamSignals.h
+        src/obs/ObsStreamSource.h
         src/obs/ObsThumbnails.h
         src/obs/ObsTransitionSet.h
     )

@@ -4,10 +4,13 @@
 #include "InputDraft.h"
 #include "InputModel.h"
 #include "InputReferences.h"
+#include "InputSecrets.h"
 #include "LayerRules.h"
 #include "Logging.h"
 #include "MediaItem.h"
 #include "SlideDeck.h"
+#include "StreamSource.h"
+#include "StreamUrl.h"
 #include "OverlayController.h"
 #include "Placement.h"
 
@@ -72,8 +75,8 @@ QString InputsController::presetName(const QString &key)
 
 int InputsController::add(const QVariantMap &draft)
 {
-    const Input input = InputDraft::toInput(draft, m_inputs->nextId());
-    if (!accept(input))
+    Input input = InputDraft::toInput(draft, m_inputs->nextId());
+    if (!accept(input, draft))
         return NoInput;
 
     m_inputs->append(input);
@@ -95,7 +98,8 @@ bool InputsController::update(int inputId, const QVariantMap &draft)
     // de propriedades só muda nome, abas e as abas comuns.
     if (input.kind == InputKind::Plugin)
         input.settings = current->settings;
-    if (!accept(input))
+    keepSecret(input, *current, draft);
+    if (!accept(input, draft))
         return false;
 
     const Input before = *current;
@@ -117,6 +121,17 @@ int InputsController::duplicate(int inputId)
 
     QVariantMap draft = InputDraft::fromInput(*original);
     draft.insert(QStringLiteral("name"), tr("%1 (cópia)").arg(original->name));
+    // A cópia ganha a própria chave no cofre, com a mesma senha.
+    QVariantMap settings = draft.value(QStringLiteral("settings")).toMap();
+    settings.remove(QStringLiteral("secretId"));
+    // Dois inputs não abrem a mesma porta: a cópia de um listener escuta na próxima livre, com o
+    // mesmo endereço (interface, streamid...).
+    const StreamSource stream = StreamSource::fromSettings(settings);
+    if (const int port = StreamUrl::listenerPort(stream); original->kind == InputKind::Stream && port > 0)
+        settings.insert(QStringLiteral("url"),
+                        StreamUrl::withPort(stream.url, StreamUrl::freeListenerPort(port, m_inputs->inputs())));
+    draft.insert(QStringLiteral("settings"), settings);
+    draft.insert(QStringLiteral("passphrase"), original->secret);
     return add(draft);
 }
 
@@ -150,6 +165,15 @@ void InputsController::previous(int inputId)
         m_engine->stepSequence(inputId, -1);
 }
 
+void InputsController::reconnect(int inputId)
+{
+    const Input *input = m_inputs->find(inputId);
+    if (!input || input->kind != InputKind::Stream)
+        return;
+    qCInfo(lcSwitcher) << "Reconectando o stream do input" << inputId;
+    m_engine->updateInput(*input);
+}
+
 QVariantMap InputsController::draftFor(int inputId) const
 {
     const Input *input = m_inputs->find(inputId);
@@ -162,7 +186,19 @@ QVariantMap InputsController::newDraft(int kind) const
     Input input;
     input.kind = value;
     input.name = InputDraft::defaultName(value, m_inputs->countOfKind(value) + 1);
+    if (value == InputKind::Stream) { // começa como no mockup: SRT esperando na primeira porta livre
+        StreamSource stream = StreamSource::listenerDefault();
+        stream.url = StreamUrl::listenerUrl(freeListenerPort(NoInput));
+        input.settings = stream.toSettings();
+    }
     return InputDraft::fromInput(input);
+}
+
+int InputsController::freeListenerPort(int inputId) const
+{
+    QList<Input> others = m_inputs->inputs();
+    others.removeIf([inputId](const Input &input) { return input.id == inputId; });
+    return StreamUrl::freeListenerPort(StreamSource::DefaultListenerPort, others);
 }
 
 QString InputsController::check(const QVariantMap &draft, int inputId) const
@@ -205,8 +241,8 @@ bool InputsController::hasAudio(int kind) const
 
 bool InputsController::affectsSource(const Input &before, const Input &after)
 {
-    return before.settings != after.settings || before.slide.title != after.slide.title
-        || before.slide.body != after.slide.body;
+    return before.settings != after.settings || before.secret != after.secret
+        || before.slide.title != after.slide.title || before.slide.body != after.slide.body;
 }
 
 void InputsController::applyTabs(const Input &before, const Input &after)
@@ -238,12 +274,32 @@ void InputsController::forgetReferencesTo(InputId removed)
 QString InputsController::problemWith(const Input &input) const
 {
     const QString error = InputDraft::validate(input);
-    return error.isEmpty() ? LayerRules::validate(input, m_inputs->inputs()) : error;
+    if (!error.isEmpty())
+        return error;
+    if (const Input *other = StreamUrl::portTakenBy(input, m_inputs->inputs()))
+        return tr("A porta %1 já recebe o input “%2”. Use outra porta.")
+            .arg(StreamUrl::portOf(StreamSource::fromSettings(input.settings).url))
+            .arg(other->name);
+    return LayerRules::validate(input, m_inputs->inputs());
 }
 
-bool InputsController::accept(const Input &input)
+// Rascunho sem senha digitada (só o nome mudou, por exemplo): fica a senha e a chave do cofre
+// que o input já tinha. A chave vem do input mesmo quando o rascunho é de antes de a senha ser
+// guardada (painel aberto, senha digitada agora): senão cada aplicação criaria uma chave nova.
+void InputsController::keepSecret(Input &input, const Input &current, const QVariantMap &draft)
 {
-    const QString error = problemWith(input);
+    if (!InputDraft::changesSecret(draft))
+        input.secret = current.secret;
+    const QString secretIdKey = QStringLiteral("secretId");
+    if (input.kind == InputKind::Stream && !input.settings.contains(secretIdKey) && current.settings.contains(secretIdKey))
+        input.settings.insert(secretIdKey, current.settings.value(secretIdKey));
+}
+
+bool InputsController::accept(Input &input, const QVariantMap &draft)
+{
+    QString error = problemWith(input);
+    if (error.isEmpty() && m_secrets && InputDraft::changesSecret(draft))
+        error = m_secrets->save(input);
     setLastError(error);
     return error.isEmpty();
 }

@@ -45,14 +45,23 @@ Popup {
             editing.set("slideText", value)
             return
         }
+        if (editing.kind === InputKind.Stream) { // como colar na aba de URL
+            editing.set("settings", StreamUrls.withPastedUrl(editing.value("settings", {}), value))
+            return
+        }
         editing.setSetting("file", value)
         editing.set("sourceLabel", editing.fileName(value))
     }
 
+    // A prévia sai antes: a câmera ou a porta do SRT do rascunho fica livre para o input novo (o
+    // motor espera a fonte da prévia fechar antes de abrir a do input).
     function addInput() {
+        App.draftPreview.clear()
         const id = App.inputLibrary.add(editing.draft)
-        if (id < 0)
+        if (id < 0) {
+            App.draftPreview.show(editing.draft)
             return
+        }
         if (editing.value("toPreview", true))
             App.switcher.selectPreview(id)
         close()

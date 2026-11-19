@@ -41,6 +41,8 @@ class DraftPreviewController : public QObject
     Q_PROPERTY(QString sharedName READ sharedName NOTIFY statusChanged)
     // O rascunho tem linha do tempo (vídeo): o diálogo mostra os controles de reprodução.
     Q_PROPERTY(bool timeline READ timeline NOTIFY statusChanged)
+    // Stream: valor de InputSignal da prévia (conectando, recebendo, sem sinal); None nos outros.
+    Q_PROPERTY(int signalState READ signalState NOTIFY signalStateChanged)
 
 public:
     enum Status {
@@ -69,6 +71,7 @@ public:
     int sharedInput() const { return m_state.sharedInput; }
     QString sharedName() const;
     bool timeline() const;
+    int signalState() const { return m_signal; }
 
     // Rascunho no formato do InputDraft (o mesmo de App.inputLibrary.add).
     Q_INVOKABLE void show(const QVariantMap &draft);
@@ -79,6 +82,7 @@ public:
 
 signals:
     void statusChanged();
+    void signalStateChanged();
 
 private:
     struct State
@@ -97,6 +101,7 @@ private:
     void pushToEngine();
     void dropEngineSource();
     void setState(const State &state);
+    void setSignal(int signal);
     State stateWith(Status status, const QString &problem = {}) const;
 
     QPointer<Engine> m_engine;
@@ -105,6 +110,7 @@ private:
     std::optional<Input> m_draft;   // o último rascunho recebido (sem ele: diálogo fechado)
     std::optional<Input> m_onEngine; // a fonte que o motor mostra agora
     State m_state;
+    int m_signal = InputSignal::None;
 };
 
 } // namespace take

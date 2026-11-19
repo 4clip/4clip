@@ -59,6 +59,9 @@ public:
     obs_source_t *mediaSource(InputId input) const;
     std::vector<std::pair<InputId, obs_source_t *>> mediaSources() const;
 
+    // Fontes com contador de sinal (inputs Stream), sem transferir posse.
+    std::vector<std::pair<InputId, obs_source_t *>> probedSources() const;
+
     // Fonte da cena do input (sem transferir posse) ou nullptr se o input não existe.
     obs_source_t *sceneSource(InputId input) const;
 
@@ -76,6 +79,8 @@ private:
     Entry buildScene(const Input &input, const ObsSourceFactory &factory, const VideoFormat &format) const;
     void applyOwnTabs(Entry &entry, const Input &input, const VideoFormat &format);
     static std::vector<obs_source_t *> audioSources(const Entry &entry);
+    static std::vector<obs_source_t *> layerSources(const Entry &entry);
+    static void releaseSources(Entry &entry);
     void fillScene(Entry &entry, const Input &input, const ObsSourceFactory &factory, const VideoFormat &format) const;
     std::unique_ptr<ObsSequencePlayer> makePlayer(obs_scene_t *scene, const Input &input, const ObsSourceFactory &factory,
                                                   const VideoFormat &format) const;

@@ -12,6 +12,7 @@
 namespace take {
 
 class InputModel;
+class InputSecrets;
 class OverlayController;
 class SwitcherController;
 
@@ -35,6 +36,9 @@ public:
     InputsController(Engine *engine, InputModel *inputs, SwitcherController *switcher, OverlayController *overlays,
                      QObject *parent = nullptr);
 
+    // Senhas das fontes (SRT) no cofre. Sem ele (testes), a senha só fica em memória.
+    void setSecrets(const InputSecrets *secrets) { m_secrets = secrets; }
+
     QVariantList kinds() const;
     QString lastError() const { return m_lastError; }
     QVariantList placementPresets() const;
@@ -50,11 +54,16 @@ public:
     // Lista/Playlist e Slides: próximo e anterior item (página).
     Q_INVOKABLE void next(int inputId);
     Q_INVOKABLE void previous(int inputId);
+    // Stream: refaz a conexão agora (sem "reconectar sozinho", é o jeito de voltar).
+    Q_INVOKABLE void reconnect(int inputId);
 
     // Rascunho preenchido com o input atual, para o painel de propriedades.
     Q_INVOKABLE QVariantMap draftFor(int inputId) const;
     // Rascunho vazio de um tipo, com nome padrão ("Câmera 4").
     Q_INVOKABLE QVariantMap newDraft(int kind) const;
+    // Primeira porta, a partir da padrão (9000), em que nenhum outro input escuta. `inputId` é o
+    // input sendo editado (-1 ao adicionar): a porta dele não conta como ocupada.
+    Q_INVOKABLE int freeListenerPort(int inputId) const;
     // Validação sem gravar nada, para habilitar o botão "Adicionar". `inputId` é o input
     // sendo editado (-1 ao adicionar), para as regras que olham o projeto (camadas).
     Q_INVOKABLE QString check(const QVariantMap &draft, int inputId = -1) const;
@@ -81,7 +90,8 @@ signals:
     void inputAdded(int inputId);
 
 private:
-    bool accept(const Input &input);
+    bool accept(Input &input, const QVariantMap &draft);
+    static void keepSecret(Input &input, const Input &current, const QVariantMap &draft);
     QString problemWith(const Input &input) const;
     static QString presetName(const QString &key);
     static bool affectsSource(const Input &before, const Input &after);
@@ -93,6 +103,7 @@ private:
     InputModel *m_inputs = nullptr;
     SwitcherController *m_switcher = nullptr;
     OverlayController *m_overlays = nullptr;
+    const InputSecrets *m_secrets = nullptr;
     QString m_lastError;
 };
 

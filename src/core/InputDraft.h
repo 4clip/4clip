@@ -15,11 +15,15 @@ namespace take {
 //   "detalhe" da grade: nome da câmera, do monitor ou do arquivo),
 //   image, placement, audio (mapas), layers, triggers (listas): abas do painel de
 //   propriedades, no formato de ImageAdjust, Placement, InputAudio, InputLayer e Trigger;
-//   transition (mapa de TransitionSpec; vazio = usa a transição padrão).
+//   transition (mapa de TransitionSpec; vazio = usa a transição padrão);
+//   passphrase (senha do SRT, só quando o operador digitou uma; vira Input::secret) e
+//   hasPassphrase (só leitura: o input tem senha guardada; a senha nunca volta ao QML).
 namespace InputDraft {
 
 Input toInput(const QVariantMap &draft, InputId id);
 QVariantMap fromInput(const Input &input);
+// O rascunho traz uma senha nova (ou vazia, para apagar). Sem a chave, editar mantém a atual.
+bool changesSecret(const QVariantMap &draft);
 
 // Vazio quando o input pode ser criado; senão, o motivo em português para o operador.
 QString validate(const Input &input);

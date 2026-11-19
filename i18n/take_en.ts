@@ -27,53 +27,53 @@
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="96"/>
-        <location filename="../qml/AddInputDialog.qml" line="234"/>
+        <location filename="../qml/AddInputDialog.qml" line="105"/>
+        <location filename="../qml/AddInputDialog.qml" line="243"/>
         <source>Adicionar input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="116"/>
+        <location filename="../qml/AddInputDialog.qml" line="125"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="175"/>
+        <location filename="../qml/AddInputDialog.qml" line="184"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="176"/>
+        <location filename="../qml/AddInputDialog.qml" line="185"/>
         <source>Aparece na grade e no controle remoto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="186"/>
+        <location filename="../qml/AddInputDialog.qml" line="195"/>
         <source>Adicionar à aba</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="190"/>
+        <location filename="../qml/AddInputDialog.qml" line="199"/>
         <source>Só em Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="198"/>
+        <location filename="../qml/AddInputDialog.qml" line="207"/>
         <source>Mandar direto para o preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="199"/>
+        <location filename="../qml/AddInputDialog.qml" line="208"/>
         <source>Fica pronto para o próximo corte.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="221"/>
+        <location filename="../qml/AddInputDialog.qml" line="230"/>
         <source>Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="229"/>
+        <location filename="../qml/AddInputDialog.qml" line="238"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2037,62 +2037,62 @@
 <context>
     <name>DraftPreview</name>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="36"/>
+        <location filename="../qml/DraftPreview.qml" line="37"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="36"/>
+        <location filename="../qml/DraftPreview.qml" line="37"/>
         <source>PREVIEW AO VIVO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="45"/>
+        <location filename="../qml/DraftPreview.qml" line="52"/>
         <source>Sem sinal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="47"/>
+        <location filename="../qml/DraftPreview.qml" line="54"/>
         <source>Recebendo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="48"/>
+        <location filename="../qml/DraftPreview.qml" line="55"/>
         <source>Só aqui, não vai ao ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="80"/>
+        <location filename="../qml/DraftPreview.qml" line="87"/>
         <source>Sem imagem do input %1 agora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="81"/>
+        <location filename="../qml/DraftPreview.qml" line="88"/>
         <source>Preparando a prévia…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="83"/>
+        <location filename="../qml/DraftPreview.qml" line="90"/>
         <source>A prévia aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="84"/>
+        <location filename="../qml/DraftPreview.qml" line="91"/>
         <source>Escolha a fonte ao lado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="96"/>
-        <source>Esta câmera já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera de novo.</source>
+        <location filename="../qml/DraftPreview.qml" line="103"/>
+        <source>Esta fonte já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera ou a porta de novo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="113"/>
+        <location filename="../qml/DraftPreview.qml" line="120"/>
         <source>Pausar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="117"/>
+        <location filename="../qml/DraftPreview.qml" line="124"/>
         <source>Voltar ao ponto de entrada</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2825,33 +2825,23 @@
 <context>
     <name>InputCard</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="91"/>
+        <location filename="../qml/InputCard.qml" line="92"/>
         <source>Mandar %1 ao preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="92"/>
+        <location filename="../qml/InputCard.qml" line="93"/>
         <source>Duplo clique leva ao ar. Cmd ou Shift-clique seleciona; arraste para reordenar ou para uma aba.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="166"/>
+        <location filename="../qml/InputCard.qml" line="167"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="166"/>
+        <location filename="../qml/InputCard.qml" line="167"/>
         <source>PREVIEW</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/InputCard.qml" line="188"/>
-        <source>⚠ ARQUIVO FALTANDO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/InputCard.qml" line="188"/>
-        <source>⚠ %1 ARQUIVOS FALTANDO</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2889,6 +2879,19 @@
     </message>
 </context>
 <context>
+    <name>InputCardBadges</name>
+    <message>
+        <location filename="../qml/InputCardBadges.qml" line="26"/>
+        <source>⚠ ARQUIVO FALTANDO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardBadges.qml" line="27"/>
+        <source>⚠ %1 ARQUIVOS FALTANDO</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>InputForm</name>
     <message>
         <location filename="../qml/InputForm.qml" line="35"/>
@@ -2901,7 +2904,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputForm.qml" line="92"/>
+        <location filename="../qml/InputForm.qml" line="98"/>
         <source>Este tipo ainda não está disponível.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2949,7 +2952,7 @@
     </message>
     <message>
         <location filename="../src/core/InputKind.cpp" line="13"/>
-        <source>NDI / SRT / Stream</source>
+        <source>NDI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2987,6 +2990,11 @@
         <source>Plugin</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/core/InputKind.cpp" line="21"/>
+        <source>Stream (SRT, RTMP, HLS)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>InputKindRail</name>
@@ -3016,6 +3024,47 @@
     <message>
         <location filename="../qml/InputMissingFiles.qml" line="71"/>
         <source>O input já usa o arquivo novo; salve o preset para guardar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>InputSecrets</name>
+    <message>
+        <location filename="../src/controllers/InputSecrets.cpp" line="51"/>
+        <source>Não deu para guardar a senha no cofre do sistema (Keychain).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>InputSignalBadge</name>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="20"/>
+        <source>Sinal: recebendo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="20"/>
+        <source>Sinal: sem sinal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="20"/>
+        <source>Sinal: conectando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="25"/>
+        <source>● RECEBENDO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="25"/>
+        <source>● SEM SINAL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="25"/>
+        <source>● CONECTANDO</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7680,6 +7729,84 @@
     </message>
 </context>
 <context>
+    <name>StreamForm</name>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="44"/>
+        <source>Protocolo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="52"/>
+        <source>SRT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="54"/>
+        <source>Receber por SRT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="59"/>
+        <source>RTMP, HLS ou outro endereço</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="86"/>
+        <source>Buffer e reconexão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="90"/>
+        <source>Buffer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="91"/>
+        <source>Guarda um pouco do sinal antes de mostrar. Internet instável? Use Estável.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="99"/>
+        <source>Baixa latência</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="99"/>
+        <source>Mesma rede, cabo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="100"/>
+        <source>Estável</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="100"/>
+        <source>Internet, Wi-Fi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="119"/>
+        <source>Reconectar sozinho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="120"/>
+        <source>Se o sinal cair, o Take tenta voltar sozinho. Desligado, o Take para de tentar e você usa “Reconectar” nas propriedades do input.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="136"/>
+        <source>Receber o áudio do stream</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamForm.qml" line="137"/>
+        <source>Em breve. Para usar só a imagem, deixe o input no mudo na aba Áudio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>StreamKeyField</name>
     <message>
         <location filename="../qml/StreamKeyField.qml" line="13"/>
@@ -7729,6 +7856,54 @@
     </message>
 </context>
 <context>
+    <name>StreamPassphraseField</name>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="13"/>
+        <source>Senha (passphrase)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="14"/>
+        <source>Opcional. De 10 a 79 caracteres, igual nos dois lados. Fica no Keychain deste Mac, nunca no preset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="15"/>
+        <source>Senha guardada no Keychain. Digite outra para trocar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="17"/>
+        <source>A senha será apagada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="28"/>
+        <source>Sem senha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="29"/>
+        <source>Senha do SRT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="36"/>
+        <source>Ocultar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="36"/>
+        <source>Mostrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamPassphraseField.qml" line="41"/>
+        <source>Apagar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>StreamQualityChoice</name>
     <message>
         <location filename="../qml/StreamQualityChoice.qml" line="13"/>
@@ -7768,6 +7943,189 @@
     <message>
         <location filename="../qml/StreamQualityChoice.qml" line="23"/>
         <source>480p · 1,5 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamRetryChoice</name>
+    <message>
+        <location filename="../qml/StreamRetryChoice.qml" line="13"/>
+        <source>Tentar de novo a cada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamRetryChoice.qml" line="26"/>
+        <source>%1 segundos</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamSenderAddress</name>
+    <message>
+        <location filename="../qml/StreamSenderAddress.qml" line="38"/>
+        <source>Envie este endereço para quem vai transmitir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSenderAddress.qml" line="45"/>
+        <source>No celular (Larix Broadcaster): Conexões › nova conexão SRT, cole o endereço e use a mesma senha. No OBS: Configurações › Transmissão › Personalizado, cole o endereço em Servidor. Pela internet, quem envia precisa do IP público e da porta liberada no roteador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSenderAddress.qml" line="52"/>
+        <source>Este computador não está em nenhuma rede agora. Ligue o cabo ou o Wi-Fi.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSenderAddress.qml" line="86"/>
+        <source>endereço SRT</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamSignalStatus</name>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="41"/>
+        <source>Recebendo sinal.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="43"/>
+        <source>O sinal caiu. Tentando de novo…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="43"/>
+        <source>O sinal caiu.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="44"/>
+        <source>Aguardando conexão na porta %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="45"/>
+        <source>Conectando…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="54"/>
+        <source>Reconectar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamSrtFields</name>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="32"/>
+        <source>Quem inicia a conexão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="33"/>
+        <source>Listener é o mais comum para receber de outra igreja ou de um celular: o Take espera numa porta. Caller: o Take conecta num endereço e porta que você informa.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="41"/>
+        <source>Listener</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="41"/>
+        <source>O outro lado chama o Take</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="42"/>
+        <source>Caller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="42"/>
+        <source>O Take chama o outro lado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="61"/>
+        <source>Endereço</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="70"/>
+        <location filename="../qml/StreamSrtFields.qml" line="76"/>
+        <source>Endereço do outro lado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="83"/>
+        <location filename="../qml/StreamSrtFields.qml" line="89"/>
+        <source>Porta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="97"/>
+        <source>Stream ID (opcional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="98"/>
+        <source>Só se o servidor ou quem envia pedir.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="102"/>
+        <source>Stream ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="118"/>
+        <source>Latência e segurança</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="121"/>
+        <source>Latência</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="122"/>
+        <source>Na mesma rede, 120 ms basta. Pela internet, use 3 a 4 vezes o ping (ex.: 500 a 1000 ms). Mais latência = menos travadas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSrtFields.qml" line="123"/>
+        <source>%1 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamUrlFields</name>
+    <message>
+        <location filename="../qml/StreamUrlFields.qml" line="16"/>
+        <location filename="../qml/StreamUrlFields.qml" line="32"/>
+        <source>Endereço do stream</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamUrlFields.qml" line="20"/>
+        <source>URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamUrlFields.qml" line="21"/>
+        <source>Para receber de um servidor RTMP, cole o link com a chave. HLS é o link que termina em .m3u8. Também valem srt://, rtsp:// (câmera IP), rist:// e udp://.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamUrlFields.qml" line="23"/>
+        <source>Protocolo reconhecido: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamUrlFields.qml" line="24"/>
+        <source>Protocolo não reconhecido.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9130,46 +9488,56 @@
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="82"/>
-        <source>Overlay ligado</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="83"/>
-        <source>Quando um overlay (1 a 4) entra na tela.</source>
+        <source>Sinal do stream caiu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="85"/>
-        <source>Overlay desligado</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="86"/>
-        <source>Quando um overlay sai da tela.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="105"/>
-        <source>Hino ou estrofe mudou</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="106"/>
-        <source>Quando o hinário troca de hino ou de estrofe.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="108"/>
-        <source>Versículo mudou</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="109"/>
-        <source>Quando a Bíblia mostra outra passagem.</source>
+        <source>Sinal do stream voltou</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="88"/>
+        <source>Overlay ligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="89"/>
+        <source>Quando um overlay (1 a 4) entra na tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="91"/>
+        <source>Overlay desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="92"/>
+        <source>Quando um overlay sai da tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="111"/>
+        <source>Hino ou estrofe mudou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="112"/>
+        <source>Quando o hinário troca de hino ou de estrofe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="114"/>
+        <source>Versículo mudou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="115"/>
+        <source>Quando a Bíblia mostra outra passagem.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="94"/>
         <source>Preset aberto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9179,37 +9547,47 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="89"/>
-        <source>Quando um preset é carregado.</source>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="83"/>
+        <source>Quando um input Stream (SRT, RTMP, HLS) para de receber sinal (nem imagem nem som) por alguns segundos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="91"/>
-        <source>Preset salvo</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="92"/>
-        <source>Quando o preset é salvo, manual ou automaticamente.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/webhooks/WebhookEvents.cpp" line="94"/>
-        <source>Take aberto</source>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="86"/>
+        <source>Quando um input Stream que tinha caído volta a receber sinal.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="95"/>
-        <source>Quando o programa termina de iniciar.</source>
+        <source>Quando um preset é carregado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="97"/>
-        <source>Alerta de desempenho</source>
+        <source>Preset salvo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="98"/>
+        <source>Quando o preset é salvo, manual ou automaticamente.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="100"/>
+        <source>Take aberto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="101"/>
+        <source>Quando o programa termina de iniciar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="103"/>
+        <source>Alerta de desempenho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/webhooks/WebhookEvents.cpp" line="104"/>
         <source>Quando quadros começam a ser perdidos ou a CPU passa de 90%.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9849,12 +10227,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="324"/>
+        <location filename="../src/engine/Engine.h" line="325"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="337"/>
+        <location filename="../src/engine/Engine.h" line="338"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9963,22 +10341,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="28"/>
-        <source>NDI e SRT entram junto com as saídas de rede (etapa 4).</source>
+        <location filename="../src/core/InputCatalog.cpp" line="30"/>
+        <source>O NDI precisa do runtime do NDI instalado neste computador; ele entra junto com as saídas NDI (etapa 4).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="35"/>
+        <location filename="../src/core/InputCatalog.cpp" line="37"/>
         <source>O navegador do OBS traz outro Qt junto; ele entra quando compilarmos a libobs (etapa de empacotamento).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="43"/>
+        <location filename="../src/core/InputCatalog.cpp" line="45"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="47"/>
+        <location filename="../src/core/InputCatalog.cpp" line="49"/>
         <source>Tipo desconhecido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9986,58 +10364,58 @@
 <context>
     <name>take::InputDraft</name>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="59"/>
+        <location filename="../src/core/InputDraft.cpp" line="62"/>
         <source>Adicione pelo menos um arquivo à lista.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="64"/>
+        <location filename="../src/core/InputDraft.cpp" line="67"/>
         <source>Tipo de arquivo não suportado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="66"/>
-        <location filename="../src/core/InputDraft.cpp" line="86"/>
+        <location filename="../src/core/InputDraft.cpp" line="69"/>
+        <location filename="../src/core/InputDraft.cpp" line="89"/>
         <source>Arquivo não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="75"/>
+        <location filename="../src/core/InputDraft.cpp" line="78"/>
         <source>Escolha um arquivo PDF que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="77"/>
+        <location filename="../src/core/InputDraft.cpp" line="80"/>
         <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="162"/>
+        <location filename="../src/core/InputDraft.cpp" line="182"/>
         <source>Dê um nome ao input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="94"/>
+        <location filename="../src/core/InputDraft.cpp" line="97"/>
         <source>Escolha uma câmera.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="96"/>
+        <location filename="../src/core/InputDraft.cpp" line="99"/>
         <source>Escolha a tela que será capturada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="85"/>
+        <location filename="../src/core/InputDraft.cpp" line="88"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="105"/>
+        <location filename="../src/core/InputDraft.cpp" line="108"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="107"/>
+        <location filename="../src/core/InputDraft.cpp" line="110"/>
         <source>Input de plugin sem plugin ou tipo definido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10045,43 +10423,48 @@
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="61"/>
+        <location filename="../src/controllers/InputsController.cpp" line="64"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="62"/>
+        <location filename="../src/controllers/InputsController.cpp" line="65"/>
         <source>PiP canto direito alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="63"/>
+        <location filename="../src/controllers/InputsController.cpp" line="66"/>
         <source>PiP canto esquerdo alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="64"/>
+        <location filename="../src/controllers/InputsController.cpp" line="67"/>
         <source>PiP canto direito baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="65"/>
+        <location filename="../src/controllers/InputsController.cpp" line="68"/>
         <source>PiP canto esquerdo baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="66"/>
+        <location filename="../src/controllers/InputsController.cpp" line="69"/>
         <source>Metade esquerda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="67"/>
+        <location filename="../src/controllers/InputsController.cpp" line="70"/>
         <source>Metade direita</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="119"/>
+        <location filename="../src/controllers/InputsController.cpp" line="123"/>
         <source>%1 (cópia)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputsController.cpp" line="280"/>
+        <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10717,43 +11100,43 @@
 <context>
     <name>take::SimulatedEngine</name>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="49"/>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="55"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="51"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="57"/>
         <source>Simulado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="100"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="109"/>
         <source>Câmera simulada 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="101"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="110"/>
         <source>Câmera simulada 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="103"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="112"/>
         <source>Tela simulada (1920×1080)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="111"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="120"/>
         <source>Alto-falantes simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="112"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="121"/>
         <source>Fones simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="197"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="207"/>
         <source>o input foi apagado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="255"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="267"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10781,6 +11164,59 @@
     <message>
         <location filename="../src/core/StreamDestination.cpp" line="97"/>
         <source>Falta a chave de transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::StreamUrl</name>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="65"/>
+        <source>A senha do SRT precisa ter de 10 a 79 caracteres (letras com acento contam como 2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="67"/>
+        <source>A senha do SRT não pode ter quebra de linha nem tabulação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="74"/>
+        <source>Falta a porta no endereço SRT (ex.: srt://192.168.0.20:9000).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="76"/>
+        <source>No modo caller, informe o computador do outro lado (ex.: srt://192.168.0.20:9000).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="78"/>
+        <source>A latência do SRT vai de %1 a %2 ms.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="80"/>
+        <source>Tire a senha do endereço e use o campo Senha: no endereço ela iria para o preset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="116"/>
+        <source>Cole o endereço do stream (srt://, rtmp://, https://…m3u8).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="120"/>
+        <source>Endereço não reconhecido. Use srt://, rtmp://, rtmps://, rtsp://, rist://, udp:// ou http(s):// (HLS .m3u8).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="124"/>
+        <source>Falta o servidor no endereço (ex.: rtmp://servidor/live/chave).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="135"/>
+        <source>SRT · recebe na porta %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

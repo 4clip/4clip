@@ -3,6 +3,7 @@
 #include "Engine.h"
 #include "SequenceCursor.h"
 #include "SimulatedPerformanceTest.h"
+#include "SimulatedSignals.h"
 
 #include <QElapsedTimer>
 #include <QHash>
@@ -25,8 +26,8 @@ public:
     QString gpuName() const override;
 
     void loadProject(const Project &project) override;
-    void addInput(const Input &input) override { trackSequence(input); }
-    void updateInput(const Input &input) override { trackSequence(input); }
+    void addInput(const Input &input) override { track(input); }
+    void updateInput(const Input &input) override { track(input); }
     void removeInput(InputId input) override;
     void stepSequence(InputId input, int delta) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
@@ -66,7 +67,9 @@ public:
     void setThumbnailKeys(const QList<int> &keys) override;
 
 private:
-    // Lista e Slides: só a posição (sem mídia de verdade), para a interface funcionar.
+    // Lista e Slides: só a posição (sem mídia de verdade), para a interface funcionar; Stream:
+    // o sinal (SimulatedSignals).
+    void track(const Input &input);
     void trackSequence(const Input &input);
     void setReplayBuffer(bool on);
     void tickTransition();
@@ -92,6 +95,7 @@ private:
     QList<Meter> m_meters;
     QHash<InputId, SequenceCursor> m_sequences;
     SimulatedPerformanceTest *m_performanceTest = new SimulatedPerformanceTest(this);
+    SimulatedSignals *m_signals = new SimulatedSignals(this);
     QImage m_draftFrame; // nulo sem prévia
 };
 

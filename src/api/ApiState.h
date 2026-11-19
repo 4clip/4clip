@@ -19,7 +19,7 @@ public:
     explicit ApiState(ApiTargets targets, QObject *parent = nullptr);
 
     // {program, preview, overlays[4], ftb, recording, streaming, multiCorder, replay,
-    //  inputs:[{id, number, name, kind, state}], audio, transitions} (multiCorder, replay, audio
+    //  inputs:[{id, number, name, kind, state, signal?}], audio, transitions} (multiCorder, replay, audio
     //  e transitions só com os controladores; audio em ApiAudioState, transitions em ApiTransitionState)
     QJsonObject state() const;
     // Nomes dos eventos: program, preview, overlays, ftb, recording, streaming, multiCorder,
@@ -59,7 +59,7 @@ private:
     QJsonObject audioData() const;
     QJsonObject transitionsData() const;
     QJsonValue overlayList() const;
-    // {id, number, name, kind} do input na linha `row` da grade.
+    // {id, number, name, kind, signal?} do input na linha `row` da grade (signal só nos Stream).
     QJsonObject inputAt(int row) const;
     // "program" (no ar, inclusive em overlay), "preview" ou "off": o tally do vMix.
     QString tally(int inputId) const;

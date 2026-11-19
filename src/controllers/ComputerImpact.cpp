@@ -71,7 +71,8 @@ ProjectLoad ComputerImpact::projectLoad() const
 {
     ProjectLoad load;
     load.inputs = m_inputs->count();
-    load.cameras = m_inputs->countOfKind(InputKind::Camera);
+    for (const Input &input : m_inputs->inputs())
+        load.cameras += InputKind::bringsLiveFrames(input.kind) ? 1 : 0;
     load.streamDestinations = m_streaming->enabledCount();
     load.isoInputs = int(m_recording->settings().multiCorder.isoInputs.size());
     return load;

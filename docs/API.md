@@ -165,7 +165,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
     "replay": true,
     "inputs": [
       {"id": 1, "number": 1, "name": "Câmera Púlpito", "kind": "camera", "state": "program"},
-      {"id": 2, "number": 2, "name": "Câmera Geral", "kind": "camera", "state": "off"}
+      {"id": 2, "number": 2, "name": "Câmera Geral", "kind": "camera", "state": "off"},
+      {"id": 6, "number": 3, "name": "Congregação Centro", "kind": "stream", "state": "off", "signal": "live"}
     ],
     "audio": {
       "channels": [
@@ -189,8 +190,11 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
 
 - `program`, `preview` e cada item de `overlays`: o input ou `null`.
 - `inputs`: na ordem da grade. `id` é estável (não muda ao reordenar); `number` é a posição na
-  grade (1 = primeiro). `kind`: `camera`, `screen`, `network`, `video`, `image`, `list`,
-  `slides`, `title`, `browser`, `plugin`.
+  grade (1 = primeiro). `kind`: `camera`, `screen`, `network` (NDI), `stream` (SRT, RTMP, HLS...),
+  `video`, `image`, `list`, `slides`, `title`, `browser`, `plugin`.
+- `signal`: só nos inputs `stream`, o sinal medido agora: `connecting` (ainda não chegou nada;
+  no SRT listener, esperando quem envia), `live` (recebendo) ou `lost` (chegava e parou; o Take
+  tenta reconectar se o input pede). Ao mudar, sai o evento `inputs`.
 - `state` de cada input é o tally: `program` (no ar, inclusive como overlay), `preview` ou `off`.
 - `audio`: os canais do mixer na ordem da tela (`number` 1 = a primeira faixa da esquerda) e os
   cinco buses A–E (`name` vazio: o operador não deu nome; a tela mostra "Bus A"). `volume` é a
@@ -224,7 +228,7 @@ permissão `read`):
 | `streaming` | `{"active": true \| false}` |
 | `multiCorder` | `{"active": true \| false}` |
 | `replay` | `{"active": true \| false}`: o replay começou ou parou de guardar os últimos segundos |
-| `inputs` | `{"inputs": [{"id", "number", "name", "kind"}]}`: a lista mudou (input novo, removido, renomeado, reordenado) |
+| `inputs` | `{"inputs": [{"id", "number", "name", "kind", "signal"?}]}`: a lista mudou (input novo, removido, renomeado, reordenado) ou o `signal` de um input `stream` mudou |
 | `audio` | o mesmo `audio` do `state`: mudou volume, mudo, nome ou envio de um canal, ou um bus foi ligado, desligado ou renomeado (nunca pelos medidores) |
 | `transitions` | `{"transitions": [...]}`, o mesmo do `state`: um botão de transição mudou de tipo ou de duração |
 

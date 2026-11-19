@@ -1,6 +1,7 @@
 #include "ObsRuntime.h"
 
 #include "Logging.h"
+#include "StreamUrl.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -23,7 +24,9 @@ void forwardLog(int level, const char *format, va_list args, void *)
 {
     char message[4096];
     std::vsnprintf(message, sizeof(message), format, args);
-    const QString text = QString::fromUtf8(message);
+    // A libobs e o FFmpeg escrevem o endereço inteiro de um stream que não abre (chave do RTMP,
+    // token do HLS): só servidor e porta chegam ao log do Take.
+    const QString text = StreamUrl::redactAll(QString::fromUtf8(message));
 
     if (level <= LOG_WARNING)
         qCWarning(lcEngine).noquote() << "[libobs]" << text;

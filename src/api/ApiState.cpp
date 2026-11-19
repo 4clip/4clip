@@ -6,6 +6,7 @@
 #include "AudioModel.h"
 #include "AudioSettingsController.h"
 #include "InputModel.h"
+#include "InputSignal.h"
 #include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
@@ -104,12 +105,17 @@ QJsonObject ApiState::state() const
 QJsonObject ApiState::inputAt(int row) const
 {
     const Input &input = m_targets.inputs->inputs().at(row);
-    return {
+    QJsonObject json{
         {QStringLiteral("id"), input.id},
         {QStringLiteral("number"), row + 1},
         {QStringLiteral("name"), input.name},
         {QStringLiteral("kind"), ApiInputs::kindKey(input.kind)},
     };
+    // Só os inputs que recebem pela rede: "connecting", "live" ou "lost".
+    const QString signal = InputSignal::key(InputSignal::Value(m_targets.inputs->signalOf(input.id)));
+    if (!signal.isEmpty())
+        json.insert(QStringLiteral("signal"), signal);
+    return json;
 }
 
 void ApiState::watchControllers()
@@ -134,7 +140,7 @@ void ApiState::watchCaptures()
         connect(m_targets.replay, &ReplayController::activeChanged, this, &ApiState::refresh);
 }
 
-// Só o que a API mostra (nome, número, tipo). Posição de mídia muda várias vezes por segundo
+// Só o que a API mostra (nome, número, tipo, sinal do stream). Posição de mídia muda várias vezes por segundo
 // e não interessa aqui.
 void ApiState::watchInputs()
 {
@@ -145,7 +151,8 @@ void ApiState::watchInputs()
     connect(inputs, &QAbstractItemModel::rowsMoved, this, &ApiState::refresh);
     connect(inputs, &QAbstractItemModel::dataChanged, this,
             [this](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
-                static const QList<int> shown{InputModel::NameRole, InputModel::NumberRole, InputModel::KindRole};
+                static const QList<int> shown{InputModel::NameRole, InputModel::NumberRole, InputModel::KindRole,
+                                               InputModel::SignalRole};
                 const bool relevant = roles.isEmpty()
                     || std::any_of(roles.cbegin(), roles.cend(), [](int role) { return shown.contains(role); });
                 if (relevant)

@@ -131,6 +131,8 @@ private:
     void reportOutputState(void (Engine::*changed)(bool), bool active, const QString &error);
     void publishStats();
     void publishMedia();
+    // Sinal dos inputs Stream e do rascunho: ligado em ObsEngineSignals.cpp.
+    void publishSignals();
     void publishThumbnails();
 
     std::unique_ptr<Parts> m_obs;

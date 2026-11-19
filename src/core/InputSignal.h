@@ -1,0 +1,26 @@
+#pragma once
+
+#include <QObject>
+#include <QString>
+#include <QtQml/qqmlregistration.h>
+
+// Sinal de um input que recebe pela rede (Stream). Exposto ao QML como `InputSignal.Live`...
+// Estado de execução, medido pelo motor: nunca vai para o preset.
+namespace take {
+namespace InputSignal {
+Q_NAMESPACE
+QML_ELEMENT
+
+enum Value {
+    None,       // o input não recebe pela rede
+    Connecting, // ainda não chegou nada (conectando, ou esperando quem envia no modo listener)
+    Live,       // quadros chegando
+    Lost,       // chegavam e pararam (o motor tenta reconectar se o input pede)
+};
+Q_ENUM_NS(Value)
+
+// "connecting", "live", "lost" (API e webhooks); vazio para None.
+QString key(Value signal);
+
+} // namespace InputSignal
+} // namespace take

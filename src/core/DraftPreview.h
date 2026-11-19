@@ -33,7 +33,8 @@ enum class Feed {
 
 Feed feedOf(InputKind::Value kind);
 
-// Input do projeto que já captura o mesmo aparelho do rascunho (câmera), ou NoInput. A prévia
+// Input do projeto que já captura o mesmo aparelho do rascunho (câmera) ou já escuta na mesma
+// porta (SRT listener), ou NoInput. A prévia
 // mostra esse input em vez de abrir uma segunda sessão no aparelho: placas de captura e outras
 // câmeras de acesso exclusivo podem falhar ou reconfigurar a câmera que está no ar.
 InputId sharedCapture(const Input &draft, const QList<Input> &inputs);

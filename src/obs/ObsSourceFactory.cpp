@@ -1,6 +1,9 @@
 #include "ObsSourceFactory.h"
 
 #include "MacDevices.h"
+#include "ObsStreamSource.h"
+#include "StreamSource.h"
+#include "StreamUrl.h"
 
 #include "Logging.h"
 
@@ -54,6 +57,7 @@ std::vector<ObsLayer> ObsSourceFactory::layersFor(const Input &input, const Vide
     case InputKind::Image: return imageLayers(input);
     case InputKind::Plugin: return pluginLayers(input);
     case InputKind::Video: return videoLayers(input, format);
+    case InputKind::Stream: return streamLayers(input, format);
     default:
         return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "arquivo ainda não escolhido"),
                                  format);
@@ -209,6 +213,22 @@ std::vector<ObsLayer> ObsSourceFactory::videoLayers(const Input &input, const Vi
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
     layers.push_back({create("ffmpeg_source", input.name, settings), LayerFit::Contain});
+    return layers;
+}
+
+// Fundo preto atrás do stream: sem sinal (ou antes do primeiro quadro), o input fica preto.
+// Endereço que não abre (preset editado à mão ou de outra versão): placeholder, como os outros
+// tipos sem configuração, em vez de uma fonte tentando para sempre.
+std::vector<ObsLayer> ObsSourceFactory::streamLayers(const Input &input, const VideoFormat &format) const
+{
+    if (const QString problem = StreamUrl::problem(StreamSource::fromSettings(input.settings), input.secret);
+        !problem.isEmpty()) {
+        qCWarning(lcEngine).noquote() << "Stream" << input.name << "não abre:" << problem;
+        return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "endereço inválido"), format);
+    }
+    std::vector<ObsLayer> layers;
+    layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
+    layers.push_back({ObsStreamSource::create(input, m_hardwareDecoding), LayerFit::Contain});
     return layers;
 }
 

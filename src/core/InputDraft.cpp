@@ -3,6 +3,7 @@
 #include "InputCatalog.h"
 #include "MediaItem.h"
 #include "PluginInput.h"
+#include "StreamUrl.h"
 
 #include <QCoreApplication>
 #include <QFileInfo>
@@ -26,6 +27,8 @@ const QString AudioKey = QStringLiteral("audio");
 const QString LayersKey = QStringLiteral("layers");
 const QString TriggersKey = QStringLiteral("triggers");
 const QString TransitionKey = QStringLiteral("transition");
+const QString PassphraseKey = QStringLiteral("passphrase");
+const QString HasPassphraseKey = QStringLiteral("hasPassphrase");
 
 QString tr(const char *text)
 {
@@ -46,8 +49,8 @@ bool fileExists(const Input &input)
 // "Câmera · Câmera do MacBook Pro", "Imagem · logo.png"
 QString detailFor(InputKind::Value kind, const QString &sourceLabel)
 {
-    if (kind == InputKind::Plugin)
-        return sourceLabel; // o plugin escreve o detalhe inteiro ("Hinário · Meu Hinário")
+    if (kind == InputKind::Plugin || kind == InputKind::Stream)
+        return sourceLabel; // o detalhe inteiro: "Hinário · Meu Hinário", "SRT · recebe na porta 9000"
     const QString kindName = InputKind::displayName(kind).section(QLatin1Char(' '), 0, 0);
     return sourceLabel.isEmpty() ? kindName : QStringLiteral("%1 · %2").arg(kindName, sourceLabel);
 }
@@ -105,9 +108,19 @@ QString sourceProblem(const Input &input)
         return input.slide.isEmpty() ? tr("Escreva o texto que vai aparecer na tela.") : QString();
     case InputKind::Plugin:
         return PluginInput::isValid(input) ? QString() : tr("Input de plugin sem plugin ou tipo definido.");
+    case InputKind::Stream:
+        return StreamUrl::problem(StreamSource::fromSettings(input.settings), input.secret);
     default:
         return {};
     }
+}
+
+// Stream: o detalhe sai do endereço (o QML não precisa montar "SRT · recebe na porta 9000").
+QString sourceLabelOf(const Input &input, const QVariantMap &draft)
+{
+    if (input.kind == InputKind::Stream)
+        return StreamUrl::label(StreamSource::fromSettings(input.settings));
+    return draft.value(SourceLabelKey).toString();
 }
 
 } // namespace
@@ -122,7 +135,8 @@ Input toInput(const QVariantMap &draft, InputId id)
     input.slide = {draft.value(SlideTitleKey).toString(), draft.value(SlideTextKey).toString()};
     input.settings = draft.value(SettingsKey).toMap();
     input.muted = draft.value(MutedKey).toBool();
-    input.detail = detailFor(input.kind, draft.value(SourceLabelKey).toString());
+    input.secret = draft.value(PassphraseKey).toString();
+    input.detail = detailFor(input.kind, sourceLabelOf(input, draft));
     input.image = ImageAdjust::fromMap(draft.value(ImageKey).toMap());
     input.placement = Placement::fromMap(draft.value(PlacementKey).toMap());
     input.audio = InputAudio::fromMap(draft.value(AudioKey).toMap());
@@ -134,8 +148,8 @@ Input toInput(const QVariantMap &draft, InputId id)
 
 QVariantMap fromInput(const Input &input)
 {
-    const QString sourceLabel =
-        input.kind == InputKind::Plugin ? input.detail : input.detail.section(QStringLiteral(" · "), 1);
+    const bool wholeDetail = input.kind == InputKind::Plugin || input.kind == InputKind::Stream;
+    const QString sourceLabel = wholeDetail ? input.detail : input.detail.section(QStringLiteral(" · "), 1);
     return {
         {KindKey, int(input.kind)},
         {NameKey, input.name},
@@ -151,7 +165,13 @@ QVariantMap fromInput(const Input &input)
         {LayersKey, InputLayer::toList(input.layers)},
         {TriggersKey, Trigger::toList(input.triggers)},
         {TransitionKey, Transitions::optionalToMap(input.transition)},
+        {HasPassphraseKey, !input.secret.isEmpty()}, // a senha em si não vai ao QML
     };
+}
+
+bool changesSecret(const QVariantMap &draft)
+{
+    return draft.contains(PassphraseKey);
 }
 
 QString validate(const Input &input)

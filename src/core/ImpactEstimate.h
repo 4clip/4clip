@@ -13,7 +13,8 @@ namespace take {
 struct ProjectLoad
 {
     int inputs = 0;
-    int cameras = 0;            // câmeras: quadro novo a cada tique, sempre subindo para a GPU
+    int cameras = 0;            // câmeras e streams (InputKind::bringsLiveFrames): quadro novo
+                                // a cada tique, decodificado ou capturado e subindo para a GPU
     int streamDestinations = 0; // cada destino tem o próprio encoder
     int isoInputs = 0;          // cada ISO do MultiCorder renderiza e codifica mais uma imagem
 };
@@ -31,7 +32,7 @@ struct ProjectLoad
 //      fps da amostra. A CPU é a que o teste acrescentou ao Take aberto, não o uso total do
 //      processo: o cartão diz "CPU extra".
 //   3. Peso do projeto (multiplica as duas): 1 + 0,03 por input além dos 6 da cena de teste
-//      + 0,05 por câmera + 0,15 por destino de transmissão + 0,35 por ISO do MultiCorder.
+//      + 0,05 por câmera ou stream + 0,15 por destino de transmissão + 0,35 por ISO do MultiCorder.
 //   4. Limitado a 0–100 %. Nível pela GPU: ≥ 70 % no limite, ≥ 40 % moderado.
 struct ImpactEstimate
 {

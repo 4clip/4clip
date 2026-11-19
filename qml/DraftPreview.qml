@@ -14,6 +14,7 @@ ColumnLayout {
     readonly property bool live: status === DraftPreviewController.Showing
                                  || status === DraftPreviewController.Pending || sharing
     readonly property bool capture: App.draftPreview.feed === DraftPreviewController.CaptureFeed
+    readonly property bool streaming: App.draftPreview.signalState !== InputSignal.None
     // Imagem e vídeo: "PREVIEW" (AddImage, AddVideo); sem prévia ao vivo também, para não prometer.
     readonly property bool plainTitle: App.draftPreview.feed === DraftPreviewController.FileFeed
                                        || status === DraftPreviewController.Unsupported
@@ -41,7 +42,13 @@ ColumnLayout {
             font.letterSpacing: 1.2
         }
         Item { Layout.fillWidth: true }
+        // Stream: o sinal que o motor mede (conectando, recebendo, sem sinal).
+        InputSignalBadge {
+            visible: root.streaming && root.live
+            signalState: App.draftPreview.signalState
+        }
         Text {
+            visible: !root.streaming
             text: root.status === DraftPreviewController.Problem ? (root.capture ? qsTr("Sem sinal") : "")
                 : !root.live ? ""
                 : root.capture ? qsTr("Recebendo")
@@ -93,7 +100,7 @@ ColumnLayout {
     Text {
         Layout.fillWidth: true
         visible: root.sharing
-        text: qsTr("Esta câmera já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera de novo.")
+        text: qsTr("Esta fonte já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera ou a porta de novo.")
               .arg(App.draftPreview.sharedName)
         color: Theme.textSecondary
         font.family: Theme.sans

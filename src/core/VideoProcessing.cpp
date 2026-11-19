@@ -46,7 +46,7 @@ bool VideoProcessing::needsNewSource(InputKind::Value kind, const VideoProcessin
 {
     if (hardwareDecoding == previous.hardwareDecoding)
         return false;
-    return kind == InputKind::Video || kind == InputKind::List;
+    return kind == InputKind::Video || kind == InputKind::List || kind == InputKind::Stream;
 }
 
 QString VideoProcessing::scaleQualityName(ScaleQuality quality)

@@ -1,6 +1,7 @@
 #include "WebhookEventSource.h"
 
 #include "CloudWebhookEvents.h"
+#include "InputSignalWebhookEvents.h"
 #include "SwitcherWebhookEvents.h"
 
 #include <utility>
@@ -19,6 +20,10 @@ WebhookEventSource::WebhookEventSource(Parts parts, QObject *parent)
     if (parts.cloud) {
         m_cloud = new CloudWebhookEvents(parts.cloud, this);
         connect(m_cloud, &CloudWebhookEvents::occurred, this, &WebhookEventSource::occurred);
+    }
+    if (parts.signalWatch) {
+        auto *inputSignals = new InputSignalWebhookEvents(parts.signalWatch, parts.inputs, this);
+        connect(inputSignals, &InputSignalWebhookEvents::occurred, this, &WebhookEventSource::occurred);
     }
 }
 

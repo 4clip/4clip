@@ -42,8 +42,12 @@ struct Input
     //   Image: "file", "fit" (contain | fill | corner).   Video: "file", "loop".
     //   List: "items" = [{file, seconds}] (ver MediaItem), "loop", "shuffle".
     //   Slides: "file" = PDF; as páginas viram itens de uma sequência avançada pelo operador.
+    //   Stream: "url", "srtMode", "latencyMs", "reconnect", "buffering", "secretId" (StreamSource).
     // Tipos sem a configuração necessária aparecem como placeholder com o nome do input.
     QVariantMap settings;
+    // Segredo da fonte (senha do SRT). Só em memória: nunca vai ao preset nem ao QML; fica no
+    // SecretStore pela chave `settings.secretId` (InputSecrets).
+    QString secret;
 
     // Abas do painel de propriedades. Mudar estes campos não recria a fonte.
     ImageAdjust image;        // Imagem: cor e chroma key

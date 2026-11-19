@@ -55,7 +55,7 @@ O método é `POST` ou `PUT` (escolha no cadastro). O corpo:
 | `data` | Os dados do evento. |
 
 `input` (e `previous`) é sempre `{id, number, name, type}`: `id` é estável no preset, `number` é a
-posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `image`, `video`,
+posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `stream`, `image`, `video`,
 `list`, `slides`, `title`, `plugin`…). Pode ser `null` quando não há input.
 
 ## Eventos
@@ -73,6 +73,8 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `input.preview` | Um input foi para o preview. | `input` |
 | `input.added` | Um input foi criado. | `input` |
 | `input.removed` | Um input foi apagado. | `input` (como era) |
+| `input.signal_lost` | Um input Stream (SRT, RTMP, HLS...) que estava recebendo parou de receber sinal (nem quadro de imagem nem bloco de som) por 3 segundos. Um input que nunca conectou não "cai". | `input`, `protocol` (`srt`, `rtmp`, `hls`...), `reconnecting` (true: o Take tenta voltar sozinho, no intervalo escolhido no input; false: parou de tentar, só com "Reconectar") |
+| `input.signal_restored` | O mesmo input voltou a receber depois de cair (inclusive depois de "Reconectar"). Conectar a primeira vez não conta. | `input`, `downtime_s` (segundos sem sinal) |
 | `overlay.on` | Um overlay (1 a 4) entrou. | `overlay` (1–4), `input` |
 | `overlay.off` | Um overlay saiu. | `overlay`, `input` (o que saiu) |
 | `hymn.changed` | O hinário trocou de hino ou de estrofe (plugin Meu Hinário ativo). Andar telas dentro da mesma estrofe, parar e mostrar de novo não contam; abrir o preset também não. Cada apresentação publica o seu (telão e retorno ligados a apresentações diferentes). | `presentation` (`main` = a de todos os inputs Hinário; outra quando o input foi ligado a outra), `hymnal`, `number`, `title`, `stanza` (1 = primeira estrofe; no refrão, a da estrofe de antes), `stanzas` (sem contar o refrão), `chorus` (true no refrão), `text` (primeira linha da estrofe; no refrão, a do refrão) |

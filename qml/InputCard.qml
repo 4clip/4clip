@@ -23,6 +23,7 @@ Rectangle {
     required property int kind
     required property string pluginStatus
     required property int missingFiles
+    required property int signalState
 
     // Marcado com Cmd/Shift-clique (a grade guarda a seleção).
     property bool selected: false
@@ -167,31 +168,13 @@ Rectangle {
             fill: card.isProgram ? Theme.programLabel : Theme.previewLabel
         }
 
-        // Arquivo movido ou apagado: o painel de propriedades tem o "Localizar…". Numa Lista
-        // ou em Slides fica logo acima do contador "1/3" (SequenceControls).
-        Rectangle {
-            visible: card.missingFiles > 0
+        InputCardBadges {
             anchors.left: parent.left
             anchors.bottom: parent.bottom
             anchors.margins: 6
             anchors.bottomMargin: card.sequenceCount > 0 ? 6 + 18 + 4 : 6
-            implicitWidth: missingLabel.implicitWidth + 12
-            implicitHeight: 18
-            radius: 4
-            color: Theme.warningBg
-            border.color: Theme.warningBorder
-            Accessible.role: Accessible.StaticText
-            Accessible.name: missingLabel.text
-            Text {
-                id: missingLabel
-                anchors.centerIn: parent
-                text: card.missingFiles === 1 ? qsTr("⚠ ARQUIVO FALTANDO") : qsTr("⚠ %1 ARQUIVOS FALTANDO").arg(card.missingFiles)
-                color: Theme.warningText
-                font.family: Theme.sans
-                font.pixelSize: 10
-                font.weight: Font.Bold
-                font.letterSpacing: 0.5
-            }
+            missingFiles: card.missingFiles
+            signalState: card.signalState
         }
 
         InputCardPointer {

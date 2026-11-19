@@ -17,6 +17,8 @@
 #include "GroupsController.h"
 #include "InputFilterModel.h"
 #include "InputModel.h"
+#include "InputSecrets.h"
+#include "InputSignalWatch.h"
 #include "InputsController.h"
 #include "LanguageController.h"
 #include "Logging.h"
@@ -158,6 +160,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     createPerformanceTest(engine);
     createMidi();
     createPresetMedia(engine);
+    createInputSources(engine);
     createPlugins(engine);
     // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
     m_api = new ApiController({m_settings,
@@ -170,8 +173,6 @@ AppController::AppController(Engine *engine, QObject *parent)
     createCloudUpload(engine);
     createWebhooks(engine);
 
-    connect(engine, &Engine::sequencePositionChanged, m_inputs, &InputModel::setSequencePosition);
-    connect(engine, &Engine::mediaStatusChanged, m_inputs, &InputModel::setMediaStatus);
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);
@@ -235,8 +236,10 @@ void AppController::setInstance(AppController *instance)
     s_instance = instance;
 }
 
-void AppController::openProject(const Project &project)
+void AppController::openProject(const Project &opened)
 {
+    Project project = opened;
+    m_inputSecrets->fill(project.inputs); // senhas do SRT: do cofre, nunca do preset
     m_webhookEvents->beginProjectChange(); // abrir é preset.loaded, não input.added/program
     m_projectName = project.name;
     m_projectDescription = project.description;
@@ -355,6 +358,22 @@ void AppController::createPresetMedia(Engine *engine)
     connect(m_mediaPack, &MediaPackController::failed, this, &AppController::showError);
 }
 
+// O que o motor diz das fontes dos inputs (posição de Lista/Slides, mídia, sinal do Stream) e as
+// senhas das fontes no cofre.
+void AppController::createInputSources(Engine *engine)
+{
+    connect(engine, &Engine::sequencePositionChanged, m_inputs, &InputModel::setSequencePosition);
+    connect(engine, &Engine::mediaStatusChanged, m_inputs, &InputModel::setMediaStatus);
+    m_inputSignals = new InputSignalWatch(engine, m_inputs, {}, this);
+    m_inputSecrets = std::make_unique<InputSecrets>(m_secrets.get());
+    m_inputLibrary->setSecrets(m_inputSecrets.get());
+    // "Salvar como": o preset novo ganha as próprias chaves das senhas (o antigo fica com as dele).
+    m_presets->setBeforeSaveAs([this] {
+        for (const Input &input : m_inputSecrets->fork(m_inputs->inputs()))
+            m_inputs->replace(input);
+    });
+}
+
 // Webhooks (Configurações › Webhooks): eventos do switcher pelo mesmo ApiState da API.
 void AppController::createWebhooks(Engine *engine)
 {
@@ -372,6 +391,7 @@ void AppController::createWebhooks(Engine *engine)
     parts.system = {engine, m_presets, m_stats, m_inputs, projectName, version,
                     [this] { return m_performanceTest && m_performanceTest->running(); }};
     parts.cloud = m_cloudUpload;
+    parts.signalWatch = m_inputSignals;
     m_webhookEvents = new WebhookEventSource(std::move(parts), this);
     connect(m_webhookEvents, &WebhookEventSource::occurred, m_webhooks, &WebhookController::publish);
     m_triggers->setWebhooks(m_webhooks);

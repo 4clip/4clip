@@ -40,6 +40,8 @@ SimulatedEngine::SimulatedEngine(QObject *parent)
     connect(&m_audioTimer, &QTimer::timeout, this, &SimulatedEngine::tickAudio);
     m_audioTimer.start();
 
+    connect(m_signals, &SimulatedSignals::changed, this, &Engine::inputSignalChanged);
+
     // Primeira leitura logo na abertura, sem esperar o primeiro intervalo.
     QTimer::singleShot(0, this, &SimulatedEngine::tickStats);
 }
@@ -63,9 +65,16 @@ void SimulatedEngine::loadProject(const Project &project)
     for (const AudioChannel &channel : project.audioChannels)
         m_meters.append({SilenceDb, SilenceDb, channel.muted});
     m_sequences.clear();
+    m_signals->clear();
     for (const Input &input : project.inputs)
-        trackSequence(input);
+        track(input);
     qCInfo(lcEngine) << "Projeto carregado no motor simulado:" << project.name << project.inputs.size() << "inputs";
+}
+
+void SimulatedEngine::track(const Input &input)
+{
+    trackSequence(input);
+    m_signals->track(input.id, input);
 }
 
 void SimulatedEngine::trackSequence(const Input &input)
@@ -192,6 +201,7 @@ void SimulatedEngine::stopEngineOutput(int slot)
 void SimulatedEngine::removeInput(InputId input)
 {
     m_sequences.remove(input);
+    m_signals->forget(input);
     if (!m_isoInputs.removeOne(input))
         return;
     emit isoRecordingFailed(input, tr("o input foi apagado"));
@@ -232,10 +242,12 @@ void SimulatedEngine::setDraftPreview(const Input &draft)
 {
     m_draftFrame = SimulatedDraftFrame::render(draft, DraftFrameSize);
     emit thumbnailReady(DraftThumbnailKey, m_draftFrame);
+    m_signals->track(DraftThumbnailKey, draft);
 }
 
 void SimulatedEngine::clearDraftPreview()
 {
+    m_signals->forget(DraftThumbnailKey);
     m_draftFrame = {};
     emit thumbnailReady(DraftThumbnailKey, m_draftFrame);
 }

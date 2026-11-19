@@ -426,6 +426,7 @@ void ObsEngine::publishMedia()
 {
     for (const ObsMediaMonitor::Report &report : m_obs->media.poll(m_obs->scenes.mediaSources()))
         emit mediaStatusChanged(report.input, report.positionMs, report.durationMs, int(report.state));
+    publishSignals();
 }
 
 void ObsEngine::mediaCommand(InputId input, MediaCommand command)

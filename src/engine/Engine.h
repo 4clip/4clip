@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Input.h"
+#include "InputSignal.h"
 #include "FormatMeasurement.h"
 #include "Project.h"
 #include "Transition.h"
@@ -443,6 +444,11 @@ signals:
     // Posição e duração da mídia de um input, algumas vezes por segundo enquanto toca.
     // state: valor de MediaState. Duração 0 = desconhecida (ao vivo, imagem).
     void mediaStatusChanged(int input, int positionMs, int durationMs, int state);
+    // Sinal de um input que recebe pela rede (Stream), valor de InputSignal: Connecting ao criar
+    // ou refazer a fonte, Live quando quadros (vídeo ou som) chegam, Lost quando param por alguns
+    // segundos (a fonte continua tentando, se o input pede). Só avisa quando muda. `input` é
+    // DraftThumbnailKey para a prévia do "Adicionar input". Input removido: sem aviso.
+    void inputSignalChanged(int input, int signal);
     // Saúde das saídas (taxa, quadros perdidos), uma vez por segundo.
     void outputStatsUpdated(const take::OutputStats &stats);
     // Loudness do program (EBU R128), em LUFS: momentânea (400 ms) e curta (3 s).

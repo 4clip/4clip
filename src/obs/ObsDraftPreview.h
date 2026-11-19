@@ -35,6 +35,8 @@ public:
 
     // Cena da prévia (sem transferir posse) ou nullptr sem rascunho.
     obs_source_t *source() const;
+    // Fonte do rascunho com contador de sinal (Stream), sem transferir posse; nullptr se não tem.
+    obs_source_t *probedSource() const;
 
 private:
     static Input previewInput(const Input &draft);

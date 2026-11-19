@@ -54,6 +54,7 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case FrameRole: return frameUrl(m_frames.value(input.id));
     case PluginStatusRole: return m_pluginStatus.value(input.id);
     case MissingFilesRole: return m_missingFiles.value(input.id);
+    case SignalRole: return m_signals.value(input.id);
     default: return {};
     }
 }
@@ -79,6 +80,7 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {FrameRole, "frame"},
         {PluginStatusRole, "pluginStatus"},
         {MissingFilesRole, "missingFiles"},
+        {SignalRole, "signalState"},
     };
 }
 
@@ -90,6 +92,7 @@ void InputModel::setInputs(QList<Input> inputs)
     m_media.clear();
     m_frames.clear();
     m_pluginStatus.clear();
+    m_signals.clear();
     m_missingFiles.clear();
     m_inputs = std::move(inputs);
     for (const Input &input : std::as_const(m_inputs))
@@ -131,6 +134,7 @@ bool InputModel::remove(InputId id)
     m_media.remove(id);
     m_frames.remove(id);
     m_pluginStatus.remove(id);
+    m_signals.remove(id);
     m_missingFiles.remove(id);
     m_inputs.removeAt(row);
     endRemoveRows();
@@ -230,6 +234,16 @@ void InputModel::setPluginStatus(InputId id, const QString &status)
     m_pluginStatus.insert(id, status);
     const QModelIndex changed = index(row);
     emit dataChanged(changed, changed, {PluginStatusRole});
+}
+
+void InputModel::setSignal(InputId id, int signal)
+{
+    const int row = rowOf(id);
+    if (row < 0 || m_signals.value(id) == signal)
+        return;
+    m_signals.insert(id, signal);
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed, {SignalRole});
 }
 
 void InputModel::checkFiles(const Input &input)

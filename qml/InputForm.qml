@@ -44,6 +44,7 @@ ColumnLayout {
                        : (root.form.kind === InputKind.Image || root.form.kind === InputKind.Video) ? media
                        : root.form.kind === InputKind.List ? playlist
                        : root.form.kind === InputKind.Slides ? slides
+                       : root.form.kind === InputKind.Stream ? stream
                        : slide
     }
 
@@ -55,6 +56,11 @@ ColumnLayout {
     Component {
         id: media
         MediaFileForm { form: root.form; kind: root.form.kind }
+    }
+
+    Component {
+        id: stream
+        StreamForm { form: root.form }
     }
 
     Component {

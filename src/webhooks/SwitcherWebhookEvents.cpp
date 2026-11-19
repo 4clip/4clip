@@ -130,6 +130,7 @@ void SwitcherWebhookEvents::rememberInputs(const QJsonArray &inputs)
     for (const QJsonValue &input : inputs) {
         QJsonObject item = WebhookPayloads::fromApiInput(input.toObject());
         item.remove(QStringLiteral("state"));
+        item.remove(QStringLiteral("signal"));
         m_known.insert(WebhookPayloads::idOf(item), item);
     }
 }

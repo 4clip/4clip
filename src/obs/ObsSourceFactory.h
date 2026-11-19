@@ -39,7 +39,7 @@ public:
     // Troca a cor (inclusive o alfa) de uma fonte criada por solidColor.
     static void recolor(obs_source_t *source, QColor color);
 
-    // Vídeos (e itens de lista) criados daqui em diante abrem pela GPU ("hw_decode" da
+    // Vídeos, itens de lista e streams criados daqui em diante abrem pela GPU ("hw_decode" da
     // ffmpeg_source). Os já criados só mudam quando o input é refeito.
     void setHardwareDecoding(bool on) { m_hardwareDecoding = on; }
     bool hardwareDecoding() const { return m_hardwareDecoding; }
@@ -56,6 +56,7 @@ private:
     std::vector<ObsLayer> imageLayers(const Input &input) const;
     std::vector<ObsLayer> pluginLayers(const Input &input) const;
     std::vector<ObsLayer> videoLayers(const Input &input, const VideoFormat &format) const;
+    std::vector<ObsLayer> streamLayers(const Input &input, const VideoFormat &format) const;
     static LayerFit imageFit(const Input &input);
     OBSSourceAutoRelease create(const char *type, const QString &name, obs_data_t *settings) const;
 

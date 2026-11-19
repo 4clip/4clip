@@ -57,8 +57,11 @@ void ObsDraftPreview::show(const Input &draft, const VideoFormat &format)
     m_showing = true;
     silence(obs_scene_from_source(source()));
     obs_source_inc_showing(source());
-    followMediaUpdates();
-    startMedia();
+    // O stream já começa ao ser criado: recomeçar abriria a conexão (ou a porta) de novo.
+    if (draft.kind != InputKind::Stream) {
+        followMediaUpdates();
+        startMedia();
+    }
     m_displays.setDraft(source());
 }
 
@@ -79,6 +82,14 @@ void ObsDraftPreview::clear()
 obs_source_t *ObsDraftPreview::source() const
 {
     return m_showing ? m_scenes.sceneSource(DraftId) : nullptr;
+}
+
+obs_source_t *ObsDraftPreview::probedSource() const
+{
+    if (!m_showing)
+        return nullptr;
+    const auto probed = m_scenes.probedSources();
+    return probed.empty() ? nullptr : probed.front().second;
 }
 
 // O rascunho como um input sozinho: sem camadas (as cenas dos outros inputs não estão aqui),

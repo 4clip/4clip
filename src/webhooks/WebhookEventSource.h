@@ -11,6 +11,7 @@ class ApiState;
 class CloudUploadController;
 class CloudWebhookEvents;
 class InputModel;
+class InputSignalWatch;
 class SwitcherController;
 class SwitcherWebhookEvents;
 
@@ -30,6 +31,7 @@ public:
         OutputWebhookEvents::Parts output;
         SystemWebhookEvents::Parts system;
         CloudUploadController *cloud = nullptr; // opcional: recording.uploaded e upload_failed
+        InputSignalWatch *signalWatch = nullptr; // opcional: input.signal_lost e signal_restored
     };
 
     explicit WebhookEventSource(Parts parts, QObject *parent = nullptr);

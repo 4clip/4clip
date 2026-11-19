@@ -32,6 +32,10 @@ DraftPreviewController::DraftPreviewController(Engine *engine, const InputModel 
     m_debounce.setSingleShot(true);
     m_debounce.setInterval(debounceMs);
     connect(&m_debounce, &QTimer::timeout, this, &DraftPreviewController::pushToEngine);
+    connect(engine, &Engine::inputSignalChanged, this, [this](int input, int signal) {
+        if (input == DraftThumbnailKey && m_onEngine)
+            setSignal(signal);
+    });
 }
 
 DraftPreviewController::~DraftPreviewController()
@@ -131,6 +135,7 @@ void DraftPreviewController::pushToEngine()
     qCDebug(lcApp) << "Prévia do rascunho:" << InputKind::displayName(m_draft->kind);
     m_engine->setDraftPreview(*m_draft);
     m_onEngine = m_draft;
+    setSignal(m_draft->kind == InputKind::Stream ? InputSignal::Connecting : InputSignal::None);
     setState(stateWith(Showing));
 }
 
@@ -139,6 +144,7 @@ void DraftPreviewController::dropEngineSource()
     if (!m_onEngine)
         return;
     m_onEngine.reset();
+    setSignal(InputSignal::None);
     if (m_engine)
         m_engine->clearDraftPreview();
 }
@@ -147,6 +153,14 @@ DraftPreviewController::State DraftPreviewController::stateWith(Status status, c
 {
     // Sem rascunho (diálogo fechado), o tipo fica o último: o cabeçalho não pisca ao fechar.
     return {status, problem, NoInput, m_draft ? m_draft->kind : m_state.kind};
+}
+
+void DraftPreviewController::setSignal(int signal)
+{
+    if (m_signal == signal)
+        return;
+    m_signal = signal;
+    emit signalStateChanged();
 }
 
 void DraftPreviewController::setState(const State &state)
@@ -158,3 +172,4 @@ void DraftPreviewController::setState(const State &state)
 }
 
 } // namespace take
+

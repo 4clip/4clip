@@ -32,6 +32,8 @@ class GroupModel;
 class GroupsController;
 class InputFilterModel;
 class InputModel;
+class InputSecrets;
+class InputSignalWatch;
 class InputsController;
 class LanguageController;
 class OutputController;
@@ -321,6 +323,7 @@ private:
     void createMidi();
     void createAudio(Engine *engine);
     void createPresetMedia(Engine *engine);
+    void createInputSources(Engine *engine);
     QList<InputId> inputsOnAir() const;
 
     QPointer<Engine> m_engine;
@@ -350,6 +353,8 @@ private:
     PerformanceTestController *m_performanceTest = nullptr;
     ComputerImpact *m_computerImpact = nullptr;
     InputsController *m_inputLibrary = nullptr;
+    std::unique_ptr<InputSecrets> m_inputSecrets;
+    InputSignalWatch *m_inputSignals = nullptr;
     TriggerController *m_triggers = nullptr;
     GroupsController *m_groupLibrary = nullptr;
     OutputHealth *m_health = nullptr;

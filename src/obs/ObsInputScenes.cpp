@@ -6,6 +6,8 @@
 #include "ObsLayout.h"
 #include "ObsPlacement.h"
 #include "ObsScaleFilter.h"
+#include "ObsSignalProbe.h"
+#include "ObsStreamSource.h"
 #include "SlideDeck.h"
 
 #include <QSize>
@@ -54,8 +56,11 @@ void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory,
         return;
     }
     Entry &entry = it->second;
-    entry.player.reset();
-    removeAllItems(entry.content);
+    // As fontes antigas saem antes de as novas abrirem: um stream que escuta numa porta só
+    // reabre depois de a fonte anterior soltá-la.
+    const auto oldStreams = ObsStreamSource::watch(layerSources(entry));
+    releaseSources(entry);
+    ObsStreamSource::waitUntilReleased(oldStreams);
     fillScene(entry, input, factory, format);
     if (input.kind == InputKind::Plugin)
         applyFrame(entry, input.id);
@@ -80,15 +85,31 @@ void ObsInputScenes::applyFrame(Entry &entry, InputId input) const
     obs_source_update(entry.layers.front().source, settings);
 }
 
+// Removido o input (ou trocada a prévia), a porta de um stream fica livre na volta: o input ou
+// rascunho seguinte pode abrir a mesma.
 void ObsInputScenes::remove(InputId input)
 {
-    m_entries.erase(input);
     m_frames.erase(input);
+    const auto it = m_entries.find(input);
+    if (it == m_entries.end())
+        return;
+    const auto oldStreams = ObsStreamSource::watch(layerSources(it->second));
+    releaseSources(it->second);
+    m_entries.erase(it);
+    ObsStreamSource::waitUntilReleased(oldStreams);
 }
 
 void ObsInputScenes::clear()
 {
+    std::vector<OBSWeakSourceAutoRelease> oldStreams;
+    for (auto &[id, entry] : m_entries) {
+        Q_UNUSED(id)
+        for (auto &weak : ObsStreamSource::watch(layerSources(entry)))
+            oldStreams.push_back(std::move(weak));
+        releaseSources(entry);
+    }
     m_entries.clear();
+    ObsStreamSource::waitUntilReleased(oldStreams);
 }
 
 void ObsInputScenes::stepSequence(InputId input, int delta)
@@ -174,6 +195,37 @@ std::vector<std::pair<InputId, obs_source_t *>> ObsInputScenes::mediaSources() c
     return result;
 }
 
+std::vector<std::pair<InputId, obs_source_t *>> ObsInputScenes::probedSources() const
+{
+    std::vector<std::pair<InputId, obs_source_t *>> result;
+    for (const auto &[id, entry] : m_entries) {
+        for (obs_source_t *source : layerSources(entry)) {
+            if (ObsSignalProbe::frames(source))
+                result.emplace_back(id, source);
+        }
+    }
+    return result;
+}
+
+// Solta as fontes do próprio input na thread do Qt (e não na destruição da cena, que a libobs
+// faz noutra thread): assim dá para esperar o stream fechar antes de abrir outro.
+void ObsInputScenes::releaseSources(Entry &entry)
+{
+    entry.player.reset();
+    removeAllItems(entry.content);
+    entry.layers.clear();
+}
+
+std::vector<obs_source_t *> ObsInputScenes::layerSources(const Entry &entry)
+{
+    std::vector<obs_source_t *> sources;
+    for (const ObsLayer &layer : entry.layers) {
+        if (layer.source)
+            sources.push_back(layer.source);
+    }
+    return sources;
+}
+
 ObsInputScenes::Entry *ObsInputScenes::find(InputId input)
 {
     const auto it = m_entries.find(input);
@@ -210,11 +262,7 @@ void ObsInputScenes::applyOwnTabs(Entry &entry, const Input &input, const VideoF
 
 std::vector<obs_source_t *> ObsInputScenes::audioSources(const Entry &entry)
 {
-    std::vector<obs_source_t *> sources;
-    for (const ObsLayer &layer : entry.layers) {
-        if (layer.source)
-            sources.push_back(layer.source);
-    }
+    std::vector<obs_source_t *> sources = layerSources(entry);
     if (entry.player) {
         for (obs_source_t *source : entry.player->sources())
             sources.push_back(source);

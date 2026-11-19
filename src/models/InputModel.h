@@ -39,7 +39,9 @@ public:
         FrameRole,         // input de plugin: URL do quadro desenhado pelo plugin ("" = ainda nenhum)
         PluginStatusRole,  // input de plugin: linha curta para o cartão ("Hino 15 · 2/6")
         MissingFilesRole,  // quantos arquivos do input não existem no disco (movidos ou apagados)
+        SignalRole,        // Stream: valor de InputSignal (conectando, ao vivo, sem sinal); None nos outros
     };
+    Q_ENUM(Role)
 
     explicit InputModel(QObject *parent = nullptr);
 
@@ -60,6 +62,10 @@ public:
     // Estado de execução de inputs de plugin (não vai para o preset).
     void setFrame(InputId id, const QString &imageFile);
     void setPluginStatus(InputId id, const QString &status);
+    // Sinal de um input Stream, informado pelo motor (estado de execução, não vai para o preset).
+    void setSignal(InputId id, int signal);
+    // Sinal do Stream agora (InputSignal), sem montar o mapa inteiro do input como `get`.
+    Q_INVOKABLE int signalOf(int id) const { return m_signals.value(id); }
     // Leva o input para a posição `toRow` da grade (número muda). false se inválido.
     bool move(InputId id, int toRow);
     const QList<Input> &inputs() const { return m_inputs; }
@@ -90,6 +96,7 @@ private:
     QHash<InputId, MediaStatus> m_media;
     QHash<InputId, QString> m_frames;
     QHash<InputId, QString> m_pluginStatus;
+    QHash<InputId, int> m_signals;
     // Conferido no disco quando o input entra ou muda, não a cada leitura do QML.
     QHash<InputId, int> m_missingFiles;
 
