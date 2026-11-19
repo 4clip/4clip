@@ -17,16 +17,17 @@ constexpr int PercentScale = 100;
 struct MediaSearch
 {
     obs_source_t *stinger = nullptr;
-    obs_source_t *media = nullptr;
+    OBSSourceAutoRelease media;
 };
 
 // A árvore do stinger tem também as cenas A e B da transição: só o ffmpeg_source filho direto
-// é o vídeo dele.
+// é o vídeo dele. A referência é pega dentro da busca: fora dela o filho não tem dono do lado
+// do Take.
 void findMedia(obs_source_t *parent, obs_source_t *child, void *param)
 {
     auto *search = static_cast<MediaSearch *>(param);
     if (parent == search->stinger && std::strcmp(obs_source_get_unversioned_id(child), MediaType) == 0)
-        search->media = child;
+        search->media = obs_source_get_ref(child);
 }
 
 OBSDataAutoRelease stingerSettings(const QString &videoPath, int cutPointMs)
@@ -40,33 +41,33 @@ OBSDataAutoRelease stingerSettings(const QString &videoPath, int cutPointMs)
 
 } // namespace
 
-ObsStinger::ObsStinger(const QString &videoPath)
-    : m_videoPath(videoPath)
+ObsStinger::ObsStinger(const QString &videoPath, int cutPointMs)
 {
-    OBSDataAutoRelease settings = stingerSettings(videoPath, m_appliedCutPointMs);
+    OBSDataAutoRelease settings = stingerSettings(videoPath, cutPointMs);
     m_transition = obs_source_create_private(StingerType, "Take · stinger", settings);
     m_opening.start();
 }
 
 ObsStinger::~ObsStinger() = default;
 
-ObsStinger::State ObsStinger::prepare(const StingerSettings &settings)
+ObsStinger::State ObsStinger::prepare(const QString &audioPath)
 {
     if (!m_transition)
         return State::Failed;
-    setTrack(settings.audioPath);
-    const int openDurationMs = updatePending() ? 0 : mediaDurationMs();
-    if (openDurationMs <= 0)
+    setTrack(audioPath);
+    const OBSSourceAutoRelease video = media();
+    if (!video || obs_source_media_get_duration(video) <= 0)
         return m_opening.hasExpired(OpenTimeoutMs) ? State::Failed : State::Opening;
-    m_videoDurationMs = openDurationMs;
+    // O stinger soma o som do vídeo em todas as mixagens em que o vídeo está, e uma transição
+    // não tem mixagens próprias (a libobs ignora obs_source_set_audio_mixers nela).
+    obs_source_set_audio_mixers(video, AudioMixes::MasterOnly);
+    return State::Ready;
+}
 
-    const int wanted = cutPointMs(settings, m_videoDurationMs);
-    if (wanted == m_appliedCutPointMs) {
-        keepSoundOnMaster();
-        return State::Ready;
-    }
-    applyCutPoint(wanted); // recria o vídeo: espera abrir de novo
-    return State::Opening;
+void ObsStinger::restartTrack() const
+{
+    if (m_track)
+        obs_source_media_restart(m_track);
 }
 
 int ObsStinger::cutPointMs(const StingerSettings &settings, int videoDurationMs)
@@ -78,46 +79,11 @@ int ObsStinger::cutPointMs(const StingerSettings &settings, int videoDurationMs)
     return std::clamp(point, 0, std::max(videoDurationMs, 0));
 }
 
-obs_source_t *ObsStinger::media() const
+OBSSourceAutoRelease ObsStinger::media() const
 {
     MediaSearch search{m_transition, nullptr};
     obs_source_enum_full_tree(m_transition, findMedia, &search);
-    return search.media;
-}
-
-int ObsStinger::mediaDurationMs() const
-{
-    obs_source_t *video = media();
-    if (!video)
-        return 0;
-    return static_cast<int>(obs_source_media_get_duration(video));
-}
-
-// O stinger soma o som do vídeo em todas as mixagens em que o vídeo está, e uma transição não
-// tem mixagens próprias (a libobs ignora obs_source_set_audio_mixers nela). Então quem só tem o
-// Master é o vídeo, recriado a cada update.
-void ObsStinger::keepSoundOnMaster() const
-{
-    if (obs_source_t *video = media())
-        obs_source_set_audio_mixers(video, AudioMixes::MasterOnly);
-}
-
-// A libobs adia o update de fontes com vídeo para o próximo quadro: até lá o vídeo antigo ainda
-// está lá (com a duração já conhecida), mas o ponto de corte não. O vídeo novo é outra fonte.
-bool ObsStinger::updatePending() const
-{
-    obs_source_t *video = media();
-    return !m_replacedMediaUuid.isEmpty() && (!video || m_replacedMediaUuid == obs_source_get_uuid(video));
-}
-
-void ObsStinger::applyCutPoint(int cutPointMs)
-{
-    obs_source_t *video = media();
-    m_replacedMediaUuid = video ? QByteArray(obs_source_get_uuid(video)) : QByteArray();
-    OBSDataAutoRelease settings = stingerSettings(m_videoPath, cutPointMs);
-    obs_source_update(m_transition, settings);
-    m_appliedCutPointMs = cutPointMs;
-    m_opening.start();
+    return std::move(search.media);
 }
 
 void ObsStinger::setTrack(const QString &audioPath)
@@ -125,6 +91,7 @@ void ObsStinger::setTrack(const QString &audioPath)
     if (audioPath == m_trackPath)
         return;
     m_trackPath = audioPath;
+    m_trackScene = nullptr;
     m_track = nullptr;
     if (audioPath.isEmpty())
         return;
@@ -134,8 +101,23 @@ void ObsStinger::setTrack(const QString &audioPath)
     obs_data_set_bool(settings, "looping", false);
     obs_data_set_bool(settings, "restart_on_activate", true); // toca do começo ao entrar no ar
     m_track = obs_source_create_private(MediaType, "Take · trilha do stinger", settings);
-    if (m_track)
-        obs_source_set_audio_mixers(m_track, AudioMixes::MasterOnly);
+    if (!m_track)
+        return;
+    obs_source_set_audio_mixers(m_track, AudioMixes::MasterOnly);
+    m_trackScene = soundOnlyScene(m_track);
+}
+
+// Cena com a fonte em escala 0: o som toca, a capa ou o vídeo do arquivo não aparecem.
+OBSSourceAutoRelease ObsStinger::soundOnlyScene(obs_source_t *source)
+{
+    obs_scene_t *scene = obs_scene_create_private("Take · cena da trilha do stinger");
+    obs_sceneitem_t *item = obs_scene_add(scene, source);
+    vec2 hidden;
+    vec2_zero(&hidden);
+    obs_sceneitem_set_scale(item, &hidden);
+    OBSSourceAutoRelease result = obs_source_get_ref(obs_scene_get_source(scene));
+    obs_scene_release(scene);
+    return result;
 }
 
 } // namespace take

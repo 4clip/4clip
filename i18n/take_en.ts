@@ -227,47 +227,52 @@
 <context>
     <name>ApiFunctions</name>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="63"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="66"/>
         <source>Função desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="66"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="69"/>
         <source>Este token não tem permissão para %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="190"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="202"/>
         <source>O parâmetro input está vazio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="195"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="207"/>
         <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="203"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="215"/>
         <source>Esta função precisa do parâmetro input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="232"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="248"/>
+        <source>Duração inválida: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="264"/>
         <source>Transição desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="258"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="290"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="294"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="326"/>
         <source>Nenhum input no ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="304"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="336"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -713,6 +718,29 @@
     <message>
         <location filename="../qml/ApiTokenRow.qml" line="90"/>
         <source>Revogar %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiTransitionFunctions</name>
+    <message>
+        <location filename="../src/api/ApiTransitionFunctions.cpp" line="45"/>
+        <source>Não há um Stinger %1 nos botões de transição.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiTransitionFunctions.cpp" line="54"/>
+        <source>Efeito de transição desconhecido: %1. Use um destes: %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiTransitionFunctions.cpp" line="66"/>
+        <source>O parâmetro value precisa ser a duração em milissegundos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiTransitionFunctions.cpp" line="68"/>
+        <source>O botão de transição %1 é Cut, que não tem duração.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2185,6 +2213,65 @@
     </message>
 </context>
 <context>
+    <name>ExternalPluginCard</name>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="46"/>
+        <source>%1 · versão %2 · %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="59"/>
+        <source>Ativar o plugin %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="67"/>
+        <source>Assinado pela loja. O Take conferiu antes de instalar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="68"/>
+        <source>Sem assinatura da loja (desenvolvedor). Só roda com a opção de desenvolvedor ligada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="88"/>
+        <source>Atualização pronta: a versão %1 entra quando o plugin sair do ar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="111"/>
+        <source>Esconder registro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="111"/>
+        <source>Ver registro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="116"/>
+        <source>Voltar à versão %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="123"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="133"/>
+        <source>Desinstalar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="131"/>
+        <source>Desinstalar %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/ExternalPluginCard.qml" line="132"/>
+        <source>Os inputs deste plugin continuam no preset e aparecem como plugin não instalado. Os dados do plugin ficam guardados.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FileChunkReader</name>
     <message>
         <location filename="../src/cloud/FileChunkReader.cpp" line="54"/>
@@ -2933,6 +3020,29 @@
     </message>
 </context>
 <context>
+    <name>InputTransitionField</name>
+    <message>
+        <location filename="../qml/InputTransitionField.qml" line="19"/>
+        <source>Transição ao entrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputTransitionField.qml" line="20"/>
+        <source>Como este input vai ao ar pelo Quick Play e pelo duplo clique. Os botões de transição do painel continuam com a configuração deles.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputTransitionField.qml" line="24"/>
+        <source>Padrão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/InputTransitionField.qml" line="32"/>
+        <source>Usa o botão 1 do painel (%1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>InputsPanel</name>
     <message>
         <location filename="../qml/InputsPanel.qml" line="35"/>
@@ -3136,22 +3246,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="170"/>
+        <location filename="../qml/Main.qml" line="171"/>
         <source>Fechar o Take?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="171"/>
+        <location filename="../qml/Main.qml" line="172"/>
         <source>Há gravação, transmissão ou saída externa no ar. Fechar o Take encerra tudo agora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="172"/>
+        <location filename="../qml/Main.qml" line="173"/>
         <source>Continuar no ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="173"/>
+        <location filename="../qml/Main.qml" line="174"/>
         <source>Fechar o Take</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3658,23 +3768,23 @@
 <context>
     <name>MonitorsArea</name>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="47"/>
+        <location filename="../qml/MonitorsArea.qml" line="50"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="49"/>
-        <location filename="../qml/MonitorsArea.qml" line="95"/>
+        <location filename="../qml/MonitorsArea.qml" line="52"/>
+        <location filename="../qml/MonitorsArea.qml" line="99"/>
         <source>Nenhum input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="92"/>
+        <location filename="../qml/MonitorsArea.qml" line="96"/>
         <source>PROGRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="94"/>
+        <location filename="../qml/MonitorsArea.qml" line="98"/>
         <source>NO TELÃO</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3824,12 +3934,22 @@
 <context>
     <name>NextTransitionLabel</name>
     <message>
-        <location filename="../qml/NextTransitionLabel.qml" line="19"/>
-        <source>→ %1 %2 s</source>
+        <location filename="../qml/NextTransitionLabel.qml" line="11"/>
+        <source>auto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/NextTransitionLabel.qml" line="25"/>
+        <location filename="../qml/NextTransitionLabel.qml" line="12"/>
+        <source>%1 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/NextTransitionLabel.qml" line="23"/>
+        <source>→ %1 %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/NextTransitionLabel.qml" line="29"/>
         <source>Próxima transição: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3995,13 +4115,21 @@
 <context>
     <name>ObsWsRequests</name>
     <message>
-        <location filename="../src/api/obsws/ObsWsRequests.cpp" line="38"/>
+        <location filename="../src/api/obsws/ObsWsRequests.cpp" line="41"/>
         <source>O Take não conhece o pedido %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/obsws/ObsWsRequests.cpp" line="56"/>
+        <location filename="../src/api/obsws/ObsWsRequests.cpp" line="59"/>
         <source>Este token não tem a permissão %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ObsWsTransitionRequests</name>
+    <message>
+        <location filename="../src/api/obsws/ObsWsTransitionRequests.cpp" line="147"/>
+        <source>A transição atual (%1) não tem duração ajustável.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4277,6 +4405,29 @@
     </message>
 </context>
 <context>
+    <name>PackagePreview</name>
+    <message>
+        <location filename="../src/plugins/ui/PackagePreview.cpp" line="18"/>
+        <source>O Take já tem um plugin com o id %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/PackagePreview.cpp" line="20"/>
+        <source>%1 %2 não funciona nesta versão do Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/PackagePreview.cpp" line="22"/>
+        <source>A versão %1 de %2 já está instalada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/PackagePreview.cpp" line="32"/>
+        <source>Pacote sem assinatura da loja. Ative a opção de desenvolvedor para instalar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PerformanceTestCard</name>
     <message>
         <location filename="../qml/PerformanceTestCard.qml" line="19"/>
@@ -4474,6 +4625,29 @@
     </message>
 </context>
 <context>
+    <name>PluginBuiltinCard</name>
+    <message>
+        <location filename="../qml/PluginBuiltinCard.qml" line="35"/>
+        <source>%1 · versão %2 · vem com o Take</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginBuiltinCard.qml" line="49"/>
+        <source>Ativado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginBuiltinCard.qml" line="49"/>
+        <source>Ativar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginBuiltinCard.qml" line="57"/>
+        <source>Ativar o plugin %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PluginCardActions</name>
     <message>
         <location filename="../qml/PluginCardActions.qml" line="28"/>
@@ -4487,45 +4661,806 @@
     </message>
 </context>
 <context>
+    <name>PluginDeveloperCard</name>
+    <message>
+        <location filename="../qml/PluginDeveloperCard.qml" line="6"/>
+        <source>Desenvolvedor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginDeveloperCard.qml" line="7"/>
+        <source>Para quem está escrevendo um plugin. Deixe desligado no computador do evento.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginDeveloperCard.qml" line="18"/>
+        <location filename="../qml/PluginDeveloperCard.qml" line="34"/>
+        <source>Permitir plugins sem assinatura</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginDeveloperCard.qml" line="25"/>
+        <source>Um pacote sem assinatura não passou pela revisão da loja e pode fazer qualquer coisa que um programa faz neste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginInstallDialog</name>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="45"/>
+        <source>Pacote inválido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="46"/>
+        <source>Atualizar %1 para a versão %2?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="47"/>
+        <source>Voltar %1 para a versão %2?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="48"/>
+        <source>Instalar %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="58"/>
+        <source>%1 · versão %2 · %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="82"/>
+        <source>Assinado pela loja. O Take conferiu a assinatura.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="83"/>
+        <source>Atenção: este pacote não tem a assinatura da loja. Ele não passou pela revisão e pode fazer qualquer coisa que um programa faz neste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="108"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="113"/>
+        <source>Atualizar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="114"/>
+        <source>Voltar versão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginInstallDialog.qml" line="115"/>
+        <source>Instalar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginLogView</name>
+    <message>
+        <location filename="../qml/PluginLogView.qml" line="43"/>
+        <source>Nada no registro ainda.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginPack</name>
+    <message>
+        <location filename="../tools/pluginpack/main.cpp" line="17"/>
+        <source>Assina com a chave privada (base64).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/main.cpp" line="20"/>
+        <source>Id da chave que vai no SIGNATURE.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/main.cpp" line="23"/>
+        <source>Gera um par de chaves ed25519.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/main.cpp" line="30"/>
+        <source>Monta um pacote .takeplugin a partir da pasta do plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/main.cpp" line="32"/>
+        <source>Pasta do plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/main.cpp" line="34"/>
+        <source>Arquivo .takeplugin a gravar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginPackCommand</name>
+    <message>
+        <location filename="../tools/pluginpack/PluginPackCommand.cpp" line="38"/>
+        <source>Não foi possível gravar %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/PluginPackCommand.cpp" line="39"/>
+        <source>Pacote gravado em %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/PluginPackCommand.cpp" line="47"/>
+        <source>Informe um arquivo de chave privada válido e o --key-id para assinar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/PluginPackCommand.cpp" line="52"/>
+        <source>A chave privada é inválida.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/PluginPackCommand.cpp" line="63"/>
+        <source>Não foi possível gerar as chaves.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/PluginPackCommand.cpp" line="68"/>
+        <source>Não foi possível gravar as chaves (os arquivos já existem?).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/pluginpack/PluginPackCommand.cpp" line="69"/>
+        <source>Chaves gravadas em %1 e %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginPackage</name>
+    <message>
+        <location filename="../src/plugins/packages/InstalledPlugins.cpp" line="31"/>
+        <source>Os arquivos do plugin foram alterados depois da instalação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/InstalledPlugins.cpp" line="62"/>
+        <source>A instalação do plugin está incompleta.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/InstalledPlugins.cpp" line="110"/>
+        <source>A assinatura do plugin não confere mais.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/InstalledPlugins.cpp" line="118"/>
+        <location filename="../src/plugins/packages/PluginPackage.cpp" line="87"/>
+        <source>O plugin não tem versão para esta plataforma (%1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/InstalledPlugins.cpp" line="122"/>
+        <source>O executável do plugin não foi encontrado ou não pode ser executado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageBuilder.cpp" line="38"/>
+        <source>Links simbólicos não entram no pacote: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageBuilder.cpp" line="41"/>
+        <source>Não foi possível ler %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageBuilder.cpp" line="69"/>
+        <source>O executável %1 não está na pasta do plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageBuilder.cpp" line="72"/>
+        <source>Não foi possível assinar o pacote: a chave é inválida.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageExtractor.cpp" line="31"/>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="63"/>
+        <source>Não foi possível preparar a pasta de instalação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageExtractor.cpp" line="41"/>
+        <source>O pacote mudou durante a instalação. Tente de novo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageExtractor.cpp" line="54"/>
+        <source>O pacote tenta gravar fora da pasta do plugin: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageExtractor.cpp" line="57"/>
+        <source>Não foi possível gravar %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="34"/>
+        <source>Não foi possível criar a pasta do plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="51"/>
+        <source>Pacote sem assinatura da loja. Ative a opção de desenvolvedor para instalar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="60"/>
+        <source>A versão %1 de %2 já está instalada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="68"/>
+        <source>Não foi possível concluir a instalação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="85"/>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="113"/>
+        <source>Não foi possível registrar a instalação.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="110"/>
+        <source>A versão %1 não está instalada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="121"/>
+        <source>O plugin %1 não está instalado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageInstaller.cpp" line="123"/>
+        <source>Não foi possível apagar todos os arquivos do plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageManifestParser.cpp" line="100"/>
+        <source>O plugin.json do pacote não é um JSON válido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageManifestParser.cpp" line="119"/>
+        <source>O id do plugin é inválido: use domínio reverso, como br.com.exemplo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageManifestParser.cpp" line="121"/>
+        <source>O plugin.json não tem o nome do plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageManifestParser.cpp" line="123"/>
+        <source>A versão do plugin é inválida: use o formato 1.2.3.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageManifestParser.cpp" line="134"/>
+        <source>A faixa de versões da API do plugin é inválida.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageManifestParser.cpp" line="145"/>
+        <source>O plugin.json tem uma lista mal formada (permissões, eventos, ações ou tipos de input).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageManifestParser.cpp" line="158"/>
+        <source>O plugin.json não diz o executável de nenhuma plataforma.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PackageManifestParser.cpp" line="162"/>
+        <source>O executável da plataforma %1 precisa estar dentro de bin/.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PluginPackage.cpp" line="64"/>
+        <location filename="../src/plugins/packages/SignatureStatus.cpp" line="16"/>
+        <source>A assinatura do pacote está mal formada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PluginPackage.cpp" line="80"/>
+        <source>O pacote não tem um plugin.json válido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/PluginPackage.cpp" line="89"/>
+        <source>O executável %1 não está no pacote.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/SignatureStatus.cpp" line="22"/>
+        <source>O pacote foi assinado com uma chave que o Take não conhece.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/SignatureStatus.cpp" line="27"/>
+        <source>A assinatura não confere: o pacote foi alterado depois de assinado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="63"/>
+        <location filename="../src/plugins/packages/ZipReader.cpp" line="51"/>
+        <location filename="../src/plugins/packages/ZipReader.cpp" line="63"/>
+        <source>Não foi possível ler o pacote.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="66"/>
+        <location filename="../src/plugins/packages/ZipReader.cpp" line="54"/>
+        <source>O pacote está incompleto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="76"/>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="84"/>
+        <source>O arquivo não é um pacote válido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="94"/>
+        <source>Pacotes divididos em vários arquivos não são aceitos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="96"/>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="148"/>
+        <source>O formato zip64 não é aceito em pacotes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="98"/>
+        <source>O pacote tem arquivos demais.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="100"/>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="114"/>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="121"/>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="125"/>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="170"/>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="180"/>
+        <location filename="../src/plugins/packages/ZipReader.cpp" line="67"/>
+        <location filename="../src/plugins/packages/ZipReader.cpp" line="71"/>
+        <source>O pacote está corrompido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="144"/>
+        <source>Pacotes com arquivos criptografados não são aceitos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="146"/>
+        <source>O pacote usa uma compressão que o Take não conhece.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="156"/>
+        <source>Pacotes com links simbólicos não são aceitos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="158"/>
+        <source>O pacote tem um arquivo de tipo especial.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="165"/>
+        <source>Um arquivo do pacote passa do tamanho máximo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="168"/>
+        <source>O pacote descompactado passa do tamanho máximo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="178"/>
+        <source>O pacote tem um caminho de arquivo inválido: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipCentralDirectory.cpp" line="183"/>
+        <source>O pacote tem o mesmo arquivo duas vezes: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipReader.cpp" line="23"/>
+        <source>Não foi possível abrir o arquivo %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/packages/ZipReader.cpp" line="81"/>
+        <location filename="../src/plugins/packages/ZipReader.cpp" line="83"/>
+        <source>O arquivo %1 do pacote está corrompido.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginPermissionList</name>
+    <message>
+        <location filename="../qml/PluginPermissionList.qml" line="15"/>
+        <source>O que ele pode acessar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginPermissionList.qml" line="15"/>
+        <source>Não pede nenhuma permissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginPermissions</name>
+    <message>
+        <location filename="../src/plugins/ui/PluginPermissions.cpp" line="22"/>
+        <source>Internet: só %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/PluginPermissions.cpp" line="32"/>
+        <source>Guarda senhas e chaves no cofre do Take</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/PluginPermissions.cpp" line="34"/>
+        <source>Guarda arquivos numa pasta própria</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/PluginPermissions.cpp" line="36"/>
+        <source>Abre um servidor local neste computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStatePill</name>
+    <message>
+        <location filename="../qml/PluginStatePill.qml" line="31"/>
+        <source>Rodando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStatePill.qml" line="32"/>
+        <source>Iniciando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStatePill.qml" line="33"/>
+        <source>Reiniciando</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStatePill.qml" line="34"/>
+        <source>Parou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStatePill.qml" line="36"/>
+        <source>Desligado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStore</name>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="17"/>
+        <source>A loja está com problemas agora (HTTP %1). Tente de novo mais tarde.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="20"/>
+        <source>A loja recusou o pedido (HTTP %1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="32"/>
+        <source>Sem conexão com a loja. Confira a internet deste computador.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="35"/>
+        <source>A loja demorou demais para responder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="37"/>
+        <source>A conexão com a loja não é segura (certificado inválido).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="42"/>
+        <source>Não foi possível falar com a loja.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="50"/>
+        <source>Loja não configurada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="55"/>
+        <source>Endereço da loja não permitido: use https.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="60"/>
+        <source>Endereço do pacote não permitido: a loja precisa usar https.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreErrors.cpp" line="65"/>
+        <source>Não encontrado na loja.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/StoreJson.cpp" line="26"/>
+        <source>A loja respondeu com dados inválidos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStoreAddress</name>
+    <message>
+        <location filename="../qml/PluginStoreAddress.qml" line="11"/>
+        <location filename="../qml/PluginStoreAddress.qml" line="22"/>
+        <source>Endereço da loja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreAddress.qml" line="21"/>
+        <source>https://… (pergunte a quem cuida do Take na sua igreja)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreAddress.qml" line="31"/>
+        <source>Buscar de novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStoreBadge</name>
+    <message>
+        <location filename="../qml/PluginStoreBadge.qml" line="34"/>
+        <source>INSTALADO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreBadge.qml" line="35"/>
+        <source>ATUALIZAÇÃO PRONTA</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreBadge.qml" line="36"/>
+        <source>ATUALIZAÇÃO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreBadge.qml" line="37"/>
+        <source>RECOLHIDO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreBadge.qml" line="38"/>
+        <source>INCOMPATÍVEL</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStoreCard</name>
+    <message>
+        <location filename="../qml/PluginStoreCard.qml" line="35"/>
+        <source>Abrir %1 na loja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreCard.qml" line="88"/>
+        <source>%1 · v%2 · %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStoreDetails</name>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="25"/>
+        <source>‹ Loja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="37"/>
+        <source>Baixando… %1%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="38"/>
+        <source>Atualizar para %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="39"/>
+        <source>Instalar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="46"/>
+        <source>Cancelar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="61"/>
+        <source>%1 · versão %2 · %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="69"/>
+        <source>Buscando os detalhes…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="98"/>
+        <source>Atualização pronta: a versão %1 entra quando o plugin sair do ar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreDetails.qml" line="124"/>
+        <source>%1 MB</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStoreFacts</name>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="16"/>
+        <source>Compatibilidade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="18"/>
+        <source>Take %1 ou mais novo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="23"/>
+        <source>Desenvolvedor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="24"/>
+        <source>%1 (verificado)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="30"/>
+        <source>Pacote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="31"/>
+        <source>Assinado pela loja. O Take confere antes de instalar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="35"/>
+        <source>Versões</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="54"/>
+        <source>%1 · %2 · recolhida</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreFacts.qml" line="55"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStoreHowTo</name>
+    <message>
+        <location filename="../qml/PluginStoreHowTo.qml" line="16"/>
+        <source>Como usar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStoreNotice</name>
+    <message>
+        <location filename="../qml/PluginStoreNotice.qml" line="25"/>
+        <source>Loja não configurada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreNotice.qml" line="26"/>
+        <source>Loja indisponível</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreNotice.qml" line="27"/>
+        <source>Nenhum plugin para este computador na loja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginStoreNotice.qml" line="44"/>
+        <source>Você ainda pode instalar um pacote .takeplugin em Instalados, no botão “Instalar de arquivo…”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginStoreSection</name>
+    <message>
+        <location filename="../qml/PluginStoreSection.qml" line="50"/>
+        <source>Buscando o catálogo…</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginsInstalledSection</name>
+    <message>
+        <location filename="../qml/PluginsInstalledSection.qml" line="22"/>
+        <source>Pacotes .takeplugin vêm da loja ou de um arquivo. O Take confere a assinatura antes de instalar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsInstalledSection.qml" line="29"/>
+        <source>Instalar de arquivo…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsInstalledSection.qml" line="36"/>
+        <source>Escolher pacote de plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsInstalledSection.qml" line="37"/>
+        <source>Pacotes de plugin (*.takeplugin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PluginsInstalledSection.qml" line="64"/>
+        <source>Nenhum plugin instalado. Procure na loja ou instale de um arquivo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PluginsPage</name>
     <message>
-        <location filename="../qml/PluginsPage.qml" line="15"/>
+        <location filename="../qml/PluginsPage.qml" line="26"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PluginsPage.qml" line="16"/>
-        <source>Recursos que não fazem parte do switcher e vêm de outros apps. Um plugin nunca decide o que vai ao ar.</source>
+        <location filename="../qml/PluginsPage.qml" line="27"/>
+        <source>Recursos que não fazem parte do switcher: letras de hinos, Bíblia, placar, avisos. Um plugin nunca decide o que vai ao ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PluginsPage.qml" line="49"/>
-        <source>%1 · versão %2 · vem com o Take</source>
+        <location filename="../qml/PluginsPage.qml" line="33"/>
+        <source>Instalados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PluginsPage.qml" line="63"/>
-        <source>Ativado</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/PluginsPage.qml" line="63"/>
-        <source>Ativar</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/PluginsPage.qml" line="71"/>
-        <source>Ativar o plugin %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/PluginsPage.qml" line="96"/>
-        <source>Nenhum plugin disponível nesta versão.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/PluginsPage.qml" line="114"/>
-        <source>Nesta versão os plugins vêm junto com o Take: instalar é ativar aqui. Plugins de outros desenvolvedores chegarão depois, rodando em processo separado.</source>
+        <location filename="../qml/PluginsPage.qml" line="33"/>
+        <source>Loja</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4920,12 +5855,12 @@
 <context>
     <name>ProgramComposite</name>
     <message>
-        <location filename="../qml/ProgramComposite.qml" line="64"/>
+        <location filename="../qml/ProgramComposite.qml" line="75"/>
         <source>LOGO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ProgramComposite.qml" line="95"/>
+        <location filename="../qml/ProgramComposite.qml" line="106"/>
         <source>OV%1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5648,7 +6583,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="210"/>
+        <location filename="../qml/RundownCard.qml" line="211"/>
         <source>Duração prevista de %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5860,22 +6795,22 @@
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="73"/>
+        <location filename="../qml/SettingsDialog.qml" line="100"/>
         <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="74"/>
+        <location filename="../qml/SettingsDialog.qml" line="101"/>
         <source>%1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="142"/>
+        <location filename="../qml/SettingsDialog.qml" line="170"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="148"/>
+        <location filename="../qml/SettingsDialog.qml" line="176"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5883,68 +6818,68 @@
 <context>
     <name>SettingsGeneralPage</name>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="29"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="41"/>
         <source>Geral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="30"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="42"/>
         <source>Idioma, tema e pasta de mídia valem para o Take inteiro neste computador, em qualquer preset.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="35"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="47"/>
         <source>Aplicativo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="36"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="48"/>
         <source>Preferências deste computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="48"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="60"/>
         <source>Idioma</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="49"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="61"/>
         <source>A interface muda na hora, sem reiniciar. Outros idiomas aparecem aqui quando a tradução deles estiver pronta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="58"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="70"/>
         <source>Idioma da interface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="67"/>
-        <location filename="../qml/SettingsGeneralPage.qml" line="73"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="79"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="85"/>
         <source>Tema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="78"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="88"/>
         <source>Escuro</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="85"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="92"/>
         <source>Claro</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="92"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="96"/>
         <source>Do sistema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="114"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="117"/>
         <source>Abrir último preset ao iniciar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="115"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="118"/>
         <source>É a mesma opção &quot;Abrir ao iniciar&quot; da tela de presets.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5969,32 +6904,32 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="127"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="130"/>
         <source>Confirmar antes de fechar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="128"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="131"/>
         <source>Pergunta antes de sair se estiver gravando, transmitindo ou com uma saída externa ligada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="136"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="139"/>
         <source>Impedir repouso do computador</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="137"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="140"/>
         <source>Enquanto o Take estiver aberto, a tela e o computador não dormem sozinhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="146"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="149"/>
         <source>Verificar atualizações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="147"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="150"/>
         <source>Nunca instala durante uma transmissão</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6023,71 +6958,76 @@
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="20"/>
-        <source>Saída</source>
+        <source>Transições</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="21"/>
-        <source>Transmissão</source>
+        <source>Saída</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="22"/>
-        <source>Contas conectadas</source>
+        <source>Transmissão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="23"/>
-        <source>Gravação</source>
+        <source>Contas conectadas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="24"/>
-        <source>Saídas externas e multiview</source>
+        <source>Gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="25"/>
-        <source>Controle</source>
+        <source>Saídas externas e multiview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="26"/>
-        <source>Atalhos e controladores</source>
+        <source>Controle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="27"/>
-        <source>Webhooks</source>
+        <source>Atalhos e controladores</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="28"/>
-        <source>API e WebSocket</source>
+        <source>Webhooks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="29"/>
-        <source>Organização</source>
+        <source>API e WebSocket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="30"/>
-        <source>Abas de inputs</source>
+        <source>Organização</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="31"/>
-        <source>Presets</source>
+        <source>Abas de inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="32"/>
-        <source>Extensões</source>
+        <source>Presets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="33"/>
+        <source>Extensões</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="34"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6423,6 +7363,100 @@
     </message>
 </context>
 <context>
+    <name>StingerFields</name>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="20"/>
+        <source>Vídeo do stinger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="21"/>
+        <source>Um vídeo com fundo transparente (MOV ProRes 4444 ou WebM) que passa por cima da troca. A duração da transição é a do vídeo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="22"/>
+        <source>Escolher vídeo do stinger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="23"/>
+        <source>Vídeo com transparência (*.mov *.webm *.mkv *.mp4)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="25"/>
+        <source>Arquivo não encontrado. Até ele voltar, a transição é feita com Fade.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="26"/>
+        <source>Sem vídeo, a transição é feita com Fade.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="34"/>
+        <location filename="../qml/StingerFields.qml" line="48"/>
+        <source>Ponto de corte</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="35"/>
+        <source>Quando o program troca por baixo do vídeo. Escolha o momento em que o stinger cobre a tela toda.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="53"/>
+        <source>%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="55"/>
+        <source>Em porcentagem do vídeo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="60"/>
+        <source>ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="62"/>
+        <source>Em milissegundos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="71"/>
+        <source>Trilha (opcional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="72"/>
+        <source>Um som que toca no Master junto com o stinger. Sem trilha, toca só o som do próprio vídeo, se houver.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="73"/>
+        <source>Escolher trilha do stinger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="74"/>
+        <source>Áudio (*.wav *.mp3 *.aac *.m4a *.ogg)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="75"/>
+        <source>Sem trilha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StingerFields.qml" line="77"/>
+        <source>Arquivo não encontrado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>StopConfirmations</name>
     <message>
         <location filename="../qml/StopConfirmations.qml" line="19"/>
@@ -6483,6 +7517,19 @@
     <message>
         <location filename="../qml/StopConfirmations.qml" line="47"/>
         <source>Parar o MultiCorder</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StorePackageCheck</name>
+    <message>
+        <location filename="../src/plugins/ui/StorePackageCheck.cpp" line="15"/>
+        <source>O pacote baixado não é o que a loja anunciou.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/StorePackageCheck.cpp" line="17"/>
+        <source>O pacote da loja não tem uma assinatura válida e não foi instalado.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6995,25 +8042,201 @@
     </message>
 </context>
 <context>
+    <name>TransitionFileField</name>
+    <message>
+        <location filename="../qml/TransitionFileField.qml" line="13"/>
+        <source>Nenhum arquivo escolhido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionFileField.qml" line="38"/>
+        <source>Escolher…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionFileField.qml" line="39"/>
+        <source>Escolher %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionFileField.qml" line="54"/>
+        <source>Tirar %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TransitionKindChoice</name>
+    <message>
+        <location filename="../qml/TransitionKindChoice.qml" line="20"/>
+        <source>Tipo de transição</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>TransitionPanel</name>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="16"/>
+        <location filename="../qml/TransitionPanel.qml" line="22"/>
         <source>Quick Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="28"/>
+        <location filename="../qml/TransitionPanel.qml" line="34"/>
         <source>CUT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="54"/>
+        <location filename="../qml/TransitionPanel.qml" line="96"/>
+        <location filename="../qml/TransitionPanel.qml" line="97"/>
+        <source>Configurar transições</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionPanel.qml" line="81"/>
+        <source>Última: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TransitionSpecFields</name>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="19"/>
+        <source>Da esquerda</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="20"/>
+        <source>Da direita</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="21"/>
+        <source>De cima</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="22"/>
+        <source>De baixo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="30"/>
+        <source>Duração sem o vídeo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="30"/>
+        <source>Duração</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="32"/>
+        <source>O Stinger dura o tempo do vídeo. Esta duração vale só se o vídeo faltar e a troca for feita com Fade.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="33"/>
+        <source>Tempo da troca, do começo ao fim.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="34"/>
         <source>%1 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="72"/>
-        <source>Última: %1</source>
+        <location filename="../qml/TransitionSpecFields.qml" line="45"/>
+        <source>Direção</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="51"/>
+        <source>Direção do Wipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionSpecFields.qml" line="60"/>
+        <source>%1  %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TransitionTile</name>
+    <message>
+        <location filename="../qml/TransitionTile.qml" line="16"/>
+        <source>%1 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionTile.qml" line="24"/>
+        <source>na hora</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionTile.qml" line="25"/>
+        <source>vídeo sumiu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionTile.qml" line="26"/>
+        <source>sem vídeo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionTile.qml" line="27"/>
+        <source>auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionTile.qml" line="32"/>
+        <source>%1, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TransitionsPage</name>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="20"/>
+        <source>Transições</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="21"/>
+        <source>Os quatro botões do painel entre o preview e o program. O Quick Play e o duplo clique usam o botão 1, a não ser que o input tenha transição própria (nas propriedades do input).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="26"/>
+        <source>Botões do painel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="27"/>
+        <source>Escolha um botão para ajustar. Tipos repetidos ganham número (Stinger 1, Stinger 2), como nos atalhos e na API.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="33"/>
+        <source>Botões de transição</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="48"/>
+        <source>Botão %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="69"/>
+        <source>Botão %1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="73"/>
+        <source>Tipo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TransitionsPage.qml" line="74"/>
+        <source>Cut troca na hora. Fade e Merge fundem as imagens. Wipe varre a tela de um lado para o outro. Stinger passa um vídeo por cima da troca.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8469,7 +9692,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="118"/>
+        <location filename="../src/main.cpp" line="119"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8517,6 +9740,14 @@
     <message>
         <location filename="../src/api/ApiPairing.cpp" line="89"/>
         <source>App mobile</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::AppController</name>
+    <message>
+        <location filename="../src/app/AppControllerPlugins.cpp" line="63"/>
+        <source>%1 instalado.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8625,6 +9856,61 @@
     <message>
         <location filename="../src/engine/Engine.h" line="337"/>
         <source>Este motor não faz teste de desempenho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ExternalPlugin</name>
+    <message>
+        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="101"/>
+        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="113"/>
+        <source>Plugin parado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="119"/>
+        <source>Plugin reiniciando</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ExternalPluginStatus</name>
+    <message>
+        <location filename="../src/plugins/external/ExternalPluginStatus.cpp" line="17"/>
+        <source>O plugin caiu várias vezes seguidas e não será reiniciado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/external/ExternalPluginStatus.cpp" line="19"/>
+        <source>Não foi possível iniciar o plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ExternalPluginsController</name>
+    <message>
+        <location filename="../src/plugins/ui/ExternalPluginsController.cpp" line="143"/>
+        <source>O arquivo mudou depois da conferência. Abra o pacote de novo para ver o que ele pede.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/ExternalPluginsController.cpp" line="154"/>
+        <source>Tire do ar os inputs de %1 antes de desinstalar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/ExternalPluginsController.cpp" line="172"/>
+        <source>Não há versão anterior instalada.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/ExternalPluginsController.cpp" line="218"/>
+        <source>O Take já tem um plugin com o id %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/ExternalPluginsController.cpp" line="222"/>
+        <source>Plugin sem assinatura da loja. Ative a opção de desenvolvedor para usar.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8983,10 +10269,47 @@
     </message>
 </context>
 <context>
+    <name>take::PluginChannel</name>
+    <message>
+        <location filename="../src/plugins/external/PluginChannel.cpp" line="35"/>
+        <source>O plugin não se apresentou a tempo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/external/PluginChannel.cpp" line="61"/>
+        <source>O plugin fechou o canal antes de se apresentar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/external/PluginChannel.cpp" line="72"/>
+        <location filename="../src/plugins/external/PluginChannel.cpp" line="77"/>
+        <source>O plugin mandou uma apresentação inválida.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>take::PluginRegistry</name>
     <message>
-        <location filename="../src/plugins/host/PluginRegistry.cpp" line="64"/>
+        <location filename="../src/plugins/host/PluginRegistry.cpp" line="71"/>
         <source>Feito para outra versão do Take (API %1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::PluginStoreController</name>
+    <message>
+        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="119"/>
+        <source>O plugin %1 não está no catálogo da loja.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="121"/>
+        <source>%1 %2 não pode ser instalado nesta versão do Take.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="204"/>
+        <source>O download de %1 foi cancelado.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9492,7 +10815,7 @@
 <context>
     <name>take::TransitionsController</name>
     <message>
-        <location filename="../src/controllers/TransitionsController.cpp" line="79"/>
+        <location filename="../src/controllers/TransitionsController.cpp" line="88"/>
         <source>O vídeo do stinger (%1) não foi encontrado. A transição foi feita com Fade.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9666,6 +10989,35 @@
     <message>
         <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="359"/>
         <source>Fim</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::store::PackageDownload</name>
+    <message>
+        <location filename="../src/plugins/store/PackageDownload.cpp" line="30"/>
+        <source>O pacote é grande demais para baixar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/PackageDownload.cpp" line="34"/>
+        <location filename="../src/plugins/store/PackageDownload.cpp" line="74"/>
+        <source>Não foi possível gravar o pacote baixado: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/PackageDownload.cpp" line="82"/>
+        <source>O pacote é maior que o tamanho informado pela loja.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/PackageDownload.cpp" line="106"/>
+        <source>O pacote baixado está incompleto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/store/PackageDownload.cpp" line="108"/>
+        <source>O pacote baixado não confere com a loja (sha256 diferente).</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

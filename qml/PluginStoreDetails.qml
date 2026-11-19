@@ -38,7 +38,7 @@ ColumnLayout {
                  : page.pluginState === "update" ? qsTr("Atualizar para %1").arg(page.entry.version)
                  : qsTr("Instalar")
             fill: Theme.primary
-            ink: "#FFFFFF"
+            ink: Theme.textOnPrimary
             onClicked: App.pluginStore.install(page.pluginId)
         }
         TButton {
@@ -92,9 +92,25 @@ ColumnLayout {
         permissions: page.details.permissions ?? []
     }
 
+    Text {
+        Layout.fillWidth: true
+        visible: page.pluginState === "pending"
+        text: qsTr("Atualização pronta: a versão %1 entra quando o plugin sair do ar.").arg(page.entry.pendingVersion ?? "")
+        color: Theme.warningText
+        font.family: Theme.sans
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
+
+    PluginStoreScreenshots {
+        Layout.fillWidth: true
+        shots: page.details.loading === true ? [] : (page.details.screenshots ?? [])
+    }
+
     PluginStoreFacts {
         Layout.fillWidth: true
-        visible: page.details.id !== undefined && page.details.error === undefined
+        // Só com os detalhes já chegados: durante a busca os fatos seriam inventados.
+        visible: page.details.id !== undefined && page.details.loading !== true && page.details.error === undefined
         details: page.details
     }
 
@@ -105,6 +121,6 @@ ColumnLayout {
     }
 
     function formatSize(bytes: real): string {
-        return qsTr("%1 MB").arg((bytes / 1048576).toFixed(1))
+        return qsTr("%1 MB").arg(Number(bytes / 1048576).toLocaleString(Qt.locale(), "f", 1))
     }
 }

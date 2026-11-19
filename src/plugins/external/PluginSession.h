@@ -67,6 +67,7 @@ private:
     HostBridge *m_bridge = nullptr;
     QPointer<QLocalSocket> m_socket;
     QTimer m_killTimer;
+    QTimer m_handshakeTimer; // do início até o hello(): plugin que não se apresenta é derrubado
     bool m_stopRequested = false;
     bool m_finished = false;
 };

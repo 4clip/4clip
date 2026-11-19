@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls.Basic
-import QtQuick.Layouts
 
 // Registro do processo de um plugin externo (últimas linhas de stdout/stderr), em mono.
 // Só lê enquanto está aberto.

@@ -27,12 +27,13 @@ public:
     static QString refusal(const plugin::packages::PluginPackage &package, const Context &context);
     // {valid, error, id, name, version, vendor, description, permissions: [{permission, text}],
     //  signature: "signed"|"unsigned"|"invalid", keyId, signatureReason, digest (hex),
-    //  installedVersion, update, canInstall, refusal}
+    //  installedVersion, update, change: "install"|"update"|"downgrade", canInstall, refusal}
     static QVariantMap toMap(const plugin::packages::PluginPackage &package, const Context &context);
 
 private:
     static QString signatureRefusal(const plugin::packages::PluginPackage &package, const Context &context);
     static QString signatureName(const plugin::packages::SignatureStatus &status);
+    static QString changeName(const QString &installedVersion, const QString &version);
 };
 
 } // namespace take

@@ -202,6 +202,25 @@ private slots:
                  TransitionSpec::DefaultDurationMs);
     }
 
+    // 50 % não vira 50 ms (corte no começo do vídeo), nem 800 ms vira 100 % (corte no fim).
+    void changingCutPointUnitResetsTheValue()
+    {
+        TransitionSpec stinger = TransitionSpec::of(TransitionKind::Stinger, 500);
+        stinger.stinger.cutPoint = 50;
+        const TransitionSpec inMs =
+            TransitionEdit::apply(stinger, QStringLiteral("cutPointUnit"), QStringLiteral("ms"));
+        QCOMPARE(inMs.stinger.cutPoint, StingerSettings::DefaultCutPointMs);
+
+        TransitionSpec late = inMs;
+        late.stinger.cutPoint = 800;
+        const TransitionSpec inPercent =
+            TransitionEdit::apply(late, QStringLiteral("cutPointUnit"), QStringLiteral("percent"));
+        QCOMPARE(inPercent.stinger.cutPoint, StingerSettings::DefaultCutPointPercent);
+        // A mesma unidade não mexe no valor.
+        const TransitionSpec same = TransitionEdit::apply(late, QStringLiteral("cutPointUnit"), QStringLiteral("ms"));
+        QCOMPARE(same.stinger.cutPoint, 800);
+    }
+
     void editIgnoresUnknownFieldsAndValues()
     {
         const TransitionSpec fade = TransitionSpec::of(TransitionKind::Fade, 700);

@@ -16,6 +16,7 @@
 #include <QJsonArray>
 #include <QSettings>
 #include <QTemporaryDir>
+#include <QTemporaryFile>
 #include <QTest>
 
 #include <memory>
@@ -176,6 +177,9 @@ private slots:
     void numberedButtonsKeepTheKindAndSendTheName()
     {
         transitions->setButton(0, TransitionSpec::of(TransitionKind::Stinger, 900)); // vira "Stinger 1"
+        QTemporaryFile video; // um Stinger sem vídeo iria ao ar (e ao evento) como Fade
+        QVERIFY(video.open());
+        transitions->setStingerVideo(3, video.fileName());
         switcher->runTransition(QStringLiteral("Stinger 2"));
         engine->finish();
         const QJsonObject program = last(QStringLiteral("input.program")).data;
@@ -185,6 +189,16 @@ private slots:
         switcher->cut();
         QCOMPARE(last(QStringLiteral("input.program")).data.value(QStringLiteral("transition_name")).toString(),
             QStringLiteral("Cut"));
+    }
+
+    // O evento diz o que foi ao ar: Stinger sem vídeo roda como Fade.
+    void stingerWithoutVideoIsSentAsFade()
+    {
+        switcher->runTransition(QStringLiteral("Stinger"));
+        engine->finish();
+        const QJsonObject program = last(QStringLiteral("input.program")).data;
+        QCOMPARE(program.value(QStringLiteral("transition")).toString(), QStringLiteral("fade"));
+        QCOMPARE(program.value(QStringLiteral("transition_name")).toString(), QStringLiteral("Stinger"));
     }
 
     void renamingTheProgramInputIsNotAnEvent()

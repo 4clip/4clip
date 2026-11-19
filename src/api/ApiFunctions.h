@@ -94,6 +94,7 @@ private:
     ApiResult requireInput(const ApiParams &params, const std::function<void(InputId)> &action);
     ApiResult transition(const ApiParams &params, const std::function<void()> &start);
     ApiResult namedTransition(const ApiParams &params);
+    ApiResult fade(const ApiParams &params);
     // O botão de transição com esse nome leva o preview ao ar; nome desconhecido falha.
     ApiResult runNamed(const ApiParams &params, const QString &name);
     ApiResult toggleOverlay(int channel, const ApiParams &params);

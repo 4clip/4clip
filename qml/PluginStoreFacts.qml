@@ -14,8 +14,9 @@ ColumnLayout {
     PluginStoreFact {
         Layout.fillWidth: true
         title: qsTr("Compatibilidade")
-        lines: [qsTr("Take %1 ou mais novo").arg(facts.details.takeMin ?? "1.0"),
-                (facts.details.platforms ?? []).join(" · ")].concat(facts.details.requirements ?? [])
+        // Sem takeMin a loja não disse: a linha some em vez de inventar uma versão.
+        lines: (facts.details.takeMin ? [qsTr("Take %1 ou mais novo").arg(facts.details.takeMin)] : [])
+               .concat([(facts.details.platforms ?? []).join(" · ")], facts.details.requirements ?? [])
     }
     PluginStoreFact {
         Layout.fillWidth: true

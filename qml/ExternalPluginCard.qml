@@ -8,10 +8,22 @@ import QtQuick.Layouts
 SettingsCard {
     id: card
 
-    required property var modelData
-    readonly property bool hasProblem: card.modelData.problem.length > 0
+    required property string pluginId
+    required property string name
+    required property string version
+    required property string vendor
+    required property string pluginDescription
+    required property var permissions
+    required property bool signed
+    required property string problem
+    required property bool active
+    required property string processState
+    required property string failureReason
+    required property string previousVersion
+    required property string pendingVersion
+    readonly property bool hasProblem: problem.length > 0
 
-    title: card.modelData.name
+    title: name
 
     RowLayout {
         Layout.fillWidth: true
@@ -23,7 +35,7 @@ SettingsCard {
 
             Text {
                 Layout.fillWidth: true
-                text: card.modelData.description
+                text: card.pluginDescription
                 color: Theme.text
                 font.family: Theme.sans
                 font.pixelSize: 13
@@ -31,7 +43,7 @@ SettingsCard {
             }
             Text {
                 Layout.fillWidth: true
-                text: qsTr("%1 · versão %2 · %3").arg(card.modelData.id).arg(card.modelData.version).arg(card.modelData.vendor)
+                text: qsTr("%1 · versão %2 · %3").arg(card.pluginId).arg(card.version).arg(card.vendor)
                 color: Theme.textTertiary
                 font.family: Theme.mono
                 font.pixelSize: 12
@@ -39,22 +51,22 @@ SettingsCard {
             }
         }
         PluginStatePill {
-            processState: card.modelData.active ? card.modelData.state : "stopped"
+            processState: card.active ? card.processState : "stopped"
         }
         TSwitch {
-            checked: card.modelData.active
+            checked: card.active
             enabled: !card.hasProblem
-            Accessible.name: qsTr("Ativar o plugin %1").arg(card.modelData.name)
-            onToggled: checked ? App.plugins.activate(card.modelData.id)
-                               : App.plugins.deactivate(card.modelData.id)
+            Accessible.name: qsTr("Ativar o plugin %1").arg(card.name)
+            onToggled: checked ? App.plugins.activate(card.pluginId)
+                               : App.plugins.deactivate(card.pluginId)
         }
     }
 
     Text {
         Layout.fillWidth: true
-        text: card.modelData.signed ? qsTr("Assinado pela loja. O Take conferiu antes de instalar.")
+        text: card.signed ? qsTr("Assinado pela loja. O Take conferiu antes de instalar.")
                                     : qsTr("Sem assinatura da loja (desenvolvedor). Só roda com a opção de desenvolvedor ligada.")
-        color: card.modelData.signed ? Theme.textSecondary : Theme.warningText
+        color: card.signed ? Theme.textSecondary : Theme.warningText
         font.family: Theme.sans
         font.pixelSize: 12
         wrapMode: Text.WordWrap
@@ -62,8 +74,8 @@ SettingsCard {
 
     Text {
         Layout.fillWidth: true
-        visible: card.hasProblem || card.modelData.failureReason.length > 0
-        text: card.hasProblem ? card.modelData.problem : card.modelData.failureReason
+        visible: card.hasProblem || card.failureReason.length > 0
+        text: card.hasProblem ? card.problem : card.failureReason
         color: Theme.dangerText
         font.family: Theme.sans
         font.pixelSize: 12
@@ -72,8 +84,8 @@ SettingsCard {
 
     Text {
         Layout.fillWidth: true
-        visible: card.modelData.pendingVersion.length > 0
-        text: qsTr("Atualização pronta: a versão %1 entra quando o plugin sair do ar.").arg(card.modelData.pendingVersion)
+        visible: card.pendingVersion.length > 0
+        text: qsTr("Atualização pronta: a versão %1 entra quando o plugin sair do ar.").arg(card.pendingVersion)
         color: Theme.warningText
         font.family: Theme.sans
         font.pixelSize: 12
@@ -82,13 +94,13 @@ SettingsCard {
 
     PluginPermissionList {
         Layout.fillWidth: true
-        permissions: card.modelData.permissions
+        permissions: card.permissions
     }
 
     PluginLogView {
         id: logView
         Layout.fillWidth: true
-        pluginId: card.modelData.id
+        pluginId: card.pluginId
     }
 
     RowLayout {
@@ -100,9 +112,9 @@ SettingsCard {
             onClicked: logView.expanded = !logView.expanded
         }
         TButton {
-            visible: card.modelData.previousVersion.length > 0
-            text: qsTr("Voltar à versão %1").arg(card.modelData.previousVersion)
-            onClicked: App.externalPlugins.rollBack(card.modelData.id)
+            visible: card.previousVersion.length > 0
+            text: qsTr("Voltar à versão %1").arg(card.previousVersion)
+            onClicked: App.externalPlugins.rollBack(card.pluginId)
         }
         Item {
             Layout.fillWidth: true
@@ -116,9 +128,9 @@ SettingsCard {
 
     ConfirmDialog {
         id: confirmUninstall
-        title: qsTr("Desinstalar %1?").arg(card.modelData.name)
+        title: qsTr("Desinstalar %1?").arg(card.name)
         message: qsTr("Os inputs deste plugin continuam no preset e aparecem como plugin não instalado. Os dados do plugin ficam guardados.")
         confirmText: qsTr("Desinstalar")
-        onConfirmed: App.externalPlugins.uninstall(card.modelData.id)
+        onConfirmed: App.externalPlugins.uninstall(card.pluginId)
     }
 }

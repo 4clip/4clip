@@ -33,6 +33,7 @@ SwitcherController::SwitcherController(Engine *engine, const InputModel *inputs,
         if (m_transitioning && m_drive == Drive::Automatic)
             setPosition(position);
     });
+    connect(engine, &Engine::transitionFallback, this, &SwitcherController::onEngineFallback);
     connect(engine, &Engine::transitionFinished, this, [this] {
         // Na T-bar quem termina é o operador (setTBar chega a 1), não o motor.
         if (m_transitioning && m_drive == Drive::Automatic)
@@ -89,6 +90,12 @@ void SwitcherController::quickPlay()
     begin(quickPlayChoice(), Drive::Automatic);
 }
 
+void SwitcherController::fade(int durationMs)
+{
+    const TransitionSpec spec = TransitionSpec::of(TransitionKind::Fade, durationMs);
+    begin({Transitions::kindName(TransitionKind::Fade), spec}, Drive::Automatic);
+}
+
 void SwitcherController::runTransition(const QString &name)
 {
     if (const auto index = m_transitions->indexNamed(name))
@@ -115,6 +122,7 @@ void SwitcherController::cutDirect(int inputId)
     m_engine->setProgramSource(inputId);
     // Antes de avisar o program: quem ouve programIdChanged lê a transição que o levou ao ar.
     setLast({Transitions::kindName(TransitionKind::Cut), TransitionSpec::cut()});
+    m_lastAired = TransitionSpec::cut();
     emit programIdChanged();
 }
 
@@ -241,9 +249,11 @@ void SwitcherController::begin(const Choice &choice, Drive drive)
 
     m_incomingId = m_previewId;
     m_active = m_transitions->forAir(choice.spec);
+    m_lastAired = m_active;
     m_drive = drive;
     m_transitioning = true;
     m_transitionPosition = 0.0;
+    emit activeTransitionChanged();
     emit transitioningChanged();
     emit transitionPositionChanged();
     setLast(choice);
@@ -291,6 +301,24 @@ void SwitcherController::setLast(const Choice &choice)
     m_last = choice;
     if (renamed)
         emit lastTransitionChanged();
+}
+
+// O motor não conseguiu rodar o Stinger e fez um Fade com a mesma duração.
+void SwitcherController::onEngineFallback()
+{
+    if (!m_transitioning || m_active.kind == TransitionKind::Fade)
+        return;
+    m_active = TransitionSpec::of(TransitionKind::Fade, m_active.durationMs);
+    m_lastAired = m_active;
+    emit activeTransitionChanged();
+}
+
+QVariantMap SwitcherController::activeTransition() const
+{
+    return {
+        {QStringLiteral("kind"), Transitions::kindName(m_active.kind)},
+        {QStringLiteral("wipeDirection"), Transitions::directionName(m_active.wipeDirection)},
+    };
 }
 
 // Um botão mudou: a última transição que veio dele passa a ter o nome e a configuração novos.

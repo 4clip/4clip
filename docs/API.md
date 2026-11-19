@@ -371,7 +371,7 @@ program por engano.
 | Função | Parâmetros | Permissão | O que faz |
 |---|---|---|---|
 | `Cut` | `input` (opcional) | `inputs` | Corte seco do preview para o program. Com `input`, ele vai ao preview antes. |
-| `Fade` | `input` (opcional) | `inputs` | O mesmo que `QuickPlay`. |
+| `Fade` | `input` (opcional), `duration` (ms, opcional) | `inputs` | Leva o preview ao ar com um Fade, como no vMix: nunca o Stinger de um botão nem a transição própria do input. Sem `duration`, 500 ms (ajustada a 100–10000 ms). |
 | `QuickPlay` | `input` (opcional) | `inputs` | Leva o preview ao ar com a transição padrão. Com `input`, ele vai ao preview antes. |
 | `Transition` | `transition` (nome do botão), `input` (opcional) | `inputs` | Leva o preview ao ar com o botão de transição desse nome, sem diferenciar maiúsculas: `Fade`, `Wipe`, `Stinger 2`... (o `name` do `state`). Só o tipo (`Stinger`) vale o primeiro botão desse tipo. |
 | `Transition1` … `Transition4` | `input` (opcional) | `inputs` | Leva o preview ao ar com o 1º … 4º botão de transição. |
@@ -431,8 +431,8 @@ Durante uma transição automática, funções de transição e de troca de prev
 
 **Transições.** Os 4 botões são os de Configurações › Transições e são gravados no preset:
 `SetTransitionEffect` e `SetTransitionDuration` mudam o preset aberto (ele fica "modificado").
-Um input com transição própria ("Transição ao entrar") usa ela em `QuickPlay`/`Fade`;
-`Transition`, `TransitionN` e `StingerN` sempre usam o botão pedido. O nome de um botão segue o
+Um input com transição própria ("Transição ao entrar") usa ela em `QuickPlay` (`Fade` é sempre
+um Fade); `Transition`, `TransitionN` e `StingerN` sempre usam o botão pedido. O nome de um botão segue o
 tipo: se o botão "Merge" virar Stinger, `Transition&transition=Merge` passa a falhar. Um Stinger
 sem vídeo, ou com o vídeo apagado do disco, roda como Fade com a mesma duração (no segundo caso,
 o Take mostra um aviso ao operador).

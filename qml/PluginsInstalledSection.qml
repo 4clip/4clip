@@ -11,6 +11,8 @@ ColumnLayout {
 
     spacing: 16
 
+    function showInstall(file: url) { installDialog.show(file) }
+
     RowLayout {
         Layout.fillWidth: true
         spacing: 12
@@ -41,7 +43,7 @@ ColumnLayout {
     }
 
     Repeater {
-        model: App.externalPlugins.plugins
+        model: App.externalPlugins.model
 
         ExternalPluginCard {
             Layout.fillWidth: true

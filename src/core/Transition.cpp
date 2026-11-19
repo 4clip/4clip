@@ -76,6 +76,11 @@ StingerSettings StingerSettings::normalized() const
     return result;
 }
 
+int StingerSettings::defaultCutPoint(CutPointUnit unit)
+{
+    return unit == CutPointUnit::Percent ? DefaultCutPointPercent : DefaultCutPointMs;
+}
+
 QVariantMap StingerSettings::toMap() const
 {
     return {

@@ -1,5 +1,6 @@
 #include "ExternalPluginsController.h"
 
+#include "ExternalPluginModel.h"
 #include "ExternalPluginSet.h"
 #include "ExternalPluginStatus.h"
 #include "InputModel.h"
@@ -42,11 +43,13 @@ ExternalPluginsController::ExternalPluginsController(Dependencies dependencies, 
     , m_onAir(std::move(dependencies.onAir))
     , m_installation(dependencies.root, TrustedPluginKeys::load(*dependencies.settings))
     , m_set(new ExternalPluginSet(dependencies.registry, std::move(dependencies.options), this))
+    , m_model(new ExternalPluginModel(this))
 {
     Q_ASSERT(m_settings && m_registry && m_inputs && m_onAir);
     connect(m_set, &ExternalPluginSet::statusChanged, this, &ExternalPluginsController::changed);
     connect(m_set, &ExternalPluginSet::logChanged, this, &ExternalPluginsController::logChanged);
     connect(m_registry, &PluginRegistry::changed, this, &ExternalPluginsController::changed); // "active"
+    connect(this, &ExternalPluginsController::changed, m_model, [this] { m_model->sync(plugins()); });
 }
 
 QString ExternalPluginsController::defaultRoot()
@@ -97,6 +100,12 @@ QString ExternalPluginsController::installedVersion(const QString &pluginId) con
     return plugin ? plugin->version : QString();
 }
 
+QStringList ExternalPluginsController::installedPermissions(const QString &pluginId) const
+{
+    const InstalledPlugin *plugin = find(pluginId);
+    return plugin ? plugin->manifest.permissions : QStringList();
+}
+
 QVariantList ExternalPluginsController::plugins() const
 {
     QVariantList result;
@@ -127,9 +136,11 @@ QVariantMap ExternalPluginsController::inspectFile(const QUrl &file) const
     return PackagePreview::toMap(package, contextFor(package.manifest().id, filePolicy()));
 }
 
-bool ExternalPluginsController::installFile(const QUrl &file)
+bool ExternalPluginsController::installFile(const QUrl &file, const QString &previewDigest)
 {
     const PluginPackage package = m_installation.open(file.toLocalFile());
+    if (package.isValid() && QString::fromLatin1(package.digest().toHex()) != previewDigest)
+        return fail(tr("O arquivo mudou depois da conferência. Abra o pacote de novo para ver o que ele pede."));
     const QString error = install(package, filePolicy());
     return error.isEmpty() || fail(error);
 }
@@ -141,8 +152,10 @@ bool ExternalPluginsController::uninstall(const QString &pluginId)
         return false;
     if (isOnAir(pluginId))
         return fail(tr("Tire do ar os inputs de %1 antes de desinstalar.").arg(plugin->manifest.name));
-    m_registry->deactivate(pluginId); // instalado de novo, começa desligado
-    m_set->remove(pluginId);
+    if (m_set->contains(pluginId)) { // senão o id é de um plugin do Take: ele fica como está
+        m_registry->deactivate(pluginId); // instalado de novo, começa desligado
+        m_set->remove(pluginId);
+    }
     m_pendingVersions.remove(pluginId);
     const InstallResult result = m_installation.installer().uninstall(pluginId);
     m_installed.removeIf([&](const InstalledPlugin &item) { return item.id == pluginId; });
@@ -185,7 +198,13 @@ void ExternalPluginsController::retranslate()
 
 PackagePreview::Context ExternalPluginsController::contextFor(const QString &pluginId, UnsignedPolicy policy) const
 {
-    return {installedVersion(pluginId), policy, m_registry->contains(pluginId) && !m_set->contains(pluginId)};
+    return {installedVersion(pluginId), policy, isShadowed(pluginId)};
+}
+
+// O registro tem um plugin com esse id que não veio de um pacote: é um plugin do Take.
+bool ExternalPluginsController::isShadowed(const QString &pluginId) const
+{
+    return m_registry->contains(pluginId) && !m_set->contains(pluginId);
 }
 
 UnsignedPolicy ExternalPluginsController::filePolicy() const
@@ -195,6 +214,8 @@ UnsignedPolicy ExternalPluginsController::filePolicy() const
 
 QString ExternalPluginsController::problemFor(const InstalledPlugin &installed) const
 {
+    if (isShadowed(installed.id))
+        return tr("O Take já tem um plugin com o id %1.").arg(installed.id);
     if (!installed.problem.isEmpty())
         return installed.problem;
     if (!installed.isSigned && !allowUnsigned())

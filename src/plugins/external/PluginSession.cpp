@@ -21,6 +21,15 @@ PluginSession::PluginSession(const ExternalPluginSpec &spec, plugin::PluginHost 
 {
     m_killTimer.setSingleShot(true);
     connect(&m_killTimer, &QTimer::timeout, m_process, &PluginProcess::kill);
+    // Sem prazo, um executável que não conecta (ou conecta e nunca chama hello) ficaria
+    // "Iniciando" para sempre, sem a RestartPolicy. Vencido, o processo morre e a sessão
+    // termina como Crashed.
+    m_handshakeTimer.setSingleShot(true);
+    m_handshakeTimer.setInterval(timing.handshakeTimeoutMs);
+    connect(&m_handshakeTimer, &QTimer::timeout, this, [this] {
+        qCWarning(lcPluginsExternal) << "O plugin não se apresentou a tempo:" << m_spec.manifest.id;
+        m_process->kill();
+    });
     connect(m_channel, &PluginChannel::authenticated, this, &PluginSession::connectBridge);
     connect(m_channel, &PluginChannel::rejected, m_process, &PluginProcess::kill);
     connect(m_process, &PluginProcess::output, this, &PluginSession::output);
@@ -36,6 +45,8 @@ void PluginSession::start()
     }
     m_process->start({m_spec.executable, m_spec.workingDirectory, m_spec.manifest.id, m_host->storagePath(),
                       m_channel->serverName(), m_channel->token()});
+    if (m_timing.handshakeTimeoutMs > 0)
+        m_handshakeTimer.start();
 }
 
 void PluginSession::stop()
@@ -74,6 +85,7 @@ void PluginSession::connectBridge(QLocalSocket *socket)
     m_socket = socket;
     connect(socket, &QLocalSocket::disconnected, m_process, &PluginProcess::kill);
     m_bridge = new HostBridge(m_spec, m_host, this);
+    connect(m_bridge, &HostBridge::greeted, &m_handshakeTimer, &QTimer::stop);
     connect(m_bridge, &HostBridge::greeted, this, &PluginSession::ready);
     m_node = new QRemoteObjectHost(this);
     m_node->addHostSideConnection(socket);
@@ -92,6 +104,7 @@ void PluginSession::finish(End end)
         return;
     m_finished = true;
     m_killTimer.stop();
+    m_handshakeTimer.stop();
     if (m_bridge)
         m_bridge->detachHost();
     m_process->kill();

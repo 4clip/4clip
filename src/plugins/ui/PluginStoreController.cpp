@@ -2,6 +2,7 @@
 
 #include "ExternalPluginsController.h"
 #include "Logging.h"
+#include "PluginPackage.h"
 #include "PluginStoreClient.h"
 #include "StoreDetailsView.h"
 #include "StoreListing.h"
@@ -10,6 +11,8 @@
 #include <QFile>
 #include <QSettings>
 
+#include <algorithm>
+
 namespace take {
 
 using Status = store::PluginStoreClient::Status;
@@ -17,6 +20,12 @@ using Status = store::PluginStoreClient::Status;
 namespace {
 
 const QString StoreUrlKey = QStringLiteral("plugins/storeUrl");
+
+// "pt_BR" → "pt-BR" (Accept-Language).
+QString languageTag(QString code)
+{
+    return code.replace(QLatin1Char('_'), QLatin1Char('-'));
+}
 
 } // namespace
 
@@ -29,12 +38,18 @@ PluginStoreController::PluginStoreController(const Dependencies &dependencies, Q
     Q_ASSERT(m_settings && m_installed && dependencies.network);
     m_query.takeVersion = dependencies.takeVersion;
     m_query.platform = dependencies.platform;
+    m_query.language = languageTag(dependencies.language);
     m_client->setQuery(m_query);
     if (!dependencies.downloadDirectory.isEmpty())
         m_client->setDownloadDirectory(dependencies.downloadDirectory);
     m_client->setBaseUrl(QUrl(url()));
     connectClient();
     connect(m_installed, &ExternalPluginsController::changed, this, &PluginStoreController::pluginsChanged);
+}
+
+PluginStoreController::~PluginStoreController()
+{
+    forgetAwaitingFile();
 }
 
 QString PluginStoreController::url() const
@@ -48,6 +63,7 @@ void PluginStoreController::setUrl(const QString &url)
     if (trimmed == this->url())
         return;
     m_settings->setValue(StoreUrlKey, trimmed);
+    cancelAll(); // um download da loja antiga não termina na nova
     m_client->setBaseUrl(QUrl(trimmed));
     setCatalog({});
     setDetails({});
@@ -81,6 +97,7 @@ QVariantList PluginStoreController::plugins() const
 {
     return StoreListing::merge(m_catalog,
                                {[this](const QString &id) { return m_installed->installedVersion(id); },
+                                [this](const QString &id) { return m_installed->pendingVersion(id); },
                                 [this](const QUrl &url) { return m_client->resolveUrl(url); }});
 }
 
@@ -105,6 +122,7 @@ bool PluginStoreController::install(const QString &pluginId)
     if (m_downloads.contains(pluginId))
         return false;
     qCInfo(lcPlugins) << "Baixando da loja:" << pluginId << entry->latest.version;
+    m_downloading.insert(pluginId, *entry);
     setProgress(pluginId, 0, entry->latest.size);
     m_client->downloadPackage(pluginId, entry->latest);
     return true;
@@ -113,14 +131,14 @@ bool PluginStoreController::install(const QString &pluginId)
 void PluginStoreController::cancel(const QString &pluginId)
 {
     m_client->cancelDownload(pluginId);
+    m_downloading.remove(pluginId);
     if (m_downloads.remove(pluginId) > 0)
         emit downloadsChanged();
 }
 
 void PluginStoreController::setLanguage(const QString &code)
 {
-    QString language = code;
-    language.replace(QLatin1Char('_'), QLatin1Char('-'));
+    const QString language = languageTag(code);
     if (language == m_query.language)
         return;
     m_query.language = language;
@@ -165,31 +183,68 @@ void PluginStoreController::setProgress(const QString &pluginId, qint64 received
     emit downloadsChanged();
 }
 
-// O arquivo baixado passa a ser nosso: some depois de instalar ou recusar.
+// O arquivo baixado passa a ser nosso: some depois de instalar ou recusar (ou, se espera a
+// confirmação das permissões, quando outro chega no lugar dele ou o Take fecha).
 void PluginStoreController::finishDownload(const QString &pluginId, const QString &filePath)
 {
     m_downloads.remove(pluginId);
     emit downloadsChanged();
     const QString error = installDownloaded(pluginId, filePath);
-    QFile::remove(filePath);
+    m_downloading.remove(pluginId);
+    if (filePath != m_awaitingFile)
+        QFile::remove(filePath);
     if (!error.isEmpty())
         fail(error);
 }
 
 QString PluginStoreController::installDownloaded(const QString &pluginId, const QString &filePath)
 {
-    const store::StoreCatalogEntry *entry = m_catalog.find(pluginId);
-    if (!entry)
-        return tr("O plugin %1 saiu do catálogo da loja durante o download.").arg(pluginId);
+    const auto started = m_downloading.constFind(pluginId);
+    if (started == m_downloading.cend())
+        return tr("O download de %1 foi cancelado.").arg(pluginId);
     const auto package = m_installed->installation().open(filePath);
-    const QString problem = StorePackageCheck::problem(package, *entry, m_installed->installation().verifier());
+    const QString problem = StorePackageCheck::problem(package, *started, m_installed->installation().verifier());
     if (!problem.isEmpty())
         return problem;
+    if (asksNewPermissions(package)) {
+        forgetAwaitingFile();
+        m_awaitingFile = filePath;
+        emit confirmationNeeded(QUrl::fromLocalFile(filePath));
+        return {};
+    }
     return m_installed->install(package, plugin::packages::UnsignedPolicy::Refuse);
+}
+
+// Uma atualização só entra sozinha com as mesmas permissões (ou menos) que a versão instalada.
+bool PluginStoreController::asksNewPermissions(const plugin::packages::PluginPackage &package) const
+{
+    const QString id = package.manifest().id;
+    if (m_installed->installedVersion(id).isEmpty())
+        return false; // instalar pela primeira vez: o operador viu as permissões na página
+    const QStringList granted = m_installed->installedPermissions(id);
+    const QStringList asked = package.manifest().permissions;
+    return std::any_of(asked.cbegin(), asked.cend(), [&](const QString &permission) {
+        return !granted.contains(permission);
+    });
+}
+
+void PluginStoreController::cancelAll()
+{
+    const QStringList ids = m_downloading.keys();
+    for (const QString &id : ids)
+        cancel(id);
+}
+
+void PluginStoreController::forgetAwaitingFile()
+{
+    if (!m_awaitingFile.isEmpty())
+        QFile::remove(m_awaitingFile);
+    m_awaitingFile.clear();
 }
 
 void PluginStoreController::downloadFailed(const QString &pluginId, const QString &reason)
 {
+    m_downloading.remove(pluginId);
     if (m_downloads.remove(pluginId) > 0)
         emit downloadsChanged();
     fail(reason);

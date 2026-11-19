@@ -14,9 +14,23 @@ ColumnLayout {
 
     spacing: 16
 
+    function openPlugin(pluginId: string) {
+        selectedId = pluginId
+        App.pluginStore.loadDetails(pluginId)
+    }
+
     onVisibleChanged: {
         if (visible && status === "idle")
             App.pluginStore.refresh()
+    }
+
+    // Atualização que pede permissões novas: o operador confere o pacote antes de instalar.
+    PluginInstallDialog {
+        id: confirmDialog
+    }
+    Connections {
+        target: App.pluginStore
+        function onConfirmationNeeded(file: url) { confirmDialog.show(file) }
     }
 
     PluginStoreAddress {
@@ -49,10 +63,7 @@ ColumnLayout {
 
             PluginStoreCard {
                 width: Math.max(220, (section.width - 24) / 3)
-                onOpened: pluginId => {
-                    section.selectedId = pluginId
-                    App.pluginStore.loadDetails(pluginId)
-                }
+                onOpened: pluginId => section.openPlugin(pluginId)
             }
         }
     }

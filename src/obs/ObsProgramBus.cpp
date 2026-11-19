@@ -43,7 +43,7 @@ bool ObsProgramBus::startAuto(const TransitionSpec &spec, obs_source_t *destinat
     const bool started = obs_transition_start(m_active, OBS_TRANSITION_MODE_AUTO,
                                               static_cast<uint32_t>(transition.durationMs), destination);
     if (started && spec.kind == TransitionKind::Stinger)
-        playTrack(transition.track);
+        playTrack(transition.stinger);
     return started;
 }
 
@@ -114,11 +114,12 @@ void ObsProgramBus::activate(obs_source_t *transition)
 }
 
 // A trilha entra no canal dela (só som, Master) e toca do começo; sem trilha, a anterior sai.
-void ObsProgramBus::playTrack(obs_source_t *track)
+void ObsProgramBus::playTrack(const ObsStinger *stinger)
 {
+    obs_source_t *track = stinger ? stinger->track() : nullptr;
     OBSSourceAutoRelease current = obs_get_output_source(StingerTrackChannel);
     if (track && current.Get() == track) {
-        obs_source_media_restart(track);
+        stinger->restartTrack();
         return;
     }
     obs_set_output_source(StingerTrackChannel, track);

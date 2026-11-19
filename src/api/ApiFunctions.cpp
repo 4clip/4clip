@@ -18,6 +18,7 @@ namespace {
 
 const QString InputKey = QStringLiteral("input");
 const QString TransitionKey = QStringLiteral("transition");
+const QString DurationKey = QStringLiteral("duration");
 
 // Executa `action` e devolve a recusa que o controlador avisou (sinal failed) como erro.
 template<typename Controller>
@@ -95,7 +96,7 @@ void ApiFunctions::addSwitcherFunctions()
         return transition(p, [switcher] { switcher->cut(); });
     });
     add(QStringLiteral("QuickPlay"), ApiPermission::Inputs, quickPlay);
-    add(QStringLiteral("Fade"), ApiPermission::Inputs, quickPlay);
+    add(QStringLiteral("Fade"), ApiPermission::Inputs, [this](const ApiParams &p) { return fade(p); });
     add(QStringLiteral("Transition"), ApiPermission::Inputs, [this](const ApiParams &p) { return namedTransition(p); });
     add(QStringLiteral("PreviewInput"), ApiPermission::Inputs, [this, switcher](const ApiParams &p) {
         return requireInput(p, [switcher](InputId id) { switcher->selectPreview(id); });
@@ -233,6 +234,21 @@ ApiResult ApiFunctions::transition(const ApiParams &params, const std::function<
         switcher->selectPreview(input.id);
     start();
     return ApiResult::success();
+}
+
+// Como no vMix: sempre um Fade (nunca o Stinger de um botão ou a transição própria do input),
+// com `Duration` em ms ou a duração padrão.
+ApiResult ApiFunctions::fade(const ApiParams &params)
+{
+    int durationMs = TransitionSpec::DefaultDurationMs;
+    if (params.contains(DurationKey)) {
+        bool ok = false;
+        durationMs = params.value(DurationKey).trimmed().toInt(&ok);
+        if (!ok || durationMs <= 0)
+            return ApiResult::failure(tr("Duração inválida: %1").arg(params.value(DurationKey)));
+    }
+    SwitcherController *switcher = m_targets.switcher;
+    return transition(params, [switcher, durationMs] { switcher->fade(durationMs); });
 }
 
 // "Fade", "Stinger 2"... ou só o tipo ("Stinger" = o primeiro Stinger), como nos atalhos.

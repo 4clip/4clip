@@ -8,6 +8,8 @@
 #include <QFileInfo>
 #include <QtTest>
 
+#include <memory>
+
 using take::ExternalPlugin;
 using take::ExternalPluginStatus;
 using State = take::ExternalPluginStatus::State;
@@ -156,7 +158,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(plugin.status()->state(), State::Failed, WaitMs);
         QCOMPARE(plugin.status()->restarts(), 3);
         QCOMPARE(plugin.status()->failureReason(),
-                 QStringLiteral("O plugin parou 3 vezes em 1 minuto e não será reiniciado."));
+                 QStringLiteral("O plugin caiu várias vezes seguidas e não será reiniciado."));
         QVERIFY(!plugin.runAction(Count, take::NoInput));
 
         plugin.deactivate(); // o operador reativa: tudo recomeça
@@ -176,9 +178,47 @@ private slots:
         plugin.deactivate();
         QVERIFY(timer.elapsed() < NonBlockingMs);
         QCOMPARE(plugin.status()->state(), State::Stopped);
-        QTRY_VERIFY_WITH_TIMEOUT(plugin.findChildren<take::PluginSession *>().isEmpty(), WaitMs);
+        QVERIFY(plugin.findChildren<take::PluginSession *>().isEmpty()); // passou para a aplicação
+        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<take::PluginSession *>().isEmpty(), WaitMs);
         QCOMPARE(plugin.status()->state(), State::Stopped);
         QCOMPARE(plugin.status()->restarts(), 0);
+    }
+
+    // Trocar de versão ou desinstalar destrói o plugin logo depois de desligar: a sessão que está
+    // saindo continua viva (prazo de saída inteiro) e some sozinha quando o processo termina.
+    void destroyingAfterDeactivateKeepsTheExitGrace()
+    {
+        auto plugin = std::make_unique<ExternalPlugin>(exemploSpec(), fastOptions());
+        plugin->activate(*m_host);
+        waitRunning(*plugin, *m_host, 1);
+        plugin->deactivate();
+        QElapsedTimer timer;
+        timer.start();
+        plugin.reset();
+        QVERIFY(timer.elapsed() < NonBlockingMs);
+        QCOMPARE(qApp->findChildren<take::PluginSession *>().size(), 1);
+        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<take::PluginSession *>().isEmpty(), WaitMs);
+    }
+
+    // Um executável que nunca conecta (ou nunca chama hello) não fica "Iniciando" para sempre:
+    // o prazo derruba, a RestartPolicy tenta de novo e, depois das quedas, para.
+    void silentExecutableTimesOut()
+    {
+        const QString script = m_host->storage.filePath(QStringLiteral("mudo.sh"));
+        QFile file(script);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("#!/bin/sh\nexec sleep 30\n");
+        file.close();
+        QVERIFY(file.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+        take::ExternalPluginSpec spec = exemploSpec();
+        spec.executable = script;
+        spec.workingDirectory = m_host->storage.path();
+        take::ExternalPluginOptions options = fastOptions();
+        options.handshakeTimeoutMs = 200;
+        ExternalPlugin plugin(spec, options);
+        plugin.activate(*m_host);
+        QTRY_COMPARE_WITH_TIMEOUT(plugin.status()->state(), State::Failed, WaitMs);
+        QCOMPARE(plugin.status()->failure(), ExternalPluginStatus::Failure::TooManyCrashes);
     }
 
     void missingExecutableFails()

@@ -45,6 +45,9 @@ qt_add_qml_module(takeui
     QML_FILES
         qml/Main.qml
         qml/Theme.qml
+        qml/ThemePalette.qml
+        qml/DarkPalette.qml
+        qml/LightPalette.qml
         qml/TButton.qml
         qml/TFader.qml
         qml/TopBar.qml
@@ -269,6 +272,8 @@ qt_add_qml_module(takeui
         qml/PluginStoreFacts.qml
         qml/PluginStoreHowTo.qml
         qml/PluginStoreNotice.qml
+        qml/GearIcon.qml
+        qml/PluginStoreScreenshots.qml
         qml/PluginStoreSection.qml
         qml/PluginsInstalledSection.qml
         qml/PluginWindows.qml
@@ -604,6 +609,8 @@ qt_add_qml_module(takeui
         src/plugins/host/PluginEventRules.h
         src/plugins/host/PluginRegistry.cpp
         src/plugins/host/PluginRegistry.h
+        src/plugins/ui/ExternalPluginModel.cpp
+        src/plugins/ui/ExternalPluginModel.h
         src/plugins/ui/ExternalPluginSet.cpp
         src/plugins/ui/ExternalPluginSet.h
         src/plugins/ui/ExternalPluginsController.cpp
@@ -656,6 +663,7 @@ qt_add_qml_module(takeui
         src/display/VideoSurface.cpp
         src/display/VideoSurface.h
         src/app/AppController.cpp
+        src/app/AppControllerPlugins.cpp
         src/app/AppController.h
         src/app/IncomingLinks.cpp
         src/app/IncomingLinks.h
@@ -922,6 +930,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsSequencePlayer.cpp
         src/obs/ObsSourceFactory.cpp
         src/obs/ObsStinger.cpp
+        src/obs/ObsVideoDurations.cpp
         src/obs/ObsStreamer.cpp
         src/obs/ObsThumbnails.cpp
         src/obs/ObsTransitionSet.cpp
@@ -961,6 +970,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsSequencePlayer.h
         src/obs/ObsSourceFactory.h
         src/obs/ObsStinger.h
+        src/obs/ObsVideoDurations.h
         src/obs/ObsStreamer.h
         src/obs/ObsThumbnails.h
         src/obs/ObsTransitionSet.h

@@ -86,18 +86,22 @@ ColumnLayout {
         }
 
         TButton {
+            id: gearButton
             implicitWidth: 36
-            implicitHeight: 28
+            implicitHeight: 36
             leftPadding: 0
             rightPadding: 0
-            text: "⚙"
-            textSize: 14
-            ink: Theme.textSecondary
             ToolTip.visible: hovered
             ToolTip.delay: 600
             ToolTip.text: qsTr("Configurar transições")
             Accessible.name: qsTr("Configurar transições")
             onClicked: root.settingsRequested()
+
+            GearIcon {
+                anchors.centerIn: parent
+                color: gearButton.hovered ? Theme.text : Theme.textSecondary
+                hole: gearButton.fill
+            }
         }
     }
 }

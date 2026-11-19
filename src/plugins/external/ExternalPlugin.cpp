@@ -4,6 +4,8 @@
 #include "ExternalPluginStatus.h"
 #include "HostBridge.h"
 
+#include <QCoreApplication>
+
 #include <utility>
 
 namespace take {
@@ -41,9 +43,14 @@ void ExternalPlugin::deactivate()
     m_session.clear();
     if (!session)
         return;
+    // A conexão de output com m_status continua (o receptor não é `this`): o que o processo
+    // escreve no prazo de saída entra no registro uma vez só.
     session->disconnect(this);
-    connect(session, &PluginSession::output, m_status, &ExternalPluginStatus::appendOutput);
     connect(session, &PluginSession::ended, session, &QObject::deleteLater);
+    // A sessão sobrevive a este plugin (trocar de versão ou desinstalar o destrói logo depois):
+    // o processo tem o prazo de saída inteiro e ninguém espera por ele na thread da interface.
+    // Ela se apaga sozinha ao terminar; ao fechar o Take, a aplicação apaga a que restar.
+    session->setParent(QCoreApplication::instance());
     session->detachHost();
     session->stop();
 }

@@ -50,12 +50,18 @@ bool setCutPoint(TransitionSpec &spec, const QVariant &value)
     return ok;
 }
 
+// Trocar a unidade volta ao padrão dela: manter o número faria 50 % virar 50 ms (corte logo no
+// começo do vídeo) e 800 ms virar 100 % (corte depois do fim).
 bool setCutPointUnit(TransitionSpec &spec, const QVariant &value)
 {
     const auto unit = Transitions::cutPointUnitFromName(value.toString());
-    if (unit)
+    if (!unit)
+        return false;
+    if (*unit != spec.stinger.cutPointUnit) {
         spec.stinger.cutPointUnit = *unit;
-    return unit.has_value();
+        spec.stinger.cutPoint = StingerSettings::defaultCutPoint(*unit);
+    }
+    return true;
 }
 
 const std::array<std::pair<QLatin1String, FieldEdit>, 7> Fields{{

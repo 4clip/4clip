@@ -41,7 +41,6 @@
 #include "PluginEventBridge.h"
 #include "PluginRegistry.h"
 #include "PluginStoreController.h"
-#include "PluginPlatform.h"
 #include "RecordingController.h"
 #include "ReplayController.h"
 #include "SampleRateController.h"
@@ -61,7 +60,6 @@
 #include "VideoSettingsController.h"
 #include "WebhookController.h"
 #include "WebhookEventSource.h"
-#include "WebhookEvents.h"
 #include "WebhookScheduler.h"
 #include "WorkspaceController.h"
 
@@ -355,52 +353,6 @@ void AppController::createPresetMedia(Engine *engine)
     m_mediaPack = new MediaPackController({m_presets, [this] { return currentProject(); }, {}}, this);
     connect(m_missingMedia, &MissingMediaController::failed, this, &AppController::showError);
     connect(m_mediaPack, &MediaPackController::failed, this, &AppController::showError);
-}
-
-// Plugins (Configurações › Plugins). Os do Take entram pelo main (registerBuiltinPlugins).
-void AppController::createPlugins(Engine *engine)
-{
-    PluginContext::Services services;
-    services.inputs = m_inputs;
-    services.engine = engine;
-    services.secrets = m_secrets.get();
-    services.storageRoot = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
-        + QStringLiteral("/plugins");
-    services.onAir = [this] { return inputsOnAir(); };
-    services.isReservedEvent = &WebhookEvents::isReserved; // nenhum plugin publica stream.started
-    m_plugins = new PluginRegistry(m_settings, std::move(services), this);
-    m_shortcutRunner->setPluginActions(m_plugins);
-    m_triggers->setPluginActions(m_plugins);
-    m_shortcuts->setPluginActions(m_plugins);
-    connect(m_plugins, &PluginRegistry::changed, m_shortcuts, &ShortcutController::pluginActionsChanged);
-    createInstalledPlugins();
-}
-
-// Plugins instalados e a loja. Os instalados entram no registro pelo main (loadInstalled), antes
-// do activateSaved; uma versão nova espera o plugin sair do program e dos overlays.
-void AppController::createInstalledPlugins()
-{
-    const auto onAir = [this] {
-        QList<InputId> result{m_switcher->programId()};
-        for (InputId overlay : m_overlays->channels())
-            result.append(overlay);
-        return result;
-    };
-    m_externalPlugins = new ExternalPluginsController({m_settings, m_plugins, m_inputs, onAir,
-                                                       ExternalPluginsController::defaultRoot(), {}},
-                                                      this);
-    connect(m_switcher, &SwitcherController::programIdChanged, m_externalPlugins,
-            &ExternalPluginsController::applyPendingVersions);
-    connect(m_overlays, &OverlayController::channelsChanged, m_externalPlugins,
-            &ExternalPluginsController::applyPendingVersions);
-    connect(m_externalPlugins, &ExternalPluginsController::failed, this, &AppController::showError);
-    connect(m_externalPlugins, &ExternalPluginsController::installed, this,
-            [this](const QString &name) { showNotice(tr("%1 instalado.").arg(name)); });
-    m_pluginStore = new PluginStoreController({m_settings, new QNetworkAccessManager(this), m_externalPlugins,
-                                               QCoreApplication::applicationVersion(),
-                                               plugin::packages::PluginPlatform::current(), {}},
-                                              this);
-    connect(m_pluginStore, &PluginStoreController::failed, this, &AppController::showError);
 }
 
 // Webhooks (Configurações › Webhooks): eventos do switcher pelo mesmo ApiState da API.

@@ -44,6 +44,24 @@ Popup {
             transitions.selected = index
     }
 
+    // Plugins na aba Loja, ou na página do plugin `pluginId` (--open=plugin-store[:<id>], capturas).
+    function openPluginStore(pluginId) {
+        page = "plugins"
+        open()
+        const plugins = body.item as PluginsPage
+        if (plugins)
+            plugins.showStore(pluginId)
+    }
+
+    // Plugins com o diálogo de instalar o pacote `file` (--open=plugin-install:<arquivo>, capturas).
+    function openPluginInstall(file) {
+        page = "plugins"
+        open()
+        const plugins = body.item as PluginsPage
+        if (plugins)
+            plugins.showInstall(file)
+    }
+
     // Webhooks já com o diálogo Novo webhook aberto (--open=webhook-new).
     function openWebhookNew() {
         page = "webhooks"

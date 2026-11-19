@@ -6,6 +6,7 @@
 #include <QCryptographicHash>
 #include <QDir>
 #include <QHttpServer>
+#include <QHttpServerRequest>
 #include <QHttpServerResponse>
 #include <QJsonArray>
 #include <QNetworkAccessManager>
@@ -37,6 +38,7 @@ private:
     QByteArray m_package;           // o que /packages/exemplo.takeplugin entrega
     QJsonObject m_release;          // "latest" do exemplo no catálogo
     QJsonArray m_recalled;
+    QByteArray m_lastLanguage;      // Accept-Language do último pedido do catálogo
     std::unique_ptr<Fixture> f;
     std::unique_ptr<QNetworkAccessManager> m_network;
     std::unique_ptr<PluginStoreController> m_store;
@@ -98,7 +100,10 @@ private:
 private slots:
     void initTestCase()
     {
-        m_server.route(QStringLiteral("/api/v1/catalog"), [this] { return QHttpServerResponse(catalog()); });
+        m_server.route(QStringLiteral("/api/v1/catalog"), [this](const QHttpServerRequest &request) {
+            m_lastLanguage = request.value("Accept-Language");
+            return QHttpServerResponse(catalog());
+        });
         m_server.route(QStringLiteral("/api/v1/plugins/<arg>"), [this](const QString &) {
             return QHttpServerResponse(details());
         });
@@ -116,7 +121,7 @@ private slots:
         m_network = std::make_unique<QNetworkAccessManager>();
         m_store = std::make_unique<PluginStoreController>(PluginStoreController::Dependencies{
             f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
-            PluginPlatform::current(), m_downloads.path()});
+            PluginPlatform::current(), m_downloads.path(), {}});
         m_recalled = {};
         publish(QStringLiteral("1.0.0"), exemploPackage(QStringLiteral("1.0.0"), f->key), f->key);
     }
@@ -153,15 +158,25 @@ private slots:
     {
         openStore();
         PluginStoreController again({f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
-                                     PluginPlatform::current(), {}});
+                                     PluginPlatform::current(), {}, {}});
         QCOMPARE(again.url(), base());
+    }
+
+    // O idioma do Take vai desde o primeiro pedido, sem esperar o operador trocar de idioma.
+    void languageIsSentFromTheStart()
+    {
+        PluginStoreController english({f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
+                                       PluginPlatform::current(), m_downloads.path(), QStringLiteral("en_US")});
+        english.setUrl(base());
+        QTRY_COMPARE_WITH_TIMEOUT(english.status(), QStringLiteral("ready"), WaitMs);
+        QCOMPARE(m_lastLanguage, QByteArrayLiteral("en-US"));
     }
 
     void catalogIsMergedWithWhatIsInstalled()
     {
         openStore();
         QCOMPARE(listedState(), QStringLiteral("available"));
-        QVERIFY(f->controller->installFile(QUrl::fromLocalFile(
+        QVERIFY(f->installFile(QUrl::fromLocalFile(
             f->writePackage(QStringLiteral("v1.takeplugin"), exemploPackage(QStringLiteral("1.0.0"), f->key)))));
         QCOMPARE(listedState(), QStringLiteral("installed"));
 
@@ -208,9 +223,44 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(f->described(ExemploId).value(QStringLiteral("pendingVersion")).toString(),
                                   QStringLiteral("1.1.0"), WaitMs);
         QCOMPARE(f->controller->installedVersion(ExemploId), QStringLiteral("1.0.0"));
+        QCOMPARE(listedState(), QStringLiteral("pending")); // baixar de novo daria erro
         f->onAir.clear();
         f->controller->applyPendingVersions();
         QCOMPARE(f->controller->installedVersion(ExemploId), QStringLiteral("1.1.0"));
+    }
+
+    // A 1.1 pede uma permissão que a 1.0 não tinha: não entra sozinha, o operador confere.
+    void updateAskingNewPermissionsWaitsForConfirmation()
+    {
+        openStore();
+        QVERIFY(m_store->install(ExemploId));
+        QTRY_COMPARE_WITH_TIMEOUT(f->controller->installedVersion(ExemploId), QStringLiteral("1.0.0"), WaitMs);
+        publish(QStringLiteral("1.1.0"), exemploPackage(QStringLiteral("1.1.0"), f->key, {QStringLiteral("secrets")}),
+                f->key);
+        m_store->refresh();
+        QTRY_COMPARE_WITH_TIMEOUT(listedState(), QStringLiteral("update"), WaitMs);
+        QSignalSpy confirm(m_store.get(), &PluginStoreController::confirmationNeeded);
+        QVERIFY(m_store->install(ExemploId));
+        QTRY_COMPARE_WITH_TIMEOUT(confirm.count(), 1, WaitMs);
+        QCOMPARE(f->controller->installedVersion(ExemploId), QStringLiteral("1.0.0"));
+        QVERIFY(f->described(ExemploId).value(QStringLiteral("pendingVersion")).toString().isEmpty());
+
+        // O diálogo instala o arquivo que mostrou.
+        QVERIFY(f->installFile(confirm.constFirst().constFirst().toUrl()));
+        QCOMPARE(f->controller->installedVersion(ExemploId), QStringLiteral("1.1.0"));
+    }
+
+    // Trocar o endereço da loja cancela os downloads da loja antiga.
+    void changingTheStoreCancelsDownloads()
+    {
+        openStore();
+        QSignalSpy failed(m_store.get(), &PluginStoreController::failed);
+        QVERIFY(m_store->install(ExemploId));
+        m_store->setUrl(QString());
+        QVERIFY(m_store->downloads().isEmpty());
+        QTest::qWait(300);
+        QVERIFY(f->controller->installedVersion(ExemploId).isEmpty());
+        QCOMPARE(failed.count(), 0);
     }
 
     void wrongSha256IsRefused()
@@ -277,6 +327,8 @@ private slots:
         QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.2.0")), State::Installed);
         QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.3.0")), State::Installed);
         QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.0.0")), State::Update);
+        // A atualização já baixada espera o plugin sair do ar: não oferece baixar de novo.
+        QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.0.0"), QStringLiteral("1.2.0")), State::Pending);
         QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.1.0")), State::Recalled);
         entry.latest.apiMin = plugin::ApiVersion + 1;
         entry.latest.apiMax = plugin::ApiVersion + 1;

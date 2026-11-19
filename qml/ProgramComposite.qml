@@ -15,16 +15,27 @@ Item {
         compact: root.compact
     }
 
-    // Input entrando durante a transição. Wipe revela da esquerda para a direita;
-    // as demais transições aparecem como fade nesta etapa.
+    // Input entrando durante a transição. O Wipe revela a partir do lado da direção dele; as
+    // demais transições aparecem como fade nesta etapa.
     Item {
+        id: incoming
+
+        readonly property bool wipe: App.switcher.activeTransition.kind === "Wipe"
+        readonly property string direction: App.switcher.activeTransition.wipeDirection
+        readonly property bool horizontal: direction === "left" || direction === "right"
+        readonly property real position: App.switcher.transitionPosition
+
         visible: App.switcher.transitioning
-        width: App.switcher.lastTransition === "Wipe" ? root.width * App.switcher.transitionPosition : root.width
-        height: root.height
+        x: wipe && direction === "right" ? root.width * (1 - position) : 0
+        y: wipe && direction === "down" ? root.height * (1 - position) : 0
+        width: wipe && horizontal ? root.width * position : root.width
+        height: wipe && !horizontal ? root.height * position : root.height
         clip: true
-        opacity: App.switcher.lastTransition === "Wipe" ? 1.0 : App.switcher.transitionPosition
+        opacity: wipe ? 1.0 : position
 
         VideoView {
+            x: -incoming.x
+            y: -incoming.y
             width: root.width
             height: root.height
             inputId: App.switcher.incomingId

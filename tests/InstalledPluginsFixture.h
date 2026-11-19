@@ -13,6 +13,8 @@
 #include "TrustedPluginKeys.h"
 #include "plugins/PkgTestSupport.h"
 
+#include <QJsonArray>
+#include <QUrl>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSettings>
@@ -42,9 +44,16 @@ inline QJsonObject exemploManifest(const QString &version)
     return manifest;
 }
 
-inline QByteArray exemploPackage(const QString &version, const std::optional<TestKey> &key = std::nullopt)
+inline QByteArray exemploPackage(const QString &version, const std::optional<TestKey> &key = std::nullopt,
+                                 const QStringList &extraPermissions = {})
 {
-    const QJsonObject manifest = exemploManifest(version);
+    QJsonObject manifest = exemploManifest(version);
+    if (!extraPermissions.isEmpty()) {
+        QJsonArray permissions = manifest.value(QStringLiteral("permissions")).toArray();
+        for (const QString &permission : extraPermissions)
+            permissions.append(permission);
+        manifest.insert(QStringLiteral("permissions"), permissions);
+    }
     plugin::packages::PackageBuilder builder;
     builder.addFile(QStringLiteral("plugin.json"), pkgtest::toJson(manifest));
     const QString executable = manifest.value(QStringLiteral("platforms")).toObject().constBegin().value().toString();
@@ -119,6 +128,13 @@ public:
     {
         const QString path = dir.filePath(name);
         return pkgtest::writeFile(path, bytes) ? path : QString();
+    }
+
+    // Como o diálogo: confere a prévia e instala com o digest dela.
+    bool installFile(const QUrl &file) const
+    {
+        const QString digest = controller->inspectFile(file).value(QStringLiteral("digest")).toString();
+        return controller->installFile(file, digest);
     }
 
     QVariantMap described(const QString &id) const

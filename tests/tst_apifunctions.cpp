@@ -34,6 +34,7 @@ private:
     QTemporaryDir dir;
     FakeEngine *engine = nullptr;
     InputModel *inputs = nullptr;
+    TransitionsController *transitions = nullptr;
     SwitcherController *switcher = nullptr;
     OverlayController *overlays = nullptr;
     MemorySecretStore secrets;
@@ -67,7 +68,8 @@ private slots:
         inputs = new InputModel(this);
         const Project demo = makeDemoProject();
         inputs->setInputs(demo.inputs);
-        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
+        transitions = new TransitionsController(this);
+        switcher = new SwitcherController(engine, inputs, transitions, this);
         switcher->reset(demo.program, demo.preview);
         overlays = new OverlayController(engine, inputs, this);
         streaming = new StreamingController(&secrets, this);
@@ -159,6 +161,17 @@ private slots:
             QCOMPARE(switcher->programId(), 3);
             QVERIFY(runWithInput(QStringLiteral("CutDirect"), QStringLiteral("1")).ok);
         }
+    }
+
+    // Como no vMix, Fade é sempre fade: o botão 1 configurado como Wipe não muda isso.
+    void fadeAlwaysFadesWithTheGivenDuration()
+    {
+        transitions->setKind(0, QStringLiteral("Wipe"));
+        QVERIFY(run(QStringLiteral("Fade"), {{QStringLiteral("duration"), QStringLiteral("1200")}}).ok);
+        QCOMPARE(engine->startedTransitions.constLast().kind, TransitionKind::Fade);
+        QCOMPARE(engine->startedTransitions.constLast().durationMs, 1200);
+        engine->finish();
+        QVERIFY(!run(QStringLiteral("Fade"), {{QStringLiteral("duration"), QStringLiteral("rápido")}}).ok);
     }
 
     void transitionByNameIgnoresCase()

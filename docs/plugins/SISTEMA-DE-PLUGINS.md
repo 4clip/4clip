@@ -333,7 +333,8 @@ manda pela **entrada padrão** duas linhas: o nome do servidor e um token de 32 
 canal de escrita fecha em seguida. O Take aceita uma conexão só, fecha o servidor, lê a
 primeira linha (até 128 bytes, 5 s) e compara o token em tempo constante; só então o socket
 passa ao Qt Remote Objects (`addHostSideConnection`). O plugin chama `hello(apiVersion)`;
-antes disso tudo é ignorado.
+antes disso tudo é ignorado. Do início do processo ao `hello` há o mesmo prazo (5 s): quem não
+conecta, não manda o token ou não se apresenta é derrubado e conta como queda (RestartPolicy).
 
 **O que o host confere** (`BridgeRules`, além do `PluginContext`): ação e tipo de input só se
 declarados no `plugin.json`; `setInputFrame` só com arquivo existente dentro da pasta de dados
@@ -349,8 +350,10 @@ a thread da interface nunca espera o plugin. `inputsOnAir` vai como propriedade,
 **Queda e reinício** (`RestartPolicy`): até 3 reinícios por 60 s; na 4ª queda o plugin fica
 "Parou" com o motivo e só volta quando o operador o liga de novo. Enquanto reinicia, os inputs
 do plugin mostram "Plugin reiniciando" e mantêm o último quadro. Desligar pede
-`deactivateRequested` e mata o processo depois de um prazo curto, por `QTimer`. A única espera
-do host é no destrutor ao sair do Take (até 1 s).
+`deactivateRequested` e mata o processo depois de um prazo curto, por `QTimer`. A sessão que está
+saindo passa a ser filha da aplicação: trocar de versão ou desinstalar destrói o plugin logo
+depois, mas o processo tem o prazo inteiro e a sessão se apaga quando ele termina. A única
+espera do host é no destrutor ao sair do Take (até 1 s).
 
 **Hash do conteúdo e `SIGNATURE`.** O hash é o sha256 de um texto com, para cada arquivo do
 pacote menos `SIGNATURE` e `.DS_Store`, ordenado pelos bytes UTF-8 do caminho, as linhas

@@ -12,7 +12,8 @@ Popup {
     property url file
     property var preview: ({})
     readonly property bool valid: preview.valid === true
-    readonly property bool signedPackage: preview.signature === "signed"
+    readonly property string signature: preview.signature ?? ""
+    readonly property string change: preview.change ?? "install"
 
     function show(selected: url) {
         file = selected
@@ -28,7 +29,7 @@ Popup {
     closePolicy: Popup.CloseOnEscape
 
     ModalTracker { watched: dialog }
-    Overlay.modal: Rectangle { color: "#99000000" }
+    Overlay.modal: Rectangle { color: Theme.scrim }
 
     background: Rectangle {
         radius: Theme.radiusWindow
@@ -42,7 +43,8 @@ Popup {
         Text {
             Layout.fillWidth: true
             text: !dialog.valid ? qsTr("Pacote inválido")
-                 : dialog.preview.update ? qsTr("Atualizar %1 para a versão %2?").arg(dialog.preview.name).arg(dialog.preview.version)
+                 : dialog.change === "update" ? qsTr("Atualizar %1 para a versão %2?").arg(dialog.preview.name).arg(dialog.preview.version)
+                 : dialog.change === "downgrade" ? qsTr("Voltar %1 para a versão %2?").arg(dialog.preview.name).arg(dialog.preview.version)
                  : qsTr("Instalar %1?").arg(dialog.preview.name)
             color: Theme.text
             font.family: Theme.sans
@@ -73,12 +75,13 @@ Popup {
             visible: dialog.valid
             permissions: dialog.preview.permissions ?? []
         }
+        // Assinatura inválida (pacote alterado ou chave desconhecida): só a recusa, logo abaixo.
         Text {
             Layout.fillWidth: true
-            visible: dialog.valid
-            text: dialog.signedPackage ? qsTr("Assinado pela loja. O Take conferiu a assinatura.")
-                                       : qsTr("Atenção: este pacote não tem a assinatura da loja. Ele não passou pela revisão e pode fazer qualquer coisa que um programa faz neste computador.")
-            color: dialog.signedPackage ? Theme.textSecondary : Theme.warningText
+            visible: dialog.valid && dialog.signature !== "invalid"
+            text: dialog.signature === "signed" ? qsTr("Assinado pela loja. O Take conferiu a assinatura.")
+                                                : qsTr("Atenção: este pacote não tem a assinatura da loja. Ele não passou pela revisão e pode fazer qualquer coisa que um programa faz neste computador.")
+            color: dialog.signature === "signed" ? Theme.textSecondary : Theme.warningText
             font.family: Theme.sans
             font.pixelSize: 12
             wrapMode: Text.WordWrap
@@ -107,11 +110,13 @@ Popup {
             }
             TButton {
                 visible: dialog.preview.canInstall === true
-                text: dialog.preview.update ? qsTr("Atualizar") : qsTr("Instalar")
+                text: dialog.change === "update" ? qsTr("Atualizar")
+                    : dialog.change === "downgrade" ? qsTr("Voltar versão")
+                    : qsTr("Instalar")
                 fill: Theme.primary
-                ink: "#FFFFFF"
+                ink: Theme.textOnPrimary
                 onClicked: {
-                    App.externalPlugins.installFile(dialog.file)
+                    App.externalPlugins.installFile(dialog.file, dialog.preview.digest)
                     dialog.close()
                 }
             }

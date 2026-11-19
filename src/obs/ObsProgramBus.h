@@ -13,7 +13,7 @@ namespace take {
 //   canal 0      transição ativa (program e transições)
 //   canais 1–4   overlays 1–4
 //   canal 5      preto do FTB (fica por cima de tudo)
-//   canal 6      trilha do stinger (só som; ObsStinger)
+//   canal 6      trilha do stinger (cena com o item em escala 0: só som; ObsStinger)
 // As transições vêm de ObsTransitionSet (o fim delas também é avisado por ele).
 class ObsProgramBus
 {
@@ -43,7 +43,7 @@ private:
     static constexpr uint32_t StingerTrackChannel = FadeToBlackChannel + 1;
 
     void activate(obs_source_t *transition);
-    void playTrack(obs_source_t *track);
+    void playTrack(const ObsStinger *stinger);
 
     ObsTransitionSet &m_transitions;
     obs_source_t *m_active = nullptr; // uma das fontes de m_transitions

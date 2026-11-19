@@ -13,7 +13,8 @@ QString ExternalPluginStatus::failureReason() const
     case Failure::None:
         return {};
     case Failure::TooManyCrashes:
-        return tr("O plugin parou 3 vezes em 1 minuto e não será reiniciado.");
+        // Sem número: são MaxRestarts + 1 quedas dentro de RestartPolicy::WindowMs.
+        return tr("O plugin caiu várias vezes seguidas e não será reiniciado.");
     case Failure::FailedToStart:
         return tr("Não foi possível iniciar o plugin.");
     }

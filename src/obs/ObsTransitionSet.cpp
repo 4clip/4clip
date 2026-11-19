@@ -3,8 +3,6 @@
 #include "Logging.h"
 #include "ObsMergeTransition.h"
 
-#include <QFileInfo>
-
 #include <utility>
 
 namespace take {
@@ -21,7 +19,6 @@ constexpr FixedType FixedTypes[] = {
     {TransitionKind::Cut, "cut_transition"},
     {TransitionKind::Fade, "fade_transition"},
     {TransitionKind::Merge, ObsMergeTransition::Id},
-    {TransitionKind::Wipe, "wipe_transition"},
 };
 
 // Luma wipe: a imagem nova aparece primeiro onde a luma é escura. linear-h vai do preto (à
@@ -47,42 +44,53 @@ ObsTransitionSet::ObsTransitionSet(StopCallback onStop)
 {
     ObsMergeTransition::registerType();
     for (const FixedType &fixed : FixedTypes) {
-        if (obs_source_t *transition = create(fixed.type))
+        if (obs_source_t *transition = create(fixed.type, nullptr))
             m_fixed.emplace(fixed.kind, OBSSourceAutoRelease(transition));
     }
+    createWipes();
 }
 
 ObsTransitionSet::~ObsTransitionSet()
 {
     for (auto &[kind, transition] : m_fixed)
         forget(transition);
-    for (auto &[path, stinger] : m_stingers)
+    for (auto &[direction, transition] : m_wipes)
+        forget(transition);
+    for (auto &[key, stinger] : m_stingers)
         forget(stinger->source());
 }
 
+// Arquivo que não abre fica marcado (ObsVideoDurations) até mudar no disco: o próximo aperto cai
+// para Fade na hora, sem esperar o vídeo de novo.
 ObsStinger::State ObsTransitionSet::prepare(const TransitionSpec &spec)
 {
     if (spec.kind != TransitionKind::Stinger)
         return ObsStinger::State::Ready;
     const QString &path = spec.stinger.videoPath;
-    if (path.isEmpty() || !QFileInfo::exists(path))
-        return ObsStinger::State::Failed;
-    const ObsStinger::State state = stinger(path).prepare(spec.stinger);
-    if (state == ObsStinger::State::Failed)
-        dropStinger(path); // tenta abrir de novo na próxima vez (o arquivo pode ter sido trocado)
+    const ObsVideoDurations::Probe video = m_durations.probe(path);
+    if (video.state != ObsStinger::State::Ready)
+        return video.state;
+    const StingerKey key{path, ObsStinger::cutPointMs(spec.stinger, video.durationMs)};
+    const ObsStinger::State state = stinger(key).prepare(spec.stinger.audioPath);
+    if (state == ObsStinger::State::Failed) {
+        m_durations.markFailed(path);
+        dropStinger(key);
+    }
     return state;
 }
 
 ObsTransitionSet::Automatic ObsTransitionSet::automatic(const TransitionSpec &spec)
 {
     if (spec.kind == TransitionKind::Stinger) {
-        const auto found = m_stingers.find(spec.stinger.videoPath);
+        const ObsVideoDurations::Probe video = m_durations.probe(spec.stinger.videoPath);
+        const StingerKey key{spec.stinger.videoPath, ObsStinger::cutPointMs(spec.stinger, video.durationMs)};
+        const auto found = video.state == ObsStinger::State::Ready ? m_stingers.find(key) : m_stingers.end();
         if (found != m_stingers.end() && found->second->source())
-            return {found->second->source(), found->second->videoDurationMs(), found->second->track()};
+            return {found->second->source(), video.durationMs, found->second.get()};
         return {fade(), spec.durationMs, nullptr};
     }
     if (spec.kind == TransitionKind::Wipe)
-        configureWipe(spec.wipeDirection);
+        return {wipe(spec.wipeDirection), spec.durationMs, nullptr};
     return {fixed(spec.kind), spec.durationMs, nullptr};
 }
 
@@ -91,7 +99,7 @@ obs_source_t *ObsTransitionSet::manual(const TransitionSpec &spec)
     if (spec.kind == TransitionKind::Stinger)
         return fade();
     if (spec.kind == TransitionKind::Wipe)
-        configureWipe(spec.wipeDirection);
+        return wipe(spec.wipeDirection);
     return fixed(spec.kind);
 }
 
@@ -107,9 +115,9 @@ void ObsTransitionSet::onTransitionStop(void *data, calldata_t *)
         set->m_onStop();
 }
 
-obs_source_t *ObsTransitionSet::create(const char *type)
+obs_source_t *ObsTransitionSet::create(const char *type, obs_data_t *settings)
 {
-    obs_source_t *transition = obs_source_create_private(type, "Take · transição", nullptr);
+    obs_source_t *transition = obs_source_create_private(type, "Take · transição", settings);
     if (transition && !obs_obj_get_data(transition)) {
         obs_source_release(transition); // tipo registrado, mas não iniciou (ex.: efeito do Merge)
         transition = nullptr;
@@ -120,6 +128,17 @@ obs_source_t *ObsTransitionSet::create(const char *type)
     }
     listen(transition);
     return transition;
+}
+
+void ObsTransitionSet::createWipes()
+{
+    for (const WipeLuma &luma : WipeLumas) {
+        OBSDataAutoRelease settings = obs_data_create();
+        obs_data_set_string(settings, "luma_image", luma.image);
+        obs_data_set_bool(settings, "luma_invert", luma.invert);
+        if (obs_source_t *transition = create("wipe_transition", settings))
+            m_wipes.emplace(luma.direction, OBSSourceAutoRelease(transition));
+    }
 }
 
 void ObsTransitionSet::listen(obs_source_t *transition)
@@ -143,38 +162,27 @@ obs_source_t *ObsTransitionSet::fixed(TransitionKind kind) const
     return fallback != m_fixed.end() ? fallback->second.Get() : nullptr;
 }
 
-// Só quando a direção muda: cada update do luma wipe relê a imagem do disco.
-void ObsTransitionSet::configureWipe(WipeDirection direction)
+obs_source_t *ObsTransitionSet::wipe(WipeDirection direction) const
 {
-    const auto found = m_fixed.find(TransitionKind::Wipe);
-    if (found == m_fixed.end() || m_wipeDirection == direction)
-        return;
-    for (const WipeLuma &luma : WipeLumas) {
-        if (luma.direction != direction)
-            continue;
-        OBSDataAutoRelease settings = obs_data_create();
-        obs_data_set_string(settings, "luma_image", luma.image);
-        obs_data_set_bool(settings, "luma_invert", luma.invert);
-        obs_source_update(found->second, settings);
-        m_wipeDirection = direction;
-    }
+    const auto found = m_wipes.find(direction);
+    return found != m_wipes.end() ? found->second.Get() : fade();
 }
 
-ObsStinger &ObsTransitionSet::stinger(const QString &videoPath)
+ObsStinger &ObsTransitionSet::stinger(const StingerKey &key)
 {
-    const auto found = m_stingers.find(videoPath);
+    const auto found = m_stingers.find(key);
     if (found != m_stingers.end())
         return *found->second;
     evictIdleStinger();
-    auto created = std::make_unique<ObsStinger>(videoPath);
+    auto created = std::make_unique<ObsStinger>(key.first, key.second);
     if (created->source())
         listen(created->source());
-    return *m_stingers.emplace(videoPath, std::move(created)).first->second;
+    return *m_stingers.emplace(key, std::move(created)).first->second;
 }
 
-void ObsTransitionSet::dropStinger(const QString &videoPath)
+void ObsTransitionSet::dropStinger(const StingerKey &key)
 {
-    const auto found = m_stingers.find(videoPath);
+    const auto found = m_stingers.find(key);
     if (found == m_stingers.end())
         return;
     obs_source_t *source = found->second->source();
@@ -189,9 +197,9 @@ void ObsTransitionSet::evictIdleStinger()
 {
     if (static_cast<int>(m_stingers.size()) < MaxStingers)
         return;
-    for (const auto &[path, stinger] : m_stingers) {
+    for (const auto &[key, stinger] : m_stingers) {
         if (!stinger->source() || !obs_source_active(stinger->source())) {
-            const QString idle = path; // dropStinger apaga o item de onde `path` vem
+            const StingerKey idle = key; // dropStinger apaga o item de onde `key` vem
             dropStinger(idle);
             return;
         }

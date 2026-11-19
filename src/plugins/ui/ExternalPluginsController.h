@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ExternalPlugin.h"
+#include "ExternalPluginModel.h"
 #include "InputId.h"
 #include "PackageInstaller.h"
 #include "PackagePreview.h"
@@ -37,6 +38,8 @@ class ExternalPluginsController : public QObject
     //   problem, active, state, restarts, failureReason, versions, previousVersion, pendingVersion}]
     // state: "stopped" | "starting" | "running" | "restarting" | "failed"
     Q_PROPERTY(QVariantList plugins READ plugins NOTIFY changed)
+    // Os mesmos, como modelo para os cartões (só os papéis que mudam são avisados).
+    Q_PROPERTY(take::ExternalPluginModel *model READ model CONSTANT)
     // "Permitir plugins sem assinatura" (opção de desenvolvedor).
     Q_PROPERTY(bool allowUnsigned READ allowUnsigned WRITE setAllowUnsigned NOTIFY allowUnsignedChanged)
 
@@ -62,15 +65,21 @@ public:
     // Instala um pacote já aberto (de arquivo ou da loja). Erro traduzido; vazio se deu certo.
     QString install(const plugin::packages::PluginPackage &package, plugin::packages::UnsignedPolicy policy);
     QString installedVersion(const QString &pluginId) const;
+    QStringList installedPermissions(const QString &pluginId) const;
+    // Versão instalada que espera o plugin sair do ar (vazio: nenhuma).
+    QString pendingVersion(const QString &pluginId) const { return m_pendingVersions.value(pluginId); }
     const PluginInstallation &installation() const { return m_installation; }
 
     QVariantList plugins() const;
+    ExternalPluginModel *model() const { return m_model; }
     bool allowUnsigned() const;
     void setAllowUnsigned(bool allow);
 
     // Prévia para o diálogo de confirmação (PackagePreview::toMap).
     Q_INVOKABLE QVariantMap inspectFile(const QUrl &file) const;
-    Q_INVOKABLE bool installFile(const QUrl &file);
+    // `previewDigest`: o digest (hex) da prévia que o operador viu. Se o arquivo mudou desde
+    // então, recusa: as permissões e a assinatura instaladas seriam outras.
+    Q_INVOKABLE bool installFile(const QUrl &file, const QString &previewDigest);
     Q_INVOKABLE bool uninstall(const QString &pluginId);
     // Volta à versão instalada antes da ativa (ex.: a ativa foi recolhida pela loja).
     Q_INVOKABLE bool rollBack(const QString &pluginId);
@@ -92,6 +101,7 @@ private:
     PackagePreview::Context contextFor(const QString &pluginId, plugin::packages::UnsignedPolicy policy) const;
     plugin::packages::UnsignedPolicy filePolicy() const;
     QString problemFor(const plugin::packages::InstalledPlugin &installed) const;
+    bool isShadowed(const QString &pluginId) const;
     void addNew(const QString &pluginId);
     void scheduleVersion(const QString &pluginId, const QString &version);
     bool applyVersion(const QString &pluginId, const QString &version);
@@ -107,6 +117,7 @@ private:
     std::function<QList<InputId>()> m_onAir;
     PluginInstallation m_installation;
     ExternalPluginSet *m_set;
+    ExternalPluginModel *m_model;
     QList<plugin::packages::InstalledPlugin> m_installed;
     QHash<QString, QString> m_pendingVersions; // id → versão que entra quando sair do ar
 };

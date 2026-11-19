@@ -36,6 +36,9 @@ class SwitcherController : public QObject
     Q_PROPERTY(bool transitioning READ transitioning NOTIFY transitioningChanged)
     Q_PROPERTY(double transitionPosition READ transitionPosition NOTIFY transitionPositionChanged)
     Q_PROPERTY(QString lastTransition READ lastTransition NOTIFY lastTransitionChanged)
+    // O que o motor está rodando: {kind, wipeDirection} ("Fade", "left"...). Um Stinger sem vídeo
+    // ou que não abriu já aparece como Fade. O monitor desenha o efeito a partir daqui.
+    Q_PROPERTY(QVariantMap activeTransition READ activeTransition NOTIFY activeTransitionChanged)
     // Os botões de transição, como TransitionsController::buttons (mesmo formato).
     Q_PROPERTY(QVariantList transitions READ transitionsForQml NOTIFY transitionsChanged)
     // A transição que o Quick Play usaria agora: a própria do input em preview ou o botão 1.
@@ -63,8 +66,10 @@ public:
     bool transitioning() const { return m_transitioning; }
     double transitionPosition() const { return m_transitionPosition; }
     QString lastTransition() const { return m_last.name; }
-    // A transição configurada que levou o program atual ao ar (Cut: duração 0).
-    const TransitionSpec &lastTransitionSpec() const { return m_last.spec; }
+    // A transição que de fato levou o program atual ao ar (Cut: duração 0). Um Stinger que caiu
+    // para Fade (sem vídeo, arquivo sumido ou que não abriu) aparece como o Fade que rodou.
+    const TransitionSpec &lastTransitionSpec() const { return m_lastAired; }
+    QVariantMap activeTransition() const;
     // Há um botão com esse nome (ver TransitionButtonList::indexNamed)?
     bool hasTransition(const QString &name) const { return m_transitions->indexNamed(name).has_value(); }
     QVariantMap quickPlayTransition() const { return m_quickPlayShown; }
@@ -75,6 +80,9 @@ public:
     Q_INVOKABLE void selectPreview(int inputId);
     Q_INVOKABLE void cut();
     Q_INVOKABLE void quickPlay();
+    // Um Fade com essa duração, qualquer que seja a configuração dos botões (função Fade da API,
+    // como no vMix).
+    void fade(int durationMs);
     Q_INVOKABLE void runTransition(const QString &name);
     Q_INVOKABLE void cutDirect(int inputId);
     // Duplo clique num input: preview + Quick Play. Ignorado durante uma transição.
@@ -93,6 +101,7 @@ signals:
     void transitioningChanged();
     void transitionPositionChanged();
     void lastTransitionChanged();
+    void activeTransitionChanged();
     void transitionsChanged();
     void quickPlayTransitionChanged();
     void fadeToBlackChanged();
@@ -122,6 +131,7 @@ private:
     void cancelManual();
     void setPosition(double position);
     void setLast(const Choice &choice);
+    void onEngineFallback();
     void onButtonsChanged();
     void refreshQuickPlayTransition();
 
@@ -137,6 +147,7 @@ private:
     TransitionSpec m_active; // o que o motor está rodando (Stinger sem vídeo já virou Fade)
     double m_transitionPosition = 0.0;
     Choice m_last;
+    TransitionSpec m_lastAired = TransitionSpec::cut();
     QVariantMap m_quickPlayShown;
     bool m_fadeToBlack = false;
     TBar m_tbar;

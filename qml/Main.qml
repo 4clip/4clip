@@ -230,6 +230,8 @@ ApplicationWindow {
     //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     //   --open=transicoes:<1-4> (Configurações › Transições com esse botão em edição)
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
+    //   --open=plugin-store[:<id>] (Configurações › Plugins na aba Loja, ou na página do plugin)
+    //   --open=plugin-install:<arquivo .takeplugin> (o diálogo de instalar com a prévia do pacote)
     //   --open=webhook-edit:<id> (o mesmo, com o diálogo Editar do webhook)
     //   --open=api-token:<nome> (cria um token extra da API)   --open=api-pairing (gera um código de pareamento)
     //   --open=save-preset:pack (Salvar preset com "Empacotar mídias junto" ligado)
@@ -263,6 +265,10 @@ ApplicationWindow {
                 settings.openWebhookNew()
             else if (argument.startsWith("--open=webhook-edit:"))
                 settings.openWebhookEdit(argument.split(":")[1])
+            else if (argument.startsWith("--open=plugin-store"))
+                settings.openPluginStore(argument.split(":")[1] ?? "")
+            else if (argument.startsWith("--open=plugin-install:"))
+                settings.openPluginInstall(Qt.url("file://" + argument.substring("--open=plugin-install:".length)))
             else if (argument.startsWith("--open=transicoes:"))
                 settings.openTransitions(parseInt(argument.split(":")[1]) - 1) // botão 1–4 em edição
             else if (argument === "--open=settings:abas")

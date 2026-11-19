@@ -154,8 +154,8 @@ Configurações › Geral guarda no QSettings do computador o que não é do pro
   `App.preferences.theme`; chave `preferences/theme`, gravada por nome). `light` diz qual paleta
   vale agora; no "Do sistema" ela segue a porta `SystemColorScheme` (src/platform; no app lê o
   `QStyleHints`, nos testes o `StubColorScheme`) e muda junto com o macOS. A mesma porta põe a
-  moldura da janela e os diálogos nativos no tema escolhido. O `Theme.qml` tem `darkPalette` e
-  `lightPalette` com os mesmos tokens e troca ao vivo; áreas de vídeo usam tokens fixos
+  moldura da janela e os diálogos nativos no tema escolhido. O `Theme.qml` aponta para `DarkPalette`
+  ou `LightPalette` (tipo `ThemePalette`, os mesmos tokens) e troca ao vivo; áreas de vídeo usam tokens fixos
   (`video*`), escuros nos dois temas. Detalhes e contrastes no design/STYLE.md.
 - Pasta padrão de mídia: `AppPreferencesController` + `MediaFolder` (padrão: Filmes do usuário,
   ou Documentos). A escolhida que sumiu (disco externo) ou ficou sem permissão cai na do sistema
@@ -599,8 +599,11 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
   lugar só). Quick Play e `take()` usam a transição própria do input que entra, senão o botão 1;
   `runTransition(nome)` o botão com esse nome. A T-bar usa a configuração atual do último botão
   usado (ou a spec do input, se veio dele; depois de um Cut, o botão 1). `lastTransition` é o
-  nome exibido e `lastTransitionSpec` a configuração; os dois já estão certos quando
-  `programIdChanged` sai (webhooks e API leem deles).
+  nome exibido e `lastTransitionSpec` o que de fato foi ao ar (Stinger sem vídeo ou que caiu no
+  motor aparece como o Fade que rodou); os dois já estão certos quando `programIdChanged` sai
+  (webhooks e API leem deles). `activeTransition` ({kind, wipeDirection}) é o que o motor está
+  rodando: o `ProgramComposite` desenha o efeito a partir dele, nunca do nome. `fade(ms)` é a
+  função Fade da API: sempre um Fade, como no vMix.
 
 ### Telas (`qml/`)
 
@@ -632,11 +635,11 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
 
 - `ObsTransitionSet` dá a fonte da libobs de cada spec, já configurada: Cut `cut_transition`,
   Fade `fade_transition`, Merge `take_merge_transition`, Wipe `wipe_transition` (luma wipe) e
-  Stinger `obs_stinger_transition` (uma por vídeo, `ObsStinger`, guardadas até 8). Tipo que a
+  Stinger `obs_stinger_transition` (uma por vídeo e ponto de corte, `ObsStinger`, guardadas até 8). Tipo que a
   libobs não tem vira Fade. Uma transição não tem mixagens próprias (a libobs ignora
   `obs_source_set_audio_mixers` em fonte sem `OBS_SOURCE_AUDIO`): o som sai nas mixagens das
   fontes de dentro. As cenas dos inputs só têm o Master, e o `ObsStinger` põe só o Master no
-  vídeo do stinger (a cada vez que ele é recriado) e na trilha: nada do stinger vai aos buses
+  vídeo do stinger e na trilha: nada do stinger vai aos buses
   A–E. O fim (`transition_stop`) de qualquer uma chega ao `ObsEngine` pelo `ObsTransitionSet`.
 - `ObsProgramBus` (canal 0) troca a transição ativa por `activate`: a nova começa mostrando o que
   já está no ar (`obs_transition_set`) e só então entra no canal, sem piscar. Canal 6: a trilha do
@@ -649,35 +652,38 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
   aditiva é o efeito de mesa de corte mais próximo e fica visivelmente diferente do Fade. O som
   cruza como no Fade.
 - **Wipe**: luma wipe com `linear-h.png`/`linear-v.png` e `luma_invert` (Left = entra pela
-  esquerda, Right pela direita, Up por cima, Down por baixo). O update só roda quando a direção
-  muda (cada um relê a imagem do disco); como todo update de fonte com vídeo, a libobs o aplica
-  no quadro seguinte (o primeiro quadro de um Wipe com direção nova ainda é quase todo a imagem
-  antiga, então não aparece).
-- **Stinger** (`ObsStinger`): `path` e ponto de corte sempre em ms (`tp_type` 0). Em % ele é
-  convertido com a duração do vídeo, lida do `ffmpeg_source` interno do stinger
-  (`obs_source_enum_full_tree` + `obs_source_media_get_duration`) depois que ele abre o arquivo
-  numa thread da libobs. Cada `obs_source_update` do stinger recria esse `ffmpeg_source`, e a
-  libobs adia o update de fontes com vídeo para o próximo quadro: começar antes disso usaria o
-  ponto de corte antigo, e antes de o vídeo novo abrir, duração 0 (corte seco). Por isso
-  `ObsTransitionSet::prepare` só diz Ready quando o vídeo já é o novo (outro uuid) e está aberto,
-  e o `ObsEngine`
-  (`ObsEngineTransitions.cpp`) espera por ele a cada 10 ms antes de chamar `obs_transition_start`.
-  A primeira vez de um vídeo (ou de um ponto de corte novo) atrasa alguns quadros; depois é
-  imediato. Duração efetiva = a do vídeo + 250 ms de folga do próprio obs-transitions (duração
-  fixa da libobs; o fim chega pelo `transitionFinished`).
+  esquerda, Right pela direita, Up por cima, Down por baixo). Um `wipe_transition` por direção,
+  configurado ao criar: a libobs aplica o update de fonte com vídeo só no quadro seguinte, e um
+  update na hora de rodar faria o primeiro quadro sair na direção anterior.
+- **Stinger** (`ObsStinger`): `path` e ponto de corte sempre em ms (`tp_type` 0), e o stinger
+  **nunca** recebe `obs_source_update` depois de criado. Cada update recria o `ffmpeg_source`
+  interno na thread de vídeo da libobs (e libera o antigo lá), enquanto o Take lê esse filho na
+  thread do Qt (duração aberta, mixagens): com update, ele poderia ler uma fonte já liberada.
+  Por isso `ObsTransitionSet` guarda um stinger por vídeo **e** ponto de corte (até 8). A
+  duração para o corte em % vem antes, de `ObsVideoDurations`: um `ffmpeg_source` só para ler a
+  duração, uma vez por arquivo (enquanto ele não muda no disco, por data e tamanho). Arquivo que
+  não abre fica marcado como falho até mudar: o próximo aperto cai para Fade na hora, sem deixar
+  o switcher ocupado esperando de novo. O filho do stinger é lido com referência própria
+  (`obs_source_get_ref` dentro do `obs_source_enum_full_tree`). `prepare` diz Opening até o
+  vídeo do stinger abrir, e o `ObsEngine` (`ObsEngineTransitions.cpp`) espera por ele a cada
+  10 ms antes de chamar `obs_transition_start`. A primeira vez de um vídeo atrasa alguns
+  quadros; depois é imediato. Duração efetiva = a do vídeo + 250 ms de folga do próprio
+  obs-transitions (duração fixa da libobs; o fim chega pelo `transitionFinished`).
 - Queda para Fade (`Engine::transitionFallback`): arquivo que não existe na hora, ou que não abre
-  em `ObsStinger::OpenTimeoutMs` (3 s; corrompido, formato sem suporte). O stinger que falhou é
-  descartado para tentar de novo na próxima vez.
+  em `ObsStinger::OpenTimeoutMs` (3 s na primeira vez; corrompido, formato sem suporte). O
+  `SwitcherController` ouve o sinal e passa a informar Fade (`activeTransition`, webhook).
 - Som do stinger: o som do vídeo entra no som da transição (Master). A trilha à parte é um
-  `ffmpeg_source` privado (só Master) que entra no canal 6 ao começar o stinger (ou recomeça, se
-  já está nele); um stinger sem trilha tira a anterior do canal.
+  `ffmpeg_source` privado (só Master) dentro de uma cena privada com o item em escala 0 (o
+  `ffmpeg_source` desenha a capa de um MP3/M4A ou o vídeo de um arquivo de vídeo, e o canal 6
+  fica por cima do program e do FTB): a cena entra no canal 6 ao começar o stinger (ou a trilha
+  recomeça, se já está nele); um stinger sem trilha tira a anterior do canal.
 - T-bar: `setManual` com a fonte de `ObsTransitionSet::manual`. O Stinger na T-bar vira Fade: o
   vídeo dele toca no próprio ritmo e não acompanha a barra (o OBS Studio também desliga a T-bar
   com stinger).
 - Teste: `tests/tst_obstransitions` (build com libobs) gera com o ffmpeg um vídeo ProRes 4444 com alfa
   e confere direção do Wipe, Merge, corte no ponto do stinger, duração do vídeo, som só no
-  Master e a queda para Fade (arquivo sumido e arquivo ilegível). Sem ffmpeg, os casos de
-  stinger pulam.
+  Master, a trilha com imagem que não aparece e a queda para Fade (arquivo sumido e arquivo
+  ilegível, que da segunda vez cai na hora). Sem ffmpeg, os casos de stinger pulam.
 
 ### Integrações
 
@@ -694,7 +700,7 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
   dá o uuid pelo nome do botão. `ObsWsEvents` traduz o evento `transitions` do `ApiState` em
   `CurrentSceneTransitionChanged` e `CurrentSceneTransitionDurationChanged`, só para o botão 1.
 - Webhooks: `input.program` leva `transition` (o tipo, valores fixos), `transition_name` (o nome
-  do botão) e `duration_ms` (a configurada), do `lastTransition`/`lastTransitionSpec`.
+  do botão) e `duration_ms`, do `lastTransition`/`lastTransitionSpec` (o tipo que foi ao ar).
 
 ## Atalhos de teclado e controladores MIDI
 
@@ -828,7 +834,7 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Merge, Wipe com direção, Stinger com ponto de corte e trilha; ver "Transições"), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF e Título (texto), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI/SRT, Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
-4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), tema claro, verificar atualizações.
+4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), verificar atualizações. Tema claro e "Do sistema": feitos (ver Configurações › Geral acima).
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Falta: QR do pareamento (chega com o app Take Remoto).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 
@@ -977,14 +983,19 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
     arquivo com prévia (`PackagePreview`: permissões em linguagem simples por `PluginPermissions`,
     assinatura), desinstala, troca de versão só com o plugin fora do program e dos overlays
     (versão pendente, "Atualização pronta"; `applyPendingVersions` ligado ao switcher e aos
-    overlays) e volta à versão anterior. Opção de desenvolvedor `plugins/allowUnsigned`: sem ela,
-    pacote sem assinatura não instala nem roda. `ExternalPluginSet` cria os `ExternalPlugin` e os
-    troca no registro; `PluginInstallation` junta a pasta e o verificador (`TrustedPluginKeys`:
+    overlays) e volta à versão anterior. "Instalar" recebe o digest da prévia e recusa se o
+    arquivo mudou desde então. Um pacote com o id de um plugin do Take nunca mexe nele no
+    registro (só no disco). Os cartões usam `ExternalPluginModel` (`model`), que só avisa os
+    papéis que mudaram: o cartão de um plugin que reinicia não é recriado. Opção de
+    desenvolvedor `plugins/allowUnsigned`: sem ela, pacote sem assinatura não instala nem roda.
+    `ExternalPluginSet` cria os `ExternalPlugin` e os troca no registro; `PluginInstallation` junta a pasta e o verificador (`TrustedPluginKeys`:
     chaves embutidas + `plugins/trustedKeys` = ["<keyId>:<base64>"]).
   - `PluginStoreController` (App.pluginStore): endereço `plugins/storeUrl` (vazio = loja não
     configurada), catálogo mesclado com os instalados (`StoreListing`: disponível, instalado,
-    atualização, recolhido, incompatível), detalhes (`StoreDetailsView`) e instalar/atualizar da
-    loja com assinatura sempre obrigatória (`StorePackageCheck`).
+    atualização pronta, atualização, recolhido, incompatível), detalhes (`StoreDetailsView`) e
+    instalar/atualizar da loja com assinatura sempre obrigatória (`StorePackageCheck`, contra o
+    catálogo do início do download). Atualização que pede permissão nova não instala sozinha:
+    `confirmationNeeded(arquivo)` abre o `PluginInstallDialog`.
   - Pasta dos pacotes: `AppDataLocation/plugin-packages/<id>/<versão>/` (dados do plugin continuam
     em `AppDataLocation/plugins/<id>`). `TAKE_PLUGIN_PACKAGES_DIR=<pasta>` aponta outra (capturas e
     testes). Testes: `tst_externalplugins`, `tst_pluginstore` (loja falsa em 127.0.0.1) e os

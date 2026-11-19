@@ -40,6 +40,7 @@ struct StingerSettings
     static constexpr int MaxCutPointMs = 60000;
     static constexpr int MaxCutPointPercent = 100;
     static constexpr int DefaultCutPointPercent = 50;
+    static constexpr int DefaultCutPointMs = 500; // metade de um stinger de 1 s, o mais comum
 
     QString videoPath; // vídeo com alfa (.mov ProRes 4444, .webm VP9...)
     CutPointUnit cutPointUnit = CutPointUnit::Percent;
@@ -51,6 +52,8 @@ struct StingerSettings
 
     // Ponto de corte dentro dos limites da unidade.
     StingerSettings normalized() const;
+    // Valor padrão do ponto de corte na unidade (o número de outra unidade não faz sentido nela).
+    static int defaultCutPoint(CutPointUnit unit);
     // Chaves: video, cutPointUnit ("ms" | "percent"), cutPoint, audio.
     QVariantMap toMap() const;
     static StingerSettings fromMap(const QVariantMap &map);

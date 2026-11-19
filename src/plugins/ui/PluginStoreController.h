@@ -2,12 +2,18 @@
 
 #include "StoreCatalog.h"
 
+#include <QHash>
 #include <QObject>
+#include <QUrl>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
 class QNetworkAccessManager;
+
+namespace take::plugin::packages {
+class PluginPackage;
+}
 class QSettings;
 
 namespace take {
@@ -48,9 +54,11 @@ public:
         QString takeVersion;
         QString platform;          // PluginPlatform::current()
         QString downloadDirectory; // vazio: a pasta temporária do sistema
+        QString language;          // idioma da interface ao abrir (Accept-Language desde o 1º pedido)
     };
 
     explicit PluginStoreController(const Dependencies &dependencies, QObject *parent = nullptr);
+    ~PluginStoreController() override;
 
     QString url() const;
     void setUrl(const QString &url);
@@ -76,6 +84,9 @@ signals:
     void detailsChanged();
     void downloadsChanged();
     void failed(const QString &message);
+    // A atualização baixada pede permissões que a versão instalada não tinha: não instala
+    // sozinha. O QML mostra o pacote (PluginInstallDialog) para o operador confirmar.
+    void confirmationNeeded(const QUrl &file);
 
 private:
     void connectClient();
@@ -84,6 +95,9 @@ private:
     void setProgress(const QString &pluginId, qint64 received, qint64 total);
     void finishDownload(const QString &pluginId, const QString &filePath);
     QString installDownloaded(const QString &pluginId, const QString &filePath);
+    bool asksNewPermissions(const plugin::packages::PluginPackage &package) const;
+    void cancelAll();
+    void forgetAwaitingFile();
     void downloadFailed(const QString &pluginId, const QString &reason);
     bool fail(const QString &message);
 
@@ -94,6 +108,10 @@ private:
     store::StoreCatalog m_catalog;
     QVariantMap m_details;
     QVariantMap m_downloads;
+    // O que o catálogo anunciava quando cada download começou: o pacote é conferido contra isso,
+    // não contra um catálogo que mudou no meio (idioma trocado, "Buscar de novo").
+    QHash<QString, store::StoreCatalogEntry> m_downloading;
+    QString m_awaitingFile; // pacote baixado esperando a confirmação das permissões
 };
 
 } // namespace take

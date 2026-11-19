@@ -27,8 +27,11 @@ void ExternalPluginSet::add(const plugin::packages::InstalledPlugin &installed, 
     qCInfo(lcPlugins) << "Plugin instalado no registro:" << id << installed.version;
 }
 
+// Só plugins deste conjunto: um id que está no registro mas não aqui é um plugin do Take.
 void ExternalPluginSet::replace(const plugin::packages::InstalledPlugin &installed, const QString &problem)
 {
+    if (!contains(installed.id))
+        return;
     const bool wasActive = m_registry->isActive(installed.id);
     remove(installed.id);
     add(installed, problem);
@@ -38,7 +41,8 @@ void ExternalPluginSet::replace(const plugin::packages::InstalledPlugin &install
 
 void ExternalPluginSet::remove(const QString &pluginId)
 {
-    m_plugins.remove(pluginId);
+    if (!m_plugins.remove(pluginId))
+        return;
     m_registry->remove(pluginId);
 }
 

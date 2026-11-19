@@ -3,6 +3,8 @@
 #include "PluginPermissions.h"
 #include "PluginTypes.h"
 
+#include <QVersionNumber>
+
 namespace take {
 
 using namespace plugin::packages;
@@ -25,7 +27,7 @@ QString PackagePreview::signatureRefusal(const PluginPackage &package, const Con
 {
     const SignatureStatus signature = package.signature();
     if (signature.isInvalid())
-        return tr("A assinatura do pacote não confere: %1").arg(signature.reason);
+        return signature.reason; // já é a frase inteira (ver PackageInstaller::refusalFor)
     if (!signature.isSigned() && context.unsignedPolicy == UnsignedPolicy::Refuse)
         return tr("Pacote sem assinatura da loja. Ative a opção de desenvolvedor para instalar.");
     return {};
@@ -52,8 +54,20 @@ QVariantMap PackagePreview::toMap(const PluginPackage &package, const Context &c
                            {QStringLiteral("signatureReason"), package.signature().reason},
                            {QStringLiteral("digest"), QString::fromLatin1(package.digest().toHex())},
                            {QStringLiteral("installedVersion"), context.installedVersion},
-                           {QStringLiteral("update"), !context.installedVersion.isEmpty()}});
+                           {QStringLiteral("update"), !context.installedVersion.isEmpty()},
+                           {QStringLiteral("change"), changeName(context.installedVersion, manifest.version)}});
     return map;
+}
+
+// "update" (mais nova que a instalada), "downgrade" (mais antiga) ou "install" (não instalado ou
+// a mesma versão, que a recusa já explica).
+QString PackagePreview::changeName(const QString &installedVersion, const QString &version)
+{
+    const QVersionNumber installed = QVersionNumber::fromString(installedVersion);
+    const QVersionNumber offered = QVersionNumber::fromString(version);
+    if (installedVersion.isEmpty() || offered == installed)
+        return QStringLiteral("install");
+    return offered < installed ? QStringLiteral("downgrade") : QStringLiteral("update");
 }
 
 QString PackagePreview::signatureName(const SignatureStatus &status)

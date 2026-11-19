@@ -81,9 +81,10 @@ O mockup é desenhado no tema **escuro** (a paleta acima). O app também tem o t
 Configurações › Geral › Tema. A escolha é deste computador (`App.preferences.theme`, chave
 `preferences/theme`) e vale na hora, sem reiniciar.
 
-- No QML, cor só por `Theme.<token>`. Os dois temas têm os mesmos tokens (`qml/Theme.qml`,
-  `darkPalette` e `lightPalette`); token novo entra nas duas paletas. Hex solto fora do Theme não
-  passa na revisão (`grep -rn "#[0-9A-Fa-f]\{6\}" qml/*.qml`).
+- No QML, cor só por `Theme.<token>`. Os dois temas têm os mesmos tokens: os nomes em
+  `qml/ThemePalette.qml`, os valores em `qml/DarkPalette.qml` e `qml/LightPalette.qml`, e o alias
+  em `qml/Theme.qml`; token novo entra nos quatro. Hex solto fora do Theme e das paletas não passa
+  na revisão (`grep -rn "#[0-9A-Fa-f]\{6\}" qml/*.qml`).
 - **Vídeo continua escuro nos dois temas**: fundo de monitor, miniatura, multiview e saída em tela
   cheia usam `Theme.video` (preto) e o que fica sobre o quadro usa `videoOverlay*` e `videoText`.
 - **Estados do switcher** mantêm o significado: program/ao vivo vermelho, preview verde, aviso

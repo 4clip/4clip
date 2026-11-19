@@ -13,21 +13,28 @@ Rectangle {
 
     readonly property string pluginState: modelData.state
     readonly property color tally: pluginState === "installed" ? Theme.preview
-                                 : pluginState === "update" ? Theme.warning
+                                 : pluginState === "update" || pluginState === "pending" ? Theme.warning
                                  : pluginState === "recalled" ? Theme.program
                                  : Theme.cardBorder
 
     implicitHeight: content.implicitHeight + 20
     radius: Theme.radiusCard
     color: Theme.card
-    border.color: hover.hovered && pluginState === "available" ? Theme.preview : tally
-    border.width: pluginState === "available" && !hover.hovered ? 1 : 2
-    opacity: pluginState === "incompatible" ? 0.6 : 1
+    // Incompatível não esmaece o cartão (o texto perderia contraste): o selo já diz.
+    border.color: activeFocus ? Theme.accentText
+                : hover.hovered && pluginState === "available" ? Theme.preview : tally
+    border.width: pluginState === "available" && !hover.hovered && !activeFocus ? 1 : 2
+    activeFocusOnTab: true
 
     HoverHandler { id: hover }
     TapHandler { onTapped: card.opened(card.modelData.id) }
+    Keys.onReturnPressed: card.opened(card.modelData.id)
+    Keys.onEnterPressed: card.opened(card.modelData.id)
+    Keys.onSpacePressed: card.opened(card.modelData.id)
     Accessible.role: Accessible.Button
     Accessible.name: qsTr("Abrir %1 na loja").arg(card.modelData.name)
+    Accessible.focusable: true
+    Accessible.onPressAction: card.opened(card.modelData.id)
 
     ColumnLayout {
         id: content

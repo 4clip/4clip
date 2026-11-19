@@ -140,6 +140,21 @@ private:
         return runFfmpeg(args) ? path : QString();
     }
 
+    // Trilha com imagem: vídeo verde de tela cheia com som (como a capa de um MP3 ou M4A).
+    QString greenTrack(const QString &name) const
+    {
+        const QString path = dir.filePath(name);
+        const QStringList args{
+            QStringLiteral("-v"),     QStringLiteral("error"),   QStringLiteral("-y"),
+            QStringLiteral("-f"),     QStringLiteral("lavfi"),   QStringLiteral("-i"),
+            QStringLiteral("color=c=lime:s=1920x1080:r=30:d=2"),
+            QStringLiteral("-f"),     QStringLiteral("lavfi"),   QStringLiteral("-i"),
+            QStringLiteral("sine=frequency=660:sample_rate=48000:duration=2"),
+            QStringLiteral("-c:v"),   QStringLiteral("mpeg4"),   QStringLiteral("-c:a"),
+            QStringLiteral("aac"),    QStringLiteral("-shortest"), path};
+        return runFfmpeg(args) ? path : QString();
+    }
+
     bool runFfmpeg(const QStringList &args) const
     {
         QProcess process;
@@ -184,6 +199,8 @@ private:
         qint64 firstBlueMs = -1;
         qint64 finishedMs = -1;
         bool sawGreenCorner = false;
+        bool sawGreenCenter = false;
+        qint64 fallbackMs = -1;
         int fallbacks = 0;
     };
 
@@ -200,7 +217,10 @@ private:
             QTest::qWait(10);
             if (lastProgram.isNull())
                 continue;
+            if (run.fallbackMs < 0 && !fallbacks.isEmpty())
+                run.fallbackMs = clock.elapsed();
             run.sawGreenCorner = run.sawGreenCorner || isGreen(at(lastProgram, 0.05, 0.05));
+            run.sawGreenCenter = run.sawGreenCenter || isGreen(center(lastProgram));
             if (run.firstBlueMs < 0 && isBlue(center(lastProgram)))
                 run.firstBlueMs = clock.elapsed();
         }
@@ -370,6 +390,27 @@ private slots:
         QCOMPARE(run.fallbacks, 1);
         QVERIFY(run.finishedMs >= 0);
         QVERIFY(waitForProgram([](const QImage &image) { return isBlue(center(image)); }));
+
+        // Da segunda vez o Take já sabe que o arquivo não abre: cai para Fade na hora, sem
+        // deixar o switcher ocupado esperando o vídeo de novo.
+        resetToRed();
+        const StingerRun again = runAutomatic(stinger(broken, CutPointUnit::Percent, 50));
+        QCOMPARE(again.fallbacks, 1);
+        QVERIFY2(again.fallbackMs >= 0 && again.fallbackMs < 500, qPrintable(QString::number(again.fallbackMs)));
+    }
+
+    // A trilha é só som: um arquivo com imagem (capa de MP3, vídeo) não aparece no program.
+    void stingerTrackWithPictureStaysHidden()
+    {
+        requireFfmpeg();
+        TransitionSpec spec = stinger(stingerVideo(QStringLiteral("mudo-capa.mov"), false), CutPointUnit::Percent, 50);
+        spec.stinger.audioPath = greenTrack(QStringLiteral("trilha-com-imagem.mp4"));
+        QVERIFY(!spec.stinger.audioPath.isEmpty());
+        resetToRed();
+        const StingerRun run = runAutomatic(spec);
+        QCOMPARE(run.fallbacks, 0);
+        QVERIFY(!waitForProgram([](const QImage &image) { return isGreen(center(image)); }, 1500));
+        QVERIFY(!run.sawGreenCenter);
     }
 
     void stingerSoundGoesOnlyToMaster_data()

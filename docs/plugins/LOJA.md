@@ -92,7 +92,16 @@ POST /api/v1/crash-reports             só com consentimento; sem dados do event
   configurada"). Só https; http só para `127.0.0.1`, `localhost` e `::1` (desenvolvimento e
   testes). Redirecionamento só para algo tão seguro quanto.
 - Download do pacote: limite de tamanho (o `size` do catálogo, teto 256 MiB), sha256 conferido
-  durante o download, depois a assinatura (obrigatória) e a instalação.
+  durante o download, depois a assinatura (obrigatória) e a instalação. O pacote é conferido
+  contra o que o catálogo anunciava quando o download começou; trocar o endereço da loja cancela
+  os downloads em andamento.
+- Atualização com as mesmas permissões (ou menos) instala sozinha e entra quando o plugin sair do
+  ar ("Atualização pronta"; a loja não oferece baixar de novo). Se o pacote novo pede permissão
+  que a versão instalada não tinha, o Take mostra o pacote (o mesmo diálogo de "Instalar de
+  arquivo…") e só instala com a confirmação do operador.
+- A página do plugin mostra as capturas (`screenshots`). Os filtros por categoria da vitrine do
+  protótipo ficam para uma etapa seguinte (o catálogo já traz `category`, mostrado no cartão).
+- A tela Loja do Take segue o tema do Take: conferir nos dois temas (escuro e claro).
 - Sem loja no ar, a tela mostra "Loja indisponível" com o motivo e a instalação de arquivo
   continua funcionando.
 - O Take não manda estatística nem relatório de falhas (ainda).
@@ -187,8 +196,8 @@ CUT), entrada do título como no site. Tudo desligado com `prefers-reduced-motio
 2. Cada página nova ganha o seu protótipo no mesmo padrão e só vira Vue depois de aprovada.
 3. Componentes (cartão de plugin, selo de compatibilidade, linha de versão, bloco de
    permissão) saem do protótipo e são reaproveitados; nada de estilo solto por página.
-4. Conferência visual de cada página contra o protótipo, em desktop e celular, claro só se
-   um dia houver tema claro.
+4. Conferência visual de cada página contra o protótipo, em desktop e celular (o site só tem
+   tema escuro; a tela Loja dentro do Take tem os dois temas do Take).
 
 ## Etapas
 

@@ -4,6 +4,7 @@
 #include "SwitcherController.h"
 
 #include <QSignalSpy>
+#include <QTemporaryFile>
 #include <QTest>
 
 using namespace take;
@@ -16,7 +17,10 @@ class TestSwitcherController : public QObject
 private:
     FakeEngine *engine = nullptr;
     InputModel *inputs = nullptr;
+    TransitionsController *transitions = nullptr;
     SwitcherController *switcher = nullptr;
+
+    static constexpr int StingerButton = 3; // o 4º botão padrão
 
 private slots:
     void init()
@@ -24,13 +28,15 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(makeDemoProject().inputs);
-        switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
+        transitions = new TransitionsController(this);
+        switcher = new SwitcherController(engine, inputs, transitions, this);
         switcher->reset(1, 4); // program: Câmera Púlpito, preview: Boas-vindas
     }
 
     void cleanup()
     {
         delete switcher;
+        delete transitions;
         delete inputs;
         delete engine;
     }
@@ -289,6 +295,56 @@ private slots:
         switcher->moveTBar(0.5); // ignorado durante a automática
         engine->finish();
         QCOMPARE(switcher->tbarHandle(), 0.0);
+    }
+
+    // O webhook e a API dizem o que foi ao ar: um Stinger sem vídeo rodou como Fade.
+    void stingerWithoutVideoIsReportedAsTheFadeThatAired()
+    {
+        switcher->runTransition(transitions->nameAt(StingerButton));
+        QCOMPARE(switcher->activeTransition().value(QStringLiteral("kind")).toString(), QStringLiteral("Fade"));
+        engine->finish();
+        QCOMPARE(switcher->lastTransitionSpec().kind, TransitionKind::Fade);
+        QCOMPARE(switcher->lastTransition(), transitions->nameAt(StingerButton)); // o botão apertado
+    }
+
+    // O motor não abriu o vídeo e fez um Fade: o mesmo vale.
+    void engineFallbackIsReportedAsFade()
+    {
+        QTemporaryFile video;
+        QVERIFY(video.open());
+        transitions->setStingerVideo(StingerButton, video.fileName());
+        engine->fallbackReason = QStringLiteral("não abriu");
+        QSignalSpy active(switcher, &SwitcherController::activeTransitionChanged);
+        switcher->runTransition(transitions->nameAt(StingerButton));
+        QCOMPARE(engine->startedTransitions.constLast().kind, TransitionKind::Stinger);
+        QCOMPARE(switcher->activeTransition().value(QStringLiteral("kind")).toString(), QStringLiteral("Fade"));
+        QCOMPARE(active.count(), 2);
+        engine->finish();
+        QCOMPARE(switcher->lastTransitionSpec().kind, TransitionKind::Fade);
+    }
+
+    // O monitor desenha o Wipe na direção configurada, venha do botão que vier.
+    void activeTransitionCarriesTheWipeDirection()
+    {
+        const int wipe = 2;
+        transitions->setKind(wipe, QStringLiteral("Wipe"));
+        transitions->setWipeDirection(wipe, QStringLiteral("down"));
+        switcher->runTransition(transitions->nameAt(wipe));
+        const QVariantMap active = switcher->activeTransition();
+        QCOMPARE(active.value(QStringLiteral("kind")).toString(), QStringLiteral("Wipe"));
+        QCOMPARE(active.value(QStringLiteral("wipeDirection")).toString(), QStringLiteral("down"));
+    }
+
+    // A função Fade da API é sempre um Fade, mesmo com o botão 1 ou o input configurados de outro jeito.
+    void fadeIgnoresTheButtonsAndTheInputTransition()
+    {
+        transitions->setKind(0, QStringLiteral("Wipe"));
+        Input welcome = *inputs->find(4);
+        welcome.transition = TransitionSpec::of(TransitionKind::Merge, 900);
+        inputs->setInputs({*inputs->find(1), welcome});
+        switcher->fade(800);
+        QCOMPARE(engine->startedTransitions.constLast().kind, TransitionKind::Fade);
+        QCOMPARE(engine->startedTransitions.constLast().durationMs, 800);
     }
 
     void fadeToBlackTogglesAndInformsEngine()

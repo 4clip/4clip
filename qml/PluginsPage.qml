@@ -10,6 +10,17 @@ ColumnLayout {
 
     spacing: 16
 
+    // Capturas (--open=plugin-store[:<id>]): a aba Loja, ou já a página de um plugin.
+    function showStore(pluginId: string) {
+        tabs.currentIndex = 1
+        if (pluginId.length > 0)
+            store.openPlugin(pluginId)
+    }
+    function showInstall(file: url) {
+        tabs.currentIndex = 0
+        installed.showInstall(file)
+    }
+
     SettingsPageHeader {
         Layout.fillWidth: true
         title: qsTr("Plugins")
@@ -23,11 +34,13 @@ ColumnLayout {
     }
 
     PluginsInstalledSection {
+        id: installed
         Layout.fillWidth: true
         visible: tabs.currentIndex === 0
     }
 
     PluginStoreSection {
+        id: store
         Layout.fillWidth: true
         visible: tabs.currentIndex === 1
     }
