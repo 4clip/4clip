@@ -1,5 +1,6 @@
 #include "InputModel.h"
 #include "MemorySecretStore.h"
+#include "TrainingMode.h"
 #include "WebhookController.h"
 #include "WebhookDeliveryModel.h"
 #include "WebhookDispatcher.h"
@@ -201,6 +202,22 @@ private slots:
         controller->publish(QStringLiteral("stream.started"), {});
         QTest::qWait(200);
         QCOMPARE(server->requests.size(), 0);
+    }
+
+    // Modo treino (tour): nenhum evento sai; ao sair dele, voltam a sair.
+    void trainingModeHoldsEveryEvent()
+    {
+        TrainingMode training;
+        controller->setTrainingMode(&training);
+        controller->add(draft(server->url()));
+        training.setActive(true);
+        controller->publish(QStringLiteral("stream.started"), {});
+        QTest::qWait(200);
+        QCOMPARE(server->requests.size(), 0);
+
+        training.setActive(false);
+        controller->publish(QStringLiteral("stream.started"), {});
+        QTRY_COMPARE_WITH_TIMEOUT(server->requests.size(), 1, NetworkWaitMs);
     }
 
     void retriesWithGrowingInterval()

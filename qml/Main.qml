@@ -209,19 +209,20 @@ ApplicationWindow {
     PresetLinkConnections { appWindow: window; presetsScreen: presetsHome }
     AboutDialog { id: aboutDialog }
 
-    // Cmd+S salva no arquivo do preset; sem arquivo ainda, abre "Salvar preset".
-    Shortcut {
-        sequences: [StandardKey.Save]
-        onActivated: if (!App.presets.save()) saveDialog.openForCurrent()
-    }
-    Shortcut {
-        sequences: [StandardKey.Open]
-        onActivated: presetsHome.open()
-    }
+    PresetShortcuts { dialog: saveDialog; presetsScreen: presetsHome }
 
     SettingsDialog {
         id: settings
         onPresetsRequested: presetsHome.open()
+    }
+
+    // Boas-vindas e tour do primeiro evento: véu e cartão por cima da tela.
+    OnboardingLayer {
+        id: onboarding
+        anchors.fill: parent
+        z: 10
+        presetsScreen: presetsHome
+        settingsDialog: settings
     }
 
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
@@ -237,14 +238,17 @@ ApplicationWindow {
     //   --open=save-preset:pack (Salvar preset com "Empacotar mídias junto" ligado)
     //   --open=presets-locate:<arquivo faltando>|<arquivo novo> (tela de presets depois do
     //   "Localizar…" no preset escolhido, sem o seletor de arquivo)
-    // Sem --open e sem preset aberto ao iniciar, a tela de presets aparece.
+    //   --open=welcome[:1-5] (boas-vindas no slide)   --open=tour[:1-9] (tour no preset de treino, no passo)
+    // Sem --open: as boas-vindas (se App.onboarding pedir) e, sem preset aberto, a tela de presets.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List; --open=add-input:Image:<arquivo>
     //   ou --open=add-input:Title:<texto> já preenchem a fonte, para capturar a prévia)
     Component.onCompleted: {
         const opens = Qt.application.arguments.filter(argument => argument.startsWith("--open="))
-        if (opens.length === 0 && App.presets.currentPath.length === 0)
-            presetsHome.open()
+        if (opens.length === 0)
+            onboarding.showAtStartup()
         for (const argument of opens) {
+            if (onboarding.openForCapture(argument))
+                continue
             if (argument.startsWith("--open=add-input")) {
                 addDialog.openForNew(App.currentGroup)
                 const kind = argument.split(":")[1]

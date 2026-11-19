@@ -165,7 +165,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     createApi();
     createCloudUpload(engine);
     createWebhooks(engine);
-
+    createOnboarding();
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);

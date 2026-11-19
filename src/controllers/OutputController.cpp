@@ -3,6 +3,7 @@
 #include "Logging.h"
 #include "RecordingController.h"
 #include "StreamingController.h"
+#include "TrainingMode.h"
 
 namespace take {
 
@@ -36,7 +37,7 @@ void OutputController::toggleRecording()
     qCInfo(lcOutput) << "Pedido de gravação:" << !m_recording;
     if (m_recording)
         m_engine->setRecording(false);
-    else
+    else if (!refusedInTraining())
         startRecording();
 }
 
@@ -45,7 +46,7 @@ void OutputController::toggleStreaming()
     qCInfo(lcOutput) << "Pedido de transmissão:" << !m_streaming;
     if (m_streaming)
         m_engine->setStreaming(false);
-    else
+    else if (!refusedInTraining())
         startStreaming();
 }
 
@@ -102,7 +103,13 @@ void OutputController::applyStreamingState(bool active)
 
 void OutputController::toggleFullscreenOutput()
 {
-    setFullscreenOutput(!m_fullscreenOutput);
+    if (m_fullscreenOutput || !refusedInTraining())
+        setFullscreenOutput(!m_fullscreenOutput);
+}
+
+bool OutputController::refusedInTraining()
+{
+    return refusedByTraining(m_training);
 }
 
 QString OutputController::formatElapsed(int seconds)
@@ -122,6 +129,11 @@ void OutputController::tick()
     if (m_streaming)
         ++m_streamingSeconds;
     emit elapsedChanged();
+}
+
+void OutputController::setTrainingMode(TrainingMode *training)
+{
+    m_training = training;
 }
 
 } // namespace take

@@ -2,6 +2,7 @@
 
 #include "InputModel.h"
 #include "Logging.h"
+#include "TrainingMode.h"
 #include "WebhookDeliveryLog.h"
 #include "WebhookDeliveryModel.h"
 #include "WebhookDispatcher.h"
@@ -346,7 +347,8 @@ void WebhookController::retranslate()
 bool WebhookController::sendTrigger(const QString &webhookId, InputId input, Trigger::When when)
 {
     const std::optional<Webhook> hook = m_hooks->find(webhookId);
-    if (!hook || !hook->active)
+    // Modo treino: o gatilho não sai (enqueue o descartaria), então não conta como enviado.
+    if (!hook || !hook->active || inTraining(m_training))
         return false;
     const QString whenName = when == Trigger::When::OffAir ? QStringLiteral("offAir") : QStringLiteral("onAir");
     enqueue(webhookId, WebhookEvents::TriggerEvent,
@@ -372,6 +374,8 @@ WebhookDelivery WebhookController::newDelivery(
 
 void WebhookController::enqueue(const QString &webhookId, const QString &event, const QJsonObject &data)
 {
+    if (inTraining(m_training))
+        return;
     m_dispatcher->enqueue(newDelivery(webhookId, event, data));
 }
 
@@ -450,6 +454,11 @@ void WebhookController::loadLastDeliveries()
         if (const auto last = m_log->lastFinished(hook.id))
             m_hooks->setLastDelivery(*last);
     }
+}
+
+void WebhookController::setTrainingMode(TrainingMode *training)
+{
+    m_training = training;
 }
 
 } // namespace take

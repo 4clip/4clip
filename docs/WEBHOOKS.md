@@ -219,6 +219,15 @@ automática).
   outro servidor levaria o corpo assinado embora.
 - **Resposta:** o Take guarda só os primeiros 2 KB da resposta.
 
+## Modo treino (tour do primeiro evento)
+
+Enquanto o tour do primeiro evento roda (Configurações › Geral › "Fazer o tour do primeiro
+evento"), o Take está num preset de treino que não vai ao ar: **nenhum evento é enviado**,
+nem os gatilhos dos inputs. Os eventos desse período não ficam guardados para depois. O
+"Enviar teste" continua funcionando. Ao sair do tour, o Take volta ao preset de antes sem
+`preset.loaded` (não é um preset novo) e os eventos voltam a sair. Abrir um preset no meio do
+tour encerra o treino antes: o `preset.loaded` dele é enviado.
+
 ## Histórico, teste e reenvio
 
 - O Take guarda as **últimas 50 entregas de cada webhook, por 7 dias**: evento, horário, código,

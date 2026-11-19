@@ -14,6 +14,7 @@ class EngineOutputSync;
 class ExternalOutputModel;
 class InputModel;
 class ScreenList;
+class TrainingMode;
 struct ExternalOutputRow;
 
 // Saídas externas (Configurações › Saídas externas e multiview): o que cada uma das quatro
@@ -54,6 +55,9 @@ public:
     QVariantList destinations() const;
     bool screenOutputActive() const;
     void setScreenOutputActive(bool on);
+    // Modo treino: nenhuma saída liga (o telão do rodapé incluso); desligar continua valendo.
+    // A recusa sai pelo `refused` do TrainingMode.
+    void setTrainingMode(TrainingMode *training);
     bool screenOutputShowing() const;
     QString screenOutputStatus() const;
     int screenOutputScreen() const;
@@ -73,6 +77,7 @@ signals:
 private:
     bool canChoose(const OutputDestination &destination) const;
     void update(int index, const ExternalOutput &output);
+    bool refusedInTraining();
     void refresh();
     void notifyLists();
     void dropRemovedInputs();
@@ -83,6 +88,7 @@ private:
 
     QPointer<ScreenList> m_screens;
     const InputModel *m_inputs = nullptr;
+    QPointer<TrainingMode> m_training;
     EngineOutputSync *m_engineOutputs = nullptr;
     ExternalOutputModel *m_model = nullptr;
     ExternalOutputs m_outputs = OutputSettings::defaultOutputs();

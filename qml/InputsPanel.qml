@@ -93,9 +93,20 @@ Rectangle {
 
         // Inputs: a grade de cartões. Programação: o roteiro do evento.
         Loader {
+            id: body
             Layout.fillWidth: true
             Layout.fillHeight: true
             sourceComponent: root.view === "rundown" ? rundownView : gridView
+        }
+    }
+
+    // Tour do primeiro evento: os passos da câmera e do título acontecem na grade.
+    TourTarget { name: "inputGrid"; item: body; available: root.view === "grid" }
+    Connections {
+        target: App.tour
+        function onActiveChanged() {
+            if (App.tour.active)
+                root.view = "grid"
         }
     }
 

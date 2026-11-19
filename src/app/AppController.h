@@ -43,6 +43,7 @@ class MissingMediaController;
 class MultiCorderController;
 class MultiviewController;
 class OnAirWatch;
+class OnboardingController;
 class OutputHealth;
 class OverlayController;
 class ProgramLoudness;
@@ -68,6 +69,8 @@ class SleepInhibitor;
 class SystemColorScheme;
 class StreamingController;
 class SwitcherController;
+class TourController;
+class TrainingMode;
 class TransitionsController;
 class TriggerController;
 class VideoSettingsController;
@@ -99,6 +102,8 @@ class WorkspaceController;
 //   App.thumbnails miniaturas desenhadas pelo QML (ThumbnailView.host)
 //   App.api       API por WebSocket e HTTP (servidores, token, clientes conectados)
 //   App.webhooks  webhooks: cadastro, entregas recentes, teste (Configurações › Webhooks)
+//   App.onboarding / App.tour / App.training  boas-vindas, tour do primeiro evento e o modo
+//                 treino dele (saídas e webhooks desligados)
 //   App.presetLink links take://open?preset=<nome> (abrir o Take com um preset)
 //   App.presets / App.missingMedia / App.mediaPack  presets, Localizar… e empacotar mídias
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
@@ -125,6 +130,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("InputModel.h")
     Q_MOC_INCLUDE("InputsController.h")
     Q_MOC_INCLUDE("LanguageController.h")
+    Q_MOC_INCLUDE("OnboardingController.h")
     Q_MOC_INCLUDE("OutputController.h")
     Q_MOC_INCLUDE("ExternalOutputController.h")
     Q_MOC_INCLUDE("MultiCorderController.h")
@@ -152,6 +158,8 @@ class AppController : public QObject
     Q_MOC_INCLUDE("DraftPreviewController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
+    Q_MOC_INCLUDE("TourController.h")
+    Q_MOC_INCLUDE("TrainingMode.h")
     Q_MOC_INCLUDE("TransitionsController.h")
     Q_MOC_INCLUDE("WorkspaceController.h")
     Q_MOC_INCLUDE("WebhookController.h")
@@ -209,6 +217,9 @@ class AppController : public QObject
     Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
     Q_PROPERTY(take::ApiController *api READ api CONSTANT)
     Q_PROPERTY(take::WebhookController *webhooks READ webhooks CONSTANT)
+    Q_PROPERTY(take::OnboardingController *onboarding READ onboarding CONSTANT)
+    Q_PROPERTY(take::TourController *tour READ tour CONSTANT)
+    Q_PROPERTY(take::TrainingMode *training READ training CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -290,6 +301,9 @@ public:
     ThumbnailHost *thumbnails() const { return m_thumbnails; }
     ApiController *api() const { return m_api; }
     WebhookController *webhooks() const { return m_webhooks; }
+    OnboardingController *onboarding() const { return m_onboarding; }
+    TourController *tour() const { return m_tour; }
+    TrainingMode *training() const { return m_training; }
 
     QString lastError() const { return m_lastError; }
     void showError(const QString &message);
@@ -327,6 +341,8 @@ private:
     void createAudio(Engine *engine);
     void createPresetMedia(Engine *engine);
     void createInputSources(Engine *engine);
+    void createOnboarding();
+    void createTrainingMode();
     QList<InputId> inputsOnAir() const;
 
     QPointer<Engine> m_engine;
@@ -392,6 +408,9 @@ private:
     std::unique_ptr<SleepInhibitor> m_sleepInhibitor;
     std::unique_ptr<SystemColorScheme> m_colorScheme;
     AppPreferencesController *m_preferences = nullptr;
+    TrainingMode *m_training = nullptr;
+    OnboardingController *m_onboarding = nullptr;
+    TourController *m_tour = nullptr;
 
     QString m_projectName;
     QString m_projectDescription;

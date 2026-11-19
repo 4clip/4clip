@@ -1,0 +1,60 @@
+#include "AppController.h"
+
+#include "ExternalOutputController.h"
+#include "LanguageController.h"
+#include "MultiCorderController.h"
+#include "OnAirWatch.h"
+#include "OnboardingController.h"
+#include "OutputController.h"
+#include "PresetsController.h"
+#include "ReplayController.h"
+#include "TourController.h"
+#include "TourProgress.h"
+#include "TrainingMode.h"
+#include "TrainingSession.h"
+#include "WebhookController.h"
+
+namespace take {
+
+// Boas-vindas e tour do primeiro evento. O modo treino do tour chega a cada saída que poderia
+// levar algo ao público (gravar, transmitir, MultiCorder, replay, telão e saídas externas), aos
+// presets (o de treino não é salvo) e aos webhooks: cada um recusa ligar enquanto ele durar.
+// Chega por setter, não pelo construtor: o modo é opcional (sem ele nada é bloqueado, como nos
+// testes de cada controlador) e os controladores nascem na lista de inicialização do App, antes
+// desta etapa.
+void AppController::createTrainingMode()
+{
+    m_training = new TrainingMode(this);
+    m_output->setTrainingMode(m_training);
+    m_multiCorder->setTrainingMode(m_training);
+    m_replay->setTrainingMode(m_training);
+    m_externalOutputs->setTrainingMode(m_training);
+    m_webhooks->setTrainingMode(m_training);
+    m_presets->setTrainingMode(m_training);
+    // Toda recusa do treino é um aviso (esperado), não um erro.
+    connect(m_training, &TrainingMode::refused, this, &AppController::showNotice);
+}
+
+void AppController::createOnboarding()
+{
+    createTrainingMode();
+    m_onboarding = new OnboardingController(m_settings, this);
+    auto *session = new TrainingSession({m_presets,
+                                         m_training,
+                                         [this] { return currentProject(); },
+                                         [this] { return m_onAir->onAir(); },
+                                         [this](const QString &name, const QString &description) {
+                                             renameProject(name, description);
+                                         }},
+                                        this);
+    connect(session, &TrainingSession::refused, this, &AppController::showNotice);
+    connect(m_language, &LanguageController::changed, session, &TrainingSession::retranslate);
+    auto *progress = new TourProgress({m_inputs, m_switcher, m_overlays}, this);
+    m_tour = new TourController(session, progress, this);
+    connect(m_tour, &TourController::completed, m_onboarding, &OnboardingController::markTourCompleted);
+    // Trocar de preset no meio do tour (tela de presets, modelo, link take://) encerra o treino
+    // antes de o projeto novo entrar: o preset.loaded dele chega aos webhooks.
+    connect(m_presets, &PresetsController::aboutToReplace, m_tour, &TourController::abandon);
+}
+
+} // namespace take

@@ -15,6 +15,7 @@ namespace take {
 class InputModel;
 class OutputController;
 class RecordingController;
+class TrainingMode;
 
 // MultiCorder (ISO, como no vMix): grava cada input marcado em Configurações › Gravação num
 // arquivo próprio, sem transições nem overlays. Liga e desliga pelo botão do rodapé, pela API,
@@ -48,6 +49,9 @@ public:
     QString time() const;
     QVariantList inputs() const;
     int markedCount() const { return int(markedInputs().size()); }
+
+    // Modo treino: o MultiCorder recusa ligar.
+    void setTrainingMode(TrainingMode *training);
 
     Q_INVOKABLE void toggle();
     // Ligado à mão: parar o REC não o desliga. Recusa (sinal failed) sem inputs marcados ou sem
@@ -86,6 +90,7 @@ private:
     InputModel *m_inputs = nullptr;
     RecordingController *m_recording = nullptr;
     OutputController *m_output = nullptr;
+    QPointer<TrainingMode> m_training;
     QTimer m_clock;
     QList<InputId> m_marks;          // as marcas que a lista mostra (inputsChanged só se mudam)
     QHash<InputId, QString> m_names; // nomes dos inputs na partida, para os avisos de falha

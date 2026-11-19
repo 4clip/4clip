@@ -7,6 +7,7 @@
 #include "OutputSourceChoices.h"
 #include "ProgramScreenOutput.h"
 #include "ScreenList.h"
+#include "TrainingMode.h"
 
 #include <QScopedValueRollback>
 
@@ -149,6 +150,8 @@ bool ExternalOutputController::screenOutputActive() const
 
 void ExternalOutputController::setScreenOutputActive(bool on)
 {
+    if (on && refusedInTraining())
+        return;
     const ExternalOutputs next = ProgramScreenOutput::switched(m_outputs, on);
     if (next == m_outputs)
         return;
@@ -209,11 +212,16 @@ void ExternalOutputController::setDestination(int index, const QString &key)
 
 void ExternalOutputController::setActive(int index, bool on)
 {
-    if (index < 0 || index >= ExternalOutputCount)
+    if (index < 0 || index >= ExternalOutputCount || (on && refusedInTraining()))
         return;
     ExternalOutput output = m_outputs[index];
     output.active = on;
     update(index, output);
+}
+
+bool ExternalOutputController::refusedInTraining()
+{
+    return refusedByTraining(m_training);
 }
 
 void ExternalOutputController::restoreDefaults()
@@ -306,6 +314,11 @@ QList<ExternalOutputRow> ExternalOutputController::buildRows(const OutputPlaceme
         rows.append(row);
     }
     return rows;
+}
+
+void ExternalOutputController::setTrainingMode(TrainingMode *training)
+{
+    m_training = training;
 }
 
 } // namespace take

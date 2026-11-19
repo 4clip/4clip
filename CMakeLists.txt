@@ -35,7 +35,7 @@ include(cmake/TakeCompilerOptions.cmake)
 # ---------------------------------------------------------------------------
 qt_add_library(takeui STATIC)
 
-set_source_files_properties(qml/Theme.qml qml/ModalState.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+set_source_files_properties(qml/Theme.qml qml/ModalState.qml qml/TourTargets.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(takeui
     URI TakeUi
@@ -153,6 +153,31 @@ qt_add_qml_module(takeui
         qml/PerformanceTestCard.qml
         qml/VideoProcessingCard.qml
         qml/WarningNote.qml
+        qml/LineIcon.qml
+        qml/OnboardingConnections.qml
+        qml/OnboardingLayer.qml
+        qml/PresetShortcuts.qml
+        qml/TourActionNote.qml
+        qml/TourCard.qml
+        qml/TourOverlay.qml
+        qml/TourStepTexts.qml
+        qml/TourTarget.qml
+        qml/TourTargets.qml
+        qml/TrainingBand.qml
+        qml/WelcomeArt.qml
+        qml/WelcomeArtBroadcast.qml
+        qml/WelcomeArtFlow.qml
+        qml/WelcomeArtFrame.qml
+        qml/WelcomeArtLabel.qml
+        qml/WelcomeArtPieces.qml
+        qml/WelcomeArtRemote.qml
+        qml/WelcomeArtSwitcher.qml
+        qml/WelcomeArtTile.qml
+        qml/WelcomeDialog.qml
+        qml/WelcomeFooter.qml
+        qml/WelcomeHeader.qml
+        qml/WelcomeSlideText.qml
+        qml/WelcomeSlideTexts.qml
         qml/ApiSettingsPage.qml
         qml/ApiCard.qml
         qml/ApiAddressField.qml
@@ -420,6 +445,8 @@ qt_add_qml_module(takeui
         src/core/ProjectSerializer.h
         src/core/ProjectTemplates.cpp
         src/core/ProjectTemplates.h
+        src/core/TrainingProject.cpp
+        src/core/TrainingProject.h
         src/presets/MediaCopier.cpp
         src/presets/MediaCopier.h
         src/presets/MediaPackJob.cpp
@@ -686,6 +713,18 @@ qt_add_qml_module(takeui
         src/controllers/OnAirSourceUpdates.h
         src/controllers/OnAirWatch.cpp
         src/controllers/OnAirWatch.h
+        src/controllers/OnboardingController.cpp
+        src/controllers/OnboardingController.h
+        src/controllers/TourController.cpp
+        src/controllers/TourController.h
+        src/controllers/TourProgress.cpp
+        src/controllers/TourProgress.h
+        src/controllers/TourSteps.cpp
+        src/controllers/TourSteps.h
+        src/controllers/TrainingMode.cpp
+        src/controllers/TrainingMode.h
+        src/controllers/TrainingSession.cpp
+        src/controllers/TrainingSession.h
         src/controllers/VideoSettingsController.cpp
         src/controllers/VideoSettingsController.h
         src/display/DisplayHost.cpp
@@ -706,6 +745,7 @@ qt_add_qml_module(takeui
         src/app/AppController.cpp
         src/app/AppControllerPlugins.cpp
         src/app/AppControllerApi.cpp
+        src/app/AppControllerOnboarding.cpp
         src/app/AppController.h
         src/app/IncomingLinks.cpp
         src/app/IncomingLinks.h

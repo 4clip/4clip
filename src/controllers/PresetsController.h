@@ -5,6 +5,7 @@
 
 #include <QHash>
 #include <QObject>
+#include <QPointer>
 #include <QString>
 #include <QTimer>
 #include <QUrl>
@@ -14,6 +15,8 @@
 #include <functional>
 
 namespace take {
+
+class TrainingMode;
 
 // Presets (.take): salvar, abrir, recentes, modelos, abrir ao iniciar e salvamento
 // automático. Não conhece modelos nem motor: recebe três funções do App para ler o
@@ -63,6 +66,9 @@ public:
     // Chamado no "Salvar como" antes de copiar o projeto: o que no projeto aberto não pode ser
     // dividido entre o preset antigo e o novo (as chaves das senhas no cofre) ganha cópia própria.
     void setBeforeSaveAs(std::function<void()> beforeSaveAs) { m_beforeSaveAs = std::move(beforeSaveAs); }
+    // Modo treino (tour): o preset de treino não vai para arquivo nenhum. Salvar e "Salvar como"
+    // recusam (aviso pelo `refused` do modo) e o salvamento automático fica parado.
+    void setTrainingMode(TrainingMode *training);
 
     // Salva no arquivo atual; false se o preset ainda não tem arquivo (use saveAs).
     Q_INVOKABLE bool save();
@@ -75,6 +81,10 @@ public:
                       const QHash<QString, QString> &packed);
     Q_INVOKABLE bool openPreset(const QString &path);
     Q_INVOKABLE void newFromTemplate(const QString &key);
+    // Abre um projeto montado fora daqui (o de treino do tour) ou devolve o que estava aberto
+    // antes dele, com o arquivo dele (vazio: sem arquivo, sem salvamento automático). Não
+    // mexe nos recentes nem emite `opened`: não é o operador abrindo um preset.
+    void reopen(const Project &project, const QString &path);
     Q_INVOKABLE void setAutoOpen(const QString &path, bool on);
     QVariantMap startupPreset() const;
     // Liga: marca o preset aberto agora (ou o mais recente) para abrir ao iniciar. Desliga:
@@ -106,6 +116,9 @@ signals:
     void saved(const QString &path, bool automatic);
     // Um preset (.take) foi aberto. Modelos e o projeto inicial não contam.
     void opened(const QString &path);
+    // O operador vai trocar o projeto aberto (abrir um preset ou começar de um modelo), antes
+    // de o projeto novo entrar e de qualquer ouvinte de `opened`. `reopen` não conta.
+    void aboutToReplace();
 
 private:
     enum class SaveOrigin { Operator, Autosave };
@@ -121,6 +134,7 @@ private:
     PresetHistory m_history;
     Hooks m_hooks;
     std::function<void()> m_beforeSaveAs;
+    QPointer<TrainingMode> m_training;
     QString m_currentPath;
     QTimer m_autosaveTimer;
     // Caminho original → empacotado, só para gravar em m_packedPath (o .take empacotado).

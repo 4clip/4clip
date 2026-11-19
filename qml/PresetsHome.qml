@@ -52,6 +52,12 @@ Popup {
         footer.apply(missingFile, chosenUrl)
     }
 
+    // "Criar meu evento" (fim do tour): a tela abre com o foco em "Novo preset vazio".
+    function openForNew() {
+        open()
+        Qt.callLater(start.focusNew)
+    }
+
     function startFrom(key) {
         App.presets.newFromTemplate(key)
         close()
@@ -91,10 +97,12 @@ Popup {
             spacing: 0
 
             PresetsStart {
+                id: start
                 Layout.preferredWidth: 300
                 Layout.fillHeight: true
                 onOpenFileRequested: filePicker.open()
                 onTemplateChosen: key => home.startFrom(key)
+                onTourRequested: App.tour.start()
             }
 
             Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; color: Theme.panelBorder }

@@ -12,6 +12,7 @@
 namespace take {
 
 class RecordingController;
+class TrainingMode;
 
 // Replay: com a opção do preset ligada, o motor guarda sempre os últimos segundos do program;
 // "Salvar replay" (atalho F9, API) grava esse trecho na pasta das gravações. Liga, desliga e
@@ -39,6 +40,9 @@ public:
     static int minSeconds() { return MultiCorderSettings::ReplayMinSeconds; }
     static int maxSeconds() { return MultiCorderSettings::ReplayMaxSeconds; }
     static int stepSeconds() { return MultiCorderSettings::ReplayStepSeconds; }
+
+    // Modo treino: o replay fica desligado enquanto ele durar (e volta sozinho depois).
+    void setTrainingMode(TrainingMode *training);
 
     // Recusa (sinal failed) com o replay desligado ou com outro trecho ainda sendo salvo (o
     // nome do próximo arquivo só é livre depois que o anterior existe). O aviso de salvo vem
@@ -72,6 +76,7 @@ private:
 
     QPointer<Engine> m_engine;
     RecordingController *m_recording = nullptr;
+    QPointer<TrainingMode> m_training;
     State m_state = State::Off;
     Request m_running;
     // Pedido que o motor recusou: só tenta de novo quando o pedido mudar (ou a opção for

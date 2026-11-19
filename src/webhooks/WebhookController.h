@@ -9,6 +9,7 @@
 #include <QHash>
 #include <QJsonObject>
 #include <QObject>
+#include <QPointer>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -21,6 +22,7 @@ namespace take {
 
 class InputModel;
 class SecretStore;
+class TrainingMode;
 class WebhookDeliveryLog;
 class WebhookDeliveryModel;
 class WebhookDispatcher;
@@ -134,6 +136,8 @@ public:
     bool isExternalEvent(const QString &event) const { return m_catalog.isExternal(event); }
     // O idioma mudou: catálogo e horários são texto traduzido.
     void retranslate();
+    // Modo treino: nenhum evento sai (nem gatilho); o "Enviar teste" continua valendo.
+    void setTrainingMode(TrainingMode *training);
 
     bool hasWebhook(const QString &webhookId) const override { return contains(webhookId); }
     bool sendTrigger(const QString &webhookId, InputId input, Trigger::When when) override;
@@ -163,6 +167,7 @@ private:
     WebhookStore m_store;
     WebhookCatalog m_catalog;
     InputModel *m_inputs = nullptr;
+    QPointer<TrainingMode> m_training;
     WebhookScheduler *m_scheduler = nullptr;
     std::function<QString()> m_projectName;
     QString m_takeVersion;
