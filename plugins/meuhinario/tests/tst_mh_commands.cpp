@@ -156,12 +156,46 @@ private slots:
         QCOMPARE(m_hub->current().value(QStringLiteral("id")).toInt(), 42);
     }
 
+    // Fila [15 (atual), 42, 115]: tira pela posição e muda a ordem; o state acompanha.
+    void queueRemoveAndMoveChangeTheQueueAndTheState()
+    {
+        QVERIFY(m_commands->run(Actions::Open, NoInput, params(Actions::NumberParam, QStringLiteral("15"))));
+        m_hub->enqueue(42);
+        m_hub->enqueue(115);
+        QVERIFY(m_commands->run(Actions::QueueMove, NoInput,
+                                {{Actions::FromParam, QStringLiteral("2")}, {Actions::ToParam, QStringLiteral("0")}}));
+        QCOMPARE(stateQueueNumbers(), (QList<int>{15, 15, 42}));
+        QVERIFY(stateQueue().at(1).toMap().value(QStringLiteral("current")).toBool());
+        QVERIFY(m_commands->run(Actions::QueueRemove, NoInput, params(Actions::IndexParam, QStringLiteral("2"))));
+        QCOMPARE(stateQueueNumbers(), (QList<int>{15, 15}));
+        QCOMPARE(m_hub->queue().size(), 2);
+        // Mesma posição dentro da fila: nada muda e dá certo.
+        QVERIFY(m_commands->run(Actions::QueueMove, NoInput,
+                                {{Actions::FromParam, QStringLiteral("1")}, {Actions::ToParam, QStringLiteral("1")}}));
+    }
+
+    void queuePositionsThatDoNotExistAreRefused()
+    {
+        QVERIFY(m_commands->run(Actions::Open, NoInput, params(Actions::NumberParam, QStringLiteral("15"))));
+        m_hub->enqueue(42);
+        QVERIFY(!m_commands->run(Actions::QueueRemove, NoInput, params(Actions::IndexParam, QStringLiteral("0")))); // o atual
+        for (const QString &index : {QStringLiteral("2"), QStringLiteral("-1"), QStringLiteral("um"), QString()})
+            QVERIFY(!m_commands->run(Actions::QueueRemove, NoInput, params(Actions::IndexParam, index)));
+        QVERIFY(!m_commands->run(Actions::QueueMove, NoInput,
+                                 {{Actions::FromParam, QStringLiteral("0")}, {Actions::ToParam, QStringLiteral("5")}}));
+        QVERIFY(!m_commands->run(Actions::QueueMove, NoInput,
+                                 {{Actions::FromParam, QStringLiteral("3")}, {Actions::ToParam, QStringLiteral("3")}}));
+        QVERIFY(!m_commands->run(Actions::QueueMove, NoInput, params(Actions::FromParam, QStringLiteral("1"))));
+        QCOMPARE(stateQueueNumbers(), (QList<int>{15, 42}));
+    }
+
     void withoutHymnalInputNothingOpens()
     {
         m_host->refs.clear();
         m_hub->syncInputs();
         QVERIFY(!m_commands->run(Actions::Open, NoInput, params(Actions::NumberParam, QStringLiteral("15"))));
         QVERIFY(!m_commands->run(Actions::QueueAdd, NoInput, params(Actions::NumberParam, QStringLiteral("15"))));
+        QVERIFY(!m_commands->run(Actions::QueueRemove, NoInput, params(Actions::IndexParam, QStringLiteral("0"))));
     }
 
     void unknownActionIsRefused()
@@ -243,6 +277,8 @@ private slots:
         QCOMPARE(parametersOf(Actions::Open), (QStringList{Actions::NumberParam, Actions::HymnalParam}));
         QVERIFY(parametersOf(Actions::QueueAdd).contains(Actions::NumberParam));
         QVERIFY(parametersOf(Actions::Next).isEmpty());
+        QCOMPARE(parametersOf(Actions::QueueRemove), QStringList{Actions::IndexParam});
+        QCOMPARE(parametersOf(Actions::QueueMove), (QStringList{Actions::FromParam, Actions::ToParam}));
         const auto remote = [&host](const QString &id) {
             return std::any_of(host.actions.cbegin(), host.actions.cend(),
                                [&id](const plugin::Action &action) { return action.id == id && action.remote; });
@@ -257,11 +293,28 @@ private slots:
         host.addInput(1, {{QStringLiteral("setting"), 0}});
         plugin.inputsChanged();
         QVERIFY(plugin.runActionWith(Actions::Toggle, NoInput, params(Actions::ValueParam, QStringLiteral("1"))));
+        // A busca é uma consulta (TakePlugin::query), não uma ação; outras consultas: nullopt.
+        const std::optional<QVariantMap> answer = plugin.query(Actions::Search, params(Actions::QueryParam, QStringLiteral("x")));
+        QVERIFY(answer && answer->value(QStringLiteral("results")).toList().isEmpty()); // cache vazio
+        QVERIFY(!plugin.query(QStringLiteral("meuhinario.other"), {}));
         plugin.deactivate();
+        QVERIFY(!plugin.query(Actions::Search, params(Actions::QueryParam, QStringLiteral("x"))));
         QVERIFY(!plugin.runActionWith(Actions::Open, NoInput, params(Actions::NumberParam, QStringLiteral("15"))));
     }
 
 private:
+    QVariantList stateQueue() const
+    {
+        return m_host->states.value(HymnalState::Key).value(QStringLiteral("queue")).toList();
+    }
+    QList<int> stateQueueNumbers() const
+    {
+        QList<int> numbers;
+        for (const QVariant &item : stateQueue())
+            numbers.append(item.toMap().value(QStringLiteral("number")).toInt());
+        return numbers;
+    }
+
     int currentVerse() const
     {
         const QVariantMap view = m_hub->inputView(1);

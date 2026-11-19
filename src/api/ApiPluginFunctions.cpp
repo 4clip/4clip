@@ -1,8 +1,11 @@
 #include "ApiPluginFunctions.h"
 
 #include "ApiInputs.h"
+#include "ApiQueuePositions.h"
 #include "InputModel.h"
 #include "PluginRegistry.h"
+
+#include <QJsonArray>
 
 namespace take {
 
@@ -15,6 +18,23 @@ const QString NumberKey = QStringLiteral("number");
 const QString HymnalKey = QStringLiteral("hymnal");
 const QString HymnalStateKey = QStringLiteral("hymnal"); // state.hymnal, do Meu Hinário
 const QString StateInputKey = QStringLiteral("input");
+const QString QueueKey = QStringLiteral("queue");
+const QString IndexKey = QStringLiteral("index");
+const QString FromKey = QStringLiteral("from");
+const QString ToKey = QStringLiteral("to");
+const QString QueryKey = QStringLiteral("query");
+const QString LimitKey = QStringLiteral("limit");
+const QString SearchQuery = QStringLiteral("meuhinario.search"); // TakePlugin::query do Meu Hinário
+
+QVariantMap forwardedOf(const QStringList &keys, const ApiParams &params)
+{
+    QVariantMap forwarded;
+    for (const QString &key : keys) {
+        if (!params.value(key).trimmed().isEmpty())
+            forwarded.insert(key, params.value(key).trimmed());
+    }
+    return forwarded;
+}
 
 } // namespace
 
@@ -34,32 +54,45 @@ void ApiPluginFunctions::addTo(const Register &add)
     }
 }
 
+void ApiPluginFunctions::addQueriesTo(const Register &add)
+{
+    add(QStringLiteral("HymnSearch"), [this](const ApiParams &params) { return hymnSearch(params); });
+}
+
 // Ações do plugin Meu Hinário (plugins/meuhinario/app/Actions.h). Tabela: função nova do
 // hinário é uma linha a mais.
 const QList<ApiPluginFunctions::HymnFunction> &ApiPluginFunctions::hymnFunctions()
 {
     const QStringList hymnParams{NumberKey, HymnalKey};
     static const QList<HymnFunction> table{
-        {"HymnNext", "meuhinario.next", {}, false,
+        {"HymnNext", "meuhinario.next", {}, 0,
          QT_TRANSLATE_NOOP("ApiPluginFunctions", "Nada a fazer: sem hino no Hinário ou já na última tela.")},
-        {"HymnPrevious", "meuhinario.previous", {}, false,
+        {"HymnPrevious", "meuhinario.previous", {}, 0,
          QT_TRANSLATE_NOOP("ApiPluginFunctions", "Nada a fazer: sem hino no Hinário ou já na primeira tela.")},
-        {"HymnFirst", "meuhinario.first", {}, false, QT_TRANSLATE_NOOP("ApiPluginFunctions", "Sem input Hinário no preset.")},
-        {"HymnStanza", "meuhinario.stanza", {ValueKey}, true,
+        {"HymnFirst", "meuhinario.first", {}, 0, QT_TRANSLATE_NOOP("ApiPluginFunctions", "Sem input Hinário no preset.")},
+        {"HymnStanza", "meuhinario.stanza", {ValueKey}, 1,
          QT_TRANSLATE_NOOP("ApiPluginFunctions", "Estrofe não encontrada no hino atual: %1")},
-        {"HymnShow", "meuhinario.present", {}, false, QT_TRANSLATE_NOOP("ApiPluginFunctions", "Sem input Hinário no preset.")},
-        {"HymnHide", "meuhinario.stop", {}, false, QT_TRANSLATE_NOOP("ApiPluginFunctions", "Sem input Hinário no preset.")},
-        {"HymnToggle", "meuhinario.toggle", {}, false, QT_TRANSLATE_NOOP("ApiPluginFunctions", "Sem input Hinário no preset.")},
-        {"HymnOpen", "meuhinario.open", hymnParams, true,
+        {"HymnShow", "meuhinario.present", {}, 0, QT_TRANSLATE_NOOP("ApiPluginFunctions", "Sem input Hinário no preset.")},
+        {"HymnHide", "meuhinario.stop", {}, 0, QT_TRANSLATE_NOOP("ApiPluginFunctions", "Sem input Hinário no preset.")},
+        {"HymnToggle", "meuhinario.toggle", {}, 0, QT_TRANSLATE_NOOP("ApiPluginFunctions", "Sem input Hinário no preset.")},
+        {"HymnOpen", "meuhinario.open", hymnParams, 1,
          QT_TRANSLATE_NOOP("ApiPluginFunctions",
                            "Hino %1 não encontrado no Meu Hinário deste computador, ou não há input Hinário no preset.")},
-        {"HymnQueueAdd", "meuhinario.queueAdd", hymnParams, true,
+        {"HymnQueueAdd", "meuhinario.queueAdd", hymnParams, 1,
          QT_TRANSLATE_NOOP("ApiPluginFunctions",
                            "Hino %1 não encontrado no Meu Hinário deste computador, ou não há input Hinário no preset.")},
-        {"HymnQueueNext", "meuhinario.nextHymn", {}, false,
+        {"HymnQueueNext", "meuhinario.nextHymn", {}, 0,
          QT_TRANSLATE_NOOP("ApiPluginFunctions", "Não há próximo hino na fila.")},
-        {"HymnQueuePrevious", "meuhinario.previousHymn", {}, false,
+        {"HymnQueuePrevious", "meuhinario.previousHymn", {}, 0,
          QT_TRANSLATE_NOOP("ApiPluginFunctions", "Não há hino anterior na fila.")},
+        {"HymnQueueRemove", "meuhinario.queueRemove", {IndexKey}, 1,
+         QT_TRANSLATE_NOOP("ApiPluginFunctions",
+                           "Não foi possível tirar da fila a posição %1: ela não existe ou é o hino aberto."),
+         Check::QueuePositions},
+        {"HymnQueueMove", "meuhinario.queueMove", {FromKey, ToKey}, 2,
+         QT_TRANSLATE_NOOP("ApiPluginFunctions",
+                           "Não foi possível mover o hino da posição %1 para a %2: uma das duas não existe na fila."),
+         Check::QueuePositions},
     };
     return table;
 }
@@ -70,11 +103,7 @@ ApiResult ApiPluginFunctions::pluginAction(const ApiParams &params)
     const QString action = params.value(ActionKey).trimmed();
     if (action.isEmpty())
         return ApiResult::failure(tr("Esta função precisa do parâmetro action (ex.: meuhinario.next)."));
-    QVariantMap forwarded;
-    for (const QString &key : m_plugins->action(action).value_or(plugin::Action{}).parameters) {
-        if (!params.value(key).trimmed().isEmpty())
-            forwarded.insert(key, params.value(key).trimmed());
-    }
+    const QVariantMap forwarded = forwardedOf(m_plugins->action(action).value_or(plugin::Action{}).parameters, params);
     return run(action, inputOf(params), forwarded, tr("O plugin não executou %1: nada a fazer agora.").arg(action));
 }
 
@@ -83,19 +112,67 @@ ApiResult ApiPluginFunctions::hymn(const HymnFunction &function, const ApiParams
     const QString action = QString::fromLatin1(function.action);
     if (!m_plugins->hasAction(action))
         return ApiResult::notAvailable(tr("O plugin Meu Hinário está desativado (Configurações › Plugins)."));
-    const QString first = function.parameters.value(0);
-    const QString firstValue = params.value(first).trimmed();
-    if (function.required && firstValue.isEmpty())
-        return ApiResult::failure(tr("Esta função precisa do parâmetro %1.").arg(first));
-    QVariantMap forwarded;
-    for (const QString &key : function.parameters) {
-        if (!params.value(key).trimmed().isEmpty())
-            forwarded.insert(key, params.value(key).trimmed());
+    if (const std::optional<ApiResult> missing = missingParameter(function, params))
+        return *missing;
+    const InputChoice input = hymnalInputOf(params);
+    if (function.check == Check::QueuePositions) {
+        if (const QString error = queuePositionsError(function, params, input); !error.isEmpty())
+            return ApiResult::failure(error);
     }
-    QString failure = tr(function.failure);
-    if (failure.contains(QLatin1String("%1")))
-        failure = failure.arg(firstValue);
-    return run(action, hymnalInputOf(params), forwarded, failure);
+    return run(action, input, forwardedOf(function.parameters, params), failureOf(function, params));
+}
+
+// %1 e %2 = os dois primeiros parâmetros da função, na ordem da tabela (um arg() só, para um
+// valor com "%1" não ser trocado de novo).
+QString ApiPluginFunctions::failureOf(const HymnFunction &function, const ApiParams &params)
+{
+    const QString failure = tr(function.failure);
+    const QString first = params.value(function.parameters.value(0)).trimmed();
+    if (failure.contains(QLatin1String("%2")))
+        return failure.arg(first, params.value(function.parameters.value(1)).trimmed());
+    return failure.contains(QLatin1String("%1")) ? failure.arg(first) : failure;
+}
+
+std::optional<ApiResult> ApiPluginFunctions::missingParameter(const HymnFunction &function, const ApiParams &params)
+{
+    for (int i = 0; i < function.requiredCount && i < function.parameters.size(); ++i) {
+        const QString &key = function.parameters.at(i);
+        if (params.value(key).trimmed().isEmpty())
+            return ApiResult::failure(tr("Esta função precisa do parâmetro %1.").arg(key));
+    }
+    return std::nullopt;
+}
+
+// A fila do state.hymnal.queue vale quando a função age na apresentação que o state mostra:
+// sem `input` ou com o input do state. Com outra apresentação, só o formato (o plugin decide).
+QString ApiPluginFunctions::queuePositionsError(const HymnFunction &function, const ApiParams &params,
+                                                const InputChoice &input) const
+{
+    const QJsonObject state = m_plugins->apiStates().value(HymnalStateKey).toObject();
+    const bool askedForStateInput = input.asked.isEmpty() || (input.id && *input.id == publishedHymnalInput());
+    std::optional<QJsonArray> queue;
+    if (askedForStateInput && state.contains(QueueKey))
+        queue = state.value(QueueKey).toArray();
+    return ApiQueuePositions(queue).errorIn(params, function.parameters);
+}
+
+// Só leitura: procura no cache do Meu Hinário deste computador (TakePlugin::query).
+ApiResult ApiPluginFunctions::hymnSearch(const ApiParams &params)
+{
+    if (params.value(QueryKey).trimmed().isEmpty())
+        return ApiResult::failure(tr("Esta função precisa do parâmetro %1.").arg(QueryKey));
+    QVariantMap forwarded = forwardedOf({QueryKey, HymnalKey}, params);
+    if (params.contains(LimitKey)) {
+        bool ok = false;
+        const int limit = params.value(LimitKey).trimmed().toInt(&ok);
+        if (!ok || limit < 1)
+            return ApiResult::failure(tr("O parâmetro limit tem que ser um número inteiro a partir de 1."));
+        forwarded.insert(LimitKey, QString::number(limit)); // o plugin corta no máximo dele
+    }
+    const std::optional<QVariantMap> answer = m_plugins->query(SearchQuery, forwarded);
+    if (!answer)
+        return ApiResult::notAvailable(tr("O plugin Meu Hinário está desativado (Configurações › Plugins)."));
+    return ApiResult::success(QJsonObject::fromVariantMap(*answer));
 }
 
 ApiResult ApiPluginFunctions::run(const QString &actionId, const InputChoice &input, const QVariantMap &forwarded,
@@ -124,12 +201,18 @@ ApiPluginFunctions::InputChoice ApiPluginFunctions::inputOf(const ApiParams &par
 
 // Sem `input`, o do state.hymnal (a apresentação que o app mostra), para a função mexer no
 // que o app está vendo; sem state, o plugin escolhe (o input Hinário no ar).
+// `input=` vazio vale como ausente.
 ApiPluginFunctions::InputChoice ApiPluginFunctions::hymnalInputOf(const ApiParams &params) const
 {
-    if (params.contains(InputKey))
+    if (!params.value(InputKey).trimmed().isEmpty())
         return inputOf(params);
+    return {publishedHymnalInput(), {}};
+}
+
+InputId ApiPluginFunctions::publishedHymnalInput() const
+{
     const int published = m_plugins->apiStates().value(HymnalStateKey).toObject().value(StateInputKey).toInt();
-    return {published > 0 ? published : NoInput, {}};
+    return published > 0 ? published : NoInput;
 }
 
 } // namespace take

@@ -45,6 +45,8 @@ public:
         add("meuhinario.stanza", {QStringLiteral("value")});
         add("meuhinario.open", {QStringLiteral("number"), QStringLiteral("hymnal")});
         add("meuhinario.queueAdd", {QStringLiteral("number"), QStringLiteral("hymnal")});
+        add("meuhinario.queueRemove", {QStringLiteral("index")});
+        add("meuhinario.queueMove", {QStringLiteral("from"), QStringLiteral("to")});
         host.registerAction({QStringLiteral("meuhinario.openWindow"), {}, {}, {}, false}); // só no computador
     }
     void deactivate() override { m_host = nullptr; }
@@ -59,14 +61,36 @@ public:
         return accept;
     }
 
+    std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params) override
+    {
+        if (queryId != QStringLiteral("meuhinario.search"))
+            return std::nullopt;
+        queries.append(params);
+        const QVariantMap found{{QStringLiteral("hymnal"), QStringLiteral("Harpa Cristã")},
+                                {QStringLiteral("number"), 15},
+                                {QStringLiteral("title"), QStringLiteral("Conversão")}};
+        return QVariantMap{{QStringLiteral("results"), QVariantList{found}}};
+    }
+
     bool publish(const QString &key, const QVariantMap &state) { return m_host && m_host->publishState(key, state); }
 
     QList<Call> calls;
+    QList<QVariantMap> queries;
     bool accept = true;
 
 private:
     plugin::PluginHost *m_host = nullptr;
 };
+
+// Fila [15 (aberto), 42]: o que o state.hymnal.queue mostra.
+QVariantMap stateWithQueue()
+{
+    const auto item = [](int number, bool current) {
+        return QVariantMap{{QStringLiteral("number"), number}, {QStringLiteral("current"), current}};
+    };
+    return {{QStringLiteral("presentation"), QStringLiteral("main")},
+            {QStringLiteral("queue"), QVariantList{item(15, true), item(42, false)}}};
+}
 
 QVariantMap hymnalState(int stanza, bool hidden)
 {
@@ -251,6 +275,150 @@ private slots:
         QCOMPARE(ApiTestRig::status(reply), 400);
         QCOMPARE(ApiTestRig::parse(QString::fromUtf8(reply->readAll())).value(QStringLiteral("code")).toString(),
                  QStringLiteral("not_available"));
+    }
+
+    // HymnSearch: consulta (permissão Leitura) que devolve os resultados do plugin na resposta.
+    void hymnSearchReturnsThePluginResults()
+    {
+        const ApiResult found = rig->functions->execute(
+            QStringLiteral("HymnSearch"),
+            {{QStringLiteral("query"), QStringLiteral(" graça ")}, {QStringLiteral("hymnal"), QStringLiteral("Harpa")},
+             {QStringLiteral("limit"), QStringLiteral("80")}},
+            ApiPermissions(ApiPermission::Read));
+        QVERIFY2(found.ok, qPrintable(found.error));
+        QCOMPARE(stub->queries.size(), 1);
+        QCOMPARE(stub->queries.constFirst(), (QVariantMap{{QStringLiteral("query"), QStringLiteral("graça")},
+                                                          {QStringLiteral("hymnal"), QStringLiteral("Harpa")},
+                                                          {QStringLiteral("limit"), QStringLiteral("80")}})); // o plugin corta
+        const QJsonObject json = found.toJson();
+        QVERIFY(json.value(QStringLiteral("ok")).toBool());
+        const QJsonObject first = json.value(QStringLiteral("results")).toArray().first().toObject();
+        QCOMPARE(first.value(QStringLiteral("number")).toInt(), 15);
+        QCOMPARE(first.value(QStringLiteral("title")).toString(), QStringLiteral("Conversão"));
+        QCOMPARE(int(*rig->functions->permissionOf(QStringLiteral("hymnsearch"))), int(ApiPermission::Read));
+        QVERIFY(stub->calls.isEmpty());
+    }
+
+    void hymnSearchValidatesQueryAndLimit()
+    {
+        QCOMPARE(run(QStringLiteral("HymnSearch")).error, QStringLiteral("Esta função precisa do parâmetro query."));
+        for (const QString &limit : {QStringLiteral("0"), QStringLiteral("dez"), QString()}) {
+            const ApiResult refused =
+                run(QStringLiteral("HymnSearch"), {{QStringLiteral("query"), QStringLiteral("x")}, {QStringLiteral("limit"), limit}});
+            QCOMPARE(refused.error, QStringLiteral("O parâmetro limit tem que ser um número inteiro a partir de 1."));
+        }
+        QVERIFY(stub->queries.isEmpty());
+        QVERIFY(run(QStringLiteral("HymnSearch"), {{QStringLiteral("query"), QStringLiteral("x")}}).ok);
+        QVERIFY(!stub->queries.constFirst().contains(QStringLiteral("limit"))); // padrão no plugin
+        rig->plugins->deactivate(HymnalPluginId);
+        QCOMPARE(run(QStringLiteral("HymnSearch"), {{QStringLiteral("query"), QStringLiteral("x")}}).code,
+                 QStringLiteral("not_available"));
+    }
+
+    // No WebSocket, os resultados vêm no "result" da função.
+    void hymnSearchAnswersInTheWebSocketResult()
+    {
+        const QJsonObject reply = rig->protocol->reply(
+            R"({"type":"function","id":"7","name":"HymnSearch","params":{"query":"conv","limit":5}})",
+            ApiPermissions(ApiPermission::Read));
+        QCOMPARE(reply.value(QStringLiteral("type")).toString(), QStringLiteral("result"));
+        QVERIFY(reply.value(QStringLiteral("ok")).toBool());
+        QCOMPARE(reply.value(QStringLiteral("results")).toArray().size(), 1);
+        QCOMPARE(stub->queries.constFirst().value(QStringLiteral("limit")).toString(), QStringLiteral("5"));
+    }
+
+    void hymnSearchOverHttp()
+    {
+        QNetworkReply *reply =
+            rig->get(QStringLiteral("/api/v1/function?name=HymnSearch&query=gra%C3%A7a"), rig->token->value());
+        QCOMPARE(ApiTestRig::status(reply), 200);
+        const QJsonObject json = ApiTestRig::parse(QString::fromUtf8(reply->readAll()));
+        QCOMPARE(json.value(QStringLiteral("results")).toArray().size(), 1);
+        QCOMPARE(stub->queries.constFirst().value(QStringLiteral("query")).toString(), QStringLiteral("graça"));
+    }
+
+    void queueRemoveAndMovePassThePositions()
+    {
+        QVERIFY(stub->publish(QStringLiteral("hymnal"), stateWithQueue()));
+        QVERIFY(run(QStringLiteral("HymnQueueRemove"), {{QStringLiteral("index"), QStringLiteral(" 1 ")}}).ok);
+        QVERIFY(run(QStringLiteral("HymnQueueMove"), {{QStringLiteral("from"), QStringLiteral("1")},
+                                                      {QStringLiteral("to"), QStringLiteral("0")}}).ok);
+        QCOMPARE(stub->calls.size(), 2);
+        QCOMPARE(stub->calls.at(0).action, QStringLiteral("meuhinario.queueRemove"));
+        QCOMPARE(stub->calls.at(0).params, (QVariantMap{{QStringLiteral("index"), QStringLiteral("1")}}));
+        QCOMPARE(stub->calls.at(1).action, QStringLiteral("meuhinario.queueMove"));
+        QCOMPARE(stub->calls.at(1).params, (QVariantMap{{QStringLiteral("from"), QStringLiteral("1")},
+                                                        {QStringLiteral("to"), QStringLiteral("0")}}));
+        QCOMPARE(int(*rig->functions->permissionOf(QStringLiteral("hymnqueuemove"))), int(ApiPermission::Inputs));
+    }
+
+    // Contra o state.hymnal.queue: o erro diz o motivo e o plugin nem é chamado.
+    void queuePositionsAreValidatedWithAClearError()
+    {
+        QVERIFY(stub->publish(QStringLiteral("hymnal"), stateWithQueue()));
+        const auto error = [this](const QString &function, const ApiParams &params) { return run(function, params).error; };
+        const QString remove = QStringLiteral("HymnQueueRemove");
+        const QString move = QStringLiteral("HymnQueueMove");
+        QCOMPARE(error(remove, {{QStringLiteral("index"), QStringLiteral("2")}}),
+                 QStringLiteral("A posição 2 não existe: a fila do Hinário tem 2 hinos (posições 0 a 1)."));
+        QCOMPARE(error(remove, {{QStringLiteral("index"), QStringLiteral("-1")}}),
+                 QStringLiteral("O parâmetro index tem que ser uma posição da fila: um número inteiro a partir de 0."));
+        QCOMPARE(error(move, {{QStringLiteral("from"), QStringLiteral("0")}}), QStringLiteral("Esta função precisa do parâmetro to."));
+        QCOMPARE(error(move, {{QStringLiteral("from"), QStringLiteral("0")}, {QStringLiteral("to"), QStringLiteral("9")}}),
+                 QStringLiteral("A posição 9 não existe: a fila do Hinário tem 2 hinos (posições 0 a 1)."));
+        QVERIFY(stub->calls.isEmpty());
+    }
+
+    // O app manda input=state.hymnal.input: é a mesma fila, e o erro diz o motivo. `input=` vazio
+    // vale como ausente.
+    void inputOfTheStateKeepsTheClearPositionError()
+    {
+        const InputId hymnal = addHymnalInput();
+        QVariantMap state = stateWithQueue();
+        state.insert(QStringLiteral("input"), hymnal);
+        QVERIFY(stub->publish(QStringLiteral("hymnal"), state));
+        const QString outOfQueue = QStringLiteral("A posição 9 não existe: a fila do Hinário tem 2 hinos (posições 0 a 1).");
+        for (const QString &input : {QStringLiteral("id:50"), QString()}) {
+            const ApiParams params{{QStringLiteral("from"), QStringLiteral("0")},
+                                   {QStringLiteral("to"), QStringLiteral("9")},
+                                   {QStringLiteral("input"), input}};
+            QCOMPARE(run(QStringLiteral("HymnQueueMove"), params).error, outOfQueue);
+        }
+        QVERIFY(stub->calls.isEmpty());
+    }
+
+    // O hino aberto não sai da fila: regra do plugin; a API só repassa a recusa dele.
+    void openHymnRuleStaysInThePlugin()
+    {
+        QVERIFY(stub->publish(QStringLiteral("hymnal"), stateWithQueue()));
+        stub->accept = false;
+        QCOMPARE(run(QStringLiteral("HymnQueueRemove"), {{QStringLiteral("index"), QStringLiteral("0")}}).error,
+                 QStringLiteral("Não foi possível tirar da fila a posição 0: ela não existe ou é o hino aberto."));
+        QCOMPARE(stub->calls.size(), 1);
+    }
+
+    // Com input de outra apresentação, o erro do plugin cita as duas posições do HymnQueueMove.
+    void moveRefusalNamesBothPositions()
+    {
+        QVERIFY(stub->publish(QStringLiteral("hymnal"), stateWithQueue())); // sem input: outra fila
+        addHymnalInput();
+        stub->accept = false;
+        const ApiParams params{{QStringLiteral("from"), QStringLiteral("0")},
+                               {QStringLiteral("to"), QStringLiteral("9")},
+                               {QStringLiteral("input"), QStringLiteral("id:50")}};
+        QCOMPARE(run(QStringLiteral("HymnQueueMove"), params).error,
+                 QStringLiteral("Não foi possível mover o hino da posição 0 para a 9: uma das duas não existe na fila."));
+    }
+
+    // Sem state (ou com `input` de outra apresentação), só o formato; o plugin recusa o resto.
+    void withoutKnownQueueThePluginDecides()
+    {
+        QVERIFY(run(QStringLiteral("HymnQueueRemove"), {{QStringLiteral("index"), QStringLiteral("7")}}).ok);
+        stub->accept = false;
+        QCOMPARE(run(QStringLiteral("HymnQueueRemove"), {{QStringLiteral("index"), QStringLiteral("7")}}).error,
+                 QStringLiteral("Não foi possível tirar da fila a posição 7: ela não existe ou é o hino aberto."));
+        QVERIFY(!run(QStringLiteral("HymnQueueRemove"), {{QStringLiteral("index"), QStringLiteral("x")}}).ok);
+        QCOMPARE(stub->calls.size(), 2);
     }
 
     void actionsWithParametersStayOutOfShortcuts()

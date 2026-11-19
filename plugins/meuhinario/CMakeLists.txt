@@ -31,12 +31,16 @@ qt_add_qml_module(meuhinario_plugin
         app/HymnBrowser.h
         app/HymnCommands.cpp
         app/HymnCommands.h
+        app/HymnalFilter.cpp
+        app/HymnalFilter.h
         app/HymnalState.cpp
         app/HymnalState.h
         app/HymnEvents.cpp
         app/HymnEvents.h
         app/HymnSource.cpp
         app/HymnSource.h
+        app/HymnTitleSearch.cpp
+        app/HymnTitleSearch.h
         app/InputBinding.cpp
         app/InputBinding.h
         app/KnownHymns.cpp

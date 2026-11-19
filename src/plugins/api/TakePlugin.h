@@ -2,6 +2,10 @@
 
 #include "PluginHost.h"
 
+#include <QVariantMap>
+
+#include <optional>
+
 namespace take::plugin {
 
 // Um plugin do Take. Na versão 1 os plugins são compilados junto com o app
@@ -28,6 +32,16 @@ public:
     virtual bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params)
     {
         return params.isEmpty() && runAction(actionId, input);
+    }
+    // Uma consulta pela API do Take: devolve dados sem mudar nada (ex.: "meuhinario.search" com
+    // {"query": "graça", "limit": "20"} → {"results": [...]}); valores dos parâmetros sempre
+    // texto. Os campos devolvidos vão na resposta da função. nullopt: o plugin não conhece a
+    // consulta. Acrescentado sem mudar ApiVersion: o padrão não conhece nenhuma.
+    virtual std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params)
+    {
+        Q_UNUSED(queryId)
+        Q_UNUSED(params)
+        return std::nullopt;
     }
     // O idioma mudou: registre os textos de novo se o plugin guardou algum.
     virtual void retranslate() {}

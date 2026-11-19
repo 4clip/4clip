@@ -13,6 +13,7 @@ class AccountService;
 class HymnBrowser;
 class HymnCommands;
 class HymnSource;
+class HymnTitleSearch;
 class LibraryStore;
 class MeuHinarioClient;
 class NetworkTransport;
@@ -55,6 +56,8 @@ public:
     void inputsChanged() override;
     bool runAction(const QString &actionId, InputId input) override;
     bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params) override;
+    // Actions::Search (HymnTitleSearch): {"results": [{hymnal, number, title}]}.
+    std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params) override;
     void retranslate() override;
 
 private:
@@ -72,6 +75,7 @@ private:
     QPointer<HymnBrowser> m_browser;
     QPointer<PresentationHub> m_hub;
     std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Take)
+    std::unique_ptr<HymnTitleSearch> m_search; // consulta Actions::Search, com o índice em memória
 };
 
 } // namespace take::meuhinario

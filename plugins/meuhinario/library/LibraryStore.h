@@ -22,6 +22,7 @@ namespace take::meuhinario {
 // É a única classe que conhece esse formato; a API pública é maior que o ideal (~20 métodos)
 // porque cada arquivo tem seu par ler/gravar, mas o motivo para mudar é um só: o layout do cache.
 // Leituras vão sempre ao disco (sem cópia em memória), então o que se lê é o que está gravado.
+// Quem guarda uma cópia (a busca da API) confere revision() para saber se o cache mudou.
 class LibraryStore
 {
 public:
@@ -59,6 +60,9 @@ public:
     std::optional<Hymn> hymn(int hymnId) const;
     QList<Hymn> hymnsOf(int hymnalId) const;
 
+    // Muda a cada gravação feita por este store (hinários, pacotes, hinos avulsos, clear()).
+    quint64 revision() const { return m_revision; }
+
     qint64 diskUsageBytes() const;
     // Apaga tudo o que o store criou (ao sair da conta). Outros arquivos da pasta ficam.
     bool clear();
@@ -80,6 +84,7 @@ private:
     QString imagesDir() const;
 
     QString m_root;
+    quint64 m_revision = 0;
 };
 
 } // namespace take::meuhinario

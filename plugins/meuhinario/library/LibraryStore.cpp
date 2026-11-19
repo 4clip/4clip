@@ -173,6 +173,7 @@ bool LibraryStore::savePackage(const HymnalPackage &package)
 {
     if (!isOffline(package.hymnal.id))
         return false;
+    ++m_revision;
     return packageFile(package.hymnal.id).write(ApiJson::toJson(package));
 }
 
@@ -238,6 +239,7 @@ qint64 LibraryStore::diskUsageBytes() const
 
 bool LibraryStore::clear()
 {
+    ++m_revision;
     bool ok = true;
     for (const QLatin1String &name : {AccountFile, SettingsFile, HymnalsFile, HymnsFile})
         ok = file(name).remove() && ok;
@@ -267,11 +269,13 @@ bool LibraryStore::saveHymnalEntries(const QList<HymnalEntry> &entries)
         object.insert(OfflineKey, entry.offline);
         items.append(object);
     }
+    ++m_revision;
     return writeItems(file(HymnalsFile), items);
 }
 
 bool LibraryStore::saveLooseHymns(const QList<Hymn> &hymns)
 {
+    ++m_revision;
     return writeItems(file(HymnsFile), ApiJson::toJsonArray(hymns));
 }
 
@@ -285,6 +289,7 @@ void LibraryStore::removeImages(int settingId)
 
 void LibraryStore::removePackage(int hymnalId)
 {
+    ++m_revision;
     packageFile(hymnalId).remove();
 }
 

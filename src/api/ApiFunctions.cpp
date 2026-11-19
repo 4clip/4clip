@@ -37,7 +37,8 @@ ApiResult refusalOf(Controller *controller, const std::function<void()> &action)
 
 QJsonObject ApiResult::toJson() const
 {
-    QJsonObject json{{QStringLiteral("ok"), ok}};
+    QJsonObject json = fields;
+    json.insert(QStringLiteral("ok"), ok);
     if (!ok)
         json.insert(QStringLiteral("error"), error);
     if (!code.isEmpty())
@@ -192,13 +193,15 @@ void ApiFunctions::addTransitionFunctions()
     m_transitions->addTo([this](const QString &name, Function function) { add(name, ApiPermission::Inputs, std::move(function)); });
 }
 
-// Mexem no que está no ar (letra do hinário), como NextItem: permissão Inputs.
+// Mexem no que está no ar (letra do hinário), como NextItem: permissão Inputs. As consultas
+// (HymnSearch) só leem: permissão Leitura.
 void ApiFunctions::addPluginFunctions()
 {
     if (!m_targets.plugins)
         return;
     m_plugins = std::make_unique<ApiPluginFunctions>(m_targets.plugins, m_targets.inputs);
     m_plugins->addTo([this](const QString &name, Function function) { add(name, ApiPermission::Inputs, std::move(function)); });
+    m_plugins->addQueriesTo([this](const QString &name, Function function) { add(name, ApiPermission::Read, std::move(function)); });
 }
 
 ApiFunctions::InputParam ApiFunctions::inputParam(const ApiParams &params) const

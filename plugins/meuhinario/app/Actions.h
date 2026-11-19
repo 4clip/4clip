@@ -23,10 +23,24 @@ inline const QString Open = QStringLiteral("meuhinario.open");
 // Hino `number` (e `hymnal`) no fim da fila da apresentação principal.
 inline const QString QueueAdd = QStringLiteral("meuhinario.queueAdd");
 
+// Tira da fila o hino na posição `index` (0 = o primeiro; o hino atual não sai).
+inline const QString QueueRemove = QStringLiteral("meuhinario.queueRemove");
+// Leva o hino da posição `from` para a `to` da fila (0 = o primeiro).
+inline const QString QueueMove = QStringLiteral("meuhinario.queueMove");
+
+// Consulta (TakePlugin::query, só pela API): hinos do cache deste computador cujo título ou
+// número tem o texto `query`, no hinário `hymnal` (opcional), até `limit`. Ver HymnTitleSearch.
+inline const QString Search = QStringLiteral("meuhinario.search");
+
 // Nomes dos parâmetros.
 inline const QString ValueParam = QStringLiteral("value");
 inline const QString NumberParam = QStringLiteral("number");
 inline const QString HymnalParam = QStringLiteral("hymnal");
+inline const QString IndexParam = QStringLiteral("index");
+inline const QString FromParam = QStringLiteral("from");
+inline const QString ToParam = QStringLiteral("to");
+inline const QString QueryParam = QStringLiteral("query");
+inline const QString LimitParam = QStringLiteral("limit");
 inline const QString ChorusValue = QStringLiteral("chorus");
 
 } // namespace take::meuhinario::Actions

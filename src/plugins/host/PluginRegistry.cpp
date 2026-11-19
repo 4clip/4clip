@@ -293,6 +293,17 @@ bool PluginRegistry::runActionWith(const QString &actionId, InputId input, const
     return entry->plugin->runActionWith(actionId, input, params);
 }
 
+std::optional<QVariantMap> PluginRegistry::query(const QString &queryId, const QVariantMap &params)
+{
+    for (Entry &entry : m_entries) {
+        if (!entry.active)
+            continue;
+        if (std::optional<QVariantMap> answer = entry.plugin->query(queryId, params))
+            return answer;
+    }
+    return std::nullopt;
+}
+
 std::optional<plugin::Action> PluginRegistry::action(const QString &actionId) const
 {
     const Entry *entry = ownerOfAction(actionId);

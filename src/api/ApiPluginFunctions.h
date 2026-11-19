@@ -19,7 +19,9 @@ class PluginRegistry;
 //   PluginAction&action=<id>   ação de um plugin ativo que ele liberou para a API
 //                              (plugin::Action::remote), com os parâmetros que ela declara;
 //   HymnNext, HymnStanza&value=2, HymnOpen&number=15...   nomes legíveis para as ações do
-//                              plugin Meu Hinário (tabela em hymnFunctions()).
+//                              plugin Meu Hinário (tabela em hymnFunctions());
+//   HymnSearch&query=graça     consulta do Meu Hinário (TakePlugin::query), só leitura
+//                              (permissão Leitura, addQueriesTo): devolve {ok, results}.
 // `input` (opcional) escolhe o input do plugin. Sem ele, PluginAction deixa o plugin escolher
 // (o input dele no ar) e as Hymn* usam o input do state.hymnal (o que o app está vendo).
 // Plugin desativado (ação que não existe agora): code "not_available". Formato em docs/API.md.
@@ -34,17 +36,26 @@ public:
     ApiPluginFunctions(PluginRegistry *plugins, const InputModel *inputs);
 
     void addTo(const Register &add);
+    // As funções que só consultam (HymnSearch).
+    void addQueriesTo(const Register &add);
 
 private:
-    // Uma função do hinário: a ação do plugin, os parâmetros que ela leva (o primeiro é
-    // obrigatório quando `required`) e o erro quando o plugin não tem o que fazer.
+    // O que conferir antes de mandar ao plugin, para o erro dizer o motivo.
+    enum class Check {
+        None,
+        QueuePositions, // os parâmetros são posições da fila (ApiQueuePositions)
+    };
+
+    // Uma função do hinário: a ação do plugin, os parâmetros que ela leva (os `requiredCount`
+    // primeiros são obrigatórios) e o erro quando o plugin não tem o que fazer.
     struct HymnFunction
     {
         const char *name;
         const char *action;
         QStringList parameters;
-        bool required;
-        const char *failure; // traduzido em run(); %1 = o primeiro parâmetro
+        int requiredCount;
+        const char *failure; // traduzido em failureOf(); %1, %2... = os parâmetros, na ordem
+        Check check = Check::None;
     };
 
     // O input pedido: id (nullopt se `asked` não aponta para um input) e o texto pedido.
@@ -57,12 +68,21 @@ private:
     static const QList<HymnFunction> &hymnFunctions();
     ApiResult pluginAction(const ApiParams &params);
     ApiResult hymn(const HymnFunction &function, const ApiParams &params);
+    // Parâmetro obrigatório que faltou; nullopt se todos vieram.
+    static std::optional<ApiResult> missingParameter(const HymnFunction &function, const ApiParams &params);
+    static QString failureOf(const HymnFunction &function, const ApiParams &params);
+    // Erro (traduzido) das posições da fila de HymnQueueRemove/Move; vazio se valem.
+    QString queuePositionsError(const HymnFunction &function, const ApiParams &params,
+                                const InputChoice &input) const;
+    ApiResult hymnSearch(const ApiParams &params);
     // Roda a ação de um plugin ativo com `forwarded`; `failure` quando ele não tem o que fazer.
     ApiResult run(const QString &actionId, const InputChoice &input, const QVariantMap &forwarded,
                   const QString &failure);
     // NoInput sem o parâmetro.
     InputChoice inputOf(const ApiParams &params) const;
     InputChoice hymnalInputOf(const ApiParams &params) const;
+    // O input do state.hymnal (a apresentação que o app mostra); NoInput sem state.
+    InputId publishedHymnalInput() const;
 
     PluginRegistry *m_plugins = nullptr;
     const InputModel *m_inputs = nullptr;

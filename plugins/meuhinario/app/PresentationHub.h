@@ -58,6 +58,10 @@ public:
     // Como presentHymn/enqueue, numa apresentação qualquer (API do Take com `input`).
     void presentHymnIn(const QString &presentation, int hymnId);
     void enqueueIn(const QString &presentation, int hymnId);
+    // false: apresentação vazia, posição fora da fila ou (remover) o hino atual. Mover para a
+    // mesma posição, dentro da fila, dá certo sem mudar nada.
+    bool removeFromQueueIn(const QString &presentation, int index);
+    bool moveInQueueIn(const QString &presentation, int from, int to);
 
     // Para a aba do input: {settingId, presentation, hymn: {id, number, name}, visible, index,
     // count, slides: [{label, preview, verse, offset, chorus, current}]}

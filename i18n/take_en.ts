@@ -227,52 +227,52 @@
 <context>
     <name>ApiFunctions</name>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="68"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="69"/>
         <source>Função desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="71"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="72"/>
         <source>Este token não tem permissão para %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="213"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="216"/>
         <source>O parâmetro input está vazio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="218"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="221"/>
         <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="226"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="229"/>
         <source>Esta função precisa do parâmetro input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="259"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="262"/>
         <source>Duração inválida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="275"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="278"/>
         <source>Transição desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="301"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="304"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="337"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="340"/>
         <source>Nenhum input no ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="347"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="350"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -558,76 +558,93 @@
 <context>
     <name>ApiPluginFunctions</name>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="44"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="69"/>
         <source>Nada a fazer: sem hino no Hinário ou já na última tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="46"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="71"/>
         <source>Nada a fazer: sem hino no Hinário ou já na primeira tela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="47"/>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="50"/>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="51"/>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="52"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="72"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="75"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="76"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="77"/>
         <source>Sem input Hinário no preset.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="49"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="74"/>
         <source>Estrofe não encontrada no hino atual: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="54"/>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="57"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="79"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="82"/>
         <source>Hino %1 não encontrado no Meu Hinário deste computador, ou não há input Hinário no preset.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="60"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="85"/>
         <source>Não há próximo hino na fila.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="62"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="87"/>
         <source>Não há hino anterior na fila.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="72"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="89"/>
+        <source>Não foi possível tirar da fila a posição %1: ela não existe ou é o hino aberto.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="93"/>
+        <source>Não foi possível mover o hino da posição %1 para a %2: uma das duas não existe na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="105"/>
         <source>Esta função precisa do parâmetro action (ex.: meuhinario.next).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="78"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="107"/>
         <source>O plugin não executou %1: nada a fazer agora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="85"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="114"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="174"/>
         <source>O plugin Meu Hinário está desativado (Configurações › Plugins).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="89"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="141"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="163"/>
         <source>Esta função precisa do parâmetro %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="106"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="169"/>
+        <source>O parâmetro limit tem que ser um número inteiro a partir de 1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="183"/>
         <source>Ação indisponível: %1 (plugin desativado ou inexistente).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="108"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="185"/>
         <source>A ação %1 não pode ser disparada pela API.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiPluginFunctions.cpp" line="110"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="187"/>
         <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -676,6 +693,29 @@
     <message>
         <location filename="../src/api/ApiProtocol.cpp" line="145"/>
         <source>&quot;params&quot; tem que ser um objeto só com textos, números ou booleanos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiQueuePositions</name>
+    <message>
+        <location filename="../src/api/ApiQueuePositions.cpp" line="27"/>
+        <source>O parâmetro %1 tem que ser uma posição da fila: um número inteiro a partir de 0.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiQueuePositions.cpp" line="38"/>
+        <source>A posição %1 não existe: a fila do Hinário está vazia.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiQueuePositions.cpp" line="40"/>
+        <source>A posição %1 não existe: a fila do Hinário tem 1 hino (posição 0).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiQueuePositions.cpp" line="41"/>
+        <source>A posição %1 não existe: a fila do Hinário tem %2 hinos (posições 0 a %3).</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3698,89 +3738,99 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="52"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="53"/>
         <source>Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="121"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="131"/>
         <source>Hinário</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="122"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="132"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="123"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="133"/>
         <source>Letras do Meu Hinário, tela por tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="137"/>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="157"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="147"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="167"/>
         <source>Meu Hinário › %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="142"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="152"/>
         <source>Tela anterior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="143"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="153"/>
         <source>Apresentar / parar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="144"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="154"/>
         <source>Próxima tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="145"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="155"/>
         <source>Apresentar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="146"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="156"/>
         <source>Parar de apresentar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="147"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="157"/>
         <source>Próximo hino da fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="148"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="158"/>
         <source>Hino anterior da fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="149"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="159"/>
         <source>Voltar à primeira tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="150"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="160"/>
         <source>Abrir janela Hinário</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="161"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="171"/>
         <source>Ir para a estrofe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="162"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="172"/>
         <source>Abrir hino pelo número</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="164"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="174"/>
         <source>Pôr hino na fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="176"/>
+        <source>Tirar hino da fila</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="177"/>
+        <source>Mudar a ordem da fila</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11544,22 +11594,22 @@
 <context>
     <name>take::meuhinario::PresentationHub</name>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="381"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="398"/>
         <source>Nenhum hino</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="384"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="401"/>
         <source>Hino %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="385"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="402"/>
         <source>Hino %1 · parado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="398"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="415"/>
         <source>Fim</source>
         <translation type="unfinished"></translation>
     </message>

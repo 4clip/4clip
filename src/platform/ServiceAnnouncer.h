@@ -27,8 +27,10 @@ struct ServiceAnnouncement
 };
 
 // Porta para anunciar um serviço na rede local. macOS: MacServiceAnnouncer (dns_sd.h, o Bonjour
-// do sistema). Windows e Linux ainda usam a NullServiceAnnouncer (o app acha o Take pelo QR ou
-// pelo endereço digitado); testes usam a nula ou um falso.
+// do sistema). Windows 10+: WindowsServiceAnnouncer (windns.h). Linux com avahi-client no build:
+// AvahiServiceAnnouncer; sem ele, a NullServiceAnnouncer (o app acha o Take pelo QR ou pelo
+// endereço digitado). Os de Windows e Linux ainda não foram compilados nem testados. Testes usam
+// a nula ou um falso.
 class ServiceAnnouncer
 {
 public:
@@ -66,7 +68,8 @@ public:
     bool announcing() const override { return false; }
 };
 
-// O do sistema: Bonjour no macOS; a nula nas outras plataformas.
+// O do sistema: Bonjour no macOS, DnsServiceRegister no Windows, Avahi no Linux (se o build achou
+// o avahi-client); a nula nas outras.
 std::unique_ptr<ServiceAnnouncer> makeSystemServiceAnnouncer();
 
 } // namespace take

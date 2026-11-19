@@ -33,14 +33,18 @@ struct ApiResult
     bool ok = true;
     QString error; // texto para o operador de quem integra, em pt-BR (tr)
     QString code;
+    // Dados de uma função que responde algo (HymnSearch: {"results": [...]}): vão na resposta
+    // ao lado de "ok" (no HTTP, no JSON da resposta; no WebSocket, no "result").
+    QJsonObject fields = {};
 
     static ApiResult success() { return {}; }
+    static ApiResult success(const QJsonObject &fields) { return {true, {}, {}, fields}; }
     static ApiResult failure(const QString &error) { return {false, error, {}}; }
     // O token não tem a permissão (HTTP 403; no WebSocket, code "forbidden").
     static ApiResult forbidden(const QString &error) { return {false, error, ForbiddenCode}; }
     static ApiResult notAvailable(const QString &error) { return {false, error, NotAvailableCode}; }
     bool isForbidden() const { return code == ForbiddenCode; }
-    // {ok, error?, code?}
+    // {ok, error?, code?, ...fields}
     QJsonObject toJson() const;
 };
 

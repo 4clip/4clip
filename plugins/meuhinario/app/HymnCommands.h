@@ -10,9 +10,10 @@ namespace take::meuhinario {
 
 class PresentationHub;
 
-// As ações do Meu Hinário que pedem parâmetros (Actions::Stanza, Open, QueueAdd), vindas da API
-// do Take por TakePlugin::runActionWith. Só traduzem os parâmetros (texto) para o que o hub e o
-// cache já fazem: ir à estrofe N, apresentar um hino, pôr na fila.
+// As ações do Meu Hinário que pedem parâmetros (Actions::Stanza, Open, QueueAdd, QueueRemove,
+// QueueMove), vindas da API do Take por TakePlugin::runActionWith. Só traduzem os parâmetros
+// (texto) para o que o hub e o cache já fazem: ir à estrofe N, apresentar um hino, pôr na fila,
+// tirar da fila (o hino atual não sai), mudar a ordem da fila.
 //
 // Agem na apresentação do `input` pedido; sem input, na principal (a da janela Hinário e do
 // state da API), para o app ver mudar o que ele mostra. O hino é procurado pelo número no
@@ -24,8 +25,8 @@ class HymnCommands
 public:
     HymnCommands(PresentationHub *hub, const LibraryStore *store);
 
-    // false: ação desconhecida, parâmetro inválido, hino ou estrofe que não existe, nenhum input
-    // Hinário no preset.
+    // false: ação desconhecida, parâmetro inválido, hino, estrofe ou posição da fila que não
+    // existe, nenhum input Hinário no preset.
     bool run(const QString &actionId, InputId input, const QVariantMap &params);
     // Se a ação é uma destas (as outras ignoram parâmetros e vão ao PresentationHub).
     static bool handles(const QString &actionId);
@@ -37,7 +38,7 @@ private:
     bool open(InputId input, const QVariantMap &params);
     bool enqueue(InputId input, const QVariantMap &params);
     InputId targetOf(InputId input) const;
-    QList<int> hymnalIdsMatching(const QString &hymnal) const;
+    QString presentationOf(InputId input) const;
 
     PresentationHub *m_hub = nullptr;
     const LibraryStore *m_store = nullptr;

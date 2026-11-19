@@ -2,8 +2,12 @@
 
 #include <QtGlobal>
 
-#ifdef Q_OS_MACOS
+#if defined(Q_OS_MACOS)
 #include "MacServiceAnnouncer.h"
+#elif defined(Q_OS_WIN)
+#include "WindowsServiceAnnouncer.h"
+#elif defined(TAKE_HAS_AVAHI)
+#include "AvahiServiceAnnouncer.h"
 #endif
 
 namespace take {
@@ -29,8 +33,12 @@ QByteArray ServiceAnnouncement::txtRecord() const
 
 std::unique_ptr<ServiceAnnouncer> makeSystemServiceAnnouncer()
 {
-#ifdef Q_OS_MACOS
+#if defined(Q_OS_MACOS)
     return std::make_unique<MacServiceAnnouncer>();
+#elif defined(Q_OS_WIN)
+    return std::make_unique<WindowsServiceAnnouncer>();
+#elif defined(TAKE_HAS_AVAHI)
+    return std::make_unique<AvahiServiceAnnouncer>();
 #else
     return std::make_unique<NullServiceAnnouncer>();
 #endif

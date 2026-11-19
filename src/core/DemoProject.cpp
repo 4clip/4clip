@@ -48,7 +48,7 @@ AudioMixes::Mask masterAnd(std::initializer_list<int> buses)
 Project makeDemoProject()
 {
     Project project;
-    project.name = u8("Culto de domingo");
+    project.name = u8("Evento de domingo");
     project.format = {1920, 1080, 30.0};
 
     project.groups = {

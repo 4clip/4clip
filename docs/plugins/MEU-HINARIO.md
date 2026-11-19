@@ -66,11 +66,26 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   | `meuhinario.stanza` (`value`) | só API: estrofe N (1 = primeira, sem contar o refrão) ou `chorus`; mostra a letra |
   | `meuhinario.open` (`number`, `hymnal`) | só API: apresenta o hino pelo número (como "Apresentar" na janela) |
   | `meuhinario.queueAdd` (`number`, `hymnal`) | só API: põe o hino no fim da fila |
+  | `meuhinario.queueRemove` (`index`) | só API: tira da fila a posição `index` (0 = a primeira); o hino aberto não sai |
+  | `meuhinario.queueMove` (`from`, `to`) | só API: leva o hino da posição `from` para a `to` (mesma posição, dentro da fila: dá certo sem mudar nada) |
 
-  As três últimas pedem parâmetros (`HymnCommands`): o hino é procurado pelo número no cache
-  deste computador (sem internet), no hinário pedido (nome, título ou id) ou, sem ele, no do hino
-  atual e depois no primeiro do repertório que tem o número. Na API do Take viram `HymnStanza`,
-  `HymnOpen`, `HymnQueueAdd` (ver [API.md](../API.md#hinário-meu-hinário)).
+  As cinco últimas pedem parâmetros (`HymnCommands`): o hino é procurado pelo número no cache
+  deste computador (sem internet), no hinário pedido (nome, título ou id, `HymnalFilter`) ou, sem
+  ele, no do hino atual e depois no primeiro do repertório que tem o número; a posição da fila é
+  a do `state.hymnal.queue` da apresentação (`PresentationHub::removeFromQueueIn`/`moveInQueueIn`).
+  Na API do Take viram `HymnStanza`, `HymnOpen`, `HymnQueueAdd`, `HymnQueueRemove`,
+  `HymnQueueMove` (ver [API.md](../API.md#hinário-meu-hinário)).
+- **Consulta `meuhinario.search`** (só API, função `HymnSearch`; não é ação, não muda nada): o
+  plugin responde por `TakePlugin::query` com `{"results": [{"hymnal", "number", "title"}]}`.
+  Parâmetros (texto): `query`, `hymnal` (opcional, como acima), `limit` (padrão 20, máximo 50).
+  `HymnTitleSearch` procura no mesmo cache do `HymnOpen` (`LibraryStore::allHymns`), sem
+  diferenciar maiúsculas nem acentos (`HymnSearch::normalize`), por trecho do título e pelo
+  número. Ordem: número igual, título que começa com o texto, título que contém o texto, número
+  que começa com os dígitos; empate na ordem do repertório. O plugin corta o `limit` em 50. O
+  índice (títulos já normalizados, sem as letras) fica em memória e só é refeito quando
+  `LibraryStore::revision()` muda (toda gravação de hinários, pacotes ou hinos avulsos), para a
+  busca a cada tecla não reler os pacotes do disco. Formato da resposta na API em
+  [API.md](../API.md#hinário-meu-hinário).
 
   → / ← de fábrica já chamam próxima/anterior quando o input no ar é Hinário.
   "Apresentar" **não corta**: só muda o conteúdo do input; quem põe no ar é o switcher.
@@ -220,6 +235,10 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
 - `LibrarySync` com rede falsa: primeira carga, incremental, configuração removida, token
   expirado, sem internet.
 - Plugin no `FakePlugin`/host: ações chegam ao input certo; input de outro tipo é recusado.
+- `HymnCommands` (`tst_mh_commands`): estrofe, abrir e pôr na fila pelo número, tirar e mover
+  na fila (posições inválidas e o hino aberto recusados, o state acompanha), a consulta de busca.
+- `HymnTitleSearch` (`tst_mh_titlesearch`): sem acento nem maiúsculas, ordem (número, começa,
+  contém, prefixo do número), hinário, limite e o padrão/máximo do `limit`.
 
 ## Etapas
 

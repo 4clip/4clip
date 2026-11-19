@@ -747,6 +747,8 @@ qt_add_qml_module(takeui
         src/api/ApiPluginFunctions.h
         src/api/ApiProtocol.cpp
         src/api/ApiProtocol.h
+        src/api/ApiQueuePositions.cpp
+        src/api/ApiQueuePositions.h
         src/api/ApiServer.cpp
         src/api/ApiServer.h
         src/api/ApiSnapshots.cpp
@@ -898,6 +900,32 @@ if(APPLE)
     # vem na libSystem.
     target_link_libraries(takeui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit"
                                         "-framework CoreMIDI" "-framework SystemConfiguration")
+endif()
+
+# Anúncio mDNS fora do macOS (ServiceAnnouncer). Ainda não compilados nem testados: o
+# desenvolvimento é no macOS. Windows 10+: mDNS do próprio sistema (windns.h, dnsapi).
+if(WIN32)
+    target_sources(takeui PRIVATE src/platform/WindowsServiceAnnouncer.cpp src/platform/WindowsServiceAnnouncer.h)
+    target_link_libraries(takeui PUBLIC dnsapi)
+endif()
+# Linux: Avahi (avahi-client pelo pkg-config); sem ele, o Take não se anuncia (o app acha pelo QR).
+if(UNIX AND NOT APPLE)
+    option(TAKE_WITH_AVAHI "Anunciar o Take na rede local pelo Avahi (precisa de avahi-client)" ON)
+    if(TAKE_WITH_AVAHI)
+        find_package(PkgConfig QUIET)
+        if(PkgConfig_FOUND)
+            # avahi-common traz avahi_threaded_poll_*, avahi_strerror e avahi_string_list_*: o
+            # avahi-client.pc só lista -lavahi-client, e o linker do Debian não puxa a outra.
+            pkg_check_modules(AVAHI_CLIENT QUIET IMPORTED_TARGET avahi-client avahi-common)
+        endif()
+    endif()
+    if(TAKE_WITH_AVAHI AND AVAHI_CLIENT_FOUND)
+        target_sources(takeui PRIVATE src/platform/AvahiServiceAnnouncer.cpp src/platform/AvahiServiceAnnouncer.h)
+        target_link_libraries(takeui PUBLIC PkgConfig::AVAHI_CLIENT)
+        target_compile_definitions(takeui PRIVATE TAKE_HAS_AVAHI)
+    else()
+        message(STATUS "Sem avahi-client: o Take não se anuncia por mDNS no Linux (o app acha pelo QR)")
+    endif()
 endif()
 
 take_set_compiler_options(takeui)

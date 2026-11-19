@@ -196,16 +196,33 @@ void PresentationHub::enqueueIn(const QString &presentation, int hymnId)
 
 void PresentationHub::moveInQueue(int from, int to)
 {
-    const QString presentation = mainPresentation();
-    if (!presentation.isEmpty() && m_presentations[presentation].move(from, to))
-        commit(presentation);
+    moveInQueueIn(mainPresentation(), from, to);
 }
 
 void PresentationHub::removeFromQueue(int index)
 {
-    const QString presentation = mainPresentation();
-    if (!presentation.isEmpty() && m_presentations[presentation].remove(index))
-        commit(presentation);
+    removeFromQueueIn(mainPresentation(), index);
+}
+
+bool PresentationHub::removeFromQueueIn(const QString &presentation, int index)
+{
+    if (presentation.isEmpty() || !m_presentations.contains(presentation) || !m_presentations[presentation].remove(index))
+        return false;
+    commit(presentation);
+    return true;
+}
+
+bool PresentationHub::moveInQueueIn(const QString &presentation, int from, int to)
+{
+    if (presentation.isEmpty() || !m_presentations.contains(presentation))
+        return false;
+    Presentation &show = m_presentations[presentation];
+    if (from == to)
+        return from >= 0 && from < show.queue().size();
+    if (!show.move(from, to))
+        return false;
+    commit(presentation);
+    return true;
 }
 
 InputId PresentationHub::targetOf(InputId input) const

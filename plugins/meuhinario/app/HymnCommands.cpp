@@ -1,6 +1,7 @@
 #include "HymnCommands.h"
 
 #include "Actions.h"
+#include "HymnalFilter.h"
 #include "PresentationHub.h"
 #include "StanzaPosition.h"
 
@@ -13,6 +14,14 @@ namespace {
 QString param(const QVariantMap &params, const QString &key)
 {
     return params.value(key).toString().trimmed();
+}
+
+// Posição na fila (0 = o primeiro); -1 se não é um número inteiro ≥ 0.
+int indexParam(const QVariantMap &params, const QString &key)
+{
+    bool ok = false;
+    const int index = param(params, key).toInt(&ok);
+    return ok && index >= 0 ? index : -1;
 }
 
 } // namespace
@@ -32,12 +41,19 @@ bool HymnCommands::run(const QString &actionId, InputId input, const QVariantMap
         return open(input, params);
     if (actionId == Actions::QueueAdd)
         return enqueue(input, params);
+    if (actionId == Actions::QueueRemove)
+        return m_hub->removeFromQueueIn(presentationOf(input), indexParam(params, Actions::IndexParam));
+    if (actionId == Actions::QueueMove)
+        return m_hub->moveInQueueIn(presentationOf(input), indexParam(params, Actions::FromParam),
+                                    indexParam(params, Actions::ToParam));
     return false;
 }
 
 bool HymnCommands::handles(const QString &actionId)
 {
-    return actionId == Actions::Stanza || actionId == Actions::Open || actionId == Actions::QueueAdd;
+    static const QStringList withParameters{Actions::Stanza, Actions::Open, Actions::QueueAdd, Actions::QueueRemove,
+                                            Actions::QueueMove};
+    return withParameters.contains(actionId);
 }
 
 // "2" = a 2ª estrofe; "chorus" = o primeiro refrão. Na apresentação do input pedido (ou na
@@ -87,6 +103,13 @@ InputId HymnCommands::targetOf(InputId input) const
     return input != NoInput ? m_hub->targetOf(input) : m_hub->mainInput();
 }
 
+// Vazio se o input não é Hinário ou se o preset não tem nenhum.
+QString HymnCommands::presentationOf(InputId input) const
+{
+    const InputId target = targetOf(input);
+    return target == NoInput ? QString() : m_hub->presentationOf(target);
+}
+
 int HymnCommands::findHymn(const QString &number, const QString &hymnal) const
 {
     bool ok = false;
@@ -95,32 +118,14 @@ int HymnCommands::findHymn(const QString &number, const QString &hymnal) const
         return 0;
     QList<Hymn> found = m_store->allHymns(); // na ordem do repertório; "015" vale 15
     found.removeIf([wanted](const Hymn &hymn) { return hymn.number != wanted; });
-    if (!hymnal.isEmpty()) {
-        const QList<int> ids = hymnalIdsMatching(hymnal);
-        found.removeIf([&](const Hymn &hymn) {
-            return !ids.contains(hymn.hymnalId) && hymn.hymnalName.compare(hymnal, Qt::CaseInsensitive) != 0;
-        });
-    }
+    const HymnalFilter filter(hymnal, m_store->hymnals());
+    found.removeIf([&filter](const Hymn &hymn) { return !filter.accepts(hymn); });
     const QString currentHymnal = m_hub->current().value(QStringLiteral("hymnalName")).toString();
     const auto sameHymnal = std::find_if(found.cbegin(), found.cend(),
                                          [&](const Hymn &hymn) { return hymn.hymnalName == currentHymnal; });
     if (hymnal.isEmpty() && sameHymnal != found.cend())
         return sameHymnal->id;
     return found.isEmpty() ? 0 : found.constFirst().id;
-}
-
-QList<int> HymnCommands::hymnalIdsMatching(const QString &hymnal) const
-{
-    bool isId = false;
-    const int id = hymnal.toInt(&isId);
-    if (isId)
-        return {id};
-    QList<int> ids;
-    for (const Hymnal &each : m_store->hymnals()) {
-        if (each.name.compare(hymnal, Qt::CaseInsensitive) == 0 || each.title.compare(hymnal, Qt::CaseInsensitive) == 0)
-            ids.append(each.id);
-    }
-    return ids;
 }
 
 } // namespace take::meuhinario

@@ -162,6 +162,14 @@ ar"** (o input de plugin no program ou, se não houver, no preview).
   aparelho, pode disparar a ação. O plugin marca só o que faz sentido de longe (o Meu Hinário
   libera tudo menos `openWindow`). Os plugins instalados ainda não mandam esse campo pela ponte,
   então as ações deles ficam fora da API.
+- **Consultas (só API):** `TakePlugin::query(id, params) -> std::optional<QVariantMap>` responde
+  a uma pergunta sem mudar nada (ex.: `meuhinario.search`, a função `HymnSearch`). Valores dos
+  parâmetros sempre texto; o padrão devolve `nullopt` ("não conheço"), então foi acrescentado sem
+  mudar `ApiVersion`. `PluginRegistry::query` pergunta aos plugins ativos e fica com a primeira
+  resposta; nenhuma = a função responde `not_available`. Consulta não é ação: não aparece em
+  `PluginAction`, atalhos nem gatilhos. Os campos da resposta vão ao lado de `ok` no resultado
+  da função (`ApiResult::fields`), no WebSocket e no HTTP. Os plugins instalados (processo
+  separado) ainda não respondem consultas pela ponte: ficam no padrão `nullopt`.
 
 ### Estado público (API)
 

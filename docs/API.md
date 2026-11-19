@@ -156,8 +156,12 @@ para o app achar o computador sem digitar IP:
   de novo a cada 5 s enquanto o WebSocket estiver ligado.
 - **Nome do computador:** no macOS, o nome de Ajustes › Geral › Sobre ("MacBook da mídia",
   o mesmo do Finder e do AirDrop); nas outras plataformas, o nome de rede da máquina.
-- **Plataformas:** o anúncio existe no macOS (Bonjour do sistema). No Windows e no Linux ainda
-  não: o app acha o Take pelo QR ou pelo endereço digitado.
+- **Plataformas:** macOS (Bonjour do sistema); Windows 10 ou mais novo (mDNS do próprio
+  Windows, `DnsServiceRegister`, sem instalar o Bonjour); Linux com o `avahi-daemon` rodando, se
+  o Take foi compilado com o `avahi-client` (sem ele, ou com `-DTAKE_WITH_AVAHI=OFF`, não há
+  anúncio). Onde não há anúncio, o app acha o Take pelo QR ou pelo endereço digitado. **As versões
+  de Windows e Linux ainda não foram compiladas nem testadas.** No Linux, nome repetido na rede
+  vira "Nome #2" (regra do Avahi) em vez de " (2)".
 
 ```bash
 dns-sd -B _take._tcp            # lista os Takes da rede
@@ -580,7 +584,8 @@ API. Todas exigem a permissão `audio`.
 ### Hinário (Meu Hinário)
 
 Controle do plugin **Meu Hinário** (Configurações › Plugins), o mesmo da aba Hinário e da janela
-Hinário. Todas exigem a permissão `inputs`. Com o plugin desativado, respondem `not_available`.
+Hinário. Todas exigem a permissão `inputs`, menos `HymnSearch` (só lê: permissão `read`). Com o
+plugin desativado, respondem `not_available`.
 
 | Função | Parâmetros | O que faz |
 |---|---|---|
@@ -591,8 +596,66 @@ Hinário. Todas exigem a permissão `inputs`. Com o plugin desativado, respondem
 | `HymnOpen` | `number`, `hymnal` (opcional), `input` (opcional) | Abre o hino na apresentação principal (primeira tela, letra visível) e o põe na fila, como "Apresentar" na janela Hinário. |
 | `HymnQueueAdd` | `number`, `hymnal` (opcional), `input` (opcional) | Põe o hino no fim da fila (já estando nela, nada muda e dá certo). |
 | `HymnQueueNext` / `HymnQueuePrevious` | `input` (opcional) | Próximo / anterior hino da fila, na primeira tela. Sem próximo, falha. |
+| `HymnQueueRemove` | `index`, `input` (opcional) | Tira da fila o hino da posição `index` (0 = o primeiro, na ordem do `state.hymnal.queue`). O hino aberto (`current: true`) não sai: abra outro antes. |
+| `HymnQueueMove` | `from`, `to`, `input` (opcional) | Leva o hino da posição `from` para a posição `to` (os outros andam uma casa). `from` igual a `to` dá certo sem mudar nada. |
+| `HymnSearch` | `query`, `hymnal` (opcional), `limit` (opcional, padrão 20, máximo 50) | Procura hinos pelo título ou pelo número e devolve a lista (ver abaixo). Não muda nada. |
 
-- **A fila** (listar) vem no [`state`](#3-pedir-o-estado), em `hymnal.queue`, e muda pelo evento `hymnal`.
+**`HymnSearch`** procura no mesmo Meu Hinário deste computador que o `HymnOpen` usa (sem
+internet), sem diferenciar maiúsculas nem acentos (`graca` acha "Graça"): por trecho do título e
+pelo número (`015` é 15). Ordem: número igual ao pedido, título que começa com o texto, título que
+contém o texto, número que começa com os dígitos (`12` acha também o 120); empate fica na ordem
+do repertório (hinário, número). `hymnal` filtra como no `HymnOpen`. `limit` acima de 50 vale 50;
+`limit` que não é um número inteiro ≥ 1 falha (`O parâmetro limit tem que ser um número inteiro a
+partir de 1.`). Sem `query`, falha (`Esta função precisa do parâmetro query.`). O Take guarda em
+memória o índice dos títulos e só relê o disco quando o cache do Meu Hinário muda, então dá para
+buscar a cada tecla. A resposta traz `results`
+(lista vazia quando nada casa), ao lado de `ok`: no WebSocket, dentro do `result`; no HTTP, no
+JSON da resposta. Cada item tem os dados para abrir o hino com `HymnOpen` ou pô-lo na fila com
+`HymnQueueAdd`:
+
+| Campo | |
+|---|---|
+| `hymnal` | nome do hinário (o mesmo de `state.hymnal.hymnal`; serve de `hymnal` no `HymnOpen`) |
+| `number` | número do hino no hinário |
+| `title` | título |
+
+```json
+{"type": "function", "id": "12", "name": "HymnSearch", "params": {"query": "graca", "limit": 5}}
+{"type": "result", "id": "12", "ok": true, "results": [
+  {"hymnal": "Harpa Cristã", "number": 12, "title": "Graça Excelsa"},
+  {"hymnal": "Harpa Cristã", "number": 1, "title": "Chuvas de Graça"}
+]}
+```
+
+```bash
+curl -H "Authorization: Bearer stk_..." "http://192.168.0.10:4601/api/v1/function?name=HymnSearch&query=gra%C3%A7a"
+# {"ok": true, "results": [{"hymnal": "Harpa Cristã", "number": 12, "title": "Graça Excelsa"}, ...]}
+```
+
+**Posições da fila** (`index`, `from`, `to`): número inteiro a partir de 0, na ordem do
+`state.hymnal.queue`. Sem `input` (ou com `input` vazio, ou com o mesmo input de
+`state.hymnal.input`), a função age na fila do `state.hymnal` e o Take confere a posição antes,
+com o motivo no erro:
+
+| Caso | `error` |
+|---|---|
+| não é número inteiro ≥ 0 | `O parâmetro index tem que ser uma posição da fila: um número inteiro a partir de 0.` |
+| fora da fila | `A posição 5 não existe: a fila do Hinário tem 2 hinos (posições 0 a 1).` (fila vazia: `… a fila do Hinário está vazia.`) |
+
+O hino aberto (`current: true`) não sai da fila: essa regra é do plugin, que recusa o pedido com
+`Não foi possível tirar da fila a posição 0: ela não existe ou é o hino aberto.` Com `input` de
+outra apresentação, o Take só confere o formato, e o plugin recusa a posição que não existe com a
+mesma mensagem, ou, no `HymnQueueMove`, com `Não foi possível mover o hino da posição 2 para a 9:
+uma das duas não existe na fila.` Depois de tirar ou mover,
+o `state.hymnal.queue` muda e sai o evento `hymnal`.
+
+```json
+{"type": "function", "id": "13", "name": "HymnQueueMove", "params": {"from": 2, "to": 0}}
+{"type": "function", "id": "14", "name": "HymnQueueRemove", "params": {"index": 1}}
+```
+
+- **A fila** (listar) vem no [`state`](#3-pedir-o-estado), em `hymnal.queue`, e muda pelo evento
+  `hymnal`; pôr, tirar e reordenar: `HymnQueueAdd`, `HymnQueueRemove`, `HymnQueueMove`.
 - **`input`**: o input Hinário (como no [parâmetro `input`](#o-parâmetro-input)); sem ele, o
   do `state.hymnal` (`hymnal.input`, a apresentação principal), para a função mexer no que o
   app está mostrando; sem `state.hymnal`, o Hinário que está no ar. Um input que não é Hinário
@@ -640,7 +703,9 @@ GET /api/v1/function?name=PluginAction&action=meuhinario.stanza&value=chorus
 
 Ações do Meu Hinário: `meuhinario.next`, `.previous`, `.first`, `.present`, `.stop`, `.toggle`,
 `.nextHymn`, `.previousHymn` (sem parâmetros) e, só pela API, `.stanza` (`value`), `.open` e
-`.queueAdd` (`number`, `hymnal`). `.openWindow` existe para atalhos e gatilhos, mas não pela API.
+`.queueAdd` (`number`, `hymnal`), `.queueRemove` (`index`) e `.queueMove` (`from`, `to`).
+`.openWindow` existe para atalhos e gatilhos, mas não pela API. A busca não é uma ação (não muda
+nada): só pela função `HymnSearch`.
 
 `StartMultiCorder` e `StopMultiCorder` têm os nomes das funções do vMix. O vMix não tem um
 "salvar replay" de um passo só (lá se marca entrada e saída e se exporta), então `SaveReplay` é
@@ -704,9 +769,9 @@ por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
 
 - Abrir pelo link um preset que não está nos recentes, e outros comandos (`take://plugin/<id>`).
 
-- Anúncio mDNS no Windows e no Linux (hoje só no macOS).
-- Buscar hino pela API por título ou na internet (hoje: número de um hino que já está no
-  computador), tirar ou reordenar a fila pela API.
+- Buscar hino na internet pela API (hoje: `HymnSearch` no que já está no computador).
+- Anúncio mDNS no Windows e no Linux conferido em máquina de verdade (escrito, ainda não
+  compilado nem testado).
 - Volume por bus, fade de volume e envio dos inputs da grade aos buses (hoje só os canais do mixer).
 - `NextItem`/`PreviousItem` em inputs de plugin (para o Meu Hinário, use `HymnNext`/`HymnPrevious`).
 

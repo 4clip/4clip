@@ -6,6 +6,7 @@
 #include "HymnCommands.h"
 #include "HymnEvents.h"
 #include "HymnSource.h"
+#include "HymnTitleSearch.h"
 #include "LibraryStore.h"
 #include "MeuHinarioClient.h"
 #include "NetworkTransport.h"
@@ -76,6 +77,7 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
     QObject::connect(m_account, &AccountService::libraryChanged, m_hub, &PresentationHub::redrawAll);
     QObject::connect(m_account, &AccountService::libraryChanged, m_browser, &HymnBrowser::refresh);
     m_commands = std::make_unique<HymnCommands>(m_hub, m_store.get());
+    m_search = std::make_unique<HymnTitleSearch>(m_store.get());
     host.registerController(new MeuHinarioController(m_account, m_browser, m_hub, root));
     registerAll();
     m_account->sync();
@@ -84,6 +86,7 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
 void MeuHinarioPlugin::deactivate()
 {
     m_commands.reset();
+    m_search.reset();
     m_root.reset(); // apaga conta, busca, apresentações (os QPointer viram nulos)
     m_store.reset();
     m_host = nullptr;
@@ -106,6 +109,13 @@ bool MeuHinarioPlugin::runActionWith(const QString &actionId, InputId input, con
     if (params.isEmpty() || !HymnCommands::handles(actionId))
         return runAction(actionId, input);
     return m_commands && m_commands->run(actionId, input, params);
+}
+
+std::optional<QVariantMap> MeuHinarioPlugin::query(const QString &queryId, const QVariantMap &params)
+{
+    if (queryId != Actions::Search || !m_search)
+        return std::nullopt;
+    return QVariantMap{{QStringLiteral("results"), m_search->find(HymnTitleSearch::requestFrom(params))}};
 }
 
 void MeuHinarioPlugin::retranslate()
@@ -163,6 +173,9 @@ void MeuHinarioPlugin::registerApiActions()
         {Actions::NumberParam, Actions::HymnalParam});
     add(Actions::QueueAdd, translated(QT_TRANSLATE_NOOP("MeuHinario", "Pôr hino na fila")),
         {Actions::NumberParam, Actions::HymnalParam});
+    add(Actions::QueueRemove, translated(QT_TRANSLATE_NOOP("MeuHinario", "Tirar hino da fila")), {Actions::IndexParam});
+    add(Actions::QueueMove, translated(QT_TRANSLATE_NOOP("MeuHinario", "Mudar a ordem da fila")),
+        {Actions::FromParam, Actions::ToParam});
 }
 
 } // namespace take::meuhinario

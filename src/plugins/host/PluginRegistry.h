@@ -97,6 +97,8 @@ public:
     // A ação de um plugin ativo (parâmetros, remote); nullopt se não há.
     std::optional<plugin::Action> action(const QString &actionId) const;
     bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params);
+    // Consulta (TakePlugin::query) ao primeiro plugin ativo que a conhece; nullopt se nenhum.
+    std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params);
     // Estados públicos dos plugins ativos (PluginHost::publishState), por chave: {"hymnal": {...}}.
     // Chave repetida entre plugins: vale a do primeiro da lista.
     QJsonObject apiStates() const;
