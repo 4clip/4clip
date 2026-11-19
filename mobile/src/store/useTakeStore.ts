@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import * as Device from 'expo-device';
-import { TakeClient, type CallResult, type TakeSocket } from '../api/TakeClient';
+import { TakeClient, type CallResult, type TakeClientOptions, type TakeSocket } from '../api/TakeClient';
 import { emptyTakeState } from '../api/reducer';
 import type { ConnectionStatus, Permission, TakeState, TakeTarget } from '../api/protocol';
 import { createDiscovery, type DiscoveredTake, type Discovery } from '../discovery/Discovery';
@@ -13,6 +13,7 @@ import {
   saveToken,
   type KnownTake,
 } from '../storage/takeStorage';
+import { ptBR } from '../i18n/pt-BR';
 
 type Toast = { id: number; message: string } | null;
 
@@ -49,6 +50,27 @@ let toastTimer: ReturnType<typeof setTimeout> | null = null;
 let toastSequence = 0;
 let initialized = false;
 
+export interface TakeStoreStorage {
+  getToken: typeof getToken;
+  saveToken: typeof saveToken;
+  clearToken: typeof clearToken;
+  getKnownTakes: typeof getKnownTakes;
+  rememberTake: typeof rememberTake;
+}
+
+export interface TakeStoreDependencies {
+  createClient: (options: TakeClientOptions) => TakeClient;
+  storage: TakeStoreStorage;
+  createDiscovery: () => Discovery;
+}
+
+const defaultDependencies: TakeStoreDependencies = {
+  createClient: (options) => new TakeClient(options),
+  storage: { getToken, saveToken, clearToken, getKnownTakes, rememberTake },
+  createDiscovery,
+};
+let dependencies = defaultDependencies;
+
 function setToast(message: string): void {
   toastSequence += 1;
   useTakeStore.setState({ toast: { id: toastSequence, message } });
@@ -76,7 +98,7 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
   initialize: async () => {
     if (initialized) return;
     initialized = true;
-    const knownTakes = await getKnownTakes();
+    const knownTakes = await dependencies.storage.getKnownTakes();
     set({ knownTakes });
     get().startDiscovery();
   },
@@ -92,28 +114,28 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
       errorCode: null,
       errorMessage: null,
     });
-    const currentClient = new TakeClient({
+    const currentClient = dependencies.createClient({
       createSocket: socketFactory,
-      storage: { getToken, saveToken, clearToken },
+      storage: dependencies.storage,
       clientName: get().clientName,
     });
     client = currentClient;
-    currentClient.on('status', (status) => set({ status }));
-    currentClient.on('permissions', (permissions) => set({ permissions }));
-    currentClient.on('state', (state) => set({ state }));
-    currentClient.on('latency', (latencyMs) => set({ latencyMs }));
-    currentClient.on('error', ({ code, message }) => set({ errorCode: code, errorMessage: message }));
-    currentClient.on('log', (message) => console.warn(message));
+    currentClient.on('status', (status) => { if (client === currentClient) set({ status }) });
+    currentClient.on('permissions', (permissions) => { if (client === currentClient) set({ permissions }) });
+    currentClient.on('state', (state) => { if (client === currentClient) set({ state }) });
+    currentClient.on('latency', (latencyMs) => { if (client === currentClient) set({ latencyMs }) });
+    currentClient.on('error', ({ code, message }) => { if (client === currentClient) set({ errorCode: code, errorMessage: message }) });
+    currentClient.on('log', (message) => { if (client === currentClient) console.warn(message) });
     currentClient.on('status', (status) => {
-      if (status !== 'connected') return;
+      if (status !== 'connected' || client !== currentClient) return;
       const current = get().target;
       if (!current) return;
-      void rememberTake({
+      void dependencies.storage.rememberTake({
         host: current.host,
         port: current.port,
         name: current.name || current.host,
         lastUsed: Date.now(),
-      }).then((known) => set({ knownTakes: known }));
+      }).then((known) => { if (client === currentClient) set({ knownTakes: known }) });
     });
     await currentClient.connect(target);
   },
@@ -143,7 +165,7 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
   resumeFromBackground: async () => client?.resumeFromBackground(),
 
   startDiscovery: () => {
-    if (!discovery) discovery = createDiscovery();
+    if (!discovery) discovery = dependencies.createDiscovery();
     discovery.start((discoveredTakes) => set({ discoveredTakes }), (error) => console.warn(error.message));
   },
 
@@ -161,7 +183,7 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
     if (!client) throw new Error('O Take está desconectado.');
     const result = await client.call(name, params);
     if (!result.ok) {
-      const message = result.error || (result.code === 'forbidden' ? 'Este token não tem permissão.' : 'Não foi possível concluir a ação.');
+      const message = result.error || (result.code === 'forbidden' ? ptBR.common.forbidden : ptBR.common.actionFailed);
       setToast(message);
     }
     return result;
@@ -182,4 +204,12 @@ export function clearTakeClientForTests(): void {
   initialized = false;
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = null;
+}
+
+export function configureTakeStoreDependencies(overrides: Partial<TakeStoreDependencies>): void {
+  dependencies = { ...dependencies, ...overrides };
+}
+
+export function resetTakeStoreDependencies(): void {
+  dependencies = defaultDependencies;
 }
