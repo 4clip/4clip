@@ -68,7 +68,7 @@ Item {
         verticalAlignment: TextInput.AlignVCenter
         color: Theme.text
         selectionColor: Theme.accent
-        selectedTextColor: "#FFFFFF"
+        selectedTextColor: Theme.textOnPrimary
         font.family: root.mono ? Theme.mono : Theme.sans
         font.pixelSize: root.pixelSize
         selectByMouse: true

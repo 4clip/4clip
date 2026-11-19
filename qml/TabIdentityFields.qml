@@ -112,7 +112,7 @@ ColumnLayout {
                     height: 36
                     radius: 18
                     color: modelData.color
-                    border.color: chosen ? "#FFFFFF" : "transparent"
+                    border.color: chosen ? Theme.swatchRing : "transparent"
                     border.width: 3
                     activeFocusOnTab: true
                     Accessible.role: Accessible.RadioButton

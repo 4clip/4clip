@@ -17,12 +17,12 @@ Item {
         width: remaining.implicitWidth + 10
         height: 18
         radius: 4
-        color: "#CC0B0C0F"
+        color: Theme.videoOverlay
         Text {
             id: remaining
             anchors.centerIn: parent
             text: info.status.remainingText ?? ""
-            color: info.status.playing === true ? Theme.text : Theme.textSecondary
+            color: info.status.playing === true ? Theme.videoLabel : Theme.videoTextSecondary
             font.family: Theme.mono
             font.pixelSize: 10
             font.weight: Font.DemiBold
@@ -35,7 +35,7 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         height: 3
-        color: "#99000000"
+        color: Theme.videoShade
         Rectangle {
             width: parent.width * Math.max(0, Math.min(1, info.status.progress ?? 0))
             height: parent.height

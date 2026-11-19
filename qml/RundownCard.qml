@@ -58,7 +58,7 @@ Rectangle {
             id: tagText
             anchors.centerIn: parent
             text: parent.label
-            color: "#FFFFFF"
+            color: Theme.textOnPrimary
             font.family: Theme.sans
             font.pixelSize: 9
             font.weight: Font.Bold
@@ -194,7 +194,7 @@ Rectangle {
                 width: durationEdit.implicitWidth + 8
                 height: 18
                 radius: 4
-                color: Theme.window
+                color: Theme.videoBackdrop
                 opacity: 0.9
 
                 RundownInlineEdit {
@@ -203,6 +203,7 @@ Rectangle {
                     anchors.leftMargin: 4
                     anchors.rightMargin: 4
                     text: card.duration
+                    color: Theme.videoLabel
                     mono: true
                     pixelSize: 10
                     // Mídia com duração conhecida manda; os outros itens têm duração prevista.

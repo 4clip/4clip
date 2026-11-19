@@ -13,7 +13,7 @@ TextField {
     color: Theme.text
     placeholderTextColor: Theme.textTertiary
     selectionColor: Theme.accent
-    selectedTextColor: "#FFFFFF"
+    selectedTextColor: Theme.textOnPrimary
     selectByMouse: true
     font.family: mono ? Theme.mono : Theme.sans
     font.pixelSize: 13

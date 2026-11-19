@@ -70,7 +70,7 @@ Rectangle {
                         subtitle: entry.modelData.available ? "" : qsTr("em breve")
                         fill: entry.current ? Theme.selected : "transparent"
                         stroke: entry.current ? Theme.accent : "transparent"
-                        ink: entry.current ? "#FFFFFF" : (entry.modelData.available ? Theme.textButton : Theme.textTertiary)
+                        ink: entry.current ? Theme.selectedText : (entry.modelData.available ? Theme.textButton : Theme.textTertiary)
                         onClicked: rail.kindChosen(entry.modelData.kind)
                     }
                 }
@@ -109,7 +109,7 @@ Rectangle {
                     subtitle: modelData.pluginName
                     fill: current ? Theme.selected : "transparent"
                     stroke: current ? Theme.accent : "transparent"
-                    ink: current ? "#FFFFFF" : Theme.textButton
+                    ink: current ? Theme.selectedText : Theme.textButton
                     onClicked: rail.pluginTypeChosen(modelData.plugin, modelData.typeId)
                 }
             }

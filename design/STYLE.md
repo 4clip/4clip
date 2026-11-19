@@ -74,6 +74,62 @@ class Component extends DCLogic {
 - Raios: janela 12px, cartão 9px, botão/campo 7–8px. Espaçamento: múltiplos de 4.
 - Sem gradientes decorativos, sem cartões com borda lateral colorida, sem emoji.
 
+## Temas: escuro e claro
+
+O mockup é desenhado no tema **escuro** (a paleta acima). O app também tem o tema **claro** e a opção
+**Do sistema** (segue o modo claro/escuro do macOS e troca junto com ele), escolhidos em
+Configurações › Geral › Tema. A escolha é deste computador (`App.preferences.theme`, chave
+`preferences/theme`) e vale na hora, sem reiniciar.
+
+- No QML, cor só por `Theme.<token>`. Os dois temas têm os mesmos tokens (`qml/Theme.qml`,
+  `darkPalette` e `lightPalette`); token novo entra nas duas paletas. Hex solto fora do Theme não
+  passa na revisão (`grep -rn "#[0-9A-Fa-f]\{6\}" qml/*.qml`).
+- **Vídeo continua escuro nos dois temas**: fundo de monitor, miniatura, multiview e saída em tela
+  cheia usam `Theme.video` (preto) e o que fica sobre o quadro usa `videoOverlay*` e `videoText`.
+- **Estados do switcher** mantêm o significado: program/ao vivo vermelho, preview verde, aviso
+  âmbar, perigo vermelho. No claro os tons são mais fechados para o texto passar no contraste.
+- Texto sobre `primary`, `accent` e etiquetas program/preview: `textOnPrimary` (branco nos dois).
+  Texto sobre `selected`: `selectedText`. Véu de hover: `hoverTint` com `opacity`.
+- Tokens de vídeo (`video`, `videoText`, `videoLabel`, `videoTextSecondary`, `videoOverlay`,
+  `videoFrame`, `videoAccent`…) são fixos: o que fica sobre o quadro nunca usa `text`, `window`
+  ou `accent` da interface, senão some no tema claro e a saída muda com o tema do operador.
+- Nome de token não pode começar com `on` + maiúscula (`onPrimary`): o QML lê como tratador
+  de sinal e a cor vira preta. Por isso `textOnPrimary`.
+
+### Paleta clara
+
+- Fundo da janela `#E9ECF1`; painel `#F6F7F9` (borda `#D3D8E0`); cartão e campo `#FFFFFF`
+  (borda do campo `#868D9A`); botão secundário `#EEF0F4`; moldura `#DFE3E9`.
+- Texto `#12151A`; secundário `#454C58`; terciário `#565D6A`; texto em botão `#262B33`.
+- Acento `#2563EB` (texto `#1D4ED8` / `#1E3A8A`); selecionado `#DCE6FB` com texto `#0F2A66`;
+  primário `#2563EB` com texto branco.
+- Program `#C81E1E` (etiqueta `#C8261B`), preview `#16A34A` (etiqueta `#15803D`), sucesso
+  `#166534`, aviso `#8A5A00` (texto `#734700`, faixa `#FEF3C7`), perigo texto `#A3211A` sobre
+  `#FDECEA`.
+
+### Contraste conferido (WCAG 2.1, texto ≥ 4,5:1; contorno de controle ≥ 3:1)
+
+Pior caso de cada texto entre janela, painel, cartão, campo, botão e moldura:
+
+| Token | Escuro | Claro |
+|---|---|---|
+| text | 13,13 | 14,20 |
+| textSecondary | 6,20 | 6,71 |
+| textTertiary | 4,28 (só ≥ 12 px, sobre botão) | 5,14 |
+| textButton | 10,10 | 11,05 |
+| accentText | 7,71 | 5,20 |
+| accentTextStrong | 10,16 | 8,04 |
+| success | 9,25 | 5,54 |
+| warning | 8,40 | 4,60 |
+| warningText | 10,52 | 6,20 |
+| dangerText | 9,49 | 5,84 |
+
+Pares específicos (claro): branco sobre primário 5,17; branco sobre etiqueta program 5,60 e
+preview 5,02; `selectedText` sobre `selected` 10,86; `liveText` sobre `dangerBg` 7,80;
+`warningText` sobre `warningBg` 7,17; `success` sobre `successBg` 6,10; `chipActiveText` sobre
+`chipActive` 8,04. Contornos (claro): borda do campo 3,34; interruptor desligado 3,11; preview
+sobre painel 3,07; program sobre painel 5,35. O escuro é o tema original, sem mudança de cor.
+
 ## Shells (cascas) padrão
 
 ### A) Diálogo "Adicionar input" — 1120×760

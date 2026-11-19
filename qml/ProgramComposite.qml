@@ -55,14 +55,14 @@ Item {
                 width: logoText.implicitWidth + parent.height * 0.06
                 height: parent.height * 0.08
                 radius: 4
-                color: "#CC0B0C0F"
-                border.color: "#55FFFFFF"
+                color: Theme.videoOverlay
+                border.color: Theme.videoOverlayBorder
 
                 Text {
                     id: logoText
                     anchors.centerIn: parent
                     text: qsTr("LOGO")
-                    color: "#FFFFFF"
+                    color: Theme.videoText
                     font.family: Theme.sans
                     font.pixelSize: Math.round(Math.max(7, root.height * 0.035))
                     font.weight: Font.Bold
@@ -80,8 +80,8 @@ Item {
                 width: parent.width * 0.42
                 height: parent.height * 0.14
                 radius: 3
-                color: "#E60B0C0F"
-                border.color: "#33FFFFFF"
+                color: Theme.videoOverlayStrong
+                border.color: Theme.videoOverlayBorderSoft
 
                 Rectangle {
                     id: tag
@@ -89,11 +89,11 @@ Item {
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
                     width: parent.height * 0.9
-                    color: Theme.accent
+                    color: Theme.videoAccent
                     Text {
                         anchors.centerIn: parent
                         text: qsTr("OV%1").arg(overlay.index + 1)
-                        color: "#FFFFFF"
+                        color: Theme.videoText
                         font.family: Theme.sans
                         font.pixelSize: Math.round(Math.max(6, root.height * 0.03))
                         font.weight: Font.Bold
@@ -111,7 +111,7 @@ Item {
                     Text {
                         width: parent.width
                         text: overlay.input ? (overlay.input.slideTitle || overlay.input.name) : ""
-                        color: "#FFFFFF"
+                        color: Theme.videoText
                         font.family: Theme.sans
                         font.pixelSize: Math.round(Math.max(7, root.height * 0.04))
                         font.weight: Font.Bold
@@ -120,7 +120,7 @@ Item {
                     Text {
                         width: parent.width
                         text: overlay.input ? (overlay.input.slideText || overlay.input.detail) : ""
-                        color: Theme.textButton
+                        color: Theme.videoTextSoft
                         font.family: Theme.sans
                         font.pixelSize: Math.round(Math.max(6, root.height * 0.032))
                         elide: Text.ElideRight
@@ -133,7 +133,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#000000"
+        color: Theme.video
         opacity: App.switcher.fadeToBlack ? 1.0 : 0.0
         Behavior on opacity { NumberAnimation { duration: 500; easing.type: Easing.InOutQuad } }
     }

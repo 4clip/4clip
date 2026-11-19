@@ -71,7 +71,7 @@ Rectangle {
                     text: cell.routed ? cell.modelData : ""
                     fill: !cell.routed ? Theme.field : (cell.index === 0 ? Theme.previewLabel : Theme.selected)
                     stroke: !cell.routed ? Theme.fieldBorder : (cell.index === 0 ? Theme.preview : Theme.accent)
-                    ink: Theme.text
+                    ink: cell.routed && cell.index === 0 ? Theme.textOnStrong : Theme.text
                     Accessible.name: cell.index === 0 ? qsTr("Enviar %1 para o Master").arg(row.name)
                                                       : qsTr("Enviar %1 para o bus %2").arg(row.name).arg(cell.modelData)
                     // A célula desligada não tem texto: o estado vai para o leitor de tela.

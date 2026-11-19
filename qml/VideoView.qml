@@ -27,7 +27,7 @@ Rectangle {
 
     readonly property bool hasSlide: !!input && input.slideTitle !== undefined && input.slideTitle.length > 0
 
-    color: hasSlide ? "#0F1A2E" : "#15171C"
+    color: hasSlide ? Theme.videoPlaceholderSlide : Theme.videoPlaceholder
     clip: true
 
     // Texto (título)
@@ -40,7 +40,7 @@ Rectangle {
         Text {
             width: parent.width
             text: root.hasSlide ? root.input.slideTitle : ""
-            color: Theme.textSecondary
+            color: Theme.videoTextSecondary
             font.family: Theme.sans
             font.pixelSize: Math.round(Math.max(7, root.height * 0.04))
             font.weight: Font.DemiBold
@@ -52,7 +52,7 @@ Rectangle {
         Text {
             width: parent.width
             text: root.hasSlide ? root.input.slideText : ""
-            color: "#FFFFFF"
+            color: Theme.videoText
             font.family: Theme.sans
             font.pixelSize: Math.round(Math.max(8, root.height * 0.075))
             font.weight: Font.DemiBold
@@ -75,7 +75,7 @@ Rectangle {
             height: width * 0.68
             radius: 3
             color: "transparent"
-            border.color: "#8A909B"
+            border.color: Theme.videoPlaceholderLine
             border.width: 1.5
 
             Rectangle {
@@ -84,7 +84,7 @@ Rectangle {
                 height: width
                 radius: width / 2
                 color: "transparent"
-                border.color: "#8A909B"
+                border.color: Theme.videoPlaceholderLine
                 border.width: 1.5
             }
         }
@@ -93,7 +93,7 @@ Rectangle {
             visible: !root.compact
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.input ? root.input.name : ""
-            color: Theme.textSecondary
+            color: Theme.videoTextSecondary
             font.family: Theme.sans
             font.pixelSize: Math.round(Math.max(10, root.height * 0.045))
         }
@@ -114,7 +114,7 @@ Rectangle {
         visible: root.input === null
         anchors.centerIn: parent
         text: qsTr("Sem input")
-        color: Theme.textTertiary
+        color: Theme.videoTextTertiary
         font.family: Theme.sans
         font.pixelSize: 12
     }

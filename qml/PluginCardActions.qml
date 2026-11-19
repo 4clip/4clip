@@ -39,13 +39,13 @@ Item {
         implicitWidth: statusText.implicitWidth + 12
         implicitHeight: 20
         radius: 4
-        color: "#CC0B0C0F"
+        color: Theme.videoOverlay
 
         Text {
             id: statusText
             anchors.centerIn: parent
             text: controls.info.active ? controls.status : qsTr("Plugin desativado")
-            color: "#FFFFFF"
+            color: Theme.videoText
             font.family: Theme.sans
             font.pixelSize: 11
             font.weight: Font.DemiBold
@@ -69,8 +69,8 @@ Item {
                 implicitWidth: Math.max(28, label.implicitWidth + 14)
                 implicitHeight: 28
                 radius: 14
-                color: area.pressed ? "#E64F8BFF" : "#CC0B0C0F"
-                border.color: "#55FFFFFF"
+                color: area.pressed ? Theme.videoOverlayPressed : Theme.videoOverlay
+                border.color: Theme.videoOverlayBorder
                 Accessible.role: Accessible.Button
                 Accessible.name: action.modelData.label
 
@@ -78,7 +78,7 @@ Item {
                     id: label
                     anchors.centerIn: parent
                     text: controls.glyph(action.modelData.icon)
-                    color: "#FFFFFF"
+                    color: Theme.videoText
                     font.family: Theme.sans
                     font.pixelSize: action.modelData.icon === "search" ? 11 : 15
                     font.weight: Font.Bold

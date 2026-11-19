@@ -80,7 +80,7 @@ ColumnLayout {
         subtitle: ""
         fill: row.current ? Theme.selected : "transparent"
         stroke: row.current ? Theme.accent : "transparent"
-        ink: row.current ? "#FFFFFF" : Theme.text
+        ink: row.current ? Theme.selectedText : Theme.text
         Accessible.name: qsTr("%1, %2 inputs").arg(text).arg(row.count)
 
         Rectangle {

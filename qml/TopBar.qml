@@ -59,7 +59,7 @@ Rectangle {
             }
             Text {
                 text: pill.label
-                color: pill.active ? "#FFFFFF" : Theme.textSecondary
+                color: pill.active ? Theme.liveText : Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 11
                 font.weight: Font.Bold
@@ -67,7 +67,7 @@ Rectangle {
             }
             Text {
                 text: pill.time
-                color: pill.active ? "#FFFFFF" : Theme.textTertiary
+                color: pill.active ? Theme.liveText : Theme.textTertiary
                 font.family: Theme.mono
                 font.pixelSize: 12
                 font.weight: Font.DemiBold

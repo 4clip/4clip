@@ -32,7 +32,7 @@ Flow {
             text: modelData.name
             fill: member ? Theme.selected : Theme.button
             stroke: member ? Theme.accent : Theme.fieldBorder
-            ink: member ? "#FFFFFF" : Theme.textButton
+            ink: member ? Theme.selectedText : Theme.textButton
             Accessible.name: (member ? qsTr("Tirar da aba %1") : qsTr("Pôr na aba %1")).arg(modelData.name)
             onClicked: chips.toggle(modelData.id)
         }

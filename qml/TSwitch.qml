@@ -30,7 +30,7 @@ Switch {
             radius: 9
             y: 3
             x: toggle.checked ? parent.width - width - 3 : 3
-            color: "#FFFFFF"
+            color: Theme.switchKnob
             Behavior on x { NumberAnimation { duration: 120 } }
         }
     }

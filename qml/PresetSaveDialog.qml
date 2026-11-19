@@ -53,7 +53,7 @@ Popup {
     }
 
     ModalTracker { watched: dialog }
-    Overlay.modal: Rectangle { color: "#99000000" }
+    Overlay.modal: Rectangle { color: Theme.scrim }
 
     FolderDialog {
         id: folderPicker
@@ -206,7 +206,7 @@ Popup {
                 text: qsTr("Salvar")
                 fill: Theme.primary
                 stroke: Theme.primary
-                ink: "#FFFFFF"
+                ink: Theme.textOnPrimary
                 onClicked: dialog.saveTo(dialog.targetPath)
             }
         }

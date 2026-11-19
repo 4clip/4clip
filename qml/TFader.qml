@@ -28,15 +28,15 @@ Slider {
         width: control.handleWidth
         height: control.handleHeight
         radius: 3
-        color: control.pressed ? "#FFFFFF" : "#D9DCE1"
-        border.color: control.visualFocus ? Theme.accent : "#0B0C0F"
+        color: control.pressed ? Theme.faderHandlePressed : Theme.faderHandle
+        border.color: control.visualFocus ? Theme.accent : Theme.faderHandleBorder
         border.width: control.visualFocus ? 2 : 1
 
         Rectangle {
             anchors.centerIn: parent
             width: parent.width - 8
             height: 1
-            color: "#7D8490"
+            color: Theme.faderGrip
         }
     }
 }

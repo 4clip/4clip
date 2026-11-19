@@ -86,7 +86,7 @@ Rectangle {
                             opacity: enabled ? 1 : 0.45
                             fill: isCurrent ? Theme.selected : "transparent"
                             stroke: isCurrent ? Theme.accent : "transparent"
-                            ink: isCurrent ? "#FFFFFF" : Theme.textButton
+                            ink: isCurrent ? Theme.selectedText : Theme.textButton
                             onClicked: nav.chosen(modelData.key)
                         }
                     }

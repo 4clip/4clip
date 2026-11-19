@@ -14,9 +14,9 @@ Rectangle {
     readonly property int size: App.multiview.gridSize
     readonly property real gap: 4
 
-    color: "#000000"
+    color: Theme.video
     radius: 8
-    border.color: Theme.cardBorder
+    border.color: Theme.videoFrameBorder
 
     Item {
         id: area

@@ -33,7 +33,7 @@ Rectangle {
             text: block.text
             color: block.ink
             selectionColor: Theme.accent
-            selectedTextColor: "#FFFFFF"
+            selectedTextColor: Theme.textOnPrimary
             font.family: Theme.mono
             font.pixelSize: block.textSize
             wrapMode: block.wrapMode

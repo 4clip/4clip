@@ -80,7 +80,7 @@ ColumnLayout {
         Layout.preferredWidth: root.frameWidth
         Layout.preferredHeight: Math.round(root.frameWidth * 9 / 16)
         radius: 4
-        color: "#000000"
+        color: Theme.video
         border.color: root.tone
         border.width: 2
 

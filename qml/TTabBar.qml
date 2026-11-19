@@ -26,7 +26,7 @@ Flow {
             text: modelData
             fill: current ? Theme.selected : Theme.button
             stroke: current ? Theme.accent : Theme.fieldBorder
-            ink: current ? "#FFFFFF" : Theme.textButton
+            ink: current ? Theme.selectedText : Theme.textButton
             Accessible.role: Accessible.PageTab
             onClicked: bar.currentIndex = index
         }

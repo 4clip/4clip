@@ -72,7 +72,7 @@ RowLayout {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: tab.label
-                color: tab.current ? "#FFFFFF" : Theme.textButton
+                color: tab.current ? Theme.selectedText : Theme.textButton
                 font.family: Theme.sans
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
