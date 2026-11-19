@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Take Remoto",
+    "slug": "take-remoto",
+    "version": "1.0.0",
+    "scheme": "take",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Permita o uso da câmera para ler o QR code de pareamento do Take.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "O Take Remoto procura e controla computadores Take na mesma rede local.",
+        "NSBonjourServices": ["_take._tcp"]
+      }
+    },
+    "android": {
+      "permissions": ["INTERNET", "ACCESS_NETWORK_STATE", "CHANGE_WIFI_MULTICAST_STATE"]
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

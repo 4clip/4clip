@@ -1,0 +1,141 @@
+import type {
+  AudioBus,
+  AudioChannel,
+  HymnChanged,
+  TakeAudio,
+  TakeInput,
+  TakeState,
+  Transition,
+} from './protocol';
+
+export const emptyTakeState: TakeState = {
+  program: null,
+  preview: null,
+  overlays: [null, null, null, null],
+  ftb: false,
+  recording: false,
+  streaming: false,
+  multiCorder: false,
+  replay: false,
+  inputs: [],
+  audio: { channels: [], buses: [] },
+  transitions: [],
+  hymn: null,
+};
+
+type UnknownRecord = Record<string, unknown>;
+
+function record(value: unknown): UnknownRecord {
+  return value !== null && typeof value === 'object' ? (value as UnknownRecord) : {};
+}
+
+function fourOverlays(value: unknown): TakeState['overlays'] {
+  const overlays = Array.isArray(value) ? value.slice(0, 4) : [];
+  while (overlays.length < 4) overlays.push(null);
+  return overlays as TakeState['overlays'];
+}
+
+function audioState(value: unknown): TakeAudio {
+  const audio = record(value);
+  return {
+    channels: Array.isArray(audio.channels) ? (audio.channels as AudioChannel[]) : [],
+    buses: Array.isArray(audio.buses) ? (audio.buses as AudioBus[]) : [],
+  };
+}
+
+function applyTallies(inputs: TakeInput[], program: TakeInput | null, preview: TakeInput | null, overlays: TakeState['overlays']): TakeInput[] {
+  const onProgram = new Set([program?.id, ...overlays.map((input) => input?.id)].filter((id): id is number => typeof id === 'number'));
+  return inputs.map((input) => ({
+    ...input,
+    state: onProgram.has(input.id) ? 'program' : preview?.id === input.id ? 'preview' : 'off',
+  }));
+}
+
+function applyFullState(state: TakeState, raw: unknown): TakeState {
+  const next = record(raw);
+  const inputs = Array.isArray(next.inputs) ? (next.inputs as TakeInput[]) : [];
+  const program = (next.program as TakeInput | null | undefined) ?? null;
+  const preview = (next.preview as TakeInput | null | undefined) ?? null;
+  const overlays = fourOverlays(next.overlays);
+  return {
+    ...state,
+    program,
+    preview,
+    overlays,
+    ftb: Boolean(next.ftb),
+    recording: Boolean(next.recording),
+    streaming: Boolean(next.streaming),
+    multiCorder: Boolean(next.multiCorder),
+    replay: Boolean(next.replay),
+    inputs: applyTallies(inputs, program, preview, overlays),
+    audio: audioState(next.audio),
+    transitions: Array.isArray(next.transitions) ? (next.transitions as Transition[]) : [],
+  };
+}
+
+function hymnFrom(data: UnknownRecord): HymnChanged | null {
+  if (typeof data.number !== 'number' || typeof data.stanza !== 'number') return null;
+  return {
+    presentation: String(data.presentation ?? ''),
+    hymnal: String(data.hymnal ?? ''),
+    number: data.number,
+    title: String(data.title ?? ''),
+    stanza: data.stanza,
+    stanzas: typeof data.stanzas === 'number' ? data.stanzas : 0,
+    chorus: Boolean(data.chorus),
+    text: String(data.text ?? ''),
+  };
+}
+
+export function reduceTakeState(state: TakeState, message: unknown): TakeState {
+  const incoming = record(message);
+  if (incoming.type === 'state') return applyFullState(state, incoming.state);
+  if (incoming.type !== 'event') return state;
+
+  const data = record(incoming.data);
+  let next = state;
+  switch (incoming.event) {
+    case 'program':
+      next = { ...state, program: (data.input as TakeInput | null | undefined) ?? null };
+      break;
+    case 'preview':
+      next = { ...state, preview: (data.input as TakeInput | null | undefined) ?? null };
+      break;
+    case 'overlays':
+      next = { ...state, overlays: fourOverlays(data.overlays) };
+      break;
+    case 'ftb':
+      next = { ...state, ftb: Boolean(data.active) };
+      break;
+    case 'recording':
+      next = { ...state, recording: Boolean(data.active) };
+      break;
+    case 'streaming':
+      next = { ...state, streaming: Boolean(data.active) };
+      break;
+    case 'multiCorder':
+      next = { ...state, multiCorder: Boolean(data.active) };
+      break;
+    case 'replay':
+      next = { ...state, replay: Boolean(data.active) };
+      break;
+    case 'inputs':
+      next = { ...state, inputs: Array.isArray(data.inputs) ? (data.inputs as TakeInput[]) : [] };
+      break;
+    case 'audio':
+      next = { ...state, audio: audioState(data) };
+      break;
+    case 'transitions':
+      next = { ...state, transitions: Array.isArray(data.transitions) ? (data.transitions as Transition[]) : [] };
+      break;
+    case 'hymn.changed': {
+      const hymn = hymnFrom(data);
+      if (hymn) next = { ...state, hymn };
+      break;
+    }
+    default:
+      return state;
+  }
+
+  return { ...next, inputs: applyTallies(next.inputs, next.program, next.preview, next.overlays) };
+}
