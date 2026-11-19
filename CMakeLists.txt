@@ -328,6 +328,8 @@ qt_add_qml_module(takeui
         src/platform/SecretStore.h
         src/platform/SleepInhibitor.cpp
         src/platform/SleepInhibitor.h
+        src/platform/SystemColorScheme.cpp
+        src/platform/SystemColorScheme.h
         src/platform/SystemSecretStore.cpp
         src/platform/SystemSecretStore.h
         src/platform/UrlSchemeRegistration.cpp
@@ -570,6 +572,8 @@ qt_add_qml_module(takeui
         src/plugins/host/PluginRegistry.h
         src/controllers/AppPreferencesController.cpp
         src/controllers/AppPreferencesController.h
+        src/controllers/ThemePreference.cpp
+        src/controllers/ThemePreference.h
         src/controllers/MediaFolder.cpp
         src/controllers/MediaFolder.h
         src/controllers/MediaPackController.cpp

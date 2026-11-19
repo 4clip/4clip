@@ -42,8 +42,8 @@ Item {
         id: frame
         anchors.fill: parent
         radius: 3
-        color: Theme.frame
-        border.color: cell.tally === "program" ? Theme.program : cell.tally === "preview" ? Theme.preview : Theme.cardBorder
+        color: Theme.videoFrame
+        border.color: cell.tally === "program" ? Theme.program : cell.tally === "preview" ? Theme.preview : Theme.videoFrameBorder
         border.width: cell.borderWidth
     }
 
@@ -65,7 +65,7 @@ Item {
         anchors.margins: cell.borderWidth
         height: cell.textSize + 8
         visible: App.multiview.names || cell.tag.length > 0
-        color: Qt.alpha(Theme.window, 0.8)
+        color: Qt.alpha(Theme.videoBackdrop, 0.8)
 
         RowLayout {
             anchors.fill: parent
@@ -83,7 +83,7 @@ Item {
                     id: tagText
                     anchors.centerIn: parent
                     text: cell.tag
-                    color: "#FFFFFF"
+                    color: Theme.videoText
                     font.family: Theme.sans
                     font.pixelSize: Math.max(8, cell.textSize - 2)
                     font.weight: Font.Bold
@@ -94,7 +94,7 @@ Item {
                 Layout.fillWidth: true
                 visible: App.multiview.names
                 text: cell.label
-                color: Theme.text
+                color: Theme.videoLabel
                 font.family: Theme.sans
                 font.pixelSize: cell.textSize
                 elide: Text.ElideRight

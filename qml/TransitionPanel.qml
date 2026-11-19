@@ -14,8 +14,8 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 40
         text: qsTr("Quick Play")
-        fill: "#14301F"
-        stroke: "#1F5A35"
+        fill: Theme.quickPlayFill
+        stroke: Theme.quickPlayBorder
         ink: Theme.success
         enabled: !App.switcher.busy
         shortcutAction: "quickPlay"

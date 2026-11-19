@@ -56,7 +56,7 @@ Popup {
                     text: modelData.letter
                     fill: !routed ? Theme.button : (isMasterMix ? Theme.previewLabel : Theme.selected)
                     stroke: !routed ? Theme.fieldBorder : (isMasterMix ? Theme.preview : Theme.accent)
-                    ink: routed ? Theme.text : Theme.textTertiary
+                    ink: !routed ? Theme.textTertiary : (isMasterMix ? Theme.textOnStrong : Theme.text)
                     Accessible.name: isMasterMix ? qsTr("Enviar %1 para o Master").arg(menu.channelName)
                                                  : qsTr("Enviar %1 para o bus %2").arg(menu.channelName).arg(modelData.letter)
                     Accessible.checkable: true

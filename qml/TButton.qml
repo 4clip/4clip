@@ -48,7 +48,7 @@ Button {
         Rectangle {
             anchors.fill: parent
             radius: parent.radius
-            color: "#FFFFFF"
+            color: Theme.hoverTint
             opacity: control.down ? 0.10 : (control.hovered && control.enabled ? 0.05 : 0.0)
         }
     }

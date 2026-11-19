@@ -24,6 +24,18 @@ ColumnLayout {
     // A pasta pode ter sumido (disco externo) e o espaço livre mudado desde a última vez.
     Component.onCompleted: prefs.refreshMediaFolder()
 
+    // Um botão por tema; muda na hora, sem reiniciar.
+    component ThemeChoice: TChoiceButton {
+        required property int mode
+
+        Layout.fillWidth: true
+        Layout.preferredWidth: 1
+        chosen: page.prefs.theme.mode === mode
+        Accessible.checkable: true
+        Accessible.checked: chosen
+        onClicked: page.prefs.theme.mode = mode
+    }
+
     SettingsPageHeader {
         Layout.fillWidth: true
         title: qsTr("Geral")
@@ -72,26 +84,17 @@ ColumnLayout {
                     Accessible.role: Accessible.Grouping
                     Accessible.name: qsTr("Tema")
 
-                    TChoiceButton {
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 1
+                    ThemeChoice {
                         text: qsTr("Escuro")
-                        chosen: true
+                        mode: ThemePreference.Dark
                     }
-                    // TODO(etapa 4): tema claro e "do sistema"; o Theme só tem as cores escuras.
-                    TChoiceButton {
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 1
+                    ThemeChoice {
                         text: qsTr("Claro")
-                        enabled: false
-                        opacity: 0.45
+                        mode: ThemePreference.Light
                     }
-                    TChoiceButton {
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 1
+                    ThemeChoice {
                         text: qsTr("Do sistema")
-                        enabled: false
-                        opacity: 0.45
+                        mode: ThemePreference.System
                     }
                 }
             }

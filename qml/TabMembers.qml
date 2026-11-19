@@ -68,7 +68,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         visible: item.member
                         text: "✓"
-                        color: "#FFFFFF"
+                        color: Theme.textOnPrimary
                         font.pixelSize: 12
                     }
                 }

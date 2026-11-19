@@ -79,7 +79,7 @@ Drawer {
                 Layout.preferredWidth: 96
                 Layout.preferredHeight: 54
                 radius: 6
-                color: "#000000"
+                color: Theme.video
                 border.color: Theme.panelBorder
                 clip: true
 

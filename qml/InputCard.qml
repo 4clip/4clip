@@ -66,7 +66,7 @@ Rectangle {
             id: tagText
             anchors.centerIn: parent
             text: parent.label
-            color: "#FFFFFF"
+            color: Theme.textOnPrimary
             font.family: Theme.sans
             font.pixelSize: 10
             font.weight: Font.Bold
@@ -147,11 +147,11 @@ Rectangle {
             width: 20
             height: 20
             radius: 4
-            color: card.selected ? Theme.primary : "#CC0B0C0F"
+            color: card.selected ? Theme.primary : Theme.videoOverlay
             Text {
                 anchors.centerIn: parent
                 text: card.number
-                color: Theme.text
+                color: card.selected ? Theme.textOnStrong : Theme.videoLabel
                 font.family: Theme.mono
                 font.pixelSize: 11
                 font.weight: Font.DemiBold

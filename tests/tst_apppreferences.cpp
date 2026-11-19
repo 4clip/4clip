@@ -9,6 +9,7 @@
 #include "RecordingController.h"
 #include "ScreenList.h"
 #include "SleepInhibitor.h"
+#include "StubColorScheme.h"
 #include "StreamingController.h"
 
 #include <QDir>
@@ -123,6 +124,7 @@ private:
     ExternalOutputController *externals = nullptr;
     OnAirWatch *onAir = nullptr;
     FakeSleepInhibitor sleep;
+    take::test::StubColorScheme colorScheme;
     std::unique_ptr<AppPreferencesController> prefs;
 
     QString fallbackFolder() const { return dir->filePath(QStringLiteral("Filmes")); }
@@ -130,7 +132,7 @@ private:
     void makePreferences()
     {
         prefs = std::make_unique<AppPreferencesController>(
-            AppPreferencesController::Services{settings.get(), &sleep, onAir, fallbackFolder()});
+            AppPreferencesController::Services{settings.get(), &sleep, onAir, fallbackFolder(), &colorScheme});
     }
 
 private slots:
@@ -149,6 +151,17 @@ private slots:
         onAir = new OnAirWatch(output, externals, this);
         sleep.forget();
         makePreferences();
+    }
+
+    // O tema é do computador, como o resto da página: lido do mesmo QSettings ao abrir.
+    void themeComesFromTheSameSettings()
+    {
+        QVERIFY(prefs->theme());
+        QCOMPARE(prefs->theme()->mode(), ThemePreference::Dark);
+        prefs->theme()->setMode(ThemePreference::Light);
+        makePreferences();
+        QCOMPARE(prefs->theme()->mode(), ThemePreference::Light);
+        QVERIFY(prefs->theme()->light());
     }
 
     void cleanup()

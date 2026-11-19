@@ -14,7 +14,7 @@ ColumnLayout {
 
     // Valores neutros do ImageAdjust: fallback quando a chave falta e alvo do "Restaurar".
     readonly property var neutralColor: ({ brightness: 0, contrast: 1, saturation: 1, hue: 0, gamma: 1 })
-    readonly property var defaultChroma: ({ enabled: false, color: "#1FA34A", tolerance: 32, smoothness: 8 })
+    readonly property var defaultChroma: ({ enabled: false, color: Theme.chromaKeyDefault, tolerance: 32, smoothness: 8 })
     readonly property var chroma: form ? form.part("image", "chroma", {}) : ({})
     readonly property bool chromaOn: chromaValue("enabled")
 

@@ -16,7 +16,7 @@ Popup {
     onOpened: closeButton.forceActiveFocus()
 
     ModalTracker { watched: dialog }
-    Overlay.modal: Rectangle { color: "#99000000" }
+    Overlay.modal: Rectangle { color: Theme.scrim }
 
     background: Rectangle {
         radius: Theme.radiusWindow

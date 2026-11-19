@@ -68,7 +68,7 @@ Rectangle {
             text: qsTr("Conectar conta do Google")
             fill: Theme.primary
             stroke: Theme.primary
-            ink: "#FFFFFF"
+            ink: Theme.textOnPrimary
             onClicked: row.google.connectAccount()
         }
         TButton {

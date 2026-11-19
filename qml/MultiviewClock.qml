@@ -28,7 +28,7 @@ Row {
         Text {
             id: label
             anchors.centerIn: parent
-            color: Theme.text
+            color: Theme.videoLabel
             font.family: Theme.mono
             font.pixelSize: badge.textSize
             font.weight: Font.DemiBold
@@ -36,7 +36,7 @@ Row {
     }
 
     Badge {
-        color: Qt.alpha(Theme.window, 0.9)
+        color: Qt.alpha(Theme.videoBackdrop, 0.9)
         textSize: clock.textSize
         text: clock.now
     }

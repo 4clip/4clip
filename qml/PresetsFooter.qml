@@ -116,7 +116,7 @@ Rectangle {
                 enabled: !!footer.preset
                 fill: Theme.primary
                 stroke: Theme.primary
-                ink: "#FFFFFF"
+                ink: Theme.textOnPrimary
                 onClicked: footer.openRequested()
             }
         }

@@ -204,7 +204,7 @@ ColumnLayout {
             Rectangle {
                 anchors.fill: parent
                 radius: parent.radius
-                color: "#FFFFFF"
+                color: Theme.hoverTint
                 opacity: choice.down ? 0.10 : (choice.hovered && choice.enabled ? 0.04 : 0.0)
             }
         }
@@ -234,7 +234,7 @@ ColumnLayout {
                         id: badge
                         anchors.centerIn: parent
                         text: qsTr("PADRÃO")
-                        color: "#FFFFFF"
+                        color: Theme.textOnPrimary
                         font.family: Theme.sans
                         font.pixelSize: 10
                         font.weight: Font.Bold

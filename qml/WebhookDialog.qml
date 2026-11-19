@@ -54,7 +54,7 @@ Popup {
     WebhookDraftState { id: draftState }
 
     ModalTracker { watched: dialog }
-    Overlay.modal: Rectangle { color: "#99000000" }
+    Overlay.modal: Rectangle { color: Theme.scrim }
 
     background: Rectangle {
         radius: Theme.radiusWindow
@@ -157,7 +157,7 @@ Popup {
                 enabled: draftState.problem.length === 0
                 fill: Theme.primary
                 stroke: Theme.primary
-                ink: "#FFFFFF"
+                ink: Theme.textOnPrimary
                 text: draftState.editing ? qsTr("Salvar alterações")
                     : draftState.events.length > 0 ? qsTr("Criar webhook") : qsTr("Criar webhook (escolha eventos)")
                 onClicked: dialog.save()

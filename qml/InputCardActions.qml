@@ -29,7 +29,7 @@ RowLayout {
             text: index + 1
             fill: active ? Theme.primary : Theme.button
             stroke: active ? Theme.accent : Theme.fieldBorder
-            ink: active ? "#FFFFFF" : Theme.textButton
+            ink: active ? Theme.textOnPrimary : Theme.textButton
             Accessible.name: (active ? qsTr("Tirar %1 do overlay %2") : qsTr("Colocar %1 no overlay %2")).arg(actions.name).arg(index + 1)
             onClicked: App.overlays.toggle(index, actions.inputId)
         }

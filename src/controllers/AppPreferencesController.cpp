@@ -24,8 +24,9 @@ AppPreferencesController::AppPreferencesController(const Services &services, QOb
     , m_sleep(services.sleep)
     , m_onAir(services.onAir)
     , m_folder(services.defaultMediaFolder)
+    , m_theme(new ThemePreference(services.settings, services.colorScheme, this))
 {
-    Q_ASSERT(services.settings && services.sleep && services.onAir);
+    Q_ASSERT(services.settings && services.sleep && services.onAir && services.colorScheme);
     m_folder.choose(m_settings->value(MediaFolderKey).toString());
     m_snapshot = readFolder();
     m_confirmClose = m_settings->value(ConfirmCloseKey, true).toBool();

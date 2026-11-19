@@ -37,7 +37,7 @@ AbstractButton {
                 anchors.centerIn: parent
                 visible: box.on
                 text: "✓"
-                color: "#FFFFFF"
+                color: Theme.textOnPrimary
                 font.pixelSize: 13
                 font.weight: Font.Bold
             }

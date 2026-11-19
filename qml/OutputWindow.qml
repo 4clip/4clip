@@ -54,7 +54,7 @@ Window {
     }
 
     title: qsTr("Take · Saída %1").arg(number)
-    color: "#000000"
+    color: Theme.video
     width: 960
     height: 540
     visibility: Window.Hidden

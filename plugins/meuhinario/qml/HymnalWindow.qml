@@ -169,7 +169,7 @@ Window {
                     text: qsTr("▶︎ Apresentar agora")
                     fill: Theme.primary
                     stroke: Theme.primary
-                    ink: "#FFFFFF"
+                    ink: Theme.textOnPrimary
                     onClicked: window.hub.presentHymn(window.opened.id)
                 }
                 TButton {

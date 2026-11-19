@@ -38,7 +38,7 @@ Popup {
     onClosed: secret = ""
 
     ModalTracker { watched: dialog }
-    Overlay.modal: Rectangle { color: "#99000000" }
+    Overlay.modal: Rectangle { color: Theme.scrim }
 
     background: Rectangle {
         radius: Theme.radiusWindow
@@ -120,7 +120,7 @@ Popup {
                 text: dialog.secret.length > 0 ? qsTr("Pronto") : qsTr("Criar token")
                 fill: Theme.primary
                 stroke: Theme.accent
-                ink: "#FFFFFF"
+                ink: Theme.textOnPrimary
                 onClicked: dialog.secret.length > 0 ? dialog.close() : dialog.create()
             }
         }

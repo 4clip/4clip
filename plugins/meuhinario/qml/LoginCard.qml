@@ -107,7 +107,7 @@ Rectangle {
                 text: qsTr("Entrar no Meu Hinário")
                 fill: Theme.primary
                 stroke: Theme.primary
-                ink: "#FFFFFF"
+                ink: Theme.textOnPrimary
                 onClicked: card.account.startLogin()
             }
             TButton {
@@ -115,7 +115,7 @@ Rectangle {
                 text: qsTr("Abrir no navegador")
                 fill: Theme.primary
                 stroke: Theme.primary
-                ink: "#FFFFFF"
+                ink: Theme.textOnPrimary
                 onClicked: card.account.openVerificationPage()
             }
             TButton {

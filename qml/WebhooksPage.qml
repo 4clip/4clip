@@ -36,7 +36,7 @@ ColumnLayout {
             rightPadding: 16
             fill: Theme.primary
             stroke: Theme.primary
-            ink: "#FFFFFF"
+            ink: Theme.textOnPrimary
             text: qsTr("+ Novo webhook")
             onClicked: page.openNew()
         }

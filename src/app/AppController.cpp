@@ -51,6 +51,7 @@
 #include "ShortcutController.h"
 #include "ShortcutRunner.h"
 #include "SleepInhibitor.h"
+#include "SystemColorScheme.h"
 #include "SystemSecretStore.h"
 #include "TriggerController.h"
 #include "VideoSettingsController.h"
@@ -312,8 +313,9 @@ void AppController::createAudio(Engine *engine)
 void AppController::createPreferences()
 {
     m_sleepInhibitor = makeSystemSleepInhibitor();
+    m_colorScheme = makeSystemColorScheme();
     m_preferences = new AppPreferencesController(
-        {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault()}, this);
+        {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault(), m_colorScheme.get()}, this);
 }
 
 // Configurações › Vídeo: o teste usa o mesmo "algo no ar" (e o replay) e o encoder da gravação;

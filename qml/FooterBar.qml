@@ -25,7 +25,7 @@ Rectangle {
             text: qsTr("+  Input")
             fill: Theme.primary
             stroke: Theme.primary
-            ink: "#FFFFFF"
+            ink: Theme.textOnPrimary
             onClicked: root.addInputRequested()
         }
 
@@ -137,7 +137,7 @@ Rectangle {
             font.letterSpacing: 0.8
             fill: App.switcher.fadeToBlack ? Theme.programLabel : Theme.button
             stroke: App.switcher.fadeToBlack ? Theme.program : Theme.fieldBorder
-            ink: "#FFFFFF"
+            ink: App.switcher.fadeToBlack ? Theme.textOnPrimary : Theme.strongText
             Accessible.name: App.switcher.fadeToBlack ? qsTr("Voltar a imagem") : qsTr("Fade to black")
             shortcutAction: "fadeToBlack"
             onClicked: App.switcher.toggleFadeToBlack()

@@ -71,7 +71,7 @@ Item {
         width: root.handleWidth
         height: root.handleHeight
         radius: 3
-        color: drag.active ? "#FFFFFF" : Theme.textButton
+        color: drag.active ? Theme.tbarHandleActive : Theme.textButton
         border.color: root.activeFocus ? Theme.accentText : Theme.window
         border.width: root.activeFocus ? 2 : 1
         opacity: App.switcher.busy ? 0.5 : 1.0

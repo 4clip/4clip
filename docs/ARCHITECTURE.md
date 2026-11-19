@@ -30,8 +30,10 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ SampleRateController         taxa de amostragem (deste computador; vale ao reabrir)
    ├─ VideoSettingsController      Configurações › Vídeo: formato e processamento do preset (travado no ar)
    ├─ AppPreferencesController     Configurações › Geral: pasta de mídia, confirmar ao fechar,
-   │    (MediaFolder, OnAirWatch,  impedir repouso (preferências deste computador, QSettings)
-   │     SleepInhibitor)
+   │    (MediaFolder, OnAirWatch,  impedir repouso e tema (preferências deste computador, QSettings)
+   │     SleepInhibitor,
+   │     ThemePreference,
+   │     SystemColorScheme)
    ├─ MidiController               controladores MIDI: pads → atalhos, aparelhos detectados
    │    (MidiInput, MidiPressDetector)
    ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
@@ -146,7 +148,13 @@ sozinhos; abrir outro preset zera as marcas.
 Configurações › Geral guarda no QSettings do computador o que não é do projeto:
 
 - Idioma: `LanguageController` (só os idiomas que têm tradução embutida).
-- Tema: só Escuro existe; Claro e Do sistema aparecem desligados (etapa 4).
+- Tema: Escuro, Claro ou Do sistema, em `ThemePreference` (dentro do `AppPreferencesController`,
+  `App.preferences.theme`; chave `preferences/theme`, gravada por nome). `light` diz qual paleta
+  vale agora; no "Do sistema" ela segue a porta `SystemColorScheme` (src/platform; no app lê o
+  `QStyleHints`, nos testes o `StubColorScheme`) e muda junto com o macOS. A mesma porta põe a
+  moldura da janela e os diálogos nativos no tema escolhido. O `Theme.qml` tem `darkPalette` e
+  `lightPalette` com os mesmos tokens e troca ao vivo; áreas de vídeo usam tokens fixos
+  (`video*`), escuros nos dois temas. Detalhes e contrastes no design/STYLE.md.
 - Pasta padrão de mídia: `AppPreferencesController` + `MediaFolder` (padrão: Filmes do usuário,
   ou Documentos). A escolhida que sumiu (disco externo) ou ficou sem permissão cai na do sistema
   e a página avisa; espaço livre por `QStorageInfo`. Os seletores de imagem, vídeo, lista e

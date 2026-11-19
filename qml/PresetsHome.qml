@@ -58,7 +58,7 @@ Popup {
     }
 
     ModalTracker { watched: home }
-    Overlay.modal: Rectangle { color: "#CC000000" }
+    Overlay.modal: Rectangle { color: Theme.scrimStrong }
 
     FileDialog {
         id: filePicker

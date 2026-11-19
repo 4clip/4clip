@@ -48,7 +48,7 @@ Rectangle {
                     anchors.centerIn: parent
                     visible: box.checked
                     text: "✓"
-                    color: "#FFFFFF"
+                    color: Theme.textOnPrimary
                     font.pixelSize: 13
                     font.weight: Font.Bold
                 }

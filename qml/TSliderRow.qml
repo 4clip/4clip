@@ -79,7 +79,7 @@ ColumnLayout {
             width: 16
             height: 16
             radius: 8
-            color: slider.pressed ? Theme.accentTextStrong : "#FFFFFF"
+            color: slider.pressed ? Theme.accentTextStrong : Theme.sliderHandle
             border.color: slider.visualFocus ? Theme.accentText : Theme.accent
             border.width: 2
         }

@@ -26,8 +26,8 @@ Item {
         width: 28
         height: 28
         radius: 14
-        color: arrowArea.pressed ? "#E64F8BFF" : "#CC0B0C0F"
-        border.color: "#55FFFFFF"
+        color: arrowArea.pressed ? Theme.videoOverlayPressed : Theme.videoOverlay
+        border.color: Theme.videoOverlayBorder
         visible: controls.hovered
         anchors.verticalCenter: parent.verticalCenter
         Accessible.role: Accessible.Button
@@ -36,7 +36,7 @@ Item {
         Text {
             anchors.centerIn: parent
             text: arrow.glyph
-            color: "#FFFFFF"
+            color: Theme.videoText
             font.family: Theme.sans
             font.pixelSize: 16
             font.weight: Font.Bold
@@ -74,13 +74,13 @@ Item {
         width: position.implicitWidth + 10
         height: 18
         radius: 4
-        color: "#CC0B0C0F"
+        color: Theme.videoOverlay
 
         Text {
             id: position
             anchors.centerIn: parent
             text: qsTr("%1/%2").arg(controls.index + 1).arg(controls.count)
-            color: Theme.text
+            color: Theme.videoLabel
             font.family: Theme.mono
             font.pixelSize: 10
             font.weight: Font.DemiBold

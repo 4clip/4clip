@@ -71,7 +71,7 @@ Popup {
         function onDraftChanged() { App.draftPreview.show(editing.draft) }
     }
 
-    Overlay.modal: Rectangle { color: "#99000000" }
+    Overlay.modal: Rectangle { color: Theme.scrim }
 
     background: Rectangle {
         radius: Theme.radiusWindow
@@ -234,7 +234,7 @@ Popup {
                 text: qsTr("Adicionar input")
                 fill: Theme.primary
                 stroke: Theme.primary
-                ink: "#FFFFFF"
+                ink: Theme.textOnPrimary
                 enabled: editing.kind >= 0 && editing.problem.length === 0
                 onClicked: dialog.addInput()
             }
