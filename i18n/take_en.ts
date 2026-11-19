@@ -2417,122 +2417,127 @@
 <context>
     <name>FooterBar</name>
     <message>
-        <location filename="../qml/FooterBar.qml" line="25"/>
+        <location filename="../qml/FooterBar.qml" line="30"/>
         <source>+  Input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="33"/>
+        <location filename="../qml/FooterBar.qml" line="38"/>
         <source>Ajustes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="35"/>
+        <location filename="../qml/FooterBar.qml" line="40"/>
         <source>Configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="41"/>
+        <location filename="../qml/FooterBar.qml" line="47"/>
         <source>●  Gravar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="51"/>
+        <location filename="../qml/FooterBar.qml" line="59"/>
         <source>●  Transmitir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="62"/>
+        <location filename="../qml/FooterBar.qml" line="71"/>
         <source>MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="91"/>
+        <location filename="../qml/FooterBar.qml" line="102"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="85"/>
+        <location filename="../qml/FooterBar.qml" line="96"/>
         <source>Janela (só 1 monitor)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="68"/>
+        <location filename="../qml/FooterBar.qml" line="16"/>
+        <source>Desligado no modo treino</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="79"/>
         <source>Parar o MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="68"/>
+        <location filename="../qml/FooterBar.qml" line="79"/>
         <source>Iniciar o MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="82"/>
+        <location filename="../qml/FooterBar.qml" line="93"/>
         <source>Desligada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="84"/>
+        <location filename="../qml/FooterBar.qml" line="95"/>
         <source>Monitor %1 · telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="86"/>
+        <location filename="../qml/FooterBar.qml" line="97"/>
         <source>Numa janela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="87"/>
+        <location filename="../qml/FooterBar.qml" line="98"/>
         <source>Não está na tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="98"/>
+        <location filename="../qml/FooterBar.qml" line="111"/>
         <source>Desligar tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="98"/>
+        <location filename="../qml/FooterBar.qml" line="111"/>
         <source>Mostrar o program em tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="103"/>
+        <location filename="../qml/FooterBar.qml" line="116"/>
         <source>Playlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="123"/>
+        <location filename="../qml/FooterBar.qml" line="136"/>
         <source>Overlay %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="124"/>
+        <location filename="../qml/FooterBar.qml" line="137"/>
         <source>Vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="128"/>
+        <location filename="../qml/FooterBar.qml" line="141"/>
         <source>Tirar overlay %1 do ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="128"/>
+        <location filename="../qml/FooterBar.qml" line="141"/>
         <source>Overlay %1 vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="136"/>
+        <location filename="../qml/FooterBar.qml" line="149"/>
         <source>FTB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="141"/>
+        <location filename="../qml/FooterBar.qml" line="154"/>
         <source>Voltar a imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="141"/>
+        <location filename="../qml/FooterBar.qml" line="154"/>
         <source>Fade to black</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5975,58 +5980,58 @@
 <context>
     <name>PresetsHome</name>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="65"/>
-        <location filename="../qml/PresetsHome.qml" line="114"/>
+        <location filename="../qml/PresetsHome.qml" line="71"/>
+        <location filename="../qml/PresetsHome.qml" line="122"/>
         <source>Abrir preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="66"/>
+        <location filename="../qml/PresetsHome.qml" line="72"/>
         <source>Preset do Take (*.take)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="81"/>
+        <location filename="../qml/PresetsHome.qml" line="87"/>
         <source>Presets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="82"/>
+        <location filename="../qml/PresetsHome.qml" line="88"/>
         <source>Escolha o evento de hoje ou comece um novo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="122"/>
+        <location filename="../qml/PresetsHome.qml" line="130"/>
         <source>Buscar preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="127"/>
+        <location filename="../qml/PresetsHome.qml" line="135"/>
         <source>Aberto recentemente</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="128"/>
+        <location filename="../qml/PresetsHome.qml" line="136"/>
         <source>Nome (A–Z)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="129"/>
+        <location filename="../qml/PresetsHome.qml" line="137"/>
         <source>Mais inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="130"/>
+        <location filename="../qml/PresetsHome.qml" line="138"/>
         <source>Ordenar por</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="172"/>
+        <location filename="../qml/PresetsHome.qml" line="180"/>
         <source>Nenhum preset com “%1”. Tente outro nome ou use “Abrir arquivo…”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="173"/>
+        <location filename="../qml/PresetsHome.qml" line="181"/>
         <source>Nenhum preset salvo ainda. Comece por um modelo ao lado e use “Salvar preset” no topo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6034,33 +6039,43 @@
 <context>
     <name>PresetsStart</name>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="30"/>
+        <location filename="../qml/PresetsStart.qml" line="37"/>
         <source>Começar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="33"/>
+        <location filename="../qml/PresetsStart.qml" line="41"/>
         <source>Novo preset vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="34"/>
+        <location filename="../qml/PresetsStart.qml" line="42"/>
         <source>1080p30, sem inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="38"/>
+        <location filename="../qml/PresetsStart.qml" line="46"/>
         <source>Abrir arquivo…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="39"/>
+        <location filename="../qml/PresetsStart.qml" line="47"/>
         <source>Arquivo .take de outro computador ou pendrive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="43"/>
+        <location filename="../qml/PresetsStart.qml" line="51"/>
         <source>Novo a partir de modelo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="71"/>
+        <source>Fazer o tour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="72"/>
+        <source>Fazer o tour do primeiro evento</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7093,6 +7108,26 @@
     <message>
         <location filename="../qml/SettingsGeneralPage.qml" line="118"/>
         <source>É a mesma opção &quot;Abrir ao iniciar&quot; da tela de presets.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="160"/>
+        <source>Primeiros passos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="161"/>
+        <source>O tour usa um preset de treino: nada vai ao ar e nenhum preset seu é alterado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="168"/>
+        <source>Rever as boas-vindas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="172"/>
+        <source>Fazer o tour do primeiro evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8569,6 +8604,216 @@
     <message>
         <location filename="../qml/TopBar.qml" line="143"/>
         <source>%1 · motor %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TourActionNote</name>
+    <message>
+        <location filename="../qml/TourActionNote.qml" line="47"/>
+        <source>Você já fez isso. Avance quando quiser.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourActionNote.qml" line="48"/>
+        <source>O tour avança sozinho quando você fizer isso.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TourCard</name>
+    <message>
+        <location filename="../qml/TourCard.qml" line="55"/>
+        <source>Tour, passo %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="76"/>
+        <source>FIM DO TOUR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="76"/>
+        <source>PASSO %1 DE %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="89"/>
+        <source>Sair do tour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="187"/>
+        <source>Voltar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="199"/>
+        <source>Criar meu evento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="199"/>
+        <source>Avançar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="199"/>
+        <source>Entendi</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TourStepTexts</name>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="8"/>
+        <source>Vamos montar seu primeiro evento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="9"/>
+        <source>Em 5 minutos você vai pôr uma câmera no ar, colocar um nome por cima e saber onde ligar a transmissão. Pode sair quando quiser.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="11"/>
+        <source>Adicione a primeira câmera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="12"/>
+        <source>Todo conteúdo do Take é um input. Comece pela câmera: escolha qual é e veja a imagem antes de adicionar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="13"/>
+        <source>Clique em “+ Input” e escolha Câmera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="14"/>
+        <source>Agora um título</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="15"/>
+        <source>Títulos e lower thirds mostram o nome de quem fala. Adicione um com o nome do pregador; ele entra na grade como a câmera.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="16"/>
+        <source>Adicione um “Título e lower third”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="17"/>
+        <source>Mande a câmera ao preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="18"/>
+        <source>Clique no cartão da câmera. Ela aparece no preview, à esquerda, com a borda verde. Só você vê o preview.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="19"/>
+        <source>Clique no cartão da câmera que você adicionou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="20"/>
+        <source>Ponha no ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="21"/>
+        <source>CUT troca na hora. Quick Play troca com a transição marcada (Fade). O que está no preview vai para o program.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="22"/>
+        <source>Aperte Quick Play ou CUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="23"/>
+        <source>Isto é o program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="24"/>
+        <source>O program, com a borda vermelha, é o que vai para o telão, a transmissão e a gravação. Repare na etiqueta PROGRAM no cartão da câmera.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="26"/>
+        <source>Nome por cima, sem trocar a câmera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="27"/>
+        <source>Os overlays entram por cima do que está no ar. Ligue o Overlay 1 com o título e desligue no mesmo botão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="28"/>
+        <source>Ligue o Overlay 1 com o título</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="29"/>
+        <source>Gravar e transmitir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="30"/>
+        <source>Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Ajustes › Transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="32"/>
+        <source>Pronto para o seu primeiro evento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="33"/>
+        <source>Você já sabe o caminho: input no preview, Quick Play ou CUT, overlay por cima. Agora crie o preset do seu evento ou veja mais:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="39"/>
+        <source>Ver os atalhos do teclado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="40"/>
+        <source>Configurar a transmissão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="41"/>
+        <source>Conectar o celular (Take Remoto)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TrainingBand</name>
+    <message>
+        <location filename="../qml/TrainingBand.qml" line="32"/>
+        <source>Modo treino: nada vai ao ar e nenhum preset seu é alterado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TrainingProject</name>
+    <message>
+        <location filename="../src/core/TrainingProject.cpp" line="22"/>
+        <source>Treino · primeiro evento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/TrainingProject.cpp" line="27"/>
+        <source>Tour do primeiro evento: nada vai ao ar</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10251,9 +10496,549 @@
     </message>
 </context>
 <context>
+    <name>WelcomeArtBroadcast</name>
+    <message>
+        <location filename="../qml/WelcomeArtBroadcast.qml" line="18"/>
+        <source>PROGRAM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtBroadcast.qml" line="43"/>
+        <source>1080p · 6 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtBroadcast.qml" line="44"/>
+        <source>720p · 4 Mbps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtBroadcast.qml" line="45"/>
+        <source>Gravação no computador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtBroadcast.qml" line="46"/>
+        <source>Telão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtBroadcast.qml" line="46"/>
+        <source>segundo monitor</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeArtFlow</name>
+    <message>
+        <location filename="../qml/WelcomeArtFlow.qml" line="53"/>
+        <source>1 · PREVIEW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtFlow.qml" line="57"/>
+        <source>Câmera Púlpito</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtFlow.qml" line="59"/>
+        <source>só você vê</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtFlow.qml" line="66"/>
+        <source>2 · CUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtFlow.qml" line="76"/>
+        <source>3 · PROGRAM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtFlow.qml" line="79"/>
+        <source>No ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtFlow.qml" line="81"/>
+        <source>transmissão, gravação e telão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtFlow.qml" line="97"/>
+        <source>Errou o preview? Sem problema: troque à vontade. Só o que está no &lt;font color=&quot;%1&quot;&gt;&lt;b&gt;program&lt;/b&gt;&lt;/font&gt; vai para o telão e para a transmissão.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeArtPieces</name>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="14"/>
+        <source>INPUTS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="23"/>
+        <source>Câmera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="24"/>
+        <source>Vídeo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="25"/>
+        <source>Imagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="26"/>
+        <source>Slides PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="27"/>
+        <source>Título</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="28"/>
+        <source>Lista</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="29"/>
+        <source>Stream SRT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="30"/>
+        <source>Tela</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="52"/>
+        <source>OVERLAYS POR CIMA</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="74"/>
+        <source>[Nome do pregador]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="81"/>
+        <source>[Tema da mensagem]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="99"/>
+        <source>LOGO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="114"/>
+        <source>TRANSIÇÕES</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="123"/>
+        <source>Fade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="123"/>
+        <source>0,5 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="124"/>
+        <source>Merge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="124"/>
+        <source>1,0 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="125"/>
+        <source>Wipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="125"/>
+        <source>0,8 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="126"/>
+        <source>Stinger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtPieces.qml" line="126"/>
+        <source>vídeo</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeArtRemote</name>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="51"/>
+        <source>CUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="52"/>
+        <source>Quick Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="53"/>
+        <source>Câmera 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="54"/>
+        <source>Câmera 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="55"/>
+        <source>Overlay 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="56"/>
+        <source>FTB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="80"/>
+        <source>App Take Remoto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="80"/>
+        <source>iPhone e Android</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="81"/>
+        <source>pelo Companion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="82"/>
+        <source>Pads MIDI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="82"/>
+        <source>qualquer controlador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="83"/>
+        <source>Atalhos do teclado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtRemote.qml" line="83"/>
+        <source>Espaço, 1 a 9, F9…</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeArtSwitcher</name>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="49"/>
+        <source>PREVIEW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="56"/>
+        <source>Seja bem-vindo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="70"/>
+        <source>Quick Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="71"/>
+        <source>CUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="72"/>
+        <source>Fade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="79"/>
+        <source>PROGRAM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="101"/>
+        <source>Câmera Púlpito</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="102"/>
+        <source>Boas-vindas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="103"/>
+        <source>Câmera Geral</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="104"/>
+        <source>Vinheta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeArtSwitcher.qml" line="105"/>
+        <source>Avisos</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeDialog</name>
+    <message>
+        <location filename="../qml/WelcomeDialog.qml" line="74"/>
+        <source>Boas-vindas ao Take</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeDialog.qml" line="80"/>
+        <source>%1 de %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeFooter</name>
+    <message>
+        <location filename="../qml/WelcomeFooter.qml" line="30"/>
+        <source>Slides</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeFooter.qml" line="46"/>
+        <source>Ir para o slide %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeFooter.qml" line="76"/>
+        <source>Mostrar ao abrir o Take</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeFooter.qml" line="86"/>
+        <source>Voltar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeFooter.qml" line="93"/>
+        <source>Explorar sozinho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeFooter.qml" line="102"/>
+        <source>Começar o tour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeFooter.qml" line="102"/>
+        <source>Avançar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeHeader</name>
+    <message>
+        <location filename="../qml/WelcomeHeader.qml" line="28"/>
+        <source>Primeiros passos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeHeader.qml" line="42"/>
+        <source>Pular apresentação</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeSlideText</name>
+    <message>
+        <location filename="../qml/WelcomeSlideText.qml" line="110"/>
+        <source>O tour usa um &lt;font color=&quot;%1&quot;&gt;&lt;b&gt;preset de treino&lt;/b&gt;&lt;/font&gt;: nada vai ao ar e nenhum preset seu é alterado. Leva uns 5 minutos.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeSlideTexts</name>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="7"/>
+        <source>BEM-VINDO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="8"/>
+        <source>Seu evento ao vivo, do jeito que a igreja precisa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="9"/>
+        <source>O Take junta câmeras, vídeos, slides, letras e títulos numa tela só, e manda o resultado para o telão, a transmissão e a gravação ao mesmo tempo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="10"/>
+        <source>Feito para ser operado por voluntários</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="11"/>
+        <source>Funciona sem internet; transmite quando houver</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="12"/>
+        <source>Tudo guardado em presets prontos para o próximo evento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="13"/>
+        <source>O JEITO DE TRABALHAR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="14"/>
+        <source>Prepare no preview, mande ao ar no program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="15"/>
+        <source>À esquerda fica o preview: o que vai entrar a seguir, que só você vê. À direita, o program: o que está no ar agora.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="16"/>
+        <source>Clique num input para mandá-lo ao preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="17"/>
+        <source>CUT troca na hora; Quick Play troca com a transição escolhida</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="18"/>
+        <source>Duplo clique leva direto ao ar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="19"/>
+        <source>AS PEÇAS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="20"/>
+        <source>Inputs, overlays e transições</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="21"/>
+        <source>Cada fonte é um input: câmera, vídeo, imagem, slides, título, stream. Os overlays entram por cima do que está no ar, como o nome do pregador ou o logo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="22"/>
+        <source>Organize os inputs em abas: Câmeras, Louvor, Palavra, Avisos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="23"/>
+        <source>4 canais de overlay, ligados com um clique</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="24"/>
+        <source>Fade, Merge, Wipe e Stinger com vídeo da igreja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="25"/>
+        <source>TRANSMITIR E GRAVAR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="26"/>
+        <source>Transmita e grave ao mesmo tempo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="27"/>
+        <source>Mande para o YouTube, o Facebook e outro destino de uma vez, enquanto grava no computador. Se a internet cair, a gravação continua.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="28"/>
+        <source>MultiCorder grava cada câmera em arquivo próprio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="29"/>
+        <source>Replay guarda os últimos segundos, como num batismo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="30"/>
+        <source>Envio da gravação para a nuvem depois do evento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="31"/>
+        <source>CONTROLE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="32"/>
+        <source>Controle de onde estiver</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="33"/>
+        <source>Pelo celular com o app Take Remoto, por um Stream Deck, por pads MIDI ou pelos atalhos do teclado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="34"/>
+        <source>O celular acha o Take sozinho na rede da igreja</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="35"/>
+        <source>Cada aparelho recebe só as permissões que precisa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/WelcomeSlideTexts.qml" line="36"/>
+        <source>Aperte ? na tela principal para ver os atalhos</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="119"/>
+        <location filename="../src/main.cpp" line="122"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10760,17 +11545,17 @@
 <context>
     <name>take::MultiCorderController</name>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="143"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="146"/>
         <source>Nenhum input marcado para o MultiCorder. Marque os inputs em Ajustes › Gravação.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="240"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="243"/>
         <source>um input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="241"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="244"/>
         <source>MultiCorder: %1 não está gravando (%2).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11154,22 +11939,22 @@
 <context>
     <name>take::ReplayController</name>
     <message>
-        <location filename="../src/controllers/ReplayController.cpp" line="93"/>
+        <location filename="../src/controllers/ReplayController.cpp" line="107"/>
         <source>O replay está desligado. Ligue em Ajustes › Gravação.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ReplayController.cpp" line="97"/>
+        <location filename="../src/controllers/ReplayController.cpp" line="111"/>
         <source>Aguarde: o replay anterior ainda está sendo salvo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ReplayController.cpp" line="116"/>
+        <location filename="../src/controllers/ReplayController.cpp" line="130"/>
         <source>Replay salvo: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/ReplayController.cpp" line="123"/>
+        <location filename="../src/controllers/ReplayController.cpp" line="137"/>
         <source>O replay não foi salvo: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11466,6 +12251,22 @@
     <message>
         <location filename="../src/controllers/StreamingController.cpp" line="148"/>
         <source>RTMP personalizado</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::TrainingMode</name>
+    <message>
+        <location filename="../src/controllers/TrainingMode.cpp" line="18"/>
+        <source>Desligado no modo treino</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::TrainingSession</name>
+    <message>
+        <location filename="../src/controllers/TrainingSession.cpp" line="24"/>
+        <source>Pare a gravação, a transmissão e as saídas externas antes de começar o tour.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

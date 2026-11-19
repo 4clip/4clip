@@ -3,7 +3,7 @@ import QtQuick
 // Boas-vindas e tour do primeiro evento sobre a janela principal: o véu e o cartão do tour
 // (os diálogos abrem por cima dele), o diálogo de boas-vindas e o que abre depois deles.
 Item {
-    id: layer
+    id: onboardingLayer
 
     required property PresetsHome presetsScreen
     required property SettingsDialog settingsDialog
@@ -27,7 +27,7 @@ Item {
     OnboardingConnections {
         id: connections
         welcomeDialog: welcome
-        presetsScreen: layer.presetsScreen
-        settingsDialog: layer.settingsDialog
+        presetsScreen: onboardingLayer.presetsScreen
+        settingsDialog: onboardingLayer.settingsDialog
     }
 }
