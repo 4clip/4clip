@@ -87,7 +87,6 @@ export function AudioScreen() {
               channel={channel}
               locked={locked || !canControl}
               onValue={(value) => setVolume(channel.number, channel.master, value)}
-              onFinish={() => undefined}
               onToggleMute={() => toggleMute(channel.number, channel.master)}
             />
           ))}

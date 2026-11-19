@@ -77,6 +77,7 @@ export const ptBR = {
       token: 'stk_…',
       host: '192.168.0.10',
       port: '4600',
+      httpPort: '4601',
     },
   },
   errors: {
@@ -189,6 +190,7 @@ export const ptBR = {
     unmute: 'Ativar som',
     master: 'Master',
     db: (value: number) => `${value.toFixed(1)} dB`,
+    scaleLabels: () => ['0', '−12', '−24', '−60'],
     muteStatus: 'MUDO',
     buses: 'Envios',
     busName: (name: string) => `Bus ${name}`,
@@ -213,6 +215,7 @@ export const ptBR = {
     stanzaTitle: (number: number) => `Estrofe ${number}`,
     stanzaTextUnavailable: 'O Take ainda não enviou o texto desta estrofe.',
     chorus: 'Refrão',
+    chorusShort: 'R',
     letter: 'LETRA RECEBIDA DO TAKE',
     availableLater: 'CONTROLES DO HINÁRIO',
     unavailableAction: 'Esta ação ainda não está disponível na API do Take.',

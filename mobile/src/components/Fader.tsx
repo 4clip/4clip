@@ -17,11 +17,10 @@ interface FaderProps {
   channel: AudioChannel;
   locked: boolean;
   onValue: (value: number) => void;
-  onFinish: (value: number) => void;
   onToggleMute: () => void;
 }
 
-export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: FaderProps) {
+export function Fader({ channel, locked, onValue, onToggleMute }: FaderProps) {
   const [displayValue, setDisplayValue] = useState(channel.volume);
   const [dragging, setDragging] = useState(false);
   const active = useSharedValue(false);
@@ -54,7 +53,6 @@ export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: Fade
   const sendFinal = (next: number) => {
     setDisplayValue(next);
     limiter.current?.finish(next);
-    onFinish(next);
   };
 
   const gesture = Gesture.Pan()
@@ -84,7 +82,6 @@ export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: Fade
     value.value = next;
     setDisplayValue(next);
     limiter.current?.finish(next);
-    onFinish(next);
   };
 
   return (
@@ -101,10 +98,7 @@ export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: Fade
       <View style={styles.faderContent}>
         <View style={styles.dbColumn}>
           <Text style={[styles.dbValue, channel.muted && styles.mutedText]}>{channel.muted ? t.audio.muteStatus : t.audio.db(channel.volumeDb)}</Text>
-          <Text style={styles.scaleLabel}>0</Text>
-          <Text style={styles.scaleLabel}>−12</Text>
-          <Text style={styles.scaleLabel}>−24</Text>
-          <Text style={styles.scaleLabel}>−60</Text>
+          {t.audio.scaleLabels().map((label) => <Text key={label} style={styles.scaleLabel}>{label}</Text>)}
         </View>
         <GestureDetector gesture={gesture}>
           <Animated.View
