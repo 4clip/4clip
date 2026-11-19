@@ -1,8 +1,8 @@
 export interface HeartbeatTimers {
-  setInterval: typeof setInterval;
-  clearInterval: typeof clearInterval;
-  setTimeout: typeof setTimeout;
-  clearTimeout: typeof clearTimeout;
+  setInterval: (handler: () => void, timeout: number) => ReturnType<typeof setInterval>;
+  clearInterval: (timer: ReturnType<typeof setInterval>) => void;
+  setTimeout: (handler: () => void, timeout: number) => ReturnType<typeof setTimeout>;
+  clearTimeout: (timer: ReturnType<typeof setTimeout>) => void;
 }
 
 export interface HeartbeatOptions {
@@ -18,19 +18,19 @@ interface PendingPing {
   timer: ReturnType<typeof setTimeout>;
 }
 
-function setIntervalTimer(handler: TimerHandler, timeout?: number, ...args: unknown[]): ReturnType<typeof setInterval> {
-  return globalThis.setInterval(handler, timeout, ...args);
+function setIntervalTimer(handler: () => void, timeout: number): ReturnType<typeof setInterval> {
+  return globalThis.setInterval(handler, timeout);
 }
 
-function setTimeoutTimer(handler: TimerHandler, timeout?: number, ...args: unknown[]): ReturnType<typeof setTimeout> {
-  return globalThis.setTimeout(handler, timeout, ...args);
+function setTimeoutTimer(handler: () => void, timeout: number): ReturnType<typeof setTimeout> {
+  return globalThis.setTimeout(handler, timeout);
 }
 
 const defaultTimers: HeartbeatTimers = {
   setInterval: setIntervalTimer,
-  clearInterval: (timer) => clearInterval(timer),
+  clearInterval: (timer) => globalThis.clearInterval(timer),
   setTimeout: setTimeoutTimer,
-  clearTimeout: (timer) => clearTimeout(timer),
+  clearTimeout: (timer) => globalThis.clearTimeout(timer),
 };
 
 export class Heartbeat {
