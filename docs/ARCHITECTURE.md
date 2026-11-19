@@ -809,6 +809,29 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   webhooks e cada evento publicado aos webhooks (`WebhookController::publishExternal`) e à API
   (`ApiState::publishExternal`, com o nome declarado).
 - O primeiro plugin, Meu Hinário, está em `plugins/meuhinario/` ([MEU-HINARIO.md](plugins/MEU-HINARIO.md)).
+- **Plugins instalados** (pacote `.takeplugin`, processo separado): bibliotecas próprias, sem QML
+  nem dependência do takeui: `src/plugins/packages` (zip seguro, manifesto, hash, assinatura
+  ed25519, instalação lado a lado), `src/plugins/external` + `src/plugins/remote` (`ExternalPlugin`,
+  um `TakePlugin` que roda o executável e fala por Qt Remote Objects), `src/plugins/sdk` (lado do
+  plugin) e `src/plugins/store` (cliente da loja). A ponte com o Take fica em `src/plugins/ui`
+  (dentro do takeui):
+  - `ExternalPluginsController` (App.externalPlugins): carrega os instalados no `PluginRegistry`
+    (origem `External`, problema vindo de fora) **antes** do `activateSaved()` (main.cpp), instala de
+    arquivo com prévia (`PackagePreview`: permissões em linguagem simples por `PluginPermissions`,
+    assinatura), desinstala, troca de versão só com o plugin fora do program e dos overlays
+    (versão pendente, "Atualização pronta"; `applyPendingVersions` ligado ao switcher e aos
+    overlays) e volta à versão anterior. Opção de desenvolvedor `plugins/allowUnsigned`: sem ela,
+    pacote sem assinatura não instala nem roda. `ExternalPluginSet` cria os `ExternalPlugin` e os
+    troca no registro; `PluginInstallation` junta a pasta e o verificador (`TrustedPluginKeys`:
+    chaves embutidas + `plugins/trustedKeys` = ["<keyId>:<base64>"]).
+  - `PluginStoreController` (App.pluginStore): endereço `plugins/storeUrl` (vazio = loja não
+    configurada), catálogo mesclado com os instalados (`StoreListing`: disponível, instalado,
+    atualização, recolhido, incompatível), detalhes (`StoreDetailsView`) e instalar/atualizar da
+    loja com assinatura sempre obrigatória (`StorePackageCheck`).
+  - Pasta dos pacotes: `AppDataLocation/plugin-packages/<id>/<versão>/` (dados do plugin continuam
+    em `AppDataLocation/plugins/<id>`). `TAKE_PLUGIN_PACKAGES_DIR=<pasta>` aponta outra (capturas e
+    testes). Testes: `tst_externalplugins`, `tst_pluginstore` (loja falsa em 127.0.0.1) e os
+    `tst_pkg_*`, `tst_ext_*`, `tst_store_*` das bibliotecas.
 
 ## Licença
 

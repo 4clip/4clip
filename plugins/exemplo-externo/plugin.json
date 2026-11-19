@@ -1,0 +1,38 @@
+{
+    "id": "app.take.exemplo",
+    "name": "Exemplo externo",
+    "version": "1.0.0",
+    "vendor": "Take",
+    "description": "Contador de exemplo em processo separado.",
+    "apiMin": 1,
+    "apiMax": 1,
+    "permissions": ["storage"],
+    "events": [
+        {
+            "name": "exemplo.contou",
+            "label": "Exemplo contou",
+            "when": "Quando a ação Contar do exemplo soma 1.",
+            "group": "church",
+            "example": { "count": 3 }
+        }
+    ],
+    "actions": [
+        { "id": "app.take.exemplo.contar", "label": "Exemplo › Contar", "icon": "next" },
+        { "id": "app.take.exemplo.cair", "label": "Exemplo › Simular queda", "icon": "stop" }
+    ],
+    "inputTypes": [
+        {
+            "typeId": "contador",
+            "name": "Contador de exemplo",
+            "category": "Plugins",
+            "hint": "Mostra um quadro que muda de cor a cada contagem."
+        }
+    ],
+    "platforms": {
+        "macos-arm64": "bin/macos-arm64/take-plugin-exemplo",
+        "macos-x64": "bin/macos-x64/take-plugin-exemplo",
+        "linux-x64": "bin/linux-x64/take-plugin-exemplo",
+        "linux-arm64": "bin/linux-arm64/take-plugin-exemplo",
+        "windows-x64": "bin/windows-x64/take-plugin-exemplo.exe"
+    }
+}

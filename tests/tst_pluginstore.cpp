@@ -1,0 +1,289 @@
+#include "InstalledPluginsFixture.h"
+#include "PluginPackage.h"
+#include "PluginStoreController.h"
+#include "StoreListing.h"
+
+#include <QCryptographicHash>
+#include <QDir>
+#include <QHttpServer>
+#include <QHttpServerResponse>
+#include <QJsonArray>
+#include <QNetworkAccessManager>
+#include <QSignalSpy>
+#include <QTcpServer>
+
+using namespace plugintest;
+using namespace take::plugin::packages;
+
+namespace {
+
+QString sha256Hex(const QByteArray &data)
+{
+    return QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex());
+}
+
+} // namespace
+
+// Loja de plugins (App.pluginStore) contra uma loja falsa em 127.0.0.1: não configurada,
+// indisponível, catálogo mesclado com o instalado, instalar e atualizar da loja, sha256 errado
+// e assinatura obrigatória mesmo com a opção de desenvolvedor.
+class TestPluginStore : public QObject
+{
+    Q_OBJECT
+
+private:
+    QHttpServer m_server;
+    QTcpServer *m_tcp = nullptr;
+    QByteArray m_package;           // o que /packages/exemplo.takeplugin entrega
+    QJsonObject m_release;          // "latest" do exemplo no catálogo
+    QJsonArray m_recalled;
+    std::unique_ptr<Fixture> f;
+    std::unique_ptr<QNetworkAccessManager> m_network;
+    std::unique_ptr<PluginStoreController> m_store;
+    QTemporaryDir m_downloads;
+
+    QString base() const { return QStringLiteral("http://127.0.0.1:%1/").arg(m_tcp->serverPort()); }
+
+    QJsonObject catalog() const
+    {
+        const QJsonObject plugin{{QStringLiteral("id"), ExemploId},
+                                 {QStringLiteral("name"), QStringLiteral("Exemplo externo")},
+                                 {QStringLiteral("summary"), QStringLiteral("Contador de exemplo.")},
+                                 {QStringLiteral("publisher"), QStringLiteral("Take")},
+                                 {QStringLiteral("latest"), m_release},
+                                 {QStringLiteral("recalled"), m_recalled}};
+        return {{QStringLiteral("generatedAt"), QStringLiteral("2026-11-18T12:00:00Z")},
+                {QStringLiteral("plugins"), QJsonArray{plugin}}};
+    }
+
+    QJsonObject details() const
+    {
+        return {{QStringLiteral("id"), ExemploId},
+                {QStringLiteral("name"), QStringLiteral("Exemplo externo")},
+                {QStringLiteral("description"), QStringLiteral("Um plugin de exemplo.")},
+                {QStringLiteral("permissions"),
+                 QJsonArray{QJsonObject{{QStringLiteral("permission"), QStringLiteral("network:exemplo.app")},
+                                        {QStringLiteral("reason"), QStringLiteral("Buscar contagens.")}}}}};
+    }
+
+    // Publica `bytes` como a última versão; a assinatura do catálogo é a da loja sobre o hash.
+    void publish(const QString &version, const QByteArray &bytes, const std::optional<TestKey> &signer)
+    {
+        m_package = bytes;
+        const QString path = f->writePackage(QStringLiteral("publicado.takeplugin"), bytes);
+        const PluginPackage package = PluginPackage::open(path, f->controller->installation().verifier());
+        const QByteArray signature = signer ? signer->signer().sign(package.digest()) : QByteArrayLiteral("x");
+        m_release = {{QStringLiteral("version"), version},
+                     {QStringLiteral("apiMin"), 1},
+                     {QStringLiteral("apiMax"), 1},
+                     {QStringLiteral("size"), bytes.size()},
+                     {QStringLiteral("sha256"), sha256Hex(bytes)},
+                     {QStringLiteral("url"), QStringLiteral("/packages/exemplo.takeplugin")},
+                     {QStringLiteral("signature"), QString::fromLatin1(signature.toBase64())}};
+    }
+
+    void openStore()
+    {
+        m_store->setUrl(base());
+        QTRY_COMPARE_WITH_TIMEOUT(m_store->status(), QStringLiteral("ready"), WaitMs);
+    }
+
+    QString listedState() const
+    {
+        return m_store->plugins().value(0).toMap().value(QStringLiteral("state")).toString();
+    }
+
+    QStringList leftoverDownloads() const { return QDir(m_downloads.path()).entryList(QDir::Files); }
+
+private slots:
+    void initTestCase()
+    {
+        m_server.route(QStringLiteral("/api/v1/catalog"), [this] { return QHttpServerResponse(catalog()); });
+        m_server.route(QStringLiteral("/api/v1/plugins/<arg>"), [this](const QString &) {
+            return QHttpServerResponse(details());
+        });
+        m_server.route(QStringLiteral("/packages/exemplo.takeplugin"), [this] {
+            return QHttpServerResponse(QByteArrayLiteral("application/octet-stream"), m_package);
+        });
+        m_tcp = new QTcpServer(this);
+        QVERIFY(m_tcp->listen(QHostAddress::LocalHost));
+        QVERIFY(m_server.bind(m_tcp));
+    }
+
+    void init()
+    {
+        f = std::make_unique<Fixture>();
+        m_network = std::make_unique<QNetworkAccessManager>();
+        m_store = std::make_unique<PluginStoreController>(PluginStoreController::Dependencies{
+            f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
+            PluginPlatform::current(), m_downloads.path()});
+        m_recalled = {};
+        publish(QStringLiteral("1.0.0"), exemploPackage(QStringLiteral("1.0.0"), f->key), f->key);
+    }
+
+    void cleanup()
+    {
+        m_store.reset();
+        m_network.reset();
+        f.reset();
+        QVERIFY(leftoverDownloads().isEmpty());
+    }
+
+    void storeIsNotConfiguredByDefault()
+    {
+        QCOMPARE(m_store->url(), QString());
+        QCOMPARE(m_store->status(), QStringLiteral("notConfigured"));
+        m_store->refresh();
+        QCOMPARE(m_store->status(), QStringLiteral("notConfigured"));
+        QVERIFY(m_store->plugins().isEmpty());
+    }
+
+    void storeDownIsUnavailableWithAReason()
+    {
+        QTcpServer closed;
+        QVERIFY(closed.listen(QHostAddress::LocalHost));
+        const quint16 port = closed.serverPort();
+        closed.close();
+        m_store->setUrl(QStringLiteral("http://127.0.0.1:%1/").arg(port));
+        QTRY_COMPARE_WITH_TIMEOUT(m_store->status(), QStringLiteral("unavailable"), WaitMs);
+        QVERIFY(!m_store->unavailableReason().isEmpty());
+    }
+
+    void urlIsRemembered()
+    {
+        openStore();
+        PluginStoreController again({f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
+                                     PluginPlatform::current(), {}});
+        QCOMPARE(again.url(), base());
+    }
+
+    void catalogIsMergedWithWhatIsInstalled()
+    {
+        openStore();
+        QCOMPARE(listedState(), QStringLiteral("available"));
+        QVERIFY(f->controller->installFile(QUrl::fromLocalFile(
+            f->writePackage(QStringLiteral("v1.takeplugin"), exemploPackage(QStringLiteral("1.0.0"), f->key)))));
+        QCOMPARE(listedState(), QStringLiteral("installed"));
+
+        publish(QStringLiteral("1.1.0"), exemploPackage(QStringLiteral("1.1.0"), f->key), f->key);
+        m_store->refresh();
+        QTRY_COMPARE_WITH_TIMEOUT(listedState(), QStringLiteral("update"), WaitMs);
+
+        m_recalled = {QStringLiteral("1.0.0")};
+        m_store->refresh();
+        QTRY_COMPARE_WITH_TIMEOUT(listedState(), QStringLiteral("recalled"), WaitMs);
+    }
+
+    void incompatibleVersionIsMarkedAndNotInstalled()
+    {
+        m_release.insert(QStringLiteral("apiMin"), plugin::ApiVersion + 1);
+        m_release.insert(QStringLiteral("apiMax"), plugin::ApiVersion + 1);
+        openStore();
+        QCOMPARE(listedState(), QStringLiteral("incompatible"));
+        QVERIFY(!m_store->install(ExemploId));
+    }
+
+    void installsFromTheStore()
+    {
+        openStore();
+        QSignalSpy failed(m_store.get(), &PluginStoreController::failed);
+        QVERIFY(m_store->install(ExemploId));
+        QTRY_COMPARE_WITH_TIMEOUT(f->controller->installedVersion(ExemploId), QStringLiteral("1.0.0"), WaitMs);
+        QCOMPARE(failed.count(), 0);
+        QVERIFY(m_store->downloads().isEmpty());
+        QCOMPARE(listedState(), QStringLiteral("installed"));
+        QVERIFY(f->registry->isActive(ExemploId));
+    }
+
+    void updatesFromTheStoreOnlyOffAir()
+    {
+        openStore();
+        QVERIFY(m_store->install(ExemploId));
+        QTRY_COMPARE_WITH_TIMEOUT(f->controller->installedVersion(ExemploId), QStringLiteral("1.0.0"), WaitMs);
+        f->onAir = {1};
+        publish(QStringLiteral("1.1.0"), exemploPackage(QStringLiteral("1.1.0"), f->key), f->key);
+        m_store->refresh();
+        QTRY_COMPARE_WITH_TIMEOUT(listedState(), QStringLiteral("update"), WaitMs);
+        QVERIFY(m_store->install(ExemploId));
+        QTRY_COMPARE_WITH_TIMEOUT(f->described(ExemploId).value(QStringLiteral("pendingVersion")).toString(),
+                                  QStringLiteral("1.1.0"), WaitMs);
+        QCOMPARE(f->controller->installedVersion(ExemploId), QStringLiteral("1.0.0"));
+        f->onAir.clear();
+        f->controller->applyPendingVersions();
+        QCOMPARE(f->controller->installedVersion(ExemploId), QStringLiteral("1.1.0"));
+    }
+
+    void wrongSha256IsRefused()
+    {
+        m_release.insert(QStringLiteral("sha256"), QString(64, QLatin1Char('0')));
+        openStore();
+        QSignalSpy failed(m_store.get(), &PluginStoreController::failed);
+        QVERIFY(m_store->install(ExemploId));
+        QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, WaitMs);
+        QVERIFY(f->controller->installedVersion(ExemploId).isEmpty());
+        QVERIFY(m_store->downloads().isEmpty());
+    }
+
+    void unsignedPackageFromTheStoreIsRefusedEvenForDevelopers()
+    {
+        f->controller->setAllowUnsigned(true);
+        publish(QStringLiteral("1.0.0"), exemploPackage(QStringLiteral("1.0.0")), std::nullopt);
+        openStore();
+        QSignalSpy failed(m_store.get(), &PluginStoreController::failed);
+        QVERIFY(m_store->install(ExemploId));
+        QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, WaitMs);
+        QVERIFY(f->controller->installedVersion(ExemploId).isEmpty());
+    }
+
+    void catalogSignatureMustMatchThePackage()
+    {
+        // O pacote é assinado, mas o catálogo traz a assinatura de outro conteúdo.
+        const TestKey other = TestKey::generate(QStringLiteral("outra"));
+        publish(QStringLiteral("1.0.0"), exemploPackage(QStringLiteral("1.0.0"), f->key), other);
+        openStore();
+        QSignalSpy failed(m_store.get(), &PluginStoreController::failed);
+        QVERIFY(m_store->install(ExemploId));
+        QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, WaitMs);
+        QVERIFY(f->controller->installedVersion(ExemploId).isEmpty());
+    }
+
+    void unknownPluginIsNotInstalled()
+    {
+        openStore();
+        QSignalSpy failed(m_store.get(), &PluginStoreController::failed);
+        QVERIFY(!m_store->install(QStringLiteral("app.take.outro")));
+        QCOMPARE(failed.count(), 1);
+    }
+
+    void detailsCarryPermissionsInPlainLanguage()
+    {
+        openStore();
+        m_store->loadDetails(ExemploId);
+        QTRY_COMPARE_WITH_TIMEOUT(m_store->details().value(QStringLiteral("name")).toString(),
+                                  QStringLiteral("Exemplo externo"), WaitMs);
+        const QVariantMap permission = m_store->details().value(QStringLiteral("permissions")).toList().value(0).toMap();
+        QCOMPARE(permission.value(QStringLiteral("text")).toString(), QStringLiteral("Internet: só exemplo.app"));
+        QCOMPARE(permission.value(QStringLiteral("reason")).toString(), QStringLiteral("Buscar contagens."));
+    }
+
+    void stateRules()
+    {
+        store::StoreCatalogEntry entry;
+        entry.latest.version = QStringLiteral("1.2.0");
+        entry.latest.apiMin = entry.latest.apiMax = plugin::ApiVersion;
+        entry.recalled = {QStringLiteral("1.1.0")};
+        using StoreListing::State;
+        QCOMPARE(StoreListing::stateOf(entry, {}), State::Available);
+        QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.2.0")), State::Installed);
+        QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.3.0")), State::Installed);
+        QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.0.0")), State::Update);
+        QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.1.0")), State::Recalled);
+        entry.latest.apiMin = plugin::ApiVersion + 1;
+        entry.latest.apiMax = plugin::ApiVersion + 1;
+        QCOMPARE(StoreListing::stateOf(entry, {}), State::Incompatible);
+        QCOMPARE(StoreListing::stateOf(entry, QStringLiteral("1.0.0")), State::Installed);
+    }
+};
+
+QTEST_MAIN(TestPluginStore)
+#include "tst_pluginstore.moc"

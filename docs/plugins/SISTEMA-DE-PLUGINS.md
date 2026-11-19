@@ -295,8 +295,13 @@ SIGNATURE                 assinatura ed25519 da loja sobre o hash do conteúdo
 
 ### Instalação e atualização
 
-- Instala em `Application Support/Take/plugins/<id>/<versão>/`; versões ficam lado a lado e o
-  Take aponta para a ativa (voltar atrás é trocar o ponteiro).
+- Instala em `Application Support/Take/plugin-packages/<id>/<versão>/` (AppDataLocation; os dados
+  do plugin ficam à parte, em `plugins/<id>`); versões ficam lado a lado e
+  `plugin-packages/<id>/install.json` aponta a ativa (voltar atrás é trocar o ponteiro).
+  `TAKE_PLUGIN_PACKAGES_DIR=<pasta>` troca a raiz (capturas e testes).
+- Configuração (QSettings): `plugins/allowUnsigned` (opção de desenvolvedor "Permitir plugins sem
+  assinatura"), `plugins/trustedKeys` (chaves extras, `"<keyId>:<chave pública base64>"`) e
+  `plugins/storeUrl` (endereço da loja; vazio = loja não configurada).
 - **Pela loja** (Configurações › Plugins › Loja): baixa, confere sha256 e a assinatura com a
   chave pública da loja embutida no Take, mostra as permissões e instala.
 - **De arquivo** (desenvolvimento): aceita pacote sem assinatura da loja, com aviso claro.

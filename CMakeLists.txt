@@ -568,6 +568,28 @@ qt_add_qml_module(takeui
         src/plugins/host/PluginEventRules.h
         src/plugins/host/PluginRegistry.cpp
         src/plugins/host/PluginRegistry.h
+        src/plugins/ui/ExternalPluginSet.cpp
+        src/plugins/ui/ExternalPluginSet.h
+        src/plugins/ui/ExternalPluginsController.cpp
+        src/plugins/ui/ExternalPluginsController.h
+        src/plugins/ui/InstalledPluginSpec.cpp
+        src/plugins/ui/InstalledPluginSpec.h
+        src/plugins/ui/PackagePreview.cpp
+        src/plugins/ui/PackagePreview.h
+        src/plugins/ui/PluginInstallation.cpp
+        src/plugins/ui/PluginInstallation.h
+        src/plugins/ui/PluginPermissions.cpp
+        src/plugins/ui/PluginPermissions.h
+        src/plugins/ui/PluginStoreController.cpp
+        src/plugins/ui/PluginStoreController.h
+        src/plugins/ui/StoreDetailsView.cpp
+        src/plugins/ui/StoreDetailsView.h
+        src/plugins/ui/StoreListing.cpp
+        src/plugins/ui/StoreListing.h
+        src/plugins/ui/StorePackageCheck.cpp
+        src/plugins/ui/StorePackageCheck.h
+        src/plugins/ui/TrustedPluginKeys.cpp
+        src/plugins/ui/TrustedPluginKeys.h
         src/controllers/AppPreferencesController.cpp
         src/controllers/AppPreferencesController.h
         src/controllers/MediaFolder.cpp
@@ -743,6 +765,7 @@ target_include_directories(takeui PUBLIC
     src/cloud
     src/plugins/api
     src/plugins/host
+    src/plugins/ui
 )
 
 target_link_libraries(takeui PUBLIC
@@ -755,6 +778,10 @@ target_link_libraries(takeui PUBLIC
     Qt6::WebSockets
     Qt6::HttpServer
     Qt6::Multimedia
+    # Plugins instaláveis (pacotes, processo separado, loja): bibliotecas próprias, sem QML.
+    take_plugin_packages
+    take_plugin_external
+    take_plugin_store
 )
 
 if(APPLE)
@@ -789,6 +816,21 @@ if(TAKE_BUILD_TESTS)
     enable_testing() # antes dos plugins: os testes deles também entram no ctest
 endif()
 add_subdirectory(plugins/meuhinario)
+
+# Plugins instaláveis (docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis"): pacote
+# .takeplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
+find_package(Qt6 6.8 REQUIRED COMPONENTS RemoteObjects)
+if(APPLE AND NOT OPENSSL_ROOT_DIR AND EXISTS /opt/homebrew/opt/openssl@3)
+    set(OPENSSL_ROOT_DIR /opt/homebrew/opt/openssl@3)
+endif()
+find_package(OpenSSL 3 REQUIRED COMPONENTS Crypto)
+find_package(ZLIB REQUIRED)
+add_subdirectory(src/plugins/packages)
+add_subdirectory(src/plugins/remote)
+add_subdirectory(src/plugins/external)
+add_subdirectory(src/plugins/sdk)
+add_subdirectory(src/plugins/store)
+add_subdirectory(plugins/exemplo-externo)
 
 # ---------------------------------------------------------------------------
 # takeobs: motor real sobre a libobs (opcional). Os testes não dependem dele.
@@ -930,7 +972,8 @@ qt_add_resources(take "branding"
 # e rode `cmake --build --preset macos --target update_translations`.
 qt_add_translations(take
     TS_FILES i18n/take_en.ts
-    SOURCE_TARGETS take takeui meuhinario_plugin
+    SOURCE_TARGETS take takeui meuhinario_plugin take_plugin_packages take_plugin_external take_plugin_store
+                   take-plugin-pack
 )
 
 include(GNUInstallDirs)

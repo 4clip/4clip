@@ -25,15 +25,16 @@ const QString NextAction = QStringLiteral("test.next");
 class FakePlugin final : public plugin::TakePlugin
 {
 public:
-    explicit FakePlugin(int apiVersion = plugin::ApiVersion)
+    explicit FakePlugin(int apiVersion = plugin::ApiVersion, QString id = PluginId)
         : m_apiVersion(apiVersion)
+        , m_id(std::move(id))
     {
     }
 
     plugin::Manifest manifest() const override
     {
         plugin::Manifest manifest;
-        manifest.id = PluginId;
+        manifest.id = m_id;
         manifest.name = QStringLiteral("Teste");
         manifest.version = QStringLiteral("1.0");
         manifest.apiVersion = m_apiVersion;
@@ -57,6 +58,8 @@ public:
     {
         m_host = nullptr;
         ++deactivations;
+        if (deactivationsAfterRemoval)
+            ++*deactivationsAfterRemoval;
     }
 
     void inputsChanged() override { ++inputsChangedCalls; }
@@ -69,11 +72,24 @@ public:
 
     plugin::PluginHost *m_host = nullptr;
     int m_apiVersion;
+    QString m_id;
     int activations = 0;
     int deactivations = 0;
+    int *deactivationsAfterRemoval = nullptr; // conta mesmo depois de o registro destruir o plugin
     int inputsChangedCalls = 0;
     QList<QPair<QString, InputId>> ran;
 };
+
+const QString ExternalId = QStringLiteral("test.external");
+
+QVariantMap describedAs(const PluginRegistry &registry, const QString &pluginId)
+{
+    for (const QVariant &item : registry.plugins()) {
+        if (item.toMap().value(QStringLiteral("id")).toString() == pluginId)
+            return item.toMap();
+    }
+    return {};
+}
 
 Input pluginInput(InputId id)
 {
@@ -169,6 +185,74 @@ private slots:
         QVERIFY(registry->inputTypes().isEmpty());
         QVERIFY(registry->actionList().isEmpty());
         QVERIFY(!registry->runAction(NextAction, 2));
+    }
+
+    void removeStopsTheRunningPluginAndKeepsTheChoice()
+    {
+        registry->activate(PluginId);
+        int deactivations = 0;
+        plugin->deactivationsAfterRemoval = &deactivations;
+        QSignalSpy changed(registry.get(), &PluginRegistry::changed);
+        QVERIFY(registry->remove(PluginId));
+        plugin = nullptr; // destruído pelo registro
+        QCOMPARE(deactivations, 1);
+        QVERIFY(!registry->contains(PluginId));
+        QVERIFY(registry->plugins().isEmpty());
+        QCOMPARE(changed.count(), 1);
+        QVERIFY(!registry->remove(PluginId));
+
+        // A mesma versão (ou outra) entrando de novo volta ativa: a escolha ficou guardada.
+        auto again = std::make_unique<FakePlugin>();
+        FakePlugin *raw = again.get();
+        registry->add(std::move(again), {PluginRegistry::Origin::External, {}});
+        registry->activateSaved();
+        QCOMPARE(raw->activations, 1);
+        QVERIFY(registry->isActive(PluginId));
+    }
+
+    void externalOriginIsDescribed()
+    {
+        registry->add(std::make_unique<FakePlugin>(plugin::ApiVersion, ExternalId),
+                      {PluginRegistry::Origin::External, {}});
+        QVERIFY(!describedAs(*registry, PluginId).value(QStringLiteral("external")).toBool());
+        QVERIFY(describedAs(*registry, ExternalId).value(QStringLiteral("external")).toBool());
+        QVERIFY(registry->contains(ExternalId));
+    }
+
+    void problemFromTheInstallerBlocksActivation()
+    {
+        auto external = std::make_unique<FakePlugin>(plugin::ApiVersion, ExternalId);
+        FakePlugin *raw = external.get();
+        registry->add(std::move(external), {PluginRegistry::Origin::External, QStringLiteral("Sem assinatura")});
+        registry->activate(ExternalId);
+        QCOMPARE(raw->activations, 0);
+        QVERIFY(!registry->isActive(ExternalId));
+        QCOMPARE(describedAs(*registry, ExternalId).value(QStringLiteral("problem")).toString(),
+                 QStringLiteral("Sem assinatura"));
+    }
+
+    void problemStopsThePluginAndClearingItBringsItBack()
+    {
+        registry->activate(PluginId);
+        QSignalSpy changed(registry.get(), &PluginRegistry::changed);
+        registry->setProblem(PluginId, QStringLiteral("Arquivos alterados"));
+        QCOMPARE(plugin->deactivations, 1);
+        QVERIFY(!registry->isActive(PluginId));
+        QCOMPARE(changed.count(), 1);
+        registry->setProblem(PluginId, QStringLiteral("Arquivos alterados"));
+        QCOMPARE(changed.count(), 1); // nada mudou
+
+        registry->setProblem(PluginId, {});
+        QCOMPARE(plugin->activations, 2);
+        QVERIFY(registry->isActive(PluginId));
+    }
+
+    void clearingAProblemDoesNotStartAPluginThatWasOff()
+    {
+        registry->setProblem(PluginId, QStringLiteral("Arquivos alterados"));
+        registry->setProblem(PluginId, {});
+        QCOMPARE(plugin->activations, 0);
+        QVERIFY(!registry->isActive(PluginId));
     }
 
     void hostSeesOnlyItsInputsAndScopedSecrets()

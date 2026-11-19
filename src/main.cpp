@@ -1,5 +1,6 @@
 #include "AppController.h"
 #include "DemoProject.h"
+#include "ExternalPluginsController.h"
 #include "IncomingLinks.h"
 #include "LanguageController.h"
 #include "MeuHinarioPlugin.h"
@@ -146,8 +147,10 @@ int main(int argc, char *argv[])
     if (!engineError.isEmpty())
         controller.showError(engineError);
 
-    // Plugins antes do primeiro projeto: os inputs deles já chegam com quem os desenhe.
+    // Plugins antes do primeiro projeto: os inputs deles já chegam com quem os desenhe. Os
+    // instalados (.takeplugin) entram depois dos do Take e antes de ativar os guardados.
     controller.plugins()->add(std::make_unique<take::meuhinario::MeuHinarioPlugin>());
+    controller.externalPlugins()->loadInstalled();
     controller.plugins()->activateSaved();
 
     // O preset marcado para abrir ao iniciar; sem ele, o projeto de exemplo por trás da

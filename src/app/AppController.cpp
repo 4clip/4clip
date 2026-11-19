@@ -37,8 +37,11 @@
 #include "QtScreenList.h"
 #include "PresetLinkController.h"
 #include "PresetsController.h"
+#include "ExternalPluginsController.h"
 #include "PluginEventBridge.h"
 #include "PluginRegistry.h"
+#include "PluginStoreController.h"
+#include "PluginPlatform.h"
 #include "RecordingController.h"
 #include "ReplayController.h"
 #include "SampleRateController.h"
@@ -193,6 +196,8 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_groupLibrary->retranslate();
         m_shortcuts->retranslate();
         m_plugins->retranslate();
+        m_externalPlugins->retranslate();
+        m_pluginStore->setLanguage(m_language->effective());
         m_api->retranslate();
         m_webhooks->retranslate();
         m_videoSettings->retranslate();
@@ -359,6 +364,34 @@ void AppController::createPlugins(Engine *engine)
     m_triggers->setPluginActions(m_plugins);
     m_shortcuts->setPluginActions(m_plugins);
     connect(m_plugins, &PluginRegistry::changed, m_shortcuts, &ShortcutController::pluginActionsChanged);
+    createInstalledPlugins();
+}
+
+// Plugins instalados e a loja. Os instalados entram no registro pelo main (loadInstalled), antes
+// do activateSaved; uma versão nova espera o plugin sair do program e dos overlays.
+void AppController::createInstalledPlugins()
+{
+    const auto onAir = [this] {
+        QList<InputId> result{m_switcher->programId()};
+        for (InputId overlay : m_overlays->channels())
+            result.append(overlay);
+        return result;
+    };
+    m_externalPlugins = new ExternalPluginsController({m_settings, m_plugins, m_inputs, onAir,
+                                                       ExternalPluginsController::defaultRoot(), {}},
+                                                      this);
+    connect(m_switcher, &SwitcherController::programIdChanged, m_externalPlugins,
+            &ExternalPluginsController::applyPendingVersions);
+    connect(m_overlays, &OverlayController::channelsChanged, m_externalPlugins,
+            &ExternalPluginsController::applyPendingVersions);
+    connect(m_externalPlugins, &ExternalPluginsController::failed, this, &AppController::showError);
+    connect(m_externalPlugins, &ExternalPluginsController::installed, this,
+            [this](const QString &name) { showNotice(tr("%1 instalado.").arg(name)); });
+    m_pluginStore = new PluginStoreController({m_settings, new QNetworkAccessManager(this), m_externalPlugins,
+                                               QCoreApplication::applicationVersion(),
+                                               plugin::packages::PluginPlatform::current(), {}},
+                                              this);
+    connect(m_pluginStore, &PluginStoreController::failed, this, &AppController::showError);
 }
 
 // Webhooks (Configurações › Webhooks): eventos do switcher pelo mesmo ApiState da API.
