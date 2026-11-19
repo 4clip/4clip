@@ -24,7 +24,7 @@ export function useSnapshotPolling(status: string, target: TakeTarget | null, st
   }, [source, status]);
 
   useFocusEffect(useCallback(() => {
-    if (status !== 'connected' || !target) return undefined;
+    if (status !== 'connected' || !target || target.httpPort === null) return undefined;
     let cancelled = false;
     let stopPolls: (() => void)[] = [];
     const stop = () => {

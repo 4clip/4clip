@@ -2,15 +2,15 @@ import { isValidTakeHost, parseTakePairLink } from '../pairing/parseTakeLink';
 
 describe('parseTakePairLink', () => {
   it('lê IPv4, porta, código com espaços e nome codificado', () => {
-    expect(parseTakePairLink('take://pair?host=192.168.0.10&port=4600&code=482%20913&name=MacBook%20da%20m%C3%ADdia')).toEqual({
+    expect(parseTakePairLink('take://pair?host=192.168.0.10&port=4600&code=482%20913&name=MacBook%20da%20m%C3%ADdia&http=4700')).toEqual({
       ok: true,
-      target: { host: '192.168.0.10', port: 4600, code: '482913', name: 'MacBook da mídia' },
+      target: { host: '192.168.0.10', port: 4600, httpPort: 4700, code: '482913', name: 'MacBook da mídia' },
     });
   });
 
   it('usa a porta padrão e aceita nome simples e IPv6', () => {
-    expect(parseTakePairLink('take://pair?host=take.local&code=123456')).toEqual({ ok: true, target: { host: 'take.local', port: 4600, code: '123456' } });
-    expect(parseTakePairLink('take://pair?host=%5B2001%3Adb8%3A%3A1%5D&code=123456')).toEqual({ ok: true, target: { host: '[2001:db8::1]', port: 4600, code: '123456' } });
+    expect(parseTakePairLink('take://pair?host=take.local&code=123456')).toEqual({ ok: true, target: { host: 'take.local', port: 4600, httpPort: null, code: '123456' } });
+    expect(parseTakePairLink('take://pair?host=%5B2001%3Adb8%3A%3A1%5D&code=123456')).toEqual({ ok: true, target: { host: '[2001:db8::1]', port: 4600, httpPort: null, code: '123456' } });
     expect(isValidTakeHost('::ffff:192.0.2.1')).toBe(true);
   });
 
@@ -22,6 +22,8 @@ describe('parseTakePairLink', () => {
     ['take://pair?host=bad_host&code=123456', 'invalid_host'],
     ['take://pair?host=take.local&port=0&code=123456', 'invalid_port'],
     ['take://pair?host=take.local&port=65536&code=123456', 'invalid_port'],
+    ['take://pair?host=take.local&code=123456&http=0', 'invalid_port'],
+    ['take://pair?host=take.local&code=123456&http=4601&http=4700', 'invalid_port'],
     ['take://pair?host=take.local&code=', 'missing_code'],
     ['take://pair?host=take.local&code=12345', 'invalid_code_format'],
     ['take://pair?host=take.local&code=123456&code=654321', 'invalid_code_format'],

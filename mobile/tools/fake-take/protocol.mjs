@@ -1,6 +1,7 @@
 import { Buffer } from 'node:buffer';
-import { currentHymn, COMPUTER_NAME, PROJECT_NAME } from './state.mjs';
+import { hymnChanged, COMPUTER_NAME, PROJECT_NAME } from './state.mjs';
 import { cutPreview, emitEvent, handleAuthenticated, pingClients, send, sendError, setStreaming } from './messages.mjs';
+import { advanceHymnal } from './hymnal.mjs';
 
 const MAX_PENDING = 8;
 const MAX_AUTHENTICATED = 32;
@@ -26,6 +27,10 @@ export function createTakeProtocol(wss, options) {
     emit: (event, data) => emitEvent(contexts, event, data),
     setStreaming: (active) => setStreaming(options.state, contexts, active),
     cut: () => cutPreview(options.state, contexts),
+    setProject: (project) => {
+      options.state.project = project;
+      emitEvent(contexts, 'project', { project });
+    },
     drop: () => { for (const socket of wss.clients) socket.terminate(); },
     closeAll: (code) => { for (const socket of authenticated) socket.close(code, 'console command'); },
     revoke: () => revoke(options.tokens, authenticated),
@@ -38,13 +43,13 @@ function initializeOptions(options, authenticated) {
   options.globalAttempts = [];
   options.pairExpiresAt = Date.now() + PAIRING_WINDOW_MS;
   options.pairConsumed = false;
-  options.hymnStanza = 1;
 }
 
 function startProtocolTimers(contexts, authenticated, options) {
   const hymnTimer = setInterval(() => {
-    options.hymnStanza = options.hymnStanza % 4 + 1;
-    emitEvent(contexts, 'hymn.changed', currentHymn(options.hymnStanza));
+    if (!options.state.hymnal) return;
+    advanceHymnal(options.state);
+    emitHymnal(contexts, options.state.hymnal);
   }, 20_000);
   const keepAliveTimer = setInterval(() => pingClients(contexts, authenticated), 15_000);
   hymnTimer.unref();
@@ -111,7 +116,13 @@ function authenticateHello(context, message, contexts, waiting, options) {
   becomeAuthenticated(context, tokenInfo.permissions, contexts, waiting, options);
   send(context.socket, {
     type: 'hello', ok: true, server: 'Take', protocol: 1,
-    permissions: context.permissions, projectName: PROJECT_NAME, computerName: COMPUTER_NAME,
+    permissions: context.permissions,
+    ...(context.permissions.includes('read') ? {
+      project: options.state.project ?? PROJECT_NAME,
+      host: options.state.host ?? COMPUTER_NAME,
+      httpPort: options.httpPort ?? null,
+      wsPort: options.wsPort ?? null,
+    } : {}),
   });
   sendCurrentHymn(context, options);
 }
@@ -167,9 +178,15 @@ function becomeAuthenticated(context, permissions, contexts, waiting, options) {
 }
 
 function sendCurrentHymn(context, options) {
-  if (context.permissions.includes('read')) {
-    send(context.socket, { type: 'event', event: 'hymn.changed', data: currentHymn(options.hymnStanza ?? 1) });
-  }
+  if (!context.permissions.includes('read') || !options.state.hymnal) return;
+  const data = hymnChanged(options.state.hymnal);
+  if (data) send(context.socket, { type: 'event', event: 'hymn.changed', data });
+}
+
+function emitHymnal(contexts, hymnal) {
+  emitEvent(contexts, 'hymnal', { hymnal });
+  const data = hymnChanged(hymnal);
+  if (data) emitEvent(contexts, 'hymn.changed', data);
 }
 
 function revoke(tokens, authenticated) {

@@ -7,17 +7,22 @@ import { createInterface } from 'node:readline';
 import { WebSocketServer } from 'ws';
 import { createTakeProtocol } from './protocol.mjs';
 import { createInitialState, COMPUTER_NAME } from './state.mjs';
-import { handleSnapshot } from './snapshot.mjs';
+import { createSnapshotHandlerState, handleSnapshot } from './snapshot.mjs';
 
 export async function startFakeTake(config = parseArguments(process.argv.slice(2))) {
   const state = createInitialState();
   const tokens = createTokens(config);
+  if (config.noHymnal) delete state.hymnal;
   const options = { ...config, state, tokens, makeToken, pairingFails: config.pairingFails };
-  const httpServer = createHttpServer(tokens);
+  const httpServer = createHttpServer(tokens, state, config);
   const webSocketServer = new WebSocketServer({ host: '0.0.0.0', port: config.port, maxPayload: 64 * 1024 });
   const protocol = createTakeProtocol(webSocketServer, options);
   await Promise.all([waitForListen(webSocketServer), waitForListen(httpServer, config.httpPort)]);
   const ports = { websocket: webSocketServer.address().port, http: httpServer.address().port };
+  state.wsPort = ports.websocket;
+  state.httpPort = ports.http;
+  options.wsPort = ports.websocket;
+  options.httpPort = ports.http;
   printStartup(config, ports, tokens);
   const controls = attachConsole(protocol, state);
   return createRuntime({ httpServer, webSocketServer, protocol, controls });
@@ -40,6 +45,8 @@ function parseArguments(args) {
     principalToken: values.get('token') || makeToken(),
     readOnlyToken: values.get('read-only-token') || makeToken(),
     pairingFails: args.includes('--pairing-fails'),
+    noHymnal: args.includes('--no-hymnal'),
+    noSnapshots: args.includes('--no-snapshots'),
   };
 }
 
@@ -56,9 +63,10 @@ function createTokens(config) {
   ]);
 }
 
-function createHttpServer(tokens) {
+function createHttpServer(tokens, state, config) {
+  const snapshotState = createSnapshotHandlerState();
   return createServer((request, response) => {
-    if (handleSnapshot(request, response, tokens)) return;
+    if (handleSnapshot(request, response, tokens, state, config, snapshotState)) return;
     response.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
     response.end(JSON.stringify({ ok: false, error: 'Endereço não encontrado.' }));
   });
@@ -75,7 +83,7 @@ function waitForListen(server, port) {
 function printStartup(config, ports, tokens) {
   const addresses = getNetworkAddresses();
   const host = config.advertiseHost || addresses[0] || '127.0.0.1';
-  const link = `take://pair?host=${encodeURIComponent(host)}&port=${ports.websocket}&code=${config.pairCode}&name=${encodeURIComponent(COMPUTER_NAME)}`;
+  const link = `take://pair?host=${encodeURIComponent(host)}&port=${ports.websocket}&code=${config.pairCode}&name=${encodeURIComponent(COMPUTER_NAME)}&http=${ports.http}`;
   console.log('Take falso pronto para desenvolvimento.');
   console.log(`Endereços da máquina: ${addresses.join(', ') || '127.0.0.1'}`);
   console.log(`WebSocket: ws://${host}:${ports.websocket}`);
@@ -86,7 +94,7 @@ function printStartup(config, ports, tokens) {
   console.log(`Token somente leitura: ${config.readOnlyToken}`);
   console.log(`Código de pareamento: ${config.pairCode}`);
   console.log(`Link de pareamento: ${link}`);
-  console.log('Comandos: cut, drop, close 4001, revoke, stream on|off');
+  console.log('Comandos: cut, drop, close 4001, revoke, stream on|off, project <nome>');
   if (!tokens.size) console.warn('Nenhum token de acesso foi cadastrado.');
 }
 
@@ -119,9 +127,14 @@ function runCommand(line, protocol, state) {
     revoke: () => logCommand(() => protocol.revoke(), 'Tokens revogados.'),
   };
   if (simpleCommands[command]) return simpleCommands[command]();
+  if (command === 'project') {
+    const name = line.trim().slice('project'.length).trim();
+    if (name) protocol.setProject(name);
+    return;
+  }
   if (command === 'stream') return runStreamCommand(protocol, argument);
   if (command === 'close') return runCloseCommand(protocol, argument);
-  if (command === 'help') console.log('Comandos: cut, drop, close 4001, revoke, stream on|off');
+  if (command === 'help') console.log('Comandos: cut, drop, close 4001, revoke, stream on|off, project <nome>');
   else if (command) console.log('Comando desconhecido. Digite help para ver as opções.');
 }
 

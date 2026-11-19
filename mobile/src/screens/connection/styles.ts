@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   takeName: { color: colors.text, fontFamily: typography.semibold, fontSize: 14 },
   projectTag: { minHeight: 32, paddingHorizontal: 8, borderRadius: 6, backgroundColor: colors.surfaceRaised, flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start' },
   projectLabel: { color: colors.textSecondary, fontFamily: typography.body, fontSize: 11 },
-  projectName: { maxWidth: 220, color: colors.text, fontFamily: typography.medium, fontSize: 11 },
+  project: { maxWidth: 220, color: colors.text, fontFamily: typography.medium, fontSize: 11 },
   address: { color: colors.textSecondary, fontFamily: typography.mono, fontSize: 11 },
   permissionSection: { gap: spacing.sm },
   permissionList: { overflow: 'hidden', borderRadius: radius.md, borderWidth: 1, borderColor: colors.borderSubtle, backgroundColor: colors.surfaceRaised },

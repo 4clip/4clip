@@ -26,6 +26,8 @@ describe('reduceTakeState', () => {
         inputs: [camera, slides],
         audio: { channels: [{ number: 1, name: 'Master', master: true, volume: 80, volumeDb: -1.9, muted: false, buses: [] }], buses: [{ bus: 'A', name: 'Retorno', active: true }] },
         transitions: [{ number: 1, name: 'Fade', kind: 'Fade', durationMs: 500 }],
+        project: 'Evento especial', host: 'Take do salão', httpPort: null, wsPort: 4600,
+        hymnal: { presentation: 'main', input: 8, hymnal: 'Hinário', number: 15, title: 'Conversão', stanza: 2, stanzas: 4, chorus: false, end: false, text: 'Linha 1', lines: 'Linha 1\nLinha 2', hidden: false, queue: [] },
       },
     });
     expect(next).toMatchObject({ ftb: true, recording: true, multiCorder: true, replay: false });
@@ -33,6 +35,8 @@ describe('reduceTakeState', () => {
     expect(next.inputs.map((input) => input.state)).toEqual(['program', 'preview']);
     expect(next.audio.channels[0].volumeDb).toBe(-1.9);
     expect(next.transitions[0].durationMs).toBe(500);
+    expect(next).toMatchObject({ project: 'Evento especial', host: 'Take do salão', httpPort: null, wsPort: 4600 });
+    expect(next.hymnal?.lines).toBe('Linha 1\nLinha 2');
   });
 
   it('aplica evento program', () => {
@@ -95,9 +99,15 @@ describe('reduceTakeState', () => {
     const next = reduceTakeState(starting, {
       type: 'event',
       event: 'hymn.changed',
-      data: { presentation: 'main', hymnal: 'Hinário', number: 15, title: 'Título recebido', stanza: 2, stanzas: 4, chorus: false, text: 'Texto recebido pelo plugin' },
+      data: { presentation: 'main', hymnal: 'Hinário', number: 15, title: 'Título recebido', stanza: 2, stanzas: 4, chorus: false, text: 'Texto recebido pelo plugin', lines: 'Texto recebido pelo plugin\nSegunda linha' },
     });
-    expect(next.hymn).toEqual({ presentation: 'main', hymnal: 'Hinário', number: 15, title: 'Título recebido', stanza: 2, stanzas: 4, chorus: false, text: 'Texto recebido pelo plugin' });
+    expect(next.hymn).toEqual({ presentation: 'main', hymnal: 'Hinário', number: 15, title: 'Título recebido', stanza: 2, stanzas: 4, chorus: false, text: 'Texto recebido pelo plugin', lines: 'Texto recebido pelo plugin\nSegunda linha' });
+  });
+
+  it('atualiza projeto e apresentação do evento', () => {
+    const withHymn = reduceTakeState(starting, { type: 'event', event: 'hymnal', data: { hymnal: { presentation: 'main', input: 8, hymnal: 'Hinário', number: 15, title: 'Título', stanza: 1, stanzas: 2, chorus: false, end: false, text: 'Linha', lines: 'Linha', hidden: false, queue: [] } } });
+    expect(reduceTakeState(withHymn, { type: 'event', event: 'project', data: { project: 'Evento novo' } })).toMatchObject({ project: 'Evento novo' });
+    expect(reduceTakeState(withHymn, { type: 'event', event: 'hymnal', data: { hymnal: null } })).toMatchObject({ hymnal: null, hymn: null });
   });
 
   it('ignora evento desconhecido sem alterar a referência', () => {

@@ -7,7 +7,7 @@ import { EmptyState } from '../../components/ScreenShell';
 import { Icon } from '../../components/Icon';
 import { styles } from './styles';
 
-export type NetworkTake = KnownTake & { discovered?: boolean; known?: boolean };
+export type NetworkTake = KnownTake & { discovered?: boolean; known?: boolean; compatible?: boolean };
 
 interface NetworkTabProps {
   takes: NetworkTake[];
@@ -48,17 +48,18 @@ function KnownTakeRow({ take, onSelect, onForget, onRename }: KnownTakeRowProps)
     onRename(take, name);
     setEditing(false);
   };
+  const incompatible = take.discovered && take.compatible === false;
 
   return (
     <View style={styles.takeRow}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${take.name}, ${take.host}`} accessibilityState={{ disabled: false }} onPress={() => onSelect(take)} style={styles.takeSelect}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`${take.name}, ${take.host}`} accessibilityState={{ disabled: incompatible }} disabled={incompatible} onPress={() => onSelect(take)} style={styles.takeSelect}>
         <View style={styles.takeRowIcon}><Icon name="computer" size={21} color={colors.textButton} /></View>
         <View style={styles.takeRowText}>
           <Text style={styles.takeName} numberOfLines={1}>{take.name || t.connection.noKnownTake}</Text>
           <Text style={styles.address}>{take.host}:{take.port}</Text>
-          <Text style={styles.takeNote}>{take.discovered ? t.connection.foundOnNetwork : new Date(take.lastUsed).toLocaleDateString(languageTag)}</Text>
+          <Text style={styles.takeNote}>{incompatible ? t.connection.incompatibleVersion : take.discovered ? t.connection.foundOnNetwork : new Date(take.lastUsed).toLocaleDateString(languageTag)}</Text>
         </View>
-        <View style={styles.connectTag}><Text style={styles.connectTagText}>{take.discovered ? t.connection.connectTake : t.connection.usedTake}</Text></View>
+        <View style={styles.connectTag}><Text style={styles.connectTagText}>{incompatible ? t.connection.incompatibleVersion : take.discovered ? t.connection.connectTake : t.connection.usedTake}</Text></View>
       </Pressable>
       {take.known ? editing ? <View style={styles.renameEditor}>
         <Text style={styles.helpText}>{t.connection.renameHint}</Text>

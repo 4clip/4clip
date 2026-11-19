@@ -19,6 +19,7 @@ let principalToken = '';
 let readOnlyToken = '';
 let socketCreations = 0;
 const clients = new Set<TakeClient>();
+const extraProcesses = new Set<ChildProcessWithoutNullStreams>();
 
 beforeAll(async () => {
   fakeProcess = spawn(process.execPath, [
@@ -44,16 +45,9 @@ afterEach(() => {
 });
 
 afterAll(async () => {
+  await Promise.all([...extraProcesses].map(stopFakeProcess));
   if (!fakeProcess || fakeProcess.exitCode !== null) return;
-  await new Promise<void>((resolveExit) => {
-    const timeout = setTimeout(() => resolveExit(), 5_000);
-    fakeProcess.once('exit', () => {
-      clearTimeout(timeout);
-      resolveExit();
-    });
-    fakeProcess.kill('SIGTERM');
-  });
-  if (fakeProcess.exitCode === null) fakeProcess.kill('SIGKILL');
+  await stopFakeProcess(fakeProcess);
 });
 
 describe('Fake Take com o TakeClient real', () => {
@@ -66,8 +60,9 @@ describe('Fake Take com o TakeClient real', () => {
     await waitFor(() => client.getStatus() === 'connected' && client.getCurrentState().inputs.length === 8);
 
     expect(savedTokens).toHaveLength(1);
-    expect(client.getCurrentState().projectName).toBe('Evento de domingo');
-    expect(client.getCurrentState().hymn?.hymnal).toBe('Harpa Cristã');
+    expect(client.getCurrentState()).toMatchObject({ project: 'Evento de domingo', host: 'Take de demonstração', httpPort, wsPort: webSocketPort });
+    expect(client.getCurrentState().hymnal?.lines).toContain('Longe, longe do meu Salvador.');
+    expect(client.getCurrentState().hymn?.lines).toContain('Longe, longe do meu Salvador.');
     expect(client.getCurrentState().preview?.id).toBe(3);
 
     await expect(client.call('PreviewInput', { input: 'id:4' })).resolves.toMatchObject({ ok: true });
@@ -84,9 +79,55 @@ describe('Fake Take com o TakeClient real', () => {
     await expect(client.call('SetVolume', { input: 2, value: 40 })).resolves.toMatchObject({ ok: true });
     expect(client.getCurrentState().audio.channels[1].volume).toBe(40);
 
-    const snapshots = new HttpSnapshotSource({ fetcher: fetchSnapshot });
+    await expect(client.call('HymnStanza', { value: 2 })).resolves.toMatchObject({ ok: true });
+    await expect(client.call('HymnNext')).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.chorus).toBe(true);
+    await expect(client.call('HymnPrevious')).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal).toMatchObject({ stanza: 2, chorus: false });
+    await expect(client.call('HymnFirst')).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.stanza).toBe(1);
+    await expect(client.call('HymnStanza', { value: 'chorus' })).resolves.toMatchObject({ ok: true });
+    await expect(client.call('HymnHide')).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.hidden).toBe(true);
+    await expect(client.call('HymnShow')).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.hidden).toBe(false);
+    await expect(client.call('HymnQueueAdd', { number: 291 })).resolves.toMatchObject({ ok: true });
+    await expect(client.call('HymnQueueNext')).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.number).toBe(291);
+    await expect(client.call('HymnQueuePrevious')).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.number).toBe(15);
+    await expect(client.call('HymnOpen', { number: 291 })).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.title).toBe('Rocha eterna');
+    await expect(client.call('HymnOpen', { number: 999 })).resolves.toMatchObject({ ok: false });
+
+    const snapshotUrls: string[] = [];
+    const snapshots = new HttpSnapshotSource({ fetcher: (url, init) => { snapshotUrls.push(url); return fetchSnapshot(url, init) } });
     await expect(snapshots.connect({ host: '127.0.0.1', httpPort, token: savedTokens[0] })).resolves.toBe(true);
+    expect(snapshotUrls[0]).toContain('target=program&w=160');
+    await delay(1_050);
+    await snapshots.getSnapshot('program');
+    expect(snapshotUrls[1]).toContain('target=program&w=480');
     snapshots.disconnect();
+
+    fakeProcess.stdin.write('project Evento especial\n');
+    await waitFor(() => client.getCurrentState().project === 'Evento especial', 'evento atualizar pelo event project');
+    fakeProcess.stdin.write('project Evento de domingo\n');
+  });
+
+  it('retorna not_available para funções do Hinário desativado e sem snapshot disponível', async () => {
+    const child = await startExtraFakeTake(['--no-hymnal', '--no-snapshots']);
+    const token = readValueFrom(child.output, 'Token principal');
+    const client = createClient(makeStorage({ token }));
+    const take = makeTarget({ port: readNumberFrom(child.output, 'Porta WebSocket'), httpPort: readNumberFrom(child.output, 'Porta HTTP'), token });
+    await client.connect(take);
+    await waitFor(() => client.getStatus() === 'connected' && client.getCurrentState().inputs.length === 8);
+    expect(client.getCurrentState().hymnal).toBeNull();
+    await expect(client.call('HymnNext')).resolves.toMatchObject({ ok: false, code: 'not_available' });
+    const snapshots = new HttpSnapshotSource({ fetcher: fetchSnapshot });
+    await expect(snapshots.connect({ host: take.host, httpPort: take.httpPort, token })).resolves.toBe(false);
+    snapshots.disconnect();
+    await stopFakeProcess(child.process);
+    extraProcesses.delete(child.process);
   });
 
   it('recusa uma função sem a permissão correspondente', async () => {
@@ -173,18 +214,58 @@ function readValue(label: string): string {
   return line.slice(label.length + 2).trim();
 }
 
+async function startExtraFakeTake(args: string[]): Promise<{ process: ChildProcessWithoutNullStreams; output: string }> {
+  const childProcess = spawn(process.execPath, [...process.execArgv, serverPath, '--port', '0', '--http-port', '0', '--pair-code', '173942', ...args], {
+    cwd: resolve(__dirname, '../..'), stdio: 'pipe',
+  });
+  extraProcesses.add(childProcess);
+  const child = { process: childProcess, output: '' };
+  childProcess.stdout.on('data', (chunk: Buffer) => { child.output += chunk.toString(); });
+  childProcess.stderr.on('data', (chunk: Buffer) => { errorOutput += chunk.toString(); });
+  await waitFor(() => child.output.includes('Link de pareamento:'), 'Take falso auxiliar iniciar', 10_000);
+  return child;
+}
+
+function readValueFrom(text: string, label: string): string {
+  const line = text.split(/\r?\n/).find((item) => item.startsWith(`${label}: `));
+  if (!line) throw new Error(`O Take falso não imprimiu ${label}: ${text}`);
+  return line.slice(label.length + 2).trim();
+}
+
+function readNumberFrom(text: string, label: string): number {
+  return Number(readValueFrom(text, label));
+}
+
+async function stopFakeProcess(process: ChildProcessWithoutNullStreams): Promise<void> {
+  if (process.exitCode !== null || process.signalCode !== null) return;
+  await new Promise<void>((resolveExit) => {
+    const timeout = setTimeout(() => resolveExit(), 5_000);
+    process.once('exit', () => {
+      clearTimeout(timeout);
+      resolveExit();
+    });
+    process.kill('SIGTERM');
+  });
+  if (process.exitCode === null && process.signalCode === null) process.kill('SIGKILL');
+}
+
 function fetchSnapshot(url: string, init: { headers: Record<string, string> }): Promise<SnapshotResponse> {
   return new Promise((resolveResponse, rejectResponse) => {
     const request = httpGet(url, { headers: init.headers }, (response) => {
       const headers = response.headers;
-      response.resume();
-      resolveResponse({
-        status: response.statusCode ?? 0,
-        headers: { get: (name) => {
-          const value = headers[name.toLowerCase()];
-          return Array.isArray(value) ? value.join(', ') : value ?? null;
-        } },
-        blob: async () => new Blob(),
+      const chunks: Buffer[] = [];
+      response.on('data', (chunk: Buffer) => chunks.push(chunk));
+      response.on('end', () => {
+        const body = Buffer.concat(chunks);
+        resolveResponse({
+          status: response.statusCode ?? 0,
+          headers: { get: (name) => {
+            const value = headers[name.toLowerCase()];
+            return Array.isArray(value) ? value.join(', ') : value ?? null;
+          } },
+          blob: async () => new Blob([body]),
+          json: async () => JSON.parse(body.toString()),
+        });
       });
     });
     request.on('error', rejectResponse);

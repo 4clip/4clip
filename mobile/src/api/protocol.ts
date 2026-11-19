@@ -6,6 +6,7 @@ export type InputKind =
   | 'camera'
   | 'screen'
   | 'network'
+  | 'stream'
   | 'video'
   | 'image'
   | 'list'
@@ -65,8 +66,34 @@ export interface TakeState {
   audio: TakeAudio;
   transitions: Transition[];
   hymn: HymnChanged | null;
-  projectName?: string;
-  computerName?: string;
+  hymnal: HymnalState | null;
+  project?: string;
+  host?: string;
+  httpPort?: number | null;
+  wsPort?: number | null;
+}
+
+export interface HymnQueueItem {
+  hymnal: string | null;
+  number: number | null;
+  title: string | null;
+  current: boolean;
+}
+
+export interface HymnalState {
+  presentation: string;
+  input: number | null;
+  hymnal: string | null;
+  number: number | null;
+  title: string | null;
+  stanza: number;
+  stanzas: number;
+  chorus: boolean;
+  end: boolean;
+  text: string;
+  lines: string;
+  hidden: boolean;
+  queue: HymnQueueItem[];
 }
 
 export interface HymnChanged {
@@ -78,6 +105,7 @@ export interface HymnChanged {
   stanzas: number;
   chorus: boolean;
   text: string;
+  lines: string;
 }
 
 export interface TakeHello {
@@ -139,8 +167,10 @@ export interface TakeHelloResponse {
   server?: string;
   protocol?: number;
   permissions?: Permission[];
-  projectName?: string;
-  computerName?: string;
+  project?: string;
+  host?: string;
+  httpPort?: number | null;
+  wsPort?: number | null;
   code?: string;
   error?: string;
 }
@@ -169,7 +199,7 @@ export type ConnectionStatus =
 export interface TakeTarget {
   host: string;
   port: number;
-  httpPort: number;
+  httpPort: number | null;
   name?: string;
   token?: string;
   pairingCode?: string;

@@ -31,7 +31,7 @@ export interface TakeClientEvents {
   state: TakeState;
   event: TakeEvent;
   latency: number | null;
-  serverInfo: { projectName?: string; computerName?: string };
+  serverInfo: { project?: string; host?: string; httpPort?: number | null; wsPort?: number | null };
   error: { code: string; message?: string };
   log: string;
 }
@@ -64,6 +64,15 @@ export class TakeClient {
       clientName: options.clientName,
       saveToken: options.storage.saveToken,
       getTarget: () => this.target,
+      updateTarget: (details) => {
+        if (!this.target) return;
+        this.target = {
+          ...this.target,
+          ...(details.host ? { name: details.host } : {}),
+          ...('httpPort' in details ? { httpPort: details.httpPort ?? null } : {}),
+          ...(typeof details.wsPort === 'number' ? { port: details.wsPort } : {}),
+        };
+      },
       setToken: (token) => { this.token = token },
       getStatus: () => this.status,
       setPermissions: (permissions) => { this.permissions = permissions },

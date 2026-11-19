@@ -11,6 +11,7 @@ const kinds: Record<TakeInput['kind'], { icon: IconName; background: string }> =
   camera: { icon: 'camera', background: colors.videoCamera },
   screen: { icon: 'screen', background: colors.videoScreen },
   network: { icon: 'wifi', background: colors.videoNetwork },
+  stream: { icon: 'wifi', background: colors.videoNetwork },
   video: { icon: 'video', background: colors.videoMedia },
   image: { icon: 'image', background: colors.videoImage },
   list: { icon: 'video', background: colors.videoMedia },
