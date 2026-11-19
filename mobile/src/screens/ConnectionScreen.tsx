@@ -2,10 +2,11 @@ import { useMemo, useRef, useState } from 'react';
 import { useCameraPermissions } from 'expo-camera';
 import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
+import { DEFAULT_HTTP_PORT } from '../api/protocol';
 import { getToken, type KnownTake } from '../storage/takeStorage';
 import { isValidTakeHost } from '../pairing/parseTakeLink';
 import { useTakeStore } from '../store/useTakeStore';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 import { colors } from '../theme/tokens';
 import { Card } from '../components/Card';
 import { InlineAlert, ScreenShell, SectionLabel } from '../components/ScreenShell';
@@ -20,10 +21,9 @@ import type { Method } from './connection/types';
 import { styles } from './connection/styles';
 
 function translatedError(code: string | null, message: string | null): string | null {
-  if (message) return message;
-  if (!code) return null;
-  const table = ptBR.connection.pairingErrors as Record<string, string>;
-  return table[code] ?? ptBR.common.actionFailed;
+  if (!code) return message;
+  const localized = (t.errors as Record<string, string>)[code];
+  return localized ?? message ?? t.common.actionFailed;
 }
 
 export function ConnectionScreen() {
@@ -40,11 +40,14 @@ export function ConnectionScreen() {
   const connect = useTakeStore((store) => store.connect);
   const connectByLink = useTakeStore((store) => store.connectByLink);
   const reconnectKnown = useTakeStore((store) => store.reconnectKnown);
+  const forgetKnownTake = useTakeStore((store) => store.forgetKnownTake);
+  const renameKnownTake = useTakeStore((store) => store.renameKnownTake);
   const disconnect = useTakeStore((store) => store.disconnect);
   const clearError = useTakeStore((store) => store.clearError);
   const [method, setMethod] = useState<Method>('network');
   const [host, setHost] = useState('');
   const [port, setPort] = useState('4600');
+  const [httpPort, setHttpPort] = useState(String(DEFAULT_HTTP_PORT));
   const [code, setCode] = useState('');
   const [token, setToken] = useState('');
   const [localError, setLocalError] = useState<string | null>(null);
@@ -65,17 +68,26 @@ export function ConnectionScreen() {
     const address = validAddress(host, port, setLocalError);
     const normalizedCode = code.replace(/\s/g, '');
     if (!address) return;
-    if (!/^\d{6}$/.test(normalizedCode)) return setLocalError(ptBR.connection.pairingErrors.invalid_code_format);
+    const parsedHttpPort = parseHttpPort(httpPort, setLocalError);
+    if (parsedHttpPort === null) return;
+    if (!/^\d{6}$/.test(normalizedCode)) return setLocalError(t.errors.invalid_code_format);
     setLocalError(null);
-    await connect({ ...address, name: host.trim(), pairingCode: normalizedCode });
+    await connect({ ...address, httpPort: parsedHttpPort, name: host.trim(), pairingCode: normalizedCode });
   };
 
   const connectManual = async () => {
     const address = validAddress(host, port, setLocalError);
     if (!address) return;
-    if (!token.trim()) return setLocalError(ptBR.connection.pairingErrors.missing_token);
+    const parsedHttpPort = parseHttpPort(httpPort, setLocalError);
+    if (parsedHttpPort === null) return;
+    if (!token.trim()) return setLocalError(t.errors.missing_token);
     setLocalError(null);
-    await connect({ ...address, token: token.trim() });
+    await connect({ ...address, httpPort: parsedHttpPort, token: token.trim() });
+  };
+
+  const requestCamera = async () => {
+    const permission = await requestCameraPermission();
+    setLocalError(permission.granted ? null : t.errors.camera_denied);
   };
 
   const selectTake = async (take: NetworkTake) => {
@@ -85,6 +97,7 @@ export function ConnectionScreen() {
       if (!savedToken) {
         setHost(take.host);
         setPort(String(take.port));
+        setHttpPort(String(take.httpPort));
         setMethod('code');
         setLocalError(null);
         return;
@@ -101,18 +114,18 @@ export function ConnectionScreen() {
   };
 
   return (
-    <ScreenShell title={ptBR.connection.title} contentContainerStyle={styles.screenContent}>
+    <ScreenShell title={t.connection.title} contentContainerStyle={styles.screenContent}>
       {error ? <InlineAlert message={error} /> : null}
       {activeTake && target ? <ConnectedTakeCard status={status} target={target} state={state} latency={latency} permissions={permissions} onDisconnect={disconnect} onGoInputs={() => router.navigate('/(tabs)')} /> : null}
       {!activeTake && status === 'disconnected' ? <DisconnectedCard /> : null}
       {status === 'connecting' || status === 'pairing' ? <ConnectingCard pairing={status === 'pairing'} /> : null}
       <View style={styles.connectSection}>
-        <SectionLabel>{activeTake ? ptBR.connection.chooseAnother : ptBR.connection.chooseMethod}</SectionLabel>
+        <SectionLabel>{activeTake ? t.connection.chooseAnother : t.connection.chooseMethod}</SectionLabel>
         <MethodTabs value={method} onChange={updateMethod} />
-        {method === 'network' ? <NetworkTab takes={allTakes} onSelect={(take) => void selectTake(take)} /> : null}
-        {method === 'qr' ? <QrTab permission={cameraPermission} requestPermission={requestCameraPermission} onScanned={onCodeScanned} /> : null}
+        {method === 'network' ? <NetworkTab takes={allTakes} onSelect={(take) => void selectTake(take)} onForget={(take) => void forgetKnownTake(take)} onRename={(take, name) => void renameKnownTake(take, name)} /> : null}
+        {method === 'qr' ? <QrTab permission={cameraPermission} requestPermission={() => void requestCamera()} onScanned={onCodeScanned} /> : null}
         {method === 'code' ? <CodeTab host={host} port={port} code={code} setHost={setHost} setPort={setPort} setCode={setCode} onConnect={() => void connectWithCode()} /> : null}
-        {method === 'manual' ? <ManualTab host={host} port={port} token={token} setHost={setHost} setPort={setPort} setToken={setToken} onConnect={() => void connectManual()} /> : null}
+        {method === 'manual' ? <ManualTab host={host} port={port} httpPort={httpPort} token={token} setHost={setHost} setPort={setPort} setHttpPort={setHttpPort} setToken={setToken} onConnect={() => void connectManual()} /> : null}
       </View>
     </ScreenShell>
   );
@@ -120,10 +133,10 @@ export function ConnectionScreen() {
 
 function mergeTakes(discovered: { name: string; host: string; port: number }[], known: KnownTake[]): NetworkTake[] {
   const entries = new Map<string, NetworkTake>();
-  for (const take of discovered) entries.set(`${take.host}:${take.port}`, { ...take, lastUsed: 0, discovered: true });
+  for (const take of discovered) entries.set(`${take.host}:${take.port}`, { ...take, httpPort: DEFAULT_HTTP_PORT, lastUsed: 0, discovered: true, known: false });
   for (const take of known) {
     const key = `${take.host}:${take.port}`;
-    entries.set(key, { ...take, discovered: entries.get(key)?.discovered ?? false });
+    entries.set(key, { ...take, discovered: entries.get(key)?.discovered ?? false, known: true });
   }
   return [...entries.values()];
 }
@@ -132,14 +145,25 @@ function validAddress(host: string, port: string, setError: (message: string | n
   const normalizedHost = host.trim();
   const normalizedPort = Number(port.trim());
   if (!normalizedHost || !isValidTakeHost(normalizedHost)) {
-    setError(ptBR.connection.pairingErrors.invalid_host);
+    setError(t.errors.invalid_host);
     return null;
   }
   if (!/^\d+$/.test(port.trim()) || !Number.isInteger(normalizedPort) || normalizedPort < 1 || normalizedPort > 65535) {
-    setError(ptBR.connection.pairingErrors.invalid_port);
+    setError(t.errors.invalid_port);
     return null;
   }
   return { host: normalizedHost, port: normalizedPort };
+}
+
+function parseHttpPort(value: string, setError: (message: string | null) => void): number | null {
+  const normalized = value.trim();
+  if (!normalized) return DEFAULT_HTTP_PORT;
+  const port = Number(normalized);
+  if (!/^\d+$/.test(normalized) || !Number.isInteger(port) || port < 1 || port > 65535) {
+    setError(t.errors.invalid_port);
+    return null;
+  }
+  return port;
 }
 
 function DisconnectedCard() {
@@ -147,8 +171,8 @@ function DisconnectedCard() {
     <Card style={styles.disconnectedCard}>
       <View style={styles.disconnectedIcon}><Icon name="connection" size={22} color={colors.textSecondary} /></View>
       <View style={styles.disconnectedCopy}>
-        <Text style={styles.takeName}>{ptBR.connection.none}</Text>
-        <Text style={styles.helpText}>{ptBR.connection.disconnectedHint}</Text>
+        <Text style={styles.takeName}>{t.connection.none}</Text>
+        <Text style={styles.helpText}>{t.connection.disconnectedHint}</Text>
       </View>
     </Card>
   );
@@ -158,7 +182,7 @@ function ConnectingCard({ pairing }: { pairing: boolean }) {
   return (
     <Card style={styles.connectingCard}>
       <View style={styles.loadingDot} />
-      <Text style={styles.loadingText}>{pairing ? ptBR.connection.pairing : ptBR.connection.connecting}</Text>
+      <Text style={styles.loadingText}>{pairing ? t.connection.pairing : t.connection.connecting}</Text>
     </Card>
   );
 }

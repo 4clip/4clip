@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View, type ScrollViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTakeStore } from '../store/useTakeStore';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { Icon } from './Icon';
 
@@ -22,11 +22,11 @@ export function ScreenShell({ title, children, contentContainerStyle, footerCont
   const state = useTakeStore((store) => store.state);
   const latency = useTakeStore((store) => store.latencyMs);
   const connected = status === 'connected';
-  const statusText = status === 'connected' ? ptBR.connection.connected
-    : status === 'connecting' ? ptBR.connection.connecting
-      : status === 'pairing' ? ptBR.connection.pairing
-        : status === 'reconnecting' ? ptBR.connection.reconnecting : ptBR.connection.disconnected;
-  const subtitle = state.computerName || target?.name || target?.host || ptBR.connection.none;
+  const statusText = status === 'connected' ? t.connection.connected
+    : status === 'connecting' ? t.connection.connecting
+      : status === 'pairing' ? t.connection.pairing
+        : status === 'reconnecting' ? t.connection.reconnecting : t.connection.disconnected;
+  const subtitle = state.computerName || target?.name || target?.host || t.connection.none;
 
   return (
     <SafeAreaView edges={['top']} style={styles.safeArea}>
@@ -40,10 +40,10 @@ export function ScreenShell({ title, children, contentContainerStyle, footerCont
           <View style={styles.subtitleLine}>
             <View style={[styles.statusDot, { backgroundColor: connected ? colors.preview : status === 'reconnecting' ? colors.warning : colors.textTertiary }]} />
             <Text numberOfLines={1} style={styles.subtitle}>{subtitle}</Text>
-            {latency !== null && connected ? <Text style={styles.latency}>{ptBR.connection.latency(latency)}</Text> : null}
+            {latency !== null && connected ? <Text style={styles.latency}>{t.connection.latency(latency)}</Text> : null}
           </View>
         </View>
-        <View style={[styles.statusPill, connected ? styles.connectedPill : status === 'reconnecting' ? styles.reconnectingPill : styles.disconnectedPill]} accessibilityLabel={ptBR.accessibility.connectionStatus(statusText)}>
+        <View style={[styles.statusPill, connected ? styles.connectedPill : status === 'reconnecting' ? styles.reconnectingPill : styles.disconnectedPill]} accessibilityLabel={t.accessibility.connectionStatus(statusText)}>
           <View style={[styles.statusDot, { backgroundColor: connected ? colors.success : status === 'reconnecting' ? colors.warning : colors.textTertiary }]} />
           <Text style={[styles.statusText, connected ? styles.connectedText : null]} numberOfLines={1}>{statusText}</Text>
         </View>

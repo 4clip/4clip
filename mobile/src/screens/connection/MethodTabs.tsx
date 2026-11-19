@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
-import { ptBR } from '../../i18n/pt-BR';
+import { t } from '../../i18n';
 import type { Method } from './types';
 import { styles } from './styles';
 
@@ -9,8 +9,8 @@ export function MethodTabs({ value, onChange }: { value: Method; onChange: (valu
       {(['network', 'qr', 'code', 'manual'] as const).map((method) => {
         const selected = value === method;
         return (
-          <Pressable key={method} accessibilityRole="tab" accessibilityLabel={ptBR.connection.methods[method]} accessibilityState={{ selected }} onPress={() => onChange(method)} style={[styles.methodButton, selected && styles.methodButtonActive]}>
-            <Text style={[styles.methodText, selected && styles.methodTextActive]}>{ptBR.connection.methods[method]}</Text>
+          <Pressable key={method} accessibilityRole="tab" accessibilityLabel={t.connection.methods[method]} accessibilityState={{ selected }} onPress={() => onChange(method)} style={[styles.methodButton, selected && styles.methodButtonActive]}>
+            <Text style={[styles.methodText, selected && styles.methodTextActive]}>{t.connection.methods[method]}</Text>
           </Pressable>
         );
       })}

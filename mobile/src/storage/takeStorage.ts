@@ -1,9 +1,11 @@
 import * as SecureStore from 'expo-secure-store';
+import { DEFAULT_HTTP_PORT } from '../api/protocol';
 
 export interface KnownTake {
   name: string;
   host: string;
   port: number;
+  httpPort: number;
   lastUsed: number;
 }
 
@@ -32,7 +34,18 @@ export async function getKnownTakes(): Promise<KnownTake[]> {
   if (!raw) return [];
   try {
     const value: unknown = JSON.parse(raw);
-    return Array.isArray(value) ? (value as KnownTake[]) : [];
+    if (!Array.isArray(value)) return [];
+    return value.flatMap((entry) => {
+      if (!entry || typeof entry !== 'object') return [];
+      const take = entry as Partial<KnownTake>;
+      if (typeof take.name !== 'string' || typeof take.host !== 'string' ||
+        typeof take.port !== 'number' || typeof take.lastUsed !== 'number') return [];
+      const savedHttpPort = take.httpPort;
+      const httpPort = typeof savedHttpPort === 'number' && Number.isInteger(savedHttpPort) && savedHttpPort >= 1 && savedHttpPort <= 65535
+        ? savedHttpPort
+        : DEFAULT_HTTP_PORT;
+      return [{ name: take.name, host: take.host, port: take.port, httpPort, lastUsed: take.lastUsed }];
+    });
   } catch {
     return [];
   }
@@ -40,8 +53,24 @@ export async function getKnownTakes(): Promise<KnownTake[]> {
 
 export async function rememberTake(take: KnownTake): Promise<KnownTake[]> {
   const current = await getKnownTakes();
+  const previous = current.find((item) => item.host === take.host && item.port === take.port);
   const remaining = current.filter((item) => !(item.host === take.host && item.port === take.port));
-  const next = [take, ...remaining].slice(0, 20);
+  const next = [{ ...take, name: previous?.name ?? take.name }, ...remaining].slice(0, 20);
+  await SecureStore.setItemAsync(KNOWN_TAKES_KEY, JSON.stringify(next));
+  return next;
+}
+
+export async function renameTake(host: string, port: number, name: string): Promise<KnownTake[]> {
+  const current = await getKnownTakes();
+  const next = current.map((take) => take.host === host && take.port === port ? { ...take, name } : take);
+  await SecureStore.setItemAsync(KNOWN_TAKES_KEY, JSON.stringify(next));
+  return next;
+}
+
+export async function forgetTake(host: string, port: number): Promise<KnownTake[]> {
+  const current = await getKnownTakes();
+  await SecureStore.deleteItemAsync(tokenKey(host, port));
+  const next = current.filter((take) => !(take.host === host && take.port === port));
   await SecureStore.setItemAsync(KNOWN_TAKES_KEY, JSON.stringify(next));
   return next;
 }

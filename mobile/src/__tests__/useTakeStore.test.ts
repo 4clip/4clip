@@ -1,5 +1,6 @@
 /* eslint-disable import/first */
 jest.mock('expo-device', () => ({ deviceName: 'iPhone de teste', modelName: 'iPhone' }));
+jest.mock('expo-localization', () => ({ getLocales: () => [{ languageTag: 'pt-BR', languageCode: 'pt' }] }));
 jest.mock('expo-secure-store', () => ({
   AFTER_FIRST_UNLOCK: 'AFTER_FIRST_UNLOCK',
   getItemAsync: jest.fn().mockResolvedValue(null),
@@ -48,13 +49,15 @@ class FakeSocket implements TakeSocket {
 
 describe('useTakeStore', () => {
   const sockets: FakeSocket[] = [];
-  const known: KnownTake = { name: 'Take da sala', host: '192.168.0.10', port: 4600, lastUsed: 1 };
+  const known: KnownTake = { name: 'Take da sala', host: '192.168.0.10', port: 4600, httpPort: 4601, lastUsed: 1 };
   const storage = {
     getToken: jest.fn().mockResolvedValue(null),
     saveToken: jest.fn().mockResolvedValue(undefined),
     clearToken: jest.fn().mockResolvedValue(undefined),
     getKnownTakes: jest.fn().mockResolvedValue([]),
     rememberTake: jest.fn().mockResolvedValue([known]),
+    forgetTake: jest.fn().mockResolvedValue([]),
+    renameTake: jest.fn().mockResolvedValue([known]),
   };
 
   beforeEach(() => {
@@ -85,7 +88,7 @@ describe('useTakeStore', () => {
   });
 
   async function connectAndGreet(): Promise<FakeSocket> {
-    await useTakeStore.getState().connect({ host: known.host, port: known.port, token: 'stk_test' });
+    await useTakeStore.getState().connect({ host: known.host, port: known.port, httpPort: known.httpPort, token: 'stk_test' });
     const socket = sockets.at(-1)!;
     socket.open();
     socket.receive({ type: 'hello', ok: true, permissions: ['read', 'inputs'] });
@@ -97,7 +100,7 @@ describe('useTakeStore', () => {
   it('substitui o cliente anterior ao conectar outro Take', async () => {
     await connectAndGreet();
     const previous = sockets[0];
-    await useTakeStore.getState().connect({ host: '192.168.0.11', port: 4600, token: 'stk_next' });
+    await useTakeStore.getState().connect({ host: '192.168.0.11', port: 4600, httpPort: 4601, token: 'stk_next' });
     expect(previous.readyState).toBe(3);
     expect(sockets).toHaveLength(2);
     expect(useTakeStore.getState().target?.host).toBe('192.168.0.11');

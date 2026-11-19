@@ -75,7 +75,7 @@ function createHarness(options: { token?: string | null; now?: () => number } = 
 }
 
 async function connectAndGreet(client: TakeClient, sockets: FakeSocket[], token = 'stk_token') {
-  await client.connect({ host: '192.168.0.10', port: 4600, token });
+  await client.connect({ host: '192.168.0.10', port: 4600, httpPort: 4601, token });
   const socket = sockets[sockets.length - 1];
   socket.open();
   socket.receive({ type: 'hello', ok: true, server: 'Take', permissions: ['read', 'inputs', 'audio'] });
@@ -94,7 +94,7 @@ describe('TakeClient', () => {
   it('envia hello ao abrir, guarda permissões e pede o estado', async () => {
     const { client, sockets } = createHarness();
     clients.push(client);
-    await client.connect({ host: '192.168.0.10', port: 4600, token: 'stk_secret' });
+    await client.connect({ host: '192.168.0.10', port: 4600, httpPort: 4601, token: 'stk_secret' });
     const socket = sockets[0];
     socket.open();
     expect(socket.sent[0]).toEqual({ type: 'hello', token: 'stk_secret', client: 'iPhone da Ana' });
@@ -113,7 +113,7 @@ describe('TakeClient', () => {
     clients.push(client);
     const failures: string[] = [];
     client.on('error', ({ code }) => failures.push(code));
-    await client.connect({ host: 'take.local', port: 4600, token: 'stk_bad' });
+    await client.connect({ host: 'take.local', port: 4600, httpPort: 4601, token: 'stk_bad' });
     sockets[0].open();
     sockets[0].receive({ type: 'hello', ok: false, error: 'Token inválido.' });
     expect(failures).toContain('hello_failed');
@@ -123,7 +123,7 @@ describe('TakeClient', () => {
   it('pareia e envia hello na mesma conexão depois de guardar o token', async () => {
     const { client, sockets, storage } = createHarness();
     clients.push(client);
-    await client.connect({ host: '192.168.0.10', port: 4600, pairingCode: '482 913' });
+    await client.connect({ host: '192.168.0.10', port: 4600, httpPort: 4601, pairingCode: '482 913' });
     const socket = sockets[0];
     socket.open();
     expect(socket.sent[0]).toMatchObject({ type: 'pair', code: '482913', client: 'iPhone da Ana' });
@@ -141,7 +141,7 @@ describe('TakeClient', () => {
     clients.push(client);
     const errors: string[] = [];
     client.on('error', (error) => errors.push(error.code));
-    await client.connect({ host: '192.168.0.10', port: 4600, pairingCode: '482913' });
+    await client.connect({ host: '192.168.0.10', port: 4600, httpPort: 4601, pairingCode: '482913' });
     sockets[0].open();
     sockets[0].receive({ type: 'error', code });
     expect(errors).toContain(code);
@@ -177,7 +177,7 @@ describe('TakeClient', () => {
     jest.useFakeTimers();
     const { client, sockets } = createHarness();
     clients.push(client);
-    await client.connect({ host: 'take.local', port: 4600, token: 'stk_token' });
+    await client.connect({ host: 'take.local', port: 4600, httpPort: 4601, token: 'stk_token' });
     sockets[0].open();
     sockets[0].close(1001, 'servidor desligado');
 

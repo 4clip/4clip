@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { InputKind, TakeInput } from '../api/protocol';
 import { inputRef } from '../api/protocol';
 import { useTakeStore } from '../store/useTakeStore';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { PreviewFrame } from '../components/PreviewFrame';
 import { InputCard } from '../components/InputCard';
@@ -36,10 +36,10 @@ export function InputsScreen() {
   const activeOverlays = state.overlays.flatMap((input, index) => input ? [index + 1] : []);
   const defaultTransition = state.transitions.find((transition) => transition.number === 1);
   const quickPlayDuration = defaultTransition
-    ? defaultTransition.durationMs === 0 ? defaultTransition.kind : ptBR.inputs.transitionDuration((defaultTransition.durationMs / 1000).toFixed(1))
+    ? defaultTransition.durationMs === 0 ? defaultTransition.kind : t.inputs.transitionDuration((defaultTransition.durationMs / 1000).toFixed(1))
     : null;
   const fadeMs = defaultTransition?.kind === 'Fade' ? defaultTransition.durationMs : 500;
-  const fadeDuration = ptBR.inputs.transitionDuration((fadeMs / 1000).toFixed(1));
+  const fadeDuration = t.inputs.transitionDuration((fadeMs / 1000).toFixed(1));
 
   const tactile = () => { void Haptics.selectionAsync().catch(() => undefined); };
   const fire = (name: string, params?: Record<string, string | number | boolean>, haptic = false) => {
@@ -55,21 +55,21 @@ export function InputsScreen() {
   const filters: Filter[] = ['all', 'camera', 'screen', 'media', 'other'];
   return (
     <ScreenShell
-      title={ptBR.inputs.title}
+      title={t.inputs.title}
       contentContainerStyle={styles.screenContent}
       footerContent={(
-        <View style={styles.overlayFooter} accessibilityLabel={ptBR.inputs.overlays}>
+        <View style={styles.overlayFooter} accessibilityLabel={t.inputs.overlays}>
           {state.overlays.map((overlay, index) => {
             const number = index + 1;
             const active = !!overlay;
             return (
               <TButton
                 key={number}
-                label={ptBR.inputs.overlayShortLabel(number)}
+                label={t.inputs.overlayShortLabel(number)}
                 variant={active ? 'primary' : 'secondary'}
                 compact
                 disabled={!canControl || (!active && !state.preview)}
-                accessibilityLabel={active ? ptBR.inputs.turnOverlayOff(number) : ptBR.inputs.setOverlay(number)}
+                accessibilityLabel={active ? t.inputs.turnOverlayOff(number) : t.inputs.setOverlay(number)}
                 accessibilityState={{ selected: active, disabled: !canControl || (!active && !state.preview) }}
                 onPress={() => fire(active ? `OverlayInput${number}Out` : `OverlayInput${number}In`, active || !state.preview ? undefined : { input: inputRef(state.preview) })}
                 style={styles.overlayButton}
@@ -77,11 +77,11 @@ export function InputsScreen() {
             );
           })}
           <TButton
-            label={ptBR.inputs.ftb}
+            label={t.inputs.ftb}
             variant={state.ftb ? 'danger' : 'secondary'}
             compact
             icon={<Icon name="fade" size={15} color={state.ftb ? colors.danger : colors.textButton} />}
-            accessibilityLabel={state.ftb ? ptBR.inputs.deactivateFtb : ptBR.inputs.activateFtb}
+            accessibilityLabel={state.ftb ? t.inputs.deactivateFtb : t.inputs.activateFtb}
             accessibilityState={{ selected: state.ftb, disabled: !canControl }}
             disabled={!canControl}
             onPress={() => fire('FadeToBlack', undefined, true)}
@@ -91,39 +91,39 @@ export function InputsScreen() {
       )}
     >
       {state.streaming ? (
-        <View style={styles.livePill} accessibilityLabel={ptBR.inputs.liveAccessibility}>
+        <View style={styles.livePill} accessibilityLabel={t.inputs.liveAccessibility}>
           <View style={styles.liveDot} />
-          <Text style={styles.liveText}>{ptBR.inputs.live}</Text>
+          <Text style={styles.liveText}>{t.inputs.live}</Text>
         </View>
       ) : null}
 
-      {status !== 'connected' ? <InlineAlert message={status === 'reconnecting' ? ptBR.connection.reconnecting : ptBR.common.connectionRequired} warning={status === 'reconnecting'} /> : null}
-      {status === 'connected' && !hasPermission('inputs') ? <InlineAlert message={ptBR.inputs.permissionsNeeded} warning /> : null}
+      {status !== 'connected' ? <InlineAlert message={status === 'reconnecting' ? t.connection.reconnecting : t.common.connectionRequired} warning={status === 'reconnecting'} /> : null}
+      {status === 'connected' && !hasPermission('inputs') ? <InlineAlert message={t.inputs.permissionsNeeded} warning /> : null}
 
-      <View style={styles.monitorRow} accessibilityLabel={ptBR.inputs.previewProgram}>
+      <View style={styles.monitorRow} accessibilityLabel={t.inputs.previewProgram}>
         <PreviewFrame input={state.preview} mode="preview" snapshotUri={snapshots.preview} />
         <PreviewFrame input={state.program} mode="program" snapshotUri={snapshots.program} overlays={activeOverlays} ftb={state.ftb} />
       </View>
 
       <View style={styles.transitionSection}>
-        <SectionLabel>{ptBR.inputs.transitions}</SectionLabel>
+        <SectionLabel>{t.inputs.transitions}</SectionLabel>
         <View style={styles.transitionRow}>
           <TButton
-            label={ptBR.inputs.quickPlay}
-            accessibilityLabel={quickPlayDuration ? `${ptBR.inputs.quickPlay}, ${quickPlayDuration}` : ptBR.inputs.quickPlay}
+            label={t.inputs.quickPlay}
+            accessibilityLabel={quickPlayDuration ? `${t.inputs.quickPlay}, ${quickPlayDuration}` : t.inputs.quickPlay}
             variant="success"
             style={styles.quickButton}
             disabled={!canControl}
             onPress={() => fire('QuickPlay', undefined, true)}
           />
-          <TButton label={ptBR.inputs.cut} variant="secondary" style={styles.cutButton} disabled={!canControl} onPress={() => fire('Cut', undefined, true)} />
-          <TButton label={ptBR.inputs.fade} variant="primary" style={styles.fadeButton} disabled={!canControl} onPress={() => fire('Fade', { duration: fadeMs }, true)} />
+          <TButton label={t.inputs.cut} variant="secondary" style={styles.cutButton} disabled={!canControl} onPress={() => fire('Cut', undefined, true)} />
+          <TButton label={t.inputs.fade} variant="primary" style={styles.fadeButton} disabled={!canControl} onPress={() => fire('Fade', { duration: fadeMs }, true)} />
         </View>
-        <Text style={styles.transitionHint}>{quickPlayDuration ? `${ptBR.inputs.quickPlay} · ${quickPlayDuration}  |  ` : ''}{ptBR.inputs.fade} · {fadeDuration}</Text>
+        <Text style={styles.transitionHint}>{quickPlayDuration ? `${t.inputs.quickPlay} · ${quickPlayDuration}  |  ` : ''}{t.inputs.fade} · {fadeDuration}</Text>
       </View>
 
       <View style={styles.inputsSection}>
-        <SectionLabel>{ptBR.inputs.inputList}</SectionLabel>
+        <SectionLabel>{t.inputs.inputList}</SectionLabel>
         <View style={styles.filters} accessibilityRole="tablist">
           {filters.map((value) => {
             const active = filter === value;
@@ -133,22 +133,22 @@ export function InputsScreen() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: active }}
                 onPress={() => setFilter(value)}
-                accessibilityLabel={ptBR.inputs.filters[value]}
+                accessibilityLabel={t.inputs.filters[value]}
                 hitSlop={4}
                 style={[styles.filterChip, active && styles.filterChipActive]}
               >
-                <Text style={[styles.filterText, active && styles.filterTextActive]}>{ptBR.inputs.filters[value]}</Text>
+                <Text style={[styles.filterText, active && styles.filterTextActive]}>{t.inputs.filters[value]}</Text>
                 <Text style={[styles.filterCount, active && styles.filterTextActive]}>{state.inputs.filter((input) => value === 'all' || groupOf(input.kind) === value).length}</Text>
               </Pressable>
             );
           })}
         </View>
 
-        <Text style={styles.tapHelp}>{ptBR.inputs.tapPreviewStatus}</Text>
+        <Text style={styles.tapHelp}>{t.inputs.tapPreviewStatus}</Text>
         {!state.inputs.length ? (
-          <EmptyState title={ptBR.inputs.noInputs} body={ptBR.common.noData} icon="connection" />
+          <EmptyState title={t.inputs.noInputs} body={t.common.noData} icon="connection" />
         ) : !filteredInputs.length ? (
-          <EmptyState title={ptBR.inputs.noFilteredInputs} body={ptBR.inputs.tapPreview} icon="connection" />
+          <EmptyState title={t.inputs.noFilteredInputs} body={t.inputs.tapPreview} icon="connection" />
         ) : (
           <View style={styles.inputGrid}>
             {filteredInputs.map((input) => (

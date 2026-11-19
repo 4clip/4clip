@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { Tally } from '../api/protocol';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 import { colors, radius, typography } from '../theme/tokens';
 
 interface TallyBadgeProps {
@@ -9,10 +9,10 @@ interface TallyBadgeProps {
 
 export function TallyBadge({ state }: TallyBadgeProps) {
   const palette = state === 'program'
-    ? { background: colors.liveLabel, dot: colors.live, label: ptBR.inputs.tally.program }
+    ? { background: colors.liveLabel, dot: colors.live, label: t.inputs.tally.program }
     : state === 'preview'
-      ? { background: colors.previewLabel, dot: colors.preview, label: ptBR.inputs.tally.preview }
-      : { background: colors.borderSubtle, dot: colors.textTertiary, label: ptBR.inputs.tally.off };
+      ? { background: colors.previewLabel, dot: colors.preview, label: t.inputs.tally.preview }
+      : { background: colors.borderSubtle, dot: colors.textTertiary, label: t.inputs.tally.off };
   return (
     <View style={[styles.badge, { backgroundColor: palette.background }]} accessibilityLabel={palette.label}>
       <View style={[styles.dot, { backgroundColor: palette.dot }]} />

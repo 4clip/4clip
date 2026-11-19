@@ -1,7 +1,7 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { TakeInput } from '../api/protocol';
 import type { IconName } from './Icon';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 import { colors, radius, typography } from '../theme/tokens';
 import { TallyBadge } from './TallyBadge';
 import { TButton } from './TButton';
@@ -34,7 +34,7 @@ export function InputCard({ input, snapshotUri, disabled, onPreview, onCut }: In
     <View style={styles.card}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${input.name}, ${ptBR.inputs.tally[input.state]}. ${ptBR.inputs.tapPreview}`}
+        accessibilityLabel={`${input.name}, ${t.inputs.tally[input.state]}. ${t.inputs.tapPreview}`}
         accessibilityState={{ disabled, selected: input.state === 'preview' }}
         disabled={disabled}
         onPress={onPreview}
@@ -48,9 +48,9 @@ export function InputCard({ input, snapshotUri, disabled, onPreview, onCut }: In
       <View style={styles.infoRow}>
         <View style={styles.nameWrap}>
           <Text numberOfLines={1} style={styles.name}>{input.name}</Text>
-          <Text numberOfLines={1} style={styles.kind}>{ptBR.inputs.kindLabels[input.kind]}</Text>
+          <Text numberOfLines={1} style={styles.kind}>{t.inputs.kindLabels[input.kind]}</Text>
         </View>
-        <TButton label={ptBR.inputs.cutShort} accessibilityLabel={ptBR.inputs.cutInput(input.name)} compact variant="danger" disabled={disabled} onPress={onCut} style={styles.cut} />
+        <TButton label={t.inputs.cutShort} accessibilityLabel={t.inputs.cutInput(input.name)} compact variant="danger" disabled={disabled} onPress={onCut} style={styles.cut} />
       </View>
     </View>
   );

@@ -1,5 +1,7 @@
 export type Permission = 'read' | 'inputs' | 'broadcast' | 'audio';
 
+export const DEFAULT_HTTP_PORT = 4601;
+
 export type InputKind =
   | 'camera'
   | 'screen'
@@ -167,6 +169,7 @@ export type ConnectionStatus =
 export interface TakeTarget {
   host: string;
   port: number;
+  httpPort: number;
   name?: string;
   token?: string;
   pairingCode?: string;
