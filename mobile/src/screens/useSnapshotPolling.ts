@@ -12,9 +12,11 @@ const THUMBNAIL_INTERVAL_MS = 2_000;
 export function useSnapshotPolling(status: string, target: TakeTarget | null, state: TakeState): Record<string, string> {
   const [source] = useState<SnapshotSource>(() => new HttpSnapshotSource());
   const connectionKey = target ? `${target.host}:${target.port}` : '';
-  const inputs = state.inputs;
-  const preview = state.preview;
-  const program = state.program;
+  // Chaves estáveis: o estado muda a cada evento (até de áudio), e reiniciar todas as buscas de
+  // imagem a cada fader mexido seria desperdício. Só recomeça quando muda o que aparece.
+  const hasPreview = state.preview !== null;
+  const hasProgram = state.program !== null;
+  const inputIdsKey = state.inputs.map((input) => input.id).join(',');
   const [snapshots, setSnapshots] = useState<{ connectionKey: string; values: Record<string, string> }>({ connectionKey: '', values: {} });
 
   useEffect(() => {
@@ -48,9 +50,9 @@ export function useSnapshotPolling(status: string, target: TakeTarget | null, st
           });
         }, interval));
       };
-      if (preview) poll('preview', 'preview', LIVE_INTERVAL_MS);
-      if (program) poll('program', 'program', LIVE_INTERVAL_MS);
-      for (const input of inputs) poll({ inputId: input.id }, `input:${input.id}`, THUMBNAIL_INTERVAL_MS);
+      if (hasPreview) poll('preview', 'preview', LIVE_INTERVAL_MS);
+      if (hasProgram) poll('program', 'program', LIVE_INTERVAL_MS);
+      for (const id of inputIdsKey ? inputIdsKey.split(',') : []) poll({ inputId: Number(id) }, `input:${id}`, THUMBNAIL_INTERVAL_MS);
     };
     const subscription = AppState.addEventListener('change', (next) => {
       if (next === 'active') void start();
@@ -62,7 +64,7 @@ export function useSnapshotPolling(status: string, target: TakeTarget | null, st
       stop();
       subscription.remove();
     };
-  }, [connectionKey, inputs, preview, program, source, status, target]));
+  }, [connectionKey, hasPreview, hasProgram, inputIdsKey, source, status, target]));
 
   return snapshots.connectionKey === connectionKey ? snapshots.values : {};
 }
