@@ -59,7 +59,29 @@ npx eslint .
 npx jest
 ```
 
-Os testes do cliente WebSocket e do store usam sockets falsos. A verificação da prévia usa `fetch` falso; os testes do reducer, do parser do QR e do limitador de fader também são locais.
+Os testes unitários do cliente WebSocket e do store usam sockets falsos. A suíte ponta a ponta inicia o Take falso numa porta local livre e usa `ws` com o `TakeClient` real; ela verifica pareamento, permissões, mudanças de estado, reconexão e fechamento 4001. `--detectOpenHandles` confirma que os testes fecham conexões e timers. A verificação da prévia também testa `fetch` falso; reducer, parser do QR, armazenamento e limitador de fader rodam localmente.
+
+### Take falso e teste no celular
+
+Inicie o simulador de servidor dentro de `mobile/`:
+
+```sh
+npm run fake-take
+```
+
+Ele abre WebSocket na porta 4600 e HTTP na 4601. O terminal mostra o IP da máquina, o token
+principal, um token somente leitura, o código de pareamento (válido por 5 minutos) e o link
+`take://pair`. O código só pode ser usado uma vez. Para testar num aparelho, conecte-o à mesma
+rede Wi-Fi do computador, abra **Conexão › Código**, informe o IP mostrado e a porta 4600, e digite
+o código. Para conexão manual, use o token principal; o token somente leitura permite confirmar
+que os controles sem permissão ficam bloqueados. O servidor também entrega um JPEG pequeno no
+endpoint de snapshot para a prévia HTTP.
+
+Comandos de teclado do Take falso: `cut` troca o preview pelo program, `drop` derruba os sockets
+sem aviso para exercitar reconexão, `close 4001` fecha clientes autenticados, `revoke` revoga os
+tokens e fecha com 4001, e `stream on` / `stream off` altera o estado de transmissão. Para portas
+alternativas, use `npm run fake-take -- --port 4602 --http-port 4603`. `--pair-code 123456` fixa
+o código para demonstrações; `--pairing-fails` simula uma falha ao criar o token pareado.
 
 Para regenerar o ícone, ícone adaptativo e splash a partir do SVG: `npm run icons`. O script usa `@resvg/resvg-wasm` e não depende de binários nativos.
 
@@ -80,5 +102,7 @@ Para regenerar o ícone, ícone adaptativo e splash a partir do SVG: `npm run ic
 - `assets/`: SVG de origem e PNGs de ícone, ícone adaptativo e splash.
 - `scripts/icons.mjs`: gera os PNGs com WebAssembly.
 - `docs/PEDIDOS-AO-TAKE.md`: extensões necessárias no Take e formatos sugeridos.
+- `tools/fake-take/`: servidor WebSocket/HTTP de demonstração, funções simuladas, estado de exemplo
+  e comandos de console para desenvolver sem iniciar o Take real.
 
 `node_modules`, cache do Expo e cobertura ficam fora do Git.
