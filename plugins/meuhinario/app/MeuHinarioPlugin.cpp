@@ -3,6 +3,7 @@
 #include "AccountService.h"
 #include "Actions.h"
 #include "HymnBrowser.h"
+#include "HymnCommands.h"
 #include "HymnEvents.h"
 #include "HymnSource.h"
 #include "LibraryStore.h"
@@ -74,6 +75,7 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
                                 root);
     QObject::connect(m_account, &AccountService::libraryChanged, m_hub, &PresentationHub::redrawAll);
     QObject::connect(m_account, &AccountService::libraryChanged, m_browser, &HymnBrowser::refresh);
+    m_commands = std::make_unique<HymnCommands>(m_hub, m_store.get());
     host.registerController(new MeuHinarioController(m_account, m_browser, m_hub, root));
     registerAll();
     m_account->sync();
@@ -81,6 +83,7 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
 
 void MeuHinarioPlugin::deactivate()
 {
+    m_commands.reset();
     m_root.reset(); // apaga conta, busca, apresentações (os QPointer viram nulos)
     m_store.reset();
     m_host = nullptr;
@@ -95,6 +98,14 @@ void MeuHinarioPlugin::inputsChanged()
 bool MeuHinarioPlugin::runAction(const QString &actionId, InputId input)
 {
     return m_hub && m_hub->runAction(actionId, input);
+}
+
+// Parâmetros a mais numa ação que não os usa são ignorados (meuhinario.next&value=1 avança).
+bool MeuHinarioPlugin::runActionWith(const QString &actionId, InputId input, const QVariantMap &params)
+{
+    if (params.isEmpty() || !HymnCommands::handles(actionId))
+        return runAction(actionId, input);
+    return m_commands && m_commands->run(actionId, input, params);
 }
 
 void MeuHinarioPlugin::retranslate()
@@ -125,7 +136,8 @@ void MeuHinarioPlugin::registerActions()
 {
     const QString prefix = translated(QT_TRANSLATE_NOOP("MeuHinario", "Meu Hinário › %1"));
     const auto add = [&](const QString &id, const QString &label, const char *icon) {
-        m_host->registerAction({id, prefix.arg(label), QLatin1String(icon)});
+        const bool remote = id != Actions::OpenWindow; // janela só na frente do computador
+        m_host->registerAction({id, prefix.arg(label), QLatin1String(icon), {}, remote});
     };
     add(Actions::Previous, translated(QT_TRANSLATE_NOOP("MeuHinario", "Tela anterior")), "previous");
     add(Actions::Toggle, translated(QT_TRANSLATE_NOOP("MeuHinario", "Apresentar / parar")), "toggle");
@@ -136,6 +148,21 @@ void MeuHinarioPlugin::registerActions()
     add(Actions::PreviousHymn, translated(QT_TRANSLATE_NOOP("MeuHinario", "Hino anterior da fila")), "previousHymn");
     add(Actions::First, translated(QT_TRANSLATE_NOOP("MeuHinario", "Voltar à primeira tela")), "first");
     add(Actions::OpenWindow, translated(QT_TRANSLATE_NOOP("MeuHinario", "Abrir janela Hinário")), "search");
+    registerApiActions();
+}
+
+// Só pela API do Take (pedem parâmetros): não aparecem em atalhos e gatilhos.
+void MeuHinarioPlugin::registerApiActions()
+{
+    const QString prefix = translated(QT_TRANSLATE_NOOP("MeuHinario", "Meu Hinário › %1"));
+    const auto add = [&](const QString &id, const QString &label, const QStringList &parameters) {
+        m_host->registerAction({id, prefix.arg(label), QStringLiteral("next"), parameters, true});
+    };
+    add(Actions::Stanza, translated(QT_TRANSLATE_NOOP("MeuHinario", "Ir para a estrofe")), {Actions::ValueParam});
+    add(Actions::Open, translated(QT_TRANSLATE_NOOP("MeuHinario", "Abrir hino pelo número")),
+        {Actions::NumberParam, Actions::HymnalParam});
+    add(Actions::QueueAdd, translated(QT_TRANSLATE_NOOP("MeuHinario", "Pôr hino na fila")),
+        {Actions::NumberParam, Actions::HymnalParam});
 }
 
 } // namespace take::meuhinario

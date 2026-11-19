@@ -44,7 +44,8 @@ public:
     QJsonObject reply(const QByteArray &message, ApiPermissions granted);
 
     static Greeting parseGreeting(const QByteArray &message);
-    static QJsonObject helloReply(const QJsonValue &id, ApiPermissions granted);
+    // `identity`: {project, host, httpPort, wsPort} do ApiState (vão no hello junto do resto).
+    static QJsonObject helloReply(const QJsonValue &id, ApiPermissions granted, const QJsonObject &identity = {});
     static QJsonObject pairedReply(const QJsonValue &id, const QString &token, ApiPermissions permissions);
     static QJsonObject event(const QString &name, const QJsonObject &data);
     // {type:"error", id?, code, error}. Códigos: invalid_json, unknown_type, invalid_params,

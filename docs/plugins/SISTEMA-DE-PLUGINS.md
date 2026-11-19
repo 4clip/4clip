@@ -152,6 +152,25 @@ ar"** (o input de plugin no program ou, se não houver, no preview).
   de plugin que declararem `next`/`previous`: sem tecla nova para o operador aprender.
 - O host valida tudo o que vem do QML (id do input existe, é do tipo do plugin) antes de
   chamar o plugin, como já se faz com `InputId`.
+- **Parâmetros (só API):** uma ação pode declarar `Action::parameters` (ex.: `{"value"}`); ela
+  não aparece em atalhos e gatilhos (que não têm como mandá-los) e chega ao plugin por
+  `TakePlugin::runActionWith(id, input, {"value": "2"})`, valores sempre texto. O padrão de
+  `runActionWith` roda `runAction` sem parâmetros e recusa com eles (plugins antigos e os
+  instalados seguem iguais). Na API: `PluginAction&action=<id>&<parâmetros>` (ver
+  [API.md](../API.md#ações-de-plugins-pluginaction)); só os parâmetros declarados chegam.
+- **Liberada para a API:** `Action::remote` (padrão `false`) diz se a API do Take, de outro
+  aparelho, pode disparar a ação. O plugin marca só o que faz sentido de longe (o Meu Hinário
+  libera tudo menos `openWindow`). Os plugins instalados ainda não mandam esse campo pela ponte,
+  então as ações deles ficam fora da API.
+
+### Estado público (API)
+
+`PluginHost::publishState(chave, mapa) -> bool`: o que o plugin quer mostrar no `state` da API,
+sob a própria chave (ex.: `hymnal`), e como evento de mesmo nome quando muda. Chave com letras e
+números começando por minúscula, nunca um campo do Take (`program`, `project`…:
+`Services::isReservedStateKey`, ligado a `ApiState::isReservedKey`); `mapa` só com valores de JSON;
+vazio tira a chave. Desativar o plugin tira o estado dele. Acrescentado sem mudar `ApiVersion`
+(o padrão recusa); os plugins instalados (processo separado) ainda não publicam estado.
 
 ### Eventos (webhooks e API)
 

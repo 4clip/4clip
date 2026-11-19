@@ -2,6 +2,7 @@
 
 #include "Actions.h"
 #include "HymnBrowser.h"
+#include "HymnalState.h"
 #include "PluginHost.h"
 
 #include <QCoreApplication>
@@ -28,6 +29,7 @@ PresentationHub::PresentationHub(plugin::PluginHost *host, HymnSource *source, L
     , m_host(host)
     , m_source(source)
     , m_store(store)
+    , m_known(store)
     , m_frames(framesDir)
     , m_events(host)
 {
@@ -84,10 +86,13 @@ void PresentationHub::syncInputs()
     applyFirstHymns(refs);
     for (const QString &presentation : m_presentations.keys())
         commit(presentation);
+    publishState(); // sem nenhum input Hinário, o state da API perde o "hymnal"
 }
 
 void PresentationHub::redrawAll()
 {
+    m_known.forget();
+    publishState();
     for (InputId input : std::as_const(m_order))
         redraw(input);
     ++m_revision;
@@ -159,7 +164,11 @@ void PresentationHub::jump(int inputId, int verse, int offset)
 
 void PresentationHub::presentHymn(int hymnId)
 {
-    const QString presentation = mainPresentation();
+    presentHymnIn(mainPresentation(), hymnId);
+}
+
+void PresentationHub::presentHymnIn(const QString &presentation, int hymnId)
+{
     if (presentation.isEmpty())
         return;
     m_presentations[presentation].enqueue(hymnId);
@@ -168,10 +177,20 @@ void PresentationHub::presentHymn(int hymnId)
 
 void PresentationHub::enqueue(int hymnId)
 {
-    const QString presentation = mainPresentation();
+    enqueueIn(mainPresentation(), hymnId);
+}
+
+void PresentationHub::enqueueIn(const QString &presentation, int hymnId)
+{
     if (presentation.isEmpty() || !m_presentations[presentation].enqueue(hymnId))
         return;
-    m_source->fetch(hymnId, this, [](std::optional<Hymn>) {}); // guarda no cache (sem internet depois)
+    // Guarda no cache (sem internet depois) e completa a fila do state com título e número.
+    m_source->fetch(hymnId, this, [this](std::optional<Hymn> hymn) {
+        if (!hymn)
+            return;
+        m_known.remember(*hymn);
+        publishState();
+    });
     commit(presentation);
 }
 
@@ -189,7 +208,6 @@ void PresentationHub::removeFromQueue(int index)
         commit(presentation);
 }
 
-// Sem input: o do plugin que está no ar; senão o primeiro da grade.
 InputId PresentationHub::targetOf(InputId input) const
 {
     if (input != NoInput)
@@ -258,6 +276,7 @@ void PresentationHub::loadHymn(const QString &presentation, int hymnId, bool res
     m_source->fetch(hymnId, this, [this, presentation, restart](std::optional<Hymn> hymn) {
         if (!hymn || !m_presentations.contains(presentation))
             return;
+        m_known.remember(*hymn);
         Presentation &show = m_presentations[presentation];
         if (restart) {
             show.setHymn(*hymn);
@@ -318,8 +337,28 @@ void PresentationHub::commit(const QString &presentation)
         m_host->setInputState(input, binding.toState(show));
         redraw(input);
     }
+    publishState();
     ++m_revision;
     emit changed();
+}
+
+void PresentationHub::publishState()
+{
+    const QString main = mainPresentation();
+    const auto show = m_presentations.constFind(main);
+    if (main.isEmpty() || show == m_presentations.cend()) {
+        m_host->publishState(HymnalState::Key, {});
+        return;
+    }
+    m_host->publishState(HymnalState::Key, HymnalState::of({main, firstInputOf(main), &*show}, m_known));
+}
+
+InputId PresentationHub::firstInputOf(const QString &presentation) const
+{
+    const auto input = std::find_if(m_order.cbegin(), m_order.cend(), [&](InputId each) {
+        return m_bindings.value(each).presentation == presentation;
+    });
+    return input == m_order.cend() ? NoInput : *input;
 }
 
 void PresentationHub::redraw(InputId input)

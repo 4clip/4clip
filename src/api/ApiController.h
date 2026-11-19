@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ApiAnnouncement.h"
 #include "ApiChannel.h"
 #include "ApiClientInfo.h"
 #include "ApiFunctions.h"
@@ -13,12 +14,15 @@
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
+#include <memory>
+
 class QSettings;
 
 namespace take {
 
 class ApiClientModel;
 class ApiPairing;
+class ApiSnapshots;
 class ApiState;
 class ApiTokenRegistry;
 class AudioModel;
@@ -26,6 +30,7 @@ class HttpApiServer;
 class ObsWebSocketServer;
 class PerformanceStats;
 class SecretStore;
+class ThumbnailHost;
 class WebSocketApiServer;
 
 // Configurações › API e WebSocket (App.api): liga e desliga os servidores WebSocket, HTTP e
@@ -86,6 +91,12 @@ public:
         ApiTargets targets;
         AudioModel *audio = nullptr;       // opcional: entradas de áudio do obs-websocket
         PerformanceStats *stats = nullptr; // opcional: GetStats do obs-websocket
+        // Opcionais: anúncio mDNS (_take._tcp) com o WebSocket ligado, e o nome deste computador
+        // (anúncio, QR do pareamento, hello e state). Sem anunciador, nada é anunciado.
+        std::unique_ptr<ServiceAnnouncer> announcer = {};
+        QString computerName = {};
+        QString takeVersion = {};
+        ThumbnailHost *thumbnails = nullptr; // opcional: sem ele, GET /api/v1/snapshot dá 404
     };
 
     explicit ApiController(Parts parts, QObject *parent = nullptr);
@@ -155,6 +166,8 @@ private:
     void save() const;
     static ApiSettings load(QSettings *settings);
     static QString findAddress();
+    // IP, portas ligadas e nome mudaram: avisa o pareamento (QR), o state e o anúncio mDNS.
+    void updateEndpoint();
 
     QSettings *m_settings = nullptr;
     ApiSettings m_config;
@@ -165,11 +178,14 @@ private:
     ApiClientModel *m_clients = nullptr;
     ApiTokenRegistry *m_tokens = nullptr;
     ApiPairing *m_pairing = nullptr;
+    ApiSnapshots *m_snapshots = nullptr;
     ApiClientIds m_clientIds; // ids únicos entre o WebSocket e o obs-websocket
     WebSocketApiServer *m_webSocket = nullptr;
     HttpApiServer *m_http = nullptr;
     ObsWebSocketServer *m_obsWebSocket = nullptr;
     QString m_address;
+    QString m_computerName;
+    ApiAnnouncement m_announcement;
     ApiChannel *m_webSocketChannel = nullptr;
     ApiChannel *m_httpChannel = nullptr;
     ApiChannel *m_obsWebSocketChannel = nullptr;

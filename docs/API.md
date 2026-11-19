@@ -51,6 +51,10 @@ ele só aparece mascarado; se perder, revogue e crie outro.
 | `broadcast` | Transmissão | gravar, transmitir, MultiCorder e replay |
 | `audio` | Áudio | volume, mudo e envio aos buses dos canais do mixer, Master e liga/desliga dos buses; também pelo [obs-websocket](#obs-websocket-v5) (`SetInputMute`, `ToggleInputMute`, `SetInputVolume`) |
 
+As funções de plugins (`PluginAction` e as do [hinário](#hinário-meu-hinário)) usam a permissão
+**Inputs**: mudam o que está no ar (a letra no telão), como `NextItem`. Não há uma permissão
+"Hinário" à parte: quem pode trocar o program pode trocar a estrofe.
+
 - Um token novo começa só com Leitura; marque o resto na tabela. Mudar uma permissão vale na hora,
   inclusive para quem já está conectado.
 - Sem a permissão, nada é executado e a resposta é `forbidden` (WebSocket: `{"type":"result",
@@ -69,9 +73,11 @@ ele só aparece mascarado; se perder, revogue e crie outro.
 
 O app Take Remoto ganha um token próprio sem ninguém digitar o token:
 
-1. No Take, **Parear app mobile › Gerar código**. Aparece um código de 6 dígitos (ex.: `482 913`),
-   o endereço do WebSocket e a contagem regressiva. O servidor WebSocket precisa estar ligado.
-2. O app conecta ao WebSocket e, **sem token**, manda o código como primeira mensagem:
+1. No Take, **Parear app mobile › Gerar código**. Aparece um QR code, o código de 6 dígitos (ex.:
+   `482 913`), o endereço do WebSocket e a contagem regressiva. O servidor WebSocket precisa estar
+   ligado.
+2. O app lê o QR (ou o operador digita o código e o endereço), conecta ao WebSocket e, **sem
+   token**, manda o código como primeira mensagem:
 
 ```json
 {"type": "pair", "id": "p1", "code": "482913", "client": "iPhone da Ana"}
@@ -97,7 +103,30 @@ O app Take Remoto ganha um token próprio sem ninguém digitar o token:
   gerado a tentativa responde `invalid_code` mas não conta na janela. Uma conexão que erra
   **3 vezes** é fechada (4001).
 - Pela API HTTP não há pareamento.
-- O QR code chega com o app Take Remoto; por enquanto, digite o código.
+
+### O QR code
+
+O QR leva um link `take://` com tudo o que o app precisa para conectar:
+
+```
+take://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADdia&http=4601
+```
+
+| Parâmetro | Sempre? | Valor |
+|---|---|---|
+| `host` | sim | IP do computador na rede local (o mesmo do endereço mostrado no cartão) |
+| `port` | sim | porta do WebSocket (o app usa 4600 se faltar) |
+| `code` | sim | o código atual, só os 6 dígitos |
+| `name` | quase sempre | nome do computador (o mesmo do [anúncio na rede](#achar-o-take-na-rede-mdns)), em UTF-8 com codificação de URL (`%20` para espaço). Fica de fora só se o link não couber no QR (nome com mais de ~100 caracteres) |
+| `http` | só com a API HTTP ligada | porta da API HTTP (para os [snapshots](#snapshot-jpeg)) |
+
+- O QR só aparece com o WebSocket ligado e um código valendo; some quando o código vence, é
+  usado ou o WebSocket desliga. Sem rede (o único endereço é o `127.0.0.1`) também não há QR:
+  o cartão pede para ligar o computador à rede. Trocar a porta ou ligar/desligar o HTTP muda o QR na hora.
+- As portas são as que estão abertas de fato: um servidor ligado com a porta ocupada não entra.
+- QR em modo byte, correção de erro M (até 15% danificado ainda lê), versões 1 a 10, preto sobre
+  branco nos dois temas, com a margem branca de 4 módulos. Gerado pelo próprio Take
+  (`src/core/QrCode`), sem biblioteca de fora.
 
 | `code` do erro | Quando |
 |---|---|
@@ -105,6 +134,35 @@ O app Take Remoto ganha um token próprio sem ninguém digitar o token:
 | `code_expired` | o código certo, depois dos 5 minutos |
 | `too_many_attempts` | 5 tentativas erradas no último minuto |
 | `pairing_failed` | o Take não conseguiu guardar o token no cofre do sistema |
+
+## Achar o Take na rede (mDNS)
+
+Com o **Servidor WebSocket ligado**, o Take se anuncia na rede local por mDNS/DNS-SD (Bonjour),
+para o app achar o computador sem digitar IP:
+
+| | |
+|---|---|
+| Tipo do serviço | `_take._tcp` |
+| Nome da instância | o nome do computador, cortado em 63 bytes de UTF-8 (limite do DNS-SD) sem partir um caractere (se outro aparelho já usa o nome, o sistema acrescenta " (2)") |
+| Porta (registro SRV) | a do WebSocket |
+| TXT `name` | nome do computador (UTF-8, até 250 bytes), o mesmo do `host` do `hello` |
+| TXT `protocol` | `1` (versão do protocolo da API, a mesma do `hello`) |
+| TXT `version` | versão do Take (ex.: `0.1.0`) |
+| TXT `http` | porta da API HTTP; só com o HTTP ligado |
+
+- Desligar o WebSocket tira o anúncio; trocar a porta, ligar ou desligar o HTTP anuncia de novo.
+  Fechar o Take tira o anúncio.
+- Se o sistema recusa o anúncio, ou ele cai depois (o serviço de mDNS reiniciou), o Take tenta
+  de novo a cada 5 s enquanto o WebSocket estiver ligado.
+- **Nome do computador:** no macOS, o nome de Ajustes › Geral › Sobre ("MacBook da mídia",
+  o mesmo do Finder e do AirDrop); nas outras plataformas, o nome de rede da máquina.
+- **Plataformas:** o anúncio existe no macOS (Bonjour do sistema). No Windows e no Linux ainda
+  não: o app acha o Take pelo QR ou pelo endereço digitado.
+
+```bash
+dns-sd -B _take._tcp            # lista os Takes da rede
+dns-sd -L "MacBook da mídia" _take._tcp   # porta e TXT
+```
 
 ## WebSocket
 
@@ -123,10 +181,17 @@ A primeira mensagem tem que ser um `hello` com um token válido (o principal ou 
 `client` é o nome que aparece em "Conectados agora". Resposta:
 
 ```json
-{"type": "hello", "ok": true, "server": "Take", "protocol": 1, "permissions": ["read", "inputs", "broadcast", "audio"]}
+{"type": "hello", "ok": true, "server": "Take", "protocol": 1, "permissions": ["read", "inputs", "broadcast", "audio"],
+ "project": "Evento de domingo", "host": "MacBook da mídia", "httpPort": 4601, "wsPort": 4600}
 ```
 
-`permissions`: o que este token pode no momento do `hello` (pode mudar depois, na tela).
+- `permissions`: o que este token pode no momento do `hello` (pode mudar depois, na tela).
+- `project`, `host`, `httpPort` e `wsPort` só vêm para tokens com a permissão `read` (a mesma
+  regra do `state` e dos eventos); sem ela, o `hello` termina em `permissions`.
+- `project`: nome do preset aberto (`""` se nenhum). Muda com o evento [`project`](#4-eventos).
+- `host`: nome do computador, o mesmo do [anúncio na rede](#achar-o-take-na-rede-mdns) e do QR.
+- `httpPort`: porta da API HTTP, ou `null` com ela desligada (ou com a porta ocupada).
+- `wsPort`: porta do WebSocket (`null` só no `state` pelo HTTP com o WebSocket desligado).
 
 Sem `hello` a tempo, `hello` sem token, token errado ou qualquer outra mensagem antes do `hello`
 (exceto `pair`): o Take fecha a conexão com o código **4001** e o motivo.
@@ -155,6 +220,10 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
 {
   "type": "state", "id": "8",
   "state": {
+    "project": "Evento de domingo",
+    "host": "MacBook da mídia",
+    "httpPort": 4601,
+    "wsPort": 4600,
     "program":  {"id": 1, "number": 1, "name": "Câmera Púlpito"},
     "preview":  {"id": 4, "number": 4, "name": "Boas-vindas"},
     "overlays": [null, {"id": 9, "number": 9, "name": "Logo da igreja"}, null, null],
@@ -183,10 +252,23 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
       {"number": 2, "name": "Stinger 1", "kind": "Stinger", "durationMs": 1200},
       {"number": 3, "name": "Wipe", "kind": "Wipe", "durationMs": 800},
       {"number": 4, "name": "Stinger 2", "kind": "Stinger", "durationMs": 1200}
-    ]
+    ],
+    "hymnal": {
+      "presentation": "main", "hymnal": "Harpa Cristã", "number": 15, "title": "Conversão",
+      "input": 12, "stanza": 2, "stanzas": 4, "chorus": false, "end": false,
+      "text": "Oh! quão cego andei e perdido vaguei,",
+      "lines": "Oh! quão cego andei e perdido vaguei,\nLonge, longe do meu Salvador!\n…",
+      "hidden": false,
+      "queue": [
+        {"hymnal": "Harpa Cristã", "number": 15, "title": "Conversão", "current": true},
+        {"hymnal": "Harpa Cristã", "number": 291, "title": "Rocha eterna", "current": false}
+      ]
+    }
   }
 }
 ```
+
+- `project`, `host`, `httpPort`, `wsPort`: os mesmos do [`hello`](#1-apresentação-hello).
 
 - `program`, `preview` e cada item de `overlays`: o input ou `null`.
 - `inputs`: na ordem da grade. `id` é estável (não muda ao reordenar); `number` é a posição na
@@ -208,6 +290,17 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   aceitam: o nome do tipo, numerado quando dois botões têm o mesmo tipo. `kind`: `Cut`, `Fade`,
   `Merge`, `Wipe` ou `Stinger`. `durationMs` é 0 no Cut; no Stinger é a configurada (a duração
   real vem do vídeo; sem o vídeo, o Stinger roda como Fade com essa duração).
+- `hymnal`: só com o plugin **Meu Hinário** ativo e ao menos um input Hinário no preset (senão
+  o campo não vem). É a apresentação principal (`presentation` `"main"`, a da janela Hinário);
+  `input` é o id do primeiro input Hinário dela na grade (as funções `Hymn*` sem `input` agem
+  nele). O hino atual (`hymnal`, `number`, `title`; os três `null` sem hino), a estrofe como o
+  operador conta (`stanza` 1 = primeira; **o refrão não conta**: fica com o número da estrofe
+  de antes, com `chorus: true`; `0` antes da primeira ou na tela final), `stanzas` (**sem o
+  refrão**), `chorus` (é o refrão), `end` (tela final, vazia), `text` (**só a primeira linha**
+  da estrofe atual, como no `hymn.changed`), `lines` (a estrofe atual inteira, linhas separadas
+  por `\n`, sem o `*` do refrão; é o que mostrar como letra), `hidden` (letra
+  oculta: "Parar" ou sem hino; o fundo continua no ar) e a fila do evento (`queue`, na ordem;
+  `current` marca o hino atual; um hino que sumiu do cache vem com os campos `null`).
 
 ### 4. Eventos
 
@@ -231,6 +324,8 @@ permissão `read`):
 | `inputs` | `{"inputs": [{"id", "number", "name", "kind", "signal"?}]}`: a lista mudou (input novo, removido, renomeado, reordenado) ou o `signal` de um input `stream` mudou |
 | `audio` | o mesmo `audio` do `state`: mudou volume, mudo, nome ou envio de um canal, ou um bus foi ligado, desligado ou renomeado (nunca pelos medidores) |
 | `transitions` | `{"transitions": [...]}`, o mesmo do `state`: um botão de transição mudou de tipo ou de duração |
+| `project` | `{"project": "Evento de domingo"}`: um preset foi aberto (sempre, mesmo com o nome igual: reabrir o mesmo ou outro com o mesmo nome também avisa, porque os inputs podem ser outros) ou o preset aberto foi renomeado (só quando o nome muda) |
+| `hymnal` | `{"hymnal": {...} \| null}`: o `hymnal` do `state` mudou (estrofe, hino, letra oculta, fila); `null` quando o plugin é desativado ou o último input Hinário sai do preset |
 
 Gravar, transmitir, o MultiCorder e o replay mudam quando o motor confirma, não no instante do
 pedido.
@@ -240,10 +335,11 @@ pedido.
 se confundem com os acima, e com o mesmo `data` do webhook (ver
 [WEBHOOKS.md](WEBHOOKS.md#eventos)). Não entram no `state`. Plugin desativado não publica.
 No `hymn.changed`, `presentation` diz de qual apresentação veio (`main` ou outra, quando o
-telão e um retorno mostram hinos diferentes).
+telão e um retorno mostram hinos diferentes). `text` é a primeira linha da estrofe e `lines` a
+estrofe inteira (o mesmo do `state.hymnal`); o refrão não conta em `stanza`/`stanzas`.
 
 ```json
-{"type": "event", "event": "hymn.changed", "data": {"presentation": "main", "hymnal": "Harpa Cristã", "number": 15, "title": "…", "stanza": 2, "stanzas": 4, "chorus": false, "text": "…"}}
+{"type": "event", "event": "hymn.changed", "data": {"presentation": "main", "hymnal": "Harpa Cristã", "number": 15, "title": "…", "stanza": 2, "stanzas": 4, "chorus": false, "text": "…", "lines": "…\n…"}}
 ```
 
 ### 5. Outras mensagens
@@ -263,6 +359,7 @@ telão e um retorno mostram hinos diferentes).
 | `invalid_params` | `params` não é um objeto, ou tem valor que não é texto, número ou booleano (ex.: `"input": {"id": 3}`; mande `"input": "id:3"`) |
 | `binary_not_supported` | mensagem binária (use texto) |
 | `forbidden` | `state` sem a permissão `read` (funções sem permissão respondem `result` com este `code`) |
+| `not_available` | (no `result` de uma função) a função depende de um plugin desativado: `{"type":"result","ok":false,"code":"not_available","error":"O plugin Meu Hinário está desativado (Configurações › Plugins)."}` |
 | `invalid_code`, `code_expired`, `too_many_attempts`, `pairing_failed` | [pareamento](#parear-o-app-mobile) |
 
 ### Limites e fechamento
@@ -337,6 +434,59 @@ curl -H "Authorization: Bearer stk_..." "http://192.168.0.10:4601/api/v1/state"
 
 Responde o mesmo objeto `state` do WebSocket (sem o envelope `type`).
 
+### Snapshot JPEG
+
+Uma imagem pequena do program, do preview ou de um input, para mostrar no celular:
+
+```
+GET /api/v1/snapshot?target=program&w=480
+GET /api/v1/snapshot?target=preview
+GET /api/v1/snapshot?input=id:4&w=240
+GET /api/v1/snapshot?input=3
+```
+
+```bash
+curl -H "Authorization: Bearer stk_..." -o program.jpg "http://192.168.0.10:4601/api/v1/snapshot?target=program"
+```
+
+| Parâmetro | Valor |
+|---|---|
+| `target` | `program` ou `preview` |
+| `input` | em vez de `target`: o [input](#o-parâmetro-input) (`id:4`, a posição na grade ou o nome) |
+| `w` | largura em pixels (número positivo); padrão 480. Sobe para o próximo degrau: 160, 320, 480 ou 640 (acima de 640, 640). A altura sai em 16:9 (480 → 270; `w=200` → 320×180) |
+| `token` | como no resto da API, se não der para mandar o cabeçalho `Authorization: Bearer` |
+
+Só `GET`, com a permissão **Leitura** (`read`).
+
+| Status | Corpo | Quando |
+|---|---|---|
+| 200 | JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-store`), qualidade 70 | há um quadro recente |
+| 503 + `Retry-After: 1` | `{"ok": false, "error": "Ainda sem imagem deste alvo; tente de novo em instantes."}` | primeiro pedido desse alvo: o Take passou a gerar a imagem; tente de novo em 1 s |
+| 503 + `Retry-After: 30` | `{"ok": false, "code": "not_available", "error": "Este motor de vídeo não gera imagens."}` | motor simulado (sem libobs) |
+| 400 | `{"ok": false, "error": "Alvo desconhecido: …"}` | `target` diferente de program/preview, sem `target` nem `input`, `w` que não é número positivo |
+| 404 | `{"ok": false, "error": "Input não encontrado: id:99"}` | o input não existe |
+| 401 / 403 | como no resto da API | sem token / sem `read` |
+| 405 + `Allow: GET` | `{"ok": false, "error": "Use GET."}` | outro método (POST incluído) |
+
+**Feito para ser pedido várias vezes por segundo, sem pesar no vídeo:**
+
+- A imagem vem das miniaturas que o Take já desenha para a grade (320×180 no motor libobs, 10
+  por segundo), não de uma captura nova a cada pedido. Larguras acima de 320 são ampliadas
+  dessa miniatura.
+- O Take guarda a imagem mais recente de cada alvo e responde dela na hora. O JPEG de cada
+  degrau de largura é feito uma vez por quadro novo (por isso os degraus: larguras quaisquer
+  não forçam uma codificação nova a cada pedido).
+- Program e preview ficam sendo desenhados enquanto alguém pede (a tela já os desenha). Um
+  **input** só é desenhado quando a imagem guardada dele tem mais de **1 s**: o pedido recebe a
+  guardada na hora e o Take desenha uma nova para o próximo pedido. Assim, miniaturas pedidas a
+  cada 2 s custam um desenho a cada 2 s, não 10 por segundo. A imagem de um input pode ter até o
+  intervalo entre dois pedidos de atraso.
+- Só os alvos pedidos nos **últimos 5 s** são desenhados. Quando ninguém mais pede, o Take para
+  de desenhá-los (se a tela do operador também não mostra aquele input) e esquece a imagem: um
+  pedido depois disso recebe 503 de novo, nunca uma imagem velha.
+- Ritmo pensado para o app: program e preview 2 a 5 vezes por segundo, miniaturas da grade a
+  cada ~2 s.
+
 ### Respostas
 
 | Status | Corpo | Quando |
@@ -345,6 +495,7 @@ Responde o mesmo objeto `state` do WebSocket (sem o envelope `type`).
 | 400 | `{"ok": false, "error": "..."}` | a função falhou (nome, input ou parâmetro inválido, transição em andamento...) |
 | 401 | `{"ok": false, "error": "Token de acesso ausente ou inválido."}` | sem token ou token errado |
 | 403 | `{"ok": false, "code": "forbidden", "error": "..."}` | o token não tem a permissão da função (ou `read`, no `state`) |
+| 400 | `{"ok": false, "code": "not_available", "error": "..."}` | a função depende de um plugin desativado ([hinário](#hinário-meu-hinário), `PluginAction`) |
 | 404 | `{"ok": false, "error": "Endereço não encontrado."}` | caminho desconhecido |
 | 405 | `{"ok": false, "error": "Use GET ou POST."}` | outro método (PUT, DELETE...) |
 
@@ -426,6 +577,71 @@ API. Todas exigem a permissão `audio`.
 - A transmissão e a gravação usam sempre o Master. Um bus toca na saída física escolhida em
   Configurações › Áudio ou nos fones.
 
+### Hinário (Meu Hinário)
+
+Controle do plugin **Meu Hinário** (Configurações › Plugins), o mesmo da aba Hinário e da janela
+Hinário. Todas exigem a permissão `inputs`. Com o plugin desativado, respondem `not_available`.
+
+| Função | Parâmetros | O que faz |
+|---|---|---|
+| `HymnNext` / `HymnPrevious` | `input` (opcional) | Próxima / tela anterior (como → / ←). Com a letra oculta, a primeira chamada só mostra a tela onde parou. No fim do hino, falha ("Nada a fazer"). |
+| `HymnFirst` | `input` (opcional) | Volta à primeira tela do hino. |
+| `HymnStanza` | `value`, `input` (opcional) | Vai para a estrofe `value` (1 = primeira, contada como no `state`: o refrão não conta) ou para o refrão (`value=chorus`) e mostra a letra. Estrofe que não existe falha. |
+| `HymnHide` / `HymnShow` / `HymnToggle` | `input` (opcional) | Oculta / mostra / alterna a letra (o fundo continua no ar). |
+| `HymnOpen` | `number`, `hymnal` (opcional), `input` (opcional) | Abre o hino na apresentação principal (primeira tela, letra visível) e o põe na fila, como "Apresentar" na janela Hinário. |
+| `HymnQueueAdd` | `number`, `hymnal` (opcional), `input` (opcional) | Põe o hino no fim da fila (já estando nela, nada muda e dá certo). |
+| `HymnQueueNext` / `HymnQueuePrevious` | `input` (opcional) | Próximo / anterior hino da fila, na primeira tela. Sem próximo, falha. |
+
+- **A fila** (listar) vem no [`state`](#3-pedir-o-estado), em `hymnal.queue`, e muda pelo evento `hymnal`.
+- **`input`**: o input Hinário (como no [parâmetro `input`](#o-parâmetro-input)); sem ele, o
+  do `state.hymnal` (`hymnal.input`, a apresentação principal), para a função mexer no que o
+  app está mostrando; sem `state.hymnal`, o Hinário que está no ar. Um input que não é Hinário
+  falha. Atalhos e gatilhos (sem a API) continuam agindo no Hinário que está no ar.
+- **`number`** é o número do hino no hinário. **`hymnal`** escolhe o hinário pelo nome ou título
+  ("Harpa Cristã", sem diferenciar maiúsculas) ou pelo id; sem ele, vale o hinário do hino atual
+  e, se o número não existe nele, o primeiro hinário que tem esse número.
+- O hino é procurado **no Meu Hinário deste computador** (hinários marcados offline e hinos já
+  abertos ou na fila), sem internet, para responder na hora. Hino que não está lá falha com
+  "Hino 15 não encontrado no Meu Hinário deste computador…": abra-o uma vez pela janela Hinário
+  ou marque o hinário como offline.
+- Todas mexem na apresentação do input escolhido; sem `input`, na principal (a da janela
+  Hinário e do `state.hymnal`). `HymnOpen&number=15&input=id:12` abre o hino na apresentação
+  do input 12.
+- `number` aceita zeros à esquerda (`015` é o hino 15).
+- O evento [`hymn.changed`](#4-eventos) sai quando o hino ou a estrofe mudam; o evento `hymnal`
+  quando qualquer coisa do `state.hymnal` muda.
+
+```json
+{"type": "function", "id": "9", "name": "HymnStanza", "params": {"value": 2}}
+{"type": "function", "id": "10", "name": "HymnOpen", "params": {"number": 15, "hymnal": "Harpa Cristã"}}
+{"type": "result", "id": "11", "ok": false, "code": "not_available", "error": "O plugin Meu Hinário está desativado (Configurações › Plugins)."}
+```
+
+```bash
+curl -H "Authorization: Bearer stk_..." "http://192.168.0.10:4601/api/v1/function?name=HymnQueueAdd&number=291"
+```
+
+### Ações de plugins (`PluginAction`)
+
+Uma ação de um plugin ativo, pelo id (o mesmo dos atalhos e gatilhos), para plugins que ainda
+não têm funções com nome próprio. Só as ações que o plugin liberou para a API
+(`plugin::Action::remote`): o que só faz sentido na frente do computador (abrir uma janela) fica
+de fora, e as ações dos plugins instalados (de processo separado) ainda não são liberadas.
+
+| Função | Parâmetros | Permissão | O que faz |
+|---|---|---|---|
+| `PluginAction` | `action` (id, ex.: `meuhinario.next`), `input` (opcional), e os parâmetros da ação | `inputs` | Roda a ação. Vão ao plugin, como texto, só os parâmetros que a ação declara (`meuhinario.stanza`: `value`); os outros são ignorados (`action=meuhinario.next&value=1` avança normalmente). Sem `input`, o plugin escolhe (o input dele no ar). Ação de plugin desativado (ou que não existe): `not_available`. Ação não liberada para a API: falha ("não pode ser disparada pela API"). Plugin sem nada a fazer: falha. |
+
+O id vai em `action`, e não em `name`, porque no HTTP `name` já é o nome da função.
+
+```
+GET /api/v1/function?name=PluginAction&action=meuhinario.stanza&value=chorus
+```
+
+Ações do Meu Hinário: `meuhinario.next`, `.previous`, `.first`, `.present`, `.stop`, `.toggle`,
+`.nextHymn`, `.previousHymn` (sem parâmetros) e, só pela API, `.stanza` (`value`), `.open` e
+`.queueAdd` (`number`, `hymnal`). `.openWindow` existe para atalhos e gatilhos, mas não pela API.
+
 `StartMultiCorder` e `StopMultiCorder` têm os nomes das funções do vMix. O vMix não tem um
 "salvar replay" de um passo só (lá se marca entrada e saída e se exporta), então `SaveReplay` é
 do Take.
@@ -488,9 +704,11 @@ por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
 
 - Abrir pelo link um preset que não está nos recentes, e outros comandos (`take://plugin/<id>`).
 
-- QR code no pareamento do app mobile (hoje: o código de 6 dígitos).
+- Anúncio mDNS no Windows e no Linux (hoje só no macOS).
+- Buscar hino pela API por título ou na internet (hoje: número de um hino que já está no
+  computador), tirar ou reordenar a fila pela API.
 - Volume por bus, fade de volume e envio dos inputs da grade aos buses (hoje só os canais do mixer).
-- `NextItem`/`PreviousItem` em inputs de plugin (ex.: estrofes do Meu Hinário).
+- `NextItem`/`PreviousItem` em inputs de plugin (para o Meu Hinário, use `HymnNext`/`HymnPrevious`).
 
 ## obs-websocket v5
 
@@ -564,7 +782,9 @@ falhou no Take (transição em andamento, por exemplo) **702** com o motivo em `
   valor é limitado ao mínimo ou ao máximo do canal; `inputVolumeMul` 0 vira o mínimo.
 - **`GetVersion`:** `obsVersion` é o nível de compatibilidade que o Take imita (`30.2.0`), não um
   OBS de verdade; `obsWebSocketVersion` `5.5.0`; `takeVersion` é a versão do Take;
-  `supportedImageFormats` vem vazio (o Take não manda capturas por aqui).
+  `supportedImageFormats` vem vazio (o Take não manda capturas por aqui; use o
+  [snapshot JPEG](#snapshot-jpeg) da API HTTP). O nome do preset e do computador não existem
+  no protocolo do OBS: ficam só no `hello`/`state` da API do Take.
 
 ### Eventos
 

@@ -31,6 +31,9 @@ private slots:
         QTest::newRow("OverlayInput3Out") << QStringLiteral("OverlayInput3Out") << switching;
         QTest::newRow("FadeToBlack") << QStringLiteral("FadeToBlack") << switching;
         QTest::newRow("NextItem") << QStringLiteral("NextItem") << switching;
+        QTest::newRow("HymnNext") << QStringLiteral("HymnNext") << switching;
+        QTest::newRow("HymnQueueAdd") << QStringLiteral("HymnQueueAdd") << switching;
+        QTest::newRow("PluginAction") << QStringLiteral("PluginAction") << switching;
         QTest::newRow("StartStreaming") << QStringLiteral("StartStreaming") << broadcast;
         QTest::newRow("StopRecording") << QStringLiteral("StopRecording") << broadcast;
     }

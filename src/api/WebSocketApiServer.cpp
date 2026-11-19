@@ -196,9 +196,16 @@ void WebSocketApiServer::authenticate(Connection &connection, const ApiProtocol:
     connection.info.tokenName = grant->tokenName;
     ApiSocketTools::limitIncoming(connection.socket, MaxMessageBytes);
     m_parts.tokens->markUsed(grant->tokenId);
-    send(connection.socket, ApiProtocol::helloReply(hello.id, m_parts.tokens->permissions(grant->tokenId)));
+    const ApiPermissions permissions = m_parts.tokens->permissions(grant->tokenId);
+    send(connection.socket, ApiProtocol::helloReply(hello.id, permissions, identityFor(permissions)));
     qCInfo(lcApi) << "Cliente conectado:" << hello.client << connection.info.address << grant->tokenId;
     emit clientConnected(connection.info);
+}
+
+// Projeto, computador e portas são leitura: o mesmo filtro do state e dos eventos.
+QJsonObject WebSocketApiServer::identityFor(ApiPermissions permissions) const
+{
+    return permissions.testFlag(ApiPermission::Read) ? m_parts.state->identity() : QJsonObject();
 }
 
 // O app mobile troca o código por um token e continua na mesma conexão com um hello. Quem erra

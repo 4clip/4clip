@@ -47,8 +47,22 @@ void ThumbnailHost::unsubscribe(int key, ThumbnailView *view)
     }
 }
 
+void ThumbnailHost::setRequestedKeys(QObject *owner, const QList<int> &keys)
+{
+    if (m_requested.contains(owner) && m_requested.value(owner) == keys)
+        return;
+    if (!m_requested.contains(owner))
+        connect(owner, &QObject::destroyed, this, [this, owner] {
+            if (m_requested.remove(owner) > 0)
+                publishKeys();
+        });
+    m_requested.insert(owner, keys); // fica mesmo vazia: a ligação com destroyed é uma só
+    publishKeys();
+}
+
 void ThumbnailHost::deliver(int key, const QImage &image)
 {
+    emit frameReady(key, image);
     for (const QPointer<ThumbnailView> &view : m_views.value(key)) {
         if (view)
             view->setImage(image);
@@ -57,8 +71,16 @@ void ThumbnailHost::deliver(int key, const QImage &image)
 
 void ThumbnailHost::publishKeys()
 {
-    if (available() || availableFor(DraftThumbnailKey))
-        m_engine->setThumbnailKeys(m_views.keys());
+    if (!available() && !availableFor(DraftThumbnailKey))
+        return;
+    QList<int> keys = m_views.keys();
+    for (const QList<int> &requested : std::as_const(m_requested)) {
+        for (int key : requested) {
+            if (!keys.contains(key))
+                keys.append(key);
+        }
+    }
+    m_engine->setThumbnailKeys(keys);
 }
 
 } // namespace take

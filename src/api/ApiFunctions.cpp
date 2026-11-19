@@ -2,6 +2,7 @@
 
 #include "ApiAudioFunctions.h"
 #include "ApiInputs.h"
+#include "ApiPluginFunctions.h"
 #include "ApiTransitionFunctions.h"
 #include "InputModel.h"
 #include "Logging.h"
@@ -55,6 +56,7 @@ ApiFunctions::ApiFunctions(ApiTargets targets)
     addCaptureFunctions();
     addAudioFunctions();
     addTransitionFunctions();
+    addPluginFunctions();
 }
 
 ApiFunctions::~ApiFunctions() = default;
@@ -188,6 +190,15 @@ void ApiFunctions::addTransitionFunctions()
     m_transitions = std::make_unique<ApiTransitionFunctions>(
         m_targets.transitions, [this](const ApiParams &p, const QString &name) { return runNamed(p, name); });
     m_transitions->addTo([this](const QString &name, Function function) { add(name, ApiPermission::Inputs, std::move(function)); });
+}
+
+// Mexem no que está no ar (letra do hinário), como NextItem: permissão Inputs.
+void ApiFunctions::addPluginFunctions()
+{
+    if (!m_targets.plugins)
+        return;
+    m_plugins = std::make_unique<ApiPluginFunctions>(m_targets.plugins, m_targets.inputs);
+    m_plugins->addTo([this](const QString &name, Function function) { add(name, ApiPermission::Inputs, std::move(function)); });
 }
 
 ApiFunctions::InputParam ApiFunctions::inputParam(const ApiParams &params) const

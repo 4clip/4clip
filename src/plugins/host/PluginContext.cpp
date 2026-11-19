@@ -8,6 +8,7 @@
 #include "SecretStore.h"
 
 #include <QDir>
+#include <QRegularExpression>
 
 #include <algorithm>
 #include <utility>
@@ -160,6 +161,26 @@ bool PluginContext::publishEvent(const QString &name, const QVariantMap &data)
     return m_services.publish && m_services.publish(m_pluginId, name, *json);
 }
 
+bool PluginContext::publishState(const QString &key, const QVariantMap &state)
+{
+    static const QRegularExpression ValidKey(QStringLiteral("^[a-z][A-Za-z0-9]{0,31}$"));
+    const bool reserved = m_services.isReservedStateKey && m_services.isReservedStateKey(key);
+    const std::optional<QJsonObject> json = PluginEventRules::toJson(state);
+    if (!ValidKey.match(key).hasMatch() || reserved || !json) {
+        qCWarning(lcApp) << "Estado de plugin recusado:" << m_pluginId << key;
+        return false;
+    }
+    if (m_states.value(key) == *json && (m_states.contains(key) || json->isEmpty()))
+        return true;
+    if (json->isEmpty())
+        m_states.remove(key);
+    else
+        m_states.insert(key, *json);
+    if (m_services.stateChanged)
+        m_services.stateChanged();
+    return true;
+}
+
 void PluginContext::setEvents(const QList<plugin::Event> &events)
 {
     m_events = PluginEventRules::validEvents(events, m_services.isReservedEvent);
@@ -190,6 +211,7 @@ void PluginContext::clearRegistrations()
     m_window.clear();
     m_controller.clear();
     m_events.clear();
+    m_states.clear();
 }
 
 QString PluginContext::secretKey(const QString &key) const

@@ -2,6 +2,7 @@
 
 #include "ApiClientModel.h"
 #include "ApiPairing.h"
+#include "ApiSnapshots.h"
 #include "ApiState.h"
 #include "ApiTokenRegistry.h"
 #include "HttpApiServer.h"
@@ -31,11 +32,14 @@ ApiController::ApiController(Parts parts, QObject *parent)
     , m_clients(new ApiClientModel(this))
     , m_tokens(new ApiTokenRegistry({&m_token, parts.settings, parts.secrets, {}}, this))
     , m_pairing(new ApiPairing({m_tokens, {}}, this))
+    , m_snapshots(parts.thumbnails ? new ApiSnapshots({parts.thumbnails, parts.targets.inputs, {}}, this) : nullptr)
     , m_webSocket(new WebSocketApiServer({&m_protocol, m_state, m_tokens, m_pairing, &m_clientIds}, this))
-    , m_http(new HttpApiServer({&m_functions, m_state, m_tokens}, this))
+    , m_http(new HttpApiServer({&m_functions, m_state, m_tokens, m_snapshots}, this))
     , m_obsWebSocket(new ObsWebSocketServer(
           {&m_functions, m_state, m_tokens, parts.targets, parts.audio, parts.stats, &m_clientIds}, this))
     , m_address(findAddress())
+    , m_computerName(parts.computerName)
+    , m_announcement(std::move(parts.announcer), parts.takeVersion)
 {
     m_webSocketChannel = makeChannel({m_webSocket, &ApiSettings::webSocketEnabled, &ApiSettings::webSocketPort,
                                       ApiSettings::DefaultWebSocketPort, QStringLiteral("ws://%1:%2"),
@@ -47,9 +51,13 @@ ApiController::ApiController(Parts parts, QObject *parent)
                                          QStringLiteral("ws://%1:%2"), ApiClientInfo::ObsWebSocketProtocol});
     connect(m_webSocketChannel, &ApiChannel::statusChanged, this, &ApiController::webSocketStatusChanged);
     connect(m_httpChannel, &ApiChannel::statusChanged, this, &ApiController::httpStatusChanged);
+    connect(this, &ApiController::webSocketStatusChanged, this, &ApiController::updateEndpoint);
+    connect(this, &ApiController::httpStatusChanged, this, &ApiController::updateEndpoint);
+    connect(this, &ApiController::addressChanged, this, &ApiController::updateEndpoint);
     connectServers();
     for (ApiChannel *channel : channels())
         channel->restart();
+    updateEndpoint();
 }
 
 // Os canais leem os servidores e os servidores usam o protocolo, as funções e o token (membros):
@@ -57,6 +65,8 @@ ApiController::ApiController(Parts parts, QObject *parent)
 // sem usar mais nada.
 ApiController::~ApiController()
 {
+    m_announcement.update({}); // sai da rede antes de os servidores fecharem
+    disconnect(this, nullptr, this, nullptr); // fechar os servidores muda o status: nada de updateEndpoint
     qDeleteAll(channels());
     delete m_webSocket;
     delete m_http;
@@ -228,6 +238,19 @@ ApiSettings ApiController::load(QSettings *settings)
         map.insert(key, settings->value(key));
     settings->endGroup();
     return ApiSettings::fromMap(map);
+}
+
+// Só as portas que estão abertas de fato: um servidor ligado com a porta ocupada não vai no QR.
+void ApiController::updateEndpoint()
+{
+    ApiEndpoint endpoint;
+    endpoint.host = m_address;
+    endpoint.webSocketPort = webSocketRunning() ? m_webSocket->port() : 0;
+    endpoint.httpPort = httpRunning() ? m_http->port() : 0;
+    endpoint.name = m_computerName;
+    m_pairing->setEndpoint(endpoint);
+    m_state->setEndpoint(endpoint);
+    m_announcement.update(endpoint);
 }
 
 // O primeiro IPv4 de verdade (sem loopback nem 169.254, que é rede sem DHCP); senão o próprio.

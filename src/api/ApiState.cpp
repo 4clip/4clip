@@ -10,6 +10,7 @@
 #include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
+#include "PluginRegistry.h"
 #include "ReplayController.h"
 #include "SwitcherController.h"
 #include "TransitionsController.h"
@@ -17,6 +18,7 @@
 #include <QJsonArray>
 
 #include <algorithm>
+#include <utility>
 
 namespace take {
 
@@ -26,6 +28,26 @@ const QString ActiveKey = QStringLiteral("active");
 const QString InputKey = QStringLiteral("input");
 const QString InputsKey = QStringLiteral("inputs");
 const QString StateKey = QStringLiteral("state");
+const QString ProjectKey = QStringLiteral("project");
+
+void insertAll(QJsonObject &into, const QJsonObject &from)
+{
+    for (auto it = from.constBegin(); it != from.constEnd(); ++it)
+        into.insert(it.key(), it.value());
+}
+
+QJsonValue portOrNull(int port)
+{
+    return port > 0 ? QJsonValue(port) : QJsonValue(QJsonValue::Null);
+}
+
+// Campos do state que não são eventos (os eventos entram por eventNames()).
+const QStringList &stateOnlyKeys()
+{
+    static const QStringList keys{QStringLiteral("host"), QStringLiteral("httpPort"), QStringLiteral("wsPort"),
+                                  QStringLiteral("type"), QStringLiteral("state")};
+    return keys;
+}
 
 } // namespace
 
@@ -39,11 +61,13 @@ ApiState::ApiState(ApiTargets targets, QObject *parent)
     watchControllers();
     watchInputs();
     watchAudio();
+    watchPlugins();
 }
 
 const QList<ApiState::Event> &ApiState::events()
 {
     static const QList<Event> table{
+        {ProjectKey, &ApiState::projectData},
         {QStringLiteral("program"), &ApiState::programData},
         {QStringLiteral("preview"), &ApiState::previewData},
         {QStringLiteral("overlays"), &ApiState::overlaysData},
@@ -67,11 +91,44 @@ QStringList ApiState::eventNames()
     return names;
 }
 
+bool ApiState::isReservedKey(const QString &key)
+{
+    return eventNames().contains(key) || stateOnlyKeys().contains(key);
+}
+
 void ApiState::publishExternal(const QString &name, const QJsonObject &data)
 {
-    if (eventNames().contains(name))
+    if (isReservedKey(name))
         return;
     emit eventOccurred(name, data);
+}
+
+void ApiState::setProject(const QString &name)
+{
+    if (m_project == name)
+        return;
+    m_project = name;
+    refresh();
+}
+
+void ApiState::projectOpened(const QString &name)
+{
+    m_project = name;
+    m_last.remove(ProjectKey); // o refresh manda o "project" de novo
+    refresh();
+}
+
+void ApiState::setEndpoint(const ApiEndpoint &endpoint)
+{
+    m_endpoint = endpoint;
+}
+
+QJsonObject ApiState::identity() const
+{
+    return {{ProjectKey, m_project},
+            {QStringLiteral("host"), m_endpoint.name},
+            {QStringLiteral("httpPort"), portOrNull(m_endpoint.httpPort)},
+            {QStringLiteral("wsPort"), portOrNull(m_endpoint.webSocketPort)}};
 }
 
 QJsonObject ApiState::state() const
@@ -82,7 +139,8 @@ QJsonObject ApiState::state() const
         input.insert(StateKey, tally(m_targets.inputs->inputs().at(row).id));
         inputs.append(input);
     }
-    QJsonObject json{
+    QJsonObject json = identity();
+    insertAll(json, {
         {QStringLiteral("program"), ApiInputs::reference(*m_targets.inputs, m_targets.switcher->programId())},
         {QStringLiteral("preview"), ApiInputs::reference(*m_targets.inputs, m_targets.switcher->previewId())},
         {QStringLiteral("overlays"), overlayList()},
@@ -90,7 +148,7 @@ QJsonObject ApiState::state() const
         {QStringLiteral("recording"), m_targets.output->recording()},
         {QStringLiteral("streaming"), m_targets.output->streaming()},
         {InputsKey, inputs},
-    };
+    });
     if (m_targets.multiCorder)
         json.insert(QStringLiteral("multiCorder"), m_targets.multiCorder->active());
     if (m_targets.replay)
@@ -99,6 +157,7 @@ QJsonObject ApiState::state() const
         json.insert(QStringLiteral("audio"), audioData());
     if (m_targets.transitions)
         json.insert(QStringLiteral("transitions"), transitionsData().value(QStringLiteral("transitions")));
+    insertAll(json, pluginStates());
     return json;
 }
 
@@ -178,6 +237,38 @@ void ApiState::watchAudio()
     connect(m_targets.audio.settings, &AudioSettingsController::changed, this, &ApiState::refresh);
 }
 
+// Hoje só o PluginRegistry publica estados (o "hymnal" do Meu Hinário).
+void ApiState::watchPlugins()
+{
+    if (!m_targets.plugins)
+        return;
+    m_lastPluginStates = pluginStates();
+    connect(m_targets.plugins, &PluginRegistry::apiStatesChanged, this, &ApiState::refreshPluginStates);
+}
+
+// Chave que sumiu (plugin desativado, nenhum input Hinário): o evento leva null.
+void ApiState::refreshPluginStates()
+{
+    const QJsonObject now = pluginStates();
+    QStringList keys = now.keys() + m_lastPluginStates.keys();
+    keys.removeDuplicates();
+    const QJsonObject previous = std::exchange(m_lastPluginStates, now);
+    for (const QString &key : std::as_const(keys)) {
+        if (previous.value(key) != now.value(key))
+            emit eventOccurred(key, {{key, now.contains(key) ? now.value(key) : QJsonValue(QJsonValue::Null)}});
+    }
+}
+
+QJsonObject ApiState::pluginStates() const
+{
+    QJsonObject states = m_targets.plugins ? m_targets.plugins->apiStates() : QJsonObject();
+    for (const QString &key : states.keys()) {
+        if (isReservedKey(key))
+            states.remove(key);
+    }
+    return states;
+}
+
 void ApiState::refresh()
 {
     for (const Event &each : events()) {
@@ -187,6 +278,11 @@ void ApiState::refresh()
         m_last.insert(each.name, data);
         emit eventOccurred(each.name, data);
     }
+}
+
+QJsonObject ApiState::projectData() const
+{
+    return {{ProjectKey, m_project}};
 }
 
 QJsonObject ApiState::programData() const

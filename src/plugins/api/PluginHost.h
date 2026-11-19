@@ -51,6 +51,16 @@ public:
         Q_UNUSED(data)
         return false;
     }
+    // Estado público do plugin no "state" da API, sob `key` (ex.: "hymnal"; letras e números,
+    // começando por minúscula; nunca um campo do Take, como "program"). Sai também como evento
+    // `key` quando muda. `state` só com valores de JSON; vazio tira a chave. Chame a cada mudança
+    // do que ele descreve. false: recusado. Acrescentado sem mudar ApiVersion: o padrão recusa.
+    virtual bool publishState(const QString &key, const QVariantMap &state)
+    {
+        Q_UNUSED(key)
+        Q_UNUSED(state)
+        return false;
+    }
 };
 
 } // namespace take::plugin

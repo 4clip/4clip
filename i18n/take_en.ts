@@ -227,52 +227,52 @@
 <context>
     <name>ApiFunctions</name>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="66"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="68"/>
         <source>Função desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="69"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="71"/>
         <source>Este token não tem permissão para %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="202"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="213"/>
         <source>O parâmetro input está vazio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="207"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="218"/>
         <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="215"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="226"/>
         <source>Esta função precisa do parâmetro input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="248"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="259"/>
         <source>Duração inválida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="264"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="275"/>
         <source>Transição desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="290"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="301"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="326"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="337"/>
         <source>Nenhum input no ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="336"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="347"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -399,77 +399,77 @@
 <context>
     <name>ApiPairingCard</name>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="19"/>
+        <location filename="../qml/ApiPairingCard.qml" line="20"/>
         <source>Parear app mobile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="20"/>
+        <location filename="../qml/ApiPairingCard.qml" line="21"/>
         <source>No app Take Remoto, toque em “Conectar” e aponte a câmera para o código.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="25"/>
+        <location filename="../qml/ApiPairingCard.qml" line="26"/>
         <source>%1:%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="39"/>
-        <source>QR code de pareamento (em breve)</source>
+        <location filename="../qml/ApiPairingCard.qml" line="40"/>
+        <source>QR code de pareamento, código %1, endereço %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="44"/>
-        <source>QR chega com o app Take Remoto</source>
+        <location filename="../qml/ApiPairingCard.qml" line="53"/>
+        <source>Sem rede: conecte o computador ao Wi-Fi ou ao cabo de rede para o celular achar o Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="60"/>
+        <location filename="../qml/ApiPairingCard.qml" line="63"/>
         <source>Ou digite o código</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="68"/>
+        <location filename="../qml/ApiPairingCard.qml" line="71"/>
         <source>Código de pareamento %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="77"/>
+        <location filename="../qml/ApiPairingCard.qml" line="80"/>
         <source>Válido por %1 minutos · o aparelho recebe %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="81"/>
+        <location filename="../qml/ApiPairingCard.qml" line="84"/>
         <source>Expira em %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="89"/>
+        <location filename="../qml/ApiPairingCard.qml" line="92"/>
         <source>Ligue o servidor WebSocket para parear um aparelho.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="90"/>
+        <location filename="../qml/ApiPairingCard.qml" line="93"/>
         <source>%1 pareado. Gere outro código para o próximo aparelho.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="91"/>
+        <location filename="../qml/ApiPairingCard.qml" line="94"/>
         <source>O código venceu sem ser usado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="92"/>
+        <location filename="../qml/ApiPairingCard.qml" line="95"/>
         <source>Gere um código e digite no app Take Remoto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="100"/>
+        <location filename="../qml/ApiPairingCard.qml" line="103"/>
         <source>Gerar outro código</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="100"/>
+        <location filename="../qml/ApiPairingCard.qml" line="103"/>
         <source>Gerar código</source>
         <translation type="unfinished"></translation>
     </message>
@@ -556,6 +556,83 @@
     </message>
 </context>
 <context>
+    <name>ApiPluginFunctions</name>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="44"/>
+        <source>Nada a fazer: sem hino no Hinário ou já na última tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="46"/>
+        <source>Nada a fazer: sem hino no Hinário ou já na primeira tela.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="47"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="50"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="51"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="52"/>
+        <source>Sem input Hinário no preset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="49"/>
+        <source>Estrofe não encontrada no hino atual: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="54"/>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="57"/>
+        <source>Hino %1 não encontrado no Meu Hinário deste computador, ou não há input Hinário no preset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="60"/>
+        <source>Não há próximo hino na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="62"/>
+        <source>Não há hino anterior na fila.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="72"/>
+        <source>Esta função precisa do parâmetro action (ex.: meuhinario.next).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="78"/>
+        <source>O plugin não executou %1: nada a fazer agora.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="85"/>
+        <source>O plugin Meu Hinário está desativado (Configurações › Plugins).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="89"/>
+        <source>Esta função precisa do parâmetro %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="106"/>
+        <source>Ação indisponível: %1 (plugin desativado ou inexistente).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="108"/>
+        <source>A ação %1 não pode ser disparada pela API.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiPluginFunctions.cpp" line="110"/>
+        <source>Input não encontrado: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ApiPortField</name>
     <message>
         <location filename="../qml/ApiPortField.qml" line="16"/>
@@ -597,7 +674,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiProtocol.cpp" line="143"/>
+        <location filename="../src/api/ApiProtocol.cpp" line="145"/>
         <source>&quot;params&quot; tem que ser um objeto só com textos, números ou booleanos.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3616,73 +3693,94 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="51"/>
+        <location filename="../plugins/meuhinario/app/HymnEvents.cpp" line="40"/>
+        <source>[Estrofe inteira, uma linha por quebra]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="52"/>
         <source>Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="110"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="121"/>
         <source>Hinário</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="111"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="122"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="112"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="123"/>
         <source>Letras do Meu Hinário, tela por tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="126"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="137"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="157"/>
         <source>Meu Hinário › %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="130"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="142"/>
         <source>Tela anterior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="131"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="143"/>
         <source>Apresentar / parar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="132"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="144"/>
         <source>Próxima tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="133"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="145"/>
         <source>Apresentar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="134"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="146"/>
         <source>Parar de apresentar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="135"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="147"/>
         <source>Próximo hino da fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="136"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="148"/>
         <source>Hino anterior da fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="137"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="149"/>
         <source>Voltar à primeira tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="138"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="150"/>
         <source>Abrir janela Hinário</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="161"/>
+        <source>Ir para a estrofe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="162"/>
+        <source>Abrir hino pelo número</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="164"/>
+        <source>Pôr hino na fila</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10116,15 +10214,38 @@
 <context>
     <name>take::ApiPairing</name>
     <message>
-        <location filename="../src/api/ApiPairing.cpp" line="89"/>
+        <location filename="../src/api/ApiPairing.cpp" line="98"/>
         <source>App mobile</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::ApiSnapshots</name>
+    <message>
+        <location filename="../src/api/ApiSnapshots.cpp" line="49"/>
+        <source>Largura inválida: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiSnapshots.cpp" line="58"/>
+        <source>Alvo desconhecido: %1 (use program ou preview).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiSnapshots.cpp" line="71"/>
+        <source>Informe target=program, target=preview ou input=id:N.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/ApiSnapshots.cpp" line="74"/>
+        <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>take::AppController</name>
     <message>
-        <location filename="../src/app/AppControllerPlugins.cpp" line="63"/>
+        <location filename="../src/app/AppControllerPlugins.cpp" line="65"/>
         <source>%1 instalado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10303,22 +10424,37 @@
 <context>
     <name>take::HttpApiServer</name>
     <message>
-        <location filename="../src/api/HttpApiServer.cpp" line="136"/>
+        <location filename="../src/api/HttpApiServer.cpp" line="231"/>
         <source>Endereço não encontrado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/HttpApiServer.cpp" line="177"/>
+        <location filename="../src/api/HttpApiServer.cpp" line="219"/>
         <source>Token de acesso ausente ou inválido.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/HttpApiServer.cpp" line="183"/>
+        <location filename="../src/api/HttpApiServer.cpp" line="191"/>
+        <source>Ainda sem imagem deste alvo; tente de novo em instantes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/HttpApiServer.cpp" line="192"/>
+        <source>Este motor de vídeo não gera imagens.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/HttpApiServer.cpp" line="225"/>
         <source>Este token não tem permissão de leitura.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/HttpApiServer.cpp" line="189"/>
+        <location filename="../src/api/HttpApiServer.cpp" line="237"/>
+        <source>Use GET.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/api/HttpApiServer.cpp" line="244"/>
         <source>Use GET ou POST.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10673,7 +10809,7 @@
 <context>
     <name>take::PluginRegistry</name>
     <message>
-        <location filename="../src/plugins/host/PluginRegistry.cpp" line="71"/>
+        <location filename="../src/plugins/host/PluginRegistry.cpp" line="72"/>
         <source>Feito para outra versão do Take (API %1).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11305,27 +11441,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="215"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="222"/>
         <source>Tentativas de pareamento demais.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="222"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="229"/>
         <source>O código de pareamento venceu. Gere outro no Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="225"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="232"/>
         <source>Tentativas de pareamento demais. Espere um minuto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="228"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="235"/>
         <source>O Take não conseguiu guardar o token no cofre do sistema.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/WebSocketApiServer.cpp" line="232"/>
+        <location filename="../src/api/WebSocketApiServer.cpp" line="239"/>
         <source>Código de pareamento inválido.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11408,22 +11544,22 @@
 <context>
     <name>take::meuhinario::PresentationHub</name>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="342"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="381"/>
         <source>Nenhum hino</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="345"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="384"/>
         <source>Hino %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="346"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="385"/>
         <source>Hino %1 · parado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="359"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="398"/>
         <source>Fim</source>
         <translation type="unfinished"></translation>
     </message>

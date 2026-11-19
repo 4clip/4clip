@@ -17,6 +17,7 @@
 namespace take {
 
 class ApiAudioFunctions;
+class ApiPluginFunctions;
 class ApiTransitionFunctions;
 
 // Parâmetros de uma função, com as chaves em minúsculas ("input", "transition").
@@ -26,6 +27,8 @@ struct ApiResult
 {
     // Código de erro para máquinas; vazio numa falha comum (o texto explica).
     static inline const QString ForbiddenCode = QStringLiteral("forbidden");
+    // A função depende de algo desligado agora (plugin desativado).
+    static inline const QString NotAvailableCode = QStringLiteral("not_available");
 
     bool ok = true;
     QString error; // texto para o operador de quem integra, em pt-BR (tr)
@@ -35,6 +38,7 @@ struct ApiResult
     static ApiResult failure(const QString &error) { return {false, error, {}}; }
     // O token não tem a permissão (HTTP 403; no WebSocket, code "forbidden").
     static ApiResult forbidden(const QString &error) { return {false, error, ForbiddenCode}; }
+    static ApiResult notAvailable(const QString &error) { return {false, error, NotAvailableCode}; }
     bool isForbidden() const { return code == ForbiddenCode; }
     // {ok, error?, code?}
     QJsonObject toJson() const;
@@ -47,7 +51,8 @@ struct ApiResult
 //
 // Executa pelos mesmos controladores dos botões e atalhos (as regras ficam neles). Diferenças
 // para o ShortcutRunner, de propósito: parar gravação/transmissão não pede confirmação (quem
-// integra já decidiu), e Next/PreviousItem ainda não passam por ações de plugin.
+// integra já decidiu), e Next/PreviousItem ainda não passam por ações de plugin (para o
+// hinário há HymnNext/HymnPrevious, em ApiPluginFunctions).
 // TODO(etapa 6): NextItem/PreviousItem pelas ações de plugin, como as setas do teclado.
 class ApiFunctions
 {
@@ -89,6 +94,7 @@ private:
     void addCaptureFunctions();
     void addAudioFunctions();
     void addTransitionFunctions();
+    void addPluginFunctions();
 
     InputParam inputParam(const ApiParams &params) const;
     ApiResult requireInput(const ApiParams &params, const std::function<void(InputId)> &action);
@@ -109,6 +115,7 @@ private:
     QHash<QString, Entry> m_functions;
     std::unique_ptr<ApiAudioFunctions> m_audio; // funções de áudio (ApiTargets::audio)
     std::unique_ptr<ApiTransitionFunctions> m_transitions; // botões de transição (ApiTargets::transitions)
+    std::unique_ptr<ApiPluginFunctions> m_plugins; // PluginAction e hinário (ApiTargets::plugins)
 };
 
 } // namespace take

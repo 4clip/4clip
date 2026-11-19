@@ -21,6 +21,14 @@ public:
     // Ação registrada com registerAction. `input` = NoInput: o input do plugin no ar.
     // false: nada a fazer (input de outro tipo, fim da lista...).
     virtual bool runAction(const QString &actionId, InputId input) = 0;
+    // A mesma ação com parâmetros (API do Take: PluginAction e as funções do hinário), como
+    // {"value": "2"} ou {"number": "15", "hymnal": "Harpa Cristã"}; valores sempre texto.
+    // Acrescentado sem mudar ApiVersion: o padrão roda a ação sem parâmetros e recusa (false)
+    // quando vêm parâmetros, que o plugin não saberia ler.
+    virtual bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params)
+    {
+        return params.isEmpty() && runAction(actionId, input);
+    }
     // O idioma mudou: registre os textos de novo se o plugin guardou algum.
     virtual void retranslate() {}
 };

@@ -88,6 +88,27 @@ take_add_test(tst_cloudupload)
 take_add_test(tst_driveupload)
 take_add_test(tst_cloudfeed)
 take_add_test(tst_cloudsettings)
+take_add_test(tst_qrcode)
+take_add_test(tst_apisnapshots)
+take_add_test(tst_apiannouncement)
+take_add_test(tst_apiplugins)
+take_add_test(tst_apiidentity)
+
+# O QR gerado pelo Take lido pelo leitor do macOS (CIDetector, CoreImage): Objective-C++, só macOS.
+if(APPLE)
+    enable_language(OBJCXX)
+    set(CMAKE_OBJCXX_STANDARD 20)
+    set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+    qt_add_executable(tst_qrdecode tst_qrdecode.mm)
+    target_link_libraries(tst_qrdecode PRIVATE takeui Qt6::Test "-framework CoreImage" "-framework Foundation")
+    set_target_properties(tst_qrdecode PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+    take_set_compiler_options(tst_qrdecode)
+    add_test(NAME tst_qrdecode COMMAND tst_qrdecode)
+    set_tests_properties(tst_qrdecode PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1")
+
+    # Bonjour de verdade: anuncia e acha o _take._tcp pelo próprio dns_sd (só na máquina).
+    take_add_test(tst_macbonjour)
+endif()
 
 # Tradução de teste embutida em :/test-i18n (só para tst_languagecontroller).
 qt_add_lrelease(tst_languagecontroller
@@ -164,6 +185,15 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obstransitions)
     add_test(NAME tst_obstransitions COMMAND tst_obstransitions)
     set_tests_properties(tst_obstransitions PROPERTIES TIMEOUT 120 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Snapshot JPEG da API (GET /api/v1/snapshot) pelas miniaturas da libobs de verdade.
+    qt_add_executable(tst_obssnapshot MACOSX_BUNDLE tst_obssnapshot.cpp)
+    target_link_libraries(tst_obssnapshot PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obssnapshot)
+    take_bundle_libobs(tst_obssnapshot)
+    add_test(NAME tst_obssnapshot COMMAND tst_obssnapshot)
+    set_tests_properties(tst_obssnapshot PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     foreach(helper IN LISTS TAKE_OBS_HELPERS)

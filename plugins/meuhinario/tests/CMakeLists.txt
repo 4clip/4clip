@@ -6,3 +6,10 @@ set_target_properties(tst_mh_hub PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE
 take_set_compiler_options(tst_mh_hub)
 add_test(NAME tst_mh_hub COMMAND tst_mh_hub)
 set_tests_properties(tst_mh_hub PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+qt_add_executable(tst_mh_commands tst_mh_commands.cpp FakeHost.h)
+target_link_libraries(tst_mh_commands PRIVATE meuhinario_plugin Qt6::Test)
+set_target_properties(tst_mh_commands PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+take_set_compiler_options(tst_mh_commands)
+add_test(NAME tst_mh_commands COMMAND tst_mh_commands)
+set_tests_properties(tst_mh_commands PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

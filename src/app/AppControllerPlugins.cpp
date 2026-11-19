@@ -2,6 +2,7 @@
 // instalados de pacote e a loja. Fora de AppController.cpp para a raiz de composição não crescer.
 #include "AppController.h"
 
+#include "ApiState.h"
 #include "ExternalPluginsController.h"
 #include "InputModel.h"
 #include "LanguageController.h"
@@ -33,6 +34,7 @@ void AppController::createPlugins(Engine *engine)
         + QStringLiteral("/plugins");
     services.onAir = [this] { return inputsOnAir(); };
     services.isReservedEvent = &WebhookEvents::isReserved; // nenhum plugin publica stream.started
+    services.isReservedStateKey = &ApiState::isReservedKey; // nem um estado "program"
     m_plugins = new PluginRegistry(m_settings, std::move(services), this);
     m_shortcutRunner->setPluginActions(m_plugins);
     m_triggers->setPluginActions(m_plugins);

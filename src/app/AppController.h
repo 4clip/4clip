@@ -305,6 +305,8 @@ public:
 
 signals:
     void projectChanged();
+    // Um preset foi aberto (openProject); renomear só emite projectChanged.
+    void projectOpened();
     void formatLabelChanged();
     void currentGroupChanged();
     void searchTextChanged();
@@ -317,6 +319,7 @@ private:
     void createPlugins(Engine *engine);
     void createInstalledPlugins();
     void createWebhooks(Engine *engine);
+    void createApi();
     void createCloudUpload(Engine *engine);
     void createPreferences();
     void createPerformanceTest(Engine *engine);

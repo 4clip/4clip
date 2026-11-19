@@ -16,9 +16,15 @@ struct StanzaPosition
     bool chorus = false;
     bool end = false; // tela vazia que fecha a música
     QString firstLine;
+    QString lines; // a estrofe inteira (todas as telas dela), linhas separadas por '\n'
 
     // Hino sem letra ou `verse` fora dele: tudo zerado, `end` = true.
     static StanzaPosition of(const Hymn &hymn, int verse);
+    // O `verse` (Presentation::verse) da estrofe `stanza`, contada como acima (1 = primeira, o
+    // refrão não conta); -1 se o hino não tem essa estrofe.
+    static int verseOfStanza(const Hymn &hymn, int stanza);
+    // O `verse` do primeiro refrão; -1 se o hino não tem refrão.
+    static int verseOfChorus(const Hymn &hymn);
 };
 
 } // namespace take::meuhinario

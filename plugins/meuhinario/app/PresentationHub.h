@@ -4,6 +4,7 @@
 #include "HymnEvents.h"
 #include "HymnSource.h"
 #include "InputBinding.h"
+#include "KnownHymns.h"
 #include "PluginTypes.h"
 
 #include <QHash>
@@ -46,6 +47,17 @@ public:
     // Configurações ou hinos do cache mudaram: redesenha tudo.
     void redrawAll();
     bool runAction(const QString &actionId, InputId input);
+    // O input Hinário de uma ação: o pedido (se é do plugin); sem input, o do plugin que está
+    // no ar, senão o primeiro da grade. NoInput se não há nenhum.
+    InputId targetOf(InputId input) const;
+    // O primeiro input (na grade) da apresentação principal: a da janela Hinário e do state
+    // da API. NoInput sem input Hinário.
+    InputId mainInput() const { return firstInputOf(mainPresentation()); }
+    // A apresentação de um input Hinário (vazio se não é do plugin).
+    QString presentationOf(InputId input) const { return m_bindings.value(input).presentation; }
+    // Como presentHymn/enqueue, numa apresentação qualquer (API do Take com `input`).
+    void presentHymnIn(const QString &presentation, int hymnId);
+    void enqueueIn(const QString &presentation, int hymnId);
 
     // Para a aba do input: {settingId, presentation, hymn: {id, number, name}, visible, index,
     // count, slides: [{label, preview, verse, offset, chorus, current}]}
@@ -63,8 +75,8 @@ signals:
     void windowOpenChanged();
 
 private:
-    InputId targetOf(InputId input) const;
     QString mainPresentation() const;
+    InputId firstInputOf(const QString &presentation) const;
     PresentationSetting settingFor(int settingId) const;
     int linesFor(InputId input) const;
     bool step(InputId input, int delta);
@@ -73,6 +85,8 @@ private:
     void adoptPresentations(const QList<plugin::InputRef> &refs);
     void applyFirstHymns(const QList<plugin::InputRef> &refs);
     void commit(const QString &presentation);
+    // O "hymnal" do state da API (HymnalState), da apresentação principal; sem ela, tira.
+    void publishState();
     void redraw(InputId input);
     QString statusOf(InputId input) const;
     QVariantList slidesView(InputId input) const;
@@ -80,6 +94,7 @@ private:
     plugin::PluginHost *m_host = nullptr;
     HymnSource *m_source = nullptr;
     LibraryStore *m_store = nullptr;
+    KnownHymns m_known; // dados da fila do state, sem reler o disco a cada tela
     FrameWriter m_frames;
     HymnEvents m_events;
     QList<InputId> m_order; // inputs do plugin na ordem da grade

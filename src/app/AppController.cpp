@@ -162,14 +162,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     createPresetMedia(engine);
     createInputSources(engine);
     createPlugins(engine);
-    // API (Configurações › API e WebSocket): liga os servidores que estavam ligados.
-    m_api = new ApiController({m_settings,
-                               m_secrets.get(),
-                               {m_inputs, m_switcher, m_overlays, m_output, m_media, m_multiCorder, m_replay,
-                                {m_audio, m_audioRouting, m_audioSettings}, m_transitions},
-                               m_audio,
-                               m_stats},
-                              this);
+    createApi();
     createCloudUpload(engine);
     createWebhooks(engine);
 
@@ -269,6 +262,7 @@ void AppController::openProject(const Project &opened)
 
     setCurrentGroup({});
     setSearchText({});
+    emit projectOpened(); // antes do projectChanged: quem ouve os dois vê a abertura primeiro
     emit projectChanged();
 }
 

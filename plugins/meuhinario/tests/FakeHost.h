@@ -41,6 +41,15 @@ public:
         return true;
     }
 
+    bool publishState(const QString &key, const QVariantMap &state) override
+    {
+        if (state.isEmpty())
+            states.remove(key);
+        else
+            states.insert(key, state);
+        return true;
+    }
+
     void addInput(InputId id, const QVariantMap &state = {})
     {
         refs.append({id, QStringLiteral("Hinário %1").arg(id), QStringLiteral("hymnal"), state});
@@ -58,6 +67,7 @@ public:
     QHash<InputId, QString> statuses;
     QList<InputId> onAir;
     QList<QPair<QString, QVariantMap>> events; // publishEvent, em ordem
+    QHash<QString, QVariantMap> states;        // publishState, o último de cada chave
 };
 
 } // namespace take::meuhinario::test

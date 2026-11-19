@@ -11,6 +11,7 @@ namespace take::meuhinario {
 
 class AccountService;
 class HymnBrowser;
+class HymnCommands;
 class HymnSource;
 class LibraryStore;
 class MeuHinarioClient;
@@ -53,11 +54,13 @@ public:
     void deactivate() override;
     void inputsChanged() override;
     bool runAction(const QString &actionId, InputId input) override;
+    bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params) override;
     void retranslate() override;
 
 private:
     void registerAll();
     void registerActions();
+    void registerApiActions();
 
     plugin::PluginHost *m_host = nullptr;
     std::unique_ptr<QObject> m_root; // dono de tudo o que vive enquanto o plugin está ativo
@@ -68,6 +71,7 @@ private:
     QPointer<HymnSource> m_source;
     QPointer<HymnBrowser> m_browser;
     QPointer<PresentationHub> m_hub;
+    std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Take)
 };
 
 } // namespace take::meuhinario

@@ -4,14 +4,15 @@ import QtQuick.Layouts
 import TakeUi
 
 // Parear app mobile (mockup ApiWebsocket): "Gerar código" cria um código de 6 dígitos que vale
-// por 5 minutos e uma vez só; o app Take Remoto manda o código pelo WebSocket e recebe um token
-// com as permissões do modelo "App mobile". Precisa do servidor WebSocket ligado.
+// por 5 minutos e uma vez só, mostrado também num QR com o endereço; o app Take Remoto lê o QR
+// (ou o operador digita o código), manda o código pelo WebSocket e recebe um token com as
+// permissões do modelo "App mobile". Precisa do servidor WebSocket ligado.
 ApiCard {
     id: card
 
     required property ApiController api
     readonly property ApiPairing pairing: api.pairing
-    readonly property int qrSize: 170
+    readonly property int qrSize: 200
     readonly property ApiPermissionLabels labels: ApiPermissionLabels {}
     // O código só serve com o WebSocket ligado; desligado, o cartão diz por quê.
     readonly property bool showCode: pairing.active && api.webSocketRunning
@@ -25,30 +26,32 @@ ApiCard {
         return qsTr("%1:%2").arg(Math.floor(seconds / 60)).arg(String(seconds % 60).padStart(2, "0"))
     }
 
-    // Etapa 5b: o QR chega com o app Take Remoto (o projeto ainda não tem gerador de QR).
+    // O QR leva o link take://pair?... (App.api.pairing.link); some quando o código vence ou o
+    // WebSocket desliga. Preto sobre branco nos dois temas: leitores de QR não leem invertido.
     Rectangle {
         Layout.alignment: Qt.AlignHCenter
         implicitWidth: card.qrSize
         implicitHeight: card.qrSize
+        visible: card.showCode && card.pairing.link.length > 0
         radius: Theme.radiusControl
-        color: Theme.field
-        border.color: Theme.fieldBorder
-        enabled: false
-        opacity: 0.45
+        color: "white"
+        border.color: Theme.fieldBorder // no tema claro o cartão também é branco
         Accessible.role: Accessible.Graphic
-        Accessible.name: qsTr("QR code de pareamento (em breve)")
+        Accessible.name: qsTr("QR code de pareamento, código %1, endereço %2").arg(card.pairing.code)
+            .arg(card.api.webSocketAddress)
 
-        Text {
+        QrCodeView {
             anchors.fill: parent
-            anchors.margins: 16
-            text: qsTr("QR chega com o app Take Remoto")
-            color: Theme.textSecondary
-            font.family: Theme.sans
-            font.pixelSize: 12
-            wrapMode: Text.WordWrap
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
+            anchors.margins: 4
+            text: card.pairing.link
         }
+    }
+
+    // Sem link com o código valendo: o computador não tem rede (só o endereço local).
+    CenteredText {
+        visible: card.showCode && card.pairing.link.length === 0
+        text: qsTr("Sem rede: conecte o computador ao Wi-Fi ou ao cabo de rede para o celular achar o Take.")
+        color: Theme.warningText
     }
 
     ColumnLayout {

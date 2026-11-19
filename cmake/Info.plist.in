@@ -48,5 +48,14 @@
     <string>O Take usa as câmeras conectadas como inputs do culto.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>O Take usa microfones e interfaces de áudio no mixer e na transmissão.</string>
+
+    <!-- Privacidade da rede local (macOS 15+): sem elas, o anúncio Bonjour (_take._tcp) fica
+         esperando e o app Take Remoto não acha o computador. -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>O Take aparece na rede local para o app Take Remoto e outros controles da igreja.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_take._tcp</string>
+    </array>
 </dict>
 </plist>

@@ -15,4 +15,18 @@ inline const QString PreviousHymn = QStringLiteral("meuhinario.previousHymn");
 inline const QString First = QStringLiteral("meuhinario.first");
 inline const QString OpenWindow = QStringLiteral("meuhinario.openWindow");
 
+// Com parâmetros (só pela API do Take; atalhos e gatilhos não mandam parâmetros):
+// estrofe `value` (1 = primeira; "chorus" = o refrão) do hino no ar.
+inline const QString Stanza = QStringLiteral("meuhinario.stanza");
+// Hino `number` (do hinário `hymnal`, opcional) na apresentação principal, como na janela Hinário.
+inline const QString Open = QStringLiteral("meuhinario.open");
+// Hino `number` (e `hymnal`) no fim da fila da apresentação principal.
+inline const QString QueueAdd = QStringLiteral("meuhinario.queueAdd");
+
+// Nomes dos parâmetros.
+inline const QString ValueParam = QStringLiteral("value");
+inline const QString NumberParam = QStringLiteral("number");
+inline const QString HymnalParam = QStringLiteral("hymnal");
+inline const QString ChorusValue = QStringLiteral("chorus");
+
 } // namespace take::meuhinario::Actions

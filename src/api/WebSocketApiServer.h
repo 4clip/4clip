@@ -94,6 +94,7 @@ private:
     void receive(int id, const QString &message);
     void greet(Connection &connection, const QByteArray &message);
     void authenticate(Connection &connection, const ApiProtocol::Greeting &hello);
+    QJsonObject identityFor(ApiPermissions permissions) const;
     void pair(Connection &connection, const ApiProtocol::Greeting &request);
     bool canRead(const Connection &connection) const;
     static QJsonObject pairingError(const QJsonValue &id, ApiPairing::Outcome outcome);

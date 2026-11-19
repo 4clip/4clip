@@ -10,6 +10,7 @@ class MediaController;
 class MultiCorderController;
 class OutputController;
 class OverlayController;
+class PluginRegistry;
 class ReplayController;
 class SwitcherController;
 class TransitionsController;
@@ -40,6 +41,9 @@ struct ApiTargets
     // Opcional: sem ele, não existem Transition1..4, Stinger1..4, SetTransitionEffect/Duration1..4,
     // o "transitions" do state nem as transições do obs-websocket. O `Transition` por nome existe sempre.
     TransitionsController *transitions = nullptr;
+    // Opcional: sem ele, não existem PluginAction e as funções do hinário (Hymn…), nem os estados
+    // de plugins ("hymnal") no state.
+    PluginRegistry *plugins = nullptr;
 };
 
 } // namespace take

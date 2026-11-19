@@ -63,6 +63,14 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   | `meuhinario.nextHymn` / `meuhinario.previousHymn` | próximo / anterior hino da fila, na primeira tela |
   | `meuhinario.first` | volta à primeira tela do hino |
   | `meuhinario.openWindow` | abre (ou fecha) a janela Hinário |
+  | `meuhinario.stanza` (`value`) | só API: estrofe N (1 = primeira, sem contar o refrão) ou `chorus`; mostra a letra |
+  | `meuhinario.open` (`number`, `hymnal`) | só API: apresenta o hino pelo número (como "Apresentar" na janela) |
+  | `meuhinario.queueAdd` (`number`, `hymnal`) | só API: põe o hino no fim da fila |
+
+  As três últimas pedem parâmetros (`HymnCommands`): o hino é procurado pelo número no cache
+  deste computador (sem internet), no hinário pedido (nome, título ou id) ou, sem ele, no do hino
+  atual e depois no primeiro do repertório que tem o número. Na API do Take viram `HymnStanza`,
+  `HymnOpen`, `HymnQueueAdd` (ver [API.md](../API.md#hinário-meu-hinário)).
 
   → / ← de fábrica já chamam próxima/anterior quando o input no ar é Hinário.
   "Apresentar" **não corta**: só muda o conteúdo do input; quem põe no ar é o switcher.
@@ -72,8 +80,14 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   busca, favoritos e fila do evento. Detalhes em "Janela Hinário" abaixo.
 - **Evento `hymn.changed`** (webhooks e API, ver [WEBHOOKS.md](../WEBHOOKS.md)): sai uma vez
   quando uma apresentação troca de hino ou de estrofe, com `{presentation, hymnal, number, title,
-  stanza, stanzas, chorus, text}` (`text` = primeira linha da estrofe) (`HymnEvents`; estrofe contada sem o refrão, `StanzaPosition`). Telas
+  stanza, stanzas, chorus, text, lines}` (`text` = primeira linha da estrofe, `lines` = a
+  estrofe inteira) (`HymnEvents`; estrofe contada sem o refrão, `StanzaPosition`). Telas
   dentro da mesma estrofe, parar/mostrar, redesenho e abrir o preset não publicam.
+- **Estado `hymnal` no `state` da API** (`HymnalState`, por `PluginHost::publishState`, a cada
+  mudança da apresentação principal): o input dela, hino, estrofe, refrão, tela final, letra
+  oculta e a fila. Os dados da fila vêm da memória (`KnownHymns`), não de reler os pacotes do
+  disco a cada tela. Sem input Hinário no preset, a chave sai. As ações com parâmetros
+  (`HymnCommands`) agem na apresentação do input pedido ou, sem input, na principal.
 - **Página em Configurações › Plugins › Meu Hinário:** conta (entrar/sair), sincronização
   (última, agora), hinários offline e espaço usado.
 
@@ -249,7 +263,7 @@ O que existe e o que mudou em relação ao desenho acima:
   hinários pessoais e as configurações de apresentação.
 - **Aba Hinário:** fica dentro da aba Geral do painel de propriedades (no lugar do formulário
   do tipo), não como aba separada.
-- **Código:** `plugins/meuhinario/{domain,library,app,qml,tests}`; 10 testes (`tst_mh_*`) no
+- **Código:** `plugins/meuhinario/{domain,library,app,qml,tests}`; testes `tst_mh_*` no
   `ctest`, mais `tests/tst_pluginregistry` para o núcleo.
 - **Não conferido:** login real no navegador contra o servidor de produção (precisa da
   migration em produção), o quadro no motor libobs (testado no motor simulado e no

@@ -3,6 +3,7 @@
 #include "ApiFunctions.h"
 #include "ApiPairing.h"
 #include "ApiProtocol.h"
+#include "ApiSnapshots.h"
 #include "ApiState.h"
 #include "ApiToken.h"
 #include "ApiTokenRegistry.h"
@@ -14,9 +15,11 @@
 #include "MemorySecretStore.h"
 #include "OutputController.h"
 #include "OverlayController.h"
+#include "PluginRegistry.h"
 #include "RecordingController.h"
 #include "StreamingController.h"
 #include "SwitcherController.h"
+#include "ThumbnailHost.h"
 #include "TransitionsController.h"
 #include "WebSocketApiServer.h"
 
@@ -52,7 +55,13 @@ public:
     RecordingController *recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
     OutputController *output = new OutputController(engine, streaming, recording, this);
     MediaController *media = new MediaController(engine, inputs, this);
+    // Miniaturas e snapshots: o motor falso só "gera" miniaturas com engine->thumbnails = true.
+    ThumbnailHost *thumbnails = new ThumbnailHost(engine, this);
+    qint64 nowMs = 0; // relógio dos snapshots
+    ApiSnapshots *snapshots = new ApiSnapshots({thumbnails, inputs, [this] { return nowMs; }}, this);
     std::unique_ptr<QSettings> settings;
+    // Plugins (PluginAction, funções do hinário, "hymnal" no state): vazio até o teste somar um.
+    PluginRegistry *plugins = nullptr;
     std::unique_ptr<ApiToken> token;
     ApiTokenRegistry *tokens = nullptr;
     ApiPairing *pairing = nullptr;
@@ -71,6 +80,7 @@ public:
         inputs->setInputs(demo.inputs);
         switcher->reset(demo.program, demo.preview);
         token->ensure();
+        plugins = new PluginRegistry(settings.get(), pluginServices(), this);
         const ApiTargets targets = apiTargets();
         tokens = new ApiTokenRegistry({token.get(), settings.get(), &secrets, [this] { return now; }}, this);
         pairing = new ApiPairing({tokens, [this] { return now; }}, this);
@@ -78,7 +88,7 @@ public:
         state = new ApiState(targets, this);
         protocol = std::make_unique<ApiProtocol>(functions.get(), state);
         webSocket = new WebSocketApiServer({protocol.get(), state, tokens, pairing}, this);
-        http = new HttpApiServer({functions.get(), state, tokens}, this);
+        http = new HttpApiServer({functions.get(), state, tokens, snapshots}, this);
         webSocket->listen(0);
         http->listen(0);
     }
@@ -87,7 +97,8 @@ public:
     // controladores usam o motor.
     ~ApiTestRig() override
     {
-        for (QObject *each : std::initializer_list<QObject *>{webSocket, http, network, state, pairing, tokens, media,
+        for (QObject *each : std::initializer_list<QObject *>{webSocket, http, network, state, pairing, tokens,
+                                                              plugins, snapshots, thumbnails, media,
                                                               output, recording, streaming, overlays, switcher,
                                                               transitions, inputs, engine})
             delete each;
@@ -98,7 +109,19 @@ public:
     {
         ApiTargets targets{inputs, switcher, overlays, output, media};
         targets.transitions = transitions;
+        targets.plugins = plugins;
         return targets;
+    }
+
+    PluginContext::Services pluginServices()
+    {
+        PluginContext::Services services;
+        services.inputs = inputs;
+        services.engine = engine;
+        services.secrets = &secrets;
+        services.storageRoot = dir.filePath(QStringLiteral("plugins"));
+        services.isReservedStateKey = &ApiState::isReservedKey; // como no AppController
+        return services;
     }
 
     QWebSocket *connectClient()

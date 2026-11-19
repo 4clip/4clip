@@ -1,5 +1,6 @@
 #include "HttpApiServer.h"
 
+#include "ApiSnapshots.h"
 #include "ApiState.h"
 #include "ApiTokenRegistry.h"
 #include "Logging.h"
@@ -75,6 +76,14 @@ QString valueOf(const QUrlQuery &query, const QString &key)
     return {};
 }
 
+QHttpServerResponse withHeader(QHttpServerResponse response, const QByteArray &name, const QByteArray &value)
+{
+    QHttpHeaders headers = response.headers();
+    headers.append(name, value);
+    response.setHeaders(std::move(headers));
+    return response;
+}
+
 } // namespace
 
 HttpApiServer::HttpApiServer(Parts parts, QObject *parent)
@@ -132,9 +141,11 @@ void HttpApiServer::addRoutes(QHttpServer *server)
     server->route(QStringLiteral("/api/v1/state"), methods, this, [this](const QHttpServerRequest &request) {
         return isGetOrPost(request) ? state(request) : methodNotAllowed();
     });
+    server->route(QStringLiteral("/api/v1/snapshot"), methods, this, [this](const QHttpServerRequest &request) {
+        return request.method() == QHttpServerRequest::Method::Get ? snapshot(request) : getOnly();
+    });
     server->setMissingHandler(this, [](const QHttpServerRequest &, QHttpServerResponder &responder) {
-        const ApiResult missing = ApiResult::failure(tr("Endereço não encontrado."));
-        responder.sendResponse(QHttpServerResponse(missing.toJson(), QHttpServerResponse::StatusCode::NotFound));
+        responder.sendResponse(notFound());
     });
 }
 
@@ -154,12 +165,43 @@ QHttpServerResponse HttpApiServer::function(const QHttpServerRequest &request)
 
 QHttpServerResponse HttpApiServer::state(const QHttpServerRequest &request)
 {
+    if (std::optional<QHttpServerResponse> refusal = refuseUnlessReadable(request))
+        return std::move(*refusal);
+    return QHttpServerResponse(m_parts.state->state());
+}
+
+// Do cache do ApiSnapshots, sem esperar o motor: sem quadro ainda, 503 com Retry-After.
+QHttpServerResponse HttpApiServer::snapshot(const QHttpServerRequest &request)
+{
+    if (std::optional<QHttpServerResponse> refusal = refuseUnlessReadable(request))
+        return std::move(*refusal);
+    if (!m_parts.snapshots)
+        return notFound();
+    const QUrlQuery query = parameters(request);
+    const ApiSnapshots::Request wanted = m_parts.snapshots->parse(
+        valueOf(query, QStringLiteral("target")), valueOf(query, QStringLiteral("input")), valueOf(query, QStringLiteral("w")));
+    using Status = QHttpServerResponse::StatusCode;
+    if (wanted.problem != ApiSnapshots::Request::Problem::None)
+        return {ApiResult::failure(wanted.error).toJson(),
+                wanted.problem == ApiSnapshots::Request::Problem::NotFound ? Status::NotFound : Status::BadRequest};
+    const ApiSnapshots::Snapshot shot = m_parts.snapshots->take(wanted.key, wanted.width);
+    if (shot.status == ApiSnapshots::Snapshot::Status::Ready)
+        return withHeader(QHttpServerResponse("image/jpeg", shot.jpeg), "Cache-Control", "no-store");
+    const bool pending = shot.status == ApiSnapshots::Snapshot::Status::Pending;
+    const ApiResult refused = pending ? ApiResult::failure(tr("Ainda sem imagem deste alvo; tente de novo em instantes."))
+                                      : ApiResult::notAvailable(tr("Este motor de vídeo não gera imagens."));
+    QHttpServerResponse response(refused.toJson(), Status::ServiceUnavailable);
+    return withHeader(std::move(response), "Retry-After", pending ? "1" : "30");
+}
+
+std::optional<QHttpServerResponse> HttpApiServer::refuseUnlessReadable(const QHttpServerRequest &request)
+{
     const std::optional<ApiGrant> grant = authorize(request);
     if (!grant)
         return unauthorized();
     if (!m_parts.tokens->permissions(grant->tokenId).testFlag(ApiPermission::Read))
         return forbidden();
-    return QHttpServerResponse(m_parts.state->state());
+    return std::nullopt;
 }
 
 std::optional<ApiGrant> HttpApiServer::authorize(const QHttpServerRequest &request)
@@ -182,6 +224,19 @@ QHttpServerResponse HttpApiServer::forbidden()
 {
     const ApiResult refused = ApiResult::forbidden(tr("Este token não tem permissão de leitura."));
     return {refused.toJson(), QHttpServerResponse::StatusCode::Forbidden};
+}
+
+QHttpServerResponse HttpApiServer::notFound()
+{
+    const ApiResult missing = ApiResult::failure(tr("Endereço não encontrado."));
+    return {missing.toJson(), QHttpServerResponse::StatusCode::NotFound};
+}
+
+QHttpServerResponse HttpApiServer::getOnly()
+{
+    const ApiResult refused = ApiResult::failure(tr("Use GET."));
+    QHttpServerResponse response(refused.toJson(), QHttpServerResponse::StatusCode::MethodNotAllowed);
+    return withHeader(std::move(response), "Allow", "GET");
 }
 
 QHttpServerResponse HttpApiServer::methodNotAllowed()

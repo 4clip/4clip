@@ -12,8 +12,9 @@ namespace take {
 
 class ThumbnailView;
 
-// Distribui as miniaturas do motor para os ThumbnailView. Pede ao motor só as chaves
-// que alguma view visível está mostrando, para não renderizar o que ninguém vê.
+// Distribui as miniaturas do motor para os ThumbnailView e para quem pede chaves sem ser uma
+// view (os snapshots JPEG da API). Pede ao motor só as chaves que alguma view visível está
+// mostrando ou que alguém pediu, para não renderizar o que ninguém vê.
 class ThumbnailHost : public QObject
 {
     Q_OBJECT
@@ -31,6 +32,13 @@ public:
 
     void subscribe(int key, ThumbnailView *view);
     void unsubscribe(int key, ThumbnailView *view);
+    // Chaves que `owner` quer além das views (lista vazia: nenhuma). Troca as anteriores dele;
+    // saem sozinhas quando `owner` é destruído. Os quadros chegam por frameReady.
+    void setRequestedKeys(QObject *owner, const QList<int> &keys);
+
+signals:
+    // Todo quadro que o motor entregou (de qualquer chave pedida).
+    void frameReady(int key, const QImage &image);
 
 private:
     void deliver(int key, const QImage &image);
@@ -38,6 +46,7 @@ private:
 
     QPointer<Engine> m_engine;
     QHash<int, QList<QPointer<ThumbnailView>>> m_views;
+    QHash<QObject *, QList<int>> m_requested;
 };
 
 } // namespace take

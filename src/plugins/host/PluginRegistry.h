@@ -10,6 +10,7 @@
 #include <QtQml/qqmlregistration.h>
 
 #include <memory>
+#include <optional>
 #include <vector>
 
 class QSettings;
@@ -90,7 +91,17 @@ public:
     // Eventos dos plugins ativos. Nome repetido entre plugins: vale o do primeiro da lista.
     QList<DeclaredEvent> events() const;
 
-    // PluginActions
+    // Para a API: a ação existe num plugin ativo (inclusive as que pedem parâmetros, que não
+    // entram em actionList); e rodá-la com parâmetros (TakePlugin::runActionWith).
+    bool hasAction(const QString &actionId) const { return ownerOfAction(actionId) != nullptr; }
+    // A ação de um plugin ativo (parâmetros, remote); nullopt se não há.
+    std::optional<plugin::Action> action(const QString &actionId) const;
+    bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params);
+    // Estados públicos dos plugins ativos (PluginHost::publishState), por chave: {"hymnal": {...}}.
+    // Chave repetida entre plugins: vale a do primeiro da lista.
+    QJsonObject apiStates() const;
+
+    // PluginActions (só as ações sem parâmetros: atalhos e gatilhos não têm como mandá-los)
     QList<Info> actionList() const override;
     QString actionLabel(const QString &actionId) const override;
     bool runAction(const QString &actionId, InputId input) override;
@@ -100,6 +111,8 @@ signals:
     void changed();
     // Um plugin ativo publicou um evento que ele declarou (PluginHost::publishEvent).
     void eventPublished(const QString &event, const QJsonObject &data);
+    // apiStates() mudou (um plugin publicou estado, ou saiu levando o dele).
+    void apiStatesChanged();
 
 private:
     struct Entry

@@ -2,6 +2,7 @@
 
 #include "PluginHost.h"
 
+#include <QHash>
 #include <QJsonObject>
 #include <QPointer>
 
@@ -30,6 +31,10 @@ public:
         std::function<bool(const QString &pluginId, const QString &event, const QJsonObject &data)> publish;
         // Nomes de evento do próprio Take, que nenhum plugin declara (PluginEventRules::ReservedName).
         std::function<bool(const QString &name)> isReservedEvent;
+        // O estado público de um plugin (publishState) mudou.
+        std::function<void()> stateChanged;
+        // Chaves do state da API que são do próprio Take ("program", "inputs"…).
+        std::function<bool(const QString &key)> isReservedStateKey;
     };
 
     PluginContext(const QString &pluginId, Services services);
@@ -49,6 +54,7 @@ public:
     void setInputStatus(InputId input, const QString &status) override;
     QList<InputId> inputsOnAir() const override;
     bool publishEvent(const QString &name, const QVariantMap &data) override;
+    bool publishState(const QString &key, const QVariantMap &state) override;
 
     // O que o plugin registrou.
     const QList<plugin::InputType> &inputTypes() const { return m_types; }
@@ -59,6 +65,8 @@ public:
     // Eventos que o plugin declarou e o host aceitou (PluginEventRules::validEvents).
     const QList<plugin::Event> &events() const { return m_events; }
     void setEvents(const QList<plugin::Event> &events);
+    // Estado público publicado (publishState), por chave.
+    const QHash<QString, QJsonObject> &states() const { return m_states; }
     const plugin::InputType *typeOf(InputId input) const;
     bool owns(InputId input) const;
     void clearRegistrations();
@@ -74,6 +82,7 @@ private:
     QUrl m_window;
     QPointer<QObject> m_controller;
     QList<plugin::Event> m_events;
+    QHash<QString, QJsonObject> m_states;
 };
 
 } // namespace take

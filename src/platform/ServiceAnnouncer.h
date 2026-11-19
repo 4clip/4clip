@@ -1,0 +1,72 @@
+#pragma once
+
+#include <QByteArray>
+#include <QList>
+#include <QPair>
+#include <QString>
+
+#include <functional>
+#include <memory>
+
+namespace take {
+
+// Um serviço anunciado na rede local por DNS-SD (mDNS/Bonjour): tipo ("_take._tcp"), nome da
+// instância (o que aparece para quem procura), porta e as entradas TXT, na ordem.
+struct ServiceAnnouncement
+{
+    QString type;
+    QString name;
+    int port = 0;
+    QList<QPair<QByteArray, QByteArray>> txt;
+
+    bool operator==(const ServiceAnnouncement &) const = default;
+
+    // Registro TXT no formato do DNS-SD: cada entrada "chave=valor" precedida do tamanho (1 byte,
+    // até 255); entrada maior é cortada. Sem entradas: um byte zero (a norma pede um registro).
+    QByteArray txtRecord() const;
+};
+
+// Porta para anunciar um serviço na rede local. macOS: MacServiceAnnouncer (dns_sd.h, o Bonjour
+// do sistema). Windows e Linux ainda usam a NullServiceAnnouncer (o app acha o Take pelo QR ou
+// pelo endereço digitado); testes usam a nula ou um falso.
+class ServiceAnnouncer
+{
+public:
+    // Chamado quando um anúncio aceito cai depois (o sistema recusou o registro na resposta, ou o
+    // daemon do mDNS reiniciou): o anúncio já saiu e quem usa decide quando tentar de novo.
+    using LostHandler = std::function<void()>;
+
+    virtual ~ServiceAnnouncer() = default;
+
+    // Anuncia ou troca o anúncio (o anterior sai antes). false se o sistema recusou na hora.
+    virtual bool announce(const ServiceAnnouncement &announcement) = 0;
+    // Tira o anúncio da rede; sem anúncio, nada muda.
+    virtual void withdraw() = 0;
+    virtual bool announcing() const = 0;
+
+    void setLostHandler(LostHandler handler) { m_lost = std::move(handler); }
+
+protected:
+    void notifyLost() const
+    {
+        if (m_lost)
+            m_lost();
+    }
+
+private:
+    LostHandler m_lost;
+};
+
+// Não anuncia em lugar nenhum; aceita tudo para que ninguém fique tentando de novo.
+class NullServiceAnnouncer final : public ServiceAnnouncer
+{
+public:
+    bool announce(const ServiceAnnouncement &) override { return true; }
+    void withdraw() override {}
+    bool announcing() const override { return false; }
+};
+
+// O do sistema: Bonjour no macOS; a nula nas outras plataformas.
+std::unique_ptr<ServiceAnnouncer> makeSystemServiceAnnouncer();
+
+} // namespace take

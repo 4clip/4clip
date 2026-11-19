@@ -44,6 +44,7 @@ PluginRegistry::PluginRegistry(QSettings *settings, PluginContext::Services serv
     m_services.publish = [this](const QString &pluginId, const QString &event, const QJsonObject &data) {
         return publishFromPlugin(pluginId, event, data);
     };
+    m_services.stateChanged = [this] { emit apiStatesChanged(); };
     watchInputs();
 }
 
@@ -259,8 +260,10 @@ QList<PluginActions::Info> PluginRegistry::actionList() const
     for (const Entry &entry : m_entries) {
         if (!entry.active)
             continue;
-        for (const plugin::Action &action : entry.context->actions())
-            result.append({action.id, action.label});
+        for (const plugin::Action &action : entry.context->actions()) {
+            if (action.parameters.isEmpty())
+                result.append({action.id, action.label});
+        }
     }
     return result;
 }
@@ -276,11 +279,45 @@ QString PluginRegistry::actionLabel(const QString &actionId) const
 
 bool PluginRegistry::runAction(const QString &actionId, InputId input)
 {
+    return runActionWith(actionId, input, {});
+}
+
+bool PluginRegistry::runActionWith(const QString &actionId, InputId input, const QVariantMap &params)
+{
     const Entry *entry = ownerOfAction(actionId);
     if (!entry || (input != NoInput && !entry->context->owns(input)))
         return false;
-    qCInfo(lcSwitcher) << "Ação de plugin" << actionId << "input" << input;
-    return entry->plugin->runAction(actionId, input);
+    qCInfo(lcSwitcher) << "Ação de plugin" << actionId << "input" << input << "parâmetros" << params.keys();
+    if (params.isEmpty())
+        return entry->plugin->runAction(actionId, input);
+    return entry->plugin->runActionWith(actionId, input, params);
+}
+
+std::optional<plugin::Action> PluginRegistry::action(const QString &actionId) const
+{
+    const Entry *entry = ownerOfAction(actionId);
+    if (!entry)
+        return std::nullopt;
+    for (const plugin::Action &each : entry->context->actions()) {
+        if (each.id == actionId)
+            return each;
+    }
+    return std::nullopt;
+}
+
+QJsonObject PluginRegistry::apiStates() const
+{
+    QJsonObject result;
+    for (const Entry &entry : m_entries) {
+        if (!entry.active)
+            continue;
+        const QHash<QString, QJsonObject> &states = entry.context->states();
+        for (auto it = states.cbegin(); it != states.cend(); ++it) {
+            if (!result.contains(it.key()))
+                result.insert(it.key(), it.value());
+        }
+    }
+    return result;
 }
 
 bool PluginRegistry::step(InputId input, int delta)
@@ -371,9 +408,12 @@ void PluginRegistry::start(Entry &entry)
 void PluginRegistry::stop(Entry &entry)
 {
     entry.plugin->deactivate();
+    const bool hadState = !entry.context->states().isEmpty();
     entry.context->clearRegistrations();
     entry.active = false;
     qCInfo(lcApp) << "Plugin desativado:" << entry.manifest.id;
+    if (hadState)
+        emit apiStatesChanged();
 }
 
 void PluginRegistry::saveActive(const Entry &entry)

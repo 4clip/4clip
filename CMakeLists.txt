@@ -323,6 +323,12 @@ qt_add_qml_module(takeui
         src/core/Placement.h
         src/core/PluginInput.cpp
         src/core/PluginInput.h
+        src/core/QrCode.cpp
+        src/core/QrCode.h
+        src/core/QrCodewords.cpp
+        src/core/QrCodewords.h
+        src/core/QrPenalty.cpp
+        src/core/QrPenalty.h
         src/core/WorkspaceLayout.cpp
         src/core/WorkspaceLayout.h
         src/core/TBar.cpp
@@ -381,6 +387,10 @@ qt_add_qml_module(takeui
         src/platform/QtAudioSink.h
         src/platform/MidiInput.cpp
         src/platform/MidiInput.h
+        src/platform/ComputerName.cpp
+        src/platform/ComputerName.h
+        src/platform/ServiceAnnouncer.cpp
+        src/platform/ServiceAnnouncer.h
         src/platform/SecretStore.h
         src/platform/SleepInhibitor.cpp
         src/platform/SleepInhibitor.h
@@ -680,6 +690,8 @@ qt_add_qml_module(takeui
         src/controllers/VideoSettingsController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h
+        src/display/QrCodeView.cpp
+        src/display/QrCodeView.h
         src/display/QtScreenList.cpp
         src/display/QtScreenList.h
         src/display/ScreenList.h
@@ -693,6 +705,7 @@ qt_add_qml_module(takeui
         src/display/VideoSurface.h
         src/app/AppController.cpp
         src/app/AppControllerPlugins.cpp
+        src/app/AppControllerApi.cpp
         src/app/AppController.h
         src/app/IncomingLinks.cpp
         src/app/IncomingLinks.h
@@ -710,11 +723,14 @@ qt_add_qml_module(takeui
         src/api/ApiAudioFunctions.h
         src/api/ApiAudioState.cpp
         src/api/ApiAudioState.h
+        src/api/ApiAnnouncement.cpp
+        src/api/ApiAnnouncement.h
         src/api/ApiChannel.cpp
         src/api/ApiChannel.h
         src/api/ApiClientInfo.h
         src/api/ApiClientToken.cpp
         src/api/ApiClientToken.h
+        src/api/ApiEndpoint.h
         src/api/ApiController.cpp
         src/api/ApiController.h
         src/api/ApiFunctions.cpp
@@ -723,12 +739,18 @@ qt_add_qml_module(takeui
         src/api/ApiInputs.h
         src/api/ApiPairing.cpp
         src/api/ApiPairing.h
+        src/api/ApiPairingLink.cpp
+        src/api/ApiPairingLink.h
         src/api/ApiPermissions.cpp
         src/api/ApiPermissions.h
+        src/api/ApiPluginFunctions.cpp
+        src/api/ApiPluginFunctions.h
         src/api/ApiProtocol.cpp
         src/api/ApiProtocol.h
         src/api/ApiServer.cpp
         src/api/ApiServer.h
+        src/api/ApiSnapshots.cpp
+        src/api/ApiSnapshots.h
         src/api/ApiSettings.cpp
         src/api/ApiSettings.h
         src/api/ApiSocketTools.cpp
@@ -870,9 +892,12 @@ target_link_libraries(takeui PUBLIC
 if(APPLE)
     target_sources(takeui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
                                   src/platform/MacMidiInput.cpp src/platform/MacMidiInput.h
-                                  src/platform/MacSleepInhibitor.cpp src/platform/MacSleepInhibitor.h)
+                                  src/platform/MacSleepInhibitor.cpp src/platform/MacSleepInhibitor.h
+                                  src/platform/MacServiceAnnouncer.cpp src/platform/MacServiceAnnouncer.h)
+    # SystemConfiguration: nome amigável do computador (ComputerName). O dns_sd.h do Bonjour
+    # vem na libSystem.
     target_link_libraries(takeui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit"
-                                        "-framework CoreMIDI")
+                                        "-framework CoreMIDI" "-framework SystemConfiguration")
 endif()
 
 take_set_compiler_options(takeui)

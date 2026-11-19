@@ -36,7 +36,8 @@ plugin::Event HymnEvents::declaration()
                      {QStringLiteral("stanza"), 2},
                      {QStringLiteral("stanzas"), 4},
                      {QStringLiteral("chorus"), false},
-                     {QStringLiteral("text"), translated(QT_TRANSLATE_NOOP("MeuHinario", "[Primeira linha da estrofe]"))}};
+                     {QStringLiteral("text"), translated(QT_TRANSLATE_NOOP("MeuHinario", "[Primeira linha da estrofe]"))},
+                     {QStringLiteral("lines"), translated(QT_TRANSLATE_NOOP("MeuHinario", "[Estrofe inteira, uma linha por quebra]"))}};
     return event;
 }
 
@@ -78,7 +79,8 @@ QVariantMap HymnEvents::payload(const QString &presentation, const Presentation 
             {QStringLiteral("stanza"), position.stanza},
             {QStringLiteral("stanzas"), position.stanzas},
             {QStringLiteral("chorus"), position.chorus},
-            {QStringLiteral("text"), position.firstLine}};
+            {QStringLiteral("text"), position.firstLine},
+            {QStringLiteral("lines"), position.lines}};
 }
 
 HymnEvents::Mark HymnEvents::markOf(const Presentation &show)

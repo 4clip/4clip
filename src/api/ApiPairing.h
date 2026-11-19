@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ApiPairingLink.h"
 #include "ApiPermissions.h"
 
 #include <QDateTime>
@@ -41,6 +42,8 @@ class ApiPairing : public QObject
     Q_PROPERTY(int validMinutes READ validMinutes CONSTANT)
     // Chaves das permissões que o aparelho pareado recebe (modelo "App mobile", fixo).
     Q_PROPERTY(QStringList permissions READ permissionKeys CONSTANT)
+    // O link do QR (take://pair?...): só com código válido e o WebSocket ligado; vazio senão.
+    Q_PROPERTY(QString link READ link NOTIFY linkChanged)
 
 public:
     using Clock = std::function<QDateTime()>;
@@ -81,6 +84,9 @@ public:
     QString pairedName() const { return m_pairedName; }
     static int validMinutes() { return ValiditySeconds / 60; }
     static QStringList permissionKeys();
+    QString link() const { return m_link; }
+    // Onde o app encontra o Take (o ApiController avisa quando IP, portas ou servidores mudam).
+    void setEndpoint(const ApiEndpoint &endpoint);
 
     // Código novo; o anterior deixa de valer e a janela de tentativas erradas zera.
     Q_INVOKABLE void generate();
@@ -94,9 +100,11 @@ public:
 signals:
     void codeChanged();
     void secondsLeftChanged();
+    void linkChanged();
 
 private:
     Result issueToken(const QString &client);
+    void updateLink();
     bool locked();
     void countFailure();
     QDateTime now() const;
@@ -110,6 +118,8 @@ private:
     QList<QDateTime> m_failures;
     QTimer m_countdown;
     int m_shownSeconds = 0;
+    ApiEndpoint m_endpoint;
+    QString m_link;
 };
 
 } // namespace take

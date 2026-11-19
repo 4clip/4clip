@@ -24,6 +24,7 @@ ApiPairing::ApiPairing(Parts parts, QObject *parent)
     Q_ASSERT(parts.tokens);
     m_countdown.setInterval(CountdownMs);
     connect(&m_countdown, &QTimer::timeout, this, &ApiPairing::tick);
+    connect(this, &ApiPairing::codeChanged, this, &ApiPairing::updateLink);
 }
 
 // "482 913": mais fácil de ler em voz alta e de digitar no celular.
@@ -50,6 +51,14 @@ int ApiPairing::secondsLeft() const
 QStringList ApiPairing::permissionKeys()
 {
     return apiPermissionKeys(mobileAppPermissions());
+}
+
+void ApiPairing::setEndpoint(const ApiEndpoint &endpoint)
+{
+    if (m_endpoint == endpoint)
+        return;
+    m_endpoint = endpoint;
+    updateLink();
 }
 
 void ApiPairing::generate()
@@ -112,6 +121,15 @@ void ApiPairing::tick()
         m_countdown.stop();
         emit codeChanged();
     }
+}
+
+void ApiPairing::updateLink()
+{
+    const QString link = active() ? ApiPairingLink::build(m_endpoint, m_code) : QString();
+    if (link == m_link)
+        return;
+    m_link = link;
+    emit linkChanged();
 }
 
 bool ApiPairing::locked()

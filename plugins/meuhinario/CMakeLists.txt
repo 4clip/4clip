@@ -29,12 +29,18 @@ qt_add_qml_module(meuhinario_plugin
         app/FrameWriter.h
         app/HymnBrowser.cpp
         app/HymnBrowser.h
+        app/HymnCommands.cpp
+        app/HymnCommands.h
+        app/HymnalState.cpp
+        app/HymnalState.h
         app/HymnEvents.cpp
         app/HymnEvents.h
         app/HymnSource.cpp
         app/HymnSource.h
         app/InputBinding.cpp
         app/InputBinding.h
+        app/KnownHymns.cpp
+        app/KnownHymns.h
         app/MeuHinarioPlugin.cpp
         app/MeuHinarioPlugin.h
         app/PresentationHub.cpp

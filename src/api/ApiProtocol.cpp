@@ -84,14 +84,16 @@ ApiProtocol::Greeting ApiProtocol::parseGreeting(const QByteArray &message)
     return greeting;
 }
 
-QJsonObject ApiProtocol::helloReply(const QJsonValue &id, ApiPermissions granted)
+QJsonObject ApiProtocol::helloReply(const QJsonValue &id, ApiPermissions granted, const QJsonObject &identity)
 {
-    return withId({{TypeKey, HelloType},
-                   {QStringLiteral("ok"), true},
-                   {QStringLiteral("server"), QStringLiteral("Take")},
-                   {QStringLiteral("protocol"), 1},
-                   {PermissionsKey, QJsonArray::fromStringList(apiPermissionKeys(granted))}},
-                  id);
+    QJsonObject reply{{TypeKey, HelloType},
+                      {QStringLiteral("ok"), true},
+                      {QStringLiteral("server"), QStringLiteral("Take")},
+                      {QStringLiteral("protocol"), 1},
+                      {PermissionsKey, QJsonArray::fromStringList(apiPermissionKeys(granted))}};
+    for (auto it = identity.constBegin(); it != identity.constEnd(); ++it)
+        reply.insert(it.key(), it.value());
+    return withId(reply, id);
 }
 
 QJsonObject ApiProtocol::pairedReply(const QJsonValue &id, const QString &token, ApiPermissions permissions)

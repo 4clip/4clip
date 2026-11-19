@@ -907,7 +907,7 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Merge, Wipe com direção, Stinger com ponto de corte e trilha; ver "Transições"), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto) e Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI (precisa do runtime do NDI), Navegador (precisa da libobs compilada por nós), PowerPoint direto (hoje: exportar PDF); no Stream, do mockup AddNetwork: "Receber o áudio do stream" (desligado no formulário; hoje, Mudo na aba Áudio), "Escutar em" uma interface só (o listener escuta em todas) e aviso de porta já ocupada por outro programa (o input fica "Conectando"). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), verificar atualizações. Tema claro e "Do sistema": feitos (ver Configurações › Geral acima).
-5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Falta: QR do pareamento (chega com o app Take Remoto).
+5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Para o app Take Remoto (`mobile/`): QR do pareamento (gerador próprio em `src/core/QrCode`), anúncio mDNS `_take._tcp` (Bonjour no macOS), nome do preset e do computador no hello/state (evento `project`), snapshot JPEG pelo HTTP (das miniaturas) e funções do hinário (`HymnNext`, `HymnStanza`… e `PluginAction`, com o `hymnal` no state). Falta: anúncio mDNS no Windows e no Linux.
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor) e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário). Falta: fonte web local (panel.html por obs-browser), plugins externos em processo separado. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
 
 ## API
@@ -918,8 +918,13 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   pelos mesmos controladores dos botões e atalhos. Input por número na grade, nome ou `id:<InputId>`
   (`ApiInputs`). Função nova = uma linha na tabela de `ApiFunctions`, com a permissão que exige;
   `execute()` recebe as permissões do token e responde `forbidden` sem rodar nada.
-- `ApiState`: `state()` e os eventos (program, preview, overlays, ftb, recording, streaming,
-  multiCorder, replay, inputs, audio, transitions), emitidos só quando o conteúdo muda. Evento
+- `ApiState`: `state()` e os eventos (project, program, preview, overlays, ftb, recording,
+  streaming, multiCorder, replay, inputs, audio, transitions), emitidos só quando o conteúdo
+  muda. `identity()` ({project, host, httpPort, wsPort}) vai no `hello` e no `state`: o nome do
+  preset chega do `AppController` (`setProject`, ligado a `projectChanged`) e o endereço do
+  `ApiController` (`setEndpoint`). Estados de plugins (`PluginRegistry::apiStates`, hoje o
+  `hymnal`) entram no `state` com a chave do plugin e saem como evento de mesmo nome quando mudam;
+  chaves do Take (`isReservedKey`) são recusadas já no `PluginContext`. Evento
   novo = uma linha na tabela de `ApiState`. Grupos de funções e de dados com controlador próprio
   ficam em arquivos à parte (`ApiAudioFunctions`/`ApiAudioState`,
   `ApiTransitionFunctions`/`ApiTransitionState`), ligados só quando o `ApiTargets` traz o
@@ -934,9 +939,41 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   hello e 64 KB depois. A conexão guarda o id do token e lê as permissões dele a cada pedido;
   eventos vão aos autenticados com Leitura. Conexão fechada pelo servidor não executa mais
   nada; ping a cada 15 s derruba quem sumiu. `disconnectToken` derruba quem usa um token.
-- `HttpApiServer`: QHttpServer em `/api/v1/function` e `/api/v1/state` (GET/POST), token por
-  `Authorization: Bearer` ou `token=`; 401 sem token, 403 sem a permissão, 400 se a função
-  falha. Sem CORS. Sem pareamento.
+- `HttpApiServer`: QHttpServer em `/api/v1/function` e `/api/v1/state` (GET/POST) e
+  `/api/v1/snapshot` (GET), token por `Authorization: Bearer` ou `token=`; 401 sem token, 403
+  sem a permissão, 400 se a função falha. Sem CORS. Sem pareamento.
+- `ApiSnapshots`: os JPEGs do `/snapshot`. Não renderiza: pede ao `ThumbnailHost`
+  (`setRequestedKeys`, somadas às chaves das `ThumbnailView` da tela) só os alvos pedidos nos
+  últimos 5 s, guarda o quadro mais recente de cada um (`frameReady`) e faz o JPEG uma vez por
+  quadro e degrau de largura (160/320/480/640); alvo esquecido perde o quadro (nunca serve
+  imagem velha). Program e preview ficam pedidos; um input só é pedido ao motor quando o quadro
+  guardado passa de 1 s e sai quando chega um novo (o motor desenha cada miniatura a 10 por
+  segundo, então pedir sem parar custaria isso por input). Relógio injetável.
+- `ApiPluginFunctions`: `PluginAction` (ação de plugin ativo marcada `plugin::Action::remote`,
+  só com os parâmetros que ela declara) e a tabela
+  das funções do hinário (`HymnNext` → `meuhinario.next`, `HymnStanza` → `meuhinario.stanza`…;
+  função nova = uma linha). Permissão Inputs; plugin desativado → `not_available`
+  (`ApiResult::notAvailable`). As ações com parâmetros chegam ao plugin por
+  `TakePlugin::runActionWith`. As `Hymn*` sem `input` usam o `input` do `state.hymnal`
+  (a apresentação que o app mostra).
+- `ApiPairingLink` + `ApiEndpoint`: o link do QR (`take://pair?host&port&code&name&http`), sem o
+  nome se não couber num QR versão 10 e vazio com host de loopback (sem rede). `ApiPairing::link` só existe com código válido e o
+  WebSocket aberto; o `ApiController::updateEndpoint` avisa pareamento, state e anúncio quando IP,
+  portas abertas ou servidores mudam. O QR é desenhado pelo `QrCodeView` (src/display, preto sobre
+  branco, zona de silêncio de 4 módulos) a partir do `QrCode` (src/core: modo byte, correção M,
+  versões 1–10, máscara pela penalidade da norma; `QrCodewords` faz cabeçalho, Reed-Solomon e
+  intercalação, `QrPenalty` as 4 regras). Teste de ida e volta pelo `CIDetector` do macOS
+  (`tst_qrdecode`, Objective-C++).
+- `ApiAnnouncement`: o anúncio mDNS `_take._tcp` na porta do WebSocket enquanto ele está aberto,
+  TXT `name`, `protocol`, `version`, `http` (só com o HTTP); muda → anuncia de novo; desliga ou
+  fecha → retira. Nome da instância cortado em 63 bytes UTF-8; recusa na hora ou anúncio que cai
+  depois (`ServiceAnnouncer::setLostHandler`) → nova tentativa a cada 5 s. Pela porta `ServiceAnnouncer` (src/platform): `MacServiceAnnouncer` (dns_sd.h,
+  `DNSServiceRegister`, resposta lida no laço do Qt por um `QSocketNotifier` no
+  `DNSServiceRefSockFD`); Windows e Linux usam a `NullServiceAnnouncer` por enquanto (no Windows,
+  o mesmo dns_sd.h do Bonjour/mDNSResponder serviria; no Linux, Avahi). O nome do computador vem
+  de `computerName()` (src/platform/ComputerName: nome amigável do macOS por
+  `SCDynamicStoreCopyComputerName`, senão `QSysInfo::machineHostName`), o mesmo no anúncio, QR,
+  hello e state. A composição fica em `src/app/AppControllerApi.cpp`.
 - `ApiPermissions`: as colunas Leitura, Inputs, Transmissão, Áudio (`QFlags`, chaves `read`,
   `inputs`, `broadcast`, `audio`), o modelo "App mobile". Permissão nova = uma linha na tabela.
 - `ApiTokenRegistry` (`App.api.tokens`): o principal e os tokens extras (`ApiClientToken`:
@@ -1036,6 +1073,11 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
 - Ações de plugin entram em atalhos (`Shortcut::Action::PluginAction`, chave "plugin:<id>")
   e gatilhos (`Trigger::Action::PluginAction`) pela interface `PluginActions`. As setas → / ←
   valem para o input de plugin no ar (program ou, se o program não tem itens, overlay).
+- Ações com parâmetros (só pela API: `Action::parameters` não vazio as tira de atalhos e
+  gatilhos) chegam por `TakePlugin::runActionWith`; estado público por
+  `PluginHost::publishState(chave, mapa)` (o `PluginContext` guarda, o `PluginRegistry::apiStates`
+  junta e avisa `apiStatesChanged`; vai para o `state` da API). Os dois foram acrescentados sem
+  mudar `ApiVersion`: o padrão recusa.
 - Eventos de plugin: declarados em `Manifest::events` e publicados com
   `PluginHost::publishEvent` (o `PluginContext` recusa nome não declarado, nome do Take
   (`Services::isReservedEvent`) e dado que não vira JSON; formato do nome em `core/EventName`,

@@ -53,12 +53,19 @@ struct InputType
     QString previousAction;
 };
 
-// Uma ação que atalhos, gatilhos e (etapa 5) a API podem disparar.
+// Uma ação que atalhos, gatilhos e a API podem disparar.
 struct Action
 {
     QString id;    // "meuhinario.next": estável, vai em atalhos e gatilhos
     QString label; // "Meu Hinário › Próxima tela" (traduzido)
     QString icon;  // nome curto para botões: "previous", "next", "play", "stop", "search"
+    // Parâmetros que a ação exige ("value", "number"…), lidos por TakePlugin::runActionWith.
+    // Com algum, a ação só vale pela API: atalhos e gatilhos não têm como mandá-los.
+    QStringList parameters = {};
+    // A API do Take (função PluginAction, de outro aparelho) pode dispará-la. Fica false para
+    // o que só faz sentido na frente do computador (abrir janela) e, por padrão, nas ações dos
+    // plugins instalados: o plugin decide o que expõe à rede.
+    bool remote = false;
 };
 
 // Um input do plugin no projeto aberto.
