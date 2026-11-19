@@ -140,12 +140,21 @@ export interface TakeResult {
   ok: boolean;
   code?: string;
   error?: string;
+  [field: string]: unknown;
 }
 
 export interface CallResult {
   ok: boolean;
   code?: string;
   error?: string;
+  results?: HymnSearchResult[];
+  [field: string]: unknown;
+}
+
+export interface HymnSearchResult {
+  hymnal: string;
+  number: number;
+  title: string;
 }
 
 export interface TakeStateResponse {

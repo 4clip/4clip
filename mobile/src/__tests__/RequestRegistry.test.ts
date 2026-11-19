@@ -13,6 +13,15 @@ describe('RequestRegistry', () => {
     await expect(pending).resolves.toEqual({ ok: true, code: 'done' });
   });
 
+  it('preserva dados extras de resultados de função', async () => {
+    const registry = new RequestRegistry();
+    let id = '';
+    const pending = registry.request('function', (value) => { id = value; });
+    const result = { ok: true, results: [{ hymnal: 'Harpa Cristã', number: 12, title: 'Graça Excelsa' }] };
+    expect(registry.resolveResult(id, result)).toBe(true);
+    await expect(pending).resolves.toEqual(result);
+  });
+
   it('resolve o estado correspondente ao id', async () => {
     const registry = new RequestRegistry();
     let id = '';

@@ -1,7 +1,7 @@
 import { Heartbeat } from './Heartbeat';
 import { RequestRegistry } from './RequestRegistry';
 import type { TakeClientEvents } from './TakeClient';
-import type { ConnectionStatus, Permission, TakeEvent, TakeServerMessage, TakeState, TakeTarget } from './protocol';
+import type { CallResult, ConnectionStatus, Permission, TakeEvent, TakeServerMessage, TakeState, TakeTarget } from './protocol';
 import { reduceTakeState } from './reducer';
 
 interface TakeMessageHandlerOptions {
@@ -79,11 +79,8 @@ export class TakeMessageHandler {
   }
 
   private handleResult(message: Extract<TakeServerMessage, { type: 'result' }>): void {
-    this.options.requests.resolveResult(String(message.id), {
-      ok: message.ok,
-      ...(message.code ? { code: message.code } : {}),
-      ...(message.error ? { error: message.error } : {}),
-    });
+    const result = Object.fromEntries(Object.entries(message).filter(([key]) => key !== 'type' && key !== 'id')) as CallResult;
+    this.options.requests.resolveResult(String(message.id), result);
   }
 
   private handleState(message: Extract<TakeServerMessage, { type: 'state' }>): void {

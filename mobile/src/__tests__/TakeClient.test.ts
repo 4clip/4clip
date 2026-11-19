@@ -161,6 +161,17 @@ describe('TakeClient', () => {
     await expect(second).resolves.toEqual({ ok: false, code: 'forbidden' });
   });
 
+  it('devolve os campos adicionais do resultado de uma função', async () => {
+    const { client, sockets } = createHarness();
+    clients.push(client);
+    await connectAndGreet(client, sockets);
+    const search = client.call('HymnSearch', { query: 'graca', limit: 20 });
+    const request = sockets[0].lastMessage('function');
+    const results = [{ hymnal: 'Harpa Cristã', number: 12, title: 'Graça Excelsa' }];
+    sockets[0].receive({ type: 'result', id: request?.id, ok: true, results });
+    await expect(search).resolves.toEqual({ ok: true, results });
+  });
+
   it('aplica eventos que chegam antes do resultado da função', async () => {
     const { client, sockets } = createHarness();
     clients.push(client);
