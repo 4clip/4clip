@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTakeStore } from '../store/useTakeStore';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { Icon } from './Icon';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 
 export function ToastBanner() {
   const toast = useTakeStore((store) => store.toast);
@@ -13,7 +13,7 @@ export function ToastBanner() {
       <View accessibilityRole="alert" style={styles.toast}>
         <Icon name="warning" size={18} color={colors.warningText} />
         <Text style={styles.message}>{toast.message}</Text>
-        <Pressable onPress={dismiss} accessibilityRole="button" accessibilityLabel={ptBR.common.close} hitSlop={8} style={styles.close}>
+        <Pressable onPress={dismiss} accessibilityRole="button" accessibilityLabel={t.common.close} hitSlop={8} style={styles.close}>
           <Icon name="close" size={16} color={colors.textSecondary} />
         </Pressable>
       </View>

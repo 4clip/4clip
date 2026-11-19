@@ -13,11 +13,11 @@ export interface SnapshotTimers {
   clearInterval: typeof clearInterval;
 }
 
-export function buildSnapshotUrl(host: string, target: SnapshotTarget, width = 640): string {
+export function buildSnapshotUrl(host: string, httpPort: number, target: SnapshotTarget, width = 640): string {
   const safeHost = host.includes(':') && !host.startsWith('[') ? `[${host}]` : host;
   const targetQuery = typeof target === 'string' ? `target=${target}` : `input=id:${target.inputId}`;
   const safeWidth = Math.min(640, Math.max(1, Math.round(width)));
-  return `http://${safeHost}:4601/api/v1/snapshot?${targetQuery}&w=${safeWidth}`;
+  return `http://${safeHost}:${httpPort}/api/v1/snapshot?${targetQuery}&w=${safeWidth}`;
 }
 
 export class HttpSnapshotSource implements SnapshotSource {
@@ -35,7 +35,7 @@ export class HttpSnapshotSource implements SnapshotSource {
   }
 
   async connect(connection: SnapshotConnection): Promise<boolean> {
-    const key = `${connection.host}:${connection.token}`;
+    const key = `${connection.host}:${connection.httpPort}:${connection.token}`;
     if (this.connectionKey !== key) this.resetForConnection(connection, key);
     if (this.attempted) return this.enabled;
     this.attempted = true;
@@ -104,7 +104,7 @@ export class HttpSnapshotSource implements SnapshotSource {
 
   private fetchSnapshot(target: SnapshotTarget, width: number): Promise<SnapshotResponse> {
     if (!this.connection) return Promise.reject(new Error('Prévia sem conexão.'));
-    return this.fetcher(buildSnapshotUrl(this.connection.host, target, width), {
+    return this.fetcher(buildSnapshotUrl(this.connection.host, this.connection.httpPort, target, width), {
       headers: { Authorization: `Bearer ${this.connection.token}` },
     });
   }

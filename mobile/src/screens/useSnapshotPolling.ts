@@ -11,7 +11,7 @@ const THUMBNAIL_INTERVAL_MS = 2_000;
 
 export function useSnapshotPolling(status: string, target: TakeTarget | null, state: TakeState): Record<string, string> {
   const [source] = useState<SnapshotSource>(() => new HttpSnapshotSource());
-  const connectionKey = target ? `${target.host}:${target.port}` : '';
+  const connectionKey = target ? `${target.host}:${target.port}:${target.httpPort}` : '';
   // Chaves estáveis: o estado muda a cada evento (até de áudio), e reiniciar todas as buscas de
   // imagem a cada fader mexido seria desperdício. Só recomeça quando muda o que aparece.
   const hasPreview = state.preview !== null;
@@ -37,7 +37,7 @@ export function useSnapshotPolling(status: string, target: TakeTarget | null, st
       let token: string | null;
       try { token = target.token || await getToken(target.host, target.port) } catch { return }
       if (!token || cancelled || AppState.currentState !== 'active') return;
-      const enabled = await source.connect({ host: target.host, token });
+      const enabled = await source.connect({ host: target.host, httpPort: target.httpPort, token });
       if (!enabled || cancelled || AppState.currentState !== 'active') return;
       setSnapshots((current) => ({ connectionKey, values: current.connectionKey === connectionKey ? current.values : {} }));
       const poll = (snapshotTarget: SnapshotTarget, key: string, interval: number) => {

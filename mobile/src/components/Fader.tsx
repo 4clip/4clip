@@ -9,7 +9,7 @@ import { FaderLimiter } from '../utils/FaderLimiter';
 import { colors, radius, typography } from '../theme/tokens';
 import { Icon } from './Icon';
 import { TButton } from './TButton';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 
 const TRACK_HEIGHT = 176;
 
@@ -95,12 +95,12 @@ export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: Fade
         </View>
         <View style={styles.channelNameWrap}>
           <Text numberOfLines={1} style={styles.channelName}>{channel.name}</Text>
-          <Text numberOfLines={1} style={styles.channelNumber}>{channel.master ? ptBR.audio.master : `${channel.number}`}</Text>
+          <Text numberOfLines={1} style={styles.channelNumber}>{channel.master ? t.audio.master : `${channel.number}`}</Text>
         </View>
       </View>
       <View style={styles.faderContent}>
         <View style={styles.dbColumn}>
-          <Text style={[styles.dbValue, channel.muted && styles.mutedText]}>{channel.muted ? ptBR.audio.muteStatus : ptBR.audio.db(channel.volumeDb)}</Text>
+          <Text style={[styles.dbValue, channel.muted && styles.mutedText]}>{channel.muted ? t.audio.muteStatus : t.audio.db(channel.volumeDb)}</Text>
           <Text style={styles.scaleLabel}>0</Text>
           <Text style={styles.scaleLabel}>−12</Text>
           <Text style={styles.scaleLabel}>−24</Text>
@@ -111,9 +111,9 @@ export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: Fade
             accessible
             accessibilityRole="adjustable"
             accessibilityState={{ disabled: locked }}
-            accessibilityLabel={ptBR.audio.channelAccessible(channel.name, displayValue, ptBR.audio.db(channel.volumeDb), channel.muted)}
-            accessibilityValue={{ min: 0, max: 100, now: displayValue, text: channel.muted ? ptBR.audio.muteStatus : ptBR.audio.db(channel.volumeDb) }}
-            accessibilityActions={[{ name: 'increment', label: ptBR.audio.db(2) }, { name: 'decrement', label: ptBR.audio.db(-2) }]}
+            accessibilityLabel={t.audio.channelAccessible(channel.name, displayValue, t.audio.db(channel.volumeDb), channel.muted)}
+            accessibilityValue={{ min: 0, max: 100, now: displayValue, text: channel.muted ? t.audio.muteStatus : t.audio.db(channel.volumeDb) }}
+            accessibilityActions={[{ name: 'increment', label: t.audio.db(2) }, { name: 'decrement', label: t.audio.db(-2) }]}
             onAccessibilityAction={(event) => changeByAccessibility(event.nativeEvent.actionName === 'increment' ? 1 : -1)}
             style={[styles.track, locked && styles.trackLocked]}
           >
@@ -127,8 +127,8 @@ export function Fader({ channel, locked, onValue, onFinish, onToggleMute }: Fade
       </View>
       <Text style={styles.volumeValue}>{displayValue}</Text>
       <TButton
-        label={channel.muted ? ptBR.audio.unmute : ptBR.audio.mute}
-        accessibilityLabel={channel.muted ? `${ptBR.audio.unmute}: ${channel.name}` : `${ptBR.audio.mute}: ${channel.name}`}
+        label={channel.muted ? t.audio.unmute : t.audio.mute}
+        accessibilityLabel={channel.muted ? `${t.audio.unmute}: ${channel.name}` : `${t.audio.mute}: ${channel.name}`}
         variant={channel.muted ? 'danger' : 'secondary'}
         compact
         icon={<Icon name={channel.muted ? 'mute' : 'volume'} size={16} color={channel.muted ? colors.white : colors.textButton} />}

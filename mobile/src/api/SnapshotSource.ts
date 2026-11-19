@@ -2,6 +2,7 @@ export type SnapshotTarget = 'program' | 'preview' | { inputId: number };
 
 export interface SnapshotConnection {
   host: string;
+  httpPort: number;
   token: string;
 }
 

@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 import type { ConnectionStatus, Permission, TakeState, TakeTarget } from '../../api/protocol';
-import { ptBR } from '../../i18n/pt-BR';
+import { t } from '../../i18n';
 import { colors } from '../../theme/tokens';
 import { Card } from '../../components/Card';
 import { SectionLabel } from '../../components/ScreenShell';
@@ -25,17 +25,17 @@ export function ConnectedTakeCard({ status, target, state, latency, permissions,
         <View style={styles.connectedIcon}><Icon name="computer" size={22} color={colors.success} /></View>
         <View style={styles.connectedName}>
           <Text numberOfLines={1} style={styles.takeName}>{state.computerName || target.name || target.host}</Text>
-          <Text style={styles.address}>{target.host}:{target.port} · {ptBR.connection.latency(latency)}</Text>
+          <Text style={styles.address}>{target.host}:{target.port} · {t.connection.latency(latency)}</Text>
         </View>
-        {status === 'reconnecting' ? <Text style={styles.loadingText}>{ptBR.connection.reconnecting}</Text> : null}
+        {status === 'reconnecting' ? <Text style={styles.loadingText}>{t.connection.reconnecting}</Text> : null}
       </View>
-      {state.projectName ? <View style={styles.projectTag}><Text style={styles.projectLabel}>{ptBR.connection.project}</Text><Text numberOfLines={1} style={styles.projectName}>{state.projectName}</Text></View> : null}
+      {state.projectName ? <View style={styles.projectTag}><Text style={styles.projectLabel}>{t.connection.project}</Text><Text numberOfLines={1} style={styles.projectName}>{state.projectName}</Text></View> : null}
       <View style={styles.permissionSection}>
-        <SectionLabel>{ptBR.connection.permissionsTitle}</SectionLabel>
+        <SectionLabel>{t.connection.permissionsTitle}</SectionLabel>
         <View style={styles.permissionList}>
           {(['read', 'inputs', 'audio', 'broadcast'] as const).map((permission) => {
             const allowed = permissions.includes(permission);
-            const label = ptBR.connection.permissions[permission];
+            const label = t.connection.permissions[permission];
             return (
               <View key={permission} style={styles.permissionRow}>
                 <View style={[styles.permissionIcon, allowed ? styles.allowedIcon : styles.deniedIcon]}>
@@ -46,17 +46,17 @@ export function ConnectedTakeCard({ status, target, state, latency, permissions,
                   <Text style={styles.permissionDetail}>{label.detail}</Text>
                 </View>
                 <Text style={[styles.permissionStatus, allowed ? styles.allowedText : styles.deniedText]}>
-                  {allowed ? ptBR.connection.permissionOn : ptBR.connection.permissionOff}
+                  {allowed ? t.connection.permissionOn : t.connection.permissionOff}
                 </Text>
               </View>
             );
           })}
         </View>
-        <Text style={styles.helpText}>{ptBR.connection.noBroadcastHint}</Text>
+        <Text style={styles.helpText}>{t.connection.noBroadcastHint}</Text>
       </View>
       <View style={styles.actions}>
-        <TButton label={ptBR.connection.disconnect} variant="danger" onPress={onDisconnect} style={styles.disconnectButton} />
-        <TButton label={ptBR.connection.goInputs} variant="primary" icon={<Icon name="forward" size={17} color={colors.white} />} onPress={onGoInputs} style={styles.goButton} />
+        <TButton label={t.connection.disconnect} variant="danger" onPress={onDisconnect} style={styles.disconnectButton} />
+        <TButton label={t.connection.goInputs} variant="primary" icon={<Icon name="forward" size={17} color={colors.white} />} onPress={onGoInputs} style={styles.goButton} />
       </View>
     </Card>
   );

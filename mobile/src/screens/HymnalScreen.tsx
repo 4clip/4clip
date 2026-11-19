@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTakeStore } from '../store/useTakeStore';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { Card } from '../components/Card';
 import { EmptyState, InlineAlert, ScreenShell, SectionLabel } from '../components/ScreenShell';
@@ -10,46 +10,46 @@ import { TButton } from '../components/TButton';
 export function HymnalScreen() {
   const hymn = useTakeStore((store) => store.state.hymn);
   const status = useTakeStore((store) => store.status);
-  const presentation = hymn?.presentation === 'main' ? ptBR.hymnal.mainPresentation : hymn?.presentation ?? '';
+  const presentation = hymn?.presentation === 'main' ? t.hymnal.mainPresentation : hymn?.presentation ?? '';
   const stanzaCount = Math.max(1, hymn?.stanzas ?? 1);
-  const hymnMeta = hymn ? [hymn.hymnal, presentation ? ptBR.hymnal.presentation(presentation) : null, ptBR.hymnal.progress(hymn.stanza, hymn.stanzas)].filter(Boolean).join(' · ') : '';
+  const hymnMeta = hymn ? [hymn.hymnal, presentation ? t.hymnal.presentation(presentation) : null, t.hymnal.progress(hymn.stanza, hymn.stanzas)].filter(Boolean).join(' · ') : '';
 
   return (
     <ScreenShell
-      title={ptBR.hymnal.title}
+      title={t.hymnal.title}
       contentContainerStyle={styles.screenContent}
       footerContent={hymn ? (
         <View style={styles.footerControls}>
           {/* Aguarda API do Meu Hinário: ocultar a letra não tem função disponível. */}
-          <TButton label={ptBR.hymnal.hideLetter} variant="secondary" disabled accessibilityLabel={ptBR.hymnal.hideLetter} icon={<Icon name="eyeOff" size={16} color={colors.textSecondary} />} style={styles.hideButton} />
+          <TButton label={t.hymnal.hideLetter} variant="secondary" disabled accessibilityLabel={t.hymnal.hideLetter} icon={<Icon name="eyeOff" size={16} color={colors.textSecondary} />} style={styles.hideButton} />
           <View style={styles.controls}>
             {/* Aguarda API do Meu Hinário: não há funções de navegação de estrofes. */}
-            <TButton label={ptBR.hymnal.previous} variant="secondary" disabled accessibilityLabel={ptBR.hymnal.previous} icon={<Icon name="back" size={18} color={colors.textSecondary} />} style={styles.previousButton} />
-            <TButton label={ptBR.hymnal.next} variant="primary" disabled accessibilityLabel={ptBR.hymnal.next} icon={<Icon name="forward" size={18} color={colors.white} />} style={styles.nextButton} />
+            <TButton label={t.hymnal.previous} variant="secondary" disabled accessibilityLabel={t.hymnal.previous} icon={<Icon name="back" size={18} color={colors.textSecondary} />} style={styles.previousButton} />
+            <TButton label={t.hymnal.next} variant="primary" disabled accessibilityLabel={t.hymnal.next} icon={<Icon name="forward" size={18} color={colors.white} />} style={styles.nextButton} />
           </View>
         </View>
       ) : undefined}
     >
-      {status !== 'connected' ? <InlineAlert message={status === 'reconnecting' ? ptBR.connection.reconnecting : ptBR.common.connectionRequired} warning={status === 'reconnecting'} /> : null}
-      <Text style={styles.nextVersion}>{ptBR.hymnal.nextVersion}</Text>
+      {status !== 'connected' ? <InlineAlert message={status === 'reconnecting' ? t.connection.reconnecting : t.common.connectionRequired} warning={status === 'reconnecting'} /> : null}
+      <Text style={styles.nextVersion}>{t.hymnal.nextVersion}</Text>
       {hymn ? (
         <>
           <View style={styles.headerText}>
-            <SectionLabel>{ptBR.hymnal.current}</SectionLabel>
-            <Text style={styles.hymnTitle}>{ptBR.hymnal.hymnTitle(hymn.number, hymn.title)}</Text>
+            <SectionLabel>{t.hymnal.current}</SectionLabel>
+            <Text style={styles.hymnTitle}>{t.hymnal.hymnTitle(hymn.number, hymn.title)}</Text>
             <Text style={styles.hymnMeta}>{hymnMeta}</Text>
           </View>
 
-          <View style={styles.programSection} accessibilityLabel={ptBR.hymnal.program}>
+          <View style={styles.programSection} accessibilityLabel={t.hymnal.program}>
             <Card style={styles.lyricFrame}>
-              <Text style={styles.lyricTitle}>{ptBR.hymnal.hymnNumber(hymn.number)} · {hymn.chorus ? ptBR.hymnal.chorus : ptBR.hymnal.stanza(hymn.stanza, hymn.stanzas)}</Text>
-              <Text accessibilityLabel={ptBR.hymnal.letter} style={styles.lyricText}>{hymn.text}</Text>
-              <View style={styles.programBadge}><Text style={styles.programText}>{ptBR.hymnal.program}</Text></View>
+              <Text style={styles.lyricTitle}>{t.hymnal.hymnNumber(hymn.number)} · {hymn.chorus ? t.hymnal.chorus : t.hymnal.stanza(hymn.stanza, hymn.stanzas)}</Text>
+              <Text accessibilityLabel={t.hymnal.letter} style={styles.lyricText}>{hymn.text}</Text>
+              <View style={styles.programBadge}><Text style={styles.programText}>{t.hymnal.program}</Text></View>
             </Card>
           </View>
 
           <View style={styles.section}>
-            <SectionLabel>{ptBR.hymnal.stanzasTitle}</SectionLabel>
+            <SectionLabel>{t.hymnal.stanzasTitle}</SectionLabel>
             <View style={styles.stanzaList}>
               {Array.from({ length: stanzaCount }, (_, index) => {
                 const number = index + 1;
@@ -59,7 +59,7 @@ export function HymnalScreen() {
                   <Pressable
                     key={number}
                     accessibilityRole="button"
-                    accessibilityLabel={ptBR.hymnal.stanzaTitle(number)}
+                    accessibilityLabel={t.hymnal.stanzaTitle(number)}
                     accessibilityState={{ disabled: true, selected }}
                     disabled
                     style={[styles.stanzaRow, selected && styles.stanzaSelected]}
@@ -68,19 +68,19 @@ export function HymnalScreen() {
                       <Text style={[styles.stanzaNumberText, selected && styles.stanzaNumberTextSelected]}>{String(number).padStart(2, '0')}</Text>
                     </View>
                     <View style={styles.stanzaCopy}>
-                      <Text style={[styles.stanzaName, selected && styles.stanzaNameSelected]}>{ptBR.hymnal.stanzaTitle(number)}</Text>
-                      <Text numberOfLines={1} style={styles.stanzaPreview}>{selected ? hymn.text : ptBR.hymnal.stanzaTextUnavailable}</Text>
+                      <Text style={[styles.stanzaName, selected && styles.stanzaNameSelected]}>{t.hymnal.stanzaTitle(number)}</Text>
+                      <Text numberOfLines={1} style={styles.stanzaPreview}>{selected ? hymn.text : t.hymnal.stanzaTextUnavailable}</Text>
                     </View>
-                    {selected ? <Text style={styles.currentTag}>{ptBR.hymnal.current}</Text> : null}
+                    {selected ? <Text style={styles.currentTag}>{t.hymnal.current}</Text> : null}
                   </Pressable>
                 );
               })}
               {hymn.chorus ? (
                 // Aguarda API do Meu Hinário: o plugin só informa o refrão atual.
-                <Pressable accessibilityRole="button" accessibilityLabel={ptBR.hymnal.chorus} accessibilityState={{ disabled: true, selected: true }} disabled style={[styles.stanzaRow, styles.stanzaSelected]}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t.hymnal.chorus} accessibilityState={{ disabled: true, selected: true }} disabled style={[styles.stanzaRow, styles.stanzaSelected]}>
                   <View style={[styles.stanzaNumber, styles.stanzaNumberSelected]}><Text style={[styles.stanzaNumberText, styles.stanzaNumberTextSelected]}>R</Text></View>
-                  <View style={styles.stanzaCopy}><Text style={[styles.stanzaName, styles.stanzaNameSelected]}>{ptBR.hymnal.chorus}</Text><Text numberOfLines={1} style={styles.stanzaPreview}>{hymn.text}</Text></View>
-                  <Text style={styles.currentTag}>{ptBR.hymnal.current}</Text>
+                  <View style={styles.stanzaCopy}><Text style={[styles.stanzaName, styles.stanzaNameSelected]}>{t.hymnal.chorus}</Text><Text numberOfLines={1} style={styles.stanzaPreview}>{hymn.text}</Text></View>
+                  <Text style={styles.currentTag}>{t.hymnal.current}</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -88,24 +88,24 @@ export function HymnalScreen() {
 
           <View style={styles.section}>
             <View style={styles.sectionHeading}>
-              <SectionLabel>{ptBR.hymnal.queueTitle}</SectionLabel>
-              <Text style={styles.count}>{ptBR.hymnal.queueCount}</Text>
+              <SectionLabel>{t.hymnal.queueTitle}</SectionLabel>
+              <Text style={styles.count}>{t.hymnal.queueCount}</Text>
             </View>
             {/* Aguarda API do Meu Hinário: o Take ainda não oferece fila de hinos. */}
             <Card style={styles.emptyQueue}>
               <Icon name="inputs" size={18} color={colors.textTertiary} />
-              <Text style={styles.emptyQueueText}>{ptBR.hymnal.queueEmpty}</Text>
+              <Text style={styles.emptyQueueText}>{t.hymnal.queueEmpty}</Text>
             </Card>
           </View>
 
           <View style={styles.section}>
-            <SectionLabel>{ptBR.hymnal.searchTitle}</SectionLabel>
+            <SectionLabel>{t.hymnal.searchTitle}</SectionLabel>
             {/* Aguarda API do Meu Hinário: busca não está disponível pelo Take. */}
             <TextInput
-              accessibilityLabel={ptBR.hymnal.searchAccessible}
+              accessibilityLabel={t.hymnal.searchAccessible}
               accessibilityState={{ disabled: true }}
               editable={false}
-              placeholder={ptBR.hymnal.searchPlaceholder}
+              placeholder={t.hymnal.searchPlaceholder}
               placeholderTextColor={colors.textTertiary}
               style={styles.searchField}
             />
@@ -113,7 +113,7 @@ export function HymnalScreen() {
 
         </>
       ) : (
-        <EmptyState title={ptBR.hymnal.emptyTitle} body={ptBR.hymnal.emptyBody} icon="hymn" />
+        <EmptyState title={t.hymnal.emptyTitle} body={t.hymnal.emptyBody} icon="hymn" />
       )}
     </ScreenShell>
   );

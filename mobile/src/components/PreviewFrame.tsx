@@ -1,7 +1,7 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 import type { TakeInput } from '../api/protocol';
 import type { SnapshotSource } from '../api/SnapshotSource';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 import { Icon, type IconName } from './Icon';
 import { colors, radius, typography } from '../theme/tokens';
 
@@ -44,24 +44,24 @@ export function PreviewFrame({ input, mode, overlays = [], ftb = false, snapshot
   const accent = mode === 'program' ? colors.live : colors.preview;
   const presentation = input ? kindPresentation[input.kind] ?? kindPresentation.plugin : kindPresentation.plugin;
   return (
-    <View style={styles.container} accessibilityLabel={`${mode === 'program' ? ptBR.common.program : ptBR.common.preview}: ${input?.name ?? (mode === 'program' ? ptBR.inputs.programEmpty : ptBR.inputs.previewEmpty)}`}>
+    <View style={styles.container} accessibilityLabel={`${mode === 'program' ? t.common.program : t.common.preview}: ${input?.name ?? (mode === 'program' ? t.inputs.programEmpty : t.inputs.previewEmpty)}`}>
       <View style={styles.frameLabelRow}>
         <View style={[styles.modeDot, { backgroundColor: accent }]} />
-        <Text style={styles.modeLabel}>{mode === 'program' ? ptBR.common.program : ptBR.common.preview}</Text>
+        <Text style={styles.modeLabel}>{mode === 'program' ? t.common.program : t.common.preview}</Text>
       </View>
       <View style={[styles.frame, { borderColor: accent, backgroundColor: input ? presentation.background : colors.surfaceRaised }]}>
         {snapshotUri && input ? <Image source={{ uri: snapshotUri }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}
         {!snapshotUri && input ? <Icon name={presentation.icon} size={25} color={colors.textButton} /> : null}
-        {!snapshotUri ? <Text numberOfLines={2} style={styles.frameLabel}>{input?.name ?? (mode === 'program' ? ptBR.inputs.programEmpty : ptBR.inputs.previewEmpty)}</Text> : null}
+        {!snapshotUri ? <Text numberOfLines={2} style={styles.frameLabel}>{input?.name ?? (mode === 'program' ? t.inputs.programEmpty : t.inputs.previewEmpty)}</Text> : null}
         {mode === 'program' && overlays.length > 0 ? (
           <View style={styles.overlays}>
-            {overlays.map((number) => <Text key={number} style={styles.overlayTag}>{ptBR.inputs.overlayLabel(number, null)}</Text>)}
+            {overlays.map((number) => <Text key={number} style={styles.overlayTag}>{t.inputs.overlayLabel(number, null)}</Text>)}
           </View>
         ) : null}
-        {mode === 'program' && ftb ? <View style={styles.ftb}><Text style={styles.ftbText}>{ptBR.inputs.ftb.toUpperCase()}</Text></View> : null}
+        {mode === 'program' && ftb ? <View style={styles.ftb}><Text style={styles.ftbText}>{t.inputs.ftb.toUpperCase()}</Text></View> : null}
       </View>
       <Text numberOfLines={1} style={styles.caption}>
-        {input ? `${input.number} · ${input.name}` : ptBR.common.noData}
+        {input ? `${input.number} · ${input.name}` : t.common.noData}
       </Text>
     </View>
   );

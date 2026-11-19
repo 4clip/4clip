@@ -2,18 +2,20 @@ import { create } from 'zustand';
 import * as Device from 'expo-device';
 import { TakeClient, type CallResult, type TakeClientOptions, type TakeSocket } from '../api/TakeClient';
 import { emptyTakeState } from '../api/reducer';
-import type { ConnectionStatus, Permission, TakeState, TakeTarget } from '../api/protocol';
+import { DEFAULT_HTTP_PORT, type ConnectionStatus, type Permission, type TakeState, type TakeTarget } from '../api/protocol';
 import { createDiscovery, type DiscoveredTake, type Discovery } from '../discovery/Discovery';
 import { parseTakePairLink } from '../pairing/parseTakeLink';
 import {
   clearToken,
   getKnownTakes,
   getToken,
+  forgetTake,
   rememberTake,
+  renameTake,
   saveToken,
   type KnownTake,
 } from '../storage/takeStorage';
-import { ptBR } from '../i18n/pt-BR';
+import { t } from '../i18n';
 
 type Toast = { id: number; message: string } | null;
 
@@ -33,6 +35,8 @@ interface TakeStore {
   connect: (target: TakeTarget) => Promise<void>;
   connectByLink: (url: string) => Promise<boolean>;
   reconnectKnown: (take: KnownTake) => Promise<void>;
+  forgetKnownTake: (take: KnownTake) => Promise<void>;
+  renameKnownTake: (take: KnownTake, name: string) => Promise<void>;
   disconnect: () => void;
   pauseForBackground: () => void;
   resumeFromBackground: () => Promise<void>;
@@ -56,6 +60,8 @@ export interface TakeStoreStorage {
   clearToken: typeof clearToken;
   getKnownTakes: typeof getKnownTakes;
   rememberTake: typeof rememberTake;
+  forgetTake: typeof forgetTake;
+  renameTake: typeof renameTake;
 }
 
 export interface TakeStoreDependencies {
@@ -66,7 +72,7 @@ export interface TakeStoreDependencies {
 
 const defaultDependencies: TakeStoreDependencies = {
   createClient: (options) => new TakeClient(options),
-  storage: { getToken, saveToken, clearToken, getKnownTakes, rememberTake },
+  storage: { getToken, saveToken, clearToken, getKnownTakes, rememberTake, forgetTake, renameTake },
   createDiscovery,
 };
 let dependencies = defaultDependencies;
@@ -133,6 +139,7 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
       void dependencies.storage.rememberTake({
         host: current.host,
         port: current.port,
+        httpPort: current.httpPort,
         name: current.name || current.host,
         lastUsed: Date.now(),
       }).then((known) => { if (client === currentClient) set({ knownTakes: known }) });
@@ -146,12 +153,30 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
       set({ errorCode: parsed.code, errorMessage: null });
       return false;
     }
-    await get().connect({ ...parsed.target, pairingCode: parsed.target.code });
+    await get().connect({ ...parsed.target, httpPort: DEFAULT_HTTP_PORT, pairingCode: parsed.target.code });
     return true;
   },
 
   reconnectKnown: async (take) => {
-    await get().connect({ host: take.host, port: take.port, name: take.name });
+    await get().connect({ host: take.host, port: take.port, httpPort: take.httpPort, name: take.name });
+  },
+
+  forgetKnownTake: async (take) => {
+    try {
+      const knownTakes = await dependencies.storage.forgetTake(take.host, take.port);
+      set({ knownTakes });
+    } catch {
+      set({ errorCode: 'storage_failed', errorMessage: null });
+    }
+  },
+
+  renameKnownTake: async (take, name) => {
+    try {
+      const knownTakes = await dependencies.storage.renameTake(take.host, take.port, name);
+      set({ knownTakes });
+    } catch {
+      set({ errorCode: 'storage_failed', errorMessage: null });
+    }
   },
 
   disconnect: () => {
@@ -166,7 +191,7 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
 
   startDiscovery: () => {
     if (!discovery) discovery = dependencies.createDiscovery();
-    discovery.start((discoveredTakes) => set({ discoveredTakes }), (error) => console.warn(error.message));
+    discovery.start((discoveredTakes) => set({ discoveredTakes }), () => set({ errorCode: 'mdns_unavailable', errorMessage: null }));
   },
 
   stopDiscovery: () => discovery?.stop(),
@@ -183,7 +208,7 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
     if (!client) throw new Error('O Take está desconectado.');
     const result = await client.call(name, params);
     if (!result.ok) {
-      const message = result.error || (result.code === 'forbidden' ? ptBR.common.forbidden : ptBR.common.actionFailed);
+      const message = result.error || (result.code === 'forbidden' ? t.common.forbidden : t.common.actionFailed);
       setToast(message);
     }
     return result;
