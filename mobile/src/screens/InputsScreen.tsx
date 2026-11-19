@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import * as Haptics from 'expo-haptics';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { InputKind, TakeInput } from '../api/protocol';
@@ -22,40 +22,13 @@ function groupOf(kind: InputKind): Exclude<Filter, 'all'> {
   return 'other';
 }
 
-function formatElapsed(milliseconds: number): string {
-  const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return hours > 0
-    ? `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
-    : `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-}
-
 export function InputsScreen() {
   const state = useTakeStore((store) => store.state);
   const status = useTakeStore((store) => store.status);
   const hasPermission = useTakeStore((store) => store.hasPermission);
   const call = useTakeStore((store) => store.call);
   const [filter, setFilter] = useState<Filter>('all');
-  const [elapsed, setElapsed] = useState('00:00');
-  const streamingAt = useRef<number | null>(null);
   const canControl = status === 'connected' && hasPermission('inputs');
-
-  useEffect(() => {
-    if (!state.streaming) {
-      streamingAt.current = null;
-      // Keep the timer ready for the next session; it is hidden while not streaming.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setElapsed('00:00');
-      return;
-    }
-    if (streamingAt.current === null) streamingAt.current = Date.now();
-    const update = () => setElapsed(formatElapsed(Date.now() - (streamingAt.current ?? Date.now())));
-    update();
-    const timer = setInterval(update, 1000);
-    return () => clearInterval(timer);
-  }, [state.streaming]);
 
   const filteredInputs = useMemo(() => filter === 'all' ? state.inputs : state.inputs.filter((input) => groupOf(input.kind) === filter), [filter, state.inputs]);
   const activeOverlays = state.overlays.flatMap((input, index) => input ? [index + 1] : []);
@@ -80,10 +53,9 @@ export function InputsScreen() {
   return (
     <ScreenShell title={ptBR.inputs.title} contentContainerStyle={styles.screenContent}>
       {state.streaming ? (
-        <View style={styles.livePill} accessibilityLabel={ptBR.inputs.liveAccessibility(elapsed)}>
+        <View style={styles.livePill} accessibilityLabel={ptBR.inputs.liveAccessibility}>
           <View style={styles.liveDot} />
           <Text style={styles.liveText}>{ptBR.inputs.live}</Text>
-          <Text style={styles.liveTimer}>{elapsed}</Text>
         </View>
       ) : null}
 
@@ -202,10 +174,9 @@ export function InputsScreen() {
 
 const styles = StyleSheet.create({
   screenContent: { paddingTop: spacing.md, paddingBottom: spacing.xxl },
-  livePill: { minHeight: 32, alignSelf: 'flex-end', paddingHorizontal: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: '#7A2E2E', backgroundColor: colors.liveBackground, flexDirection: 'row', alignItems: 'center', gap: 7 },
+  livePill: { minHeight: 32, alignSelf: 'flex-end', paddingHorizontal: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.liveBorder, backgroundColor: colors.liveBackground, flexDirection: 'row', alignItems: 'center', gap: 7 },
   liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.live },
   liveText: { color: colors.white, fontFamily: typography.bold, fontSize: 10, letterSpacing: 0.7 },
-  liveTimer: { color: colors.text, fontFamily: typography.mono, fontSize: 10 },
   monitorRow: { flexDirection: 'row', gap: 10 },
   transitionSection: { gap: spacing.sm },
   transitionRow: { flexDirection: 'row', gap: spacing.sm },
@@ -219,7 +190,7 @@ const styles = StyleSheet.create({
   overlayButton: { flex: 1, minWidth: 0, paddingHorizontal: 3 },
   inputsSection: { gap: spacing.md },
   filters: { flexDirection: 'row', gap: 6, flexWrap: 'wrap' },
-  filterChip: { minHeight: 36, paddingHorizontal: 12, justifyContent: 'center', borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: '#1E2128' },
+  filterChip: { minHeight: 36, paddingHorizontal: 12, justifyContent: 'center', borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.chip },
   filterChipActive: { borderColor: colors.accent, backgroundColor: colors.selected },
   filterText: { color: colors.textSecondary, fontFamily: typography.medium, fontSize: 11 },
   filterTextActive: { color: colors.accentStrong },

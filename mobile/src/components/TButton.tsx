@@ -13,9 +13,9 @@ interface TButtonProps extends Omit<PressableProps, 'children'> {
 
 const buttonColors: Record<Variant, { backgroundColor: string; borderColor: string; color: string }> = {
   primary: { backgroundColor: colors.primary, borderColor: colors.primary, color: colors.white },
-  secondary: { backgroundColor: '#1E2128', borderColor: colors.borderStrong, color: colors.text },
+  secondary: { backgroundColor: colors.chip, borderColor: colors.borderStrong, color: colors.text },
   danger: { backgroundColor: colors.dangerBackground, borderColor: colors.dangerBorder, color: colors.danger },
-  success: { backgroundColor: '#163222', borderColor: '#2F6B45', color: '#D6F5E1' },
+  success: { backgroundColor: colors.successButton, borderColor: colors.successButtonBorder, color: colors.successButtonText },
   quiet: { backgroundColor: 'transparent', borderColor: 'transparent', color: colors.textSecondary },
 };
 

@@ -35,12 +35,25 @@ describe('reduceTakeState', () => {
     expect(next.transitions[0].durationMs).toBe(500);
   });
 
-  it.each([
-    ['program', { input: slides }, 'program'],
-    ['preview', { input: camera }, 'preview'],
-  ])('aplica evento %s', (event, data, expected) => {
-    const next = reduceTakeState(starting, { type: 'event', event, data });
-    expect(next.inputs.find((input) => input.id === (event === 'program' ? 4 : 1))?.state).toBe(expected);
+  it('aplica evento program', () => {
+    const next = reduceTakeState(starting, { type: 'event', event: 'program', data: { input: slides } });
+    expect(next.program?.id).toBe(4);
+    expect(next.inputs.find((input) => input.id === 4)?.state).toBe('program');
+    expect(next.inputs.find((input) => input.id === 1)?.state).toBe('off');
+  });
+
+  it('aplica evento preview', () => {
+    const titles: TakeInput = { id: 7, number: 3, name: 'Avisos', kind: 'title', state: 'off' };
+    const withTitles = { ...starting, inputs: [camera, slides, titles] };
+    const next = reduceTakeState(withTitles, { type: 'event', event: 'preview', data: { input: titles } });
+    expect(next.preview?.id).toBe(7);
+    expect(next.inputs.find((input) => input.id === 7)?.state).toBe('preview');
+    expect(next.inputs.find((input) => input.id === 4)?.state).toBe('off');
+  });
+
+  it('mantém o tally program quando o input no ar também está no preview', () => {
+    const next = reduceTakeState(starting, { type: 'event', event: 'preview', data: { input: camera } });
+    expect(next.inputs.find((input) => input.id === 1)?.state).toBe('program');
   });
 
   it('aplica troca de overlays e inclui o tally no ar', () => {

@@ -39,7 +39,6 @@ export function HymnalScreen() {
               <TButton label={ptBR.hymnal.queue} variant="secondary" disabled accessibilityState={{ disabled: true }} icon={<Icon name="inputs" size={16} color={colors.textSecondary} />} />
               <TButton label={ptBR.hymnal.search} variant="secondary" disabled accessibilityState={{ disabled: true }} icon={<Icon name="qr" size={16} color={colors.textSecondary} />} />
             </View>
-            <Text style={styles.apiComment}>{ptBR.hymnal.apiNote}</Text>
           </View>
         </>
       ) : (
@@ -54,13 +53,12 @@ const styles = StyleSheet.create({
   headerText: { gap: 5 },
   hymnTitle: { color: colors.text, fontFamily: typography.semibold, fontSize: 20, lineHeight: 26 },
   hymnMeta: { color: colors.textSecondary, fontFamily: typography.body, fontSize: 12 },
-  hymnCard: { minHeight: 220, backgroundColor: '#0E1626', borderColor: colors.live, borderWidth: 2, justifyContent: 'center', alignItems: 'center', padding: spacing.xl },
+  hymnCard: { minHeight: 220, backgroundColor: colors.lyricBackground, borderColor: colors.live, borderWidth: 2, justifyContent: 'center', alignItems: 'center', padding: spacing.xl },
   hymnCardHeader: { width: '100%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', position: 'absolute', left: spacing.lg, right: spacing.lg, top: spacing.md },
-  stanzaTag: { color: '#9DB2D6', fontFamily: typography.bold, fontSize: 10, letterSpacing: 1, textTransform: 'uppercase' },
+  stanzaTag: { color: colors.lyricLabel, fontFamily: typography.bold, fontSize: 10, letterSpacing: 1, textTransform: 'uppercase' },
   hymnNumber: { color: colors.white, fontFamily: typography.mono, fontSize: 11 },
   lyricText: { color: colors.white, fontFamily: typography.semibold, fontSize: 17, lineHeight: 26, textAlign: 'center' },
   actionsSection: { gap: spacing.sm },
   actionHelp: { color: colors.textSecondary, fontFamily: typography.body, fontSize: 12, lineHeight: 17 },
   disabledActions: { gap: 8 },
-  apiComment: { color: colors.textTertiary, fontFamily: typography.mono, fontSize: 11 },
 });

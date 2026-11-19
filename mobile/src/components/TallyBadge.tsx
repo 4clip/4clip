@@ -9,10 +9,10 @@ interface TallyBadgeProps {
 
 export function TallyBadge({ state }: TallyBadgeProps) {
   const palette = state === 'program'
-    ? { background: '#C8261B', dot: colors.live, label: ptBR.inputs.tally.program }
+    ? { background: colors.liveLabel, dot: colors.live, label: ptBR.inputs.tally.program }
     : state === 'preview'
       ? { background: colors.previewLabel, dot: colors.preview, label: ptBR.inputs.tally.preview }
-      : { background: '#262A33', dot: colors.textTertiary, label: ptBR.inputs.tally.off };
+      : { background: colors.borderSubtle, dot: colors.textTertiary, label: ptBR.inputs.tally.off };
   return (
     <View style={[styles.badge, { backgroundColor: palette.background }]} accessibilityLabel={palette.label}>
       <View style={[styles.dot, { backgroundColor: palette.dot }]} />

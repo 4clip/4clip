@@ -142,7 +142,8 @@ export const ptBR = {
     tally: { program: 'NO AR', preview: 'PREVIEW', off: 'FORA' },
     transitionDuration: (seconds: string) => `${seconds} s`,
     streamingDuration: (time: string) => `Transmissão ativa há ${time}`,
-    liveAccessibility: (time: string) => `Transmissão ao vivo há ${time} desde que o celular recebeu o estado`,
+    // Sem cronômetro: o Take ainda não informa quando a transmissão começou.
+    liveAccessibility: 'Transmissão ao vivo',
     overlaySlot: (index: number) => `Overlay ${index}`,
     setOverlay: (index: number) => `Ativar overlay ${index}`,
     turnOverlayOff: (index: number) => `Desativar overlay ${index}`,
@@ -183,7 +184,6 @@ export const ptBR = {
     chorus: 'Refrão',
     letter: 'LETRA RECEBIDA DO TAKE',
     availableLater: 'CONTROLES DO HINÁRIO',
-    apiNote: '// Aguarda API do Meu Hinário',
     unavailableAction: 'Esta ação ainda não está disponível na API do Take.',
     skipStanza: 'Pular estrofe',
     hideLetter: 'Ocultar letra',

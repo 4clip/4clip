@@ -74,8 +74,9 @@ function createHarness(options: { token?: string | null; now?: () => number } = 
   return { client, sockets, storage };
 }
 
-async function connectAndGreet(client: TakeClient, socket: FakeSocket, token = 'stk_token') {
+async function connectAndGreet(client: TakeClient, sockets: FakeSocket[], token = 'stk_token') {
   await client.connect({ host: '192.168.0.10', port: 4600, token });
+  const socket = sockets[sockets.length - 1];
   socket.open();
   socket.receive({ type: 'hello', ok: true, server: 'Take', permissions: ['read', 'inputs', 'audio'] });
   const request = socket.lastMessage('state');
@@ -150,7 +151,7 @@ describe('TakeClient', () => {
   it('casa os resultados pelo id da chamada', async () => {
     const { client, sockets } = createHarness();
     clients.push(client);
-    await connectAndGreet(client, sockets[0]);
+    await connectAndGreet(client, sockets);
     const first = client.call('PreviewInput', { input: 'id:3' });
     const second = client.call('CutDirect', { input: 'id:3' });
     const requests = sockets[0].sent.filter((message) => message.type === 'function');
@@ -163,7 +164,7 @@ describe('TakeClient', () => {
   it('aplica eventos que chegam antes do resultado da função', async () => {
     const { client, sockets } = createHarness();
     clients.push(client);
-    await connectAndGreet(client, sockets[0]);
+    await connectAndGreet(client, sockets);
     const command = client.call('CutDirect', { input: 'id:3' });
     const id = sockets[0].lastMessage('function')?.id;
     sockets[0].receive({ type: 'event', event: 'program', data: { input: { id: 7, number: 4, name: 'Slides', kind: 'slides' } } });
@@ -195,7 +196,7 @@ describe('TakeClient', () => {
     jest.useFakeTimers();
     const { client, sockets } = createHarness();
     clients.push(client);
-    await connectAndGreet(client, sockets[0]);
+    await connectAndGreet(client, sockets);
     sockets[0].close(4000, 'operador desconectou');
     jest.advanceTimersByTime(10000);
     expect(sockets).toHaveLength(1);
@@ -205,7 +206,7 @@ describe('TakeClient', () => {
   it('apaga o token e encerra após fechamento 4001', async () => {
     const { client, sockets, storage } = createHarness();
     clients.push(client);
-    await connectAndGreet(client, sockets[0]);
+    await connectAndGreet(client, sockets);
     sockets[0].close(4001, 'token revogado');
     await Promise.resolve();
     expect(storage.clearToken).toHaveBeenCalledWith('192.168.0.10', 4600);
@@ -216,7 +217,7 @@ describe('TakeClient', () => {
     jest.useFakeTimers();
     const { client, sockets } = createHarness();
     clients.push(client);
-    await connectAndGreet(client, sockets[0]);
+    await connectAndGreet(client, sockets);
     sockets[0].close(1001, 'Take encerrando');
     jest.advanceTimersByTime(500);
     const nextSocket = sockets[1];
@@ -233,7 +234,7 @@ describe('TakeClient', () => {
     jest.useFakeTimers();
     const { client, sockets } = createHarness();
     clients.push(client);
-    await connectAndGreet(client, sockets[0]);
+    await connectAndGreet(client, sockets);
     sockets[0].close(4003, 'limite de clientes');
     jest.advanceTimersByTime(4999);
     expect(sockets).toHaveLength(1);
@@ -247,7 +248,7 @@ describe('TakeClient', () => {
     clients.push(client);
     const logs: string[] = [];
     client.on('log', (message) => logs.push(message));
-    await connectAndGreet(client, sockets[0]);
+    await connectAndGreet(client, sockets);
     sockets[0].close(1009, 'mensagem grande');
     jest.advanceTimersByTime(10000);
     expect(logs.join(' ')).toContain('1009');
@@ -259,7 +260,7 @@ describe('TakeClient', () => {
     jest.setSystemTime(1000);
     const { client, sockets } = createHarness({ now: () => Date.now() });
     clients.push(client);
-    await connectAndGreet(client, sockets[0]);
+    await connectAndGreet(client, sockets);
     const latencies: (number | null)[] = [];
     client.on('latency', (latency) => latencies.push(latency));
     jest.advanceTimersByTime(5000);
@@ -270,6 +271,19 @@ describe('TakeClient', () => {
 
     jest.advanceTimersByTime(5000);
     jest.advanceTimersByTime(10000);
+    expect(client.getStatus()).toBe('reconnecting');
+    jest.advanceTimersByTime(500);
+    expect(sockets).toHaveLength(2);
+  });
+
+  it('reconecta sem esperar o close quando o pong não chega (Wi-Fi caído)', async () => {
+    jest.useFakeTimers();
+    const { client, sockets } = createHarness();
+    clients.push(client);
+    await connectAndGreet(client, sockets);
+    const dead = sockets[0];
+    dead.close = () => undefined;
+    jest.advanceTimersByTime(5000 + 10000);
     expect(client.getStatus()).toBe('reconnecting');
     jest.advanceTimersByTime(500);
     expect(sockets).toHaveLength(2);

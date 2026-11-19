@@ -1,3 +1,4 @@
+import { colors } from '../theme/tokens';
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 
 export type IconName =
@@ -38,7 +39,7 @@ interface IconProps {
   color?: string;
 }
 
-export function Icon({ name, size = 20, color = '#E6E8EC' }: IconProps) {
+export function Icon({ name, size = 20, color = colors.text }: IconProps) {
   const common = { stroke: color, strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   switch (name) {
     case 'inputs':

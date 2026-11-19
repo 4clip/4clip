@@ -24,13 +24,13 @@ interface PreviewFrameProps {
 const kindPresentation: Record<string, { icon: IconName; background: string }> = {
   camera: { icon: 'camera', background: colors.videoCamera },
   screen: { icon: 'screen', background: colors.videoScreen },
-  network: { icon: 'wifi', background: '#293B4A' },
+  network: { icon: 'wifi', background: colors.videoNetwork },
   video: { icon: 'video', background: colors.videoMedia },
-  image: { icon: 'image', background: '#403247' },
-  plugin: { icon: 'plugin', background: '#32384B' },
+  image: { icon: 'image', background: colors.videoImage },
+  plugin: { icon: 'plugin', background: colors.videoPlugin },
   list: { icon: 'video', background: colors.videoMedia },
   slides: { icon: 'image', background: colors.videoOther },
-  title: { icon: 'image', background: '#27344A' },
+  title: { icon: 'image', background: colors.videoTitle },
   browser: { icon: 'screen', background: colors.videoOther },
 };
 
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   frameLabel: { color: colors.white, fontFamily: typography.semibold, fontSize: 10, textAlign: 'center' },
   caption: { color: colors.text, fontFamily: typography.medium, fontSize: 12, minHeight: 16 },
   overlays: { position: 'absolute', left: 5, bottom: 5, flexDirection: 'row', gap: 4 },
-  overlayTag: { color: colors.accentStrong, backgroundColor: '#0B0D12', fontFamily: typography.bold, fontSize: 8, paddingHorizontal: 5, paddingVertical: 2, overflow: 'hidden', borderRadius: 4 },
+  overlayTag: { color: colors.accentStrong, backgroundColor: colors.overlayTagBackground, fontFamily: typography.bold, fontSize: 8, paddingHorizontal: 5, paddingVertical: 2, overflow: 'hidden', borderRadius: 4 },
   ftb: { position: 'absolute', inset: 0, backgroundColor: colors.black, justifyContent: 'center', alignItems: 'center' },
   ftbText: { color: colors.textSecondary, fontFamily: typography.bold, fontSize: 8, letterSpacing: 1 },
 });

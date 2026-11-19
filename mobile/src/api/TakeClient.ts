@@ -94,7 +94,6 @@ export class TakeClient {
   private pingInterval: ReturnType<typeof setInterval> | null = null;
   private manualDisconnect = true;
   private backgroundPaused = false;
-  private forceReconnect = false;
   private pairingId: string | null = null;
   private readonly now: () => number;
 
@@ -128,7 +127,6 @@ export class TakeClient {
     this.cancelReconnect();
     this.manualDisconnect = false;
     this.backgroundPaused = false;
-    this.forceReconnect = false;
     this.reconnectAttempt = 0;
     this.target = target;
     this.token = target.token ?? (target.pairingCode ? null : await this.options.storage.getToken(target.host, target.port));
@@ -138,7 +136,6 @@ export class TakeClient {
   disconnect(): void {
     this.manualDisconnect = true;
     this.backgroundPaused = false;
-    this.forceReconnect = false;
     this.cancelReconnect();
     this.clearHeartbeat();
     this.rejectPending(new Error('Conexão encerrada.'));
@@ -263,8 +260,7 @@ export class TakeClient {
           return;
         }
         this.permissions = message.permissions ?? [];
-        this.forceReconnect = false;
-        this.emit('permissions', [...this.permissions]);
+            this.emit('permissions', [...this.permissions]);
         this.state = {
           ...this.state,
           ...(message.projectName ? { projectName: message.projectName } : {}),
@@ -277,10 +273,7 @@ export class TakeClient {
         });
         void this.requestStateInternal().catch((error: unknown) => {
           this.emit('log', String(error));
-          if (this.socket) {
-            this.forceReconnect = true;
-            this.socket.close(4000, 'state timeout');
-          }
+          this.abandonSocket();
         });
         this.startHeartbeat();
         return;
@@ -339,11 +332,6 @@ export class TakeClient {
     this.clearHeartbeat();
     this.rejectPending(new Error('Conexão com o Take interrompida.'));
 
-    if (this.forceReconnect) {
-      this.forceReconnect = false;
-      this.scheduleReconnect();
-      return;
-    }
     if (this.manualDisconnect || this.backgroundPaused) return;
 
     switch (event.code) {
@@ -385,12 +373,25 @@ export class TakeClient {
       const timer = setTimeout(() => {
         this.pings.delete(id);
         this.emitError('ping_timeout');
-        this.forceReconnect = true;
-        this.socket?.close(4000, 'ping timeout');
+        this.abandonSocket();
       }, PING_TIMEOUT_MS);
       this.pings.set(id, { sentAt: this.now(), timer });
       this.send({ type: 'ping', id });
     }, PING_INTERVAL_MS);
+  }
+
+  /**
+   * Larga a conexão atual sem esperar o evento `close`: com o Wi-Fi caído, o fechamento do
+   * WebSocket pode levar dezenas de segundos para chegar, e ao vivo isso é tempo demais.
+   */
+  private abandonSocket(): void {
+    const socket = this.socket;
+    this.generation += 1;
+    this.socket = null;
+    this.clearHeartbeat();
+    this.rejectPending(new Error('Conexão com o Take interrompida.'));
+    if (socket && socket.readyState < 2) socket.close(1000, 'reconnect');
+    this.scheduleReconnect();
   }
 
   private requestStateInternal(): Promise<TakeState> {
