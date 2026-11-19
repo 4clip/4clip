@@ -10,11 +10,13 @@ interface ScreenShellProps {
   title: string;
   children: ReactNode;
   contentContainerStyle?: ViewStyle;
+  footerContent?: ReactNode;
+  footerStyle?: ViewStyle;
   scrollViewProps?: Omit<ScrollViewProps, 'contentContainerStyle'>;
   scrollable?: boolean;
 }
 
-export function ScreenShell({ title, children, contentContainerStyle, scrollViewProps, scrollable = true }: ScreenShellProps) {
+export function ScreenShell({ title, children, contentContainerStyle, footerContent, footerStyle, scrollViewProps, scrollable = true }: ScreenShellProps) {
   const status = useTakeStore((store) => store.status);
   const target = useTakeStore((store) => store.target);
   const state = useTakeStore((store) => store.state);
@@ -55,6 +57,7 @@ export function ScreenShell({ title, children, contentContainerStyle, scrollView
           {children}
         </ScrollView>
       ) : <View style={[styles.content, styles.fixedContent, contentContainerStyle]}>{children}</View>}
+      {footerContent ? <View style={[styles.footer, footerStyle]}>{footerContent}</View> : null}
     </SafeAreaView>
   );
 }
@@ -100,6 +103,7 @@ const styles = StyleSheet.create({
   statusText: { color: colors.textSecondary, fontFamily: typography.semibold, fontSize: 10 },
   connectedText: { color: colors.success },
   content: { padding: spacing.lg, gap: spacing.lg, flexGrow: 1 },
+  footer: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.background, gap: spacing.sm },
   fixedContent: { flex: 1 },
   sectionLabel: { color: colors.textSecondary, fontFamily: typography.bold, fontSize: 11, letterSpacing: 1.15 },
   emptyState: { minHeight: 208, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.sm, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, textAlign: 'center' },

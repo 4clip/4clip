@@ -15,7 +15,7 @@ export function AudioScreen() {
   const status = useTakeStore((store) => store.status);
   const hasPermission = useTakeStore((store) => store.hasPermission);
   const call = useTakeStore((store) => store.call);
-  const [locked, setLocked] = useState(true);
+  const [locked, setLocked] = useState(false);
   const canControl = status === 'connected' && hasPermission('audio');
 
   const setVolume = (number: number, master: boolean, value: number) => {
@@ -48,6 +48,7 @@ export function AudioScreen() {
         <TButton
           label={locked ? ptBR.audio.unlock : ptBR.audio.lock}
           accessibilityLabel={locked ? ptBR.audio.unlock : ptBR.audio.lock}
+          accessibilityState={{ selected: locked }}
           variant={locked ? 'secondary' : 'danger'}
           icon={<Icon name={locked ? 'unlock' : 'lock'} size={16} color={locked ? colors.textButton : colors.warningText} />}
           onPress={() => setLocked((current) => !current)}

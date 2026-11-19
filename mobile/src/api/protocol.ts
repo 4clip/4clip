@@ -112,6 +112,12 @@ export interface TakeResult {
   error?: string;
 }
 
+export interface CallResult {
+  ok: boolean;
+  code?: string;
+  error?: string;
+}
+
 export interface TakeStateResponse {
   type: 'state';
   id?: string;

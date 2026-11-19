@@ -7,11 +7,11 @@ import { useTakeStore } from '../store/useTakeStore';
 import { ptBR } from '../i18n/pt-BR';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { PreviewFrame } from '../components/PreviewFrame';
-import { TallyBadge } from '../components/TallyBadge';
-import { Card } from '../components/Card';
+import { InputCard } from '../components/InputCard';
 import { EmptyState, InlineAlert, ScreenShell, SectionLabel } from '../components/ScreenShell';
 import { Icon } from '../components/Icon';
 import { TButton } from '../components/TButton';
+import { useSnapshotPolling, inputSnapshot } from './useSnapshotPolling';
 
 type Filter = 'all' | 'camera' | 'screen' | 'media' | 'other';
 
@@ -25,10 +25,12 @@ function groupOf(kind: InputKind): Exclude<Filter, 'all'> {
 export function InputsScreen() {
   const state = useTakeStore((store) => store.state);
   const status = useTakeStore((store) => store.status);
+  const target = useTakeStore((store) => store.target);
   const hasPermission = useTakeStore((store) => store.hasPermission);
   const call = useTakeStore((store) => store.call);
   const [filter, setFilter] = useState<Filter>('all');
   const canControl = status === 'connected' && hasPermission('inputs');
+  const snapshots = useSnapshotPolling(status, target, state);
 
   const filteredInputs = useMemo(() => filter === 'all' ? state.inputs : state.inputs.filter((input) => groupOf(input.kind) === filter), [filter, state.inputs]);
   const activeOverlays = state.overlays.flatMap((input, index) => input ? [index + 1] : []);
@@ -36,7 +38,8 @@ export function InputsScreen() {
   const quickPlayDuration = defaultTransition
     ? defaultTransition.durationMs === 0 ? defaultTransition.kind : ptBR.inputs.transitionDuration((defaultTransition.durationMs / 1000).toFixed(1))
     : null;
-  const fadeDuration = ptBR.inputs.transitionDuration('0.5');
+  const fadeMs = defaultTransition?.kind === 'Fade' ? defaultTransition.durationMs : 500;
+  const fadeDuration = ptBR.inputs.transitionDuration((fadeMs / 1000).toFixed(1));
 
   const tactile = () => { void Haptics.selectionAsync().catch(() => undefined); };
   const fire = (name: string, params?: Record<string, string | number | boolean>, haptic = false) => {
@@ -51,7 +54,42 @@ export function InputsScreen() {
 
   const filters: Filter[] = ['all', 'camera', 'screen', 'media', 'other'];
   return (
-    <ScreenShell title={ptBR.inputs.title} contentContainerStyle={styles.screenContent}>
+    <ScreenShell
+      title={ptBR.inputs.title}
+      contentContainerStyle={styles.screenContent}
+      footerContent={(
+        <View style={styles.overlayFooter} accessibilityLabel={ptBR.inputs.overlays}>
+          {state.overlays.map((overlay, index) => {
+            const number = index + 1;
+            const active = !!overlay;
+            return (
+              <TButton
+                key={number}
+                label={ptBR.inputs.overlayShortLabel(number)}
+                variant={active ? 'primary' : 'secondary'}
+                compact
+                disabled={!canControl || (!active && !state.preview)}
+                accessibilityLabel={active ? ptBR.inputs.turnOverlayOff(number) : ptBR.inputs.setOverlay(number)}
+                accessibilityState={{ selected: active, disabled: !canControl || (!active && !state.preview) }}
+                onPress={() => fire(active ? `OverlayInput${number}Out` : `OverlayInput${number}In`, active || !state.preview ? undefined : { input: inputRef(state.preview) })}
+                style={styles.overlayButton}
+              />
+            );
+          })}
+          <TButton
+            label={ptBR.inputs.ftb}
+            variant={state.ftb ? 'danger' : 'secondary'}
+            compact
+            icon={<Icon name="fade" size={15} color={state.ftb ? colors.danger : colors.textButton} />}
+            accessibilityLabel={state.ftb ? ptBR.inputs.deactivateFtb : ptBR.inputs.activateFtb}
+            accessibilityState={{ selected: state.ftb, disabled: !canControl }}
+            disabled={!canControl}
+            onPress={() => fire('FadeToBlack', undefined, true)}
+            style={styles.ftbButton}
+          />
+        </View>
+      )}
+    >
       {state.streaming ? (
         <View style={styles.livePill} accessibilityLabel={ptBR.inputs.liveAccessibility}>
           <View style={styles.liveDot} />
@@ -63,8 +101,8 @@ export function InputsScreen() {
       {status === 'connected' && !hasPermission('inputs') ? <InlineAlert message={ptBR.inputs.permissionsNeeded} warning /> : null}
 
       <View style={styles.monitorRow} accessibilityLabel={ptBR.inputs.previewProgram}>
-        <PreviewFrame input={state.preview} mode="preview" />
-        <PreviewFrame input={state.program} mode="program" overlays={activeOverlays} ftb={state.ftb} />
+        <PreviewFrame input={state.preview} mode="preview" snapshotUri={snapshots.preview} />
+        <PreviewFrame input={state.program} mode="program" snapshotUri={snapshots.program} overlays={activeOverlays} ftb={state.ftb} />
       </View>
 
       <View style={styles.transitionSection}>
@@ -79,45 +117,10 @@ export function InputsScreen() {
             onPress={() => fire('QuickPlay', undefined, true)}
           />
           <TButton label={ptBR.inputs.cut} variant="secondary" style={styles.cutButton} disabled={!canControl} onPress={() => fire('Cut', undefined, true)} />
-          <TButton label={ptBR.inputs.fade} variant="primary" style={styles.fadeButton} disabled={!canControl} onPress={() => fire('Fade', { duration: 500 }, true)} />
+          <TButton label={ptBR.inputs.fade} variant="primary" style={styles.fadeButton} disabled={!canControl} onPress={() => fire('Fade', { duration: fadeMs }, true)} />
         </View>
-        {quickPlayDuration ? <Text style={styles.transitionHint}>{ptBR.inputs.quickPlay} · {quickPlayDuration}  |  {ptBR.inputs.fade} · {fadeDuration}</Text> : null}
+        <Text style={styles.transitionHint}>{quickPlayDuration ? `${ptBR.inputs.quickPlay} · ${quickPlayDuration}  |  ` : ''}{ptBR.inputs.fade} · {fadeDuration}</Text>
       </View>
-
-      <Card style={styles.overlayCard}>
-        <View style={styles.sectionHeading}>
-          <SectionLabel>{ptBR.inputs.overlays}</SectionLabel>
-          <TButton
-            label={ptBR.inputs.ftb}
-            variant={state.ftb ? 'danger' : 'secondary'}
-            compact
-            icon={<Icon name="fade" size={16} color={state.ftb ? colors.danger : colors.textButton} />}
-            accessibilityLabel={state.ftb ? ptBR.inputs.deactivateFtb : ptBR.inputs.activateFtb}
-            accessibilityState={{ selected: state.ftb, disabled: !canControl }}
-            disabled={!canControl}
-            onPress={() => fire('FadeToBlack', undefined, true)}
-          />
-        </View>
-        <View style={styles.overlayRow}>
-          {state.overlays.map((overlay, index) => {
-            const number = index + 1;
-            const active = !!overlay;
-            const label = ptBR.inputs.overlayLabel(number, active ? overlay.name : null);
-            return (
-              <TButton
-                key={number}
-                label={label}
-                variant={active ? 'primary' : 'secondary'}
-                compact
-                disabled={!canControl || (!active && !state.preview)}
-                accessibilityLabel={active ? ptBR.inputs.turnOverlayOff(number) : ptBR.inputs.setOverlay(number)}
-                onPress={() => fire(active ? `OverlayInput${number}Out` : `OverlayInput${number}In`, active || !state.preview ? undefined : { input: inputRef(state.preview) })}
-                style={styles.overlayButton}
-              />
-            );
-          })}
-        </View>
-      </Card>
 
       <View style={styles.inputsSection}>
         <SectionLabel>{ptBR.inputs.inputList}</SectionLabel>
@@ -130,14 +133,18 @@ export function InputsScreen() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: active }}
                 onPress={() => setFilter(value)}
+                accessibilityLabel={ptBR.inputs.filters[value]}
+                hitSlop={4}
                 style={[styles.filterChip, active && styles.filterChipActive]}
               >
                 <Text style={[styles.filterText, active && styles.filterTextActive]}>{ptBR.inputs.filters[value]}</Text>
+                <Text style={[styles.filterCount, active && styles.filterTextActive]}>{state.inputs.filter((input) => value === 'all' || groupOf(input.kind) === value).length}</Text>
               </Pressable>
             );
           })}
         </View>
 
+        <Text style={styles.tapHelp}>{ptBR.inputs.tapPreviewStatus}</Text>
         {!state.inputs.length ? (
           <EmptyState title={ptBR.inputs.noInputs} body={ptBR.common.noData} icon="connection" />
         ) : !filteredInputs.length ? (
@@ -145,25 +152,14 @@ export function InputsScreen() {
         ) : (
           <View style={styles.inputGrid}>
             {filteredInputs.map((input) => (
-              <View key={input.id} style={styles.inputCard}>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`${input.name}, ${ptBR.inputs.tally[input.state]}. ${ptBR.inputs.tapPreview}`}
-                  disabled={!canControl}
-                  onPress={() => selectPreview(input)}
-                  style={styles.inputSelect}
-                >
-                  <View style={styles.inputNameRow}>
-                    <Text style={styles.inputNumber}>{String(input.number).padStart(2, '0')}</Text>
-                    <View style={styles.inputNameWrap}>
-                      <Text numberOfLines={1} style={styles.inputName}>{input.name}</Text>
-                      <Text style={styles.inputKind}>{ptBR.inputs.kindLabels[input.kind]}</Text>
-                    </View>
-                  </View>
-                  <TallyBadge state={input.state} />
-                </Pressable>
-                <TButton label={ptBR.inputs.cutDirect} compact variant="secondary" disabled={!canControl} onPress={() => cutDirect(input)} style={styles.directCut} />
-              </View>
+              <InputCard
+                key={input.id}
+                input={input}
+                snapshotUri={inputSnapshot(input, snapshots)}
+                disabled={!canControl}
+                onPreview={() => selectPreview(input)}
+                onCut={() => cutDirect(input)}
+              />
             ))}
           </View>
         )}
@@ -184,23 +180,16 @@ const styles = StyleSheet.create({
   cutButton: { flex: 0.9, minHeight: 56 },
   fadeButton: { flex: 1, minHeight: 56 },
   transitionHint: { color: colors.textSecondary, fontFamily: typography.mono, fontSize: 10 },
-  overlayCard: { padding: spacing.md, gap: spacing.sm },
-  sectionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  overlayRow: { flexDirection: 'row', gap: 7 },
-  overlayButton: { flex: 1, minWidth: 0, paddingHorizontal: 3 },
+  overlayFooter: { flexDirection: 'row', gap: 5 },
+  overlayButton: { flex: 1, minWidth: 0, paddingHorizontal: 4 },
+  ftbButton: { flex: 1.2, minWidth: 0, paddingHorizontal: 5 },
   inputsSection: { gap: spacing.md },
   filters: { flexDirection: 'row', gap: 6, flexWrap: 'wrap' },
-  filterChip: { minHeight: 36, paddingHorizontal: 12, justifyContent: 'center', borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.chip },
+  filterChip: { minHeight: 36, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 7, justifyContent: 'center', borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.chip },
   filterChipActive: { borderColor: colors.accent, backgroundColor: colors.selected },
   filterText: { color: colors.textSecondary, fontFamily: typography.medium, fontSize: 11 },
+  filterCount: { color: colors.textTertiary, fontFamily: typography.mono, fontSize: 10 },
   filterTextActive: { color: colors.accentStrong },
+  tapHelp: { color: colors.textSecondary, fontFamily: typography.body, fontSize: 12, lineHeight: 17 },
   inputGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  inputCard: { width: '48%', minHeight: 126, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, padding: 9, gap: 8 },
-  inputSelect: { flex: 1, minHeight: 58, justifyContent: 'space-between', gap: 8 },
-  inputNameRow: { flexDirection: 'row', gap: 7, alignItems: 'center' },
-  inputNumber: { color: colors.textSecondary, fontFamily: typography.mono, fontSize: 11 },
-  inputNameWrap: { flex: 1, minWidth: 0, gap: 2 },
-  inputName: { color: colors.text, fontFamily: typography.semibold, fontSize: 12 },
-  inputKind: { color: colors.textSecondary, fontFamily: typography.body, fontSize: 10, textTransform: 'capitalize' },
-  directCut: { minHeight: 40 },
 });

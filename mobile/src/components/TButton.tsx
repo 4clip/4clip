@@ -21,10 +21,12 @@ const buttonColors: Record<Variant, { backgroundColor: string; borderColor: stri
 
 export function TButton({ label, variant = 'secondary', icon, compact = false, style, disabled, ...props }: TButtonProps) {
   const palette = buttonColors[variant];
+  const { accessibilityLabel, accessibilityState, ...buttonProps } = props;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={props.accessibilityLabel || label}
+      accessibilityLabel={accessibilityLabel || label}
+      accessibilityState={{ ...accessibilityState, disabled: disabled ?? accessibilityState?.disabled }}
       disabled={disabled}
       style={({ pressed }) => [
         styles.base,
@@ -32,7 +34,7 @@ export function TButton({ label, variant = 'secondary', icon, compact = false, s
         { backgroundColor: palette.backgroundColor, borderColor: palette.borderColor, opacity: disabled ? 0.45 : pressed ? 0.78 : 1 },
         style,
       ]}
-      {...props}
+      {...buttonProps}
     >
       {icon}
       <Text style={[styles.label, { color: palette.color }, compact && styles.compactLabel]}>{label}</Text>
