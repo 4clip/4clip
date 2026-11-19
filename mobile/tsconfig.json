@@ -4,7 +4,6 @@
     "strict": true,
     "noEmit": true,
     "types": ["jest"],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }

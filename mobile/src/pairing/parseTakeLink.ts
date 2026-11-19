@@ -1,4 +1,4 @@
-export type PairLinkErrorCode = 'invalid_link' | 'missing_host' | 'invalid_host' | 'invalid_port' | 'missing_code' | 'invalid_code';
+export type PairLinkErrorCode = 'invalid_link' | 'missing_host' | 'invalid_host' | 'invalid_port' | 'missing_code' | 'invalid_code_format';
 
 export type PairLinkResult =
   | { ok: true; target: { host: string; port: number; code: string; name?: string } }
@@ -24,8 +24,26 @@ function validIpv4(host: string): boolean {
 
 function validIpv6(host: string): boolean {
   const unbracketed = host.startsWith('[') && host.endsWith(']') ? host.slice(1, -1) : host;
-  return unbracketed.includes(':') && /^[0-9a-fA-F:]+$/.test(unbracketed) &&
-    !unbracketed.includes(':::') && unbracketed.split('::').length <= 2;
+  if (!unbracketed.includes(':') || unbracketed.includes(':::')) return false;
+  const compressedParts = unbracketed.split('::');
+  if (compressedParts.length > 2) return false;
+  const groups = compressedParts.length === 2
+    ? [...(compressedParts[0] ? compressedParts[0].split(':') : []), ...(compressedParts[1] ? compressedParts[1].split(':') : [])]
+    : unbracketed.split(':');
+  if (groups.some((group) => !group)) return false;
+
+  let groupCount = 0;
+  for (const [index, group] of groups.entries()) {
+    if (group.includes('.')) {
+      if (index !== groups.length - 1 || !validIpv4(group)) return false;
+      groupCount += 2;
+    } else if (/^[0-9a-fA-F]{1,4}$/.test(group)) {
+      groupCount += 1;
+    } else {
+      return false;
+    }
+  }
+  return compressedParts.length === 2 ? groupCount < 8 : groupCount === 8;
 }
 
 export function isValidTakeHost(host: string): boolean {
@@ -62,7 +80,7 @@ export function parseTakePairLink(value: string): PairLinkResult {
 
   if (codes.length === 0 || codes[0].trim() === '') return { ok: false, code: 'missing_code' };
   const code = codes[0].replace(/\s/g, '');
-  if (codes.length !== 1 || !/^\d{6}$/.test(code)) return { ok: false, code: 'invalid_code' };
+  if (codes.length !== 1 || !/^\d{6}$/.test(code)) return { ok: false, code: 'invalid_code_format' };
   if (names.length > 1) return { ok: false, code: 'invalid_link' };
 
   const name = names[0]?.trim();

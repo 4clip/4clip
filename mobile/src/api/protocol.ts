@@ -63,6 +63,8 @@ export interface TakeState {
   audio: TakeAudio;
   transitions: Transition[];
   hymn: HymnChanged | null;
+  projectName?: string;
+  computerName?: string;
 }
 
 export interface HymnChanged {
@@ -123,13 +125,25 @@ export interface TakeError {
   error?: string;
 }
 
+export interface TakeHelloResponse {
+  type: 'hello';
+  ok: boolean;
+  server?: string;
+  protocol?: number;
+  permissions?: Permission[];
+  projectName?: string;
+  computerName?: string;
+  code?: string;
+  error?: string;
+}
+
 export interface TakePong {
   type: 'pong';
   id: string;
 }
 
 export type TakeServerMessage =
-  | ({ type: 'hello'; ok: boolean; server?: string; protocol?: number; permissions?: Permission[] } & Partial<TakeError>)
+  | TakeHelloResponse
   | ({ type: 'paired'; id: string; token: string; permissions: Permission[] })
   | TakeResult
   | TakeStateResponse

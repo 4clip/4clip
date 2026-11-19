@@ -70,6 +70,8 @@ function applyFullState(state: TakeState, raw: unknown): TakeState {
     inputs: applyTallies(inputs, program, preview, overlays),
     audio: audioState(next.audio),
     transitions: Array.isArray(next.transitions) ? (next.transitions as Transition[]) : [],
+    ...(typeof next.projectName === 'string' ? { projectName: next.projectName } : {}),
+    ...(typeof next.computerName === 'string' ? { computerName: next.computerName } : {}),
   };
 }
 
