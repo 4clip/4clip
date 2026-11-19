@@ -2,9 +2,9 @@
   <rect id="background" width="1024" height="1024" fill="#0B0C0F"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="28">
     <rect x="212" y="365" width="222" height="170" rx="18" stroke="#22C55E"/>
-    <rect x="590" y="365" width="222" height="170" rx="18" stroke="#4F8BFF"/>
+    <rect x="590" y="365" width="222" height="170" rx="18" stroke="#F04438"/>
     <path d="M458 450h86m-28-30 30 30-30 30" stroke="#E6E8EC"/>
   </g>
   <path d="M286 575h74m-37-40v40" fill="none" stroke="#22C55E" stroke-linecap="round" stroke-width="24"/>
-  <path d="M664 575h74m-37-40v40" fill="none" stroke="#4F8BFF" stroke-linecap="round" stroke-width="24"/>
+  <path d="M664 575h74m-37-40v40" fill="none" stroke="#F04438" stroke-linecap="round" stroke-width="24"/>
 </svg>
