@@ -84,6 +84,10 @@ export function currentHymn(stanza = 1) {
 }
 
 const HYMNS = new Map([
+  [12, { hymnal: 'Harpa Cristã', title: 'Graça Excelsa', stanzas: [
+    'Graça excelsa, imenso amor,\nQue nos alcançou.',
+    'Luz que venceu toda escuridão,\nSalvação e paz.',
+  ], chorus: 'Graça que me trouxe a Jesus,\nGraça que me sustenta.' }],
   [15, { hymnal: 'Harpa Cristã', title: 'Conversão', stanzas: [
     'Oh! quão cego andei e perdido vaguei,\nLonge, longe do meu Salvador.',
     'Mas do céu veio um dia uma luz,\nQue me trouxe para Jesus.',
@@ -95,10 +99,39 @@ const HYMNS = new Map([
     'Quando a tempestade vem,\nTu me guardas com poder.',
     'És abrigo e salvação,\nFirme rocha em meu viver.',
   ], chorus: 'Em Jesus seguro estou,\nSeu amor me sustentou.' }],
+  [120, { hymnal: 'Harpa Cristã', title: 'Hino de louvor', stanzas: [
+    'Cantemos juntos ao Senhor,\nCom gratidão e louvor.',
+  ], chorus: 'Seu amor nos dá vida.' }],
 ]);
 
-export function lookupHymn(number) {
-  return HYMNS.get(number) ?? null;
+export function lookupHymn(number, hymnal) {
+  const hymn = HYMNS.get(number);
+  return hymn && (!hymnal || normalize(hymn.hymnal) === normalize(String(hymnal))) ? hymn : null;
+}
+
+export function searchCatalog(query, hymnal, limit = 20) {
+  const normalizedQuery = normalize(query.trim());
+  const digits = /^\d+$/.test(query.trim()) ? String(Number(query.trim())) : '';
+  return [...HYMNS.entries()]
+    .map(([number, hymn], order) => ({ hymnal: hymn.hymnal, number, title: hymn.title, order, normalizedTitle: normalize(hymn.title) }))
+    .filter((hymn) => (!hymnal || normalize(hymn.hymnal) === normalize(hymnal))
+      && (hymn.normalizedTitle.includes(normalizedQuery) || (digits && String(hymn.number).startsWith(digits))))
+    .sort((left, right) => rank(left, normalizedQuery, digits) - rank(right, normalizedQuery, digits)
+      || left.hymnal.localeCompare(right.hymnal, 'pt-BR') || left.number - right.number || left.order - right.order)
+    .slice(0, limit)
+    .map(({ hymnal: name, number, title }) => ({ hymnal: name, number, title }));
+}
+
+function rank(hymn, query, digits) {
+  if (digits && hymn.number === Number(digits)) return 0;
+  if (hymn.normalizedTitle.startsWith(query)) return 1;
+  if (hymn.normalizedTitle.includes(query)) return 2;
+  if (digits && String(hymn.number).startsWith(digits)) return 3;
+  return 4;
+}
+
+function normalize(value) {
+  return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 export function createHymnalState(options = {}) {

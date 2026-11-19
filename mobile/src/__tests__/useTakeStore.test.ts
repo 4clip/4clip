@@ -114,6 +114,15 @@ describe('useTakeStore', () => {
     expect(useTakeStore.getState().toast?.message).toBe('Transição em andamento.');
   });
 
+  it('busca hinos pela API com limite padrão e devolve resultados tipados', async () => {
+    const socket = await connectAndGreet();
+    const search = useTakeStore.getState().searchHymns('graca');
+    expect(socket.last('function')).toMatchObject({ name: 'HymnSearch', params: { query: 'graca', limit: 20 } });
+    const results = [{ hymnal: 'Harpa Cristã', number: 12, title: 'Graça Excelsa' }];
+    socket.receive({ type: 'result', id: socket.last('function')?.id, ok: true, results });
+    await expect(search).resolves.toEqual(results);
+  });
+
   it('mostra o texto de permissão para result forbidden', async () => {
     const socket = await connectAndGreet();
     const command = useTakeStore.getState().call('Cut');

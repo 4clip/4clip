@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import * as Device from 'expo-device';
 import { TakeClient, type CallResult, type TakeClientOptions, type TakeSocket } from '../api/TakeClient';
 import { emptyTakeState } from '../api/reducer';
-import { type ConnectionStatus, type Permission, type TakeState, type TakeTarget } from '../api/protocol';
+import { type ConnectionStatus, type HymnSearchResult, type Permission, type TakeState, type TakeTarget } from '../api/protocol';
 import { createDiscovery, type DiscoveredTake, type Discovery } from '../discovery/Discovery';
 import { parseTakePairLink } from '../pairing/parseTakeLink';
 import {
@@ -45,7 +45,15 @@ interface TakeStore {
   clearError: () => void;
   dismissToast: () => void;
   call: (name: string, params?: Record<string, string | number | boolean>) => Promise<CallResult>;
+  searchHymns: (query: string, options?: { hymnal?: string; limit?: number }) => Promise<HymnSearchResult[]>;
   hasPermission: (permission: Permission) => boolean;
+}
+
+export class TakeSearchError extends Error {
+  constructor(readonly code: string | undefined, message: string) {
+    super(message);
+    this.name = 'TakeSearchError';
+  }
 }
 
 let client: TakeClient | null = null;
@@ -240,8 +248,26 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
     return result;
   },
 
+  searchHymns: async (query, options = {}) => {
+    const result = await get().call('HymnSearch', {
+      query,
+      limit: options.limit ?? 20,
+      ...(options.hymnal ? { hymnal: options.hymnal } : {}),
+    });
+    if (!result.ok) throw new TakeSearchError(result.code, result.error ?? result.code ?? t.common.actionFailed);
+    return Array.isArray(result.results) ? result.results.filter(isHymnSearchResult) : [];
+  },
+
   hasPermission: (permission) => get().permissions.includes(permission),
 }));
+
+function isHymnSearchResult(value: unknown): value is HymnSearchResult {
+  if (!value || typeof value !== 'object') return false;
+  const result = value as Partial<HymnSearchResult>;
+  return typeof result.hymnal === 'string'
+    && Number.isInteger(result.number)
+    && typeof result.title === 'string';
+}
 
 export function showTakeToast(message: string): void {
   setToast(message);

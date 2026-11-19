@@ -123,6 +123,7 @@ describe('Fake Take com o TakeClient real', () => {
     await waitFor(() => client.getStatus() === 'connected' && client.getCurrentState().inputs.length === 8);
     expect(client.getCurrentState().hymnal).toBeNull();
     await expect(client.call('HymnNext')).resolves.toMatchObject({ ok: false, code: 'not_available' });
+    await expect(client.call('HymnSearch', { query: 'graca' })).resolves.toMatchObject({ ok: false, code: 'not_available' });
     const snapshots = new HttpSnapshotSource({ fetcher: fetchSnapshot });
     await expect(snapshots.connect({ host: take.host, httpPort: take.httpPort, token })).resolves.toBe(false);
     snapshots.disconnect();
@@ -134,7 +135,62 @@ describe('Fake Take com o TakeClient real', () => {
     const client = createClient(makeStorage());
     await client.connect(makeTarget({ token: readOnlyToken }));
     await waitFor(() => client.getStatus() === 'connected' && client.getCurrentState().inputs.length === 8);
+    await expect(client.call('HymnSearch', { query: 'graca' })).resolves.toMatchObject({ ok: true, results: [{ number: 12, title: 'Graça Excelsa' }] });
     await expect(client.call('PreviewInput', { input: 'id:4' })).resolves.toMatchObject({ ok: false, code: 'forbidden' });
+  });
+
+  it('busca por título ou número e edita a fila com funções do Meu Hinário', async () => {
+    const child = await startExtraFakeTake([]);
+    const token = readValueFrom(child.output, 'Token principal');
+    const client = createClient(makeStorage({ token }));
+    const take = makeTarget({ port: readNumberFrom(child.output, 'Porta WebSocket'), httpPort: readNumberFrom(child.output, 'Porta HTTP'), token });
+    await client.connect(take);
+    await waitFor(() => client.getStatus() === 'connected' && client.getCurrentState().inputs.length === 8);
+
+    await expect(client.call('HymnSearch', { query: 'GRACA', limit: 20 })).resolves.toMatchObject({
+      ok: true,
+      results: [{ hymnal: 'Harpa Cristã', number: 12, title: 'Graça Excelsa' }],
+    });
+    await expect(client.call('HymnSearch', { query: 'cels' })).resolves.toMatchObject({
+      ok: true,
+      results: [{ number: 12, title: 'Graça Excelsa' }],
+    });
+    await expect(client.call('HymnSearch', { query: '12', limit: 2 })).resolves.toMatchObject({
+      ok: true,
+      results: [{ number: 12 }, { number: 120 }],
+    });
+    await expect(client.call('HymnSearch', { query: 'inexistente' })).resolves.toMatchObject({ ok: true, results: [] });
+    await expect(client.call('HymnSearch', {})).resolves.toMatchObject({ ok: false, error: 'Esta função precisa do parâmetro query.' });
+    await expect(client.call('HymnSearch', { query: 'graça', limit: 0 })).resolves.toMatchObject({
+      ok: false,
+      error: 'O parâmetro limit tem que ser um número inteiro a partir de 1.',
+    });
+
+    await expect(client.call('HymnOpen', { number: 12, hymnal: 'Harpa Cristã' })).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal).toMatchObject({ number: 12, title: 'Graça Excelsa' });
+    await expect(client.call('HymnQueueAdd', { number: 120, hymnal: 'Harpa Cristã' })).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.queue.map((item) => item.number)).toEqual([15, 291, 12, 120]);
+
+    await expect(client.call('HymnQueueMove', { from: 3, to: 1 })).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.queue.map((item) => item.number)).toEqual([15, 120, 291, 12]);
+    await expect(client.call('HymnQueueRemove', { index: 1 })).resolves.toMatchObject({ ok: true });
+    expect(client.getCurrentState().hymnal?.queue.map((item) => item.number)).toEqual([15, 291, 12]);
+    await expect(client.call('HymnQueueRemove', { index: 2 })).resolves.toMatchObject({
+      ok: false,
+      error: 'Não foi possível tirar da fila a posição 2: ela não existe ou é o hino aberto.',
+    });
+    await expect(client.call('HymnQueueRemove', { index: 9 })).resolves.toMatchObject({
+      ok: false,
+      error: 'A posição 9 não existe: a fila do Hinário tem 3 hinos (posições 0 a 2).',
+    });
+    await expect(client.call('HymnQueueMove', { from: 0, to: 9 })).resolves.toMatchObject({
+      ok: false,
+      error: 'Não foi possível mover o hino da posição 0 para a 9: uma das duas não existe na fila.',
+    });
+    await expect(client.call('HymnQueueMove', { from: -1, to: 0 })).resolves.toMatchObject({
+      ok: false,
+      error: 'O parâmetro from tem que ser uma posição da fila: um número inteiro a partir de 0.',
+    });
   });
 
   it('reconecta e atualiza o estado; fechamento 4001 apaga o token salvo', async () => {

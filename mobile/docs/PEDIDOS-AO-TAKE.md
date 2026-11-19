@@ -1,11 +1,12 @@
 # Pedidos ao Take
 
-Os itens pedidos nas etapas anteriores para pareamento e identificação foram atendidos e estão descritos em [`docs/API.md`](../../docs/API.md): QR com porta HTTP opcional, anúncio mDNS `_take._tcp`, identidade `project`/`host`/`httpPort`/`wsPort`, evento `project`, snapshots JPEG e estado/eventos/funções do Meu Hinário.
+Os itens pedidos para pareamento, identificação, prévias e controle do Meu Hinário estão atendidos e descritos em [`docs/API.md`](../../docs/API.md): QR com porta HTTP opcional, anúncio mDNS `_take._tcp`, identidade `project`/`host`/`httpPort`/`wsPort`, evento `project`, snapshots JPEG e estado/eventos/funções do Meu Hinário.
 
-## Busca de hino por título
+## Busca e fila do hinário
 
-A API permite abrir ou enfileirar um hino pelo número, se ele estiver disponível no Meu Hinário deste computador. Ela ainda não oferece catálogo ou busca por título. Para adicionar essa capacidade, o Take precisaria publicar uma função de consulta com `query` e devolver resultados `{ hymnal, number, title }`. Enquanto isso, o app informa que a busca fica limitada ao número.
+Atendidos pela API do Take:
 
-## Remover ou reordenar hinos da fila
+- `HymnSearch` recebe `query`, `hymnal` opcional e `limit`, exige permissão `read` e devolve resultados `{ hymnal, number, title }` sem diferenciar acentos ou maiúsculas.
+- `HymnQueueRemove` recebe `index`; `HymnQueueMove` recebe `from` e `to`. As duas funções exigem permissão `inputs` e publicam o evento `hymnal` após uma alteração.
 
-A API atual permite adicionar hinos e avançar ou voltar na fila, mas não remover nem reordenar itens. Uma extensão compatível pode expor `HymnQueueRemove` com `number` e `hymnal`, e `HymnQueueMove` com `from` e `to`, mantendo a permissão `inputs` e emitindo o evento `hymnal` após cada alteração.
+Não há pedidos pendentes desta etapa.
