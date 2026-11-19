@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
 import { Icon, type IconName } from '../../src/components/Icon';
-import { ptBR } from '../../src/i18n/pt-BR';
+import { t } from '../../src/i18n';
 import { colors, typography } from '../../src/theme/tokens';
 
 const tabIcons: Record<string, IconName> = {
@@ -11,10 +11,10 @@ const tabIcons: Record<string, IconName> = {
 };
 
 const tabLabels: Record<string, string> = {
-  index: ptBR.app.tabs.inputs,
-  audio: ptBR.app.tabs.audio,
-  hymnal: ptBR.app.tabs.hymnal,
-  connection: ptBR.app.tabs.connection,
+  index: t.app.tabs.inputs,
+  audio: t.app.tabs.audio,
+  hymnal: t.app.tabs.hymnal,
+  connection: t.app.tabs.connection,
 };
 
 export default function TabsLayout() {
@@ -34,7 +34,7 @@ export default function TabsLayout() {
         },
         tabBarLabelStyle: { fontFamily: typography.semibold, fontSize: 10, marginTop: 1 },
         tabBarIcon: ({ color }) => <Icon name={tabIcons[route.name] ?? 'connection'} size={20} color={typeof color === 'string' ? color : colors.textSecondary} />,
-        title: tabLabels[route.name] ?? ptBR.app.name,
+        title: tabLabels[route.name] ?? t.app.name,
       })}
     >
       <Tabs.Screen name="index" />

@@ -215,6 +215,8 @@ export const en: TranslationShape = {
     numberOnly: 'The Take API can find hymns by number. Searching by title is not available.',
     presentHymn: 'Present hymn',
     addToQueue: 'Add to queue',
+    queuePreviousShort: 'Previous hymn',
+    queueNextShort: 'Next hymn',
     queuePrevious: 'Previous hymn in queue',
     queueNext: 'Next hymn in queue',
     queueCurrent: 'ON AIR',

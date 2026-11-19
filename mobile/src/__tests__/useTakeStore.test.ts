@@ -152,4 +152,22 @@ describe('useTakeStore', () => {
     expect(useTakeStore.getState().hasPermission('inputs')).toBe(true);
     expect(useTakeStore.getState().hasPermission('audio')).toBe(false);
   });
+
+  it('reconecta ao último Take usado ao abrir o app quando há token salvo', async () => {
+    const older: KnownTake = { ...known, host: '192.168.0.20', lastUsed: 1 };
+    const latest: KnownTake = { ...known, host: '192.168.0.21', lastUsed: 5 };
+    storage.getKnownTakes.mockResolvedValueOnce([older, latest]);
+    storage.getToken.mockResolvedValueOnce('stk_salvo');
+    await useTakeStore.getState().initialize();
+    expect(storage.getToken).toHaveBeenCalledWith('192.168.0.21', 4600);
+    expect(sockets).toHaveLength(1);
+    expect(useTakeStore.getState().target?.host).toBe('192.168.0.21');
+  });
+
+  it('não reconecta sozinho ao abrir o app sem token salvo', async () => {
+    storage.getKnownTakes.mockResolvedValueOnce([known]);
+    await useTakeStore.getState().initialize();
+    expect(sockets).toHaveLength(0);
+    expect(useTakeStore.getState().status).toBe('disconnected');
+  });
 });

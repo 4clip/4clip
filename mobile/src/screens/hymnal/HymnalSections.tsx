@@ -62,8 +62,8 @@ export function HymnQueueSection({ hymn, disabled, onCall }: { hymn: HymnalState
         <Text style={styles.emptyQueueText}>{t.hymnal.queueEmpty}</Text>
       </Card>}
       <View style={styles.controls}>
-        <TButton label={t.hymnal.previous} variant="secondary" disabled={queueDisabled} accessibilityLabel={t.hymnal.queuePrevious} accessibilityState={{ disabled: queueDisabled }} onPress={() => onCall('HymnQueuePrevious')} style={styles.previousButton} />
-        <TButton label={t.hymnal.next} variant="secondary" disabled={queueDisabled} accessibilityLabel={t.hymnal.queueNext} accessibilityState={{ disabled: queueDisabled }} onPress={() => onCall('HymnQueueNext')} style={styles.nextButton} />
+        <TButton label={t.hymnal.queuePreviousShort} variant="secondary" disabled={queueDisabled} accessibilityLabel={t.hymnal.queuePrevious} accessibilityState={{ disabled: queueDisabled }} onPress={() => onCall('HymnQueuePrevious')} style={styles.previousButton} />
+        <TButton label={t.hymnal.queueNextShort} variant="secondary" disabled={queueDisabled} accessibilityLabel={t.hymnal.queueNext} accessibilityState={{ disabled: queueDisabled }} onPress={() => onCall('HymnQueueNext')} style={styles.nextButton} />
       </View>
     </View>
   );

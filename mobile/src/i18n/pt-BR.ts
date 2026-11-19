@@ -240,6 +240,8 @@ export const ptBR = {
     numberOnly: 'A API do Take permite localizar hinos pelo número. A busca por título não está disponível.',
     presentHymn: 'Apresentar hino',
     addToQueue: 'Adicionar à fila',
+    queuePreviousShort: 'Hino anterior',
+    queueNextShort: 'Próximo hino',
     queuePrevious: 'Hino anterior da fila',
     queueNext: 'Próximo hino da fila',
     queueCurrent: 'NO AR',

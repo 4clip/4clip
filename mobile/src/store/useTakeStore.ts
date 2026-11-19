@@ -88,6 +88,19 @@ function socketFactory(url: string): TakeSocket {
   return new WebSocket(url) as unknown as TakeSocket;
 }
 
+/**
+ * Ao abrir o app, volta sozinho ao último Take usado (se ainda há token para ele): o app pode ser
+ * fechado pelo sistema no meio do evento, e o operador não deve ter que reconectar na mão.
+ * Não age se o usuário já começou outra conexão (por exemplo, abrindo um link de pareamento).
+ */
+async function reconnectLastTake(knownTakes: KnownTake[]): Promise<void> {
+  const last = knownTakes.reduce<KnownTake | null>((latest, take) => !latest || take.lastUsed > latest.lastUsed ? take : latest, null);
+  if (!last) return;
+  const token = await dependencies.storage.getToken(last.host, last.port).catch(() => null);
+  if (!token || useTakeStore.getState().target) return;
+  await useTakeStore.getState().reconnectKnown(last);
+}
+
 export const useTakeStore = create<TakeStore>((set, get) => ({
   status: 'disconnected',
   state: emptyTakeState,
@@ -107,6 +120,7 @@ export const useTakeStore = create<TakeStore>((set, get) => ({
     const knownTakes = await dependencies.storage.getKnownTakes();
     set({ knownTakes });
     get().startDiscovery();
+    await reconnectLastTake(knownTakes);
   },
 
   connect: async (target) => {
