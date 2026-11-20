@@ -1,16 +1,14 @@
 #include "MediaController.h"
 
 #include "InputModel.h"
+#include "MediaTime.h"
+#include "VideoLoop.h"
 
 #include <algorithm>
 
 namespace take {
 
 namespace {
-
-constexpr int MsPerSecond = 1000;
-constexpr int SecondsPerMinute = 60;
-constexpr int SecondsPerHour = 3600;
 
 bool hasMedia(InputKind::Value kind)
 {
@@ -94,6 +92,16 @@ void MediaController::previous(int inputId)
         m_engine->stepSequence(inputId, -1);
 }
 
+void MediaController::toggleLoop(int inputId)
+{
+    const Input *input = m_inputs->find(inputId);
+    if (!input || !VideoLoop::appliesTo(*input))
+        return;
+    const bool looping = !VideoLoop::of(*input);
+    m_inputs->setSetting(inputId, VideoLoop::key(), looping);
+    m_engine->setMediaLooping(inputId, looping);
+}
+
 QVariantMap MediaController::status(int inputId) const
 {
     const Media m = media(inputId);
@@ -106,31 +114,17 @@ QVariantMap MediaController::status(int inputId) const
         {QStringLiteral("stepping"), isSequence(m.input->kind)},
         {QStringLiteral("slides"), m.input->kind == InputKind::Slides},
         {QStringLiteral("playing"), m.state == MediaState::Playing},
-        {QStringLiteral("looping"), m.input->settings.value(QStringLiteral("loop")).toBool()},
+        {QStringLiteral("looping"), VideoLoop::of(*m.input)},
+        {QStringLiteral("loopable"), VideoLoop::appliesTo(*m.input)},
         {QStringLiteral("seekable"), seekable},
         {QStringLiteral("durationMs"), m.durationMs},
         {QStringLiteral("progress"), seekable ? double(position) / m.durationMs : 0.0},
-        {QStringLiteral("elapsedText"), seekable ? formatTime(position) : QString()},
+        {QStringLiteral("elapsedText"), seekable ? MediaTime::format(position) : QString()},
         {QStringLiteral("remainingText"),
-         seekable ? QStringLiteral("-") + formatTime(m.durationMs - position) : QString()},
+         seekable ? QStringLiteral("-") + MediaTime::format(m.durationMs - position) : QString()},
         {QStringLiteral("itemNumber"), m.itemCount > 0 ? m.itemIndex + 1 : 0},
         {QStringLiteral("itemCount"), m.itemCount},
     };
-}
-
-QString MediaController::formatTime(int ms)
-{
-    const int total = std::max(ms, 0) / MsPerSecond;
-    const int hours = total / SecondsPerHour;
-    const int minutes = (total % SecondsPerHour) / SecondsPerMinute;
-    const int seconds = total % SecondsPerMinute;
-    const QString secondsText = QString::number(seconds).rightJustified(2, QLatin1Char('0'));
-    if (hours > 0) {
-        return QStringLiteral("%1:%2:%3")
-            .arg(hours)
-            .arg(QString::number(minutes).rightJustified(2, QLatin1Char('0')), secondsText);
-    }
-    return QStringLiteral("%1:%2").arg(minutes).arg(secondsText);
 }
 
 MediaController::Media MediaController::media(InputId id) const

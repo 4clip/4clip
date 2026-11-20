@@ -43,6 +43,7 @@ public:
     }
     void mediaCommand(InputId input, MediaCommand command) override { mediaCommands.append({input, command}); }
     void seekMedia(InputId input, int positionMs) override { seeks.append({input, positionMs}); }
+    void setMediaLooping(InputId input, bool looping) override { loopingCalls.append({input, looping}); }
     void stepSequence(InputId input, int delta) override { sequenceSteps.append({input, delta}); }
     void setInputFrame(InputId input, const QString &imageFile) override { inputFrames.insert(input, imageFile); }
     void setInputWebPage(InputId input, const BrowserSource &page) override { webPages.insert(input, page); }
@@ -269,6 +270,7 @@ public:
     }
     QList<QPair<InputId, MediaCommand>> mediaCommands;
     QList<QPair<InputId, int>> seeks;
+    QList<QPair<InputId, bool>> loopingCalls;
     InputId previewSource = NoInput;
     InputId programSource = NoInput;
     QList<TransitionSpec> startedTransitions;

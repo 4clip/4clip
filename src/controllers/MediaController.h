@@ -20,6 +20,9 @@ struct Input;
 //   Vídeo único   "avançar" vai para o fim (a mídia termina, ou volta ao início se repete);
 //                 "voltar" recomeça.
 //
+// Repetir (só Vídeo): troca o "loop" do input e manda ao motor na mesma fonte (no ar, o vídeo
+// segue de onde está). Na Lista a repetição é da sequência e só muda pelas propriedades.
+//
 // O estado vem dos papéis de mídia/sequência do InputModel; `changed(id)` avisa o QML para reler
 // `status(id)`.
 class MediaController : public QObject
@@ -39,15 +42,14 @@ public:
     Q_INVOKABLE void seek(int inputId, int positionMs);
     Q_INVOKABLE void next(int inputId);
     Q_INVOKABLE void previous(int inputId);
+    Q_INVOKABLE void toggleLoop(int inputId);
 
     // Para a barra sob o monitor. Vazio se o input não tem mídia. Chaves:
     //   timeline (bool), stepping (bool, tem itens), slides (bool), playing (bool), looping (bool),
-    //   seekable (bool), durationMs, progress (0..1), elapsedText ("0:12"), remainingText ("-0:28"),
+    //   loopable (bool, a repetição muda por toggleLoop), seekable (bool), durationMs,
+    //   progress (0..1), elapsedText ("0:12"), remainingText ("-0:28"),
     //   itemNumber (1 = primeiro), itemCount.
     Q_INVOKABLE QVariantMap status(int inputId) const;
-
-    // "0:07", "12:34", "1:02:03". Negativo vira 0.
-    static QString formatTime(int ms);
 
 signals:
     void changed(int inputId);

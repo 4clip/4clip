@@ -439,25 +439,6 @@ void ObsEngine::publishStats()
     emit outputStatsUpdated(output);
 }
 
-void ObsEngine::publishMedia()
-{
-    for (const ObsMediaMonitor::Report &report : m_obs->media.poll(m_obs->scenes.mediaSources()))
-        emit mediaStatusChanged(report.input, report.positionMs, report.durationMs, int(report.state));
-    publishSignals();
-}
-
-void ObsEngine::mediaCommand(InputId input, MediaCommand command)
-{
-    if (obs_source_t *source = m_obs->scenes.mediaSource(input))
-        ObsMediaMonitor::command(source, command);
-}
-
-void ObsEngine::seekMedia(InputId input, int positionMs)
-{
-    if (obs_source_t *source = m_obs->scenes.mediaSource(input))
-        ObsMediaMonitor::seek(source, positionMs);
-}
-
 void ObsEngine::publishThumbnails()
 {
     const auto sourceFor = [this](int key) {

@@ -128,6 +128,7 @@ qt_add_qml_module(takeui
         qml/StreamSrtFields.qml
         qml/StreamUrlFields.qml
         qml/StreamRetryChoice.qml
+        qml/DraftMediaControls.qml
         qml/DraftPreview.qml
         qml/InputKindRail.qml
         qml/AddInputDialog.qml
@@ -402,6 +403,8 @@ qt_add_qml_module(takeui
         src/core/Trigger.h
         src/core/VideoFormats.cpp
         src/core/VideoFormats.h
+        src/core/VideoLoop.cpp
+        src/core/VideoLoop.h
         src/core/VideoProcessing.cpp
         src/core/VideoProcessing.h
         src/core/GridReorder.cpp
@@ -496,6 +499,8 @@ qt_add_qml_module(takeui
         src/core/Logging.cpp
         src/core/MediaItem.cpp
         src/core/MediaItem.h
+        src/core/MediaTime.cpp
+        src/core/MediaTime.h
         src/core/SequenceCursor.cpp
         src/core/SequenceCursor.h
         src/core/SignalTracker.cpp
@@ -621,6 +626,8 @@ qt_add_qml_module(takeui
         src/controllers/BrowserController.h
         src/controllers/BrowserInteractionController.cpp
         src/controllers/BrowserInteractionController.h
+        src/controllers/DraftMediaTransport.cpp
+        src/controllers/DraftMediaTransport.h
         src/controllers/DraftPreviewController.cpp
         src/controllers/DraftPreviewController.h
         src/controllers/EngineOutputSync.cpp
@@ -1078,6 +1085,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsDraftPreview.cpp
         src/obs/ObsEncoders.cpp
         src/obs/ObsEngine.cpp
+        src/obs/ObsEngineMedia.cpp
         src/obs/ObsEngineAudio.cpp
         src/obs/ObsEngineBrowser.cpp
         src/obs/ObsEngineSignals.cpp

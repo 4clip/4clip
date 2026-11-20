@@ -1,5 +1,6 @@
 #pragma once
 
+#include "DraftMediaTransport.h"
 #include "DraftPreview.h"
 #include "Engine.h"
 
@@ -24,7 +25,9 @@ class InputModel;
 //     prévia, a fonte anterior é solta e o motor não cria outra (o aviso vai em `problem`);
 //   - aparelho já em uso: uma câmera que já é input do projeto não abre segunda sessão; a
 //     prévia mostra a miniatura daquele input (Sharing, `sharedInput`);
-//   - limpeza garantida: clear e o destrutor soltam a fonte (a câmera desliga).
+//   - limpeza garantida: clear e o destrutor soltam a fonte (a câmera desliga);
+//   - controles do vídeo (AddVideo): `media` (DraftMediaTransport) age só na mídia do
+//     rascunho, nunca num input do projeto; este controlador diz a ela o que está no motor.
 class DraftPreviewController : public QObject
 {
     Q_OBJECT
@@ -41,6 +44,8 @@ class DraftPreviewController : public QObject
     Q_PROPERTY(QString sharedName READ sharedName NOTIFY statusChanged)
     // O rascunho tem linha do tempo (vídeo): o diálogo mostra os controles de reprodução.
     Q_PROPERTY(bool timeline READ timeline NOTIFY statusChanged)
+    // Controles do vídeo do rascunho (tocar/pausar, voltar ao início, posição).
+    Q_PROPERTY(take::DraftMediaTransport *media READ media CONSTANT)
     // Stream: valor de InputSignal da prévia (conectando, recebendo, sem sinal); None nos outros.
     Q_PROPERTY(int signalState READ signalState NOTIFY signalStateChanged)
 
@@ -72,6 +77,7 @@ public:
     QString sharedName() const;
     bool timeline() const;
     int signalState() const { return m_signal; }
+    DraftMediaTransport *media() const { return m_media; }
 
     // Rascunho no formato do InputDraft (o mesmo de App.inputLibrary.add).
     Q_INVOKABLE void show(const QVariantMap &draft);
@@ -119,6 +125,7 @@ private:
     std::optional<Input> m_onEngine; // a fonte que o motor mostra agora
     State m_state;
     int m_signal = InputSignal::None;
+    DraftMediaTransport *m_media = nullptr; // filho
 };
 
 } // namespace take

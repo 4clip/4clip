@@ -45,6 +45,8 @@ Item {
         property string iconPath
         property string glyph
         property bool active: false
+        // Botão de liga/desliga (↻): o leitor de tela anuncia o estado (`active`) junto do nome.
+        property bool toggle: false
         property string accessibleName
         signal activated
 
@@ -56,6 +58,8 @@ Item {
         opacity: enabled ? 1.0 : 0.4
         Accessible.role: Accessible.Button
         Accessible.name: accessibleName
+        Accessible.checkable: toggle
+        Accessible.checked: toggle && active
         Accessible.onPressAction: button.activated()
 
         Shape {
@@ -175,13 +179,16 @@ Item {
             accessibleName: root.status.stepping ? qsTr("Próximo item") : qsTr("Ir para o fim")
             onActivated: App.media.next(root.inputId)
         }
-        // Etapa futura: ligar e desligar a repetição sem recriar a fonte (precisa do motor
-        // atualizar "looping" da fonte de mídia). Por ora só mostra o estado da configuração.
+        // Vídeo: liga e desliga a repetição na mesma fonte (no ar, o vídeo segue de onde está;
+        // vale também sob o preview, pois é configuração do input). Lista: só mostra o estado,
+        // porque a repetição da sequência só muda ao refazer a fonte (pelas propriedades).
         IconButton {
             glyph: "↻"
             active: root.status.looping === true
-            enabled: false
-            accessibleName: root.status.looping ? qsTr("Repetição ligada") : qsTr("Repetição desligada")
+            toggle: true
+            enabled: root.status.loopable === true
+            accessibleName: qsTr("Repetir")
+            onActivated: App.media.toggleLoop(root.inputId)
         }
 
         TimeText {

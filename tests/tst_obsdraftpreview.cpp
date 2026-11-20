@@ -115,6 +115,41 @@ private:
         return last;
     }
 
+    // Espera o motor informar a mídia da prévia (DraftThumbnailKey) no estado `wanted`.
+    bool waitForDraftMedia(MediaState wanted)
+    {
+        bool found = false;
+        const QMetaObject::Connection connection =
+            connect(engine.get(), &Engine::mediaStatusChanged, this, [&](int input, int, int, int state) {
+                found = found || (input == DraftThumbnailKey && MediaState(state) == wanted);
+            });
+        QElapsedTimer clock;
+        clock.start();
+        while (!found && clock.elapsed() < FrameTimeoutMs)
+            QTest::qWait(50);
+        disconnect(connection);
+        return found;
+    }
+
+    // Espera um aviso da prévia pausada perto do início (depois de seekMedia 0).
+    bool waitForDraftPausedNearStart()
+    {
+        constexpr int NearStartMs = 300;
+        bool found = false;
+        const QMetaObject::Connection connection = connect(
+            engine.get(), &Engine::mediaStatusChanged, this, [&](int input, int positionMs, int, int state) {
+                found = found
+                        || (input == DraftThumbnailKey && MediaState(state) == MediaState::Paused
+                            && positionMs < NearStartMs);
+            });
+        QElapsedTimer clock;
+        clock.start();
+        while (!found && clock.elapsed() < FrameTimeoutMs)
+            QTest::qWait(50);
+        disconnect(connection);
+        return found;
+    }
+
     static bool isBlue(QColor color) { return color.blue() > 150 && color.red() < 80; }
     static bool isRed(QColor color) { return color.red() > 150 && color.blue() < 80; }
     static bool isBlack(QColor color) { return color.red() < 20 && color.green() < 20 && color.blue() < 20; }
@@ -178,6 +213,29 @@ private slots:
         QVERIFY2(isBlue(draft), qPrintable(draft.name()));
         const QColor program = waitForCenter(ProgramThumbnailKey, isRed);
         QVERIFY2(isRed(program), qPrintable(program.name()));
+    }
+
+    // Controles do vídeo do AddVideo: agem na mídia da prévia, que fica "showing" sem ficar
+    // ativa; o program não muda. Voltar ao início com o vídeo pausado (DraftMediaTransport::
+    // restart) leva a posição ao começo e o deixa pausado. Ao soltar a prévia, o motor avisa
+    // "sem mídia".
+    void videoDraftPausesAndRestartsOnlyThePreview()
+    {
+        engine->setDraftPreview(videoInput(blueVideo()));
+        QVERIFY(waitForDraftMedia(MediaState::Playing));
+        QTest::qWait(700); // sai do começo, para o "voltar" ter o que mostrar
+        engine->mediaCommand(DraftThumbnailKey, MediaCommand::PlayPause);
+        QVERIFY(waitForDraftMedia(MediaState::Paused));
+        engine->seekMedia(DraftThumbnailKey, 0);
+        QVERIFY2(waitForDraftPausedNearStart(), "a prévia não voltou ao início pausada");
+        engine->mediaCommand(DraftThumbnailKey, MediaCommand::PlayPause);
+        QVERIFY(waitForDraftMedia(MediaState::Playing));
+        const QColor program = waitForCenter(ProgramThumbnailKey, isRed);
+        QVERIFY2(isRed(program), qPrintable(program.name()));
+
+        engine->clearDraftPreview();
+        QVERIFY(waitForDraftMedia(MediaState::None));
+        engine->mediaCommand(DraftThumbnailKey, MediaCommand::PlayPause); // sem prévia: nada
     }
 
     void listDraftPlaysItsVideoItem()

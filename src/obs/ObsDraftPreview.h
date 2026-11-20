@@ -35,6 +35,9 @@ public:
 
     // Cena da prévia (sem transferir posse) ou nullptr sem rascunho.
     obs_source_t *source() const;
+    // Mídia controlável do rascunho (vídeo; na Lista, a do item atual), sem transferir posse;
+    // nullptr sem rascunho ou sem mídia. Os comandos de tocar/pausar agem só nela.
+    obs_source_t *mediaSource() const;
     // Fonte do rascunho com contador de sinal (Stream), sem transferir posse; nullptr se não tem.
     obs_source_t *probedSource() const;
 

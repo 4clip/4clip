@@ -69,6 +69,10 @@ public:
     // nullptr se ele não tem. E os inputs que têm uma, com a fonte.
     obs_source_t *mediaSource(InputId input) const;
     std::vector<std::pair<InputId, obs_source_t *>> mediaSources() const;
+    // "Repetir" do input Vídeo na própria fonte (ffmpeg_source "looping"): o update só desse
+    // campo não reabre o arquivo, então o vídeo segue de onde está. Lista e Slides: nada (cada
+    // item tem a própria fonte, sempre sem repetir; a repetição é do ObsSequencePlayer).
+    void setMediaLooping(InputId input, bool looping);
 
     // Fontes com contador de sinal (inputs Stream), sem transferir posse.
     std::vector<std::pair<InputId, obs_source_t *>> probedSources() const;

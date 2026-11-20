@@ -2,9 +2,11 @@
 #include "FakeEngine.h"
 #include "InputModel.h"
 #include "InputsController.h"
+#include "MediaController.h"
 #include "OverlayController.h"
 #include "SwitcherController.h"
 
+#include <QDir>
 #include <QSignalSpy>
 #include <QTemporaryFile>
 #include <QTest>
@@ -118,6 +120,54 @@ private slots:
         draft.insert(QStringLiteral("settings"), QVariantMap{{QStringLiteral("device"), QStringLiteral("cam-2")}});
         QVERIFY(library->update(1, draft));
         QCOMPARE(engine->updatedInputs, QList<InputId>{1});
+    }
+
+    // Vídeo com arquivo de verdade (a validação pede que exista), repetição desligada.
+    int addVideo(QTemporaryFile &file)
+    {
+        file.setFileTemplate(QDir::tempPath() + QStringLiteral("/take-XXXXXX.mp4"));
+        if (!file.open())
+            return NoInput;
+        return library->add({{QStringLiteral("kind"), int(InputKind::Video)},
+                             {QStringLiteral("name"), QStringLiteral("Abertura")},
+                             {QStringLiteral("settings"),
+                              QVariantMap{{QStringLiteral("file"), file.fileName()}, {QStringLiteral("loop"), false}}}});
+    }
+
+    // Painel de propriedades aberto, ↻ da barra de mídia ligado, painel salvo (só o nome
+    // mudou): a repetição do ↻ fica e a fonte no ar não é recriada.
+    void savingPropertiesKeepsTheLoopChangedByTheMediaBar()
+    {
+        QTemporaryFile file;
+        const int id = addVideo(file);
+        QVERIFY(id != NoInput);
+        MediaController media(engine, inputs);
+        QVariantMap draft = library->draftFor(id); // o painel abre
+        media.toggleLoop(id);                      // ↻ na barra
+        draft.insert(QStringLiteral("name"), QStringLiteral("Abertura do evento"));
+
+        QVERIFY(library->update(id, draft));
+        QVERIFY(inputs->find(id)->settings.value(QStringLiteral("loop")).toBool());
+        QCOMPARE(inputs->find(id)->name, QStringLiteral("Abertura do evento"));
+        QVERIFY(engine->updatedInputs.isEmpty());
+        QCOMPARE(engine->loopingCalls, (QList<QPair<InputId, bool>>{{id, true}}));
+    }
+
+    // "Repetir" mudado no painel: vale, e vai ao motor na mesma fonte (sem recriar).
+    void loopChangedInPropertiesUpdatesTheSourceInPlace()
+    {
+        QTemporaryFile file;
+        const int id = addVideo(file);
+        QVERIFY(id != NoInput);
+        QVariantMap draft = library->draftFor(id);
+        QVariantMap settings = draft.value(QStringLiteral("settings")).toMap();
+        settings.insert(QStringLiteral("loop"), true);
+        draft.insert(QStringLiteral("settings"), settings);
+
+        QVERIFY(library->update(id, draft));
+        QVERIFY(inputs->find(id)->settings.value(QStringLiteral("loop")).toBool());
+        QVERIFY(engine->updatedInputs.isEmpty());
+        QCOMPARE(engine->loopingCalls, (QList<QPair<InputId, bool>>{{id, true}}));
     }
 
     void duplicateCopiesWithNewIdAndName()

@@ -80,6 +80,9 @@ public:
     Q_INVOKABLE QString label(int inputId) const;
     // Só o modelo; o ♪ do cartão passa pelo InputsController::toggleMute, que leva ao motor.
     void toggleMute(int inputId);
+    // Uma configuração (Input::settings[key]) sem refazer o resto: avisa só SettingsRole. Quem
+    // chama leva ao motor (ex.: MediaController::toggleLoop). False se o id não existe.
+    bool setSetting(InputId id, const QString &key, const QVariant &value);
 
 signals:
     void countChanged();

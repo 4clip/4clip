@@ -98,7 +98,7 @@ private:
     static QString presetName(const QString &key);
     static bool affectsSource(const Input &before, const Input &after);
     static int firstFreePort(int from, const QList<Input> &inputs);
-    void applyTabs(const Input &before, const Input &after);
+    void applyInPlace(const Input &before, const Input &after);
     void forgetReferencesTo(InputId removed);
     void setLastError(const QString &error);
 

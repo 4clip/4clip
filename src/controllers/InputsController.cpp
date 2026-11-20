@@ -18,6 +18,7 @@
 
 #include <QHash>
 #include "SwitcherController.h"
+#include "VideoLoop.h"
 
 namespace take {
 
@@ -88,7 +89,8 @@ int InputsController::add(const QVariantMap &draft)
     return input.id;
 }
 
-// O painel guarda o rascunho de quando abriu: o mudo (♪ do cartão) não vem dele.
+// O painel guarda o rascunho de quando abriu: o mudo (♪ do cartão) não vem dele, e a repetição
+// do Vídeo só vem dele se o operador mexeu nela no painel (o ↻ da barra pode ter mudado depois).
 bool InputsController::update(int inputId, const QVariantMap &draft)
 {
     const Input *current = m_inputs->find(inputId);
@@ -102,18 +104,19 @@ bool InputsController::update(int inputId, const QVariantMap &draft)
     if (input.kind == InputKind::Plugin)
         input.settings = current->settings;
     input.muted = current->muted; // só o ♪ do cartão muda o mudo (toggleMute), nunca o rascunho
+    VideoLoop::keepCurrent(input, *current, draft);
     keepSecret(input, *current, draft);
     if (!accept(input, draft))
         return false;
 
     const Input before = *current;
     m_inputs->replace(input);
-    // Nome, abas da grade e abas das propriedades não recriam a fonte (uma câmera no ar
-    // não pisca); só a configuração da fonte e o texto recriam.
+    // Nome, abas da grade, abas das propriedades e a repetição do Vídeo não recriam a fonte
+    // (uma câmera no ar não pisca); só a configuração da fonte e o texto recriam.
     if (affectsSource(before, input))
         m_engine->updateInput(input);
     else
-        applyTabs(before, input);
+        applyInPlace(before, input);
     return true;
 }
 
@@ -189,7 +192,11 @@ void InputsController::toggleMute(int inputId)
 QVariantMap InputsController::draftFor(int inputId) const
 {
     const Input *input = m_inputs->find(inputId);
-    return input ? InputDraft::fromInput(*input) : QVariantMap();
+    if (!input)
+        return {};
+    QVariantMap draft = InputDraft::fromInput(*input);
+    VideoLoop::markOpened(draft, *input);
+    return draft;
 }
 
 QVariantMap InputsController::newDraft(int kind) const
@@ -259,16 +266,20 @@ bool InputsController::hasAudio(int kind) const
     return InputKind::hasAudio(static_cast<InputKind::Value>(kind));
 }
 
-// "Permitir interação" do Navegador não recria a página (BrowserSource::engineSettings).
+// "Permitir interação" do Navegador não recria a página (BrowserSource::engineSettings), nem a
+// repetição do Vídeo (VideoLoop::sourceSettings).
 bool InputsController::affectsSource(const Input &before, const Input &after)
 {
-    return BrowserSource::engineSettings(before.settings) != BrowserSource::engineSettings(after.settings)
+    return BrowserSource::engineSettings(VideoLoop::sourceSettings(before))
+            != BrowserSource::engineSettings(VideoLoop::sourceSettings(after))
         || before.secret != after.secret
         || before.slide.title != after.slide.title || before.slide.body != after.slide.body;
 }
 
-void InputsController::applyTabs(const Input &before, const Input &after)
+void InputsController::applyInPlace(const Input &before, const Input &after)
 {
+    if (VideoLoop::changed(before, after))
+        m_engine->setMediaLooping(after.id, VideoLoop::of(after));
     if (before.image != after.image)
         m_engine->setInputImage(after.id, after.image);
     if (before.placement != after.placement)

@@ -111,6 +111,7 @@ take_add_test(tst_tourcontroller)
 take_add_test(tst_onboardingcontroller)
 take_add_test(tst_performancetest)
 take_add_test(tst_draftpreview)
+take_add_test(tst_draftmedia)
 take_add_test(tst_sigv4)
 take_add_test(tst_s3config)
 take_add_test(tst_s3upload)
@@ -193,6 +194,17 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obsdraftpreview)
     add_test(NAME tst_obsdraftpreview COMMAND tst_obsdraftpreview)
     set_tests_properties(tst_obsdraftpreview PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Mídia de um input Vídeo no ar (Repetir na mesma fonte), com o mesmo vídeo curto.
+    qt_add_executable(tst_obsmedia MACOSX_BUNDLE tst_obsmedia.cpp)
+    target_link_libraries(tst_obsmedia PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsmedia)
+    target_compile_definitions(tst_obsmedia PRIVATE
+        TAKE_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
+    take_bundle_libobs(tst_obsmedia)
+    add_test(NAME tst_obsmedia COMMAND tst_obsmedia)
+    set_tests_properties(tst_obsmedia PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Input Stream (SRT) com a libobs de verdade, só em 127.0.0.1: o program sai por uma

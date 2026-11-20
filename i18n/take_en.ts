@@ -2569,80 +2569,94 @@
     </message>
 </context>
 <context>
+    <name>DraftMediaControls</name>
+    <message>
+        <location filename="../qml/DraftMediaControls.qml" line="21"/>
+        <source>Pausar</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftMediaControls.qml" line="21"/>
+        <source>Tocar no preview</source>
+        <translation>Play in preview</translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftMediaControls.qml" line="26"/>
+        <source>Voltar ao início</source>
+        <translation>Back to start</translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftMediaControls.qml" line="40"/>
+        <source>/ %1</source>
+        <extracomment>Duração do vídeo, logo depois do tempo tocado: &quot;0:07 / 0:18&quot;.</extracomment>
+        <translation>/ %1</translation>
+    </message>
+</context>
+<context>
     <name>DraftPreview</name>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="38"/>
+        <location filename="../qml/DraftPreview.qml" line="37"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="38"/>
+        <location filename="../qml/DraftPreview.qml" line="37"/>
         <source>PREVIEW AO VIVO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="71"/>
+        <location filename="../qml/DraftPreview.qml" line="70"/>
         <source>Sem sinal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="73"/>
+        <location filename="../qml/DraftPreview.qml" line="72"/>
         <source>Recebendo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="74"/>
+        <location filename="../qml/DraftPreview.qml" line="73"/>
         <source>Só aqui, não vai ao ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="110"/>
+        <location filename="../qml/DraftPreview.qml" line="109"/>
         <source>Página da prévia</source>
         <translation>Preview page</translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="125"/>
+        <location filename="../qml/DraftPreview.qml" line="124"/>
         <source>CLIQUE PARA INTERAGIR</source>
         <translation>CLICK TO INTERACT</translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="138"/>
+        <location filename="../qml/DraftPreview.qml" line="147"/>
         <source>Sem imagem do input %1 agora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="139"/>
+        <location filename="../qml/DraftPreview.qml" line="148"/>
         <source>Preparando a prévia…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="141"/>
+        <location filename="../qml/DraftPreview.qml" line="150"/>
         <source>A prévia aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="142"/>
+        <location filename="../qml/DraftPreview.qml" line="151"/>
         <source>Escolha a fonte ao lado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="154"/>
+        <location filename="../qml/DraftPreview.qml" line="163"/>
         <source>Esta fonte já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera ou a porta de novo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="166"/>
+        <location filename="../qml/DraftPreview.qml" line="175"/>
         <source>A porta escolhida está em uso por outro programa. Feche-o ou escolha outra porta.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/DraftPreview.qml" line="182"/>
-        <source>Pausar</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/DraftPreview.qml" line="186"/>
-        <source>Voltar ao ponto de entrada</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4237,63 +4251,58 @@
 <context>
     <name>MediaTransport</name>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="112"/>
+        <location filename="../qml/MediaTransport.qml" line="116"/>
         <source>Posição da mídia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="163"/>
+        <location filename="../qml/MediaTransport.qml" line="167"/>
         <source>Item anterior ou recomeçar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="163"/>
+        <location filename="../qml/MediaTransport.qml" line="167"/>
         <source>Recomeçar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="169"/>
+        <location filename="../qml/MediaTransport.qml" line="173"/>
         <source>Pausar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="169"/>
+        <location filename="../qml/MediaTransport.qml" line="173"/>
         <source>Tocar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="175"/>
+        <location filename="../qml/MediaTransport.qml" line="179"/>
         <source>Próximo item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="175"/>
+        <location filename="../qml/MediaTransport.qml" line="179"/>
         <source>Ir para o fim</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="184"/>
-        <source>Repetição ligada</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/MediaTransport.qml" line="190"/>
+        <source>Repetir</source>
+        <translation>Repeat</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="184"/>
-        <source>Repetição desligada</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/MediaTransport.qml" line="196"/>
-        <location filename="../qml/MediaTransport.qml" line="214"/>
+        <location filename="../qml/MediaTransport.qml" line="203"/>
+        <location filename="../qml/MediaTransport.qml" line="221"/>
         <source>%1 / %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="208"/>
+        <location filename="../qml/MediaTransport.qml" line="215"/>
         <source>Página anterior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="222"/>
+        <location filename="../qml/MediaTransport.qml" line="229"/>
         <source>Próxima página</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12078,12 +12087,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="395"/>
+        <location filename="../src/engine/Engine.h" line="405"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="408"/>
+        <location filename="../src/engine/Engine.h" line="418"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12192,47 +12201,47 @@
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="66"/>
+        <location filename="../src/controllers/InputsController.cpp" line="67"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="67"/>
+        <location filename="../src/controllers/InputsController.cpp" line="68"/>
         <source>PiP canto direito alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="68"/>
+        <location filename="../src/controllers/InputsController.cpp" line="69"/>
         <source>PiP canto esquerdo alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="69"/>
+        <location filename="../src/controllers/InputsController.cpp" line="70"/>
         <source>PiP canto direito baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="70"/>
+        <location filename="../src/controllers/InputsController.cpp" line="71"/>
         <source>PiP canto esquerdo baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="71"/>
+        <location filename="../src/controllers/InputsController.cpp" line="72"/>
         <source>Metade esquerda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="72"/>
+        <location filename="../src/controllers/InputsController.cpp" line="73"/>
         <source>Metade direita</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="127"/>
+        <location filename="../src/controllers/InputsController.cpp" line="130"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="302"/>
+        <location filename="../src/controllers/InputsController.cpp" line="313"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>

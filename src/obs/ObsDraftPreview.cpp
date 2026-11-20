@@ -84,6 +84,11 @@ obs_source_t *ObsDraftPreview::source() const
     return m_showing ? m_scenes.sceneSource(DraftId) : nullptr;
 }
 
+obs_source_t *ObsDraftPreview::mediaSource() const
+{
+    return m_showing ? m_scenes.mediaSource(DraftId) : nullptr;
+}
+
 obs_source_t *ObsDraftPreview::probedSource() const
 {
     if (!m_showing)

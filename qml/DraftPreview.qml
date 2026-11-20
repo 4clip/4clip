@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Shapes
 
 // Prévia ao vivo do diálogo "Adicionar input" (mockups Add*.dc.html, coluna da direita): o
 // quadro que o motor faz do rascunho (App.draftPreview, VideoTarget.Draft), fora do ar. Uma
@@ -130,6 +129,16 @@ ColumnLayout {
             }
         }
 
+        // Posição do vídeo do rascunho (AddVideo): faixa fina na base do quadro.
+        Rectangle {
+            visible: App.draftPreview.media.ready
+            anchors.left: frame.left
+            anchors.bottom: frame.bottom
+            width: frame.width * App.draftPreview.media.progress
+            height: 3
+            color: Theme.accent
+        }
+
         Text {
             visible: !(root.live && frame.hasImage)
             anchors.centerIn: parent
@@ -170,52 +179,9 @@ ColumnLayout {
         wrapMode: Text.WordWrap
     }
 
-    // Controles do vídeo (AddVideo.dc.html). TODO(etapa 3): tocar/pausar e voltar ao ponto de
-    // entrada do vídeo do rascunho, com a regra no DraftPreviewController; hoje ele toca em
-    // loop e mudo, então os botões ficam desligados.
-    RowLayout {
+    // Controles do vídeo (AddVideo.dc.html): só no rascunho de vídeo com a prévia na tela.
+    DraftMediaControls {
         Layout.fillWidth: true
         visible: App.draftPreview.timeline && root.live
-        spacing: 8
-
-        IconButton {
-            accessibleName: qsTr("Pausar")
-            iconPath: "M7 5h4v14H7zM13 5h4v14h-4z"
-        }
-        IconButton {
-            accessibleName: qsTr("Voltar ao ponto de entrada")
-            iconPath: "M6 5v14h2V5zM18 5l-9 7 9 7z"
-        }
-        Item { Layout.fillWidth: true }
-    }
-
-    // Botão de ícone 36 × 36 no estilo do TButton; o desenho vem de um caminho SVG 24 × 24.
-    component IconButton: TButton {
-        id: button
-
-        property string iconPath
-        property string accessibleName
-
-        enabled: false
-        implicitWidth: 36
-        implicitHeight: 36
-        leftPadding: 0
-        rightPadding: 0
-        Accessible.name: accessibleName
-
-        Shape {
-            anchors.centerIn: parent
-            width: 24
-            height: 24
-            scale: 16 / 24
-            preferredRendererType: Shape.CurveRenderer
-
-            ShapePath {
-                strokeWidth: 0
-                strokeColor: "transparent"
-                fillColor: Theme.text
-                PathSvg { path: button.iconPath }
-            }
-        }
     }
 }

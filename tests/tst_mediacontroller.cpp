@@ -1,6 +1,7 @@
 #include "FakeEngine.h"
 #include "InputModel.h"
 #include "MediaController.h"
+#include "MediaTime.h"
 
 #include <QSignalSpy>
 #include <QTest>
@@ -186,10 +187,42 @@ private slots:
 
     void formatsHoursAndMinutes()
     {
-        QCOMPARE(MediaController::formatTime(-5), QStringLiteral("0:00"));
-        QCOMPARE(MediaController::formatTime(7999), QStringLiteral("0:07"));
-        QCOMPARE(MediaController::formatTime(754000), QStringLiteral("12:34"));
-        QCOMPARE(MediaController::formatTime(3723000), QStringLiteral("1:02:03"));
+        QCOMPARE(MediaTime::format(-5), QStringLiteral("0:00"));
+        QCOMPARE(MediaTime::format(7999), QStringLiteral("0:07"));
+        QCOMPARE(MediaTime::format(754000), QStringLiteral("12:34"));
+        QCOMPARE(MediaTime::format(3723000), QStringLiteral("1:02:03"));
+    }
+
+    // Repetir no ar: muda o "loop" do input e manda ao motor na mesma fonte, sem updateInput
+    // (que refaria a fonte e recomeçaria o vídeo).
+    void toggleLoopChangesTheVideoWithoutRecreatingIt()
+    {
+        QSignalSpy spy(media, &MediaController::changed);
+        QSignalSpy roles(inputs, &QAbstractItemModel::dataChanged);
+        media->toggleLoop(VideoId);
+        QCOMPARE(engine->loopingCalls, (QList<QPair<InputId, bool>>{{VideoId, false}}));
+        QVERIFY(!inputs->find(VideoId)->settings.value(QStringLiteral("loop")).toBool());
+        QVERIFY(!media->status(VideoId).value(QStringLiteral("looping")).toBool());
+        QCOMPARE(spy.size(), 1);
+        QVERIFY(engine->updatedInputs.isEmpty());
+        // Só o papel que mudou (quem ouve o modelo inteiro, como API e stingers, não reage).
+        QCOMPARE(roles.size(), 1);
+        QCOMPARE(roles.first().at(2).value<QList<int>>(), QList<int>{InputModel::SettingsRole});
+
+        media->toggleLoop(VideoId);
+        QCOMPARE(engine->loopingCalls.last(), qMakePair(VideoId, true));
+        QVERIFY(media->status(VideoId).value(QStringLiteral("looping")).toBool());
+    }
+
+    // Lista (repetição da sequência), outros tipos e ids desconhecidos: nada muda.
+    void toggleLoopIgnoresEverythingButVideo()
+    {
+        for (int id : {CameraId, ListId, SlidesId, 99, int(NoInput)})
+            media->toggleLoop(id);
+        QVERIFY(engine->loopingCalls.isEmpty());
+        QVERIFY(!inputs->find(ListId)->settings.contains(QStringLiteral("loop")));
+        QVERIFY(media->status(VideoId).value(QStringLiteral("loopable")).toBool());
+        QVERIFY(!media->status(ListId).value(QStringLiteral("loopable")).toBool());
     }
 
     void announcesChangesOfMediaInputs()

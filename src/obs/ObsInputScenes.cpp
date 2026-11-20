@@ -263,6 +263,17 @@ obs_source_t *ObsInputScenes::mediaSource(InputId input) const
     return nullptr;
 }
 
+void ObsInputScenes::setMediaLooping(InputId input, bool looping)
+{
+    const Entry *entry = find(input);
+    obs_source_t *media = entry && !entry->player ? mediaSource(input) : nullptr;
+    if (!media)
+        return;
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_bool(settings, "looping", looping);
+    obs_source_update(media, settings);
+}
+
 std::vector<std::pair<InputId, obs_source_t *>> ObsInputScenes::mediaSources() const
 {
     std::vector<std::pair<InputId, obs_source_t *>> result;

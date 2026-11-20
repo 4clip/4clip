@@ -27,6 +27,7 @@ DraftPreviewController::DraftPreviewController(Engine *engine, const InputModel 
     : QObject(parent)
     , m_engine(engine)
     , m_inputs(inputs)
+    , m_media(new DraftMediaTransport(engine, this))
 {
     Q_ASSERT(engine);
     m_debounce.setSingleShot(true);
@@ -151,6 +152,7 @@ void DraftPreviewController::pushToEngine()
     qCDebug(lcApp) << "Prévia do rascunho:" << InputKind::displayName(m_draft->kind);
     m_engine->setDraftPreview(*m_draft);
     m_onEngine = m_draft;
+    m_media->attach(); // a mídia da fonte anterior não vale para a nova
     setSignal(m_draft->kind == InputKind::Stream ? InputSignal::Connecting : InputSignal::None);
     setState(stateWith(Showing));
 }
@@ -161,6 +163,7 @@ void DraftPreviewController::dropEngineSource()
         return;
     m_onEngine.reset();
     setSignal(InputSignal::None);
+    m_media->detach();
     if (m_engine)
         m_engine->clearDraftPreview();
 }
@@ -184,6 +187,7 @@ void DraftPreviewController::setState(const State &state)
     if (m_state == state)
         return;
     m_state = state;
+    m_media->setShown(m_state.status == Showing && timeline());
     emit statusChanged();
 }
 

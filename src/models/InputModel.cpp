@@ -288,4 +288,15 @@ void InputModel::toggleMute(int inputId)
     emit dataChanged(changed, changed, {MutedRole});
 }
 
+bool InputModel::setSetting(InputId id, const QString &key, const QVariant &value)
+{
+    const int row = rowOf(id);
+    if (row < 0)
+        return false;
+    m_inputs[row].settings.insert(key, value);
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed, {SettingsRole});
+    return true;
+}
+
 } // namespace take

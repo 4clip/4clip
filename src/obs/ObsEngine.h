@@ -67,6 +67,7 @@ public:
     void browserFocus(const DisplayTarget &page, bool focused) override;
     void mediaCommand(InputId input, MediaCommand command) override;
     void seekMedia(InputId input, int positionMs) override;
+    void setMediaLooping(InputId input, bool looping) override;
     void setPreviewSource(InputId input) override;
     void setProgramSource(InputId input) override;
     void startTransition(const TransitionSpec &spec) override;
@@ -147,7 +148,10 @@ private:
     void createRecorder();
     void reportOutputState(void (Engine::*changed)(bool), bool active, const QString &error);
     void publishStats();
+    // Mídias dos inputs e do rascunho: ligadas em ObsEngineMedia.cpp.
     void publishMedia();
+    // Mídia de um input, ou da prévia do rascunho (DraftThumbnailKey); nullptr se não tem.
+    struct obs_source *mediaSourceOf(InputId input) const;
     // Sinal dos inputs Stream e do rascunho: ligado em ObsEngineSignals.cpp.
     void publishSignals();
     void publishThumbnails();

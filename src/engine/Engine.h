@@ -305,7 +305,9 @@ public:
     }
 
     // Mídia do input (vídeo, lista): tocar/pausar, recomeçar, parar e ir para um ponto. O estado
-    // real chega por mediaStatusChanged (também quando a mídia avança sozinha).
+    // real chega por mediaStatusChanged (também quando a mídia avança sozinha). `input` =
+    // DraftThumbnailKey age só na mídia da prévia do "Adicionar input" (setDraftPreview), nunca
+    // num input do projeto. Id sem mídia: nada acontece.
     virtual void mediaCommand(InputId input, MediaCommand command)
     {
         Q_UNUSED(input)
@@ -315,6 +317,14 @@ public:
     {
         Q_UNUSED(input)
         Q_UNUSED(positionMs)
+    }
+    // "Repetir" de um input Vídeo, na mesma fonte: o vídeo segue de onde está (no ar, não pisca
+    // nem recomeça); ligado, volta ao início ao chegar no fim; desligado, termina (Ended). Outros
+    // tipos: nada (a repetição da Lista é da sequência e só muda ao refazer a fonte).
+    virtual void setMediaLooping(InputId input, bool looping)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(looping)
     }
 
     // Dispositivos disponíveis para um tipo de input (câmeras, telas). Vazio se não se aplica.
@@ -512,7 +522,9 @@ signals:
     // index começa em 0; count = itens da sequência.
     void sequencePositionChanged(int input, int index, int count);
     // Posição e duração da mídia de um input, algumas vezes por segundo enquanto toca.
-    // state: valor de MediaState. Duração 0 = desconhecida (ao vivo, imagem).
+    // state: valor de MediaState. Duração 0 = desconhecida (ao vivo, imagem). `input` é
+    // DraftThumbnailKey para a mídia da prévia do "Adicionar input"; ao soltar a prévia (ou a
+    // mídia de um input sumir), um último aviso com MediaState::None.
     void mediaStatusChanged(int input, int positionMs, int durationMs, int state);
     // Sinal de um input que recebe pela rede (Stream), valor de InputSignal: Connecting ao criar
     // ou refazer a fonte, Live quando quadros (vídeo ou som) chegam, Lost quando param por alguns
