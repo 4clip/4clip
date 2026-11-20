@@ -19,7 +19,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="82"/>
+        <location filename="../qml/AboutDialog.qml" line="86"/>
+        <source>Licenças de terceiros</source>
+        <translation>Third-party licenses</translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutDialog.qml" line="93"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>

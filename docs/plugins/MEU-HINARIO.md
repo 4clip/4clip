@@ -257,8 +257,9 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
 
 ## Em aberto
 
-- Licença do `panel.html` dentro de um app GPL v2: o autor é o mesmo, então basta declarar a
-  licença da cópia (o Meu Hinário é MIT no `composer.json`).
+- Licença do `panel.html`: a cópia já sai declarada como MIT no `THIRD-PARTY-NOTICES.txt` do
+  pacote (`docs/ARCHITECTURE.md`, "Avisos de terceiros no pacote"). Falta preencher o titular
+  dos direitos e o ano em `resources/licenses/MIT-MeuHinario.txt` (marcador `[PREENCHER: ...]`).
 - Se a Bíblia entra neste plugin ou num segundo plugin do mesmo pacote.
 - Aparência de "parado": fundo da configuração ou transparente total (seguir o `panel.html`
   com `hidden: true` por padrão).

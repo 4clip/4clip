@@ -74,14 +74,26 @@ Popup {
             text: qsTr("Motor de vídeo: %1").arg(App.engineName)
         }
 
-        TButton {
-            id: closeButton
+        RowLayout {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 16
-            implicitHeight: 40
-            text: qsTr("Fechar")
-            onClicked: dialog.close()
-            Keys.onReturnPressed: dialog.close()
+            spacing: 8
+
+            // Abre o THIRD-PARTY-NOTICES.txt do pacote no app padrão do sistema. Sem o arquivo
+            // (build fora do macOS, que ainda não monta os avisos), fica desligado.
+            TButton {
+                implicitHeight: 40
+                text: qsTr("Licenças de terceiros")
+                enabled: ThirdPartyNotices.available
+                onClicked: Qt.openUrlExternally(ThirdPartyNotices.url)
+            }
+            TButton {
+                id: closeButton
+                implicitHeight: 40
+                text: qsTr("Fechar")
+                onClicked: dialog.close()
+                Keys.onReturnPressed: dialog.close()
+            }
         }
     }
 }

@@ -1447,6 +1447,10 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
 
 A libobs é GPL v2. Como o Take vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.
 
+> **Em revisão:** o pacote atual inclui componentes só GPL v3 (o FFmpeg do OBS e Qt HttpServer e
+> Qt NetworkAuth, estes também no build sem libobs); ver "Avisos de terceiros no pacote" abaixo.
+> A licença final do aplicativo depende do dono do projeto.
+
 Terceiros que o Take.app leva com a fonte de navegador (`TAKE_WITH_BROWSER`):
 
 - **obs-browser** (`obs-browser.plugin`, GPL v2), binário do OBS 33.0.1. Distribuir o binário
@@ -1457,6 +1461,47 @@ Terceiros que o Take.app leva com a fonte de navegador (`TAKE_WITH_BROWSER`):
   traz esse arquivo.
 - **panel.html** do Meu Hinário (MIT), já citado em `docs/plugins/MEU-HINARIO.md`.
 
-Pendência de distribuição (junto com a assinatura e a notarização): um arquivo de avisos de
-terceiros em `Contents/Resources` (CEF, Chromium, obs-browser, libobs, panel.html) e a oferta do
-código-fonte do obs-browser e da libobs. Nada disso entra no pacote hoje.
+### Avisos de terceiros no pacote
+
+O build monta `Contents/Resources/THIRD-PARTY-NOTICES.txt` no Take.app (só macOS por enquanto;
+`cmake/ThirdPartyNotices.cmake` chama `cmake/make-third-party-notices.sh`). Nada é baixado:
+
+- **Textos fixos versionados** em `resources/licenses/`, copiados dos arquivos que já estavam na
+  máquina: GPL v2 (`COPYING` do obs-studio), GPL v3, LGPL v3 e LGPL v2.1 (do FFmpeg do
+  Homebrew), Apache 2.0 (do OpenSSL), MPL 2.0 (do SRT), a licença BSD do Chromium (do
+  Qt WebEngine), o MIT do `panel.html` e o texto da oferta do código-fonte (`source-offer.txt`).
+- **O que muda com a versão**, lido no build: a licença do CEF (no `resources.pak` do framework
+  do OBS.app; o framework não tem LICENSE solto), as versões do OBS e do CEF (`Info.plist`), as
+  bibliotecas que o FFmpeg do OBS liga (linha de configuração gravada no `libavcodec`) e os
+  licença de cada módulo do Qt e os terceiros dentro dele (pacotes `*_Attribution_*` dos SBOMs
+  em `share/qt/sbom`, `cmake/qt-sbom-attributions.awk`). Os módulos vêm de
+  `TAKE_QT_NOTICE_MODULES` no `CMakeLists.txt`, ao lado dos `find_package` do Qt: módulo novo
+  entra nessa lista. Sem o SBOM de um repositório, ou sem a linha de configuração do FFmpeg, o
+  arquivo sai com um marcador `[PENDENTE: ...]` em vez de derrubar o build ou supor a licença.
+
+Seções: oferta do código-fonte, Qt, OpenSSL, Meu Hinário (`panel.html`), libobs e as
+bibliotecas que vão com ela (só com `TAKE_WITH_LIBOBS`), obs-browser, Chromium Embedded
+Framework e Chromium (só com `TAKE_WITH_LIBOBS` e `TAKE_WITH_BROWSER`) e os textos das
+licenças. Mudar as opções refaz o arquivo (carimbo `third-party-notices.options` no build).
+O ctest `bundle_has_third_party_notices` (`tests/check-third-party-notices.cmake`) confere o
+arquivo no pacote e as seções e textos esperados para as opções do build, lidas das propriedades
+`TAKE_NOTICES_*` que `take_add_third_party_notices` deixa no alvo `take`;
+`third_party_notices_script` roda o script nos casos que o build não cobre (Qt sem o SBOM de um
+repositório, libobs sem navegador, FFmpeg sem configuração); `tst_thirdpartynotices`, a busca do
+arquivo pelo app. O nome do arquivo só existe no CMake (`TAKE_THIRD_PARTY_NOTICES_NAME`), que o
+passa ao código na compilação. No Sobre, "Licenças de terceiros" abre o arquivo no app padrão do
+sistema (singleton QML `ThirdPartyNotices`, `src/app`); sem o arquivo, o botão fica desligado.
+
+Pendências antes de distribuir (marcadas no próprio arquivo):
+
+- `[PREENCHER ANTES DE DISTRIBUIR: contato para pedidos do código-fonte]` na oferta do
+  código-fonte, e o titular dos direitos no MIT do `panel.html` (`[PREENCHER: ...]`): os dois
+  dependem do dono do projeto.
+- `[PENDENTE: ...]` na seção do Chromium: a lista completa de avisos do Chromium ("credits")
+  não vem no OBS.app; sai do código-fonte do CEF da mesma versão.
+- O código-fonte do obs-browser 33.0.1 continua fora de `external/` (submódulo vazio): a oferta
+  só vale se ele for guardado junto com o da libobs e do FFmpeg do OBS.
+- Licenças além da GPL v2: o FFmpeg do OBS é compilado com `--enable-gpl --enable-version3`
+  (GPL v3), e Qt HttpServer e Qt NetworkAuth são GPL v3 (sem opção LGPL, conforme os SBOMs do
+  Qt). Como a libobs é "GPL v2 ou posterior", o pacote com tudo isso fica sob a GPL v3 na
+  prática; a frase do topo desta seção precisa ser revista pelo dono do projeto.

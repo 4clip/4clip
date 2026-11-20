@@ -30,6 +30,27 @@ take_add_test(tst_portinuse)
 # tst_portinuse ocupa a porta 9000 de verdade, e as portas sugeridas pulam porta ocupada.
 set_tests_properties(tst_inputsignals tst_portinuse tst_inputscontroller PROPERTIES RESOURCE_LOCK listener_ports)
 take_add_test(tst_languagecontroller)
+take_add_test(tst_thirdpartynotices)
+# THIRD-PARTY-NOTICES.txt dentro do Take.app, com as seções que o build escolheu (propriedades
+# que take_add_third_party_notices deixa no alvo take).
+if(APPLE)
+    add_test(NAME bundle_has_third_party_notices
+             COMMAND ${CMAKE_COMMAND}
+                     "-DNOTICES=$<TARGET_BUNDLE_CONTENT_DIR:take>/Resources/${TAKE_THIRD_PARTY_NOTICES_NAME}"
+                     "-DWITH_LIBOBS=$<TARGET_PROPERTY:take,TAKE_NOTICES_WITH_LIBOBS>"
+                     "-DWITH_BROWSER=$<TARGET_PROPERTY:take,TAKE_NOTICES_WITH_BROWSER>"
+                     -P "${CMAKE_CURRENT_SOURCE_DIR}/check-third-party-notices.cmake")
+    # O script sozinho, nos casos que o build da máquina não cobre: Qt sem o SBOM de um
+    # repositório, libobs sem navegador e FFmpeg sem a linha de configuração.
+    add_test(NAME third_party_notices_script
+             COMMAND ${CMAKE_COMMAND}
+                     "-DSCRIPT=${PROJECT_SOURCE_DIR}/cmake/make-third-party-notices.sh"
+                     "-DLICENSES=${PROJECT_SOURCE_DIR}/resources/licenses"
+                     "-DQT_SBOM=$<TARGET_PROPERTY:take,TAKE_NOTICES_QT_SBOM>"
+                     "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/third_party_notices_script"
+                     "-DCHECK=${CMAKE_CURRENT_SOURCE_DIR}/check-third-party-notices.cmake"
+                     -P "${CMAKE_CURRENT_SOURCE_DIR}/check-third-party-notices-script.cmake")
+endif()
 take_add_test(tst_translationcontexts)
 take_add_test(tst_sequencecursor)
 take_add_test(tst_slidedeck)

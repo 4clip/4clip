@@ -25,6 +25,20 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Network WebSockets HttpServer)
 find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent NetworkAuth)
 # Saídas físicas dos buses e dos fones (QAudioSink, src/platform/QtAudioSink).
 find_package(Qt6 6.8 REQUIRED COMPONENTS Multimedia)
+# Módulos do Qt que vão no pacote, por repositório do Qt ("repo:Módulo…"): a licença de cada um e
+# os terceiros dentro dele saem do SBOM do repositório no THIRD-PARTY-NOTICES.txt
+# (cmake/ThirdPartyNotices.cmake). Ao acrescentar um find_package(Qt6 ...) aqui ou mais abaixo
+# (RemoteObjects), acrescente o módulo nesta lista. Svg: o plugin de imagem SVG do Qt Quick.
+set(TAKE_QT_NOTICE_MODULES
+    "qtbase:Core Gui Network Concurrent"
+    "qtdeclarative:Qml Quick QuickControls2"
+    "qtsvg:Svg"
+    "qtpdf:Pdf"
+    "qtmultimedia:Multimedia"
+    "qtwebsockets:WebSockets"
+    "qthttpserver:HttpServer"
+    "qtnetworkauth:NetworkAuth"
+    "qtremoteobjects:RemoteObjects")
 # Identidade do Take como app desktop no Google (Drive). Vazio: o Drive aparece desligado, a não
 # ser que as variáveis de ambiente de mesmo nome existam ao rodar.
 set(TAKE_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
@@ -785,6 +799,8 @@ qt_add_qml_module(takeui
         src/app/OpenUrlEventFilter.h
         src/app/ShortcutKeyFilter.cpp
         src/app/ShortcutKeyFilter.h
+        src/app/ThirdPartyNotices.cpp
+        src/app/ThirdPartyNotices.h
         src/app/LanguageController.cpp
         src/app/LanguageController.h
         src/app/PluginEventBridge.cpp
@@ -1025,6 +1041,7 @@ add_subdirectory(plugins/meuhinario)
 
 # Plugins instaláveis (docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis"): pacote
 # .takeplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
+# Módulo também listado em TAKE_QT_NOTICE_MODULES (avisos de terceiros).
 find_package(Qt6 6.8 REQUIRED COMPONENTS RemoteObjects)
 if(APPLE AND NOT OPENSSL_ROOT_DIR AND EXISTS /opt/homebrew/opt/openssl@3)
     set(OPENSSL_ROOT_DIR /opt/homebrew/opt/openssl@3)
@@ -1203,6 +1220,11 @@ if(APPLE)
 elseif(WIN32)
     target_sources(take PRIVATE resources/Take.rc)
 endif()
+# Avisos de terceiros (licenças e oferta do código-fonte) em Contents/Resources.
+include(cmake/ThirdPartyNotices.cmake)
+take_add_third_party_notices(take)
+take_third_party_notices_name_for(takeui)
+
 qt_add_resources(take "branding"
     PREFIX "/branding"
     BASE resources
