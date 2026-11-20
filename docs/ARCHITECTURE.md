@@ -153,7 +153,14 @@ sozinhos; abrir outro preset zera as marcas.
 
 Configurações › Geral guarda no QSettings do computador o que não é do projeto:
 
-- Idioma: `LanguageController` (só os idiomas que têm tradução embutida).
+- Idioma: `LanguageController` (só os idiomas que têm tradução embutida). Texto traduzido fora
+  de uma classe com `Q_OBJECT` (funções livres em `namespace take::X`, structs simples) usa um
+  `struct Text { Q_DECLARE_TR_FUNCTIONS(X) };` local e chama `Text::tr(...)`: o contexto fica
+  igual no lupdate e ao rodar. Nunca um `tr()` livre que chama `QCoreApplication::translate`,
+  porque o lupdate grava `take::X` e o programa procura `X` (o inglês não aparece).
+  `tst_translationcontexts` carrega o `i18n/take_en.ts` de verdade e confere; também varre
+  `src/` e `plugins/` atrás de `tr()` livre. O `lrelease` roda com `-nounfinished`: a sugestão
+  que o lupdate copia de texto igual em outra tela fica no .ts para revisar, mas não vai ao ar.
 - Tema: Escuro, Claro ou Do sistema, em `ThemePreference` (dentro do `AppPreferencesController`,
   `App.preferences.theme`; chave `preferences/theme`, gravada por nome). `light` diz qual paleta
   vale agora; no "Do sistema" ela segue a porta `SystemColorScheme` (src/platform; no app lê o

@@ -29,6 +29,7 @@ take_add_test(tst_portinuse)
 # tst_portinuse ocupa a porta 9000 de verdade, e as portas sugeridas pulam porta ocupada.
 set_tests_properties(tst_inputsignals tst_portinuse tst_inputscontroller PROPERTIES RESOURCE_LOCK listener_ports)
 take_add_test(tst_languagecontroller)
+take_add_test(tst_translationcontexts)
 take_add_test(tst_sequencecursor)
 take_add_test(tst_slidedeck)
 take_add_test(tst_propertytabs)
@@ -129,6 +130,22 @@ qt_add_resources(tst_languagecontroller "test_translations"
     PREFIX "/test-i18n"
     FILES ${take_test_qm_files}
 )
+
+# O take_en de verdade (o mesmo .ts do app) em :/app-i18n, para tst_translationcontexts conferir
+# que o contexto gravado pelo lupdate é o que o tr() procura ao rodar.
+qt_add_lrelease(tst_translationcontexts
+    TS_FILES ${PROJECT_SOURCE_DIR}/i18n/take_en.ts
+    QM_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/app-i18n
+    QM_FILES_OUTPUT_VARIABLE take_app_qm_files
+    OPTIONS ${TAKE_LRELEASE_OPTIONS}
+)
+set_source_files_properties(${take_app_qm_files} PROPERTIES QT_RESOURCE_ALIAS take_en.qm)
+qt_add_resources(tst_translationcontexts "app_translations"
+    PREFIX "/app-i18n"
+    FILES ${take_app_qm_files}
+)
+# A guarda contra tr() livre lê os fontes de src/ e plugins/; o caso das sugestões lê o .ts.
+target_compile_definitions(tst_translationcontexts PRIVATE TAKE_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 
 # Build com libobs: o .app precisa levar os programas auxiliares da libobs (gravar usa o
 # obs-ffmpeg-mux). Falha se o empacotamento deixar algum de fora.

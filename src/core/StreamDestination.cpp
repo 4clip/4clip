@@ -12,10 +12,11 @@ namespace {
 
 constexpr double KbpsPerMbps = 1000.0;
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("StreamDestination", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(StreamDestination)
+};
 
 template<typename Value, std::size_t Size>
 using Names = std::array<std::pair<Value, QLatin1String>, Size>;
@@ -92,9 +93,9 @@ double StreamDestination::megabits() const
 QString StreamDestination::problem(bool hasKey) const
 {
     if (service == Service::Custom && !isRtmpUrl(effectiveServer()))
-        return tr("Informe a URL do servidor, começando com rtmp:// ou rtmps://.");
+        return Text::tr("Informe a URL do servidor, começando com rtmp:// ou rtmps://.");
     if (!hasKey)
-        return tr("Falta a chave de transmissão.");
+        return Text::tr("Falta a chave de transmissão.");
     return {};
 }
 

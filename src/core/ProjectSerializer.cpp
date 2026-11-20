@@ -13,10 +13,11 @@ namespace ProjectSerializer {
 
 namespace {
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("ProjectSerializer", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(ProjectSerializer)
+};
 
 QString kindName(InputKind::Value kind)
 {
@@ -188,7 +189,7 @@ void readInputs(const QJsonArray &array, Project *project, QStringList *warnings
         if (const auto input = inputFromJson(json)) {
             project->inputs.append(*input);
         } else if (warnings) {
-            warnings->append(tr("O input \"%1\" é de um tipo que este Take não conhece e ficou de fora.")
+            warnings->append(Text::tr("O input \"%1\" é de um tipo que este Take não conhece e ficou de fora.")
                                  .arg(json.value(QStringLiteral("name")).toString()));
         }
     }
@@ -232,11 +233,11 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     const QJsonDocument document = QJsonDocument::fromJson(json, &parse);
     const QJsonObject root = document.object();
     if (parse.error != QJsonParseError::NoError || !root.contains(QStringLiteral("take"))) {
-        *error = tr("Este arquivo não é um preset do Take.");
+        *error = Text::tr("Este arquivo não é um preset do Take.");
         return false;
     }
     if (root.value(QStringLiteral("take")).toInt() > CurrentVersion) {
-        *error = tr("Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.");
+        *error = Text::tr("Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.");
         return false;
     }
 

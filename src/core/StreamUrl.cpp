@@ -32,10 +32,11 @@ constexpr std::array Schemes{
     Scheme{"rist", Protocol::Rist, "RIST"},    Scheme{"udp", Protocol::Udp, "UDP"},
 };
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("StreamUrl", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(StreamUrl)
+};
 
 const Scheme *schemeOf(const QString &url)
 {
@@ -62,22 +63,24 @@ QString passphraseProblem(const QString &passphrase)
     // O libsrt mede em bytes (UTF-8): letra com acento ou emoji conta mais de um.
     const qsizetype bytes = passphrase.toUtf8().size();
     if (bytes < MinPassphraseLength || bytes > MaxPassphraseLength)
-        return tr("A senha do SRT precisa ter de 10 a 79 caracteres (letras com acento contam como 2).");
+        return Text::tr("A senha do SRT precisa ter de 10 a 79 caracteres (letras com acento contam como 2).");
     if (hasControlCharacter(passphrase))
-        return tr("A senha do SRT não pode ter quebra de linha nem tabulação.");
+        return Text::tr("A senha do SRT não pode ter quebra de linha nem tabulação.");
     return {};
 }
 
 QString srtProblem(const StreamSource &source, const QUrl &url, const QString &passphrase)
 {
     if (url.port() <= 0 || url.port() > MaxPort)
-        return tr("Falta a porta no endereço SRT (ex.: srt://192.168.0.20:9000).");
+        return Text::tr("Falta a porta no endereço SRT (ex.: srt://192.168.0.20:9000).");
     if (source.srtMode == StreamSource::SrtMode::Caller && isWildcard(url.host()))
-        return tr("No modo caller, informe o computador do outro lado (ex.: srt://192.168.0.20:9000).");
+        return Text::tr("No modo caller, informe o computador do outro lado (ex.: srt://192.168.0.20:9000).");
     if (source.latencyMs < StreamSource::MinLatencyMs || source.latencyMs > StreamSource::MaxLatencyMs)
-        return tr("A latência do SRT vai de %1 a %2 ms.").arg(StreamSource::MinLatencyMs).arg(StreamSource::MaxLatencyMs);
+        return Text::tr("A latência do SRT vai de %1 a %2 ms.")
+            .arg(StreamSource::MinLatencyMs)
+            .arg(StreamSource::MaxLatencyMs);
     if (QUrlQuery(url).hasQueryItem(QStringLiteral("passphrase")))
-        return tr("Tire a senha do endereço e use o campo Senha: no endereço ela iria para o preset.");
+        return Text::tr("Tire a senha do endereço e use o campo Senha: no endereço ela iria para o preset.");
     return passphraseProblem(passphrase);
 }
 
@@ -113,15 +116,16 @@ QString protocolName(const QString &url)
 QString problem(const StreamSource &source, const QString &passphrase)
 {
     if (source.url.isEmpty())
-        return tr("Cole o endereço do stream (srt://, rtmp://, https://…m3u8).");
+        return Text::tr("Cole o endereço do stream (srt://, rtmp://, https://…m3u8).");
     const QUrl url(source.url, QUrl::StrictMode);
     const Protocol protocol = protocolOf(source.url);
     if (!url.isValid() || protocol == Protocol::Unknown)
-        return tr("Endereço não reconhecido. Use srt://, rtmp://, rtmps://, rtsp://, rist://, udp:// ou http(s):// (HLS .m3u8).");
+        return Text::tr("Endereço não reconhecido. Use srt://, rtmp://, rtmps://, rtsp://, rist://, udp:// "
+                        "ou http(s):// (HLS .m3u8).");
     if (protocol == Protocol::Srt)
         return srtProblem(source, url, passphrase);
     if (needsHost(protocol) && url.host().isEmpty())
-        return tr("Falta o servidor no endereço (ex.: rtmp://servidor/live/chave).");
+        return Text::tr("Falta o servidor no endereço (ex.: rtmp://servidor/live/chave).");
     return {};
 }
 
@@ -132,7 +136,7 @@ QString label(const StreamSource &source)
     if (name.isEmpty())
         return {};
     if (protocolOf(source.url) == Protocol::Srt && source.srtMode == StreamSource::SrtMode::Listener)
-        return tr("SRT · recebe na porta %1").arg(url.port());
+        return Text::tr("SRT · recebe na porta %1").arg(url.port());
     const QString host = url.port() > 0 ? QStringLiteral("%1:%2").arg(url.host()).arg(url.port()) : url.host();
     return host.isEmpty() ? name : QStringLiteral("%1 · %2").arg(name, host);
 }

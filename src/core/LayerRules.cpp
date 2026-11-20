@@ -13,10 +13,11 @@ namespace {
 
 using LayerGraph = QHash<InputId, QList<InputId>>; // input -> inputs usados como camada
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("LayerRules", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(LayerRules)
+};
 
 QList<InputId> layerInputs(const Input &input)
 {
@@ -60,11 +61,11 @@ bool exists(InputId id, const QList<Input> &all)
 QString checkLayer(const Input &input, InputId layer, const QList<Input> &all, QSet<InputId> &seen)
 {
     if (layer == input.id)
-        return tr("Um input não pode ser camada de si mesmo.");
+        return Text::tr("Um input não pode ser camada de si mesmo.");
     if (!exists(layer, all))
-        return tr("Uma das camadas usa um input que não existe mais.");
+        return Text::tr("Uma das camadas usa um input que não existe mais.");
     if (seen.contains(layer))
-        return tr("O mesmo input aparece duas vezes nas camadas.");
+        return Text::tr("O mesmo input aparece duas vezes nas camadas.");
     seen.insert(layer);
     return {};
 }
@@ -74,7 +75,7 @@ QString checkLayer(const Input &input, InputId layer, const QList<Input> &all, Q
 QString validate(const Input &input, const QList<Input> &all)
 {
     if (input.layers.size() > InputLayer::MaxPerInput)
-        return tr("Use no máximo %1 camadas por input.").arg(InputLayer::MaxPerInput);
+        return Text::tr("Use no máximo %1 camadas por input.").arg(InputLayer::MaxPerInput);
 
     QSet<InputId> seen;
     for (const InputLayer &layer : input.layers) {
@@ -87,7 +88,7 @@ QString validate(const Input &input, const QList<Input> &all)
     for (const InputLayer &layer : input.layers) {
         QSet<InputId> visited;
         if (reaches(graph, layer.input, input.id, visited))
-            return tr("As camadas formam um ciclo: um input acabaria dentro dele mesmo.");
+            return Text::tr("As camadas formam um ciclo: um input acabaria dentro dele mesmo.");
     }
     return {};
 }

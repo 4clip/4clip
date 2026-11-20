@@ -15,10 +15,11 @@ namespace SlideDeck {
 
 namespace {
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("SlideDeck", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(SlideDeck)
+};
 
 // Pasta de cache que muda quando o arquivo, a data de modificação ou o tamanho mudam.
 QString cacheFolder(const QString &pdfFile, QSize size)
@@ -63,7 +64,7 @@ QStringList renderPages(const QString &pdfFile, QSize size, QString *error)
         return {}; // ainda sem arquivo: não é falha
     QPdfDocument document;
     if (document.load(pdfFile) != QPdfDocument::Error::None) {
-        *error = tr("Não foi possível abrir o PDF: %1").arg(QFileInfo(pdfFile).fileName());
+        *error = Text::tr("Não foi possível abrir o PDF: %1").arg(QFileInfo(pdfFile).fileName());
         return {};
     }
 
@@ -74,7 +75,7 @@ QStringList renderPages(const QString &pdfFile, QSize size, QString *error)
     for (int page = 0; page < document.pageCount(); ++page) {
         const QString path = pagePath(folder, page);
         if (!QFileInfo::exists(path) && !renderPage(document, page, size).save(path)) {
-            *error = tr("Não foi possível guardar a página %1 do PDF.").arg(page + 1);
+            *error = Text::tr("Não foi possível guardar a página %1 do PDF.").arg(page + 1);
             return {};
         }
         pages.append(path);

@@ -31,10 +31,11 @@ const QString TransitionKey = QStringLiteral("transition");
 const QString PassphraseKey = QStringLiteral("passphrase");
 const QString HasPassphraseKey = QStringLiteral("hasPassphrase");
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("InputDraft", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(InputDraft)
+};
 
 QString setting(const Input &input, const char *key)
 {
@@ -60,14 +61,14 @@ QString validateList(const Input &input)
 {
     const QVariantList raw = input.settings.value(QStringLiteral("items")).toList();
     if (raw.isEmpty())
-        return tr("Adicione pelo menos um arquivo à lista.");
+        return Text::tr("Adicione pelo menos um arquivo à lista.");
     for (const QVariant &value : raw) {
         const QString file = value.toMap().value(QStringLiteral("file")).toString();
         MediaItem::Type type;
         if (!MediaItem::typeOf(file, &type))
-            return tr("Tipo de arquivo não suportado: %1").arg(QFileInfo(file).fileName());
+            return Text::tr("Tipo de arquivo não suportado: %1").arg(QFileInfo(file).fileName());
         if (!QFileInfo::exists(file))
-            return tr("Arquivo não encontrado: %1").arg(QFileInfo(file).fileName());
+            return Text::tr("Arquivo não encontrado: %1").arg(QFileInfo(file).fileName());
     }
     return {};
 }
@@ -76,9 +77,9 @@ QString validateSlides(const Input &input)
 {
     const QString file = setting(input, "file");
     if (!fileExists(input))
-        return tr("Escolha um arquivo PDF que exista neste computador.");
+        return Text::tr("Escolha um arquivo PDF que exista neste computador.");
     if (QFileInfo(file).suffix().compare(QLatin1String("pdf"), Qt::CaseInsensitive) != 0)
-        return tr("Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.");
+        return Text::tr("Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.");
     return {};
 }
 
@@ -86,8 +87,8 @@ QString validateFile(const Input &input)
 {
     const QString file = setting(input, "file");
     if (file.isEmpty())
-        return tr("Escolha um arquivo que exista neste computador.");
-    return QFileInfo::exists(file) ? QString() : tr("Arquivo não encontrado: %1").arg(QFileInfo(file).fileName());
+        return Text::tr("Escolha um arquivo que exista neste computador.");
+    return QFileInfo::exists(file) ? QString() : Text::tr("Arquivo não encontrado: %1").arg(QFileInfo(file).fileName());
 }
 
 // De onde vem a imagem: câmera, tela, arquivo, lista, texto ou plugin (sem a regra do nome).
@@ -95,9 +96,9 @@ QString sourceProblem(const Input &input)
 {
     switch (input.kind) {
     case InputKind::Camera:
-        return setting(input, "device").isEmpty() ? tr("Escolha uma câmera.") : QString();
+        return setting(input, "device").isEmpty() ? Text::tr("Escolha uma câmera.") : QString();
     case InputKind::Screen:
-        return setting(input, "display").isEmpty() ? tr("Escolha a tela que será capturada.") : QString();
+        return setting(input, "display").isEmpty() ? Text::tr("Escolha a tela que será capturada.") : QString();
     case InputKind::Image:
     case InputKind::Video:
         return validateFile(input);
@@ -106,9 +107,9 @@ QString sourceProblem(const Input &input)
     case InputKind::Slides:
         return validateSlides(input);
     case InputKind::Title:
-        return input.slide.isEmpty() ? tr("Escreva o texto que vai aparecer na tela.") : QString();
+        return input.slide.isEmpty() ? Text::tr("Escreva o texto que vai aparecer na tela.") : QString();
     case InputKind::Plugin:
-        return PluginInput::isValid(input) ? QString() : tr("Input de plugin sem plugin ou tipo definido.");
+        return PluginInput::isValid(input) ? QString() : Text::tr("Input de plugin sem plugin ou tipo definido.");
     case InputKind::Stream:
         return StreamUrl::problem(StreamSource::fromSettings(input.settings), input.secret);
     case InputKind::Browser:
@@ -185,7 +186,7 @@ QString validate(const Input &input)
     if (!InputCatalog::isAvailable(input.kind))
         return InputCatalog::info(input.kind).unavailableReason;
     if (input.name.isEmpty())
-        return tr("Dê um nome ao input.");
+        return Text::tr("Dê um nome ao input.");
     return sourceProblem(input);
 }
 

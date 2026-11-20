@@ -8,10 +8,11 @@ namespace take::BrowserUrl {
 
 namespace {
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("BrowserUrl", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(BrowserUrl)
+};
 
 bool isWeb(const QUrl &url)
 {
@@ -38,7 +39,8 @@ QString fileProblem(const QUrl &url)
 {
     const QFileInfo file(url.toLocalFile());
     if (!file.isFile())
-        return tr("Arquivo não encontrado: %1").arg(file.fileName().isEmpty() ? url.toLocalFile() : file.fileName());
+        return Text::tr("Arquivo não encontrado: %1")
+            .arg(file.fileName().isEmpty() ? url.toLocalFile() : file.fileName());
     return {};
 }
 
@@ -59,20 +61,21 @@ QUrl resolved(const QString &typed)
 QString problem(const QString &typed)
 {
     if (typed.trimmed().isEmpty())
-        return tr("Digite o endereço da página.");
+        return Text::tr("Digite o endereço da página.");
     if (const QString placeholder = placeholderIn(typed); !placeholder.isEmpty())
-        return tr("Troque %1 no endereço pelo valor de verdade (por exemplo, o número da porta).").arg(placeholder);
+        return Text::tr("Troque %1 no endereço pelo valor de verdade (por exemplo, o número da porta).")
+            .arg(placeholder);
     const QUrl url = resolved(typed);
     if (!url.isValid())
-        return tr("Endereço inválido. Confira o que foi digitado.");
+        return Text::tr("Endereço inválido. Confira o que foi digitado.");
     if (url.isLocalFile())
         return fileProblem(url);
     if (!isWeb(url))
-        return tr("Use um endereço http://, https:// ou file:// (página deste computador).");
+        return Text::tr("Use um endereço http://, https:// ou file:// (página deste computador).");
     if (url.host().isEmpty())
-        return tr("Falta o servidor no endereço, como em http://localhost:3000.");
+        return Text::tr("Falta o servidor no endereço, como em http://localhost:3000.");
     if (isInternalRoute(url))
-        return tr("Para uma página deste computador, use file:// ou o caminho do arquivo.");
+        return Text::tr("Para uma página deste computador, use file:// ou o caminho do arquivo.");
     return {};
 }
 

@@ -187,7 +187,7 @@ Rectangle {
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
                 }
-                // Etapa futura: conectar ao servidor sem ir ao ar, para conferir antes do culto.
+                // Etapa futura: conectar ao servidor sem ir ao ar, para conferir antes do evento.
                 TButton {
                     implicitHeight: 32
                     textSize: 12

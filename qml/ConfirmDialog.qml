@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Confirmação de uma ação que não dá para desfazer no meio do culto (parar a gravação,
+// Confirmação de uma ação que não dá para desfazer no meio do evento (parar a gravação,
 // encerrar a transmissão). O foco começa em "cancelar": Enter ou Esc sem querer não param.
 Popup {
     id: dialog

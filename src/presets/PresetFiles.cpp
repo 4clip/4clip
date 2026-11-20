@@ -24,17 +24,18 @@ namespace {
 const QString FileKey = QStringLiteral("file");
 const QString DetailKey = QStringLiteral("detail");
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("PresetFiles", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(PresetFiles)
+};
 
 // Nome de arquivo sem caracteres que algum sistema recusa.
 QString safeFileName(const QString &name)
 {
     static const QRegularExpression forbidden(QStringLiteral("[\\\\/:*?\"<>|]"));
     const QString cleaned = QString(name).replace(forbidden, QStringLiteral(" ")).simplified();
-    return cleaned.isEmpty() ? tr("Preset") : cleaned;
+    return cleaned.isEmpty() ? Text::tr("Preset") : cleaned;
 }
 
 QString folderOf(const QString &path)
@@ -55,7 +56,7 @@ bool writeAtomically(const QString &path, const QByteArray &bytes, QString *erro
     QDir().mkpath(folderOf(path));
     QSaveFile file(path);
     if (!file.open(QIODevice::WriteOnly) || file.write(bytes) < 0 || !file.commit()) {
-        *error = tr("Não foi possível salvar o preset em %1 (%2).").arg(path, file.errorString());
+        *error = Text::tr("Não foi possível salvar o preset em %1 (%2).").arg(path, file.errorString());
         return false;
     }
     return true;
@@ -65,7 +66,7 @@ bool readAll(const QString &path, QByteArray *bytes, QString *error)
 {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        *error = tr("Não foi possível abrir %1 (%2).").arg(QFileInfo(path).fileName(), file.errorString());
+        *error = Text::tr("Não foi possível abrir %1 (%2).").arg(QFileInfo(path).fileName(), file.errorString());
         return false;
     }
     *bytes = file.readAll();
@@ -137,7 +138,7 @@ bool relocate(const QString &path, const QList<Relocation> &relocations, QString
         return false;
     QJsonObject root = QJsonDocument::fromJson(bytes).object();
     if (!root.contains(QStringLiteral("take"))) {
-        *error = tr("Este arquivo não é um preset do Take.");
+        *error = Text::tr("Este arquivo não é um preset do Take.");
         return false;
     }
     if (!relocateInputs(root, folderOf(path), relocations))

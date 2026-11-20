@@ -1202,10 +1202,14 @@ qt_add_resources(take "branding"
 
 # Traduções: o texto-fonte é pt_BR. Para outra língua, acrescente o .ts aqui
 # e rode `cmake --build --preset macos --target update_translations`.
+# -nounfinished: só tradução revisada vai para o .qm. O lupdate sugere sozinho (unfinished) o
+# inglês de textos iguais em outras telas; sem isso, a sugestão iria ao ar sem revisão.
+set(TAKE_LRELEASE_OPTIONS -nounfinished)
 qt_add_translations(take
     TS_FILES i18n/take_en.ts
     SOURCE_TARGETS take takeui meuhinario_plugin take_plugin_packages take_plugin_external take_plugin_store
                    take-plugin-pack
+    LRELEASE_OPTIONS ${TAKE_LRELEASE_OPTIONS}
 )
 
 include(GNUInstallDirs)

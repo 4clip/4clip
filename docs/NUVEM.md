@@ -73,7 +73,7 @@ Campos da tela:
 | Endereço do servidor | Vazio para a Amazon (o Take usa a região). Nos outros serviços, o endereço S3 que eles mostram (tabela abaixo). Sem `https://` na frente, o Take usa https. `http://` só vale para um servidor na rede local (ex.: MinIO). |
 | Balde (bucket) | O nome do balde, criado antes no painel do serviço. |
 | Região | A região do balde. Vazio = `us-east-1`. |
-| Pasta no balde (prefixo) | Onde os arquivos ficam dentro do balde. `{preset}` vira o nome do preset e `{data}` a data da gravação (aaaa-mm-dd). Padrão: `{preset}/{data}`. |
+| Pasta no balde (prefixo) | Onde os arquivos ficam dentro do balde. `{preset}` vira o nome do preset (sem preset, `Sem preset`, igual em qualquer idioma) e `{data}` a data da gravação (aaaa-mm-dd). Padrão: `{preset}/{data}`. |
 | Chave de acesso | O "Access Key ID" (ou "keyID"). |
 | Segredo da chave | O "Secret Access Key" (ou "applicationKey"). Fica no Keychain deste Mac, nunca no preset nem nas configurações. |
 | Endereço do balde | **Automático** serve para quase todos: na Amazon usa o balde no nome do servidor; nos outros, no caminho. Escolha "No caminho" para MinIO e servidores próprios se o automático falhar. |

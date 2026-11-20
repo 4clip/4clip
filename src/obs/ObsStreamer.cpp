@@ -16,10 +16,11 @@ constexpr int ReconnectDelaySeconds = 5;
 constexpr int KeyframeSeconds = 2; // exigido por YouTube e Facebook
 constexpr double BitsPerByte = 8.0;
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("ObsStreamer", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(ObsStreamer)
+};
 
 QString firstEncoder(std::initializer_list<const char *> candidates)
 {
@@ -121,10 +122,10 @@ bool ObsStreamer::start(QString *error)
             continue;
         }
         const char *reason = session ? obs_output_get_last_error(session->output) : nullptr;
-        failures.append(tr("%1: %2").arg(target.name, reason ? QString::fromUtf8(reason) : failure));
+        failures.append(Text::tr("%1: %2").arg(target.name, reason ? QString::fromUtf8(reason) : failure));
     }
     if (!failures.isEmpty())
-        *error = tr("Não foi possível transmitir para %1").arg(failures.join(QStringLiteral("; ")));
+        *error = Text::tr("Não foi possível transmitir para %1").arg(failures.join(QStringLiteral("; ")));
     return !m_sessions.empty();
 }
 
@@ -146,7 +147,7 @@ std::unique_ptr<ObsStreamer::Session> ObsStreamer::createSession(const StreamTar
     session->audio = audioEncoder(target);
     session->output = obs_output_create("rtmp_output", "Take · transmissão", nullptr, nullptr);
     if (!session->service || !session->video || !session->audio || !session->output) {
-        *error = tr("saída RTMP ou encoder indisponível");
+        *error = Text::tr("saída RTMP ou encoder indisponível");
         return nullptr;
     }
     obs_output_set_service(session->output, session->service);
@@ -173,7 +174,7 @@ void ObsStreamer::onStopped(void *data, calldata_t *params)
     const long long code = calldata_int(params, "code");
     const QString error = code == OBS_OUTPUT_SUCCESS
                               ? QString()
-                              : tr("A transmissão para %1 caiu (código %2).").arg(session->name).arg(code);
+                              : Text::tr("A transmissão para %1 caiu (código %2).").arg(session->name).arg(code);
     session->owner->report(error);
 }
 

@@ -14,7 +14,7 @@ struct StreamSettings
 
     QList<StreamDestination> destinations;
     bool reconnect = true;        // tentar de novo se a internet cair
-    bool recordWithStream = false; // começar a gravar junto (cópia do culto)
+    bool recordWithStream = false; // começar a gravar junto (cópia do evento)
 
     bool operator==(const StreamSettings &) const = default;
 

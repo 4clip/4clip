@@ -313,7 +313,7 @@
     <message>
         <location filename="../qml/ApiHttpCard.qml" line="31"/>
         <source>Exemplo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Example</translation>
     </message>
     <message>
         <location filename="../qml/ApiHttpCard.qml" line="43"/>
@@ -510,7 +510,7 @@
     <message>
         <location filename="../qml/ApiPermissionLabels.qml" line="11"/>
         <source>Áudio</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Audio</translation>
     </message>
     <message>
         <location filename="../qml/ApiPermissionLabels.qml" line="26"/>
@@ -925,7 +925,7 @@
     <message>
         <location filename="../qml/AudioBusRow.qml" line="17"/>
         <source>Desligado</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Off</translation>
     </message>
     <message>
         <location filename="../qml/AudioBusRow.qml" line="21"/>
@@ -1006,7 +1006,7 @@
     <message>
         <location filename="../qml/AudioDevicesCard.qml" line="17"/>
         <source>Master</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Master</translation>
     </message>
     <message>
         <location filename="../qml/AudioDevicesCard.qml" line="19"/>
@@ -1234,7 +1234,7 @@
     <message>
         <location filename="../qml/AudioRoutingHeader.qml" line="47"/>
         <source>Master</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Master</translation>
     </message>
 </context>
 <context>
@@ -1255,7 +1255,7 @@
     <message>
         <location filename="../qml/AudioSettingsPage.qml" line="19"/>
         <source>Áudio</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Audio</translation>
     </message>
     <message>
         <location filename="../qml/AudioSettingsPage.qml" line="20"/>
@@ -1386,7 +1386,7 @@
     <message>
         <location filename="../qml/BrowserForm.qml" line="52"/>
         <source>Envia o som da página para o program; o volume fica na aba Áudio. Desligado evita surpresas.</source>
-        <translation>Sends the page's sound to program; the volume is in the Audio tab. Off avoids surprises.</translation>
+        <translation>Sends the page&apos;s sound to program; the volume is in the Audio tab. Off avoids surprises.</translation>
     </message>
     <message>
         <location filename="../qml/BrowserForm.qml" line="61"/>
@@ -1396,7 +1396,7 @@
     <message>
         <location filename="../qml/BrowserForm.qml" line="62"/>
         <source>Em breve: clicar e rolar a página direto pelo preview deste input.</source>
-        <translation>Coming soon: click and scroll the page straight from this input's preview.</translation>
+        <translation>Coming soon: click and scroll the page straight from this input&apos;s preview.</translation>
     </message>
     <message>
         <location filename="../qml/BrowserForm.qml" line="67"/>
@@ -1627,6 +1627,44 @@
         <location filename="../qml/BrowserSizeFields.qml" line="81"/>
         <source>%1%</source>
         <translation>%1%</translation>
+    </message>
+</context>
+<context>
+    <name>BrowserUrl</name>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="42"/>
+        <source>Arquivo não encontrado: %1</source>
+        <translation>File not found: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="64"/>
+        <source>Digite o endereço da página.</source>
+        <translation>Type the page address.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="66"/>
+        <source>Troque %1 no endereço pelo valor de verdade (por exemplo, o número da porta).</source>
+        <translation>Replace %1 in the address with the real value (for example, the port number).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="70"/>
+        <source>Endereço inválido. Confira o que foi digitado.</source>
+        <translation>Invalid address. Check what was typed.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="74"/>
+        <source>Use um endereço http://, https:// ou file:// (página deste computador).</source>
+        <translation>Use an http://, https:// or file:// address (a page on this computer).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="76"/>
+        <source>Falta o servidor no endereço, como em http://localhost:3000.</source>
+        <translation>The address is missing the server, as in http://localhost:3000.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/BrowserUrl.cpp" line="78"/>
+        <source>Para uma página deste computador, use file:// ou o caminho do arquivo.</source>
+        <translation>For a page on this computer, use file:// or the file path.</translation>
     </message>
 </context>
 <context>
@@ -2421,7 +2459,7 @@
         <location filename="../qml/DeviceForm.qml" line="42"/>
         <location filename="../qml/DeviceForm.qml" line="55"/>
         <source>Câmera</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Camera</translation>
     </message>
     <message>
         <location filename="../qml/DeviceForm.qml" line="42"/>
@@ -2951,7 +2989,7 @@
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="59"/>
         <source>Apresentação</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Presentation</translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="65"/>
@@ -3250,7 +3288,7 @@
         <location filename="../qml/ImageTab.qml" line="206"/>
         <location filename="../qml/ImageTab.qml" line="213"/>
         <source>%1%</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1%</translation>
     </message>
     <message>
         <location filename="../qml/ImageTab.qml" line="210"/>
@@ -3336,6 +3374,98 @@
     </message>
 </context>
 <context>
+    <name>InputCatalog</name>
+    <message>
+        <location filename="../src/core/InputCatalog.cpp" line="22"/>
+        <source>Câmeras e captura</source>
+        <translation>Cameras and capture</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputCatalog.cpp" line="23"/>
+        <source>Mídia</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputCatalog.cpp" line="24"/>
+        <source>Apresentação</source>
+        <translation>Presentation</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputCatalog.cpp" line="31"/>
+        <source>O NDI precisa do runtime do NDI instalado neste computador; ele entra junto com as saídas NDI (etapa 4).</source>
+        <translation>NDI needs the NDI runtime installed on this computer; it comes along with the NDI outputs (stage 4).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputCatalog.cpp" line="46"/>
+        <source>Plugins</source>
+        <translation>Plugins</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputCatalog.cpp" line="50"/>
+        <source>Tipo desconhecido.</source>
+        <translation>Unknown type.</translation>
+    </message>
+</context>
+<context>
+    <name>InputDraft</name>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="64"/>
+        <source>Adicione pelo menos um arquivo à lista.</source>
+        <translation>Add at least one file to the list.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="69"/>
+        <source>Tipo de arquivo não suportado: %1</source>
+        <translation>Unsupported file type: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="71"/>
+        <location filename="../src/core/InputDraft.cpp" line="91"/>
+        <source>Arquivo não encontrado: %1</source>
+        <translation>File not found: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="80"/>
+        <source>Escolha um arquivo PDF que exista neste computador.</source>
+        <translation>Choose a PDF file that exists on this computer.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="82"/>
+        <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
+        <translation>Only PDF for now. In PowerPoint or Keynote, export the presentation as PDF.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="90"/>
+        <source>Escolha um arquivo que exista neste computador.</source>
+        <translation>Choose a file that exists on this computer.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="99"/>
+        <source>Escolha uma câmera.</source>
+        <translation>Choose a camera.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="101"/>
+        <source>Escolha a tela que será capturada.</source>
+        <translation>Choose the screen to capture.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="110"/>
+        <source>Escreva o texto que vai aparecer na tela.</source>
+        <translation>Write the text that will appear on screen.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="112"/>
+        <source>Input de plugin sem plugin ou tipo definido.</source>
+        <translation>Plugin input without a plugin or type set.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="189"/>
+        <source>Dê um nome ao input.</source>
+        <translation>Give the input a name.</translation>
+    </message>
+</context>
+<context>
     <name>InputForm</name>
     <message>
         <location filename="../qml/InputForm.qml" line="35"/>
@@ -3387,7 +3517,7 @@
     <message>
         <location filename="../src/core/InputKind.cpp" line="11"/>
         <source>Câmera</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Camera</translation>
     </message>
     <message>
         <location filename="../src/core/InputKind.cpp" line="12"/>
@@ -3427,7 +3557,7 @@
     <message>
         <location filename="../src/core/InputKind.cpp" line="19"/>
         <source>Navegador</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Browser</translation>
     </message>
     <message>
         <location filename="../src/core/InputKind.cpp" line="20"/>
@@ -3450,7 +3580,7 @@
     <message>
         <location filename="../qml/InputKindRail.qml" line="85"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plugins</translation>
     </message>
 </context>
 <context>
@@ -3566,6 +3696,34 @@
         <location filename="../qml/InputsPanel.qml" line="74"/>
         <source>Buscar input</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LayerRules</name>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="64"/>
+        <source>Um input não pode ser camada de si mesmo.</source>
+        <translation>An input cannot be a layer of itself.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="66"/>
+        <source>Uma das camadas usa um input que não existe mais.</source>
+        <translation>One of the layers uses an input that no longer exists.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="68"/>
+        <source>O mesmo input aparece duas vezes nas camadas.</source>
+        <translation>The same input appears twice in the layers.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="78"/>
+        <source>Use no máximo %1 camadas por input.</source>
+        <translation>Use at most %1 layers per input.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/LayerRules.cpp" line="91"/>
+        <source>As camadas formam um ciclo: um input acabaria dentro dele mesmo.</source>
+        <translation>The layers form a loop: an input would end up inside itself.</translation>
     </message>
 </context>
 <context>
@@ -3770,6 +3928,27 @@
     </message>
 </context>
 <context>
+    <name>MediaCopier</name>
+    <message>
+        <location filename="../src/presets/MediaCopier.cpp" line="40"/>
+        <location filename="../src/presets/MediaCopier.cpp" line="57"/>
+        <location filename="../src/presets/MediaCopier.cpp" line="80"/>
+        <source>Não foi possível gravar %1 (%2).</source>
+        <translation>Could not write %1 (%2).</translation>
+    </message>
+    <message>
+        <location filename="../src/presets/MediaCopier.cpp" line="46"/>
+        <location filename="../src/presets/MediaCopier.cpp" line="54"/>
+        <source>Não foi possível ler %1 (%2).</source>
+        <translation>Could not read %1 (%2).</translation>
+    </message>
+    <message>
+        <location filename="../src/presets/MediaCopier.cpp" line="91"/>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Could not create the folder %1.</translation>
+    </message>
+</context>
+<context>
     <name>MediaFileForm</name>
     <message>
         <location filename="../qml/MediaFileForm.qml" line="16"/>
@@ -3799,7 +3978,7 @@
     <message>
         <location filename="../qml/MediaFileForm.qml" line="33"/>
         <source>Imagem</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Image</translation>
     </message>
     <message>
         <location filename="../qml/MediaFileForm.qml" line="33"/>
@@ -4087,7 +4266,7 @@
     <message>
         <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="132"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plugins</translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="133"/>
@@ -5115,17 +5294,17 @@
     <message>
         <location filename="../qml/PlaylistRow.qml" line="19"/>
         <source>Imagem</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Image</translation>
     </message>
     <message>
         <location filename="../qml/PlaylistRow.qml" line="20"/>
         <source>Vídeo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Video</translation>
     </message>
     <message>
         <location filename="../qml/PlaylistRow.qml" line="21"/>
         <source>Áudio</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Audio</translation>
     </message>
     <message>
         <location filename="../qml/PlaylistRow.qml" line="21"/>
@@ -5691,7 +5870,7 @@
     <message>
         <location filename="../qml/PluginStatePill.qml" line="36"/>
         <source>Desligado</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Off</translation>
     </message>
 </context>
 <context>
@@ -5980,7 +6159,7 @@
     <message>
         <location filename="../qml/PluginsPage.qml" line="26"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plugins</translation>
     </message>
     <message>
         <location filename="../qml/PluginsPage.qml" line="27"/>
@@ -6155,6 +6334,29 @@
         <location filename="../qml/PresetContents.qml" line="53"/>
         <source>Layout do multiview</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PresetFiles</name>
+    <message>
+        <location filename="../src/presets/PresetFiles.cpp" line="38"/>
+        <source>Preset</source>
+        <translation>Preset</translation>
+    </message>
+    <message>
+        <location filename="../src/presets/PresetFiles.cpp" line="59"/>
+        <source>Não foi possível salvar o preset em %1 (%2).</source>
+        <translation>Could not save the preset to %1 (%2).</translation>
+    </message>
+    <message>
+        <location filename="../src/presets/PresetFiles.cpp" line="69"/>
+        <source>Não foi possível abrir %1 (%2).</source>
+        <translation>Could not open %1 (%2).</translation>
+    </message>
+    <message>
+        <location filename="../src/presets/PresetFiles.cpp" line="141"/>
+        <source>Este arquivo não é um preset do Take.</source>
+        <translation>This file is not a Take preset.</translation>
     </message>
 </context>
 <context>
@@ -6363,7 +6565,7 @@
     <message>
         <location filename="../qml/PresetsStart.qml" line="41"/>
         <source>Novo preset vazio</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">New empty preset</translation>
     </message>
     <message>
         <location filename="../qml/PresetsStart.qml" line="42"/>
@@ -6448,6 +6650,196 @@
     </message>
 </context>
 <context>
+    <name>ProjectSerializer</name>
+    <message>
+        <location filename="../src/core/ProjectSerializer.cpp" line="192"/>
+        <source>O input &quot;%1&quot; é de um tipo que este Take não conhece e ficou de fora.</source>
+        <translation>The input &quot;%1&quot; is of a type this Take does not know and was left out.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectSerializer.cpp" line="236"/>
+        <source>Este arquivo não é um preset do Take.</source>
+        <translation>This file is not a Take preset.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectSerializer.cpp" line="240"/>
+        <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
+        <translation>This preset was saved by a newer version of Take. Update Take to open it.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectTemplates</name>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="37"/>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="53"/>
+        <source>Novo preset</source>
+        <translation>New preset</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="61"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
+        <source>Evento com 2 câmeras</source>
+        <translation>Event with 2 cameras</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="63"/>
+        <source>Câmeras</source>
+        <translation>Cameras</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="64"/>
+        <source>Câmera Púlpito</source>
+        <translation>Pulpit Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="65"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="83"/>
+        <source>Câmera · padrão do sistema</source>
+        <translation>Camera · system default</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="67"/>
+        <source>Câmera Geral</source>
+        <translation>Wide Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="67"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="83"/>
+        <source>Câmera</source>
+        <translation>Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
+        <source>Pregador</source>
+        <translation>Preacher</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
+        <source>Título · lower third</source>
+        <translation>Title · lower third</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
+        <source>[NOME DO PREGADOR]</source>
+        <translation>[PREACHER&apos;S NAME]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
+        <source>[Tema da mensagem]</source>
+        <translation>[Message theme]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="72"/>
+        <source>Logo da igreja</source>
+        <translation>Church logo</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="72"/>
+        <source>Imagem</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="73"/>
+        <source>Mesa de som</source>
+        <translation>Sound desk</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="82"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
+        <source>Transmissão simples</source>
+        <translation>Simple stream</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="85"/>
+        <source>Vinheta de abertura</source>
+        <translation>Opening bumper</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="85"/>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="86"/>
+        <source>Microfone</source>
+        <translation>Microphone</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
+        <source>Novo preset vazio</source>
+        <translation>New empty preset</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
+        <source>1080p30, sem inputs.</source>
+        <translation>1080p30, no inputs.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
+        <source>Púlpito e geral, mesa de som, logo e lower third do pregador.</source>
+        <translation>Pulpit and wide shots, sound desk, logo and the preacher&apos;s lower third.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
+        <source>2 câmeras</source>
+        <translation>2 cameras</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
+        <source>Áudio da mesa</source>
+        <translation>Sound desk audio</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
+        <source>Lower third</source>
+        <translation>Lower third</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
+        <source>Uma câmera e um vídeo de abertura. Bom para começar.</source>
+        <translation>One camera and an opening video. Good for getting started.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
+        <source>1 câmera</source>
+        <translation>1 camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
+        <source>Vinheta</source>
+        <translation>Bumper</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
+        <source>Exemplo: evento de domingo</source>
+        <translation>Example: Sunday event</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
+        <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
+        <translation>The demo project, with tabs, titles, a list and slides to explore.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="105"/>
+        <source>3 câmeras</source>
+        <translation>3 cameras</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="105"/>
+        <source>Abas</source>
+        <translation>Tabs</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ProjectTemplates.cpp" line="105"/>
+        <source>Exemplo</source>
+        <translation>Example</translation>
+    </message>
+</context>
+<context>
     <name>PropertiesPanel</name>
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="131"/>
@@ -6463,7 +6855,7 @@
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="142"/>
         <source>Imagem</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Image</translation>
     </message>
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="142"/>
@@ -6473,7 +6865,7 @@
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="142"/>
         <source>Áudio</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Audio</translation>
     </message>
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="142"/>
@@ -6493,7 +6885,7 @@
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="239"/>
         <source>Abas</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tabs</translation>
     </message>
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="240"/>
@@ -7219,24 +7611,24 @@
 <context>
     <name>S3Config</name>
     <message>
-        <location filename="../src/cloud/S3Config.cpp" line="123"/>
+        <location filename="../src/cloud/S3Config.cpp" line="122"/>
         <source>Endereço do servidor inválido.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid server address.</translation>
     </message>
     <message>
-        <location filename="../src/cloud/S3Config.cpp" line="125"/>
+        <location filename="../src/cloud/S3Config.cpp" line="124"/>
         <source>O endereço usa http, sem criptografia. Use https (http só para um servidor na rede local).</source>
-        <translation type="unfinished"></translation>
+        <translation>The address uses http, without encryption. Use https (http only for a server on the local network).</translation>
     </message>
     <message>
-        <location filename="../src/cloud/S3Config.cpp" line="127"/>
+        <location filename="../src/cloud/S3Config.cpp" line="126"/>
         <source>Informe o balde (bucket).</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter the bucket.</translation>
     </message>
     <message>
-        <location filename="../src/cloud/S3Config.cpp" line="129"/>
+        <location filename="../src/cloud/S3Config.cpp" line="128"/>
         <source>Informe a chave de acesso e o segredo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter the access key and the secret.</translation>
     </message>
 </context>
 <context>
@@ -7518,7 +7910,7 @@
     <message>
         <location filename="../qml/SettingsNav.qml" line="19"/>
         <source>Áudio</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Audio</translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="20"/>
@@ -7593,7 +7985,7 @@
     <message>
         <location filename="../qml/SettingsNav.qml" line="34"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plugins</translation>
     </message>
 </context>
 <context>
@@ -7858,6 +8250,19 @@
     </message>
 </context>
 <context>
+    <name>SlideDeck</name>
+    <message>
+        <location filename="../src/media/SlideDeck.cpp" line="67"/>
+        <source>Não foi possível abrir o PDF: %1</source>
+        <translation>Could not open the PDF: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/media/SlideDeck.cpp" line="78"/>
+        <source>Não foi possível guardar a página %1 do PDF.</source>
+        <translation>Could not save page %1 of the PDF.</translation>
+    </message>
+</context>
+<context>
     <name>SlideForm</name>
     <message>
         <location filename="../qml/SlideForm.qml" line="11"/>
@@ -7880,7 +8285,7 @@
     <message>
         <location filename="../qml/SlidesForm.qml" line="13"/>
         <source>Apresentação</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Presentation</translation>
     </message>
     <message>
         <location filename="../qml/SlidesForm.qml" line="17"/>
@@ -8098,6 +8503,19 @@
     </message>
 </context>
 <context>
+    <name>StreamDestination</name>
+    <message>
+        <location filename="../src/core/StreamDestination.cpp" line="96"/>
+        <source>Informe a URL do servidor, começando com rtmp:// ou rtmps://.</source>
+        <translation>Enter the server URL, starting with rtmp:// or rtmps://.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamDestination.cpp" line="98"/>
+        <source>Falta a chave de transmissão.</source>
+        <translation>The stream key is missing.</translation>
+    </message>
+</context>
+<context>
     <name>StreamDestinationAdder</name>
     <message>
         <location filename="../qml/StreamDestinationAdder.qml" line="24"/>
@@ -8140,7 +8558,7 @@
     <message>
         <location filename="../qml/StreamDestinationCard.qml" line="62"/>
         <source>Desligado</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Off</translation>
     </message>
     <message>
         <location filename="../qml/StreamDestinationCard.qml" line="76"/>
@@ -8210,7 +8628,7 @@
     <message>
         <location filename="../qml/StreamDestinationCard.qml" line="164"/>
         <source>Áudio</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Audio</translation>
     </message>
     <message>
         <location filename="../qml/StreamDestinationCard.qml" line="167"/>
@@ -8626,6 +9044,59 @@
     </message>
 </context>
 <context>
+    <name>StreamUrl</name>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="66"/>
+        <source>A senha do SRT precisa ter de 10 a 79 caracteres (letras com acento contam como 2).</source>
+        <translation>The SRT passphrase must have 10 to 79 characters (accented letters count as 2).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="68"/>
+        <source>A senha do SRT não pode ter quebra de linha nem tabulação.</source>
+        <translation>The SRT passphrase cannot contain line breaks or tabs.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="75"/>
+        <source>Falta a porta no endereço SRT (ex.: srt://192.168.0.20:9000).</source>
+        <translation>The SRT address is missing the port (e.g. srt://192.168.0.20:9000).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="77"/>
+        <source>No modo caller, informe o computador do outro lado (ex.: srt://192.168.0.20:9000).</source>
+        <translation>In caller mode, enter the computer on the other side (e.g. srt://192.168.0.20:9000).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="79"/>
+        <source>A latência do SRT vai de %1 a %2 ms.</source>
+        <translation>SRT latency ranges from %1 to %2 ms.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="83"/>
+        <source>Tire a senha do endereço e use o campo Senha: no endereço ela iria para o preset.</source>
+        <translation>Remove the passphrase from the address and use the Passphrase field: in the address it would go into the preset.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="119"/>
+        <source>Cole o endereço do stream (srt://, rtmp://, https://…m3u8).</source>
+        <translation>Paste the stream address (srt://, rtmp://, https://…m3u8).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="123"/>
+        <source>Endereço não reconhecido. Use srt://, rtmp://, rtmps://, rtsp://, rist://, udp:// ou http(s):// (HLS .m3u8).</source>
+        <translation>Address not recognized. Use srt://, rtmp://, rtmps://, rtsp://, rist://, udp:// or http(s):// (HLS .m3u8).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="128"/>
+        <source>Falta o servidor no endereço (ex.: rtmp://servidor/live/chave).</source>
+        <translation>The address is missing the server (e.g. rtmp://server/live/key).</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="139"/>
+        <source>SRT · recebe na porta %1</source>
+        <translation>SRT · receives on port %1</translation>
+    </message>
+</context>
+<context>
     <name>StreamUrlFields</name>
     <message>
         <location filename="../qml/StreamUrlFields.qml" line="16"/>
@@ -8692,7 +9163,7 @@
     <message>
         <location filename="../qml/StreamingPage.qml" line="57"/>
         <source>Comportamento</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Behavior</translation>
     </message>
     <message>
         <location filename="../qml/StreamingPage.qml" line="61"/>
@@ -8777,7 +9248,7 @@
         <location filename="../qml/TButton.qml" line="35"/>
         <location filename="../qml/TButton.qml" line="36"/>
         <source>Atalho: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Shortcut: %1</translation>
     </message>
 </context>
 <context>
@@ -8850,7 +9321,7 @@
     <message>
         <location filename="../qml/TabsList.qml" line="17"/>
         <source>Abas</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tabs</translation>
     </message>
     <message>
         <location filename="../qml/TabsList.qml" line="27"/>
@@ -9325,7 +9796,7 @@
     <message>
         <location filename="../qml/TransitionsPage.qml" line="73"/>
         <source>Tipo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Type</translation>
     </message>
     <message>
         <location filename="../qml/TransitionsPage.qml" line="74"/>
@@ -9688,7 +10159,7 @@
     <message>
         <location filename="../qml/VideoSettingsPage.qml" line="57"/>
         <source>%1 fps</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 fps</translation>
     </message>
     <message>
         <location filename="../qml/VideoSettingsPage.qml" line="64"/>
@@ -10855,7 +11326,7 @@
     <message>
         <location filename="../qml/WelcomeArtFlow.qml" line="57"/>
         <source>Câmera Púlpito</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pulpit Camera</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtFlow.qml" line="59"/>
@@ -10898,17 +11369,17 @@
     <message>
         <location filename="../qml/WelcomeArtPieces.qml" line="23"/>
         <source>Câmera</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Camera</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtPieces.qml" line="24"/>
         <source>Vídeo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Video</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtPieces.qml" line="25"/>
         <source>Imagem</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Image</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtPieces.qml" line="26"/>
@@ -10948,7 +11419,7 @@
     <message>
         <location filename="../qml/WelcomeArtPieces.qml" line="81"/>
         <source>[Tema da mensagem]</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">[Message theme]</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtPieces.qml" line="99"/>
@@ -11104,7 +11575,7 @@
     <message>
         <location filename="../qml/WelcomeArtSwitcher.qml" line="104"/>
         <source>Câmera Púlpito</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pulpit Camera</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtSwitcher.qml" line="105"/>
@@ -11114,12 +11585,12 @@
     <message>
         <location filename="../qml/WelcomeArtSwitcher.qml" line="106"/>
         <source>Câmera Geral</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wide Camera</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtSwitcher.qml" line="107"/>
         <source>Vinheta</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bumper</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtSwitcher.qml" line="108"/>
@@ -11365,7 +11836,7 @@
     <message>
         <location filename="../src/api/ApiChannel.cpp" line="88"/>
         <source>Desligado</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Off</translation>
     </message>
     <message>
         <location filename="../src/api/ApiChannel.cpp" line="90"/>
@@ -11481,44 +11952,6 @@
         <location filename="../src/controllers/AudioRouting.cpp" line="53"/>
         <source>O bus %1 está desligado. Ative-o em Configurações › Áudio.</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::BrowserUrl</name>
-    <message>
-        <location filename="../src/core/BrowserUrl.cpp" line="41"/>
-        <source>Arquivo não encontrado: %1</source>
-        <translation>File not found: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/core/BrowserUrl.cpp" line="62"/>
-        <source>Digite o endereço da página.</source>
-        <translation>Type the page address.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/BrowserUrl.cpp" line="64"/>
-        <source>Troque %1 no endereço pelo valor de verdade (por exemplo, o número da porta).</source>
-        <translation>Replace %1 in the address with the real value (for example, the port number).</translation>
-    </message>
-    <message>
-        <location filename="../src/core/BrowserUrl.cpp" line="67"/>
-        <source>Endereço inválido. Confira o que foi digitado.</source>
-        <translation>Invalid address. Check what was typed.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/BrowserUrl.cpp" line="71"/>
-        <source>Use um endereço http://, https:// ou file:// (página deste computador).</source>
-        <translation>Use an http://, https:// or file:// address (a page on this computer).</translation>
-    </message>
-    <message>
-        <location filename="../src/core/BrowserUrl.cpp" line="73"/>
-        <source>Falta o servidor no endereço, como em http://localhost:3000.</source>
-        <translation>The address is missing the server, as in http://localhost:3000.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/BrowserUrl.cpp" line="75"/>
-        <source>Para uma página deste computador, use file:// ou o caminho do arquivo.</source>
-        <translation>For a page on this computer, use file:// or the file path.</translation>
     </message>
 </context>
 <context>
@@ -11685,98 +12118,6 @@
     </message>
 </context>
 <context>
-    <name>take::InputCatalog</name>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="21"/>
-        <source>Câmeras e captura</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="22"/>
-        <source>Mídia</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="23"/>
-        <source>Apresentação</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="30"/>
-        <source>O NDI precisa do runtime do NDI instalado neste computador; ele entra junto com as saídas NDI (etapa 4).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="44"/>
-        <source>Plugins</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputCatalog.cpp" line="48"/>
-        <source>Tipo desconhecido.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::InputDraft</name>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="63"/>
-        <source>Adicione pelo menos um arquivo à lista.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="68"/>
-        <source>Tipo de arquivo não suportado: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="70"/>
-        <location filename="../src/core/InputDraft.cpp" line="90"/>
-        <source>Arquivo não encontrado: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="79"/>
-        <source>Escolha um arquivo PDF que exista neste computador.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="81"/>
-        <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="188"/>
-        <source>Dê um nome ao input.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="98"/>
-        <source>Escolha uma câmera.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="100"/>
-        <source>Escolha a tela que será capturada.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="89"/>
-        <source>Escolha um arquivo que exista neste computador.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="109"/>
-        <source>Escreva o texto que vai aparecer na tela.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/InputDraft.cpp" line="111"/>
-        <source>Input de plugin sem plugin ou tipo definido.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>take::InputsController</name>
     <message>
         <location filename="../src/controllers/InputsController.cpp" line="66"/>
@@ -11829,58 +12170,6 @@
     <message>
         <location filename="../src/app/LanguageController.cpp" line="73"/>
         <source>Igual ao sistema: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::LayerRules</name>
-    <message>
-        <location filename="../src/core/LayerRules.cpp" line="63"/>
-        <source>Um input não pode ser camada de si mesmo.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/LayerRules.cpp" line="65"/>
-        <source>Uma das camadas usa um input que não existe mais.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/LayerRules.cpp" line="67"/>
-        <source>O mesmo input aparece duas vezes nas camadas.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/LayerRules.cpp" line="77"/>
-        <source>Use no máximo %1 camadas por input.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/LayerRules.cpp" line="90"/>
-        <source>As camadas formam um ciclo: um input acabaria dentro dele mesmo.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::MediaCopier</name>
-    <message>
-        <location filename="../src/presets/MediaCopier.cpp" line="89"/>
-        <source>Não foi possível criar a pasta %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::MediaCopier::Copy</name>
-    <message>
-        <location filename="../src/presets/MediaCopier.cpp" line="39"/>
-        <location filename="../src/presets/MediaCopier.cpp" line="56"/>
-        <location filename="../src/presets/MediaCopier.cpp" line="78"/>
-        <source>Não foi possível gravar %1 (%2).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/presets/MediaCopier.cpp" line="45"/>
-        <location filename="../src/presets/MediaCopier.cpp" line="53"/>
-        <source>Não foi possível ler %1 (%2).</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12053,224 +12342,11 @@
     </message>
 </context>
 <context>
-    <name>take::PresetFiles</name>
-    <message>
-        <location filename="../src/presets/PresetFiles.cpp" line="37"/>
-        <source>Preset</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/presets/PresetFiles.cpp" line="58"/>
-        <source>Não foi possível salvar o preset em %1 (%2).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/presets/PresetFiles.cpp" line="68"/>
-        <source>Não foi possível abrir %1 (%2).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/presets/PresetFiles.cpp" line="140"/>
-        <source>Este arquivo não é um preset do Take.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>take::PresetLinkController</name>
     <message>
         <location filename="../src/controllers/PresetLinkController.cpp" line="62"/>
         <source>O Take está no ar: o link não trocou o preset para “%1”. Para trocar, abra-o pela tela de presets.</source>
         <translation>Take is on air: the link did not switch the preset to “%1”. To switch, open it from the presets screen.</translation>
-    </message>
-</context>
-<context>
-    <name>take::ProjectSerializer</name>
-    <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="191"/>
-        <source>O input &quot;%1&quot; é de um tipo que este Take não conhece e ficou de fora.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="235"/>
-        <source>Este arquivo não é um preset do Take.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="239"/>
-        <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::ProjectTemplates</name>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="36"/>
-        <source>Master</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="52"/>
-        <source>Novo preset</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="60"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="96"/>
-        <source>Evento com 2 câmeras</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="62"/>
-        <source>Câmeras</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="63"/>
-        <source>Câmera Púlpito</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="63"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="81"/>
-        <source>Câmera · padrão do sistema</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="66"/>
-        <source>Câmera Geral</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="66"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="81"/>
-        <source>Câmera</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="68"/>
-        <source>Pregador</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="68"/>
-        <source>Título · lower third</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
-        <source>[NOME DO PREGADOR]</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
-        <source>[Tema da mensagem]</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
-        <source>Logo da igreja</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
-        <source>Imagem</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="71"/>
-        <source>Mesa de som</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="80"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
-        <source>Transmissão simples</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="83"/>
-        <source>Vinheta de abertura</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="83"/>
-        <source>Vídeo</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="84"/>
-        <source>Microfone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="95"/>
-        <source>Novo preset vazio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="95"/>
-        <source>1080p30, sem inputs.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
-        <source>Púlpito e geral, mesa de som, logo e lower third do pregador.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
-        <source>2 câmeras</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
-        <source>Áudio da mesa</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
-        <source>Lower third</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
-        <source>Uma câmera e um vídeo de abertura. Bom para começar.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
-        <source>1 câmera</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
-        <source>Vinheta</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
-        <source>Exemplo: evento de domingo</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
-        <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
-        <source>3 câmeras</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
-        <source>Abas</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
-        <source>Exemplo</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12314,14 +12390,6 @@
     <message>
         <location filename="../src/controllers/RundownController.cpp" line="192"/>
         <source>Bloco %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::S3Config</name>
-    <message>
-        <location filename="../src/cloud/S3Config.cpp" line="114"/>
-        <source>Sem preset</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12494,85 +12562,6 @@
     <message>
         <location filename="../src/engine/SimulatedEngine.cpp" line="272"/>
         <source>O replay está desligado.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::SlideDeck</name>
-    <message>
-        <location filename="../src/media/SlideDeck.cpp" line="66"/>
-        <source>Não foi possível abrir o PDF: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/media/SlideDeck.cpp" line="77"/>
-        <source>Não foi possível guardar a página %1 do PDF.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::StreamDestination</name>
-    <message>
-        <location filename="../src/core/StreamDestination.cpp" line="95"/>
-        <source>Informe a URL do servidor, começando com rtmp:// ou rtmps://.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamDestination.cpp" line="97"/>
-        <source>Falta a chave de transmissão.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>take::StreamUrl</name>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="65"/>
-        <source>A senha do SRT precisa ter de 10 a 79 caracteres (letras com acento contam como 2).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="67"/>
-        <source>A senha do SRT não pode ter quebra de linha nem tabulação.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="74"/>
-        <source>Falta a porta no endereço SRT (ex.: srt://192.168.0.20:9000).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="76"/>
-        <source>No modo caller, informe o computador do outro lado (ex.: srt://192.168.0.20:9000).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="78"/>
-        <source>A latência do SRT vai de %1 a %2 ms.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="80"/>
-        <source>Tire a senha do endereço e use o campo Senha: no endereço ela iria para o preset.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="116"/>
-        <source>Cole o endereço do stream (srt://, rtmp://, https://…m3u8).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="120"/>
-        <source>Endereço não reconhecido. Use srt://, rtmp://, rtmps://, rtsp://, rist://, udp:// ou http(s):// (HLS .m3u8).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="124"/>
-        <source>Falta o servidor no endereço (ex.: rtmp://servidor/live/chave).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/core/StreamUrl.cpp" line="135"/>
-        <source>SRT · recebe na porta %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

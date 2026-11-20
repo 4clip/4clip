@@ -24,10 +24,11 @@ QString obsFormat(QString pattern)
     return pattern;
 }
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("ObsRecorder", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(ObsRecorder)
+};
 
 } // namespace
 
@@ -59,7 +60,7 @@ bool ObsRecorder::start(const RecordingTarget &target, QString *error)
     if (!m_output) {
         m_output = obs_output_create("ffmpeg_muxer", "Take · gravação", nullptr, nullptr);
         if (!m_output) {
-            *error = tr("A saída de gravação (ffmpeg_muxer) não está disponível.");
+            *error = Text::tr("A saída de gravação (ffmpeg_muxer) não está disponível.");
             return false;
         }
         connectSignals();
@@ -72,7 +73,8 @@ bool ObsRecorder::start(const RecordingTarget &target, QString *error)
     takeCurrentFile(target.path);
     if (!obs_output_start(m_output)) {
         const char *reason = obs_output_get_last_error(m_output);
-        *error = tr("A gravação não iniciou: %1").arg(reason ? QString::fromUtf8(reason) : tr("motivo desconhecido"));
+        *error = Text::tr("A gravação não iniciou: %1")
+                     .arg(reason ? QString::fromUtf8(reason) : Text::tr("motivo desconhecido"));
         return false;
     }
     qCInfo(lcOutput) << "Gravando em" << target.path;
@@ -133,7 +135,8 @@ void ObsRecorder::onStopped(void *data, calldata_t *params)
 {
     auto *recorder = static_cast<ObsRecorder *>(data);
     const long long code = calldata_int(params, "code");
-    const QString error = code == OBS_OUTPUT_SUCCESS ? QString() : tr("A gravação parou com erro (código %1).").arg(code);
+    const QString error
+        = code == OBS_OUTPUT_SUCCESS ? QString() : Text::tr("A gravação parou com erro (código %1).").arg(code);
     const QString last = recorder->takeCurrentFile({});
     if (!last.isEmpty() && (error.isEmpty() || QFileInfo(last).size() > 0))
         recorder->m_callbacks.onFileClosed(last, 0);
@@ -155,7 +158,7 @@ bool ObsRecorder::prepareEncoders(const RecordingTarget &target, QString *error)
     m_video = m_encoders.video({target.codec, target.videoKbps, target.audioKbps});
     m_audio = m_encoders.audio(target.audioKbps);
     if (!m_video || !m_audio) {
-        *error = tr("Nenhum encoder de vídeo ou áudio disponível para gravar neste formato.");
+        *error = Text::tr("Nenhum encoder de vídeo ou áudio disponível para gravar neste formato.");
         return false;
     }
     return true;

@@ -74,7 +74,7 @@ Project makeDemoProject()
                   {u8("[NOME DO PREGADOR]"), u8("[Tema da mensagem]")}),
         makeInput(6, "Vinheta de abertura", InputKind::Video, "Vídeo · 00:18", {louvor}, {}, true),
         makeInput(7, "Avisos da semana", InputKind::List, "Lista · 6 itens", {avisos}),
-        makeInput(8, "Slides do culto", InputKind::Slides, "PDF · 12 páginas", {palavra, avisos}),
+        makeInput(8, "Slides do evento", InputKind::Slides, "PDF · 12 páginas", {palavra, avisos}),
         makeInput(9, "Logo da igreja", InputKind::Image, "Imagem · PNG", {louvor, avisos}),
     };
 

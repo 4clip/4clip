@@ -9,25 +9,27 @@ namespace InputCatalog {
 
 namespace {
 
-QString tr(const char *text)
+// Q_DECLARE_TR_FUNCTIONS fixa o contexto: o lupdate grava o mesmo que o Text::tr() procura.
+struct Text
 {
-    return QCoreApplication::translate("InputCatalog", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(InputCatalog)
+};
 
 } // namespace
 
 QList<InputKindInfo> all()
 {
-    const QString capture = tr("Câmeras e captura");
-    const QString media = tr("Mídia");
-    const QString presentation = tr("Apresentação");
+    const QString capture = Text::tr("Câmeras e captura");
+    const QString media = Text::tr("Mídia");
+    const QString presentation = Text::tr("Apresentação");
 
     return {
         {InputKind::Camera, capture, {}},
         {InputKind::Screen, capture, {}},
         {InputKind::Stream, capture, {}},
         {InputKind::Network, capture,
-         tr("O NDI precisa do runtime do NDI instalado neste computador; ele entra junto com as saídas NDI (etapa 4).")},
+         Text::tr("O NDI precisa do runtime do NDI instalado neste computador; "
+                  "ele entra junto com as saídas NDI (etapa 4).")},
         {InputKind::Video, media, {}},
         {InputKind::Image, media, {}},
         {InputKind::List, media, {}},
@@ -41,11 +43,11 @@ InputKindInfo info(InputKind::Value kind)
 {
     // Tipos de plugin entram no trilho pelo PluginRegistry, não por esta lista.
     if (kind == InputKind::Plugin)
-        return {kind, tr("Plugins"), {}};
+        return {kind, Text::tr("Plugins"), {}};
     const QList<InputKindInfo> kinds = all();
     const auto it = std::find_if(kinds.cbegin(), kinds.cend(),
                                  [kind](const InputKindInfo &candidate) { return candidate.kind == kind; });
-    return it != kinds.cend() ? *it : InputKindInfo{kind, {}, tr("Tipo desconhecido.")};
+    return it != kinds.cend() ? *it : InputKindInfo{kind, {}, Text::tr("Tipo desconhecido.")};
 }
 
 bool isAvailable(InputKind::Value kind)

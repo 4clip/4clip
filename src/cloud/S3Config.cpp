@@ -15,10 +15,9 @@ const QString AccessKeyKey = QStringLiteral("accessKey");
 const QString AddressingKey = QStringLiteral("addressing");
 const QString DefaultRegion = QStringLiteral("us-east-1");
 
-QString tr(const char *text)
-{
-    return QCoreApplication::translate("S3Config", text);
-}
+// Pasta remota das gravações sem preset. É caminho no balde, não texto de tela: fica igual em
+// qualquer idioma, senão trocar o idioma dividiria as gravações em duas pastas.
+const QString NoPresetFolder = QStringLiteral("Sem preset");
 
 CloudMessage message(const char *text)
 {
@@ -111,7 +110,7 @@ QString S3Config::objectKey(const QString &fileName, const QString &presetName, 
     QString folder = prefix;
     QString preset = presetName.trimmed();
     preset.replace(QLatin1Char('/'), QLatin1Char('-'));
-    folder.replace(QLatin1String("{preset}"), preset.isEmpty() ? tr("Sem preset") : preset);
+    folder.replace(QLatin1String("{preset}"), preset.isEmpty() ? NoPresetFolder : preset);
     folder.replace(QLatin1String("{data}"), recordedAt.date().toString(u"yyyy-MM-dd"));
     return cleanPath(folder + QLatin1Char('/') + fileName);
 }
