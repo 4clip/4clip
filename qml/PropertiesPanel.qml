@@ -35,6 +35,14 @@ Drawer {
     InputDraftState { id: editing }
     ModalTracker { watched: panel }
 
+    // Modo Interagir de um input Navegador (botão "Interagir" do BrowserForm). Quem abre e fecha
+    // é App.browserInteraction.input; o Drawer fechado mantém os filhos, então a janela continua
+    // aberta se o painel fechar. Fica aqui, e não em Main.qml, só para não crescer aquele arquivo.
+    Loader {
+        active: App.browserInteraction.input >= 0
+        sourceComponent: BrowserInteractWindow {}
+    }
+
     Timer {
         id: applyLater
         interval: 500

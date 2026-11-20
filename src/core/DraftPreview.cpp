@@ -1,5 +1,6 @@
 #include "DraftPreview.h"
 
+#include "BrowserSource.h"
 #include "InputCatalog.h"
 #include "InputDraft.h"
 #include "StreamUrl.h"
@@ -100,8 +101,9 @@ Input sourceOf(const Input &draft)
 
 bool sameSource(const Input &a, const Input &b)
 {
-    return a.kind == b.kind && a.settings == b.settings && a.secret == b.secret && a.slide.title == b.slide.title
-           && a.slide.body == b.slide.body;
+    // "Permitir interação" do Navegador não muda a fonte (BrowserSource::engineSettings).
+    return a.kind == b.kind && BrowserSource::engineSettings(a.settings) == BrowserSource::engineSettings(b.settings)
+           && a.secret == b.secret && a.slide.title == b.slide.title && a.slide.body == b.slide.body;
 }
 
 } // namespace DraftPreview

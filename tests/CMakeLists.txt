@@ -25,6 +25,7 @@ take_add_test(tst_inputscontroller)
 take_add_test(tst_streaminput)
 take_add_test(tst_inputsignals)
 take_add_test(tst_browserinput)
+take_add_test(tst_browserinteraction)
 take_add_test(tst_portinuse)
 # tst_portinuse ocupa a porta 9000 de verdade, e as portas sugeridas pulam porta ocupada.
 set_tests_properties(tst_inputsignals tst_portinuse tst_inputscontroller PROPERTIES RESOURCE_LOCK listener_ports)

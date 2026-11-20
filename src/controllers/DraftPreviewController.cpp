@@ -68,6 +68,7 @@ void DraftPreviewController::show(const QVariantMap &draft)
 {
     m_draft = DraftPreview::sourceOf(InputDraft::toInput(draft, NoInput));
     evaluate();
+    emit draftChanged();
 }
 
 void DraftPreviewController::clear()
@@ -76,6 +77,12 @@ void DraftPreviewController::clear()
     m_debounce.stop();
     dropEngineSource();
     setState(stateWith(Empty));
+    emit draftChanged();
+}
+
+const Input *DraftPreviewController::shownDraft() const
+{
+    return m_state.status == Showing && m_draft ? &*m_draft : nullptr;
 }
 
 void DraftPreviewController::reload()

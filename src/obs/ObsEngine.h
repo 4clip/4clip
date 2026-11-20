@@ -58,6 +58,12 @@ public:
     void setInputWebPage(InputId input, const BrowserSource &page) override;
     bool supportsWebPages() const override;
     void reloadBrowser(InputId input) override;
+    void browserMouseMove(const DisplayTarget &page, const PagePointer &pointer) override;
+    void browserMouseLeave(const DisplayTarget &page) override;
+    void browserMouseClick(const DisplayTarget &page, const PagePointer &pointer, const PageClick &click) override;
+    void browserMouseWheel(const DisplayTarget &page, const PagePointer &pointer, QPoint delta) override;
+    void browserKey(const DisplayTarget &page, const PageKey &key) override;
+    void browserFocus(const DisplayTarget &page, bool focused) override;
     void mediaCommand(InputId input, MediaCommand command) override;
     void seekMedia(InputId input, int positionMs) override;
     void setPreviewSource(InputId input) override;
@@ -135,6 +141,8 @@ private:
     void retargetDisplays();
     // O que o Take desenha fora do program mudou (preview, grade, displays, rascunho, cenas).
     void refreshShown();
+    // Cena com a página de um input ou do rascunho (sem posse); nullptr se não existe.
+    struct obs_source *pageScene(const DisplayTarget &page) const;
     void createRecorder();
     void reportOutputState(void (Engine::*changed)(bool), bool active, const QString &error);
     void publishStats();

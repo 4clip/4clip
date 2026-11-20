@@ -1,3 +1,4 @@
+#include "BrowserInteractionController.h"
 #include "DemoProject.h"
 #include "FakeEngine.h"
 #include "InputModel.h"
@@ -6,6 +7,7 @@
 #include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
+#include "PageInputArea.h"
 #include "ProjectSerializer.h"
 #include "RecordingController.h"
 #include "ReplayController.h"
@@ -15,7 +17,9 @@
 #include "StreamingController.h"
 #include "SwitcherController.h"
 
+#include <QGuiApplication>
 #include <QKeyEvent>
+#include <QQuickWindow>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -383,6 +387,40 @@ private slots:
         QKeyEvent press(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
         QCoreApplication::sendEvent(&window, &press);
         QVERIFY(!shortcuts->recording());
+        qApp->removeEventFilter(&filter);
+    }
+
+    // Bug: digitar na página do modo Interagir disparava os atalhos do switcher ("2" ia ao
+    // preview, Espaço cortava, B fazia fade to black) e a página não recebia a tecla.
+    void focusedPageKeepsEveryKey()
+    {
+        ShortcutKeyFilter filter(shortcuts);
+        qApp->installEventFilter(&filter);
+        QQuickWindow window;
+        window.resize(320, 180);
+        PageInputArea page(window.contentItem());
+        page.setSize({320, 180});
+        window.show();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        page.forceActiveFocus();
+        QCOMPARE(QGuiApplication::focusObject(), &page);
+        const InputId preview = switcher->previewId();
+        QVERIFY(preview != inputAt(1));
+
+        QKeyEvent digit(QEvent::KeyPress, Qt::Key_2, Qt::NoModifier, QStringLiteral("2"));
+        QCoreApplication::sendEvent(&window, &digit);
+        QKeyEvent override(QEvent::ShortcutOverride, Qt::Key_Space, Qt::NoModifier, QStringLiteral(" "));
+        override.ignore();
+        QCoreApplication::sendEvent(&page, &override); // nenhum atalho fixo pega a tecla antes
+        QVERIFY(override.isAccepted());
+        QCOMPARE(switcher->previewId(), preview);
+
+        QQuickItem other(window.contentItem());
+        other.forceActiveFocus(); // fora da página, o atalho volta a valer
+        QCOMPARE(QGuiApplication::focusObject(), &other);
+        QKeyEvent again(QEvent::KeyPress, Qt::Key_2, Qt::NoModifier, QStringLiteral("2"));
+        QCoreApplication::sendEvent(&window, &again);
+        QCOMPARE(switcher->previewId(), inputAt(1));
         qApp->removeEventFilter(&filter);
     }
 

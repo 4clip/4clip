@@ -63,6 +63,7 @@ class ComputerImpact;
 class RecordingController;
 class ReplayController;
 class BrowserController;
+class BrowserInteractionController;
 class DraftPreviewController;
 class ScreenList;
 class SecretStore;
@@ -123,6 +124,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("AudioRouting.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
     Q_MOC_INCLUDE("BrowserController.h")
+    Q_MOC_INCLUDE("BrowserInteractionController.h")
     Q_MOC_INCLUDE("CloudSettingsController.h")
     Q_MOC_INCLUDE("CloudUploadController.h")
     Q_MOC_INCLUDE("VideoSettingsController.h")
@@ -190,6 +192,7 @@ class AppController : public QObject
     Q_PROPERTY(take::ReplayController *replay READ replay CONSTANT)
     Q_PROPERTY(take::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
     Q_PROPERTY(take::BrowserController *browser READ browser CONSTANT)
+    Q_PROPERTY(take::BrowserInteractionController *browserInteraction READ browserInteraction CONSTANT)
     Q_PROPERTY(take::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
     Q_PROPERTY(take::CloudUploadController *cloudUpload READ cloudUpload CONSTANT)
     Q_PROPERTY(take::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
@@ -276,6 +279,7 @@ public:
     ReplayController *replay() const { return m_replay; }
     DraftPreviewController *draftPreview() const { return m_draftPreview; }
     BrowserController *browser() const { return m_browser; }
+    BrowserInteractionController *browserInteraction() const { return m_browserInteraction; }
     CloudSettingsController *cloudSettings() const { return m_cloudSettings; }
     CloudUploadController *cloudUpload() const { return m_cloudUpload; }
     ExternalOutputController *externalOutputs() const { return m_externalOutputs; }
@@ -370,6 +374,7 @@ private:
     ReplayController *m_replay = nullptr;
     DraftPreviewController *m_draftPreview = nullptr;
     BrowserController *m_browser = nullptr;
+    BrowserInteractionController *m_browserInteraction = nullptr;
     std::unique_ptr<CloudClock> m_cloudClock;
     CloudSettingsController *m_cloudSettings = nullptr;
     CloudUploadController *m_cloudUpload = nullptr;

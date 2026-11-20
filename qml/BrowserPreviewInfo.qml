@@ -29,7 +29,11 @@ ColumnLayout {
                 App.draftPreview.reload()
             }
         }
-        // TODO(etapa 3, interação): ferramentas de desenvolvedor do Chromium para a página.
+        // Desligado de propósito: o obs-browser do OBS.app não abre as ferramentas do Chromium
+        // numa fonte de navegador. O único caminho seria a depuração remota do CEF
+        // (--remote-debugging-port nos argumentos do obs_set_cmdline_args), que só vale ao
+        // iniciar o CEF e fica aberta até fechar o Take, para qualquer programa do computador,
+        // com controle total das páginas: não dá para abrir só enquanto o operador pede.
         TButton {
             Layout.fillWidth: true
             Layout.preferredWidth: 1

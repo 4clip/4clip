@@ -26,11 +26,12 @@ using namespace take;
 
 namespace {
 
-constexpr InputId PageInput = 1;
+constexpr InputId ColorPageInput = 1;
 constexpr InputId OverlayInput = 2;
 constexpr InputId PluginPageInput = 3;
 constexpr InputId PausedPageInput = 20;
 constexpr InputId RunningPageInput = 21;
+constexpr InputId InteractiveInput = 30;
 const QString HymnalPlugin = QStringLiteral("br.com.meuhinario");
 const QSize PageSize(320, 180);
 
@@ -152,7 +153,7 @@ private:
         Project result;
         result.name = QStringLiteral("Navegador");
         result.inputs = {
-            browserInput(PageInput, dir.filePath(QStringLiteral("cor.html")), false),
+            browserInput(ColorPageInput, dir.filePath(QStringLiteral("cor.html")), false),
             browserInput(OverlayInput, dir.filePath(QStringLiteral("overlay.html")), true),
             pluginInput(PluginPageInput, pluginOnPageInput),
         };
@@ -239,15 +240,15 @@ private slots:
                   body(QStringLiteral("background:transparent"),
                        QStringLiteral("<div style=\"width:160px;height:90px;background:rgb(0,255,0)\"></div>")));
         engine->loadProject(project());
-        engine->setThumbnailKeys({PageInput, OverlayInput, PluginPageInput});
+        engine->setThumbnailKeys({ColorPageInput, OverlayInput, PluginPageInput});
     }
 
     void localPagePaintsTheInput()
     {
-        QVERIFY2(waitFor(PageInput, [](const QImage &image) { return isMagenta(at(image, 0.5, 0.5)); }),
-                 qPrintable(describe(PageInput)));
-        QVERIFY(isMagenta(at(frames.value(PageInput), 0.05, 0.05)));
-        QVERIFY(isMagenta(at(frames.value(PageInput), 0.95, 0.95)));
+        QVERIFY2(waitFor(ColorPageInput, [](const QImage &image) { return isMagenta(at(image, 0.5, 0.5)); }),
+                 qPrintable(describe(ColorPageInput)));
+        QVERIFY(isMagenta(at(frames.value(ColorPageInput), 0.05, 0.05)));
+        QVERIFY(isMagenta(at(frames.value(ColorPageInput), 0.95, 0.95)));
     }
 
     // Overlay (fundo transparente): só o quadrado verde, em cima à esquerda, aparece.
@@ -262,11 +263,11 @@ private slots:
     // A mesma fonte relê o arquivo (sem cache): a cor nova aparece sem refazer o input.
     void reloadReadsThePageAgain()
     {
-        QVERIFY(waitFor(PageInput, [](const QImage &image) { return isMagenta(at(image, 0.5, 0.5)); }));
+        QVERIFY(waitFor(ColorPageInput, [](const QImage &image) { return isMagenta(at(image, 0.5, 0.5)); }));
         writePage(QStringLiteral("cor.html"), body(QStringLiteral("background:rgb(0,255,0)")));
-        engine->reloadBrowser(PageInput);
-        QVERIFY2(waitFor(PageInput, [](const QImage &image) { return isLime(at(image, 0.5, 0.5)); }),
-                 qPrintable(describe(PageInput)));
+        engine->reloadBrowser(ColorPageInput);
+        QVERIFY2(waitFor(ColorPageInput, [](const QImage &image) { return isLime(at(image, 0.5, 0.5)); }),
+                 qPrintable(describe(ColorPageInput)));
     }
 
     // WebPage do plugin: a página do servidor local cobre o quadro; vazia, a página sai.
@@ -335,6 +336,69 @@ private slots:
         engine->loadProject(project());
     }
 
+    // "Permitir interação": clique, tecla e roda pelo ObsEngine chegam à página (a tecla escreve
+    // no campo que o clique focou). A página quadrada
+    // aparece inteira no meio do quadro 16:9 (faixas dos lados), e o alvo do clique fica no
+    // quarto esquerdo dela: sem levar a posição do quadro até a página, o clique cairia fora.
+    void interactionReachesThePage()
+    {
+        const QSize square(400, 400);
+        const QString script = QStringLiteral(
+            "<input id=\"f\" style=\"position:absolute;left:200px;top:0;width:100px\">"
+            "<script>"
+            "t.addEventListener('mousedown', e => {"
+            "  e.preventDefault(); f.focus(); document.body.style.background = 'rgb(0,255,0)'; });"
+            "f.addEventListener('input', () => {"
+            "  if (f.value === 'a') document.body.style.background = 'rgb(20,40,230)'; });"
+            "document.addEventListener('wheel', e => {"
+            "  if (e.deltaY > 0) document.body.style.background = 'rgb(230,20,150)'; });"
+            "</script>");
+        Input input = browserInput(InteractiveInput,
+                                   writePage(QStringLiteral("interacao.html"),
+                                             body(QStringLiteral("background:rgb(230,20,150)"),
+                                                  QStringLiteral("<div id=\"t\" style=\"position:absolute;left:0;top:0;"
+                                                                 "width:100px;height:400px\"></div>")
+                                                      + script)),
+                                   false);
+        BrowserSource page = BrowserSource::fromSettings(input.settings);
+        page.size = square;
+        input.settings = page.toSettings();
+        engine->addInput(input);
+        engine->setThumbnailKeys({InteractiveInput});
+        QVERIFY2(waitFor(InteractiveInput, [](const QImage &image) { return isMagenta(at(image, 0.5, 0.5)); }),
+                 qPrintable(describe(InteractiveInput)));
+
+        const DisplayTarget target{DisplayTarget::Kind::Input, InteractiveInput};
+        const auto clickAt = [&](double pageX) {
+            // Quadro 1920×1080: a página ocupa 1080×1080 a partir de x = 420.
+            const PagePointer pointer{QPointF((420.0 + pageX * 1080.0 / square.width()) / 1920.0, 0.5),
+                                      Qt::NoModifier, Qt::NoButton};
+            engine->browserMouseMove(target, pointer);
+            engine->browserMouseClick(target, pointer, {Qt::LeftButton, false, 1});
+            engine->browserMouseClick(target, pointer, {Qt::LeftButton, true, 1});
+        };
+        clickAt(300); // fora do alvo
+        QVERIFY2(!seenWithin(InteractiveInput, 1500, [](const QImage &image) { return isLime(at(image, 0.5, 0.5)); }),
+                 qPrintable(describe(InteractiveInput)));
+        clickAt(50);
+        QVERIFY2(waitFor(InteractiveInput, [](const QImage &image) { return isLime(at(image, 0.5, 0.5)); }),
+                 qPrintable(describe(InteractiveInput)));
+
+        engine->browserFocus(target, true);
+        constexpr quint32 MacKeyA = 0x00; // kVK_ANSI_A
+        engine->browserKey(target, {Qt::Key_A, MacKeyA, QStringLiteral("a"), Qt::NoModifier, false});
+        engine->browserKey(target, {Qt::Key_A, MacKeyA, QStringLiteral("a"), Qt::NoModifier, true});
+        QVERIFY2(waitFor(InteractiveInput, [](const QImage &image) { return isBlue(at(image, 0.5, 0.5)); }),
+                 qPrintable(describe(InteractiveInput)));
+
+        // Roda para baixo (um dente, delta negativo no Qt) volta ao magenta.
+        engine->browserMouseWheel(target, {QPointF(0.5, 0.5), Qt::NoModifier, Qt::NoButton}, {0, -120});
+        QVERIFY2(waitFor(InteractiveInput, [](const QImage &image) { return isMagenta(at(image, 0.5, 0.5)); }),
+                 qPrintable(describe(InteractiveInput)));
+        engine->removeInput(InteractiveInput);
+        engine->setThumbnailKeys({ColorPageInput, OverlayInput, PluginPageInput});
+    }
+
     // "showing" só nas cenas que o Take mostra; a página que pausa fora do ar conta só no
     // preview, não na grade (miniaturas e displays de um input).
     void onlyShownScenesAreShowing()
@@ -370,10 +434,10 @@ private slots:
     // obs-browser, que encerra o CEF (CefShutdown). Não pode travar nem deixar auxiliar vivo.
     void closingWithOpenPagesDoesNotHang()
     {
-        engine->setProgramSource(PageInput);
+        engine->setProgramSource(ColorPageInput);
         engine->setOverlay(0, OverlayInput);
         engine->setPreviewSource(PluginPageInput);
-        QVERIFY(waitFor(PageInput, [](const QImage &image) { return !isEmpty(at(image, 0.5, 0.5)); }));
+        QVERIFY(waitFor(ColorPageInput, [](const QImage &image) { return !isEmpty(at(image, 0.5, 0.5)); }));
         QVERIFY2(!helperProcesses().isEmpty(), "o CEF deveria ter auxiliares rodando");
 
         QElapsedTimer clock;

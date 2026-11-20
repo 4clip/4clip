@@ -82,10 +82,15 @@ public:
 
     // Idioma trocado: refaz o aviso com o rascunho atual.
     void retranslate();
+    // O último rascunho recebido, só enquanto a prévia dele está na tela (Showing); nullptr nos
+    // outros estados. Para quem age sobre a prévia (interação com a página do Navegador).
+    const Input *shownDraft() const;
 
 signals:
     void statusChanged();
     void signalStateChanged();
+    // Chegou outro rascunho (show) ou ele saiu (clear), mesmo sem mudar o status.
+    void draftChanged();
 
 private:
     struct State

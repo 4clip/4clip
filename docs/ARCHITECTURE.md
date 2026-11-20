@@ -12,6 +12,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ DraftPreviewController       prévia ao vivo do "Adicionar input": debounce, um rascunho
    │    (DraftPreview)             por vez, validação, limpeza ao fechar, recarregar
    ├─ BrowserController            input Navegador: recarregar a página (botão, API)
+   ├─ BrowserInteractionController "Permitir interação": mouse e teclado na página (prévia do
+   │                               rascunho, modo Interagir de um input), quando aceitar
    ├─ SwitcherController           preview, program, transições, T-bar, FTB
    ├─ TransitionsController        os 4 botões de transição (tipo, duração, Wipe, Stinger);
    │                               Stinger sem vídeo vira Fade (PlayableTransition)
@@ -942,16 +944,20 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 - Domínio (`src/core`): `InputKind::Browser` (nome `Browser` no preset, já existia no enum).
   `BrowserSource` lê e grava `Input::settings`: `url`, `width`/`height` (padrão 1920×1080,
   16–3840), `fps` (30, 60 ou 15), `zoom` (100, 125, 150, 200 %), `transparent` (padrão ligado),
-  `css`, `pageAudio`, `reloadOnAir`, `stopOffAir` (os três desligados); valores fora dos limites
-  (preset editado à mão) voltam ao padrão. `BrowserUrl` resolve o que o operador digita
-  (`localhost:3000` vira http, um caminho absoluto vira file://) e diz por que não abre: vazio,
-  um `[PORTA]`/`[ID-DA-LIVE]` dos atalhos prontos ainda por trocar (IPv6 entre colchetes não
-  conta), esquema que não é http/https/file, sem servidor, arquivo que não existe. O
-  `InputDraft` usa as duas (validação e o detalhe "Navegador · localhost:3000"); a prévia do
-  "Adicionar input" abre quando há endereço (`DraftPreview`).
-- Motor: `Engine::reloadBrowser(input)`, `setInputWebPage(input, BrowserSource)` e
-  `supportsWebPages()`. `SimulatedEngine`: sem página (o rascunho vira a janela de navegador com
-  o endereço, no fundo claro ou "sem fundo", em `SimulatedDraftFrame`; os plugins continuam nos
+  `css`, `pageAudio`, `reloadOnAir`, `stopOffAir`, `interact` (`pageAudio`, `reloadOnAir`,
+  `stopOffAir` e `interact` começam desligados); valores fora dos limites (preset editado à mão)
+  voltam ao padrão. `BrowserUrl` resolve o que o operador digita (`localhost:3000` vira http,
+  um caminho absoluto vira file://) e diz por que não abre: vazio, um `[PORTA]`/`[ID-DA-LIVE]`
+  dos atalhos prontos ainda por trocar (IPv6 entre colchetes não conta), esquema que não é
+  http/https/file, sem servidor, arquivo que não existe. O `InputDraft` usa as duas (validação
+  e o detalhe "Navegador · localhost:3000"); a prévia do "Adicionar input" abre quando há
+  endereço (`DraftPreview`).
+- Motor: `Engine::reloadBrowser(input)`, `setInputWebPage(input, BrowserSource)`,
+  `supportsWebPages()` e a interação: `browserMouseMove/Leave/Click/Wheel`, `browserKey` e
+  `browserFocus`, para um input (`DisplayTarget::Kind::Input`) ou para a prévia do rascunho
+  (`Kind::Draft`), com tipos simples do domínio (`PageInput.h`: `PagePointer` com a posição em
+  fração do quadro, `PageClick`, `PageKey`). `SimulatedEngine`: sem página (o rascunho vira a
+  janela de navegador com o endereço, no fundo claro ou "sem fundo", em `SimulatedDraftFrame`; os plugins continuam nos
   quadros PNG). `FakeEngine` registra recargas e páginas.
 - libobs: `ObsBrowserSource` monta os settings do obs-browser (`url` ou `is_local_file` +
   `local_file`, tamanho, `fps_custom`/`fps`, `css`, `restart_when_active` = recarregar ao entrar
@@ -974,6 +980,23 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   não foi medido com muitas páginas. `ObsSourceFactory::browserLayers`: página transparente sem fundo
   (overlay), opaca com preto em volta de outra proporção (`LayerFit::Whole`, inteira sem
   margem); endereço que não abre ou obs-browser fora do pacote viram placeholder.
+- Interação (libobs): `ObsPageInput` acha a página na cena do input (o item do conteúdo, embaixo
+  na cena externa, e dentro dele o `browser_source`) e leva o ponto do quadro até o pixel da
+  página pelo inverso das transformações de desenho dos dois itens (`obs_sceneitem_get_draw_transform`
+  + recorte): aba Posição, página de outra proporção inteira no quadro e recorte entram sem conta
+  própria. O zoom é CSS (`html { zoom }`), resolvido pelo Chromium: o clique vai em pixels da
+  página. Chega por `obs_source_send_mouse_move/click/wheel`, `obs_source_send_key_click` e
+  `obs_source_send_focus`; os modificadores viram `INTERACT_*` (no macOS o Ctrl do Qt é o
+  Command). Tecla: `native_vkey` = código da página (`PageInput::domKeyCode`, o VK do Windows
+  que o Chromium usa em `event.keyCode`), `native_scancode` = keyCode do macOS, texto em UTF-8.
+  Fora da página (faixas), apertar e rolar são ignorados, soltar vale e o movimento vira "o mouse
+  saiu". Ligar ou desligar "Permitir interação" não recria a página (`BrowserSource::engineSettings`
+  no `InputsController::affectsSource` e no `DraftPreview::sameSource`).
+- Ferramentas (F12): desligado. O obs-browser do OBS.app não oferece DevTools numa fonte de
+  navegador (OSR); ele passa ao CEF os argumentos de `obs_set_cmdline_args`, então a depuração
+  remota (`--remote-debugging-port`) seria possível, mas só ao iniciar o CEF e aberta até fechar
+  o Take, para qualquer programa do computador, com controle total das páginas (inclusive
+  `file://`). Não dá para abrir só enquanto o operador pede; por isso não foi ligada.
 - Página de plugin: `ObsInputScenes::setWebPage` guarda a página por input (como os quadros,
   em `PluginOutputs`, com o plugin dono) e a põe por cima da imagem do plugin, que fica vazia
   (um lower third transparente não mostra o quadro antigo); página vazia tira a fonte e volta ao
@@ -981,15 +1004,33 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   com outro plugin (ou outro tipo) esquece a página e o quadro.
 - Controlador: `BrowserController` (App.browser): `reload(input)` só para inputs Navegador
   (botão das propriedades e `BrowserReload` da API). `DraftPreviewController::reload` refaz a
-  fonte da prévia ("Recarregar página" do diálogo).
+  fonte da prévia ("Recarregar página" do diálogo). `BrowserInteractionController`
+  (App.browserInteraction) decide quando a página aceita mouse e teclado: input Navegador com
+  "Permitir interação", num motor com páginas; na prévia, só com ela na tela (`shownDraft`) e a
+  opção ligada no rascunho (`draftInteractive`, selo "CLIQUE PARA INTERAGIR"); modo Interagir
+  de um input por vez (`begin`/`end`, `input`), que termina sozinho quando o input some, a
+  opção desliga ou outro preset abre (os ids se repetem entre presets); ao terminar, e quando a
+  prévia deixa de aceitar, a página perde o mouse e o foco. Ignora superfície que não aceita
+  agora e botões laterais do mouse; fora do quadro, ignora apertar e rolar, o movimento vira "o
+  mouse saiu" e soltar (ou arrastar com o botão apertado) vale na borda do quadro, para o botão
+  não ficar preso na página.
 - Telas: `BrowserForm` (atalhos prontos `BrowserShortcuts`, só ao adicionar; `BrowserUrlField`,
   que ao adicionar vai ao rascunho a cada letra, para o aviso e o botão acompanharem o que está
   escrito, com a prévia esperando a pausa, e nas propriedades vale ao terminar de digitar, para
   cada pausa não recarregar a página no ar; `BrowserSizeFields`, com o tamanho fora da lista como
   "personalizado"; comportamento; CSS, que vale ao sair do campo, e "Adicionar input" e
   "Recarregar página" tiram o foco do campo antes; "Recarregar página" nas propriedades) e `BrowserPreviewInfo` sob a prévia (recarregar e o resumo); selo
-  SEM FUNDO no cabeçalho da prévia. "Permitir interação" e "Ferramentas (F12)" ficam desligados
-  (etapa de interação).
+  SEM FUNDO no cabeçalho da prévia. "Permitir interação" é um interruptor do comportamento;
+  ligado, a prévia do diálogo recebe mouse e teclado (`PageInputArea`, item C++ por cima da
+  miniatura, com a posição em fração do quadro) e as propriedades ganham "Interagir", que abre
+  `BrowserInteractWindow` (Loader em `PropertiesPanel.qml`, ligado a
+  `App.browserInteraction.input`; fechar o painel não fecha a janela): janela própria (o mockup
+  não tem tela para isso) com a página grande no vídeo nativo (a `VideoSurface` deixa os cliques passarem para o QML), aviso quando o
+  input está no program, "Sair" e Esc. Com o foco na `PageInputArea`, todas as teclas são da
+  página: o `ShortcutKeyFilter` não dispara atalhos do switcher (Espaço, B, números) e nenhum
+  atalho fixo pega a tecla antes. Esc nunca vai para a página: na janela sai do modo; na prévia
+  devolve o foco ao diálogo (um segundo Esc o fecha). "Ferramentas (F12)" fica desligado (ver
+  acima).
 - API: inputs `browser` levam `url` no `state`; função `BrowserReload&input=…` (permissão Inputs).
 - Pacote: `take_bundle_obs_browser` (cmake/Libobs.cmake, script `cmake/bundle-obs-browser.sh`)
   copia o `obs-browser.plugin`, o `Chromium Embedded Framework.framework` só com as traduções do
@@ -1015,8 +1056,12 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   CEF de verdade pelo `ObsEngine`: pixels de uma página local na miniatura do input, overlay
   transparente, recarregar relê o arquivo, página de plugin de um servidor em 127.0.0.1 no lugar
   do quadro, o `panel.html` do Meu Hinário pelo `PanelServer` e fechar com páginas abertas em
-  menos de 10 s). Fora: interação (clique/teclado), ferramentas do Chromium, mudar a página no
-  ar sem recarregar (trocar uma opção refaz a fonte), assinatura e notarização com o CEF, Windows.
+  menos de 10 s, e a interação: clique numa página quadrada com faixas, que só acerta o alvo com
+  a posição levada até a página, tecla que escreve no campo focado e roda). `tst_browserinteraction`
+  (regras do controlador, posição na prévia, códigos de tecla, `PageInputArea`, a opção não
+  recriar a página). Fora: ferramentas do Chromium, mudar a página no ar sem recarregar (trocar
+  uma opção, menos a interação, refaz a fonte), cursor da página (o CEF não devolve o cursor
+  pela libobs), assinatura e notarização com o CEF, Windows.
 
 ## Como o modelo do vMix vira libobs (etapa 2)
 
@@ -1049,7 +1094,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Merge, Wipe com direção, Stinger com ponto de corte e trilha; ver "Transições"), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
-3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto), Navegador (página da web ou overlay HTML pelo obs-browser; ver "Input Navegador e páginas de plugin") e Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI (precisa do runtime do NDI), PowerPoint direto (hoje: exportar PDF); no Navegador, interação com a página e ferramentas do Chromium; no Stream, do mockup AddNetwork: "Receber o áudio do stream" (desligado no formulário; hoje, Mudo na aba Áudio), "Escutar em" uma interface só (o listener escuta em todas). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
+3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto), Navegador (página da web ou overlay HTML pelo obs-browser; ver "Input Navegador e páginas de plugin") e Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Falta: controles do vídeo e prévia dos plugins (Bíblia, Hinário) no diálogo, NDI (precisa do runtime do NDI), PowerPoint direto (hoje: exportar PDF); no Navegador, as ferramentas do Chromium (a depuração remota do CEF não dá para abrir só sob pedido; ver "Input Navegador"), com a interação feita (prévia e modo Interagir); no Stream, do mockup AddNetwork: "Receber o áudio do stream" (desligado no formulário; hoje, Mudo na aba Áudio), "Escutar em" uma interface só (o listener escuta em todas). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), verificar atualizações. Tema claro e "Do sistema": feitos (ver Configurações › Geral acima).
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Para o app Take Remoto (`mobile/`): QR do pareamento (gerador próprio em `src/core/QrCode`), anúncio mDNS `_take._tcp` (Bonjour no macOS; Windows 10+ por `DnsServiceRegister` e Linux por Avahi escritos, **ainda não compilados nem testados**), nome do preset e do computador no hello/state (evento `project`), snapshot JPEG pelo HTTP (das miniaturas) e funções do hinário (`HymnNext`, `HymnStanza`…, busca `HymnSearch` no cache local, fila com `HymnQueueAdd`/`HymnQueueRemove`/`HymnQueueMove` e `PluginAction`, com o `hymnal` no state). Falta: compilar e conferir o anúncio mDNS no Windows e no Linux (inclusive o nome com ponto no Windows e o link com a libavahi-common).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor), a fonte web local (`WebPage` do `PluginHost`, pelo mesmo `browser_source` do input Navegador; ver "Input Navegador e páginas de plugin"), os plugins externos em processo separado com pacote `.takeplugin` e loja (ver "Plugins") e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário, letra desenhada pelo `panel.html` do Meu Hinário quando o motor tem o obs-browser). Falta: a página web para os plugins externos (a ponte ainda só leva quadros), QML do pacote e réplicas dos controladores dos plugins externos, Bíblia. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.

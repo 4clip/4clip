@@ -67,6 +67,13 @@ public:
     void clearDraftPreview() override;
     bool supportsDraftPreview() const override { return true; }
     void setThumbnailKeys(const QList<int> &keys) override;
+    // Sem página de verdade (supportsWebPages false): mouse e teclado só vão para o log.
+    void browserMouseMove(const DisplayTarget &page, const PagePointer &pointer) override;
+    void browserMouseLeave(const DisplayTarget &page) override;
+    void browserMouseClick(const DisplayTarget &page, const PagePointer &pointer, const PageClick &click) override;
+    void browserMouseWheel(const DisplayTarget &page, const PagePointer &pointer, QPoint delta) override;
+    void browserKey(const DisplayTarget &page, const PageKey &key) override;
+    void browserFocus(const DisplayTarget &page, bool focused) override;
 
 private:
     // Lista e Slides: só a posição (sem mídia de verdade), para a interface funcionar; Stream:

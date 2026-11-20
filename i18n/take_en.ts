@@ -1359,79 +1359,136 @@
 <context>
     <name>BrowserForm</name>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="18"/>
+        <location filename="../qml/BrowserForm.qml" line="22"/>
         <source>Recarregar página</source>
         <translation>Reload page</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="40"/>
+        <location filename="../qml/BrowserForm.qml" line="31"/>
+        <source>Interagir</source>
+        <translation>Interact</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="32"/>
+        <source>Abre a página grande para clicar, rolar e digitar nela.</source>
+        <translation>Opens the page large so you can click, scroll and type on it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="33"/>
+        <source>Ligue Permitir interação e corrija o formulário para usar.</source>
+        <translation>Turn on Allow interaction and fix the form to use it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="61"/>
         <source>Comportamento</source>
         <translation>Behavior</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="44"/>
+        <location filename="../qml/BrowserForm.qml" line="65"/>
         <source>Fundo transparente</source>
         <translation>Transparent background</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="45"/>
+        <location filename="../qml/BrowserForm.qml" line="66"/>
         <source>Mostra só o conteúdo da página, sem o fundo branco. Bom para overlays por cima da câmera.</source>
         <translation>Shows only the page content, without the white background. Good for overlays on top of the camera.</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="51"/>
+        <location filename="../qml/BrowserForm.qml" line="72"/>
         <source>Áudio da página</source>
         <translation>Page audio</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="52"/>
+        <location filename="../qml/BrowserForm.qml" line="73"/>
         <source>Envia o som da página para o program; o volume fica na aba Áudio. Desligado evita surpresas.</source>
         <translation>Sends the page&apos;s sound to program; the volume is in the Audio tab. Off avoids surprises.</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="61"/>
+        <location filename="../qml/BrowserForm.qml" line="82"/>
         <source>Permitir interação</source>
         <translation>Allow interaction</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="62"/>
-        <source>Em breve: clicar e rolar a página direto pelo preview deste input.</source>
-        <translation>Coming soon: click and scroll the page straight from this input&apos;s preview.</translation>
+        <location filename="../qml/BrowserForm.qml" line="84"/>
+        <source>Fica gravado no preset, mas a página só recebe cliques com o motor de vídeo, que não está ativo agora.</source>
+        <translation>Saved in the preset, but the page only receives clicks with the video engine, which is not active right now.</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="67"/>
+        <location filename="../qml/BrowserForm.qml" line="86"/>
+        <source>Use o botão Interagir, acima, para clicar, rolar e digitar na página.</source>
+        <translation>Use the Interact button above to click, scroll and type on the page.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="87"/>
+        <source>Clique, role e digite na página direto pelo preview deste input. Depois de adicionar, use o botão Interagir.</source>
+        <translation>Click, scroll and type on the page straight from this input&apos;s preview. After adding it, use the Interact button.</translation>
+    </message>
+    <message>
+        <source>Em breve: clicar e rolar a página direto pelo preview deste input.</source>
+        <translation type="vanished">Coming soon: click and scroll the page straight from this input&apos;s preview.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserForm.qml" line="93"/>
         <source>Recarregar ao entrar no ar</source>
         <translation>Reload when going on air</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="68"/>
+        <location filename="../qml/BrowserForm.qml" line="94"/>
         <source>Reinicia animações e contadores sempre que o input vai ao ar.</source>
         <translation>Restarts animations and counters every time the input goes on air.</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="74"/>
+        <location filename="../qml/BrowserForm.qml" line="100"/>
         <source>Pausar quando fora do ar</source>
         <translation>Pause when off air</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="75"/>
+        <location filename="../qml/BrowserForm.qml" line="101"/>
         <source>Economiza CPU enquanto o input não está em preview nem program: a página fecha e abre de novo quando ele volta. Enquanto isso, o cartão fica sem imagem.</source>
         <translation>Saves CPU while the input is in neither preview nor program: the page closes and opens again when it comes back. Meanwhile the card has no picture.</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="83"/>
+        <location filename="../qml/BrowserForm.qml" line="109"/>
         <source>CSS personalizado (opcional)</source>
         <translation>Custom CSS (optional)</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="84"/>
+        <location filename="../qml/BrowserForm.qml" line="110"/>
         <source>Aplicado por cima da página. Útil para esconder elementos, trocar fonte ou deixar o fundo transparente. Vale ao sair do campo.</source>
         <translation>Applied on top of the page. Useful to hide elements, change the font or make the background transparent. Takes effect when you leave the field.</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserForm.qml" line="99"/>
+        <location filename="../qml/BrowserForm.qml" line="125"/>
         <source>CSS personalizado</source>
         <translation>Custom CSS</translation>
+    </message>
+</context>
+<context>
+    <name>BrowserInteractWindow</name>
+    <message>
+        <location filename="../qml/BrowserInteractWindow.qml" line="16"/>
+        <source>Interagir · %1</source>
+        <translation>Interact · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserInteractWindow.qml" line="62"/>
+        <source>No ar: o público vê tudo o que você fizer na página. Esc sai.</source>
+        <translation>On air: the audience sees everything you do on the page. Esc exits.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserInteractWindow.qml" line="63"/>
+        <source>Clique, role e digite na página. Esc sai.</source>
+        <translation>Click, scroll and type on the page. Esc exits.</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserInteractWindow.qml" line="71"/>
+        <source>Sair</source>
+        <translation>Exit</translation>
+    </message>
+    <message>
+        <location filename="../qml/BrowserInteractWindow.qml" line="114"/>
+        <source>Página de %1</source>
+        <translation>Page of %1</translation>
     </message>
 </context>
 <context>
@@ -1442,47 +1499,47 @@
         <translation>Reload page</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="39"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="43"/>
         <source>Ferramentas (F12)</source>
         <translation>Tools (F12)</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="49"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="53"/>
         <source>Tipo</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="49"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="53"/>
         <source>Navegador</source>
         <translation>Browser</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="50"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="54"/>
         <source>Tamanho</source>
         <translation>Size</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="51"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="55"/>
         <source>Quadros</source>
         <translation>Frames</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="51"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="55"/>
         <source>%1 fps</source>
         <translation>%1 fps</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="52"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="56"/>
         <source>Áudio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="52"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="56"/>
         <source>Da página</source>
         <translation>From the page</translation>
     </message>
     <message>
-        <location filename="../qml/BrowserPreviewInfo.qml" line="52"/>
+        <location filename="../qml/BrowserPreviewInfo.qml" line="56"/>
         <source>Desligado</source>
         <translation>Off</translation>
     </message>
@@ -2534,42 +2591,52 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="106"/>
+        <location filename="../qml/DraftPreview.qml" line="110"/>
+        <source>Página da prévia</source>
+        <translation>Preview page</translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="125"/>
+        <source>CLIQUE PARA INTERAGIR</source>
+        <translation>CLICK TO INTERACT</translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="138"/>
         <source>Sem imagem do input %1 agora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="107"/>
+        <location filename="../qml/DraftPreview.qml" line="139"/>
         <source>Preparando a prévia…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="109"/>
+        <location filename="../qml/DraftPreview.qml" line="141"/>
         <source>A prévia aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="110"/>
+        <location filename="../qml/DraftPreview.qml" line="142"/>
         <source>Escolha a fonte ao lado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="122"/>
+        <location filename="../qml/DraftPreview.qml" line="154"/>
         <source>Esta fonte já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera ou a porta de novo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="134"/>
+        <location filename="../qml/DraftPreview.qml" line="166"/>
         <source>A porta escolhida está em uso por outro programa. Feche-o ou escolha outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="150"/>
+        <location filename="../qml/DraftPreview.qml" line="182"/>
         <source>Pausar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="154"/>
+        <location filename="../qml/DraftPreview.qml" line="186"/>
         <source>Voltar ao ponto de entrada</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4365,7 +4432,7 @@
     <message>
         <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="56"/>
         <source>Sair</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exit</translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="65"/>
@@ -6842,73 +6909,73 @@
 <context>
     <name>PropertiesPanel</name>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="131"/>
+        <location filename="../qml/PropertiesPanel.qml" line="139"/>
         <source>Fechar propriedades</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="142"/>
-        <location filename="../qml/PropertiesPanel.qml" line="225"/>
+        <location filename="../qml/PropertiesPanel.qml" line="150"/>
+        <location filename="../qml/PropertiesPanel.qml" line="233"/>
         <source>Geral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="142"/>
+        <location filename="../qml/PropertiesPanel.qml" line="150"/>
         <source>Imagem</source>
         <translation type="unfinished">Image</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="142"/>
+        <location filename="../qml/PropertiesPanel.qml" line="150"/>
         <source>Posição</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="142"/>
+        <location filename="../qml/PropertiesPanel.qml" line="150"/>
         <source>Áudio</source>
         <translation type="unfinished">Audio</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="142"/>
+        <location filename="../qml/PropertiesPanel.qml" line="150"/>
         <source>Camadas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="142"/>
+        <location filename="../qml/PropertiesPanel.qml" line="150"/>
         <source>Gatilhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="229"/>
+        <location filename="../qml/PropertiesPanel.qml" line="237"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="239"/>
+        <location filename="../qml/PropertiesPanel.qml" line="247"/>
         <source>Abas</source>
         <translation type="unfinished">Tabs</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="240"/>
+        <location filename="../qml/PropertiesPanel.qml" line="248"/>
         <source>Um input pode estar em várias abas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="176"/>
+        <location filename="../qml/PropertiesPanel.qml" line="184"/>
         <source>Alterações aplicadas ao vivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="185"/>
+        <location filename="../qml/PropertiesPanel.qml" line="193"/>
         <source>Duplicar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="194"/>
+        <location filename="../qml/PropertiesPanel.qml" line="202"/>
         <source>Confirmar remoção</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="194"/>
+        <location filename="../qml/PropertiesPanel.qml" line="202"/>
         <source>Remover</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12006,12 +12073,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="346"/>
+        <location filename="../src/engine/Engine.h" line="388"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="359"/>
+        <location filename="../src/engine/Engine.h" line="401"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12160,7 +12227,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="290"/>
+        <location filename="../src/controllers/InputsController.cpp" line="292"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>

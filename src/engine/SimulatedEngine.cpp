@@ -272,4 +272,35 @@ void SimulatedEngine::saveReplay(const QString &path)
         emit replayFailed(tr("O replay está desligado."));
 }
 
+void SimulatedEngine::browserMouseMove(const DisplayTarget &page, const PagePointer &pointer)
+{
+    qCDebug(lcEngine) << "Página" << page.input << "mouse em" << pointer.position;
+}
+
+void SimulatedEngine::browserMouseLeave(const DisplayTarget &page)
+{
+    qCDebug(lcEngine) << "Página" << page.input << "mouse saiu";
+}
+
+void SimulatedEngine::browserMouseClick(const DisplayTarget &page, const PagePointer &pointer, const PageClick &click)
+{
+    qCDebug(lcEngine) << "Página" << page.input << "botão" << click.button << (click.released ? "solto" : "apertado")
+                      << "em" << pointer.position;
+}
+
+void SimulatedEngine::browserMouseWheel(const DisplayTarget &page, const PagePointer &pointer, QPoint delta)
+{
+    qCDebug(lcEngine) << "Página" << page.input << "roda" << delta << "em" << pointer.position;
+}
+
+void SimulatedEngine::browserKey(const DisplayTarget &page, const PageKey &key)
+{
+    qCDebug(lcEngine) << "Página" << page.input << "tecla" << Qt::hex << key.key << (key.released ? "solta" : "apertada");
+}
+
+void SimulatedEngine::browserFocus(const DisplayTarget &page, bool focused)
+{
+    qCDebug(lcEngine) << "Página" << page.input << (focused ? "com foco" : "sem foco");
+}
+
 } // namespace take

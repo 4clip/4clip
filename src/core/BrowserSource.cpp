@@ -16,6 +16,7 @@ const QString CssKey = QStringLiteral("css");
 const QString PageAudioKey = QStringLiteral("pageAudio");
 const QString ReloadOnAirKey = QStringLiteral("reloadOnAir");
 const QString StopOffAirKey = QStringLiteral("stopOffAir");
+const QString InteractKey = QStringLiteral("interact");
 
 template<std::size_t Count>
 int oneOf(int value, const std::array<int, Count> &choices, int fallback)
@@ -43,6 +44,7 @@ BrowserSource BrowserSource::fromSettings(const QVariantMap &settings)
     source.pageAudio = settings.value(PageAudioKey, false).toBool();
     source.reloadOnAir = settings.value(ReloadOnAirKey, false).toBool();
     source.stopOffAir = settings.value(StopOffAirKey, false).toBool();
+    source.interact = settings.value(InteractKey, false).toBool();
     return source;
 }
 
@@ -59,7 +61,14 @@ QVariantMap BrowserSource::toSettings() const
         {PageAudioKey, pageAudio},
         {ReloadOnAirKey, reloadOnAir},
         {StopOffAirKey, stopOffAir},
+        {InteractKey, interact},
     };
+}
+
+QVariantMap BrowserSource::engineSettings(QVariantMap settings)
+{
+    settings.remove(InteractKey);
+    return settings;
 }
 
 } // namespace take

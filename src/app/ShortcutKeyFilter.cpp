@@ -91,6 +91,8 @@ bool ShortcutKeyFilter::eventFilter(QObject *watched, QEvent *event)
     return m_shortcuts->handleKey(keys);
 }
 
+// Página com foco (PageInputArea: prévia interativa, modo Interagir) fica com todas as teclas, até
+// as com Cmd (copiar e colar são da página): digitar nela nunca corta nem manda nada ao ar.
 // Campos de texto ficam com as teclas sem Ctrl/Cmd. Um controle com foco de teclado (Tab) ou um
 // popup aberto (lista de escolha) fica com as teclas de navegação: Espaço, Enter, setas, Esc e Tab.
 // Foco que veio de um clique (fader, lista fechada) não segura nada.
@@ -99,6 +101,8 @@ bool ShortcutKeyFilter::focusOwnsKey(const QString &keys)
     const QObject *focus = QGuiApplication::focusObject();
     if (!focus)
         return false;
+    if (focus->inherits("take::PageInputArea"))
+        return true;
     const bool withCommand = keys.contains(QLatin1String("Ctrl+")) || keys.contains(QLatin1String("Meta+"));
     if (focus->inherits("QQuickTextInput") || focus->inherits("QQuickTextEdit"))
         return !withCommand;

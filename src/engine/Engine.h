@@ -4,12 +4,14 @@
 #include "Input.h"
 #include "InputSignal.h"
 #include "FormatMeasurement.h"
+#include "PageInput.h"
 #include "Project.h"
 #include "Transition.h"
 
 #include <QImage>
 #include <QList>
 #include <QObject>
+#include <QPoint>
 #include <QSize>
 #include <QString>
 #include <QWindow>
@@ -28,6 +30,8 @@ struct DisplayTarget
 
     Kind kind = Kind::Program;
     InputId input = NoInput;
+
+    bool operator==(const DisplayTarget &) const = default;
 };
 
 // Dispositivo que um input pode usar (câmera, tela). `id` vai nas configurações do input.
@@ -254,6 +258,44 @@ public:
     // Input Navegador: recarrega a página (sem cache), sem recriar a fonte (o input no ar não
     // pisca para o preto). Sem efeito em outros tipos.
     virtual void reloadBrowser(InputId input) { Q_UNUSED(input) }
+
+    // "Permitir interação" do Navegador: mouse e teclado do operador na página de um input
+    // (`page` Kind::Input) ou da prévia do "Adicionar input" (Kind::Draft). A posição é a fração
+    // do quadro do input (PagePointer); o motor a leva até o pixel da página, pela posição e
+    // tamanho dela no quadro (aba Posição, página de outra proporção). O zoom da página é CSS:
+    // o próprio navegador o resolve. Fora da página (dentro do quadro), apertar e rolar são
+    // ignorados; soltar vale, para o botão não ficar preso. Teclas só chegam com o foco
+    // (browserFocus). `delta` da roda em pixels (120 = um dente). Quem decide se a página aceita,
+    // e o que fazer fora do quadro, é o BrowserInteractionController; fontes que não são página
+    // ignoram tudo.
+    virtual void browserMouseMove(const DisplayTarget &page, const PagePointer &pointer)
+    {
+        Q_UNUSED(page)
+        Q_UNUSED(pointer)
+    }
+    virtual void browserMouseLeave(const DisplayTarget &page) { Q_UNUSED(page) }
+    virtual void browserMouseClick(const DisplayTarget &page, const PagePointer &pointer, const PageClick &click)
+    {
+        Q_UNUSED(page)
+        Q_UNUSED(pointer)
+        Q_UNUSED(click)
+    }
+    virtual void browserMouseWheel(const DisplayTarget &page, const PagePointer &pointer, QPoint delta)
+    {
+        Q_UNUSED(page)
+        Q_UNUSED(pointer)
+        Q_UNUSED(delta)
+    }
+    virtual void browserKey(const DisplayTarget &page, const PageKey &key)
+    {
+        Q_UNUSED(page)
+        Q_UNUSED(key)
+    }
+    virtual void browserFocus(const DisplayTarget &page, bool focused)
+    {
+        Q_UNUSED(page)
+        Q_UNUSED(focused)
+    }
 
     // Mídia do input (vídeo, lista): tocar/pausar, recomeçar, parar e ir para um ponto. O estado
     // real chega por mediaStatusChanged (também quando a mídia avança sozinha).

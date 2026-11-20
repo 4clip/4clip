@@ -47,6 +47,39 @@ public:
     void setInputWebPage(InputId input, const BrowserSource &page) override { webPages.insert(input, page); }
     bool supportsWebPages() const override { return webPagesSupported; }
     void reloadBrowser(InputId input) override { browserReloads.append(input); }
+    void browserMouseMove(const DisplayTarget &page, const PagePointer &pointer) override
+    {
+        PageEvent event = pageEvent(PageEvent::Move, page);
+        event.pointer = pointer;
+        pageEvents.append(event);
+    }
+    void browserMouseLeave(const DisplayTarget &page) override { pageEvents.append(pageEvent(PageEvent::Leave, page)); }
+    void browserMouseClick(const DisplayTarget &page, const PagePointer &pointer, const PageClick &click) override
+    {
+        PageEvent event = pageEvent(PageEvent::Click, page);
+        event.pointer = pointer;
+        event.click = click;
+        pageEvents.append(event);
+    }
+    void browserMouseWheel(const DisplayTarget &page, const PagePointer &pointer, QPoint delta) override
+    {
+        PageEvent event = pageEvent(PageEvent::Wheel, page);
+        event.pointer = pointer;
+        event.wheel = delta;
+        pageEvents.append(event);
+    }
+    void browserKey(const DisplayTarget &page, const PageKey &key) override
+    {
+        PageEvent event = pageEvent(PageEvent::Key, page);
+        event.key = key;
+        pageEvents.append(event);
+    }
+    void browserFocus(const DisplayTarget &page, bool focused) override
+    {
+        PageEvent event = pageEvent(PageEvent::Focus, page);
+        event.focused = focused;
+        pageEvents.append(event);
+    }
     void setPreviewSource(InputId input) override { previewSource = input; }
     void setProgramSource(InputId input) override { programSource = input; }
 
@@ -212,6 +245,26 @@ public:
     QHash<InputId, BrowserSource> webPages; // a última página de cada input de plugin
     bool webPagesSupported = false;         // true: finge a fonte web local (obs-browser)
     QList<InputId> browserReloads;
+    // Mouse e teclado levados a uma página (browserMouse*, browserKey, browserFocus), em ordem.
+    struct PageEvent
+    {
+        enum Type { Move, Leave, Click, Wheel, Key, Focus };
+        Type type = Move;
+        DisplayTarget page;
+        PagePointer pointer;
+        PageClick click;
+        QPoint wheel;
+        PageKey key;
+        bool focused = false;
+    };
+    QList<PageEvent> pageEvents;
+    static PageEvent pageEvent(PageEvent::Type type, const DisplayTarget &page)
+    {
+        PageEvent event;
+        event.type = type;
+        event.page = page;
+        return event;
+    }
     QList<QPair<InputId, MediaCommand>> mediaCommands;
     QList<QPair<InputId, int>> seeks;
     InputId previewSource = NoInput;

@@ -103,6 +103,7 @@ qt_add_qml_module(takeui
         qml/InputForm.qml
         qml/StreamForm.qml
         qml/BrowserForm.qml
+        qml/BrowserInteractWindow.qml
         qml/BrowserPreviewInfo.qml
         qml/BrowserShortcuts.qml
         qml/BrowserSizeFields.qml
@@ -357,6 +358,8 @@ qt_add_qml_module(takeui
         src/core/LayerRules.h
         src/core/PerformanceRating.cpp
         src/core/PerformanceRating.h
+        src/core/PageInput.cpp
+        src/core/PageInput.h
         src/core/Placement.cpp
         src/core/Placement.h
         src/core/PluginInput.cpp
@@ -602,6 +605,8 @@ qt_add_qml_module(takeui
         src/controllers/MediaController.h
         src/controllers/BrowserController.cpp
         src/controllers/BrowserController.h
+        src/controllers/BrowserInteractionController.cpp
+        src/controllers/BrowserInteractionController.h
         src/controllers/DraftPreviewController.cpp
         src/controllers/DraftPreviewController.h
         src/controllers/EngineOutputSync.cpp
@@ -752,6 +757,8 @@ qt_add_qml_module(takeui
         src/controllers/VideoSettingsController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h
+        src/display/PageInputArea.cpp
+        src/display/PageInputArea.h
         src/display/QrCodeView.cpp
         src/display/QrCodeView.h
         src/display/QtScreenList.cpp
@@ -1069,6 +1076,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsSignalProbe.cpp
         src/obs/ObsMediaMonitor.cpp
         src/obs/ObsMergeTransition.cpp
+        src/obs/ObsPageInput.cpp
         src/obs/ObsPerformanceTest.cpp
         src/obs/ObsLoudness.cpp
         src/obs/ObsPlacement.cpp
@@ -1117,6 +1125,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsSignalProbe.h
         src/obs/ObsMediaMonitor.h
         src/obs/ObsMergeTransition.h
+        src/obs/ObsPageInput.h
         src/obs/ObsPerformanceTest.h
         src/obs/ObsLoudness.h
         src/obs/ObsPlacement.h

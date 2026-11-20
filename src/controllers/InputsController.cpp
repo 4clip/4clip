@@ -249,9 +249,11 @@ bool InputsController::hasAudio(int kind) const
     return InputKind::hasAudio(static_cast<InputKind::Value>(kind));
 }
 
+// "Permitir interação" do Navegador não recria a página (BrowserSource::engineSettings).
 bool InputsController::affectsSource(const Input &before, const Input &after)
 {
-    return before.settings != after.settings || before.secret != after.secret
+    return BrowserSource::engineSettings(before.settings) != BrowserSource::engineSettings(after.settings)
+        || before.secret != after.secret
         || before.slide.title != after.slide.title || before.slide.body != after.slide.body;
 }
 

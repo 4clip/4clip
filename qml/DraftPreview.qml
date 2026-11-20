@@ -98,6 +98,38 @@ ColumnLayout {
             inputId: App.draftPreview.sharedInput
         }
 
+        // "Permitir interação" do Navegador: mouse e teclado vão para a página da prévia. A
+        // miniatura sai sempre 16:9 (o quadro esticado nela), daí a proporção fixa. Esc tira o
+        // foco da página e o devolve ao diálogo; um segundo Esc fecha o diálogo.
+        PageInputArea {
+            anchors.fill: frame
+            enabled: App.browserInteraction.draftInteractive
+            controller: App.browserInteraction
+            surface: VideoTarget.Draft
+            frameAspect: 16 / 9
+            Accessible.name: qsTr("Página da prévia")
+            onExitRequested: root.forceActiveFocus()
+        }
+
+        Rectangle {
+            visible: App.browserInteraction.draftInteractive
+            x: 6
+            y: 6
+            implicitWidth: interactText.implicitWidth + 12
+            implicitHeight: 18
+            radius: 4
+            color: Theme.previewLabel
+            Text {
+                id: interactText
+                anchors.centerIn: parent
+                text: qsTr("CLIQUE PARA INTERAGIR")
+                color: Theme.textOnPrimary
+                font.family: Theme.sans
+                font.pixelSize: 10
+                font.weight: Font.Bold
+            }
+        }
+
         Text {
             visible: !(root.live && frame.hasImage)
             anchors.centerIn: parent

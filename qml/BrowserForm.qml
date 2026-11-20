@@ -12,11 +12,32 @@ ColumnLayout {
 
     spacing: 22
 
-    // Só nas propriedades (input já adicionado): recarrega sem cache, no ar ou não.
-    TButton {
+    // Só nas propriedades (input já adicionado): recarregar sem cache, no ar ou não, e o modo
+    // Interagir (a página grande numa janela própria, com mouse e teclado; Esc sai).
+    RowLayout {
         visible: root.form.inputId >= 0
-        text: qsTr("Recarregar página")
-        onClicked: App.browser.reload(root.form.inputId)
+        spacing: 8
+
+        TButton {
+            text: qsTr("Recarregar página")
+            onClicked: App.browser.reload(root.form.inputId)
+        }
+        // Some sem página de verdade (motor simulado); o begin confere a regra de novo. Só fica
+        // ativo com a opção ligada e o formulário sem problema, que é quando o rascunho pode ser
+        // aplicado: sem isso o begin recusaria e o botão não faria nada.
+        TButton {
+            visible: App.browserInteraction.available
+            enabled: root.form.setting("interact", false) && root.form.problem.length === 0
+            text: qsTr("Interagir")
+            Accessible.description: enabled ? qsTr("Abre a página grande para clicar, rolar e digitar nela.")
+                                            : qsTr("Ligue Permitir interação e corrija o formulário para usar.")
+            // As propriedades valem meio segundo depois da última edição: a opção recém-ligada
+            // é aplicada antes de entrar no modo.
+            onClicked: {
+                App.inputLibrary.update(root.form.inputId, root.form.draft)
+                App.browserInteraction.begin(root.form.inputId)
+            }
+        }
     }
 
     BrowserShortcuts {
@@ -53,14 +74,19 @@ ColumnLayout {
             checked: root.form.setting("pageAudio", false)
             onToggled: on => root.form.setSetting("pageAudio", on)
         }
-        // TODO(etapa 3, interação): clique e teclado na página pelo preview (o "Interagir" do
-        // OBS); o obs-browser já recebe os eventos, falta levar o mouse da VideoSurface até ele.
+        // Liga o mouse e o teclado na prévia do "Adicionar input" e o botão Interagir das
+        // propriedades (BrowserInteractionController). Não recria a página no ar. Sem motor de
+        // vídeo (build sem libobs) não há página: a opção só fica gravada no preset, e a dica diz.
         TSwitchRow {
             Layout.fillWidth: true
-            enabled: false
             title: qsTr("Permitir interação")
-            info: qsTr("Em breve: clicar e rolar a página direto pelo preview deste input.")
-            checked: false
+            info: !App.browserInteraction.available
+                  ? qsTr("Fica gravado no preset, mas a página só recebe cliques com o motor de vídeo, que não está ativo agora.")
+                  : root.form.inputId >= 0
+                    ? qsTr("Use o botão Interagir, acima, para clicar, rolar e digitar na página.")
+                    : qsTr("Clique, role e digite na página direto pelo preview deste input. Depois de adicionar, use o botão Interagir.")
+            checked: root.form.setting("interact", false)
+            onToggled: on => root.form.setSetting("interact", on)
         }
         TSwitchRow {
             Layout.fillWidth: true
