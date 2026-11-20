@@ -88,6 +88,7 @@ int InputsController::add(const QVariantMap &draft)
     return input.id;
 }
 
+// O painel guarda o rascunho de quando abriu: o mudo (♪ do cartão) não vem dele.
 bool InputsController::update(int inputId, const QVariantMap &draft)
 {
     const Input *current = m_inputs->find(inputId);
@@ -100,6 +101,7 @@ bool InputsController::update(int inputId, const QVariantMap &draft)
     // de propriedades só muda nome, abas e as abas comuns.
     if (input.kind == InputKind::Plugin)
         input.settings = current->settings;
+    input.muted = current->muted; // só o ♪ do cartão muda o mudo (toggleMute), nunca o rascunho
     keepSecret(input, *current, draft);
     if (!accept(input, draft))
         return false;
@@ -174,6 +176,14 @@ void InputsController::reconnect(int inputId)
         return;
     qCInfo(lcSwitcher) << "Reconectando o stream do input" << inputId;
     m_engine->updateInput(*input);
+}
+
+void InputsController::toggleMute(int inputId)
+{
+    if (!m_inputs->contains(inputId))
+        return;
+    m_inputs->toggleMute(inputId);
+    m_engine->setInputMuted(inputId, m_inputs->find(inputId)->muted);
 }
 
 QVariantMap InputsController::draftFor(int inputId) const

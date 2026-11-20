@@ -51,6 +51,7 @@ public:
     void setInputImage(InputId input, const ImageAdjust &image) override;
     void setInputPlacement(InputId input, const Placement &placement) override;
     void setInputAudio(InputId input, const InputAudio &audio) override;
+    void setInputMuted(InputId input, bool muted) override;
     void setInputLayers(InputId input, const QList<InputLayer> &layers) override;
     void stepSequence(InputId input, int delta) override;
     void setInputFrame(InputId input, const QString &imageFile) override;

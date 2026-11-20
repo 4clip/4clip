@@ -56,6 +56,8 @@ public:
     Q_INVOKABLE void previous(int inputId);
     // Stream: refaz a conexão agora (sem "reconectar sozinho", é o jeito de voltar).
     Q_INVOKABLE void reconnect(int inputId);
+    // ♪ do cartão: inverte o mudo do input no modelo e no motor (cala todas as fontes dele).
+    Q_INVOKABLE void toggleMute(int inputId);
 
     // Rascunho preenchido com o input atual, para o painel de propriedades.
     Q_INVOKABLE QVariantMap draftFor(int inputId) const;

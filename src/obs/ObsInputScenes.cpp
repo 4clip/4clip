@@ -114,14 +114,20 @@ void ObsInputScenes::applyPluginSource(Entry &entry, InputId input, const VideoF
 void ObsInputScenes::showWebPage(Entry &entry, const BrowserSource &page, const QString &name,
                                  const VideoFormat &format)
 {
+    entry.silentWebPage = !page.pageAudio;
     if (entry.webPage.source) {
         ObsBrowserSource::update(entry.webPage.source, page);
-        return;
+    } else {
+        entry.webPage = {ObsBrowserSource::create(page, name + QStringLiteral(" · página")), LayerFit::Whole};
+        entry.webPageItem = addLayer(entry.content, entry.webPage, format);
     }
-    entry.webPage = {ObsBrowserSource::create(page, name + QStringLiteral(" · página")), LayerFit::Whole};
-    entry.webPageItem = addLayer(entry.content, entry.webPage, format);
-    if (entry.webPage.source)
-        obs_source_set_audio_mixers(entry.webPage.source, ProgramAudioMixes);
+    // A página do plugin soa como as outras fontes do input: só no Master, com o ganho da aba
+    // Áudio e o mudo do input (♪ do cartão).
+    if (obs_source_t *source = entry.webPage.source) {
+        obs_source_set_audio_mixers(source, ProgramAudioMixes);
+        ObsAudioFilters::apply({source}, entry.audio);
+        applyMute(entry);
+    }
 }
 
 void ObsInputScenes::dropWebPage(Entry &entry)
@@ -190,8 +196,18 @@ void ObsInputScenes::setPlacement(InputId input, const Placement &placement, con
 
 void ObsInputScenes::setAudio(InputId input, const InputAudio &audio)
 {
-    if (Entry *entry = find(input))
+    if (Entry *entry = find(input)) {
+        entry->audio = audio;
         ObsAudioFilters::apply(audioSources(*entry), audio);
+    }
+}
+
+void ObsInputScenes::setMuted(InputId input, bool muted)
+{
+    if (Entry *entry = find(input)) {
+        entry->muted = muted;
+        applyMute(*entry);
+    }
 }
 
 void ObsInputScenes::setLayers(InputId input, const QList<InputLayer> &layers, const VideoFormat &format)
@@ -318,11 +334,25 @@ void ObsInputScenes::applyOwnTabs(Entry &entry, const Input &input, const VideoF
 {
     ObsImageFilters::apply(obs_scene_get_source(entry.content), input.image);
     ObsPlacement::apply(entry.contentItem, input.placement, format);
+    entry.audio = input.audio;
     ObsAudioFilters::apply(audioSources(entry), input.audio);
     // Também nas fontes: uma fonte que aparece duas vezes na árvore (program e overlay, ou
     // camada) é somada direto pela libobs, com as mixagens dela, e não pela cena.
     for (obs_source_t *source : audioSources(entry))
         obs_source_set_audio_mixers(source, ProgramAudioMixes);
+    applyMute(entry);
+}
+
+// Único dono do mudo das fontes do input: o mudo do input soma com o "Áudio da página"
+// desligado (do Navegador ou da página do plugin).
+void ObsInputScenes::applyMute(const Entry &entry)
+{
+    for (obs_source_t *source : audioSources(entry)) {
+        const bool silentPage = source == entry.webPage.source
+            ? entry.silentWebPage
+            : entry.silentPage && ObsBrowserSource::isBrowser(source);
+        obs_source_set_muted(source, entry.muted || silentPage);
+    }
 }
 
 std::vector<obs_source_t *> ObsInputScenes::audioSources(const Entry &entry)
@@ -332,6 +362,8 @@ std::vector<obs_source_t *> ObsInputScenes::audioSources(const Entry &entry)
         for (obs_source_t *source : entry.player->sources())
             sources.push_back(source);
     }
+    if (entry.webPage.source)
+        sources.push_back(entry.webPage.source);
     return sources;
 }
 
@@ -339,7 +371,11 @@ void ObsInputScenes::fillScene(Entry &entry, const Input &input, const ObsSource
                                const VideoFormat &format) const
 {
     entry.plugin = input.kind == InputKind::Plugin ? PluginInput::pluginOf(input) : QString();
-    entry.pausesOffAir = input.kind == InputKind::Browser && BrowserSource::fromSettings(input.settings).stopOffAir;
+    const bool browser = input.kind == InputKind::Browser;
+    const BrowserSource page = browser ? BrowserSource::fromSettings(input.settings) : BrowserSource();
+    entry.pausesOffAir = browser && page.stopOffAir;
+    entry.muted = input.muted;
+    entry.silentPage = browser && !page.pageAudio;
     entry.layers = factory.layersFor(input, format);
     for (const ObsLayer &layer : entry.layers)
         addLayer(entry.content, layer, format);

@@ -52,6 +52,7 @@ OBSSourceAutoRelease create(const BrowserSource &page, const QString &name)
         qCWarning(lcEngine) << "Fonte de navegador não criada:" << name;
         return source;
     }
+    // Nasce calada sem "Áudio da página"; daí em diante o mudo é do ObsInputScenes::applyMute.
     obs_source_set_muted(source, !page.pageAudio);
     qCInfo(lcEngine).noquote() << "Navegador" << name << BrowserUrl::label(page.url) << page.size;
     return source;
@@ -62,7 +63,6 @@ void update(obs_source_t *source, const BrowserSource &page)
     OBSDataAutoRelease settings = obs_data_create();
     fill(settings, page);
     obs_source_update(source, settings);
-    obs_source_set_muted(source, !page.pageAudio);
 }
 
 bool isBrowser(obs_source_t *source)

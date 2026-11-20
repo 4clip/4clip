@@ -39,6 +39,14 @@ private:
         return input;
     }
 
+    // Rascunho do input com o ganho mudado: uma edição qualquer no painel.
+    QVariantMap draftWithGain(InputId id) const
+    {
+        Input input = *inputs->find(id);
+        input.audio.gainDb = -3.0;
+        return InputDraft::fromInput(input);
+    }
+
 private slots:
     void init()
     {
@@ -121,6 +129,40 @@ private slots:
         QCOMPARE(engine->layerCalls.size(), 1);
         QVERIFY(engine->imageCalls.isEmpty());
         QVERIFY(engine->updatedInputs.isEmpty());
+    }
+
+    // ♪ do cartão: o mudo vai ao modelo e ao motor, sem recriar a fonte; id inválido não faz nada.
+    // Falhava antes: o mudo ficava só no modelo e o som do input continuava no Master.
+    void cardMuteGoesToTheEngine()
+    {
+        library->toggleMute(1);
+        QVERIFY(inputs->find(1)->muted);
+        library->toggleMute(1);
+        library->toggleMute(12345);
+
+        QCOMPARE(engine->inputMuteCalls, (QList<QPair<InputId, bool>>{{1, true}, {1, false}}));
+        QVERIFY(!inputs->find(1)->muted);
+        QVERIFY(engine->updatedInputs.isEmpty());
+    }
+
+    // O painel de propriedades guarda o rascunho de quando abriu; o ♪ do cartão com o painel
+    // aberto e depois uma edição no painel não desfazem o mudo (nem calam um input sem mudo).
+    void staleDraftKeepsTheCardMute()
+    {
+        const QVariantMap openedDraft = draftWithGain(1);
+        library->toggleMute(1);
+        engine->inputMuteCalls.clear();
+
+        QVERIFY(library->update(1, openedDraft));
+        QVERIFY(inputs->find(1)->muted);
+        QVERIFY(engine->inputMuteCalls.isEmpty());
+        QCOMPARE(engine->audioCalls.size(), 1);
+
+        Input muted = *inputs->find(1);
+        muted.muted = true;
+        library->toggleMute(1); // sem mudo agora; um rascunho com mudo não cala
+        QVERIFY(library->update(1, InputDraft::fromInput(muted)));
+        QVERIFY(!inputs->find(1)->muted);
     }
 
     void removingAnInputDropsLayersAndTriggersThatUseIt()

@@ -48,7 +48,7 @@ RowLayout {
         stroke: actions.muted ? Theme.dangerBorder : Theme.fieldBorder
         ink: actions.muted ? Theme.dangerText : Theme.textButton
         Accessible.name: (actions.muted ? qsTr("Tirar mudo de %1") : qsTr("Mutar %1")).arg(actions.name)
-        onClicked: App.inputs.toggleMute(actions.inputId)
+        onClicked: App.inputLibrary.toggleMute(actions.inputId)
     }
 
     TButton {

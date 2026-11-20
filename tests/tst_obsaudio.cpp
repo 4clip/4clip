@@ -1,68 +1,16 @@
-#include "AudioRing.h"
-#include "AudioSinkPort.h"
+#include "CapturedAudio.h"
 #include "ObsEngine.h"
 
-#include <QElapsedTimer>
 #include <QHash>
 #include <QStandardPaths>
 #include <QTest>
 
-#include <algorithm>
-#include <cmath>
 #include <memory>
-#include <vector>
 
 using namespace take;
-
-namespace {
-
-// "Dispositivos" dos testes: em vez de tocar, guarda o anel que a placa leria. Nada sai nos
-// alto-falantes de quem roda o teste.
-struct CapturedRings
-{
-    QHash<QString, AudioRing *> byDevice;
-    QHash<QString, int> opens;
-    QString refusing; // este dispositivo recusa abrir (formato, placa travada)
-};
-
-class CaptureSink final : public AudioSinkPort
-{
-public:
-    explicit CaptureSink(CapturedRings &rings)
-        : m_rings(rings)
-    {
-    }
-    ~CaptureSink() override { close(); }
-
-    bool open(const QString &deviceId, AudioRing *ring, int) override
-    {
-        ++m_rings.opens[deviceId];
-        if (deviceId == m_rings.refusing)
-            return false;
-        m_device = deviceId;
-        m_rings.byDevice.insert(deviceId, ring);
-        return true;
-    }
-    void close() override
-    {
-        if (!m_device.isEmpty())
-            m_rings.byDevice.remove(m_device);
-        m_device.clear();
-    }
-    bool isOpen() const override { return !m_device.isEmpty(); }
-
-private:
-    CapturedRings &m_rings;
-    QString m_device;
-};
-
-struct Listened
-{
-    int frames = 0;
-    float peak = 0.0f;
-};
-
-} // namespace
+using take::test::CapturedRings;
+using take::test::CaptureSink;
+using take::test::Listened;
 
 // Mixagens da libobs tocando em "dispositivos" (raw audio callback → anel → porta falsa), com a
 // libobs de verdade (só no build com TAKE_WITH_LIBOBS). Um vídeo com som no program chega ao
@@ -73,6 +21,10 @@ class TestObsAudio : public QObject
 
 private:
     static constexpr int ListenMs = 4000;
+    static constexpr int DrainMs = 200;
+    static constexpr int ShortListenMs = 1500;
+    static constexpr float AudiblePeak = 0.01f;
+    static constexpr float SilentPeak = 0.001f;
 
     CapturedRings rings;
     std::unique_ptr<ObsEngine> engine;
@@ -89,26 +41,11 @@ private:
         return input;
     }
 
-    // Lê o que chegou ao anel de cada dispositivo durante `ms`.
-    QHash<QString, Listened> listen(int ms)
+    // O pico do Master daqui em diante (o anel ainda tem o som de antes do comando).
+    float masterPeak()
     {
-        QHash<QString, Listened> heard;
-        std::vector<float> buffer(2048 * AudioRing::Channels);
-        QElapsedTimer clock;
-        clock.start();
-        while (clock.elapsed() < ms) {
-            QTest::qWait(20);
-            for (auto it = rings.byDevice.cbegin(); it != rings.byDevice.cend(); ++it) {
-                Listened &listened = heard[it.key()];
-                int read = 0;
-                while ((read = it.value()->read(buffer.data(), 2048)) > 0) {
-                    listened.frames += read;
-                    for (int i = 0; i < read * AudioRing::Channels; ++i)
-                        listened.peak = std::max(listened.peak, std::fabs(buffer[std::size_t(i)]));
-                }
-            }
-        }
-        return heard;
+        test::listen(rings, DrainMs);
+        return test::listen(rings, ShortListenMs).value(QStringLiteral("master")).peak;
     }
 
 private slots:
@@ -137,16 +74,34 @@ private slots:
     {
         engine->setAudioOutputs({{0, QStringLiteral("master")}, {1, QStringLiteral("bus-a")}});
         QCOMPARE(rings.byDevice.size(), 2);
-        const QHash<QString, Listened> heard = listen(ListenMs);
+        const QHash<QString, Listened> heard = test::listen(rings, ListenMs);
 
         const Listened master = heard.value(QStringLiteral("master"));
         const Listened busA = heard.value(QStringLiteral("bus-a"));
         qInfo() << "Master:" << master.frames << "quadros, pico" << master.peak << "| bus A:" << busA.frames
                 << "quadros, pico" << busA.peak;
         QVERIFY2(master.frames > DefaultAudioSampleRate, "a mixagem 0 não chegou ao anel");
-        QVERIFY2(master.peak > 0.01f, "o Master chegou mudo");
+        QVERIFY2(master.peak > AudiblePeak, "o Master chegou mudo");
         QVERIFY2(busA.frames > DefaultAudioSampleRate, "a mixagem 1 não chegou ao anel");
         QCOMPARE(busA.peak, 0.0f); // nenhum canal roteado ao bus A; o vídeo vai só ao Master
+    }
+
+    // Mudo do input num vídeo no ar: o Master fica em silêncio, também com a fonte refeita
+    // (updateInput, troca de preset), e o som volta sem o mudo. Falhava antes: o mudo do input não
+    // chegava às fontes do motor.
+    void mutedVideoIsSilentInMaster()
+    {
+        engine->setInputMuted(1, true);
+        QVERIFY2(masterPeak() < SilentPeak, "o vídeo mudo chegou ao Master");
+
+        Input muted = videoWithSound();
+        muted.muted = true;
+        engine->updateInput(muted);
+        engine->setProgramSource(1);
+        QVERIFY2(masterPeak() < SilentPeak, "o vídeo mudo refeito chegou ao Master");
+
+        engine->setInputMuted(1, false);
+        QVERIFY2(masterPeak() > AudiblePeak, "sem o mudo, o vídeo não voltou ao Master");
     }
 
     // Um dispositivo que volta reabre só a rota dele; a que recusou abrir aparece como calada.

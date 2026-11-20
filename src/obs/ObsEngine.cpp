@@ -263,6 +263,11 @@ void ObsEngine::setInputAudio(InputId input, const InputAudio &audio)
     m_obs->scenes.setAudio(input, audio);
 }
 
+void ObsEngine::setInputMuted(InputId input, bool muted)
+{
+    m_obs->scenes.setMuted(input, muted);
+}
+
 void ObsEngine::setInputLayers(InputId input, const QList<InputLayer> &layers)
 {
     m_obs->scenes.setLayers(input, layers, m_format);

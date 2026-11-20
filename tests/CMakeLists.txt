@@ -236,6 +236,26 @@ if(TAKE_WITH_LIBOBS)
         add_test(NAME tst_obsbrowser COMMAND tst_obsbrowser)
         set_tests_properties(tst_obsbrowser PROPERTIES TIMEOUT 120 ENVIRONMENT
             "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+        # "Áudio da página": tom do WebAudio de uma página local até o medidor da fonte e a
+        # mixagem do Master (porta de teste, nunca toca); desligado e fora do ar, silêncio.
+        qt_add_executable(tst_obsbrowseraudio MACOSX_BUNDLE tst_obsbrowseraudio.cpp)
+        target_link_libraries(tst_obsbrowseraudio PRIVATE takeobs Qt6::Test)
+        take_set_compiler_options(tst_obsbrowseraudio)
+        take_bundle_libobs(tst_obsbrowseraudio)
+        take_bundle_obs_browser(tst_obsbrowseraudio)
+        add_test(NAME tst_obsbrowseraudio COMMAND tst_obsbrowseraudio)
+        set_tests_properties(tst_obsbrowseraudio PROPERTIES TIMEOUT 120 ENVIRONMENT
+            "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+        # Medida manual do custo das páginas (CPU e memória com N páginas animadas), fora do
+        # ctest e do build padrão: cmake --build <build> --target bench_obsbrowserload.
+        qt_add_executable(bench_obsbrowserload MACOSX_BUNDLE bench_obsbrowserload.cpp)
+        set_target_properties(bench_obsbrowserload PROPERTIES EXCLUDE_FROM_ALL TRUE)
+        target_link_libraries(bench_obsbrowserload PRIVATE takeobs Qt6::Gui)
+        take_set_compiler_options(bench_obsbrowserload)
+        take_bundle_libobs(bench_obsbrowserload)
+        take_bundle_obs_browser(bench_obsbrowserload)
     endif()
 
     foreach(helper IN LISTS TAKE_OBS_HELPERS)

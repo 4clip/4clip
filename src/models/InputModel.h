@@ -78,7 +78,8 @@ public:
     Q_INVOKABLE QVariantMap get(int inputId) const;
     // "4 · Boas-vindas", usado nos cabeçalhos dos monitores; vazio se o id não existe.
     Q_INVOKABLE QString label(int inputId) const;
-    Q_INVOKABLE void toggleMute(int inputId);
+    // Só o modelo; o ♪ do cartão passa pelo InputsController::toggleMute, que leva ao motor.
+    void toggleMute(int inputId);
 
 signals:
     void countChanged();

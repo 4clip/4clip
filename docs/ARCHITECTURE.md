@@ -888,7 +888,16 @@ UDP. NDI continua "em breve" no trilho (precisa do runtime do NDI; entra com as 
 As abas Imagem, Posição, Áudio e Camadas ficam no `Input` (`ImageAdjust`, `Placement`,
 `InputAudio`, `InputLayer`) e chegam ao motor por comandos próprios (`setInputImage`,
 `setInputPlacement`, `setInputAudio`, `setInputLayers`): mudar uma aba não recria a fonte, então
-uma câmera no ar não pisca. Só configuração da fonte e texto passam por `updateInput`.
+uma câmera no ar não pisca. Só configuração da fonte e texto passam por `updateInput`. O mudo do
+input (♪ do cartão, `Input::muted`) tem um caminho só: `InputsController::toggleMute` inverte o
+mudo no modelo e manda `setInputMuted` ao motor. O painel não edita o mudo: `update` mantém o do
+input, então um rascunho tirado antes do ♪ (painel aberto) não o desfaz. Na libobs
+(`ObsInputScenes::applyMute`, único dono do mudo das fontes) cala todas as fontes com som do
+input, inclusive a página web de plugin; a página do Navegador ou do plugin fica muda também sem
+"Áudio da página". O mudo salvo no preset (`muted`) passou a valer no motor ao abrir (antes só o
+cartão mostrava "×" e o som saía): um preset salvo com o ♪ ligado abre em silêncio, como o
+cartão sempre indicou. No projeto de demonstração a "Vinheta de abertura" vem muda de propósito
+(o cartão do mockup mostra o mudo).
 Gatilhos (`Trigger`) não vão ao motor: o `TriggerController` observa o program e age pelos
 controladores de overlay e de saídas. Ao remover um input, `InputsController` tira dos outros
 as camadas e os gatilhos que o usavam.
@@ -966,7 +975,13 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   junta o padrão do obs-browser (sem margem nem rolagem), fundo transparente ou branco, o zoom
   (`html { zoom }`) e o CSS do operador. O som passa sempre pela libobs (`reroute_audio`; sem
   isso o CEF tocaria direto na saída do sistema) e a fonte fica muda com "Áudio da página"
-  desligado; ligado, vai ao program como o som de um vídeo (volume na aba Áudio). O obs-browser
+  desligado; ligado, vai ao program como o som de um vídeo (ganho na aba Áudio, mudo do input no
+  ♪ do cartão; a fonte fica muda se qualquer um dos dois pede), só ao Master, nunca aos buses.
+  O CEF do OBS.app deixa o WebAudio tocar sem gesto do usuário (conferido no
+  `tst_obsbrowseraudio`; a página do teste chama `resume()` enquanto o contexto não está
+  "running", então uma página de plugin deve fazer o mesmo). Fora do ar a página continua tocando (o medidor da fonte mostra), mas
+  nada chega ao Master. O medidor da libobs mede antes do mudo: um medidor por input, quando
+  existir, precisa aplicar o mudo como o do Master faz com os canais. O obs-browser
   não desenha (CEF `WasHidden`) enquanto a fonte não está "showing", e o preview, as miniaturas
   e os displays de input do Take não passam pelo canal de saída, que é o que marca isso na
   libobs. O `ObsShownInputs` marca (`obs_source_inc_showing` na cena do input) só o que o Take
@@ -975,11 +990,50 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   `ObsDraftPreview`. Assim uma página que ninguém vê não ocupa um Renderer do Chromium. Com
   "Pausar quando fora do ar" (mockup: "enquanto o input não está em preview nem program") a
   página conta só no preview e no program: fora deles o obs-browser a fecha (`shutdown`) e o
-  cartão fica sem imagem; ao ir para o preview ela abre de novo, antes do corte. Custo: cada
-  página à vista (inclusive na grade) é um processo Renderer do CEF desenhando no fps dela;
-  não foi medido com muitas páginas. `ObsSourceFactory::browserLayers`: página transparente sem fundo
+  cartão fica sem imagem; ao ir para o preview ela abre de novo, antes do corte. Custo: ver
+  "Custo das páginas" abaixo. `ObsSourceFactory::browserLayers`: página transparente sem fundo
   (overlay), opaca com preto em volta de outra proporção (`LayerFit::Whole`, inteira sem
   margem); endereço que não abre ou obs-browser fora do pacote viram placeholder.
+- Custo das páginas (medido em 20/11/2026, Apple M5 com 10 núcleos, build Debug com libobs, Qt
+  offscreen, página 1920×1080 a 30 fps com uma contagem regressiva em `requestAnimationFrame`,
+  médias de 15 amostras de `ps` depois de 12 s; %CPU de `ps`, 100% = um núcleo). "Take" é o
+  Take.app com o preset aberto e as páginas nos cartões da grade; os outros modos são do
+  `bench_obsbrowserload` (`tests/`, fora do ctest: `cmake --build <build> --target
+  bench_obsbrowserload`), o mesmo `ObsEngine` sem a interface. Auxiliares = os `Helper` do CEF
+  (GPU, rede, armazenamento e um Renderer por página aberta).
+
+  | Páginas | Situação | Principal | Auxiliares | Total |
+  |---|---|---|---|---|
+  | 0 | Take, sem páginas | 8,5% · 241 MB | — | 8,5% · 241 MB |
+  | 1 | Take, na grade | 14,0% · 363 MB | 19,0% · 486 MB (5) | 33,0% · 849 MB |
+  | 4 | Take, na grade | 17,0% · 421 MB | 52,9% · 936 MB (8) | 69,9% · 1357 MB |
+  | 8 | Take, na grade | 23,0% · 500 MB | 79,3% · 1569 MB (12) | 102,3% · 2069 MB |
+  | 0 | motor, sem páginas | 2,2% · 139 MB | — | 2,2% · 139 MB |
+  | 1 | motor, na grade | 7,8% · 249 MB | 18,2% · 489 MB (5) | 26,0% · 738 MB |
+  | 4 | motor, na grade | 12,3% · 305 MB | 47,3% · 935 MB (8) | 59,5% · 1240 MB |
+  | 8 | motor, na grade | 20,0% · 379 MB | 85,3% · 1576 MB (12) | 105,4% · 1954 MB |
+  | 1 | motor, fora da grade | 2,5% · 227 MB | 0,2% · 466 MB (5) | 2,7% · 694 MB |
+  | 4 | motor, fora da grade | 2,8% · 232 MB | 0,4% · 849 MB (8) | 3,2% · 1081 MB |
+  | 8 | motor, fora da grade | 2,8% · 239 MB | 0,9% · 1360 MB (12) | 3,7% · 1599 MB |
+  | 1 | motor, "Pausar quando fora do ar" | 3,9% · 214 MB | 0,2% · 238 MB (3) | 4,1% · 452 MB |
+  | 4 | motor, "Pausar quando fora do ar" | 5,6% · 218 MB | 0,2% · 238 MB (3) | 5,8% · 456 MB |
+  | 8 | motor, "Pausar quando fora do ar" | 8,3% · 225 MB | 0,2% · 238 MB (3) | 8,5% · 462 MB |
+  | 1 | motor, no program | 6,7% · 247 MB | 18,0% · 488 MB (5) | 24,7% · 735 MB |
+
+  Leitura: a primeira página paga uma vez o CEF (o principal carrega o Chromium e abrem os
+  auxiliares fixos de GPU, rede e armazenamento): ~25% de um núcleo e ~600 MB a mais que o Take
+  sem páginas. Cada página animada à vista a mais (grade, preview, program, display) custa ~10%
+  de um núcleo (quase tudo no Renderer dela) e ~170 MB. Fora da grade (outra aba, nenhum
+  cartão nem monitor) ela não desenha (CEF `WasHidden`) e quase não gasta CPU, mas o Renderer
+  continua aberto (~130 MB cada). Com "Pausar quando fora do ar" o obs-browser fecha o Renderer e sobram
+  só os três auxiliares fixos (~240 MB, uma vez); o que cresce no principal é a miniatura vazia
+  de cada cartão. Recomendação: até ~4 páginas animadas à vista é tranquilo num computador
+  recente; acima disso, ou num computador mais fraco, deixar as páginas que não vão ao ar
+  agora numa aba própria da grade ou com "Pausar quando fora do ar" (a página recomeça ao voltar ao
+  preview: não serve para quem precisa manter o estado, como um placar), e preferir 30 fps (60
+  dobra o Renderer). Diminuir o fps só enquanto a página aparece apenas na grade não foi feito:
+  o obs-browser recria o navegador (recarrega a página) quando o fps muda, e a página que
+  ninguém vê já não desenha.
 - Interação (libobs): `ObsPageInput` acha a página na cena do input (o item do conteúdo, embaixo
   na cena externa, e dentro dele o `browser_source`) e leva o ponto do quadro até o pixel da
   página pelo inverso das transformações de desenho dos dois itens (`obs_sceneitem_get_draw_transform`
@@ -1052,7 +1106,12 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   eventos do Qt, e só inicia na primeira fonte de navegador. Fechar o Take com páginas abertas:
   o `ObsEngine` solta as cenas e o `obs_shutdown` encerra o CEF.
 - Testes: `tst_browserinput` (domínio, endereço, rascunho, preset, controlador, prévia, API),
-  `tst_pluginwebpages` (regras do host para a página de plugin) e `tst_obsbrowser` (libobs e
+  `tst_pluginwebpages` (regras do host para a página de plugin), `tst_obsbrowseraudio` (libobs e
+  CEF: um tom do WebAudio de uma página local chega ao medidor da fonte e à mixagem do Master,
+  numa porta de teste que nunca toca, e não ao bus A; o ganho da aba Áudio vale; o mudo do input
+  e "Áudio da página" desligado calam, também com a fonte refeita e na página web de plugin, e
+  tirar o mudo do input não liga a página; fora do ar o Master não ouve), `tst_obsaudio` (o
+  mudo do input num vídeo no ar, também refeito) e `tst_obsbrowser` (libobs e
   CEF de verdade pelo `ObsEngine`: pixels de uma página local na miniatura do input, overlay
   transparente, recarregar relê o arquivo, página de plugin de um servidor em 127.0.0.1 no lugar
   do quadro, o `panel.html` do Meu Hinário pelo `PanelServer` e fechar com páginas abertas em
@@ -1061,7 +1120,9 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   (regras do controlador, posição na prévia, códigos de tecla, `PageInputArea`, a opção não
   recriar a página). Fora: ferramentas do Chromium, mudar a página no ar sem recarregar (trocar
   uma opção, menos a interação, refaz a fonte), cursor da página (o CEF não devolve o cursor
-  pela libobs), assinatura e notarização com o CEF, Windows.
+  pela libobs), assinatura e notarização com o CEF, Windows; ligar ou desligar "Áudio da página"
+  ainda refaz a fonte (a página recomeça; bastaria o mudo); o fader e o mudo do Master e o
+  medidor dele ainda não incluem o som dos inputs (vídeo, página), só os canais do mixer.
 
 ## Como o modelo do vMix vira libobs (etapa 2)
 

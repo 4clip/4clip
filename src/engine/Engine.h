@@ -223,6 +223,13 @@ public:
         Q_UNUSED(input)
         Q_UNUSED(audio)
     }
+    // Mudo do input (♪ do cartão): cala todas as fontes com som do input, onde ele estiver.
+    // Vale junto com o que já cala uma fonte (a página do Navegador sem "Áudio da página").
+    virtual void setInputMuted(InputId input, bool muted)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(muted)
+    }
     virtual void setInputLayers(InputId input, const QList<InputLayer> &layers)
     {
         Q_UNUSED(input)
