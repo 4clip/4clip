@@ -1,5 +1,6 @@
 #include "PluginRunner.h"
 
+#include "ControllerHost.h"
 #include "RemotePluginHost.h"
 #include "SdkLogging.h"
 #include "rep_PluginBridge_replica.h"
@@ -30,7 +31,8 @@ bool PluginRunner::connectToTake(const ChannelInvite &invite)
         qCCritical(lcPluginSdk) << "O Take não aceitou o plugin.";
         return false;
     }
-    m_host = std::make_unique<RemotePluginHost>(*m_bridge);
+    m_controllers = std::make_unique<ControllerHost>(invite);
+    m_host = std::make_unique<RemotePluginHost>(*m_bridge, m_controllers.get());
     listen();
     m_plugin.activate(*m_host);
     m_active = true;

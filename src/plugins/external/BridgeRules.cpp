@@ -1,6 +1,7 @@
 #include "BridgeRules.h"
 
 #include "BridgeCodec.h"
+#include "PackageQml.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -16,6 +17,17 @@ namespace {
 QString declaredOrEmpty(const QString &actionId, const ExternalPluginSpec &spec)
 {
     return spec.declaredActions.contains(actionId) ? actionId : QString();
+}
+
+QUrl packageOrEmpty(const QUrl &requested, const PackageQml &qml)
+{
+    return requested.isEmpty() ? QUrl() : qml.resolve(requested.toString());
+}
+
+bool isOwnLocalPage(const QUrl &url, int localPort)
+{
+    return localPort > 0 && url.isValid() && url.scheme() == QLatin1String("http")
+        && url.host() == QLatin1String("127.0.0.1") && url.port() == localPort && url.userInfo().isEmpty();
 }
 
 } // namespace
@@ -53,12 +65,18 @@ bool mayUseSecrets(const ExternalPluginSpec &spec)
     return spec.manifest.permissions.contains(SecretsPermission);
 }
 
+bool mayServeLocally(const ExternalPluginSpec &spec)
+{
+    return spec.manifest.permissions.contains(LocalServerPermission);
+}
+
 bool isValidSecretKey(const QString &key)
 {
     return !key.isEmpty() && key.size() <= MaxSecretKeyLength;
 }
 
-std::optional<plugin::InputType> inputType(const QVariantMap &map, const ExternalPluginSpec &spec)
+std::optional<plugin::InputType> inputType(const QVariantMap &map, const ExternalPluginSpec &spec,
+                                           const PackageQml &qml)
 {
     if (!fitsLimit(map))
         return std::nullopt;
@@ -68,6 +86,8 @@ std::optional<plugin::InputType> inputType(const QVariantMap &map, const Externa
     type.cardActions.removeIf([&](const QString &id) { return !spec.declaredActions.contains(id); });
     type.nextAction = declaredOrEmpty(type.nextAction, spec);
     type.previousAction = declaredOrEmpty(type.previousAction, spec);
+    type.formQml = packageOrEmpty(type.formQml, qml);
+    type.tabQml = packageOrEmpty(type.tabQml, qml);
     return type;
 }
 
@@ -79,6 +99,18 @@ std::optional<plugin::Action> action(const QVariantMap &map, const ExternalPlugi
     if (!spec.declaredActions.contains(action.id) || action.label.isEmpty())
         return std::nullopt;
     return action;
+}
+
+std::optional<plugin::WebPage> webPage(const QVariantMap &map, const ExternalPluginSpec &spec, int localPort)
+{
+    if (!fitsLimit(map))
+        return std::nullopt;
+    const plugin::WebPage page = plugin::bridge::webPageFromMap(map);
+    if (page.url.isEmpty())
+        return page;
+    if (!mayServeLocally(spec) || page.url.toString().size() > MaxWebPageUrlLength || !isOwnLocalPage(page.url, localPort))
+        return std::nullopt;
+    return page;
 }
 
 } // namespace take::BridgeRules

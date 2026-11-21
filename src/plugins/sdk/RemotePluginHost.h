@@ -6,16 +6,20 @@ class PluginBridgeReplica;
 
 namespace take::plugin::sdk {
 
+class ControllerHost;
+
 // O PluginHost dentro do processo do plugin: cada chamada vai ao Take pelo PluginBridge.
-// readSecret, writeSecret e publishEvent esperam a resposta (no processo do plugin, com tempo
-// limite); inputs, inputsOnAir e storagePath leem o que o Take mandou por último.
-// Páginas, janelas e controladores QML ainda não atravessam processos: ficam no log.
+// readSecret, writeSecret, publishEvent e setInputWebPage esperam a resposta (no processo do
+// plugin, com tempo limite); inputs, inputsOnAir, storagePath e showsWebPages leem o que o Take
+// mandou por último. Páginas e janelas são QML do pacote, por caminho relativo à pasta dele
+// ("qml/Configuracoes.qml"); o controlador vai pelo ControllerHost (réplica no Take).
 class RemotePluginHost final : public PluginHost
 {
 public:
     static constexpr int ReplyTimeoutMs = 5000;
 
-    explicit RemotePluginHost(PluginBridgeReplica &bridge);
+    // `controllers` opcional: sem ele, registerController só vai ao log.
+    explicit RemotePluginHost(PluginBridgeReplica &bridge, ControllerHost *controllers = nullptr);
 
     void registerInputType(const InputType &type) override;
     void registerAction(const Action &action) override;
@@ -29,12 +33,15 @@ public:
     QList<InputRef> inputs() const override;
     void setInputState(InputId input, const QVariantMap &state) override;
     void setInputFrame(InputId input, const QString &imageFile) override;
+    bool showsWebPages() const override;
+    bool setInputWebPage(InputId input, const WebPage &page) override;
     void setInputStatus(InputId input, const QString &status) override;
     QList<InputId> inputsOnAir() const override;
     bool publishEvent(const QString &name, const QVariantMap &data) override;
 
 private:
     PluginBridgeReplica *m_bridge = nullptr;
+    ControllerHost *m_controllers = nullptr;
 };
 
 } // namespace take::plugin::sdk

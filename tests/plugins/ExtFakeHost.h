@@ -5,6 +5,7 @@
 #include <QDir>
 #include <QHash>
 #include <QPair>
+#include <QPointer>
 #include <QTemporaryDir>
 
 // PluginHost falso para os testes da área external: guarda o que chegou e tem inputs fixos.
@@ -20,13 +21,18 @@ public:
     QHash<take::InputId, QVariantMap> states;
     QList<QPair<QString, QVariantMap>> events;
     QHash<QString, QString> secrets;
+    QHash<take::InputId, take::plugin::WebPage> webPages;
+    bool showsWeb = false;
+    QUrl settingsPage;
+    QUrl window;
+    QPointer<QObject> controller;
     QTemporaryDir storage;
 
     void registerInputType(const take::plugin::InputType &type) override { types.append(type); }
     void registerAction(const take::plugin::Action &action) override { actions.append(action); }
-    void registerSettingsPage(const QUrl &) override {}
-    void registerWindow(const QUrl &) override {}
-    void registerController(QObject *) override {}
+    void registerSettingsPage(const QUrl &qml) override { settingsPage = qml; }
+    void registerWindow(const QUrl &qml) override { window = qml; }
+    void registerController(QObject *object) override { controller = object; }
     QString storagePath() const override { return storage.path(); }
     QString readSecret(const QString &key) const override { return secrets.value(key); }
     bool writeSecret(const QString &key, const QString &value) override
@@ -39,6 +45,12 @@ public:
     void setInputState(take::InputId input, const QVariantMap &state) override { states.insert(input, state); }
     void setInputFrame(take::InputId input, const QString &file) override { frames.insert(input, file); }
     void setInputStatus(take::InputId input, const QString &status) override { statuses.insert(input, status); }
+    bool showsWebPages() const override { return showsWeb; }
+    bool setInputWebPage(take::InputId input, const take::plugin::WebPage &page) override
+    {
+        webPages.insert(input, page);
+        return showsWeb;
+    }
     QList<take::InputId> inputsOnAir() const override { return onAir; }
     bool publishEvent(const QString &name, const QVariantMap &data) override
     {

@@ -321,6 +321,7 @@ qt_add_qml_module(takeui
         qml/PluginsPage.qml
         qml/ExternalPluginCard.qml
         qml/PluginBuiltinCard.qml
+        qml/PluginSettingsLoader.qml
         qml/PluginDeveloperCard.qml
         qml/PluginInstallDialog.qml
         qml/PluginLogView.qml
@@ -723,6 +724,8 @@ qt_add_qml_module(takeui
         src/controllers/ShortcutController.h
         src/controllers/ShortcutRunner.cpp
         src/controllers/ShortcutRunner.h
+        src/controllers/ItemStep.cpp
+        src/controllers/ItemStep.h
         src/controllers/TriggerController.h
         src/controllers/PluginActions.h
         src/controllers/PluginDrafts.h

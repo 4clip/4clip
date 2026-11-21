@@ -1,7 +1,10 @@
 #include "PluginSession.h"
 
+#include "BridgeRules.h"
+#include "ControllerLink.h"
 #include "ExternalLogging.h"
 #include "HostBridge.h"
+#include "LocalServerPort.h"
 #include "PluginChannel.h"
 #include "PluginProcess.h"
 
@@ -18,6 +21,7 @@ PluginSession::PluginSession(const ExternalPluginSpec &spec, plugin::PluginHost 
     , m_timing(timing)
     , m_channel(new PluginChannel(timing.handshakeTimeoutMs, this))
     , m_process(new PluginProcess(this))
+    , m_controllers(new ControllerLink(this))
 {
     m_killTimer.setSingleShot(true);
     connect(&m_killTimer, &QTimer::timeout, m_process, &PluginProcess::kill);
@@ -31,6 +35,7 @@ PluginSession::PluginSession(const ExternalPluginSpec &spec, plugin::PluginHost 
         m_process->kill();
     });
     connect(m_channel, &PluginChannel::authenticated, this, &PluginSession::connectBridge);
+    connect(m_channel, &PluginChannel::controllersConnected, m_controllers, &ControllerLink::connectSocket);
     connect(m_channel, &PluginChannel::rejected, m_process, &PluginProcess::kill);
     connect(m_process, &PluginProcess::output, this, &PluginSession::output);
     connect(m_process, &PluginProcess::finished, this, &PluginSession::processFinished);
@@ -43,8 +48,9 @@ void PluginSession::start()
         QTimer::singleShot(0, this, [this] { finish(End::FailedToStart); });
         return;
     }
+    m_localServerPort = BridgeRules::mayServeLocally(m_spec) ? LocalServerPort::reserve() : 0;
     m_process->start({m_spec.executable, m_spec.workingDirectory, m_spec.manifest.id, m_host->storagePath(),
-                      m_channel->serverName(), m_channel->token()});
+                      m_channel->serverName(), m_channel->token(), m_localServerPort});
     if (m_timing.handshakeTimeoutMs > 0)
         m_handshakeTimer.start();
 }
@@ -85,6 +91,9 @@ void PluginSession::connectBridge(QLocalSocket *socket)
     m_socket = socket;
     connect(socket, &QLocalSocket::disconnected, m_process, &PluginProcess::kill);
     m_bridge = new HostBridge(m_spec, m_host, this);
+    m_bridge->setLocalServerPort(m_localServerPort);
+    connect(m_bridge, &HostBridge::controllerRequested, m_controllers, &ControllerLink::acquire);
+    connect(m_controllers, &ControllerLink::ready, m_bridge, &HostBridge::attachController);
     connect(m_bridge, &HostBridge::greeted, &m_handshakeTimer, &QTimer::stop);
     connect(m_bridge, &HostBridge::greeted, this, &PluginSession::ready);
     m_node = new QRemoteObjectHost(this);

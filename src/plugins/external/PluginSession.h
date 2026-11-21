@@ -12,6 +12,7 @@ class QRemoteObjectHost;
 
 namespace take {
 
+class ControllerLink;
 class HostBridge;
 class PluginChannel;
 class PluginProcess;
@@ -46,6 +47,8 @@ public:
     void detachHost();
     // nullptr até o token ser conferido.
     HostBridge *bridge() const { return m_bridge; }
+    // Porta reservada para o servidor local do processo (permissão "localServer"); 0: nenhuma.
+    int localServerPort() const { return m_localServerPort; }
     bool isReady() const;
 
 signals:
@@ -63,11 +66,13 @@ private:
     Timing m_timing;
     PluginChannel *m_channel = nullptr;
     PluginProcess *m_process = nullptr;
+    ControllerLink *m_controllers = nullptr;
     QRemoteObjectHost *m_node = nullptr;
     HostBridge *m_bridge = nullptr;
     QPointer<QLocalSocket> m_socket;
     QTimer m_killTimer;
     QTimer m_handshakeTimer; // do início até o hello(): plugin que não se apresenta é derrubado
+    int m_localServerPort = 0;
     bool m_stopRequested = false;
     bool m_finished = false;
 };

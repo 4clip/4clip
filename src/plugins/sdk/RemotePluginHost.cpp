@@ -1,6 +1,8 @@
 #include "RemotePluginHost.h"
 
 #include "BridgeCodec.h"
+#include "BridgeProtocol.h"
+#include "ControllerHost.h"
 #include "SdkLogging.h"
 #include "rep_PluginBridge_replica.h"
 
@@ -18,15 +20,12 @@ T answer(QRemoteObjectPendingReply<T> reply, T fallback)
     return reply.returnValue();
 }
 
-void notCrossingYet(const char *what)
-{
-    qCInfo(lcPluginSdk) << QLatin1String(what) << "ainda não atravessa processos; ignorado.";
-}
 
 } // namespace
 
-RemotePluginHost::RemotePluginHost(PluginBridgeReplica &bridge)
+RemotePluginHost::RemotePluginHost(PluginBridgeReplica &bridge, ControllerHost *controllers)
     : m_bridge(&bridge)
+    , m_controllers(controllers)
 {
 }
 
@@ -40,19 +39,24 @@ void RemotePluginHost::registerAction(const Action &action)
     m_bridge->registerAction(bridge::toMap(action));
 }
 
-void RemotePluginHost::registerSettingsPage(const QUrl &)
+void RemotePluginHost::registerSettingsPage(const QUrl &qml)
 {
-    notCrossingYet("registerSettingsPage");
+    m_bridge->registerSettingsPage(qml.toString());
 }
 
-void RemotePluginHost::registerWindow(const QUrl &)
+void RemotePluginHost::registerWindow(const QUrl &qml)
 {
-    notCrossingYet("registerWindow");
+    m_bridge->registerWindow(qml.toString());
 }
 
-void RemotePluginHost::registerController(QObject *)
+// O controlador fica neste processo; o Take recebe a réplica pelo canal dos controladores.
+void RemotePluginHost::registerController(QObject *controller)
 {
-    notCrossingYet("registerController");
+    if (!m_controllers || !m_controllers->publish(controller)) {
+        qCWarning(lcPluginSdk) << "registerController: o controlador não chegou ao Take.";
+        return;
+    }
+    m_bridge->registerController(QLatin1String(bridge::ControllerSourceName));
 }
 
 QString RemotePluginHost::storagePath() const
@@ -91,6 +95,16 @@ void RemotePluginHost::setInputState(InputId input, const QVariantMap &state)
 void RemotePluginHost::setInputFrame(InputId input, const QString &imageFile)
 {
     m_bridge->setInputFrame(input, imageFile);
+}
+
+bool RemotePluginHost::showsWebPages() const
+{
+    return m_bridge->showsWebPages();
+}
+
+bool RemotePluginHost::setInputWebPage(InputId input, const WebPage &page)
+{
+    return answer(m_bridge->setInputWebPage(input, bridge::toMap(page)), false);
 }
 
 void RemotePluginHost::setInputStatus(InputId input, const QString &status)

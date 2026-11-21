@@ -1,6 +1,7 @@
 #include "HostBridge.h"
 
 #include "BridgeCodec.h"
+#include "BridgeProtocol.h"
 #include "BridgeRules.h"
 #include "ExternalLogging.h"
 
@@ -9,6 +10,7 @@ namespace take {
 HostBridge::HostBridge(const ExternalPluginSpec &spec, plugin::PluginHost *host, QObject *parent)
     : PluginBridgeSimpleSource(parent)
     , m_spec(spec)
+    , m_qml(spec.workingDirectory)
     , m_host(host)
 {
     refreshFromHost();
@@ -26,6 +28,7 @@ void HostBridge::refreshFromHost()
     setInputs(plugin::bridge::toList(m_host->inputs()));
     setInputsOnAir(plugin::bridge::toList(m_host->inputsOnAir()));
     setStoragePath(m_host->storagePath());
+    setShowsWebPages(m_host->showsWebPages());
 }
 
 int HostBridge::requestAction(const QString &actionId, InputId input)
@@ -53,7 +56,7 @@ void HostBridge::registerInputType(const QVariantMap &type)
 {
     if (!isOpen())
         return;
-    const std::optional<plugin::InputType> accepted = BridgeRules::inputType(type, m_spec);
+    const std::optional<plugin::InputType> accepted = BridgeRules::inputType(type, m_spec, m_qml);
     if (!accepted)
         return refuse("registerInputType", type.value(QStringLiteral("typeId")).toString());
     m_host->registerInputType(*accepted);
@@ -92,6 +95,50 @@ void HostBridge::setInputStatus(int input, const QString &status)
 {
     if (isOpen() && ownsInput(input))
         m_host->setInputStatus(input, status.left(BridgeRules::MaxStatusLength));
+}
+
+bool HostBridge::setInputWebPage(int input, const QVariantMap &page)
+{
+    if (!isOpen() || !ownsInput(input))
+        return false;
+    const std::optional<plugin::WebPage> accepted = BridgeRules::webPage(page, m_spec, m_localServerPort);
+    if (!accepted) {
+        refuse("setInputWebPage", page.value(QStringLiteral("url")).toString().left(BridgeRules::MaxWebPageUrlLength));
+        return false;
+    }
+    return m_host->setInputWebPage(input, *accepted);
+}
+
+void HostBridge::registerSettingsPage(const QString &file)
+{
+    if (!isOpen())
+        return;
+    if (const QUrl url = packageQml("registerSettingsPage", file); !url.isEmpty())
+        m_host->registerSettingsPage(url);
+}
+
+void HostBridge::registerWindow(const QString &file)
+{
+    if (!isOpen())
+        return;
+    if (const QUrl url = packageQml("registerWindow", file); !url.isEmpty())
+        m_host->registerWindow(url);
+}
+
+// Um controlador por plugin, sempre com o nome combinado: a sessão pega a réplica dinâmica.
+void HostBridge::registerController(const QString &name)
+{
+    if (!isOpen())
+        return;
+    if (name != QLatin1String(plugin::bridge::ControllerSourceName))
+        return refuse("registerController", name.left(BridgeRules::MaxStatusLength));
+    emit controllerRequested(name);
+}
+
+void HostBridge::attachController(QObject *controller)
+{
+    if (isOpen() && controller)
+        m_host->registerController(controller);
 }
 
 bool HostBridge::publishEvent(const QString &name, const QVariantMap &data)
@@ -144,6 +191,14 @@ bool HostBridge::maySecret(const QString &key) const
         return true;
     refuse("secret", key.left(BridgeRules::MaxSecretKeyLength));
     return false;
+}
+
+QUrl HostBridge::packageQml(const char *what, const QString &file) const
+{
+    const QUrl url = m_qml.resolve(file);
+    if (url.isEmpty())
+        refuse(what, QStringLiteral("%1 %2").arg(file.left(BridgeRules::MaxStatusLength), m_qml.problem()));
+    return url;
 }
 
 void HostBridge::refuse(const char *what, const QString &detail) const

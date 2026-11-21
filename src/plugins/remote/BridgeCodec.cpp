@@ -15,6 +15,12 @@ const QString HintKey = QStringLiteral("hint");
 const QString CardActionsKey = QStringLiteral("cardActions");
 const QString NextActionKey = QStringLiteral("nextAction");
 const QString PreviousActionKey = QStringLiteral("previousAction");
+const QString FormQmlKey = QStringLiteral("formQml");
+const QString TabQmlKey = QStringLiteral("tabQml");
+const QString UrlKey = QStringLiteral("url");
+const QString WidthKey = QStringLiteral("width");
+const QString HeightKey = QStringLiteral("height");
+const QString TransparentKey = QStringLiteral("transparent");
 
 } // namespace
 
@@ -78,7 +84,8 @@ QVariantMap toMap(const InputType &type)
     return {{TypeIdKey, type.typeId},           {NameKey, type.name},
             {CategoryKey, type.category},       {HintKey, type.hint},
             {CardActionsKey, type.cardActions}, {NextActionKey, type.nextAction},
-            {PreviousActionKey, type.previousAction}};
+            {PreviousActionKey, type.previousAction}, {FormQmlKey, type.formQml.toString()},
+            {TabQmlKey, type.tabQml.toString()}};
 }
 
 InputType inputTypeFromMap(const QVariantMap &map)
@@ -91,7 +98,26 @@ InputType inputTypeFromMap(const QVariantMap &map)
     type.cardActions = map.value(CardActionsKey).toStringList();
     type.nextAction = map.value(NextActionKey).toString();
     type.previousAction = map.value(PreviousActionKey).toString();
+    type.formQml = QUrl(map.value(FormQmlKey).toString());
+    type.tabQml = QUrl(map.value(TabQmlKey).toString());
     return type;
+}
+
+QVariantMap toMap(const WebPage &page)
+{
+    return {{UrlKey, page.url.toString()},
+            {WidthKey, page.size.width()},
+            {HeightKey, page.size.height()},
+            {TransparentKey, page.transparent}};
+}
+
+WebPage webPageFromMap(const QVariantMap &map)
+{
+    WebPage page;
+    page.url = QUrl(map.value(UrlKey).toString());
+    page.size = QSize(map.value(WidthKey, page.size.width()).toInt(), map.value(HeightKey, page.size.height()).toInt());
+    page.transparent = map.value(TransparentKey, page.transparent).toBool();
+    return page;
 }
 
 } // namespace take::plugin::bridge

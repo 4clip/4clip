@@ -1,5 +1,6 @@
 #include "PluginProcess.h"
 
+#include "BridgeProtocol.h"
 #include "ExternalLogging.h"
 
 #include <QFileInfo>
@@ -72,6 +73,9 @@ QProcessEnvironment PluginProcess::environmentFor(const Launch &launch)
     }
     environment.insert(QStringLiteral("TAKE_PLUGIN_ID"), launch.pluginId);
     environment.insert(QStringLiteral("TAKE_PLUGIN_STORAGE"), launch.storagePath);
+    if (launch.localServerPort > 0)
+        environment.insert(QLatin1String(plugin::bridge::LocalServerPortVariable),
+                           QString::number(launch.localServerPort));
     return environment;
 }
 

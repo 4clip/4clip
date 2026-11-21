@@ -4,6 +4,8 @@
 qt_add_library(take_plugin_external STATIC
     BridgeRules.cpp
     BridgeRules.h
+    ControllerLink.cpp
+    ControllerLink.h
     ExternalLogging.cpp
     ExternalLogging.h
     ExternalPlugin.cpp
@@ -13,6 +15,10 @@ qt_add_library(take_plugin_external STATIC
     ExternalPluginStatus.h
     HostBridge.cpp
     HostBridge.h
+    LocalServerPort.cpp
+    LocalServerPort.h
+    PackageQml.cpp
+    PackageQml.h
     PluginChannel.cpp
     PluginChannel.h
     PluginLog.cpp

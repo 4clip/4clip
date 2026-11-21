@@ -3,6 +3,10 @@
 qt_add_library(take_plugin_sdk STATIC
     ChannelInvite.cpp
     ChannelInvite.h
+    ControllerHost.cpp
+    ControllerHost.h
+    PluginEnvironment.cpp
+    PluginEnvironment.h
     PluginRunner.cpp
     PluginRunner.h
     RemotePluginHost.cpp

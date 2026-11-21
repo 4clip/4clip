@@ -1,9 +1,12 @@
 #include "ExtFakeHost.h"
 #include "HostBridge.h"
 
+#include <QDir>
 #include <QFile>
 #include <QSignalSpy>
 #include <QtTest>
+
+#include <memory>
 
 using take::HostBridge;
 
@@ -41,6 +44,41 @@ private:
     static QVariantMap action(const QString &id)
     {
         return {{QStringLiteral("id"), id}, {QStringLiteral("label"), QStringLiteral("Ação")}};
+    }
+
+    static constexpr int ReservedPort = 47001;
+    static inline const QString LocalServer = QStringLiteral("localServer");
+
+    static QVariantMap page(const QString &url)
+    {
+        return {{QStringLiteral("url"), url}, {QStringLiteral("width"), 1280}, {QStringLiteral("height"), 720}};
+    }
+
+    // Ponte aceita, com um input do plugin e a porta reservada (se houver a permissão).
+    static std::unique_ptr<HostBridge> webBridge(ExtFakeHost &host, const QStringList &permissions)
+    {
+        addOwnInput(host);
+        host.showsWeb = true;
+        auto bridge = std::make_unique<HostBridge>(spec(permissions), &host);
+        bridge->setLocalServerPort(ReservedPort);
+        bridge->hello(take::plugin::ApiVersion);
+        return bridge;
+    }
+
+    // Pasta de pacote com qml/<arquivo> de conteúdo `qml`.
+    static void writeQml(const QTemporaryDir &package, const QString &file, const QByteArray &qml)
+    {
+        QDir(package.path()).mkpath(QStringLiteral("qml"));
+        QFile out(QDir(package.path()).filePath(QStringLiteral("qml/%1").arg(file)));
+        if (out.open(QIODevice::WriteOnly))
+            out.write(qml);
+    }
+
+    static take::ExternalPluginSpec packageSpec(const QTemporaryDir &package)
+    {
+        take::ExternalPluginSpec packaged = spec();
+        packaged.workingDirectory = package.path();
+        return packaged;
     }
 
 private slots:
@@ -166,6 +204,140 @@ private slots:
         QCOMPARE(requested.size(), 2);
         QCOMPARE(bridge.inputs().size(), 1);
         QCOMPARE(bridge.inputsOnAir(), QVariantList{OwnInput});
+    }
+
+    void webPageNeedsLocalServerAndTheReservedPort_data()
+    {
+        QTest::addColumn<QString>("url");
+        QTest::addColumn<bool>("accepted");
+        QTest::newRow("porta reservada") << QStringLiteral("http://127.0.0.1:47001/s3gr3do/") << true;
+        QTest::newRow("vazia volta ao quadro") << QString() << true;
+        QTest::newRow("outra porta") << QStringLiteral("http://127.0.0.1:47002/") << false;
+        QTest::newRow("sem porta") << QStringLiteral("http://127.0.0.1/") << false;
+        QTest::newRow("localhost") << QStringLiteral("http://localhost:47001/") << false;
+        QTest::newRow("https") << QStringLiteral("https://127.0.0.1:47001/") << false;
+        QTest::newRow("internet") << QStringLiteral("http://example.com:47001/") << false;
+        QTest::newRow("usuário") << QStringLiteral("http://a:b@127.0.0.1:47001/") << false;
+        QTest::newRow("arquivo") << QStringLiteral("file:///etc/hosts") << false;
+        QTest::newRow("longa") << QStringLiteral("http://127.0.0.1:47001/%1").arg(QString(3000, QLatin1Char('a')))
+                               << false;
+    }
+    void webPageNeedsLocalServerAndTheReservedPort()
+    {
+        QFETCH(QString, url);
+        QFETCH(bool, accepted);
+        ExtFakeHost host;
+        const auto bridge = webBridge(host, {LocalServer});
+        QCOMPARE(bridge->setInputWebPage(OwnInput, page(url)), accepted);
+        QCOMPARE(host.webPages.contains(OwnInput), accepted);
+        if (accepted) {
+            QCOMPARE(host.webPages.value(OwnInput).url, QUrl(url));
+            QCOMPARE(host.webPages.value(OwnInput).size, QSize(1280, 720));
+        }
+    }
+
+    void webPageWithoutPermissionOrPortIsRefused()
+    {
+        ExtFakeHost withoutPermission;
+        const auto refused = webBridge(withoutPermission, {});
+        QVERIFY(!refused->setInputWebPage(OwnInput, page(QStringLiteral("http://127.0.0.1:47001/"))));
+
+        ExtFakeHost withoutPort;
+        const auto unreserved = webBridge(withoutPort, {LocalServer});
+        unreserved->setLocalServerPort(0);
+        QVERIFY(!unreserved->setInputWebPage(OwnInput, page(QStringLiteral("http://127.0.0.1:47001/"))));
+        QVERIFY(withoutPermission.webPages.isEmpty());
+        QVERIFY(withoutPort.webPages.isEmpty());
+    }
+
+    void webPageOnlyOnOwnInputsAndAfterHello()
+    {
+        ExtFakeHost host;
+        addOwnInput(host);
+        HostBridge bridge(spec({LocalServer}), &host);
+        bridge.setLocalServerPort(ReservedPort);
+        QVERIFY(!bridge.setInputWebPage(OwnInput, page(QStringLiteral("http://127.0.0.1:47001/"))));
+        bridge.hello(take::plugin::ApiVersion);
+        QVERIFY(!bridge.setInputWebPage(OtherInput, page(QStringLiteral("http://127.0.0.1:47001/"))));
+        QVERIFY(host.webPages.isEmpty());
+    }
+
+    void showsWebPagesFollowsTheHost()
+    {
+        ExtFakeHost host;
+        HostBridge bridge(spec(), &host);
+        QVERIFY(!bridge.showsWebPages());
+        host.showsWeb = true;
+        bridge.refreshFromHost();
+        QVERIFY(bridge.showsWebPages());
+    }
+
+    void packageQmlComesOnlyFromThePackage()
+    {
+        QTemporaryDir package;
+        writeQml(package, QStringLiteral("Config.qml"), "import QtQuick\nimport TakeUi\nItem {}\n");
+        ExtFakeHost host;
+        HostBridge bridge(packageSpec(package), &host);
+        bridge.hello(take::plugin::ApiVersion);
+        for (const QString &refused : {QStringLiteral("qml/../plugin.json"), QStringLiteral("/etc/Config.qml"),
+                                       QStringLiteral("qml/Nao.qml"), QStringLiteral("Config.qml"),
+                                       QStringLiteral("qrc:/qml/Main.qml"), QStringLiteral("http://x/qml/Config.qml")}) {
+            bridge.registerSettingsPage(refused);
+            QVERIFY2(host.settingsPage.isEmpty(), qPrintable(refused));
+        }
+        bridge.registerSettingsPage(QStringLiteral("qml/Config.qml"));
+        QVERIFY(host.settingsPage.isLocalFile());
+        QVERIFY(host.settingsPage.toLocalFile().endsWith(QStringLiteral("/qml/Config.qml")));
+        bridge.registerWindow(QStringLiteral("qml/Config.qml"));
+        QCOMPARE(host.window, host.settingsPage);
+    }
+
+    void forbiddenImportBlocksAllPackageQml()
+    {
+        QTemporaryDir package;
+        writeQml(package, QStringLiteral("Config.qml"), "import QtQuick\nItem {}\n");
+        writeQml(package, QStringLiteral("Rede.qml"), "import QtQuick\nimport QtNetwork\nItem {}\n");
+        ExtFakeHost host;
+        HostBridge bridge(packageSpec(package), &host);
+        bridge.hello(take::plugin::ApiVersion);
+        bridge.registerSettingsPage(QStringLiteral("qml/Config.qml"));
+        QVERIFY(host.settingsPage.isEmpty());
+    }
+
+    void inputTypeQmlIsResolvedInThePackage()
+    {
+        QTemporaryDir package;
+        writeQml(package, QStringLiteral("Aba.qml"), "import QtQuick\nItem {}\n");
+        ExtFakeHost host;
+        HostBridge bridge(packageSpec(package), &host);
+        bridge.hello(take::plugin::ApiVersion);
+        bridge.registerInputType({{QStringLiteral("typeId"), QStringLiteral("tipo")},
+                                  {QStringLiteral("name"), QStringLiteral("Tipo")},
+                                  {QStringLiteral("tabQml"), QStringLiteral("qml/Aba.qml")},
+                                  {QStringLiteral("formQml"), QStringLiteral("http://exemplo.com/Form.qml")}});
+        QCOMPARE(host.types.size(), 1);
+        QVERIFY(host.types.first().tabQml.toLocalFile().endsWith(QStringLiteral("/qml/Aba.qml")));
+        QVERIFY(host.types.first().formQml.isEmpty());
+    }
+
+    void controllerOnlyWithTheAgreedName()
+    {
+        ExtFakeHost host;
+        HostBridge bridge(spec(), &host);
+        QSignalSpy requested(&bridge, &HostBridge::controllerRequested);
+        bridge.registerController(QStringLiteral("controller")); // antes do hello: ignorado
+        bridge.hello(take::plugin::ApiVersion);
+        bridge.registerController(QStringLiteral("outro"));
+        QCOMPARE(requested.size(), 0);
+        bridge.registerController(QStringLiteral("controller"));
+        QCOMPARE(requested.size(), 1);
+        QObject replica;
+        bridge.attachController(&replica);
+        QCOMPARE(host.controller.data(), &replica);
+        bridge.detachHost();
+        QObject later;
+        bridge.attachController(&later);
+        QCOMPARE(host.controller.data(), &replica);
     }
 };
 

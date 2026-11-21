@@ -55,9 +55,8 @@ struct ApiResult
 //
 // Executa pelos mesmos controladores dos botões e atalhos (as regras ficam neles). Diferenças
 // para o ShortcutRunner, de propósito: parar gravação/transmissão não pede confirmação (quem
-// integra já decidiu), e Next/PreviousItem ainda não passam por ações de plugin (para o
-// hinário há HymnNext/HymnPrevious, em ApiPluginFunctions).
-// TODO(etapa 6): NextItem/PreviousItem pelas ações de plugin, como as setas do teclado.
+// integra já decidiu). NextItem/PreviousItem seguem a regra das setas do teclado (ItemStep),
+// inclusive a próxima/anterior dos inputs de plugin.
 class ApiFunctions
 {
     Q_DECLARE_TR_FUNCTIONS(ApiFunctions)

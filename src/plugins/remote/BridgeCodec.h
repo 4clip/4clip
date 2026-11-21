@@ -21,8 +21,13 @@ QList<InputId> idsFromList(const QVariantList &list);
 QVariantMap toMap(const Action &action);
 Action actionFromMap(const QVariantMap &map);
 
-// formQml e tabQml não atravessam processos nesta etapa (o QML do pacote vem depois).
+// formQml e tabQml vão como texto: o caminho relativo dentro do pacote ("qml/Aba.qml"). Quem
+// recebe (BridgeRules::packageQml) confere e troca pelo arquivo instalado.
 QVariantMap toMap(const InputType &type);
 InputType inputTypeFromMap(const QVariantMap &map);
+
+// {url, width, height, transparent}. Tamanho ausente: o padrão de WebPage.
+QVariantMap toMap(const WebPage &page);
+WebPage webPageFromMap(const QVariantMap &map);
 
 } // namespace take::plugin::bridge

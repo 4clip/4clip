@@ -77,6 +77,9 @@ void PluginContext::registerWindow(const QUrl &qml)
 void PluginContext::registerController(QObject *controller)
 {
     m_controller = controller;
+    // O de um plugin em processo separado chega depois das páginas (réplica): as telas recarregam.
+    if (m_services.registrationChanged)
+        m_services.registrationChanged();
 }
 
 QString PluginContext::storagePath() const
@@ -137,8 +140,9 @@ bool PluginContext::showsWebPages() const
 
 // Só uma página deste computador (http em 127.0.0.1, porta explícita), com a permissão
 // "localServer" no manifesto: nada de página da internet no lugar de um quadro de plugin. A
-// porta não é conferida: os plugins com página rodam no processo do Take (código de confiança,
-// que já pode abrir o que quiser), e os de processo separado ainda só mandam quadros.
+// porta não é conferida aqui: os plugins internos rodam no processo do Take (código de
+// confiança); os de processo separado passam antes pelo HostBridge, que só aceita a porta que o
+// Take reservou para o processo (BridgeRules::webPage).
 bool PluginContext::isLocalPage(const QUrl &url) const
 {
     return m_permissions.contains(QStringLiteral("localServer")) && url.scheme() == QLatin1String("http")
