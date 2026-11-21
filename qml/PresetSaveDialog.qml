@@ -32,12 +32,14 @@ Popup {
         folder = current.length > 0 ? current.substring(0, current.lastIndexOf("/")) : App.presets.defaultFolder
         nameField.text = App.projectName
         descriptionField.text = App.projectDescription
+        contents.load(App.presets.parts)
         pack = false
         refreshPack()
         open()
     }
 
     function saveTo(path) {
+        App.presets.parts = contents.parts
         if (pack)
             App.mediaPack.saveAs(path, name, descriptionField.text)
         else if (App.presets.saveAs(path, name, descriptionField.text))
@@ -146,7 +148,10 @@ Popup {
                     }
                 }
 
-                PresetContents { Layout.fillWidth: true }
+                PresetContents {
+                    id: contents
+                    Layout.fillWidth: true
+                }
 
                 MediaPackRow {
                     Layout.fillWidth: true

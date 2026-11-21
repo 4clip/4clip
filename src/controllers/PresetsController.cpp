@@ -85,6 +85,19 @@ QString PresetsController::defaultFolder() const
     return PresetFiles::defaultFolder();
 }
 
+void PresetsController::setParts(const QStringList &names)
+{
+    setPresetParts(PresetParts::fromNames(names));
+}
+
+void PresetsController::setPresetParts(const PresetParts &parts)
+{
+    if (m_parts == parts)
+        return;
+    m_parts = parts;
+    emit partsChanged();
+}
+
 bool PresetsController::openAtStartup()
 {
     const QString path = validAutoOpen();
@@ -146,6 +159,7 @@ bool PresetsController::openPreset(const QString &path)
     emit aboutToReplace();
     forgetPacked();
     m_hooks.open(project);
+    setPresetParts(project.parts);
     for (const QString &warning : std::as_const(warnings))
         emit failed(warning);
     setCurrentPath(path);
@@ -160,12 +174,14 @@ void PresetsController::newFromTemplate(const QString &key)
 {
     emit aboutToReplace();
     forgetPacked();
-    m_hooks.open(ProjectTemplates::create(key));
+    const Project project = ProjectTemplates::create(key);
+    m_hooks.open(project);
+    setPresetParts(project.parts);
     setCurrentPath({});
 }
 
-// As mídias empacotadas continuam valendo: elas só se aplicam ao .take que foi empacotado, e o
-// projeto de treino não tem arquivo.
+// As mídias empacotadas e as partes do preset continuam valendo: elas só se aplicam ao .take, e o
+// projeto de treino não tem arquivo (o que volta depois dele vem do App, que não sabe as partes).
 void PresetsController::reopen(const Project &project, const QString &path)
 {
     m_hooks.open(project);
@@ -273,6 +289,7 @@ QString PresetsController::localPath(const QUrl &url) const
 bool PresetsController::write(const QString &path, const Project &project, SaveOrigin origin)
 {
     Project stored = project;
+    stored.parts = m_parts; // o snapshot do App não sabe o que este preset guarda
     // As cópias empacotadas valem só para o .take que foi empacotado.
     if (path == m_packedPath)
         MediaPaths::mapFiles(stored, [this](const QString &file) { return m_packed.value(file, file); });
