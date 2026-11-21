@@ -5,6 +5,7 @@
 #include "ObsDeviceGate.h"
 #include "ObsEngineParts.h"
 #include "ObsMediaMonitor.h"
+#include "ObsScaleFilter.h"
 #include "VideoFormats.h"
 
 #include <QStringList>
@@ -138,11 +139,15 @@ void ObsEngine::loadProject(const Project &requested)
         emit videoFormatChanged(m_format);
 }
 
+// Só a cor mudou: o vídeo é refeito (obs_reset_video), mas as fontes, enquadradas no mesmo
+// quadro, continuam (nada recomeça).
 void ObsEngine::setVideoFormat(const VideoFormat &format, const QList<Input> &inputs)
 {
+    const VideoFormat previous = m_format;
     if (!VideoFormats::same(format, m_format) && resetVideo(format)) {
-        rebuildSources(inputs);
-        qCInfo(lcEngine) << "Formato de vídeo aplicado:" << m_format.label();
+        if (!VideoFormats::sameFrame(previous, m_format))
+            rebuildSources(inputs);
+        qCInfo(lcEngine) << "Formato de vídeo aplicado:" << m_format.label() << m_format.color.toMap();
     }
     emit videoFormatChanged(m_format);
 }
@@ -186,6 +191,8 @@ void ObsEngine::setScaleQuality(VideoProcessing::ScaleQuality quality)
 {
     m_processing.scaleQuality = quality;
     m_obs->scenes.setScaleQuality(quality);
+    if (m_obs->streamer) // vale para a próxima transmissão: o encoder é criado ao começar
+        m_obs->streamer->setScaleType(ObsScaleFilter::fromQuality(quality));
 }
 
 // Devolve se `format` ficou valendo. Na recusa (ObsVideoReset), o formato anterior continua e

@@ -2,6 +2,7 @@
 
 #include "CefAppSupport.h"
 #include "Logging.h"
+#include "ObsVideoColor.h"
 #include "StreamUrl.h"
 
 #include <QCoreApplication>
@@ -115,10 +116,12 @@ bool ObsRuntime::resetVideo(const VideoFormat &format, QString *error)
     video.base_width = video.output_width = static_cast<uint32_t>(format.width);
     video.base_height = video.output_height = static_cast<uint32_t>(format.height);
     video.output_format = VIDEO_FORMAT_NV12;
-    video.colorspace = VIDEO_CS_709;
-    video.range = VIDEO_RANGE_PARTIAL;
+    // NV12 é 8 bits: só espaços SDR (Rec. 709, Rec. 601). HDR pediria P010 e encoders de 10 bits.
+    video.colorspace = ObsVideoColor::colorspace(format.color.space);
+    video.range = ObsVideoColor::range(format.color.range);
     // Só vale quando a saída tem tamanho diferente da base, e no Take as duas são iguais. A
-    // qualidade de redimensionamento do preset age nos itens das cenas (ObsScaleFilter).
+    // qualidade de redimensionamento do preset age nos itens das cenas (ObsScaleFilter) e, na
+    // transmissão em outra resolução, no encoder (ObsEncoderScaling).
     video.scale_type = OBS_SCALE_BICUBIC;
     video.gpu_conversion = true;
     video.adapter = 0;

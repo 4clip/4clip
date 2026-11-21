@@ -36,6 +36,11 @@ bool isFrameRate(double fps)
 
 bool same(const VideoFormat &a, const VideoFormat &b)
 {
+    return sameFrame(a, b) && a.color == b.color;
+}
+
+bool sameFrame(const VideoFormat &a, const VideoFormat &b)
+{
     return a.width == b.width && a.height == b.height && std::abs(a.fps - b.fps) < FpsTolerance;
 }
 

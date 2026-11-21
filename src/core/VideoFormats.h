@@ -20,8 +20,11 @@ QList<double> frameRates();
 
 bool isResolution(int width, int height);
 bool isFrameRate(double fps);
-// Igualdade com tolerância de FPS (29,97 vindo de JSON).
+// Igualdade com tolerância de FPS (29,97 vindo de JSON), cor incluída.
 bool same(const VideoFormat &a, const VideoFormat &b);
+// Mesmo quadro (resolução e FPS), sem olhar a cor: as fontes enquadradas no canvas só precisam
+// ser refeitas quando o quadro muda.
+bool sameFrame(const VideoFormat &a, const VideoFormat &b);
 
 } // namespace VideoFormats
 

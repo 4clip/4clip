@@ -1,6 +1,7 @@
 #include "ObsStreamer.h"
 
 #include "Logging.h"
+#include "ObsEncoderScaling.h"
 
 #include <QCoreApplication>
 #include <QStringList>
@@ -35,7 +36,7 @@ QString firstEncoder(std::initializer_list<const char *> candidates)
     return {};
 }
 
-OBSEncoderAutoRelease videoEncoder(const StreamTarget &target)
+OBSEncoderAutoRelease videoEncoder(const StreamTarget &target, obs_scale_type scaleType)
 {
     const QString id = target.hardwareEncoder
                            ? firstEncoder({"com.apple.videotoolbox.videoencoder.ave.avc", "obs_x264"})
@@ -47,8 +48,8 @@ OBSEncoderAutoRelease videoEncoder(const StreamTarget &target)
     OBSEncoderAutoRelease encoder = obs_video_encoder_create(id.toUtf8().constData(), "Take · transmissão (vídeo)",
                                                             settings, nullptr);
     if (encoder) {
-        obs_encoder_set_scaled_size(encoder, uint32_t(target.width), uint32_t(target.height));
-        obs_encoder_set_video(encoder, obs_get_video());
+        obs_encoder_set_video(encoder, obs_get_video()); // antes da escala: ela compara com o vídeo
+        ObsEncoderScaling::apply(encoder, target.width, target.height, scaleType);
     }
     return encoder;
 }
@@ -143,7 +144,7 @@ std::unique_ptr<ObsStreamer::Session> ObsStreamer::createSession(const StreamTar
     session->owner = this;
     session->name = target.name;
     session->service = rtmpService(target);
-    session->video = videoEncoder(target);
+    session->video = videoEncoder(target, m_scaleType);
     session->audio = audioEncoder(target);
     session->output = obs_output_create("rtmp_output", "Take · transmissão", nullptr, nullptr);
     if (!session->service || !session->video || !session->audio || !session->output) {

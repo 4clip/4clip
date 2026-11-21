@@ -173,6 +173,7 @@ qt_add_qml_module(takeui
         qml/AudioRoutingCard.qml
         qml/AudioRoutingHeader.qml
         qml/AudioRoutingRow.qml
+        qml/VideoColorField.qml
         qml/VideoSettingsPage.qml
         qml/VideoPerformancePanel.qml
         qml/ComputerImpactCard.qml
@@ -403,6 +404,8 @@ qt_add_qml_module(takeui
         src/core/Shortcut.h
         src/core/Trigger.cpp
         src/core/Trigger.h
+        src/core/VideoColor.cpp
+        src/core/VideoColor.h
         src/core/VideoFormats.cpp
         src/core/VideoFormats.h
         src/core/VideoLoop.cpp
@@ -1098,6 +1101,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsDeviceGate.cpp
         src/obs/ObsDisplays.cpp
         src/obs/ObsDraftPreview.cpp
+        src/obs/ObsEncoderScaling.cpp
         src/obs/ObsEncoders.cpp
         src/obs/ObsEngine.cpp
         src/obs/ObsEngineMedia.cpp
@@ -1124,6 +1128,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsProgramEncoders.cpp
         src/obs/ObsRecorder.cpp
         src/obs/ObsReplayBuffer.cpp
+        src/obs/ObsVideoColor.cpp
         src/obs/ObsVideoReset.cpp
         src/obs/ObsRuntime.cpp
         src/obs/ObsSequencePlayer.cpp
@@ -1152,6 +1157,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsDeviceGate.h
         src/obs/ObsDisplays.h
         src/obs/ObsDraftPreview.h
+        src/obs/ObsEncoderScaling.h
         src/obs/ObsEncoders.h
         src/obs/ObsEngine.h
         src/obs/ObsEngineParts.h
@@ -1173,6 +1179,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsProgramEncoders.h
         src/obs/ObsRecorder.h
         src/obs/ObsReplayBuffer.h
+        src/obs/ObsVideoColor.h
         src/obs/ObsVideoReset.h
         src/obs/ObsRuntime.h
         src/obs/ObsSequencePlayer.h

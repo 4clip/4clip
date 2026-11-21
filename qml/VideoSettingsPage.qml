@@ -5,8 +5,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Configurações › Vídeo e saída (mockup SettingsGeneral, seções "Vídeo do projeto" e
-// "Processamento", com impacto e teste de desempenho embaixo): quatro formatos prontos e a taxa
-// de quadros exata. Trocar refaz as fontes no motor (a imagem pisca por um instante), por isso
+// "Processamento", com impacto e teste de desempenho embaixo): quatro formatos prontos, a taxa
+// de quadros exata e a cor (espaço e faixa). Trocar refaz as fontes no motor (a imagem pisca por um instante), por isso
 // fica travado enquanto algo está no ar (App.videoSettings.locked).
 ColumnLayout {
     id: page
@@ -132,39 +132,30 @@ ColumnLayout {
                 }
             }
 
-            // Etapa 4: espaço e faixa de cor dependem de mais opções no ObsRuntime.
-            FormField {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                Layout.alignment: Qt.AlignTop
-                enabled: false
-                opacity: page.video.locked ? 1 : 0.45 // o cartão travado já apaga tudo
+            // Trocar a cor refaz o vídeo como o formato (travado no ar), mas nada recomeça.
+            VideoColorField {
                 label: qsTr("Espaço de cor")
                 status: qsTr("Na dúvida, deixe Rec. 709.")
-
-                TComboBox {
-                    Layout.fillWidth: true
-                    model: [{ id: "709", name: qsTr("Rec. 709 (padrão HD)") }]
-                    currentIndex: 0
-                    Accessible.name: qsTr("Espaço de cor")
-                }
+                // Rec. 2100 (HDR) pede vídeo de 10 bits (P010) e encoders HEVC de 10 bits na libobs;
+                // o program do Take é NV12 (8 bits), então fica apagado.
+                choices: [
+                    { id: "rec709", name: qsTr("Rec. 709 (padrão HD)") },
+                    { id: "rec601", name: qsTr("Rec. 601 (vídeo antigo SD)") },
+                    { id: "rec2100pq", name: qsTr("Rec. 2100 PQ (HDR)"), enabled: false }
+                ]
+                current: page.format.colorSpace
+                onChosen: value => page.video.setColorSpace(value)
             }
 
-            FormField {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                Layout.alignment: Qt.AlignTop
-                enabled: false
-                opacity: page.video.locked ? 1 : 0.45 // o cartão travado já apaga tudo
+            VideoColorField {
                 label: qsTr("Faixa de cor")
                 status: qsTr("Pretos acinzentados? Troque aqui.")
-
-                TComboBox {
-                    Layout.fillWidth: true
-                    model: [{ id: "limited", name: qsTr("Limitada (TV e YouTube)") }]
-                    currentIndex: 0
-                    Accessible.name: qsTr("Faixa de cor")
-                }
+                choices: [
+                    { id: "limited", name: qsTr("Limitada (TV e YouTube)") },
+                    { id: "full", name: qsTr("Completa (telões e projetores PC)") }
+                ]
+                current: page.format.colorRange
+                onChosen: value => page.video.setColorRange(value)
             }
         }
     }

@@ -31,11 +31,17 @@ std::optional<InputKind::Value> kindFromName(const QString &name)
     return ok ? std::optional(static_cast<InputKind::Value>(value)) : std::nullopt;
 }
 
+// A cor vai no mesmo objeto (colorSpace, colorRange); preset antigo sem ela fica com Rec. 709
+// limitada, o que o Take sempre usou.
 QJsonObject formatToJson(const VideoFormat &format)
 {
-    return {{QStringLiteral("width"), format.width},
-            {QStringLiteral("height"), format.height},
-            {QStringLiteral("fps"), format.fps}};
+    QJsonObject json{{QStringLiteral("width"), format.width},
+                     {QStringLiteral("height"), format.height},
+                     {QStringLiteral("fps"), format.fps}};
+    const QVariantMap color = format.color.toMap();
+    for (auto it = color.cbegin(); it != color.cend(); ++it)
+        json.insert(it.key(), QJsonValue::fromVariant(it.value()));
+    return json;
 }
 
 VideoFormat formatFromJson(const QJsonObject &json)
@@ -44,6 +50,7 @@ VideoFormat formatFromJson(const QJsonObject &json)
     format.width = json.value(QStringLiteral("width")).toInt(format.width);
     format.height = json.value(QStringLiteral("height")).toInt(format.height);
     format.fps = json.value(QStringLiteral("fps")).toDouble(format.fps);
+    format.color = VideoColor::fromMap(json.toVariantMap());
     return format;
 }
 

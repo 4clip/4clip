@@ -177,7 +177,8 @@ public:
     // (o que está no ar continua no ar) e as fontes dos `inputs` são refeitas no tamanho novo
     // (mídias recomeçam). O formato que ficou valendo chega por videoFormatChanged: o pedido,
     // ou o anterior se o motor recusou (motivo em errorOccurred). loadProject também avisa por
-    // ele quando recusa o formato do projeto.
+    // ele quando recusa o formato do projeto. Só a cor (VideoFormat::color) mudando refaz o
+    // vídeo, mas não as fontes: nada recomeça.
     virtual void setVideoFormat(const VideoFormat &format, const QList<Input> &inputs)
     {
         Q_UNUSED(inputs)

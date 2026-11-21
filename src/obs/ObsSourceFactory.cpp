@@ -278,6 +278,9 @@ OBSSourceAutoRelease ObsSourceFactory::camera(const Input &input, const QString 
     const QString type = firstAvailable({"macos-avcapture", "av_capture_input_v2", "av_capture_input"});
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_string(settings, "device", utf8(device).constData());
+    // Sem buffer: cada quadro da câmera vai para a tela assim que chega (obs_source_set_async_unbuffered
+    // no plugin). Já é o padrão das três versões do plugin; fica escrito para nunca virar buffer.
+    obs_data_set_bool(settings, "buffering", false);
     return obs_source_create_private(utf8(type).constData(), utf8(input.name).constData(), settings);
 }
 
