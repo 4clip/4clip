@@ -3,6 +3,7 @@
 #include "BrowserSource.h"
 #include "InputCatalog.h"
 #include "InputDraft.h"
+#include "PluginInput.h"
 #include "StreamUrl.h"
 
 namespace take {
@@ -34,11 +35,6 @@ bool hasSource(const Input &draft)
     }
 }
 
-bool hasLivePreview(InputKind::Value kind)
-{
-    return kind != InputKind::Plugin && InputCatalog::isAvailable(kind);
-}
-
 // Aparelho que só aceita uma sessão de captura por vez (chave em Input::settings), ou vazio.
 QString exclusiveDeviceKey(InputKind::Value kind)
 {
@@ -49,7 +45,10 @@ QString exclusiveDeviceKey(InputKind::Value kind)
 
 Check check(const Input &draft)
 {
-    if (!hasLivePreview(draft.kind))
+    // Quem desenha a prévia de um rascunho de plugin é o próprio plugin (se ele oferece).
+    if (draft.kind == InputKind::Plugin)
+        return {PluginInput::isValid(draft) ? Status::Ready : Status::Unsupported, {}};
+    if (!InputCatalog::isAvailable(draft.kind))
         return {Status::Unsupported, {}};
     if (!hasSource(draft))
         return {Status::Empty, {}};
@@ -95,6 +94,16 @@ Input sourceOf(const Input &draft)
     source.slide = draft.slide;
     source.settings = draft.settings;
     source.secret = draft.secret;
+    source.muted = true;
+    return source;
+}
+
+Input frameSource(const QString &imageFile)
+{
+    Input source;
+    source.kind = InputKind::Image;
+    source.name = InputKind::displayName(InputKind::Plugin);
+    source.settings = {{QStringLiteral("file"), imageFile}, {QStringLiteral("fit"), QStringLiteral("fill")}};
     source.muted = true;
     return source;
 }

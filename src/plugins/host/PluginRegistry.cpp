@@ -38,6 +38,7 @@ PluginRegistry::PluginRegistry(QSettings *settings, PluginContext::Services serv
     : QObject(parent)
     , m_settings(settings)
     , m_services(std::move(services))
+    , m_drafts([this](const QString &pluginId) { return draftTarget(pluginId); })
 {
     Q_ASSERT(settings && m_services.inputs);
     m_services.registrationChanged = [this] { emit changed(); };
@@ -45,6 +46,9 @@ PluginRegistry::PluginRegistry(QSettings *settings, PluginContext::Services serv
         return publishFromPlugin(pluginId, event, data);
     };
     m_services.stateChanged = [this] { emit apiStatesChanged(); };
+    m_services.draftFrame = [this](const QString &pluginId, int draft, const QString &imageFile) {
+        m_drafts.deliver(pluginId, draft, imageFile);
+    };
     watchInputs();
 }
 
@@ -359,6 +363,14 @@ const PluginRegistry::Entry *PluginRegistry::find(const QString &pluginId) const
     return const_cast<PluginRegistry *>(this)->find(pluginId);
 }
 
+PluginDraftRequests::Target PluginRegistry::draftTarget(const QString &pluginId) const
+{
+    const Entry *entry = find(pluginId);
+    if (!entry || !entry->active)
+        return {};
+    return {entry->plugin.get(), entry->context.get()};
+}
+
 const PluginRegistry::Entry *PluginRegistry::ownerOf(InputId input) const
 {
     for (const Entry &entry : m_entries) {
@@ -420,6 +432,7 @@ void PluginRegistry::start(Entry &entry)
 
 void PluginRegistry::stop(Entry &entry)
 {
+    const std::function<void()> draftEnded = m_drafts.forgetPlugin(entry.manifest.id);
     entry.plugin->deactivate();
     const bool hadState = !entry.context->states().isEmpty();
     entry.context->clearRegistrations();
@@ -427,6 +440,8 @@ void PluginRegistry::stop(Entry &entry)
     qCInfo(lcApp) << "Plugin desativado:" << entry.manifest.id;
     if (hadState)
         emit apiStatesChanged();
+    if (draftEnded)
+        draftEnded(); // a prévia do "Adicionar input" reavalia sem o plugin
 }
 
 void PluginRegistry::saveActive(const Entry &entry)

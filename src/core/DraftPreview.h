@@ -13,9 +13,9 @@ namespace DraftPreview {
 
 enum class Status {
     Empty,       // nada escolhido ainda (sem câmera, sem arquivo, sem texto)
-    Ready,       // dá para criar a fonte da prévia
+    Ready,       // dá para criar a fonte da prévia (plugin: perguntar a ele)
     Problem,     // escolhido, mas não abre (arquivo inexistente, tipo não suportado)
-    Unsupported, // tipo sem prévia ao vivo (plugin, tipos ainda indisponíveis)
+    Unsupported, // tipo sem prévia ao vivo (tipos ainda indisponíveis, plugin sem tipo)
 };
 
 struct Check
@@ -44,6 +44,11 @@ Check check(const Input &draft);
 
 // O que o motor recebe: só a fonte (sem id, nome do operador, abas, camadas nem gatilhos) e mudo.
 Input sourceOf(const Input &draft);
+
+// O que o motor recebe de um rascunho de plugin: o quadro que o plugin desenhou para ele
+// (PluginHost::setDraftFrame), como imagem de ponta a ponta (fit "fill", o mesmo LayerFit::Fill do
+// input de plugin no ar): o quadro do plugin já é 16:9.
+Input frameSource(const QString &imageFile);
 
 // Mesma fonte: trocar nome, aba ou "mandar para o preview" não recria a prévia (a câmera não pisca).
 bool sameSource(const Input &a, const Input &b);

@@ -53,6 +53,11 @@ public:
     // O primeiro input (na grade) da apresentação principal: a da janela Hinário e do state
     // da API. NoInput sem input Hinário.
     InputId mainInput() const { return firstInputOf(mainPresentation()); }
+    // A apresentação `id` como está agora (vazia se ainda não existe). Só consulta.
+    Presentation presentation(const QString &id) const { return m_presentations.value(id); }
+    // A configuração escolhida; se ela sumiu da conta (ou não há conta), a padrão; sem nenhuma,
+    // o desenho padrão do panel.html.
+    PresentationSetting settingFor(int settingId) const;
     // A apresentação de um input Hinário (vazio se não é do plugin).
     QString presentationOf(InputId input) const { return m_bindings.value(input).presentation; }
     // Como presentHymn/enqueue, numa apresentação qualquer (API do Take com `input`).
@@ -81,7 +86,6 @@ signals:
 private:
     QString mainPresentation() const;
     InputId firstInputOf(const QString &presentation) const;
-    PresentationSetting settingFor(int settingId) const;
     int linesFor(InputId input) const;
     bool step(InputId input, int delta);
     bool changeHymn(InputId input, int delta);

@@ -59,4 +59,6 @@ Pacote sem assinatura da loja só instala com Configurações › Plugins › De
 `plugins/trustedKeys` (`"<keyId>:<base64>"`) e reabra o Take.
 
 Ainda não atravessam processos: `registerSettingsPage`, `registerWindow` e `registerController`
-(QML do pacote fica para a próxima etapa).
+(QML do pacote fica para a próxima etapa), e a prévia do rascunho no "Adicionar input"
+(`InputType::draftPreview`, `TakePlugin::showDraft`/`clearDraft`, `PluginHost::setDraftFrame`):
+num tipo de plugin instalado, o diálogo mostra o aviso "Este plugin não mostra prévia aqui".

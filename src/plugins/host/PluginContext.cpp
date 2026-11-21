@@ -165,6 +165,12 @@ bool PluginContext::setInputWebPage(InputId input, const plugin::WebPage &page)
     return true;
 }
 
+void PluginContext::setDraftFrame(int draft, const QString &imageFile)
+{
+    if (m_services.draftFrame)
+        m_services.draftFrame(m_pluginId, draft, imageFile);
+}
+
 void PluginContext::setInputStatus(InputId input, const QString &status)
 {
     if (owns(input))

@@ -18,6 +18,8 @@ ColumnLayout {
     readonly property bool plainTitle: App.draftPreview.feed === DraftPreviewController.FileFeed
                                        || status === DraftPreviewController.Unsupported
     property string tag: ""
+    // Rascunho de plugin: o próprio plugin desenha a prévia (ou não oferece uma).
+    property bool plugin: false
 
     spacing: 10
 
@@ -147,8 +149,10 @@ ColumnLayout {
                 : root.sharing ? qsTr("Sem imagem do input %1 agora.").arg(App.draftPreview.sharedName)
                 : root.live ? qsTr("Preparando a prévia…")
                 : root.status === DraftPreviewController.Unsupported
-                  ? qsTr("A prévia aparece no cartão depois de adicionar.")
-                  : qsTr("Escolha a fonte ao lado.")
+                  ? (root.plugin ? qsTr("Este plugin não mostra prévia aqui. A imagem aparece no cartão depois de adicionar.")
+                                 : qsTr("A prévia aparece no cartão depois de adicionar."))
+                : root.plugin ? qsTr("Nada para mostrar ainda. Escolha ao lado o que o input vai mostrar; se já escolheu, confira a internet.")
+                : qsTr("Escolha a fonte ao lado.")
             color: root.status === DraftPreviewController.Problem ? Theme.warningText : Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12

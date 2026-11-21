@@ -43,6 +43,19 @@ public:
         Q_UNUSED(params)
         return std::nullopt;
     }
+    // Prévia do "Adicionar input" de um tipo com InputType::draftPreview: desenhe o que um input
+    // novo com `draft.state` mostraria ao ser adicionado e mande por PluginHost::setDraftFrame
+    // (já aqui dentro ou depois, ex.: dado buscado na rede). Não crie input nem mude o que os
+    // inputs do plugin mostram, filas ou o que está no ar (só caches de leitura podem encher).
+    // Um rascunho novo substitui o anterior. false: sem prévia (o diálogo mostra um aviso).
+    // Acrescentado sem mudar ApiVersion: o padrão não tem prévia.
+    virtual bool showDraft(const Draft &draft)
+    {
+        Q_UNUSED(draft)
+        return false;
+    }
+    // O diálogo fechou ou o rascunho deixou de ser deste plugin: pare de mandar quadros.
+    virtual void clearDraft() {}
     // O idioma mudou: registre os textos de novo se o plugin guardou algum.
     virtual void retranslate() {}
 };

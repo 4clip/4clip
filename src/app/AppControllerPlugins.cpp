@@ -3,6 +3,8 @@
 #include "AppController.h"
 
 #include "ApiState.h"
+#include "AppPaths.h"
+#include "DraftPreviewController.h"
 #include "ExternalPluginsController.h"
 #include "InputModel.h"
 #include "LanguageController.h"
@@ -19,7 +21,6 @@
 
 #include <QCoreApplication>
 #include <QNetworkAccessManager>
-#include <QStandardPaths>
 
 namespace take {
 
@@ -30,8 +31,7 @@ void AppController::createPlugins(Engine *engine)
     services.inputs = m_inputs;
     services.engine = engine;
     services.secrets = m_secrets.get();
-    services.storageRoot = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
-        + QStringLiteral("/plugins");
+    services.storageRoot = AppPaths::dataFolder(QStringLiteral("plugins")); // com TAKE_SETTINGS, ao lado do .ini
     services.onAir = [this] { return inputsOnAir(); };
     services.isReservedEvent = &WebhookEvents::isReserved; // nenhum plugin publica stream.started
     services.isReservedStateKey = &ApiState::isReservedKey; // nem um estado "program"
@@ -39,6 +39,7 @@ void AppController::createPlugins(Engine *engine)
     m_shortcutRunner->setPluginActions(m_plugins);
     m_triggers->setPluginActions(m_plugins);
     m_shortcuts->setPluginActions(m_plugins);
+    m_draftPreview->setPluginDrafts(m_plugins->drafts()); // solto no ~AppController
     connect(m_plugins, &PluginRegistry::changed, m_shortcuts, &ShortcutController::pluginActionsChanged);
     createInstalledPlugins();
 }

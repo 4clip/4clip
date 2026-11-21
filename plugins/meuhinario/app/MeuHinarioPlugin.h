@@ -12,6 +12,7 @@ namespace take::meuhinario {
 class AccountService;
 class HymnBrowser;
 class HymnCommands;
+class HymnDraftPreview;
 class HymnSource;
 class HymnTitleSearch;
 class LibraryStore;
@@ -58,6 +59,10 @@ public:
     bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params) override;
     // Actions::Search (HymnTitleSearch): {"results": [{hymnal, number, title}]}.
     std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params) override;
+    // Prévia do "Adicionar input" (HymnDraftPreview): só lê as apresentações (o hino buscado na
+    // rede fica no cache).
+    bool showDraft(const plugin::Draft &draft) override;
+    void clearDraft() override;
     void retranslate() override;
 
 private:
@@ -74,6 +79,7 @@ private:
     QPointer<HymnSource> m_source;
     QPointer<HymnBrowser> m_browser;
     QPointer<PresentationHub> m_hub;
+    QPointer<HymnDraftPreview> m_draft;
     std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Take)
     std::unique_ptr<HymnTitleSearch> m_search; // consulta Actions::Search, com o índice em memória
 };

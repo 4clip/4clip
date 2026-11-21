@@ -35,6 +35,8 @@ public:
         std::function<void()> stateChanged;
         // Chaves do state da API que são do próprio Take ("program", "inputs"…).
         std::function<bool(const QString &key)> isReservedStateKey;
+        // Quadro da prévia do "Adicionar input" (setDraftFrame): o registro confere o pedido.
+        std::function<void(const QString &pluginId, int draft, const QString &imageFile)> draftFrame;
     };
 
     PluginContext(const QString &pluginId, Services services);
@@ -53,6 +55,7 @@ public:
     void setInputFrame(InputId input, const QString &imageFile) override;
     bool showsWebPages() const override;
     bool setInputWebPage(InputId input, const plugin::WebPage &page) override;
+    void setDraftFrame(int draft, const QString &imageFile) override;
     void setInputStatus(InputId input, const QString &status) override;
     QList<InputId> inputsOnAir() const override;
     bool publishEvent(const QString &name, const QVariantMap &data) override;

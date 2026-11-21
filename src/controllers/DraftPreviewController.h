@@ -3,6 +3,7 @@
 #include "DraftMediaTransport.h"
 #include "DraftPreview.h"
 #include "Engine.h"
+#include "PluginDraftFeed.h"
 
 #include <QObject>
 #include <QPointer>
@@ -26,6 +27,9 @@ class InputModel;
 //   - aparelho já em uso: uma câmera que já é input do projeto não abre segunda sessão; a
 //     prévia mostra a miniatura daquele input (Sharing, `sharedInput`);
 //   - limpeza garantida: clear e o destrutor soltam a fonte (a câmera desliga);
+//   - plugin: o plugin desenha o quadro do rascunho (pedido por `m_feed`, PluginDraftFeed) e o
+//     motor o mostra como imagem; enquanto o plugin acompanha o mesmo rascunho, mudar só o nome
+//     não refaz o pedido; plugin que não desenha (ou sem PluginDrafts) fica em Unsupported;
 //   - controles do vídeo (AddVideo): `media` (DraftMediaTransport) age só na mídia do
 //     rascunho, nunca num input do projeto; este controlador diz a ela o que está no motor.
 class DraftPreviewController : public QObject
@@ -86,6 +90,10 @@ public:
     // tela (esperando o debounce, sem fonte), nada acontece.
     Q_INVOKABLE void reload();
 
+    // Prévia dos rascunhos de plugin (o registro de plugins, criado depois deste controlador).
+    // Sem ela, rascunho de plugin fica em Unsupported. Precisa viver mais que este controlador.
+    void setPluginDrafts(PluginDrafts *drafts) { m_feed->setDrafts(drafts); }
+
     // Idioma trocado: refaz o aviso com o rascunho atual.
     void retranslate();
     // O último rascunho recebido, só enquanto a prévia dele está na tela (Showing); nullptr nos
@@ -113,7 +121,12 @@ private:
     void schedule();
     InputId sharedInputFor(const Input &draft) const;
     void pushToEngine();
+    void putOnEngine(const Input &source, const Input &shown);
+    void requestPluginFrame();
+    void showPluginFrame(const QString &imageFile);
+    void pluginEnded();
     void dropEngineSource();
+    void releaseEngineSource();
     void setState(const State &state);
     void setSignal(int signal);
     State stateWith(Status status, const QString &problem = {}) const;
@@ -126,6 +139,7 @@ private:
     State m_state;
     int m_signal = InputSignal::None;
     DraftMediaTransport *m_media = nullptr; // filho
+    PluginDraftFeed *m_feed = nullptr;      // filho: o pedido de quadro ao plugin do rascunho
 };
 
 } // namespace take

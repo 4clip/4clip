@@ -116,7 +116,14 @@ Os mockups precisam ser **atualizados** antes da implementação da interface:
   de resultados, as telas do hino e o "Preview ao vivo". **Sai** o bloco "Estilo da letra"
   (fonte, tamanho, fundo, linhas): no lugar, um seletor **Configuração de apresentação**
   com as da conta e a prévia dela. Entra **Apresentação**: "a mesma dos outros inputs Hinário"
-  (padrão) ou "nova".
+  (padrão) ou "nova". O "Preview ao vivo" vem do plugin (`HymnDraftPreview`, por
+  `TakePlugin::showDraft`): com primeiro hino, a primeira tela dele na configuração escolhida;
+  sem, a tela atual da apresentação principal (ou nada, numa apresentação nova). Só lê as
+  apresentações: a fila e o que está no ar não mudam até "Adicionar input". O único efeito é o do
+  `HymnSource`: um primeiro hino fora do cache é buscado na rede (uma vez por rascunho) e fica no
+  cache, mesmo se o input for cancelado. Sem internet, a prévia fica sem imagem ("Nada para mostrar ainda. Escolha ao lado o que o input vai mostrar; se já escolheu, confira a internet.") e o hino é buscado de novo quando a
+  biblioteca muda (a conta sincronizou). É o quadro PNG, não o `panel.html`; as setas de
+  estrofe da prévia ainda não existem.
 - **Sem conta:** o formulário mostra só "Entrar no Meu Hinário" (código no navegador) e
   explica que as configurações de apresentação vêm da conta.
 - **Cartão na grade:** igual ao de Slides, com ‹ › e ▶/■; miniatura real da letra.

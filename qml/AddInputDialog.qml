@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
+import "CaptureOpen.js" as CaptureOpen
 
 // Diálogo "Adicionar input" (casca A do design/STYLE.md): tipos à esquerda, formulário
 // do tipo no meio, prévia e opções comuns à direita, ação principal no canto de baixo.
@@ -55,6 +56,14 @@ Popup {
         }
         editing.setSetting("file", value)
         editing.set("sourceLabel", editing.fileName(value))
+    }
+
+    // Desenvolvimento (capturas, --open=add-plugin:...; o texto é lido pelo CaptureOpen.js): o tipo
+    // do plugin escolhido e o estado do formulário já preenchido.
+    function choosePluginForCapture(spec) {
+        const draft = CaptureOpen.pluginDraft(spec)
+        choosePluginType(draft.plugin, draft.type)
+        editing.setSetting("state", Object.assign({}, editing.setting("state", {}), draft.state))
     }
 
     // A prévia sai antes: a câmera ou a porta do SRT do rascunho fica livre para o input novo (o
@@ -185,6 +194,7 @@ Popup {
                 DraftPreview {
                     Layout.fillWidth: true
                     tag: editing.kind === InputKind.Browser && editing.setting("transparent", true) ? qsTr("SEM FUNDO") : ""
+                    plugin: editing.kind === InputKind.Plugin
                 }
 
                 BrowserPreviewInfo {

@@ -24,8 +24,18 @@ public:
     // mantém a posição; outro id: igual a setHymn.
     void updateHymn(const Hymn &hymn);
 
+    // Troca de hino e mostra a primeira tela com a letra visível: como começa um hino escolhido
+    // (fila, primeiro hino de um input novo, prévia do "Adicionar input").
+    void startHymn(const Hymn &hymn)
+    {
+        setHymn(hymn);
+        m_visible = true;
+    }
+
     bool visible() const { return m_visible; }
     void setVisible(bool visible) { m_visible = visible; }
+    // A letra aparece no quadro (há hino e ele não está oculto); senão, só o fundo.
+    bool showsLyrics() const { return m_visible && m_hymn.id > 0; }
 
     int verse() const { return m_verse; }
     int offset() const { return m_offset; }

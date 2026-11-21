@@ -2,6 +2,7 @@
 
 #include "Actions.h"
 #include "HymnBrowser.h"
+#include "HymnFrame.h"
 #include "HymnalState.h"
 #include "PluginHost.h"
 
@@ -242,8 +243,6 @@ QString PresentationHub::mainPresentation() const
     return m_order.isEmpty() ? QString() : m_bindings.value(m_order.constFirst()).presentation;
 }
 
-// A configuração escolhida; se ela sumiu da conta (ou não há conta), a padrão; sem nenhuma,
-// o desenho padrão do panel.html.
 PresentationSetting PresentationHub::settingFor(int settingId) const
 {
     const QList<PresentationSetting> settings = m_store->settings();
@@ -296,8 +295,7 @@ void PresentationHub::loadHymn(const QString &presentation, int hymnId, bool res
         m_known.remember(*hymn);
         Presentation &show = m_presentations[presentation];
         if (restart) {
-            show.setHymn(*hymn);
-            show.setVisible(true);
+            show.startHymn(*hymn);
         } else {
             show.updateHymn(*hymn);
         }
@@ -381,11 +379,8 @@ InputId PresentationHub::firstInputOf(const QString &presentation) const
 void PresentationHub::redraw(InputId input)
 {
     const InputBinding binding = m_bindings.value(input);
-    const Presentation show = m_presentations.value(binding.presentation);
-    const PresentationSetting setting = settingFor(binding.settingId);
-    RenderOptions options;
-    options.hidden = !show.visible() || show.hymn().id <= 0;
-    m_output.show(input, setting, show.currentSlide(setting.linesPerSlide), options);
+    const HymnFrame frame = HymnFrame::of(m_presentations.value(binding.presentation), settingFor(binding.settingId));
+    m_output.show(input, frame.setting, frame.slide, frame.options);
     m_host->setInputStatus(input, statusOf(input));
 }
 

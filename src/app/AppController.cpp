@@ -1,6 +1,7 @@
 #include "AppController.h"
 
 #include "ApiController.h"
+#include "AppPaths.h"
 #include "AppPreferencesController.h"
 #include "AudioModel.h"
 #include "AudioRouting.h"
@@ -69,29 +70,15 @@
 #include "WorkspaceController.h"
 
 #include <QCoreApplication>
-#include <QFileInfo>
 #include <QJSEngine>
 #include <QNetworkAccessManager>
 #include <QSettings>
-#include <QStandardPaths>
 
 namespace take {
 
 namespace {
 
 AppController *s_instance = nullptr;
-
-// Arquivo de dados do Take (histórico dos webhooks, fila de envio). Com TAKE_SETTINGS, numa
-// pasta ao lado do .ini (capturas e testes manuais não sujam os dados de quem usa o Take).
-QString dataFile(const QString &area, const QString &name)
-{
-    const QString settings = qEnvironmentVariable("TAKE_SETTINGS");
-    const QString folder = settings.isEmpty()
-        ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QLatin1Char('/') + area
-        : QFileInfo(settings).absolutePath() + QLatin1Char('/') + QFileInfo(settings).completeBaseName()
-            + QLatin1Char('-') + area;
-    return folder + QLatin1Char('/') + name;
-}
 
 } // namespace
 
@@ -214,6 +201,9 @@ AppController::AppController(Engine *engine, QObject *parent)
 
 AppController::~AppController()
 {
+    // O pedido de prévia aberto no registro de plugins acaba antes de qualquer filho sair: assim
+    // a ordem de criação de m_draftPreview e m_plugins não decide se o encerramento é seguro.
+    m_draftPreview->setPluginDrafts(nullptr);
     // Antes do relógio (m_webhookScheduler), que eles usam.
     m_triggers->setWebhooks(nullptr);
     delete m_webhookEvents;
@@ -382,7 +372,7 @@ void AppController::createWebhooks(Engine *engine)
     const QString version = QCoreApplication::applicationVersion();
     const auto projectName = [this] { return m_projectName; };
     m_webhooks = new WebhookController({m_settings, m_secrets.get(), m_inputs, m_webhookScheduler.get(),
-                                        dataFile(QStringLiteral("webhooks"), QStringLiteral("deliveries.json")), projectName, version},
+                                        AppPaths::dataFile(QStringLiteral("webhooks"), QStringLiteral("deliveries.json")), projectName, version},
                                        this);
     WebhookEventSource::Parts parts;
     parts.state = m_api->state();
@@ -413,7 +403,7 @@ void AppController::createCloudUpload(Engine *engine)
     options.network = new QNetworkAccessManager(this);
     options.clock = m_cloudClock.get();
     m_cloudSettings = new CloudSettingsController(options, this);
-    const QString queueFile = dataFile(QStringLiteral("cloud"), QStringLiteral("uploads.json"));
+    const QString queueFile = AppPaths::dataFile(QStringLiteral("cloud"), QStringLiteral("uploads.json"));
     m_cloudUpload = new CloudUploadController({m_cloudSettings, m_cloudClock.get(), queueFile}, this);
     new CloudUploadFeed({engine, m_output, m_multiCorder, m_recording, m_cloudUpload}, this);
 }

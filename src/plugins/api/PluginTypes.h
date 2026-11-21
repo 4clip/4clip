@@ -52,6 +52,11 @@ struct InputType
     QStringList cardActions;
     QString nextAction;     // usado pelas setas → / ← quando o input está no ar
     QString previousAction;
+    // O plugin desenha a prévia do "Adicionar input" (TakePlugin::showDraft). false: a prévia
+    // do diálogo mostra um aviso no lugar ("a imagem aparece no cartão depois de adicionar").
+    // Acrescentado sem mudar ApiVersion; os plugins instalados (processo separado) ainda não
+    // levam prévia pela ponte.
+    bool draftPreview = false;
 };
 
 // Uma ação que atalhos, gatilhos e a API podem disparar.
@@ -79,6 +84,15 @@ struct WebPage
     QUrl url; // vazia: volta ao quadro (setInputFrame)
     QSize size = QSize(1920, 1080);
     bool transparent = true;
+};
+
+// O rascunho do diálogo "Adicionar input" de um tipo do plugin (TakePlugin::showDraft). Ainda não
+// é input: não tem id de input nem está no preset.
+struct Draft
+{
+    int id = 0;        // muda a cada rascunho novo; volta em PluginHost::setDraftFrame
+    QString typeId;    // o tipo (InputType::typeId)
+    QVariantMap state; // o "state" que o formulário montou, como o input receberia
 };
 
 // Um input do plugin no projeto aberto.

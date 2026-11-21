@@ -14,6 +14,15 @@ take_set_compiler_options(tst_mh_commands)
 add_test(NAME tst_mh_commands COMMAND tst_mh_commands)
 set_tests_properties(tst_mh_commands PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# Prévia do "Adicionar input": o quadro do rascunho, sem mexer nas apresentações.
+qt_add_executable(tst_mh_draft tst_mh_draft.cpp FakeHost.h)
+target_link_libraries(tst_mh_draft PRIVATE meuhinario_plugin Qt6::Test)
+target_include_directories(tst_mh_draft PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../library/tests) # FakeTransport
+set_target_properties(tst_mh_draft PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+take_set_compiler_options(tst_mh_draft)
+add_test(NAME tst_mh_draft COMMAND tst_mh_draft)
+set_tests_properties(tst_mh_draft PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 qt_add_executable(tst_mh_titlesearch tst_mh_titlesearch.cpp)
 target_link_libraries(tst_mh_titlesearch PRIVATE meuhinario_plugin Qt6::Test)
 set_target_properties(tst_mh_titlesearch PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)

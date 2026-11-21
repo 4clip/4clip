@@ -14,6 +14,8 @@ struct RenderOptions
     QSize size = DefaultSize;
     QString reference;
     bool hidden = false;
+
+    bool operator==(const RenderOptions &) const = default;
 };
 
 } // namespace take::meuhinario

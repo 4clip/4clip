@@ -4,6 +4,7 @@
 #include "Actions.h"
 #include "HymnBrowser.h"
 #include "HymnCommands.h"
+#include "HymnDraftPreview.h"
 #include "HymnEvents.h"
 #include "HymnSource.h"
 #include "HymnTitleSearch.h"
@@ -74,8 +75,11 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
     m_browser = new HymnBrowser(m_source, m_client, m_store.get(), root);
     m_hub = new PresentationHub(&host, m_source, m_store.get(), QDir(host.storagePath()).filePath(QStringLiteral("frames")),
                                 root);
+    m_draft = new HymnDraftPreview(&host, m_hub, m_source, QDir(host.storagePath()).filePath(QStringLiteral("draft-frames")),
+                                   root);
     QObject::connect(m_account, &AccountService::libraryChanged, m_hub, &PresentationHub::redrawAll);
     QObject::connect(m_account, &AccountService::libraryChanged, m_browser, &HymnBrowser::refresh);
+    QObject::connect(m_account, &AccountService::libraryChanged, m_draft, &HymnDraftPreview::libraryChanged);
     m_commands = std::make_unique<HymnCommands>(m_hub, m_store.get());
     m_search = std::make_unique<HymnTitleSearch>(m_store.get());
     host.registerController(new MeuHinarioController(m_account, m_browser, m_hub, root));
@@ -118,6 +122,20 @@ std::optional<QVariantMap> MeuHinarioPlugin::query(const QString &queryId, const
     return QVariantMap{{QStringLiteral("results"), m_search->find(HymnTitleSearch::requestFrom(params))}};
 }
 
+bool MeuHinarioPlugin::showDraft(const plugin::Draft &draft)
+{
+    if (!m_draft || draft.typeId != HymnalType)
+        return false;
+    m_draft->show(draft);
+    return true;
+}
+
+void MeuHinarioPlugin::clearDraft()
+{
+    if (m_draft)
+        m_draft->clear();
+}
+
 void MeuHinarioPlugin::retranslate()
 {
     if (m_host)
@@ -136,6 +154,7 @@ void MeuHinarioPlugin::registerAll()
     type.cardActions = {Actions::Previous, Actions::Toggle, Actions::Next, Actions::OpenWindow};
     type.nextAction = Actions::Next;
     type.previousAction = Actions::Previous;
+    type.draftPreview = true;
     m_host->registerInputType(type);
     registerActions();
     m_host->registerSettingsPage(qml("MeuHinarioSettings.qml"));

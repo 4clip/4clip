@@ -2,6 +2,7 @@
 
 #include "PluginActions.h"
 #include "PluginContext.h"
+#include "PluginDraftRequests.h"
 #include "TakePlugin.h"
 
 #include <QJsonObject>
@@ -99,6 +100,8 @@ public:
     bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params);
     // Consulta (TakePlugin::query) ao primeiro plugin ativo que a conhece; nullopt se nenhum.
     std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params);
+    // Prévia dos rascunhos de plugin no "Adicionar input" (DraftPreviewController).
+    PluginDrafts *drafts() { return &m_drafts; }
     // Estados públicos dos plugins ativos (PluginHost::publishState), por chave: {"hymnal": {...}}.
     // Chave repetida entre plugins: vale a do primeiro da lista.
     QJsonObject apiStates() const;
@@ -133,6 +136,7 @@ private:
     Entry *find(const QString &pluginId);
     const Entry *find(const QString &pluginId) const;
     const Entry *ownerOf(InputId input) const;
+    PluginDraftRequests::Target draftTarget(const QString &pluginId) const;
     const Entry *ownerOfAction(const QString &actionId) const;
     const Entry *ownerOfEvent(const QString &event) const;
     bool publishFromPlugin(const QString &pluginId, const QString &event, const QJsonObject &data);
@@ -148,6 +152,7 @@ private:
     QSettings *m_settings = nullptr;
     PluginContext::Services m_services;
     std::vector<Entry> m_entries;
+    PluginDraftRequests m_drafts;
     bool m_notifyPending = false;
 };
 

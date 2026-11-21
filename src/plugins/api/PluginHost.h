@@ -47,6 +47,16 @@ public:
         Q_UNUSED(page)
         return false;
     }
+    // Quadro da prévia do "Adicionar input" do rascunho `draft` (Draft::id de
+    // TakePlugin::showDraft): imagem 16:9, como em setInputFrame (nome novo a cada quadro). Vazio:
+    // nada a mostrar (nada escolhido, dado que não veio da rede). Pode vir de novo
+    // enquanto o rascunho vale, quando o que ele mostraria muda; de rascunho antigo é ignorado.
+    // Nunca vai ao ar nem entra no preset. Acrescentado sem mudar ApiVersion: o padrão ignora.
+    virtual void setDraftFrame(int draft, const QString &imageFile)
+    {
+        Q_UNUSED(draft)
+        Q_UNUSED(imageFile)
+    }
     // Linha curta no cartão da grade ("Hino 15 · 2/6").
     virtual void setInputStatus(InputId input, const QString &status) = 0;
     // Inputs deste plugin que estão no ar, do mais importante ao menos: program, overlays, preview.

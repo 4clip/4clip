@@ -261,9 +261,10 @@ ApplicationWindow {
             else if (argument.startsWith("--open=plugin-action:"))
                 App.plugins.run(argument.substring("--open=plugin-action:".length), -1)
             else if (argument.startsWith("--open=add-plugin:")) {
-                // --open=add-plugin:<plugin>:<tipo> (capturas e testes manuais)
+                // --open=add-plugin:<plugin>:<tipo>[:chave=valor,...] (capturas e testes manuais; o
+                // estado já escolhido no formulário, ex.: firstHymn=15, para capturar a prévia)
                 addDialog.openForNew(App.currentGroup)
-                addDialog.choosePluginType(argument.split(":")[1], argument.split(":")[2])
+                addDialog.choosePluginForCapture(argument.substring("--open=add-plugin:".length))
             }
             else if (argument === "--open=webhook-new")
                 settings.openWebhookNew()

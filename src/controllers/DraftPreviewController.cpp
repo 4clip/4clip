@@ -28,6 +28,7 @@ DraftPreviewController::DraftPreviewController(Engine *engine, const InputModel 
     , m_engine(engine)
     , m_inputs(inputs)
     , m_media(new DraftMediaTransport(engine, this))
+    , m_feed(new PluginDraftFeed(this))
 {
     Q_ASSERT(engine);
     m_debounce.setSingleShot(true);
@@ -37,6 +38,8 @@ DraftPreviewController::DraftPreviewController(Engine *engine, const InputModel 
         if (input == DraftThumbnailKey && m_onEngine)
             setSignal(signal);
     });
+    connect(m_feed, &PluginDraftFeed::frameReady, this, &DraftPreviewController::showPluginFrame);
+    connect(m_feed, &PluginDraftFeed::ended, this, &DraftPreviewController::pluginEnded);
 }
 
 DraftPreviewController::~DraftPreviewController()
@@ -114,7 +117,7 @@ void DraftPreviewController::evaluate()
         holdBack(state);
         return;
     }
-    if (!m_engine || !m_engine->supportsDraftPreview()) {
+    if (!m_engine || !m_engine->supportsDraftPreview() || !m_feed->draws(*m_draft)) {
         holdBack(stateWith(Unsupported));
         return;
     }
@@ -131,11 +134,18 @@ void DraftPreviewController::holdBack(const State &state)
 
 void DraftPreviewController::schedule()
 {
+    if (m_feed->follows(*m_draft)) {
+        m_debounce.stop(); // o plugin já acompanha este rascunho (só o nome mudou): fica como está
+        return;
+    }
     if (m_onEngine && DraftPreview::sameSource(*m_onEngine, *m_draft)) {
         m_debounce.stop(); // voltou ao que já está na tela: nada a refazer
         setState(stateWith(Showing));
+        if (m_draft->kind == InputKind::Plugin)
+            requestPluginFrame(); // o pedido saiu na mudança; o plugin volta a acompanhar
         return;
     }
+    m_feed->cancel(); // o quadro antigo fica na tela até o novo, como as outras fontes
     m_debounce.start();
     setState(stateWith(Pending));
 }
@@ -150,14 +160,59 @@ void DraftPreviewController::pushToEngine()
     if (!m_draft || !m_engine)
         return;
     qCDebug(lcApp) << "Prévia do rascunho:" << InputKind::displayName(m_draft->kind);
-    m_engine->setDraftPreview(*m_draft);
-    m_onEngine = m_draft;
+    if (m_draft->kind == InputKind::Plugin)
+        requestPluginFrame();
+    else
+        putOnEngine(*m_draft, *m_draft);
+}
+
+// `source` vai ao motor; `shown` é o rascunho que ela mostra (o de plugin vira imagem).
+void DraftPreviewController::putOnEngine(const Input &source, const Input &shown)
+{
+    m_engine->setDraftPreview(source);
+    m_onEngine = shown;
     m_media->attach(); // a mídia da fonte anterior não vale para a nova
-    setSignal(m_draft->kind == InputKind::Stream ? InputSignal::Connecting : InputSignal::None);
+    setSignal(shown.kind == InputKind::Stream ? InputSignal::Connecting : InputSignal::None);
     setState(stateWith(Showing));
 }
 
+// O plugin responde agora ou depois (dado da rede), e de novo quando o que o rascunho mostraria
+// muda. Até o primeiro quadro, a prévia continua como estava ("Preparando a prévia…").
+void DraftPreviewController::requestPluginFrame()
+{
+    if (m_onEngine && m_onEngine->kind != InputKind::Plugin)
+        releaseEngineSource(); // o plugin pode demorar (rede): a fonte de outro tipo não espera
+    if (!m_feed->request(*m_draft))
+        holdBack(stateWith(Unsupported));
+}
+
+void DraftPreviewController::showPluginFrame(const QString &imageFile)
+{
+    if (!m_engine || !m_feed->requested())
+        return;
+    if (imageFile.isEmpty()) { // o plugin ainda não tem o que mostrar (ex.: nenhum hino)
+        releaseEngineSource();
+        setState(stateWith(Empty));
+        return;
+    }
+    putOnEngine(DraftPreview::frameSource(imageFile), *m_feed->requested());
+}
+
+// O plugin saiu com o diálogo aberto: o rascunho é avaliado de novo (sem ele, Unsupported).
+void DraftPreviewController::pluginEnded()
+{
+    releaseEngineSource();
+    if (m_draft)
+        evaluate();
+}
+
 void DraftPreviewController::dropEngineSource()
+{
+    m_feed->cancel();
+    releaseEngineSource();
+}
+
+void DraftPreviewController::releaseEngineSource()
 {
     if (!m_onEngine)
         return;

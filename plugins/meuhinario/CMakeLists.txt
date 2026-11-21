@@ -32,6 +32,8 @@ qt_add_qml_module(meuhinario_plugin
         app/HymnBrowser.h
         app/HymnCommands.cpp
         app/HymnCommands.h
+        app/HymnDraftPreview.cpp
+        app/HymnDraftPreview.h
         app/HymnalFilter.cpp
         app/HymnalFilter.h
         app/HymnalState.cpp

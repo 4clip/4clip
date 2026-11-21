@@ -240,6 +240,7 @@ qt_add_qml_module(takeui
         qml/WebhookRetryFields.qml
         qml/WebhookExamplePanel.qml
         qml/WebhookFormat.js
+        qml/CaptureOpen.js
         qml/CopyButton.qml
         qml/StreamDestinationAdder.qml
         qml/StreamDestinationCard.qml
@@ -628,6 +629,8 @@ qt_add_qml_module(takeui
         src/controllers/BrowserInteractionController.h
         src/controllers/DraftMediaTransport.cpp
         src/controllers/DraftMediaTransport.h
+        src/controllers/PluginDraftFeed.cpp
+        src/controllers/PluginDraftFeed.h
         src/controllers/DraftPreviewController.cpp
         src/controllers/DraftPreviewController.h
         src/controllers/EngineOutputSync.cpp
@@ -712,12 +715,15 @@ qt_add_qml_module(takeui
         src/controllers/ShortcutRunner.h
         src/controllers/TriggerController.h
         src/controllers/PluginActions.h
+        src/controllers/PluginDrafts.h
         src/controllers/WebhookTriggers.h
         src/plugins/api/PluginTypes.h
         src/plugins/api/PluginHost.h
         src/plugins/api/TakePlugin.h
         src/plugins/host/PluginContext.cpp
         src/plugins/host/PluginContext.h
+        src/plugins/host/PluginDraftRequests.cpp
+        src/plugins/host/PluginDraftRequests.h
         src/plugins/host/PluginEventRules.cpp
         src/plugins/host/PluginEventRules.h
         src/plugins/host/PluginRegistry.cpp
@@ -798,6 +804,8 @@ qt_add_qml_module(takeui
         src/app/AppControllerApi.cpp
         src/app/AppControllerOnboarding.cpp
         src/app/AppController.h
+        src/app/AppPaths.cpp
+        src/app/AppPaths.h
         src/app/IncomingLinks.cpp
         src/app/IncomingLinks.h
         src/app/LinkRelay.cpp

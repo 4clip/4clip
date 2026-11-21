@@ -157,6 +157,43 @@ quadro PNG também quando mostra a página, justamente para isso. Os plugins ins
 `tst_obsbrowser` (página de um servidor em 127.0.0.1 e o `panel.html` do Meu Hinário no
 lugar do quadro, com a libobs). `Image`, `Text` e `Empty` como spec continuam no desenho.
 
+### Prévia do rascunho no "Adicionar input"
+
+A coluna da direita do diálogo mostra o rascunho antes de existir input (ver "Prévia ao vivo do
+Adicionar input" em [ARCHITECTURE.md](../ARCHITECTURE.md)). Num tipo de plugin, quem desenha é o
+plugin, e só se ele oferece. Acrescentado sem mudar `ApiVersion`:
+
+- `InputType::draftPreview` (padrão `false`): o tipo tem prévia. Sem ela, o diálogo mostra o
+  aviso "Este plugin não mostra prévia aqui. A imagem aparece no cartão depois de adicionar.",
+  sem chamar o plugin (nada pisca enquanto o operador mexe no formulário).
+- `TakePlugin::showDraft(Draft{id, typeId, state}) -> bool` (padrão `false`) e
+  `TakePlugin::clearDraft()`: `state` é o que o formulário montou (`settings.state`), como o input
+  receberia ao ser adicionado. O plugin desenha o que esse input mostraria e **não muda o
+  switcher nem o próprio estado**: nenhum input, apresentação, fila ou o que está no ar. Caches de
+  leitura do plugin podem ser preenchidos (o Meu Hinário guarda o hino buscado na rede, como na
+  busca). Um rascunho novo substitui o anterior; `clearDraft` vem quando o diálogo fecha, a fonte
+  do rascunho muda (o pedido seguinte vem depois do debounce de 300 ms; nome e aba não contam) ou
+  deixa de ser do plugin.
+- `PluginHost::setDraftFrame(draftId, imageFile)` (padrão: ignora): o quadro 16:9, como em
+  `setInputFrame` (nome novo a cada quadro); pode vir dentro de `showDraft` ou depois (hino
+  buscado na rede), e de novo enquanto o rascunho vale, quando o que ele mostraria muda. Vazio:
+  nada a mostrar (o diálogo diz "Nada para mostrar ainda. Escolha ao lado o que o input vai mostrar; se já escolheu, confira a internet."), seja
+  porque nada foi escolhido, seja porque o dado não veio (sem internet). Quadro de rascunho
+  antigo ou de outro plugin é ignorado.
+
+No Take: `PluginDraftRequests` (`src/plugins/host`, dentro do `PluginRegistry`, exposto ao
+`DraftPreviewController` pela interface `PluginDrafts`) guarda o pedido atual com id novo a cada
+rascunho e o plugin dono; desativar ou retirar o plugin encerra o pedido (`clearDraft` antes de
+`deactivate`) e a prévia volta ao aviso de plugin sem prévia. O controlador
+manda o quadro ao motor como imagem (`DraftPreview::frameSource`, `Engine::setDraftPreview`), a
+mesma fonte temporária dos tipos nativos: fora do projeto, do ar e muda.
+
+Só quadro, por enquanto: a página web (`setInputWebPage`) é de input de verdade, e a prévia do
+Meu Hinário desenha o PNG (`FrameWriter`) também quando o motor tem obs-browser. Os plugins
+instalados (processo separado) não levam `draftPreview`, `showDraft` nem `setDraftFrame` pela
+ponte (`BridgeCodec`), então mostram o aviso (ver [SDK.md](SDK.md)). Testes: `tst_plugindrafts` (registro, controlador e `FakeEngine`) e `tst_mh_draft` (Meu
+Hinário com `FakeHost`).
+
 ### Ações (atalhos, gatilhos, API)
 
 `PluginAction` = `{ id: "meuhinario.next", rótulo (tr), alvo }`. O alvo pode ser **um input do
@@ -434,6 +471,8 @@ executável do plugin com o Qt embutido e assinatura/notarização do sistema.
 - `ShortcutRunner`/`TriggerController` com ação de plugin: alvo válido, inválido, plugin desligado.
 - Eventos (`tst_pluginevents`, `tst_pluginwebhooks`): nome não declarado, dado que não vira
   JSON, plugin inativo, dono do nome; catálogo dinâmico e entrega de `hymn.changed`.
+- Prévia do rascunho (`tst_plugindrafts`): tipo sem prévia, plugin que recusa, quadro tardio,
+  de rascunho antigo ou de outro plugin, rascunho trocado, plugin desativado.
 - Cada plugin tem seus próprios testes no mesmo `ctest`.
 
 ## Etapas

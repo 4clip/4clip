@@ -32,63 +32,63 @@
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="112"/>
-        <location filename="../qml/AddInputDialog.qml" line="258"/>
+        <location filename="../qml/AddInputDialog.qml" line="121"/>
+        <location filename="../qml/AddInputDialog.qml" line="268"/>
         <source>Adicionar input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="132"/>
+        <location filename="../qml/AddInputDialog.qml" line="141"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="187"/>
+        <location filename="../qml/AddInputDialog.qml" line="196"/>
         <source>SEM FUNDO</source>
         <translation>NO BACKGROUND</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="198"/>
+        <location filename="../qml/AddInputDialog.qml" line="208"/>
         <source>Nome do input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="199"/>
+        <location filename="../qml/AddInputDialog.qml" line="209"/>
         <source>Aparece na grade e no controle remoto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="209"/>
+        <location filename="../qml/AddInputDialog.qml" line="219"/>
         <source>Adicionar à aba</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="213"/>
+        <location filename="../qml/AddInputDialog.qml" line="223"/>
         <source>Só em Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="221"/>
+        <location filename="../qml/AddInputDialog.qml" line="231"/>
         <source>Mandar direto para o preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="222"/>
+        <location filename="../qml/AddInputDialog.qml" line="232"/>
         <source>Fica pronto para o próximo corte.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="244"/>
+        <location filename="../qml/AddInputDialog.qml" line="254"/>
         <source>Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.</source>
         <translation>Pages with a transparent background work best as Overlay 1–4, on top of the camera.</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="245"/>
+        <location filename="../qml/AddInputDialog.qml" line="255"/>
         <source>Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="253"/>
+        <location filename="../qml/AddInputDialog.qml" line="263"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2595,67 +2595,77 @@
 <context>
     <name>DraftPreview</name>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="37"/>
+        <location filename="../qml/DraftPreview.qml" line="39"/>
         <source>PREVIEW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="37"/>
+        <location filename="../qml/DraftPreview.qml" line="39"/>
         <source>PREVIEW AO VIVO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="70"/>
+        <location filename="../qml/DraftPreview.qml" line="72"/>
         <source>Sem sinal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="72"/>
+        <location filename="../qml/DraftPreview.qml" line="74"/>
         <source>Recebendo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="73"/>
+        <location filename="../qml/DraftPreview.qml" line="75"/>
         <source>Só aqui, não vai ao ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="109"/>
+        <location filename="../qml/DraftPreview.qml" line="111"/>
         <source>Página da prévia</source>
         <translation>Preview page</translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="124"/>
+        <location filename="../qml/DraftPreview.qml" line="126"/>
         <source>CLIQUE PARA INTERAGIR</source>
         <translation>CLICK TO INTERACT</translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="147"/>
+        <location filename="../qml/DraftPreview.qml" line="149"/>
         <source>Sem imagem do input %1 agora.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="148"/>
+        <location filename="../qml/DraftPreview.qml" line="150"/>
         <source>Preparando a prévia…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="150"/>
+        <location filename="../qml/DraftPreview.qml" line="153"/>
         <source>A prévia aparece no cartão depois de adicionar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="151"/>
+        <location filename="../qml/DraftPreview.qml" line="155"/>
         <source>Escolha a fonte ao lado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="163"/>
+        <location filename="../qml/DraftPreview.qml" line="152"/>
+        <source>Este plugin não mostra prévia aqui. A imagem aparece no cartão depois de adicionar.</source>
+        <translation>This plugin has no preview here. The picture appears on the card after you add it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="154"/>
+        <source>Nada para mostrar ainda. Escolha ao lado o que o input vai mostrar; se já escolheu, confira a internet.</source>
+        <translation>Nothing to show yet. Choose on the side what the input will show; if you already did, check the internet connection.</translation>
+    </message>
+    <message>
+        <location filename="../qml/DraftPreview.qml" line="167"/>
         <source>Esta fonte já é o input %1: a prévia mostra a imagem dele, sem abrir a câmera ou a porta de novo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DraftPreview.qml" line="175"/>
+        <location filename="../qml/DraftPreview.qml" line="179"/>
         <source>A porta escolhida está em uso por outro programa. Feche-o ou escolha outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4129,7 +4139,7 @@
     <message>
         <location filename="../qml/MediaFileForm.qml" line="95"/>
         <source>Repetir</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Repeat</translation>
     </message>
     <message>
         <location filename="../qml/MediaFileForm.qml" line="96"/>
@@ -4268,7 +4278,7 @@
     <message>
         <location filename="../qml/MediaTransport.qml" line="173"/>
         <source>Pausar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pause</translation>
     </message>
     <message>
         <location filename="../qml/MediaTransport.qml" line="173"/>
@@ -4335,98 +4345,98 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="53"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="54"/>
         <source>Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="131"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="149"/>
         <source>Hinário</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="132"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="150"/>
         <source>Plugins</source>
         <translation type="unfinished">Plugins</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="133"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="151"/>
         <source>Letras do Meu Hinário, tela por tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="147"/>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="167"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="166"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="186"/>
         <source>Meu Hinário › %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="152"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="171"/>
         <source>Tela anterior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="153"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="172"/>
         <source>Apresentar / parar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="154"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="173"/>
         <source>Próxima tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="155"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="174"/>
         <source>Apresentar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="156"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="175"/>
         <source>Parar de apresentar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="157"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="176"/>
         <source>Próximo hino da fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="158"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="177"/>
         <source>Hino anterior da fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="159"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="178"/>
         <source>Voltar à primeira tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="160"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="179"/>
         <source>Abrir janela Hinário</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="171"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="190"/>
         <source>Ir para a estrofe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="172"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="191"/>
         <source>Abrir hino pelo número</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="174"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="193"/>
         <source>Pôr hino na fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="176"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="195"/>
         <source>Tirar hino da fila</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="177"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="196"/>
         <source>Mudar a ordem da fila</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11984,7 +11994,7 @@
 <context>
     <name>take::AppController</name>
     <message>
-        <location filename="../src/app/AppControllerPlugins.cpp" line="65"/>
+        <location filename="../src/app/AppControllerPlugins.cpp" line="66"/>
         <source>%1 instalado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12399,7 +12409,7 @@
 <context>
     <name>take::PluginRegistry</name>
     <message>
-        <location filename="../src/plugins/host/PluginRegistry.cpp" line="72"/>
+        <location filename="../src/plugins/host/PluginRegistry.cpp" line="76"/>
         <source>Feito para outra versão do Take (API %1).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12858,22 +12868,22 @@
 <context>
     <name>take::meuhinario::PresentationHub</name>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="396"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="391"/>
         <source>Nenhum hino</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="399"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="394"/>
         <source>Hino %1 · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="400"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="395"/>
         <source>Hino %1 · parado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="413"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="408"/>
         <source>Fim</source>
         <translation type="unfinished"></translation>
     </message>

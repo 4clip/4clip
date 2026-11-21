@@ -7,6 +7,7 @@ add_library(meuhinario_domain STATIC
     Slides.h Slides.cpp
     HymnQueue.h HymnQueue.cpp
     Presentation.h Presentation.cpp
+    HymnFrame.h HymnFrame.cpp
     RenderOptions.h
     TextBoxStyle.h TextBoxStyle.cpp
     WrappedText.h WrappedText.cpp
