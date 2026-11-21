@@ -122,6 +122,7 @@ qt_add_qml_module(takeui
         qml/BrowserShortcuts.qml
         qml/BrowserSizeFields.qml
         qml/BrowserUrlField.qml
+        qml/StreamListenAddressField.qml
         qml/StreamPassphraseField.qml
         qml/StreamSenderAddress.qml
         qml/StreamSignalStatus.qml
@@ -448,6 +449,8 @@ qt_add_qml_module(takeui
         src/platform/MidiInput.h
         src/platform/ComputerName.cpp
         src/platform/ComputerName.h
+        src/platform/NetworkInterfaceName.cpp
+        src/platform/NetworkInterfaceName.h
         src/platform/ServiceAnnouncer.cpp
         src/platform/ServiceAnnouncer.h
         src/platform/SecretStore.h
@@ -698,6 +701,8 @@ qt_add_qml_module(takeui
         src/controllers/StreamingController.h
         src/controllers/StingerPreload.cpp
         src/controllers/StingerPreload.h
+        src/controllers/LocalNetworks.cpp
+        src/controllers/LocalNetworks.h
         src/controllers/StreamUrls.cpp
         src/controllers/StreamUrls.h
         src/controllers/SwitcherController.h

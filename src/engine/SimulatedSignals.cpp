@@ -14,6 +14,12 @@ constexpr int ListenerWaitMs = 4000;
 constexpr int DroppingConnectMs = 300; // ".invalid": conecta e cai logo (capturas da tela)
 constexpr int DropAfterMs = 700;
 
+ListenerPortProbe::State portState(const StreamSource &source)
+{
+    const int port = StreamUrl::listenerPort(source);
+    return port > 0 ? ListenerPortProbe::check(StreamUrl::listenerHost(source), port) : ListenerPortProbe::State::Free;
+}
+
 } // namespace
 
 void SimulatedSignals::track(int id, const Input &input)
@@ -25,9 +31,8 @@ void SimulatedSignals::track(int id, const Input &input)
     ++m_generation[id];
     m_reported.remove(id); // fonte nova: o primeiro estado sempre é avisado (como no ObsEngine)
     const StreamSource source = StreamSource::fromSettings(input.settings);
-    const int port = StreamUrl::listenerPort(source);
-    if (port > 0 && ListenerPortProbe::inUse(port))
-        waitForPort(id, source, port);
+    if (portState(source) != ListenerPortProbe::State::Free)
+        waitForPort(id, source);
     else
         connectTo(id, source);
 }
@@ -44,25 +49,26 @@ void SimulatedSignals::connectTo(int id, const StreamSource &source)
 }
 
 // Mesmo contrato do ObsEngine: Connecting e, se a porta continuar ocupada na conferência
-// seguinte, PortInUse (ver ListenerPortProbe).
-void SimulatedSignals::waitForPort(int id, const StreamSource &source, int port)
+// seguinte, PortInUse ou AddressMissing (ver ListenerPortProbe).
+void SimulatedSignals::waitForPort(int id, const StreamSource &source)
 {
     schedule(id, 0, InputSignal::Connecting);
-    checkPortLater(id, source, port);
+    checkPortLater(id, source);
 }
 
-void SimulatedSignals::checkPortLater(int id, const StreamSource &source, int port)
+void SimulatedSignals::checkPortLater(int id, const StreamSource &source)
 {
     const int generation = m_generation.value(id);
-    QTimer::singleShot(ListenerPortProbe::RetryMs, this, [this, id, generation, source, port] {
+    QTimer::singleShot(ListenerPortProbe::RetryMs, this, [this, id, generation, source] {
         if (!isCurrent(id, generation))
             return;
-        if (!ListenerPortProbe::inUse(port)) {
+        const ListenerPortProbe::State state = portState(source);
+        if (state == ListenerPortProbe::State::Free) {
             connectTo(id, source);
             return;
         }
-        report(id, InputSignal::PortInUse);
-        checkPortLater(id, source, port);
+        report(id, ListenerPortProbe::signalOf(state));
+        checkPortLater(id, source);
     });
 }
 

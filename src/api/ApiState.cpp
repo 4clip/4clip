@@ -174,7 +174,7 @@ QJsonObject ApiState::inputAt(int row) const
     if (input.kind == InputKind::Browser) // a página que o input mostra
         json.insert(QStringLiteral("url"), BrowserSource::fromSettings(input.settings).url);
     // Só os inputs que recebem pela rede: "connecting", "live", "lost" ou "failed" (com o motivo
-    // em "reason", ex.: "port_in_use").
+    // em "reason", ex.: "port_in_use", "address_missing").
     const auto signal = InputSignal::Value(m_targets.inputs->signalOf(input.id));
     if (const QString key = InputSignal::key(signal); !key.isEmpty())
         json.insert(QStringLiteral("signal"), key);

@@ -9,7 +9,8 @@ QString key(Value signal)
     case Connecting: return QStringLiteral("connecting");
     case Live: return QStringLiteral("live");
     case Lost: return QStringLiteral("lost");
-    case PortInUse: return QStringLiteral("failed");
+    case PortInUse:
+    case AddressMissing: return QStringLiteral("failed");
     case None: break;
     }
     return {};
@@ -17,7 +18,11 @@ QString key(Value signal)
 
 QString reason(Value signal)
 {
-    return signal == PortInUse ? QStringLiteral("port_in_use") : QString();
+    switch (signal) {
+    case PortInUse: return QStringLiteral("port_in_use");
+    case AddressMissing: return QStringLiteral("address_missing");
+    default: return {};
+    }
 }
 
 } // namespace InputSignal

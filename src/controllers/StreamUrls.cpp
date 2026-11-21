@@ -1,51 +1,12 @@
 #include "StreamUrls.h"
 
+#include "LocalNetworks.h"
 #include "SrtAddress.h"
 #include "StreamPlayback.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
 
-#include <QNetworkInterface>
-
-#include <algorithm>
-
 namespace take {
-
-namespace {
-
-bool isPrivate(const QHostAddress &address)
-{
-    static const QList<QPair<QHostAddress, int>> privateRanges{
-        QHostAddress::parseSubnet(QStringLiteral("192.168.0.0/16")),
-        QHostAddress::parseSubnet(QStringLiteral("10.0.0.0/8")),
-        QHostAddress::parseSubnet(QStringLiteral("172.16.0.0/12")),
-    };
-    return std::any_of(privateRanges.cbegin(), privateRanges.cend(),
-                       [&address](const auto &range) { return address.isInSubnet(range); });
-}
-
-bool isLanAddress(const StreamUrls::LanCandidate &candidate)
-{
-    const QHostAddress &address = candidate.address;
-    return candidate.usable && address.protocol() == QAbstractSocket::IPv4Protocol && !address.isLoopback()
-        && !address.isLinkLocal();
-}
-
-QList<StreamUrls::LanCandidate> systemCandidates()
-{
-    QList<StreamUrls::LanCandidate> candidates;
-    for (const QNetworkInterface &interface : QNetworkInterface::allInterfaces()) {
-        const auto flags = interface.flags();
-        const bool usable = flags.testFlag(QNetworkInterface::IsUp) && flags.testFlag(QNetworkInterface::IsRunning)
-                         && !flags.testFlag(QNetworkInterface::IsLoopBack)
-                         && !flags.testFlag(QNetworkInterface::IsPointToPoint);
-        for (const QNetworkAddressEntry &entry : interface.addressEntries())
-            candidates.append({interface.humanReadableName(), entry.ip(), usable});
-    }
-    return candidates;
-}
-
-} // namespace
 
 int StreamUrls::minLatencyMs() const
 {
@@ -139,22 +100,24 @@ QString StreamUrls::senderUrl(const QString &host, const QString &listenerUrl, i
     return StreamPlayback::srtUrl(source);
 }
 
-QVariantList StreamUrls::localAddresses() const
+QString StreamUrls::listenHostOf(const QString &url) const
 {
-    return rank(systemCandidates());
+    return SrtAddress::listenHostOf(url);
 }
 
-QVariantList StreamUrls::rank(const QList<LanCandidate> &candidates)
+QString StreamUrls::withListenHost(const QString &url, const QString &host) const
 {
-    QList<LanCandidate> lan;
-    std::copy_if(candidates.cbegin(), candidates.cend(), std::back_inserter(lan), isLanAddress);
-    std::stable_partition(lan.begin(), lan.end(), [](const LanCandidate &each) { return isPrivate(each.address); });
-    QVariantList result;
-    for (const LanCandidate &each : lan) {
-        result.append(QVariantMap{{QStringLiteral("name"), each.interfaceName},
-                                  {QStringLiteral("address"), each.address.toString()}});
-    }
-    return result;
+    return SrtAddress::withListenHost(url, host);
+}
+
+QVariantList StreamUrls::listenChoices(const QString &url) const
+{
+    return LocalNetworks::listenChoices(LocalNetworks::current(), SrtAddress::listenHostOf(url));
+}
+
+QVariantList StreamUrls::senderAddresses(const QString &url) const
+{
+    return LocalNetworks::forListenHost(LocalNetworks::current(), SrtAddress::listenHostOf(url));
 }
 
 } // namespace take

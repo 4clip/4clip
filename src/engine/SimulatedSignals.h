@@ -15,7 +15,8 @@ namespace take {
 //   servidor terminado em ".invalid" (domínio reservado): Live e, logo depois, Lost (o sinal cai);
 //   porta de escuta ocupada por outro programa (de verdade, ListenerPortProbe): Connecting e, se
 //   continuar ocupada na conferência seguinte, PortInUse, como no ObsEngine; confere a cada
-//   ListenerPortProbe::RetryMs até ela ficar livre e então segue como listener.
+//   ListenerPortProbe::RetryMs até ela ficar livre e então segue como listener;
+//   "Escutar em" com um endereço que não é deste computador: o mesmo, com AddressMissing.
 class SimulatedSignals : public QObject
 {
     Q_OBJECT
@@ -37,8 +38,8 @@ signals:
 
 private:
     void connectTo(int id, const StreamSource &source);
-    void waitForPort(int id, const StreamSource &source, int port);
-    void checkPortLater(int id, const StreamSource &source, int port);
+    void waitForPort(int id, const StreamSource &source);
+    void checkPortLater(int id, const StreamSource &source);
     void schedule(int id, int delayMs, InputSignal::Value signal);
     bool isCurrent(int id, int generation) const;
     void report(int id, InputSignal::Value signal);

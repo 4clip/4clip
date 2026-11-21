@@ -1,7 +1,5 @@
 #pragma once
 
-#include <QHostAddress>
-#include <QList>
 #include <QObject>
 #include <QVariantList>
 #include <QVariantMap>
@@ -11,8 +9,8 @@ namespace take {
 
 // Ajudas do formulário de input Stream (QML `StreamUrls`): editar o endereço do SRT sem perder
 // os parâmetros dele, os limites dos controles e os endereços deste computador na rede local
-// (para quem envia, no modo listener). As regras de endereço moram no domínio (StreamUrl,
-// SrtAddress, StreamSource); aqui só a ponte com o QML.
+// (para quem envia e para "Escutar em", no modo listener). As regras de endereço moram no
+// domínio (StreamUrl, SrtAddress, StreamSource) e em LocalNetworks; aqui só a ponte com o QML.
 class StreamUrls : public QObject
 {
     Q_OBJECT
@@ -26,14 +24,6 @@ class StreamUrls : public QObject
     Q_PROPERTY(int defaultRetrySec READ defaultRetrySec CONSTANT)
 
 public:
-    // Um endereço IPv4 de uma interface ligada (entrada de `rank`).
-    struct LanCandidate
-    {
-        QString interfaceName;
-        QHostAddress address;
-        bool usable = true; // ligada, rodando, sem loopback nem ponto a ponto (VPN)
-    };
-
     using QObject::QObject;
 
     int minLatencyMs() const;
@@ -57,12 +47,13 @@ public:
     // O que digitar no OBS de quem envia: "srt://<este computador>:<porta>?mode=caller&latency=…",
     // com os parâmetros do endereço em que o Take escuta (streamid).
     Q_INVOKABLE QString senderUrl(const QString &host, const QString &listenerUrl, int latencyMs) const;
-    // [{name, address}] deste computador na rede local, a rede de casa/igreja primeiro.
-    Q_INVOKABLE QVariantList localAddresses() const;
-
-    // Só IPv4 de interfaces usáveis, sem link-local (169.254, sem DHCP); redes privadas
-    // (192.168, 10, 172.16–31) antes das outras, na ordem em que vieram.
-    static QVariantList rank(const QList<LanCandidate> &candidates);
+    // "Escutar em" do listener (SrtAddress): vazio = todas as interfaces.
+    Q_INVOKABLE QString listenHostOf(const QString &url) const;
+    Q_INVOKABLE QString withListenHost(const QString &url, const QString &host) const;
+    // Opções de "Escutar em" para o endereço `url` (LocalNetworks::listenChoices).
+    Q_INVOKABLE QVariantList listenChoices(const QString &url) const;
+    // Os endereços para quem envia, conforme o "Escutar em" de `url` (LocalNetworks::forListenHost).
+    Q_INVOKABLE QVariantList senderAddresses(const QString &url) const;
 };
 
 } // namespace take

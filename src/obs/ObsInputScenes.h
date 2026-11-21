@@ -61,6 +61,9 @@ public:
     // Mudo do input em todas as fontes com som; a página do Navegador sem "Áudio da página"
     // continua muda.
     void setMuted(InputId input, bool muted);
+    // Input Stream: "Receber o áudio do stream" desligado cala a fonte (sem recriá-la), somado ao
+    // mudo do input.
+    void setStreamAudio(InputId input, bool receive);
     void setLayers(InputId input, const QList<InputLayer> &layers, const VideoFormat &format);
     // Filtro de redimensionamento de todos os itens, já e nas cenas refeitas depois.
     void setScaleQuality(VideoProcessing::ScaleQuality quality);
@@ -98,6 +101,7 @@ private:
         bool muted = false;                        // mudo do input (♪ do cartão)
         bool silentPage = false;                   // input Navegador sem "Áudio da página"
         bool silentWebPage = false;                // página do plugin sem "Áudio da página"
+        bool silentStream = false;                 // input Stream sem "Receber o áudio do stream"
         InputAudio audio;                          // aba Áudio, para a página do plugin que chega depois
     };
 

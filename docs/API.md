@@ -284,9 +284,11 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   no SRT listener, esperando quem envia), `live` (recebendo) ou `lost` (chegava e parou; o Take
   tenta reconectar se o input pede) ou `failed` (não tem como receber; o motivo vem em `reason`).
   Ao mudar, sai o evento `inputs`.
-- `reason`: só com `signal` `failed`. Hoje um só: `port_in_use`, a porta em que o input espera o
-  sinal (SRT listener, `udp://@`, `rist://@`) está em uso por outro programa. O Take confere de
-  novo a cada 2 s e, quando a porta solta, volta sozinho a `connecting`. Motivos novos podem
+- `reason`: só com `signal` `failed`. `port_in_use`: a porta em que o input espera o sinal (SRT
+  listener, `udp://@`, `rist://@`) está em uso por outro programa. `address_missing`: o SRT
+  listener escuta numa interface só ("Escutar em") e esse endereço não está em nenhuma rede deste
+  computador. Nos dois, o Take confere de novo a cada 2 s e, quando der para escutar, volta
+  sozinho a `connecting`. Motivos novos podem
   aparecer: trate um `reason` desconhecido como falha genérica.
 - `url`: só nos inputs `browser` (Navegador), o endereço da página como o operador digitou
   (http, https ou um arquivo deste computador). Para recarregar a página, `BrowserReload`.

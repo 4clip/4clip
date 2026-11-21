@@ -42,7 +42,8 @@ struct Input
     //   Image: "file", "fit" (contain | fill | corner).   Video: "file", "loop".
     //   List: "items" = [{file, seconds}] (ver MediaItem), "loop", "shuffle".
     //   Slides: "file" = PDF; as páginas viram itens de uma sequência avançada pelo operador.
-    //   Stream: "url", "srtMode", "latencyMs", "reconnect", "buffering", "secretId" (StreamSource).
+    //   Stream: "url", "srtMode", "latencyMs", "reconnect", "buffering", "secretId",
+    //           "receiveAudio" (ausente = ligado) (StreamSource).
     //   Browser: "url", "width", "height", "fps", "zoom", "transparent", "css", "pageAudio",
     //            "reloadOnAir", "stopOffAir", "interact" (BrowserSource).
     // Tipos sem a configuração necessária aparecem como placeholder com o nome do input.

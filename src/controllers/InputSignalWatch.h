@@ -19,9 +19,10 @@ class InputModel;
 //   - caiu: estava ao vivo e ficou sem sinal; um input que nunca conectou não "cai";
 //   - voltou: depois de cair, ao vivo de novo (mesmo passando por "conectando", como no
 //     "Reconectar"), com o tempo que ficou fora; conectar a primeira vez não é "voltou";
-//   - falhou: entrou num estado de falha (hoje PortInUse: a porta está com outro programa), uma
-//     vez por falha: "Reconectar" com a porta ainda tomada não avisa de novo, só uma falha
-//     depois de o sinal chegar; sair da falha não é "voltou" (o sinal ainda não tinha chegado);
+//   - falhou: entrou num estado de falha (PortInUse: a porta está com outro programa;
+//     AddressMissing: o endereço de "Escutar em" não é deste computador), uma vez por falha:
+//     "Reconectar" com a falha ainda lá não avisa de novo, só uma falha depois de o sinal
+//     chegar; sair da falha não é "voltou" (o sinal ainda não tinha chegado);
 //   - input removido ou projeto reaberto: esquece (nada de "voltou" depois).
 class InputSignalWatch : public QObject
 {

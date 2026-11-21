@@ -1,5 +1,7 @@
 #include "StreamUrl.h"
 
+#include "SrtAddress.h"
+
 #include <QCoreApplication>
 #include <QRegularExpression>
 #include <QUrl>
@@ -46,11 +48,6 @@ const Scheme *schemeOf(const QString &url)
     return it != Schemes.cend() ? &*it : nullptr;
 }
 
-bool isWildcard(const QString &host)
-{
-    return host.isEmpty() || host == QLatin1String("0.0.0.0") || host == QLatin1String("::");
-}
-
 bool hasControlCharacter(const QString &text)
 {
     return std::any_of(text.cbegin(), text.cend(), [](QChar each) { return each.category() == QChar::Other_Control; });
@@ -73,7 +70,7 @@ QString srtProblem(const StreamSource &source, const QUrl &url, const QString &p
 {
     if (url.port() <= 0 || url.port() > MaxPort)
         return Text::tr("Falta a porta no endereço SRT (ex.: srt://192.168.0.20:9000).");
-    if (source.srtMode == StreamSource::SrtMode::Caller && isWildcard(url.host()))
+    if (source.srtMode == StreamSource::SrtMode::Caller && SrtAddress::isAnyInterface(url.host()))
         return Text::tr("No modo caller, informe o computador do outro lado (ex.: srt://192.168.0.20:9000).");
     if (source.latencyMs < StreamSource::MinLatencyMs || source.latencyMs > StreamSource::MaxLatencyMs)
         return Text::tr("A latência do SRT vai de %1 a %2 ms.")
@@ -135,8 +132,11 @@ QString label(const StreamSource &source)
     const QString name = protocolName(source.url);
     if (name.isEmpty())
         return {};
-    if (protocolOf(source.url) == Protocol::Srt && source.srtMode == StreamSource::SrtMode::Listener)
-        return Text::tr("SRT · recebe na porta %1").arg(url.port());
+    if (protocolOf(source.url) == Protocol::Srt && source.srtMode == StreamSource::SrtMode::Listener) {
+        const QString host = listenerHost(source);
+        return host.isEmpty() ? Text::tr("SRT · recebe na porta %1").arg(url.port())
+                              : Text::tr("SRT · recebe em %1, porta %2").arg(host).arg(url.port());
+    }
     const QString host = url.port() > 0 ? QStringLiteral("%1:%2").arg(url.host()).arg(url.port()) : url.host();
     return host.isEmpty() ? name : QStringLiteral("%1 · %2").arg(name, host);
 }
@@ -171,9 +171,16 @@ int listenerPort(const StreamSource &source)
     case Protocol::Srt: return source.srtMode == StreamSource::SrtMode::Listener ? url.port() : -1;
     // "udp://@:5000" e "rist://@:5000" abrem a porta local, como o SRT listener (todos UDP).
     case Protocol::Udp:
-    case Protocol::Rist: return isWildcard(url.host()) ? url.port() : -1;
+    case Protocol::Rist: return SrtAddress::isAnyInterface(url.host()) ? url.port() : -1;
     default: return -1;
     }
+}
+
+QString listenerHost(const StreamSource &source)
+{
+    if (protocolOf(source.url) != Protocol::Srt || listenerPort(source) <= 0)
+        return {};
+    return SrtAddress::listenHostOf(source.url);
 }
 
 const Input *portTakenBy(const Input &input, const QList<Input> &inputs)

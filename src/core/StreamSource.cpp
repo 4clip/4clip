@@ -16,6 +16,7 @@ const QString ReconnectKey = QStringLiteral("reconnect");
 const QString RetryKey = QStringLiteral("retrySec");
 const QString BufferingKey = QStringLiteral("buffering");
 const QString SecretIdKey = QStringLiteral("secretId");
+const QString ReceiveAudioKey = QStringLiteral("receiveAudio");
 
 const QString Caller = QStringLiteral("caller");
 const QString Listener = QStringLiteral("listener");
@@ -47,6 +48,7 @@ StreamSource StreamSource::fromSettings(const QVariantMap &settings)
     source.reconnect = settings.value(ReconnectKey, true).toBool();
     source.retrySec = validRetry(settings.value(RetryKey, DefaultRetrySec).toInt());
     source.buffering = settings.value(BufferingKey).toString() == LowLatency ? Buffering::LowLatency : Buffering::Stable;
+    source.receiveAudio = settings.value(ReceiveAudioKey, true).toBool();
     source.secretId = settings.value(SecretIdKey).toString();
     return source;
 }
@@ -60,6 +62,7 @@ QVariantMap StreamSource::toSettings() const
         {ReconnectKey, reconnect},
         {RetryKey, retrySec},
         {BufferingKey, buffering == Buffering::LowLatency ? LowLatency : Stable},
+        {ReceiveAudioKey, receiveAudio},
     };
     if (!secretId.isEmpty())
         settings.insert(SecretIdKey, secretId);
@@ -71,6 +74,17 @@ void StreamSource::setPastedUrl(const QString &pasted)
     url = pasted.trimmed();
     if (StreamUrl::protocolOf(url) == StreamUrl::Protocol::Srt)
         srtMode = SrtAddress::modeOf(url);
+}
+
+QVariantMap StreamSource::connectionSettings(QVariantMap settings)
+{
+    settings.remove(ReceiveAudioKey);
+    return settings;
+}
+
+bool StreamSource::receiveAudioChanged(const QVariantMap &before, const QVariantMap &after)
+{
+    return fromSettings(before).receiveAudio != fromSettings(after).receiveAudio;
 }
 
 } // namespace take

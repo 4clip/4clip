@@ -23,7 +23,8 @@ signals:
 private:
     // {input, protocol, reconnecting}: reconnecting diz se o Take tenta voltar sozinho.
     QJsonObject lostData(int inputId) const;
-    // {input, reason, port}: reason como na API ("port_in_use"); port, a porta em que ele escuta.
+    // {input, reason, port, address?}: reason como na API ("port_in_use", "address_missing"); port,
+    // a porta em que ele escuta; address, o endereço de "Escutar em" (só numa interface só).
     QJsonObject failedData(int inputId, int signal) const;
 
     const InputModel *m_inputs = nullptr;

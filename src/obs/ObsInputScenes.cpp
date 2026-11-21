@@ -11,6 +11,7 @@
 #include "ObsStreamSource.h"
 #include "PluginInput.h"
 #include "SlideDeck.h"
+#include "StreamSource.h"
 
 #include <QSize>
 
@@ -210,6 +211,14 @@ void ObsInputScenes::setMuted(InputId input, bool muted)
     }
 }
 
+void ObsInputScenes::setStreamAudio(InputId input, bool receive)
+{
+    if (Entry *entry = find(input)) {
+        entry->silentStream = !receive;
+        applyMute(*entry);
+    }
+}
+
 void ObsInputScenes::setLayers(InputId input, const QList<InputLayer> &layers, const VideoFormat &format)
 {
     Entry *entry = find(input);
@@ -355,14 +364,16 @@ void ObsInputScenes::applyOwnTabs(Entry &entry, const Input &input, const VideoF
 }
 
 // Único dono do mudo das fontes do input: o mudo do input soma com o "Áudio da página"
-// desligado (do Navegador ou da página do plugin).
+// desligado (do Navegador ou da página do plugin) e com o "Receber o áudio do stream" desligado
+// (o Stream só tem a própria fonte de rede). O mudo da libobs vem depois dos filtros: o contador
+// de sinal (ObsSignalProbe) continua vendo o som.
 void ObsInputScenes::applyMute(const Entry &entry)
 {
     for (obs_source_t *source : audioSources(entry)) {
         const bool silentPage = source == entry.webPage.source
             ? entry.silentWebPage
             : entry.silentPage && ObsBrowserSource::isBrowser(source);
-        obs_source_set_muted(source, entry.muted || silentPage);
+        obs_source_set_muted(source, entry.muted || silentPage || entry.silentStream);
     }
 }
 
@@ -387,6 +398,7 @@ void ObsInputScenes::fillScene(Entry &entry, const Input &input, const ObsSource
     entry.pausesOffAir = browser && page.stopOffAir;
     entry.muted = input.muted;
     entry.silentPage = browser && !page.pageAudio;
+    entry.silentStream = input.kind == InputKind::Stream && !StreamSource::fromSettings(input.settings).receiveAudio;
     entry.layers = factory.layersFor(input, format);
     for (const ObsLayer &layer : entry.layers)
         addLayer(entry.content, layer, format);

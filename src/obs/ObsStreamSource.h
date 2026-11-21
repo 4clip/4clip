@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Input.h"
+#include "ListenerPortProbe.h"
 
 #include <obs.hpp>
 
@@ -14,14 +15,16 @@ namespace take {
 // desligados): um stream fora do ar continua chegando, pronto para o corte.
 namespace ObsStreamSource {
 
-// Input que escuta numa porta já ocupada por outro programa (ListenerPortProbe): a fonte nasce
-// parada, com o endereço guardado, e startIfPortFree a liga quando a porta ficar livre.
+// Input que escuta numa porta já ocupada por outro programa, ou num endereço ("Escutar em") que
+// não é deste computador (ListenerPortProbe): a fonte nasce parada, com o endereço guardado, e
+// startIfListenable a liga quando der para escutar.
 OBSSourceAutoRelease create(const Input &input, bool hardwareDecoding);
 
-// A fonte espera a porta dela (criada com a porta ocupada).
+// A fonte espera a porta dela (criada com a porta ocupada ou o endereço ausente).
 bool waitsForPort(obs_source_t *source);
-// Confere a porta de quem espera e, livre, liga a fonte (true). Sem efeito nas outras fontes.
-bool startIfPortFree(obs_source_t *source);
+// Confere porta e endereço de quem espera e, se Free, liga a fonte. Devolve o que achou (Free
+// também para as fontes que não esperam, sem efeito nelas).
+ListenerPortProbe::State startIfListenable(obs_source_t *source);
 
 // O sinal caiu: se o input não reconecta sozinho (StreamPlayback::stopsWhenLost), a fonte para
 // de tentar (fica sem endereço até "Reconectar" refazê-la). Sem efeito nas outras fontes.

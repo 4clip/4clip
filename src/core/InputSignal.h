@@ -19,13 +19,17 @@ enum Value {
     // A porta em que o input escuta (SRT listener, udp://@, rist://@) está em uso por outro
     // programa: nada pode chegar. O motor tenta abrir de novo sozinho e volta a Connecting.
     PortInUse,
+    // O endereço de "Escutar em" (SRT listener numa interface só) não está em nenhuma rede deste
+    // computador (preset de outra máquina, Wi-Fi que trocou de IP): nada pode chegar. O motor
+    // confere de novo sozinho e volta a Connecting quando a rede aparece.
+    AddressMissing,
 };
 Q_ENUM_NS(Value)
 
 // "connecting", "live", "lost" ou "failed" (API e webhooks); vazio para None. As falhas
 // dividem a chave "failed" e se distinguem pelo motivo (reason).
 QString key(Value signal);
-// Motivo de uma falha ("port_in_use"); vazio quando o estado não é falha.
+// Motivo de uma falha ("port_in_use", "address_missing"); vazio quando o estado não é falha.
 QString reason(Value signal);
 
 } // namespace InputSignal

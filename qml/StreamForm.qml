@@ -36,6 +36,7 @@ ColumnLayout {
         inputId: root.form.inputId
         listener: root.isSrt && root.form.setting("srtMode", "listener") === "listener"
         port: StreamUrls.portOf(root.url)
+        url: root.url
         reconnect: root.form.setting("reconnect", true)
     }
 
@@ -128,14 +129,13 @@ ColumnLayout {
             form: root.form
         }
 
-        // TODO(etapa áudio do stream): ligar e desligar o som recebido na própria fonte. Por
-        // enquanto, o Mudo da aba Áudio faz o mesmo papel.
+        // Nas duas abas (o SRT também traz som). Ligar e desligar não reconecta o stream.
         TSwitchRow {
             Layout.fillWidth: true
-            enabled: false
             title: qsTr("Receber o áudio do stream")
-            info: qsTr("Em breve. Para usar só a imagem, deixe o input no mudo na aba Áudio.")
-            checked: true
+            info: qsTr("Desligue para usar só a imagem.")
+            checked: root.form.setting("receiveAudio", true)
+            onToggled: on => root.form.setSetting("receiveAudio", on)
         }
     }
 }

@@ -2650,6 +2650,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/DraftPreview.qml" line="190"/>
+        <source>O endereço de “Escutar em” não está em nenhuma rede deste computador. Escolha outra opção.</source>
+        <translation>The “Listen on” address is not on any network of this computer. Choose another option.</translation>
+    </message>
+    <message>
         <location filename="../qml/DraftPreview.qml" line="152"/>
         <source>Este plugin não mostra prévia aqui. A imagem aparece no cartão depois de adicionar.</source>
         <translation>This plugin has no preview here. The picture appears on the card after you add it.</translation>
@@ -3708,42 +3713,52 @@
 <context>
     <name>InputSignalBadge</name>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="22"/>
+        <location filename="../qml/InputSignalBadge.qml" line="24"/>
         <source>Sinal: recebendo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="23"/>
+        <location filename="../qml/InputSignalBadge.qml" line="25"/>
         <source>Sinal: porta em uso por outro programa</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="24"/>
+        <location filename="../qml/InputSignalBadge.qml" line="26"/>
+        <source>Sinal: a rede de “Escutar em” não está ligada</source>
+        <translation>Signal: the “Listen on” network is not connected</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="27"/>
         <source>Sinal: sem sinal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="24"/>
+        <location filename="../qml/InputSignalBadge.qml" line="27"/>
         <source>Sinal: conectando</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="29"/>
+        <location filename="../qml/InputSignalBadge.qml" line="32"/>
         <source>● RECEBENDO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="30"/>
+        <location filename="../qml/InputSignalBadge.qml" line="33"/>
         <source>● PORTA EM USO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="31"/>
+        <location filename="../qml/InputSignalBadge.qml" line="34"/>
+        <source>● REDE AUSENTE</source>
+        <translation>● NETWORK MISSING</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSignalBadge.qml" line="35"/>
         <source>● SEM SINAL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputSignalBadge.qml" line="31"/>
+        <location filename="../qml/InputSignalBadge.qml" line="35"/>
         <source>● CONECTANDO</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8755,79 +8770,79 @@
 <context>
     <name>StreamForm</name>
     <message>
-        <location filename="../qml/StreamForm.qml" line="44"/>
+        <location filename="../qml/StreamForm.qml" line="45"/>
         <source>Protocolo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="52"/>
+        <location filename="../qml/StreamForm.qml" line="53"/>
         <source>SRT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="54"/>
+        <location filename="../qml/StreamForm.qml" line="55"/>
         <source>Receber por SRT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="59"/>
+        <location filename="../qml/StreamForm.qml" line="60"/>
         <source>RTMP, HLS ou outro endereço</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="86"/>
+        <location filename="../qml/StreamForm.qml" line="87"/>
         <source>Buffer e reconexão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="90"/>
+        <location filename="../qml/StreamForm.qml" line="91"/>
         <source>Buffer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="91"/>
+        <location filename="../qml/StreamForm.qml" line="92"/>
         <source>Guarda um pouco do sinal antes de mostrar. Internet instável? Use Estável.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="99"/>
+        <location filename="../qml/StreamForm.qml" line="100"/>
         <source>Baixa latência</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="99"/>
+        <location filename="../qml/StreamForm.qml" line="100"/>
         <source>Mesma rede, cabo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="100"/>
+        <location filename="../qml/StreamForm.qml" line="101"/>
         <source>Estável</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="100"/>
+        <location filename="../qml/StreamForm.qml" line="101"/>
         <source>Internet, Wi-Fi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="119"/>
+        <location filename="../qml/StreamForm.qml" line="120"/>
         <source>Reconectar sozinho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="120"/>
+        <location filename="../qml/StreamForm.qml" line="121"/>
         <source>Se o sinal cair, o Take tenta voltar sozinho. Desligado, o Take para de tentar e você usa “Reconectar” nas propriedades do input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="136"/>
+        <location filename="../qml/StreamForm.qml" line="135"/>
         <source>Receber o áudio do stream</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamForm.qml" line="137"/>
-        <source>Em breve. Para usar só a imagem, deixe o input no mudo na aba Áudio.</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/StreamForm.qml" line="136"/>
+        <source>Desligue para usar só a imagem.</source>
+        <translation>Turn off to use only the picture.</translation>
     </message>
 </context>
 <context>
@@ -8877,6 +8892,30 @@
         <location filename="../qml/StreamKeyField.qml" line="48"/>
         <source>Apagar</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StreamListenAddressField</name>
+    <message>
+        <location filename="../qml/StreamListenAddressField.qml" line="21"/>
+        <source>Todas as interfaces (0.0.0.0)</source>
+        <translation>All interfaces (0.0.0.0)</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamListenAddressField.qml" line="23"/>
+        <source>%1 (não encontrada)</source>
+        <translation>%1 (not found)</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamListenAddressField.qml" line="26"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamListenAddressField.qml" line="29"/>
+        <location filename="../qml/StreamListenAddressField.qml" line="45"/>
+        <source>Escutar em</source>
+        <translation>Listen on</translation>
     </message>
 </context>
 <context>
@@ -8986,22 +9025,27 @@
 <context>
     <name>StreamSenderAddress</name>
     <message>
-        <location filename="../qml/StreamSenderAddress.qml" line="38"/>
+        <location filename="../qml/StreamSenderAddress.qml" line="42"/>
         <source>Envie este endereço para quem vai transmitir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSenderAddress.qml" line="45"/>
+        <location filename="../qml/StreamSenderAddress.qml" line="49"/>
         <source>No celular (Larix Broadcaster): Conexões › nova conexão SRT, cole o endereço e use a mesma senha. No OBS: Configurações › Transmissão › Personalizado, cole o endereço em Servidor. Pela internet, quem envia precisa do IP público e da porta liberada no roteador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSenderAddress.qml" line="52"/>
+        <location filename="../qml/StreamSenderAddress.qml" line="57"/>
+        <source>A rede escolhida em “Escutar em” não está ligada agora.</source>
+        <translation>The network chosen in “Listen on” is not connected right now.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSenderAddress.qml" line="58"/>
         <source>Este computador não está em nenhuma rede agora. Ligue o cabo ou o Wi-Fi.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSenderAddress.qml" line="86"/>
+        <location filename="../qml/StreamSenderAddress.qml" line="92"/>
         <source>endereço SRT</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9009,42 +9053,47 @@
 <context>
     <name>StreamSignalStatus</name>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="42"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="43"/>
         <source>Recebendo sinal.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="44"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="45"/>
         <source>A porta %1 está em uso por outro programa. Feche-o ou escolha outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="46"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="47"/>
+        <source>O endereço %1 não está em nenhuma rede deste computador. Escolha outra opção em “Escutar em”.</source>
+        <translation>Address %1 is not on any network of this computer. Choose another option in “Listen on”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamSignalStatus.qml" line="50"/>
         <source>O sinal caiu. Tentando de novo…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="46"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="50"/>
         <source>O sinal caiu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="47"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="51"/>
         <source>Aguardando conexão na porta %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="48"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="52"/>
         <source>Conectando…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="57"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="61"/>
         <source>Reconectar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSignalStatus.qml" line="58"/>
+        <location filename="../qml/StreamSignalStatus.qml" line="62"/>
         <source>Reconectar o stream</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9087,49 +9136,49 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="70"/>
-        <location filename="../qml/StreamSrtFields.qml" line="76"/>
+        <location filename="../qml/StreamSrtFields.qml" line="75"/>
+        <location filename="../qml/StreamSrtFields.qml" line="81"/>
         <source>Endereço do outro lado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="83"/>
-        <location filename="../qml/StreamSrtFields.qml" line="89"/>
+        <location filename="../qml/StreamSrtFields.qml" line="88"/>
+        <location filename="../qml/StreamSrtFields.qml" line="94"/>
         <source>Porta</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="97"/>
+        <location filename="../qml/StreamSrtFields.qml" line="102"/>
         <source>Stream ID (opcional)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="98"/>
+        <location filename="../qml/StreamSrtFields.qml" line="103"/>
         <source>Só se o servidor ou quem envia pedir.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="102"/>
+        <location filename="../qml/StreamSrtFields.qml" line="107"/>
         <source>Stream ID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="118"/>
+        <location filename="../qml/StreamSrtFields.qml" line="123"/>
         <source>Latência e segurança</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="121"/>
+        <location filename="../qml/StreamSrtFields.qml" line="126"/>
         <source>Latência</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="122"/>
+        <location filename="../qml/StreamSrtFields.qml" line="127"/>
         <source>Na mesma rede, 120 ms basta. Pela internet, use 3 a 4 vezes o ping (ex.: 500 a 1000 ms). Mais latência = menos travadas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamSrtFields.qml" line="123"/>
+        <location filename="../qml/StreamSrtFields.qml" line="128"/>
         <source>%1 ms</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9137,54 +9186,59 @@
 <context>
     <name>StreamUrl</name>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="66"/>
+        <location filename="../src/core/StreamUrl.cpp" line="63"/>
         <source>A senha do SRT precisa ter de 10 a 79 caracteres (letras com acento contam como 2).</source>
         <translation>The SRT passphrase must have 10 to 79 characters (accented letters count as 2).</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="68"/>
+        <location filename="../src/core/StreamUrl.cpp" line="65"/>
         <source>A senha do SRT não pode ter quebra de linha nem tabulação.</source>
         <translation>The SRT passphrase cannot contain line breaks or tabs.</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="75"/>
+        <location filename="../src/core/StreamUrl.cpp" line="72"/>
         <source>Falta a porta no endereço SRT (ex.: srt://192.168.0.20:9000).</source>
         <translation>The SRT address is missing the port (e.g. srt://192.168.0.20:9000).</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="77"/>
+        <location filename="../src/core/StreamUrl.cpp" line="74"/>
         <source>No modo caller, informe o computador do outro lado (ex.: srt://192.168.0.20:9000).</source>
         <translation>In caller mode, enter the computer on the other side (e.g. srt://192.168.0.20:9000).</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="79"/>
+        <location filename="../src/core/StreamUrl.cpp" line="76"/>
         <source>A latência do SRT vai de %1 a %2 ms.</source>
         <translation>SRT latency ranges from %1 to %2 ms.</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="83"/>
+        <location filename="../src/core/StreamUrl.cpp" line="80"/>
         <source>Tire a senha do endereço e use o campo Senha: no endereço ela iria para o preset.</source>
         <translation>Remove the passphrase from the address and use the Passphrase field: in the address it would go into the preset.</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="119"/>
+        <location filename="../src/core/StreamUrl.cpp" line="116"/>
         <source>Cole o endereço do stream (srt://, rtmp://, https://…m3u8).</source>
         <translation>Paste the stream address (srt://, rtmp://, https://…m3u8).</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="123"/>
+        <location filename="../src/core/StreamUrl.cpp" line="120"/>
         <source>Endereço não reconhecido. Use srt://, rtmp://, rtmps://, rtsp://, rist://, udp:// ou http(s):// (HLS .m3u8).</source>
         <translation>Address not recognized. Use srt://, rtmp://, rtmps://, rtsp://, rist://, udp:// or http(s):// (HLS .m3u8).</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="128"/>
+        <location filename="../src/core/StreamUrl.cpp" line="125"/>
         <source>Falta o servidor no endereço (ex.: rtmp://servidor/live/chave).</source>
         <translation>The address is missing the server (e.g. rtmp://server/live/key).</translation>
     </message>
     <message>
-        <location filename="../src/core/StreamUrl.cpp" line="139"/>
+        <location filename="../src/core/StreamUrl.cpp" line="137"/>
         <source>SRT · recebe na porta %1</source>
         <translation>SRT · receives on port %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/StreamUrl.cpp" line="138"/>
+        <source>SRT · recebe em %1, porta %2</source>
+        <translation>SRT · receives on %1, port %2</translation>
     </message>
 </context>
 <context>
@@ -12097,12 +12151,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="405"/>
+        <location filename="../src/engine/Engine.h" line="413"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="418"/>
+        <location filename="../src/engine/Engine.h" line="426"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12251,7 +12305,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="313"/>
+        <location filename="../src/controllers/InputsController.cpp" line="317"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>

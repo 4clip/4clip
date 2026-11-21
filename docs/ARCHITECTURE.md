@@ -797,17 +797,23 @@ UDP. NDI continua "em breve" no trilho (precisa do runtime do NDI; entra com as 
 
 - Domínio (`src/core`): `InputKind::Stream` (no fim do enum; o NDI continua `Network`, nome
   gravado nos presets antigos). `StreamSource` lê e grava `Input::settings` (`url`, `srtMode`,
-  `latencyMs`, `reconnect`, `retrySec` (2, 5, 10 ou 30 s), `buffering`, `secretId`); ao ler,
-  latência e intervalo fora dos limites voltam aos limites, e um endereço colado inteiro
-  (`setPastedUrl`) escolhe o modo do SRT (com servidor = caller; sem servidor ou 0.0.0.0 =
-  listener). `StreamUrl` valida (esquema conhecido, porta do SRT, caller com servidor, latência
+  `latencyMs`, `reconnect`, `retrySec` (2, 5, 10 ou 30 s), `buffering`, `receiveAudio`,
+  `secretId`); ao ler, latência e intervalo fora dos limites voltam aos limites, `receiveAudio`
+  ausente (preset antigo) fica ligado, e um endereço colado inteiro (`setPastedUrl`) escolhe o
+  modo do SRT (o parâmetro `mode=listener|caller` decide quando existe; senão, com servidor =
+  caller e sem servidor ou 0.0.0.0 = listener). `StreamUrl` valida (esquema conhecido, porta do SRT, caller com servidor, latência
   de 20 a 8000 ms, senha de 10 a 79 bytes em UTF-8, como o libsrt mede, e nunca dentro do
   endereço), dá o nome do protocolo, o detalhe do cartão ("SRT · recebe na porta 9000"), a porta
   UDP local em que o input escuta (SRT listener, `udp://@:porta` e `rist://@:porta`: dois inputs
   não abrem a mesma, e um input novo começa na primeira livre a partir de 9000) e o endereço sem
   segredos para log (`redacted`; `redactAll` passa o log da libobs e do FFmpeg, que escrevem o
   endereço inteiro ao falhar). `SrtAddress` edita o endereço pelo formulário (servidor, porta,
-  modo, Stream ID) sem perder os outros parâmetros. `StreamPlayback::from(Input)` monta o que o
+  modo, Stream ID, "Escutar em" com `listenHostOf`/`withListenHost`) sem perder os outros
+  parâmetros. "Escutar em": o host do endereço do SRT listener (`srt://192.168.0.10:9000`; vazio
+  ou 0.0.0.0 = todas as interfaces, `SrtAddress::isAnyInterface`, a única regra do curinga), lido
+  por `StreamUrl::listenerHost` (que chama `SrtAddress::listenHostOf`); o cartão mostra
+  "SRT · recebe em 192.168.0.10, porta 9000". Duas interfaces diferentes não dividem a porta
+  (`portTakenBy` continua só pela porta). `StreamPlayback::from(Input)` monta o que o
   motor recebe: o endereço do SRT com `mode` e `latency` (em microssegundos, como o libsrt do
   FFmpeg pede), `input_format` mpegts para SRT/RIST/UDP, `ffmpeg_options` com a senha
   (`passphrase=…`, escapada para o `av_get_token`; o endereço aparece em logs da libobs, as
@@ -816,6 +822,14 @@ UDP. NDI continua "em breve" no trilho (precisa do runtime do NDI; entra com as 
   sem aviso deixaria a fonte parada para sempre), espera entre tentativas (`retrySec`), buffer
   (1 ou 4 MB) e `stopsWhenLost` ("reconectar sozinho" desligado). Empacotar mídias e Localizar
   não se aplicam (não há arquivo).
+- "Receber o áudio do stream" (`receiveAudio`, ligado por padrão): desligado, a fonte fica muda
+  sem reconectar. `StreamSource::connectionSettings` tira a chave do que decide refazer a fonte
+  (`InputsController::affectsSource`, `DraftPreview::sameSource`); só ele mudando,
+  `applyInPlace` chama `Engine::setInputStreamAudio`. No ObsEngine é `obs_source_set_muted` pela
+  `ObsInputScenes::applyMute` (`Entry::silentStream`, somado ao mudo do input); a fonte criada
+  ou refeita já nasce assim (`fillScene`). O mudo da libobs vem depois dos filtros: o contador de
+  sinal continua vendo o som (um stream só de áudio, calado, segue RECEBENDO). O "Audio On/Off"
+  do vMix continua sendo o mudo do input.
 - "Reconectar sozinho" desligado: até o primeiro quadro a fonte continua tentando (o outro lado
   ainda não começou, ou a porta ainda está sendo solta); depois de cair (Lost), o motor tira o
   endereço da fonte (`ObsStreamSource::stopIfManual`) e ela para de tentar até "Reconectar".
@@ -828,25 +842,34 @@ UDP. NDI continua "em breve" no trilho (precisa do runtime do NDI; entra com as 
   outra chave com a mesma senha; "Salvar como" também (`InputSecrets::fork`, pelo
   `PresetsController::setBeforeSaveAs`: os dois presets não dividem a senha); remover não apaga
   (o preset salvo ainda pode trazer o input).
-- Sinal: `Engine::inputSignalChanged(input, InputSignal)` (Connecting, Live, Lost, PortInUse; o
+- Sinal: `Engine::inputSignalChanged(input, InputSignal)` (Connecting, Live, Lost, PortInUse,
+  AddressMissing; o
   rascunho usa `DraftThumbnailKey`). `InputSignalWatch` leva ao papel `signalState` do
   `InputModel` e decide "caiu" (de Live para Lost), "voltou" (Live depois de cair, com o tempo
   fora) e "falhou" (entrou num estado com motivo, `InputSignal::reason`; uma vez por falha:
   "Reconectar" com a porta ainda tomada não repete, só uma falha depois de Live), que viram os webhooks
   `input.signal_lost`/`input.signal_restored`/`input.signal_failed` (`InputSignalWebhookEvents`).
   A API mostra `signal` (`InputSignal::key`; as falhas dividem `failed`) e `reason` nos inputs
-  `stream` do `state` (evento `inputs`). `DraftPreviewController` expõe o sinal da prévia
+  `stream` do `state` (evento `inputs`; `port_in_use` ou `address_missing`, e o webhook de falha
+  leva `address` quando o listener escuta numa interface só). `DraftPreviewController` expõe o sinal da prévia
   (`signalState`). Cartão, prévia do "Adicionar input" e propriedades usam o `InputSignalBadge`
-  (PORTA EM USO em vermelho); as propriedades (`StreamSignalStatus`) dizem a porta e têm
+  (PORTA EM USO e REDE AUSENTE em vermelho); as propriedades (`StreamSignalStatus`) dizem a porta e têm
   "Reconectar". Multiview e tally não mostram o sinal.
 - Porta ocupada (PortInUse): um input que escuta (SRT listener, `udp://@`, `rist://@`;
   `StreamUrl::listenerPort`) numa porta UDP que outro programa já tem ficaria "Conectando" para
-  sempre (o FFmpeg tenta abrir e falha calado). `ListenerPortProbe::inUse` tenta abrir a porta
-  (todas as interfaces, sem compartilhar) **antes** de o Take abri-la: com a fonte do Take
+  sempre (o FFmpeg tenta abrir e falha calado). `ListenerPortProbe::check(host, porta)` tenta
+  abrir a porta (no endereço de "Escutar em", ou em todas as interfaces; sem compartilhar)
+  **antes** de o Take abri-la e diz Free, InUse ou AddressMissing (o endereço não é deste
+  computador: preset de outra máquina, Wi-Fi que trocou de IP; `inUse(porta)` é o atalho para
+  todas as interfaces; "localhost" vale 127.0.0.1 e outro nome dá Free, porque só o libsrt o
+  resolve e a conferência não consulta DNS). `ListenerPortProbe::signalOf` é a única tradução do
+  estado para o sinal, nos dois motores: com a fonte do Take
   aberta a porta também está ocupada, então a checagem nunca roda com ela. A fonte nasce parada,
   com o endereço guardado (`ObsStreamSource::waitsForPort`), e `ObsStreamSignals` confere a cada
-  `ListenerPortProbe::RetryMs` (2 s): livre, liga a fonte (`startIfPortFree`) e segue como
-  Connecting; ainda ocupada, PortInUse. A primeira espera fica em Connecting: a fonte anterior do
+  `ListenerPortProbe::RetryMs` (2 s): livre, liga a fonte (`startIfListenable`, com porta e
+  endereço guardados em `take_listen_port`/`take_listen_host`) e segue como Connecting; ainda
+  ocupada, PortInUse; endereço ausente, AddressMissing (só ao criar ou refazer a fonte: uma rede
+  que some com a fonte já aberta só faz o sinal cair). A primeira espera fica em Connecting: a fonte anterior do
   próprio input ("Reconectar", troca de porta) pode levar um instante para soltar a porta, e isso
   não é outro programa. Dois inputs do Take nunca escutam na mesma porta (`portTakenBy`) e a
   prévia de um listener cuja porta é de um input usa a fonte dele (`DraftPreview`), então o
@@ -869,17 +892,31 @@ UDP. NDI continua "em breve" no trilho (precisa do runtime do NDI; entra com as 
 - Simulado: `SimulatedSignals` (caller conecta em 1,2 s; listener em 4 s; servidor terminado
   em `.invalid` conecta e cai, para as capturas; porta de escuta ocupada de verdade por outro
   programa: o mesmo contrato do ObsEngine, Connecting e PortInUse se continuar ocupada na
-  conferência seguinte, e tenta de novo a cada 2 s; cada fonte nova avisa o primeiro estado).
+  conferência seguinte, e tenta de novo a cada 2 s; "Escutar em" num endereço que não é deste
+  computador, o mesmo com AddressMissing; cada fonte nova avisa o primeiro estado).
 - Testes: `tst_portinuse` (FakeEngine: modelo, "falhou" uma vez por falha, webhook, API, a
-  checagem da porta, a porta sugerida, o motor simulado voltando sozinho e a prévia refeita) e `tst_obsstream` (libobs: porta
-  ocupada por um `QUdpSocket` vira PortInUse e, solta, recebe; "Reconectar" seguido não acusa a
-  própria porta).
+  checagem da porta e do endereço, a porta sugerida, o motor simulado voltando sozinho, o
+  endereço ausente e a prévia refeita) e `tst_obsstream` (libobs: porta ocupada por um
+  `QUdpSocket`, em todas as interfaces ou no mesmo endereço, vira PortInUse e, solta, recebe;
+  "Reconectar" seguido não acusa a própria porta; endereço TEST-NET vira AddressMissing; áudio
+  desligado cala a mesma fonte sem reconectar, e a fonte criada sem áudio já nasce muda).
 - Telas: `StreamForm` (abas SRT e "RTMP, HLS ou outro endereço", buffer, reconectar,
-  `StreamRetryChoice`), `StreamSrtFields` (listener/caller, servidor e porta, Stream ID,
+  `StreamRetryChoice`, "Receber o áudio do stream" nas duas abas), `StreamSrtFields`
+  (listener/caller, servidor ou `StreamListenAddressField` ("Escutar em": todas as interfaces
+  ou uma rede, com a salva que sumiu marcada "não encontrada") e porta, Stream ID,
   latência com os limites do domínio, `StreamPassphraseField`, `StreamSenderAddress` com o
-  endereço para o OBS/Larix de quem envia em cada rede ligada, a rede local primeiro, sem VPN nem
-  link-local, pelo `StreamUrls`, singleton QML), `StreamUrlFields`, `StreamSignalStatus` (propriedades:
-  sinal e "Reconectar"), `InputSignalBadge` no cartão (`InputCardBadges`) e na prévia.
+  endereço para o OBS/Larix de quem envia em cada rede ligada, ou só na de "Escutar em", a rede
+  local primeiro, sem VPN nem link-local, pelo `StreamUrls`, singleton QML), `StreamUrlFields`,
+  `StreamSignalStatus` (propriedades:
+  sinal, porta em uso ou endereço ausente e "Reconectar"), `InputSignalBadge` no cartão
+  (`InputCardBadges`) e na prévia.
+- Redes deste computador: `LocalNetworks` (src/controllers) lê as interfaces (`current`, com o
+  nome de Ajustes › Rede, "Wi-Fi"/"Ethernet", por `platform/NetworkInterfaceName`) e monta, em
+  funções puras, a lista para quem envia (`rank`), as opções de "Escutar em" (`listenChoices`) e
+  o que quem envia vê com uma rede escolhida (`forListenHost`). "Endereço deste computador" é um
+  só critério (`isOwnHost`: qualquer interface, também loopback e VPN, ou um nome), o mesmo do
+  motor: a lista só marca "não encontrada" o que o motor acusaria como AddressMissing. Teste:
+  `tst_localnetworks`.
 - Testes: `tst_streaminput` (domínio, preset), `tst_inputsignals` (watch, cofre, webhooks, API)
   e `tst_obsstream` (libobs, só 127.0.0.1: o program sai por uma `ffmpeg_output` MPEG-TS/SRT e
   volta por um input Stream em caller e em listener, com senha; queda e volta; senha errada).
@@ -1199,7 +1236,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Merge, Wipe com direção, Stinger com ponto de corte e trilha; ver "Transições"), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
-3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto), Navegador (página da web ou overlay HTML pelo obs-browser; ver "Input Navegador e páginas de plugin") e Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Controles do vídeo na prévia do diálogo (tocar/pausar, voltar ao início, tempo; ver a seção da prévia) e "Repetir" do Vídeo ligado e desligado no ar pela barra de mídia e pelas propriedades, na mesma fonte (`Engine::setMediaLooping`, regra em `core/VideoLoop`: o painel aberto antes do ↻ não desfaz a repetição ao salvar; na Lista a repetição continua só pelas propriedades, refazendo a fonte). Prévia dos plugins no diálogo pelo próprio plugin (o Hinário desenha o quadro; ver a seção da prévia). Falta: prévia da Bíblia (sem plugin ainda) e, no Hinário, a página `panel.html` e as setas de estrofe da prévia do mockup AddHymnal, trecho (entrada/saída) do vídeo do mockup AddVideo, NDI (precisa do runtime do NDI), PowerPoint direto (hoje: exportar PDF); no Navegador, as ferramentas do Chromium (a depuração remota do CEF não dá para abrir só sob pedido; ver "Input Navegador"), com a interação feita (prévia e modo Interagir); no Stream, do mockup AddNetwork: "Receber o áudio do stream" (desligado no formulário; hoje, Mudo na aba Áudio), "Escutar em" uma interface só (o listener escuta em todas). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
+3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto), Navegador (página da web ou overlay HTML pelo obs-browser; ver "Input Navegador e páginas de plugin") e Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Controles do vídeo na prévia do diálogo (tocar/pausar, voltar ao início, tempo; ver a seção da prévia) e "Repetir" do Vídeo ligado e desligado no ar pela barra de mídia e pelas propriedades, na mesma fonte (`Engine::setMediaLooping`, regra em `core/VideoLoop`: o painel aberto antes do ↻ não desfaz a repetição ao salvar; na Lista a repetição continua só pelas propriedades, refazendo a fonte). Prévia dos plugins no diálogo pelo próprio plugin (o Hinário desenha o quadro; ver a seção da prévia). Falta: prévia da Bíblia (sem plugin ainda) e, no Hinário, a página `panel.html` e as setas de estrofe da prévia do mockup AddHymnal, trecho (entrada/saída) do vídeo do mockup AddVideo, NDI (precisa do runtime do NDI), PowerPoint direto (hoje: exportar PDF); no Navegador, as ferramentas do Chromium (a depuração remota do CEF não dá para abrir só sob pedido; ver "Input Navegador"), com a interação feita (prévia e modo Interagir); no Stream, do mockup AddNetwork: "Testar conexão", "Escutar em" para `udp://@`/`rist://@` (o SRT listener já escuta numa interface só). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (zoom, pan, rotação, recorte, posições prontas), Áudio (ganho, atraso, noise gate, compressor; buses, equalizador e solo na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome), tela de presets (novo, modelos, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), verificar atualizações. Tema claro e "Do sistema": feitos (ver Configurações › Geral acima).
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` espera um plugin de Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Para o app Take Remoto (`mobile/`): QR do pareamento (gerador próprio em `src/core/QrCode`), anúncio mDNS `_take._tcp` (Bonjour no macOS; Windows 10+ por `DnsServiceRegister` e Linux por Avahi escritos, **ainda não compilados nem testados**), nome do preset e do computador no hello/state (evento `project`), snapshot JPEG pelo HTTP (das miniaturas) e funções do hinário (`HymnNext`, `HymnStanza`…, busca `HymnSearch` no cache local, fila com `HymnQueueAdd`/`HymnQueueRemove`/`HymnQueueMove` e `PluginAction`, com o `hymnal` no state). Falta: compilar e conferir o anúncio mDNS no Windows e no Linux (inclusive o nome com ponto no Windows e o link com a libavahi-common).
 6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor), a fonte web local (`WebPage` do `PluginHost`, pelo mesmo `browser_source` do input Navegador; ver "Input Navegador e páginas de plugin"), os plugins externos em processo separado com pacote `.takeplugin` e loja (ver "Plugins") e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário, letra desenhada pelo `panel.html` do Meu Hinário quando o motor tem o obs-browser). Falta: a página web e a prévia do rascunho no "Adicionar input" para os plugins externos (a ponte ainda só leva quadros dos inputs), QML do pacote e réplicas dos controladores dos plugins externos, Bíblia. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.

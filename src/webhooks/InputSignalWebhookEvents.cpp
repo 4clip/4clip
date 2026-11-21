@@ -46,9 +46,12 @@ QJsonObject InputSignalWebhookEvents::failedData(int inputId, int signal) const
 {
     const Input *input = m_inputs->find(inputId);
     const StreamSource source = input ? StreamSource::fromSettings(input->settings) : StreamSource();
-    return {{InputKey, WebhookPayloads::input(*m_inputs, inputId)},
-            {QStringLiteral("reason"), InputSignal::reason(InputSignal::Value(signal))},
-            {QStringLiteral("port"), StreamUrl::listenerPort(source)}};
+    QJsonObject data{{InputKey, WebhookPayloads::input(*m_inputs, inputId)},
+                     {QStringLiteral("reason"), InputSignal::reason(InputSignal::Value(signal))},
+                     {QStringLiteral("port"), StreamUrl::listenerPort(source)}};
+    if (const QString address = StreamUrl::listenerHost(source); !address.isEmpty())
+        data.insert(QStringLiteral("address"), address);
+    return data;
 }
 
 } // namespace take

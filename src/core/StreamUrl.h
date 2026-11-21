@@ -24,7 +24,8 @@ QString protocolName(const QString &url);
 // (de 10 a 79 bytes em UTF-8, ou vazia), que nunca pode vir dentro do endereço.
 QString problem(const StreamSource &source, const QString &passphrase);
 
-// Linha secundária do cartão: "SRT · recebe na porta 9000", "RTMP · servidor.com".
+// Linha secundária do cartão: "SRT · recebe na porta 9000", "SRT · recebe em 192.168.0.10,
+// porta 9000" (listener numa interface só), "RTMP · servidor.com".
 QString label(const StreamSource &source);
 
 // Para logs: só esquema, servidor e porta (sem usuário, caminho com chave nem parâmetros).
@@ -36,6 +37,9 @@ QString redactAll(const QString &text);
 // Porta UDP local em que o input escuta (SRT listener, udp:// e rist:// sem servidor), ou -1 se
 // ele não escuta. Dois inputs não abrem a mesma porta.
 int listenerPort(const StreamSource &source);
+// Endereço local em que o SRT listener escuta ("Escutar em"); vazio para todas as interfaces e
+// para quem não escuta.
+QString listenerHost(const StreamSource &source);
 // Outro input Stream que já escuta na mesma porta deste (dois não abrem a mesma porta), ou nulo.
 const Input *portTakenBy(const Input &input, const QList<Input> &inputs);
 // A primeira porta a partir de `from` em que nenhum input escuta (novo listener, cópia) e que

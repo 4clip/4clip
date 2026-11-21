@@ -134,6 +134,12 @@ private slots:
         QCOMPARE(QUrlQuery(url).queryItemValue(QStringLiteral("mode")), QStringLiteral("listener"));
     }
 
+    void listenerOnOneInterfaceKeepsItsAddress()
+    {
+        QCOMPARE(StreamPlayback::srtUrl(source(QStringLiteral("srt://192.168.0.10:9000"))),
+                 QStringLiteral("srt://192.168.0.10:9000?mode=listener&latency=200000"));
+    }
+
     void passphraseGoesToOptionsNeverToTheUrl()
     {
         const StreamPlayback withSecret = StreamPlayback::from(streamInput(source(QStringLiteral("srt://:9000")), Passphrase()));
@@ -263,6 +269,74 @@ private slots:
         QCOMPARE(stream.srtMode, StreamSource::SrtMode::Caller);
     }
 
+    void pastedModeParameterWins()
+    {
+        QCOMPARE(SrtAddress::modeOf(QStringLiteral("srt://192.168.0.10:9000?mode=listener")),
+                 StreamSource::SrtMode::Listener);
+        QCOMPARE(SrtAddress::modeOf(QStringLiteral("srt://0.0.0.0:9000?mode=caller")), StreamSource::SrtMode::Caller);
+        QCOMPARE(SrtAddress::modeOf(QStringLiteral("srt://192.168.0.10:9000?mode=CALLER")),
+                 StreamSource::SrtMode::Caller);
+        // Sem "mode" (ou com um valor desconhecido), vale a regra do servidor.
+        QCOMPARE(SrtAddress::modeOf(QStringLiteral("srt://192.168.0.10:9000")), StreamSource::SrtMode::Caller);
+        QCOMPARE(SrtAddress::modeOf(QStringLiteral("srt://:9000?mode=rendezvous")), StreamSource::SrtMode::Listener);
+        StreamSource stream;
+        stream.srtMode = StreamSource::SrtMode::Caller;
+        stream.setPastedUrl(QStringLiteral("srt://192.168.0.10:9000?mode=listener"));
+        QCOMPARE(stream.srtMode, StreamSource::SrtMode::Listener);
+    }
+
+    void listenHostEditingKeepsPortAndParameters()
+    {
+        QCOMPARE(SrtAddress::withListenHost(QStringLiteral("srt://0.0.0.0:9000?streamid=a"), QStringLiteral("192.168.0.10")),
+                 QStringLiteral("srt://192.168.0.10:9000?streamid=a"));
+        QCOMPARE(SrtAddress::withListenHost(QStringLiteral("srt://192.168.0.10:9000?streamid=a"), QString()),
+                 QStringLiteral("srt://0.0.0.0:9000?streamid=a"));
+        QCOMPARE(SrtAddress::listenHostOf(QStringLiteral("srt://0.0.0.0:9000")), QString());
+        QCOMPARE(SrtAddress::listenHostOf(QStringLiteral("srt://[::]:9000")), QString());
+        QCOMPARE(SrtAddress::listenHostOf(QStringLiteral("srt://:9000")), QString());
+        QCOMPARE(SrtAddress::listenHostOf(QStringLiteral("srt://192.168.0.10:9000")), QStringLiteral("192.168.0.10"));
+    }
+
+    void listenerHostOnlyForListeners()
+    {
+        QCOMPARE(StreamUrl::listenerHost(source(QStringLiteral("srt://0.0.0.0:9000"))), QString());
+        QCOMPARE(StreamUrl::listenerHost(source(QStringLiteral("srt://192.168.0.10:9000"))), QStringLiteral("192.168.0.10"));
+        QCOMPARE(StreamUrl::listenerHost(source(QStringLiteral("srt://192.168.0.10:9000"), StreamSource::SrtMode::Caller)),
+                 QString());
+        QCOMPARE(StreamUrl::listenerHost(source(QStringLiteral("udp://@:5000"))), QString());
+    }
+
+    void receiveAudioDefaultsOnAndRoundTrips()
+    {
+        QVERIFY(StreamSource::fromSettings({}).receiveAudio); // preset antigo, sem a chave: com som
+        StreamSource stream = StreamSource::listenerDefault();
+        QVERIFY(stream.receiveAudio);
+        stream.receiveAudio = false;
+        QCOMPARE(StreamSource::fromSettings(stream.toSettings()), stream);
+    }
+
+    void connectionSettingsIgnoreReceiveAudio()
+    {
+        StreamSource stream = StreamSource::listenerDefault();
+        const QVariantMap withSound = stream.toSettings();
+        stream.receiveAudio = false;
+        const QVariantMap silent = stream.toSettings();
+        QVERIFY(withSound != silent);
+        QCOMPARE(StreamSource::connectionSettings(withSound), StreamSource::connectionSettings(silent));
+        QVERIFY(StreamSource::receiveAudioChanged(withSound, silent));
+        QVERIFY(!StreamSource::receiveAudioChanged(withSound, {})); // ausente = ligado
+        stream.url = StreamUrl::listenerUrl(9001);
+        QVERIFY(StreamSource::connectionSettings(stream.toSettings()) != StreamSource::connectionSettings(silent));
+    }
+
+    void draftPreviewIgnoresReceiveAudio()
+    {
+        Input input = streamInput(source(QStringLiteral("srt://:9000")));
+        Input silent = input;
+        silent.settings.insert(QStringLiteral("receiveAudio"), false);
+        QVERIFY(DraftPreview::sameSource(input, silent)); // o rascunho já é mudo
+    }
+
     void redactAllHidesKeysInsideLogLines()
     {
         const QString line = QStringLiteral("MP: Failed to open media: 'rtmp://servidor:1935/live/CHAVE' e "
@@ -296,6 +370,8 @@ private slots:
     void labelsForTheCard()
     {
         QCOMPARE(StreamUrl::label(source(QStringLiteral("srt://0.0.0.0:9000"))), QStringLiteral("SRT · recebe na porta 9000"));
+        QCOMPARE(StreamUrl::label(source(QStringLiteral("srt://192.168.0.10:9000"))),
+                 QStringLiteral("SRT · recebe em 192.168.0.10, porta 9000"));
         QCOMPARE(StreamUrl::label(source(QStringLiteral("srt://192.168.0.20:9000"), StreamSource::SrtMode::Caller)),
                  QStringLiteral("SRT · 192.168.0.20:9000"));
         QCOMPARE(StreamUrl::label(source(QStringLiteral("rtmp://servidor.igreja/live/chave"))),
@@ -357,6 +433,7 @@ private slots:
         StreamSource stream = source(QStringLiteral("srt://192.168.0.20:9000"), StreamSource::SrtMode::Caller);
         stream.latencyMs = 400;
         stream.reconnect = false;
+        stream.receiveAudio = false;
         stream.buffering = StreamSource::Buffering::LowLatency;
         stream.secretId = QStringLiteral("abc");
         Project project;
@@ -374,6 +451,12 @@ private slots:
         QCOMPARE(loaded.inputs.first().kind, InputKind::Stream);
         QVERIFY(loaded.inputs.first().secret.isEmpty());
         QCOMPARE(StreamSource::fromSettings(loaded.inputs.first().settings), stream);
+
+        // Listener numa interface só: o endereço vai no preset dentro do "url".
+        project.inputs = {streamInput(source(QStringLiteral("srt://192.168.0.10:9000")))};
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &loaded, &error));
+        QCOMPARE(StreamUrl::listenerHost(StreamSource::fromSettings(loaded.inputs.first().settings)),
+                 QStringLiteral("192.168.0.10"));
     }
 
     void oldPresetWithNetworkInputStillLoads()

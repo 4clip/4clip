@@ -37,6 +37,7 @@ public:
     }
     void setInputAudio(InputId input, const InputAudio &audio) override { audioCalls.append({input, audio}); }
     void setInputMuted(InputId input, bool muted) override { inputMuteCalls.append({input, muted}); }
+    void setInputStreamAudio(InputId input, bool receive) override { streamAudioCalls.append({input, receive}); }
     void setInputLayers(InputId input, const QList<InputLayer> &layers) override
     {
         layerCalls.append({input, layers});
@@ -242,6 +243,7 @@ public:
     QList<QPair<InputId, Placement>> placementCalls;
     QList<QPair<InputId, InputAudio>> audioCalls;
     QList<QPair<InputId, bool>> inputMuteCalls;
+    QList<QPair<InputId, bool>> streamAudioCalls;
     QList<QPair<InputId, QList<InputLayer>>> layerCalls;
     QList<QPair<InputId, int>> sequenceSteps;
     QHash<InputId, QString> inputFrames;

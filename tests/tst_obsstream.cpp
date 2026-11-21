@@ -31,6 +31,7 @@ private:
     static constexpr int ConnectTimeoutMs = 20000;
     static constexpr int LostTimeoutMs = 15000;
     static constexpr int LatencyMs = 120;
+    static constexpr int ProgramTimeoutMs = 3000;
     static constexpr InputId ProgramInput = 1;
 
     QTemporaryDir dir;
@@ -104,13 +105,14 @@ private:
     }
 
     static Input streamInput(InputId id, const QString &url, StreamSource::SrtMode mode, const QString &secret,
-                             bool reconnect = true)
+                             bool reconnect = true, bool receiveAudio = true)
     {
         StreamSource source;
         source.url = url;
         source.srtMode = mode;
         source.latencyMs = LatencyMs;
         source.reconnect = reconnect;
+        source.receiveAudio = receiveAudio;
         Input input;
         input.id = id;
         input.name = QStringLiteral("Stream %1").arg(id);
@@ -149,6 +151,29 @@ private:
             QTest::qWait(200);
         }
         return false;
+    }
+
+    // A fonte de rede (ffmpeg_source) na árvore do que está no ar (canal 0: a transição do
+    // program), esperando o corte terminar.
+    static obs_source_t *programStreamSource()
+    {
+        QElapsedTimer clock;
+        clock.start();
+        obs_source_t *found = nullptr;
+        while (!found && clock.elapsed() < ProgramTimeoutMs) {
+            OBSSourceAutoRelease program = obs_get_output_source(0);
+            const auto visit = [](obs_source_t *, obs_source_t *child, void *data) {
+                auto *result = static_cast<obs_source_t **>(data);
+                const char *id = obs_source_get_id(child);
+                if (!*result && id && qstrcmp(id, "ffmpeg_source") == 0)
+                    *result = child;
+            };
+            if (program)
+                obs_source_enum_full_tree(program, visit, &found);
+            if (!found)
+                QTest::qWait(50);
+        }
+        return found;
     }
 
     static bool isRed(QColor color) { return color.red() > 150 && color.green() < 90 && color.blue() < 90; }
@@ -310,6 +335,101 @@ private slots:
         QVERIFY2(!seen.contains(int(InputSignal::PortInUse)), qPrintable(QString::number(seen.size())));
         QCOMPARE(signalOf.value(Own, -1), int(InputSignal::Connecting));
         engine->removeInput(Own);
+    }
+
+    // "Escutar em" numa rede que não é deste computador (TEST-NET-1): a fonte nunca abre e o input
+    // vira AddressMissing, em vez de ficar "conectando" para sempre.
+    void missingAddressIsReportedAndNeverOpens()
+    {
+        constexpr InputId Missing = 8;
+        engine->addInput(streamInput(Missing, QStringLiteral("srt://192.0.2.1:%1").arg(freeUdpPort()),
+                                     StreamSource::SrtMode::Listener, passphrase()));
+        QVERIFY(waitForSignal(Missing, InputSignal::AddressMissing, ListenerPortProbe::RetryMs * 3));
+        QTest::qWait(ListenerPortProbe::RetryMs + 500); // conferiu de novo: continua assim
+        QCOMPARE(signalOf.value(Missing, -1), int(InputSignal::AddressMissing));
+        engine->removeInput(Missing);
+    }
+
+    // Outro programa na mesma porta do mesmo endereço em que o input escuta: PortInUse; solto,
+    // o input liga sozinho e recebe.
+    void busyPortOnOneAddressIsReported()
+    {
+        auto other = std::make_unique<QUdpSocket>();
+        QVERIFY(other->bind(QHostAddress::LocalHost, 0, QAbstractSocket::DontShareAddress));
+        const int port = other->localPort();
+        constexpr InputId Busy = 9;
+        engine->addInput(streamInput(Busy, QStringLiteral("srt://127.0.0.1:%1").arg(port),
+                                     StreamSource::SrtMode::Listener, passphrase()));
+        QVERIFY(waitForSignal(Busy, InputSignal::PortInUse, ListenerPortProbe::RetryMs * 3));
+        other.reset();
+        QVERIFY(waitForSignal(Busy, InputSignal::Connecting, ListenerPortProbe::RetryMs * 3));
+        auto sender = startMpegtsSender(senderUrl(port, QStringLiteral("caller"), passphrase()));
+        QVERIFY(sender);
+        QVERIFY(waitForSignal(Busy, InputSignal::Live, ConnectTimeoutMs));
+        stopMpegtsSender(sender);
+        engine->removeInput(Busy);
+    }
+
+    // "Receber o áudio do stream" desligado com o stream no ar: a mesma fonte fica muda, sem
+    // reconectar (o sinal não passa por Connecting); o mudo do input continua valendo sozinho.
+    void streamAudioOffMutesWithoutReconnecting()
+    {
+        const int port = freeUdpPort();
+        constexpr InputId Heard = 10;
+        engine->addInput(streamInput(Heard, QStringLiteral("srt://127.0.0.1:%1").arg(port),
+                                     StreamSource::SrtMode::Listener, passphrase()));
+        auto sender = startMpegtsSender(senderUrl(port, QStringLiteral("caller"), passphrase()));
+        QVERIFY(sender);
+        QVERIFY(waitForSignal(Heard, InputSignal::Live, ConnectTimeoutMs));
+        engine->setProgramSource(Heard);
+        obs_source_t *source = programStreamSource();
+        QVERIFY(source);
+        QVERIFY(!obs_source_muted(source));
+
+        QList<int> seen;
+        const auto connection = connect(engine.get(), &Engine::inputSignalChanged, this,
+                                        [&seen](int id, int value) { if (id == Heard) seen.append(value); });
+        engine->setInputStreamAudio(Heard, false);
+        QVERIFY(obs_source_muted(source));
+        QTest::qWait(1000);
+        QCOMPARE(programStreamSource(), source); // a mesma fonte: não foi refeita
+        QVERIFY2(!seen.contains(int(InputSignal::Connecting)), qPrintable(QString::number(seen.size())));
+        QCOMPARE(signalOf.value(Heard, -1), int(InputSignal::Live));
+        engine->setInputMuted(Heard, true); // tirar o mudo do input não devolve o som desligado
+        engine->setInputMuted(Heard, false);
+        QVERIFY(obs_source_muted(source));
+        engine->setInputStreamAudio(Heard, true);
+        QVERIFY(!obs_source_muted(source));
+        engine->setInputMuted(Heard, true); // o mudo do input sozinho também cala
+        QVERIFY(obs_source_muted(source));
+        engine->setInputMuted(Heard, false);
+        QVERIFY(!obs_source_muted(source));
+        disconnect(connection);
+
+        engine->setProgramSource(ProgramInput);
+        stopMpegtsSender(sender);
+        engine->removeInput(Heard);
+    }
+
+    // Input criado (ou refeito) sem "Receber o áudio do stream": a fonte já nasce muda.
+    void streamAudioOffAtCreation()
+    {
+        constexpr InputId Silent = 11;
+        const Input input = streamInput(Silent, QStringLiteral("srt://127.0.0.1:%1").arg(freeUdpPort()),
+                                        StreamSource::SrtMode::Listener, passphrase(), true, false);
+        engine->addInput(input);
+        engine->setProgramSource(Silent);
+        obs_source_t *source = programStreamSource();
+        QVERIFY(source);
+        QVERIFY(obs_source_muted(source));
+        engine->updateInput(input);
+        engine->setProgramSource(ProgramInput);
+        engine->setProgramSource(Silent);
+        source = programStreamSource();
+        QVERIFY(source);
+        QVERIFY(obs_source_muted(source));
+        engine->setProgramSource(ProgramInput);
+        engine->removeInput(Silent);
     }
 
     // O input escuta com outra senha; quem chama com a certa é recusado e nada chega. (Nesta

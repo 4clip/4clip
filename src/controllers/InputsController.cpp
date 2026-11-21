@@ -267,11 +267,13 @@ bool InputsController::hasAudio(int kind) const
 }
 
 // "Permitir interação" do Navegador não recria a página (BrowserSource::engineSettings), nem a
-// repetição do Vídeo (VideoLoop::sourceSettings).
+// repetição do Vídeo (VideoLoop::sourceSettings), nem o áudio do Stream (connectionSettings).
 bool InputsController::affectsSource(const Input &before, const Input &after)
 {
-    return BrowserSource::engineSettings(VideoLoop::sourceSettings(before))
-            != BrowserSource::engineSettings(VideoLoop::sourceSettings(after))
+    const auto engineSettings = [](const Input &input) {
+        return StreamSource::connectionSettings(BrowserSource::engineSettings(VideoLoop::sourceSettings(input)));
+    };
+    return engineSettings(before) != engineSettings(after)
         || before.secret != after.secret
         || before.slide.title != after.slide.title || before.slide.body != after.slide.body;
 }
@@ -288,6 +290,8 @@ void InputsController::applyInPlace(const Input &before, const Input &after)
         m_engine->setInputAudio(after.id, after.audio);
     if (before.layers != after.layers)
         m_engine->setInputLayers(after.id, after.layers);
+    if (after.kind == InputKind::Stream && StreamSource::receiveAudioChanged(before.settings, after.settings))
+        m_engine->setInputStreamAudio(after.id, StreamSource::fromSettings(after.settings).receiveAudio);
 }
 
 // Camadas e gatilhos de outros inputs que usavam o removido deixam de usar.

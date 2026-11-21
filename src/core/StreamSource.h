@@ -9,7 +9,8 @@ namespace take {
 
 // Configuração de um input Stream (SRT, RTMP, HLS...), guardada em Input::settings:
 //   "url", "srtMode" (caller | listener), "latencyMs", "reconnect", "retrySec", "buffering"
-//   (lowLatency | stable) e "secretId" (a chave da senha do SRT no SecretStore). A senha nunca
+//   (lowLatency | stable), "receiveAudio" (som do stream; ausente = ligado, como nos presets
+//   antigos) e "secretId" (a chave da senha do SRT no SecretStore). A senha nunca
 //   vai ao preset: ela fica em Input::secret, lida do cofre ao abrir (InputSecrets).
 struct StreamSource
 {
@@ -30,6 +31,7 @@ struct StreamSource
     bool reconnect = true;
     int retrySec = DefaultRetrySec;
     Buffering buffering = Buffering::Stable;
+    bool receiveAudio = true; // "Receber o áudio do stream"; desligado, só a imagem
     QString secretId;
 
     // SRT listener na porta padrão: o que o formulário mostra ao escolher o tipo.
@@ -41,6 +43,12 @@ struct StreamSource
     // Endereço colado inteiro (aba de URL): um srt:// com servidor vira caller, sem servidor
     // vira listener; os outros protocolos só trocam o endereço.
     void setPastedUrl(const QString &pasted);
+
+    // As settings que decidem a conexão: tudo menos "receiveAudio", que o motor aplica na fonte
+    // já aberta (ligar ou desligar o som não reconecta o stream).
+    static QVariantMap connectionSettings(QVariantMap settings);
+    // Se o "Receber o áudio do stream" mudou entre duas settings de input Stream.
+    static bool receiveAudioChanged(const QVariantMap &before, const QVariantMap &after);
 
     bool operator==(const StreamSource &) const = default;
 };

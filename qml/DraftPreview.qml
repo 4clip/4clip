@@ -183,6 +183,17 @@ ColumnLayout {
         wrapMode: Text.WordWrap
     }
 
+    // Stream que escuta num endereço que não é deste computador (o selo diz REDE AUSENTE).
+    Text {
+        Layout.fillWidth: true
+        visible: root.streaming && App.draftPreview.signalState === InputSignal.AddressMissing
+        text: qsTr("O endereço de “Escutar em” não está em nenhuma rede deste computador. Escolha outra opção.")
+        color: Theme.dangerText
+        font.family: Theme.sans
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
+
     // Controles do vídeo (AddVideo.dc.html): só no rascunho de vídeo com a prévia na tela.
     DraftMediaControls {
         Layout.fillWidth: true

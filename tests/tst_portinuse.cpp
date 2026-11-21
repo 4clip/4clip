@@ -39,10 +39,13 @@ std::unique_ptr<QUdpSocket> occupyPort()
     return socket;
 }
 
-Input listenerOn(InputId id, int port)
+// Endereço reservado para documentação (TEST-NET-1): nunca é de uma rede deste computador.
+const QString MissingAddress = QStringLiteral("192.0.2.1");
+
+Input listenerOn(InputId id, int port, const QString &host = {})
 {
     StreamSource source = StreamSource::listenerDefault();
-    source.url = StreamUrl::listenerUrl(port);
+    source.url = host.isEmpty() ? StreamUrl::listenerUrl(port) : QStringLiteral("srt://%1:%2").arg(host).arg(port);
     Input input;
     input.id = id;
     input.name = QStringLiteral("Celular");
@@ -69,9 +72,9 @@ private:
     InputsController *library = nullptr;
     InputSignalWatch *watch = nullptr;
 
-    int addListener()
+    int addListener(const QString &host = {})
     {
-        const Input input = listenerOn(inputs->nextId(), StreamSource::DefaultListenerPort);
+        const Input input = listenerOn(inputs->nextId(), StreamSource::DefaultListenerPort, host);
         inputs->append(input);
         return input.id;
     }
@@ -100,6 +103,8 @@ private slots:
     {
         QCOMPARE(InputSignal::key(InputSignal::PortInUse), QStringLiteral("failed"));
         QCOMPARE(InputSignal::reason(InputSignal::PortInUse), QStringLiteral("port_in_use"));
+        QCOMPARE(InputSignal::key(InputSignal::AddressMissing), QStringLiteral("failed"));
+        QCOMPARE(InputSignal::reason(InputSignal::AddressMissing), QStringLiteral("address_missing"));
         for (const InputSignal::Value other : {InputSignal::None, InputSignal::Connecting, InputSignal::Live, InputSignal::Lost})
             QVERIFY(InputSignal::reason(other).isEmpty());
     }
@@ -130,6 +135,36 @@ private slots:
         signal(id, InputSignal::Connecting); // depois de receber, a porta tomada de novo: falha nova
         signal(id, InputSignal::PortInUse);
         QCOMPARE(failed.size(), 2);
+    }
+
+    void missingAddressFailsOncePerEntry()
+    {
+        const int id = addListener(MissingAddress);
+        QSignalSpy failed(watch, &InputSignalWatch::signalFailed);
+        signal(id, InputSignal::Connecting);
+        signal(id, InputSignal::AddressMissing);
+        signal(id, InputSignal::Connecting); // "Reconectar" com a rede ainda ausente: a mesma falha
+        signal(id, InputSignal::AddressMissing);
+        QCOMPARE(failed.size(), 1);
+        QCOMPARE(failed.first().at(1).toInt(), int(InputSignal::AddressMissing));
+    }
+
+    void webhookSaysWhichAddress()
+    {
+        const int id = addListener(MissingAddress);
+        InputSignalWebhookEvents events(watch, inputs);
+        QSignalSpy occurred(&events, &InputSignalWebhookEvents::occurred);
+        signal(id, InputSignal::AddressMissing);
+        QCOMPARE(occurred.size(), 1);
+        const QJsonObject data = occurred.first().at(1).toJsonObject();
+        QCOMPARE(data.value(QStringLiteral("reason")).toString(), QStringLiteral("address_missing"));
+        QCOMPARE(data.value(QStringLiteral("address")).toString(), MissingAddress);
+        QCOMPARE(data.value(QStringLiteral("port")).toInt(), StreamSource::DefaultListenerPort);
+
+        const int everywhere = addListener(); // todas as interfaces: sem "address" (direto no modelo)
+        signal(everywhere, InputSignal::PortInUse);
+        QCOMPARE(occurred.size(), 2);
+        QVERIFY(!occurred.last().at(1).toJsonObject().contains(QStringLiteral("address")));
     }
 
     void webhookSaysWhyAndWhichPort()
@@ -181,6 +216,51 @@ private slots:
         QVERIFY(!ListenerPortProbe::inUse(0));
     }
 
+    void probeSeesAMissingAddress()
+    {
+        auto free = occupyPort(); // só para achar uma porta livre
+        QVERIFY(free);
+        const int port = free->localPort();
+        free.reset();
+        QCOMPARE(ListenerPortProbe::check(MissingAddress, port), ListenerPortProbe::State::AddressMissing);
+        // Nome: a conferência não consulta DNS, quem decide é o libsrt (nada de "rede ausente").
+        QCOMPARE(ListenerPortProbe::check(QStringLiteral("estudio.local"), port), ListenerPortProbe::State::Free);
+        QCOMPARE(ListenerPortProbe::check(QStringLiteral("127.0.0.1"), port), ListenerPortProbe::State::Free);
+        QCOMPARE(ListenerPortProbe::check({}, port), ListenerPortProbe::State::Free);
+    }
+
+    // "localhost" é 127.0.0.1: a porta ocupada ali é vista, não vira "rede ausente".
+    void probeTreatsLocalhostAsLoopback()
+    {
+        QUdpSocket local;
+        QVERIFY(local.bind(QHostAddress::LocalHost, 0, QAbstractSocket::DontShareAddress));
+        QCOMPARE(ListenerPortProbe::check(QStringLiteral("localhost"), local.localPort()),
+                 ListenerPortProbe::State::InUse);
+        const int port = local.localPort();
+        local.close();
+        QCOMPARE(ListenerPortProbe::check(QStringLiteral("LocalHost"), port), ListenerPortProbe::State::Free);
+    }
+
+    // Os dois motores traduzem a conferência pela mesma função.
+    void probeStateBecomesTheSignal()
+    {
+        QCOMPARE(ListenerPortProbe::signalOf(ListenerPortProbe::State::Free), InputSignal::None);
+        QCOMPARE(ListenerPortProbe::signalOf(ListenerPortProbe::State::InUse), InputSignal::PortInUse);
+        QCOMPARE(ListenerPortProbe::signalOf(ListenerPortProbe::State::AddressMissing), InputSignal::AddressMissing);
+    }
+
+    // Ocupante no mesmo endereço ou em todas as interfaces: a porta do listener está em uso.
+    void probeOnOneAddressSeesHolders()
+    {
+        QUdpSocket local;
+        QVERIFY(local.bind(QHostAddress::LocalHost, 0, QAbstractSocket::DontShareAddress));
+        QCOMPARE(ListenerPortProbe::check(QStringLiteral("127.0.0.1"), local.localPort()), ListenerPortProbe::State::InUse);
+        auto everywhere = occupyPort();
+        QVERIFY(everywhere);
+        QCOMPARE(ListenerPortProbe::check(QStringLiteral("127.0.0.1"), everywhere->localPort()),
+                 ListenerPortProbe::State::InUse);
+    }
+
     // A porta sugerida para um listener novo pula a que outro programa já ocupa (senão o input
     // nasceria "porta em uso").
     void suggestedPortSkipsAnotherProgram()
@@ -212,6 +292,21 @@ private slots:
 
         other.reset(); // o outro programa fechou
         QTRY_COMPARE_WITH_TIMEOUT(seen.constLast(), int(InputSignal::Connecting), RecoverTimeoutMs);
+    }
+
+    // "Escutar em" numa rede que não é deste computador: Connecting e, na conferência seguinte,
+    // AddressMissing, sem repetir enquanto continuar assim.
+    void simulatedEngineReportsMissingAddress()
+    {
+        SimulatedEngine simulated;
+        QList<int> seen;
+        connect(&simulated, &Engine::inputSignalChanged, this, [&seen](int, int value) { seen.append(value); });
+
+        simulated.addInput(listenerOn(1, StreamSource::DefaultListenerPort, MissingAddress));
+        QTRY_VERIFY_WITH_TIMEOUT(seen.size() >= 2, RecoverTimeoutMs);
+        QCOMPARE(seen, (QList<int>{int(InputSignal::Connecting), int(InputSignal::AddressMissing)}));
+        QTest::qWait(ListenerPortProbe::RetryMs + 500);
+        QCOMPARE(seen.size(), 2);
     }
 
     // A prévia do "Adicionar input" refeita (outra latência) com a porta ainda ocupada: o motor

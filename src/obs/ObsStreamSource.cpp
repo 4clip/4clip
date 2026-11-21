@@ -1,6 +1,5 @@
 #include "ObsStreamSource.h"
 
-#include "ListenerPortProbe.h"
 #include "Logging.h"
 #include "ObsSignalProbe.h"
 #include "StreamPlayback.h"
@@ -22,6 +21,7 @@ constexpr const char *StopsWhenLostKey = "take_stops_when_lost";
 // Porta ocupada por outro programa: o endereço espera aqui (o "input" fica vazio) até ela soltar.
 constexpr const char *WaitingUrlKey = "take_waiting_url";
 constexpr const char *ListenPortKey = "take_listen_port";
+constexpr const char *ListenHostKey = "take_listen_host"; // "Escutar em"; vazio = todas
 // A libobs solta uma fonte em poucos milissegundos (o listener do SRT confere a cada 100 ms se
 // deve parar); passado disso, segue sem esperar e a fonte nova tenta de novo sozinha.
 constexpr int ReleaseTimeoutMs = 1500;
@@ -51,6 +51,25 @@ OBSDataAutoRelease settingsFor(const StreamPlayback &playback, bool hardwareDeco
     return settings;
 }
 
+// Guarda porta e endereço de escuta e, se não der para escutar agora (porta em uso, endereço
+// ausente), deixa a fonte parada com o endereço esperando (startIfListenable).
+void waitIfNotListenable(obs_data_t *settings, const Input &input, const QString &url)
+{
+    const StreamSource stream = StreamSource::fromSettings(input.settings);
+    const int port = StreamUrl::listenerPort(stream);
+    const QString host = StreamUrl::listenerHost(stream);
+    obs_data_set_int(settings, ListenPortKey, port);
+    obs_data_set_string(settings, ListenHostKey, utf8(host).constData());
+    const auto state = port > 0 ? ListenerPortProbe::check(host, port) : ListenerPortProbe::State::Free;
+    if (state == ListenerPortProbe::State::Free)
+        return;
+    qCWarning(lcEngine).noquote() << "Stream" << input.name << "espera" << StreamUrl::redacted(url)
+                                  << (state == ListenerPortProbe::State::InUse ? "(porta em uso por outro programa)"
+                                                                               : "(endereço ausente neste computador)");
+    obs_data_set_string(settings, WaitingUrlKey, utf8(url).constData());
+    obs_data_set_string(settings, "input", "");
+}
+
 } // namespace
 
 OBSSourceAutoRelease create(const Input &input, bool hardwareDecoding)
@@ -59,13 +78,7 @@ OBSSourceAutoRelease create(const Input &input, bool hardwareDecoding)
     qCInfo(lcEngine).noquote() << "Stream" << input.name << StreamUrl::redacted(playback.url)
                                << (input.secret.isEmpty() ? "sem senha" : "com senha");
     OBSDataAutoRelease settings = settingsFor(playback, hardwareDecoding);
-    const int port = StreamUrl::listenerPort(StreamSource::fromSettings(input.settings));
-    obs_data_set_int(settings, ListenPortKey, port);
-    if (port > 0 && ListenerPortProbe::inUse(port)) {
-        qCWarning(lcEngine).noquote() << "Stream" << input.name << "espera a porta" << port << "(em uso por outro programa)";
-        obs_data_set_string(settings, WaitingUrlKey, utf8(playback.url).constData());
-        obs_data_set_string(settings, "input", "");
-    }
+    waitIfNotListenable(settings, input, playback.url);
     OBSSourceAutoRelease source =
         obs_source_create_private("ffmpeg_source", utf8(input.name).constData(), settings);
     if (!source) {
@@ -84,20 +97,22 @@ bool waitsForPort(obs_source_t *source)
     return obs_data_get_string(current, WaitingUrlKey)[0] != '\0';
 }
 
-bool startIfPortFree(obs_source_t *source)
+ListenerPortProbe::State startIfListenable(obs_source_t *source)
 {
     if (!waitsForPort(source))
-        return false;
+        return ListenerPortProbe::State::Free;
     OBSDataAutoRelease current = obs_source_get_settings(source);
     const int port = int(obs_data_get_int(current, ListenPortKey));
-    if (ListenerPortProbe::inUse(port))
-        return false;
+    const QString host = QString::fromUtf8(obs_data_get_string(current, ListenHostKey));
+    const ListenerPortProbe::State state = ListenerPortProbe::check(host, port);
+    if (state != ListenerPortProbe::State::Free)
+        return state;
     qCInfo(lcEngine).noquote() << "Stream" << obs_source_get_name(source) << "porta" << port << "livre; ligando";
     OBSDataAutoRelease start = obs_data_create();
     obs_data_set_string(start, "input", obs_data_get_string(current, WaitingUrlKey));
     obs_data_set_string(start, WaitingUrlKey, "");
     obs_source_update(source, start);
-    return true;
+    return state;
 }
 
 void stopIfManual(obs_source_t *source)

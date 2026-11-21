@@ -8,6 +8,7 @@ namespace take::SrtAddress {
 namespace {
 
 const QString StreamIdKey = QStringLiteral("streamid");
+const QString ModeKey = QStringLiteral("mode");
 const QString AnyInterface = QStringLiteral("0.0.0.0");
 
 // Montado como texto (e não com QUrl::setHost): o operador digita o servidor aos poucos
@@ -58,11 +59,31 @@ QString forMode(const QString &url, StreamSource::SrtMode mode)
     return build(host, parsed.port(), queryOf(parsed));
 }
 
+bool isAnyInterface(const QString &host)
+{
+    return host.isEmpty() || host == AnyInterface || host == QLatin1String("::");
+}
+
 StreamSource::SrtMode modeOf(const QString &url)
 {
+    const QUrl parsed(url);
+    const QString mode = QUrlQuery(parsed).queryItemValue(ModeKey).toLower();
+    if (mode == QLatin1String("listener") || mode == QLatin1String("caller"))
+        return mode == QLatin1String("caller") ? StreamSource::SrtMode::Caller : StreamSource::SrtMode::Listener;
+    return isAnyInterface(parsed.host()) ? StreamSource::SrtMode::Listener : StreamSource::SrtMode::Caller;
+}
+
+QString listenHostOf(const QString &url)
+{
     const QString host = QUrl(url).host();
-    const bool anywhere = host.isEmpty() || host == AnyInterface || host == QLatin1String("::");
-    return anywhere ? StreamSource::SrtMode::Listener : StreamSource::SrtMode::Caller;
+    return isAnyInterface(host) ? QString() : host;
+}
+
+QString withListenHost(const QString &url, const QString &host)
+{
+    const QUrl parsed(url);
+    const QString chosen = host.trimmed();
+    return build(chosen.isEmpty() ? AnyInterface : chosen, parsed.port(), queryOf(parsed));
 }
 
 QString streamIdOf(const QString &url)

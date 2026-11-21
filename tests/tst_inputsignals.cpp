@@ -320,23 +320,6 @@ private slots:
         QVERIFY(library->lastError().contains(QStringLiteral("9000")));
     }
 
-    void senderAddressesSkipVpnAndLinkLocal()
-    {
-        const QList<StreamUrls::LanCandidate> candidates{
-            {QStringLiteral("utun3"), QHostAddress(QStringLiteral("100.64.0.2")), false},
-            {QStringLiteral("Ponte"), QHostAddress(QStringLiteral("169.254.10.1")), true},
-            {QStringLiteral("Parallels"), QHostAddress(QStringLiteral("100.70.0.1")), true},
-            {QStringLiteral("Wi-Fi"), QHostAddress(QStringLiteral("192.168.0.10")), true},
-            {QStringLiteral("Wi-Fi"), QHostAddress(QStringLiteral("fe80::1")), true},
-            {QStringLiteral("lo0"), QHostAddress(QStringLiteral("127.0.0.1")), true},
-        };
-        const QVariantList ranked = StreamUrls::rank(candidates);
-        QCOMPARE(ranked.size(), 2);
-        QCOMPARE(ranked.at(0).toMap().value(QStringLiteral("address")).toString(), QStringLiteral("192.168.0.10"));
-        QCOMPARE(ranked.at(0).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Wi-Fi"));
-        QCOMPARE(ranked.at(1).toMap().value(QStringLiteral("address")).toString(), QStringLiteral("100.70.0.1"));
-    }
-
     void senderUrlKeepsTheStreamId()
     {
         StreamUrls urls;
@@ -375,6 +358,35 @@ private slots:
         QVariantMap draft = library->draftFor(first); // editar o próprio input não conflita com ele
         draft.insert(QStringLiteral("name"), QStringLiteral("Sala 3"));
         QVERIFY(library->update(first, draft));
+        // Nem numa interface diferente ("Escutar em"): a porta é uma só para o Take.
+        QVariantMap other = streamDraft(QStringLiteral("Wi-Fi"));
+        StreamSource stream = StreamSource::listenerDefault();
+        stream.url = QStringLiteral("srt://192.168.0.34:9000");
+        other.insert(QStringLiteral("settings"), stream.toSettings());
+        QCOMPARE(library->add(other), int(NoInput));
+        QVERIFY(library->lastError().contains(QStringLiteral("9000")));
+    }
+
+    void receiveAudioChangesInPlace()
+    {
+        const int id = addStream();
+        QVariantMap draft = library->draftFor(id);
+        QVariantMap settings = draft.value(QStringLiteral("settings")).toMap();
+        settings.insert(QStringLiteral("receiveAudio"), false);
+        draft.insert(QStringLiteral("settings"), settings);
+        QVERIFY(library->update(id, draft));
+        QVERIFY(engine->updatedInputs.isEmpty()); // o stream não reconecta
+        QCOMPARE(engine->streamAudioCalls, (QList<QPair<InputId, bool>>{{id, false}}));
+        QVERIFY(!StreamSource::fromSettings(inputs->find(id)->settings).receiveAudio);
+
+        // Áudio e endereço juntos: só refaz a fonte, que já nasce com o áudio das settings.
+        engine->streamAudioCalls.clear();
+        settings.insert(QStringLiteral("receiveAudio"), true);
+        settings.insert(QStringLiteral("url"), StreamUrl::listenerUrl(9005));
+        draft.insert(QStringLiteral("settings"), settings);
+        QVERIFY(library->update(id, draft));
+        QCOMPARE(engine->updatedInputs, QList<InputId>{id});
+        QVERIFY(engine->streamAudioCalls.isEmpty());
     }
 
     void reconnectRebuildsOnlyStreams()

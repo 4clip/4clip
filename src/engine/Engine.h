@@ -230,6 +230,14 @@ public:
         Q_UNUSED(input)
         Q_UNUSED(muted)
     }
+    // Input Stream: "Receber o áudio do stream". Desligado, cala só o som da fonte, sem reconectar
+    // (o sinal continua medido). Vale junto com o mudo do input; a fonte criada ou refeita já
+    // segue o "receiveAudio" das settings.
+    virtual void setInputStreamAudio(InputId input, bool receive)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(receive)
+    }
     virtual void setInputLayers(InputId input, const QList<InputLayer> &layers)
     {
         Q_UNUSED(input)
@@ -531,7 +539,8 @@ signals:
     // segundos (a fonte continua tentando, se o input pede), PortInUse quando a porta em que ele
     // escuta está com outro programa (sempre depois de Connecting: só quando continua ocupada na
     // conferência seguinte, ListenerPortProbe::RetryMs depois; a fonte espera e tenta de novo a
-    // cada RetryMs e, livre, volta a Connecting). Só avisa quando muda. `input` é
+    // cada RetryMs e, livre, volta a Connecting), AddressMissing do mesmo jeito quando o endereço
+    // de "Escutar em" não é deste computador. Só avisa quando muda. `input` é
     // DraftThumbnailKey para a prévia do "Adicionar input". Input removido: sem aviso.
     void inputSignalChanged(int input, int signal);
     // Saúde das saídas (taxa, quadros perdidos), uma vez por segundo.

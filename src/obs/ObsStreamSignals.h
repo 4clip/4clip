@@ -16,8 +16,9 @@ namespace take {
 // fonte nova (input criado ou refeito) começa em Connecting e é avisada; quem sumiu é esquecido
 // sem aviso. A regra de estado é do SignalTracker; aqui só a leitura da libobs. Uma fonte que
 // espera a porta (ObsStreamSource::waitsForPort) confere de novo a cada ListenerPortProbe::RetryMs:
-// livre, liga e segue como Connecting; ainda ocupada, vira PortInUse (a primeira espera fica em
-// Connecting: pode ser a fonte anterior do próprio input soltando a porta).
+// livre, liga e segue como Connecting; ainda ocupada, vira PortInUse, ou AddressMissing se o
+// endereço de "Escutar em" não é deste computador (a primeira espera fica em Connecting: pode ser
+// a fonte anterior do próprio input soltando a porta).
 class ObsStreamSignals
 {
 public:
@@ -33,7 +34,7 @@ private:
         SignalTracker tracker;
         InputSignal::Value reported = InputSignal::None;
         qint64 nextPortCheckMs = 0;
-        bool portBusy = false; // conferida e ainda ocupada
+        InputSignal::Value blockedBy = InputSignal::None; // conferida e ainda sem poder escutar
     };
 
     static bool blockedByPort(Watched &watched, qint64 nowMs);

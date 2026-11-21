@@ -64,6 +64,11 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: 12
 
+            StreamListenAddressField {
+                visible: root.listener
+                Layout.fillWidth: true
+                form: root.form
+            }
             FormField {
                 visible: !root.listener
                 Layout.fillWidth: true

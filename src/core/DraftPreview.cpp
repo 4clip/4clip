@@ -4,6 +4,7 @@
 #include "InputCatalog.h"
 #include "InputDraft.h"
 #include "PluginInput.h"
+#include "StreamSource.h"
 #include "StreamUrl.h"
 
 namespace take {
@@ -110,8 +111,12 @@ Input frameSource(const QString &imageFile)
 
 bool sameSource(const Input &a, const Input &b)
 {
-    // "Permitir interação" do Navegador não muda a fonte (BrowserSource::engineSettings).
-    return a.kind == b.kind && BrowserSource::engineSettings(a.settings) == BrowserSource::engineSettings(b.settings)
+    // "Permitir interação" do Navegador não muda a fonte (BrowserSource::engineSettings), nem o
+    // "Receber o áudio" do Stream: o rascunho já é mudo (StreamSource::connectionSettings).
+    const auto engineSettings = [](const Input &input) {
+        return StreamSource::connectionSettings(BrowserSource::engineSettings(input.settings));
+    };
+    return a.kind == b.kind && engineSettings(a) == engineSettings(b)
            && a.secret == b.secret && a.slide.title == b.slide.title && a.slide.body == b.slide.body;
 }
 

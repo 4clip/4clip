@@ -5,13 +5,17 @@ import QtQuick.Layouts
 
 // Modo listener: o endereço que quem envia (OBS, Larix no celular, outra igreja) precisa digitar,
 // com este computador na rede local. Um por rede ligada (Ethernet, Wi-Fi), a rede local primeiro;
-// a lista é lida de novo de tempos em tempos (o Wi-Fi pode trocar com o diálogo aberto).
+// a lista é lida de novo de tempos em tempos (o Wi-Fi pode trocar com o diálogo aberto). Com
+// "Escutar em" numa rede só, mostra só ela.
 Rectangle {
     id: box
 
     property string url
     property int latency: StreamUrls.defaultLatencyMs
-    property var addresses: StreamUrls.localAddresses()
+    property var addresses: StreamUrls.senderAddresses(url)
+    readonly property bool oneInterface: StreamUrls.listenHostOf(url) !== ""
+
+    onUrlChanged: addresses = StreamUrls.senderAddresses(url)
 
     implicitHeight: content.implicitHeight + 24
     radius: Theme.radiusControl
@@ -22,7 +26,7 @@ Rectangle {
         interval: 5000
         repeat: true
         running: box.visible
-        onTriggered: box.addresses = StreamUrls.localAddresses()
+        onTriggered: box.addresses = StreamUrls.senderAddresses(box.url)
     }
 
     ColumnLayout {
@@ -49,7 +53,9 @@ Rectangle {
         Text {
             visible: box.addresses.length === 0
             Layout.fillWidth: true
-            text: qsTr("Este computador não está em nenhuma rede agora. Ligue o cabo ou o Wi-Fi.")
+            text: box.oneInterface
+                  ? qsTr("A rede escolhida em “Escutar em” não está ligada agora.")
+                  : qsTr("Este computador não está em nenhuma rede agora. Ligue o cabo ou o Wi-Fi.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12
