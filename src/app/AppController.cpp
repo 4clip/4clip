@@ -12,6 +12,7 @@
 #include "CloudSettingsController.h"
 #include "CloudUploadController.h"
 #include "CloudUploadFeed.h"
+#include "CurrentTabController.h"
 #include "DisplayHost.h"
 #include "ThumbnailHost.h"
 #include "Engine.h"
@@ -123,6 +124,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_rundown(new RundownController(m_inputs, m_switcher, this))
     , m_playlist(new PlaylistController(m_inputs, m_switcher, this))
     , m_smartTabs(new SmartTabModel(m_inputs, this))
+    , m_currentTab(new CurrentTabController(m_groupLibrary, m_smartTabs, this))
     , m_colorPicker(new ColorPickerController(engine, m_inputs, this))
     , m_streamTest(new StreamConnectionTest(m_streaming, RtmpProbe::DefaultTimeoutMs, this))
     , m_workspace(new WorkspaceController(this))
@@ -172,15 +174,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);
     connect(m_audioSettings, &AudioSettingsController::errorOccurred, this, &AppController::showError);
-    // A aba aberta na grade foi apagada: volta para "Todos".
-    connect(m_groupLibrary, &GroupsController::removed, this, [this](const QString &key) {
-        if (m_currentGroup == key)
-            setCurrentGroup({});
-    });
-    // A aba inteligente aberta sumiu (interruptor desligado, último input do tipo apagado).
-    connect(m_smartTabs, &SmartTabModel::tabsChanged, this, [this] {
-        if (SmartTabs::isSmartKey(m_currentGroup) && !m_smartTabs->contains(m_currentGroup))
-            setCurrentGroup({});
+    connect(m_currentTab, &CurrentTabController::changed, this, [this] {
+        m_visibleInputs->setGroup(m_currentTab->key());
+        emit currentGroupChanged();
     });
     connect(m_output, &OutputController::failed, this, &AppController::showError);
     connect(m_recording, &RecordingController::failed, this, &AppController::showError);
@@ -485,18 +481,19 @@ QString AppController::engineName() const
     return m_engine ? m_engine->name() : QString();
 }
 
+QString AppController::currentGroup() const
+{
+    return m_currentTab->key();
+}
+
 QString AppController::currentUserGroup() const
 {
-    return SmartTabs::isSmartKey(m_currentGroup) ? QString() : m_currentGroup;
+    return m_currentTab->userGroupKey();
 }
 
 void AppController::setCurrentGroup(const QString &groupKey)
 {
-    if (m_currentGroup == groupKey)
-        return;
-    m_currentGroup = groupKey;
-    m_visibleInputs->setGroup(groupKey);
-    emit currentGroupChanged();
+    m_currentTab->setKey(groupKey);
 }
 
 void AppController::setSearchText(const QString &text)

@@ -118,7 +118,9 @@ Pacote sem assinatura da loja só instala com Configurações › Plugins › De
 O canal é o `PluginBridge.rep` (Qt Remote Objects). Mudar esse arquivo muda a assinatura do
 canal, e um plugin feito com o SDK antigo não conecta mais ("O Take não aceitou o plugin."):
 recompile o plugin com o SDK da mesma versão do Take. Em 21/11/2026 o canal ganhou página web,
-QML do pacote e controlador.
+QML do pacote e controlador, e o `ApiVersion` foi para 2: o `plugin.json` precisa de `"apiMin": 2`
+e `"apiMax": 2`. Um pacote com `apiMax` 1 é recusado na instalação, e um já instalado aparece
+como "Feito para outra versão do Take" em vez de cair e reiniciar sem dizer o motivo.
 
 Ainda não atravessam processos: consultas (`TakePlugin::query`), ações com parâmetros e
 `Action::remote` (as ações dos instalados ficam fora da API de outro aparelho), `publishState` e

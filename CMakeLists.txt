@@ -153,6 +153,7 @@ qt_add_qml_module(takeui
         qml/PresetCard.qml
         qml/PresetLinkConnections.qml
         qml/PresetContents.qml
+        qml/PresetPartNotice.qml
         qml/PresetSaveDialog.qml
         qml/PresetsFooter.qml
         qml/PresetsHome.qml
@@ -640,6 +641,8 @@ qt_add_qml_module(takeui
         src/cloud/UploadQueueStore.h
         src/cloud/UploadRunner.cpp
         src/cloud/UploadRunner.h
+        src/controllers/CurrentTabController.cpp
+        src/controllers/CurrentTabController.h
         src/controllers/GroupsController.cpp
         src/controllers/InputSelection.cpp
         src/controllers/InputSelection.h

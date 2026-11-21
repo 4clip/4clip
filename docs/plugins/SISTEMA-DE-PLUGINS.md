@@ -68,7 +68,7 @@ Esboço; os nomes finais saem da implementação, mas a forma é esta.
 ```cpp
 namespace take::plugin {
 
-constexpr int ApiVersion = 1;
+constexpr int ApiVersion = 2;
 
 struct PluginManifest {
     QString id;              // "br.com.meuhinario" — estável, vai no preset
@@ -327,7 +327,11 @@ conferido na revisão da loja.
 ## Versionamento
 
 - `ApiVersion` inteiro. Mudança compatível (função nova com padrão) não muda o número;
-  mudança incompatível aumenta e o host passa a aceitar uma faixa (`[min, atual]`).
+  mudança incompatível aumenta. Está em 2: o canal dos plugins instalados (`PluginBridge.rep`)
+  mudou (página web, QML do pacote, controlador), e um plugin feito com o SDK da versão 1 não
+  conecta. Manifesto com `apiMax` 1 é recusado na instalação ("não funciona nesta versão do
+  Take"); já instalado, fica "Feito para outra versão do Take (API 1)" no cartão, em vez de cair
+  e reiniciar sem motivo. A ponte (`BridgeRules::acceptsApi`) só aceita a versão atual.
 - O preset guarda `plugin`, `type` e `pluginVersion` por input. O plugin é dono da migração
   do seu `state`: recebe a versão antiga e devolve o estado novo. O `ProjectSerializer` não
   interpreta o `state`.
@@ -464,19 +468,27 @@ motivo vai para o log do plugin. O controlador fica no processo do plugin: o SDK
 inicializada, entrega ao `PluginContext` (`registerController`), que avisa o registro: as telas
 do plugin recarregam com o `controller`. O `PluginChannel` aceita cada papel uma vez, um aperto de
 mão por vez, e fecha o servidor quando os dois foram atendidos (sem controlador, o servidor fica
-aberto até o fim da sessão, só para quem tem o token). Token certo com papel desconhecido ou
-repetido derruba o processo, como um token errado. A página de configuração aparece no cartão do
+aberto até o fim da sessão, só para quem tem o token). Antes da ponte, token errado, papel
+desconhecido ou repetido, atraso ou conexão fechada derrubam o processo (`rejected`). Depois da
+ponte autenticada, uma conexão errada só é desligada e vai para o log: o plugin que está
+funcionando não cai por isso. A página de configuração aparece no cartão do
 plugin instalado (`PluginSettingsLoader`); janela, formulário e aba usam o mesmo caminho dos
 internos (`PluginWindows`, `PluginInputForm`). O `.rep` mudou: plugin feito com o SDK anterior
 precisa ser recompilado.
 
 **Segurança do QML do pacote.** O QML roda no processo e no motor QML do Take. A lista de
-importações e a proibição de `qmldir` impedem código nativo e módulos com acesso a rede, disco ou
-web, mas não isolam o JavaScript: `XMLHttpRequest`, `Qt.openUrlExternally` e um `Loader` com
+importações (lida instrução por instrução, sem comentários: tab, `;` e quebra de linha não
+escondem um import) e a proibição de `qmldir` e de qualquer link (de arquivo ou de pasta)
+impedem código nativo e módulos com acesso a rede, disco ou web. O processo do plugin pode
+escrever no próprio pacote a qualquer hora, então `PackageQml` confere a pasta inteira a cada
+pedido (nada fica guardado) e o motor QML do Take tem o `PackageQmlGuard`
+(`QQmlAbstractUrlInterceptor`, instalado no `main.cpp`): todo `.qml`/`.js` da pasta dos pacotes
+é conferido de novo na hora de carregar, e o `qmldir` de um pacote nunca é lido (sem ele, a
+linha "plugin" não carrega biblioteca nenhuma). Isso não isola o JavaScript: `XMLHttpRequest`, `Qt.openUrlExternally` e um `Loader` com
 `source` remoto continuam disponíveis, e **`import TakeUi` dá acesso ao singleton `App`** (o
 switcher inteiro). Fechar isso pede um módulo só com os componentes visuais (`TakeUi.Plugin`:
-Theme, TButton, TSwitch, SettingsCard…, sem `App`) e um `QQmlEngine` com
-`QQmlAbstractUrlInterceptor` que recuse URLs fora do pacote e de `qrc:/qt/qml/TakeUi`; até lá a
+Theme, TButton, TSwitch, SettingsCard…, sem `App`) e um `QQmlEngine` próprio que recuse URLs
+fora do pacote e de `qrc:/qt/qml/TakeUi`; até lá a
 regra é a revisão da loja, e pacote sem assinatura só roda com a opção de desenvolvedor.
 
 **Ações** chegam ao plugin como sinal (`runActionRequested`) e o Take responde `true` sem esperar:
@@ -485,7 +497,8 @@ a thread da interface nunca espera o plugin. `inputsOnAir` vai como propriedade,
 
 **Queda e reinício** (`RestartPolicy`): até 3 reinícios por 60 s; na 4ª queda o plugin fica
 "Parou" com o motivo e só volta quando o operador o liga de novo. Enquanto reinicia, os inputs
-do plugin mostram "Plugin reiniciando" e mantêm o último quadro. Desligar pede
+do plugin mostram "Plugin reiniciando" e voltam ao último quadro: a página web que o processo
+servia sai do input (a porta dele morreu), e o plugin reiniciado manda a página de novo. Desligar pede
 `deactivateRequested` e mata o processo depois de um prazo curto, por `QTimer`. A sessão que está
 saindo passa a ser filha da aplicação: trocar de versão ou desinstalar destrói o plugin logo
 depois, mas o processo tem o prazo inteiro e a sessão se apaga quando ele termina. A única

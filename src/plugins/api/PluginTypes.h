@@ -9,12 +9,16 @@
 #include <QUrl>
 #include <QVariantMap>
 
-// Contrato entre o Take e os plugins (versão 1). Ver docs/plugins/SISTEMA-DE-PLUGINS.md.
+// Contrato entre o Take e os plugins. Ver docs/plugins/SISTEMA-DE-PLUGINS.md.
 // Tudo aqui é dado simples (strings, mapas, ids): o mesmo contrato poderá ser levado por
 // WebSocket para plugins em processo separado.
 namespace take::plugin {
 
-inline constexpr int ApiVersion = 1;
+// Sobe quando um plugin feito antes deixa de funcionar. 2: o canal dos plugins instalados
+// (PluginBridge.rep) mudou com página web, QML do pacote e controlador; um plugin feito com o
+// SDK da versão 1 nem conecta, então o manifesto dele (apiMax 1) é recusado na instalação e,
+// se já estava instalado, aparece como "Feito para outra versão do Take".
+inline constexpr int ApiVersion = 2;
 
 // Um evento que o plugin publica (PluginHost::publishEvent) e que chega aos webhooks e à API.
 // Só sai o que o plugin declarou no manifesto, e só enquanto ele está ativo.

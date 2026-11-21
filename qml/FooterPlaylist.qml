@@ -24,6 +24,9 @@ Popup {
 
     ModalTracker { watched: panel }
 
+    // Capturas: --open=playlist abre o painel (o laço do --open fica no Main.qml).
+    Component.onCompleted: if (Qt.application.arguments.indexOf("--open=playlist") >= 0) Qt.callLater(open)
+
     background: Rectangle {
         radius: Theme.radiusCard
         color: Theme.panel

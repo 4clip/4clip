@@ -242,58 +242,58 @@
 <context>
     <name>ApiFunctions</name>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="71"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="73"/>
         <source>Função desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="74"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="76"/>
         <source>Este token não tem permissão para %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="237"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="239"/>
         <source>O parâmetro input está vazio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="242"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="244"/>
         <source>Input não encontrado: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="220"/>
-        <location filename="../src/api/ApiFunctions.cpp" line="250"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="222"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="252"/>
         <source>Esta função precisa do parâmetro input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="224"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="226"/>
         <source>O input %1 não é um Navegador.</source>
         <translation>Input %1 is not a Browser.</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="283"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="285"/>
         <source>Duração inválida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="299"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="301"/>
         <source>Transição desconhecida: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="325"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="327"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="361"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="369"/>
         <source>Nenhum input no ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="371"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="376"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1822,6 +1822,49 @@
     </message>
 </context>
 <context>
+    <name>ChromaKeyPicker</name>
+    <message>
+        <location filename="../qml/ChromaKeyPicker.qml" line="40"/>
+        <source>Clique na cor do fundo</source>
+        <translation>Click the background color</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChromaKeyPicker.qml" line="48"/>
+        <source>O quadro aparece sem a correção de cor e sem o chroma, como chega da fonte.</source>
+        <translation>The frame shows without color correction or chroma, as it comes from the source.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChromaKeyPicker.qml" line="68"/>
+        <source>Quadro do input para escolher a cor da chave</source>
+        <translation>Input frame to pick the key color</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChromaKeyPicker.qml" line="85"/>
+        <source>Não deu para ler o quadro deste input.</source>
+        <translation>Could not read this input&apos;s frame.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChromaKeyPicker.qml" line="86"/>
+        <source>Lendo o quadro…</source>
+        <translation>Reading the frame…</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChromaKeyPicker.qml" line="100"/>
+        <source>Ler de novo</source>
+        <translation>Read again</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChromaKeyPicker.qml" line="102"/>
+        <source>Ler o quadro do input de novo</source>
+        <translation>Read the input frame again</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChromaKeyPicker.qml" line="107"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+</context>
+<context>
     <name>CloudBandwidthField</name>
     <message>
         <location filename="../qml/CloudBandwidthField.qml" line="13"/>
@@ -2091,7 +2134,7 @@
         <location filename="../qml/CloudQueueRow.qml" line="47"/>
         <location filename="../qml/CloudQueueRow.qml" line="85"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
     <message>
         <location filename="../qml/CloudQueueRow.qml" line="51"/>
@@ -2793,58 +2836,58 @@
 <context>
     <name>ExternalPluginCard</name>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="46"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="47"/>
         <source>%1 · versão %2 · %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="59"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="60"/>
         <source>Ativar o plugin %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="67"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="68"/>
         <source>Assinado pela loja. O Take conferiu antes de instalar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="68"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="69"/>
         <source>Sem assinatura da loja (desenvolvedor). Só roda com a opção de desenvolvedor ligada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="88"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="89"/>
         <source>Atualização pronta: a versão %1 entra quando o plugin sair do ar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="111"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="116"/>
         <source>Esconder registro</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="111"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="116"/>
         <source>Ver registro</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="116"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="121"/>
         <source>Voltar à versão %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="123"/>
-        <location filename="../qml/ExternalPluginCard.qml" line="133"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="128"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="138"/>
         <source>Desinstalar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="131"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="136"/>
         <source>Desinstalar %1?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ExternalPluginCard.qml" line="132"/>
+        <location filename="../qml/ExternalPluginCard.qml" line="137"/>
         <source>Os inputs deste plugin continuam no preset e aparecem como plugin não instalado. Os dados do plugin ficam guardados.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2958,44 +3001,165 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="120"/>
+        <location filename="../qml/FooterBar.qml" line="122"/>
         <source>Playlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="140"/>
+        <location filename="../qml/FooterBar.qml" line="126"/>
+        <source>%1/%2 · %3</source>
+        <translation>%1/%2 · %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="132"/>
+        <source>Playlist tocando, abrir</source>
+        <translation>Playlist playing, open</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="132"/>
+        <source>Abrir a Playlist</source>
+        <translation>Open the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="157"/>
         <source>Overlay %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="141"/>
+        <location filename="../qml/FooterBar.qml" line="158"/>
         <source>Vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="145"/>
+        <location filename="../qml/FooterBar.qml" line="162"/>
         <source>Tirar overlay %1 do ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="145"/>
+        <location filename="../qml/FooterBar.qml" line="162"/>
         <source>Overlay %1 vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="153"/>
+        <location filename="../qml/FooterBar.qml" line="170"/>
         <source>FTB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="158"/>
+        <location filename="../qml/FooterBar.qml" line="175"/>
         <source>Voltar a imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="158"/>
+        <location filename="../qml/FooterBar.qml" line="175"/>
         <source>Fade to black</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FooterPlaylist</name>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="16"/>
+        <source>Quick Play (a do input)</source>
+        <translation>Quick Play (the input&apos;s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="17"/>
+        <source>Corte seco</source>
+        <translation>Hard cut</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="44"/>
+        <source>Playlist</source>
+        <translation>Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="51"/>
+        <source>Os inputs vão ao ar sozinhos, na ordem da lista, cada um pelo seu tempo. A grade continua livre enquanto a Playlist toca.</source>
+        <translation>Inputs go on air by themselves, in list order, each for its own time. The grid stays free while the Playlist plays.</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="57"/>
+        <source>Item %1 de %2 · troca em %3</source>
+        <translation>Item %1 of %2 · next in %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="73"/>
+        <source>Transição</source>
+        <translation>Transition</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="78"/>
+        <source>Transição entre os itens da Playlist</source>
+        <translation>Transition between Playlist items</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="86"/>
+        <source>Repetir</source>
+        <translation>Repeat</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="112"/>
+        <source>Adicione os inputs na ordem em que vão ao ar.</source>
+        <translation>Add the inputs in the order they go on air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="129"/>
+        <source>+ Adicionar input</source>
+        <translation>+ Add input</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="131"/>
+        <source>Adicionar input à Playlist</source>
+        <translation>Add input to the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="136"/>
+        <source>Próximo</source>
+        <translation>Next</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="138"/>
+        <source>Pular para o próximo item da Playlist</source>
+        <translation>Skip to the next Playlist item</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="143"/>
+        <source>Parar</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylist.qml" line="143"/>
+        <source>Iniciar</source>
+        <translation>Start</translation>
+    </message>
+</context>
+<context>
+    <name>FooterPlaylistRow</name>
+    <message>
+        <location filename="../qml/FooterPlaylistRow.qml" line="43"/>
+        <source>Input %1</source>
+        <translation>Input %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylistRow.qml" line="61"/>
+        <source>Tempo de %1 na Playlist</source>
+        <translation>Time of %1 in the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylistRow.qml" line="75"/>
+        <source>Subir %1 na Playlist</source>
+        <translation>Move %1 up in the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylistRow.qml" line="81"/>
+        <source>Descer %1 na Playlist</source>
+        <translation>Move %1 down in the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterPlaylistRow.qml" line="86"/>
+        <source>Tirar %1 da Playlist</source>
+        <translation>Remove %1 from the Playlist</translation>
     </message>
 </context>
 <context>
@@ -3022,27 +3186,27 @@
 <context>
     <name>GroupTabs</name>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="46"/>
+        <location filename="../qml/GroupTabs.qml" line="49"/>
         <source>Aba %1, 1 input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="46"/>
+        <location filename="../qml/GroupTabs.qml" line="49"/>
         <source>Aba %1, %2 inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="47"/>
+        <location filename="../qml/GroupTabs.qml" line="50"/>
         <source>Clique duas vezes para editar a aba</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="92"/>
+        <location filename="../qml/GroupTabs.qml" line="95"/>
         <source>Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/GroupTabs.qml" line="110"/>
+        <location filename="../qml/GroupTabs.qml" line="119"/>
         <source>Gerenciar abas</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3125,7 +3289,7 @@
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="103"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
 </context>
 <context>
@@ -3143,7 +3307,7 @@
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="58"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="59"/>
@@ -3240,7 +3404,7 @@
         <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="122"/>
         <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="271"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="132"/>
@@ -3316,83 +3480,88 @@
 <context>
     <name>ImageTab</name>
     <message>
-        <location filename="../qml/ImageTab.qml" line="66"/>
+        <location filename="../qml/ImageTab.qml" line="77"/>
         <source>Correção de cor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="79"/>
+        <location filename="../qml/ImageTab.qml" line="90"/>
         <source>Restaurar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="85"/>
+        <location filename="../qml/ImageTab.qml" line="96"/>
         <source>Brilho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="92"/>
+        <location filename="../qml/ImageTab.qml" line="103"/>
         <source>Contraste</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="99"/>
+        <location filename="../qml/ImageTab.qml" line="110"/>
         <source>Saturação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="106"/>
+        <location filename="../qml/ImageTab.qml" line="117"/>
         <source>Matiz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="109"/>
+        <location filename="../qml/ImageTab.qml" line="120"/>
         <source>%1°</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="113"/>
+        <location filename="../qml/ImageTab.qml" line="124"/>
         <source>Gama</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="138"/>
+        <location filename="../qml/ImageTab.qml" line="149"/>
         <source>Chroma key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="139"/>
+        <location filename="../qml/ImageTab.qml" line="150"/>
         <source>Remove o fundo verde ou azul.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="158"/>
+        <location filename="../qml/ImageTab.qml" line="169"/>
         <source>Cor da chave</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="177"/>
+        <location filename="../qml/ImageTab.qml" line="188"/>
         <source>Cor da chave em hexadecimal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="198"/>
+        <location filename="../qml/ImageTab.qml" line="209"/>
         <source>Conta-gotas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="203"/>
+        <location filename="../qml/ImageTab.qml" line="210"/>
+        <source>Escolher a cor da chave no quadro do input</source>
+        <translation>Pick the key color from the input frame</translation>
+    </message>
+    <message>
+        <location filename="../qml/ImageTab.qml" line="216"/>
         <source>Tolerância</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="206"/>
-        <location filename="../qml/ImageTab.qml" line="213"/>
+        <location filename="../qml/ImageTab.qml" line="219"/>
+        <location filename="../qml/ImageTab.qml" line="226"/>
         <source>%1%</source>
         <translation type="unfinished">%1%</translation>
     </message>
     <message>
-        <location filename="../qml/ImageTab.qml" line="210"/>
+        <location filename="../qml/ImageTab.qml" line="223"/>
         <source>Suavização da borda</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4563,7 +4732,7 @@
     <message>
         <location filename="../src/controllers/MidiTexts.cpp" line="18"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
 </context>
 <context>
@@ -4633,7 +4802,7 @@
     <message>
         <location filename="../qml/MultiviewCell.qml" line="30"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
     <message>
         <location filename="../qml/MultiviewCell.qml" line="31"/>
@@ -5213,12 +5382,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/OutputsPage.qml" line="63"/>
+        <location filename="../qml/OutputsPage.qml" line="52"/>
+        <source>Este preset não guarda o multiview e as saídas: as mudanças desta tela não vão para o arquivo ao salvar.</source>
+        <translation>This preset does not keep the multiview and outputs: changes on this screen are not saved to the file.</translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputsPage.qml" line="69"/>
         <source>SAÍDAS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/OutputsPage.qml" line="79"/>
+        <location filename="../qml/OutputsPage.qml" line="85"/>
         <source>Tela cheia ocupa o monitor inteiro (o cursor some). Para sair dela sem mouse, desative aqui, use o botão Tela cheia do rodapé ou aperte Esc na saída.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6190,7 +6364,7 @@
     <message>
         <location filename="../qml/PluginStoreFacts.qml" line="55"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
 </context>
 <context>
@@ -6402,44 +6576,64 @@
 <context>
     <name>PresetContents</name>
     <message>
-        <location filename="../qml/PresetContents.qml" line="9"/>
+        <location filename="../qml/PresetContents.qml" line="31"/>
         <source>O que o preset guarda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="21"/>
+        <location filename="../qml/PresetContents.qml" line="43"/>
         <source>Inputs e configurações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="22"/>
+        <location filename="../qml/PresetContents.qml" line="44"/>
         <source>Inputs, cores, posição, áudio, camadas e gatilhos. Sempre incluído.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="29"/>
+        <location filename="../qml/PresetContents.qml" line="51"/>
         <source>Abas e mixer de áudio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="30"/>
+        <location filename="../qml/PresetContents.qml" line="52"/>
         <source>Abas de inputs e canais do mixer. Sempre incluído.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="39"/>
+        <location filename="../qml/PresetContents.qml" line="59"/>
         <source>Transmissão e destinos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="46"/>
+        <location filename="../qml/PresetContents.qml" line="60"/>
+        <source>Destinos, qualidade, encoder e áudio. Desligado, quem abrir o preset começa sem destinos.</source>
+        <translation>Destinations, quality, encoder and audio. Off, whoever opens the preset starts with no destinations.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="67"/>
         <source>Atalhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetContents.qml" line="53"/>
+        <location filename="../qml/PresetContents.qml" line="68"/>
+        <source>Atalhos marcados como só deste preset. Os gerais ficam neste computador.</source>
+        <translation>Shortcuts marked as only for this preset. General ones stay on this computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="75"/>
         <source>Layout do multiview</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="76"/>
+        <source>Layout e quadros do multiview e as saídas externas (telão, NDI).</source>
+        <translation>Multiview layout and tiles, and the external outputs (projector screen, NDI).</translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetContents.qml" line="87"/>
+        <source>As chaves de transmissão não vão no preset: ficam guardadas no cofre deste computador.</source>
+        <translation>Stream keys are not stored in the preset: they stay in this computer&apos;s keychain.</translation>
     </message>
 </context>
 <context>
@@ -6466,90 +6660,98 @@
     </message>
 </context>
 <context>
+    <name>PresetPartNotice</name>
+    <message>
+        <location filename="../qml/PresetPartNotice.qml" line="40"/>
+        <source>Incluir no preset</source>
+        <translation>Include in the preset</translation>
+    </message>
+</context>
+<context>
     <name>PresetSaveDialog</name>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="60"/>
-        <location filename="../qml/PresetSaveDialog.qml" line="129"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="62"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="131"/>
         <source>Pasta do preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="66"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="68"/>
         <source>Salvar preset como</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="69"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="71"/>
         <source>Preset do Take (*.take)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="84"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="86"/>
         <source>Salvar preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="85"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="87"/>
         <source>Guarda inputs, abas e configurações para usar no próximo evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="111"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="113"/>
         <source>Nome do preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="117"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="119"/>
         <source>Pasta</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="119"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="121"/>
         <source>Já existe um preset com esse nome nesta pasta. Salvar vai substituí-lo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="133"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="135"/>
         <source>Escolher…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="141"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="143"/>
         <source>Descrição (opcional)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="145"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="147"/>
         <source>Ex.: 3 câmeras, transmite no YouTube</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="160"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="165"/>
         <source>Salvar automaticamente a cada 5 min</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="161"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="166"/>
         <source>Se o computador desligar no meio do evento, você perde no máximo 5 minutos de ajustes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="186"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="191"/>
         <source>%1 (pasta com mídias)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="195"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="200"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="200"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="205"/>
         <source>Salvar como…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PresetSaveDialog.qml" line="206"/>
+        <location filename="../qml/PresetSaveDialog.qml" line="211"/>
         <source>Salvar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6758,17 +6960,17 @@
 <context>
     <name>ProjectSerializer</name>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="192"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="199"/>
         <source>O input &quot;%1&quot; é de um tipo que este Take não conhece e ficou de fora.</source>
         <translation>The input &quot;%1&quot; is of a type this Take does not know and was left out.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="236"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="276"/>
         <source>Este arquivo não é um preset do Take.</source>
         <translation>This file is not a Take preset.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="240"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="280"/>
         <source>Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.</source>
         <translation>This preset was saved by a newer version of Take. Update Take to open it.</translation>
     </message>
@@ -7844,7 +8046,7 @@
     <message>
         <location filename="../qml/SettingsDialog.qml" line="101"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
     <message>
         <location filename="../qml/SettingsDialog.qml" line="170"/>
@@ -8262,22 +8464,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="64"/>
+        <location filename="../qml/ShortcutsPage.qml" line="70"/>
         <source>Buscar atalho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="67"/>
+        <location filename="../qml/ShortcutsPage.qml" line="73"/>
         <source>1 atalho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="68"/>
+        <location filename="../qml/ShortcutsPage.qml" line="74"/>
         <source>%1 atalhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="74"/>
+        <location filename="../qml/ShortcutsPage.qml" line="80"/>
         <source>+ Novo atalho</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8287,47 +8489,52 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="61"/>
+        <location filename="../qml/ShortcutsPage.qml" line="51"/>
+        <source>Este preset não guarda os atalhos: os marcados como só deste preset não vão para o arquivo ao salvar.</source>
+        <translation>This preset does not keep shortcuts: the ones marked as only for this preset are not saved to the file.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ShortcutsPage.qml" line="67"/>
         <source>Buscar tecla, pad ou função</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="92"/>
+        <location filename="../qml/ShortcutsPage.qml" line="98"/>
         <source>FUNÇÃO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="92"/>
+        <location filename="../qml/ShortcutsPage.qml" line="98"/>
         <source>TECLA OU CONTROLE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="93"/>
+        <location filename="../qml/ShortcutsPage.qml" line="99"/>
         <source>INPUT ALVO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="93"/>
+        <location filename="../qml/ShortcutsPage.qml" line="99"/>
         <source>VALE EM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="125"/>
+        <location filename="../qml/ShortcutsPage.qml" line="131"/>
         <source>Nenhum atalho para “%1”. Use “+ Novo atalho” para criar um.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="126"/>
+        <location filename="../qml/ShortcutsPage.qml" line="132"/>
         <source>Nenhum atalho ainda. Use “+ Novo atalho” para criar um.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="141"/>
+        <location filename="../qml/ShortcutsPage.qml" line="147"/>
         <source>Restaurar padrões</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsPage.qml" line="147"/>
+        <location filename="../qml/ShortcutsPage.qml" line="153"/>
         <source>Volta os atalhos gerais aos de fábrica. Os do preset ficam como estão.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8435,6 +8642,24 @@
         <location filename="../qml/SlidesForm.qml" line="48"/>
         <source>Escolher…</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SmartTabs</name>
+    <message>
+        <location filename="../src/core/SmartTabs.cpp" line="76"/>
+        <source>Câmeras</source>
+        <translation>Cameras</translation>
+    </message>
+    <message>
+        <location filename="../src/core/SmartTabs.cpp" line="77"/>
+        <source>Mídia</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <location filename="../src/core/SmartTabs.cpp" line="78"/>
+        <source>Igreja</source>
+        <translation>Church</translation>
     </message>
 </context>
 <context>
@@ -8652,119 +8877,124 @@
 <context>
     <name>StreamDestinationCard</name>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="43"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="45"/>
         <source>Destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="62"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="64"/>
         <source>Ligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="62"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="64"/>
         <source>Desligado</source>
         <translation type="unfinished">Off</translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="76"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="78"/>
         <source>Remover destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="95"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="97"/>
         <source>Serviço</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="98"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="100"/>
         <source>YouTube</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="99"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="101"/>
         <source>Facebook Live (RTMPS)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="100"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="102"/>
         <source>RTMP personalizado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="102"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="104"/>
         <source>Serviço do destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="109"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="111"/>
         <source>URL do servidor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="110"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="112"/>
         <source>Começa com rtmp:// ou rtmps://. O site da sua plataforma informa.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="111"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="113"/>
         <source>Fixa para este serviço.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="151"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="153"/>
         <source>Encoder de vídeo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="154"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="156"/>
         <source>Hardware · Apple VideoToolbox (recomendado)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="155"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="157"/>
         <source>Software · x264 (usa mais CPU)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="157"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="159"/>
         <source>Encoder do destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="164"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="166"/>
         <source>Áudio</source>
         <translation type="unfinished">Audio</translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="167"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="169"/>
         <source>AAC · 128 kbps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="168"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="170"/>
         <source>AAC · 160 kbps (padrão)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="169"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="171"/>
         <source>AAC · 256 kbps (louvor com banda)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="171"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="173"/>
         <source>Áudio do destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="184"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="193"/>
         <source>Pronto para transmitir.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="194"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="216"/>
         <source>Testar conexão</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamDestinationCard.qml" line="218"/>
+        <source>Testar a conexão do destino %1</source>
+        <translation>Test the connection of destination %1</translation>
     </message>
 </context>
 <context>
@@ -9306,27 +9536,32 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPage.qml" line="57"/>
+        <location filename="../qml/StreamingPage.qml" line="38"/>
+        <source>Este preset não guarda a transmissão: os destinos e ajustes desta tela não vão para o arquivo ao salvar.</source>
+        <translation>This preset does not keep streaming: the destinations and settings on this screen are not saved to the file.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingPage.qml" line="63"/>
         <source>Comportamento</source>
         <translation type="unfinished">Behavior</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPage.qml" line="61"/>
+        <location filename="../qml/StreamingPage.qml" line="67"/>
         <source>Reconexão automática</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPage.qml" line="62"/>
+        <location filename="../qml/StreamingPage.qml" line="68"/>
         <source>Se a internet cair, tenta de novo a cada 5 s por até 10 min.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPage.qml" line="68"/>
+        <location filename="../qml/StreamingPage.qml" line="74"/>
         <source>Iniciar gravação junto com a transmissão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPage.qml" line="69"/>
+        <location filename="../qml/StreamingPage.qml" line="75"/>
         <source>Garante uma cópia da transmissão no computador, mesmo se a internet falhar.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9344,27 +9579,32 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingUsage.qml" line="49"/>
+        <location filename="../qml/StreamingUsage.qml" line="53"/>
         <source>Testar velocidade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingUsage.qml" line="56"/>
+        <location filename="../qml/StreamingUsage.qml" line="55"/>
+        <source>Indisponível: medir o upload exige transmitir de verdade. Use Testar conexão em cada destino; a taxa real aparece na barra do rodapé ao transmitir.</source>
+        <translation>Unavailable: measuring upload requires actually streaming. Use Test connection on each destination; the real rate shows in the footer bar while streaming.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamingUsage.qml" line="61"/>
         <source>Nenhum destino ativo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingUsage.qml" line="57"/>
+        <location filename="../qml/StreamingUsage.qml" line="62"/>
         <source>1 destino ativo · %1 Mbps de upload</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingUsage.qml" line="58"/>
+        <location filename="../qml/StreamingUsage.qml" line="63"/>
         <source>%1 destinos ativos · %2 Mbps de upload</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamingUsage.qml" line="67"/>
+        <location filename="../qml/StreamingUsage.qml" line="72"/>
         <source>A internet da igreja precisa de pelo menos %1 Mbps de upload livres para isso.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9485,8 +9725,8 @@
     </message>
     <message>
         <location filename="../qml/TabsList.qml" line="63"/>
-        <source>Agrupar automaticamente por tipo de input. Aparecem depois das suas abas.</source>
-        <translation type="unfinished"></translation>
+        <source>Agrupar automaticamente por tipo (Câmeras, Mídia, Igreja). Aparecem depois das suas abas.</source>
+        <translation>Group automatically by type (Cameras, Media, Church). They appear after your tabs.</translation>
     </message>
     <message>
         <location filename="../qml/TabsList.qml" line="79"/>
@@ -10224,14 +10464,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoProcessingCard.qml" line="95"/>
+        <location filename="../qml/VideoProcessingCard.qml" line="97"/>
         <source>Modo de baixa latência</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoProcessingCard.qml" line="96"/>
-        <source>Reduz o atraso das câmeras em ~1 quadro; usa mais GPU</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/VideoProcessingCard.qml" line="98"/>
+        <source>Sempre ligado: as câmeras já vão para a tela sem buffer, com o menor atraso possível.</source>
+        <translation>Always on: cameras already go to the screen without a buffer, with the lowest possible delay.</translation>
     </message>
 </context>
 <context>
@@ -10338,45 +10578,64 @@
     </message>
     <message>
         <location filename="../qml/VideoSettingsPage.qml" line="109"/>
+        <source>O replay está ligado: trocar o formato ou a cor recomeça o replay, e o trecho já guardado se perde.</source>
+        <translation>Replay is on: changing the format or color restarts the replay, and the part already stored is lost.</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoSettingsPage.qml" line="115"/>
         <source>4K quadruplica o trabalho da GPU e o espaço em disco. O YouTube aceita, mas a maioria das igrejas não tem internet para transmitir em 4K.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="120"/>
-        <location filename="../qml/VideoSettingsPage.qml" line="130"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="126"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="136"/>
         <source>Taxa de quadros exata</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="121"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="127"/>
         <source>Use a mesma das suas câmeras.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="143"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="145"/>
         <source>Na dúvida, deixe Rec. 709.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="147"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="149"/>
         <source>Rec. 709 (padrão HD)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="159"/>
-        <location filename="../qml/VideoSettingsPage.qml" line="166"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="150"/>
+        <source>Rec. 601 (vídeo antigo SD)</source>
+        <translation>Rec. 601 (old SD video)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoSettingsPage.qml" line="151"/>
+        <source>Rec. 2100 PQ (HDR)</source>
+        <translation>Rec. 2100 PQ (HDR)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoSettingsPage.qml" line="158"/>
         <source>Faixa de cor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="160"/>
-        <source>Pretos acinzentados? Troque aqui.</source>
+        <location filename="../qml/VideoSettingsPage.qml" line="161"/>
+        <source>Vale para a gravação e a transmissão; o telão não muda.</source>
+        <translation>Applies to recording and streaming; the projector screen does not change.</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoSettingsPage.qml" line="163"/>
+        <source>Limitada (TV e YouTube)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/VideoSettingsPage.qml" line="164"/>
-        <source>Limitada (TV e YouTube)</source>
-        <translation type="unfinished"></translation>
+        <source>Completa (0–255, edição no computador)</source>
+        <translation>Full (0–255, editing on a computer)</translation>
     </message>
     <message>
         <location filename="../qml/VideoSettingsPage.qml" line="195"/>
@@ -10389,8 +10648,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/VideoSettingsPage.qml" line="142"/>
-        <location filename="../qml/VideoSettingsPage.qml" line="149"/>
+        <location filename="../qml/VideoSettingsPage.qml" line="144"/>
         <source>Espaço de cor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10445,7 +10703,7 @@
     <message>
         <location filename="../qml/WebhookDeliveriesCard.qml" line="47"/>
         <source>%1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 · %2</translation>
     </message>
     <message>
         <location filename="../qml/WebhookDeliveriesCard.qml" line="56"/>
@@ -11971,7 +12229,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="122"/>
+        <location filename="../src/main.cpp" line="123"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12151,12 +12409,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="413"/>
+        <location filename="../src/engine/Engine.h" line="415"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="426"/>
+        <location filename="../src/engine/Engine.h" line="428"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12164,13 +12422,13 @@
 <context>
     <name>take::ExternalPlugin</name>
     <message>
-        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="101"/>
-        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="113"/>
+        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="102"/>
+        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="114"/>
         <source>Plugin parado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="119"/>
+        <location filename="../src/plugins/external/ExternalPlugin.cpp" line="120"/>
         <source>Plugin reiniciando</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12321,7 +12579,7 @@
 <context>
     <name>take::MediaPackController</name>
     <message>
-        <location filename="../src/controllers/MediaPackController.cpp" line="63"/>
+        <location filename="../src/controllers/MediaPackController.cpp" line="64"/>
         <source>Não há espaço para empacotar as mídias: faltam %1 no disco de destino.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12444,18 +12702,18 @@
 <context>
     <name>take::PluginChannel</name>
     <message>
-        <location filename="../src/plugins/external/PluginChannel.cpp" line="35"/>
+        <location filename="../src/plugins/external/PluginChannel.cpp" line="42"/>
         <source>O plugin não se apresentou a tempo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/plugins/external/PluginChannel.cpp" line="61"/>
+        <location filename="../src/plugins/external/PluginChannel.cpp" line="70"/>
         <source>O plugin fechou o canal antes de se apresentar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/plugins/external/PluginChannel.cpp" line="72"/>
-        <location filename="../src/plugins/external/PluginChannel.cpp" line="77"/>
+        <location filename="../src/plugins/external/PluginChannel.cpp" line="82"/>
+        <location filename="../src/plugins/external/PluginChannel.cpp" line="87"/>
         <source>O plugin mandou uma apresentação inválida.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12669,45 +12927,93 @@
 <context>
     <name>take::SimulatedEngine</name>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="51"/>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="57"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="72"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="78"/>
         <source>Simulado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="109"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="130"/>
         <source>Câmera simulada 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="110"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="131"/>
         <source>Câmera simulada 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="112"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="133"/>
         <source>Tela simulada (1920×1080)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="120"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="141"/>
         <source>Alto-falantes simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="121"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="142"/>
         <source>Fones simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="212"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="233"/>
         <source>o input foi apagado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="272"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="298"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>take::StreamConnectionTest</name>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="32"/>
+        <source>Conectando ao servidor…</source>
+        <translation>Connecting to the server…</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="109"/>
+        <source>Servidor respondeu em %1 ms. A chave só é conferida ao transmitir.</source>
+        <translation>Server answered in %1 ms. The key is only checked when streaming.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="111"/>
+        <source>Informe a URL do servidor, começando com rtmp:// ou rtmps://.</source>
+        <translation>Enter the server URL, starting with rtmp:// or rtmps://.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="112"/>
+        <source>Servidor não encontrado. Confira o endereço e a internet.</source>
+        <translation>Server not found. Check the address and the internet.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="113"/>
+        <source>O servidor recusou a conexão. Confira o endereço e a porta.</source>
+        <translation>The server refused the connection. Check the address and the port.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="114"/>
+        <source>Não deu para chegar ao servidor. Confira a internet.</source>
+        <translation>Could not reach the server. Check the internet.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="115"/>
+        <source>A conexão segura (RTMPS) com o servidor falhou.</source>
+        <translation>The secure connection (RTMPS) to the server failed.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="116"/>
+        <source>Algo respondeu nesse endereço, mas não é um servidor RTMP.</source>
+        <translation>Something answered at this address, but it is not an RTMP server.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/StreamConnectionTest.cpp" line="118"/>
+        <source>O servidor não respondeu em %1 s.</source>
+        <translation>The server did not answer within %1 s.</translation>
     </message>
 </context>
 <context>

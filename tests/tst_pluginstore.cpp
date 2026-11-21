@@ -76,8 +76,8 @@ private:
         const PluginPackage package = PluginPackage::open(path, f->controller->installation().verifier());
         const QByteArray signature = signer ? signer->signer().sign(package.digest()) : QByteArrayLiteral("x");
         m_release = {{QStringLiteral("version"), version},
-                     {QStringLiteral("apiMin"), 1},
-                     {QStringLiteral("apiMax"), 1},
+                     {QStringLiteral("apiMin"), plugin::ApiVersion},
+                     {QStringLiteral("apiMax"), plugin::ApiVersion},
                      {QStringLiteral("size"), bytes.size()},
                      {QStringLiteral("sha256"), sha256Hex(bytes)},
                      {QStringLiteral("url"), QStringLiteral("/packages/exemplo.takeplugin")},

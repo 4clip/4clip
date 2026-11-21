@@ -19,6 +19,16 @@ namespace take {
 
 class TrainingMode;
 
+// "Salvar como": arquivo, nome, descrição e as partes opcionais escolhidas no diálogo. As partes
+// só passam a valer para o preset aberto (e os próximos salvamentos) se o arquivo foi gravado.
+struct PresetSaveTarget
+{
+    QString path;
+    QString name;
+    QString description;
+    PresetParts parts;
+};
+
 // Presets (.take): salvar, abrir, recentes, modelos, abrir ao iniciar e salvamento
 // automático. Não conhece modelos nem motor: recebe três funções do App para ler o
 // projeto atual, abrir um projeto e trocar o nome dele (sem recarregar o motor).
@@ -43,8 +53,9 @@ class PresetsController : public QObject
     Q_PROPERTY(QVariantMap startupPreset READ startupPreset NOTIFY startupPresetChanged)
     // Partes opcionais que o preset aberto guarda (PresetParts::names: "streaming", "shortcuts",
     // "outputs"). Vêm do .take ao abrir (modelo novo: todas) e valem para todo salvamento dele,
-    // o automático incluso. O diálogo Salvar preset troca só na hora de salvar.
-    Q_PROPERTY(QStringList parts READ parts WRITE setParts NOTIFY partsChanged)
+    // o automático incluso. Só mudam com um "Salvar como" que gravou (saveAs com as partes) ou
+    // com includePart; um salvamento que falha, é recusado ou cancelado não mexe nelas.
+    Q_PROPERTY(QStringList parts READ parts NOTIFY partsChanged)
 
 public:
     static constexpr int AutosaveIntervalMs = 5 * 60 * 1000;
@@ -65,7 +76,9 @@ public:
     void setAutosave(bool on);
     QString defaultFolder() const;
     QStringList parts() const { return m_parts.names(); }
-    void setParts(const QStringList &names);
+    // "Incluir no preset" das telas Transmissão, Atalhos e Saídas: a parte passa a ir no
+    // preset aberto a partir do próximo salvamento (o automático incluso).
+    Q_INVOKABLE void includePart(const QString &name);
 
     // Abre o preset marcado para abrir ao iniciar. false se não há (ou não abriu).
     bool openAtStartup();
@@ -79,13 +92,16 @@ public:
 
     // Salva no arquivo atual; false se o preset ainda não tem arquivo (use saveAs).
     Q_INVOKABLE bool save();
-    Q_INVOKABLE bool saveAs(const QString &path, const QString &name, const QString &description);
+    // Salvar como, com as partes do preset aberto.
+    bool saveAs(const QString &path, const QString &name, const QString &description);
+    // Salvar como do diálogo, com as partes escolhidas nele (nomes de PresetParts).
+    Q_INVOKABLE bool saveAs(const QString &path, const QString &name, const QString &description,
+                            const QStringList &parts);
     // Salvar como, com as mídias já copiadas (MediaPackController): `packed` leva cada caminho
     // original ao empacotado. Vale também para os próximos salvamentos (o automático incluso)
     // neste mesmo arquivo, até abrir outro: eles guardam os caminhos empacotados sem copiar
     // nada. Um "Salvar como" para outro arquivo grava os caminhos originais.
-    bool saveAsPacked(const QString &path, const QString &name, const QString &description,
-                      const QHash<QString, QString> &packed);
+    bool saveAsPacked(const PresetSaveTarget &target, const QHash<QString, QString> &packed);
     Q_INVOKABLE bool openPreset(const QString &path);
     Q_INVOKABLE void newFromTemplate(const QString &key);
     // Abre um projeto montado fora daqui (o de treino do tour) ou devolve o que estava aberto
@@ -131,6 +147,9 @@ signals:
 private:
     enum class SaveOrigin { Operator, Autosave };
 
+    bool saveTo(const PresetSaveTarget &target);
+    // O projeto aberto com as partes deste preset (o snapshot do App não as conhece).
+    Project snapshot() const;
     bool write(const QString &path, const Project &project, SaveOrigin origin = SaveOrigin::Operator);
     void setCurrentPath(const QString &path);
     void setPresetParts(const PresetParts &parts);

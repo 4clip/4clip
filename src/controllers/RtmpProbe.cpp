@@ -124,10 +124,14 @@ void RtmpProbe::finish(Outcome outcome)
     m_timeout.stop();
     const Result result{outcome, int(m_clock.elapsed())};
     // Deu certo: sai devagar (o C2 ainda está saindo). Senão, corta.
-    if (outcome == Outcome::Reachable)
+    // flush(): quem ouve o finished costuma apagar o probe com deleteLater, e o socket apagado
+    // descarta o que ainda estava no buffer.
+    if (outcome == Outcome::Reachable) {
+        m_socket.flush();
         m_socket.disconnectFromHost();
-    else
+    } else {
         m_socket.abort();
+    }
     emit finished(result);
 }
 

@@ -59,8 +59,8 @@ private:
         file.write(bytes);
         return path;
     }
-    QString preset() const { return dir->filePath(QStringLiteral("Presets/Culto.take")); }
-    QString packed(const QString &name) const { return dir->filePath(QStringLiteral("Presets/Culto - mídias/") + name); }
+    QString preset() const { return dir->filePath(QStringLiteral("Presets/Evento.take")); }
+    QString packed(const QString &name) const { return dir->filePath(QStringLiteral("Presets/Evento - mídias/") + name); }
 
     static void setModified(const QString &path, const QDateTime &when)
     {
@@ -90,7 +90,7 @@ private:
     bool packAndWait()
     {
         QSignalSpy finished(pack.get(), &MediaPackController::finished);
-        if (!pack->saveAs(preset(), QStringLiteral("Culto"), {}))
+        if (!pack->saveAs(preset(), QStringLiteral("Evento"), {}, PresetParts{}.names()))
             return false;
         return finished.wait(5000) && finished.first().first().toBool();
     }
@@ -101,7 +101,7 @@ private slots:
         dir = std::make_unique<QTemporaryDir>();
         settings = std::make_unique<QSettings>(dir->filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
         current = Project{};
-        current.name = QStringLiteral("Culto");
+        current.name = QStringLiteral("Evento");
         freeBytes = qint64(1) << 40;
         makeControllers();
     }
@@ -122,7 +122,7 @@ private slots:
                                   fileInput(4, dir->filePath(QStringLiteral("sumiu.mp4")))};
 
         const MediaPackPlan plan = MediaPackPlan::make(inputs, preset());
-        QCOMPARE(plan.folder, dir->filePath(QStringLiteral("Presets/Culto - mídias")));
+        QCOMPARE(plan.folder, dir->filePath(QStringLiteral("Presets/Evento - mídias")));
         QCOMPARE(plan.files.size(), 2);
         QCOMPARE(plan.files.at(0).target, packed(QStringLiteral("abertura.mp4")));
         QCOMPARE(plan.files.at(1).target, packed(QStringLiteral("abertura (2).mp4")));
@@ -132,7 +132,7 @@ private slots:
 
     void planKeepsAlreadyPackedFilesAndTheirNames()
     {
-        const QString inside = touch(QStringLiteral("Presets/Culto - mídias/abertura.mp4"));
+        const QString inside = touch(QStringLiteral("Presets/Evento - mídias/abertura.mp4"));
         const QString outside = touch(QStringLiteral("fora/abertura.mp4"));
         const MediaPackPlan plan = MediaPackPlan::make({fileInput(1, outside), fileInput(2, inside)}, preset());
         QCOMPARE(plan.files.at(0).target, packed(QStringLiteral("abertura (2).mp4")));
@@ -165,8 +165,8 @@ private slots:
         const QString logo = touch(QStringLiteral("fora/logo.png"), QByteArrayLiteral("novo"));
         const QString first = touch(QStringLiteral("um/abertura.mp4"), QByteArrayLiteral("um"));
         const QString second = touch(QStringLiteral("dois/abertura.mp4"), QByteArrayLiteral("dois"));
-        touch(QStringLiteral("Presets/Culto - mídias/logo.png"), QByteArrayLiteral("ÚNICA CÓPIA DO LOGO ANTIGO"));
-        touch(QStringLiteral("Presets/Culto - mídias/abertura (2).mp4"), QByteArrayLiteral("outro"));
+        touch(QStringLiteral("Presets/Evento - mídias/logo.png"), QByteArrayLiteral("ÚNICA CÓPIA DO LOGO ANTIGO"));
+        touch(QStringLiteral("Presets/Evento - mídias/abertura (2).mp4"), QByteArrayLiteral("outro"));
         const MediaPackPlan plan =
             MediaPackPlan::make({fileInput(1, logo), fileInput(2, first), fileInput(3, second)}, preset());
         QCOMPARE(plan.files.at(0).target, packed(QStringLiteral("logo (2).png")));
@@ -220,7 +220,7 @@ private slots:
     {
         const QDateTime odd = QDateTime::fromSecsSinceEpoch(1'700'000'001);
         const QString source = touch(QStringLiteral("fora/a.mp4"));
-        const QString copy = touch(QStringLiteral("Presets/Culto - mídias/a.mp4"));
+        const QString copy = touch(QStringLiteral("Presets/Evento - mídias/a.mp4"));
         setModified(source, odd);
         setModified(copy, odd.addSecs(-1));
         QVERIFY((PackedFile{source, copy, QFileInfo(source).size()}.isUpToDate()));
@@ -265,7 +265,7 @@ private slots:
         QCOMPARE(info.value(QStringLiteral("files")).toInt(), 1);
         QCOMPARE(info.value(QStringLiteral("missing")).toInt(), 1);
         QCOMPARE(info.value(QStringLiteral("enoughSpace")).toBool(), false);
-        QCOMPARE(info.value(QStringLiteral("folderName")).toString(), QStringLiteral("Culto - mídias"));
+        QCOMPARE(info.value(QStringLiteral("folderName")).toString(), QStringLiteral("Evento - mídias"));
     }
 
     void notEnoughSpaceIsRefusedBeforeCopying()
@@ -273,7 +273,7 @@ private slots:
         current.inputs = {fileInput(1, touch(QStringLiteral("fora/a.mp4"), QByteArray(100, 'a')))};
         freeBytes = 10;
         QSignalSpy failed(pack.get(), &MediaPackController::failed);
-        QVERIFY(!pack->saveAs(preset(), QStringLiteral("Culto"), {}));
+        QVERIFY(!pack->saveAs(preset(), QStringLiteral("Evento"), {}, PresetParts{}.names()));
         QCOMPARE(failed.size(), 1);
         QVERIFY(!pack->busy());
         QVERIFY(!QFileInfo::exists(preset()));
@@ -290,7 +290,7 @@ private slots:
         QVERIFY(!pack->busy());
         QCOMPARE(pack->progress(), 1.0);
 
-        QVERIFY(read(preset()).contains("\"file\": \"Culto - mídias/abertura.mp4\""));
+        QVERIFY(read(preset()).contains("\"file\": \"Evento - mídias/abertura.mp4\""));
         Project loaded;
         QString error;
         QVERIFY(PresetFiles::load(preset(), &loaded, &error));
@@ -305,7 +305,7 @@ private slots:
         QFile::remove(packed(QStringLiteral("abertura.mp4"))); // se copiasse de novo, voltaria
 
         QVERIFY(presets->save()); // o mesmo caminho do salvamento automático
-        QVERIFY(read(preset()).contains("\"file\": \"Culto - mídias/abertura.mp4\""));
+        QVERIFY(read(preset()).contains("\"file\": \"Evento - mídias/abertura.mp4\""));
         QVERIFY(!QFileInfo::exists(packed(QStringLiteral("abertura.mp4"))));
     }
 
@@ -317,13 +317,13 @@ private slots:
         QVERIFY(packAndWait());
         const QString other = dir->filePath(QStringLiteral("Documentos/Outro.take"));
         QVERIFY(presets->saveAs(other, QStringLiteral("Outro"), {}));
-        QVERIFY(!read(other).contains("Culto - mídias"));
+        QVERIFY(!read(other).contains("Evento - mídias"));
         Project loaded;
         QString error;
         QVERIFY(PresetFiles::load(other, &loaded, &error));
         QCOMPARE(fileOf(loaded.inputs.first()), source);
         QVERIFY(presets->save()); // o automático, agora no Outro.take
-        QVERIFY(!read(other).contains("Culto - mídias"));
+        QVERIFY(!read(other).contains("Evento - mídias"));
     }
 
     void openingAnotherPresetForgetsPackedPaths()
@@ -335,17 +335,18 @@ private slots:
 
         current.inputs = {fileInput(1, source)}; // o projeto voltou a usar o original
         QVERIFY(presets->save());
-        QVERIFY(!read(preset()).contains("Culto - mídias"));
+        QVERIFY(!read(preset()).contains("Evento - mídias"));
     }
 
     void cancellingKeepsTheTakeUntouched()
     {
         current.inputs = {fileInput(1, touch(QStringLiteral("fora/grande.mp4"), QByteArray(MediaCopier::ChunkBytes * 8, 'g')))};
         QSignalSpy finished(pack.get(), &MediaPackController::finished);
-        QVERIFY(pack->saveAs(preset(), QStringLiteral("Culto"), {}));
+        QVERIFY(pack->saveAs(preset(), QStringLiteral("Evento"), {}, {QStringLiteral("outputs")}));
         pack->cancel();
         QVERIFY(finished.wait(5000));
         QCOMPARE(finished.first().first().toBool(), false);
+        QCOMPARE(presets->parts(), PresetParts{}.names()); // cancelar não troca as partes
         QVERIFY(!QFileInfo::exists(preset()));
         QVERIFY(!QFileInfo::exists(packed(QStringLiteral("grande.mp4"))));
         QVERIFY(!QFileInfo::exists(packed(QStringLiteral("grande.mp4.part"))));
@@ -355,8 +356,8 @@ private slots:
     {
         current.inputs = {fileInput(1, touch(QStringLiteral("fora/grande.mp4"), QByteArray(MediaCopier::ChunkBytes * 4, 'g')))};
         QSignalSpy finished(pack.get(), &MediaPackController::finished);
-        QVERIFY(pack->saveAs(preset(), QStringLiteral("Culto"), {}));
-        QVERIFY(!pack->saveAs(preset(), QStringLiteral("Culto"), {}));
+        QVERIFY(pack->saveAs(preset(), QStringLiteral("Evento"), {}, PresetParts{}.names()));
+        QVERIFY(!pack->saveAs(preset(), QStringLiteral("Evento"), {}, PresetParts{}.names()));
         QVERIFY(finished.wait(5000));
     }
 };

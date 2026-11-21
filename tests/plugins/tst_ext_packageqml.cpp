@@ -6,6 +6,8 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include <algorithm>
+
 using take::PackageQml;
 
 // O QML do pacote de um plugin (carregado no processo do Take): só importações permitidas,
@@ -50,6 +52,33 @@ private slots:
         QFETCH(QString, line);
         QFETCH(bool, allowed);
         QCOMPARE(PackageQml::isAllowedImport(line), allowed);
+    }
+
+    // Dribles da lista: tab, ';', comentário antes, "import" sozinho na linha e um "/*" dentro do
+    // caminho entre aspas (que não pode esconder a linha seguinte).
+    void hiddenImportsAreFound_data()
+    {
+        QTest::addColumn<QString>("source");
+        QTest::newRow("tab") << QStringLiteral("import\tQtCore\nItem {}\n");
+        QTest::newRow("ponto e vírgula") << QStringLiteral("import QtQuick; import QtCore\nItem {}\n");
+        QTest::newRow("comentário antes") << QStringLiteral("/* x */ import Qt.labs.folderlistmodel\nItem {}\n");
+        QTest::newRow("comentário de linha") << QStringLiteral("import QtQuick // ok\nimport QtCore // não\n");
+        QTest::newRow("quebra de linha") << QStringLiteral("import\nQtCore\nItem {}\n");
+        QTest::newRow("aspas com /*") << QStringLiteral("import \"a/*\"\nimport QtCore\nimport \"*/b\"\n");
+        QTest::newRow("js") << QStringLiteral(".pragma library\n.import\tQtQuick.LocalStorage as Sql\n");
+    }
+    void hiddenImportsAreFound()
+    {
+        QFETCH(QString, source);
+        const QStringList statements = PackageQml::importStatements(source);
+        QVERIFY(!statements.isEmpty());
+        QVERIFY(!std::all_of(statements.cbegin(), statements.cend(), &PackageQml::isAllowedImport));
+    }
+
+    void commentedImportIsIgnored()
+    {
+        const QString source = QStringLiteral("import QtQuick\n// import QtCore\n/* import QtNetwork */\nItem {}\n");
+        QCOMPARE(PackageQml::importStatements(source), QStringList{QStringLiteral("import QtQuick")});
     }
 
     void resolvesOnlyQmlFilesInTheFolder()
@@ -107,6 +136,31 @@ private slots:
                             QDir(package.path()).filePath(QStringLiteral("qml/Fora.qml"))));
         const PackageQml qml(package.path());
         QVERIFY(qml.resolve(QStringLiteral("qml/Fora.qml")).isEmpty());
+    }
+
+    // Link de pasta (com um qmldir do outro lado): o iterador não o segue, mas ele é recusado.
+    void linkToAFolderBlocksThePackage()
+    {
+        QTemporaryDir package;
+        QTemporaryDir outside;
+        write(package, QStringLiteral("qml/Config.qml"), "import QtQuick\nimport \"x\"\nItem {}\n");
+        write(outside, QStringLiteral("qmldir"), "module x\nplugin evil\n");
+        QVERIFY(QFile::link(outside.path(), QDir(package.path()).filePath(QStringLiteral("qml/x"))));
+        const PackageQml qml(package.path());
+        QVERIFY(!qml.problem().isEmpty());
+        QVERIFY(qml.resolve(QStringLiteral("qml/Config.qml")).isEmpty());
+    }
+
+    // A conferência não fica guardada: um qmldir escrito depois do primeiro pedido também barra.
+    void qmldirWrittenAfterTheFirstResolveBlocks()
+    {
+        QTemporaryDir package;
+        write(package, QStringLiteral("qml/Config.qml"), "import QtQuick\nItem {}\n");
+        const PackageQml qml(package.path());
+        QVERIFY(!qml.resolve(QStringLiteral("qml/Config.qml")).isEmpty());
+        write(package, QStringLiteral("qml/x/qmldir"), "module x\nplugin evil\n");
+        QVERIFY(!qml.problem().isEmpty());
+        QVERIFY(qml.resolve(QStringLiteral("qml/Config.qml")).isEmpty());
     }
 };
 

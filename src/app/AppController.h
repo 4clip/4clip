@@ -48,6 +48,7 @@ class OutputHealth;
 class OverlayController;
 class ProgramLoudness;
 class ColorPickerController;
+class CurrentTabController;
 class PlaylistController;
 class RundownController;
 class SmartTabModel;
@@ -341,7 +342,7 @@ public:
     void showNotice(const QString &message);
     Q_INVOKABLE void dismissNotice();
 
-    QString currentGroup() const { return m_currentGroup; }
+    QString currentGroup() const;
     QString currentUserGroup() const;
     void setCurrentGroup(const QString &groupKey);
     QString searchText() const { return m_searchText; }
@@ -415,6 +416,7 @@ private:
     RundownController *m_rundown = nullptr;
     PlaylistController *m_playlist = nullptr;
     SmartTabModel *m_smartTabs = nullptr;
+    CurrentTabController *m_currentTab = nullptr;
     ColorPickerController *m_colorPicker = nullptr;
     StreamConnectionTest *m_streamTest = nullptr;
     WorkspaceController *m_workspace = nullptr;
@@ -451,7 +453,6 @@ private:
 
     QString m_projectName;
     QString m_projectDescription;
-    QString m_currentGroup;
     QString m_searchText;
     QString m_lastError;
     QString m_notice;

@@ -55,6 +55,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ GroupsController             abas de inputs (criar, renomear, cor, ordem, membros)
    ├─ SmartTabModel                abas inteligentes por tipo (SmartTabs: Câmeras, Mídia, Igreja),
    │                               ligadas no preset, depois das abas do operador
+   ├─ CurrentTabController         a aba aberta na grade (App.currentGroup); volta para "Todos"
+   │                               quando ela some (apagada, abas inteligentes sem input)
    ├─ OutputHealth                 saúde ao vivo: taxa, quadros perdidos, nível, relógio
    ├─ ProgramLoudness              LUFS do program (EBU R128) e faixa para o operador
    ├─ MediaController              tocar/pausar, ir a um ponto, item anterior/próximo, repetir
@@ -167,7 +169,9 @@ A `Playlist` fica no `Project` (`playlist` no `.take`): itens `{input, durationM
 Quick Play) e "Repetir". O `PlaylistController` toca: o tempo de cada item conta desde o começo
 da transição dele; item cujo input já está no program só conta o tempo; se o operador está no
 meio de uma transição na hora da troca, a Playlist espera ela acabar; input apagado sai da lista
-e a lista vazia para. A grade continua livre: um corte do operador não para a Playlist. O painel
+e a lista vazia para. Tirar da lista o item que está no ar deixa `currentIndex` em -1 (nenhuma
+linha acesa: o que está no ar não é mais item da lista) e, no fim do tempo, entra o que vinha
+depois dele. A grade continua livre: um corte do operador não para a Playlist. O painel
 (`FooterPlaylist.qml`) abre por cima do botão Playlist, que fica aceso e mostra "2/5 · 0:07"
 enquanto toca (o mockup Main só tem o botão).
 
@@ -179,7 +183,7 @@ Câmeras (câmera, tela, NDI, Stream), Mídia (vídeo, imagem, lista) e Igreja (
 navegador e plugins). A chave `smart:<categoria>` filtra a grade pelo tipo (`InputFilterModel`)
 e nunca vai para `Input::groups`: input novo e "Gerenciar abas" usam `App.currentUserGroup`
 (vazio numa aba inteligente), elas não recebem cartões soltos e a grade volta para "Todos" se a
-aba aberta some. Tipo de input novo: escolher a categoria em `SmartTabs::categoryOf`.
+aba aberta some (`CurrentTabController`, dono da aba aberta; o `AppController` só repassa). Tipo de input novo: escolher a categoria em `SmartTabs::categoryOf`.
 
 ## Conta-gotas do chroma key
 
@@ -321,9 +325,11 @@ mesmo `VideoFormat` (`format.colorSpace`/`colorRange` no `.take`; preset antigo 
 Rec. 709 limitada, o que o Take sempre usou), então seguem o mesmo caminho e a mesma trava:
 `VideoSettingsController::setColorSpace`/`setColorRange` → `Engine::setVideoFormat` → confirmação
 por `videoFormatChanged`. Na libobs, `ObsRuntime::resetVideo` passa a cor ao `obs_video_info`
-(`ObsVideoColor`), e tudo que lê o vídeo (gravação, transmissão, MultiCorder, replay, telão)
-segue. Só a cor mudando (`VideoFormats::sameFrame`) refaz o vídeo mas não as fontes: nada
-recomeça. Rec. 2100 (HDR) aparece apagado na lista: o program é NV12 (8 bits) e HDR pediria
+(`ObsVideoColor`), e tudo que converte o vídeo para um encoder (gravação, transmissão,
+MultiCorder, replay) segue. O telão, o preview e o program do Take são `obs_display` em RGB: a
+faixa não muda o que eles mostram (a tela diz isso). Só a cor mudando (`VideoFormats::sameFrame`)
+refaz o vídeo mas não as fontes (`tst_obsvideo` confere a mesma fonte); o replay ligado, porém,
+recomeça e perde o trecho guardado, como na troca de formato (aviso na tela com `App.replay.active`). Rec. 2100 (HDR) aparece apagado na lista: o program é NV12 (8 bits) e HDR pediria
 P010 e encoders HEVC de 10 bits.
 
 O processamento (`VideoProcessing`, `videoProcessing` no `.take`; preset antigo sem ele usa os
@@ -415,7 +421,7 @@ Configurações › Vídeo, cartões TESTE DE DESEMPENHO e IMPACTO NO COMPUTADOR
 
 ## Presets: o que o preset guarda
 
-O `.take` está na versão 2 (`ProjectSerializer::CurrentVersion`). Inputs, abas, mixer, áudio,
+Inputs, abas, mixer, áudio,
 gravação, roteiro, layout da janela e transições vão sempre; três partes são escolha do operador
 no diálogo Salvar preset (`PresetContents.qml`, "O que o preset guarda"), em `PresetParts`
 (`Project::parts`):
@@ -428,11 +434,17 @@ no diálogo Salvar preset (`PresetContents.qml`, "O que o preset guarda"), em `P
 
 No arquivo, `"parts": ["streaming", "shortcuts", "outputs"]` lista as que ele guarda e só essas
 chaves são gravadas. Ao abrir, parte de fora fica com o padrão (mesmo que o arquivo traga a chave,
-editado à mão); preset da versão 1 (sem `"parts"`) guarda todas e abre como sempre abriu.
-O `PresetsController` guarda as partes do preset aberto (`parts`, vindas do `.take` ao abrir; modelo
-novo: todas) e as aplica em todo salvamento dele, o automático incluso, porque o
-`AppController::currentProject()` não as conhece. O diálogo só troca `App.presets.parts` na hora de
-salvar (Cancelar não muda nada). `reopen` (tour) não mexe nelas. Webhooks ficam para a etapa 5.
+editado à mão); preset sem `"parts"` guarda todas e abre como sempre abriu. `"parts"` é um campo a
+mais, não uma versão nova (`ProjectSerializer::CurrentVersion` continua 1): um Take anterior ignora
+o campo e abre a parte que falta com o padrão, o mesmo resultado, então o preset regravado continua
+abrindo nele.
+O `PresetsController` guarda as partes do preset aberto (`parts`, só leitura no QML; vindas do
+`.take` ao abrir; modelo novo: todas) e as aplica em todo salvamento dele, o automático incluso,
+porque o `AppController::currentProject()` não as conhece. O diálogo passa as partes escolhidas no
+`saveAs` (ou no `MediaPackController::saveAs`), e elas só passam a valer se o arquivo foi gravado:
+salvamento que falha, recusado pelo treino ou cópia cancelada não muda nada. `reopen` (tour) não
+mexe nelas. Com uma parte fora do preset aberto, as telas Transmissão, Atalhos e Saídas mostram
+`PresetPartNotice` ("Este preset não guarda…"), com "Incluir no preset" (`includePart`). Webhooks ficam para a etapa 5.
 
 ## Presets: mídias
 

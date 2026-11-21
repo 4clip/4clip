@@ -53,7 +53,8 @@ QVariantMap MediaPackController::info(const QString &presetPath) const
             {QStringLiteral("folderName"), QFileInfo(plan.folder).fileName()}};
 }
 
-bool MediaPackController::saveAs(const QString &path, const QString &name, const QString &description)
+bool MediaPackController::saveAs(const QString &path, const QString &name, const QString &description,
+                                 const QStringList &parts)
 {
     if (busy())
         return false;
@@ -64,7 +65,7 @@ bool MediaPackController::saveAs(const QString &path, const QString &name, const
                         .arg(sizeLabel(plan.bytesToCopy() - free)));
         return false;
     }
-    m_target = {path, name, description};
+    m_target = {path, name, description, PresetParts::fromNames(parts)};
     start(plan);
     return true;
 }
@@ -116,7 +117,7 @@ void MediaPackController::onFinished(MediaCopier::Result result, const QString &
     if (result == MediaCopier::Result::Failed)
         emit failed(error);
     const bool saved = result == MediaCopier::Result::Done
-        && m_presets->saveAsPacked(m_target.path, m_target.name, m_target.description, targets);
+        && m_presets->saveAsPacked(m_target, targets);
     emit finished(saved);
 }
 

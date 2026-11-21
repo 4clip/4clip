@@ -46,6 +46,12 @@ ColumnLayout {
         }
     }
 
+    PresetPartNotice {
+        Layout.fillWidth: true
+        part: "outputs"
+        text: qsTr("Este preset não guarda o multiview e as saídas: as mudanças desta tela não vão para o arquivo ao salvar.")
+    }
+
     Rectangle {
         Layout.fillWidth: true
         implicitHeight: outputsSection.implicitHeight + 32

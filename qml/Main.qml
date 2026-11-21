@@ -229,6 +229,7 @@ ApplicationWindow {
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
     //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
+    //   --open=playlist (painel da Playlist do rodapé; aberto pelo próprio FooterPlaylist)
     //   --open=transicoes:<1-4> (Configurações › Transições com esse botão em edição)
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
     //   --open=plugin-store[:<id>] (Configurações › Plugins na aba Loja, ou na página do plugin)
@@ -300,7 +301,7 @@ ApplicationWindow {
             else if (argument === "--open=rundown")
                 inputsPanel.view = "rundown"
             else if (argument.startsWith("--open=group:"))
-                App.currentGroup = argument.split(":")[1]
+                App.currentGroup = argument.substring("--open=group:".length) // aba inteligente: "smart:cameras"
             else if (argument.startsWith("--open=confirm-stop"))
                 stops.ask(argument.split(":")[1] || "recording")
             else if (argument === "--open=performance-test")

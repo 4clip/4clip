@@ -85,8 +85,11 @@ QString PresetsController::defaultFolder() const
     return PresetFiles::defaultFolder();
 }
 
-void PresetsController::setParts(const QStringList &names)
+void PresetsController::includePart(const QString &name)
 {
+    QStringList names = m_parts.names();
+    if (!names.contains(name))
+        names.append(name);
     setPresetParts(PresetParts::fromNames(names));
 }
 
@@ -113,34 +116,47 @@ bool PresetsController::save()
 {
     if (refusedByTraining(m_training))
         return false;
-    return !m_currentPath.isEmpty() && write(m_currentPath, m_hooks.snapshot());
+    return !m_currentPath.isEmpty() && write(m_currentPath, snapshot());
 }
 
 bool PresetsController::saveAs(const QString &path, const QString &name, const QString &description)
+{
+    return saveTo({path, name, description, m_parts});
+}
+
+bool PresetsController::saveAs(const QString &path, const QString &name, const QString &description,
+                               const QStringList &parts)
+{
+    return saveTo({path, name, description, PresetParts::fromNames(parts)});
+}
+
+// As partes escolhidas só passam a valer para o preset aberto depois que o arquivo foi gravado.
+bool PresetsController::saveTo(const PresetSaveTarget &target)
 {
     if (refusedByTraining(m_training))
         return false;
     if (m_beforeSaveAs)
         m_beforeSaveAs();
     Project project = m_hooks.snapshot();
-    project.name = name.trimmed().isEmpty() ? project.name : name.trimmed();
-    project.description = description.trimmed();
-    if (!write(path, project))
+    project.name = target.name.trimmed().isEmpty() ? project.name : target.name.trimmed();
+    project.description = target.description.trimmed();
+    project.parts = target.parts;
+    if (!write(target.path, project))
         return false;
+    setPresetParts(target.parts);
     m_hooks.rename(project.name, project.description);
     return true;
 }
 
-bool PresetsController::saveAsPacked(const QString &path, const QString &name, const QString &description,
-                                     const QHash<QString, QString> &packed)
+bool PresetsController::saveAsPacked(const PresetSaveTarget &target, const QHash<QString, QString> &packed)
 {
     const QHash<QString, QString> before = m_packed;
     const QString beforePath = m_packedPath;
-    if (m_packedPath != path)
+    if (m_packedPath != target.path)
         m_packed.clear();
     m_packed.insert(packed);
-    m_packedPath = path;
-    if (saveAs(path, name, description))
+    m_packedPath = target.path;
+    if (saveTo(target))
         return true;
     m_packed = before;
     m_packedPath = beforePath;
@@ -286,10 +302,16 @@ QString PresetsController::localPath(const QUrl &url) const
     return url.isLocalFile() ? url.toLocalFile() : url.toString();
 }
 
+Project PresetsController::snapshot() const
+{
+    Project project = m_hooks.snapshot();
+    project.parts = m_parts;
+    return project;
+}
+
 bool PresetsController::write(const QString &path, const Project &project, SaveOrigin origin)
 {
     Project stored = project;
-    stored.parts = m_parts; // o snapshot do App não sabe o que este preset guarda
     // As cópias empacotadas valem só para o .take que foi empacotado.
     if (path == m_packedPath)
         MediaPaths::mapFiles(stored, [this](const QString &file) { return m_packed.value(file, file); });
@@ -322,7 +344,7 @@ void PresetsController::setCurrentPath(const QString &path)
 void PresetsController::autosaveNow()
 {
     if (autosave() && !m_currentPath.isEmpty() && !inTraining(m_training))
-        write(m_currentPath, m_hooks.snapshot(), SaveOrigin::Autosave);
+        write(m_currentPath, snapshot(), SaveOrigin::Autosave);
 }
 
 } // namespace take

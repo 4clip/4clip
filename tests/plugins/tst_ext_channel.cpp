@@ -127,7 +127,8 @@ private slots:
         QVERIFY(!third.waitForConnected(ShortTimeoutMs));
     }
 
-    void repeatedRoleIsRefused()
+    // Depois da ponte, papel repetido só desliga aquela conexão: o plugin continua.
+    void repeatedRoleIsDropped()
     {
         PluginChannel channel(WaitMs);
         QVERIFY(channel.listen());
@@ -140,8 +141,40 @@ private slots:
         QLocalSocket again;
         connectClient(again, channel);
         again.write(channel.token() + '\n');
-        QTRY_COMPARE_WITH_TIMEOUT(rejected.size(), 1, WaitMs);
+        QTRY_COMPARE_WITH_TIMEOUT(again.state(), QLocalSocket::UnconnectedState, WaitMs);
         QCOMPARE(bridge.size(), 1);
+        QCOMPARE(rejected.size(), 0);
+    }
+
+    // Conexão com token errado depois da ponte autenticada (sem controlador, o servidor continua
+    // aberto): desligada sem derrubar o plugin, e o controlador ainda pode chegar.
+    void wrongTokenAfterTheBridgeKeepsThePlugin()
+    {
+        PluginChannel channel(ShortTimeoutMs);
+        QVERIFY(channel.listen());
+        QSignalSpy bridge(&channel, &PluginChannel::authenticated);
+        QSignalSpy controllers(&channel, &PluginChannel::controllersConnected);
+        QSignalSpy rejected(&channel, &PluginChannel::rejected);
+        QLocalSocket main;
+        connectClient(main, channel);
+        main.write(channel.token() + '\n');
+        QTRY_COMPARE_WITH_TIMEOUT(bridge.size(), 1, WaitMs);
+
+        QLocalSocket stranger;
+        connectClient(stranger, channel);
+        stranger.write("errado\n");
+        QTRY_COMPARE_WITH_TIMEOUT(stranger.state(), QLocalSocket::UnconnectedState, WaitMs);
+        QLocalSocket silent;
+        connectClient(silent, channel);
+        QTRY_COMPARE_WITH_TIMEOUT(silent.state(), QLocalSocket::UnconnectedState, WaitMs); // prazo
+        QCOMPARE(rejected.size(), 0);
+        QCOMPARE(main.state(), QLocalSocket::ConnectedState);
+
+        QLocalSocket second;
+        connectClient(second, channel);
+        second.write(channel.token() + " controllers\n");
+        QTRY_COMPARE_WITH_TIMEOUT(controllers.size(), 1, WaitMs);
+        QCOMPARE(rejected.size(), 0);
     }
 
     void unknownRoleIsRefused()

@@ -125,7 +125,7 @@ Formato dos detalhes (`GET /api/v1/plugins/{id}`), definido pelo Take:
   "screenshots": [{ "url": "/media/meuhinario/telao.png", "caption": "Telão: 4 linhas" }],
   "versions": [{ "version": "1.0.0", "releasedAt": "2026-11-18T00:00:00Z",
                  "channel": "stable", "notes": "Primeira versão.", "recalled": false }],
-  "latest": { "version": "1.0.0", "apiMin": 1, "apiMax": 1, "size": 1234567,
+  "latest": { "version": "1.0.0", "apiMin": 2, "apiMax": 2, "size": 1234567,
               "sha256": "<64 hex>", "url": "/files/…", "signature": "<base64>",
               "releasedAt": "2026-11-18T00:00:00Z" }
 }

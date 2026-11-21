@@ -38,11 +38,11 @@ Popup {
         open()
     }
 
+    // As partes escolhidas só passam a valer se o arquivo for gravado (regra no C++).
     function saveTo(path) {
-        App.presets.parts = contents.parts
         if (pack)
-            App.mediaPack.saveAs(path, name, descriptionField.text)
-        else if (App.presets.saveAs(path, name, descriptionField.text))
+            App.mediaPack.saveAs(path, name, descriptionField.text, contents.parts)
+        else if (App.presets.saveAs(path, name, descriptionField.text, contents.parts))
             close()
     }
 

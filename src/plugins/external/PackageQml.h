@@ -4,16 +4,17 @@
 #include <QStringList>
 #include <QUrl>
 
-#include <optional>
-
 namespace take {
 
 // O QML que vem dentro de um pacote de plugin (pasta qml/), carregado no processo do Take.
-// Resolve o caminho que o processo pede e confere, uma vez, todos os arquivos da pasta: só as
-// importações permitidas (AllowedModules e caminhos relativos dentro da pasta) e nenhum qmldir
-// (um qmldir pode carregar biblioteca nativa no Take com a linha "plugin"). O que o QML faz em
-// JavaScript (XMLHttpRequest, Qt.openUrlExternally) não dá para impedir aqui: fica para a
-// revisão da loja. Ver docs/plugins/SISTEMA-DE-PLUGINS.md, "QML do pacote".
+// Resolve o caminho que o processo pede e confere, a cada pedido, todos os arquivos da pasta: só
+// as importações permitidas (AllowedModules e caminhos relativos dentro da pasta), nenhum qmldir
+// (um qmldir pode carregar biblioteca nativa no Take com a linha "plugin") e nenhum link, nem de
+// pasta. O processo do plugin pode escrever na pasta depois da conferência: por isso o motor QML
+// do Take passa também pelo PackageQmlGuard, que confere de novo a cada arquivo carregado e
+// nunca lê um qmldir de pacote. O que o QML faz em JavaScript (XMLHttpRequest,
+// Qt.openUrlExternally) não dá para impedir aqui: fica para a revisão da loja. Ver
+// docs/plugins/SISTEMA-DE-PLUGINS.md, "QML do pacote".
 class PackageQml
 {
 public:
@@ -33,15 +34,17 @@ public:
     // está tudo certo.
     QString problem() const;
 
-    // Uma linha "import …" (QML) ou ".import …" (JavaScript) permitida.
+    // Uma instrução "import …" (QML) ou ".import …" (JavaScript) permitida.
     static bool isAllowedImport(const QString &line);
+    // As instruções de importação de um arquivo QML ou JavaScript, sem comentários, uma por
+    // item: "import QtQuick; import QtCore" vira duas; "import" sozinho na linha fica como está
+    // (e é recusado).
+    static QStringList importStatements(const QString &source);
 
 private:
-    QString scan() const;
     static QString scanFile(const QString &path);
 
     QString m_folder;
-    mutable std::optional<QString> m_problem; // calculado na primeira vez
 };
 
 } // namespace take

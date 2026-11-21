@@ -48,6 +48,7 @@ private:
     void startSession();
     void sessionEnded(PluginSession *session, PluginSession::End end);
     void restartOrFail();
+    void returnInputsToFrame();
     void showOnInputs(const QString &status);
     bool isReady() const;
 

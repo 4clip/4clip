@@ -314,11 +314,28 @@ private slots:
         playlist->setTransition(Playlist::cutName());
         playlist->start();
         playlist->next(); // item 1 (input 3) no ar
+        QSignalSpy moved(playlist, &PlaylistController::positionChanged);
         playlist->remove(1);
         QVERIFY(playlist->running());
-        QCOMPARE(playlist->currentIndex(), 0);
+        // O que está no ar saiu da lista: nenhum item aceso, e não o anterior.
+        QCOMPARE(playlist->currentIndex(), -1);
+        QCOMPARE(moved.count(), 1);
         playlist->next();
         QCOMPARE(switcher->programId(), 4);
+        QCOMPARE(playlist->currentIndex(), 1);
+    }
+
+    void removingTheCurrentFirstItemHandsOverToTheNewFirst()
+    {
+        fill({2, 3, 4});
+        playlist->setTransition(Playlist::cutName());
+        playlist->start(); // item 0 (input 2) no ar
+        playlist->remove(0);
+        QCOMPARE(playlist->currentIndex(), -1);
+        playlist->remove(1); // input 4; o seguinte continua sendo o input 3
+        playlist->next();
+        QCOMPARE(switcher->programId(), 3);
+        QCOMPARE(playlist->currentIndex(), 0);
     }
 
     void removingAllItemsStops()

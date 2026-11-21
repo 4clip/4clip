@@ -1,11 +1,11 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Um item da Playlist do rodapé: número e nome do input, tempo editável, subir, descer e tirar.
-// O item que a Playlist pôs no ar fica aceso.
+// Um item da Playlist do rodapé: posição na lista, número do input na grade e nome (dois inputs
+// com o mesmo nome se distinguem pelo número), tempo editável, subir, descer e tirar. O item que
+// a Playlist pôs no ar fica aceso.
 Rectangle {
     id: row
 
@@ -33,6 +33,14 @@ Rectangle {
             color: row.current ? Theme.accentText : Theme.textTertiary
             font.family: Theme.mono
             font.pixelSize: 11
+        }
+        Text {
+            text: String(row.number)
+            color: row.current ? Theme.accentText : Theme.textSecondary
+            font.family: Theme.mono
+            font.pixelSize: 12
+            font.weight: Font.DemiBold
+            Accessible.name: qsTr("Input %1").arg(row.number)
         }
         Text {
             Layout.fillWidth: true

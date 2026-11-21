@@ -140,7 +140,7 @@ void ObsEngine::loadProject(const Project &requested)
 }
 
 // Só a cor mudou: o vídeo é refeito (obs_reset_video), mas as fontes, enquadradas no mesmo
-// quadro, continuam (nada recomeça).
+// quadro, continuam. O replay recomeça de qualquer jeito (ObsReplayBuffer::whileStopped).
 void ObsEngine::setVideoFormat(const VideoFormat &format, const QList<Input> &inputs)
 {
     const VideoFormat previous = m_format;

@@ -34,7 +34,7 @@ bool isOwnLocalPage(const QUrl &url, int localPort)
 
 bool acceptsApi(int apiVersion)
 {
-    return apiVersion >= 1 && apiVersion <= plugin::ApiVersion;
+    return apiVersion == plugin::ApiVersion; // o canal muda junto com a versão (PluginBridge.rep)
 }
 
 bool fitsLimit(const QVariantMap &map)

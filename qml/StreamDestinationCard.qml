@@ -180,27 +180,34 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: 10
 
-                Text {
+                // O problema do destino (ex.: falta a chave) fica sempre à vista; o resultado do
+                // teste vem embaixo dele, sem escondê-lo.
+                ColumnLayout {
                     Layout.fillWidth: true
-                    visible: card.test === undefined
-                    text: card.destination.problem.length > 0 ? card.destination.problem
-                                                              : qsTr("Pronto para transmitir.")
-                    color: card.destination.problem.length > 0 ? Theme.warning : Theme.success
-                    font.family: Theme.sans
-                    font.pixelSize: 12
-                    wrapMode: Text.WordWrap
-                }
-                // Resultado do "Testar conexão" (App.streamTest), como o selo do mockup Streaming.
-                Text {
-                    Layout.fillWidth: true
-                    visible: card.test !== undefined
-                    text: card.test !== undefined ? card.test.message : ""
-                    color: card.test === undefined ? Theme.textSecondary
-                         : card.test.state === "ok" ? Theme.success
-                         : card.test.state === "failed" ? Theme.warning : Theme.accentText
-                    font.family: Theme.sans
-                    font.pixelSize: 12
-                    wrapMode: Text.WordWrap
+                    spacing: 4
+
+                    Text {
+                        Layout.fillWidth: true
+                        visible: card.destination.problem.length > 0 || card.test === undefined
+                        text: card.destination.problem.length > 0 ? card.destination.problem
+                                                                  : qsTr("Pronto para transmitir.")
+                        color: card.destination.problem.length > 0 ? Theme.warning : Theme.success
+                        font.family: Theme.sans
+                        font.pixelSize: 12
+                        wrapMode: Text.WordWrap
+                    }
+                    // Resultado do "Testar conexão" (App.streamTest), como o selo do mockup Streaming.
+                    Text {
+                        Layout.fillWidth: true
+                        visible: card.test !== undefined
+                        text: card.test !== undefined ? card.test.message : ""
+                        color: card.test === undefined ? Theme.textSecondary
+                             : card.test.state === "ok" ? Theme.success
+                             : card.test.state === "failed" ? Theme.warning : Theme.accentText
+                        font.family: Theme.sans
+                        font.pixelSize: 12
+                        wrapMode: Text.WordWrap
+                    }
                 }
                 // Conecta ao servidor sem ir ao ar (aperto de mão do RTMP, sem a chave).
                 TButton {

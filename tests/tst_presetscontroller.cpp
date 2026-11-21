@@ -3,6 +3,7 @@
 #include "PresetFiles.h"
 #include "PresetsController.h"
 #include "StreamingController.h"
+#include "TrainingMode.h"
 
 #include <QFile>
 #include <QJsonArray>
@@ -279,12 +280,10 @@ private slots:
     void savedPresetKeepsOnlyTheChosenParts()
     {
         QSignalSpy changed(presets.get(), &PresetsController::partsChanged);
-        presets->setParts({QStringLiteral("streaming")});
-        presets->setParts({QStringLiteral("streaming")});
-        QCOMPARE(changed.count(), 1);
-
         const QString file = path(QStringLiteral("parcial"));
-        QVERIFY(presets->saveAs(file, QStringLiteral("Parcial"), {}));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Parcial"), {}, {QStringLiteral("streaming")}));
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(presets->parts(), QStringList{QStringLiteral("streaming")});
         QJsonObject root = rootOf(file);
         QCOMPARE(root.value(QStringLiteral("parts")).toVariant().toStringList(), QStringList{QStringLiteral("streaming")});
         QVERIFY(root.contains(QStringLiteral("streaming")));
@@ -299,9 +298,8 @@ private slots:
 
     void openingAPresetBringsItsParts()
     {
-        presets->setParts({QStringLiteral("outputs")});
         const QString file = path(QStringLiteral("saidas"));
-        QVERIFY(presets->saveAs(file, QStringLiteral("Saídas"), {}));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Saídas"), {}, {QStringLiteral("outputs")}));
 
         presets->newFromTemplate(QStringLiteral("empty"));
         QCOMPARE(presets->parts(), PresetParts{}.names()); // modelo novo guarda tudo
@@ -322,11 +320,65 @@ private slots:
         writer.write(R"({"take": 1, "name": "Antigo",
             "streaming": {"destinations": [{"id": "d1", "service": "youtube"}]}})");
         writer.close();
-        presets->setParts({});
+        QVERIFY(presets->saveAs(path(QStringLiteral("vazio")), QStringLiteral("Vazio"), {}, {}));
+        QVERIFY(presets->parts().isEmpty());
 
         QVERIFY(presets->openPreset(file));
         QCOMPARE(presets->parts(), PresetParts{}.names());
         QCOMPARE(opened.last().streaming.destinations.size(), 1);
+    }
+
+    // Salvar como que falha (pasta que não existe) ou que o treino recusa não troca as partes: o
+    // Cmd+S e o salvamento automático seguintes continuam gravando o preset como ele era.
+    void failedSaveAsKeepsTheParts()
+    {
+        const QString file = path(QStringLiteral("domingo"));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Domingo"), {}));
+        QSignalSpy failed(presets.get(), &PresetsController::failed);
+        const QString nowhere = dir->filePath(QStringLiteral("domingo.take/dentro/Outro.take"));
+        QVERIFY(!presets->saveAs(nowhere, QStringLiteral("Outro"), {}, {QStringLiteral("outputs")}));
+        QCOMPARE(failed.count(), 1);
+        QCOMPARE(presets->parts(), PresetParts{}.names());
+        QCOMPARE(presets->currentPath(), file);
+        QVERIFY(presets->save());
+        const QJsonObject root = rootOf(file);
+        QVERIFY(root.contains(QStringLiteral("streaming")));
+        QVERIFY(root.contains(QStringLiteral("shortcuts")));
+        QVERIFY(root.contains(QStringLiteral("outputs")));
+    }
+
+    void saveAsRefusedInTrainingKeepsTheParts()
+    {
+        TrainingMode training;
+        training.setActive(true);
+        presets->setTrainingMode(&training);
+        QVERIFY(!presets->saveAs(path(QStringLiteral("treino")), QStringLiteral("Treino"), {}, {}));
+        QCOMPARE(presets->parts(), PresetParts{}.names());
+        presets->setTrainingMode(nullptr);
+    }
+
+    // Preset sem a transmissão: o destino criado com ele aberto não vai para o arquivo até o
+    // operador incluir a parte (aviso "Este preset não guarda…" nas telas).
+    void partLeftOutIsSavedOnlyAfterIncluding()
+    {
+        const QString file = path(QStringLiteral("sem-transmissao"));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Sem transmissão"), {}, {QStringLiteral("shortcuts")}));
+        MemorySecretStore secrets;
+        StreamingController streaming(&secrets);
+        streaming.addDestination(QStringLiteral("youtube"));
+        current.streaming = streaming.settings();
+        QVERIFY(presets->save());
+        QVERIFY(!rootOf(file).contains(QStringLiteral("streaming")));
+
+        QSignalSpy changed(presets.get(), &PresetsController::partsChanged);
+        presets->includePart(QStringLiteral("streaming"));
+        presets->includePart(QStringLiteral("streaming"));
+        QCOMPARE(changed.count(), 1);
+        QVERIFY(presets->save());
+        const QJsonObject root = rootOf(file);
+        QCOMPARE(root.value(QStringLiteral("streaming")).toObject().value(QStringLiteral("destinations")).toArray().size(), 1);
+        QVERIFY(root.contains(QStringLiteral("shortcuts")));
+        QVERIFY(!root.contains(QStringLiteral("outputs")));
     }
 
     void streamingKeyNeverGoesIntoThePresetFile()
@@ -353,7 +405,7 @@ private slots:
     // O tour devolve o projeto montado pelo App, que não sabe as partes: elas ficam como estavam.
     void reopenKeepsTheParts()
     {
-        presets->setParts({QStringLiteral("shortcuts")});
+        QVERIFY(presets->saveAs(path(QStringLiteral("atalhos")), QStringLiteral("Atalhos"), {}, {QStringLiteral("shortcuts")}));
         presets->reopen(makeDemoProject(), {});
         QCOMPARE(presets->parts(), QStringList{QStringLiteral("shortcuts")});
     }

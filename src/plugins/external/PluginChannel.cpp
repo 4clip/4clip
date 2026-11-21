@@ -128,15 +128,21 @@ void PluginChannel::closeWhenDone()
         m_server->close();
 }
 
+// Antes da ponte, a recusa derruba o processo (rejected). Depois dela, o plugin já está
+// funcionando: uma conexão errada (outro programa, um controlador pedido de novo) só é desligada.
 void PluginChannel::reject(const QString &reason)
 {
     m_timeout.stop();
-    m_server->close();
     if (QLocalSocket *socket = m_socket) {
         m_socket.clear();
         socket->disconnect(this);
         drop(socket);
     }
+    if (m_bridgeTaken) {
+        qCWarning(lcPluginsExternal) << "Canal do plugin: conexão a mais recusada:" << reason;
+        return;
+    }
+    m_server->close();
     qCWarning(lcPluginsExternal) << "Canal do plugin recusado:" << reason;
     emit rejected(reason);
 }

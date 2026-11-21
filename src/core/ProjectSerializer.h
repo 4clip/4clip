@@ -12,8 +12,10 @@ namespace take {
 //   - "take": versão do formato (CurrentVersion). Arquivo de versão mais nova é recusado.
 //   - tipos de input gravados pelo nome do enum ("Camera", "Video"...), não pelo número,
 //     para que reordenar InputKind não estrague presets antigos.
-//   - "parts" (versão 2): as partes opcionais que o arquivo guarda (PresetParts). As de fora
-//     não são gravadas e abrem com o padrão; preset da versão 1 (sem "parts") guarda todas.
+//   - "parts": as partes opcionais que o arquivo guarda (PresetParts). As de fora não são
+//     gravadas e abrem com o padrão; preset sem "parts" (gravado antes dele) guarda todas. É um
+//     campo a mais, não uma versão nova: um Take anterior ignora "parts" e abre a parte que falta
+//     com o padrão, que é o mesmo resultado.
 //     A transmissão nunca leva as chaves (ficam no cofre do sistema, pelo id do destino).
 //   - "transitions": os 4 botões do painel (TransitionButtonList); a transição própria de um
 //     input vai em "transition" dentro dele, só quando existe.
@@ -26,8 +28,8 @@ namespace take {
 //     é PresetFiles (ao ler) e quem decide gravar relativo também (ao salvar).
 namespace ProjectSerializer {
 
-// 1: primeira versão. 2: "parts" (transmissão, atalhos e saídas podem ficar de fora).
-inline constexpr int CurrentVersion = 2;
+// Só muda quando um Take anterior leria o arquivo errado; campos novos com padrão não contam.
+inline constexpr int CurrentVersion = 1;
 
 QByteArray toJson(const Project &project);
 

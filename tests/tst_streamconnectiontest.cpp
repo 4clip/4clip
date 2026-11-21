@@ -121,6 +121,8 @@ private slots:
     {
         LocalServer server(LocalServer::Reply::Rtmp);
         const QString id = customDestination(server.url());
+        const QByteArray key = "chave-secreta-123";
+        streaming->setKey(id, QString::fromLatin1(key));
         QSignalSpy changed(tester, &StreamConnectionTest::resultsChanged);
         tester->test(id);
         QCOMPARE(state(id), QStringLiteral("testing"));
@@ -133,6 +135,10 @@ private slots:
         QCOMPARE(server.received.at(0), RtmpProbe::RtmpVersion);
         QCOMPARE(server.received.mid(1 + RtmpProbe::HandshakeSize, RtmpProbe::HandshakeSize),
                  QByteArray(RtmpProbe::HandshakeSize, '\x01'));
+        // Nada depois do C2 (nem connect nem publish), mesmo com uma chave guardada.
+        QTest::qWait(100);
+        QCOMPARE(server.received.size(), 1 + 2 * RtmpProbe::HandshakeSize);
+        QVERIFY(!server.received.contains(key));
     }
 
     void closedPortIsRefused()

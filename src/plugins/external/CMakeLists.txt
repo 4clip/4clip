@@ -19,6 +19,8 @@ qt_add_library(take_plugin_external STATIC
     LocalServerPort.h
     PackageQml.cpp
     PackageQml.h
+    PackageQmlGuard.cpp
+    PackageQmlGuard.h
     PluginChannel.cpp
     PluginChannel.h
     PluginLog.cpp
@@ -34,5 +36,5 @@ qt_add_library(take_plugin_external STATIC
 )
 target_include_directories(take_plugin_external PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(take_plugin_external
-    PUBLIC take_plugin_api take_plugin_bridge_source Qt6::Core Qt6::Network Qt6::RemoteObjects)
+    PUBLIC take_plugin_api take_plugin_bridge_source Qt6::Core Qt6::Network Qt6::Qml Qt6::RemoteObjects)
 take_set_compiler_options(take_plugin_external)

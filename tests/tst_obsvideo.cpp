@@ -3,10 +3,13 @@
 #include "ObsEngine.h"
 #include "ObsVideoColor.h"
 
+#include <QImage>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QTest>
 
+#include <algorithm>
 #include <memory>
 
 #include <obs.h>
@@ -22,7 +25,60 @@ class TestObsVideo : public QObject
     Q_OBJECT
 
 private:
+    static constexpr InputId PictureInput = 1;
+    static constexpr int StreamStopMs = 10000;
+    static inline const char *const PictureName = "Imagem do teste de cor";
+    static inline const char *const StreamVideoEncoder = "Take · transmissão (vídeo)";
+
+    QTemporaryDir dir;
     std::unique_ptr<ObsEngine> engine;
+
+    // Um input Imagem (não precisa de dispositivo), para conferir se a fonte dele é refeita.
+    Project projectWithPicture() const
+    {
+        QImage picture(64, 36, QImage::Format_RGB32);
+        picture.fill(QColor(30, 90, 200));
+        const QString png = dir.filePath(QStringLiteral("cor.png"));
+        picture.save(png);
+        Input image;
+        image.id = PictureInput;
+        image.name = QString::fromUtf8(PictureName);
+        image.kind = InputKind::Image;
+        image.settings.insert(QStringLiteral("file"), png);
+        Project project;
+        project.inputs = {image};
+        project.program = PictureInput;
+        return project;
+    }
+
+    // As fontes da libobs com o nome do input Imagem (as privadas também entram em
+    // obs_enum_all_sources). Uma refeita pode conviver um instante com a anterior.
+    static QList<obs_source_t *> pictureSources()
+    {
+        QList<obs_source_t *> found;
+        obs_enum_all_sources(
+            [](void *data, obs_source_t *source) {
+                if (qstrcmp(obs_source_get_name(source), PictureName) == 0
+                    && qstrcmp(obs_source_get_id(source), "image_source") == 0)
+                    static_cast<QList<obs_source_t *> *>(data)->append(source);
+                return true;
+            },
+            &found);
+        return found;
+    }
+
+    static bool onlySource(obs_weak_source_t *weak)
+    {
+        const QList<obs_source_t *> sources = pictureSources();
+        return sources.size() == 1 && obs_weak_source_references_source(weak, sources.first());
+    }
+
+    static bool hasAnotherSource(obs_weak_source_t *weak)
+    {
+        const QList<obs_source_t *> sources = pictureSources();
+        return std::any_of(sources.cbegin(), sources.cend(),
+                           [weak](obs_source_t *source) { return !obs_weak_source_references_source(weak, source); });
+    }
 
     static VideoFormat withColor(VideoColor::Space space, VideoColor::Range range)
     {
@@ -50,7 +106,7 @@ private slots:
         engine = ObsEngine::create(&error);
         if (!engine)
             QSKIP(qPrintable(QStringLiteral("libobs não iniciou: %1").arg(error)));
-        engine->loadProject(Project{});
+        engine->loadProject(projectWithPicture());
     }
 
     void cleanupTestCase() { engine.reset(); }
@@ -87,6 +143,54 @@ private slots:
         ovi = currentVideo();
         QCOMPARE(ovi.colorspace, VIDEO_CS_709);
         QCOMPARE(ovi.range, VIDEO_RANGE_PARTIAL);
+    }
+
+    // Só a cor: o vídeo é refeito, mas a fonte do input é a mesma (mídias não recomeçam). Outra
+    // resolução refaz a fonte.
+    void colorChangeKeepsTheSources()
+    {
+        const QList<Input> inputs = projectWithPicture().inputs;
+        const QList<obs_source_t *> sources = pictureSources();
+        QCOMPARE(sources.size(), 1);
+        OBSWeakSourceAutoRelease before = obs_source_get_weak_source(sources.first());
+        engine->setVideoFormat(withColor(VideoColor::Space::Rec601, VideoColor::Range::Full), inputs);
+        QCOMPARE(currentVideo().range, VIDEO_RANGE_FULL);
+        QVERIFY(onlySource(before));
+
+        engine->setVideoFormat({1280, 720, 30.0, {VideoColor::Space::Rec601, VideoColor::Range::Full}}, inputs);
+        QCOMPARE(currentVideo().base_width, 1280u);
+        QVERIFY(hasAnotherSource(before));
+        engine->setVideoFormat(VideoFormat{}, inputs);
+    }
+
+    // A escala da transmissão segue o filtro do processamento do preset (ObsEngine →
+    // ObsStreamer → encoder). O servidor é uma porta fechada em 127.0.0.1: nada sai da máquina, e
+    // o encoder existe desde o começo da tentativa.
+    void streamEncoderScalesWithTheChosenFilter()
+    {
+        VideoProcessing processing;
+        processing.scaleQuality = VideoProcessing::ScaleQuality::Lanczos;
+        engine->setVideoProcessing(processing, {});
+        StreamTarget target;
+        target.name = QStringLiteral("Local");
+        target.server = QStringLiteral("rtmp://127.0.0.1:1/live");
+        target.key = QStringLiteral("teste");
+        target.width = 1280;
+        target.height = 720;
+        target.hardwareEncoder = false;
+        target.reconnect = false;
+        engine->setStreamTargets({target});
+        QSignalSpy state(engine.get(), &Engine::streamingStateChanged);
+        engine->setStreaming(true);
+
+        OBSEncoderAutoRelease encoder = obs_get_encoder_by_name(StreamVideoEncoder);
+        if (!encoder)
+            QSKIP("A libobs não começou a transmissão local nesta máquina");
+        QCOMPARE(obs_encoder_get_scale_type(encoder), OBS_SCALE_LANCZOS);
+        QCOMPARE(obs_encoder_get_width(encoder), 1280u);
+        // A porta fechada derruba a tentativa: espera a saída parar de vez antes de seguir.
+        QTRY_VERIFY_WITH_TIMEOUT(!state.isEmpty() && !state.last().first().toBool(), StreamStopMs);
+        engine->setVideoProcessing(VideoProcessing{}, {});
     }
 
     void otherResolutionScalesOnGpuWithChosenFilter()

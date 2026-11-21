@@ -96,6 +96,7 @@ void ExternalPlugin::sessionEnded(PluginSession *session, PluginSession::End end
     if (session != m_session)
         return;
     m_session.clear();
+    returnInputsToFrame();
     if (end == PluginSession::End::FailedToStart) {
         m_status->fail(ExternalPluginStatus::Failure::FailedToStart);
         showOnInputs(tr("Plugin parado"));
@@ -104,7 +105,7 @@ void ExternalPlugin::sessionEnded(PluginSession *session, PluginSession::End end
     restartOrFail();
 }
 
-// Queda: os inputs mantêm o último quadro; o operador só vê o aviso no cartão.
+// Queda: os inputs ficam no último quadro (sem a página web); o operador vê o aviso no cartão.
 void ExternalPlugin::restartOrFail()
 {
     if (!m_policy.crashed()) {
@@ -126,6 +127,16 @@ void ExternalPlugin::showOnInputs(const QString &status)
         return;
     for (const plugin::InputRef &input : m_host->inputs())
         m_host->setInputStatus(input.id, status);
+}
+
+// O processo que servia as páginas web parou (a porta dele morreu): os inputs voltam ao último
+// quadro, como a SDK promete. Reiniciado, o plugin manda a página de novo (na porta nova).
+void ExternalPlugin::returnInputsToFrame()
+{
+    if (!m_host || !m_host->showsWebPages())
+        return;
+    for (const plugin::InputRef &input : m_host->inputs())
+        m_host->setInputWebPage(input.id, {});
 }
 
 bool ExternalPlugin::isReady() const

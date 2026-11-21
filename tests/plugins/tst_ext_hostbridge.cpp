@@ -95,6 +95,7 @@ private slots:
     {
         ExtFakeHost host;
         HostBridge bridge(spec(), &host);
+        QVERIFY(!bridge.hello(1)); // SDK da versão 1: o canal é outro
         QVERIFY(!bridge.hello(take::plugin::ApiVersion + 1));
         QVERIFY(!bridge.isGreeted());
         QVERIFY(bridge.hello(take::plugin::ApiVersion));

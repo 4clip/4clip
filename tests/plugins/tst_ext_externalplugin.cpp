@@ -222,6 +222,24 @@ private slots:
         plugin.deactivate();
     }
 
+    // Queda com a página no input: a porta do processo morreu, então o input volta ao quadro
+    // (página vazia) enquanto o plugin não reinicia e manda a página de novo.
+    void crashReturnsTheInputToTheFrame()
+    {
+        m_host->showsWeb = true;
+        take::ExternalPluginOptions options = fastOptions();
+        options.restartDelayMs = 60000; // fica em "reiniciando" durante o teste
+        ExternalPlugin plugin(exemploSpec({Count, Crash}, {QStringLiteral("localServer")}), options);
+        plugin.activate(*m_host);
+        waitRunning(plugin, *m_host, 1);
+        QTRY_VERIFY_WITH_TIMEOUT(!m_host->webPages.value(CounterInput).url.isEmpty(), WaitMs);
+        QVERIFY(plugin.runAction(Crash, take::NoInput));
+        QTRY_COMPARE_WITH_TIMEOUT(plugin.status()->state(), State::Restarting, WaitMs);
+        QVERIFY(m_host->webPages.contains(CounterInput));
+        QVERIFY(m_host->webPages.value(CounterInput).url.isEmpty());
+        plugin.deactivate();
+    }
+
     void noWebPageWithoutLocalServer()
     {
         m_host->showsWeb = true;

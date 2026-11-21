@@ -4,8 +4,8 @@
     "version": "1.0.0",
     "vendor": "Take",
     "description": "Contador de exemplo em processo separado.",
-    "apiMin": 1,
-    "apiMax": 1,
+    "apiMin": 2,
+    "apiMax": 2,
     "permissions": ["storage", "localServer"],
     "events": [
         {

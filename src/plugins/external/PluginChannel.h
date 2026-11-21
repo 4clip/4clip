@@ -32,7 +32,8 @@ signals:
     void authenticated(QLocalSocket *socket);
     // Canal dos controladores com o token certo. O socket passa a ser de quem recebe.
     void controllersConnected(QLocalSocket *socket);
-    // Token errado, papel repetido, linha grande demais, atraso ou conexão fechada antes do token.
+    // Token errado, papel repetido, linha grande demais, atraso ou conexão fechada antes do token,
+    // só enquanto a ponte não foi autenticada. Depois dela, a conexão errada só é desligada.
     void rejected(const QString &reason);
 
 private:

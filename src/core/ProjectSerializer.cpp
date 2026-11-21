@@ -216,7 +216,7 @@ void writeParts(const Project &project, QJsonObject *root)
         root->insert(PresetParts::OutputsName, QJsonObject::fromVariantMap(project.outputs.toMap()));
 }
 
-// Preset da versão 1 (sem "parts") guarda tudo.
+// Preset sem "parts" (gravado antes dele) guarda tudo.
 PresetParts partsFromJson(const QJsonObject &root)
 {
     const QJsonValue parts = root.value(QStringLiteral("parts"));

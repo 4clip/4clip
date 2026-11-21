@@ -20,7 +20,7 @@ struct VideoColor
 
     enum class Range {
         Limited, // 16–235: TV e YouTube
-        Full,    // 0–255: telões e projetores ligados como monitor de computador
+        Full,    // 0–255: arquivos para edição no computador (só gravação e transmissão)
     };
 
     Space space = Space::Rec709;

@@ -32,6 +32,12 @@ ColumnLayout {
         }
     }
 
+    PresetPartNotice {
+        Layout.fillWidth: true
+        part: "streaming"
+        text: qsTr("Este preset não guarda a transmissão: os destinos e ajustes desta tela não vão para o arquivo ao salvar.")
+    }
+
     StreamingUsage { Layout.fillWidth: true }
 
     Repeater {

@@ -7,6 +7,7 @@
 #include "Ed25519Verifier.h"
 #include "PackageBuilder.h"
 #include "PluginPlatform.h"
+#include "PluginTypes.h"
 #include "TrustedKeys.h"
 
 #include <QByteArray>
@@ -36,8 +37,8 @@ inline QJsonObject manifestObject(const QString &version = QStringLiteral("1.0.0
         {QStringLiteral("version"), version},
         {QStringLiteral("vendor"), QStringLiteral("Take")},
         {QStringLiteral("description"), QStringLiteral("Plugin de teste")},
-        {QStringLiteral("apiMin"), 1},
-        {QStringLiteral("apiMax"), 1},
+        {QStringLiteral("apiMin"), take::plugin::ApiVersion},
+        {QStringLiteral("apiMax"), take::plugin::ApiVersion},
         {QStringLiteral("platforms"), QJsonObject {{PluginPlatform::current(), executablePath()}}},
     };
 }

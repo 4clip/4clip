@@ -45,6 +45,12 @@ ColumnLayout {
         }
     }
 
+    PresetPartNotice {
+        Layout.fillWidth: true
+        part: "shortcuts"
+        text: qsTr("Este preset não guarda os atalhos: os marcados como só deste preset não vão para o arquivo ao salvar.")
+    }
+
     ShortcutEditor {
         id: editor
         visible: page.editing

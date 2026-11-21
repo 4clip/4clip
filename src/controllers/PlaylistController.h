@@ -35,7 +35,7 @@ class PlaylistController : public QObject
     Q_PROPERTY(bool loop READ loop WRITE setLoop NOTIFY changed)
     Q_PROPERTY(bool canAdd READ canAdd NOTIFY changed)
     Q_PROPERTY(bool running READ running NOTIFY runningChanged)
-    // Posição do item no ar pela Playlist (0…); -1 parada.
+    // Posição do item no ar pela Playlist (0…); -1 parada ou quando o item no ar saiu da lista.
     Q_PROPERTY(int currentIndex READ currentIndex NOTIFY positionChanged)
     // Quanto falta para o próximo item, "0:07"; vazio parada.
     Q_PROPERTY(QString remainingText READ remainingText NOTIFY clockChanged)
@@ -85,6 +85,7 @@ private:
     void dropMissingInputs();
     void setCurrent(int index);
     void followRemoval(int row);
+    void followCurrentRemoval(int row);
 
     const InputModel *m_inputs = nullptr;
     QPointer<SwitcherController> m_switcher;
@@ -92,6 +93,7 @@ private:
     Playlist m_playlist;
     bool m_running = false;
     int m_current = -1; // no ar pela Playlist; -1 também quando o item no ar saiu da lista
+    int m_resumeAfter = -1; // com o item no ar fora da lista: o próximo vem depois desta posição
     int m_pending = -1; // a vez deste item chegou durante uma transição do operador
     QTimer m_itemTimer;
     QTimer m_clock;

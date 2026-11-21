@@ -80,6 +80,20 @@ private slots:
         QCOMPARE(manifest.toPluginManifest().apiVersion, take::plugin::ApiVersion + 3);
     }
 
+    // Feito com o SDK da versão 1 (antes do canal novo): válido, mas não roda neste Take. A
+    // instalação recusa (PackagePreview) e, já instalado, o registro mostra o motivo.
+    void apiOneManifestIsNotSupported()
+    {
+        QJsonObject object = manifestObject();
+        object.insert(QStringLiteral("apiMin"), 1);
+        object.insert(QStringLiteral("apiMax"), 1);
+        const auto result = PackageManifestParser::parse(toJson(object));
+        QVERIFY2(result.manifest, qPrintable(result.error));
+        QVERIFY(!result.manifest->supportsApi(take::plugin::ApiVersion));
+        QCOMPARE(result.manifest->toPluginManifest().apiVersion, 1);
+        QVERIFY(take::plugin::ApiVersion != 1);
+    }
+
     void rejectsInvalid_data()
     {
         QTest::addColumn<QByteArray>("json");
@@ -98,7 +112,7 @@ private slots:
             {"versão beta", {QStringLiteral("version"), QStringLiteral("1.0.0-beta")}},
             {"versão com barra", {QStringLiteral("version"), QStringLiteral("1.0.0/..")}},
             {"apiMin zero", {QStringLiteral("apiMin"), 0}},
-            {"apiMin maior", {QStringLiteral("apiMin"), 2}},
+            {"apiMin maior", {QStringLiteral("apiMin"), take::plugin::ApiVersion + 1}},
             {"apiMin texto", {QStringLiteral("apiMin"), QStringLiteral("1")}},
             {"sem apiMax", {QStringLiteral("apiMax"), QJsonValue::Undefined}},
             {"permissões objeto", {QStringLiteral("permissions"), QJsonObject {}}},

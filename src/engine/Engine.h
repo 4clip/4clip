@@ -178,7 +178,8 @@ public:
     // (mídias recomeçam). O formato que ficou valendo chega por videoFormatChanged: o pedido,
     // ou o anterior se o motor recusou (motivo em errorOccurred). loadProject também avisa por
     // ele quando recusa o formato do projeto. Só a cor (VideoFormat::color) mudando refaz o
-    // vídeo, mas não as fontes: nada recomeça.
+    // vídeo, mas não as fontes (as mídias continuam). Nos dois casos o replay ligado recomeça e
+    // perde o trecho que tinha guardado.
     virtual void setVideoFormat(const VideoFormat &format, const QList<Input> &inputs)
     {
         Q_UNUSED(inputs)

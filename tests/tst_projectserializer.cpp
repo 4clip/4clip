@@ -258,7 +258,8 @@ private slots:
         Project project = projectWithParts();
         project.parts.shortcuts = false;
         const QJsonObject root = rootOf(project);
-        QCOMPARE(root.value(QStringLiteral("take")).toInt(), 2);
+        // Campo a mais, não versão nova: um Take anterior abre o arquivo (e ignora "parts").
+        QCOMPARE(root.value(QStringLiteral("take")).toInt(), 1);
         QCOMPARE(root.value(QStringLiteral("parts")).toVariant().toStringList(),
                  QStringList({QStringLiteral("streaming"), QStringLiteral("outputs")}));
     }
@@ -285,7 +286,7 @@ private slots:
 
     void excludedPartIgnoresAKeyEditedByHand()
     {
-        const QByteArray json = R"({"take": 2, "parts": ["shortcuts"],
+        const QByteArray json = R"({"take": 1, "parts": ["shortcuts"],
             "streaming": {"destinations": [{"id": "d", "service": "facebook"}]}})";
         Project project;
         QString error;
@@ -295,11 +296,13 @@ private slots:
         QVERIFY(project.streaming.destinations.isEmpty());
     }
 
-    // Versão 1 (antes de "parts"): transmissão, atalhos e saídas abrem como sempre abriram.
+    // Preset sem "parts" (gravado antes dele): transmissão, atalhos e saídas abrem como sempre abriram.
     void versionOnePresetKeepsEveryPart()
     {
+        // "\/" em vez de "/": o moc lê "//" dentro de string crua de várias linhas como comentário
+        // e deixa de achar a classe (vtable ausente no link).
         const QByteArray json = R"({"take": 1, "name": "Antigo",
-            "streaming": {"destinations": [{"id": "d1", "service": "custom", "server": "rtmp://igreja.org/live",
+            "streaming": {"destinations": [{"id": "d1", "service": "custom", "server": "rtmp:\/\/igreja.org\/live",
                                             "quality": "economy"}], "reconnect": false},
             "shortcuts": [{"id": "a1", "keys": "Ctrl+2", "action": "cut"}],
             "outputs": {"multiview": {"layout": "2x2", "clock": false}}})";

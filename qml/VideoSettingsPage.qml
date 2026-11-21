@@ -105,6 +105,12 @@ ColumnLayout {
 
         WarningNote {
             Layout.fillWidth: true
+            visible: App.replay.active
+            text: qsTr("O replay está ligado: trocar o formato ou a cor recomeça o replay, e o trecho já guardado se perde.")
+        }
+
+        WarningNote {
+            Layout.fillWidth: true
             visible: page.format.height === 2160
             text: qsTr("4K quadruplica o trabalho da GPU e o espaço em disco. O YouTube aceita, mas a maioria das igrejas não tem internet para transmitir em 4K.")
         }
@@ -132,7 +138,8 @@ ColumnLayout {
                 }
             }
 
-            // Trocar a cor refaz o vídeo como o formato (travado no ar), mas nada recomeça.
+            // Trocar a cor refaz o vídeo como o formato (travado no ar): as fontes continuam, mas o
+            // replay ligado recomeça (aviso acima).
             VideoColorField {
                 label: qsTr("Espaço de cor")
                 status: qsTr("Na dúvida, deixe Rec. 709.")
@@ -149,10 +156,12 @@ ColumnLayout {
 
             VideoColorField {
                 label: qsTr("Faixa de cor")
-                status: qsTr("Pretos acinzentados? Troque aqui.")
+                // A faixa só vale na conversão para os encoders: o telão, o preview e o program
+                // do Take desenham o vídeo em RGB e não mudam.
+                status: qsTr("Vale para a gravação e a transmissão; o telão não muda.")
                 choices: [
                     { id: "limited", name: qsTr("Limitada (TV e YouTube)") },
-                    { id: "full", name: qsTr("Completa (telões e projetores PC)") }
+                    { id: "full", name: qsTr("Completa (0–255, edição no computador)") }
                 ]
                 current: page.format.colorRange
                 onChosen: value => page.video.setColorRange(value)

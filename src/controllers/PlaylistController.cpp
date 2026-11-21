@@ -92,13 +92,9 @@ void PlaylistController::remove(int row)
     emit changed();
 }
 
-// O item no ar que sai deixa a vez para o seguinte quando o tempo dele acabar.
 void PlaylistController::followRemoval(int row)
 {
-    if (row <= m_current) {
-        --m_current;
-        emit positionChanged();
-    }
+    followCurrentRemoval(row);
     if (m_pending > row) {
         --m_pending;
     } else if (m_pending >= count()) {
@@ -111,6 +107,22 @@ void PlaylistController::followRemoval(int row)
         stop();
 }
 
+// O item no ar que sai deixa a vez para o seguinte quando o tempo dele acabar. Até lá nenhuma
+// linha fica acesa (currentIndex -1): o que está no ar não é mais item da lista.
+void PlaylistController::followCurrentRemoval(int row)
+{
+    if (m_current < 0) {
+        if (row <= m_resumeAfter)
+            --m_resumeAfter;
+    } else if (row == m_current) {
+        m_resumeAfter = row - 1;
+        setCurrent(-1);
+    } else if (row < m_current) {
+        --m_current;
+        emit positionChanged();
+    }
+}
+
 void PlaylistController::move(int row, int toRow)
 {
     if (row < 0 || toRow < 0 || row >= count() || toRow >= count() || row == toRow)
@@ -119,6 +131,7 @@ void PlaylistController::move(int row, int toRow)
     m_model->move(row, toRow);
     const int current = Playlist::indexAfterMove(m_current, row, toRow);
     m_pending = Playlist::indexAfterMove(m_pending, row, toRow);
+    m_resumeAfter = Playlist::indexAfterMove(m_resumeAfter, row, toRow);
     if (current != m_current) {
         m_current = current;
         emit positionChanged();
@@ -158,6 +171,7 @@ void PlaylistController::stop()
     qCDebug(lcSwitcher) << "Playlist: parada";
     m_running = false;
     m_pending = -1;
+    m_resumeAfter = -1;
     m_itemTimer.stop();
     m_clock.stop();
     setCurrent(-1);
@@ -169,7 +183,7 @@ void PlaylistController::next()
 {
     if (!m_running)
         return;
-    const int following = m_playlist.nextIndex(m_current);
+    const int following = m_playlist.nextIndex(m_current >= 0 ? m_current : m_resumeAfter);
     if (following < 0) {
         stop();
         return;
@@ -191,6 +205,7 @@ void PlaylistController::goTo(int index)
 void PlaylistController::air(int index)
 {
     m_pending = -1;
+    m_resumeAfter = -1;
     const PlaylistEntry entry = m_playlist.entries.at(index);
     setCurrent(index);
     m_itemTimer.start(entry.durationMs);

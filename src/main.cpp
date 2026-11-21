@@ -4,6 +4,7 @@
 #include "IncomingLinks.h"
 #include "LanguageController.h"
 #include "MeuHinarioPlugin.h"
+#include "PackageQmlGuard.h"
 #include "PluginRegistry.h"
 #include "PresetLinkController.h"
 #include "PresetsController.h"
@@ -165,8 +166,12 @@ int main(int argc, char *argv[])
     take::ShortcutKeyFilter shortcutKeys(controller.shortcuts());
     app.installEventFilter(&shortcutKeys);
 
+    // O QML dos pacotes de plugin é conferido de novo a cada arquivo carregado (o processo do
+    // plugin pode mexer na pasta dele). Declarado antes do motor QML, que o usa até o fim.
+    take::PackageQmlGuard packageQml(take::ExternalPluginsController::defaultRoot());
     // Declarado depois do controlador para ser destruído antes dele.
     QQmlApplicationEngine qml;
+    qml.addUrlInterceptor(&packageQml);
     controller.language()->attach(&qml);
     loadInterface(qml);
     scheduleScreenshotIfRequested(qml);
