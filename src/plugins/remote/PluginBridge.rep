@@ -2,12 +2,15 @@
 // src/plugins/sdk). Ver docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis".
 // Tudo é dado simples: mapas e listas do BridgeCodec, ids de input como int.
 // O plugin se apresenta com hello(); o Take ignora qualquer outra chamada antes de aceitá-lo.
+// Mudar este arquivo muda a assinatura do canal: o SDK e o Take precisam sair do mesmo .rep
+// (um plugin feito com outro SDK não conecta; ver docs/plugins/SDK.md, "Versões do canal").
 
 class PluginBridge
 {
     PROP(QVariantList inputs READONLY);      // InputRef como mapas {id, name, typeId, state}
     PROP(QVariantList inputsOnAir READONLY); // ids, do mais importante ao menos
     PROP(QString storagePath READONLY);
+    PROP(bool showsWebPages READONLY);       // o motor desenha páginas web (PluginHost::showsWebPages)
 
     SIGNAL(deactivateRequested());
     SIGNAL(retranslateRequested());
@@ -19,6 +22,13 @@ class PluginBridge
     SLOT(void setInputState(int input, const QVariantMap &state));
     SLOT(void setInputFrame(int input, const QString &imageFile));
     SLOT(void setInputStatus(int input, const QString &status));
+    // WebPage como mapa {url, width, height, transparent}; false: recusada (BridgeRules::webPage).
+    SLOT(bool setInputWebPage(int input, const QVariantMap &page));
+    // QML do pacote: caminho relativo à pasta do pacote ("qml/Configuracoes.qml").
+    SLOT(void registerSettingsPage(const QString &file));
+    SLOT(void registerWindow(const QString &file));
+    // Nome do objeto que o plugin publicou no canal de controladores (ControllerSourceName).
+    SLOT(void registerController(const QString &name));
     SLOT(bool publishEvent(const QString &name, const QVariantMap &data));
     SLOT(QString readSecret(const QString &key));
     SLOT(bool writeSecret(const QString &key, const QString &value));

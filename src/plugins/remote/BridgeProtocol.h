@@ -9,10 +9,21 @@
 //    (TokenBytes bytes aleatórios em hexadecimal). Depois fecha a entrada padrão.
 // 3. O plugin conecta, manda o token numa linha e só então entrega o socket ao Qt Remote Objects.
 // 4. O Take confere o token (tempo limite HandshakeTimeoutMs) e só então entrega o socket ao QtRO.
+// 5. Opcional: o plugin que registra um controlador (QML do pacote) abre uma segunda conexão no
+//    mesmo servidor, com a linha "<token> controllers". Nela o plugin é a fonte (QRemoteObjectHost)
+//    e o Take a réplica dinâmica: propriedades, sinais e métodos do controlador chegam ao QML.
 namespace take::plugin::bridge {
 
 inline constexpr int TokenBytes = 32;
 inline constexpr qint64 MaxTokenLineBytes = 128;
 inline constexpr int HandshakeTimeoutMs = 5000;
+
+// Sufixo da linha do token na conexão dos controladores ("<token> controllers").
+inline constexpr char ControllersRole[] = "controllers";
+// Nome com que o SDK publica o controlador do plugin (um por plugin).
+inline constexpr char ControllerSourceName[] = "controller";
+// Variável de ambiente com a porta que o Take reservou para o servidor local do plugin
+// (permissão "localServer"). Só a porta: nada secreto vai por ambiente.
+inline constexpr char LocalServerPortVariable[] = "TAKE_PLUGIN_PORT";
 
 } // namespace take::plugin::bridge

@@ -318,6 +318,7 @@ qt_add_qml_module(takeui
         qml/PluginsPage.qml
         qml/ExternalPluginCard.qml
         qml/PluginBuiltinCard.qml
+        qml/PluginSettingsLoader.qml
         qml/PluginDeveloperCard.qml
         qml/PluginInstallDialog.qml
         qml/PluginLogView.qml

@@ -13,6 +13,7 @@ class PluginBridgeReplica;
 
 namespace take::plugin::sdk {
 
+class ControllerHost;
 class RemotePluginHost;
 
 // Liga um TakePlugin ao Take: conecta no canal local, manda o token, apresenta-se (hello) e
@@ -43,6 +44,7 @@ private:
     QLocalSocket m_socket;
     QRemoteObjectNode m_node;
     std::unique_ptr<PluginBridgeReplica> m_bridge;
+    std::unique_ptr<ControllerHost> m_controllers;
     std::unique_ptr<RemotePluginHost> m_host;
     bool m_active = false;
 };

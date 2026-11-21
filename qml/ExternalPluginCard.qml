@@ -4,7 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 
 // Um plugin instalado de pacote (processo separado): estado do processo, assinatura,
-// permissões, registro, ativar/desativar, voltar versão e desinstalar.
+// permissões, página de configuração do pacote, registro, ativar/desativar, voltar versão e
+// desinstalar.
 SettingsCard {
     id: card
 
@@ -95,6 +96,10 @@ SettingsCard {
     PluginPermissionList {
         Layout.fillWidth: true
         permissions: card.permissions
+    }
+
+    PluginSettingsLoader {
+        pluginId: card.pluginId
     }
 
     PluginLogView {
