@@ -28,6 +28,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ MultiviewController          layout, quadros, relógio, tally e nomes (MultiviewModel)
    ├─ StreamingController          destinos de transmissão (chaves no SecretStore; endereço
    │                               público opcional por destino, o `watch_url` de stream.started)
+   ├─ StreamConnectionTest         "Testar conexão" de cada destino: aperto de mão do RTMP sem
+   │    (RtmpProbe)                publicar nem mandar a chave (TLS no RTMPS)
    ├─ RecordingController          formato, pasta, nome e divisão da gravação (e as opções
    │                               do MultiCorder e do replay, que ficam no mesmo RecordingSettings)
    ├─ MultiCorderController        MultiCorder (ISO): inputs marcados, ligar/desligar, junto com REC
@@ -51,11 +53,17 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (OnAirSourceUpdates)       recria a fonte de input no ar só quando ele sai do ar
    ├─ MediaPackController          empacotar mídias ao salvar (MediaPackJob, cópia em thread)
    ├─ GroupsController             abas de inputs (criar, renomear, cor, ordem, membros)
+   ├─ SmartTabModel                abas inteligentes por tipo (SmartTabs: Câmeras, Mídia, Igreja),
+   │                               ligadas no preset, depois das abas do operador
    ├─ OutputHealth                 saúde ao vivo: taxa, quadros perdidos, nível, relógio
    ├─ ProgramLoudness              LUFS do program (EBU R128) e faixa para o operador
    ├─ MediaController              tocar/pausar, ir a um ponto, item anterior/próximo, repetir
    ├─ RundownController            Programação: itens, blocos, horário, seleção e avanço
    │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback)
+   ├─ PlaylistController           Playlist do rodapé (a do vMix): inputs ao ar sozinhos, cada um
+   │    (Playlist, PlaylistModel)  pelo seu tempo, com a transição escolhida
+   ├─ ColorPickerController        conta-gotas do chroma key: quadro cru do input (sem os filtros
+   │    (FrameColor, FrameView)    da aba Imagem) e a cor média em volta do clique
    ├─ PerformanceStats             FPS, render, CPU, GPU
    ├─ PerformanceTestController    teste de desempenho: formatos, andamento, recusa no ar, último
    │    (PerformanceTestStore,     resultado deste computador (QSettings)
@@ -151,6 +159,49 @@ desagrupar, mover, soltar sobre outro item) estão em `RundownEditor` (domínio,
 `RundownPlayback` segue o program e o preview do switcher para marcar NO AR / PREVIEW e
 manda o próximo item ao ar quando a mídia do atual termina. Itens de inputs apagados saem
 sozinhos; abrir outro preset zera as marcas.
+
+## Playlist do rodapé
+
+A `Playlist` fica no `Project` (`playlist` no `.take`): itens `{input, durationMs}` (1 s a 1 h,
+10 s por padrão), a transição entre eles (nome de um botão de transição, `Cut` ou vazio para o
+Quick Play) e "Repetir". O `PlaylistController` toca: o tempo de cada item conta desde o começo
+da transição dele; item cujo input já está no program só conta o tempo; se o operador está no
+meio de uma transição na hora da troca, a Playlist espera ela acabar; input apagado sai da lista
+e a lista vazia para. A grade continua livre: um corte do operador não para a Playlist. O painel
+(`FooterPlaylist.qml`) abre por cima do botão Playlist, que fica aceso e mostra "2/5 · 0:07"
+enquanto toca (o mockup Main só tem o botão).
+
+## Abas inteligentes
+
+Com o interruptor de Configurações › Abas ligado (`smartTabs` no `.take`), o `SmartTabModel`
+mostra uma aba por categoria de `SmartTabs` que tem algum input, depois das abas do operador:
+Câmeras (câmera, tela, NDI, Stream), Mídia (vídeo, imagem, lista) e Igreja (slides, título,
+navegador e plugins). A chave `smart:<categoria>` filtra a grade pelo tipo (`InputFilterModel`)
+e nunca vai para `Input::groups`: input novo e "Gerenciar abas" usam `App.currentUserGroup`
+(vazio numa aba inteligente), elas não recebem cartões soltos e a grade volta para "Todos" se a
+aba aberta some. Tipo de input novo: escolher a categoria em `SmartTabs::categoryOf`.
+
+## Conta-gotas do chroma key
+
+Com o chroma ligado, a miniatura já não tem o verde. Por isso o conta-gotas pede ao motor um
+quadro cru (`Engine::requestInputFrame` → `inputFrameReady`, uma resposta por pedido): na libobs,
+`ObsInputFrame` copia os itens da cena conteúdo (mesmas fontes, posição e recorte) numa cena
+privada temporária sem os filtros da aba Imagem, desenha uma vez fora da tela (960×540) e lê na
+hora; o simulado devolve um fundo verde com uma silhueta. O `ColorPickerController` guarda o
+quadro, ignora respostas velhas e devolve a média 5×5 em volta do clique (`FrameColor`); a
+`ImageTab` aplica a cor no rascunho, como se fosse digitada. A tela é o `ChromaKeyPicker.qml`
+(quadro parado em `FrameView`).
+
+## Testar conexão e velocidade da transmissão
+
+"Testar conexão" (`StreamConnectionTest`, um `RtmpProbe` por destino) conecta ao servidor do
+destino (TLS no `rtmps://`) e faz só o aperto de mão do RTMP (C0+C1 → S0+S1, e o C2 de volta),
+sem `connect` nem `publish`: nada vai ao ar e a chave não sai do cofre. O cartão mostra o tempo de
+resposta ou o motivo (servidor não encontrado, recusou, TLS, não é RTMP, sem resposta em 8 s).
+Mudar o servidor apaga o resultado. "Testar velocidade" continua desligado de propósito: medir
+upload de verdade exige mandar vídeo a quem aceite e conte os bytes, e o RTMP do YouTube e do
+Facebook só aceita publicando com a chave (o evento iria ao ar); o aperto de mão tem poucos bytes
+para medir banda. A taxa real aparece na saúde da transmissão assim que ela começa.
 
 ## Configurações gerais (deste computador)
 
@@ -1267,6 +1318,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 | Input Stream (SRT, RTMP, HLS) | `ffmpeg_source` de rede (`ObsStreamSource`) com o filtro `take_signal_probe` contando quadros (sinal) |
 | Input Navegador, página de plugin | `browser_source` do obs-browser (`ObsBrowserSource`), "showing" só quando o Take mostra o input (`ObsShownInputs`); a do plugin por cima da imagem dele |
 | Preview no app         | `obs_display` desenhando dentro de um item QML (janela nativa) |
+| Conta-gotas (quadro cru) | cena privada temporária com os itens da cena conteúdo (mesmas fontes, sem os filtros dela), `gs_texrender` + `gs_stagesurface` lidos na hora (`ObsInputFrame`) |
 | Prévia do "Adicionar input" | cena própria fora das cenas dos inputs (`ObsDraftPreview`, um `ObsInputScenes` só dela, mesma `ObsSourceFactory`), nunca num canal de saída; fontes mudas e sem monitoramento |
 | "Repetir" do Vídeo no ar | `ObsInputScenes::setMediaLooping`: `obs_source_update` só com `looping` no `ffmpeg_source`, que não reabre o arquivo (o vídeo segue de onde está; `tst_obsmedia`) |
 

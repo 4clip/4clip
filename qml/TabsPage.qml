@@ -16,7 +16,7 @@ ColumnLayout {
     // Outro preset aberto: as abas são outras, volta para a aba aberta na grade.
     Connections {
         target: App
-        function onProjectChanged() { page.selected = App.currentGroup }
+        function onProjectChanged() { page.selected = App.currentUserGroup }
     }
 
     Column {

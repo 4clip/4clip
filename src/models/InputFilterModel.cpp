@@ -1,6 +1,7 @@
 #include "InputFilterModel.h"
 
 #include "InputModel.h"
+#include "SmartTabs.h"
 
 #include <utility>
 
@@ -48,7 +49,12 @@ bool InputFilterModel::filterAcceptsRow(int sourceRow, const QModelIndex &source
 
 bool InputFilterModel::matchesGroup(const QModelIndex &index) const
 {
-    return m_group.isEmpty() || index.data(InputModel::GroupsRole).toStringList().contains(m_group);
+    if (m_group.isEmpty())
+        return true;
+    // Aba inteligente: pelo tipo do input, não pelas abas gravadas nele.
+    if (SmartTabs::isSmartKey(m_group))
+        return SmartTabs::matches(m_group, InputKind::Value(index.data(InputModel::KindRole).toInt()));
+    return index.data(InputModel::GroupsRole).toStringList().contains(m_group);
 }
 
 bool InputFilterModel::matchesSearch(const QModelIndex &index) const

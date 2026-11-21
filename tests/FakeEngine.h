@@ -227,6 +227,11 @@ public:
         emit engineOutputStateChanged(slot, false);
     }
 
+    // Conta-gotas: só registra o pedido; o teste responde com answerInputFrame.
+    bool supportsInputFrames() const override { return rawFrames; }
+    void requestInputFrame(InputId input) override { inputFrameRequests.append(input); }
+    void answerInputFrame(InputId input, const QImage &image) { emit inputFrameReady(input, image); }
+
     // Simula o motor avançando e concluindo uma transição automática.
     void progress(double position) { emit transitionProgress(position); }
     void finish()
@@ -297,6 +302,8 @@ public:
     bool draftPreview = false; // true: finge produzir a prévia do "Adicionar input"
     bool thumbnails = false;   // true: finge produzir miniaturas (o teste emite thumbnailReady)
     QList<QList<int>> thumbnailKeys; // cada setThumbnailKeys, em ordem
+    bool rawFrames = false;          // true: finge entregar quadros crus (conta-gotas)
+    QList<InputId> inputFrameRequests;  // cada requestInputFrame, em ordem
     QList<QPair<VideoFormat, QList<Input>>> videoFormatCalls;
     VideoFormat videoFormat;
     bool refuseVideoFormat = false;

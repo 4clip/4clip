@@ -257,6 +257,12 @@ obs_source_t *ObsInputScenes::sceneSource(InputId input) const
     return it != m_entries.end() ? obs_scene_get_source(it->second.outer) : nullptr;
 }
 
+obs_scene_t *ObsInputScenes::contentScene(InputId input) const
+{
+    const auto it = m_entries.find(input);
+    return it != m_entries.end() ? it->second.content.Get() : nullptr;
+}
+
 obs_source_t *ObsInputScenes::mediaSource(InputId input) const
 {
     const auto it = m_entries.find(input);

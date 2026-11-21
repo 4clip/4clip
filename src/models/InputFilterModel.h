@@ -5,7 +5,8 @@
 
 namespace take {
 
-// Inputs visíveis na grade: filtra pela aba atual e pelo texto da busca (nome ou detalhe).
+// Inputs visíveis na grade: filtra pela aba atual (do operador ou inteligente, ver SmartTabs) e
+// pelo texto da busca (nome ou detalhe).
 class InputFilterModel : public QSortFilterProxyModel
 {
     Q_OBJECT

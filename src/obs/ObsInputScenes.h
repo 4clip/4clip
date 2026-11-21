@@ -85,6 +85,9 @@ public:
 
     // Fonte da cena do input (sem transferir posse) ou nullptr se o input não existe.
     obs_source_t *sceneSource(InputId input) const;
+    // Cena conteúdo do input (sem transferir posse; os filtros da aba Imagem estão nela) ou
+    // nullptr. Para o quadro cru do conta-gotas (ObsInputFrame).
+    obs_scene_t *contentScene(InputId input) const;
 
 private:
     struct Entry

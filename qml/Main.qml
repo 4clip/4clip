@@ -136,7 +136,7 @@ ApplicationWindow {
 
         FooterBar {
             Layout.fillWidth: true
-            onAddInputRequested: addDialog.openForNew(App.currentGroup)
+            onAddInputRequested: addDialog.openForNew(App.currentUserGroup)
             onSettingsRequested: settings.openAt("")
             onStopRequested: output => stops.ask(output)
         }
@@ -250,7 +250,7 @@ ApplicationWindow {
             if (onboarding.openForCapture(argument))
                 continue
             if (argument.startsWith("--open=add-input")) {
-                addDialog.openForNew(App.currentGroup)
+                addDialog.openForNew(App.currentUserGroup)
                 const kind = argument.split(":")[1]
                 if (kind !== undefined && InputKind[kind] !== undefined)
                     addDialog.chooseKind(InputKind[kind])
@@ -263,7 +263,7 @@ ApplicationWindow {
             else if (argument.startsWith("--open=add-plugin:")) {
                 // --open=add-plugin:<plugin>:<tipo>[:chave=valor,...] (capturas e testes manuais; o
                 // estado já escolhido no formulário, ex.: firstHymn=15, para capturar a prévia)
-                addDialog.openForNew(App.currentGroup)
+                addDialog.openForNew(App.currentUserGroup)
                 addDialog.choosePluginForCapture(argument.substring("--open=add-plugin:".length))
             }
             else if (argument === "--open=webhook-new")
@@ -277,7 +277,7 @@ ApplicationWindow {
             else if (argument.startsWith("--open=transicoes:"))
                 settings.openTransitions(parseInt(argument.split(":")[1]) - 1) // botão 1–4 em edição
             else if (argument === "--open=settings:abas")
-                settings.openTabs(App.currentGroup) // o mesmo caminho do duplo clique numa aba
+                settings.openTabs(App.currentUserGroup) // o mesmo caminho do duplo clique numa aba
             else if (argument === "--open=api-pairing")
                 App.api.pairing.generate() // código de pareamento na tela (use com --open=settings:api)
             else if (argument.startsWith("--open=api-token:"))

@@ -4,7 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 
 // Abas de inputs (como as abas do vMix). Um input pode estar em várias abas.
-// "Todos" é a ausência de filtro; as demais vêm de App.groups.
+// "Todos" é a ausência de filtro; as demais vêm de App.groups e, depois delas, as abas
+// inteligentes de App.smartTabs (por tipo de input: não recebem cartões nem se editam).
 // Soltar cartões da grade numa aba põe esses inputs nela (em "Todos" não faz nada).
 // O arraste leva os ids nas chaves: "take/inputs" e um "take/input/<id>" por cartão.
 RowLayout {
@@ -35,6 +36,8 @@ RowLayout {
         required property string label
         required property color dotColor
         required property int count
+        // "Todos" e as abas do operador abrem a edição no duplo clique; as inteligentes, não.
+        property bool editable: true
         readonly property bool current: App.currentGroup === key
         readonly property bool dropping: dropArea.containsDrag
 
@@ -44,14 +47,14 @@ RowLayout {
         fill: current || dropping ? Theme.selected : Theme.button
         stroke: current || dropping ? Theme.accent : Theme.fieldBorder
         Accessible.name: count === 1 ? qsTr("Aba %1, 1 input").arg(label) : qsTr("Aba %1, %2 inputs").arg(label).arg(count)
-        Accessible.description: qsTr("Clique duas vezes para editar a aba")
+        Accessible.description: editable ? qsTr("Clique duas vezes para editar a aba") : ""
         onClicked: App.currentGroup = key
-        onDoubleClicked: root.manageRequested(key)
+        onDoubleClicked: root.manageRequested(editable ? key : "")
 
         DropArea {
             id: dropArea
             anchors.fill: parent
-            enabled: tab.key !== ""
+            enabled: tab.editable && tab.key !== ""
             keys: [root.dragKey]
             onDropped: drop => {
                 root.addToGroup(tab.key, drop.keys)
@@ -100,6 +103,12 @@ RowLayout {
         delegate: Tab {}
     }
 
+    Repeater {
+        model: App.smartTabs
+
+        delegate: Tab { editable: false }
+    }
+
     TButton {
         implicitWidth: 30
         implicitHeight: 30
@@ -108,6 +117,6 @@ RowLayout {
         text: "+"
         textSize: 15
         Accessible.name: qsTr("Gerenciar abas")
-        onClicked: root.manageRequested(App.currentGroup)
+        onClicked: root.manageRequested(App.currentUserGroup)
     }
 }

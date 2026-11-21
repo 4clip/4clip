@@ -84,12 +84,15 @@ qt_add_qml_module(takeui
         qml/InputTransitionField.qml
         qml/AudioMixer.qml
         qml/ChannelStrip.qml
+        qml/ChromaKeyPicker.qml
         qml/ChannelBuses.qml
         qml/ChannelBusesMenu.qml
         qml/InputsPanel.qml
         qml/GroupTabs.qml
         qml/InputCard.qml
         qml/FooterBar.qml
+        qml/FooterPlaylist.qml
+        qml/FooterPlaylistRow.qml
         qml/MultiviewCell.qml
         qml/MultiviewClock.qml
         qml/MultiviewEditor.qml
@@ -362,6 +365,8 @@ qt_add_qml_module(takeui
         src/core/ImageAdjust.h
         src/core/FormatMeasurement.cpp
         src/core/FormatMeasurement.h
+        src/core/FrameColor.cpp
+        src/core/FrameColor.h
         src/core/ImpactEstimate.cpp
         src/core/ImpactEstimate.h
         src/core/InputAudio.cpp
@@ -381,6 +386,8 @@ qt_add_qml_module(takeui
         src/core/PageInput.h
         src/core/Placement.cpp
         src/core/Placement.h
+        src/core/Playlist.cpp
+        src/core/Playlist.h
         src/core/PluginInput.cpp
         src/core/PluginInput.h
         src/core/QrCode.cpp
@@ -403,6 +410,8 @@ qt_add_qml_module(takeui
         src/core/TransitionFallback.h
         src/core/Shortcut.cpp
         src/core/Shortcut.h
+        src/core/SmartTabs.cpp
+        src/core/SmartTabs.h
         src/core/Trigger.cpp
         src/core/Trigger.h
         src/core/VideoColor.cpp
@@ -556,8 +565,12 @@ qt_add_qml_module(takeui
         src/models/MultiviewModel.h
         src/models/PerformanceResultModel.cpp
         src/models/PerformanceResultModel.h
+        src/models/PlaylistModel.cpp
+        src/models/PlaylistModel.h
         src/models/RundownModel.cpp
         src/models/RundownModel.h
+        src/models/SmartTabModel.cpp
+        src/models/SmartTabModel.h
         src/models/UploadQueueModel.cpp
         src/models/UploadQueueModel.h
         src/models/WebhookDeliveryModel.cpp
@@ -654,6 +667,8 @@ qt_add_qml_module(takeui
         src/controllers/OutputHealth.h
         src/controllers/ProgramLoudness.cpp
         src/controllers/ProgramLoudness.h
+        src/controllers/RtmpProbe.cpp
+        src/controllers/RtmpProbe.h
         src/controllers/RundownController.cpp
         src/controllers/RundownController.h
         src/controllers/RundownPlayback.cpp
@@ -685,12 +700,16 @@ qt_add_qml_module(takeui
         src/controllers/ComputerImpact.h
         src/controllers/CloudUploadFeed.cpp
         src/controllers/CloudUploadFeed.h
+        src/controllers/ColorPickerController.cpp
+        src/controllers/ColorPickerController.h
         src/controllers/PerformanceStats.cpp
         src/controllers/PerformanceStats.h
         src/controllers/PerformanceTestController.cpp
         src/controllers/PerformanceTestController.h
         src/controllers/PerformanceTestStore.cpp
         src/controllers/PerformanceTestStore.h
+        src/controllers/PlaylistController.cpp
+        src/controllers/PlaylistController.h
         src/controllers/SwitcherController.cpp
         src/controllers/TransitionsController.cpp
         src/controllers/PresetLinkController.cpp
@@ -703,6 +722,8 @@ qt_add_qml_module(takeui
         src/controllers/RecordingController.h
         src/controllers/ReplayController.cpp
         src/controllers/ReplayController.h
+        src/controllers/StreamConnectionTest.cpp
+        src/controllers/StreamConnectionTest.h
         src/controllers/StreamingController.cpp
         src/controllers/StreamingController.h
         src/controllers/StingerPreload.cpp
@@ -797,6 +818,8 @@ qt_add_qml_module(takeui
         src/controllers/VideoSettingsController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h
+        src/display/FrameView.cpp
+        src/display/FrameView.h
         src/display/PageInputArea.cpp
         src/display/PageInputArea.h
         src/display/QrCodeView.cpp
@@ -1110,11 +1133,13 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEngineMedia.cpp
         src/obs/ObsEngineAudio.cpp
         src/obs/ObsEngineBrowser.cpp
+        src/obs/ObsEngineInputFrame.cpp
         src/obs/ObsEngineSignals.cpp
         src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp
         src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
+        src/obs/ObsInputFrame.cpp
         src/obs/ObsInputScenes.cpp
         src/obs/ObsIsoRecorder.cpp
         src/obs/ObsLayerStack.cpp

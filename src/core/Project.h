@@ -4,6 +4,7 @@
 #include "AudioSettings.h"
 #include "Input.h"
 #include "OutputSettings.h"
+#include "Playlist.h"
 #include "PresetParts.h"
 #include "RecordingSettings.h"
 #include "Rundown.h"
@@ -76,12 +77,14 @@ struct Project
     VideoFormat format;
     VideoProcessing processing; // redimensionamento e decodificação por hardware
     QList<Group> groups;
+    bool smartTabs = false; // abas automáticas por tipo de input, depois das abas do operador
     QList<Input> inputs;
     QList<AudioChannel> audioChannels;
     AudioSettings audio; // Configurações › Áudio (monitoramento, sincronia, mono, referência)
     StreamSettings streaming; // sem as chaves: elas ficam no cofre do sistema
     RecordingSettings recording;
     Rundown rundown;
+    Playlist playlist; // Playlist do rodapé: inputs que vão ao ar sozinhos, cada um pelo seu tempo
     WorkspaceLayout layout; // divisões da janela principal
     OutputSettings outputs; // saídas externas (telão, NDI...) e multiview
     QList<Shortcut> shortcuts; // atalhos "só neste preset" (os gerais ficam neste computador)

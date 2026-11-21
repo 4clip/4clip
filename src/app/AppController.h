@@ -47,7 +47,11 @@ class OnboardingController;
 class OutputHealth;
 class OverlayController;
 class ProgramLoudness;
+class ColorPickerController;
+class PlaylistController;
 class RundownController;
+class SmartTabModel;
+class StreamConnectionTest;
 class MidiController;
 class MidiInput;
 class ShortcutController;
@@ -151,7 +155,11 @@ class AppController : public QObject
     Q_MOC_INCLUDE("PerformanceTestController.h")
     Q_MOC_INCLUDE("ComputerImpact.h")
     Q_MOC_INCLUDE("ProgramLoudness.h")
+    Q_MOC_INCLUDE("ColorPickerController.h")
+    Q_MOC_INCLUDE("PlaylistController.h")
     Q_MOC_INCLUDE("RundownController.h")
+    Q_MOC_INCLUDE("SmartTabModel.h")
+    Q_MOC_INCLUDE("StreamConnectionTest.h")
     Q_MOC_INCLUDE("ShortcutController.h")
     Q_MOC_INCLUDE("PresetLinkController.h")
     Q_MOC_INCLUDE("PresetsController.h")
@@ -211,6 +219,10 @@ class AppController : public QObject
     Q_PROPERTY(take::ProgramLoudness *loudness READ loudness CONSTANT)
     Q_PROPERTY(take::MediaController *media READ media CONSTANT)
     Q_PROPERTY(take::RundownController *rundown READ rundown CONSTANT)
+    Q_PROPERTY(take::PlaylistController *playlist READ playlist CONSTANT)
+    Q_PROPERTY(take::SmartTabModel *smartTabs READ smartTabs CONSTANT)
+    Q_PROPERTY(take::ColorPickerController *colorPicker READ colorPicker CONSTANT)
+    Q_PROPERTY(take::StreamConnectionTest *streamTest READ streamTest CONSTANT)
     Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
     Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
     Q_PROPERTY(take::MidiController *midi READ midi CONSTANT)
@@ -236,6 +248,9 @@ class AppController : public QObject
 
     // Aba atual (chave da aba; vazio = "Todos") e texto da busca da grade.
     Q_PROPERTY(QString currentGroup READ currentGroup WRITE setCurrentGroup NOTIFY currentGroupChanged)
+    // A aba atual quando é do operador; vazio em "Todos" e nas abas inteligentes (que não
+    // recebem inputs): é para onde vai o input novo e qual aba "Gerenciar abas" abre.
+    Q_PROPERTY(QString currentUserGroup READ currentUserGroup NOTIFY currentGroupChanged)
     Q_PROPERTY(QString searchText READ searchText WRITE setSearchText NOTIFY searchTextChanged)
 
 public:
@@ -297,6 +312,10 @@ public:
     ProgramLoudness *loudness() const { return m_loudness; }
     MediaController *media() const { return m_media; }
     RundownController *rundown() const { return m_rundown; }
+    PlaylistController *playlist() const { return m_playlist; }
+    SmartTabModel *smartTabs() const { return m_smartTabs; }
+    ColorPickerController *colorPicker() const { return m_colorPicker; }
+    StreamConnectionTest *streamTest() const { return m_streamTest; }
     WorkspaceController *workspace() const { return m_workspace; }
     ShortcutController *shortcuts() const { return m_shortcuts; }
     MidiController *midi() const { return m_midi; }
@@ -323,6 +342,7 @@ public:
     Q_INVOKABLE void dismissNotice();
 
     QString currentGroup() const { return m_currentGroup; }
+    QString currentUserGroup() const;
     void setCurrentGroup(const QString &groupKey);
     QString searchText() const { return m_searchText; }
     void setSearchText(const QString &text);
@@ -393,6 +413,10 @@ private:
     ProgramLoudness *m_loudness = nullptr;
     MediaController *m_media = nullptr;
     RundownController *m_rundown = nullptr;
+    PlaylistController *m_playlist = nullptr;
+    SmartTabModel *m_smartTabs = nullptr;
+    ColorPickerController *m_colorPicker = nullptr;
+    StreamConnectionTest *m_streamTest = nullptr;
     WorkspaceController *m_workspace = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;
