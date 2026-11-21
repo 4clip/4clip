@@ -14,6 +14,7 @@ endfunction()
 take_add_test(tst_switchercontroller)
 take_add_test(tst_transitionscontroller)
 take_add_test(tst_stingerpreload)
+take_add_test(tst_videocolor)
 take_add_test(tst_transitions)
 take_add_test(tst_shortcutcontroller)
 take_add_test(tst_midimessage)
@@ -235,6 +236,16 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obsperformance)
     add_test(NAME tst_obsperformance COMMAND tst_obsperformance)
     set_tests_properties(tst_obsperformance PROPERTIES TIMEOUT 90 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Lote Vídeo com a libobs de verdade: espaço e faixa de cor no obs_video_info e a escala na
+    # GPU, com o filtro do preset, do encoder da transmissão em outra resolução.
+    qt_add_executable(tst_obsvideo MACOSX_BUNDLE tst_obsvideo.cpp)
+    target_link_libraries(tst_obsvideo PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsvideo)
+    take_bundle_libobs(tst_obsvideo)
+    add_test(NAME tst_obsvideo COMMAND tst_obsvideo)
+    set_tests_properties(tst_obsvideo PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Transições com a libobs de verdade: Wipe com direção, Merge, Stinger (vídeo com alfa feito

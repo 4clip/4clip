@@ -88,12 +88,15 @@ SettingsCard {
             checked: card.processing.hardwareDecoding
             onToggled: on => card.video.setHardwareDecoding(on)
         }
-        // TODO(etapa 4): modo de baixa latência (buffer das câmeras na libobs).
+        // Sempre ligado, sem escolha: no Mac a libobs só tem o "buffering" do plugin de câmera, e o
+        // Take já abre toda câmera sem ele (ObsSourceFactory::camera). Não há outro quadro a ganhar
+        // na libobs; quando houver (placas de captura com buffer próprio), vira escolha aqui.
         TSwitchRow {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             title: qsTr("Modo de baixa latência")
-            status: qsTr("Reduz o atraso das câmeras em ~1 quadro; usa mais GPU")
+            status: qsTr("Sempre ligado: as câmeras já vão para a tela sem buffer, com o menor atraso possível.")
+            checked: true
             enabled: false
             opacity: card.enabled ? 0.45 : 1
         }

@@ -14,10 +14,10 @@ class Engine;
 class InputModel;
 class OnAirWatch;
 
-// Configurações › Vídeo e saída: formato (resolução e FPS) e processamento (redimensionamento,
-// decodificação por hardware) do preset. As trocas vão ao motor (Engine::setVideoFormat,
-// setVideoProcessing), que refaz as fontes sem reabrir o projeto; o valor só muda aqui quando o
-// motor confirma (videoFormatChanged, videoProcessingChanged). Fica travado enquanto algo está
+// Configurações › Vídeo e saída: formato (resolução, FPS, espaço e faixa de cor) e processamento
+// (redimensionamento, decodificação por hardware) do preset. As trocas vão ao motor
+// (Engine::setVideoFormat, setVideoProcessing), que refaz as fontes sem reabrir o projeto; o valor
+// só muda aqui quando o motor confirma (videoFormatChanged, videoProcessingChanged). Fica travado enquanto algo está
 // no ar para o público: gravação, transmissão, telão ou saídas externas ligadas.
 class VideoSettingsController : public QObject
 {
@@ -25,7 +25,7 @@ class VideoSettingsController : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
 
-    // {width, height, fps, label}
+    // {width, height, fps, label, colorSpace: "rec709" | "rec601", colorRange: "limited" | "full"}
     Q_PROPERTY(QVariantMap format READ formatMap NOTIFY changed)
     // [{width, height}] e [fps], na ordem para mostrar.
     Q_PROPERTY(QVariantList resolutions READ resolutions CONSTANT)
@@ -63,6 +63,9 @@ public:
     // Formatos fora da lista, nomes desconhecidos e pedidos com algo no ar são ignorados.
     Q_INVOKABLE void setResolution(int width, int height);
     Q_INVOKABLE void setFrameRate(double fps);
+    // Trocar a cor refaz o vídeo da libobs como o formato, mas as fontes continuam.
+    Q_INVOKABLE void setColorSpace(const QString &name);
+    Q_INVOKABLE void setColorRange(const QString &name);
     Q_INVOKABLE void setScaleQuality(const QString &name);
     Q_INVOKABLE void setHardwareDecoding(bool on);
 

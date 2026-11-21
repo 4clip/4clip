@@ -9,6 +9,7 @@
 #include "Shortcut.h"
 #include "StreamSettings.h"
 #include "TransitionButtons.h"
+#include "VideoColor.h"
 #include "VideoProcessing.h"
 #include "WorkspaceLayout.h"
 
@@ -24,9 +25,22 @@ inline constexpr int OverlayChannelCount = 4;
 
 struct VideoFormat
 {
+    // Construtores em vez de agregado: os muitos {largura, altura, fps} do código continuam
+    // valendo sem a cor (e sem aviso de campo faltando).
+    constexpr VideoFormat() = default;
+    constexpr VideoFormat(int w, int h, double rate, VideoColor c = {})
+        : width(w)
+        , height(h)
+        , fps(rate)
+        , color(c)
+    {
+    }
+
     int width = 1920;
     int height = 1080;
     double fps = 30.0;
+    // Espaço e faixa de cor do program (Rec. 709 limitada por padrão).
+    VideoColor color;
 
     // "1080p30", "720p60", "1080p29.97"
     QString label() const { return QStringLiteral("%1p%2").arg(height).arg(fps); }

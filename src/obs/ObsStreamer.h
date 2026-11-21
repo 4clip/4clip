@@ -29,6 +29,9 @@ public:
     ObsStreamer &operator=(const ObsStreamer &) = delete;
 
     void setTargets(QList<StreamTarget> targets);
+    // Filtro da escala na GPU quando o destino tem outra resolução que a do program (o do preset,
+    // ObsScaleFilter). Vale para a próxima transmissão.
+    void setScaleType(obs_scale_type type) { m_scaleType = type; }
     // false se nenhum destino iniciou; o motivo vai em `error`.
     bool start(QString *error);
     void stop();
@@ -48,6 +51,7 @@ private:
     double sampleKbps(quint64 totalBytes);
 
     QList<StreamTarget> m_targets;
+    obs_scale_type m_scaleType = OBS_SCALE_BICUBIC;
     std::vector<std::unique_ptr<Session>> m_sessions;
     StateCallback m_onState;
     quint64 m_lastTotalBytes = 0;

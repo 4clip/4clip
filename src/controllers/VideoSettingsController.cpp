@@ -39,10 +39,12 @@ void VideoSettingsController::resetProcessing(const VideoProcessing &processing)
 
 QVariantMap VideoSettingsController::formatMap() const
 {
-    return {{QStringLiteral("width"), m_format.width},
-            {QStringLiteral("height"), m_format.height},
-            {QStringLiteral("fps"), m_format.fps},
-            {QStringLiteral("label"), m_format.label()}};
+    QVariantMap map{{QStringLiteral("width"), m_format.width},
+                    {QStringLiteral("height"), m_format.height},
+                    {QStringLiteral("fps"), m_format.fps},
+                    {QStringLiteral("label"), m_format.label()}};
+    map.insert(m_format.color.toMap());
+    return map;
 }
 
 QVariantList VideoSettingsController::resolutions() const
@@ -96,6 +98,26 @@ void VideoSettingsController::setFrameRate(double fps)
     request(next);
 }
 
+void VideoSettingsController::setColorSpace(const QString &name)
+{
+    const auto space = VideoColor::spaceFromName(name);
+    if (!space)
+        return;
+    VideoFormat next = m_format;
+    next.color.space = *space;
+    request(next);
+}
+
+void VideoSettingsController::setColorRange(const QString &name)
+{
+    const auto range = VideoColor::rangeFromName(name);
+    if (!range)
+        return;
+    VideoFormat next = m_format;
+    next.color.range = *range;
+    request(next);
+}
+
 void VideoSettingsController::setScaleQuality(const QString &name)
 {
     const auto quality = VideoProcessing::scaleQualityFromName(name);
@@ -129,7 +151,7 @@ void VideoSettingsController::request(const VideoFormat &format)
 {
     if (VideoFormats::same(format, m_format) || !canRequest("Formato de vídeo"))
         return;
-    qCInfo(lcApp) << "Pedido de formato de vídeo:" << format.label();
+    qCInfo(lcApp) << "Pedido de formato de vídeo:" << format.label() << format.color.toMap();
     m_engine->setVideoFormat(format, m_inputs->inputs());
 }
 
