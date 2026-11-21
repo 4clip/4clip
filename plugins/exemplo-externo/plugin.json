@@ -6,7 +6,7 @@
     "description": "Contador de exemplo em processo separado.",
     "apiMin": 1,
     "apiMax": 1,
-    "permissions": ["storage"],
+    "permissions": ["storage", "localServer"],
     "events": [
         {
             "name": "exemplo.contou",

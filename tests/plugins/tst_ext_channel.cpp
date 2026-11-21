@@ -86,16 +86,75 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(rejected.size(), 1, WaitMs);
     }
 
-    void acceptsOnlyOneConnection()
+    // Um aperto de mão por vez: quem chega enquanto outro não mandou o token é desligado, e o
+    // primeiro continua valendo.
+    void extraConnectionWhileWaitingIsDropped()
     {
         PluginChannel channel(WaitMs);
         QVERIFY(channel.listen());
+        QPointer<QLocalSocket> socket;
+        connect(&channel, &PluginChannel::authenticated, this,
+                [&socket](QLocalSocket *received) { socket = received; });
         QLocalSocket first;
         connectClient(first, channel);
-        QTest::qWait(50); // o servidor atende a primeira e fecha
+        QTest::qWait(50);
         QLocalSocket second;
         second.connectToServer(channel.serverName());
-        QVERIFY(!second.waitForConnected(ShortTimeoutMs));
+        QTRY_COMPARE_WITH_TIMEOUT(second.state(), QLocalSocket::UnconnectedState, WaitMs);
+        first.write(channel.token() + '\n');
+        QTRY_VERIFY_WITH_TIMEOUT(socket, WaitMs);
+    }
+
+    // "<token> controllers": a segunda conexão, a dos controladores do QML do pacote. Com os
+    // dois papéis atendidos o servidor fecha.
+    void controllersConnectionIsTheSecondRole()
+    {
+        PluginChannel channel(WaitMs);
+        QVERIFY(channel.listen());
+        QSignalSpy bridge(&channel, &PluginChannel::authenticated);
+        QSignalSpy controllers(&channel, &PluginChannel::controllersConnected);
+        QLocalSocket main;
+        connectClient(main, channel);
+        main.write(channel.token() + '\n');
+        QTRY_COMPARE_WITH_TIMEOUT(bridge.size(), 1, WaitMs);
+        QLocalSocket second;
+        connectClient(second, channel);
+        second.write(channel.token() + " controllers\n");
+        QTRY_COMPARE_WITH_TIMEOUT(controllers.size(), 1, WaitMs);
+        QCOMPARE(bridge.size(), 1);
+        QLocalSocket third;
+        third.connectToServer(channel.serverName());
+        QVERIFY(!third.waitForConnected(ShortTimeoutMs));
+    }
+
+    void repeatedRoleIsRefused()
+    {
+        PluginChannel channel(WaitMs);
+        QVERIFY(channel.listen());
+        QSignalSpy bridge(&channel, &PluginChannel::authenticated);
+        QSignalSpy rejected(&channel, &PluginChannel::rejected);
+        QLocalSocket main;
+        connectClient(main, channel);
+        main.write(channel.token() + '\n');
+        QTRY_COMPARE_WITH_TIMEOUT(bridge.size(), 1, WaitMs);
+        QLocalSocket again;
+        connectClient(again, channel);
+        again.write(channel.token() + '\n');
+        QTRY_COMPARE_WITH_TIMEOUT(rejected.size(), 1, WaitMs);
+        QCOMPARE(bridge.size(), 1);
+    }
+
+    void unknownRoleIsRefused()
+    {
+        PluginChannel channel(WaitMs);
+        QVERIFY(channel.listen());
+        QSignalSpy controllers(&channel, &PluginChannel::controllersConnected);
+        QSignalSpy rejected(&channel, &PluginChannel::rejected);
+        QLocalSocket client;
+        connectClient(client, channel);
+        client.write(channel.token() + " janelas\n");
+        QTRY_COMPARE_WITH_TIMEOUT(rejected.size(), 1, WaitMs);
+        QCOMPARE(controllers.size(), 0);
     }
 };
 

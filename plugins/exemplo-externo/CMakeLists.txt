@@ -1,8 +1,18 @@
 # Plugin de exemplo em processo separado (take-plugin-exemplo, id app.take.exemplo).
-# Só usa o SDK (take_plugin_sdk) e o QtGui para desenhar o quadro. Ver plugin.json.
+# Só usa o SDK (take_plugin_sdk, que traz o QtNetwork do servidor local) e o QtGui para desenhar
+# o quadro. Ver plugin.json. O QML do pacote (qml/) não é compilado: vai como arquivo no pacote.
+set(take_exemplo_qml
+    ${CMAKE_CURRENT_SOURCE_DIR}/qml/ContadorAba.qml
+    ${CMAKE_CURRENT_SOURCE_DIR}/qml/ContadorConfig.qml
+    ${CMAKE_CURRENT_SOURCE_DIR}/qml/ContadorPainel.qml
+)
 qt_add_executable(take-plugin-exemplo
+    CounterController.cpp
+    CounterController.h
     CounterFrame.cpp
     CounterFrame.h
+    CounterPage.cpp
+    CounterPage.h
     ExemploIds.h
     ExemploPlugin.cpp
     ExemploPlugin.h
@@ -11,6 +21,11 @@ qt_add_executable(take-plugin-exemplo
 target_link_libraries(take-plugin-exemplo PRIVATE take_plugin_sdk Qt6::Gui)
 set_target_properties(take-plugin-exemplo PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
 take_set_compiler_options(take-plugin-exemplo)
+# A pasta qml/ ao lado do executável: os testes rodam o exemplo do build com essa pasta como a
+# "pasta do pacote" (ExternalPluginSpec::workingDirectory).
+add_custom_command(TARGET take-plugin-exemplo POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/qml $<TARGET_FILE_DIR:take-plugin-exemplo>/qml
+    VERBATIM)
 
 # Plataforma no formato do plugin.json (PluginPlatform::current no Take).
 if(APPLE)
@@ -47,8 +62,9 @@ if(TARGET take-plugin-pack)
         COMMAND ${CMAKE_COMMAND} -E make_directory ${take_exemplo_stage}/bin/${take_exemplo_platform}
         COMMAND ${CMAKE_COMMAND} -E copy ${take_exemplo_manifest} ${take_exemplo_stage}/plugin.json
         COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:take-plugin-exemplo> ${take_exemplo_stage}/${take_exemplo_exe}
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/qml ${take_exemplo_stage}/qml
         COMMAND take-plugin-pack ${take_exemplo_stage} ${take_exemplo_package}
-        DEPENDS take-plugin-exemplo take-plugin-pack ${take_exemplo_manifest}
+        DEPENDS take-plugin-exemplo take-plugin-pack ${take_exemplo_manifest} ${take_exemplo_qml}
         COMMENT "Montando exemplo-externo.takeplugin"
         VERBATIM)
     add_custom_target(exemplo-externo-pacote ALL DEPENDS ${take_exemplo_package})

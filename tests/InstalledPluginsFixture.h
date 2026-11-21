@@ -13,6 +13,8 @@
 #include "TrustedPluginKeys.h"
 #include "plugins/PkgTestSupport.h"
 
+#include <QDir>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QUrl>
 #include <QJsonDocument>
@@ -58,6 +60,10 @@ inline QByteArray exemploPackage(const QString &version, const std::optional<Tes
     builder.addFile(QStringLiteral("plugin.json"), pkgtest::toJson(manifest));
     const QString executable = manifest.value(QStringLiteral("platforms")).toObject().constBegin().value().toString();
     builder.addFile(executable, pkgtest::readFile(QStringLiteral(TAKE_EXEMPLO_EXE)));
+    // O QML do pacote (página de configuração e aba), como o build monta o exemplo-externo.takeplugin.
+    const QDir qml(QFileInfo(QStringLiteral(TAKE_EXEMPLO_MANIFEST)).absoluteDir().filePath(QStringLiteral("qml")));
+    for (const QString &name : qml.entryList({QStringLiteral("*.qml")}, QDir::Files, QDir::Name))
+        builder.addFile(QStringLiteral("qml/%1").arg(name), pkgtest::readFile(qml.filePath(name)));
     if (key)
         builder.setSigner(key->signer(), key->id);
     return builder.build().package;

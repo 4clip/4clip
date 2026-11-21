@@ -4,6 +4,7 @@
 #include "PluginPermissions.h"
 
 #include <QDir>
+#include <QFileInfo>
 #include <QSignalSpy>
 
 using namespace plugintest;
@@ -104,6 +105,30 @@ private slots:
         // O processo registrou a ação declarada no pacote (sem registro, actionLabel devolve o id).
         QTRY_VERIFY_WITH_TIMEOUT(f->registry->actionLabel(CountAction) != CountAction, WaitMs);
         QVERIFY(f->registry->run(CountAction, 1));
+    }
+
+    // Instalado de pacote: a página de configuração do QML do pacote e o controlador (réplica)
+    // chegam ao registro como os de um plugin interno; com o motor que desenha páginas, o input
+    // recebe a página do servidor local do processo; e a seta → (próxima) vai ao plugin.
+    void installedPluginBringsScreensControllerAndPage()
+    {
+        f->engine.webPagesSupported = true;
+        installSigned(QStringLiteral("1.0.0"));
+        QTRY_VERIFY_WITH_TIMEOUT(f->registry->controller(ExemploId) != nullptr, WaitMs);
+        QUrl settingsPage;
+        for (const QVariant &item : f->registry->plugins()) {
+            if (item.toMap().value(QStringLiteral("id")).toString() == ExemploId)
+                settingsPage = item.toMap().value(QStringLiteral("settingsPage")).toUrl();
+        }
+        QVERIFY(settingsPage.isLocalFile());
+        QVERIFY(settingsPage.toLocalFile().startsWith(QFileInfo(f->root()).canonicalFilePath()));
+        QVERIFY(settingsPage.toLocalFile().endsWith(QStringLiteral("/qml/ContadorConfig.qml")));
+        QTRY_VERIFY_WITH_TIMEOUT(f->engine.webPages.contains(1), WaitMs);
+        const QUrl page(f->engine.webPages.value(1).url);
+        QCOMPARE(page.host(), QStringLiteral("127.0.0.1"));
+        QVERIFY(page.port() > 0);
+        QVERIFY(f->registry->step(1, +1));
+        QTRY_COMPARE_WITH_TIMEOUT(f->registry->controller(ExemploId)->property("count").toInt(), 1, WaitMs);
     }
 
     void unsignedPackageIsRefusedWithoutTheDeveloperOption()

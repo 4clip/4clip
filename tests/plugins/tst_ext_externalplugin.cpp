@@ -6,6 +6,8 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
 #include <QtTest>
 
 #include <memory>
@@ -22,10 +24,11 @@ constexpr int NonBlockingMs = 200;
 const QString Count = QStringLiteral("app.take.exemplo.contar");
 const QString Crash = QStringLiteral("app.take.exemplo.cair");
 
-take::ExternalPluginSpec exemploSpec(const QStringList &actions = {Count, Crash})
+take::ExternalPluginSpec exemploSpec(const QStringList &actions = {Count, Crash}, const QStringList &permissions = {})
 {
     take::ExternalPluginSpec spec;
     spec.manifest.id = QStringLiteral("app.take.exemplo");
+    spec.manifest.permissions = permissions;
     spec.manifest.name = QStringLiteral("Exemplo externo");
     spec.manifest.version = QStringLiteral("1.0.0");
     spec.declaredActions = actions;
@@ -48,6 +51,17 @@ QSize pngSize(const QString &path)
     quint32 height = 0;
     stream >> width >> height;
     return QSize(int(width), int(height));
+}
+
+// Corpo de um GET (vazio se falhou), esperando no máximo WaitMs.
+QByteArray fetch(const QUrl &url)
+{
+    QNetworkAccessManager network;
+    std::unique_ptr<QNetworkReply> reply(network.get(QNetworkRequest(url)));
+    QSignalSpy finished(reply.get(), &QNetworkReply::finished);
+    if (!finished.wait(WaitMs) || reply->error() != QNetworkReply::NoError)
+        return {};
+    return reply->readAll();
 }
 
 take::ExternalPluginOptions fastOptions()
@@ -165,6 +179,58 @@ private slots:
         plugin.activate(*m_host);
         QTRY_COMPARE_WITH_TIMEOUT(plugin.status()->state(), State::Running, WaitMs);
         QCOMPARE(plugin.status()->restarts(), 0);
+        plugin.deactivate();
+    }
+
+    // O QML do pacote vem da pasta qml/ ao lado do executável (o build copia) e o
+    // CounterController chega como réplica viva: propriedade, NOTIFY e método atravessam.
+    void packageQmlAndControllerCross()
+    {
+        ExternalPlugin plugin(exemploSpec(), fastOptions());
+        plugin.activate(*m_host);
+        waitRunning(plugin, *m_host, 1);
+        QTRY_VERIFY_WITH_TIMEOUT(m_host->controller, WaitMs);
+        QVERIFY(m_host->settingsPage.toLocalFile().endsWith(QStringLiteral("/qml/ContadorConfig.qml")));
+        QVERIFY(m_host->types.first().tabQml.toLocalFile().endsWith(QStringLiteral("/qml/ContadorAba.qml")));
+        QCOMPARE(m_host->types.first().nextAction, Count);
+        QObject *controller = m_host->controller;
+        QCOMPARE(controller->property("count").toInt(), 0);
+        QVERIFY(plugin.runAction(Count, take::NoInput));
+        QTRY_COMPARE_WITH_TIMEOUT(controller->property("count").toInt(), 1, WaitMs);
+        QVERIFY(QMetaObject::invokeMethod(controller, "reset"));
+        QTRY_COMPARE_WITH_TIMEOUT(controller->property("count").toInt(), 0, WaitMs);
+        QTRY_VERIFY_WITH_TIMEOUT(m_host->states.value(CounterInput).value(QStringLiteral("count")) == 0, WaitMs);
+        plugin.deactivate();
+    }
+
+    // Com "localServer" e o motor que desenha páginas: o exemplo abre o servidor na porta que o
+    // Take reservou e o input recebe a página, que responde de verdade.
+    void webPageComesFromTheReservedPort()
+    {
+        m_host->showsWeb = true;
+        ExternalPlugin plugin(exemploSpec({Count, Crash}, {QStringLiteral("localServer")}), fastOptions());
+        plugin.activate(*m_host);
+        waitRunning(plugin, *m_host, 1);
+        QTRY_VERIFY_WITH_TIMEOUT(m_host->webPages.contains(CounterInput), WaitMs);
+        const take::plugin::WebPage page = m_host->webPages.value(CounterInput);
+        QCOMPARE(page.url.host(), QStringLiteral("127.0.0.1"));
+        QVERIFY(page.url.port() > 0);
+        QVERIFY(page.transparent);
+        QVERIFY(fetch(page.url).contains("id=\"n\""));
+        QVERIFY(plugin.runAction(Count, take::NoInput));
+        QTRY_COMPARE_WITH_TIMEOUT(fetch(page.url.resolved(QUrl(QStringLiteral("count")))), QByteArray("1"), WaitMs);
+        plugin.deactivate();
+    }
+
+    void noWebPageWithoutLocalServer()
+    {
+        m_host->showsWeb = true;
+        ExternalPlugin plugin(exemploSpec(), fastOptions());
+        plugin.activate(*m_host);
+        waitRunning(plugin, *m_host, 1);
+        QVERIFY(plugin.runAction(Count, take::NoInput));
+        QTRY_VERIFY_WITH_TIMEOUT(m_host->frames.contains(CounterInput), WaitMs);
+        QVERIFY(m_host->webPages.isEmpty());
         plugin.deactivate();
     }
 
