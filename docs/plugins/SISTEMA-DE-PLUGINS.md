@@ -137,9 +137,10 @@ controlador repassa ao `Engine` como uma configuração comum de input:
 
 A fonte web local é a **mesma capacidade** de que o input Navegador precisa: ela entra no motor
 uma vez só e serve aos dois. O host só aceita `url` em `http://127.0.0.1:<porta>/`, de um
-plugin com a permissão `localServer`. A porta não é conferida: quem pede página roda no processo
-do Take (código de confiança, que já pode abrir qualquer porta local); se os plugins de processo
-separado ganharem páginas, o host passa a aceitar só as portas que ele mesmo abriu para eles.
+plugin com a permissão `localServer`. Para os plugins internos a porta não é conferida (rodam no
+processo do Take: código de confiança, que já pode abrir qualquer porta local); para os de
+processo separado o host aceita só a porta que ele mesmo reservou para o processo (ver "Página
+web dos plugins instalados").
 
 **Como ficou (WebPage):** o contrato tem `plugin::WebPage { url, size (padrão 1920×1080),
 transparent (padrão true) }` e dois métodos novos no `PluginHost`, com padrão que recusa (sem
@@ -152,10 +153,12 @@ O motor recebe um `BrowserSource` (`Engine::setInputWebPage`) e, no `ObsEngine`,
 lembrada por input, com o plugin dono, e volta quando a cena é refeita; se outro preset usa o
 mesmo id para outro plugin (ou outro tipo), a lembrança é esquecida (`PluginOutputs`). Desativar
 o plugin tira as páginas dos inputs dele, que voltam ao último quadro: o Meu Hinário manda o
-quadro PNG também quando mostra a página, justamente para isso. Os plugins instalados (processo separado) ainda não têm esse caminho na ponte
-(`HostBridge`): continuam com quadros PNG. Testes: `tst_pluginwebpages` (regras do host) e
-`tst_obsbrowser` (página de um servidor em 127.0.0.1 e o `panel.html` do Meu Hinário no
-lugar do quadro, com a libobs). `Image`, `Text` e `Empty` como spec continuam no desenho.
+quadro PNG também quando mostra a página, justamente para isso. Os plugins instalados (processo
+separado) mandam página pela ponte desde 21/11/2026, só na porta que o Take reservou para eles
+(ver "Página web dos plugins instalados"). Testes: `tst_pluginwebpages` (regras do host),
+`tst_ext_hostbridge` (regras da ponte) e `tst_obsbrowser` (página de um servidor em 127.0.0.1 e
+o `panel.html` do Meu Hinário no lugar do quadro, com a libobs). `Image`, `Text` e `Empty` como
+spec continuam no desenho.
 
 ### Ações (atalhos, gatilhos, API)
 
@@ -167,7 +170,9 @@ ar"** (o input de plugin no program ou, se não houver, no preview).
   ganha o mesmo. Os ids são texto, então um preset com uma ação de plugin desativado continua
   válido; o `ShortcutRunner` só devolve `false` ("nada a fazer").
 - Os atalhos existentes **→ / ← (próximo/anterior item)** passam a valer também para inputs
-  de plugin que declararem `next`/`previous`: sem tecla nova para o operador aprender.
+  de plugin que declararem `next`/`previous`: sem tecla nova para o operador aprender. A API
+  (`NextItem`/`PreviousItem`) segue a mesma regra (`ItemStep`), sem olhar `Action::remote`: é a
+  navegação das setas, com a permissão `inputs`.
 - O host valida tudo o que vem do QML (id do input existe, é do tipo do plugin) antes de
   chamar o plugin, como já se faz com `InputId`.
 - **Parâmetros (só API):** uma ação pode declarar `Action::parameters` (ex.: `{"value"}`); ela
@@ -315,12 +320,14 @@ QML do pacote ── só fala com as réplicas                                  
   (`QAbstractItemModelReplica`). Chamadas do host ao plugin (`runAction`, `inputsChanged`…)
   são métodos de um objeto remoto.
 - **Quadro:** continua por arquivo PNG (`setInputFrame`), que já atravessa processos. A fonte web
-  local (`setInputWebPage`) já existe para os plugins internos; levá-la pela ponte (o servidor
-  `localServer` do plugin externo também em 127.0.0.1) ainda falta.
+  local (`setInputWebPage`) também atravessa, só com a porta que o Take reservou para o processo
+  (ver "Página web dos plugins instalados").
 - **Interface:** o QML vem **dentro do pacote** e é carregado pelo Take (fora de `qrc:`). Pode
-  importar só `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts`, `TakeUi` (Theme, TButton…) e
-  `Take.Plugin` (as réplicas). A lista é conferida na instalação e na revisão da loja. Plugins
-  simples podem dispensar QML: formulário **declarativo** no manifesto, desenhado pelo Take.
+  importar só `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts` e `TakeUi` (Theme, TButton…); o
+  controlador chega como réplica na propriedade `controller` (não há módulo `Take.Plugin`). A
+  lista é conferida pelo Take a cada início do processo (`PackageQml`) e na revisão da loja (ver
+  "QML do pacote e controladores"). Plugins simples poderão dispensar QML: formulário
+  **declarativo** no manifesto, desenhado pelo Take (ainda não feito).
 - **Queda:** se o processo cair, o input fica no último quadro, o cartão mostra "Plugin
   reiniciando", e o Take reinicia o processo (até 3 vezes por minuto; depois avisa e para).
   Nada muda no ar.
@@ -384,10 +391,56 @@ conecta, não manda o token ou não se apresenta é derrubado e conta como queda
 
 **O que o host confere** (`BridgeRules`, além do `PluginContext`): ação e tipo de input só se
 declarados no `plugin.json`; `setInputFrame` só com arquivo existente dentro da pasta de dados
-do plugin; segredos só com a permissão `secrets`; inputs só do próprio plugin; registro repetido
-depois de reiniciar substitui. As outras permissões (`network:<host>`, `localServer`,
-`storage`) são declaradas e mostradas ao operador, mas o Take **não** impede o processo de usar
-rede ou disco por conta própria.
+do plugin; segredos só com a permissão `secrets`; página web só com `localServer` e a porta
+reservada; QML só da pasta `qml/` do pacote, com importações permitidas; inputs só do próprio
+plugin; registro repetido depois de reiniciar substitui. As outras permissões
+(`network:<host>`, `storage`) são declaradas e mostradas ao operador, mas o Take **não** impede o
+processo de usar rede ou disco por conta própria.
+
+**Página web dos plugins instalados (21/11/2026).** Com `localServer` no `plugin.json`, a
+`PluginSession` reserva uma porta livre em 127.0.0.1 (`LocalServerPort`: o sistema escolhe, o
+Take fecha e entrega) e a passa ao processo em `TAKE_PLUGIN_PORT` (`sdk::localServerPort()`); a
+porta não é segredo, o token continua só na entrada padrão. `setInputWebPage` atravessa o
+`PluginBridge` como mapa `{url, width, height, transparent}` e o `HostBridge` só aceita
+(`BridgeRules::webPage`) input do próprio plugin, `url` vazia (volta ao quadro) ou
+`http://127.0.0.1:<porta reservada>/…`, sem usuário/senha, até 2048 caracteres; depois disso o
+`PluginContext` aplica as regras de sempre (motor com páginas, tamanho 16–3840).
+`showsWebPages` vai como propriedade do canal. **Decisão:** restringir à porta reservada, e não a
+uma lista declarada no `plugin.json`: uma lista seria escolhida pelo próprio plugin (e poderia
+nomear a porta da API do Take, a do obs-websocket ou o servidor de outro plugin, que a fonte de
+navegador do Take abriria no ar), enquanto a porta reservada é uma só, sorteada pelo Take, por
+execução. Limite conhecido: entre o Take fechar a porta e o plugin abri-la, outro programa pode
+ocupá-la; aí o plugin não abre o servidor e a página não carrega (o quadro continua). Conferir
+quem escuta a porta (dono do socket) exigiria código por sistema e fica de fora.
+
+**QML do pacote e controladores (21/11/2026).** `registerSettingsPage`, `registerWindow`,
+`InputType::formQml` e `tabQml` atravessam como caminho relativo ao pacote (`qml/Aba.qml`). O
+`HostBridge` resolve com `PackageQml`: só `.qml` existente dentro de `<pacote>/qml/` (caminho
+canônico, sem `..`, `:`, `\` nem absoluto) e só se **todos** os `.qml`/`.js` da pasta importam
+apenas `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts`, `TakeUi` ou caminhos relativos seguros,
+sem nenhum `qmldir` (um `qmldir` com `plugin` carregaria biblioteca nativa dentro do Take) e sem
+links simbólicos; no máximo 200 arquivos de 512 KiB. Recusado, o registro fica sem a tela e o
+motivo vai para o log do plugin. O controlador fica no processo do plugin: o SDK
+(`ControllerHost`) abre uma **segunda conexão** no mesmo `QLocalServer`, com a linha
+`<token> controllers`, e publica o objeto como fonte dinâmica do Qt Remote Objects (nome fixo
+`controller`); o Take (`ControllerLink`, nó cliente nessa conexão) pega a réplica dinâmica e, já
+inicializada, entrega ao `PluginContext` (`registerController`), que avisa o registro: as telas
+do plugin recarregam com o `controller`. O `PluginChannel` aceita cada papel uma vez, um aperto de
+mão por vez, e fecha o servidor quando os dois foram atendidos (sem controlador, o servidor fica
+aberto até o fim da sessão, só para quem tem o token). Token certo com papel desconhecido ou
+repetido derruba o processo, como um token errado. A página de configuração aparece no cartão do
+plugin instalado (`PluginSettingsLoader`); janela, formulário e aba usam o mesmo caminho dos
+internos (`PluginWindows`, `PluginInputForm`). O `.rep` mudou: plugin feito com o SDK anterior
+precisa ser recompilado.
+
+**Segurança do QML do pacote.** O QML roda no processo e no motor QML do Take. A lista de
+importações e a proibição de `qmldir` impedem código nativo e módulos com acesso a rede, disco ou
+web, mas não isolam o JavaScript: `XMLHttpRequest`, `Qt.openUrlExternally` e um `Loader` com
+`source` remoto continuam disponíveis, e **`import TakeUi` dá acesso ao singleton `App`** (o
+switcher inteiro). Fechar isso pede um módulo só com os componentes visuais (`TakeUi.Plugin`:
+Theme, TButton, TSwitch, SettingsCard…, sem `App`) e um `QQmlEngine` com
+`QQmlAbstractUrlInterceptor` que recuse URLs fora do pacote e de `qrc:/qt/qml/TakeUi`; até lá a
+regra é a revisão da loja, e pacote sem assinatura só roda com a opção de desenvolvedor.
 
 **Ações** chegam ao plugin como sinal (`runActionRequested`) e o Take responde `true` sem esperar:
 a thread da interface nunca espera o plugin. `inputsOnAir` vai como propriedade, atualizada em
@@ -419,9 +472,11 @@ instalação." impede de rodar) e confere de novo a assinatura dos assinados.
 os vê), symlinks, criptografia, zip64, mais de 2000 entradas, entrada acima de 128 MiB, total
 acima de 512 MiB e CRC ou tamanho que não conferem.
 
-**Ainda não feito:** QML do pacote e réplicas dos controladores (`registerSettingsPage`,
-`registerWindow` e `registerController` só registram no log no SDK); o Meu Hinário como plugin
-externo; o botão Instalar no cartão "Plugin X não instalado"; o link `take://plugin/<id>`;
+**Ainda não feito:** módulo `TakeUi.Plugin` sem `App` e interceptador de URLs para o QML do
+pacote (ver "Segurança do QML do pacote"); traduções `.qm` do QML do pacote; modelos de lista
+(`QAbstractItemModelReplica`) no controlador; consultas, ações com parâmetros, `Action::remote` e
+`publishState` pela ponte; conferir as importações já na instalação (hoje só ao iniciar o
+processo); o Meu Hinário como plugin externo; o botão Instalar no cartão "Plugin X não instalado"; o link `take://plugin/<id>`;
 estatística de instalações e relatório de falhas (o Take não chama `POST /installs` nem
 `/crash-reports`); apagar dados e segredos ao desinstalar (hoje ficam); distribuição do
 executável do plugin com o Qt embutido e assinatura/notarização do sistema.
@@ -432,6 +487,14 @@ executável do plugin com o Qt embutido e assinatura/notarização do sistema.
   incompatível, permissões, remoção de registros ao desativar.
 - Serialização: preset com input de plugin ausente volta idêntico ao salvar.
 - `ShortcutRunner`/`TriggerController` com ação de plugin: alvo válido, inválido, plugin desligado.
+- API `NextItem`/`PreviousItem` em input de plugin (`tst_apiitemsteps`): a regra das setas mora em
+  `ItemStep` (src/controllers), usada pelo `ShortcutRunner` e pela `ApiFunctions`.
+- Plugins instalados: `tst_ext_hostbridge` (página só na porta reservada, QML só do pacote,
+  controlador com o nome combinado), `tst_ext_packageqml` (importações, `qmldir`, links),
+  `tst_ext_channel` (segundo papel, papel repetido ou desconhecido), `tst_ext_externalplugin`
+  (exemplo de verdade: réplica do `CounterController` com propriedade, NOTIFY e método; página
+  do servidor local respondendo; sem `localServer`, sem página) e `tst_externalplugins` (pacote
+  instalado: página de configuração do pacote, controlador e página no registro real).
 - Eventos (`tst_pluginevents`, `tst_pluginwebhooks`): nome não declarado, dado que não vira
   JSON, plugin inativo, dono do nome; catálogo dinâmico e entrega de `hymn.changed`.
 - Cada plugin tem seus próprios testes no mesmo `ctest`.

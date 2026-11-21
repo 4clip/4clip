@@ -568,7 +568,9 @@ do program; se ele não é Lista nem Slides, o input de plugin que estiver no ar
 overlays ou preview, nessa ordem; ex.: a letra do Hinário num overlay por cima da câmera).
 Com `input`: aquele input; se é de um plugin cujo tipo declara próxima/anterior, a ação vai ao
 plugin, senão anda na Lista ou nos Slides. Um input que não tem itens não muda, e a resposta
-continua `ok` (como a tecla). Sem nada no program a resposta é o erro "Nenhum input no ar.".
+continua `ok` (como a tecla). A próxima/anterior que o tipo de input do plugin declara vale aqui
+mesmo que a ação não seja liberada para `PluginAction` (`Action::remote`): é a mesma navegação
+das setas, com a permissão `inputs`. Sem nada no program a resposta é o erro "Nenhum input no ar.".
 | `BrowserReload` | `input` | `inputs` | Recarrega a página de um input Navegador (sem cache), no ar ou não, sem refazer a fonte: o input no ar não pisca para o preto. Vale também durante uma transição. Falha se o input não é Navegador. |
 
 ### Áudio
