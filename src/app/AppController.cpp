@@ -34,6 +34,7 @@
 #include "OutputHealth.h"
 #include "OverlayController.h"
 #include "ProgramLoudness.h"
+#include "ColorPickerController.h"
 #include "PlaylistController.h"
 #include "RundownController.h"
 #include "SmartTabModel.h"
@@ -134,6 +135,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_rundown(new RundownController(m_inputs, m_switcher, this))
     , m_playlist(new PlaylistController(m_inputs, m_switcher, this))
     , m_smartTabs(new SmartTabModel(m_inputs, this))
+    , m_colorPicker(new ColorPickerController(engine, m_inputs, this))
     , m_workspace(new WorkspaceController(this))
     , m_settings(createSettings(this))
     , m_presets(new PresetsController(PresetHistory(m_settings),

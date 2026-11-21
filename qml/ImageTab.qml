@@ -52,6 +52,17 @@ ColumnLayout {
         return Number(value).toLocaleString(Qt.locale(), "f", decimals)
     }
 
+    ChromaKeyPicker { id: eyedropper }
+
+    // A cor escolhida no conta-gotas entra no rascunho, como se fosse digitada.
+    Connections {
+        target: App.colorPicker
+        function onPicked(inputId, color) {
+            if (root.form && inputId === root.form.inputId)
+                root.setChromaValue("color", color)
+        }
+    }
+
 
     // Correção de cor
     ColumnLayout {
@@ -187,15 +198,17 @@ ColumnLayout {
                             value: root.chromaValue("color").toUpperCase()
                         }
                     }
+                    // Lê a cor num quadro cru do input (sem estes filtros): ChromaKeyPicker.
                     TButton {
-                        // Etapa futura: conta-gotas que lê a cor do quadro ao vivo.
-                        enabled: false
+                        enabled: App.colorPicker.available && root.form !== null && root.form.inputId >= 0
                         implicitHeight: 28
                         leftPadding: 10
                         rightPadding: 10
                         textSize: 11
                         ink: Theme.textButton
                         text: qsTr("Conta-gotas")
+                        Accessible.name: qsTr("Escolher a cor da chave no quadro do input")
+                        onClicked: eyedropper.openFor(root.form.inputId)
                     }
                 }
 

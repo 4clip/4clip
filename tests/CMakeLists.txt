@@ -77,6 +77,7 @@ take_add_test(tst_outputhealth)
 take_add_test(tst_rundowncontroller)
 take_add_test(tst_playlistcontroller)
 take_add_test(tst_smarttabs)
+take_add_test(tst_colorpicker)
 take_add_test(tst_workspacecontroller)
 take_add_test(tst_outputrouting)
 take_add_test(tst_externaloutputcontroller)
@@ -256,6 +257,15 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obssnapshot)
     add_test(NAME tst_obssnapshot COMMAND tst_obssnapshot)
     set_tests_properties(tst_obssnapshot PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Quadro cru do conta-gotas (sem os filtros da aba Imagem), pelo ObsEngine.
+    qt_add_executable(tst_obsinputframe MACOSX_BUNDLE tst_obsinputframe.cpp)
+    target_link_libraries(tst_obsinputframe PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsinputframe)
+    take_bundle_libobs(tst_obsinputframe)
+    add_test(NAME tst_obsinputframe COMMAND tst_obsinputframe)
+    set_tests_properties(tst_obsinputframe PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Input Navegador e páginas de plugin com o obs-browser + CEF do OBS.app, pelo ObsEngine:

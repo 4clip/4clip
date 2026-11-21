@@ -84,6 +84,7 @@ qt_add_qml_module(takeui
         qml/InputTransitionField.qml
         qml/AudioMixer.qml
         qml/ChannelStrip.qml
+        qml/ChromaKeyPicker.qml
         qml/ChannelBuses.qml
         qml/ChannelBusesMenu.qml
         qml/InputsPanel.qml
@@ -360,6 +361,8 @@ qt_add_qml_module(takeui
         src/core/ImageAdjust.h
         src/core/FormatMeasurement.cpp
         src/core/FormatMeasurement.h
+        src/core/FrameColor.cpp
+        src/core/FrameColor.h
         src/core/ImpactEstimate.cpp
         src/core/ImpactEstimate.h
         src/core/InputAudio.cpp
@@ -683,6 +686,8 @@ qt_add_qml_module(takeui
         src/controllers/ComputerImpact.h
         src/controllers/CloudUploadFeed.cpp
         src/controllers/CloudUploadFeed.h
+        src/controllers/ColorPickerController.cpp
+        src/controllers/ColorPickerController.h
         src/controllers/PerformanceStats.cpp
         src/controllers/PerformanceStats.h
         src/controllers/PerformanceTestController.cpp
@@ -790,6 +795,8 @@ qt_add_qml_module(takeui
         src/controllers/VideoSettingsController.h
         src/display/DisplayHost.cpp
         src/display/DisplayHost.h
+        src/display/FrameView.cpp
+        src/display/FrameView.h
         src/display/PageInputArea.cpp
         src/display/PageInputArea.h
         src/display/QrCodeView.cpp
@@ -1100,11 +1107,13 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEngineMedia.cpp
         src/obs/ObsEngineAudio.cpp
         src/obs/ObsEngineBrowser.cpp
+        src/obs/ObsEngineInputFrame.cpp
         src/obs/ObsEngineSignals.cpp
         src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp
         src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
+        src/obs/ObsInputFrame.cpp
         src/obs/ObsInputScenes.cpp
         src/obs/ObsIsoRecorder.cpp
         src/obs/ObsLayerStack.cpp

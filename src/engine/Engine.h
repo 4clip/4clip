@@ -476,6 +476,14 @@ public:
     virtual bool supportsThumbnails() const { return false; }
     virtual void setThumbnailKeys(const QList<int> &keys) { Q_UNUSED(keys) }
 
+    // Conta-gotas do chroma key: um quadro do conteúdo do input SEM os filtros da aba Imagem
+    // (cor e chroma), para o operador escolher a cor da chave na imagem crua (com o chroma
+    // ligado, o verde já sumiu da miniatura). Só quando supportsInputFrames: cada pedido tem
+    // exatamente uma resposta por inputFrameReady, depois de voltar ao laço de eventos;
+    // imagem vazia quando não deu (input que não existe, sem vídeo).
+    virtual bool supportsInputFrames() const { return false; }
+    virtual void requestInputFrame(InputId input) { Q_UNUSED(input) }
+
     // Prévia do diálogo "Adicionar input": uma fonte TEMPORÁRIA feita de `draft` com a mesma
     // fábrica de addInput (o que aparece é o que será adicionado), mas fora do projeto: não
     // entra em program, preview, overlays, multiview, gravação, saídas nem no mixer, e não toca
@@ -519,6 +527,8 @@ signals:
     void statsUpdated(double fps, double renderMs, double cpuPercent, double gpuPercent);
     void audioLevels(int channel, double leftDb, double rightDb);
     void thumbnailReady(int key, const QImage &image);
+    // Resposta de requestInputFrame (vazia se não deu).
+    void inputFrameReady(int input, const QImage &image);
     // index começa em 0; count = itens da sequência.
     void sequencePositionChanged(int input, int index, int count);
     // Posição e duração da mídia de um input, algumas vezes por segundo enquanto toca.

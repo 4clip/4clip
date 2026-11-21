@@ -67,6 +67,9 @@ public:
     void clearDraftPreview() override;
     bool supportsDraftPreview() const override { return true; }
     void setThumbnailKeys(const QList<int> &keys) override;
+    // Conta-gotas: um fundo verde de estúdio com uma silhueta, para escolher a cor sem a libobs.
+    bool supportsInputFrames() const override { return true; }
+    void requestInputFrame(InputId input) override;
     // Sem página de verdade (supportsWebPages false): mouse e teclado só vão para o log.
     void browserMouseMove(const DisplayTarget &page, const PagePointer &pointer) override;
     void browserMouseLeave(const DisplayTarget &page) override;

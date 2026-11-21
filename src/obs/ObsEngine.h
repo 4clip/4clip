@@ -111,6 +111,9 @@ public:
 
     bool supportsThumbnails() const override { return true; }
     void setThumbnailKeys(const QList<int> &keys) override;
+    // Conta-gotas: ligado em ObsEngineInputFrame.cpp (ObsInputFrame).
+    bool supportsInputFrames() const override { return true; }
+    void requestInputFrame(InputId input) override;
 
     void setDraftPreview(const Input &draft) override;
     void clearDraftPreview() override;

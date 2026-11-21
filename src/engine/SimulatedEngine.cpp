@@ -5,7 +5,9 @@
 #include "SimulatedDraftFrame.h"
 #include "SlideDeck.h"
 
+#include <QPainter>
 #include <QRandomGenerator>
+#include <QTimer>
 
 #include <algorithm>
 
@@ -18,6 +20,25 @@ constexpr int StatsIntervalMs = 1000;
 constexpr int MeterIntervalMs = 50;
 constexpr double SilenceDb = -60.0;
 const QSize DraftFrameSize(640, 360);
+
+// Quadro cru do conta-gotas: verde de chroma com uma pessoa (cabeça e ombros) no meio.
+QImage greenScreenFrame()
+{
+    const QColor studioGreen(0x1F, 0xA3, 0x4A);
+    const QColor person(0x3A, 0x3F, 0x4A);
+    const QRectF frame(QPointF(0, 0), QSizeF(DraftFrameSize));
+    QImage image(DraftFrameSize, QImage::Format_RGB32);
+    image.fill(studioGreen);
+    QPainter painter(&image);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(person);
+    const double head = frame.height() / 6;
+    painter.drawEllipse(QPointF(frame.center().x(), frame.height() * 0.4), head, head);
+    painter.drawRoundedRect(QRectF(frame.width() * 0.34, frame.height() * 0.6, frame.width() * 0.32, frame.height() * 0.4),
+                            head, head);
+    return image;
+}
 
 double randomBetween(double low, double high)
 {
@@ -248,6 +269,11 @@ void SimulatedEngine::setDraftPreview(const Input &draft)
     m_draftFrame = SimulatedDraftFrame::render(draft, DraftFrameSize);
     emit thumbnailReady(DraftThumbnailKey, m_draftFrame);
     m_signals->track(DraftThumbnailKey, draft);
+}
+
+void SimulatedEngine::requestInputFrame(InputId input)
+{
+    QTimer::singleShot(0, this, [this, input] { emit inputFrameReady(input, greenScreenFrame()); });
 }
 
 void SimulatedEngine::clearDraftPreview()
