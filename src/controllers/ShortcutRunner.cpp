@@ -1,6 +1,7 @@
 #include "ShortcutRunner.h"
 
 #include "InputModel.h"
+#include "ItemStep.h"
 #include "MediaController.h"
 #include "MultiCorderController.h"
 #include "OutputController.h"
@@ -98,18 +99,7 @@ bool ShortcutRunner::toggleOverlay(const Shortcut &shortcut)
 
 bool ShortcutRunner::stepOnAir(int delta)
 {
-    const InputId program = m_parts.switcher->programId();
-    PluginActions *plugins = m_parts.plugins;
-    if (plugins && plugins->step(program, delta))
-        return true;
-    const Input *input = m_parts.inputs->find(program);
-    const bool sequence = input && (input->kind == InputKind::List || input->kind == InputKind::Slides);
-    if (!sequence && plugins && plugins->step(NoInput, delta))
-        return true;
-    if (delta > 0)
-        m_parts.media->next(program);
-    else
-        m_parts.media->previous(program);
+    ItemStep::onAir({m_parts.inputs, m_parts.media, m_parts.plugins}, m_parts.switcher->programId(), delta);
     return true;
 }
 

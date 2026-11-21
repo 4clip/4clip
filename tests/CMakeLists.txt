@@ -125,6 +125,7 @@ take_add_test(tst_qrcode)
 take_add_test(tst_apisnapshots)
 take_add_test(tst_apiannouncement)
 take_add_test(tst_apiplugins)
+take_add_test(tst_apiitemsteps)
 take_add_test(tst_apiidentity)
 
 # O QR gerado pelo Take lido pelo leitor do macOS (CIDetector, CoreImage): Objective-C++, só macOS.

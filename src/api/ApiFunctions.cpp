@@ -6,11 +6,13 @@
 #include "ApiTransitionFunctions.h"
 #include "BrowserController.h"
 #include "InputModel.h"
+#include "ItemStep.h"
 #include "Logging.h"
 #include "MediaController.h"
 #include "MultiCorderController.h"
 #include "OutputController.h"
 #include "OverlayController.h"
+#include "PluginRegistry.h"
 #include "ReplayController.h"
 #include "SwitcherController.h"
 
@@ -350,19 +352,22 @@ ApiResult ApiFunctions::stopOutput(bool active, void (OutputController::*toggle)
     return ApiResult::success();
 }
 
-// Próximo/anterior item da Lista ou dos Slides: o input pedido, senão o do program.
+// Próximo/anterior item, como as setas → / ← (ItemStep): o input pedido (a ação de próxima/
+// anterior do plugin dele, senão a Lista ou os Slides); sem input, o que está no ar.
 ApiResult ApiFunctions::stepItem(const ApiParams &params, int delta)
 {
     const InputParam input = inputParam(params);
     if (!input.error.isEmpty())
         return ApiResult::failure(input.error);
-    const InputId target = input.given ? input.id : m_targets.switcher->programId();
-    if (target == NoInput)
+    const ItemStep::Targets targets{m_targets.inputs, m_targets.media, m_targets.plugins};
+    if (input.given) {
+        ItemStep::onInput(targets, input.id, delta);
+        return ApiResult::success();
+    }
+    const InputId program = m_targets.switcher->programId();
+    if (program == NoInput)
         return ApiResult::failure(tr("Nenhum input no ar."));
-    if (delta > 0)
-        m_targets.media->next(target);
-    else
-        m_targets.media->previous(target);
+    ItemStep::onAir(targets, program, delta);
     return ApiResult::success();
 }
 

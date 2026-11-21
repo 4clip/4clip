@@ -52,8 +52,7 @@ private:
     bool runInputAction(const Shortcut &shortcut);
     bool toggleOverlay(const Shortcut &shortcut);
     bool toggleOutput(bool active, const QString &output);
-    // → / ←: o input do program (lista, slides ou plugin); se ele não tem itens, o input de
-    // plugin que estiver no ar (ex.: letra num overlay por cima da câmera).
+    // → / ←: regra em ItemStep::onAir (program; se ele não tem itens, o plugin no ar).
     bool stepOnAir(int delta);
     bool runPluginAction(const Shortcut &shortcut);
     bool saveReplay();
