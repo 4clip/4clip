@@ -1,8 +1,13 @@
 #include "DemoProject.h"
+#include "MemorySecretStore.h"
 #include "PresetFiles.h"
 #include "PresetsController.h"
+#include "StreamingController.h"
 
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -25,6 +30,14 @@ private:
     QList<Project> opened;
 
     QString path(const QString &name) const { return dir->filePath(name + QStringLiteral(".take")); }
+
+    static QByteArray contents(const QString &file)
+    {
+        QFile reader(file);
+        return reader.open(QIODevice::ReadOnly) ? reader.readAll() : QByteArray();
+    }
+
+    static QJsonObject rootOf(const QString &file) { return QJsonDocument::fromJson(contents(file)).object(); }
 
     void makeController()
     {
@@ -260,6 +273,89 @@ private slots:
         QVERIFY(!startup.value(QStringLiteral("on")).toBool());
         QVERIFY(startup.value(QStringLiteral("path")).toString().isEmpty());
         QVERIFY(!presets->openAtStartup());
+    }
+    // --- Partes opcionais (transmissão, atalhos, saídas e multiview) ---
+
+    void savedPresetKeepsOnlyTheChosenParts()
+    {
+        QSignalSpy changed(presets.get(), &PresetsController::partsChanged);
+        presets->setParts({QStringLiteral("streaming")});
+        presets->setParts({QStringLiteral("streaming")});
+        QCOMPARE(changed.count(), 1);
+
+        const QString file = path(QStringLiteral("parcial"));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Parcial"), {}));
+        QJsonObject root = rootOf(file);
+        QCOMPARE(root.value(QStringLiteral("parts")).toVariant().toStringList(), QStringList{QStringLiteral("streaming")});
+        QVERIFY(root.contains(QStringLiteral("streaming")));
+        QVERIFY(!root.contains(QStringLiteral("shortcuts")));
+        QVERIFY(!root.contains(QStringLiteral("outputs")));
+
+        // Cmd+S (e o salvamento automático) continuam guardando só o que foi escolhido.
+        QVERIFY(presets->save());
+        root = rootOf(file);
+        QVERIFY(!root.contains(QStringLiteral("outputs")));
+    }
+
+    void openingAPresetBringsItsParts()
+    {
+        presets->setParts({QStringLiteral("outputs")});
+        const QString file = path(QStringLiteral("saidas"));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Saídas"), {}));
+
+        presets->newFromTemplate(QStringLiteral("empty"));
+        QCOMPARE(presets->parts(), PresetParts{}.names()); // modelo novo guarda tudo
+
+        QSignalSpy changed(presets.get(), &PresetsController::partsChanged);
+        QVERIFY(presets->openPreset(file));
+        QCOMPARE(presets->parts(), QStringList{QStringLiteral("outputs")});
+        QCOMPARE(changed.count(), 1);
+        QVERIFY(opened.last().streaming == StreamSettings{}); // fora do preset: padrão
+        QVERIFY(opened.last().shortcuts.isEmpty());
+    }
+
+    void presetWithoutPartsOpensWithEveryPart()
+    {
+        const QString file = path(QStringLiteral("antigo"));
+        QFile writer(file);
+        QVERIFY(writer.open(QIODevice::WriteOnly));
+        writer.write(R"({"take": 1, "name": "Antigo",
+            "streaming": {"destinations": [{"id": "d1", "service": "youtube"}]}})");
+        writer.close();
+        presets->setParts({});
+
+        QVERIFY(presets->openPreset(file));
+        QCOMPARE(presets->parts(), PresetParts{}.names());
+        QCOMPARE(opened.last().streaming.destinations.size(), 1);
+    }
+
+    void streamingKeyNeverGoesIntoThePresetFile()
+    {
+        MemorySecretStore secrets;
+        StreamingController streaming(&secrets);
+        const QString id = streaming.addDestination(QStringLiteral("youtube"));
+        streaming.setKey(id, QStringLiteral("chave-super-secreta-42"));
+        current.streaming = streaming.settings();
+
+        const QString file = path(QStringLiteral("transmissao"));
+        QVERIFY(presets->saveAs(file, QStringLiteral("Transmissão"), {}));
+        const QByteArray bytes = contents(file);
+        QVERIFY(bytes.contains(id.toUtf8()));
+        QVERIFY(!bytes.contains("chave-super-secreta-42"));
+
+        // Ao abrir, o destino volta pelo id e a chave continua no cofre.
+        QVERIFY(presets->openPreset(file));
+        QCOMPARE(opened.last().streaming.destinations.first().id, id);
+        streaming.reset(opened.last().streaming);
+        QVERIFY(streaming.hasKey(id));
+    }
+
+    // O tour devolve o projeto montado pelo App, que não sabe as partes: elas ficam como estavam.
+    void reopenKeepsTheParts()
+    {
+        presets->setParts({QStringLiteral("shortcuts")});
+        presets->reopen(makeDemoProject(), {});
+        QCOMPARE(presets->parts(), QStringList{QStringLiteral("shortcuts")});
     }
 };
 

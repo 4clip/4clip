@@ -7,6 +7,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QString>
+#include <QStringList>
 #include <QTimer>
 #include <QUrl>
 #include <QVariantList>
@@ -40,6 +41,10 @@ class PresetsController : public QObject
     // agora ou o mais recente). path vazio: nenhum preset salvo ainda. missingName: o marcado
     // não existe mais (movido ou apagado no Finder) e nada abre ao iniciar.
     Q_PROPERTY(QVariantMap startupPreset READ startupPreset NOTIFY startupPresetChanged)
+    // Partes opcionais que o preset aberto guarda (PresetParts::names: "streaming", "shortcuts",
+    // "outputs"). Vêm do .take ao abrir (modelo novo: todas) e valem para todo salvamento dele,
+    // o automático incluso. O diálogo Salvar preset troca só na hora de salvar.
+    Q_PROPERTY(QStringList parts READ parts WRITE setParts NOTIFY partsChanged)
 
 public:
     static constexpr int AutosaveIntervalMs = 5 * 60 * 1000;
@@ -59,6 +64,8 @@ public:
     bool autosave() const { return m_history.autosave(); }
     void setAutosave(bool on);
     QString defaultFolder() const;
+    QStringList parts() const { return m_parts.names(); }
+    void setParts(const QStringList &names);
 
     // Abre o preset marcado para abrir ao iniciar. false se não há (ou não abriu).
     bool openAtStartup();
@@ -110,6 +117,7 @@ signals:
     void templatesChanged();
     void autosaveChanged();
     void startupPresetChanged();
+    void partsChanged();
     // Falha que o operador precisa ver (arquivo que não abre, disco sem permissão).
     void failed(const QString &message);
     // `automatic`: salvo pelo salvamento automático (não pelo operador).
@@ -125,6 +133,7 @@ private:
 
     bool write(const QString &path, const Project &project, SaveOrigin origin = SaveOrigin::Operator);
     void setCurrentPath(const QString &path);
+    void setPresetParts(const PresetParts &parts);
     void forgetPacked();
     void autosaveNow();
     QString lastPresetPath() const;
@@ -136,6 +145,7 @@ private:
     std::function<void()> m_beforeSaveAs;
     QPointer<TrainingMode> m_training;
     QString m_currentPath;
+    PresetParts m_parts;
     QTimer m_autosaveTimer;
     // Caminho original → empacotado, só para gravar em m_packedPath (o .take empacotado).
     QHash<QString, QString> m_packed;

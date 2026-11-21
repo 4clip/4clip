@@ -4,6 +4,7 @@
 #include "AudioSettings.h"
 #include "Input.h"
 #include "OutputSettings.h"
+#include "PresetParts.h"
 #include "RecordingSettings.h"
 #include "Rundown.h"
 #include "Shortcut.h"
@@ -71,6 +72,9 @@ struct Project
     OutputSettings outputs; // saídas externas (telão, NDI...) e multiview
     QList<Shortcut> shortcuts; // atalhos "só neste preset" (os gerais ficam neste computador)
     TransitionButtons transitions = TransitionButtonList::defaults(); // botões do painel de transições
+    // Quais partes opcionais (transmissão, atalhos, saídas e multiview) o .take guarda. As de
+    // fora não são gravadas e, ao abrir, ficam com o padrão.
+    PresetParts parts;
 
     InputId program = NoInput;
     InputId preview = NoInput;

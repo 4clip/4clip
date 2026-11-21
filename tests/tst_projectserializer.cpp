@@ -34,6 +34,40 @@ private:
         return project;
     }
 
+    // Transmissão, atalho do preset e multiview diferentes do padrão (as partes opcionais).
+    static Project projectWithParts()
+    {
+        Project project = makeDemoProject();
+        StreamDestination destination;
+        destination.id = QStringLiteral("destino-1");
+        destination.service = StreamDestination::Service::Custom;
+        destination.server = QStringLiteral("rtmp://igreja.org/live");
+        destination.quality = StreamDestination::Quality::Medium;
+        destination.encoder = StreamDestination::Encoder::Software;
+        destination.audioKbps = 128;
+        project.streaming.destinations = {destination};
+        project.streaming.reconnect = false;
+        project.streaming.recordWithStream = true;
+
+        Shortcut shortcut;
+        shortcut.id = QStringLiteral("atalho-1");
+        shortcut.keys = QStringLiteral("Ctrl+1");
+        shortcut.action = Shortcut::Action::PreviewInput;
+        shortcut.input = project.inputs.first().id;
+        shortcut.presetScoped = true;
+        project.shortcuts = {shortcut};
+
+        project.outputs.multiview.layout = MultiviewSettings::Layout::Grid2x2;
+        project.outputs.multiview.clock = false;
+        project.outputs.outputs[1].active = true;
+        return project;
+    }
+
+    static QJsonObject rootOf(const Project &project)
+    {
+        return QJsonDocument::fromJson(ProjectSerializer::toJson(project)).object();
+    }
+
 private slots:
     void roundTripKeepsEverything()
     {
@@ -203,6 +237,104 @@ private slots:
         root.insert(QStringLiteral("videoProcessing"), 42); // nem objeto é
         QVERIFY(ProjectSerializer::fromJson(QJsonDocument(root).toJson(), &back, &error));
         QCOMPARE(back.processing, VideoProcessing{});
+    }
+    void optionalPartsRoundTrip()
+    {
+        const Project original = projectWithParts();
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(original), &back, &error));
+
+        QCOMPARE(back.parts, PresetParts{});
+        QVERIFY(back.streaming == original.streaming);
+        QVERIFY(back.shortcuts == original.shortcuts);
+        QCOMPARE(back.outputs.multiview.layout, MultiviewSettings::Layout::Grid2x2);
+        QCOMPARE(back.outputs.multiview.clock, false);
+        QCOMPARE(back.outputs.outputs[1].active, true);
+    }
+
+    void partsListIsWritten()
+    {
+        Project project = projectWithParts();
+        project.parts.shortcuts = false;
+        const QJsonObject root = rootOf(project);
+        QCOMPARE(root.value(QStringLiteral("take")).toInt(), 2);
+        QCOMPARE(root.value(QStringLiteral("parts")).toVariant().toStringList(),
+                 QStringList({QStringLiteral("streaming"), QStringLiteral("outputs")}));
+    }
+
+    void excludedPartsAreNotWrittenAndOpenWithDefaults()
+    {
+        Project original = projectWithParts();
+        original.parts = PresetParts::fromNames({});
+        const QJsonObject root = rootOf(original);
+        QVERIFY(!root.contains(QStringLiteral("streaming")));
+        QVERIFY(!root.contains(QStringLiteral("shortcuts")));
+        QVERIFY(!root.contains(QStringLiteral("outputs")));
+        QVERIFY(root.value(QStringLiteral("parts")).toArray().isEmpty());
+
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(original), &back, &error));
+        QCOMPARE(back.parts, original.parts);
+        QVERIFY(back.streaming == StreamSettings{});
+        QVERIFY(back.shortcuts.isEmpty());
+        QVERIFY(back.outputs == OutputSettings{});
+        QCOMPARE(back.inputs.size(), original.inputs.size()); // o resto continua inteiro
+    }
+
+    void excludedPartIgnoresAKeyEditedByHand()
+    {
+        const QByteArray json = R"({"take": 2, "parts": ["shortcuts"],
+            "streaming": {"destinations": [{"id": "d", "service": "facebook"}]}})";
+        Project project;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(json, &project, &error));
+        QVERIFY(!project.parts.streaming);
+        QVERIFY(project.parts.shortcuts);
+        QVERIFY(project.streaming.destinations.isEmpty());
+    }
+
+    // Versão 1 (antes de "parts"): transmissão, atalhos e saídas abrem como sempre abriram.
+    void versionOnePresetKeepsEveryPart()
+    {
+        const QByteArray json = R"({"take": 1, "name": "Antigo",
+            "streaming": {"destinations": [{"id": "d1", "service": "custom", "server": "rtmp://igreja.org/live",
+                                            "quality": "economy"}], "reconnect": false},
+            "shortcuts": [{"id": "a1", "keys": "Ctrl+2", "action": "cut"}],
+            "outputs": {"multiview": {"layout": "2x2", "clock": false}}})";
+        Project project;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(json, &project, &error));
+        QCOMPARE(project.parts, PresetParts{});
+        QCOMPARE(project.streaming.destinations.size(), 1);
+        QCOMPARE(project.streaming.destinations.first().server, QStringLiteral("rtmp://igreja.org/live"));
+        QCOMPARE(project.streaming.destinations.first().quality, StreamDestination::Quality::Economy);
+        QCOMPARE(project.streaming.reconnect, false);
+        QCOMPARE(project.shortcuts.size(), 1);
+        QVERIFY(project.shortcuts.first().presetScoped);
+        QCOMPARE(project.outputs.multiview.layout, MultiviewSettings::Layout::Grid2x2);
+        QCOMPARE(project.outputs.multiview.clock, false);
+    }
+
+    void versionOnePresetWithoutPartsUsesDefaults()
+    {
+        Project project;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(R"({"take": 1})", &project, &error));
+        QCOMPARE(project.parts, PresetParts{});
+        QVERIFY(project.streaming == StreamSettings{});
+        QVERIFY(project.shortcuts.isEmpty());
+        QVERIFY(project.outputs == OutputSettings{});
+    }
+
+    void unknownPartNamesAreIgnored()
+    {
+        const PresetParts parts = PresetParts::fromNames({QStringLiteral("outputs"), QStringLiteral("webhooks")});
+        QVERIFY(!parts.streaming);
+        QVERIFY(!parts.shortcuts);
+        QVERIFY(parts.outputs);
+        QCOMPARE(parts.names(), QStringList{QStringLiteral("outputs")});
     }
 };
 

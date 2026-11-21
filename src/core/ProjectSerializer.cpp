@@ -195,6 +195,39 @@ void readInputs(const QJsonArray &array, Project *project, QStringList *warnings
     }
 }
 
+// Partes opcionais (PresetParts): "parts" lista as que o arquivo guarda, e só elas são gravadas.
+// A chave de cada parte é o próprio nome dela ("streaming", "shortcuts", "outputs").
+void writeParts(const Project &project, QJsonObject *root)
+{
+    const PresetParts &parts = project.parts;
+    root->insert(QStringLiteral("parts"), QJsonArray::fromStringList(parts.names()));
+    if (parts.streaming)
+        root->insert(PresetParts::StreamingName, QJsonObject::fromVariantMap(project.streaming.toMap()));
+    if (parts.shortcuts)
+        root->insert(PresetParts::ShortcutsName, QJsonArray::fromVariantList(Shortcut::toList(project.shortcuts)));
+    if (parts.outputs)
+        root->insert(PresetParts::OutputsName, QJsonObject::fromVariantMap(project.outputs.toMap()));
+}
+
+// Preset da versão 1 (sem "parts") guarda tudo.
+PresetParts partsFromJson(const QJsonObject &root)
+{
+    const QJsonValue parts = root.value(QStringLiteral("parts"));
+    return parts.isArray() ? PresetParts::fromNames(parts.toVariant().toStringList()) : PresetParts{};
+}
+
+// Parte de fora fica com o padrão, mesmo que o arquivo traga a chave (editado à mão).
+void readParts(const QJsonObject &root, Project *project)
+{
+    project->parts = partsFromJson(root);
+    if (project->parts.streaming)
+        project->streaming = StreamSettings::fromMap(root.value(PresetParts::StreamingName).toObject().toVariantMap());
+    if (project->parts.shortcuts)
+        project->shortcuts = Shortcut::fromList(root.value(PresetParts::ShortcutsName).toArray().toVariantList(), true);
+    if (project->parts.outputs)
+        project->outputs = OutputSettings::fromMap(root.value(PresetParts::OutputsName).toObject().toVariantMap());
+}
+
 } // namespace
 
 QByteArray toJson(const Project &project)
@@ -203,7 +236,7 @@ QByteArray toJson(const Project &project)
     for (const Input &input : project.inputs)
         inputs.append(inputToJson(input));
 
-    const QJsonObject root{
+    QJsonObject root{
         {QStringLiteral("take"), CurrentVersion},
         {QStringLiteral("name"), project.name},
         {QStringLiteral("description"), project.description},
@@ -213,17 +246,15 @@ QByteArray toJson(const Project &project)
         {QStringLiteral("inputs"), inputs},
         {QStringLiteral("audio"), audioToJson(project.audioChannels)},
         {QStringLiteral("audioSettings"), QJsonObject::fromVariantMap(project.audio.toMap())},
-        {QStringLiteral("streaming"), QJsonObject::fromVariantMap(project.streaming.toMap())},
         {QStringLiteral("recording"), QJsonObject::fromVariantMap(project.recording.toMap())},
         {QStringLiteral("rundown"), QJsonObject::fromVariantMap(project.rundown.toMap())},
         {QStringLiteral("layout"), QJsonObject::fromVariantMap(project.layout.toMap())},
-        {QStringLiteral("outputs"), QJsonObject::fromVariantMap(project.outputs.toMap())},
-        {QStringLiteral("shortcuts"), QJsonArray::fromVariantList(Shortcut::toList(project.shortcuts))},
         {QStringLiteral("transitions"), QJsonArray::fromVariantList(TransitionButtonList::toList(project.transitions))},
         {QStringLiteral("program"), project.program},
         {QStringLiteral("preview"), project.preview},
         {QStringLiteral("overlays"), overlaysToJson(project)},
     };
+    writeParts(project, &root);
     return QJsonDocument(root).toJson(QJsonDocument::Indented);
 }
 
@@ -251,13 +282,11 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     readInputs(root.value(QStringLiteral("inputs")).toArray(), &result, warnings);
     result.audioChannels = audioFromJson(root.value(QStringLiteral("audio")).toArray());
     result.audio = AudioSettings::fromMap(root.value(QStringLiteral("audioSettings")).toObject().toVariantMap());
-    result.streaming = StreamSettings::fromMap(root.value(QStringLiteral("streaming")).toObject().toVariantMap());
     result.recording = RecordingSettings::fromMap(root.value(QStringLiteral("recording")).toObject().toVariantMap());
     result.recording.multiCorder.keepOnly(result.inputs); // ISO de input que não abriu sai da lista
     result.rundown = Rundown::fromMap(root.value(QStringLiteral("rundown")).toObject().toVariantMap());
     result.layout = WorkspaceLayout::fromMap(root.value(QStringLiteral("layout")).toObject().toVariantMap());
-    result.outputs = OutputSettings::fromMap(root.value(QStringLiteral("outputs")).toObject().toVariantMap());
-    result.shortcuts = Shortcut::fromList(root.value(QStringLiteral("shortcuts")).toArray().toVariantList(), true);
+    readParts(root, &result);
     // Preset antigo (sem "transitions"): os botões de fábrica.
     result.transitions = TransitionButtonList::fromList(root.value(QStringLiteral("transitions")).toArray().toVariantList());
     result.program = root.value(QStringLiteral("program")).toInt(NoInput);

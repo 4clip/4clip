@@ -472,6 +472,8 @@ qt_add_qml_module(takeui
         src/core/OutputSettings.h
         src/core/OutputSource.cpp
         src/core/OutputSource.h
+        src/core/PresetParts.cpp
+        src/core/PresetParts.h
         src/core/ProgramScreenOutput.cpp
         src/core/ProgramScreenOutput.h
         src/core/ProjectSerializer.cpp
