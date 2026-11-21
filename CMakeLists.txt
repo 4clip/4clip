@@ -403,6 +403,8 @@ qt_add_qml_module(takeui
         src/core/TransitionFallback.h
         src/core/Shortcut.cpp
         src/core/Shortcut.h
+        src/core/SmartTabs.cpp
+        src/core/SmartTabs.h
         src/core/Trigger.cpp
         src/core/Trigger.h
         src/core/VideoFormats.cpp
@@ -554,6 +556,8 @@ qt_add_qml_module(takeui
         src/models/PlaylistModel.h
         src/models/RundownModel.cpp
         src/models/RundownModel.h
+        src/models/SmartTabModel.cpp
+        src/models/SmartTabModel.h
         src/models/UploadQueueModel.cpp
         src/models/UploadQueueModel.h
         src/models/WebhookDeliveryModel.cpp

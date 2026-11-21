@@ -55,14 +55,14 @@ ColumnLayout {
         onClicked: list.chosen(App.groupLibrary.create())
     }
 
-    // Etapa futura: abas automáticas por tipo de input (Câmeras, Mídia...).
+    // Abas automáticas por tipo de input (SmartTabs); ficam no preset.
     TSwitchRow {
         Layout.fillWidth: true
         Layout.topMargin: 10
         title: qsTr("Abas inteligentes")
-        info: qsTr("Agrupar automaticamente por tipo de input. Aparecem depois das suas abas.")
-        enabled: false
-        opacity: 0.45
+        info: qsTr("Agrupar automaticamente por tipo (Câmeras, Mídia, Igreja). Aparecem depois das suas abas.")
+        checked: App.smartTabs.enabled
+        onToggled: on => App.smartTabs.enabled = on
     }
 
     component TabRow: TButton {

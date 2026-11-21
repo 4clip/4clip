@@ -20,7 +20,7 @@ Flickable {
     function currentGroupLabel() {
         const options = App.groups.options
         for (let i = 0; i < options.length; ++i) {
-            if (options[i].id === App.currentGroup)
+            if (options[i].id === App.currentUserGroup)
                 return options[i].name
         }
         return qsTr("Todos")
@@ -115,7 +115,7 @@ Flickable {
             border.color: addHover.hovered ? Theme.accent : Theme.fieldBorder
 
             HoverHandler { id: addHover; cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: scroller.addInputRequested(App.currentGroup) }
+            TapHandler { onTapped: scroller.addInputRequested(App.currentUserGroup) }
             Accessible.role: Accessible.Button
             Accessible.name: qsTr("Adicionar input")
 

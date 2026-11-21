@@ -182,7 +182,7 @@ Popup {
     Component { id: generalPage; SettingsGeneralPage {} }
     Component { id: streamingPage; StreamingPage {} }
     Component { id: recordingPage; RecordingPage { onPageRequested: key => dialog.page = key } }
-    Component { id: tabsPage; TabsPage { selected: App.currentGroup } }
+    Component { id: tabsPage; TabsPage { selected: App.currentUserGroup } }
     Component { id: shortcutsPage; ShortcutsPage {} }
     Component { id: audioPage; AudioSettingsPage {} }
     Component { id: videoPage; VideoSettingsPage {} }

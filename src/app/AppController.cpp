@@ -36,6 +36,7 @@
 #include "ProgramLoudness.h"
 #include "PlaylistController.h"
 #include "RundownController.h"
+#include "SmartTabModel.h"
 #include "PerformanceStats.h"
 #include "PerformanceTestController.h"
 #include "ComputerImpact.h"
@@ -132,6 +133,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_media(new MediaController(engine, m_inputs, this))
     , m_rundown(new RundownController(m_inputs, m_switcher, this))
     , m_playlist(new PlaylistController(m_inputs, m_switcher, this))
+    , m_smartTabs(new SmartTabModel(m_inputs, this))
     , m_workspace(new WorkspaceController(this))
     , m_settings(createSettings(this))
     , m_presets(new PresetsController(PresetHistory(m_settings),
@@ -184,6 +186,11 @@ AppController::AppController(Engine *engine, QObject *parent)
         if (m_currentGroup == key)
             setCurrentGroup({});
     });
+    // A aba inteligente aberta sumiu (interruptor desligado, último input do tipo apagado).
+    connect(m_smartTabs, &SmartTabModel::tabsChanged, this, [this] {
+        if (SmartTabs::isSmartKey(m_currentGroup) && !m_smartTabs->contains(m_currentGroup))
+            setCurrentGroup({});
+    });
     connect(m_output, &OutputController::failed, this, &AppController::showError);
     connect(m_recording, &RecordingController::failed, this, &AppController::showError);
     connect(m_multiCorder, &MultiCorderController::failed, this, &AppController::showError);
@@ -201,6 +208,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_presets->retranslate();
         m_streaming->retranslate();
         m_groupLibrary->retranslate();
+        m_smartTabs->retranslate();
         m_shortcuts->retranslate();
         m_plugins->retranslate();
         m_externalPlugins->retranslate();
@@ -253,6 +261,7 @@ void AppController::openProject(const Project &opened)
     // depois o motor, depois o estado do switcher.
     m_inputs->setInputs(project.inputs);
     m_groups->setGroups(project.groups);
+    m_smartTabs->setEnabled(project.smartTabs);
     m_audio->setChannels(project.audioChannels);
     m_streaming->reset(project.streaming);
     m_rundown->reset(project.rundown);
@@ -285,6 +294,7 @@ Project AppController::currentProject() const
     project.processing = m_videoSettings->processing();
     project.audio = m_audioSettings->settings();
     project.groups = m_groups->groups();
+    project.smartTabs = m_smartTabs->enabled();
     project.inputs = m_inputs->inputs();
     project.audioChannels = m_audio->channels();
     project.program = m_switcher->programId();
@@ -478,6 +488,11 @@ QString AppController::formatLabel() const
 QString AppController::engineName() const
 {
     return m_engine ? m_engine->name() : QString();
+}
+
+QString AppController::currentUserGroup() const
+{
+    return SmartTabs::isSmartKey(m_currentGroup) ? QString() : m_currentGroup;
 }
 
 void AppController::setCurrentGroup(const QString &groupKey)
