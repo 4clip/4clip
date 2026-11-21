@@ -116,9 +116,26 @@ Rectangle {
             onClicked: App.output.toggleFullscreenOutput()
         }
 
+        // Playlist do vMix: inputs que vão ao ar sozinhos. Aceso enquanto toca; o painel edita.
         TButton {
+            id: playlistButton
             text: qsTr("Playlist")
-            enabled: false // etapa 3
+            alignLeft: App.playlist.running
+            leftPadding: App.playlist.running ? 12 : 14
+            subtitle: App.playlist.running && App.playlist.currentIndex >= 0
+                      ? qsTr("%1/%2 · %3").arg(App.playlist.currentIndex + 1).arg(App.playlist.count)
+                            .arg(App.playlist.remainingText)
+                      : ""
+            fill: App.playlist.running ? Theme.selected : Theme.button
+            stroke: App.playlist.running ? Theme.accent : Theme.fieldBorder
+            subInk: Theme.accentText
+            Accessible.name: App.playlist.running ? qsTr("Playlist tocando, abrir") : qsTr("Abrir a Playlist")
+            onClicked: playlistPanel.visible ? playlistPanel.close() : playlistPanel.open()
+
+            FooterPlaylist {
+                id: playlistPanel
+                y: -height - 8
+            }
         }
 
         OutputHealthBar { Layout.fillWidth: true }

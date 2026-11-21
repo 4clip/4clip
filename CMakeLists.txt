@@ -90,6 +90,8 @@ qt_add_qml_module(takeui
         qml/GroupTabs.qml
         qml/InputCard.qml
         qml/FooterBar.qml
+        qml/FooterPlaylist.qml
+        qml/FooterPlaylistRow.qml
         qml/MultiviewCell.qml
         qml/MultiviewClock.qml
         qml/MultiviewEditor.qml
@@ -377,6 +379,8 @@ qt_add_qml_module(takeui
         src/core/PageInput.h
         src/core/Placement.cpp
         src/core/Placement.h
+        src/core/Playlist.cpp
+        src/core/Playlist.h
         src/core/PluginInput.cpp
         src/core/PluginInput.h
         src/core/QrCode.cpp
@@ -546,6 +550,8 @@ qt_add_qml_module(takeui
         src/models/MultiviewModel.h
         src/models/PerformanceResultModel.cpp
         src/models/PerformanceResultModel.h
+        src/models/PlaylistModel.cpp
+        src/models/PlaylistModel.h
         src/models/RundownModel.cpp
         src/models/RundownModel.h
         src/models/UploadQueueModel.cpp
@@ -679,6 +685,8 @@ qt_add_qml_module(takeui
         src/controllers/PerformanceTestController.h
         src/controllers/PerformanceTestStore.cpp
         src/controllers/PerformanceTestStore.h
+        src/controllers/PlaylistController.cpp
+        src/controllers/PlaylistController.h
         src/controllers/SwitcherController.cpp
         src/controllers/TransitionsController.cpp
         src/controllers/PresetLinkController.cpp

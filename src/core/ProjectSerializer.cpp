@@ -216,6 +216,8 @@ QByteArray toJson(const Project &project)
         {QStringLiteral("streaming"), QJsonObject::fromVariantMap(project.streaming.toMap())},
         {QStringLiteral("recording"), QJsonObject::fromVariantMap(project.recording.toMap())},
         {QStringLiteral("rundown"), QJsonObject::fromVariantMap(project.rundown.toMap())},
+        {QStringLiteral("playlist"), QJsonObject::fromVariantMap(project.playlist.toMap())},
+        {QStringLiteral("smartTabs"), project.smartTabs},
         {QStringLiteral("layout"), QJsonObject::fromVariantMap(project.layout.toMap())},
         {QStringLiteral("outputs"), QJsonObject::fromVariantMap(project.outputs.toMap())},
         {QStringLiteral("shortcuts"), QJsonArray::fromVariantList(Shortcut::toList(project.shortcuts))},
@@ -255,6 +257,9 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     result.recording = RecordingSettings::fromMap(root.value(QStringLiteral("recording")).toObject().toVariantMap());
     result.recording.multiCorder.keepOnly(result.inputs); // ISO de input que não abriu sai da lista
     result.rundown = Rundown::fromMap(root.value(QStringLiteral("rundown")).toObject().toVariantMap());
+    // Preset antigo (sem "playlist" nem "smartTabs"): Playlist vazia e abas inteligentes desligadas.
+    result.playlist = Playlist::fromMap(root.value(QStringLiteral("playlist")).toObject().toVariantMap());
+    result.smartTabs = root.value(QStringLiteral("smartTabs")).toBool();
     result.layout = WorkspaceLayout::fromMap(root.value(QStringLiteral("layout")).toObject().toVariantMap());
     result.outputs = OutputSettings::fromMap(root.value(QStringLiteral("outputs")).toObject().toVariantMap());
     result.shortcuts = Shortcut::fromList(root.value(QStringLiteral("shortcuts")).toArray().toVariantList(), true);

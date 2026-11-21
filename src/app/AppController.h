@@ -47,6 +47,7 @@ class OnboardingController;
 class OutputHealth;
 class OverlayController;
 class ProgramLoudness;
+class PlaylistController;
 class RundownController;
 class MidiController;
 class MidiInput;
@@ -151,6 +152,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("PerformanceTestController.h")
     Q_MOC_INCLUDE("ComputerImpact.h")
     Q_MOC_INCLUDE("ProgramLoudness.h")
+    Q_MOC_INCLUDE("PlaylistController.h")
     Q_MOC_INCLUDE("RundownController.h")
     Q_MOC_INCLUDE("ShortcutController.h")
     Q_MOC_INCLUDE("PresetLinkController.h")
@@ -211,6 +213,7 @@ class AppController : public QObject
     Q_PROPERTY(take::ProgramLoudness *loudness READ loudness CONSTANT)
     Q_PROPERTY(take::MediaController *media READ media CONSTANT)
     Q_PROPERTY(take::RundownController *rundown READ rundown CONSTANT)
+    Q_PROPERTY(take::PlaylistController *playlist READ playlist CONSTANT)
     Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
     Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
     Q_PROPERTY(take::MidiController *midi READ midi CONSTANT)
@@ -297,6 +300,7 @@ public:
     ProgramLoudness *loudness() const { return m_loudness; }
     MediaController *media() const { return m_media; }
     RundownController *rundown() const { return m_rundown; }
+    PlaylistController *playlist() const { return m_playlist; }
     WorkspaceController *workspace() const { return m_workspace; }
     ShortcutController *shortcuts() const { return m_shortcuts; }
     MidiController *midi() const { return m_midi; }
@@ -393,6 +397,7 @@ private:
     ProgramLoudness *m_loudness = nullptr;
     MediaController *m_media = nullptr;
     RundownController *m_rundown = nullptr;
+    PlaylistController *m_playlist = nullptr;
     WorkspaceController *m_workspace = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;

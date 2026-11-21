@@ -34,6 +34,7 @@
 #include "OutputHealth.h"
 #include "OverlayController.h"
 #include "ProgramLoudness.h"
+#include "PlaylistController.h"
 #include "RundownController.h"
 #include "PerformanceStats.h"
 #include "PerformanceTestController.h"
@@ -130,6 +131,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_loudness(new ProgramLoudness(engine, this))
     , m_media(new MediaController(engine, m_inputs, this))
     , m_rundown(new RundownController(m_inputs, m_switcher, this))
+    , m_playlist(new PlaylistController(m_inputs, m_switcher, this))
     , m_workspace(new WorkspaceController(this))
     , m_settings(createSettings(this))
     , m_presets(new PresetsController(PresetHistory(m_settings),
@@ -254,6 +256,7 @@ void AppController::openProject(const Project &opened)
     m_audio->setChannels(project.audioChannels);
     m_streaming->reset(project.streaming);
     m_rundown->reset(project.rundown);
+    m_playlist->reset(project.playlist); // para a Playlist do preset anterior antes do switcher mudar
     m_workspace->reset(project.layout);
     m_shortcuts->reset(project.shortcuts);
     m_transitions->reset(project.transitions);
@@ -290,6 +293,7 @@ Project AppController::currentProject() const
     project.streaming = m_streaming->settings();
     project.recording = m_recording->settings();
     project.rundown = m_rundown->rundown();
+    project.playlist = m_playlist->playlist();
     project.layout = m_workspace->layout();
     project.outputs = {m_externalOutputs->settings(), m_multiview->settings()};
     project.shortcuts = m_shortcuts->presetShortcuts();
