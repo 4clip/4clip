@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AudioMixes.h"
+#include "NewInputAudio.h"
 
 #include <QList>
 #include <QString>
@@ -10,7 +11,8 @@
 
 namespace take {
 
-// Configurações › Áudio que já chegam ao motor. Fica no preset.
+// Configurações › Áudio. Fica no preset e vai inteira ao motor; os padrões de novos inputs
+// (newInputs) viajam junto, mas só valem ao criar um input (InputsController::newDraft).
 struct AudioSettings
 {
     static constexpr int MinSyncOffsetMs = 0;
@@ -33,8 +35,12 @@ struct AudioSettings
     // Saída dos fones: o dispositivo (vazio: sem fones) e qual mixagem ouvir (Master ou um bus).
     QString headphonesDevice;
     int headphonesMix = AudioMixes::Master;
+    // Padrões dos inputs novos: o motor os ignora, e mudar só eles não reaplica o mixer.
+    NewInputAudio newInputs;
 
     bool operator==(const AudioSettings &) const = default;
+    // Igual em tudo o que o motor usa (todos os campos menos newInputs).
+    bool sameForEngine(const AudioSettings &other) const;
 
     // Valores fora da faixa voltam para dentro dela. Fones numa mixagem que não está
     // disponível (bus desligado) voltam ao Master: fones calados com a tela dizendo outra
@@ -59,7 +65,8 @@ struct AudioSettings
     QStringList usedDevices() const;
 
     // Chaves: monitorDevice, syncOffsetMs, mono, referenceDb, buses [{name, active,
-    // outputDevice}], headphonesDevice, headphonesMix. Sem buses (preset antigo): todos desligados.
+    // outputDevice}], headphonesDevice, headphonesMix, newInputsFollowVideo, muteNewCameras.
+    // Sem buses (preset antigo): todos desligados. Sem os padrões de novos inputs: os da struct.
     QVariantMap toMap() const;
     static AudioSettings fromMap(const QVariantMap &map);
 };

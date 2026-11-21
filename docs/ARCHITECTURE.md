@@ -36,7 +36,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ ReplayController             replay: liga/desliga com a opção do preset, salvar (F9, API)
    ├─ AudioSettingsController      Configurações › Áudio: monitoramento, sincronia, mono, referência,
    │    (AudioOutputGuard,         buses A–E (nome, ativo, saída física), fones; saídas que somem
-   │     AudioDeviceWatch)         ou ficam caladas
+   │     AudioDeviceWatch)         ou ficam caladas; padrões de novos inputs (mudo das câmeras;
+   │                               "segue vídeo" só guardado), lidos pelo InputsController
    ├─ AudioRouting                 envio dos canais do mixer ao Master e aos buses ativos; uso dos buses
    ├─ SampleRateController         taxa de amostragem (deste computador; vale ao reabrir)
    ├─ VideoSettingsController      Configurações › Vídeo: formato e processamento do preset (travado no ar)
@@ -251,6 +252,26 @@ Configurações › Geral guarda no QSettings do computador o que não é do pro
 `loadProject` e `Engine::setAudioSettings`: na libobs, o `ObsAudioMixer` aplica saída de
 monitoramento, atraso (sync offset) e mono forçado às fontes dos canais do mixer. O nível de
 referência só muda os medidores do mixer.
+
+### Padrões de áudio dos inputs novos
+
+- `AudioSettings::newInputs` (`core/NewInputAudio`) guarda no preset os interruptores do cartão
+  "Master e padrões": `muteNewCameras` e `newInputsFollowVideo` (chaves planas no bloco
+  `audioSettings`; sem elas, preset antigo, valem `false` e `true`: o comportamento de antes).
+- Viajam na struct até o motor, que os ignora; mudar só eles não chama `setAudioSettings`
+  (`AudioSettings::sameForEngine`).
+- Entram ao criar um input: `InputsController::newDraft` chama `NewInputAudio::applyTo`, com a
+  fonte ligada pelo App (`setNewInputAudio`, lendo o `AudioSettingsController`). O mudo vai no
+  rascunho e `add` → `addInput` leva ao motor. Mudar o padrão não mexe nos inputs que existem, e
+  `duplicate` (não passa por `newDraft`) mantém o mudo do original.
+- A ligação `setNewInputAudio` é obrigatória em todo ponto de composição que monte um
+  `InputsController`: sem ela valem os padrões da struct (câmera com som), o que só serve aos testes.
+- "Câmeras" são Câmera e NDI (`NewInputAudio::isCameraFeed`). Stream fica de fora (evento remoto
+  com som próprio).
+- "Áudio segue vídeo em novos inputs" é só guardado; o interruptor mostra o valor (ligado), mas
+  fica desabilitado: todo input já segue o vídeo (a libobs só soma o program); o oposto, "Sempre
+  ligado" por input, precisa de um canvas de áudio no `ObsEngine` (fase 2 do desenho, ainda não
+  feita).
 
 ### Buses, roteamento e saídas de áudio
 

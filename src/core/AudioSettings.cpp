@@ -10,6 +10,8 @@ const QString BusesKey = QStringLiteral("buses");
 const QString NameKey = QStringLiteral("name");
 const QString ActiveKey = QStringLiteral("active");
 const QString OutputDeviceKey = QStringLiteral("outputDevice");
+const QString NewInputsFollowVideoKey = QStringLiteral("newInputsFollowVideo");
+const QString MuteNewCamerasKey = QStringLiteral("muteNewCameras");
 
 QVariantList busesToList(const std::array<AudioBus, AudioMixes::BusCount> &buses)
 {
@@ -96,6 +98,13 @@ QStringList AudioSettings::usedDevices() const
     return devices;
 }
 
+bool AudioSettings::sameForEngine(const AudioSettings &other) const
+{
+    AudioSettings withOtherDefaults = *this;
+    withOtherDefaults.newInputs = other.newInputs;
+    return withOtherDefaults == other;
+}
+
 QVariantMap AudioSettings::toMap() const
 {
     return {
@@ -106,6 +115,8 @@ QVariantMap AudioSettings::toMap() const
         {BusesKey, busesToList(buses)},
         {QStringLiteral("headphonesDevice"), headphonesDevice},
         {QStringLiteral("headphonesMix"), headphonesMix},
+        {NewInputsFollowVideoKey, newInputs.followVideo},
+        {MuteNewCamerasKey, newInputs.muteCameras},
     };
 }
 
@@ -119,6 +130,8 @@ AudioSettings AudioSettings::fromMap(const QVariantMap &map)
     settings.buses = busesFromList(map.value(BusesKey).toList());
     settings.headphonesDevice = map.value(QStringLiteral("headphonesDevice")).toString();
     settings.headphonesMix = map.value(QStringLiteral("headphonesMix"), settings.headphonesMix).toInt();
+    settings.newInputs.followVideo = map.value(NewInputsFollowVideoKey, settings.newInputs.followVideo).toBool();
+    settings.newInputs.muteCameras = map.value(MuteNewCamerasKey, settings.newInputs.muteCameras).toBool();
     return settings.clamped();
 }
 

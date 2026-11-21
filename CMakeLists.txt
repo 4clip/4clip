@@ -372,6 +372,8 @@ qt_add_qml_module(takeui
         src/core/ImpactEstimate.h
         src/core/InputAudio.cpp
         src/core/InputAudio.h
+        src/core/NewInputAudio.cpp
+        src/core/NewInputAudio.h
         src/core/InputId.h
         src/core/InputLayer.cpp
         src/core/InputLayer.h

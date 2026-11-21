@@ -22,11 +22,14 @@ SettingsCard {
             Layout.alignment: Qt.AlignTop
             spacing: 6
 
-            // Etapa 4: padrões de novos inputs entram com os buses e o "segue vídeo".
+            // Desligado até a fase 2 do desenho: precisa do "Sempre ligado" no motor. Hoje todo
+            // input já segue o vídeo (a libobs só soma o program), então mostra o padrão guardado
+            // (ligado) sem deixar trocar.
             TSwitchRow {
                 Layout.fillWidth: true
                 title: qsTr("Áudio segue vídeo em novos inputs")
                 info: qsTr("O som só abre quando o input entra no program. Bom para câmeras e vídeos.")
+                checked: card.settings.newInputsFollowVideo
                 enabled: false
                 opacity: 0.45
             }
@@ -40,13 +43,13 @@ SettingsCard {
                 enabled: false
                 opacity: 0.45
             }
-            // Etapa 4: junto com os padrões de novos inputs.
+            // Vale ao criar câmeras e NDI (InputsController::newDraft); as que já existem não mudam.
             TSwitchRow {
                 Layout.fillWidth: true
                 title: qsTr("Mutar microfone das câmeras novas")
-                info: qsTr("Quase sempre o som vem da mesa, não da câmera")
-                enabled: false
-                opacity: 0.45
+                info: qsTr("A maioria das igrejas usa o som da mesa, não da câmera")
+                checked: card.settings.muteNewCameras
+                onToggled: on => card.audio.update({ muteNewCameras: on })
             }
             // Só os canais do mixer: a libobs não tem mono na soma de uma mixagem, então o
             // "Master em mono" do mockup vira mono nos canais.

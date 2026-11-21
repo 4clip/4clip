@@ -2,12 +2,15 @@
 
 #include "Engine.h"
 #include "Input.h"
+#include "NewInputAudio.h"
 
 #include <QObject>
 #include <QPointer>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
+
+#include <functional>
 
 namespace take {
 
@@ -38,6 +41,9 @@ public:
 
     // Senhas das fontes (SRT) no cofre. Sem ele (testes), a senha só fica em memória.
     void setSecrets(const InputSecrets *secrets) { m_secrets = secrets; }
+    // De onde vêm os padrões de áudio dos inputs novos (Configurações › Áudio, do preset aberto).
+    // Obrigatória no App; sem ela (só nos testes) valem os da struct: câmera nasce com som.
+    void setNewInputAudio(std::function<NewInputAudio()> source) { m_newInputAudio = std::move(source); }
 
     QVariantList kinds() const;
     QString lastError() const { return m_lastError; }
@@ -61,7 +67,8 @@ public:
 
     // Rascunho preenchido com o input atual, para o painel de propriedades.
     Q_INVOKABLE QVariantMap draftFor(int inputId) const;
-    // Rascunho vazio de um tipo, com nome padrão ("Câmera 4").
+    // Rascunho vazio de um tipo, com nome padrão ("Câmera 4") e os padrões de áudio de novos
+    // inputs (câmera muda, se pedido). A cópia (duplicate) não passa por aqui.
     Q_INVOKABLE QVariantMap newDraft(int kind) const;
     // Primeira porta, a partir da padrão (9000), em que nenhum outro input escuta. `inputId` é o
     // input sendo editado (-1 ao adicionar): a porta dele não conta como ocupada.
@@ -107,6 +114,7 @@ private:
     SwitcherController *m_switcher = nullptr;
     OverlayController *m_overlays = nullptr;
     const InputSecrets *m_secrets = nullptr;
+    std::function<NewInputAudio()> m_newInputAudio;
     QString m_lastError;
 };
 

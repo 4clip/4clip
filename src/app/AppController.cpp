@@ -364,8 +364,8 @@ void AppController::createPresetMedia(Engine *engine)
     connect(m_mediaPack, &MediaPackController::failed, this, &AppController::showError);
 }
 
-// O que o motor diz das fontes dos inputs (posição de Lista/Slides, mídia, sinal do Stream) e as
-// senhas das fontes no cofre.
+// O que o motor diz das fontes dos inputs (posição de Lista/Slides, mídia, sinal do Stream), as
+// senhas das fontes no cofre e os padrões de áudio dos inputs novos.
 void AppController::createInputSources(Engine *engine)
 {
     connect(engine, &Engine::sequencePositionChanged, m_inputs, &InputModel::setSequencePosition);
@@ -373,6 +373,7 @@ void AppController::createInputSources(Engine *engine)
     m_inputSignals = new InputSignalWatch(engine, m_inputs, {}, this);
     m_inputSecrets = std::make_unique<InputSecrets>(m_secrets.get());
     m_inputLibrary->setSecrets(m_inputSecrets.get());
+    m_inputLibrary->setNewInputAudio([this] { return m_audioSettings->settings().newInputs; });
     // "Salvar como": o preset novo ganha as próprias chaves das senhas (o antigo fica com as dele).
     m_presets->setBeforeSaveAs([this] {
         for (const Input &input : m_inputSecrets->fork(m_inputs->inputs()))

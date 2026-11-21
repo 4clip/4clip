@@ -1099,83 +1099,83 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="28"/>
+        <location filename="../qml/AudioMasterCard.qml" line="30"/>
         <source>Áudio segue vídeo em novos inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="29"/>
+        <location filename="../qml/AudioMasterCard.qml" line="31"/>
         <source>O som só abre quando o input entra no program. Bom para câmeras e vídeos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="38"/>
+        <location filename="../qml/AudioMasterCard.qml" line="41"/>
         <source>Limiter no Master</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="39"/>
+        <location filename="../qml/AudioMasterCard.qml" line="42"/>
         <source>Ainda não disponível: a libobs não aplica filtros na soma do Master, só em cada fonte.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="46"/>
+        <location filename="../qml/AudioMasterCard.qml" line="49"/>
         <source>Mutar microfone das câmeras novas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="47"/>
-        <source>Quase sempre o som vem da mesa, não da câmera</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/AudioMasterCard.qml" line="50"/>
+        <source>A maioria das igrejas usa o som da mesa, não da câmera</source>
+        <translation>Most churches use the sound desk audio, not the camera</translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="55"/>
+        <location filename="../qml/AudioMasterCard.qml" line="58"/>
         <source>Canais do mixer em mono</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="56"/>
+        <location filename="../qml/AudioMasterCard.qml" line="59"/>
         <source>Útil se a mesa manda só um lado do estéreo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="69"/>
+        <location filename="../qml/AudioMasterCard.qml" line="72"/>
         <source>Volume de referência (nível alvo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="70"/>
+        <location filename="../qml/AudioMasterCard.qml" line="73"/>
         <source>Os medidores ficam amarelos acima deste nível. -18 dBFS é o padrão de broadcast.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="71"/>
-        <location filename="../qml/AudioMasterCard.qml" line="92"/>
+        <location filename="../qml/AudioMasterCard.qml" line="74"/>
+        <location filename="../qml/AudioMasterCard.qml" line="95"/>
         <source>%1 dBFS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="79"/>
+        <location filename="../qml/AudioMasterCard.qml" line="82"/>
         <source>Atraso de sincronia do mixer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="80"/>
+        <location filename="../qml/AudioMasterCard.qml" line="83"/>
         <source>Atrasa o som da mesa e dos microfones para acompanhar a imagem das câmeras.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="81"/>
+        <location filename="../qml/AudioMasterCard.qml" line="84"/>
         <source>%1 ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="90"/>
+        <location filename="../qml/AudioMasterCard.qml" line="93"/>
         <source>Teto do limiter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="91"/>
+        <location filename="../qml/AudioMasterCard.qml" line="94"/>
         <source>Nenhum som do Master passa deste nível. Evita estouro quando a música fica forte.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12563,7 +12563,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="317"/>
+        <location filename="../src/controllers/InputsController.cpp" line="318"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>

@@ -166,8 +166,9 @@ void AudioSettingsController::apply(const AudioSettings &settings)
     if (next == m_settings)
         return;
     const bool busesDiffer = next.buses != m_settings.buses;
+    const bool engineDiffers = !next.sameForEngine(m_settings);
     m_settings = next;
-    if (m_engine)
+    if (m_engine && engineDiffers)
         m_engine->setAudioSettings(m_settings);
     sendOutputs();
     qCDebug(lcApp) << "Configurações de áudio:" << m_settings.toMap();

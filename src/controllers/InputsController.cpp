@@ -212,6 +212,7 @@ QVariantMap InputsController::newDraft(int kind) const
     }
     if (value == InputKind::Browser) // 1920×1080, 30 fps, fundo transparente (AddBrowser)
         input.settings = BrowserSource().toSettings();
+    (m_newInputAudio ? m_newInputAudio() : NewInputAudio{}).applyTo(input);
     return InputDraft::fromInput(input);
 }
 

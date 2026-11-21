@@ -22,7 +22,11 @@ public:
     QString name() const override { return QStringLiteral("Fake"); }
 
     void loadProject(const Project &project) override { loadedProjects.append(project.name); }
-    void addInput(const Input &input) override { addedInputs.append(input.id); }
+    void addInput(const Input &input) override
+    {
+        addedInputs.append(input.id);
+        lastAddedInput = input;
+    }
     void updateInput(const Input &input) override { updatedInputs.append(input.id); }
     void removeInput(InputId input) override { removedInputs.append(input); }
     QList<DeviceInfo> devices(InputKind::Value kind) const override
@@ -242,6 +246,7 @@ public:
 
     QStringList loadedProjects;
     QList<InputId> addedInputs;
+    Input lastAddedInput; // como o motor recebeu o último input criado
     QList<InputId> updatedInputs;
     QList<InputId> removedInputs;
     QList<QPair<InputId, ImageAdjust>> imageCalls;
