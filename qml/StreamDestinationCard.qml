@@ -13,6 +13,8 @@ Rectangle {
     property int number: 1
     readonly property string destinationId: destination.id
     readonly property bool custom: destination.service === "custom"
+    // {state: "testing" | "ok" | "failed", message} do último "Testar conexão"; undefined sem teste.
+    readonly property var test: App.streamTest.results[destinationId]
 
     implicitHeight: content.implicitHeight + 28
     radius: Theme.radiusCard
@@ -180,6 +182,7 @@ Rectangle {
 
                 Text {
                     Layout.fillWidth: true
+                    visible: card.test === undefined
                     text: card.destination.problem.length > 0 ? card.destination.problem
                                                               : qsTr("Pronto para transmitir.")
                     color: card.destination.problem.length > 0 ? Theme.warning : Theme.success
@@ -187,12 +190,26 @@ Rectangle {
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
                 }
-                // Etapa futura: conectar ao servidor sem ir ao ar, para conferir antes do evento.
+                // Resultado do "Testar conexão" (App.streamTest), como o selo do mockup Streaming.
+                Text {
+                    Layout.fillWidth: true
+                    visible: card.test !== undefined
+                    text: card.test !== undefined ? card.test.message : ""
+                    color: card.test === undefined ? Theme.textSecondary
+                         : card.test.state === "ok" ? Theme.success
+                         : card.test.state === "failed" ? Theme.warning : Theme.accentText
+                    font.family: Theme.sans
+                    font.pixelSize: 12
+                    wrapMode: Text.WordWrap
+                }
+                // Conecta ao servidor sem ir ao ar (aperto de mão do RTMP, sem a chave).
                 TButton {
-                    implicitHeight: 32
+                    implicitHeight: 36
                     textSize: 12
                     text: qsTr("Testar conexão")
-                    enabled: false
+                    enabled: card.test === undefined || card.test.state !== "testing"
+                    Accessible.name: qsTr("Testar a conexão do destino %1").arg(card.number)
+                    onClicked: App.streamTest.test(card.destinationId)
                 }
             }
         }

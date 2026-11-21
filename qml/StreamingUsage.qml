@@ -42,12 +42,17 @@ Rectangle {
                 text: qsTr("Recomendado: usar no máximo 70% do upload da internet. A soma inclui vídeo e áudio de todos os destinos ativos.")
             }
             Item { Layout.fillWidth: true }
-            // Etapa futura: medir o upload aqui mesmo e comparar com o uso.
+            // Desligado de propósito: medir o upload de verdade exige mandar vídeo a um servidor
+            // que aceite e conte os bytes. O RTMP do YouTube e do Facebook só aceita isso
+            // publicando com a chave (o evento vai ao ar), e o aperto de mão do "Testar conexão"
+            // tem poucos bytes para medir banda. Um número inventado seria pior que nenhum; a
+            // taxa real aparece na saúde da transmissão (OutputHealth) assim que ela começa.
             TButton {
-                implicitHeight: 30
+                implicitHeight: 36
                 textSize: 12
                 text: qsTr("Testar velocidade")
                 enabled: false
+                Accessible.description: qsTr("Indisponível: medir o upload exige transmitir de verdade. Use Testar conexão em cada destino; a taxa real aparece na barra do rodapé ao transmitir.")
             }
         }
 

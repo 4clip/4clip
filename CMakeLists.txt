@@ -655,6 +655,8 @@ qt_add_qml_module(takeui
         src/controllers/OutputHealth.h
         src/controllers/ProgramLoudness.cpp
         src/controllers/ProgramLoudness.h
+        src/controllers/RtmpProbe.cpp
+        src/controllers/RtmpProbe.h
         src/controllers/RundownController.cpp
         src/controllers/RundownController.h
         src/controllers/RundownPlayback.cpp
@@ -708,6 +710,8 @@ qt_add_qml_module(takeui
         src/controllers/RecordingController.h
         src/controllers/ReplayController.cpp
         src/controllers/ReplayController.h
+        src/controllers/StreamConnectionTest.cpp
+        src/controllers/StreamConnectionTest.h
         src/controllers/StreamingController.cpp
         src/controllers/StreamingController.h
         src/controllers/StingerPreload.cpp

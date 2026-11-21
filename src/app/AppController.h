@@ -51,6 +51,7 @@ class ColorPickerController;
 class PlaylistController;
 class RundownController;
 class SmartTabModel;
+class StreamConnectionTest;
 class MidiController;
 class MidiInput;
 class ShortcutController;
@@ -158,6 +159,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("PlaylistController.h")
     Q_MOC_INCLUDE("RundownController.h")
     Q_MOC_INCLUDE("SmartTabModel.h")
+    Q_MOC_INCLUDE("StreamConnectionTest.h")
     Q_MOC_INCLUDE("ShortcutController.h")
     Q_MOC_INCLUDE("PresetLinkController.h")
     Q_MOC_INCLUDE("PresetsController.h")
@@ -220,6 +222,7 @@ class AppController : public QObject
     Q_PROPERTY(take::PlaylistController *playlist READ playlist CONSTANT)
     Q_PROPERTY(take::SmartTabModel *smartTabs READ smartTabs CONSTANT)
     Q_PROPERTY(take::ColorPickerController *colorPicker READ colorPicker CONSTANT)
+    Q_PROPERTY(take::StreamConnectionTest *streamTest READ streamTest CONSTANT)
     Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
     Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
     Q_PROPERTY(take::MidiController *midi READ midi CONSTANT)
@@ -312,6 +315,7 @@ public:
     PlaylistController *playlist() const { return m_playlist; }
     SmartTabModel *smartTabs() const { return m_smartTabs; }
     ColorPickerController *colorPicker() const { return m_colorPicker; }
+    StreamConnectionTest *streamTest() const { return m_streamTest; }
     WorkspaceController *workspace() const { return m_workspace; }
     ShortcutController *shortcuts() const { return m_shortcuts; }
     MidiController *midi() const { return m_midi; }
@@ -412,6 +416,7 @@ private:
     PlaylistController *m_playlist = nullptr;
     SmartTabModel *m_smartTabs = nullptr;
     ColorPickerController *m_colorPicker = nullptr;
+    StreamConnectionTest *m_streamTest = nullptr;
     WorkspaceController *m_workspace = nullptr;
     QSettings *m_settings = nullptr;
     PresetsController *m_presets = nullptr;

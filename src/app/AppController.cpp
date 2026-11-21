@@ -38,6 +38,7 @@
 #include "PlaylistController.h"
 #include "RundownController.h"
 #include "SmartTabModel.h"
+#include "StreamConnectionTest.h"
 #include "PerformanceStats.h"
 #include "PerformanceTestController.h"
 #include "ComputerImpact.h"
@@ -136,6 +137,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_playlist(new PlaylistController(m_inputs, m_switcher, this))
     , m_smartTabs(new SmartTabModel(m_inputs, this))
     , m_colorPicker(new ColorPickerController(engine, m_inputs, this))
+    , m_streamTest(new StreamConnectionTest(m_streaming, RtmpProbe::DefaultTimeoutMs, this))
     , m_workspace(new WorkspaceController(this))
     , m_settings(createSettings(this))
     , m_presets(new PresetsController(PresetHistory(m_settings),
@@ -209,6 +211,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_draftPreview->retranslate();
         m_presets->retranslate();
         m_streaming->retranslate();
+        m_streamTest->retranslate();
         m_groupLibrary->retranslate();
         m_smartTabs->retranslate();
         m_shortcuts->retranslate();
