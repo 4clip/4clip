@@ -33,15 +33,14 @@ SettingsCard {
                 enabled: false
                 opacity: 0.45
             }
-            // Desligado de propósito: a libobs só põe filtros em fontes, não na soma de uma
-            // mixagem. Um limiter em cada fonte não segura a soma; um de verdade precisa do Take
-            // somar o Master antes dos encoders (etapa futura).
+            // Limiter de pico no Master do Take, antes da transmissão, da gravação e do loudness.
+            // Os buses A–E não passam por ele.
             TSwitchRow {
                 Layout.fillWidth: true
                 title: qsTr("Limiter no Master")
-                info: qsTr("Ainda não disponível: a libobs não aplica filtros na soma do Master, só em cada fonte.")
-                enabled: false
-                opacity: 0.45
+                info: qsTr("Protege a transmissão contra picos e distorção")
+                checked: card.settings.limiter
+                onToggled: on => card.audio.update({ limiter: on })
             }
             // Vale ao criar câmeras e NDI (InputsController::newDraft); as que já existem não mudam.
             TSwitchRow {
@@ -88,17 +87,17 @@ SettingsCard {
                 value: card.settings.syncOffsetMs
                 onMoved: value => card.audio.update({ syncOffsetMs: Math.round(value) })
             }
-            // Desligado junto com o limiter no Master (ver acima).
+            // Como no mockup: o teto só aparece com o limiter ligado.
             TSliderRow {
+                visible: card.settings.limiter
                 label: qsTr("Teto do limiter")
                 info: qsTr("Nenhum som do Master passa deste nível. Evita estouro quando a música fica forte.")
-                display: qsTr("%1 dBFS").arg(Number(-1).toLocaleString(Qt.locale(), "f", 1))
+                display: qsTr("%1 dBFS").arg(Number(card.settings.limiterCeilingDb).toLocaleString(Qt.locale(), "f", 1))
                 from: -6
                 to: 0
                 stepSize: 0.5
-                value: -1
-                enabled: false
-                opacity: 0.45
+                value: card.settings.limiterCeilingDb
+                onMoved: value => card.audio.update({ limiterCeilingDb: Math.round(value * 2) / 2 })
             }
         }
     }

@@ -2,6 +2,7 @@
 
 #include "AudioMixes.h"
 #include "NewInputAudio.h"
+#include "PeakLimiter.h"
 
 #include <QList>
 #include <QString>
@@ -21,6 +22,10 @@ struct AudioSettings
     static constexpr int MinReferenceDb = -24;
     static constexpr int MaxReferenceDb = -12;
     static constexpr int DefaultReferenceDb = -18; // padrão de broadcast
+    static constexpr double MinLimiterCeilingDb = PeakLimiter::MinCeilingDb;
+    static constexpr double MaxLimiterCeilingDb = PeakLimiter::MaxCeilingDb;
+    static constexpr double DefaultLimiterCeilingDb = PeakLimiter::DefaultCeilingDb;
+    static constexpr double LimiterCeilingStepDb = 0.5;
 
     // Dispositivo de saída onde a técnica ouve os canais do mixer (id do sistema).
     // Vazio: nenhum (o som só vai para a transmissão e a gravação).
@@ -31,6 +36,10 @@ struct AudioSettings
     bool mono = false;
     // Nível alvo: os medidores ficam amarelos acima dele.
     int referenceDb = DefaultReferenceDb;
+    // Limiter de pico no Master do Take (ObsMasterBus), antes da transmissão, da gravação e do
+    // loudness. Teto em dBFS, de MinLimiterCeilingDb a MaxLimiterCeilingDb em passos de 0,5.
+    bool limiter = false;
+    double limiterCeilingDb = DefaultLimiterCeilingDb;
     // Buses auxiliares A–E (mixagens 1–5 da libobs), nesta ordem.
     std::array<AudioBus, AudioMixes::BusCount> buses;
     // Saída dos fones: o dispositivo (vazio: sem fones) e qual mixagem ouvir (Master ou um bus).
@@ -72,9 +81,10 @@ struct AudioSettings
     // Dispositivos que estas configurações usam: monitoramento, saídas dos buses ativos e fones.
     QStringList usedDevices() const;
 
-    // Chaves: monitorDevice, syncOffsetMs, mono, referenceDb, buses [{name, active,
-    // outputDevice}], headphonesDevice, headphonesMix, newInputsFollowVideo, muteNewCameras.
-    // Sem buses (preset antigo): todos desligados. Sem os padrões de novos inputs: os da struct.
+    // Chaves: monitorDevice, syncOffsetMs, mono, referenceDb, limiter, limiterCeilingDb, buses
+    // [{name, active, outputDevice}], headphonesDevice, headphonesMix, newInputsFollowVideo,
+    // muteNewCameras. Sem buses (preset antigo): todos desligados. Sem os padrões de novos inputs
+    // nem o limiter: os da struct (limiter desligado, teto em -1 dBFS; o som não muda).
     QVariantMap toMap() const;
     static AudioSettings fromMap(const QVariantMap &map);
 };

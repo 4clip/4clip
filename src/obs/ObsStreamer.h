@@ -23,7 +23,9 @@ public:
     // por falha. Atenção: pode vir de uma thread da libobs.
     using StateCallback = std::function<void(bool active, const QString &error)>;
 
-    explicit ObsStreamer(StateCallback onState);
+    // `masterAudio`: o audio_t do Master do Take (ObsMasterBus) para destinos no Master;
+    // nullptr usa o áudio da libobs.
+    explicit ObsStreamer(StateCallback onState, audio_t *masterAudio = nullptr);
     ~ObsStreamer();
     ObsStreamer(const ObsStreamer &) = delete;
     ObsStreamer &operator=(const ObsStreamer &) = delete;
@@ -54,6 +56,7 @@ private:
     obs_scale_type m_scaleType = OBS_SCALE_BICUBIC;
     std::vector<std::unique_ptr<Session>> m_sessions;
     StateCallback m_onState;
+    audio_t *m_masterAudio = nullptr; // do ObsMasterBus, que vive mais que o ObsStreamer
     quint64 m_lastTotalBytes = 0;
     QElapsedTimer m_sinceLastSample;
 };

@@ -12,6 +12,7 @@
 #include "ObsInputScenes.h"
 #include "ObsIsoRecorder.h"
 #include "ObsLoudness.h"
+#include "ObsMasterBus.h"
 #include "ObsMediaMonitor.h"
 #include "ObsProgramBus.h"
 #include "ObsProgramEncoders.h"
@@ -64,6 +65,9 @@ private:
 struct ObsEngine::Parts
 {
     ObsRuntime runtime;
+    // Master do Take (limiter): sai depois de tudo o que se liga ao audio_t dele (fones no
+    // Master, encoders, saídas, loudness) e antes do obs_shutdown do runtime.
+    std::unique_ptr<ObsMasterBus> masterBus;
     std::unique_ptr<ObsSourceFactory> factory;
     ObsInputScenes scenes;
     ObsInputMeters meters; // medidores por input nas fontes de `scenes`: sai antes delas

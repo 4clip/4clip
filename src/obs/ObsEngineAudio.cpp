@@ -1,6 +1,7 @@
-// Áudio do ObsEngine: canais do mixer (ObsAudioMixer), mixagens tocando em dispositivos
-// (AudioMixOutputs + ObsAudioTap; o "Solo nos fones" com ObsInputAudioTap) e medidores por
-// input (ObsInputMeters). Fora de ObsEngine.cpp para não crescer o motor.
+// Áudio do ObsEngine: canais do mixer (ObsAudioMixer), o Master do Take com o limiter
+// (ObsMasterBus), mixagens tocando em dispositivos (AudioMixOutputs + ObsAudioTap; o "Solo nos
+// fones" com ObsInputAudioTap) e medidores por input (ObsInputMeters). Fora de ObsEngine.cpp
+// para não crescer o motor.
 #include "ObsAudioTap.h"
 #include "ObsEngineParts.h"
 #include "ObsInputAudioTap.h"
@@ -20,9 +21,13 @@ void ObsEngine::createAudio(const AudioSinkFactory &sinks)
             this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
     });
     const int sampleRate = m_obs->runtime.audioSampleRate();
+    // Fones no Master ouvem o Master do Take (depois do limiter); os buses vêm da libobs.
+    audio_t *master = m_obs->masterBus->audio();
     m_obs->audioOutputs = std::make_unique<AudioMixOutputs>(
         sinks ? sinks : systemAudioSinks(),
-        [sampleRate](int mix, AudioRing &ring) { return std::make_unique<ObsAudioTap>(mix, ring, sampleRate); },
+        [sampleRate, master](int mix, AudioRing &ring) {
+            return std::make_unique<ObsAudioTap>(mix == AudioMixes::Master ? master : nullptr, mix, ring, sampleRate);
+        },
         sampleRate, [this](InputId input, AudioRing &ring) -> std::unique_ptr<AudioTap> {
             obs_source_t *source = m_obs->scenes.soloSource(input);
             return source ? std::make_unique<ObsInputAudioTap>(source, ring) : nullptr;
@@ -68,6 +73,7 @@ QList<DeviceInfo> ObsEngine::audioOutputDevices() const
 void ObsEngine::setAudioSettings(const AudioSettings &settings)
 {
     m_obs->audio->setSettings(settings);
+    m_obs->masterBus->setSettings(settings);
 }
 
 void ObsEngine::setAudioOutputs(const QList<AudioOutputRoute> &routes)

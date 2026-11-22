@@ -122,7 +122,7 @@ Qt: o que vem de threads da libobs (fim de transição, estado das saídas, loud
 | `statsUpdated`            | 1×/s                       | fps, tempo de render, CPU                          |
 | `outputStatsUpdated`      | 1×/s                       | bytes, quadros perdidos e destinos travados (`ObsStreamer`) |
 | `mediaStatusChanged`      | 4×/s (timer de 250 ms)     | posição/duração/estado da mídia atual (`ObsMediaMonitor`); "sem mídia" quando ela some |
-| `programLoudness`         | ~5×/s                      | áudio cru da mixagem 0 medido pelo `LoudnessMeter` (`ObsLoudness`) |
+| `programLoudness`         | ~5×/s                      | áudio cru do Master do Take (`ObsMasterBus`, depois do limiter) medido pelo `LoudnessMeter` (`ObsLoudness`) |
 | `sequencePositionChanged` | a cada troca de item       | `ObsSequencePlayer`                                |
 | `inputAudioLevels`        | ~20×/s (timer de 50 ms), só com pedido | um `obs_volmeter` por fonte com som do input (`ObsInputMeters`), depois do ganho e dos filtros; silêncio 250 ms depois do último áudio |
 
@@ -396,9 +396,33 @@ referência só muda os medidores do mixer.
     mixer (`obs_source_set_monitoring_type`); ligar o monitoramento de uma fonte de input a
     tocaria no dispositivo de monitoramento, não na rota dos fones.
   - Fonte que para fora do ar (Navegador com "Pausar fora do ar") deixa o solo mudo fora do ar.
-- **Limiter do Master**: desligado. A libobs só aplica filtros em fontes, não na soma de uma
-  mixagem; um limiter por fonte não segura a soma. "Master em mono" virou mono nos canais pelo
-  mesmo motivo. O volume e o mudo do Master valem também nos buses (não há volume por mixagem).
+- **Limiter do Master** (`AudioSettings::limiter` e `limiterCeilingDb`, -6 a 0 dBFS em passos de
+  0,5; preset antigo: desligado, -1 dBFS). A libobs só aplica filtros em fontes, não na soma de
+  uma mixagem; então o Take tem o próprio **Master do Take** (`ObsMasterBus`):
+  - Raw callback na mixagem 0 com `allow_clipping` (a soma sem o corte em ±1) → `MasterBusFeed`
+    (fila SPSC pré-alocada entre a thread de áudio da libobs e a do audio_t) → `PeakLimiter`
+    (`src/core`, pico estéreo ligado, antecipação de 2 ms, liberação de 100 ms) → um `audio_t`
+    próprio (`audio_output_open`, 1024 quadros por ciclo no mesmo relógio da libobs).
+  - Leem esse audio_t: os AAC do Master (`ObsEncoders::createAudio(…, master)`: transmissão,
+    gravação, replay e MultiCorder, por `obs_encoder_set_audio`), o loudness e os fones no
+    Master (`ObsAudioTap` com `audio_output_connect`). Os buses A–E, o monitoramento da libobs
+    e o teste de desempenho continuam no áudio da libobs, sem limiter.
+  - Os timestamps da libobs vão junto; o encoder conta amostras, então a ponte entrega um bloco
+    por ciclo, sempre: faltando bloco sai silêncio com o timestamp seguinte e o atrasado é
+    descartado quando chega (dívida), e nunca descarta blocos guardados (adiantaria o som).
+    `ObsMasterBus::logProblems` avisa no log (timer de estatísticas) blocos de silêncio ou
+    descartados. Custa uma thread e ~43 ms + 2 ms de atraso de relógio, sem desalinhar.
+  - A linha de atraso do limiter fica sempre no caminho: ligar e desligar não dá estalo nem pulo.
+    Teto em pico de amostra (não true-peak): o AAC pode passar um pouco; -1 dBFS dá margem.
+  - Ordem: `ObsEngine::Parts::masterBus` nasce logo depois do runtime e sai depois de tudo o que
+    se liga a ele (fones, encoders, saídas, loudness) e antes do `obs_shutdown`. A libobs não
+    troca o audio_t de um encoder ativo: ligar e desligar só muda atômicos lidos no ciclo.
+  - Testes: `tst_peaklimiter` (teto, imagem estéreo, liberação, troca ao vivo, NaN, sem estalo),
+    `tst_masterbusfeed` (ordem, silêncio com timestamp contínuo, dívida paga, fila cheia),
+    `tst_audiovideosettings` (controlador, faixa e passo do teto, preset antigo) e, com a libobs,
+    `tst_obsaudio` (o teto segura o Master com +24 dB de ganho e a ponte é contínua).
+  "Master em mono" virou mono nos canais (a ponte deixaria fazer de verdade, etapa futura). O
+  volume e o mudo do Master valem também nos buses (não há volume por mixagem).
 - **Taxa de amostragem** (`SampleRateController`, QSettings `audio/sampleRate`, 44,1 ou 48 kHz):
   `obs_reset_audio` não pode rodar com fontes de áudio vivas, então a taxa só vale ao iniciar
   (`ObsEngine::Options::audioSampleRate` → `ObsRuntime`); a tela avisa "Vale ao reabrir o Take".
@@ -408,7 +432,8 @@ referência só muda os medidores do mixer.
   (`AudioSettings::effectiveMix`, injetado como `EffectiveMix` no `StreamingController` e no
   `RecordingController`; `audioMixEffective` avisa a tela). Na libobs,
   `obs_audio_encoder_create(…, mixer)` fixa a mixagem na criação: `ObsEncoders::createAudio`
-  recebe a mixagem e `ObsProgramEncoders` guarda o AAC por (taxa, mixagem); o encoder de vídeo
+  recebe a mixagem (o Master lê o audio_t do Master do Take, com o limiter) e
+  `ObsProgramEncoders` guarda o AAC por (taxa, mixagem); o encoder de vídeo
   não depende dela. Um bus leva só os canais do mixer enviados a ele (vídeos, páginas, vinhetas
   e stinger ficam só no Master), e a tela diz isso. Trocar a mixagem vale na próxima
   transmissão ou gravação (o replay religa, como em qualquer mudança de qualidade).
@@ -649,8 +674,8 @@ duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação 
   cena do input)` (a cena de fora do `ObsInputScenes`: o input com as camadas dele, sem
   transições, overlays nem FTB) → `obs_view_add2(view, &ovi)` com o `obs_video_info` do program →
   encoder de vídeo (`ObsEncoders::createVideo`, o mesmo id e configuração do `ObsRecorder`) com
-  `obs_encoder_set_video` no vídeo do view → `ffmpeg_muxer` (MP4/MOV fragmentado). O som é um AAC
-  da mixagem 0 (o som do program, como no vMix), o mesmo da gravação. Parar:
+  `obs_encoder_set_video` no vídeo do view → `ffmpeg_muxer` (MP4/MOV fragmentado). O som é o AAC
+  da mixagem da gravação (no Master, o Master do Take com o limiter), o mesmo da gravação. Parar:
   `obs_output_stop` em todas; quando a última avisa "stop", solta saída e encoder, faz
   `obs_view_set_source(view, 0, nullptr)`, `obs_view_remove` (a libobs libera o vídeo na thread
   de render) e `obs_view_destroy`. O view segura a cena: `dropInput` (input apagado) e `abort`

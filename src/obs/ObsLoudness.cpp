@@ -25,18 +25,19 @@ audio_convert_info meterConversion()
 
 } // namespace
 
-ObsLoudness::ObsLoudness(Callback onLoudness)
+ObsLoudness::ObsLoudness(Callback onLoudness, audio_t *source)
     : m_onLoudness(std::move(onLoudness))
+    , m_source(source ? source : obs_get_audio())
     , m_meter(MeterSampleRate)
 {
     const audio_convert_info conversion = meterConversion();
-    obs_add_raw_audio_callback(ProgramMix, &conversion, &ObsLoudness::receiveAudio, this);
+    audio_output_connect(m_source, ProgramMix, &conversion, &ObsLoudness::receiveAudio, this);
 }
 
-// Ao voltar de obs_remove_raw_audio_callback a libobs não chama mais receiveAudio.
+// Ao voltar de audio_output_disconnect a libobs não chama mais receiveAudio.
 ObsLoudness::~ObsLoudness()
 {
-    obs_remove_raw_audio_callback(ProgramMix, &ObsLoudness::receiveAudio, this);
+    audio_output_disconnect(m_source, ProgramMix, &ObsLoudness::receiveAudio, this);
 }
 
 void ObsLoudness::receiveAudio(void *param, std::size_t /*mix*/, audio_data *data)

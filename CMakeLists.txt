@@ -431,6 +431,8 @@ qt_add_qml_module(takeui
         src/core/GridReorder.h
         src/core/LoudnessMeter.cpp
         src/core/LoudnessMeter.h
+        src/core/PeakLimiter.cpp
+        src/core/PeakLimiter.h
         src/core/MidiMessage.cpp
         src/core/MidiMessage.h
         src/core/MidiPressDetector.cpp
@@ -540,6 +542,8 @@ qt_add_qml_module(takeui
         src/engine/Engine.h
         src/engine/ListenerPortProbe.cpp
         src/engine/ListenerPortProbe.h
+        src/engine/MasterBusFeed.cpp
+        src/engine/MasterBusFeed.h
         src/engine/PluginOutputs.cpp
         src/engine/PluginOutputs.h
         src/media/AudioTimeline.cpp
@@ -1177,6 +1181,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsPageInput.cpp
         src/obs/ObsPerformanceTest.cpp
         src/obs/ObsLoudness.cpp
+        src/obs/ObsMasterBus.cpp
         src/obs/ObsPlacement.cpp
         src/obs/ObsProgramBus.cpp
         src/obs/ObsProgramEncoders.cpp
@@ -1233,6 +1238,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsPageInput.h
         src/obs/ObsPerformanceTest.h
         src/obs/ObsLoudness.h
+        src/obs/ObsMasterBus.h
         src/obs/ObsPlacement.h
         src/obs/ObsProgramBus.h
         src/obs/ObsProgramEncoders.h

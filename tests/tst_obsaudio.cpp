@@ -1,6 +1,7 @@
 #include "CapturedAudio.h"
 #include "ObsAudioFilters.h"
 #include "ObsEngine.h"
+#include "ObsMasterBus.h"
 
 #include <QHash>
 #include <QStandardPaths>
@@ -8,6 +9,7 @@
 
 #include <obs.hpp>
 
+#include <atomic>
 #include <memory>
 
 using namespace take;
@@ -190,6 +192,59 @@ private slots:
         OBSSourceAutoRelease eqFilter = obs_source_get_filter_by_name(source, "Take · equalizador");
         OBSDataAutoRelease eqSettings = obs_source_get_settings(eqFilter);
         QCOMPARE(obs_data_get_double(eqSettings, "mid"), -6.0);
+    }
+
+    // Limiter no Master do Take: com +24 dB de ganho no input, os fones no Master (que ouvem o
+    // Master do Take, como os encoders) não passam do teto. Falhava antes: não havia limiter, e o
+    // Master chegava cortado só em 1,0.
+    void masterLimiterHoldsCeiling()
+    {
+        engine->setAudioOutputs({{0, QStringLiteral("master")}});
+        InputAudio loud;
+        loud.gainDb = 24.0;
+        engine->setInputAudio(1, loud);
+        const float unlimited = masterPeak();
+
+        AudioSettings settings;
+        settings.limiter = true;
+        settings.limiterCeilingDb = -6.0;
+        engine->setAudioSettings(settings);
+        const float limited = masterPeak();
+        qInfo() << "Pico do Master com +24 dB:" << unlimited << "| com o limiter em -6 dBFS:" << limited;
+        QVERIFY2(limited > AudiblePeak, "com o limiter o Master ficou mudo");
+        QVERIFY2(limited <= 0.502f + 0.001f, "o limiter deixou passar do teto");
+
+        engine->setAudioSettings(AudioSettings{});
+        engine->setInputAudio(1, InputAudio());
+        QVERIFY2(masterPeak() > AudiblePeak, "sem o limiter, o Master não voltou");
+        engine->setAudioOutputs({});
+    }
+
+    // A ponte entrega um bloco por ciclo: em ~4 s, os quadros do Master do Take batem com o
+    // relógio e nenhum bloco é inventado ou descartado depois do começo.
+    void masterBusIsContinuous()
+    {
+        ObsMasterBus bus(engine->audioSampleRate());
+        QVERIFY(bus.audio());
+        std::atomic<std::uint64_t> frames{0};
+        const auto count = [](void *param, std::size_t, audio_data *data) {
+            if (data)
+                static_cast<std::atomic<std::uint64_t> *>(param)->fetch_add(data->frames);
+        };
+        QVERIFY(audio_output_connect(bus.audio(), 0, nullptr, count, &frames));
+        QTest::qWait(500); // começo: espera os blocos da folga
+        const std::uint64_t underrunsBefore = bus.underruns();
+        const std::uint64_t framesBefore = frames.load();
+        QTest::qWait(ListenMs);
+        const std::uint64_t heard = frames.load() - framesBefore;
+        audio_output_disconnect(bus.audio(), 0, count, &frames);
+
+        const double expected = double(engine->audioSampleRate()) * ListenMs / 1000.0;
+        qInfo() << "Master do Take:" << heard << "quadros em" << ListenMs << "ms (esperado" << expected
+                << ") | silêncio" << bus.underruns() << "| descartados" << bus.dropped();
+        QVERIFY2(double(heard) > expected * 0.9 && double(heard) < expected * 1.1, "a ponte não segue o relógio");
+        QCOMPARE(bus.underruns(), underrunsBefore);
+        QCOMPARE(bus.dropped(), std::uint64_t(0));
     }
 
     // Pré-fader: o input mudo some do Master, mas os fones em solo o ouvem; sem solo, os fones

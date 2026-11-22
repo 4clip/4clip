@@ -1115,7 +1115,7 @@
     </message>
     <message>
         <location filename="../qml/AudioMasterCard.qml" line="42"/>
-        <source>Ainda não disponível: a libobs não aplica filtros na soma do Master, só em cada fonte.</source>
+        <source>Protege a transmissão contra picos e distorção</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

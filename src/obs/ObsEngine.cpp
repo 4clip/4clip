@@ -79,6 +79,8 @@ bool ObsEngine::initialize(const Options &options, QString *error)
     if (!m_obs->runtime.start(ObsRuntime::Paths::fromBundle(), m_format, error))
         return false;
 
+    m_obs->masterBus = std::make_unique<ObsMasterBus>(m_obs->runtime.audioSampleRate());
+    m_obs->encoders.setMasterAudio(m_obs->masterBus->audio());
     m_obs->factory = std::make_unique<ObsSourceFactory>();
     m_obs->scenes.setCallbacks(
         [this](InputId input, int index, int count) { emit sequencePositionChanged(input, index, count); },
@@ -89,21 +91,26 @@ bool ObsEngine::initialize(const Options &options, QString *error)
     createAudio(options.audioSinks);
     createRecorder();
 
-    m_obs->streamer = std::make_unique<ObsStreamer>([this](bool active, const QString &failure) {
-        QMetaObject::invokeMethod(
-            this, [this, active, failure] { reportOutputState(&Engine::streamingStateChanged, active, failure); },
-            Qt::QueuedConnection);
-    });
+    m_obs->streamer = std::make_unique<ObsStreamer>(
+        [this](bool active, const QString &failure) {
+            QMetaObject::invokeMethod(
+                this, [this, active, failure] { reportOutputState(&Engine::streamingStateChanged, active, failure); },
+                Qt::QueuedConnection);
+        },
+        m_obs->masterBus->audio());
 
     m_obs->iso = std::make_unique<ObsIsoRecorder>(m_obs->encoders, ObsIsoRecorder::reportingTo(this));
     m_obs->replay = std::make_unique<ObsReplayBuffer>(m_obs->encoders, ObsReplayBuffer::reportingTo(this));
     m_obs->video = std::make_unique<ObsVideoReset>(ObsVideoReset::Parts{
         m_obs->runtime, *m_obs->replay, m_obs->encoders,
         [this] { return m_obs->recorder->active() || m_obs->streamer->active() || m_obs->iso->active(); }});
-    m_obs->loudness = std::make_unique<ObsLoudness>([this](double momentary, double shortTerm) {
-        QMetaObject::invokeMethod(
-            this, [this, momentary, shortTerm] { emit programLoudness(momentary, shortTerm); }, Qt::QueuedConnection);
-    });
+    m_obs->loudness = std::make_unique<ObsLoudness>(
+        [this](double momentary, double shortTerm) {
+            QMetaObject::invokeMethod(
+                this, [this, momentary, shortTerm] { emit programLoudness(momentary, shortTerm); },
+                Qt::QueuedConnection);
+        },
+        m_obs->masterBus->audio());
 
     m_obs->cpuUsage = os_cpu_usage_info_start();
     m_statsTimer.start();
@@ -136,6 +143,7 @@ void ObsEngine::loadProject(const Project &requested)
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
     refreshShown();
     const QStringList silent = m_obs->audio->load(project.audioChannels, project.audio);
+    m_obs->masterBus->setSettings(project.audio);
     if (!silent.isEmpty())
         emit errorOccurred(tr("Sem dispositivo de áudio para: %1.").arg(silent.join(QStringLiteral(", "))));
     qCInfo(lcEngine) << "Projeto carregado na libobs:" << project.name << project.inputs.size() << "inputs";
@@ -464,6 +472,7 @@ void ObsEngine::publishStats()
     OutputStats output = m_obs->streamer->stats();
     output.laggedFrames = obs_get_lagged_frames();
     emit outputStatsUpdated(output);
+    m_obs->masterBus->logProblems();
 }
 
 void ObsEngine::publishThumbnails()

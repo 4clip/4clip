@@ -5,18 +5,19 @@
 #include <cstddef>
 #include <functional>
 
-struct audio_data;
+#include <obs.h>
 
 namespace take {
 
-// Mede o loudness (EBU R128) da mixagem do program, a partir do áudio cru da libobs.
+// Mede o loudness (EBU R128) da mixagem do program, a partir do áudio cru: o do Master do Take
+// (ObsMasterBus, depois do limiter: o que sai de fato) ou, sem ele, a mixagem 0 da libobs.
 class ObsLoudness
 {
 public:
     // Atenção: chamado na thread de áudio da libobs (LUFS momentânea e curta).
     using Callback = std::function<void(double momentaryLufs, double shortTermLufs)>;
 
-    explicit ObsLoudness(Callback onLoudness);
+    explicit ObsLoudness(Callback onLoudness, audio_t *source = nullptr);
     ~ObsLoudness();
     ObsLoudness(const ObsLoudness &) = delete;
     ObsLoudness &operator=(const ObsLoudness &) = delete;
@@ -26,6 +27,7 @@ private:
     void measure(const audio_data &data);
 
     Callback m_onLoudness;
+    audio_t *m_source;
     LoudnessMeter m_meter; // só a thread de áudio mexe nele depois do construtor
     std::size_t m_reportedBlocks = 0;
 };

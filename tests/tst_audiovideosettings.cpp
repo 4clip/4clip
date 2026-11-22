@@ -224,6 +224,83 @@ private slots:
         QVERIFY(loaded.audio.referenceDb <= AudioSettings::MaxReferenceDb);
     }
 
+    // --- Limiter no Master ---
+
+    void limiterUpdateGoesToEngine()
+    {
+        QSignalSpy changed(audio, &AudioSettingsController::changed);
+        audio->update({{QStringLiteral("limiter"), true}});
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(engine->audioSettingsCalls.size(), 1);
+        QVERIFY(engine->audioSettingsCalls.last().limiter);
+        QCOMPARE(engine->audioSettingsCalls.last().limiterCeilingDb, AudioSettings::DefaultLimiterCeilingDb);
+        QVERIFY(audio->settingsMap().value(QStringLiteral("limiter")).toBool());
+
+        audio->update({{QStringLiteral("limiterCeilingDb"), -3.5}});
+        QCOMPARE(engine->audioSettingsCalls.size(), 2);
+        QCOMPARE(engine->audioSettingsCalls.last().limiterCeilingDb, -3.5);
+        QCOMPARE(audio->settingsMap().value(QStringLiteral("limiterCeilingDb")).toDouble(), -3.5);
+    }
+
+    void limiterSameValueDoesNothing()
+    {
+        QSignalSpy changed(audio, &AudioSettingsController::changed);
+        audio->update({{QStringLiteral("limiter"), false},
+                       {QStringLiteral("limiterCeilingDb"), AudioSettings::DefaultLimiterCeilingDb}});
+        QCOMPARE(changed.count(), 0);
+        QVERIFY(engine->audioSettingsCalls.isEmpty());
+    }
+
+    // Fora da faixa fica no limite; fora do passo de 0,5 vai ao passo mais próximo.
+    void limiterCeilingClampedAndSnapped()
+    {
+        audio->update({{QStringLiteral("limiterCeilingDb"), -9.0}});
+        QCOMPARE(audio->settings().limiterCeilingDb, AudioSettings::MinLimiterCeilingDb);
+        audio->update({{QStringLiteral("limiterCeilingDb"), 2.0}});
+        QCOMPARE(audio->settings().limiterCeilingDb, AudioSettings::MaxLimiterCeilingDb);
+        audio->update({{QStringLiteral("limiterCeilingDb"), -1.3}});
+        QCOMPARE(audio->settings().limiterCeilingDb, -1.5);
+        audio->update({{QStringLiteral("limiterCeilingDb"), -2.2}});
+        QCOMPARE(audio->settings().limiterCeilingDb, -2.0);
+    }
+
+    void limiterRoundTripInPreset()
+    {
+        Project project;
+        project.name = QStringLiteral("Evento");
+        project.audio.limiter = true;
+        project.audio.limiterCeilingDb = -4.5;
+
+        Project loaded;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &loaded, &error, nullptr));
+        QVERIFY(loaded.audio.limiter);
+        QCOMPARE(loaded.audio.limiterCeilingDb, -4.5);
+        QCOMPARE(loaded.audio, project.audio);
+    }
+
+    // Preset de antes do limiter: desligado e no teto padrão, o som não muda.
+    void limiterMissingInOldPresetIsOffAtMinusOne()
+    {
+        const Project loaded = loadWithAudio(QJsonObject{{QStringLiteral("referenceDb"), -20}});
+        QVERIFY(!loaded.audio.limiter);
+        QCOMPARE(loaded.audio.limiterCeilingDb, -1.0);
+    }
+
+    void limiterWrongTypesInPresetStayInRange()
+    {
+        const Project loaded = loadWithAudio(QJsonObject{{QStringLiteral("limiter"), QJsonArray{}},
+                                                         {QStringLiteral("limiterCeilingDb"), QStringLiteral("alto")}});
+        QVERIFY(!loaded.audio.limiter);
+        QVERIFY(loaded.audio.limiterCeilingDb >= AudioSettings::MinLimiterCeilingDb);
+        QVERIFY(loaded.audio.limiterCeilingDb <= AudioSettings::MaxLimiterCeilingDb);
+
+        const Project low = loadWithAudio(QJsonObject{{QStringLiteral("limiter"), true},
+                                                      {QStringLiteral("limiterCeilingDb"), -60}});
+        QVERIFY(low.audio.limiter);
+        QCOMPARE(low.audio.limiterCeilingDb, AudioSettings::MinLimiterCeilingDb);
+    }
+
     // --- Vídeo ---
 
     // A troca vai ao motor com os inputs abertos e não reabre o projeto.

@@ -33,11 +33,18 @@ OBSEncoder ObsProgramEncoders::audio(int kbps, int mix)
     if (m_audio && m_audioKbps == kbps && m_audioMix == mix)
         return OBSEncoder(m_audio.Get());
     if (!idle(m_audio))
-        return OBSEncoder(ObsEncoders::createAudio(kbps, mix, "Take · áudio").Get());
-    m_audio = ObsEncoders::createAudio(kbps, mix, "Take · áudio");
+        return OBSEncoder(ObsEncoders::createAudio(kbps, mix, "Take · áudio", m_master).Get());
+    m_audio = ObsEncoders::createAudio(kbps, mix, "Take · áudio", m_master);
     m_audioKbps = kbps;
     m_audioMix = mix;
     return OBSEncoder(m_audio.Get());
+}
+
+void ObsProgramEncoders::setMasterAudio(audio_t *master)
+{
+    m_master = master;
+    if (idle(m_audio))
+        m_audio = nullptr;
 }
 
 void ObsProgramEncoders::forgetVideo()

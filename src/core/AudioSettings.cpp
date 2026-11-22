@@ -2,6 +2,8 @@
 
 #include <QtGlobal>
 
+#include <cmath>
+
 namespace take {
 
 namespace {
@@ -12,6 +14,17 @@ const QString ActiveKey = QStringLiteral("active");
 const QString OutputDeviceKey = QStringLiteral("outputDevice");
 const QString NewInputsFollowVideoKey = QStringLiteral("newInputsFollowVideo");
 const QString MuteNewCamerasKey = QStringLiteral("muteNewCameras");
+const QString LimiterKey = QStringLiteral("limiter");
+const QString LimiterCeilingKey = QStringLiteral("limiterCeilingDb");
+
+// Na faixa e no passo do slider (-1,3 vira -1,5; meio passo arredonda para longe do zero).
+double snappedCeiling(double db)
+{
+    if (!std::isfinite(db))
+        return AudioSettings::DefaultLimiterCeilingDb;
+    const double bounded = qBound(AudioSettings::MinLimiterCeilingDb, db, AudioSettings::MaxLimiterCeilingDb);
+    return std::round(bounded / AudioSettings::LimiterCeilingStepDb) * AudioSettings::LimiterCeilingStepDb;
+}
 
 QVariantList busesToList(const std::array<AudioBus, AudioMixes::BusCount> &buses)
 {
@@ -41,6 +54,7 @@ AudioSettings AudioSettings::clamped() const
     AudioSettings result = *this;
     result.syncOffsetMs = qBound(MinSyncOffsetMs, syncOffsetMs, MaxSyncOffsetMs);
     result.referenceDb = qBound(MinReferenceDb, referenceDb, MaxReferenceDb);
+    result.limiterCeilingDb = snappedCeiling(limiterCeilingDb);
     result.headphonesMix = result.effectiveMix(headphonesMix);
     return result;
 }
@@ -123,6 +137,8 @@ QVariantMap AudioSettings::toMap() const
         {QStringLiteral("syncOffsetMs"), syncOffsetMs},
         {QStringLiteral("mono"), mono},
         {QStringLiteral("referenceDb"), referenceDb},
+        {LimiterKey, limiter},
+        {LimiterCeilingKey, limiterCeilingDb},
         {BusesKey, busesToList(buses)},
         {QStringLiteral("headphonesDevice"), headphonesDevice},
         {QStringLiteral("headphonesMix"), headphonesMix},
@@ -138,6 +154,8 @@ AudioSettings AudioSettings::fromMap(const QVariantMap &map)
     settings.syncOffsetMs = map.value(QStringLiteral("syncOffsetMs"), settings.syncOffsetMs).toInt();
     settings.mono = map.value(QStringLiteral("mono"), settings.mono).toBool();
     settings.referenceDb = map.value(QStringLiteral("referenceDb"), settings.referenceDb).toInt();
+    settings.limiter = map.value(LimiterKey, settings.limiter).toBool();
+    settings.limiterCeilingDb = map.value(LimiterCeilingKey, settings.limiterCeilingDb).toDouble();
     settings.buses = busesFromList(map.value(BusesKey).toList());
     settings.headphonesDevice = map.value(QStringLiteral("headphonesDevice")).toString();
     settings.headphonesMix = map.value(QStringLiteral("headphonesMix"), settings.headphonesMix).toInt();

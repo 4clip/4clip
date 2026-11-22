@@ -77,8 +77,9 @@ struct ObsStreamer::Session
     bool sampled = false; // a primeira amostra só guarda a referência
 };
 
-ObsStreamer::ObsStreamer(StateCallback onState)
+ObsStreamer::ObsStreamer(StateCallback onState, audio_t *masterAudio)
     : m_onState(std::move(onState))
+    , m_masterAudio(masterAudio)
 {
 }
 
@@ -134,7 +135,8 @@ std::unique_ptr<ObsStreamer::Session> ObsStreamer::createSession(const StreamTar
     session->name = target.name;
     session->service = rtmpService(target);
     session->video = videoEncoder(target, m_scaleType);
-    session->audio = ObsEncoders::createAudio(target.audioKbps, target.audioMix, "Take · transmissão (áudio)");
+    session->audio = ObsEncoders::createAudio(target.audioKbps, target.audioMix, "Take · transmissão (áudio)",
+                                              m_masterAudio);
     session->output = obs_output_create("rtmp_output", "Take · transmissão", nullptr, nullptr);
     if (!session->service || !session->video || !session->audio || !session->output) {
         *error = Text::tr("saída RTMP ou encoder indisponível");
