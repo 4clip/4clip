@@ -1,9 +1,12 @@
 #include "CapturedAudio.h"
+#include "ObsAudioFilters.h"
 #include "ObsEngine.h"
 
 #include <QHash>
 #include <QStandardPaths>
 #include <QTest>
+
+#include <obs.hpp>
 
 #include <memory>
 
@@ -14,7 +17,8 @@ using take::test::Listened;
 
 // Mixagens da libobs tocando em "dispositivos" (raw audio callback → anel → porta falsa), com a
 // libobs de verdade (só no build com TAKE_WITH_LIBOBS). Um vídeo com som no program chega ao
-// Master e não ao bus A: o som dos inputs vai só para o Master. Pula se a libobs não iniciar.
+// Master e não ao bus A: o som dos inputs vai só para o Master. Também o equalizador da aba Áudio
+// e o "Solo nos fones". Pula se a libobs não iniciar.
 class TestObsAudio : public QObject
 {
     Q_OBJECT
@@ -41,11 +45,29 @@ private:
         return input;
     }
 
-    // O pico do Master daqui em diante (o anel ainda tem o som de antes do comando).
-    float masterPeak()
+    // O que cada dispositivo ouve daqui em diante (o anel ainda tem o som de antes do comando).
+    QHash<QString, Listened> heardNow()
     {
         test::listen(rings, DrainMs);
-        return test::listen(rings, ShortListenMs).value(QStringLiteral("master")).peak;
+        return test::listen(rings, ShortListenMs);
+    }
+
+    float masterPeak() { return heardNow().value(QStringLiteral("master")).peak; }
+
+    static InputAudio equalizer(double db)
+    {
+        InputAudio audio;
+        audio.equalizer = true;
+        audio.eqLowDb = db;
+        audio.eqMidDb = db;
+        audio.eqHighDb = db;
+        return audio;
+    }
+
+    static int filterIndex(obs_source_t *source, const char *name)
+    {
+        OBSSourceAutoRelease filter = obs_source_get_filter_by_name(source, name);
+        return filter ? obs_source_filter_get_index(source, filter) : -1;
     }
 
 private slots:
@@ -124,6 +146,85 @@ private slots:
         engine->setAudioOutputs({});
     }
 
+    // As três bandas em -20 dB derrubam o Master (comparação relativa: não depende do tom do
+    // arquivo); desligar o equalizador traz o som de volta.
+    void equalizerCutsMasterLevel()
+    {
+        engine->setAudioOutputs({{0, QStringLiteral("master")}});
+        const float original = masterPeak();
+        QVERIFY2(original > AudiblePeak, "o Master chegou mudo antes do equalizador");
+
+        engine->setInputAudio(1, equalizer(InputAudio::MinEqDb));
+        const float cut = masterPeak();
+        qInfo() << "Pico do Master:" << original << "| com o equalizador em -20 dB:" << cut;
+        QVERIFY2(cut < original * 0.2f, "o equalizador não baixou o Master");
+
+        engine->setInputAudio(1, InputAudio());
+        QVERIFY2(masterPeak() > original * 0.5f, "desligado o equalizador, o som não voltou");
+        engine->setAudioOutputs({});
+    }
+
+    // A libobs passa o som do último índice para o primeiro: gate, depois equalizador, depois
+    // compressor, qualquer que seja a ordem em que o operador os ligou; aplicar de novo não duplica.
+    void equalizerFiltersStayInOrderAndAreNotDuplicated()
+    {
+        OBSDataAutoRelease settings = obs_data_create();
+        obs_data_set_string(settings, "local_file", TAKE_TEST_FIXTURES "/azul-com-som.mp4");
+        OBSSourceAutoRelease source = obs_source_create_private("ffmpeg_source", "filtros", settings);
+        QVERIFY(source);
+        InputAudio audio;
+        audio.compressor = true;
+        ObsAudioFilters::apply({source.Get()}, audio);
+        audio.equalizer = true;
+        ObsAudioFilters::apply({source.Get()}, audio);
+        audio.noiseGate = true;
+        ObsAudioFilters::apply({source.Get()}, audio);
+        audio.eqMidDb = -6.0;
+        ObsAudioFilters::apply({source.Get()}, audio);
+
+        QCOMPARE(obs_source_filter_count(source), size_t(3));
+        const int gate = filterIndex(source, "Take · noise gate");
+        const int eq = filterIndex(source, "Take · equalizador");
+        const int compressor = filterIndex(source, "Take · compressor");
+        QVERIFY2(gate > eq && eq > compressor, qPrintable(QStringLiteral("índices %1 %2 %3").arg(gate).arg(eq).arg(compressor)));
+        OBSSourceAutoRelease eqFilter = obs_source_get_filter_by_name(source, "Take · equalizador");
+        OBSDataAutoRelease eqSettings = obs_source_get_settings(eqFilter);
+        QCOMPARE(obs_data_get_double(eqSettings, "mid"), -6.0);
+    }
+
+    // Pré-fader: o input mudo some do Master, mas os fones em solo o ouvem; sem solo, os fones
+    // voltam à mixagem (muda).
+    void soloHearsMutedInputPreFader()
+    {
+        const AudioOutputRoute phones{0, QStringLiteral("fones")};
+        engine->setAudioOutputs({{0, QStringLiteral("master")}, phones});
+        engine->setInputMuted(1, true);
+        engine->setAudioSolo(phones, 1);
+        QHash<QString, Listened> heard = heardNow();
+        qInfo() << "Solo: fones" << heard.value(QStringLiteral("fones")).peak << "| Master"
+                << heard.value(QStringLiteral("master")).peak;
+        QVERIFY2(heard.value(QStringLiteral("fones")).peak > AudiblePeak, "o solo não chegou aos fones");
+        QVERIFY2(heard.value(QStringLiteral("master")).peak < SilentPeak, "o input mudo chegou ao Master");
+
+        engine->setAudioSolo(phones, NoInput);
+        heard = heardNow();
+        QVERIFY2(heard.value(QStringLiteral("fones")).peak < SilentPeak, "sem solo, os fones não voltaram à mixagem");
+    }
+
+    // Fontes refeitas (updateInput): o solo segue a fonte nova.
+    void soloFollowsSourceAfterUpdateInput()
+    {
+        const AudioOutputRoute phones{0, QStringLiteral("fones")};
+        engine->setAudioSolo(phones, 1);
+        Input muted = videoWithSound();
+        muted.muted = true;
+        engine->updateInput(muted);
+        engine->setProgramSource(1);
+        const QHash<QString, Listened> heard = heardNow();
+        QVERIFY2(heard.value(QStringLiteral("fones")).peak > AudiblePeak, "o solo parou com a fonte refeita");
+        QVERIFY2(heard.value(QStringLiteral("master")).peak < SilentPeak, "o input mudo chegou ao Master");
+    }
+
     void removingRoutesStopsCapture()
     {
         engine->setAudioOutputs({{0, QStringLiteral("master")}});
@@ -131,6 +232,22 @@ private slots:
         engine->setAudioOutputs({});
         QVERIFY(rings.byDevice.isEmpty());
         QTest::qWait(200); // a libobs não escreve mais em anel solto (sem travar ou estourar)
+    }
+
+    // Por último: remove o input do teste. A captura do solo sai antes da fonte, sem travar.
+    void removingSoloInputDoesNotCrash()
+    {
+        const AudioOutputRoute phones{0, QStringLiteral("fones")};
+        engine->setAudioOutputs({{0, QStringLiteral("master")}, phones});
+        engine->setAudioSolo(phones, 1);
+        QVERIFY2(heardNow().value(QStringLiteral("fones")).peak > AudiblePeak, "o solo não chegou aos fones");
+
+        engine->setProgramSource(NoInput); // quem remove tira do ar antes (InputsController)
+        engine->removeInput(1);
+        QTest::qWait(200);
+        QVERIFY2(heardNow().value(QStringLiteral("fones")).peak < SilentPeak, "o input removido continuou no solo");
+        engine->setAudioSolo(phones, NoInput);
+        engine->setAudioOutputs({});
     }
 };
 

@@ -31,6 +31,33 @@
 
 namespace take {
 
+// Enquanto existe, o "Solo nos fones" solta a fonte do input (ObsInputAudioTap segura uma
+// referência forte): em volta de tudo o que refaz ou remove fontes de inputs (rebuild, update,
+// remove, setWebPage) ou muda qual fonte o solo escuta (setStreamAudio). Precisa nascer antes da
+// chamada a ObsInputScenes: a espera do ObsSourceRelease (câmera, porta do stream) fica lá dentro
+// e, com a referência do solo, esgotaria o tempo com a câmera antiga ainda aberta (o crash do
+// CoreMediaIO ao abrir a nova). Ao sair, o solo volta já nas fontes novas.
+class SoloSuspended
+{
+public:
+    explicit SoloSuspended(AudioMixOutputs *outputs)
+        : m_outputs(outputs)
+    {
+        if (m_outputs)
+            m_outputs->suspendSolo();
+    }
+    ~SoloSuspended()
+    {
+        if (m_outputs)
+            m_outputs->resumeSolo();
+    }
+    SoloSuspended(const SoloSuspended &) = delete;
+    SoloSuspended &operator=(const SoloSuspended &) = delete;
+
+private:
+    AudioMixOutputs *m_outputs;
+};
+
 // Peças da libobs. A ordem dos membros importa: são destruídos de baixo para cima e o
 // runtime (obs_shutdown) precisa ser o último, depois de soltas todas as fontes.
 struct ObsEngine::Parts

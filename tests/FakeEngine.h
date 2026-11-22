@@ -193,6 +193,7 @@ public:
     QList<AudioOutputRoute> silentAudioOutputs() const override { return silentOutputs; }
     void setAudioMixes(int channel, AudioMixes::Mask mixes) override { mixesCalls.append({channel, int(mixes)}); }
     void setAudioOutputs(const QList<AudioOutputRoute> &routes) override { outputsCalls.append(routes); }
+    void setAudioSolo(const AudioOutputRoute &route, InputId input) override { soloCalls.append({route, input}); }
     int audioSampleRate() const override { return sampleRate; }
     void setDraftPreview(const Input &draft) override { draftPreviews.append(draft); }
     void clearDraftPreview() override { ++draftClears; }
@@ -301,6 +302,7 @@ public:
     QStringList refusingDevices;           // nestes, recriar não adianta (continuam caladas)
     QList<QPair<int, int>> mixesCalls; // {canal, AudioMixes::Mask}
     QList<QList<AudioOutputRoute>> outputsCalls;
+    QList<QPair<AudioOutputRoute, InputId>> soloCalls; // setAudioSolo
     int sampleRate = DefaultAudioSampleRate;
     QList<Input> draftPreviews; // cada setDraftPreview recebido
     int draftClears = 0;

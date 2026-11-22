@@ -128,7 +128,10 @@ void ObsEngine::loadProject(const Project &requested)
     m_obs->iso->abort(); // os views do MultiCorder seguram as cenas que o rebuild solta
     const bool formatRefused = !resetVideo(project.format);
     m_obs->shown.clear(); // solta as cenas antigas junto com o rebuild
-    m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
+    {
+        const SoloSuspended solo(m_obs->audioOutputs.get());
+        m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
+    }
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
     refreshShown();
     const QStringList silent = m_obs->audio->load(project.audioChannels, project.audio);
@@ -235,7 +238,10 @@ void ObsEngine::addInput(const Input &input)
 
 void ObsEngine::updateInput(const Input &input)
 {
-    m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
+    {
+        const SoloSuspended solo(m_obs->audioOutputs.get());
+        m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
+    }
     refreshShown(); // "Pausar fora do ar" pode ter mudado
 }
 
@@ -245,7 +251,10 @@ void ObsEngine::removeInput(InputId input)
     if (input == m_preview)
         setPreviewSource(NoInput);
     m_obs->iso->dropInput(input); // o view do ISO seguraria a cena (e a câmera) do input
-    m_obs->scenes.remove(input);
+    {
+        const SoloSuspended solo(m_obs->audioOutputs.get()); // o solo de `input` fica mudo
+        m_obs->scenes.remove(input);
+    }
     retargetDisplays(); // solta a cena (e a câmera dela) que um display do input ainda segurava
     refreshShown();
 }
@@ -277,6 +286,7 @@ void ObsEngine::setInputMuted(InputId input, bool muted)
 
 void ObsEngine::setInputStreamAudio(InputId input, bool receive)
 {
+    const SoloSuspended solo(m_obs->audioOutputs.get()); // o solo escuta o stream só com o áudio ligado
     m_obs->scenes.setStreamAudio(input, receive);
 }
 

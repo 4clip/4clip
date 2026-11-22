@@ -136,6 +136,44 @@ private slots:
         QCOMPARE(audio.outputRoutes().size(), 1);
     }
 
+    // --- Rota do "Solo nos fones" ---
+
+    void soloRouteIsHeadphonesRoute()
+    {
+        AudioSettings audio;
+        audio.headphonesDevice = QStringLiteral("fones");
+        QCOMPARE(audio.soloRoute(), (AudioOutputRoute{AudioMixes::Master, QStringLiteral("fones")}));
+        QVERIFY(audio.outputRoutes().contains(*audio.soloRoute()));
+    }
+
+    void noSoloRouteWithoutHeadphones()
+    {
+        AudioSettings audio;
+        QVERIFY(!audio.soloRoute());
+        audio.headphonesDevice = QStringLiteral("fones");
+        audio.headphonesMix = BusB; // bus desligado: os fones não tocam
+        QVERIFY(!audio.soloRoute());
+    }
+
+    void soloRouteFollowsFallbackToMaster()
+    {
+        AudioSettings audio;
+        audio.headphonesDevice = QStringLiteral("fones");
+        audio.headphonesMix = BusB;
+        QCOMPARE(audio.clamped().soloRoute(), (AudioOutputRoute{AudioMixes::Master, QStringLiteral("fones")}));
+    }
+
+    // Fones na mesma saída e mixagem de um bus: é a mesma saída física, e o solo toca nela.
+    void soloRouteWhenHeadphonesShareBusOutput()
+    {
+        AudioSettings audio;
+        audio.bus(BusA) = {QString(), true, QStringLiteral("usb-1-2")};
+        audio.headphonesDevice = QStringLiteral("usb-1-2");
+        audio.headphonesMix = BusA;
+        QCOMPARE(audio.soloRoute(), (AudioOutputRoute{BusA, QStringLiteral("usb-1-2")}));
+        QCOMPARE(audio.outputRoutes(), (QList<AudioOutputRoute>{*audio.soloRoute()}));
+    }
+
     void busesAndHeadphonesRoundTripInPreset()
     {
         Project project;

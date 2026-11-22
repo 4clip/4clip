@@ -8,6 +8,7 @@
 #include <QVariantMap>
 
 #include <array>
+#include <optional>
 
 namespace take {
 
@@ -57,6 +58,10 @@ struct AudioSettings
     // O que toca em dispositivos: cada bus ativo com saída física e os fones (se a mixagem
     // escolhida para eles estiver disponível). Na ordem dos buses, os fones por último.
     QList<AudioOutputRoute> outputRoutes() const;
+    // A rota que recebe o "Solo nos fones" de um input: a dos fones, quando eles tocam. Se ela
+    // coincide com a de um bus (mesmo dispositivo e mixagem), é a mesma saída física e o solo
+    // toca nela também. Sem fones (ou na mixagem de um bus desligado): nenhuma.
+    std::optional<AudioOutputRoute> soloRoute() const;
     // Onde a libobs monitora de fato. Vazio quando os fones usam o mesmo dispositivo: os dois
     // juntos tocariam os canais duas vezes, com atrasos diferentes (eco). Os fones ganham.
     QString monitoringDevice() const;

@@ -8,9 +8,10 @@
 
 namespace take {
 
-AudioMixOutputs::AudioMixOutputs(AudioSinkFactory sinks, TapFactory taps, int sampleRate)
+AudioMixOutputs::AudioMixOutputs(AudioSinkFactory sinks, TapFactory taps, int sampleRate, InputTapFactory inputTaps)
     : m_sinks(std::move(sinks))
     , m_taps(std::move(taps))
+    , m_inputTaps(std::move(inputTaps))
     , m_sampleRate(sampleRate)
 {
 }
@@ -70,6 +71,69 @@ QList<AudioOutputRoute> AudioMixOutputs::silent() const
     return result;
 }
 
+void AudioMixOutputs::setSolo(const AudioOutputRoute &route, InputId input)
+{
+    const Solo previous = m_solo;
+    m_solo = input == NoInput ? Solo{} : Solo{route, input};
+    if (m_solo == previous)
+        return;
+    QList<AudioOutputRoute> touched; // a rota que volta à mixagem e a que entra em solo
+    if (previous.input != NoInput)
+        touched.append(previous.route);
+    if (m_solo.input != NoInput && !touched.contains(m_solo.route))
+        touched.append(m_solo.route);
+    for (const AudioOutputRoute &touchedRoute : std::as_const(touched))
+        retap(touchedRoute);
+}
+
+void AudioMixOutputs::suspendSolo()
+{
+    if (m_solo.input == NoInput || m_soloSuspended)
+        return;
+    m_soloSuspended = true;
+    retap(m_solo.route);
+}
+
+void AudioMixOutputs::resumeSolo()
+{
+    if (!m_soloSuspended)
+        return;
+    m_soloSuspended = false;
+    if (m_solo.input != NoInput)
+        retap(m_solo.route);
+}
+
+AudioMixOutputs::Output *AudioMixOutputs::find(const AudioOutputRoute &route) const
+{
+    for (const std::unique_ptr<Output> &output : m_outputs) {
+        if (output->route == route)
+            return output.get();
+    }
+    return nullptr;
+}
+
+// Solta a captura antiga antes de criar a nova: o anel tem um produtor só (nunca duas
+// capturas escrevendo nele ao mesmo tempo). O que já estava no anel toca até o fim; quem
+// descarta é só o consumidor.
+void AudioMixOutputs::retap(const AudioOutputRoute &route)
+{
+    Output *output = find(route);
+    if (!output)
+        return;
+    output->tap.reset();
+    output->tap = makeTap(route, *output->ring);
+}
+
+std::unique_ptr<AudioTap> AudioMixOutputs::makeTap(const AudioOutputRoute &route, AudioRing &ring) const
+{
+    if (m_solo.input != NoInput && m_solo.route == route) {
+        if (m_soloSuspended || !m_inputTaps)
+            return nullptr;
+        return m_inputTaps(m_solo.input, ring);
+    }
+    return m_taps ? m_taps(route.mix, ring) : nullptr;
+}
+
 std::unique_ptr<AudioMixOutputs::Output> AudioMixOutputs::create(const AudioOutputRoute &route) const
 {
     auto output = std::make_unique<Output>();
@@ -77,8 +141,7 @@ std::unique_ptr<AudioMixOutputs::Output> AudioMixOutputs::create(const AudioOutp
     output->ring = std::make_unique<AudioRing>(RingFrames);
     output->sink = m_sinks ? m_sinks() : std::make_unique<NullAudioSink>();
     open(*output);
-    if (m_taps)
-        output->tap = m_taps(route.mix, *output->ring);
+    output->tap = makeTap(route, *output->ring);
     return output;
 }
 

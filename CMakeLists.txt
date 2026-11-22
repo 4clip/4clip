@@ -698,6 +698,8 @@ qt_add_qml_module(takeui
         src/controllers/AudioOutputGuard.h
         src/controllers/AudioRouting.cpp
         src/controllers/AudioRouting.h
+        src/controllers/HeadphonesSolo.cpp
+        src/controllers/HeadphonesSolo.h
         src/controllers/SampleRateController.cpp
         src/controllers/SampleRateController.h
         src/controllers/ComputerImpact.cpp
@@ -1143,6 +1145,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEnginePerformance.cpp
         src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
+        src/obs/ObsInputAudioTap.cpp
         src/obs/ObsInputFrame.cpp
         src/obs/ObsInputScenes.cpp
         src/obs/ObsIsoRecorder.cpp
@@ -1197,6 +1200,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEngineParts.h
         src/obs/ObsGpuProfiler.h
         src/obs/ObsImageFilters.h
+        src/obs/ObsInputAudioTap.h
         src/obs/ObsInputScenes.h
         src/obs/ObsIsoRecorder.h
         src/obs/ObsLayerStack.h

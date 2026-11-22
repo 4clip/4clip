@@ -16,6 +16,12 @@ ColumnLayout {
 
     readonly property real gainDb: form ? form.part("audio", "gainDb", 0) : 0
     readonly property int delayMs: form ? form.part("audio", "delayMs", 0) : 0
+    readonly property bool equalizer: form ? form.part("audio", "equalizer", false) : false
+    readonly property real eqLowDb: form ? form.part("audio", "eqLowDb", 0) : 0
+    readonly property real eqMidDb: form ? form.part("audio", "eqMidDb", 0) : 0
+    readonly property real eqHighDb: form ? form.part("audio", "eqHighDb", 0) : 0
+    // Solo nos fones: não passa pelo rascunho (vale na hora; "Cancelar" não desfaz).
+    readonly property bool soloPossible: App.headphonesSolo.available && !!form && form.inputId >= 0
 
     spacing: 20
 
@@ -104,22 +110,58 @@ ColumnLayout {
             onToggled: checked => root.form.setPart("audio", "compressor", checked)
         }
 
-        // Etapa 4 (saídas, buses e monitoração): equalizador e solo ainda não existem no domínio.
         TSwitchRow {
             Layout.fillWidth: true
             title: qsTr("Equalizador")
-            info: qsTr("10 bandas")
-            enabled: false
-            opacity: 0.45
+            // O mockup pede 10 bandas; a libobs só tem o equalizador de 3 (basic_eq_filter).
+            info: qsTr("3 bandas: graves, médios e agudos")
+            checked: root.equalizer
+            onToggled: checked => root.form.setPart("audio", "equalizer", checked)
+        }
+
+        ColumnLayout {
+            visible: root.equalizer
+            Layout.fillWidth: true
+            Layout.leftMargin: 12
+            Layout.rightMargin: 12
+            spacing: 12
+
+            EqBand {
+                label: qsTr("Graves")
+                display: qsTr("%1 dB").arg(root.signed(root.eqLowDb, 1))
+                value: root.eqLowDb
+                onMoved: value => root.form.setPart("audio", "eqLowDb", value)
+            }
+            EqBand {
+                label: qsTr("Médios")
+                display: qsTr("%1 dB").arg(root.signed(root.eqMidDb, 1))
+                value: root.eqMidDb
+                onMoved: value => root.form.setPart("audio", "eqMidDb", value)
+            }
+            EqBand {
+                label: qsTr("Agudos")
+                display: qsTr("%1 dB").arg(root.signed(root.eqHighDb, 1))
+                value: root.eqHighDb
+                onMoved: value => root.form.setPart("audio", "eqHighDb", value)
+            }
         }
 
         TSwitchRow {
             Layout.fillWidth: true
             title: qsTr("Solo nos fones")
             info: qsTr("Ouvir só este input")
-            enabled: false
-            opacity: 0.45
+            status: App.headphonesSolo.available ? "" : qsTr("Escolha a saída dos fones em Configurações › Áudio.")
+            enabled: root.soloPossible
+            opacity: enabled ? 1 : 0.45
+            checked: !!root.form && App.headphonesSolo.input === root.form.inputId
+            onToggled: checked => App.headphonesSolo.setSolo(root.form.inputId, checked)
         }
     }
 
+    // Uma banda do equalizador, na faixa do basic_eq_filter (InputAudio::MinEqDb/MaxEqDb).
+    component EqBand: TSliderRow {
+        from: -20
+        to: 20
+        stepSize: 0.5
+    }
 }

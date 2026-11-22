@@ -1,7 +1,9 @@
 // Áudio do ObsEngine: canais do mixer (ObsAudioMixer) e mixagens tocando em dispositivos
-// (AudioMixOutputs + ObsAudioTap). Fora de ObsEngine.cpp para não crescer o motor.
+// (AudioMixOutputs + ObsAudioTap; o "Solo nos fones" com ObsInputAudioTap). Fora de
+// ObsEngine.cpp para não crescer o motor.
 #include "ObsAudioTap.h"
 #include "ObsEngineParts.h"
+#include "ObsInputAudioTap.h"
 
 namespace take {
 
@@ -15,7 +17,10 @@ void ObsEngine::createAudio(const AudioSinkFactory &sinks)
     m_obs->audioOutputs = std::make_unique<AudioMixOutputs>(
         sinks ? sinks : systemAudioSinks(),
         [sampleRate](int mix, AudioRing &ring) { return std::make_unique<ObsAudioTap>(mix, ring, sampleRate); },
-        sampleRate);
+        sampleRate, [this](InputId input, AudioRing &ring) -> std::unique_ptr<AudioTap> {
+            obs_source_t *source = m_obs->scenes.soloSource(input);
+            return source ? std::make_unique<ObsInputAudioTap>(source, ring) : nullptr;
+        });
 }
 
 void ObsEngine::setAudioVolume(int channel, double db)
@@ -46,6 +51,11 @@ void ObsEngine::setAudioSettings(const AudioSettings &settings)
 void ObsEngine::setAudioOutputs(const QList<AudioOutputRoute> &routes)
 {
     m_obs->audioOutputs->apply(routes);
+}
+
+void ObsEngine::setAudioSolo(const AudioOutputRoute &route, InputId input)
+{
+    m_obs->audioOutputs->setSolo(route, input);
 }
 
 void ObsEngine::reapplyAudioDevices(const QStringList &devices)

@@ -5,6 +5,7 @@
 #include "AppPreferencesController.h"
 #include "AudioModel.h"
 #include "AudioRouting.h"
+#include "HeadphonesSolo.h"
 #include "AudioSettingsController.h"
 #include "BrowserController.h"
 #include "BrowserInteractionController.h"
@@ -262,6 +263,7 @@ void AppController::openProject(const Project &opened)
     m_transitions->reset(project.transitions);
     m_engine->loadProject(project);
     m_audioRouting->reset(); // só o Master e os buses ativos valem no motor
+    m_headphonesSolo->reset(); // solo é da operação, não do preset
     m_recording->reset(project.recording); // depois do motor: o replay do preset liga no vídeo novo
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);
@@ -325,6 +327,7 @@ void AppController::createAudio(Engine *engine)
     connect(m_audio, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
     connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
     m_audioRouting = new AudioRouting(engine, m_audio, m_audioSettings, this);
+    m_headphonesSolo = new HeadphonesSolo(engine, m_inputs, m_audioSettings, this);
     m_sampleRate = new SampleRateController(m_settings, engine->audioSampleRate(), this);
 }
 

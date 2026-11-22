@@ -87,6 +87,13 @@ QList<AudioOutputRoute> AudioSettings::outputRoutes() const
     return routes;
 }
 
+std::optional<AudioOutputRoute> AudioSettings::soloRoute() const
+{
+    if (headphonesDevice.isEmpty() || !mixAvailable(headphonesMix))
+        return std::nullopt;
+    return AudioOutputRoute{headphonesMix, headphonesDevice};
+}
+
 QStringList AudioSettings::usedDevices() const
 {
     QStringList devices;

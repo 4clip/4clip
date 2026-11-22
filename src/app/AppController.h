@@ -20,6 +20,7 @@ class AppPreferencesController;
 class AudioModel;
 class AudioRouting;
 class AudioSettingsController;
+class HeadphonesSolo;
 class SampleRateController;
 class CloudClock;
 class CloudSettingsController;
@@ -128,6 +129,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("AudioRouting.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
+    Q_MOC_INCLUDE("HeadphonesSolo.h")
     Q_MOC_INCLUDE("BrowserController.h")
     Q_MOC_INCLUDE("BrowserInteractionController.h")
     Q_MOC_INCLUDE("CloudSettingsController.h")
@@ -210,6 +212,7 @@ class AppController : public QObject
     Q_PROPERTY(take::RecordingController *recording READ recording CONSTANT)
     Q_PROPERTY(take::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
     Q_PROPERTY(take::AudioRouting *audioRouting READ audioRouting CONSTANT)
+    Q_PROPERTY(take::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
     Q_PROPERTY(take::SampleRateController *sampleRate READ sampleRate CONSTANT)
     Q_PROPERTY(take::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
     Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
@@ -304,6 +307,7 @@ public:
     RecordingController *recording() const { return m_recording; }
     AudioSettingsController *audioSettings() const { return m_audioSettings; }
     AudioRouting *audioRouting() const { return m_audioRouting; }
+    HeadphonesSolo *headphonesSolo() const { return m_headphonesSolo; }
     SampleRateController *sampleRate() const { return m_sampleRate; }
     VideoSettingsController *videoSettings() const { return m_videoSettings; }
     PerformanceStats *stats() const { return m_stats; }
@@ -441,6 +445,7 @@ private:
     WebhookController *m_webhooks = nullptr;
     AudioSettingsController *m_audioSettings = nullptr;
     AudioRouting *m_audioRouting = nullptr;
+    HeadphonesSolo *m_headphonesSolo = nullptr;
     SampleRateController *m_sampleRate = nullptr;
     VideoSettingsController *m_videoSettings = nullptr;
     OnAirWatch *m_onAir = nullptr;

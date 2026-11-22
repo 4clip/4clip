@@ -95,6 +95,7 @@ public:
     QList<DeviceInfo> audioOutputDevices() const override;
     void setAudioSettings(const AudioSettings &settings) override;
     void setAudioOutputs(const QList<AudioOutputRoute> &routes) override;
+    void setAudioSolo(const AudioOutputRoute &route, InputId input) override;
     void reapplyAudioDevices(const QStringList &devices) override;
     QList<AudioOutputRoute> silentAudioOutputs() const override;
     int audioSampleRate() const override;

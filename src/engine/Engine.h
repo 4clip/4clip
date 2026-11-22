@@ -451,6 +451,17 @@ public:
     // do monitoramento da libobs. Troca a lista toda; rota que já tocava continua sem corte.
     // Dispositivo que não existe fica calado até reapplyAudioDevices.
     virtual void setAudioOutputs(const QList<AudioOutputRoute> &routes) { Q_UNUSED(routes) }
+    // Solo nos fones: a rota `route` (a dos fones, já mandada por setAudioOutputs) toca só o som
+    // do input, depois dos filtros da aba Áudio e do ganho, e antes do mudo, do "Áudio segue
+    // vídeo" e do atraso (pré-fader, como o PFL de uma mesa). A identidade da rota não muda
+    // (silentAudioOutputs continua igual); NoInput devolve a rota à mixagem dela. O motor segue o
+    // input quando as fontes dele são refeitas. Input sem fonte com som: a rota fica em silêncio.
+    // Um solo por vez: um pedido novo substitui o anterior.
+    virtual void setAudioSolo(const AudioOutputRoute &route, InputId input)
+    {
+        Q_UNUSED(route)
+        Q_UNUSED(input)
+    }
     // Rotas de setAudioOutputs que deviam tocar e estão caladas: o dispositivo recusou abrir ou
     // a placa parou com erro (USB que soltou e voltou, troca de taxa no sistema, repouso).
     virtual QList<AudioOutputRoute> silentAudioOutputs() const { return {}; }

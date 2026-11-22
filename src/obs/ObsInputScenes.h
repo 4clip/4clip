@@ -72,6 +72,13 @@ public:
     // nullptr se ele não tem. E os inputs que têm uma, com a fonte.
     obs_source_t *mediaSource(InputId input) const;
     std::vector<std::pair<InputId, obs_source_t *>> mediaSources() const;
+    // A fonte que o "Solo nos fones" escuta (sem transferir posse) ou nullptr: a primeira com som
+    // que não está calada por configuração (página sem "Áudio da página", Stream sem áudio). Uma
+    // só: o anel do solo tem um produtor. Lista: o item atual. Quem a segura (ObsInputAudioTap)
+    // precisa soltá-la antes de as fontes serem refeitas (e antes da espera do ObsSourceRelease
+    // aqui dentro): SoloSuspended (ObsEngineParts.h) em volta de rebuild, update, remove,
+    // setWebPage e setStreamAudio. Caminho novo que refaz fontes precisa do mesmo.
+    obs_source_t *soloSource(InputId input) const;
     // "Repetir" do input Vídeo na própria fonte (ffmpeg_source "looping"): o update só desse
     // campo não reabre o arquivo, então o vídeo segue de onde está. Lista e Slides: nada (cada
     // item tem a própria fonte, sempre sem repetir; a repetição é do ObsSequencePlayer).
@@ -113,6 +120,7 @@ private:
     void applyOwnTabs(Entry &entry, const Input &input, const VideoFormat &format);
     static std::vector<obs_source_t *> audioSources(const Entry &entry);
     static void applyMute(const Entry &entry);
+    static bool isSilenced(const Entry &entry, obs_source_t *source);
     static std::vector<obs_source_t *> layerSources(const Entry &entry);
     static void releaseSources(Entry &entry);
     void fillScene(Entry &entry, const Input &input, const ObsSourceFactory &factory, const VideoFormat &format) const;

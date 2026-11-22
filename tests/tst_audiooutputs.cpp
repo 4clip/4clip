@@ -59,6 +59,8 @@ private:
 struct TapCounter
 {
     QList<int> live;
+    QList<InputId> inputs; // capturas de solo vivas, pelo input
+    bool inputsHaveSound = true; // false: a fábrica do solo não acha fonte com som
 };
 
 class FakeTap final : public AudioTap
@@ -77,6 +79,23 @@ private:
     int m_mix;
 };
 
+// Captura falsa do solo de um input (a de verdade é o audio capture callback da fonte).
+class FakeInputTap final : public AudioTap
+{
+public:
+    FakeInputTap(TapCounter &counter, InputId input)
+        : m_counter(counter)
+        , m_input(input)
+    {
+        m_counter.inputs.append(input);
+    }
+    ~FakeInputTap() override { m_counter.inputs.removeOne(m_input); }
+
+private:
+    TapCounter &m_counter;
+    InputId m_input;
+};
+
 } // namespace
 
 // Anel entre a thread de áudio da libobs e a placa, e as mixagens tocando em dispositivos
@@ -93,8 +112,16 @@ private:
     {
         return std::make_unique<AudioMixOutputs>(
             [this] { return std::make_unique<FakeSink>(devices); },
-            [this](int mix, AudioRing &) { return std::make_unique<FakeTap>(taps, mix); }, DefaultAudioSampleRate);
+            [this](int mix, AudioRing &) { return std::make_unique<FakeTap>(taps, mix); }, DefaultAudioSampleRate,
+            [this](InputId input, AudioRing &) -> std::unique_ptr<AudioTap> {
+                if (!taps.inputsHaveSound)
+                    return nullptr;
+                return std::make_unique<FakeInputTap>(taps, input);
+            });
     }
+
+    static AudioOutputRoute phones() { return {0, QStringLiteral("usb-3-4")}; }
+    static AudioOutputRoute busA() { return {1, QStringLiteral("usb-1-2")}; }
 
     static std::vector<float> ramp(int frames, float start)
     {
@@ -161,6 +188,90 @@ private slots:
         ring.write(samples.data(), samples.data(), 10);
         ring.discard();
         QCOMPARE(ring.available(), 0);
+    }
+
+    // --- Solo nos fones ---
+
+    void soloSwapsOnlyThatRouteTapWithoutReopening()
+    {
+        auto outputs = makeOutputs();
+        outputs->apply({busA(), phones()});
+        const int opens = devices.opens;
+        outputs->setSolo(phones(), 7);
+        QCOMPARE(devices.opens, opens);
+        QCOMPARE(devices.closes, 0);
+        QCOMPARE(taps.live, (QList<int>{1})); // o bus continua com a mixagem
+        QCOMPARE(taps.inputs, (QList<InputId>{7}));
+        QCOMPARE(outputs->soloInput(), 7);
+        QCOMPARE(outputs->playing().size(), 2);
+    }
+
+    void soloOffRestoresMixTap()
+    {
+        auto outputs = makeOutputs();
+        outputs->apply({phones()});
+        outputs->setSolo(phones(), 7);
+        outputs->setSolo(phones(), NoInput);
+        QVERIFY(taps.inputs.isEmpty());
+        QCOMPARE(taps.live, (QList<int>{0}));
+        QCOMPARE(outputs->soloInput(), NoInput);
+    }
+
+    void newSoloReplacesPreviousSolo()
+    {
+        auto outputs = makeOutputs();
+        outputs->apply({busA(), phones()});
+        outputs->setSolo(phones(), 7);
+        outputs->setSolo(phones(), 8);
+        QCOMPARE(taps.inputs, (QList<InputId>{8}));
+        outputs->setSolo(busA(), 9); // os fones mudaram de rota: a antiga volta à mixagem
+        QCOMPARE(taps.inputs, (QList<InputId>{9}));
+        QCOMPARE(taps.live, (QList<int>{0}));
+    }
+
+    void routeCreatedLaterStartsInSolo()
+    {
+        auto outputs = makeOutputs();
+        outputs->setSolo(phones(), 7);
+        QVERIFY(taps.inputs.isEmpty());
+        outputs->apply({phones()});
+        QCOMPARE(taps.inputs, (QList<InputId>{7}));
+        QVERIFY(taps.live.isEmpty());
+    }
+
+    void suspendedSoloHasNoInputTapUntilResumed()
+    {
+        auto outputs = makeOutputs();
+        outputs->apply({phones()});
+        outputs->setSolo(phones(), 7);
+        outputs->suspendSolo();
+        QVERIFY(taps.inputs.isEmpty());
+        QVERIFY(taps.live.isEmpty()); // em silêncio, não na mixagem
+        QCOMPARE(outputs->playing().size(), 1);
+        outputs->resumeSolo();
+        QCOMPARE(taps.inputs, (QList<InputId>{7}));
+    }
+
+    void reopenKeepsSoloTap()
+    {
+        auto outputs = makeOutputs();
+        outputs->apply({phones()});
+        outputs->setSolo(phones(), 7);
+        outputs->reopen({phones().device});
+        QCOMPARE(taps.inputs, (QList<InputId>{7}));
+        QCOMPARE(outputs->playing().size(), 1);
+    }
+
+    void inputWithoutSourceLeavesRouteSilent()
+    {
+        taps.inputsHaveSound = false;
+        auto outputs = makeOutputs();
+        outputs->apply({phones()});
+        outputs->setSolo(phones(), 7);
+        QVERIFY(taps.inputs.isEmpty());
+        QVERIFY(taps.live.isEmpty());
+        QCOMPARE(outputs->playing().size(), 1);
+        QVERIFY(outputs->silent().isEmpty()); // a porta continua aberta: só não há som
     }
 
     // --- Mixagens em dispositivos ---

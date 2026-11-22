@@ -4,6 +4,7 @@
 #include "InputModel.h"
 #include "InputsController.h"
 #include "OverlayController.h"
+#include "ProjectSerializer.h"
 #include "SwitcherController.h"
 
 #include <QTest>
@@ -32,7 +33,7 @@ private:
         input.image.brightness = 0.25;
         input.image.chroma = {true, QColor(0x00, 0x00, 0xFF), 40, 12};
         input.placement = {0.5, -0.5, 0.25, 15.0, {10, 20, 30, 40}};
-        input.audio = {6.0, 120, true, false};
+        input.audio = {6.0, 120, true, false, true, -3.0, 2.5, 4.0};
         input.layers = {{9, {0.3, 0.62, 0.62, 0.0, {}}}};
         input.triggers = {{Trigger::When::OnAir, Trigger::Action::OverlayIn, 1, 9, {}, {}},
                           {Trigger::When::OffAir, Trigger::Action::StopRecording, 0, NoInput, {}, {}}};
@@ -89,6 +90,58 @@ private slots:
         QCOMPARE(input.audio, InputAudio());
         QVERIFY(input.layers.isEmpty());
         QVERIFY(input.triggers.isEmpty());
+    }
+
+    void equalizerRoundTripsInDraftAndPreset()
+    {
+        Project project;
+        project.inputs = {inputWithAllTabs()};
+        Project back;
+        QString error;
+        QVERIFY2(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &back, &error), qPrintable(error));
+        QCOMPARE(back.inputs.size(), 1);
+        const InputAudio &audio = back.inputs.first().audio;
+        QVERIFY(audio.equalizer);
+        QCOMPARE(audio.eqLowDb, -3.0);
+        QCOMPARE(audio.eqMidDb, 2.5);
+        QCOMPARE(audio.eqHighDb, 4.0);
+        QCOMPARE(audio, project.inputs.first().audio);
+    }
+
+    // Preset de antes do equalizador: desligado e plano, o resto da aba como estava.
+    void oldPresetHasEqualizerOffAndFlat()
+    {
+        const InputAudio audio = InputAudio::fromMap(
+            {{QStringLiteral("gainDb"), 3.0}, {QStringLiteral("compressor"), true}});
+        QVERIFY(!audio.equalizer);
+        QCOMPARE(audio.eqLowDb, 0.0);
+        QCOMPARE(audio.eqMidDb, 0.0);
+        QCOMPARE(audio.eqHighDb, 0.0);
+        QCOMPARE(audio.gainDb, 3.0);
+        QVERIFY(audio.compressor);
+    }
+
+    void equalizerGainsAreClamped()
+    {
+        const InputAudio audio = InputAudio::fromMap(
+            {{QStringLiteral("eqLowDb"), 50.0}, {QStringLiteral("eqMidDb"), -50.0}, {QStringLiteral("eqHighDb"), 7.5}});
+        QCOMPARE(audio.eqLowDb, InputAudio::MaxEqDb);
+        QCOMPARE(audio.eqMidDb, InputAudio::MinEqDb);
+        QCOMPARE(audio.eqHighDb, 7.5);
+    }
+
+    // Mexer numa banda é só a aba Áudio: vai ao motor sem recriar a fonte.
+    void equalizerChangeGoesToSetInputAudioOnly()
+    {
+        Input input = *inputs->find(1);
+        input.audio.equalizer = true;
+        input.audio.eqMidDb = -6.0;
+        QVERIFY(library->update(1, InputDraft::fromInput(input)));
+
+        QCOMPARE(engine->audioCalls.size(), 1);
+        QCOMPARE(engine->audioCalls.first().second.eqMidDb, -6.0);
+        QVERIFY(engine->audioCalls.first().second.equalizer);
+        QVERIFY(engine->updatedInputs.isEmpty());
     }
 
     void unknownTriggerNamesAreIgnored()
