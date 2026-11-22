@@ -227,6 +227,15 @@ if(TAKE_WITH_LIBOBS)
     set_tests_properties(tst_obsstream PROPERTIES TIMEOUT 240 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
+    # Fontes que seguram porta ou câmera esperam a libobs soltá-las (crash ao encerrar o tour).
+    qt_add_executable(tst_obssourcerelease MACOSX_BUNDLE tst_obssourcerelease.cpp)
+    target_link_libraries(tst_obssourcerelease PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obssourcerelease)
+    take_bundle_libobs(tst_obssourcerelease)
+    add_test(NAME tst_obssourcerelease COMMAND tst_obssourcerelease)
+    set_tests_properties(tst_obssourcerelease PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
     # Buses e fones com a libobs de verdade: raw callback de cada mixagem num anel, com portas
     # de saída falsas (nunca toca som). Vídeo com som da pasta fixtures no program.
     qt_add_executable(tst_obsaudio MACOSX_BUNDLE tst_obsaudio.cpp)

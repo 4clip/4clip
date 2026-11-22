@@ -1172,6 +1172,8 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsVideoDurations.cpp
         src/obs/ObsStreamer.cpp
         src/obs/ObsStreamSignals.cpp
+        src/obs/ObsCameraTypes.cpp
+        src/obs/ObsSourceRelease.cpp
         src/obs/ObsStreamSource.cpp
         src/obs/ObsThumbnails.cpp
         src/obs/ObsTransitionSet.cpp
@@ -1223,6 +1225,8 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsVideoDurations.h
         src/obs/ObsStreamer.h
         src/obs/ObsStreamSignals.h
+        src/obs/ObsCameraTypes.h
+        src/obs/ObsSourceRelease.h
         src/obs/ObsStreamSource.h
         src/obs/ObsThumbnails.h
         src/obs/ObsTransitionSet.h

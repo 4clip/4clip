@@ -3,6 +3,7 @@
 #include "BrowserUrl.h"
 #include "MacDevices.h"
 #include "ObsBrowserSource.h"
+#include "ObsCameraTypes.h"
 #include "ObsStreamSource.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
@@ -86,19 +87,25 @@ void ObsSourceFactory::recolor(obs_source_t *source, QColor color)
 
 QString ObsSourceFactory::firstAvailable(std::initializer_list<const char *> candidates) const
 {
+    return firstAvailable(std::span<const char *const>(candidates.begin(), candidates.size()));
+}
+
+QString ObsSourceFactory::firstAvailable(std::span<const char *const> candidates) const
+{
     for (const char *candidate : candidates) {
         const QString type = QString::fromLatin1(candidate);
         if (m_inputTypes.contains(type))
             return type;
     }
-    qCWarning(lcEngine) << "Nenhum tipo de fonte disponível entre" << QList<const char *>(candidates);
+    qCWarning(lcEngine) << "Nenhum tipo de fonte disponível entre"
+                        << QList<const char *>(candidates.begin(), candidates.end());
     return {};
 }
 
 std::vector<ObsLayer> ObsSourceFactory::cameraLayers(const Input &input, const VideoFormat &format) const
 {
     QString device = input.settings.value(QStringLiteral("device")).toString();
-    const QString type = firstAvailable({"macos-avcapture", "av_capture_input_v2", "av_capture_input"});
+    const QString type = firstAvailable(ObsCameraTypes::Preferred);
     if (device == QLatin1String("default"))
         device = MacDevices::defaultCameraId();
 
@@ -275,7 +282,7 @@ OBSSourceAutoRelease ObsSourceFactory::create(const char *type, const QString &n
 
 OBSSourceAutoRelease ObsSourceFactory::camera(const Input &input, const QString &device) const
 {
-    const QString type = firstAvailable({"macos-avcapture", "av_capture_input_v2", "av_capture_input"});
+    const QString type = firstAvailable(ObsCameraTypes::Preferred);
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_string(settings, "device", utf8(device).constData());
     // Sem buffer: cada quadro da câmera vai para a tela assim que chega (obs_source_set_async_unbuffered

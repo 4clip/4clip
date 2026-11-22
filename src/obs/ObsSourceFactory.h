@@ -9,6 +9,7 @@
 #include <obs.hpp>
 
 #include <initializer_list>
+#include <span>
 #include <vector>
 
 namespace take {
@@ -47,6 +48,7 @@ public:
 
 private:
     QString firstAvailable(std::initializer_list<const char *> candidates) const;
+    QString firstAvailable(std::span<const char *const> candidates) const;
 
     std::vector<ObsLayer> cameraLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> slideLayers(const Input &input, const VideoFormat &format) const;

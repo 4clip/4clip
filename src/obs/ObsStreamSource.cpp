@@ -6,10 +6,6 @@
 #include "StreamSource.h"
 #include "StreamUrl.h"
 
-#include <QElapsedTimer>
-#include <QThread>
-
-#include <algorithm>
 #include <cstring>
 
 namespace take::ObsStreamSource {
@@ -22,10 +18,6 @@ constexpr const char *StopsWhenLostKey = "take_stops_when_lost";
 constexpr const char *WaitingUrlKey = "take_waiting_url";
 constexpr const char *ListenPortKey = "take_listen_port";
 constexpr const char *ListenHostKey = "take_listen_host"; // "Escutar em"; vazio = todas
-// A libobs solta uma fonte em poucos milissegundos (o listener do SRT confere a cada 100 ms se
-// deve parar); passado disso, segue sem esperar e a fonte nova tenta de novo sozinha.
-constexpr int ReleaseTimeoutMs = 1500;
-constexpr int ReleasePollMs = 10;
 
 QByteArray utf8(const QString &text)
 {
@@ -126,36 +118,6 @@ void stopIfManual(obs_source_t *source)
     OBSDataAutoRelease stop = obs_data_create();
     obs_data_set_string(stop, "input", "");
     obs_source_update(source, stop);
-}
-
-std::vector<OBSWeakSourceAutoRelease> watch(const std::vector<obs_source_t *> &sources)
-{
-    std::vector<OBSWeakSourceAutoRelease> watched;
-    for (obs_source_t *source : sources) {
-        if (source && ObsSignalProbe::frames(source))
-            watched.emplace_back(obs_source_get_weak_source(source));
-    }
-    return watched;
-}
-
-void waitUntilReleased(const std::vector<OBSWeakSourceAutoRelease> &watched)
-{
-    if (watched.empty())
-        return;
-    const auto released = [&watched] {
-        return std::all_of(watched.cbegin(), watched.cend(),
-                           [](const OBSWeakSourceAutoRelease &weak) { return obs_weak_source_expired(weak); });
-    };
-    QElapsedTimer waiting;
-    waiting.start();
-    while (!released() && waiting.elapsed() < ReleaseTimeoutMs)
-        QThread::msleep(ReleasePollMs);
-    // A destruição em si (fecha a conexão e a porta). Duas vezes: quem soltou a última referência
-    // noutra thread (áudio) pode enfileirar a destruição logo depois da primeira espera.
-    obs_wait_for_destroy_queue();
-    obs_wait_for_destroy_queue();
-    if (!released())
-        qCWarning(lcEngine) << "Fonte de stream antiga ainda presa; a nova tenta de novo sozinha";
 }
 
 } // namespace take::ObsStreamSource

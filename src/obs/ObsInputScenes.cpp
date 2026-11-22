@@ -8,6 +8,7 @@
 #include "ObsPlacement.h"
 #include "ObsScaleFilter.h"
 #include "ObsSignalProbe.h"
+#include "ObsSourceRelease.h"
 #include "ObsStreamSource.h"
 #include "PluginInput.h"
 #include "SlideDeck.h"
@@ -61,11 +62,12 @@ void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory,
     }
     Entry &entry = it->second;
     m_pluginOutputs.adopt(input);
-    // As fontes antigas saem antes de as novas abrirem: um stream que escuta numa porta só
-    // reabre depois de a fonte anterior soltá-la.
-    const auto oldStreams = ObsStreamSource::watch(layerSources(entry));
+    // As fontes antigas saem antes de as novas abrirem (ObsSourceRelease): um stream só reabre a
+    // porta depois de a fonte anterior soltá-la, e uma câmera nova abrindo (startRunning) enquanto
+    // a antiga do mesmo aparelho para (stopRunning) derruba o app no CoreMediaIO.
+    const auto oldHolders = ObsSourceRelease::watch(layerSources(entry));
     releaseSources(entry);
-    ObsStreamSource::waitUntilReleased(oldStreams);
+    ObsSourceRelease::waitUntilReleased(oldHolders);
     fillScene(entry, input, factory, format);
     if (input.kind == InputKind::Plugin)
         applyPluginSource(entry, input.id, format);
@@ -149,31 +151,31 @@ void ObsInputScenes::reloadBrowser(InputId input)
     }
 }
 
-// Removido o input (ou trocada a prévia), a porta de um stream fica livre na volta: o input ou
-// rascunho seguinte pode abrir a mesma.
+// Removido o input (ou trocada a prévia), a porta de um stream e a câmera ficam livres na volta
+// (ObsSourceRelease): o input ou rascunho seguinte pode abrir a mesma sem derrubar o app.
 void ObsInputScenes::remove(InputId input)
 {
     m_pluginOutputs.forget(input);
     const auto it = m_entries.find(input);
     if (it == m_entries.end())
         return;
-    const auto oldStreams = ObsStreamSource::watch(layerSources(it->second));
+    const auto oldHolders = ObsSourceRelease::watch(layerSources(it->second));
     releaseSources(it->second);
     m_entries.erase(it);
-    ObsStreamSource::waitUntilReleased(oldStreams);
+    ObsSourceRelease::waitUntilReleased(oldHolders);
 }
 
 void ObsInputScenes::clear()
 {
-    std::vector<OBSWeakSourceAutoRelease> oldStreams;
+    std::vector<OBSWeakSourceAutoRelease> oldHolders;
     for (auto &[id, entry] : m_entries) {
         Q_UNUSED(id)
-        for (auto &weak : ObsStreamSource::watch(layerSources(entry)))
-            oldStreams.push_back(std::move(weak));
+        for (auto &weak : ObsSourceRelease::watch(layerSources(entry)))
+            oldHolders.push_back(std::move(weak));
         releaseSources(entry);
     }
     m_entries.clear();
-    ObsStreamSource::waitUntilReleased(oldStreams);
+    ObsSourceRelease::waitUntilReleased(oldHolders);
 }
 
 void ObsInputScenes::stepSequence(InputId input, int delta)

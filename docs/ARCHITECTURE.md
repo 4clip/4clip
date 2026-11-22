@@ -120,6 +120,34 @@ Qt: o que vem de threads da libobs (fim de transição, estado das saídas, loud
 Só o que está no ar toca: a libobs recomeça o vídeo ao entrar no ar, então os controles de
 mídia sob o preview só mostram tempo (os slides trocam de página no preview normalmente).
 
+### Fontes que seguram algo exclusivo (`ObsSourceRelease`)
+
+A libobs destrói fontes numa thread própria (`obs_source_destroy_defer`). Ao refazer ou remover
+um input, trocar a prévia do Adicionar input ou trocar de projeto ou preset (`clear`, inclusive
+o `loadProject` ao encerrar o tour), `ObsInputScenes` solta as fontes na thread do Qt e espera
+as que seguram algo exclusivo serem destruídas (`ObsSourceRelease::watch` e
+`waitUntilReleased`) antes de abrir as novas:
+
+- **Streams** (com o `take_signal_probe`): um listener novo na mesma porta falharia enquanto o
+  antigo a segura.
+- **Câmeras** (`ObsCameraTypes`: a lista única dos tipos, usada também pela fábrica para
+  escolher o tipo que cria; `macos-avcapture`, `macos-avcapture-fast` e `av_capture_input`
+  v1/v2): a sessão AVCapture antiga parando (`stopRunning`, na thread de destruição) enquanto a
+  nova do mesmo aparelho abre (`startRunning`) derrubava o app dentro do CoreMediaIO (SIGSEGV
+  em `CMIOBaseUnits`), como ao encerrar o tour.
+
+A decisão fica em `ObsSourceRelease::holdsExclusiveResource` (id sem versão do tipo e sonda de
+sinal); outro recurso exclusivo entra ali. A espera tem duas etapas: até 1,5 s
+(`ReleaseTimeoutMs`) para outra parte do motor soltar a última referência (se não soltar, aviso
+no log: o stream tenta a porta de novo sozinho, a câmera não, e o risco do crash continua);
+depois a destruição em si (`obs_wait_for_destroy_queue`: fechar a porta, `stopRunning` da
+câmera), **sem limite**, porque abrir a câmera nova antes disso derruba o app; destruição que
+passa de 1,5 s vai para o log. Custo aceito: essas trocas param a interface pelo tempo que o
+aparelho leva para parar (a soma dos `stopRunning`; estimativa de dezenas a centenas de ms por
+câmera, ainda não medida: falta conferir com aparelho real, inclusive uma placa USB travada ou
+desconectada, que pode segurar a interface por mais tempo). Teste: `tst_obssourcerelease`
+(inclusive uma câmera de verdade sem aparelho escolhido, que não abre nada).
+
 ## Saídas externas e multiview
 
 `OutputSettings` fica no preset (`outputs` no `.take`): as quatro saídas (fonte, destino,
@@ -1008,9 +1036,9 @@ UDP. NDI continua "em breve" no trilho (precisa do runtime do NDI; entra com as 
   `SignalTracker` (domínio) decide: nada ainda = Connecting, quadro ou som novo = Live, 3 s sem
   nada depois de ter tido = Lost. A prévia do rascunho não recomeça o stream (abriria a porta de
   novo). "Reconectar" refaz a fonte (`updateInput`). A libobs destrói fontes numa thread própria:
-  ao refazer, remover um input ou trocar a prévia, `ObsInputScenes` solta as fontes na thread do
-  Qt e espera o stream antigo fechar (`ObsStreamSource::waitUntilReleased`, até 1,5 s) antes de
-  abrir o novo, senão um listener na mesma porta falharia.
+  ao refazer, remover um input, trocar a prévia ou trocar de projeto, o stream antigo fecha a
+  porta antes de o novo abrir, senão um listener na mesma porta falharia (ver "Fontes que
+  seguram algo exclusivo" em "Motor: sinais e threads").
 - Simulado: `SimulatedSignals` (caller conecta em 1,2 s; listener em 4 s; servidor terminado
   em `.invalid` conecta e cai, para as capturas; porta de escuta ocupada de verdade por outro
   programa: o mesmo contrato do ObsEngine, Connecting e PortInUse se continuar ocupada na
@@ -1121,7 +1149,8 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
   por `obs_source_media_restart` (com `restart_on_activate` a fonte só começaria ao ficar ativa).
   Como `obs_source_update` só vale no tick seguinte, depois das ações de mídia, cada `update`
   aplicado numa mídia do rascunho a recomeça (senão o item de vídeo da Lista ficaria parado).
-  Câmera passa pelo `ObsDeviceGate` e só fica aberta enquanto o diálogo está aberto; camadas e
+  Câmera passa pelo `ObsDeviceGate` e só fica aberta enquanto o diálogo está aberto (trocar a
+  câmera ou fechar o diálogo espera a antiga parar; ver "Fontes que seguram algo exclusivo"); camadas e
   gatilhos do rascunho são ignorados. `tst_obsdraftpreview` cobre imagem, título, vídeo, Lista
   com vídeo, isolamento (mostrada mas não ativa, fora dos canais, todo áudio mudo e sem
   monitoramento) e limpeza, com `tests/fixtures/azul-com-som.mp4`.
@@ -1636,7 +1665,9 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   (abrir um, começar de um modelo, link take://) encerra o treino nele: o
   `PresetsController::aboutToReplace` chega ao `TourController::abandon` antes de o projeto
   novo entrar, e o `preset.loaded` dele sai normalmente. O nome do preset de treino acompanha
-  a troca de idioma (`TrainingSession::retranslate`).
+  a troca de idioma (`TrainingSession::retranslate`). Ao sair, o projeto devolvido só abre as
+  câmeras dele depois de as do treino pararem (ver "Fontes que seguram algo exclusivo"): a
+  mesma câmera parando e abrindo ao mesmo tempo derrubava o app ao encerrar o tour.
 - **O que o modo treino desliga** (regra no C++, cada controlador pergunta ao `TrainingMode`
   na hora de ligar; toda recusa sai por `TrainingMode::refused`, um aviso só, ligado ao
   `showNotice`; o modo chega por `setTrainingMode`, opcional): `OutputController` (gravar, transmitir, telão em tela cheia),
