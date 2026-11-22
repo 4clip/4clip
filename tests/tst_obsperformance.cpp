@@ -44,7 +44,7 @@ private:
     static PerformanceTestRequest request(QList<VideoFormat> formats,
                                           RecordingTarget::Codec codec = RecordingTarget::Codec::H264)
     {
-        return {std::move(formats), ShortSeconds, OutputEncoding{codec, 4000, 160}};
+        return {std::move(formats), ShortSeconds, OutputEncoding{codec, 4000, 160, AudioMixes::Master}};
     }
 
     static QSize programSize()

@@ -12,15 +12,6 @@ SettingsCard {
     readonly property var settings: audio.settings
     readonly property SampleRateController sampleRate: App.sampleRate
 
-    // O que os fones podem ouvir: o Master e os buses ativos.
-    function mixChoices() {
-        const choices = [{ id: 0, name: qsTr("Master") }]
-        for (const bus of audio.activeBuses)
-            choices.push({ id: bus.mix, name: bus.name.length > 0 ? qsTr("Bus %1 · %2").arg(bus.letter).arg(bus.name)
-                                                                  : qsTr("Bus %1").arg(bus.letter) })
-        return choices
-    }
-
     title: qsTr("Dispositivos")
 
     GridLayout {
@@ -68,15 +59,13 @@ SettingsCard {
                 Accessible.name: qsTr("Saída dos fones")
                 onChosen: id => card.audio.update({ headphonesDevice: id })
             }
-            TComboBox {
+            // O que os fones podem ouvir: o Master e os buses ativos.
+            AudioMixCombo {
                 Layout.fillWidth: true
                 enabled: card.settings.headphonesDevice.length > 0
-                model: card.mixChoices()
-                // O controlador garante que a mixagem guardada está na lista (bus desligado: Master).
-                // Ler `count` refaz a conta quando a lista chega.
-                currentIndex: count > 0 ? indexOfValue(card.settings.headphonesMix) : -1
+                mix: card.settings.headphonesMix
                 Accessible.name: qsTr("O que ouvir nos fones")
-                onActivated: index => card.audio.update({ headphonesMix: valueAt(index) })
+                onChosen: choice => card.audio.update({ headphonesMix: choice })
             }
         }
 

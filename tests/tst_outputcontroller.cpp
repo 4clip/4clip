@@ -84,6 +84,19 @@ private slots:
         QVERIFY(output->streaming());
     }
 
+    // A mixagem escolhida em cada destino e na gravação chega ao motor.
+    void outputsReachEngineWithTheirMix()
+    {
+        const QString id = addReadyYouTube();
+        streaming->updateDestination(id, {{QStringLiteral("audioMix"), 1}});
+        recording->update({{QStringLiteral("audioMix"), 2}});
+        output->toggleStreaming();
+        output->toggleRecording();
+        QCOMPARE(engine->streamTargets.size(), 1);
+        QCOMPARE(engine->streamTargets.first().audioMix, 1);
+        QCOMPARE(engine->recordingTarget.audioMix, 2);
+    }
+
     void outputThatFailsToStartIsNotShownAsActive()
     {
         engine->acceptOutputs = false;

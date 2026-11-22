@@ -187,6 +187,75 @@ private slots:
         QCOMPARE(streaming->enabledCount(), 1);
     }
 
+    // Cada destino escolhe Master ou um bus; a escolha vai no preset e no alvo do motor.
+    void destinationMixSurvivesThePreset()
+    {
+        const QString id = streaming->addDestination(QStringLiteral("youtube"));
+        QCOMPARE(destination(0).value(QStringLiteral("audioMix")).toInt(), AudioMixes::Master); // padrão
+        streaming->updateDestination(id, {{QStringLiteral("audioMix"), 2}});
+        QCOMPARE(destination(0).value(QStringLiteral("audioMix")).toInt(), 2);
+
+        Project project;
+        project.streaming = streaming->settings();
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &back, &error));
+        QCOMPARE(back.streaming.destinations.first().audioMix, 2);
+    }
+
+    // Preset antigo (sem a chave) e valor fora de 0–5 ficam no Master: o som não muda.
+    void presetWithoutMixOrInvalidUsesMaster()
+    {
+        QCOMPARE(StreamDestination::fromMap({{QStringLiteral("service"), QStringLiteral("youtube")}}).audioMix,
+                 AudioMixes::Master);
+        QCOMPARE(StreamDestination::fromMap({{QStringLiteral("audioMix"), 9}}).audioMix, AudioMixes::Master);
+        QCOMPARE(StreamDestination::fromMap({{QStringLiteral("audioMix"), -1}}).audioMix, AudioMixes::Master);
+        QCOMPARE(StreamDestination::fromMap({{QStringLiteral("audioMix"), 5}}).audioMix, 5);
+    }
+
+    void targetCarriesTheChosenMix()
+    {
+        const QString id = streaming->addDestination(QStringLiteral("youtube"));
+        streaming->setKey(id, QStringLiteral("k"));
+        streaming->updateDestination(id, {{QStringLiteral("audioMix"), 1}});
+        QString error;
+        const QList<StreamTarget> targets = streaming->targets(&error);
+        QCOMPARE(targets.size(), 1);
+        QCOMPARE(targets.first().audioMix, 1);
+        QCOMPARE(destination(0).value(QStringLiteral("audioMixEffective")).toInt(), 1);
+    }
+
+    // Bus escolhido mas desligado: vai o Master, e a tela sabe disso (audioMixEffective).
+    void targetUsesMasterWhenChosenBusIsOff()
+    {
+        AudioSettings audio; // todos os buses desligados
+        StreamingController resolved(secrets, [&audio](int mix) { return audio.effectiveMix(mix); }, nullptr);
+        const QString id = resolved.addDestination(QStringLiteral("youtube"));
+        resolved.setKey(id, QStringLiteral("k"));
+        resolved.updateDestination(id, {{QStringLiteral("audioMix"), 3}});
+
+        QString error;
+        QCOMPARE(resolved.targets(&error).first().audioMix, AudioMixes::Master);
+        const QVariantMap item = resolved.destinations().first().toMap();
+        QCOMPARE(item.value(QStringLiteral("audioMix")).toInt(), 3); // a escolha fica guardada
+        QCOMPARE(item.value(QStringLiteral("audioMixEffective")).toInt(), AudioMixes::Master);
+
+        audio.bus(3).active = true;
+        QSignalSpy changed(&resolved, &StreamingController::changed);
+        resolved.mixesChanged();
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(resolved.targets(&error).first().audioMix, 3);
+    }
+
+    void chosenMixesCountOnlyEnabledDestinations()
+    {
+        const QString a = streaming->addDestination(QStringLiteral("youtube"));
+        const QString b = streaming->addDestination(QStringLiteral("facebook"));
+        streaming->updateDestination(a, {{QStringLiteral("audioMix"), 1}});
+        streaming->updateDestination(b, {{QStringLiteral("audioMix"), 2}, {QStringLiteral("enabled"), false}});
+        QCOMPARE(streaming->settings().chosenMixes(), QList<int>{1});
+    }
+
     void totalCountsOnlyEnabledDestinations()
     {
         const QString high = streaming->addDestination(QStringLiteral("youtube"));

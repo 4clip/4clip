@@ -66,7 +66,7 @@ private:
     PerformanceTestController *makeController()
     {
         return new PerformanceTestController({engine, settings.get(), onAir, replay,
-                                              [] { return OutputEncoding{RecordingTarget::Codec::Hevc, 9000, 192}; },
+                                              [] { return OutputEncoding{RecordingTarget::Codec::Hevc, 9000, 192, AudioMixes::Master}; },
                                               [this] { return when; }},
                                              this);
     }

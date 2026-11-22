@@ -41,8 +41,7 @@ AudioSettings AudioSettings::clamped() const
     AudioSettings result = *this;
     result.syncOffsetMs = qBound(MinSyncOffsetMs, syncOffsetMs, MaxSyncOffsetMs);
     result.referenceDb = qBound(MinReferenceDb, referenceDb, MaxReferenceDb);
-    if (!result.mixAvailable(headphonesMix))
-        result.headphonesMix = AudioMixes::Master;
+    result.headphonesMix = result.effectiveMix(headphonesMix);
     return result;
 }
 
@@ -51,6 +50,11 @@ bool AudioSettings::mixAvailable(int mix) const
     if (mix == AudioMixes::Master)
         return true;
     return AudioMixes::isBus(mix) && bus(mix).active;
+}
+
+int AudioSettings::effectiveMix(int mix) const
+{
+    return mixAvailable(mix) ? mix : AudioMixes::Master;
 }
 
 bool AudioSettings::monitorSharesHeadphones() const

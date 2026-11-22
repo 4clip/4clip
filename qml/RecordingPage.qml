@@ -94,6 +94,24 @@ ColumnLayout {
             }
         }
 
+        // Não está no mockup Recording: Configurações › Áudio diz que o Master vai para a
+        // gravação "a menos que você escolha outro bus", e a escolha fica aqui.
+        FormField {
+            Layout.fillWidth: true
+            label: qsTr("Mixagem do áudio")
+            info: qsTr("O Master leva tudo. Um bus leva só os canais do mixer enviados a ele; o som de vídeos, páginas e vinhetas fica só no Master. Vale para o program, o MultiCorder e o replay.")
+            status: page.recording.audioMixEffective !== page.settings.audioMix
+                    ? qsTr("O bus escolhido está desligado: vai o Master.") : ""
+            statusIsWarning: true
+
+            AudioMixCombo {
+                Layout.fillWidth: true
+                mix: page.settings.audioMix
+                Accessible.name: qsTr("Mixagem do áudio da gravação")
+                onChosen: choice => page.set("audioMix", choice)
+            }
+        }
+
         RecordingFileFields {
             Layout.fillWidth: true
             settings: page.settings

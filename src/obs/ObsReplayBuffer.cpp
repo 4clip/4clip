@@ -79,7 +79,7 @@ bool ObsReplayBuffer::createOutput(int seconds, const OutputEncoding &encoding, 
 {
     release();
     m_video = m_encoders.video(encoding);
-    m_audio = m_encoders.audio(encoding.audioKbps);
+    m_audio = m_encoders.audio(encoding.audioKbps, encoding.audioMix);
     if (!m_video || !m_audio) {
         *error = tr("Nenhum encoder de vídeo ou áudio disponível para o replay.");
         return false;

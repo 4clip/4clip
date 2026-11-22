@@ -185,7 +185,8 @@ std::unique_ptr<ObsPerformanceTest::Stage> ObsPerformanceTest::makeStage(const V
 bool ObsPerformanceTest::attachEncoder(Stage &stage, const VideoFormat &format)
 {
     stage.video = ObsEncoders::createVideo(m_request.encoding, "Take · teste vídeo", stage.scene->video());
-    stage.audio = ObsEncoders::createAudio(m_request.encoding.audioKbps, "Take · teste áudio");
+    stage.audio = ObsEncoders::createAudio(m_request.encoding.audioKbps, m_request.encoding.audioMix,
+                                           "Take · teste áudio");
     if (!stage.video || !stage.audio)
         return false;
     OBSDataAutoRelease settings = obs_data_create();

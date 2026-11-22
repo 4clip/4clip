@@ -7,6 +7,7 @@
 #include "AudioRouting.h"
 #include "HeadphonesSolo.h"
 #include "AudioSettingsController.h"
+#include "BusOutputUse.h"
 #include "BrowserController.h"
 #include "BrowserInteractionController.h"
 #include "CloudClock.h"
@@ -109,8 +110,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_switcher(new SwitcherController(engine, m_inputs, m_transitions, this))
     , m_overlays(new OverlayController(engine, m_inputs, this))
     , m_secrets(makeSystemSecretStore())
-    , m_streaming(new StreamingController(m_secrets.get(), this))
-    , m_recording(new RecordingController([this] { return m_projectName; }, {}, this))
+    , m_streaming(new StreamingController(m_secrets.get(), [this](int mix) { return effectiveMix(mix); }, this))
+    , m_recording(new RecordingController([this] { return m_projectName; }, {},
+                                          [this](int mix) { return effectiveMix(mix); }, this))
     , m_output(new OutputController(engine, m_streaming, m_recording, this))
     , m_multiCorder(new MultiCorderController({engine, m_inputs, m_recording, m_output}, this))
     , m_replay(new ReplayController(engine, m_recording, this))
@@ -145,7 +147,9 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_shortcuts(new ShortcutController(m_settings, m_inputs, m_shortcutRunner, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))
-    , m_audioSettings(new AudioSettingsController(engine, this))
+    , m_audioSettings(new AudioSettingsController(
+          engine, [this](int mix) { return m_busOutputUse ? m_busOutputUse->deactivationRefusal(mix) : QString(); },
+          this))
 {
     Q_ASSERT(engine);
 
@@ -329,11 +333,22 @@ void AppController::createAudio(Engine *engine)
     connect(m_audio, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
     connect(engine, &Engine::audioLevels, m_audio, &AudioModel::setLevels);
     m_audioRouting = new AudioRouting(engine, m_audio, m_audioSettings, this);
+    // Mixagem por destino e na gravação: um bus desligado leva a saída ao Master, e um bus no ar
+    // não pode ser desligado.
+    m_busOutputUse = new BusOutputUse({m_streaming, m_recording, m_output, m_multiCorder, m_replay}, this);
+    connect(m_audioSettings, &AudioSettingsController::busesChanged, m_streaming, &StreamingController::mixesChanged);
+    connect(m_audioSettings, &AudioSettingsController::busesChanged, m_recording, &RecordingController::mixesChanged);
     m_headphonesSolo = new HeadphonesSolo(engine, m_inputs, m_audioSettings, this);
     m_sampleRate = new SampleRateController(m_settings, engine->audioSampleRate(), this);
     // Medidores por input (multiview); m_multiview já existe desde createExternalOutputs.
     m_inputMeters = new InputMeterFeed(engine, m_inputs, this);
     new MultiviewMeters({m_multiview, m_switcher, m_inputMeters, m_audio}, this);
+}
+
+// Os controladores de saída nascem antes das configurações de áudio; até lá, só o Master.
+int AppController::effectiveMix(int mix) const
+{
+    return m_audioSettings ? m_audioSettings->settings().effectiveMix(mix) : AudioMixes::Master;
 }
 
 // Configurações › Geral. Confirmar ao fechar usa o mesmo "algo no ar" que trava o formato.

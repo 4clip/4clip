@@ -3,6 +3,8 @@
 #include "Engine.h"
 #include "Logging.h"
 
+#include <utility>
+
 namespace take {
 
 namespace {
@@ -23,8 +25,14 @@ QVariantMap busMap(int mix, const AudioBus &bus)
 } // namespace
 
 AudioSettingsController::AudioSettingsController(Engine *engine, QObject *parent)
+    : AudioSettingsController(engine, BusLock(), parent)
+{
+}
+
+AudioSettingsController::AudioSettingsController(Engine *engine, BusLock busLock, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
+    , m_busLock(std::move(busLock))
     , m_guard(engine)
 {
     Q_ASSERT(engine);
@@ -121,17 +129,18 @@ void AudioSettingsController::updateBus(const QString &letter, const QVariantMap
         bus.active = fields.value(QStringLiteral("active")).toBool();
     if (fields.contains(OutputDeviceKey))
         bus.outputDevice = keptDevice(fields.value(OutputDeviceKey).toString(), bus.outputDevice);
-    apply(next);
+    if (!apply(next).isEmpty())
+        return;
     reapplyIfChosenAgain(fields, OutputDeviceKey, previousOutput);
 }
 
-void AudioSettingsController::setBusActive(int mix, bool active)
+QString AudioSettingsController::setBusActive(int mix, bool active)
 {
     if (!AudioMixes::isBus(mix))
-        return;
+        return {};
     AudioSettings next = m_settings;
     next.bus(mix).active = active;
-    apply(next);
+    return apply(next);
 }
 
 void AudioSettingsController::reapplyIfChosenAgain(const QVariantMap &fields, const QString &key, const QString &current)
@@ -160,11 +169,18 @@ QString AudioSettingsController::keptDevice(const QString &chosen, const QString
     return current;
 }
 
-void AudioSettingsController::apply(const AudioSettings &settings)
+QString AudioSettingsController::apply(const AudioSettings &settings)
 {
     const AudioSettings next = settings.clamped();
     if (next == m_settings)
-        return;
+        return {};
+    const QString refusal = lockedBus(next);
+    if (!refusal.isEmpty()) {
+        qCInfo(lcApp) << "Bus no ar não foi desligado:" << refusal;
+        emit errorOccurred(refusal);
+        emit busesChanged(); // a tela desfaz o switch que o operador mexeu
+        return refusal;
+    }
     const bool busesDiffer = next.buses != m_settings.buses;
     const bool engineDiffers = !next.sameForEngine(m_settings);
     m_settings = next;
@@ -176,6 +192,22 @@ void AudioSettingsController::apply(const AudioSettings &settings)
     if (busesDiffer)
         emit busesChanged();
     m_guard.follow(m_settings);
+    return {};
+}
+
+// O primeiro bus que `next` desliga e que está travado (leva o som de uma saída no ar).
+QString AudioSettingsController::lockedBus(const AudioSettings &next) const
+{
+    if (!m_busLock)
+        return {};
+    for (int mix = AudioMixes::FirstBus; mix < AudioMixes::Count; ++mix) {
+        if (!m_settings.bus(mix).active || next.bus(mix).active)
+            continue;
+        const QString refusal = m_busLock(mix);
+        if (!refusal.isEmpty())
+            return refusal;
+    }
+    return {};
 }
 
 void AudioSettingsController::sendOutputs()

@@ -142,38 +142,11 @@ Rectangle {
                 onChosen: quality => card.update("quality", quality)
             }
 
-            GridLayout {
+            StreamEncodingFields {
                 Layout.fillWidth: true
-                columns: 2
-                columnSpacing: 12
-
-                FormField {
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 1
-                    label: qsTr("Encoder de vídeo")
-                    TComboBox {
-                        Layout.fillWidth: true
-                        model: [{ id: "hardware", name: qsTr("Hardware · Apple VideoToolbox (recomendado)") },
-                                { id: "software", name: qsTr("Software · x264 (usa mais CPU)") }]
-                        currentIndex: count > 0 ? indexOfValue(card.destination.encoder) : -1
-                        Accessible.name: qsTr("Encoder do destino %1").arg(card.number)
-                        onActivated: card.update("encoder", currentValue)
-                    }
-                }
-                FormField {
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 1
-                    label: qsTr("Áudio")
-                    TComboBox {
-                        Layout.fillWidth: true
-                        model: [{ id: 128, name: qsTr("AAC · 128 kbps") },
-                                { id: 160, name: qsTr("AAC · 160 kbps (padrão)") },
-                                { id: 256, name: qsTr("AAC · 256 kbps (louvor com banda)") }]
-                        currentIndex: count > 0 ? indexOfValue(card.destination.audioKbps) : -1
-                        Accessible.name: qsTr("Áudio do destino %1").arg(card.number)
-                        onActivated: card.update("audioKbps", currentValue)
-                    }
-                }
+                destination: card.destination
+                number: card.number
+                onChangeRequested: (field, value) => card.update(field, value)
             }
 
             RowLayout {

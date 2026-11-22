@@ -45,6 +45,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │     AudioDeviceWatch)         ou ficam caladas; padrões de novos inputs (mudo das câmeras;
    │                               "segue vídeo" só guardado), lidos pelo InputsController
    ├─ AudioRouting                 envio dos canais do mixer ao Master e aos buses ativos; uso dos buses
+   ├─ BusOutputUse                 quais destinos e a gravação escolheram cada bus; trava desligar
+   │                               um bus que leva o som de uma saída no ar
    ├─ SampleRateController         taxa de amostragem (deste computador; vale ao reabrir)
    ├─ VideoSettingsController      Configurações › Vídeo: formato e processamento do preset (travado no ar)
    ├─ AppPreferencesController     Configurações › Geral: pasta de mídia, confirmar ao fechar,
@@ -324,12 +326,13 @@ referência só muda os medidores do mixer.
 ### Buses, roteamento e saídas de áudio
 
 - **Mixagens** (`core/AudioMixes`): a libobs mistura até 6 saídas (`MAX_AUDIO_MIXES`). A 0 é o
-  Master (transmissão, gravação, replay, MultiCorder e loudness usam só ela); 1–5 são os buses
+  Master (o padrão de transmissão e gravação; o loudness mede só ela); 1–5 são os buses
   A–E. O mockup mostra A–G; a tela mostra A–E e explica o porquê.
 - **Preset**: `AudioSettings::buses` (nome, ativo, saída física) e os fones (`headphonesDevice`,
   `headphonesMix`); `AudioChannel::mixes` (bits M, A–E; `"mixes": ["M","A"]` no `.take`). Preset
   antigo sem `mixes`: o canal vai ao Master e os `busA`/`busB` marcados continuam marcados; sem
-  `buses`, todos desligados (o som não muda).
+  `buses`, todos desligados (o som não muda). `audioMix` (inteiro 0–5) em cada
+  `streaming.destinations[]` e em `recording`; ausente (preset antigo) ou inválido: Master.
 - **Roteamento** (`AudioRouting`, `App.audioRouting`): o canal guarda o que o operador marcou e o
   motor recebe só o Master e os buses ativos (`Engine::setAudioMixes`, só quando muda; também
   depois de `loadProject`). Desligar um bus tira-o do motor sem apagar as marcas. Bus desligado e
@@ -399,8 +402,20 @@ referência só muda os medidores do mixer.
 - **Taxa de amostragem** (`SampleRateController`, QSettings `audio/sampleRate`, 44,1 ou 48 kHz):
   `obs_reset_audio` não pode rodar com fontes de áudio vivas, então a taxa só vale ao iniciar
   (`ObsEngine::Options::audioSampleRate` → `ObsRuntime`); a tela avisa "Vale ao reabrir o Take".
-- **Transmissão e gravação**: os destinos não têm escolha de mixagem; todos usam o Master
-  (`obs_audio_encoder_create(..., mixer 0)`), como antes.
+- **Transmissão e gravação**: cada destino (`StreamDestination::audioMix`) e a gravação
+  (`RecordingSettings::audioMix`, que vale para o program, os ISOs do MultiCorder e o replay)
+  escolhem o Master ou um bus. Um bus desligado vira Master na hora de começar
+  (`AudioSettings::effectiveMix`, injetado como `EffectiveMix` no `StreamingController` e no
+  `RecordingController`; `audioMixEffective` avisa a tela). Na libobs,
+  `obs_audio_encoder_create(…, mixer)` fixa a mixagem na criação: `ObsEncoders::createAudio`
+  recebe a mixagem e `ObsProgramEncoders` guarda o AAC por (taxa, mixagem); o encoder de vídeo
+  não depende dela. Um bus leva só os canais do mixer enviados a ele (vídeos, páginas, vinhetas
+  e stinger ficam só no Master), e a tela diz isso. Trocar a mixagem vale na próxima
+  transmissão ou gravação (o replay religa, como em qualquer mudança de qualidade).
+  `BusOutputUse` mostra na coluna USO quem escolheu cada bus e recusa desligar um bus usado por
+  uma transmissão no ar ou pela gravação/MultiCorder/replay ativos (`AudioSettingsController`
+  recebe a trava pelo construtor; a API devolve a recusa). Pendente: abrir no ar um preset que
+  desliga o bus em uso não é travado; a trava olha a escolha atual, não a do encoder já no ar.
 - **Medidor do Master**: o mais alto dos canais que vão ao Master de fato (bit M e sem mudo); o
   medidor da libobs mede a fonte antes do mudo e do roteamento.
 - **API**: `ApiAudioFunctions` (nomes do vMix) e o `audio` do state/evento (`ApiAudioState`).

@@ -20,6 +20,7 @@ class AppPreferencesController;
 class AudioModel;
 class AudioRouting;
 class AudioSettingsController;
+class BusOutputUse;
 class HeadphonesSolo;
 class SampleRateController;
 class CloudClock;
@@ -130,6 +131,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("AudioRouting.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
+    Q_MOC_INCLUDE("BusOutputUse.h")
     Q_MOC_INCLUDE("HeadphonesSolo.h")
     Q_MOC_INCLUDE("BrowserController.h")
     Q_MOC_INCLUDE("BrowserInteractionController.h")
@@ -213,6 +215,8 @@ class AppController : public QObject
     Q_PROPERTY(take::RecordingController *recording READ recording CONSTANT)
     Q_PROPERTY(take::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
     Q_PROPERTY(take::AudioRouting *audioRouting READ audioRouting CONSTANT)
+    // Quais destinos de transmissão e a gravação usam cada bus (Configurações › Áudio).
+    Q_PROPERTY(take::BusOutputUse *busOutputUse READ busOutputUse CONSTANT)
     Q_PROPERTY(take::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
     Q_PROPERTY(take::SampleRateController *sampleRate READ sampleRate CONSTANT)
     Q_PROPERTY(take::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
@@ -308,6 +312,7 @@ public:
     RecordingController *recording() const { return m_recording; }
     AudioSettingsController *audioSettings() const { return m_audioSettings; }
     AudioRouting *audioRouting() const { return m_audioRouting; }
+    BusOutputUse *busOutputUse() const { return m_busOutputUse; }
     HeadphonesSolo *headphonesSolo() const { return m_headphonesSolo; }
     SampleRateController *sampleRate() const { return m_sampleRate; }
     VideoSettingsController *videoSettings() const { return m_videoSettings; }
@@ -375,6 +380,8 @@ private:
     void createPerformanceTest(Engine *engine);
     void createMidi();
     void createAudio(Engine *engine);
+    // A mixagem que vale para uma saída que escolheu `mix` (bus desligado: Master).
+    int effectiveMix(int mix) const;
     void createPresetMedia(Engine *engine);
     void createInputSources(Engine *engine);
     void createOnboarding();
@@ -446,6 +453,7 @@ private:
     WebhookController *m_webhooks = nullptr;
     AudioSettingsController *m_audioSettings = nullptr;
     AudioRouting *m_audioRouting = nullptr;
+    BusOutputUse *m_busOutputUse = nullptr;
     HeadphonesSolo *m_headphonesSolo = nullptr;
     InputMeterFeed *m_inputMeters = nullptr; // níveis por input, para o multiview e quem vier
     SampleRateController *m_sampleRate = nullptr;

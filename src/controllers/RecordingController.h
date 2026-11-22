@@ -1,5 +1,6 @@
 #pragma once
 
+#include "EffectiveMix.h"
 #include "Engine.h"
 #include "RecordingSettings.h"
 
@@ -39,6 +40,9 @@ class RecordingController : public QObject
     Q_PROPERTY(QVariantMap disk READ disk NOTIFY changed)
     // [{name, path}] das últimas gravações na pasta.
     Q_PROPERTY(QVariantList recent READ recent NOTIFY changed)
+    // Mixagem que vai de fato para os arquivos: a escolhida (settings.audioMix) ou o Master, se o
+    // bus escolhido está desligado.
+    Q_PROPERTY(int audioMixEffective READ audioMixEffective NOTIFY changed)
 
 public:
     using Clock = std::function<QDateTime()>;
@@ -46,6 +50,9 @@ public:
 
     // `presetName` dá o nome do preset aberto ({preset}); `clock` a hora (testes fixam).
     RecordingController(std::function<QString()> presetName, Clock clock = {}, QObject *parent = nullptr);
+    // `effectiveMix` resolve a mixagem escolhida para a gravação (bus desligado: Master).
+    RecordingController(std::function<QString()> presetName, Clock clock, EffectiveMix effectiveMix,
+                        QObject *parent);
 
     void reset(const RecordingSettings &settings);
     const RecordingSettings &settings() const { return m_settings; }
@@ -62,6 +69,7 @@ public:
     static QString diskLevel(double hours);
     QVariantMap disk() const;
     QVariantList recent() const;
+    int audioMixEffective() const { return resolveMix(m_effectiveMix, m_settings.audioMix); }
 
     // Troca os campos presentes em `fields` (os de RecordingSettings::toMap).
     Q_INVOKABLE void update(const QVariantMap &fields);
@@ -87,6 +95,8 @@ public:
     // Codec e taxas dos arquivos ISO e do replay (o replay segue a gravação do program).
     OutputEncoding isoEncoding() const;
     OutputEncoding programEncoding() const;
+    // Os buses mudaram: a mixagem efetiva da gravação (e do replay) pode ser outra.
+    void mixesChanged() { emit changed(); }
 
 signals:
     void changed();
@@ -101,6 +111,7 @@ private:
 
     std::function<QString()> m_presetName;
     Clock m_clock;
+    EffectiveMix m_effectiveMix;
     RecordingSettings m_settings;
 };
 

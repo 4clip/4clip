@@ -3,6 +3,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -152,6 +153,55 @@ private slots:
         QString error;
         QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &back, &error));
         QCOMPARE(back.recording, project.recording);
+    }
+
+    // A gravação escolhe Master ou um bus; preset antigo (sem a chave) e valor inválido: Master.
+    void recordingMixSurvivesThePreset()
+    {
+        Project project;
+        project.recording.audioMix = 4;
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &back, &error));
+        QCOMPARE(back.recording.audioMix, 4);
+
+        QVariantMap old = project.recording.toMap();
+        old.remove(QStringLiteral("audioMix"));
+        QCOMPARE(RecordingSettings::fromMap(old).audioMix, AudioMixes::Master);
+        old.insert(QStringLiteral("audioMix"), 7);
+        QCOMPARE(RecordingSettings::fromMap(old).audioMix, AudioMixes::Master);
+        QCOMPARE(RecordingSettings().audioMix, AudioMixes::Master);
+    }
+
+    // Program, ISOs do MultiCorder e replay usam a mesma mixagem da gravação.
+    void targetAndEncodingsCarryTheChosenMix()
+    {
+        RecordingController *controller = make();
+        controller->update({{QStringLiteral("audioMix"), 2}});
+        QString error;
+        QCOMPARE(controller->target(&error).audioMix, 2);
+        QCOMPARE(controller->programEncoding().audioMix, 2);
+        QCOMPARE(controller->isoEncoding().audioMix, 2);
+        QCOMPARE(controller->audioMixEffective(), 2);
+    }
+
+    void offBusFallsBackToMaster()
+    {
+        AudioSettings audio; // buses desligados
+        RecordingController controller([] { return QStringLiteral("Evento"); }, [this] { return when; },
+                                       [&audio](int mix) { return audio.effectiveMix(mix); }, nullptr);
+        controller.update({{QStringLiteral("folder"), dir.path()}, {QStringLiteral("audioMix"), 1}});
+        QString error;
+        QCOMPARE(controller.target(&error).audioMix, AudioMixes::Master);
+        QCOMPARE(controller.programEncoding().audioMix, AudioMixes::Master);
+        QCOMPARE(controller.isoEncoding().audioMix, AudioMixes::Master);
+        QCOMPARE(controller.settings().audioMix, 1); // a escolha fica guardada
+
+        audio.bus(1).active = true;
+        QSignalSpy changed(&controller, &RecordingController::changed);
+        controller.mixesChanged();
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(controller.programEncoding().audioMix, 1);
     }
 
     void recentListsNewestRecordingsFirst()

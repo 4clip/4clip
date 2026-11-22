@@ -297,6 +297,16 @@ private slots:
         QVERIFY(!multiCorder->active());
     }
 
+    // Os ISOs gravam o som da mixagem escolhida para a gravação.
+    void isoUsesRecordingMix()
+    {
+        recording->update({{QStringLiteral("audioMix"), 3}});
+        mark({1});
+        multiCorder->start();
+        QCOMPARE(engine->isoStarts.size(), 1);
+        QCOMPARE(engine->isoStarts.last().second.audioMix, 3);
+    }
+
     void qualityChoosesTheEncoding()
     {
         mark({1});

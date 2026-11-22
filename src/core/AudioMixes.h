@@ -8,7 +8,8 @@
 namespace take {
 
 // Mixagens de áudio do Take. A libobs mistura até 6 saídas (MAX_AUDIO_MIXES): a 0 é o Master
-// (transmissão, gravação, replay, loudness) e as 1–5 são os buses auxiliares A–E. O mockup mostra
+// (padrão da transmissão e da gravação; o loudness mede só ela) e as 1–5 são os buses
+// auxiliares A–E, que um destino ou a gravação também podem escolher. O mockup mostra
 // A–G, mas F e G não existiriam de verdade no motor.
 namespace AudioMixes {
 

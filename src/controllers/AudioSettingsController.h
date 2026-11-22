@@ -9,6 +9,8 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
+#include <functional>
+
 namespace take {
 
 class Engine;
@@ -38,7 +40,12 @@ class AudioSettingsController : public QObject
     Q_PROPERTY(QVariantList outputDevices READ outputDevices NOTIFY devicesChanged)
 
 public:
+    // Motivo para não desligar o bus `mix` agora (ele leva o som de uma saída no ar); vazio: pode.
+    using BusLock = std::function<QString(int mix)>;
+
     explicit AudioSettingsController(Engine *engine, QObject *parent = nullptr);
+    // `busLock` trava o desligamento de buses em uso (BusOutputUse::deactivationRefusal).
+    AudioSettingsController(Engine *engine, BusLock busLock, QObject *parent);
 
     // Projeto aberto: o motor recebe as saídas dos buses e fones (o resto vem em loadProject).
     void reset(const AudioSettings &settings);
@@ -56,9 +63,11 @@ public:
     // indisponível ouvem o Master (AudioSettings::clamped).
     Q_INVOKABLE void update(const QVariantMap &fields);
     // Campos name, active e outputDevice do bus "A".."E". Letra desconhecida é ignorada.
-    // Desligar o bus que os fones ouvem leva os fones ao Master.
+    // Desligar o bus que os fones ouvem leva os fones ao Master. Desligar um bus travado (no ar)
+    // é recusado com errorOccurred, e nada muda: vale também para setBusActive e restoreDefaults.
     Q_INVOKABLE void updateBus(const QString &letter, const QVariantMap &fields);
-    void setBusActive(int mix, bool active);
+    // Vazio se aplicou; senão, o motivo da recusa.
+    QString setBusActive(int mix, bool active);
     Q_INVOKABLE void restoreDefaults();
     // As saídas de áudio podem ter mudado fora do Take (interface USB conectada).
     Q_INVOKABLE void refreshDevices();
@@ -73,11 +82,14 @@ signals:
 private:
     bool knownDevice(const QString &id) const;
     QString keptDevice(const QString &chosen, const QString &current) const;
-    void apply(const AudioSettings &settings);
+    // Vazio se aplicou (ou nada mudou); senão, o motivo da recusa (já emitido em errorOccurred).
+    QString apply(const AudioSettings &settings);
+    QString lockedBus(const AudioSettings &next) const;
     void sendOutputs();
     void reapplyIfChosenAgain(const QVariantMap &fields, const QString &key, const QString &current);
 
     QPointer<Engine> m_engine;
+    BusLock m_busLock;
     AudioSettings m_settings;
     QList<AudioOutputRoute> m_sentRoutes;
     AudioOutputGuard m_guard;

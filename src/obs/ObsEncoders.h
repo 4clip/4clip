@@ -22,8 +22,9 @@ QString firstAvailable(std::initializer_list<const char *> candidates);
 // Encoder de vídeo com o codec e a taxa (ProRes: 422 Proxy), ligado a `video` (o vídeo do
 // program ou o de um obs_view). nullptr se não há encoder para o codec.
 OBSEncoderAutoRelease createVideo(const OutputEncoding &encoding, const char *name, video_t *video);
-// AAC da mixagem 0 (o som do program), ligado ao áudio da libobs.
-OBSEncoderAutoRelease createAudio(int kbps, const char *name);
+// AAC da mixagem `mix` (Master ou um bus), ligado ao áudio da libobs. A libobs fixa a mixagem na
+// criação do encoder: outra mixagem pede outro encoder. Mixagem inválida vira o Master.
+OBSEncoderAutoRelease createAudio(int kbps, int mix, const char *name);
 
 // Taxa que o vídeo vai ter de fato no formato atual da libobs. H.264 e HEVC seguem
 // encoding.videoKbps (CBR); o ProRes ignora a taxa e cresce com a resolução e os quadros: a

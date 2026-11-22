@@ -1,5 +1,6 @@
 #pragma once
 
+#include "EffectiveMix.h"
 #include "Engine.h"
 #include "SecretStore.h"
 #include "StreamSettings.h"
@@ -19,8 +20,9 @@ class StreamingController : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
 
-    // [{id, enabled, service, server, quality, encoder, audioKbps, watchUrl, name, effectiveServer,
-    //   hasKey, problem, megabits}]
+    // [{id, enabled, service, server, quality, encoder, audioKbps, audioMix, watchUrl, name,
+    //   effectiveServer, hasKey, problem, megabits, audioMixEffective}]; audioMixEffective é a
+    //   mixagem que vai ao ar de fato (o Master se o bus escolhido está desligado).
     Q_PROPERTY(QVariantList destinations READ destinations NOTIFY changed)
     Q_PROPERTY(bool canAddDestination READ canAddDestination NOTIFY changed)
     Q_PROPERTY(double totalMegabits READ totalMegabits NOTIFY changed)
@@ -30,6 +32,8 @@ class StreamingController : public QObject
 
 public:
     explicit StreamingController(SecretStore *secrets, QObject *parent = nullptr);
+    // `effectiveMix` resolve a mixagem escolhida em cada destino (bus desligado: Master).
+    StreamingController(SecretStore *secrets, EffectiveMix effectiveMix, QObject *parent);
 
     void reset(const StreamSettings &settings);
     const StreamSettings &settings() const { return m_settings; }
@@ -60,6 +64,8 @@ public:
     QList<StreamTarget> targets(QString *error) const;
 
     void retranslate() { emit changed(); }
+    // Os buses mudaram: a mixagem efetiva dos destinos pode ser outra.
+    void mixesChanged() { emit changed(); }
 
 signals:
     void changed();
@@ -71,6 +77,7 @@ private:
     static QString secretKey(const QString &id);
 
     SecretStore *m_secrets = nullptr;
+    EffectiveMix m_effectiveMix;
     StreamSettings m_settings;
 };
 

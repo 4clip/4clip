@@ -126,8 +126,8 @@ ApiResult ApiAudioFunctions::route(int row, const ApiParams &params, Change chan
 ApiResult ApiAudioFunctions::setBusActive(int mix, Change change) const
 {
     const bool active = m_targets.settings->settings().bus(mix).active;
-    m_targets.settings->setBusActive(mix, applied(active, change));
-    return ApiResult::success();
+    const QString refusal = m_targets.settings->setBusActive(mix, applied(active, change));
+    return refusal.isEmpty() ? ApiResult::success() : ApiResult::failure(refusal);
 }
 
 // Sem sufixo alterna; "On" e "Off" fixam (AudioOn, AudioBusOff, MasterAudioOn...).

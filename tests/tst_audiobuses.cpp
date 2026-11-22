@@ -349,6 +349,58 @@ private slots:
         QCOMPARE(AudioSettings::fromMap(saved.toMap()).headphonesMix, AudioMixes::Master);
     }
 
+    // A mixagem que vale para uma saída: o bus escolhido se está ativo; senão o Master.
+    void effectiveMixFallsBackToMasterWhenBusIsOff()
+    {
+        AudioSettings audio;
+        audio.bus(BusB).active = true;
+        QCOMPARE(audio.effectiveMix(BusB), BusB);
+        QCOMPARE(audio.effectiveMix(BusA), AudioMixes::Master); // desligado
+        QCOMPARE(audio.effectiveMix(AudioMixes::Master), AudioMixes::Master);
+        QCOMPARE(audio.effectiveMix(9), AudioMixes::Master);
+        QCOMPARE(audio.effectiveMix(-1), AudioMixes::Master);
+    }
+
+    // Um bus que leva o som de uma saída no ar não é desligado: nem pela tela, nem pela API,
+    // nem por "Restaurar padrões". O motor não recebe nada e o operador vê o motivo uma vez.
+    void busOnAirCannotBeTurnedOff()
+    {
+        const QString reason = QStringLiteral("no ar");
+        AudioSettingsController locked(engine, [&reason](int mix) { return mix == BusA ? reason : QString(); },
+                                       nullptr);
+        locked.updateBus(QStringLiteral("A"), {{QStringLiteral("active"), true}});
+        locked.updateBus(QStringLiteral("B"), {{QStringLiteral("active"), true}});
+        QVERIFY(locked.settings().bus(BusA).active);
+        const qsizetype outputs = engine->outputsCalls.size();
+        const qsizetype sent = engine->audioSettingsCalls.size();
+        QSignalSpy errors(&locked, &AudioSettingsController::errorOccurred);
+
+        locked.updateBus(QStringLiteral("A"), {{QStringLiteral("active"), false}});
+        QCOMPARE(errors.count(), 1);
+        QCOMPARE(errors.first().first().toString(), reason);
+        QCOMPARE(locked.setBusActive(BusA, false), reason);
+        locked.restoreDefaults();
+        QCOMPARE(errors.count(), 3);
+        QVERIFY(locked.settings().bus(BusA).active);
+        QVERIFY(locked.settings().bus(BusB).active); // restoreDefaults recusado inteiro
+        QCOMPARE(engine->outputsCalls.size(), outputs);
+        QCOMPARE(engine->audioSettingsCalls.size(), sent);
+
+        QVERIFY(locked.setBusActive(BusB, false).isEmpty()); // o B não está no ar
+        QVERIFY(!locked.settings().bus(BusB).active);
+        QCOMPARE(errors.count(), 3);
+    }
+
+    // Sem trava (ninguém no ar), desligar continua como antes.
+    void busWithoutLockTurnsOff()
+    {
+        activate(QStringLiteral("A"));
+        QSignalSpy errors(settings, &AudioSettingsController::errorOccurred);
+        QVERIFY(settings->setBusActive(BusA, false).isEmpty());
+        QVERIFY(!settings->settings().bus(BusA).active);
+        QCOMPARE(errors.count(), 0);
+    }
+
     // Monitoramento e fones no mesmo dispositivo tocariam os canais duas vezes (eco).
     void monitorSharingHeadphonesTurnsMonitoringOff()
     {

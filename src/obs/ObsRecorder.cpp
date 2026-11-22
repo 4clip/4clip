@@ -155,8 +155,8 @@ void ObsRecorder::onFileChanged(void *data, calldata_t *params)
 
 bool ObsRecorder::prepareEncoders(const RecordingTarget &target, QString *error)
 {
-    m_video = m_encoders.video({target.codec, target.videoKbps, target.audioKbps});
-    m_audio = m_encoders.audio(target.audioKbps);
+    m_video = m_encoders.video({target.codec, target.videoKbps, target.audioKbps, target.audioMix});
+    m_audio = m_encoders.audio(target.audioKbps, target.audioMix);
     if (!m_video || !m_audio) {
         *error = Text::tr("Nenhum encoder de vídeo ou áudio disponível para gravar neste formato.");
         return false;

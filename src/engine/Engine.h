@@ -51,6 +51,7 @@ struct StreamTarget
     int height = 1080;
     int videoKbps = 6000;
     int audioKbps = 160;
+    int audioMix = AudioMixes::Master; // mixagem que vai ao ar (Master ou bus A–E)
     bool hardwareEncoder = true;
     bool reconnect = true;
 };
@@ -67,6 +68,7 @@ struct RecordingTarget
     Codec codec = Codec::H264;
     int videoKbps = 12000;
     int audioKbps = 160;
+    int audioMix = AudioMixes::Master; // mixagem gravada (Master ou bus A–E)
     int splitSeconds = 0;   // 0 = não divide por tempo
     int splitMegabytes = 0; // 0 = não divide por tamanho
 };
@@ -77,6 +79,7 @@ struct OutputEncoding
     RecordingTarget::Codec codec = RecordingTarget::Codec::H264;
     int videoKbps = 12000;
     int audioKbps = 160;
+    int audioMix = AudioMixes::Master; // mixagem do som (Master ou bus A–E)
 
     bool operator==(const OutputEncoding &) const = default;
 };

@@ -75,14 +75,16 @@ OBSEncoderAutoRelease createVideo(const OutputEncoding &encoding, const char *na
     return encoder;
 }
 
-OBSEncoderAutoRelease createAudio(int kbps, const char *name)
+OBSEncoderAutoRelease createAudio(int kbps, int mix, const char *name)
 {
+    const int mixer = AudioMixes::isValid(mix) ? mix : AudioMixes::Master;
     const QString id = firstAvailable({"CoreAudio_AAC", "ffmpeg_aac"});
     if (id.isEmpty())
         return nullptr;
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_int(settings, "bitrate", kbps);
-    OBSEncoderAutoRelease encoder = obs_audio_encoder_create(id.toUtf8().constData(), name, settings, 0, nullptr);
+    OBSEncoderAutoRelease encoder = obs_audio_encoder_create(id.toUtf8().constData(), name, settings,
+                                                                     size_t(mixer), nullptr);
     if (encoder)
         obs_encoder_set_audio(encoder, obs_get_audio());
     return encoder;

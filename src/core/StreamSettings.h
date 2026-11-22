@@ -21,6 +21,8 @@ struct StreamSettings
     // Soma dos destinos ligados, em Mbps.
     double totalMegabits() const;
     int enabledCount() const;
+    // Mixagem escolhida em cada destino ligado, na ordem (pode repetir).
+    QList<int> chosenMixes() const;
     // Endereço público do primeiro destino ligado que tem um; vazio se nenhum tem.
     QString watchUrl() const;
 

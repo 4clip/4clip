@@ -9,9 +9,10 @@ Rectangle {
 
     required property var modelData // {letter, mix, name, active, outputDevice}
     required property var usage     // {letter, channels, headphones} (AudioRouting.busUsage)
+    required property var outputUse // {letter, mix, streaming, recording} (BusOutputUse.busUse)
     required property AudioSettingsController audio
 
-    // "2 canais · fones · saída física"; o Master e a gravação/transmissão não usam buses.
+    // "2 canais · fones · transmissão · gravação · saída física": quem usa o bus.
     function usageText() {
         if (!modelData.active)
             return qsTr("Desligado")
@@ -21,6 +22,10 @@ Rectangle {
             parts.push(channels === 1 ? qsTr("1 canal") : qsTr("%1 canais").arg(channels))
         if (usage && usage.headphones)
             parts.push(qsTr("fones"))
+        if (outputUse && outputUse.streaming)
+            parts.push(qsTr("transmissão"))
+        if (outputUse && outputUse.recording)
+            parts.push(qsTr("gravação"))
         if (modelData.outputDevice.length > 0)
             parts.push(qsTr("saída física"))
         return parts.length > 0 ? parts.join(" · ") : qsTr("Sem uso no momento")
@@ -95,7 +100,11 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 checked: row.modelData.active
                 Accessible.name: qsTr("Ativar bus %1").arg(row.modelData.letter)
-                onToggled: row.audio.updateBus(row.modelData.letter, { active: checked })
+                onToggled: {
+                    row.audio.updateBus(row.modelData.letter, { active: checked })
+                    // Recusado (bus no ar): volta a mostrar o estado real.
+                    checked = Qt.binding(() => row.modelData.active)
+                }
             }
         }
     }

@@ -16,23 +16,27 @@ bool idle(obs_encoder_t *encoder)
 
 OBSEncoder ObsProgramEncoders::video(const OutputEncoding &encoding)
 {
-    if (m_video && m_videoEncoding == encoding)
+    // A mixagem do som não muda o vídeo: gravação num bus e replay no Master dividem o encoder.
+    OutputEncoding key = encoding;
+    key.audioMix = AudioMixes::Master;
+    if (m_video && m_videoEncoding == key)
         return OBSEncoder(m_video.Get());
     if (!idle(m_video))
         return OBSEncoder(ObsEncoders::createVideo(encoding, "Take · vídeo", obs_get_video()).Get());
     m_video = ObsEncoders::createVideo(encoding, "Take · vídeo", obs_get_video());
-    m_videoEncoding = encoding;
+    m_videoEncoding = key;
     return OBSEncoder(m_video.Get());
 }
 
-OBSEncoder ObsProgramEncoders::audio(int kbps)
+OBSEncoder ObsProgramEncoders::audio(int kbps, int mix)
 {
-    if (m_audio && m_audioKbps == kbps)
+    if (m_audio && m_audioKbps == kbps && m_audioMix == mix)
         return OBSEncoder(m_audio.Get());
     if (!idle(m_audio))
-        return OBSEncoder(ObsEncoders::createAudio(kbps, "Take · áudio").Get());
-    m_audio = ObsEncoders::createAudio(kbps, "Take · áudio");
+        return OBSEncoder(ObsEncoders::createAudio(kbps, mix, "Take · áudio").Get());
+    m_audio = ObsEncoders::createAudio(kbps, mix, "Take · áudio");
     m_audioKbps = kbps;
+    m_audioMix = mix;
     return OBSEncoder(m_audio.Get());
 }
 

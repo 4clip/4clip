@@ -175,6 +175,7 @@ qt_add_qml_module(takeui
         qml/AudioBusesCard.qml
         qml/AudioBusRow.qml
         qml/AudioOutputCombo.qml
+        qml/AudioMixCombo.qml
         qml/AudioRoutingCard.qml
         qml/AudioRoutingHeader.qml
         qml/AudioRoutingRow.qml
@@ -251,6 +252,7 @@ qt_add_qml_module(takeui
         qml/CopyButton.qml
         qml/StreamDestinationAdder.qml
         qml/StreamDestinationCard.qml
+        qml/StreamEncodingFields.qml
         qml/StreamKeyField.qml
         qml/StreamQualityChoice.qml
         qml/StreamWatchUrlField.qml
@@ -705,6 +707,9 @@ qt_add_qml_module(takeui
         src/controllers/AudioOutputGuard.h
         src/controllers/AudioRouting.cpp
         src/controllers/AudioRouting.h
+        src/controllers/EffectiveMix.h
+        src/controllers/BusOutputUse.cpp
+        src/controllers/BusOutputUse.h
         src/controllers/HeadphonesSolo.cpp
         src/controllers/HeadphonesSolo.h
         src/controllers/SampleRateController.cpp

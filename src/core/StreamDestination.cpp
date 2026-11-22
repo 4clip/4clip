@@ -119,6 +119,7 @@ QVariantMap StreamDestination::toMap() const
         {QStringLiteral("quality"), nameOf(QualityNames, quality)},
         {QStringLiteral("encoder"), nameOf(EncoderNames, encoder)},
         {QStringLiteral("audioKbps"), audioKbps},
+        {QStringLiteral("audioMix"), audioMix},
         {QStringLiteral("watchUrl"), watchUrl},
     };
 }
@@ -133,6 +134,8 @@ StreamDestination StreamDestination::fromMap(const QVariantMap &map)
     destination.quality = valueOf(QualityNames, map.value(QStringLiteral("quality")), destination.quality);
     destination.encoder = valueOf(EncoderNames, map.value(QStringLiteral("encoder")), destination.encoder);
     destination.audioKbps = map.value(QStringLiteral("audioKbps"), DefaultAudioKbps).toInt();
+    const int mix = map.value(QStringLiteral("audioMix"), AudioMixes::Master).toInt();
+    destination.audioMix = AudioMixes::isValid(mix) ? mix : AudioMixes::Master;
     destination.watchUrl = cleanWatchUrl(map.value(QStringLiteral("watchUrl")).toString());
     return destination;
 }

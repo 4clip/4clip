@@ -1,5 +1,6 @@
 #pragma once
 
+#include "AudioMixes.h"
 #include "MultiCorderSettings.h"
 
 #include <QDateTime>
@@ -49,6 +50,9 @@ struct RecordingSettings
     int splitGigabytes = 4;
     int splitMinutes = 60;
     MultiCorderSettings multiCorder;
+    // Mixagem gravada: Master ou bus A–E (1–5). Vale para o program, os ISOs do MultiCorder e o
+    // replay. Bus desligado na hora de gravar vira o Master (AudioSettings::effectiveMix).
+    int audioMix = AudioMixes::Master;
     // Envio para a nuvem deste preset: vazio = o destino escolhido neste computador; "s3" ou
     // "drive" troca o destino (as credenciais continuam as do computador); "none" não envia.
     QString cloudDestination;
@@ -83,7 +87,8 @@ struct RecordingSettings
     int replayMegabytes() const;
 
     // Chaves: folder, container ("mp4"|"mov"), quality ("high"|"economy"|"hevc"|"edit"),
-    // namePattern, split ("none"|"size"|"time"), splitGigabytes, splitMinutes, cloudDestination
+    // namePattern, split ("none"|"size"|"time"), splitGigabytes, splitMinutes, audioMix (0 =
+    // Master, 1–5 = buses A–E; ausente ou inválido: Master), cloudDestination
     // (só quando escolhido: presets antigos não a têm) e as de MultiCorderSettings::writeTo.
     QVariantMap toMap() const;
     static RecordingSettings fromMap(const QVariantMap &map);

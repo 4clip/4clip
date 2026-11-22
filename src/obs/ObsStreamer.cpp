@@ -2,6 +2,7 @@
 
 #include "Logging.h"
 #include "ObsEncoderScaling.h"
+#include "ObsEncoders.h"
 
 #include <QCoreApplication>
 #include <QStringList>
@@ -51,18 +52,6 @@ OBSEncoderAutoRelease videoEncoder(const StreamTarget &target, obs_scale_type sc
         obs_encoder_set_video(encoder, obs_get_video()); // antes da escala: ela compara com o vídeo
         ObsEncoderScaling::apply(encoder, target.width, target.height, scaleType);
     }
-    return encoder;
-}
-
-OBSEncoderAutoRelease audioEncoder(const StreamTarget &target)
-{
-    const QString id = firstEncoder({"CoreAudio_AAC", "ffmpeg_aac"});
-    OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_int(settings, "bitrate", target.audioKbps);
-    OBSEncoderAutoRelease encoder = obs_audio_encoder_create(id.toUtf8().constData(),
-                                                             "Take · transmissão (áudio)", settings, 0, nullptr);
-    if (encoder)
-        obs_encoder_set_audio(encoder, obs_get_audio());
     return encoder;
 }
 
@@ -145,7 +134,7 @@ std::unique_ptr<ObsStreamer::Session> ObsStreamer::createSession(const StreamTar
     session->name = target.name;
     session->service = rtmpService(target);
     session->video = videoEncoder(target, m_scaleType);
-    session->audio = audioEncoder(target);
+    session->audio = ObsEncoders::createAudio(target.audioKbps, target.audioMix, "Take · transmissão (áudio)");
     session->output = obs_output_create("rtmp_output", "Take · transmissão", nullptr, nullptr);
     if (!session->service || !session->video || !session->audio || !session->output) {
         *error = Text::tr("saída RTMP ou encoder indisponível");

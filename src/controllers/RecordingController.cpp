@@ -52,9 +52,16 @@ QString existingAncestor(QString path)
 } // namespace
 
 RecordingController::RecordingController(std::function<QString()> presetName, Clock clock, QObject *parent)
+    : RecordingController(std::move(presetName), std::move(clock), EffectiveMix(), parent)
+{
+}
+
+RecordingController::RecordingController(std::function<QString()> presetName, Clock clock,
+                                         EffectiveMix effectiveMix, QObject *parent)
     : QObject(parent)
     , m_presetName(std::move(presetName))
     , m_clock(clock ? std::move(clock) : Clock([] { return QDateTime::currentDateTime(); }))
+    , m_effectiveMix(std::move(effectiveMix))
 {
     Q_ASSERT(m_presetName);
 }
@@ -163,6 +170,7 @@ RecordingTarget RecordingController::target(QString *error) const
     target.codec = engineCodec(m_settings.codec());
     target.videoKbps = m_settings.videoKbps();
     target.audioKbps = RecordingSettings::AudioKbps;
+    target.audioMix = audioMixEffective();
     if (m_settings.split == RecordingSettings::Split::ByTime)
         target.splitSeconds = m_settings.splitMinutes * SecondsPerMinute;
     if (m_settings.split == RecordingSettings::Split::BySize)
@@ -193,12 +201,14 @@ QString RecordingController::choosePath(RecordingSettings::FileNaming &naming, Q
 
 OutputEncoding RecordingController::isoEncoding() const
 {
-    return {engineCodec(m_settings.isoCodec()), m_settings.isoVideoKbps(), RecordingSettings::AudioKbps};
+    return {engineCodec(m_settings.isoCodec()), m_settings.isoVideoKbps(), RecordingSettings::AudioKbps,
+            audioMixEffective()};
 }
 
 OutputEncoding RecordingController::programEncoding() const
 {
-    return {engineCodec(m_settings.codec()), m_settings.videoKbps(), RecordingSettings::AudioKbps};
+    return {engineCodec(m_settings.codec()), m_settings.videoKbps(), RecordingSettings::AudioKbps,
+            audioMixEffective()};
 }
 
 // {contador}: o primeiro número cujo arquivo ainda não existe ("_001", "_002"...).

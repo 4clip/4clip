@@ -1,4 +1,6 @@
+#include "ObsEncoders.h"
 #include "ObsEngine.h"
+#include "ObsProgramEncoders.h"
 
 #include <QFileInfo>
 #include <QImage>
@@ -27,7 +29,7 @@ private:
 
     QTemporaryDir dir;
     std::unique_ptr<ObsEngine> engine;
-    const OutputEncoding encoding{RecordingTarget::Codec::H264, 4000, 160};
+    const OutputEncoding encoding{RecordingTarget::Codec::H264, 4000, 160, AudioMixes::Master};
 
     Project project() const
     {
@@ -278,6 +280,62 @@ private slots:
         QVERIFY(sizeOf(target.path) > MinimumBytes);
         engine->stopReplayBuffer();
         QTRY_VERIFY_WITH_TIMEOUT(!replayState.isEmpty() && !replayState.last().first().toBool(), StopTimeoutMs);
+    }
+
+    // A libobs fixa a mixagem na criação do encoder: o AAC lê o bus pedido; inválido vira o Master.
+    void audioEncoderReadsTheChosenMix()
+    {
+        const OBSEncoderAutoRelease bus = ObsEncoders::createAudio(160, 2, "Teste · bus B");
+        QVERIFY(bus);
+        QCOMPARE(int(obs_encoder_get_mixer_index(bus)), 2);
+        const OBSEncoderAutoRelease invalid = ObsEncoders::createAudio(160, 9, "Teste · inválido");
+        QVERIFY(invalid);
+        QCOMPARE(int(obs_encoder_get_mixer_index(invalid)), AudioMixes::Master);
+    }
+
+    // O AAC do program é dividido só por quem pede a mesma taxa e a mesma mixagem.
+    void programEncodersShareOnlyTheSameMix()
+    {
+        ObsProgramEncoders encoders;
+        const OBSEncoder master = encoders.audio(160, AudioMixes::Master);
+        QVERIFY(master);
+        QCOMPARE(encoders.audio(160, AudioMixes::Master).Get(), master.Get());
+        const OBSEncoder bus = encoders.audio(160, 2);
+        QVERIFY(bus);
+        QVERIFY(bus.Get() != master.Get());
+        QCOMPARE(int(obs_encoder_get_mixer_index(bus)), 2);
+        const OBSEncoder again = encoders.audio(160, AudioMixes::Master);
+        QCOMPARE(int(obs_encoder_get_mixer_index(again)), AudioMixes::Master);
+
+        // A mixagem não muda o vídeo: gravação num bus e replay no Master dividem o encoder.
+        OutputEncoding onBus = encoding;
+        onBus.audioMix = 2;
+        const OBSEncoder video = encoders.video(encoding);
+        QVERIFY(video);
+        QCOMPARE(encoders.video(onBus).Get(), video.Get());
+    }
+
+    // Gravação com o som de um bus: a saída sobe e o arquivo cresce como no Master.
+    void recordingOnBusWritesFile()
+    {
+        QSignalSpy recordState(engine.get(), &Engine::recordingStateChanged);
+        RecordingTarget target;
+        target.path = dir.filePath(QStringLiteral("bus-a.mp4"));
+        target.folder = dir.path();
+        target.namePattern = QStringLiteral("bus-a");
+        target.extension = QStringLiteral("mp4");
+        target.videoKbps = encoding.videoKbps;
+        target.audioKbps = encoding.audioKbps;
+        target.audioMix = 1;
+        engine->setRecordingTarget(target);
+        engine->setRecording(true);
+        QVERIFY(recordState.wait(StopTimeoutMs));
+        QVERIFY(recordState.last().first().toBool());
+        QTest::qWait(RecordMs);
+        engine->setRecording(false);
+        QTRY_VERIFY_WITH_TIMEOUT(!recordState.last().first().toBool(), StopTimeoutMs);
+        qInfo() << "bus-a.mp4" << sizeOf(target.path) << "bytes";
+        QVERIFY(sizeOf(target.path) > MinimumBytes);
     }
 };
 

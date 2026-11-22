@@ -93,6 +93,38 @@ private slots:
         QVERIFY(replay->active());
     }
 
+    // O replay usa a mixagem da gravação: trocá-la religa o buffer com o encoder novo.
+    void changingRecordingMixRestartsReplay()
+    {
+        enable(true);
+        QCOMPARE(engine->replayStarts.first().second.audioMix, AudioMixes::Master);
+        recording->update({{QStringLiteral("audioMix"), 2}});
+        QCOMPARE(engine->replayStops, 1);
+        engine->confirmReplayStopped();
+        QCOMPARE(engine->replayStarts.size(), 2);
+        QCOMPARE(engine->replayStarts.last().second.audioMix, 2);
+    }
+
+    // Bus da gravação desligado: o replay volta ao Master (a mixagem efetiva mudou).
+    void turningOffBusMovesReplayToMaster()
+    {
+        delete replay; // só o replay deste teste ouve o motor
+        replay = nullptr;
+        AudioSettings audio;
+        audio.bus(2).active = true;
+        RecordingController resolved([] { return QStringLiteral("Evento"); }, [this] { return when; },
+                                     [&audio](int mix) { return audio.effectiveMix(mix); }, nullptr);
+        resolved.update({{QStringLiteral("folder"), dir.path()}, {QStringLiteral("audioMix"), 2}});
+        ReplayController onBus(engine, &resolved, nullptr);
+        resolved.update({{QStringLiteral("replayEnabled"), true}});
+        QCOMPARE(engine->replayStarts.last().second.audioMix, 2);
+
+        audio.bus(2).active = false;
+        resolved.mixesChanged();
+        engine->confirmReplayStopped();
+        QCOMPARE(engine->replayStarts.last().second.audioMix, AudioMixes::Master);
+    }
+
     void otherSettingsDoNotRestart()
     {
         enable(true);

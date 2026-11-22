@@ -49,6 +49,7 @@ private:
     AudioRouting *routing = nullptr;
     ApiFunctions *functions = nullptr;
     ApiState *state = nullptr;
+    int lockedBus = -1; // bus que a trava recusa desligar (como se estivesse no ar)
 
     ApiTargets targets() const
     {
@@ -86,7 +87,9 @@ private slots:
         // Como no AppController: o modelo manda ao motor o que o operador mudou.
         connect(channels, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
         connect(channels, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
-        audioSettings = new AudioSettingsController(engine, this);
+        lockedBus = -1;
+        audioSettings = new AudioSettingsController(
+            engine, [this](int mix) { return mix == lockedBus ? QStringLiteral("no ar") : QString(); }, this);
         routing = new AudioRouting(engine, channels, audioSettings, this);
         channels->setChannels(demo.audioChannels);
         routing->reset();
@@ -207,6 +210,19 @@ private slots:
         QVERIFY(run(QStringLiteral("BusEAudioOff")).ok);
         QVERIFY(!audioSettings->settings().bus(5).active);
         QVERIFY(!functions->permissionOf(QStringLiteral("BusFAudio")).has_value()); // só A–E
+    }
+
+    // Bus que leva o som de uma saída no ar: a API recebe a recusa com o motivo, e o bus fica.
+    void busOffRefusedWhileOnAir()
+    {
+        QVERIFY(run(QStringLiteral("BusAAudioOn")).ok);
+        lockedBus = BusA;
+        const ApiResult result = run(QStringLiteral("BusAAudioOff"));
+        QVERIFY(!result.ok);
+        QCOMPARE(result.error, QStringLiteral("no ar"));
+        QVERIFY(!run(QStringLiteral("BusAAudio")).ok); // alternar também desligaria
+        QVERIFY(audioSettings->settings().bus(BusA).active);
+        QVERIFY(run(QStringLiteral("BusAAudioOn")).ok); // ligar de novo não muda nada
     }
 
     void everyAudioFunctionNeedsAudioPermission()

@@ -22,6 +22,16 @@ int StreamSettings::enabledCount() const
                              [](const StreamDestination &destination) { return destination.enabled; }));
 }
 
+QList<int> StreamSettings::chosenMixes() const
+{
+    QList<int> mixes;
+    for (const StreamDestination &destination : destinations) {
+        if (destination.enabled)
+            mixes.append(destination.audioMix);
+    }
+    return mixes;
+}
+
 QString StreamSettings::watchUrl() const
 {
     for (const StreamDestination &destination : destinations) {

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "AudioMixes.h"
+
 #include <QString>
 #include <QVariantMap>
 
@@ -31,6 +33,9 @@ struct StreamDestination
     Quality quality = Quality::High;
     Encoder encoder = Encoder::Hardware;
     int audioKbps = DefaultAudioKbps;
+    // Mixagem que vai ao ar: Master ou bus A–E (1–5). Bus desligado na hora de transmitir vira
+    // o Master (AudioSettings::effectiveMix).
+    int audioMix = AudioMixes::Master;
     // Endereço público onde o vídeo aparece (página do canal, player). Opcional; só http/https.
     // O Take transmite por RTMP e não descobre isso sozinho: vai em `watch_url` de stream.started.
     QString watchUrl;
@@ -51,7 +56,8 @@ struct StreamDestination
 
     // Chaves: id, enabled, service ("youtube" | "facebook" | "custom"), server,
     // quality ("high" | "medium" | "economy"), encoder ("hardware" | "software"), audioKbps,
-    // watchUrl. Um watchUrl que não é http/https é lido como vazio.
+    // audioMix (0 = Master, 1–5 = buses A–E), watchUrl. Um watchUrl que não é http/https é lido
+    // como vazio; audioMix ausente (preset antigo) ou inválido é o Master.
     QVariantMap toMap() const;
     static StreamDestination fromMap(const QVariantMap &map);
 };

@@ -53,6 +53,9 @@ struct AudioSettings
     AudioBus &bus(int mix) { return buses[std::size_t(mix - AudioMixes::FirstBus)]; }
     // O Master sempre; um bus só se estiver ativo.
     bool mixAvailable(int mix) const;
+    // A mixagem que vale de fato para uma saída (transmissão, gravação, fones): `mix` se está
+    // disponível; senão (bus desligado, valor inválido) o Master.
+    int effectiveMix(int mix) const;
     // Bits das mixagens que podem receber canais: o Master e os buses ativos.
     AudioMixes::Mask availableMixes() const;
     // O que toca em dispositivos: cada bus ativo com saída física e os fones (se a mixagem

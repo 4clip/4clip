@@ -40,7 +40,7 @@ void ObsIsoRecorder::start(const QList<IsoTarget> &targets, const OutputEncoding
 {
     if (active())
         return;
-    m_audio = m_encoders.audio(encoding.audioKbps);
+    m_audio = m_encoders.audio(encoding.audioKbps, encoding.audioMix);
     for (const IsoTarget &target : targets) {
         auto track = std::make_unique<Track>();
         QString error;

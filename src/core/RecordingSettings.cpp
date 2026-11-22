@@ -206,6 +206,7 @@ QVariantMap RecordingSettings::toMap() const
         {QStringLiteral("split"), nameOf(SplitNames, split)},
         {QStringLiteral("splitGigabytes"), splitGigabytes},
         {QStringLiteral("splitMinutes"), splitMinutes},
+        {QStringLiteral("audioMix"), audioMix},
     };
     if (!cloudDestination.isEmpty())
         map.insert(QStringLiteral("cloudDestination"), cloudDestination);
@@ -223,6 +224,8 @@ RecordingSettings RecordingSettings::fromMap(const QVariantMap &map)
     settings.split = valueOf(SplitNames, map.value(QStringLiteral("split")), settings.split);
     settings.splitGigabytes = map.value(QStringLiteral("splitGigabytes"), settings.splitGigabytes).toInt();
     settings.splitMinutes = map.value(QStringLiteral("splitMinutes"), settings.splitMinutes).toInt();
+    const int mix = map.value(QStringLiteral("audioMix"), AudioMixes::Master).toInt();
+    settings.audioMix = AudioMixes::isValid(mix) ? mix : AudioMixes::Master;
     settings.cloudDestination = cloudDestinationFrom(map.value(QStringLiteral("cloudDestination")));
     settings.multiCorder = MultiCorderSettings::fromMap(map);
     return settings;
