@@ -53,7 +53,7 @@ O preset `ci` compila em Release com avisos tratados como erro.
 
 ## Idiomas
 
-O texto-fonte da interface é português do Brasil. O idioma é escolhido em **Ajustes** (rodapé),
+O texto-fonte da interface é português do Brasil. O idioma é escolhido em **Configurações** (rodapé),
 fica guardado e muda na hora, sem reiniciar. Só aparecem idiomas que tenham tradução.
 
 Para adicionar um idioma (exemplo: inglês):
@@ -63,7 +63,7 @@ Para adicionar um idioma (exemplo: inglês):
 2. Gere ou atualize o arquivo com os textos atuais:
    `cmake --build --preset macos --target update_translations`
 3. Traduza no Qt Linguist (`open -a Linguist i18n/take_en.ts`) e marque cada texto como pronto.
-4. Compile: o idioma aparece em Ajustes.
+4. Compile: o idioma aparece em Configurações.
 
 Antes de entregar uma tela, rode `tools/check-i18n.sh`: acusa texto no QML sem `qsTr()`, roda o
 `qmllint` e atualiza os arquivos de tradução.

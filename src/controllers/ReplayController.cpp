@@ -104,7 +104,7 @@ bool ReplayController::save()
     if (refusedByTraining(m_training))
         return false;
     if (!active()) {
-        emit failed(tr("O replay está desligado. Ligue em Ajustes › Gravação."));
+        emit failed(tr("O replay está desligado. Ligue em Configurações › Gravação."));
         return false;
     }
     if (m_saving) {

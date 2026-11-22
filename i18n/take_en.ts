@@ -90,7 +90,7 @@
     <message>
         <location filename="../qml/AddInputDialog.qml" line="263"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
 </context>
 <context>
@@ -381,7 +381,7 @@
     <message>
         <location filename="../qml/ApiNewTokenDialog.qml" line="114"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <location filename="../qml/ApiNewTokenDialog.qml" line="120"/>
@@ -510,7 +510,7 @@
     <message>
         <location filename="../qml/ApiPermissionLabels.qml" line="10"/>
         <source>Transmissão</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Streaming</translation>
     </message>
     <message>
         <location filename="../qml/ApiPermissionLabels.qml" line="11"/>
@@ -1985,7 +1985,7 @@
     <message>
         <location filename="../qml/CloudGoogleAccountRow.qml" line="77"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <location filename="../qml/CloudGoogleAccountRow.qml" line="83"/>
@@ -2396,7 +2396,7 @@
     <message>
         <location filename="../qml/ComputerImpactCard.qml" line="97"/>
         <source>Transmissão</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Streaming</translation>
     </message>
     <message>
         <location filename="../qml/ComputerImpactCard.qml" line="98"/>
@@ -2444,7 +2444,7 @@
     <message>
         <location filename="../qml/ConfirmDialog.qml" line="13"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
 </context>
 <context>
@@ -2922,36 +2922,31 @@
     </message>
     <message>
         <location filename="../qml/FooterBar.qml" line="40"/>
-        <source>Ajustes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/FooterBar.qml" line="42"/>
         <source>Configurações</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="49"/>
+        <location filename="../qml/FooterBar.qml" line="48"/>
         <source>●  Gravar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="62"/>
+        <location filename="../qml/FooterBar.qml" line="61"/>
         <source>●  Transmitir</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="75"/>
+        <location filename="../qml/FooterBar.qml" line="74"/>
         <source>MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="106"/>
+        <location filename="../qml/FooterBar.qml" line="105"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="100"/>
+        <location filename="../qml/FooterBar.qml" line="99"/>
         <source>Janela (só 1 monitor)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2961,97 +2956,97 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="83"/>
+        <location filename="../qml/FooterBar.qml" line="82"/>
         <source>Parar o MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="83"/>
+        <location filename="../qml/FooterBar.qml" line="82"/>
         <source>Iniciar o MultiCorder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="97"/>
+        <location filename="../qml/FooterBar.qml" line="96"/>
         <source>Desligada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="99"/>
+        <location filename="../qml/FooterBar.qml" line="98"/>
         <source>Monitor %1 · telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="101"/>
+        <location filename="../qml/FooterBar.qml" line="100"/>
         <source>Numa janela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="102"/>
+        <location filename="../qml/FooterBar.qml" line="101"/>
         <source>Não está na tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="115"/>
+        <location filename="../qml/FooterBar.qml" line="114"/>
         <source>Desligar tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="115"/>
+        <location filename="../qml/FooterBar.qml" line="114"/>
         <source>Mostrar o program em tela cheia no telão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="122"/>
+        <location filename="../qml/FooterBar.qml" line="121"/>
         <source>Playlist</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="126"/>
+        <location filename="../qml/FooterBar.qml" line="125"/>
         <source>%1/%2 · %3</source>
         <translation>%1/%2 · %3</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="132"/>
+        <location filename="../qml/FooterBar.qml" line="131"/>
         <source>Playlist tocando, abrir</source>
         <translation>Playlist playing, open</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="132"/>
+        <location filename="../qml/FooterBar.qml" line="131"/>
         <source>Abrir a Playlist</source>
         <translation>Open the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="157"/>
+        <location filename="../qml/FooterBar.qml" line="160"/>
         <source>Overlay %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="158"/>
+        <location filename="../qml/FooterBar.qml" line="161"/>
         <source>Vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="162"/>
+        <location filename="../qml/FooterBar.qml" line="165"/>
         <source>Tirar overlay %1 do ar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="162"/>
+        <location filename="../qml/FooterBar.qml" line="165"/>
         <source>Overlay %1 vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="170"/>
+        <location filename="../qml/FooterBar.qml" line="173"/>
         <source>FTB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="175"/>
+        <location filename="../qml/FooterBar.qml" line="178"/>
         <source>Voltar a imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="175"/>
+        <location filename="../qml/FooterBar.qml" line="178"/>
         <source>Fade to black</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4152,7 +4147,7 @@
     <message>
         <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="123"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
 </context>
 <context>
@@ -4916,29 +4911,6 @@
     <message>
         <location filename="../qml/MultiviewOptions.qml" line="97"/>
         <source>Barrinhas de volume em cada quadro (em breve)</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>NextTransitionLabel</name>
-    <message>
-        <location filename="../qml/NextTransitionLabel.qml" line="11"/>
-        <source>auto</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/NextTransitionLabel.qml" line="12"/>
-        <source>%1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/NextTransitionLabel.qml" line="23"/>
-        <source>→ %1 %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/NextTransitionLabel.qml" line="29"/>
-        <source>Próxima transição: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5717,7 +5689,7 @@
     <message>
         <location filename="../qml/PluginInstallDialog.qml" line="108"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <location filename="../qml/PluginInstallDialog.qml" line="113"/>
@@ -6296,7 +6268,7 @@
     <message>
         <location filename="../qml/PluginStoreDetails.qml" line="46"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <location filename="../qml/PluginStoreDetails.qml" line="61"/>
@@ -6743,7 +6715,7 @@
     <message>
         <location filename="../qml/PresetSaveDialog.qml" line="200"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <location filename="../qml/PresetSaveDialog.qml" line="205"/>
@@ -7880,7 +7852,7 @@
     <message>
         <location filename="../qml/RundownPanel.qml" line="99"/>
         <source>Próximo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Next</translation>
     </message>
     <message>
         <location filename="../qml/RundownPanel.qml" line="101"/>
@@ -8041,7 +8013,7 @@
     <message>
         <location filename="../qml/SettingsDialog.qml" line="100"/>
         <source>Configurações</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings</translation>
     </message>
     <message>
         <location filename="../qml/SettingsDialog.qml" line="101"/>
@@ -8233,7 +8205,7 @@
     <message>
         <location filename="../qml/SettingsNav.qml" line="22"/>
         <source>Transmissão</source>
-        <translation type="unfinished"></translation>
+        <translation>Streaming</translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="23"/>
@@ -8243,7 +8215,7 @@
     <message>
         <location filename="../qml/SettingsNav.qml" line="24"/>
         <source>Gravação</source>
-        <translation type="unfinished"></translation>
+        <translation>Recording</translation>
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="25"/>
@@ -8346,7 +8318,7 @@
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="120"/>
         <source>Transição</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Transition</translation>
     </message>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="126"/>
@@ -8381,7 +8353,7 @@
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="186"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <location filename="../qml/ShortcutEditor.qml" line="194"/>
@@ -9528,7 +9500,7 @@
     <message>
         <location filename="../qml/StreamingPage.qml" line="19"/>
         <source>Transmissão</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Streaming</translation>
     </message>
     <message>
         <location filename="../qml/StreamingPage.qml" line="27"/>
@@ -9774,11 +9746,6 @@
         <source>Salvo às %1</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../qml/TopBar.qml" line="143"/>
-        <source>%1 · motor %2</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>TourActionNote</name>
@@ -9940,8 +9907,8 @@
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="30"/>
-        <source>Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Ajustes › Transmissão.</source>
-        <translation type="unfinished"></translation>
+        <source>Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Configurações › Transmissão.</source>
+        <translation>When the event starts, Record and Stream are here. Destinations (YouTube, Facebook) are set up once in Settings › Streaming.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="32"/>
@@ -10297,7 +10264,7 @@
     <message>
         <location filename="../qml/TriggerEditor.qml" line="178"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <location filename="../qml/TriggerEditor.qml" line="185"/>
@@ -10871,7 +10838,7 @@
     <message>
         <location filename="../qml/WebhookDialog.qml" line="150"/>
         <source>Cancelar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <location filename="../qml/WebhookDialog.qml" line="161"/>
@@ -10953,12 +10920,12 @@
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="25"/>
         <source>Transmissão</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Streaming</translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="26"/>
         <source>Gravação</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recording</translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="27"/>
@@ -10973,7 +10940,7 @@
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="29"/>
         <source>Igreja</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Church</translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="30"/>
@@ -12588,8 +12555,8 @@
     <name>take::MultiCorderController</name>
     <message>
         <location filename="../src/controllers/MultiCorderController.cpp" line="146"/>
-        <source>Nenhum input marcado para o MultiCorder. Marque os inputs em Ajustes › Gravação.</source>
-        <translation type="unfinished"></translation>
+        <source>Nenhum input marcado para o MultiCorder. Marque os inputs em Configurações › Gravação.</source>
+        <translation>No input is marked for MultiCorder. Mark the inputs in Settings › Recording.</translation>
     </message>
     <message>
         <location filename="../src/controllers/MultiCorderController.cpp" line="243"/>
@@ -12761,16 +12728,16 @@
     </message>
     <message>
         <location filename="../src/controllers/RecordingController.cpp" line="185"/>
-        <source>Não foi possível gravar na pasta %1. Escolha outra em Ajustes › Gravação.</source>
-        <translation type="unfinished"></translation>
+        <source>Não foi possível gravar na pasta %1. Escolha outra em Configurações › Gravação.</source>
+        <translation>Could not record to the folder %1. Choose another one in Settings › Recording.</translation>
     </message>
 </context>
 <context>
     <name>take::ReplayController</name>
     <message>
         <location filename="../src/controllers/ReplayController.cpp" line="107"/>
-        <source>O replay está desligado. Ligue em Ajustes › Gravação.</source>
-        <translation type="unfinished"></translation>
+        <source>O replay está desligado. Ligue em Configurações › Gravação.</source>
+        <translation>Replay is off. Turn it on in Settings › Recording.</translation>
     </message>
     <message>
         <location filename="../src/controllers/ReplayController.cpp" line="111"/>
@@ -12836,7 +12803,7 @@
     <message>
         <location filename="../src/controllers/ShortcutController.cpp" line="381"/>
         <source>Transição</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Transition</translation>
     </message>
     <message>
         <location filename="../src/controllers/ShortcutController.cpp" line="382"/>
@@ -13025,8 +12992,8 @@
     </message>
     <message>
         <location filename="../src/controllers/StreamingController.cpp" line="130"/>
-        <source>Nenhum destino de transmissão ligado. Configure em Ajustes › Transmissão.</source>
-        <translation type="unfinished"></translation>
+        <source>Nenhum destino de transmissão ligado. Ligue um em Configurações › Transmissão.</source>
+        <translation>No streaming destination is on. Turn one on in Settings › Streaming.</translation>
     </message>
     <message>
         <location filename="../src/controllers/StreamingController.cpp" line="146"/>

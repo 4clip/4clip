@@ -15,7 +15,7 @@ class InputModel;
 class PluginActions;
 class ShortcutRunner;
 
-// Atalhos (Ajustes › Atalhos e controladores): os gerais ficam neste computador (QSettings); os
+// Atalhos (Configurações › Atalhos e controladores): os gerais ficam neste computador (QSettings); os
 // "só neste preset" ficam no .take. A entrada de um atalho é uma tecla (do filtro global,
 // ShortcutKeyFilter) ou um pad MIDI (do MidiController, como gatilho "midi:…"): os dois passam
 // pelo mesmo caminho de gravação, conflito e prioridade do preset.

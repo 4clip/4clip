@@ -143,7 +143,7 @@ void MultiCorderController::begin()
         return;
     const QList<InputId> marked = markedInputs();
     if (marked.isEmpty()) {
-        emit failed(tr("Nenhum input marcado para o MultiCorder. Marque os inputs em Ajustes › Gravação."));
+        emit failed(tr("Nenhum input marcado para o MultiCorder. Marque os inputs em Configurações › Gravação."));
         return;
     }
     QString error;

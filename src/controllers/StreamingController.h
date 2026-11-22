@@ -10,7 +10,7 @@
 
 namespace take {
 
-// Destinos de transmissão do preset (Ajustes › Transmissão). As chaves vão para o cofre
+// Destinos de transmissão do preset (Configurações › Transmissão). As chaves vão para o cofre
 // do sistema (SecretStore), nunca para o preset. Na hora de transmitir, monta os
 // StreamTarget dos destinos ligados, ou explica o que falta.
 class StreamingController : public QObject

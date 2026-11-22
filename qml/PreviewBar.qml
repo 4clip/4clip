@@ -1,15 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Barra sob o preview: próxima transição e controles da mídia do input em preview.
-// Composição fixa; cada parte é um componente próprio (NextTransitionLabel, MediaTransport).
+// Barra sob o preview: controles da mídia do input em preview (MediaTransport).
 ColumnLayout {
     spacing: 6
-
-    RowLayout {
-        Layout.fillWidth: true
-        NextTransitionLabel { Layout.fillWidth: true }
-    }
 
     MediaTransport {
         Layout.fillWidth: true

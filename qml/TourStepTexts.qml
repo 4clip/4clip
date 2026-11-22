@@ -27,7 +27,7 @@ QtObject {
           body: qsTr("Os overlays entram por cima do que está no ar. Clique no botão 1 do cartão do título para pô-lo no Overlay 1; o mesmo botão tira."),
           action: qsTr("No cartão do título, clique no botão 1") },
         { title: qsTr("Gravar e transmitir"),
-          body: qsTr("Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Ajustes › Transmissão."),
+          body: qsTr("Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Configurações › Transmissão."),
           action: "" },
         { title: qsTr("Pronto para o seu primeiro evento"),
           body: qsTr("Você já sabe o caminho: input no preview, Quick Play ou CUT, overlay por cima. Agora crie o preset do seu evento ou veja mais:"),

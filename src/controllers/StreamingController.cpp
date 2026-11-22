@@ -127,7 +127,7 @@ QList<StreamTarget> StreamingController::targets(QString *error) const
         result.append(targetFor(destination));
     }
     if (result.isEmpty())
-        *error = tr("Nenhum destino de transmissão ligado. Configure em Ajustes › Transmissão.");
+        *error = tr("Nenhum destino de transmissão ligado. Ligue um em Configurações › Transmissão.");
     return result;
 }
 

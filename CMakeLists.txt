@@ -303,7 +303,6 @@ qt_add_qml_module(takeui
         qml/InputSignalBadge.qml
         qml/LoudnessReadout.qml
         qml/MediaTransport.qml
-        qml/NextTransitionLabel.qml
         qml/OutputHealthBar.qml
         qml/PreviewBar.qml
         qml/ProgramBar.qml

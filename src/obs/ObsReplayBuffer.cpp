@@ -236,7 +236,7 @@ void ObsReplayBuffer::reportStopped(long long code)
     if (code != OBS_OUTPUT_SUCCESS) {
         qCWarning(lcOutput) << "Replay parou com erro, código" << code;
         m_callbacks.error(tr("O replay parou de guardar os últimos segundos. Desligue e ligue de novo em "
-                             "Ajustes › Gravação."));
+                             "Configurações › Gravação."));
     }
     m_callbacks.state(false);
 }

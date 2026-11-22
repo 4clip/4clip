@@ -139,8 +139,10 @@ Rectangle {
             font.pixelSize: 12
         }
 
+        // Só o formato (como no mockup); o motor fica na tela Sobre. O rodapé também mostra o
+        // formato, mas lá ele é o primeiro a sumir quando a janela é estreita.
         Text {
-            text: qsTr("%1 · motor %2").arg(App.formatLabel).arg(App.engineName.toLowerCase())
+            text: App.formatLabel
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12

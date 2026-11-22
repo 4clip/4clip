@@ -42,7 +42,8 @@ class SwitcherController : public QObject
     // Os botões de transição, como TransitionsController::buttons (mesmo formato).
     Q_PROPERTY(QVariantList transitions READ transitionsForQml NOTIFY transitionsChanged)
     // A transição que o Quick Play usaria agora: a própria do input em preview ou o botão 1.
-    // {name, kind, durationMs} (o rótulo "→ Fade 0,5 s" sob o preview).
+    // {name, kind, durationMs}. Hoje nenhuma tela lê: a regra fica aqui, coberta por
+    // tst_transitionscontroller, para quem voltar a mostrar a próxima transição.
     Q_PROPERTY(QVariantMap quickPlayTransition READ quickPlayTransition NOTIFY quickPlayTransitionChanged)
     Q_PROPERTY(bool fadeToBlack READ fadeToBlack NOTIFY fadeToBlackChanged)
     // Transição automática em andamento: os botões de transição esperam ela acabar. Uma

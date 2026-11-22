@@ -37,9 +37,8 @@ Rectangle {
         }
 
         TButton {
-            text: qsTr("Ajustes")
+            text: qsTr("Configurações")
             onClicked: root.settingsRequested()
-            Accessible.name: qsTr("Configurações")
         }
 
         Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 28; color: Theme.panelBorder }
@@ -70,7 +69,7 @@ Rectangle {
             onClicked: App.output.streaming ? root.stopRequested("streaming") : App.output.toggleStreaming()
         }
 
-        // Cada input marcado em Ajustes › Gravação num arquivo próprio (ISO).
+        // Cada input marcado em Configurações › Gravação num arquivo próprio (ISO).
         TButton {
             text: qsTr("MultiCorder")
             enabled: !root.training || App.multiCorder.active
@@ -149,7 +148,11 @@ Rectangle {
                 readonly property bool active: modelData >= 0
                 readonly property var input: active ? App.inputs.get(modelData) : null
 
+                // Na janela mínima (1280 px) os overlays cedem um pouco para o FTB não sair do rodapé.
+                Layout.fillWidth: true
+                Layout.minimumWidth: 88
                 Layout.preferredWidth: 110
+                Layout.maximumWidth: 110
                 alignLeft: true
                 leftPadding: 10
                 rightPadding: 8

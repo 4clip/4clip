@@ -778,8 +778,8 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
   transição do input.
 - Painel (`TransitionPanel`): nome e duração de cada botão ("auto" no Stinger, "sem vídeo" ou
   "vídeo sumiu" em amarelo); engrenagem e botão direito abrem Configurações › Transições.
-  O rótulo sob o preview (`NextTransitionLabel`) lê `App.switcher.quickPlayTransition`: a
-  transição própria do input em preview ou o botão 1.
+  `App.switcher.quickPlayTransition` diz a transição que o Quick Play usaria (a própria do input
+  em preview ou o botão 1); hoje nenhuma tela a lê.
 - Propriedades do input › Geral › "Transição ao entrar" (`InputTransitionField`): "Padrão" ou um
   tipo com os mesmos campos. O QML só guarda no rascunho o que `App.transitions.editOwn` devolve
   (escolher um tipo parte do primeiro botão desse tipo) e mostra `describeOwn`.

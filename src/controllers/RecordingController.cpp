@@ -182,7 +182,7 @@ QString RecordingController::choosePath(RecordingSettings::FileNaming &naming, Q
 {
     const QString dir = folder();
     if (!QDir().mkpath(dir) || !QFileInfo(dir).isWritable()) {
-        *error = tr("Não foi possível gravar na pasta %1. Escolha outra em Ajustes › Gravação.").arg(dir);
+        *error = tr("Não foi possível gravar na pasta %1. Escolha outra em Configurações › Gravação.").arg(dir);
         return {};
     }
     const QDateTime when = m_clock();

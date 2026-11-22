@@ -99,7 +99,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <!-- rodapé -->
     <div style="position: absolute; left: 0; top: 960px; width: 1600px; height: 80px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #14161B; border-top: 1px solid #23262E">
       <span style="width: 92px; height: 48px; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; justify-content: center">+ Input</span>
-      <span style="width: 92px; height: 48px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; justify-content: center">Ajustes</span>
+      <span style="width: 124px; height: 48px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; justify-content: center">Configurações</span>
       <span style="width: 100px; height: 48px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; justify-content: center">● Gravar</span>
       <span style="width: 120px; height: 48px; border-radius: 8px; background: #1E2128; border: 1px solid #333844; color: #C9CDD4; display: flex; align-items: center; justify-content: center">● Transmitir</span>
       <span style="flex: 1"></span>
@@ -213,7 +213,7 @@ class Component extends DCLogic {
       { title: 'Ponha no ar', body: 'CUT troca na hora. Quick Play troca com a transição marcada (Fade). O que está no preview vai para o program.', action: 'Aperte Quick Play ou CUT', target: R.transition, card: { x: 760, y: 120 } },
       { title: 'Isto é o program', body: 'O program, com a borda vermelha, é o que vai para o telão, a transmissão e a gravação. Repare na etiqueta PROGRAM no cartão da câmera.', target: R.program, card: { x: 860, y: 440 }, info: true },
       { title: 'Nome por cima, sem trocar a câmera', body: 'Os overlays entram por cima do que está no ar. Ligue o Overlay 1 com o título e desligue no mesmo botão.', action: 'Ligue o Overlay 1 com o título', target: R.overlay, card: { x: 860, y: 540 } },
-      { title: 'Gravar e transmitir', body: 'Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Ajustes › Transmissão.', target: R.outputs, card: { x: 216, y: 560 }, info: true },
+      { title: 'Gravar e transmitir', body: 'Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Configurações › Transmissão.', target: R.outputs, card: { x: 216, y: 560 }, info: true },
       { title: 'Pronto para o seu primeiro evento', body: 'Você já sabe o caminho: input no preview, Quick Play ou CUT, overlay por cima. Agora crie o preset do seu evento ou veja mais:', target: null, card: { x: 610, y: 330 }, last: true }
     ];
     const i = Math.max(0, Math.min(s.step, steps.length - 1));
