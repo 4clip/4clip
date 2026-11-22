@@ -8,6 +8,7 @@
 #include "ObsDisplays.h"
 #include "ObsDraftPreview.h"
 #include "ObsEngine.h"
+#include "ObsInputMeters.h"
 #include "ObsInputScenes.h"
 #include "ObsIsoRecorder.h"
 #include "ObsLoudness.h"
@@ -65,6 +66,7 @@ struct ObsEngine::Parts
     ObsRuntime runtime;
     std::unique_ptr<ObsSourceFactory> factory;
     ObsInputScenes scenes;
+    ObsInputMeters meters; // medidores por input nas fontes de `scenes`: sai antes delas
     std::unique_ptr<ObsTransitionSet> transitions; // antes do bus: ele usa as fontes daqui
     std::unique_ptr<ObsProgramBus> bus;
     ObsDisplays displays;

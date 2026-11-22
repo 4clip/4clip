@@ -25,7 +25,13 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (OutputRouting,            SDI, câmera virtual), ligada; regras de monitor
    │     EngineOutputSync,
    │     ExternalOutputModel)
-   ├─ MultiviewController          layout, quadros, relógio, tally e nomes (MultiviewModel)
+   ├─ MultiviewController          layout, quadros, relógio, tally, nomes e quais quadros têm
+   │                               medidor (MultiviewModel)
+   ├─ InputMeterFeed               níveis de áudio por input: junta os pedidos dos consumidores
+   │                               e manda a união ao motor (setMeteredInputs)
+   ├─ MultiviewMeters              medidores dos quadros do multiview: pede ao InputMeterFeed e
+   │                               leva os níveis ao MultiviewModel (PGM: o maior entre Master e
+   │                               o input no ar)
    ├─ StreamingController          destinos de transmissão (chaves no SecretStore; endereço
    │                               público opcional por destino, o `watch_url` de stream.started)
    ├─ StreamConnectionTest         "Testar conexão" de cada destino: aperto de mão do RTMP sem
@@ -116,6 +122,15 @@ Qt: o que vem de threads da libobs (fim de transição, estado das saídas, loud
 | `mediaStatusChanged`      | 4×/s (timer de 250 ms)     | posição/duração/estado da mídia atual (`ObsMediaMonitor`); "sem mídia" quando ela some |
 | `programLoudness`         | ~5×/s                      | áudio cru da mixagem 0 medido pelo `LoudnessMeter` (`ObsLoudness`) |
 | `sequencePositionChanged` | a cada troca de item       | `ObsSequencePlayer`                                |
+| `inputAudioLevels`        | ~20×/s (timer de 50 ms), só com pedido | um `obs_volmeter` por fonte com som do input (`ObsInputMeters`), depois do ganho e dos filtros; silêncio 250 ms depois do último áudio |
+
+Medidores por input (`setMeteredInputs`): o motor só mede os inputs pedidos. O `ObsInputMeters`
+fica em `ObsEngine::Parts` logo depois de `scenes` (sai antes das fontes); o callback da libobs
+só grava atomics e a identidade de cada fonte é uma referência fraca, conferida a cada leitura
+(fonte refeita por update, item da Lista, página do plugin). O medidor não segura a fonte, então
+a espera do `ObsSourceRelease` continua valendo. O mudo do input continua medindo (a interface
+esmaece); "Áudio da página" ou "Receber o áudio do stream" desligados não contam
+(`ObsInputScenes::meteredSources`).
 
 Só o que está no ar toca: a libobs recomeça o vídeo ao entrar no ar, então os controles de
 mídia sob o preview só mostram tempo (os slides trocam de página no preview normalmente).
@@ -180,7 +195,12 @@ ligada) e o multiview (layout, quadros por layout, relógio, tally, nomes, medid
   (`screenOutputShowing`, `screenOutputStatus`), não só o pedido.
 - Input apagado ou que o preset cita e não abriu: a saída e o quadro do multiview que o
   mostravam ficam pretos de vez (o `InputModel` reaproveita ids).
-- Medidores de áudio por quadro do multiview: desligados até o motor medir cada input (etapa 4).
+- Medidores de áudio por quadro do multiview (opção "Medidores de áudio"): duas barras L/R
+  (`AudioMeter.qml`, o mesmo do mixer) coladas à direita do quadro, ao lado do vídeo nativo
+  (nunca por cima). Program sempre; Input e Preview só quando o tipo do input pode ter som
+  (`InputKind::hasAudio`). O PGM mostra o maior entre o Master e o input no ar (o Master ainda
+  não leva o som dos inputs; overlays não entram). Input mudo: o medidor esmaece, mas mede.
+  Enquanto a opção está ligada o motor mede, mesmo com o multiview fechado.
 
 ## Programação
 
@@ -1243,8 +1263,8 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   O CEF do OBS.app deixa o WebAudio tocar sem gesto do usuário (conferido no
   `tst_obsbrowseraudio`; a página do teste chama `resume()` enquanto o contexto não está
   "running", então uma página de plugin deve fazer o mesmo). Fora do ar a página continua tocando (o medidor da fonte mostra), mas
-  nada chega ao Master. O medidor da libobs mede antes do mudo: um medidor por input, quando
-  existir, precisa aplicar o mudo como o do Master faz com os canais. O obs-browser
+  nada chega ao Master. O medidor da libobs mede antes do mudo: o medidor por input
+  (`ObsInputMeters`) mede o input mudo e a interface esmaece, como nos canais. O obs-browser
   não desenha (CEF `WasHidden`) enquanto a fonte não está "showing", e o preview, as miniaturas
   e os displays de input do Take não passam pelo canal de saída, que é o que marca isso na
   libobs. O `ObsShownInputs` marca (`obs_source_inc_showing` na cena do input) só o que o Take

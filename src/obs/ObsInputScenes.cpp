@@ -406,6 +406,19 @@ obs_source_t *ObsInputScenes::soloSource(InputId input) const
     return nullptr;
 }
 
+std::vector<obs_source_t *> ObsInputScenes::meteredSources(InputId input) const
+{
+    const auto it = m_entries.find(input);
+    if (it == m_entries.end())
+        return {};
+    std::vector<obs_source_t *> sources;
+    for (obs_source_t *source : audioSources(it->second)) {
+        if (source && (obs_source_get_output_flags(source) & OBS_SOURCE_AUDIO) && !isSilenced(it->second, source))
+            sources.push_back(source);
+    }
+    return sources;
+}
+
 std::vector<obs_source_t *> ObsInputScenes::audioSources(const Entry &entry)
 {
     std::vector<obs_source_t *> sources = layerSources(entry);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "AudioMixes.h"
 #include "Multiview.h"
 
 #include <QAbstractListModel>
@@ -18,6 +19,8 @@ struct MultiviewCell
     int inputNumber = 0;      // número do input na grade (0 se não é input)
     QString name;             // nome do input
     Tally tally = Tally::None;
+    bool meter = false; // mostra o medidor de áudio (opção ligada e a fonte pode ter som)
+    bool muted = false; // o input do quadro está mudo: o medidor esmaece
 
     bool operator==(const MultiviewCell &) const = default;
 };
@@ -42,6 +45,10 @@ public:
         RowRole,
         ColumnSpanRole,
         RowSpanRole,
+        MeterRole,
+        MutedRole,
+        LevelLeftRole, // dBFS (AudioVolume::MinDb a 0); muda ~20 vezes por segundo
+        LevelRightRole,
     };
     Q_ENUM(Role)
 
@@ -51,14 +58,28 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    // Mesmo número de quadros: avisa só os papéis que mudaram. Outro layout: lista nova.
+    // Mesmo número de quadros: avisa só os papéis que mudaram (os níveis ficam). Outro layout:
+    // lista nova, com os níveis em silêncio.
     void setCells(const QList<MultiviewCell> &cells);
     const QList<MultiviewCell> &cells() const { return m_cells; }
+    // Nível do medidor de um quadro; avisa só os dois papéis de nível, e só quando muda.
+    // Linha inválida: ignorada.
+    void setLevels(int row, double leftDb, double rightDb);
 
 private:
+    struct Level
+    {
+        double left = AudioVolume::MinDb;
+        double right = AudioVolume::MinDb;
+        bool operator==(const Level &) const = default;
+    };
+
     static QVariant value(const MultiviewCell &cell, int index, int role);
+    // Papéis que vêm do quadro (todos menos os níveis).
+    static QList<int> cellRoles();
 
     QList<MultiviewCell> m_cells;
+    QList<Level> m_levels; // um por quadro, fora de MultiviewCell: muda o tempo todo
 };
 
 } // namespace take

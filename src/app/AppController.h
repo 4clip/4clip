@@ -32,6 +32,7 @@ class ExternalOutputController;
 class GroupModel;
 class GroupsController;
 class InputFilterModel;
+class InputMeterFeed;
 class InputModel;
 class InputSecrets;
 class InputSignalWatch;
@@ -446,6 +447,7 @@ private:
     AudioSettingsController *m_audioSettings = nullptr;
     AudioRouting *m_audioRouting = nullptr;
     HeadphonesSolo *m_headphonesSolo = nullptr;
+    InputMeterFeed *m_inputMeters = nullptr; // níveis por input, para o multiview e quem vier
     SampleRateController *m_sampleRate = nullptr;
     VideoSettingsController *m_videoSettings = nullptr;
     OnAirWatch *m_onAir = nullptr;

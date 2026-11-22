@@ -113,6 +113,8 @@ public:
 
     bool supportsThumbnails() const override { return true; }
     void setThumbnailKeys(const QList<int> &keys) override;
+    // Medidores por input: ligados em ObsEngineAudio.cpp (ObsInputMeters).
+    void setMeteredInputs(const QList<InputId> &inputs) override;
     // Conta-gotas: ligado em ObsEngineInputFrame.cpp (ObsInputFrame).
     bool supportsInputFrames() const override { return true; }
     void requestInputFrame(InputId input) override;
@@ -160,6 +162,7 @@ private:
     // Sinal dos inputs Stream e do rascunho: ligado em ObsEngineSignals.cpp.
     void publishSignals();
     void publishThumbnails();
+    void publishInputLevels();
 
     std::unique_ptr<Parts> m_obs;
     // Criado no primeiro teste. Depois de m_obs: sai antes do obs_shutdown. O deleter vem de
@@ -176,6 +179,7 @@ private:
     QTimer m_statsTimer;
     QTimer m_mediaTimer;
     QTimer m_thumbnailTimer;
+    QTimer m_meterTimer; // medidores por input, só com pedido
     QVariantAnimation m_blackFade;
 };
 

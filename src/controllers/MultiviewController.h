@@ -11,6 +11,7 @@
 namespace take {
 
 class InputModel;
+struct Input;
 class MultiviewModel;
 class SwitcherController;
 struct MultiviewCell;
@@ -70,6 +71,7 @@ private:
     void dropMissingInputs();
     void refresh();
     MultiviewCell cellFor(const OutputSource &source, int index) const;
+    void applyMeter(MultiviewCell &cell, const Input *input) const;
 
     const InputModel *m_inputs = nullptr;
     QPointer<const SwitcherController> m_switcher;

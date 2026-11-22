@@ -2,6 +2,7 @@
 
 #include "Engine.h"
 #include "SequenceCursor.h"
+#include "SimulatedInputMeters.h"
 #include "SimulatedPerformanceTest.h"
 #include "SimulatedSignals.h"
 
@@ -67,6 +68,7 @@ public:
     void clearDraftPreview() override;
     bool supportsDraftPreview() const override { return true; }
     void setThumbnailKeys(const QList<int> &keys) override;
+    void setMeteredInputs(const QList<InputId> &inputs) override { m_inputMeters.setInputs(inputs); }
     // Conta-gotas: um fundo verde de estúdio com uma silhueta, para escolher a cor sem a libobs.
     bool supportsInputFrames() const override { return true; }
     void requestInputFrame(InputId input) override;
@@ -108,6 +110,7 @@ private:
     QHash<InputId, SequenceCursor> m_sequences;
     SimulatedPerformanceTest *m_performanceTest = new SimulatedPerformanceTest(this);
     SimulatedSignals *m_signals = new SimulatedSignals(this);
+    SimulatedInputMeters m_inputMeters;
     QImage m_draftFrame; // nulo sem prévia
 };
 

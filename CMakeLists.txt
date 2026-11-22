@@ -82,6 +82,7 @@ qt_add_qml_module(takeui
         qml/StingerFields.qml
         qml/TransitionsPage.qml
         qml/InputTransitionField.qml
+        qml/AudioMeter.qml
         qml/AudioMixer.qml
         qml/ChannelStrip.qml
         qml/ChromaKeyPicker.qml
@@ -545,6 +546,8 @@ qt_add_qml_module(takeui
         src/engine/SimulatedDraftFrame.h
         src/engine/SimulatedEngine.cpp
         src/engine/SimulatedEngine.h
+        src/engine/SimulatedInputMeters.cpp
+        src/engine/SimulatedInputMeters.h
         src/engine/SimulatedSignals.cpp
         src/engine/SimulatedSignals.h
         src/engine/SimulatedPerformanceTest.cpp
@@ -665,6 +668,8 @@ qt_add_qml_module(takeui
         src/controllers/ExternalOutputController.h
         src/controllers/MultiviewController.cpp
         src/controllers/MultiviewController.h
+        src/controllers/MultiviewMeters.cpp
+        src/controllers/MultiviewMeters.h
         src/controllers/OutputSourceChoices.cpp
         src/controllers/OutputSourceChoices.h
         src/controllers/OutputHealth.cpp
@@ -682,6 +687,8 @@ qt_add_qml_module(takeui
         src/controllers/GroupsController.h
         src/controllers/InputsController.cpp
         src/controllers/InputsController.h
+        src/controllers/InputMeterFeed.cpp
+        src/controllers/InputMeterFeed.h
         src/controllers/InputSecrets.cpp
         src/controllers/InputSecrets.h
         src/controllers/InputSignalWatch.cpp
@@ -1147,6 +1154,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsImageFilters.cpp
         src/obs/ObsInputAudioTap.cpp
         src/obs/ObsInputFrame.cpp
+        src/obs/ObsInputMeters.cpp
         src/obs/ObsInputScenes.cpp
         src/obs/ObsIsoRecorder.cpp
         src/obs/ObsLayerStack.cpp

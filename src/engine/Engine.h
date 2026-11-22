@@ -114,6 +114,20 @@ struct OutputStats
     int stalledTargets = 0;
 };
 
+// Nível de áudio de um input: pico em dBFS (AudioVolume::MinDb a 0), depois do ganho e dos
+// filtros da aba Áudio. O mudo do input continua medindo (como os canais do mixer: a interface
+// esmaece); som calado por configuração ("Áudio da página" desligado) não conta.
+// hasAudio: o input tem agora alguma fonte com som.
+struct InputAudioLevel
+{
+    InputId input = NoInput;
+    double leftDb = AudioVolume::MinDb;
+    double rightDb = AudioVolume::MinDb;
+    bool hasAudio = false;
+
+    bool operator==(const InputAudioLevel &) const = default;
+};
+
 // Saídas externas que o próprio motor produz, sem janela do Take.
 enum class EngineOutputKind {
     Ndi,           // NDI na rede
@@ -497,6 +511,10 @@ public:
     virtual bool supportsThumbnails() const { return false; }
     virtual void setThumbnailKeys(const QList<int> &keys) { Q_UNUSED(keys) }
 
+    // Medidores por input: só os inputs pedidos são medidos (o resto não gasta nada) e chegam
+    // em lotes por inputAudioLevels. Lista vazia desliga. Ids desconhecidos são ignorados.
+    virtual void setMeteredInputs(const QList<InputId> &inputs) { Q_UNUSED(inputs) }
+
     // Conta-gotas do chroma key: um quadro do conteúdo do input SEM os filtros da aba Imagem
     // (cor e chroma), para o operador escolher a cor da chave na imagem crua (com o chroma
     // ligado, o verde já sumiu da miniatura). Só quando supportsInputFrames: cada pedido tem
@@ -547,6 +565,9 @@ signals:
     // fps, tempo de render e CPU medidos; GPU < 0 quando o motor não sabe medir.
     void statsUpdated(double fps, double renderMs, double cpuPercent, double gpuPercent);
     void audioLevels(int channel, double leftDb, double rightDb);
+    // Um lote com o nível de cada input pedido em setMeteredInputs, cerca de 20 vezes por
+    // segundo enquanto houver pedido (thread do Qt).
+    void inputAudioLevels(const QList<take::InputAudioLevel> &levels);
     void thumbnailReady(int key, const QImage &image);
     // Resposta de requestInputFrame (vazia se não deu).
     void inputFrameReady(int input, const QImage &image);

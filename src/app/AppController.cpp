@@ -23,6 +23,7 @@
 #include "InputFilterModel.h"
 #include "InputModel.h"
 #include "InputSecrets.h"
+#include "InputMeterFeed.h"
 #include "InputSignalWatch.h"
 #include "InputsController.h"
 #include "LanguageController.h"
@@ -33,6 +34,7 @@
 #include "MissingMediaController.h"
 #include "MultiCorderController.h"
 #include "MultiviewController.h"
+#include "MultiviewMeters.h"
 #include "OnAirWatch.h"
 #include "OutputHealth.h"
 #include "OverlayController.h"
@@ -329,6 +331,9 @@ void AppController::createAudio(Engine *engine)
     m_audioRouting = new AudioRouting(engine, m_audio, m_audioSettings, this);
     m_headphonesSolo = new HeadphonesSolo(engine, m_inputs, m_audioSettings, this);
     m_sampleRate = new SampleRateController(m_settings, engine->audioSampleRate(), this);
+    // Medidores por input (multiview); m_multiview já existe desde createExternalOutputs.
+    m_inputMeters = new InputMeterFeed(engine, m_inputs, this);
+    new MultiviewMeters({m_multiview, m_switcher, m_inputMeters, m_audio}, this);
 }
 
 // Configurações › Geral. Confirmar ao fechar usa o mesmo "algo no ar" que trava o formato.

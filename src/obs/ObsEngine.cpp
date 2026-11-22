@@ -69,6 +69,7 @@ ObsEngine::~ObsEngine()
     m_statsTimer.stop();
     m_mediaTimer.stop();
     m_thumbnailTimer.stop();
+    m_meterTimer.stop();
     m_blackFade.stop();
 }
 

@@ -79,6 +79,10 @@ public:
     // aqui dentro): SoloSuspended (ObsEngineParts.h) em volta de rebuild, update, remove,
     // setWebPage e setStreamAudio. Caminho novo que refaz fontes precisa do mesmo.
     obs_source_t *soloSource(InputId input) const;
+    // Fontes com som que o medidor do input mede (sem transferir posse): todas as do input
+    // (Lista: todos os itens), menos as caladas por configuração (página sem "Áudio da página",
+    // Stream sem áudio). O mudo do input não tira nenhuma: ele mede e a interface esmaece.
+    std::vector<obs_source_t *> meteredSources(InputId input) const;
     // "Repetir" do input Vídeo na própria fonte (ffmpeg_source "looping"): o update só desse
     // campo não reabre o arquivo, então o vídeo segue de onde está. Lista e Slides: nada (cada
     // item tem a própria fonte, sempre sem repetir; a repetição é do ObsSequencePlayer).

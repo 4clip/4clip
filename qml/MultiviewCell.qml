@@ -1,9 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Um quadro do multiview (delegate de App.multiview.cells): vídeo, borda de tally e faixa
-// com selo (PGM, PRV, NO AR, PRÓX) e nome. Com `nativeVideo`, a faixa fica embaixo do vídeo,
-// porque a janela nativa cobriria qualquer coisa desenhada por cima.
+// Um quadro do multiview (delegate de App.multiview.cells): vídeo, borda de tally, faixa
+// com selo (PGM, PRV, NO AR, PRÓX) e nome, e medidores de áudio L/R colados à direita. Com
+// `nativeVideo`, a faixa fica embaixo do vídeo e os medidores ao lado, porque a janela nativa
+// cobriria qualquer coisa desenhada por cima.
 Item {
     id: cell
 
@@ -14,6 +15,10 @@ Item {
     required property int inputNumber
     required property string name
     required property string tally
+    required property bool meter
+    required property bool muted
+    required property real levelLeft
+    required property real levelRight
 
     property bool nativeVideo: false
     property bool selectable: false
@@ -22,6 +27,7 @@ Item {
 
     readonly property int textSize: Math.round(Math.max(9, Math.min(14, height * 0.075)))
     readonly property int borderWidth: tally.length > 0 ? 2 : 1
+    readonly property int meterBarWidth: Math.max(3, Math.round(height * 0.02))
     readonly property string tag: sourceKind === "program" ? qsTr("PGM")
                                  : sourceKind === "preview" ? qsTr("PRV")
                                  : tally === "program" ? qsTr("NO AR")
@@ -51,6 +57,7 @@ Item {
         anchors.fill: parent
         anchors.margins: cell.borderWidth
         anchors.bottomMargin: cell.nativeVideo && strip.visible ? strip.height + cell.borderWidth : cell.borderWidth
+        anchors.rightMargin: cell.nativeVideo && meters.visible ? meters.width + cell.borderWidth : cell.borderWidth
         visible: cell.sourceKind !== "none"
         sourceKind: cell.sourceKind
         inputId: cell.inputId
@@ -98,6 +105,38 @@ Item {
                 font.family: Theme.sans
                 font.pixelSize: cell.textSize
                 elide: Text.ElideRight
+            }
+        }
+    }
+
+    Rectangle {
+        id: meters
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: strip.visible ? strip.top : parent.bottom
+        anchors.margins: cell.borderWidth
+        anchors.bottomMargin: strip.visible ? 0 : cell.borderWidth
+        width: meterRow.implicitWidth + 4
+        visible: cell.meter
+        color: Qt.alpha(Theme.videoBackdrop, 0.8)
+
+        Row {
+            id: meterRow
+            anchors.fill: parent
+            anchors.margins: 2
+            spacing: 1
+
+            AudioMeter {
+                width: cell.meterBarWidth
+                height: meterRow.height
+                levelDb: cell.levelLeft
+                dimmed: cell.muted
+            }
+            AudioMeter {
+                width: cell.meterBarWidth
+                height: meterRow.height
+                levelDb: cell.levelRight
+                dimmed: cell.muted
             }
         }
     }

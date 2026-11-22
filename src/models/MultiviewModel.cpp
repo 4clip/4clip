@@ -29,6 +29,10 @@ QVariant MultiviewModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || index.row() >= m_cells.size())
         return {};
+    if (role == LevelLeftRole)
+        return m_levels.at(index.row()).left;
+    if (role == LevelRightRole)
+        return m_levels.at(index.row()).right;
     return value(m_cells.at(index.row()), index.row(), role);
 }
 
@@ -46,6 +50,8 @@ QVariant MultiviewModel::value(const MultiviewCell &cell, int index, int role)
     case RowRole: return cell.rect.row;
     case ColumnSpanRole: return cell.rect.columnSpan;
     case RowSpanRole: return cell.rect.rowSpan;
+    case MeterRole: return cell.meter;
+    case MutedRole: return cell.muted;
     default: return {};
     }
 }
@@ -56,8 +62,17 @@ QHash<int, QByteArray> MultiviewModel::roleNames() const
         {NumberRole, "number"},       {SourceKeyRole, "sourceKey"},     {SourceKindRole, "sourceKind"},
         {InputIdRole, "inputId"},     {InputNumberRole, "inputNumber"}, {NameRole, "name"},
         {TallyRole, "tally"},         {ColumnRole, "column"},           {RowRole, "row"},
-        {ColumnSpanRole, "columnSpan"}, {RowSpanRole, "rowSpan"},
+        {ColumnSpanRole, "columnSpan"}, {RowSpanRole, "rowSpan"},     {MeterRole, "meter"},
+        {MutedRole, "muted"},         {LevelLeftRole, "levelLeft"},   {LevelRightRole, "levelRight"},
     };
+}
+
+QList<int> MultiviewModel::cellRoles()
+{
+    QList<int> roles;
+    for (int role = NumberRole; role <= MutedRole; ++role)
+        roles.append(role);
+    return roles;
 }
 
 void MultiviewModel::setCells(const QList<MultiviewCell> &cells)
@@ -65,10 +80,11 @@ void MultiviewModel::setCells(const QList<MultiviewCell> &cells)
     if (cells.size() != m_cells.size()) {
         beginResetModel();
         m_cells = cells;
+        m_levels = QList<Level>(cells.size());
         endResetModel();
         return;
     }
-    const QList<int> roles = roleNames().keys();
+    const QList<int> roles = cellRoles();
     for (int i = 0; i < cells.size(); ++i) {
         QList<int> changed;
         for (int role : roles) {
@@ -79,6 +95,17 @@ void MultiviewModel::setCells(const QList<MultiviewCell> &cells)
         if (!changed.isEmpty())
             emit dataChanged(index(i), index(i), changed);
     }
+}
+
+void MultiviewModel::setLevels(int row, double leftDb, double rightDb)
+{
+    if (row < 0 || row >= m_levels.size())
+        return;
+    const Level level{leftDb, rightDb};
+    if (m_levels.at(row) == level)
+        return;
+    m_levels[row] = level;
+    emit dataChanged(index(row), index(row), {LevelLeftRole, LevelRightRole});
 }
 
 } // namespace take

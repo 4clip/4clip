@@ -90,13 +90,11 @@ ColumnLayout {
                 hint: qsTr("Faixa com o nome em cada quadro")
                 checked: options.multiview.names
             }
-            // TODO(etapa 4): o motor ainda não mede o áudio de cada input separado.
             OptionRow {
                 option: "meters"
                 title: qsTr("Medidores de áudio")
-                hint: qsTr("Barrinhas de volume em cada quadro (em breve)")
+                hint: qsTr("Barrinhas de volume em cada quadro")
                 checked: options.multiview.meters
-                enabled: false
             }
         }
     }

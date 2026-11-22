@@ -200,6 +200,7 @@ public:
     bool supportsDraftPreview() const override { return draftPreview; }
     bool supportsThumbnails() const override { return thumbnails; }
     void setThumbnailKeys(const QList<int> &keys) override { thumbnailKeys.append(keys); }
+    void setMeteredInputs(const QList<InputId> &inputs) override { meteredInputs.append(inputs); }
     // Fica com o formato pedido, ou com o anterior se refuseVideoFormat (placa que não aceita).
     void setVideoFormat(const VideoFormat &format, const QList<Input> &inputs) override
     {
@@ -309,6 +310,7 @@ public:
     bool draftPreview = false; // true: finge produzir a prévia do "Adicionar input"
     bool thumbnails = false;   // true: finge produzir miniaturas (o teste emite thumbnailReady)
     QList<QList<int>> thumbnailKeys; // cada setThumbnailKeys, em ordem
+    QList<QList<InputId>> meteredInputs; // cada setMeteredInputs, em ordem (o teste emite inputAudioLevels)
     bool rawFrames = false;          // true: finge entregar quadros crus (conta-gotas)
     QList<InputId> inputFrameRequests;  // cada requestInputFrame, em ordem
     QList<QPair<VideoFormat, QList<Input>>> videoFormatCalls;

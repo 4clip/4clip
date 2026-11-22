@@ -50,9 +50,11 @@ MultiviewController::MultiviewController(const InputModel *inputs, const Switche
     connect(inputs, &InputModel::rowsRemoved, this, inputsGone);
     connect(inputs, &InputModel::rowsMoved, this, inputsChanged);
     connect(inputs, &InputModel::dataChanged, this,
-            [inputsChanged](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
+            [this, inputsChanged](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
                 if (OutputSourceChoices::affectsChoices(roles))
                     inputsChanged();
+                else if (roles.contains(InputModel::MutedRole) || roles.contains(InputModel::KindRole))
+                    refresh(); // medidor do quadro: esmaece no mudo, some num tipo sem som
             });
     connect(inputs, &InputModel::modelReset, this, inputsGone);
     refresh();
@@ -175,7 +177,19 @@ MultiviewCell MultiviewController::cellFor(const OutputSource &source, int index
     }
     if (m_settings.tally && m_switcher)
         cell.tally = tallyOf(cell.source, m_switcher->programId(), m_switcher->previewId());
+    applyMeter(cell, input);
     return cell;
+}
+
+// Medidor: Program sempre (o som que sai); Input e Preview pelo tipo do input (InputKind::hasAudio).
+// O mudo do input não tira o medidor, só esmaece.
+void MultiviewController::applyMeter(MultiviewCell &cell, const Input *input) const
+{
+    if (cell.source.kind == OutputSource::Kind::Preview && m_switcher)
+        input = m_inputs->find(m_switcher->previewId());
+    const bool sounds = cell.source.kind == OutputSource::Kind::Program || (input && InputKind::hasAudio(input->kind));
+    cell.meter = m_settings.meters && sounds;
+    cell.muted = cell.source.kind != OutputSource::Kind::Program && input && input->muted;
 }
 
 } // namespace take

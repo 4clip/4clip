@@ -86,6 +86,9 @@ take_add_test(tst_workspacecontroller)
 take_add_test(tst_outputrouting)
 take_add_test(tst_externaloutputcontroller)
 take_add_test(tst_multiviewcontroller)
+take_add_test(tst_multiviewmeters)
+take_add_test(tst_inputmeterfeed)
+take_add_test(tst_simulatedinputmeters)
 take_add_test(tst_audiovideosettings)
 take_add_test(tst_newinputaudio)
 take_add_test(tst_audiobuses)
@@ -246,6 +249,16 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obsaudio)
     add_test(NAME tst_obsaudio COMMAND tst_obsaudio)
     set_tests_properties(tst_obsaudio PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Medidores por input com a libobs de verdade: vídeo com som no program, título sem som.
+    qt_add_executable(tst_obsinputmeters MACOSX_BUNDLE tst_obsinputmeters.cpp)
+    target_link_libraries(tst_obsinputmeters PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsinputmeters)
+    target_compile_definitions(tst_obsinputmeters PRIVATE TAKE_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
+    take_bundle_libobs(tst_obsinputmeters)
+    add_test(NAME tst_obsinputmeters COMMAND tst_obsinputmeters)
+    set_tests_properties(tst_obsinputmeters PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Teste de desempenho com a libobs de verdade: um formato curto, mede e solta tudo.

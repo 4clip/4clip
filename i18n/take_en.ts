@@ -4910,7 +4910,7 @@
     </message>
     <message>
         <location filename="../qml/MultiviewOptions.qml" line="97"/>
-        <source>Barrinhas de volume em cada quadro (em breve)</source>
+        <source>Barrinhas de volume em cada quadro</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

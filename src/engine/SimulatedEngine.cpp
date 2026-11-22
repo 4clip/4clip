@@ -87,6 +87,7 @@ void SimulatedEngine::loadProject(const Project &project)
         m_meters.append({SilenceDb, SilenceDb, channel.muted});
     m_sequences.clear();
     m_signals->clear();
+    m_inputMeters.clear();
     for (const Input &input : project.inputs)
         track(input);
     qCInfo(lcEngine) << "Projeto carregado no motor simulado:" << project.name << project.inputs.size() << "inputs";
@@ -96,6 +97,7 @@ void SimulatedEngine::track(const Input &input)
 {
     trackSequence(input);
     m_signals->track(input.id, input);
+    m_inputMeters.track(input);
 }
 
 void SimulatedEngine::trackSequence(const Input &input)
@@ -203,6 +205,8 @@ void SimulatedEngine::tickAudio()
         meter.right += (randomBetween(-36.0, -4.0) - meter.right) * 0.35;
         emit audioLevels(channel, meter.left, meter.right);
     }
+    if (!m_inputMeters.isEmpty())
+        emit inputAudioLevels(m_inputMeters.tick());
 }
 
 bool SimulatedEngine::supportsEngineOutput(EngineOutputKind kind) const
@@ -228,6 +232,7 @@ void SimulatedEngine::removeInput(InputId input)
 {
     m_sequences.remove(input);
     m_signals->forget(input);
+    m_inputMeters.forget(input);
     if (!m_isoInputs.removeOne(input))
         return;
     emit isoRecordingFailed(input, tr("o input foi apagado"));

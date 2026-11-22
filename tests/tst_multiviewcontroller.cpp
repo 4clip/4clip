@@ -193,6 +193,96 @@ private slots:
         for (const QVariant &choice : multiview->sources())
             QVERIFY(choice.toMap().value(QStringLiteral("id")) != QStringLiteral("multiview"));
     }
+
+    void metersOffShowNoMeter()
+    {
+        QVERIFY(!multiview->meters());
+        for (int i = 0; i < multiview->cells()->rowCount(); ++i)
+            QVERIFY(!cell(i, MultiviewModel::MeterRole).toBool());
+    }
+
+    // Program sempre; Input e Preview pelo tipo do input (Título não tem som); vazio não.
+    void metersOnShowMeterOnlyWhereThereIsSound()
+    {
+        Input slides = *inputs->find(Slides);
+        slides.kind = InputKind::Title;
+        QVERIFY(inputs->replace(slides));
+        multiview->setOption(QStringLiteral("meters"), true);
+
+        QVERIFY(cell(0, MultiviewModel::MeterRole).toBool()); // preview: Coral (câmera)
+        QVERIFY(cell(1, MultiviewModel::MeterRole).toBool()); // program
+        QVERIFY(cell(2, MultiviewModel::MeterRole).toBool());
+        QVERIFY(cell(3, MultiviewModel::MeterRole).toBool());
+        QVERIFY(!cell(4, MultiviewModel::MeterRole).toBool()); // título
+        QVERIFY(!cell(8, MultiviewModel::MeterRole).toBool()); // vazio
+
+        switcher->selectPreview(Slides);
+        QVERIFY(!cell(0, MultiviewModel::MeterRole).toBool()); // preview segue o tipo do input
+    }
+
+    void mutingAnInputDimsItsCell()
+    {
+        multiview->setOption(QStringLiteral("meters"), true);
+        QSignalSpy sources(multiview, &MultiviewController::sourcesChanged);
+        inputs->toggleMute(Choir);
+        QVERIFY(cell(3, MultiviewModel::MutedRole).toBool());
+        QVERIFY(cell(0, MultiviewModel::MutedRole).toBool()); // Coral também no preview
+        QVERIFY(cell(3, MultiviewModel::MeterRole).toBool()); // mudo esmaece, não tira o medidor
+        QVERIFY(!cell(2, MultiviewModel::MutedRole).toBool());
+        QCOMPARE(sources.count(), 0);
+
+        inputs->toggleMute(Pulpit);
+        QVERIFY(!cell(1, MultiviewModel::MutedRole).toBool()); // o program não esmaece pelo input
+    }
+
+    void changingKindUpdatesTheMeter()
+    {
+        multiview->setOption(QStringLiteral("meters"), true);
+        Input pulpit = *inputs->find(Pulpit);
+        pulpit.kind = InputKind::Image;
+        QVERIFY(inputs->replace(pulpit));
+        QVERIFY(!cell(2, MultiviewModel::MeterRole).toBool());
+    }
+
+    void levelUpdateTouchesOnlyLevelRoles()
+    {
+        MultiviewModel *model = multiview->cells();
+        QSignalSpy changed(model, &QAbstractItemModel::dataChanged);
+        model->setLevels(2, -10.0, -12.0);
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(changed.first().at(2).value<QList<int>>(),
+                 (QList<int>{MultiviewModel::LevelLeftRole, MultiviewModel::LevelRightRole}));
+        QCOMPARE(cell(2, MultiviewModel::LevelLeftRole).toDouble(), -10.0);
+        QCOMPARE(cell(2, MultiviewModel::LevelRightRole).toDouble(), -12.0);
+
+        model->setLevels(2, -10.0, -12.0);
+        QCOMPARE(changed.count(), 1);
+    }
+
+    void levelsSurviveARefreshOfTheSameLayout()
+    {
+        multiview->cells()->setLevels(2, -10.0, -12.0);
+        switcher->cut();
+        QCOMPARE(cell(2, MultiviewModel::LevelLeftRole).toDouble(), -10.0);
+    }
+
+    void newLayoutResetsLevels()
+    {
+        multiview->cells()->setLevels(2, -10.0, -12.0);
+        multiview->setLayout(QStringLiteral("2x2"));
+        for (int i = 0; i < multiview->cells()->rowCount(); ++i) {
+            QCOMPARE(cell(i, MultiviewModel::LevelLeftRole).toDouble(), AudioVolume::MinDb);
+            QCOMPARE(cell(i, MultiviewModel::LevelRightRole).toDouble(), AudioVolume::MinDb);
+        }
+    }
+
+    void setLevelsIgnoresInvalidRow()
+    {
+        QSignalSpy changed(multiview->cells(), &QAbstractItemModel::dataChanged);
+        multiview->cells()->setLevels(-1, -10.0, -10.0);
+        multiview->cells()->setLevels(99, -10.0, -10.0);
+        QCOMPARE(changed.count(), 0);
+    }
 };
 
 QTEST_GUILESS_MAIN(TestMultiviewController)
