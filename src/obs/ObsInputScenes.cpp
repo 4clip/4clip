@@ -17,6 +17,7 @@
 #include <QSize>
 
 #include <utility>
+#include <vector>
 
 namespace take {
 
@@ -500,15 +501,24 @@ obs_sceneitem_t *ObsInputScenes::addLayer(obs_scene_t *scene, const ObsLayer &la
     return item;
 }
 
+// Junta os itens (com referência) e só remove depois de soltar a trava da cena: soltar um item
+// com textura (filtro de escala) entra no contexto gráfico, e a thread gráfica, que o segura ao
+// desenhar, espera a trava da cena. Remover dentro do obs_scene_enum_items travava as duas.
 void ObsInputScenes::removeAllItems(obs_scene_t *scene)
 {
+    std::vector<obs_sceneitem_t *> items;
     obs_scene_enum_items(
         scene,
-        [](obs_scene_t *, obs_sceneitem_t *item, void *) {
-            obs_sceneitem_remove(item);
+        [](obs_scene_t *, obs_sceneitem_t *item, void *param) {
+            obs_sceneitem_addref(item);
+            static_cast<std::vector<obs_sceneitem_t *> *>(param)->push_back(item);
             return true;
         },
-        nullptr);
+        &items);
+    for (obs_sceneitem_t *item : items) {
+        obs_sceneitem_remove(item);
+        obs_sceneitem_release(item);
+    }
 }
 
 } // namespace take

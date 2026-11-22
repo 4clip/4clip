@@ -131,12 +131,14 @@ Item {
                 height: meterRow.height
                 levelDb: cell.levelLeft
                 dimmed: cell.muted
+                trackColor: Theme.videoFrameBorder
             }
             AudioMeter {
                 width: cell.meterBarWidth
                 height: meterRow.height
                 levelDb: cell.levelRight
                 dimmed: cell.muted
+                trackColor: Theme.videoFrameBorder
             }
         }
     }

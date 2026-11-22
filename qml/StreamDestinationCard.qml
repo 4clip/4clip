@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Um destino de transmissão (Configurações › Transmissão). Cada mudança vai direto para

@@ -22,6 +22,8 @@ class TestObsPerformance : public QObject
 private:
     static constexpr int ShortSeconds = 2;
     static constexpr int FinishTimeoutMs = 20000;
+    static constexpr int ReloadRounds = 150;
+    static constexpr int ReloadPauseMs = 7;
 
     QTemporaryDir dir;
     std::unique_ptr<ObsEngine> engine;
@@ -160,6 +162,19 @@ private slots:
         QCOMPARE(finished.first().first().toBool(), false);
         QCOMPARE(format.size(), 0); // só avisa quando recusa: a troca valeu
         QCOMPARE(activeVideoEncoders(), 0);
+    }
+
+    // Regressão: refazer as cenas com o program sendo desenhado travava a libobs (o item com
+    // textura era solto dentro da trava da cena e esperava o contexto gráfico, e a thread gráfica,
+    // que segurava o contexto, esperava a trava da cena). Repete a troca para pegar o desenho.
+    void reloadingWhileTheProgramRendersDoesNotHang()
+    {
+        for (int round = 0; round < ReloadRounds; ++round) {
+            engine->loadProject(project({1280, 720, 30.0}));
+            engine->setProgramSource(1);
+            QTest::qWait(ReloadPauseMs);
+        }
+        QCOMPARE(programSize(), QSize(1280, 720));
     }
 };
 

@@ -903,57 +903,67 @@
 <context>
     <name>AudioBusRow</name>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="69"/>
+        <location filename="../qml/AudioBusRow.qml" line="74"/>
         <source>Bus %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="70"/>
+        <location filename="../qml/AudioBusRow.qml" line="75"/>
         <source>Nome do bus %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="79"/>
+        <location filename="../qml/AudioBusRow.qml" line="84"/>
         <source>Nenhuma (uso interno)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="80"/>
+        <location filename="../qml/AudioBusRow.qml" line="85"/>
         <source>Saída do bus %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="26"/>
+        <location filename="../qml/AudioBusRow.qml" line="31"/>
         <source>Sem uso no momento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="17"/>
+        <location filename="../qml/AudioBusRow.qml" line="18"/>
         <source>Desligado</source>
         <translation type="unfinished">Off</translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="21"/>
+        <location filename="../qml/AudioBusRow.qml" line="22"/>
         <source>1 canal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="21"/>
+        <location filename="../qml/AudioBusRow.qml" line="22"/>
         <source>%1 canais</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="23"/>
+        <location filename="../qml/AudioBusRow.qml" line="24"/>
         <source>fones</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="25"/>
+        <location filename="../qml/AudioBusRow.qml" line="26"/>
+        <source>transmissão</source>
+        <translation>stream</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioBusRow.qml" line="28"/>
+        <source>gravação</source>
+        <translation>recording</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioBusRow.qml" line="30"/>
         <source>saída física</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioBusRow.qml" line="97"/>
+        <location filename="../qml/AudioBusRow.qml" line="102"/>
         <source>Ativar bus %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -972,8 +982,8 @@
     </message>
     <message>
         <location filename="../qml/AudioBusesCard.qml" line="20"/>
-        <source>A libobs mistura até 6 saídas: o Master e 5 buses. A transmissão e a gravação usam o Master; um bus toca na saída física escolhida ou nos fones.</source>
-        <translation type="unfinished"></translation>
+        <source>A libobs mistura até 6 saídas: o Master e 5 buses. A transmissão e a gravação usam o Master, a menos que você escolha outro bus nelas; um bus toca na saída física escolhida ou nos fones.</source>
+        <translation>libobs mixes up to 6 outputs: the Master and 5 buses. The stream and the recording use the Master unless you pick another bus for them; a bus plays on the chosen physical output or on the headphones.</translation>
     </message>
     <message>
         <location filename="../qml/AudioBusesCard.qml" line="54"/>
@@ -1004,89 +1014,78 @@
 <context>
     <name>AudioDevicesCard</name>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="50"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="41"/>
         <source>Nenhuma (só transmissão e gravação)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="17"/>
         <source>Master</source>
-        <translation type="unfinished">Master</translation>
+        <translation type="obsolete">Master</translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="19"/>
-        <source>Bus %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="20"/>
-        <source>Bus %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="24"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="15"/>
         <source>Dispositivos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="39"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="30"/>
         <source>Onde você ouve os canais do mixer na técnica. O som continua indo para a transmissão e a gravação.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="42"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="33"/>
         <source>Mesmo dispositivo dos fones: o monitoramento fica desligado e você ouve o que os fones ouvem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="60"/>
-        <location filename="../qml/AudioDevicesCard.qml" line="68"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="51"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="59"/>
         <source>Saída dos fones</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="61"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="52"/>
         <source>Um dispositivo para ouvir o Master ou um bus ativo, separado do monitoramento.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="67"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="58"/>
         <source>Nenhuma</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="78"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="67"/>
         <source>O que ouvir nos fones</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="89"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="78"/>
         <source>48 kHz é o padrão de vídeo. Use o mesmo da mesa de som. Vale para este computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="90"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="79"/>
         <source>Vale ao reabrir o Take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="38"/>
-        <location filename="../qml/AudioDevicesCard.qml" line="51"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="29"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="42"/>
         <source>Saída de monitoramento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="88"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="77"/>
         <source>Taxa de amostragem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="99"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="88"/>
         <source>44,1 kHz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioDevicesCard.qml" line="106"/>
+        <location filename="../qml/AudioDevicesCard.qml" line="95"/>
         <source>48 kHz</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1109,75 +1108,93 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="41"/>
+        <location filename="../qml/AudioMasterCard.qml" line="40"/>
         <source>Limiter no Master</source>
-        <translation type="unfinished"></translation>
+        <translation>Limiter on the Master</translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="42"/>
+        <location filename="../qml/AudioMasterCard.qml" line="41"/>
         <source>Protege a transmissão contra picos e distorção</source>
-        <translation type="unfinished"></translation>
+        <translation>Protects the stream against peaks and distortion</translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="49"/>
+        <location filename="../qml/AudioMasterCard.qml" line="48"/>
         <source>Mutar microfone das câmeras novas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="50"/>
+        <location filename="../qml/AudioMasterCard.qml" line="49"/>
         <source>A maioria das igrejas usa o som da mesa, não da câmera</source>
         <translation>Most churches use the sound desk audio, not the camera</translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="58"/>
+        <location filename="../qml/AudioMasterCard.qml" line="57"/>
         <source>Canais do mixer em mono</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="59"/>
+        <location filename="../qml/AudioMasterCard.qml" line="58"/>
         <source>Útil se a mesa manda só um lado do estéreo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="72"/>
+        <location filename="../qml/AudioMasterCard.qml" line="71"/>
         <source>Volume de referência (nível alvo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="73"/>
+        <location filename="../qml/AudioMasterCard.qml" line="72"/>
         <source>Os medidores ficam amarelos acima deste nível. -18 dBFS é o padrão de broadcast.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="74"/>
+        <location filename="../qml/AudioMasterCard.qml" line="73"/>
         <location filename="../qml/AudioMasterCard.qml" line="95"/>
         <source>%1 dBFS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="82"/>
+        <location filename="../qml/AudioMasterCard.qml" line="81"/>
         <source>Atraso de sincronia do mixer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="83"/>
+        <location filename="../qml/AudioMasterCard.qml" line="82"/>
         <source>Atrasa o som da mesa e dos microfones para acompanhar a imagem das câmeras.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioMasterCard.qml" line="84"/>
+        <location filename="../qml/AudioMasterCard.qml" line="83"/>
         <source>%1 ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/AudioMasterCard.qml" line="93"/>
         <source>Teto do limiter</source>
-        <translation type="unfinished"></translation>
+        <translation>Limiter ceiling</translation>
     </message>
     <message>
         <location filename="../qml/AudioMasterCard.qml" line="94"/>
         <source>Nenhum som do Master passa deste nível. Evita estouro quando a música fica forte.</source>
-        <translation type="unfinished"></translation>
+        <translation>No Master sound goes above this level. Prevents clipping when the music gets loud.</translation>
+    </message>
+</context>
+<context>
+    <name>AudioMixCombo</name>
+    <message>
+        <location filename="../qml/AudioMixCombo.qml" line="17"/>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioMixCombo.qml" line="19"/>
+        <source>Bus %1 · %2</source>
+        <translation>Bus %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioMixCombo.qml" line="20"/>
+        <source>Bus %1</source>
+        <translation>Bus %1</translation>
     </message>
 </context>
 <context>
@@ -1264,8 +1281,8 @@
     </message>
     <message>
         <location filename="../qml/AudioSettingsPage.qml" line="20"/>
-        <source>Para onde o som sai e quais canais do mixer vão para cada bus. A transmissão e a gravação usam sempre o Master.</source>
-        <translation type="unfinished"></translation>
+        <source>Para onde o som sai e quais canais do mixer vão para cada bus. O Master é o que vai para a transmissão e a gravação, a menos que você escolha outro bus.</source>
+        <translation>Where the sound goes and which mixer channels go to each bus. The Master is what goes to the stream and the recording, unless you pick another bus.</translation>
     </message>
     <message>
         <location filename="../qml/AudioSettingsPage.qml" line="47"/>
@@ -1276,89 +1293,112 @@
 <context>
     <name>AudioTab</name>
     <message>
-        <location filename="../qml/AudioTab.qml" line="29"/>
+        <location filename="../qml/AudioTab.qml" line="34"/>
         <source>Este input não tem áudio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="38"/>
+        <location filename="../qml/AudioTab.qml" line="43"/>
         <source>Ganho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="39"/>
+        <location filename="../qml/AudioTab.qml" line="44"/>
+        <location filename="../qml/AudioTab.qml" line="130"/>
+        <location filename="../qml/AudioTab.qml" line="136"/>
+        <location filename="../qml/AudioTab.qml" line="142"/>
         <source>%1 dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="49"/>
+        <location filename="../qml/AudioTab.qml" line="54"/>
         <source>Atraso (sincronia com vídeo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="50"/>
+        <location filename="../qml/AudioTab.qml" line="55"/>
         <source>%1 ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="61"/>
+        <location filename="../qml/AudioTab.qml" line="66"/>
         <source>Enviar para</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="62"/>
+        <location filename="../qml/AudioTab.qml" line="67"/>
         <source>Saídas de áudio que recebem este input: M é o master; A, B e C são os buses auxiliares.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="80"/>
+        <location filename="../qml/AudioTab.qml" line="85"/>
         <source>Enviar para o bus %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="89"/>
+        <location filename="../qml/AudioTab.qml" line="94"/>
         <source>Efeitos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="93"/>
+        <location filename="../qml/AudioTab.qml" line="98"/>
         <source>Noise gate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="94"/>
+        <location filename="../qml/AudioTab.qml" line="99"/>
         <source>Corta ruído abaixo de -45 dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="101"/>
+        <location filename="../qml/AudioTab.qml" line="106"/>
         <source>Compressor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="102"/>
+        <location filename="../qml/AudioTab.qml" line="107"/>
         <source>Razão 3:1, limiar -18 dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="110"/>
+        <location filename="../qml/AudioTab.qml" line="114"/>
         <source>Equalizador</source>
-        <translation type="unfinished"></translation>
+        <translation>Equalizer</translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="111"/>
-        <source>10 bandas</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/AudioTab.qml" line="116"/>
+        <source>3 bandas: graves, médios e agudos</source>
+        <translation>3 bands: low, mid and high</translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="118"/>
+        <location filename="../qml/AudioTab.qml" line="129"/>
+        <source>Graves</source>
+        <translation>Low</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="135"/>
+        <source>Médios</source>
+        <translation>Mid</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="141"/>
+        <source>Agudos</source>
+        <translation>High</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="152"/>
+        <source>Escolha a saída dos fones em Configurações › Áudio.</source>
+        <translation>Choose the headphones output in Settings › Audio.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioTab.qml" line="150"/>
         <source>Solo nos fones</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo on headphones</translation>
     </message>
     <message>
-        <location filename="../qml/AudioTab.qml" line="119"/>
+        <location filename="../qml/AudioTab.qml" line="151"/>
         <source>Ouvir só este input</source>
-        <translation type="unfinished"></translation>
+        <translation>Listen to this input only</translation>
     </message>
 </context>
 <context>
@@ -1801,22 +1841,22 @@
 <context>
     <name>ChannelStrip</name>
     <message>
-        <location filename="../qml/ChannelStrip.qml" line="106"/>
+        <location filename="../qml/ChannelStrip.qml" line="65"/>
         <source>Volume de %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ChannelStrip.qml" line="118"/>
+        <location filename="../qml/ChannelStrip.qml" line="77"/>
         <source>M</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ChannelStrip.qml" line="122"/>
+        <location filename="../qml/ChannelStrip.qml" line="81"/>
         <source>Tirar mudo de %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/ChannelStrip.qml" line="122"/>
+        <location filename="../qml/ChannelStrip.qml" line="81"/>
         <source>Mutar %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4775,47 +4815,47 @@
 <context>
     <name>MultiviewCell</name>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="25"/>
+        <location filename="../qml/MultiviewCell.qml" line="31"/>
         <source>PGM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="26"/>
+        <location filename="../qml/MultiviewCell.qml" line="32"/>
         <source>PRV</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="27"/>
+        <location filename="../qml/MultiviewCell.qml" line="33"/>
         <source>NO AR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="28"/>
+        <location filename="../qml/MultiviewCell.qml" line="34"/>
         <source>PRÓX</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="30"/>
+        <location filename="../qml/MultiviewCell.qml" line="36"/>
         <source>%1 · %2</source>
         <translation type="unfinished">%1 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="31"/>
+        <location filename="../qml/MultiviewCell.qml" line="37"/>
         <source>Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="32"/>
+        <location filename="../qml/MultiviewCell.qml" line="38"/>
         <source>Preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="32"/>
+        <location filename="../qml/MultiviewCell.qml" line="38"/>
         <source>Vazio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewCell.qml" line="36"/>
+        <location filename="../qml/MultiviewCell.qml" line="42"/>
         <source>Quadro %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4904,14 +4944,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewOptions.qml" line="96"/>
+        <location filename="../qml/MultiviewOptions.qml" line="95"/>
         <source>Medidores de áudio</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio meters</translation>
     </message>
     <message>
-        <location filename="../qml/MultiviewOptions.qml" line="97"/>
+        <location filename="../qml/MultiviewOptions.qml" line="96"/>
         <source>Barrinhas de volume em cada quadro</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume bars on each tile</translation>
     </message>
 </context>
 <context>
@@ -7498,37 +7538,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingIsoCard.qml" line="63"/>
-        <source>Este preset não tem inputs com imagem para gravar em separado.</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/RecordingIsoCard.qml" line="64"/>
+        <source>Este preset não tem inputs para gravar em separado.</source>
+        <translation>This preset has no inputs to record separately.</translation>
     </message>
     <message>
-        <location filename="../qml/RecordingIsoCard.qml" line="82"/>
+        <location filename="../qml/RecordingIsoCard.qml" line="83"/>
         <source>Nenhum input gravado em separado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingIsoCard.qml" line="83"/>
+        <location filename="../qml/RecordingIsoCard.qml" line="84"/>
         <source>1 input gravado em separado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingIsoCard.qml" line="84"/>
+        <location filename="../qml/RecordingIsoCard.qml" line="85"/>
         <source>%1 inputs gravados em separado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingIsoCard.qml" line="91"/>
+        <location filename="../qml/RecordingIsoCard.qml" line="92"/>
         <source>%1 GB/h</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingIsoCard.qml" line="104"/>
+        <location filename="../qml/RecordingIsoCard.qml" line="105"/>
         <source>Iniciar MultiCorder junto com a gravação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingIsoCard.qml" line="105"/>
+        <location filename="../qml/RecordingIsoCard.qml" line="106"/>
         <source>Um clique em REC grava program e ISOs ao mesmo tempo</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7536,12 +7576,17 @@
 <context>
     <name>RecordingIsoRow</name>
     <message>
-        <location filename="../qml/RecordingIsoRow.qml" line="71"/>
+        <location filename="../qml/RecordingIsoRow.qml" line="16"/>
+        <source>Só áudio · WAV %1 kHz %2 bits</source>
+        <translation>Audio only · WAV %1 kHz %2 bits</translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingIsoRow.qml" line="78"/>
         <source>%1 GB/h</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/RecordingIsoRow.qml" line="80"/>
+        <location filename="../qml/RecordingIsoRow.qml" line="87"/>
         <source>Gravar %1 em arquivo separado</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7622,6 +7667,26 @@
         <location filename="../qml/RecordingPage.qml" line="90"/>
         <source>MOV</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="101"/>
+        <source>Mixagem do áudio</source>
+        <translation>Audio mix</translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="102"/>
+        <source>O Master leva tudo. Um bus leva só os canais do mixer enviados a ele; o som de vídeos, páginas e vinhetas fica só no Master. Vale para o program, o MultiCorder e o replay.</source>
+        <translation>The Master carries everything. A bus carries only the mixer channels sent to it; the sound of videos, pages and stingers stays on the Master only. Applies to the program, the MultiCorder and the replay.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="104"/>
+        <source>O bus escolhido está desligado: vai o Master.</source>
+        <translation>The chosen bus is off: the Master is used.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RecordingPage.qml" line="110"/>
+        <source>Mixagem do áudio da gravação</source>
+        <translation>Recording audio mix</translation>
     </message>
 </context>
 <context>
@@ -8849,124 +8914,151 @@
 <context>
     <name>StreamDestinationCard</name>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="45"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="44"/>
         <source>Destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="64"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="63"/>
         <source>Ligado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="64"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="63"/>
         <source>Desligado</source>
         <translation type="unfinished">Off</translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="78"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="77"/>
         <source>Remover destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="97"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="96"/>
         <source>Serviço</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="100"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="99"/>
         <source>YouTube</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="101"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="100"/>
         <source>Facebook Live (RTMPS)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="102"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="101"/>
         <source>RTMP personalizado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="104"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="103"/>
         <source>Serviço do destino %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="111"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="110"/>
         <source>URL do servidor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="112"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="111"/>
         <source>Começa com rtmp:// ou rtmps://. O site da sua plataforma informa.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="113"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="112"/>
         <source>Fixa para este serviço.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="153"/>
-        <source>Encoder de vídeo</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="156"/>
-        <source>Hardware · Apple VideoToolbox (recomendado)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="157"/>
-        <source>Software · x264 (usa mais CPU)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="159"/>
-        <source>Encoder do destino %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="166"/>
         <source>Áudio</source>
-        <translation type="unfinished">Audio</translation>
+        <translation type="obsolete">Audio</translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="169"/>
-        <source>AAC · 128 kbps</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="170"/>
-        <source>AAC · 160 kbps (padrão)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="171"/>
-        <source>AAC · 256 kbps (louvor com banda)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="173"/>
-        <source>Áudio do destino %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="193"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="165"/>
         <source>Pronto para transmitir.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="216"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="188"/>
         <source>Testar conexão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/StreamDestinationCard.qml" line="218"/>
+        <location filename="../qml/StreamDestinationCard.qml" line="190"/>
         <source>Testar a conexão do destino %1</source>
         <translation>Test the connection of destination %1</translation>
+    </message>
+</context>
+<context>
+    <name>StreamEncodingFields</name>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="23"/>
+        <source>Encoder de vídeo</source>
+        <translation>Video encoder</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="26"/>
+        <source>Hardware · Apple VideoToolbox (recomendado)</source>
+        <translation>Hardware · Apple VideoToolbox (recommended)</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="27"/>
+        <source>Software · x264 (usa mais CPU)</source>
+        <translation>Software · x264 (uses more CPU)</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="29"/>
+        <source>Encoder do destino %1</source>
+        <translation>Encoder for destination %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="36"/>
+        <source>Áudio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="39"/>
+        <source>AAC · 128 kbps</source>
+        <translation>AAC · 128 kbps</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="40"/>
+        <source>AAC · 160 kbps (padrão)</source>
+        <translation>AAC · 160 kbps (default)</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="41"/>
+        <source>AAC · 256 kbps (louvor com banda)</source>
+        <translation>AAC · 256 kbps (worship with a band)</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="43"/>
+        <source>Áudio do destino %1</source>
+        <translation>Audio for destination %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="50"/>
+        <source>Mixagem do áudio</source>
+        <translation>Audio mix</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="51"/>
+        <source>O Master leva tudo. Um bus leva só os canais do mixer enviados a ele; o som de vídeos, páginas e vinhetas fica só no Master.</source>
+        <translation>The Master carries everything. A bus carries only the mixer channels sent to it; the sound of videos, pages and stingers stays on the Master only.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="52"/>
+        <source>O bus escolhido está desligado: vai o Master.</source>
+        <translation>The chosen bus is off: the Master is used.</translation>
+    </message>
+    <message>
+        <location filename="../qml/StreamEncodingFields.qml" line="58"/>
+        <source>Mixagem do áudio do destino %1</source>
+        <translation>Audio mix for destination %1</translation>
     </message>
 </context>
 <context>
@@ -10626,6 +10718,26 @@
         <location filename="../qml/VideoView.qml" line="116"/>
         <source>Sem input</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WavWriter</name>
+    <message>
+        <location filename="../src/media/WavWriter.cpp" line="69"/>
+        <source>não foi possível criar o arquivo (%1)</source>
+        <translation>could not create the file (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/media/WavWriter.cpp" line="104"/>
+        <location filename="../src/media/WavWriter.cpp" line="122"/>
+        <source>o WAV chegou ao limite de 4 GB</source>
+        <translation>the WAV reached the 4 GB limit</translation>
+    </message>
+    <message>
+        <location filename="../src/media/WavWriter.cpp" line="138"/>
+        <location filename="../src/media/WavWriter.cpp" line="153"/>
+        <source>não foi possível gravar no disco (%1)</source>
+        <translation>could not write to disk (%1)</translation>
     </message>
 </context>
 <context>
@@ -12325,6 +12437,19 @@
     </message>
 </context>
 <context>
+    <name>take::BusOutputUse</name>
+    <message>
+        <location filename="../src/controllers/BusOutputUse.cpp" line="29"/>
+        <source>O bus %1 leva o som da transmissão no ar. Pare a transmissão antes de desligá-lo.</source>
+        <translation>Bus %1 carries the sound of the live stream. Stop the stream before turning it off.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/BusOutputUse.cpp" line="31"/>
+        <source>O bus %1 leva o som da gravação no ar. Pare a gravação, o MultiCorder e o replay antes de desligá-lo.</source>
+        <translation>Bus %1 carries the sound of the running recording. Stop the recording, the MultiCorder and the replay before turning it off.</translation>
+    </message>
+</context>
+<context>
     <name>take::CloudSettingsController</name>
     <message>
         <location filename="../src/cloud/CloudSettingsController.cpp" line="154"/>
@@ -12376,12 +12501,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="415"/>
+        <location filename="../src/engine/Engine.h" line="439"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="428"/>
+        <location filename="../src/engine/Engine.h" line="452"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12554,17 +12679,17 @@
 <context>
     <name>take::MultiCorderController</name>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="146"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="157"/>
         <source>Nenhum input marcado para o MultiCorder. Marque os inputs em Configurações › Gravação.</source>
         <translation>No input is marked for MultiCorder. Mark the inputs in Settings › Recording.</translation>
     </message>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="243"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="257"/>
         <source>um input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/MultiCorderController.cpp" line="244"/>
+        <location filename="../src/controllers/MultiCorderController.cpp" line="258"/>
         <source>MultiCorder: %1 não está gravando (%2).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12722,12 +12847,12 @@
 <context>
     <name>take::RecordingController</name>
     <message>
-        <location filename="../src/controllers/RecordingController.cpp" line="141"/>
+        <location filename="../src/controllers/RecordingController.cpp" line="156"/>
         <source>Não foi possível abrir a pasta %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/RecordingController.cpp" line="185"/>
+        <location filename="../src/controllers/RecordingController.cpp" line="201"/>
         <source>Não foi possível gravar na pasta %1. Escolha outra em Configurações › Gravação.</source>
         <translation>Could not record to the folder %1. Choose another one in Settings › Recording.</translation>
     </message>
@@ -12900,37 +13025,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="130"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="132"/>
         <source>Câmera simulada 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="131"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="133"/>
         <source>Câmera simulada 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="133"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="135"/>
         <source>Tela simulada (1920×1080)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="141"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="143"/>
         <source>Alto-falantes simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="142"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="144"/>
         <source>Fones simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="233"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="238"/>
         <source>o input foi apagado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="298"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="303"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12986,27 +13111,27 @@
 <context>
     <name>take::StreamingController</name>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="124"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="133"/>
         <source>%1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="130"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="139"/>
         <source>Nenhum destino de transmissão ligado. Ligue um em Configurações › Transmissão.</source>
         <translation>No streaming destination is on. Turn one on in Settings › Streaming.</translation>
     </message>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="146"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="155"/>
         <source>YouTube</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="147"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="156"/>
         <source>Facebook Live</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/StreamingController.cpp" line="148"/>
+        <location filename="../src/controllers/StreamingController.cpp" line="157"/>
         <source>RTMP personalizado</source>
         <translation type="unfinished"></translation>
     </message>

@@ -8,13 +8,15 @@ Rectangle {
 
     property real levelDb: -60
     property bool dimmed: false
+    // Fundo do trilho. Sobre o vídeo (multiview) o fundo fica escuro nos dois temas.
+    property color trackColor: Theme.field
     readonly property real ratio: Math.max(0, Math.min(1, (levelDb + 60) / 60))
     // Amarelo acima do nível de referência (Configurações › Áudio), na escala de -60 a 0 dB.
     readonly property real referenceStop: Math.min(0.99, Math.max(0.06, -App.audioSettings.referenceDb / 60))
 
     implicitWidth: 5
     radius: 1
-    color: Theme.field
+    color: meter.trackColor
     Accessible.ignored: true
 
     Item {

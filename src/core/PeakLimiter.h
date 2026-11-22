@@ -11,8 +11,8 @@ namespace take {
 // o som passa por uma linha de atraso e o ganho começa a descer antes do pico chegar; depois
 // volta a 0 dB com liberação exponencial de ReleaseMs.
 //
-// A linha de atraso fica sempre no caminho, mesmo desligado (com ganho que volta a 1): ligar e
-// desligar não dá estalo nem pulo de tempo. Domínio puro, sem Qt nem libobs; process não aloca
+// A linha de atraso e a análise ficam sempre no caminho, mesmo desligado: ligar e desligar só
+// passa de um ganho ao outro numa rampa de lookaheadFrames(), sem estalo nem pulo de tempo. Domínio puro, sem Qt nem libobs; process não aloca
 // nem trava. Não é thread-safe: use sempre da mesma thread (a do áudio).
 class PeakLimiter
 {
@@ -62,6 +62,7 @@ private:
 
     double requestedGain(float left, float right) const;
     double smoothedGain(double requested);
+    double appliedGain(double limiterGain);
     void delay(float &left, float &right);
 
     int m_lookahead;
@@ -69,6 +70,8 @@ private:
     double m_ceilingDb = DefaultCeilingDb;
     double m_ceiling;
     bool m_enabled = false;
+    double m_mix = 0.0; // 0 desligado, 1 ligado; anda em rampa até m_enabled
+    double m_mixStep;
 
     SlidingMinimum m_minimum;
     double m_envelope = 1.0;

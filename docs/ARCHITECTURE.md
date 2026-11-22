@@ -412,7 +412,8 @@ referência só muda os medidores do mixer.
     descartado quando chega (dívida), e nunca descarta blocos guardados (adiantaria o som).
     `ObsMasterBus::logProblems` avisa no log (timer de estatísticas) blocos de silêncio ou
     descartados. Custa uma thread e ~43 ms + 2 ms de atraso de relógio, sem desalinhar.
-  - A linha de atraso do limiter fica sempre no caminho: ligar e desligar não dá estalo nem pulo.
+  - A linha de atraso e a análise do limiter ficam sempre no caminho; ligar e desligar só passa de
+    um ganho ao outro numa rampa de 2 ms (a antecipação), sem estalo nem pulo de tempo.
     Teto em pico de amostra (não true-peak): o AAC pode passar um pouco; -1 dBFS dá margem.
   - Ordem: `ObsEngine::Parts::masterBus` nasce logo depois do runtime e sai depois de tudo o que
     se liga a ele (fones, encoders, saídas, loudness) e antes do `obs_shutdown`. A libobs não
