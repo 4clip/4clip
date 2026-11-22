@@ -15,6 +15,13 @@ namespace {
 
 constexpr int TickMs = 1000;
 
+RecordingSettings::FileNaming isoNaming(const QString &preset, const Input &input, IsoContent content)
+{
+    if (content == IsoContent::AudioOnly)
+        return RecordingSettings::FileNaming::isoAudio(preset, input.name);
+    return RecordingSettings::FileNaming::iso(preset, input.name);
+}
+
 } // namespace
 
 MultiCorderController::MultiCorderController(Parts parts, QObject *parent)
@@ -32,6 +39,7 @@ MultiCorderController::MultiCorderController(Parts parts, QObject *parent)
     connect(m_recording, &RecordingController::changed, this, &MultiCorderController::recordingSettingsChanged);
     m_marks = m_recording->settings().multiCorder.isoInputs;
     watchInputs();
+    pushAudioOnly();
     m_clock.setInterval(TickMs);
     connect(&m_clock, &QTimer::timeout, this, &MultiCorderController::tick);
 }
@@ -41,22 +49,32 @@ void MultiCorderController::watchInputs()
     // Input apagado sai da lista (o id pode ser reaproveitado por outro input).
     connect(m_inputs, &QAbstractItemModel::rowsRemoved, this, &MultiCorderController::inputsRemoved);
     connect(m_inputs, &QAbstractItemModel::modelReset, this, &MultiCorderController::inputsReplaced);
-    connect(m_inputs, &QAbstractItemModel::rowsInserted, this, &MultiCorderController::inputsChanged);
+    connect(m_inputs, &QAbstractItemModel::rowsInserted, this, [this] {
+        pushAudioOnly();
+        emit inputsChanged();
+    });
     connect(m_inputs, &QAbstractItemModel::rowsMoved, this, &MultiCorderController::inputsChanged);
     connect(m_inputs, &QAbstractItemModel::dataChanged, this,
             [this](const QModelIndex &, const QModelIndex &, const QList<int> &roles) { inputsEdited(roles); });
 }
 
-// Nome e detalhe aparecem na lista; o arquivo (SettingsRole) decide se o input ainda tem imagem.
+// Nome e detalhe aparecem na lista; o arquivo (SettingsRole) decide se o input é só de áudio
+// (grava WAV). A marca continua: só muda o arquivo e a estimativa.
 void MultiCorderController::inputsEdited(const QList<int> &roles)
 {
     static const QList<int> shown{InputModel::NameRole, InputModel::DetailRole, InputModel::SettingsRole};
     const bool all = roles.isEmpty();
     if (!all && std::none_of(roles.cbegin(), roles.cend(), [](int role) { return shown.contains(role); }))
         return;
-    if ((all || roles.contains(InputModel::SettingsRole)) && pruneMarks())
-        return; // a lista já foi avisada pela mudança das marcas
+    if (all || roles.contains(InputModel::SettingsRole))
+        pushAudioOnly();
     emit inputsChanged();
+}
+
+// As estimativas de disco do RecordingController contam o WAV dos inputs só de áudio.
+void MultiCorderController::pushAudioOnly()
+{
+    m_recording->setAudioOnlyInputs(MultiCorderSettings::audioOnlyIds(m_inputs->inputs()));
 }
 
 QString MultiCorderController::time() const
@@ -71,14 +89,13 @@ QVariantList MultiCorderController::inputs() const
     const QList<Input> &all = m_inputs->inputs();
     for (int row = 0; row < all.size(); ++row) {
         const Input &input = all.at(row);
-        if (!MultiCorderSettings::canRecord(input))
-            continue;
         list.append(QVariantMap{
             {QStringLiteral("id"), input.id},
             {QStringLiteral("number"), row + 1},
             {QStringLiteral("name"), input.name},
             {QStringLiteral("detail"), input.detail},
             {QStringLiteral("marked"), marked.contains(input.id)},
+            {QStringLiteral("audioOnly"), MultiCorderSettings::contentOf(input) == IsoContent::AudioOnly},
         });
     }
     return list;
@@ -87,7 +104,7 @@ QVariantList MultiCorderController::inputs() const
 QList<InputId> MultiCorderController::markedInputs() const
 {
     QList<InputId> marked = m_recording->settings().multiCorder.isoInputs;
-    marked.removeIf([this](InputId id) { return !canRecord(id); });
+    marked.removeIf([this](InputId id) { return !m_inputs->contains(id); });
     return marked;
 }
 
@@ -104,7 +121,7 @@ void MultiCorderController::recordingSettingsChanged()
     emit inputsChanged();
 }
 
-// Tira das marcas os inputs apagados e os que não gravam mais. true se mudou alguma.
+// Tira das marcas os inputs apagados. true se mudou alguma.
 bool MultiCorderController::pruneMarks()
 {
     MultiCorderSettings settings = m_recording->settings().multiCorder;
@@ -113,12 +130,6 @@ bool MultiCorderController::pruneMarks()
         return false;
     m_recording->setMultiCorder(settings);
     return true;
-}
-
-bool MultiCorderController::canRecord(InputId id) const
-{
-    const Input *input = m_inputs->find(id);
-    return input && MultiCorderSettings::canRecord(*input);
 }
 
 void MultiCorderController::toggle()
@@ -163,18 +174,21 @@ void MultiCorderController::begin()
 }
 
 // Dois inputs com o mesmo nome (ou iguais depois da limpeza: "Câmera 1/2" e "Câmera 1 2") não
-// dividem o arquivo: os caminhos desta partida contam como ocupados.
+// dividem o arquivo: os caminhos desta partida contam como ocupados. Input só de áudio grava WAV
+// (a extensão já separa do MP4/MOV de um input de mesmo nome).
 QList<IsoTarget> MultiCorderController::targets(const QList<InputId> &marked, QString *error) const
 {
     QList<IsoTarget> files;
     QSet<QString> reserved;
     for (InputId id : marked) {
-        const auto naming = RecordingSettings::FileNaming::iso(m_recording->presetName(), m_inputs->find(id)->name);
+        const Input &input = *m_inputs->find(id);
+        const IsoContent content = MultiCorderSettings::contentOf(input);
+        const auto naming = isoNaming(m_recording->presetName(), input, content);
         const QString path = m_recording->filePath(naming, error, reserved);
         if (path.isEmpty())
             return {};
         reserved.insert(path);
-        files.append({id, path});
+        files.append(IsoTarget{id, path, content});
     }
     return files;
 }
@@ -188,7 +202,7 @@ void MultiCorderController::stop()
 
 void MultiCorderController::setMarked(int inputId, bool marked)
 {
-    if (!canRecord(inputId))
+    if (!m_inputs->contains(inputId))
         return;
     MultiCorderSettings settings = m_recording->settings().multiCorder;
     if (settings.isoInputs.contains(inputId) == marked)
@@ -246,6 +260,7 @@ void MultiCorderController::reportFailure(InputId input, const QString &reason)
 
 void MultiCorderController::inputsRemoved()
 {
+    pushAudioOnly();
     if (!pruneMarks())
         emit inputsChanged(); // a linha sumiu da lista mesmo sem marca
 }

@@ -4,9 +4,18 @@
 #include "InputId.h"
 
 #include <QList>
+#include <QSet>
 #include <QVariantMap>
 
 namespace take {
+
+// O que o arquivo ISO de um input guarda: a imagem (com o som do program) ou, num input só de
+// áudio, o som do próprio input em WAV, como o MultiCorder do vMix. Fica fora da struct para o
+// Engine (IsoTarget) usar sem depender das configurações.
+enum class IsoContent {
+    Picture,   // MP4/MOV com a imagem limpa do input
+    AudioOnly, // WAV PCM 24 bits estéreo com o som do input
+};
 
 // MultiCorder (cada input marcado gravado em arquivo próprio, sem transições nem overlays) e
 // replay (os últimos segundos do program na memória). Fica no preset, junto da gravação
@@ -32,14 +41,16 @@ struct MultiCorderSettings
 
     bool operator==(const MultiCorderSettings &) const = default;
 
-    // Inputs que o MultiCorder grava: os que têm imagem. Só áudio (um Vídeo/áudio com arquivo
-    // de som) fica de fora.
-    // TODO(etapa 4): gravar input só de áudio em WAV, como o vMix faz.
-    static bool canRecord(const Input &input);
+    // O que o ISO do input grava: um Vídeo/áudio com arquivo de som é só de áudio (WAV); todo
+    // o resto tem imagem.
+    static IsoContent contentOf(const Input &input);
+    // Ids dos inputs só de áudio (os que gravariam WAV).
+    static QSet<InputId> audioOnlyIds(const QList<Input> &inputs);
+    // Quantos dos `marked` têm imagem (os que pesam na GPU e no encoder de vídeo).
+    static int pictureCount(const QList<InputId> &marked, const QList<Input> &inputs);
 
-    // Tira da lista os inputs que não existem mais e os que deixaram de ter imagem (um
-    // Vídeo/áudio que passou a tocar um arquivo de som): marca que não grava não conta nas
-    // estimativas de disco.
+    // Tira da lista os inputs que não existem mais. Um input que passa a ser só de áudio
+    // continua marcado: grava em WAV.
     void keepOnly(const QList<Input> &inputs);
 
     // Chaves: isoInputs ([id]), isoQuality ("program" | "proresProxy"), isoWithRecording,

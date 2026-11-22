@@ -5,7 +5,7 @@ import QtQuick.Layouts
 
 // MultiCorder (ISO) em Configurações › Gravação (design/mockup/Recording): qualidade, inputs
 // marcados e "junto com a gravação". As marcas e as contas ficam no C++ (App.multiCorder,
-// App.recording); inputs só de áudio não aparecem (o MultiCorder ainda não grava WAV).
+// App.recording); input só de áudio grava WAV, com a taxa do WAV na linha.
 SettingsCard {
     id: card
 
@@ -52,7 +52,8 @@ SettingsCard {
                     required property var modelData
                     Layout.fillWidth: true
                     input: modelData
-                    gigabytesPerHour: App.recording.isoGigabytesPerInput
+                    gigabytesPerHour: modelData.audioOnly === true ? App.recording.wavGigabytesPerHour
+                                                                   : App.recording.isoGigabytesPerInput
                 }
             }
 
@@ -60,7 +61,7 @@ SettingsCard {
                 Layout.fillWidth: true
                 Layout.margins: 12
                 visible: App.multiCorder.inputs.length === 0
-                text: qsTr("Este preset não tem inputs com imagem para gravar em separado.")
+                text: qsTr("Este preset não tem inputs para gravar em separado.")
                 color: Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 12

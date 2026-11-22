@@ -29,8 +29,11 @@ class RecordingController : public QObject
     Q_PROPERTY(QString example READ example NOTIFY changed)
     Q_PROPERTY(bool proResOnlyMov READ proResOnlyMov NOTIFY changed)
     Q_PROPERTY(double gigabytesPerHour READ gigabytesPerHour NOTIFY changed)
-    // MultiCorder: GB/h de cada input marcado e de todos; program + MultiCorder.
+    // MultiCorder: GB/h de cada input marcado com imagem, de um WAV (input só de áudio) e de
+    // todos; program + MultiCorder. wavBitsPerSample: a profundidade do WAV, para o texto da lista.
     Q_PROPERTY(double isoGigabytesPerInput READ isoGigabytesPerInput NOTIFY changed)
+    Q_PROPERTY(double wavGigabytesPerHour READ wavGigabytesPerHour CONSTANT)
+    Q_PROPERTY(int wavBitsPerSample READ wavBitsPerSample CONSTANT)
     Q_PROPERTY(double isoGigabytesPerHour READ isoGigabytesPerHour NOTIFY changed)
     Q_PROPERTY(double totalGigabytesPerHour READ totalGigabytesPerHour NOTIFY changed)
     // {available, freeGigabytes, totalGigabytes, hours, level, volume}; hours = horas de
@@ -63,8 +66,10 @@ public:
     bool proResOnlyMov() const { return m_settings.codec() == RecordingSettings::Codec::ProRes; }
     double gigabytesPerHour() const { return m_settings.gigabytesPerHour(); }
     double isoGigabytesPerInput() const { return m_settings.isoGigabytesPerInput(); }
-    double isoGigabytesPerHour() const { return m_settings.isoGigabytesPerHour(); }
-    double totalGigabytesPerHour() const { return m_settings.totalGigabytesPerHour(); }
+    double wavGigabytesPerHour() const { return RecordingSettings::wavGigabytesPerHour(); }
+    int wavBitsPerSample() const { return RecordingSettings::WavBitsPerSample; }
+    double isoGigabytesPerHour() const { return m_settings.isoGigabytesPerHour(m_audioOnly); }
+    double totalGigabytesPerHour() const { return m_settings.totalGigabytesPerHour(m_audioOnly); }
     // "low", "some" ou "plenty" para `hours` horas de gravação livres.
     static QString diskLevel(double hours);
     QVariantMap disk() const;
@@ -74,6 +79,9 @@ public:
     // Troca os campos presentes em `fields` (os de RecordingSettings::toMap).
     Q_INVOKABLE void update(const QVariantMap &fields);
     void setMultiCorder(const MultiCorderSettings &multiCorder);
+    // Inputs só de áudio agora (gravam WAV no MultiCorder): mudam as estimativas de disco. Dado
+    // derivado dos inputs, que o MultiCorderController mantém; não vai ao preset.
+    void setAudioOnlyInputs(const QSet<InputId> &inputs);
     // A pasta e o disco podem ter mudado fora do Take (gravação nova, disco cheio).
     Q_INVOKABLE void refresh() { emit changed(); }
     // Abre a pasta das gravações no Finder (criando-a, se faltar). false se não deu.
@@ -113,6 +121,7 @@ private:
     Clock m_clock;
     EffectiveMix m_effectiveMix;
     RecordingSettings m_settings;
+    QSet<InputId> m_audioOnly;
 };
 
 } // namespace take

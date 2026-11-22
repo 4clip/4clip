@@ -239,10 +239,12 @@ void ObsEngine::addInput(const Input &input)
 
 void ObsEngine::updateInput(const Input &input)
 {
+    m_obs->iso->retargetAudio(input.id, nullptr); // o WAV solta a fonte que o update refaz
     {
         const SoloSuspended solo(m_obs->audioOutputs.get());
         m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     }
+    m_obs->iso->retargetAudio(input.id, m_obs->scenes.mediaSource(input.id)); // e continua na nova
     refreshShown(); // "Pausar fora do ar" pode ter mudado
 }
 
@@ -368,7 +370,9 @@ void ObsEngine::setStreamTargets(const QList<StreamTarget> &targets)
 
 void ObsEngine::startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &encoding)
 {
-    m_obs->iso->start(targets, encoding, [this](InputId input) { return m_obs->scenes.sceneSource(input); });
+    m_obs->iso->start(targets, encoding,
+                      {[this](InputId input) { return m_obs->scenes.sceneSource(input); },
+                       [this](InputId input) { return m_obs->scenes.mediaSource(input); }});
 }
 
 void ObsEngine::stopIsoRecording()

@@ -542,8 +542,12 @@ qt_add_qml_module(takeui
         src/engine/ListenerPortProbe.h
         src/engine/PluginOutputs.cpp
         src/engine/PluginOutputs.h
+        src/media/AudioTimeline.cpp
+        src/media/AudioTimeline.h
         src/media/SlideDeck.cpp
         src/media/SlideDeck.h
+        src/media/WavWriter.cpp
+        src/media/WavWriter.h
         src/engine/SimulatedDraftFrame.cpp
         src/engine/SimulatedDraftFrame.h
         src/engine/SimulatedEngine.cpp
@@ -1137,6 +1141,8 @@ if(TAKE_WITH_LIBOBS)
     set(TAKE_OBS_SOURCES
         src/obs/MacDevices.cpp
         src/obs/ObsAudioFilters.cpp
+        src/obs/ObsAudioIsoFile.cpp
+        src/obs/ObsAudioIsoSet.cpp
         src/obs/ObsAudioMixer.cpp
         src/obs/ObsAudioTap.cpp
         src/obs/ObsBenchMeter.cpp
@@ -1199,6 +1205,8 @@ if(TAKE_WITH_LIBOBS)
         src/obs/CefAppSupport.mm
         src/obs/MacDevices.h
         src/obs/ObsAudioFilters.h
+        src/obs/ObsAudioIsoFile.h
+        src/obs/ObsAudioIsoSet.h
         src/obs/ObsAudioMixer.h
         src/obs/ObsAudioTap.h
         src/obs/ObsBenchMeter.h

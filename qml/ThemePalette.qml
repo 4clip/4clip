@@ -12,6 +12,7 @@ QtObject {
     required property color fieldBorder
     required property color button
     required property color frame
+    required property color audioThumb
     required property color scrim
     required property color scrimStrong
     required property color hoverTint

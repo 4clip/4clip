@@ -26,6 +26,7 @@ ObsIsoRecorder::ObsIsoRecorder(ObsProgramEncoders &encoders, Callbacks callbacks
     : QObject(parent)
     , m_encoders(encoders)
     , m_callbacks(std::move(callbacks))
+    , m_audioFiles([this](const std::vector<ObsAudioIsoSet::Failure> &failures) { audioFilesFailed(failures); })
 {
 }
 
@@ -36,9 +37,26 @@ ObsIsoRecorder::~ObsIsoRecorder()
         close(*track);
 }
 
-void ObsIsoRecorder::start(const QList<IsoTarget> &targets, const OutputEncoding &encoding, const SceneLookup &scenes)
+void ObsIsoRecorder::start(const QList<IsoTarget> &targets, const OutputEncoding &encoding, const Lookups &lookups)
 {
     if (active())
+        return;
+    QList<IsoTarget> pictures;
+    QList<IsoTarget> sounds;
+    for (const IsoTarget &target : targets)
+        (target.content == IsoContent::AudioOnly ? sounds : pictures).append(target);
+    startPictures(pictures, encoding, lookups.scenes);
+    startSounds(sounds, lookups.media);
+    qCInfo(lcOutput) << "MultiCorder na libobs:" << m_tracks.size() << "vídeos e"
+                     << (m_audioFiles.active() ? "WAV" : "nenhum WAV") << "de" << targets.size() << "arquivos";
+    m_callbacks.state(active());
+}
+
+// O AAC do program só é pedido quando há ISO com imagem: sem ele, só os vídeos falham.
+void ObsIsoRecorder::startPictures(const QList<IsoTarget> &targets, const OutputEncoding &encoding,
+                                   const SceneLookup &scenes)
+{
+    if (targets.isEmpty())
         return;
     m_audio = m_encoders.audio(encoding.audioKbps, encoding.audioMix);
     for (const IsoTarget &target : targets) {
@@ -55,8 +73,26 @@ void ObsIsoRecorder::start(const QList<IsoTarget> &targets, const OutputEncoding
     }
     if (m_tracks.empty())
         m_audio = nullptr;
-    qCInfo(lcOutput) << "MultiCorder na libobs:" << m_tracks.size() << "de" << targets.size() << "arquivos";
-    m_callbacks.state(active());
+}
+
+void ObsIsoRecorder::startSounds(const QList<IsoTarget> &targets, const MediaLookup &media)
+{
+    for (const ObsAudioIsoSet::Failure &failure : m_audioFiles.start(targets, media))
+        m_callbacks.failed(failure.input, failure.reason);
+}
+
+// Um WAV parou sozinho (disco cheio, limite do WAV): avisa; o último arquivo avisa state(false).
+void ObsIsoRecorder::audioFilesFailed(const std::vector<ObsAudioIsoSet::Failure> &failures)
+{
+    for (const ObsAudioIsoSet::Failure &failure : failures)
+        m_callbacks.failed(failure.input, failure.reason);
+    if (!anyRunning())
+        finish();
+}
+
+void ObsIsoRecorder::retargetAudio(InputId input, obs_source_t *media)
+{
+    m_audioFiles.retarget(input, media);
 }
 
 bool ObsIsoRecorder::startTrack(Track &track, const IsoTarget &target, const OutputEncoding &encoding,
@@ -119,28 +155,42 @@ bool ObsIsoRecorder::openOutput(Track &track, const IsoTarget &target, QString *
     return true;
 }
 
+// Os WAV fecham aqui mesmo; sem vídeo gravando, o MultiCorder para na hora.
 void ObsIsoRecorder::stop()
 {
+    const bool hadSounds = m_audioFiles.active();
+    m_audioFiles.stop();
     for (const std::unique_ptr<Track> &track : m_tracks) {
         if (track->running)
             obs_output_stop(track->output);
     }
+    if (hadSounds && !anyRunning())
+        finish();
 }
 
 void ObsIsoRecorder::dropInput(InputId input)
 {
-    const auto found = std::find_if(m_tracks.begin(), m_tracks.end(),
-                                    [input](const std::unique_ptr<Track> &each) { return each->input == input; });
-    if (found == m_tracks.end())
+    bool wasRunning = m_audioFiles.dropInput(input);
+    if (!wasRunning && !dropTrack(input, &wasRunning))
         return;
-    const bool wasRunning = (*found)->running;
-    close(**found);
-    m_tracks.erase(found);
     qCInfo(lcOutput) << "ISO do input" << input << "fechado: input apagado";
     if (wasRunning)
         m_callbacks.failed(input, tr("o input foi apagado"));
     if (!anyRunning())
         finish();
+}
+
+// Fecha o vídeo de `input`. false se ele não tinha um.
+bool ObsIsoRecorder::dropTrack(InputId input, bool *wasRunning)
+{
+    const auto found = std::find_if(m_tracks.begin(), m_tracks.end(),
+                                    [input](const std::unique_ptr<Track> &each) { return each->input == input; });
+    if (found == m_tracks.end())
+        return false;
+    *wasRunning = (*found)->running;
+    close(**found);
+    m_tracks.erase(found);
+    return true;
 }
 
 void ObsIsoRecorder::abort()
@@ -201,12 +251,14 @@ void ObsIsoRecorder::trackStopped(quint64 serial, long long code)
 
 bool ObsIsoRecorder::anyRunning() const
 {
-    return std::any_of(m_tracks.cbegin(), m_tracks.cend(),
-                       [](const std::unique_ptr<Track> &each) { return each->running; });
+    return m_audioFiles.active()
+           || std::any_of(m_tracks.cbegin(), m_tracks.cend(),
+                          [](const std::unique_ptr<Track> &each) { return each->running; });
 }
 
 void ObsIsoRecorder::finish()
 {
+    m_audioFiles.stop();
     for (const std::unique_ptr<Track> &track : m_tracks)
         close(*track);
     m_tracks.clear();

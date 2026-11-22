@@ -147,13 +147,32 @@ private slots:
         QCOMPARE(read.recording.multiCorder.isoInputs, (QList<InputId>{1, 4}));
     }
 
-    void audioOnlyInputsCannotBeRecorded()
+    // Um Vídeo/áudio com arquivo de som grava WAV; todo o resto grava a imagem.
+    void audioFileMakesTheInputAudioOnly()
     {
         const QList<Input> list = someInputs();
-        QVERIFY(MultiCorderSettings::canRecord(list.at(0)));
-        QVERIFY(!MultiCorderSettings::canRecord(list.at(2)));
-        QVERIFY(MultiCorderSettings::canRecord(list.at(3)));
-        QVERIFY(MultiCorderSettings::canRecord(input(5, QStringLiteral("Vídeo"), InputKind::Video, QStringLiteral("/a.mp4"))));
+        QCOMPARE(MultiCorderSettings::contentOf(list.at(0)), IsoContent::Picture);
+        QCOMPARE(MultiCorderSettings::contentOf(list.at(2)), IsoContent::AudioOnly);
+        QCOMPARE(MultiCorderSettings::contentOf(list.at(3)), IsoContent::Picture);
+        const auto video = [](const QString &file) { return input(5, QStringLiteral("Vídeo"), InputKind::Video, file); };
+        QCOMPARE(MultiCorderSettings::contentOf(video(QStringLiteral("/a.mp3"))), IsoContent::AudioOnly);
+        QCOMPARE(MultiCorderSettings::contentOf(video(QStringLiteral("/a.mp4"))), IsoContent::Picture);
+        QCOMPARE(MultiCorderSettings::contentOf(video({})), IsoContent::Picture);
+        QCOMPARE(MultiCorderSettings::audioOnlyIds(list), (QSet<InputId>{3}));
+        QCOMPARE(MultiCorderSettings::pictureCount({1, 3, 4}, list), 2);
+    }
+
+    // Marca de input só de áudio continua ao abrir o preset (grava WAV); só os inexistentes saem.
+    void openingAPresetKeepsAudioOnlyMarks()
+    {
+        Project project;
+        project.name = QStringLiteral("P");
+        project.inputs = someInputs();
+        project.recording.multiCorder.isoInputs = {1, 3, 99};
+        Project read;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(project), &read, &error, nullptr));
+        QCOMPARE(read.recording.multiCorder.isoInputs, (QList<InputId>{1, 3}));
     }
 
     // --- Nomes ---
@@ -165,6 +184,17 @@ private slots:
         QCOMPARE(settings.fileName(naming, when), QStringLiteral("Evento_2026-11-16_18-02-35_Câmera 1 2 Geral.mp4"));
         settings.namePattern = QStringLiteral("{input} - {preset}");
         QCOMPARE(settings.fileName(naming, when), QStringLiteral("Câmera 1 2 Geral - Evento.mp4"));
+    }
+
+    // O WAV tem o mesmo nome do ISO, com a extensão própria (a qualidade do ISO não muda).
+    void audioIsoFileNameEndsInWav()
+    {
+        RecordingSettings settings;
+        const auto naming = RecordingSettings::FileNaming::isoAudio(QStringLiteral("Evento"), QStringLiteral("Mesa de som"));
+        QCOMPARE(settings.fileName(naming, when), QStringLiteral("Evento_2026-11-16_18-02-35_Mesa de som.wav"));
+        settings.multiCorder.isoQuality = MultiCorderSettings::IsoQuality::ProResProxy;
+        settings.container = RecordingSettings::Container::Mov;
+        QCOMPARE(settings.fileName(naming, when), QStringLiteral("Evento_2026-11-16_18-02-35_Mesa de som.wav"));
     }
 
     void programFileNameUsesProgramAndCounter()
@@ -202,11 +232,27 @@ private slots:
         RecordingSettings settings; // H.264 12 Mbps + AAC 160 kbps ≈ 5,47 GB/h
         settings.multiCorder.isoInputs = {1, 2};
         QCOMPARE(settings.isoGigabytesPerInput(), settings.gigabytesPerHour());
-        QCOMPARE(settings.isoGigabytesPerHour(), 2 * settings.gigabytesPerHour());
-        QCOMPARE(settings.totalGigabytesPerHour(), 3 * settings.gigabytesPerHour());
+        QCOMPARE(settings.isoGigabytesPerHour({}), 2 * settings.gigabytesPerHour());
+        QCOMPARE(settings.totalGigabytesPerHour({}), 3 * settings.gigabytesPerHour());
         settings.multiCorder.isoQuality = MultiCorderSettings::IsoQuality::ProResProxy;
         QVERIFY(qAbs(settings.isoGigabytesPerInput() - 20.32) < 0.01);
         QCOMPARE(settings.isoExtension(), QStringLiteral("mov"));
+    }
+
+    // WAV 24 bits estéreo a 48 kHz: 2304 kbps ≈ 1,04 GB/h, com qualquer qualidade do ISO.
+    void estimatesCountWavForAudioOnlyInputs()
+    {
+        RecordingSettings settings;
+        settings.multiCorder.isoInputs = {1, 3};
+        const QSet<InputId> audioOnly{3};
+        QVERIFY(qAbs(RecordingSettings::wavGigabytesPerHour() - 1.0368) < 0.0001);
+        QCOMPARE(settings.isoGigabytesPerHour(audioOnly),
+                 settings.isoGigabytesPerInput() + RecordingSettings::wavGigabytesPerHour());
+        settings.multiCorder.isoQuality = MultiCorderSettings::IsoQuality::ProResProxy;
+        QCOMPARE(settings.isoGigabytesPerHour(audioOnly),
+                 settings.isoGigabytesPerInput() + RecordingSettings::wavGigabytesPerHour());
+        QCOMPARE(settings.totalGigabytesPerHour(audioOnly),
+                 settings.gigabytesPerHour() + settings.isoGigabytesPerHour(audioOnly));
     }
 
     void replayMemoryComesFromTheProgramBitrate()
@@ -243,28 +289,70 @@ private slots:
         QVERIFY(qAbs(withIso * 3 - programOnly) < programOnly * 0.01);
     }
 
-    // --- Controlador ---
-
-    void listShowsOnlyInputsWithPicture()
+    // O disco conta o WAV do input só de áudio, não a taxa do vídeo.
+    void diskHoursCountTheWavRate()
     {
-        const QVariantList list = multiCorder->inputs();
-        QCOMPARE(list.size(), 3);
-        QCOMPARE(list.at(0).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Câmera Púlpito"));
-        QCOMPARE(list.at(2).toMap().value(QStringLiteral("number")).toInt(), 4);
+        const double free = recording->disk().value(QStringLiteral("freeGigabytes")).toDouble();
+        mark({1, 3});
+        const double hours = recording->disk().value(QStringLiteral("hours")).toDouble();
+        const RecordingSettings &settings = recording->settings();
+        const double rate = 2 * settings.gigabytesPerHour() + RecordingSettings::wavGigabytesPerHour();
+        QCOMPARE(recording->totalGigabytesPerHour(), rate);
+        QVERIFY(qAbs(hours - free / rate) < (free / rate) * 0.01);
     }
 
-    void markingIgnoresUnknownAndAudioOnlyInputs()
+    // --- Controlador ---
+
+    void listShowsAudioOnlyInputsToo()
+    {
+        const QVariantList list = multiCorder->inputs();
+        QCOMPARE(list.size(), 4);
+        QCOMPARE(list.at(0).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Câmera Púlpito"));
+        QCOMPARE(list.at(3).toMap().value(QStringLiteral("number")).toInt(), 4);
+        for (int row = 0; row < list.size(); ++row)
+            QCOMPARE(list.at(row).toMap().value(QStringLiteral("audioOnly")).toBool(), row == 2);
+    }
+
+    void markingIgnoresUnknownInputs()
     {
         QSignalSpy changed(multiCorder, &MultiCorderController::inputsChanged);
         multiCorder->setMarked(99, true);
-        multiCorder->setMarked(3, true);
         QCOMPARE(multiCorder->markedCount(), 0);
         QCOMPARE(changed.size(), 0);
-        mark({4, 1});
-        QCOMPARE(recording->settings().multiCorder.isoInputs, (QList<InputId>{4, 1}));
+        mark({4, 1, 3});
+        QCOMPARE(recording->settings().multiCorder.isoInputs, (QList<InputId>{4, 1, 3}));
         QVERIFY(multiCorder->inputs().at(0).toMap().value(QStringLiteral("marked")).toBool());
+        QVERIFY(multiCorder->inputs().at(2).toMap().value(QStringLiteral("marked")).toBool());
         multiCorder->setMarked(4, false);
-        QCOMPARE(recording->settings().multiCorder.isoInputs, (QList<InputId>{1}));
+        QCOMPARE(recording->settings().multiCorder.isoInputs, (QList<InputId>{1, 3}));
+    }
+
+    // O input só de áudio vai ao motor como WAV, com o nome do input.
+    void audioOnlyInputStartsAWavTarget()
+    {
+        mark({1, 3});
+        multiCorder->start();
+        QCOMPARE(engine->isoStarts.size(), 1);
+        const QList<IsoTarget> files = engine->isoStarts.first().first;
+        QCOMPARE(files.size(), 2);
+        QCOMPARE(files.at(0).content, IsoContent::Picture);
+        QVERIFY(files.at(0).path.endsWith(QStringLiteral(".mp4")));
+        QCOMPARE(files.at(1).input, 3);
+        QCOMPARE(files.at(1).content, IsoContent::AudioOnly);
+        QCOMPARE(QFileInfo(files.at(1).path).fileName(), QStringLiteral("Evento_2026-11-16_18-02-35_Mesa de som.wav"));
+    }
+
+    // O WAV entra nos arquivos avisados ao parar (envio para a nuvem, lista de gravações).
+    void recordedListsTheWavFile()
+    {
+        mark({1, 3});
+        QSignalSpy recorded(multiCorder, &MultiCorderController::recorded);
+        multiCorder->start();
+        multiCorder->stop();
+        QCOMPARE(recorded.size(), 1);
+        const QStringList paths = recorded.first().first().toStringList();
+        QCOMPARE(paths.size(), 2);
+        QVERIFY(paths.at(1).endsWith(QStringLiteral("Mesa de som.wav")));
     }
 
     void startWithoutMarkedInputsIsRefused()

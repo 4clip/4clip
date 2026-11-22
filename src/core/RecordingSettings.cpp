@@ -18,6 +18,7 @@ const QLatin1String InputVariable("{input}");
 const QLatin1String CounterVariable("{contador}");
 const QString ProgramInputName = QStringLiteral("Program");
 const QString ReplayInputName = QStringLiteral("Replay");
+const QLatin1String WavExtension("wav");
 
 template<typename Value, std::size_t Size>
 using Names = std::array<std::pair<Value, QLatin1String>, Size>;
@@ -126,8 +127,7 @@ QString RecordingSettings::fileName(const FileNaming &naming, const QDateTime &w
     QString name = patternFor(naming);
     name.replace(QLatin1String("{data}"), when.toString(QStringLiteral("yyyy-MM-dd")));
     name.replace(QLatin1String("{hora}"), when.toString(QStringLiteral("HH-mm-ss")));
-    const QString ext = naming.kind == FileNaming::Kind::Iso ? isoExtension() : extension();
-    return QStringLiteral("%1.%2").arg(name, ext);
+    return QStringLiteral("%1.%2").arg(name, extensionFor(naming.kind));
 }
 
 // O mesmo padrão nomeia o primeiro arquivo e as partes seguintes (feitas pela libobs): por
@@ -142,11 +142,11 @@ QString RecordingSettings::patternFor(const QString &presetName) const
 QString RecordingSettings::patternFor(const FileNaming &naming) const
 {
     QString pattern = namePattern.trimmed().isEmpty() ? RecordingSettings().namePattern : namePattern;
-    if (naming.kind == FileNaming::Kind::Iso && !pattern.contains(InputVariable))
+    if (naming.isIso() && !pattern.contains(InputVariable))
         pattern += QLatin1Char('_') + InputVariable;
     if (naming.kind == FileNaming::Kind::Replay && !pattern.contains(CounterVariable))
         pattern += QLatin1Char('_') + CounterVariable;
-    const QString input = naming.kind == FileNaming::Kind::Iso      ? naming.input
+    const QString input = naming.isIso()                            ? naming.input
                           : naming.kind == FileNaming::Kind::Replay ? ReplayInputName
                                                                     : ProgramInputName;
     pattern.replace(QLatin1String("{preset}"), naming.preset);
@@ -181,14 +181,33 @@ double RecordingSettings::isoGigabytesPerInput() const
     return (isoVideoKbps() + AudioKbps) * KbpsToGigabytesPerHour;
 }
 
-double RecordingSettings::isoGigabytesPerHour() const
+double RecordingSettings::wavGigabytesPerHour()
 {
-    return isoGigabytesPerInput() * double(multiCorder.isoInputs.size());
+    return WavKbps * KbpsToGigabytesPerHour;
 }
 
-double RecordingSettings::totalGigabytesPerHour() const
+double RecordingSettings::isoGigabytesPerHour(const QSet<InputId> &audioOnly) const
 {
-    return gigabytesPerHour() + isoGigabytesPerHour();
+    double total = 0.0;
+    for (InputId id : multiCorder.isoInputs)
+        total += audioOnly.contains(id) ? wavGigabytesPerHour() : isoGigabytesPerInput();
+    return total;
+}
+
+double RecordingSettings::totalGigabytesPerHour(const QSet<InputId> &audioOnly) const
+{
+    return gigabytesPerHour() + isoGigabytesPerHour(audioOnly);
+}
+
+QString RecordingSettings::extensionFor(FileNaming::Kind kind) const
+{
+    switch (kind) {
+    case FileNaming::Kind::Iso: return isoExtension();
+    case FileNaming::Kind::IsoAudio: return WavExtension;
+    case FileNaming::Kind::Program:
+    case FileNaming::Kind::Replay: return extension();
+    }
+    return extension();
 }
 
 int RecordingSettings::replayMegabytes() const

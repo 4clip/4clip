@@ -494,6 +494,30 @@ private slots:
         video->setFrameRate(60.0); // nada mudou: sem aviso
         QCOMPARE(changed.size(), before);
     }
+
+    // O WAV de um input só de áudio não renderiza nem codifica vídeo: fora da conta da GPU, mas
+    // dentro da do disco. Trocar o arquivo do input para um vídeo volta a pesar.
+    void audioOnlyIsoDoesNotWeighOnTheGpu()
+    {
+        Input sound = input(3, InputKind::Video);
+        sound.settings.insert(QStringLiteral("file"), QStringLiteral("/m/som.wav"));
+        inputs->setInputs({input(1, InputKind::Camera), input(2, InputKind::Camera), sound});
+        recording->setAudioOnlyInputs({3}); // o MultiCorderController faz isso no app
+        MultiCorderSettings iso;
+        iso.isoInputs = {1, 3};
+        recording->setMultiCorder(iso);
+        ComputerImpact impact({test, video, inputs, streaming, recording});
+        QCOMPARE(impact.isoCount(), 1);
+        QCOMPARE(impact.diskGigabytesPerHour(), recording->totalGigabytesPerHour());
+        QCOMPARE(recording->totalGigabytesPerHour(), recording->gigabytesPerHour() + recording->isoGigabytesPerInput()
+                                                         + RecordingSettings::wavGigabytesPerHour());
+
+        QSignalSpy changed(&impact, &ComputerImpact::changed);
+        sound.settings.insert(QStringLiteral("file"), QStringLiteral("/m/abertura.mp4"));
+        inputs->replace(sound);
+        QCOMPARE(impact.isoCount(), 2);
+        QVERIFY(changed.size() >= 1);
+    }
 };
 
 QTEST_GUILESS_MAIN(TestPerformanceTest)

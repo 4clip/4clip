@@ -559,7 +559,7 @@ program por engano.
 | `StopRecording` | | `broadcast` | Para a gravação, **sem pedir confirmação** ao operador. |
 | `StartStreaming` | | `broadcast` | Começa a transmitir. Falha se nenhum destino está pronto (ex.: sem chave). |
 | `StopStreaming` | | `broadcast` | Para a transmissão, **sem pedir confirmação** ao operador. |
-| `StartMultiCorder` | | `broadcast` | Começa o MultiCorder: cada input marcado em Configurações › Gravação num arquivo próprio (se já grava, nada muda). Falha sem inputs marcados ou sem pasta. |
+| `StartMultiCorder` | | `broadcast` | Começa o MultiCorder: cada input marcado em Configurações › Gravação num arquivo próprio (input só de áudio em WAV; se já grava, nada muda). Falha sem inputs marcados ou sem pasta. |
 | `StopMultiCorder` | | `broadcast` | Para o MultiCorder, **sem pedir confirmação** ao operador. A gravação do program continua. |
 | `SaveReplay` | | `broadcast` | Grava os últimos segundos guardados pelo replay na pasta das gravações (como a tecla F9). Falha com o replay desligado ou com o replay anterior ainda sendo salvo. |
 | `NextItem` | `input` (opcional; padrão: o que está no ar) | `inputs` | Próximo item da Lista, próxima página dos Slides ou a ação "próxima" de um input de plugin (ex.: próxima tela do Hinário). |

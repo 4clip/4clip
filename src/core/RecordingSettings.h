@@ -3,7 +3,10 @@
 #include "AudioMixes.h"
 #include "MultiCorderSettings.h"
 
+#include "InputId.h"
+
 #include <QDateTime>
+#include <QSet>
 #include <QString>
 #include <QVariantMap>
 
@@ -23,13 +26,20 @@ struct RecordingSettings
     enum class Split { None, BySize, ByTime };
 
     static constexpr int AudioKbps = 160;
+    // WAV do MultiCorder (input só de áudio): PCM 24 bits estéreo. A estimativa de disco usa
+    // 48 kHz de referência, como o ProRes usa 1080p30: 48000 × 24 × 2 = 2304 kbps ≈ 1,04 GB/h.
+    static constexpr int WavBitsPerSample = 24;
+    static constexpr int WavChannels = 2;
+    static constexpr int WavReferenceSampleRate = 48000;
+    static constexpr int WavKbps = WavReferenceSampleRate * WavBitsPerSample * WavChannels / 1000;
 
     // O que muda de um arquivo para outro no mesmo padrão de nome: {preset}, {input} e
     // {contador}. Cada tipo de arquivo garante o que o distingue: o ISO ganha "_{input}" e o
     // replay "_{contador}" quando o padrão não os tem (senão todos teriam o mesmo nome).
     struct FileNaming
     {
-        enum class Kind { Program, Iso, Replay };
+        // IsoAudio: o WAV de um input só de áudio (mesmo nome do ISO, outra extensão).
+        enum class Kind { Program, Iso, Replay, IsoAudio };
 
         QString preset;
         Kind kind = Kind::Program;
@@ -39,6 +49,11 @@ struct RecordingSettings
         static FileNaming program(const QString &preset) { return {preset, Kind::Program, {}, 1}; }
         static FileNaming iso(const QString &preset, const QString &input) { return {preset, Kind::Iso, input, 1}; }
         static FileNaming replay(const QString &preset) { return {preset, Kind::Replay, {}, 1}; }
+        static FileNaming isoAudio(const QString &preset, const QString &input)
+        {
+            return {preset, Kind::IsoAudio, input, 1};
+        }
+        bool isIso() const { return kind == Kind::Iso || kind == Kind::IsoAudio; }
     };
 
     QString folder; // vazio: Filmes/Take
@@ -75,14 +90,18 @@ struct RecordingSettings
     // O padrão tem {contador} (o nome livre se acha pelo contador, não por " (2)").
     bool usesCounter(FileNaming::Kind kind) const;
 
-    // MultiCorder: codec, taxa e formato de cada arquivo ISO; GB por hora de um input e de
-    // todos os marcados; program + ISOs.
+    // MultiCorder: codec, taxa e formato de cada arquivo ISO; GB por hora de um input com
+    // imagem, de um WAV e de todos os marcados; program + ISOs. `audioOnly`: os inputs só de
+    // áudio (gravam WAV, que a qualidade do ISO não muda).
     Codec isoCodec() const;
     int isoVideoKbps() const;
     QString isoExtension() const;
+    // Extensão do arquivo de cada tipo (program e replay: a da gravação; ISO: a do ISO; WAV).
+    QString extensionFor(FileNaming::Kind kind) const;
     double isoGigabytesPerInput() const;
-    double isoGigabytesPerHour() const;
-    double totalGigabytesPerHour() const;
+    static double wavGigabytesPerHour();
+    double isoGigabytesPerHour(const QSet<InputId> &audioOnly) const;
+    double totalGigabytesPerHour(const QSet<InputId> &audioOnly) const;
     // Replay: memória que os segundos guardados ocupam, pela taxa da gravação do program.
     int replayMegabytes() const;
 

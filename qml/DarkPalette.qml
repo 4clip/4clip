@@ -11,6 +11,7 @@ ThemePalette {
     fieldBorder: "#333844"
     button: "#1E2128"
     frame: "#101216"
+    audioThumb: "#16201A"
     scrim: "#99000000"
     scrimStrong: "#CC000000"
     hoverTint: "#FFFFFF"

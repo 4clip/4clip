@@ -30,7 +30,8 @@ class MultiCorderController : public QObject
     // Confirmado pelo motor (algum arquivo ISO gravando).
     Q_PROPERTY(bool active READ active NOTIFY activeChanged)
     Q_PROPERTY(QString time READ time NOTIFY timeChanged)
-    // [{id, number, name, detail, marked}] dos inputs que o MultiCorder pode gravar, na ordem da grade.
+    // [{id, number, name, detail, marked, audioOnly}] de todos os inputs, na ordem da grade.
+    // audioOnly: o input grava WAV (só o som dele), não MP4/MOV.
     Q_PROPERTY(QVariantList inputs READ inputs NOTIFY inputsChanged)
     Q_PROPERTY(int markedCount READ markedCount NOTIFY inputsChanged)
 
@@ -58,7 +59,7 @@ public:
     // pasta para gravar.
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
-    // Marca ou desmarca um input; ids inexistentes e inputs só de áudio são ignorados.
+    // Marca ou desmarca um input; ids inexistentes são ignorados.
     Q_INVOKABLE void setMarked(int inputId, bool marked);
 
 signals:
@@ -77,8 +78,8 @@ private:
     void inputsReplaced();
     void recordingSettingsChanged();
     bool pruneMarks();
+    void pushAudioOnly();
     QList<InputId> markedInputs() const;
-    bool canRecord(InputId id) const;
     void begin();
     QList<IsoTarget> targets(const QList<InputId> &marked, QString *error) const;
     void followRecording();

@@ -93,12 +93,14 @@ struct PerformanceTestRequest
     OutputEncoding encoding;
 };
 
-// Um arquivo do MultiCorder: a imagem limpa de um input (com as camadas dele, sem transições,
-// overlays nem FTB) e o som do program.
+// Um arquivo do MultiCorder. Picture: a imagem limpa de um input (com as camadas dele, sem
+// transições, overlays nem FTB) e o som do program. AudioOnly: só o som do próprio input em WAV
+// (veja startIsoRecording).
 struct IsoTarget
 {
     InputId input = NoInput;
     QString path;
+    IsoContent content = IsoContent::Picture;
 };
 
 // Mídia que toca dentro de um input (vídeo, áudio, item de lista).
@@ -405,6 +407,11 @@ public:
     // pararam). Um input que não pôde gravar (ou parou no meio) vem em isoRecordingFailed, sem
     // derrubar os outros. removeInput de um input gravando fecha o arquivo dele (failed com o
     // motivo); loadProject fecha todos (os arquivos são das cenas do preset anterior).
+    // AudioOnly grava só o som do input: a fonte de mídia dele, depois dos filtros da aba Áudio,
+    // sem o volume e sem o mudo (material bruto, como a imagem ISO, que não depende do que está
+    // no ar); WAV PCM 24 bits estéreo na taxa do motor, sem imagem; silêncio onde a fonte não
+    // toca, para o arquivo ficar no tempo dos outros ISOs. Input sem fonte de mídia vem em
+    // isoRecordingFailed. updateInput de um input gravando WAV continua o mesmo arquivo.
     virtual void startIsoRecording(const QList<IsoTarget> &targets, const OutputEncoding &encoding)
     {
         Q_UNUSED(targets)

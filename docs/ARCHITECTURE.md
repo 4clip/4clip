@@ -495,7 +495,8 @@ Configurações › Vídeo, cartões TESTE DE DESEMPENHO e IMPACTO NO COMPUTADOR
   (`gpuMs`; `frameCostMs` em resultados antigos) × escala de pixels × fps do projeto; CPU = CPU da
   amostra × escala × fps do projeto / fps da amostra — é a CPU que o teste acrescentou ao Take
   aberto, por isso o cartão diz "CPU extra estimada"; as duas × (1 + 0,03 por input além dos 6 da
-  cena de teste + 0,05 por câmera + 0,15 por destino de transmissão + 0,35 por ISO), limitadas a
+  cena de teste + 0,05 por câmera + 0,15 por destino de transmissão + 0,35 por ISO com imagem; o
+  WAV de um input só de áudio não pesa), limitadas a
   100 %. Nível pela GPU: ≥ 70 % no limite (vermelho), ≥ 40 % moderado (amarelo). Sem teste, GPU e
   CPU ficam "—". Inputs, câmeras do projeto ("Câmeras no projeto": o modelo não sabe se o aparelho
   está aberto), destinos, ISOs e o disco por hora (`RecordingController`, program + ISOs) são os do
@@ -610,20 +611,26 @@ duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação 
   no padrão ganha "_{input}"; o replay usa `{input}` = "Replay" e ganha "_{contador}" quando falta
   (`RecordingSettings::FileNaming`, caminho livre por `RecordingController::filePath`). Os ISOs de
   uma partida reservam os caminhos entre si (dois inputs com o mesmo nome: " (2)" ou o próximo
-  contador), e as partes da gravação dividida usam o mesmo `{contador}` do primeiro arquivo.
+  contador), e as partes da gravação dividida usam o mesmo `{contador}` do primeiro arquivo. O WAV
+  de um input só de áudio (`FileNaming::isoAudio`) tem o nome do ISO com a extensão `.wav`.
 - **Disco:** GB/h pelo bitrate do encoder (`RecordingSettings::videoKbps` + AAC), o mesmo cálculo
   da gravação: ISO "igual ao program" ocupa o mesmo; ProRes 422 Proxy, 45 Mbps. "Cabe
   aproximadamente" divide o espaço livre por program + ISOs; as faixas (< 4 h, < 12 h) vêm do
   `RecordingController::diskLevel`. A memória do replay é a taxa do program × segundos. Na tela, o
   ProRes usa a referência de 1080p30 (45 Mbps); o teto de memória do replay na libobs usa a taxa
-  real do formato (`ObsEncoders::expectedVideoKbps`).
-- **MultiCorderController** (`App.multiCorder`): lista dos inputs que têm imagem (input só de áudio,
-  um Vídeo/áudio com arquivo de som, fica de fora até o MultiCorder gravar WAV), marcar, ligar e
+  real do formato (`ObsEncoders::expectedVideoKbps`). O WAV (input só de áudio) conta 2304 kbps
+  (PCM 24 bits estéreo a 48 kHz de referência, ≈ 1,04 GB/h), com qualquer qualidade do ISO; os
+  inputs só de áudio chegam ao `RecordingController` por `setAudioOnlyInputs` (dado derivado dos
+  inputs, mantido pelo `MultiCorderController`, fora do preset).
+- **MultiCorderController** (`App.multiCorder`): lista de todos os inputs, com `audioOnly` nos que
+  só têm som (um Vídeo/áudio com arquivo de som, `MultiCorderSettings::contentOf`): esses gravam
+  WAV (`IsoTarget::content = AudioOnly`), como no vMix. Marcar, ligar e
   desligar (botão do rodapé, atalho sem tecla de fábrica, `StartMultiCorder`/`StopMultiCorder`).
   Sem inputs marcados recusa com mensagem. Com "junto com a gravação", REC liga os ISOs quando o
   motor confirma a gravação e os desliga ao parar (um MultiCorder ligado à mão continua, mesmo
-  depois de um início do REC que o motor recusou). Input apagado, ou que deixou de ter imagem, sai
-  das marcas (e das contas de disco). Abrir outro preset para o MultiCorder (os ISOs gravam as
+  depois de um início do REC que o motor recusou). Input apagado sai das marcas (e das contas de
+  disco); input que passa a ser só de áudio continua marcado e passa a contar como WAV. Abrir
+  outro preset para o MultiCorder (os ISOs gravam as
   cenas dos inputs, que são trocadas); o motor também fecha os arquivos no `loadProject` e fecha
   o ISO de um input apagado (`isoRecordingFailed`), com o nome guardado na partida.
 - **ReplayController** (`App.replay`): com `replayEnabled`, pede o buffer ao motor; mudar a duração
@@ -658,6 +665,20 @@ duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação 
   esquecidos (a libobs não troca o vídeo de um encoder já usado). `tests/tst_obscaptures` (só no
   build com libobs, um .app com a libobs dentro) grava ISO, salva replay, confere o ISO de um input
   apagado e de outro preset, dois saves seguidos e o encoder compartilhado.
+- **WAV na libobs:** um input só de áudio não tem view nem encoder. `ObsAudioIsoSet` (dono dos
+  `ObsAudioIsoFile`) liga `obs_source_add_audio_capture_callback` na fonte de mídia do input
+  (`ObsInputScenes::mediaSource`): som depois dos filtros da aba Áudio, antes do volume e do mudo
+  (o mudo é ignorado: material bruto, como a imagem ISO). O callback, na thread de áudio, só
+  escreve num `AudioRing` (2 s); um `QTimer` de 100 ms na thread do Qt passa o anel para o
+  `WavWriter` (`src/media`, PCM 24 bits estéreo na taxa do motor, cabeçalho reescrito a cada
+  ~1 s para o arquivo tocar mesmo se o Mac travar) e completa com silêncio o tempo em que a fonte
+  não tocou (`AudioTimeline`, tolerância de 250 ms), para o WAV ficar no tempo dos MP4. Mídia
+  parada (fora do ar com `restart_on_activate`) vira silêncio. `updateInput` refaz a fonte: o
+  `ObsEngine` solta o WAV antes (`retargetAudio(id, nullptr)`) e liga na nova depois. Input
+  apagado e outro preset fecham o WAV como os vídeos; só WAV, o `stop` avisa `state(false)` na hora.
+  O RIFF tem 32 bits: passando de ~4 GB (~4 h a 48 kHz) o arquivo para com aviso (sem RF64).
+  `tests/tst_wavwriter` confere o formato e o relógio; `tests/tst_obsaudioiso` (build com libobs)
+  grava o WAV, edita, apaga o input e troca de preset no meio.
 
 ## Envio para a nuvem
 
@@ -1437,7 +1458,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 | Overlay 1–4            | canais de saída 1–4 (`obs_set_output_source`) por cima do program |
 | FTB                    | transição para uma cena preta                                 |
 | Gravar / Transmitir    | `obs_output` (ffmpeg_muxer / rtmp_output) + encoders; um rtmp_output com encoders próprios por destino |
-| MultiCorder (ISO)      | por input: `obs_view` com a cena do input + `obs_view_add2` (vídeo próprio) + encoder de vídeo + `ffmpeg_muxer`; o AAC do program para todos |
+| MultiCorder (ISO)      | por input: `obs_view` com a cena do input + `obs_view_add2` (vídeo próprio) + encoder de vídeo + `ffmpeg_muxer`; o AAC do program para todos; input só de áudio: capture callback da fonte de mídia → `AudioRing` → WAV (`ObsAudioIsoSet`) |
 | Teste de desempenho    | por formato, `obs_canvas_create_private` (mix próprio no formato) com cenas de teste e `fade_transition`, encoder da gravação + `ffmpeg_muxer` para .mov temporário; tempo de GPU por consultas `GL_TIME_ELAPSED` entre marcadores nos canais do canvas (`ObsGpuProfiler`), `obs_get_average_frame_time_ns`, quadros atrasados/pulados, `os_cpu_usage_info` |
 | Replay                 | `replay_buffer` (obs-ffmpeg) com os encoders do program (`ObsProgramEncoders`); `save` e `get_last_replay` pelo proc_handler |
 | Chave de transmissão   | Keychain do macOS (`KeychainSecretStore`), pelo id do destino |

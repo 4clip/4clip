@@ -74,7 +74,9 @@ ProjectLoad ComputerImpact::projectLoad() const
     for (const Input &input : m_inputs->inputs())
         load.cameras += InputKind::bringsLiveFrames(input.kind) ? 1 : 0;
     load.streamDestinations = m_streaming->enabledCount();
-    load.isoInputs = int(m_recording->settings().multiCorder.isoInputs.size());
+    // O WAV de um input só de áudio não renderiza nem codifica vídeo: não pesa na GPU.
+    const QList<InputId> &marked = m_recording->settings().multiCorder.isoInputs;
+    load.isoInputs = MultiCorderSettings::pictureCount(marked, m_inputs->inputs());
     return load;
 }
 

@@ -132,22 +132,36 @@ private slots:
         QCOMPARE(engine->isoStops, 0);
     }
 
-    // Um Vídeo marcado que passa a tocar um arquivo de som sai das marcas e das contas de disco.
-    void markedInputThatBecomesAudioOnlyLeavesTheEstimates()
+    // Um Vídeo marcado que passa a tocar um arquivo de som continua marcado e passa a contar
+    // como WAV nas contas de disco; a lista avisa uma vez.
+    void markedInputThatBecomesAudioOnlyKeepsItsMarkAndRate()
     {
         QList<Input> list = someInputs();
         list.append(input(5, QStringLiteral("Vídeo"), InputKind::Video, QStringLiteral("/m/abertura.mp4")));
         inputs->setInputs(list);
         mark({1, 5});
-        QCOMPARE(multiCorder->markedCount(), 2);
+        QCOMPARE(recording->isoGigabytesPerHour(), 2 * recording->isoGigabytesPerInput());
         Input audioOnly = list.last();
         audioOnly.settings.insert(QStringLiteral("file"), QStringLiteral("/m/hino.mp3"));
         QSignalSpy changed(multiCorder, &MultiCorderController::inputsChanged);
         inputs->replace(audioOnly);
-        QCOMPARE(recording->settings().multiCorder.isoInputs, (QList<InputId>{1}));
-        QCOMPARE(multiCorder->markedCount(), 1);
-        QCOMPARE(recording->isoGigabytesPerHour(), recording->isoGigabytesPerInput());
+        QCOMPARE(recording->settings().multiCorder.isoInputs, (QList<InputId>{1, 5}));
+        QCOMPARE(multiCorder->markedCount(), 2);
+        QCOMPARE(recording->isoGigabytesPerHour(), recording->isoGigabytesPerInput() + recording->wavGigabytesPerHour());
         QCOMPARE(changed.size(), 1);
+        QVERIFY(multiCorder->inputs().at(4).toMap().value(QStringLiteral("audioOnly")).toBool());
+    }
+
+    // Câmera e som com o mesmo nome: a extensão já separa os arquivos, sem " (2)".
+    void audioAndPictureInputsWithTheSameNameGetTheirOwnFiles()
+    {
+        inputs->setInputs({input(1, QStringLiteral("Púlpito"), InputKind::Camera),
+                           input(2, QStringLiteral("Púlpito"), InputKind::Video, QStringLiteral("/m/pulpito.wav"))});
+        mark({1, 2});
+        multiCorder->start();
+        const QList<IsoTarget> files = engine->isoStarts.first().first;
+        QCOMPARE(QFileInfo(files.at(0).path).fileName(), QStringLiteral("Evento_2026-11-16_18-02-35_Púlpito.mp4"));
+        QCOMPARE(QFileInfo(files.at(1).path).fileName(), QStringLiteral("Evento_2026-11-16_18-02-35_Púlpito.wav"));
     }
 
     void failureAfterTheInputIsGoneNamesTheRecordedInput()

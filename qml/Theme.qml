@@ -22,6 +22,7 @@ QtObject {
     readonly property color fieldBorder: palette.fieldBorder
     readonly property color button: palette.button
     readonly property color frame: palette.frame
+    readonly property color audioThumb: palette.audioThumb // miniatura de input só de áudio (MultiCorder)
     readonly property color scrim: palette.scrim // fundo atrás de diálogo
     readonly property color scrimStrong: palette.scrimStrong // atrás da tela de presets
     readonly property color hoverTint: palette.hoverTint // véu de hover/pressionado (com opacity)

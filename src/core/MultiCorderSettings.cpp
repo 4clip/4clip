@@ -40,23 +40,38 @@ QVariantList idsTo(const QList<InputId> &ids)
 
 } // namespace
 
-bool MultiCorderSettings::canRecord(const Input &input)
+IsoContent MultiCorderSettings::contentOf(const Input &input)
 {
     if (input.kind != InputKind::Video)
-        return true;
+        return IsoContent::Picture;
     MediaItem::Type type = MediaItem::Type::Video;
     const bool known = MediaItem::typeOf(input.settings.value(QStringLiteral("file")).toString(), &type);
-    return !known || type != MediaItem::Type::Audio;
+    return known && type == MediaItem::Type::Audio ? IsoContent::AudioOnly : IsoContent::Picture;
+}
+
+QSet<InputId> MultiCorderSettings::audioOnlyIds(const QList<Input> &inputs)
+{
+    QSet<InputId> ids;
+    for (const Input &input : inputs) {
+        if (contentOf(input) == IsoContent::AudioOnly)
+            ids.insert(input.id);
+    }
+    return ids;
+}
+
+int MultiCorderSettings::pictureCount(const QList<InputId> &marked, const QList<Input> &inputs)
+{
+    return int(std::count_if(inputs.cbegin(), inputs.cend(), [&marked](const Input &input) {
+        return marked.contains(input.id) && contentOf(input) == IsoContent::Picture;
+    }));
 }
 
 void MultiCorderSettings::keepOnly(const QList<Input> &inputs)
 {
-    QSet<InputId> recordable;
-    for (const Input &input : inputs) {
-        if (canRecord(input))
-            recordable.insert(input.id);
-    }
-    isoInputs.removeIf([&recordable](InputId id) { return !recordable.contains(id); });
+    QSet<InputId> existing;
+    for (const Input &input : inputs)
+        existing.insert(input.id);
+    isoInputs.removeIf([&existing](InputId id) { return !existing.contains(id); });
 }
 
 void MultiCorderSettings::writeTo(QVariantMap &map) const

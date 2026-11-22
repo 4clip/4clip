@@ -99,8 +99,8 @@ QVariantMap RecordingController::disk() const
         {QStringLiteral("volume"), storage.displayName()},
         {QStringLiteral("freeGigabytes"), free},
         {QStringLiteral("totalGigabytes"), storage.bytesTotal() / BytesPerGigabyte},
-        {QStringLiteral("hours"), free / m_settings.totalGigabytesPerHour()},
-        {QStringLiteral("level"), diskLevel(free / m_settings.totalGigabytesPerHour())},
+        {QStringLiteral("hours"), free / totalGigabytesPerHour()},
+        {QStringLiteral("level"), diskLevel(free / totalGigabytesPerHour())},
     };
 }
 
@@ -114,7 +114,7 @@ QString RecordingController::diskLevel(double hours)
 QVariantList RecordingController::recent() const
 {
     QVariantList list;
-    const QFileInfoList files = QDir(folder()).entryInfoList({QStringLiteral("*.mp4"), QStringLiteral("*.mov")},
+    const QFileInfoList files = QDir(folder()).entryInfoList({QStringLiteral("*.mp4"), QStringLiteral("*.mov"), QStringLiteral("*.wav")},
                                                              QDir::Files, QDir::Time);
     for (const QFileInfo &file : files.mid(0, RecentCount))
         list.append(QVariantMap{{QStringLiteral("name"), file.fileName()}, {QStringLiteral("path"), file.filePath()}});
@@ -138,6 +138,14 @@ void RecordingController::setMultiCorder(const MultiCorderSettings &multiCorder)
     if (multiCorder == m_settings.multiCorder)
         return;
     m_settings.multiCorder = multiCorder;
+    emit changed();
+}
+
+void RecordingController::setAudioOnlyInputs(const QSet<InputId> &inputs)
+{
+    if (inputs == m_audioOnly)
+        return;
+    m_audioOnly = inputs;
     emit changed();
 }
 

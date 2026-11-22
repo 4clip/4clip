@@ -119,6 +119,7 @@ take_add_test(tst_pluginevents)
 take_add_test(tst_pluginwebhooks)
 take_add_test(tst_multicorder)
 take_add_test(tst_multicorderedges)
+take_add_test(tst_wavwriter)
 take_add_test(tst_replaycontroller)
 take_add_test(tst_trainingmode)
 take_add_test(tst_tourcontroller)
@@ -197,6 +198,17 @@ if(TAKE_WITH_LIBOBS)
     add_test(NAME tst_obscaptures COMMAND tst_obscaptures)
     # CFFIXED_USER_HOME: as pastas "do usuário" (configuração dos módulos da libobs) ficam no build.
     set_tests_properties(tst_obscaptures PROPERTIES TIMEOUT 120 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # MultiCorder de input só de áudio (WAV) com a libobs de verdade: o vídeo com som da pasta
+    # fixtures no program, gravado pela fonte de mídia.
+    qt_add_executable(tst_obsaudioiso MACOSX_BUNDLE tst_obsaudioiso.cpp)
+    target_link_libraries(tst_obsaudioiso PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsaudioiso)
+    target_compile_definitions(tst_obsaudioiso PRIVATE TAKE_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
+    take_bundle_libobs(tst_obsaudioiso)
+    add_test(NAME tst_obsaudioiso COMMAND tst_obsaudioiso)
+    set_tests_properties(tst_obsaudioiso PROPERTIES TIMEOUT 120 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Prévia do "Adicionar input" com a libobs de verdade (mesmo empacotamento do anterior).

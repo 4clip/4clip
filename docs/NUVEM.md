@@ -15,7 +15,8 @@ outro destino ou pedir para não enviar (campo "Destino deste preset").
 
 ## Como o envio funciona
 
-- **O que sobe:** o program sempre que o envio está ligado. Os arquivos ISO do MultiCorder e os
+- **O que sobe:** o program sempre que o envio está ligado. Os arquivos ISO do MultiCorder (os WAV
+  dos inputs só de áudio também) e os
   replays salvos só com as opções "Enviar também os arquivos ISO" e "Enviar também os replays
   salvos".
 - **Quando sobe:** com a gravação dividida por tempo ou tamanho, cada parte entra na fila assim

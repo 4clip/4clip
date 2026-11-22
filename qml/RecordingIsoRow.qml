@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 
 // Um input na lista do MultiCorder: número, nome, tipo, GB/h e o interruptor "gravar em separado".
+// Input só de áudio grava WAV: a linha mostra o formato (taxa do motor e profundidade) no lugar
+// do tipo e a miniatura esverdeada do mockup.
 Rectangle {
     id: row
 
@@ -9,6 +11,11 @@ Rectangle {
     property real gigabytesPerHour: 0
 
     readonly property bool marked: input.marked === true
+    readonly property bool audioOnly: input.audioOnly === true
+    readonly property real kilohertz: App.sampleRate.running / 1000
+    readonly property string wavDetail: qsTr("Só áudio · WAV %1 kHz %2 bits")
+        .arg(Number(kilohertz).toLocaleString(Qt.locale(), "f", Number.isInteger(kilohertz) ? 0 : 1))
+        .arg(App.recording.wavBitsPerSample)
 
     implicitHeight: 52
     color: marked ? Theme.card : Theme.panel
@@ -31,7 +38,7 @@ Rectangle {
             Layout.preferredWidth: 54
             Layout.preferredHeight: 30
             radius: 4
-            color: Theme.frame
+            color: row.audioOnly ? Theme.audioThumb : Theme.frame
             border.color: Theme.cardBorder
             Text {
                 anchors.centerIn: parent
@@ -57,7 +64,7 @@ Rectangle {
             }
             Text {
                 Layout.fillWidth: true
-                text: row.input.detail || ""
+                text: row.audioOnly ? row.wavDetail : (row.input.detail || "")
                 color: Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 12
