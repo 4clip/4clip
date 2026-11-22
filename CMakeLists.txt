@@ -864,6 +864,7 @@ qt_add_qml_module(takeui
         src/app/AppController.cpp
         src/app/AppControllerPlugins.cpp
         src/app/AppControllerApi.cpp
+        src/app/AppControllerAudio.cpp
         src/app/AppControllerOnboarding.cpp
         src/app/AppController.h
         src/app/AppPaths.cpp
@@ -1227,6 +1228,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsGpuProfiler.h
         src/obs/ObsImageFilters.h
         src/obs/ObsInputAudioTap.h
+        src/obs/ObsInputMeters.h
         src/obs/ObsInputScenes.h
         src/obs/ObsIsoRecorder.h
         src/obs/ObsLayerStack.h

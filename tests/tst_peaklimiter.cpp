@@ -26,7 +26,7 @@ std::vector<float> sine(double dbfs, int frames, int offset = 0)
 {
     const double amplitude = dbToLinear(dbfs);
     const double step = 2.0 * std::numbers::pi * ToneFrequency / SampleRate;
-    std::vector<float> samples(std::size_t(frames));
+    std::vector<float> samples(static_cast<std::size_t>(frames));
     for (int i = 0; i < frames; ++i)
         samples[std::size_t(i)] = float(amplitude * std::sin(step * double(i + offset)));
     return samples;
