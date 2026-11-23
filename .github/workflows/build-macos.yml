@@ -1,0 +1,142 @@
+# Pacote do macOS (Apple Silicon): Take-macOS-arm64.dmg com a libobs e a fonte de navegador.
+# Passos e decisões em docs/BUILD.md. Minutos de macOS valem 10x no plano grátis: um run por vez
+# (concurrency), Qt, OBS, OpenSSL e ccache em cache, e só um subconjunto dos testes aqui (a suíte
+# inteira roda nos runners mais baratos).
+name: build-macos
+
+on:
+  push:
+    branches: [ci/macos]
+  workflow_dispatch:
+
+concurrency:
+  group: build-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  QT_VERSION: 6.12.0
+  OBS_VERSION: 33.0.1
+  DMG_NAME: Take-macOS-arm64.dmg
+  LC_ALL: en_US.UTF-8
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  CCACHE_DIR: ${{ github.workspace }}/.ccache
+  CCACHE_BASEDIR: ${{ github.workspace }}
+  CCACHE_MAXSIZE: 1500M
+  CCACHE_COMPRESS: 'true'
+  CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+  # Testes que rodam aqui: regras centrais, avisos de terceiros dentro do .app e a libobs de
+  # verdade (tst_obscaptures). Precisa bater com os alvos do passo "Compilar".
+  MAC_TESTS: >-
+    ^(tst_switchercontroller|tst_overlaycontroller|tst_outputcontroller|tst_inputscontroller|tst_thirdpartynotices|tst_languagecontroller|tst_obscaptures|bundle_has_third_party_notices|third_party_notices_script)$
+
+jobs:
+  macos:
+    name: macOS arm64 (DMG)
+    runs-on: macos-26
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Qt ${{ env.QT_VERSION }}
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: mac
+          target: desktop
+          arch: clang_64
+          modules: qtpdf qthttpserver qtwebsockets qtnetworkauth qtmultimedia qtremoteobjects qtimageformats qtshadertools qttasktree
+          cache: true
+
+      - name: Ferramentas (SIMDe, ccache, Ninja)
+        run: brew install simde ccache ninja
+
+      - name: Cache do OBS ${{ env.OBS_VERSION }}
+        uses: actions/cache@v6
+        with:
+          path: |
+            external/downloads/obs-studio-${{ env.OBS_VERSION }}-macos-apple.dmg
+            external/obs-studio-src
+          key: obs-macos-${{ env.OBS_VERSION }}-${{ hashFiles('tools/fetch-libobs.sh') }}
+
+      - name: libobs (OBS.app e cabeçalhos)
+        run: tools/fetch-libobs.sh "$OBS_VERSION"
+
+      - name: Cache da OpenSSL
+        id: openssl-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: external/openssl
+          key: openssl-macos-${{ hashFiles('tools/build-openssl-macos.sh') }}
+
+      - name: OpenSSL estática
+        if: steps.openssl-cache.outputs.cache-hit != 'true'
+        run: tools/build-openssl-macos.sh
+
+      - name: Guardar a OpenSSL
+        if: steps.openssl-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: external/openssl
+          key: ${{ steps.openssl-cache.outputs.cache-primary-key }}
+
+      - name: Cache do ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache
+          key: ccache-macos-release-${{ github.sha }}
+          restore-keys: ccache-macos-release-
+
+      - name: Configurar (preset macos-release)
+        run: |
+          cmake --preset macos-release \
+            -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_OBJCXX_COMPILER_LAUNCHER=ccache
+
+      - name: Compilar (Take.app e os testes do macOS)
+        id: build
+        run: |
+          ccache --zero-stats
+          cmake --build --preset macos-release --target take \
+            tst_switchercontroller tst_overlaycontroller tst_outputcontroller tst_inputscontroller \
+            tst_thirdpartynotices tst_languagecontroller tst_obscaptures
+          ccache --show-stats
+
+      # Guardado mesmo se um passo seguinte falhar: o próximo run não recompila tudo.
+      - name: Guardar o ccache
+        if: always() && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v6
+        with:
+          path: .ccache
+          key: ccache-macos-release-${{ github.sha }}
+
+      - name: Testes (subconjunto)
+        run: ctest --preset macos-release -R "$MAC_TESTS" --timeout 300
+
+      - name: Empacotar (macdeployqt, assinatura ad-hoc, DMG)
+        run: tools/package-macos.sh build/macos-release/Take.app "dist/$DMG_NAME"
+
+      - name: Smoke test (abrir o Take.app do DMG)
+        run: tools/smoke-macos.sh "dist/$DMG_NAME" smoke
+
+      - name: Enviar o DMG
+        uses: actions/upload-artifact@v7
+        with:
+          name: Take-macOS-arm64
+          path: dist/${{ env.DMG_NAME }}
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Enviar as capturas do smoke test
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-macos
+          path: smoke/
+          retention-days: 30
+          if-no-files-found: ignore

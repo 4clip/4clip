@@ -22,8 +22,9 @@
     <string>${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string>
     <key>CFBundleVersion</key>
     <string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
+    <!-- O mínimo do Qt usado (QT_SUPPORTED_MIN_MACOS_VERSION do Qt 6.12) e do preset macos-release. -->
     <key>LSMinimumSystemVersion</key>
-    <string>13.0</string>
+    <string>14.4</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <!-- Links take://open?preset=<nome> abrem o Take (docs/API.md, "Abrir o Take por link"). -->

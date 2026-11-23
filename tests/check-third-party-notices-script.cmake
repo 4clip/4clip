@@ -7,6 +7,8 @@ file(MAKE_DIRECTORY "${WORK}/sbom" "${WORK}/OBS.app/Contents/Frameworks")
 
 # Só o SBOM do qtbase: os outros repositórios da lista ficam sem SBOM.
 file(GLOB qtbase_sbom "${QT_SBOM}/qtbase-*.spdx")
+# O Qt do instalador oficial traz também o SBOM do código-fonte, sem os módulos: fica de fora.
+list(FILTER qtbase_sbom EXCLUDE REGEX "\\.source\\.spdx$")
 if(NOT qtbase_sbom)
     message(FATAL_ERROR "SBOM do qtbase não encontrado em \"${QT_SBOM}\"")
 endif()
