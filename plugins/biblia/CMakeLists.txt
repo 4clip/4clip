@@ -2,9 +2,10 @@
 # entrar).
 #   domain/   lógica pura: pacote, passagens, referências, telas, leitura e busca (testes próprios)
 #   library/  lista de versões e pacote do Meu Hinário (sem conta), disco, carga e downloads
-#   tests/data/bible-mini.json  pacote sintético dos testes (texto de mentira)
-# O app/ (o TakePlugin) e o qml/ entram nas próximas etapas; por enquanto só os dois alvos
-# compilam e são testados, sem aparecer no Take.
+#   app/      o TakePlugin (BibliaPlugin) e os objetos que o QML usa (módulo TakeBiblia)
+#   tests/    testes do app/ com o FakeHost comum; data/bible-mini.json é o pacote sintético
+# O qml/ entra na próxima etapa, junto com o registro em src/main.cpp: por enquanto o plugin
+# compila e é testado, sem aparecer no Take.
 # Só depende do contrato de plugins (take_plugin_api) e de plugins/common, nunca do resto do Take.
 
 # Teste do plugin: executável QtTest com o pacote sintético em :/bibletest/bible-mini.json e o
@@ -30,3 +31,70 @@ endfunction()
 
 add_subdirectory(domain)
 add_subdirectory(library)
+
+qt_add_library(biblia_plugin STATIC)
+
+# Só SOURCES por enquanto; os QML_FILES (formulário, aba, janela, configurações) vêm com a
+# interface. formQml/tabQml/página/janela do BibliaPlugin já apontam para eles.
+qt_add_qml_module(biblia_plugin
+    URI TakeBiblia
+    VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/TakeBiblia
+    DEPENDENCIES TakeUi
+    SOURCES
+        app/Actions.h
+        app/BibleBinding.cpp
+        app/BibleBinding.h
+        app/BibleCommands.cpp
+        app/BibleCommands.h
+        app/BibleController.cpp
+        app/BibleController.h
+        app/BibleDraftPreview.cpp
+        app/BibleDraftPreview.h
+        app/BibleEvents.cpp
+        app/BibleEvents.h
+        app/BiblePicker.cpp
+        app/BiblePicker.h
+        app/BibleState.cpp
+        app/BibleState.h
+        app/BibliaPlugin.cpp
+        app/BibliaPlugin.h
+        app/ErrorTexts.cpp
+        app/ErrorTexts.h
+        app/PanelLook.cpp
+        app/PanelLook.h
+        app/PassageText.cpp
+        app/PassageText.h
+        app/ReadingBindings.cpp
+        app/ReadingBindings.h
+        app/ReadingHub.cpp
+        app/ReadingHub.h
+        app/ReadingMaps.cpp
+        app/ReadingMaps.h
+        app/ReadingOutput.cpp
+        app/ReadingOutput.h
+        app/ReadingView.cpp
+        app/ReadingView.h
+        app/VerseFinder.cpp
+        app/VerseFinder.h
+        app/VersionsPanel.cpp
+        app/VersionsPanel.h
+        app/models/BookListModel.cpp
+        app/models/BookListModel.h
+        app/models/PassageQueueModel.cpp
+        app/models/PassageQueueModel.h
+        app/models/VerseListModel.cpp
+        app/models/VerseListModel.h
+        app/models/VerseSearchModel.cpp
+        app/models/VerseSearchModel.h
+        app/models/VersionListModel.cpp
+        app/models/VersionListModel.h
+)
+
+target_include_directories(biblia_plugin PUBLIC app app/models)
+target_link_libraries(biblia_plugin PUBLIC take_plugin_api biblia_library takeplugin_common Qt6::Quick)
+take_set_compiler_options(biblia_plugin)
+
+if(TAKE_BUILD_TESTS)
+    add_subdirectory(tests)
+endif()
