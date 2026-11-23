@@ -1,0 +1,23 @@
+find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+
+# Testes do domínio do Placar: sem o Take, com o relógio passado à mão (nowMs fixo).
+function(placar_add_domain_test name)
+    qt_add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE placar_domain Qt6::Test)
+    set_target_properties(${name} PROPERTIES AUTOMOC ON MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+    if(COMMAND take_set_compiler_options)
+        take_set_compiler_options(${name})
+    endif()
+    add_test(NAME ${name} COMMAND ${name})
+    set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endfunction()
+
+placar_add_domain_test(tst_sb_rules)
+placar_add_domain_test(tst_sb_clock)
+placar_add_domain_test(tst_sb_match)
+placar_add_domain_test(tst_sb_volley)
+placar_add_domain_test(tst_sb_history)
+placar_add_domain_test(tst_sb_map)
+placar_add_domain_test(tst_sb_clocktext)
+placar_add_domain_test(tst_sb_painter)
+placar_add_domain_test(tst_sb_message)
