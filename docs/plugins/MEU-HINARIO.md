@@ -227,6 +227,10 @@ mesma estrofe mesmo com quebras diferentes.
   "Offline · sincronizado há 2 h". Nada no ar depende da rede.
 - **Configuração apagada na conta:** o input mantém a cópia do cache e mostra o aviso
   "Configuração removida no Meu Hinário" no painel até o operador escolher outra.
+  `LibraryStore::saveSettings` marca as que sumiram com `removed` (só no cache, com a imagem);
+  `PresentationHub::settingFor` usa o id exato mesmo removido, mas a padrão e o primeiro da
+  lista só entre as da conta; os seletores (`AccountService::settings`) não oferecem removidas.
+  Se a configuração volta para a conta, perde a marca; sair da conta apaga tudo.
 
 ## Mudanças necessárias no Meu Hinário
 
@@ -268,7 +272,7 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
 - `PanelMessage`: estado completo, `revision` crescente, transparente em lower third.
 - `LibrarySync` com rede falsa: primeira carga, incremental, configuração removida, token
   expirado, sem internet, pacote 304 e cancelamento com respostas atrasadas.
-- `AccountService` (`tst_mh_account`): sair revoga com o token antigo, sem rede esquece e avisa,
+- `AccountService` (`tst_mh_account`): seletores sem configurações removidas, sair revoga com o token antigo, sem rede esquece e avisa,
   token já expirado não avisa, sair no meio da sincronização deixa o cache vazio.
 - Plugin no `FakePlugin`/host: ações chegam ao input certo; input de outro tipo é recusado.
 - `HymnCommands` (`tst_mh_commands`): estrofe, abrir e pôr na fila pelo número, tirar e mover

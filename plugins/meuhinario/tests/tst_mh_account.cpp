@@ -57,6 +57,22 @@ private slots:
         m_host.reset();
     }
 
+    // Os seletores só oferecem configurações que ainda estão na conta.
+    void settingsHideTheRemovedOnes()
+    {
+        PresentationSetting first, second;
+        first.id = 1;
+        first.name = QStringLiteral("Telão");
+        second.id = 2;
+        second.name = QStringLiteral("Câmera");
+        m_store->saveSettings({first, second});
+        m_store->saveSettings({second}); // a 1 sumiu da conta
+
+        const QVariantList settings = m_account->settings();
+        QCOMPARE(settings.size(), 1);
+        QCOMPARE(settings.constFirst().toMap().value(QStringLiteral("id")).toInt(), 2);
+    }
+
     void logoutRevokesWithTheOldToken()
     {
         m_transport->reply(Revoke, HttpNoContent, {});

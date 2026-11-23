@@ -100,7 +100,8 @@ private slots:
         QCOMPARE(QDir(dir.filePath(QStringLiteral("images"))).entryList(QDir::Files).size(), 1);
     }
 
-    void removedSettingLosesImage()
+    // Sumiu da conta: fica marcada, com imagem, para o input que a usa não mudar no ar.
+    void removedSettingStaysAsCopyWithImage()
     {
         QTemporaryDir dir;
         LibraryStore store(dir.path());
@@ -108,8 +109,33 @@ private slots:
         store.saveImage(1, {samples::pngBytes(), QStringLiteral("png")});
         store.saveImage(2, {samples::pngBytes(), QStringLiteral("png")});
         QVERIFY(store.saveSettings({setting(2, false)}));
-        QVERIFY(store.imageFile(1).isEmpty());
-        QVERIFY(store.imageFile(2).isEmpty());
+
+        const QList<PresentationSetting> settings = store.settings();
+        QCOMPARE(settings.size(), 2);
+        QCOMPARE(settings.at(0).id, 2);
+        QVERIFY(!settings.at(0).removed);
+        QVERIFY(store.imageFile(2).isEmpty()); // continua na conta, mas sem fundo
+        QCOMPARE(settings.at(1).id, 1);
+        QVERIFY(settings.at(1).removed);
+        QCOMPARE(readAll(settings.at(1).backgroundImageFile), samples::pngBytes());
+    }
+
+    void returningSettingLosesTheMark()
+    {
+        QTemporaryDir dir;
+        LibraryStore store(dir.path());
+        store.saveSettings({setting(1, true), setting(2, false)});
+        store.saveImage(1, {samples::pngBytes(), QStringLiteral("png")});
+        store.saveSettings({setting(2, false)});
+        store.saveSettings({setting(2, false)}); // continua removida em outra rodada
+        QVERIFY(store.settings().at(1).removed);
+
+        QVERIFY(store.saveSettings({setting(1, true), setting(2, false)}));
+        const QList<PresentationSetting> settings = store.settings();
+        QCOMPARE(settings.size(), 2);
+        QVERIFY(!settings.at(0).removed);
+        QVERIFY(!settings.at(1).removed);
+        QVERIFY(!store.imageFile(1).isEmpty());
     }
 
     void offlineFlagSurvivesNewList()

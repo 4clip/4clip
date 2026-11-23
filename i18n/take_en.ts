@@ -3497,6 +3497,11 @@
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="47"/>
+        <source>Configuração removida no Meu Hinário. Este input continua com a cópia guardada; escolha outra para trocar.</source>
+        <translation>Setting removed in Meu Hinário. This input keeps the saved copy; choose another one to switch.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="47"/>
         <source>Hino atual</source>
         <translation>Current hymn</translation>
     </message>

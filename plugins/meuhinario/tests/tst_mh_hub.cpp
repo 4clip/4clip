@@ -159,6 +159,43 @@ private slots:
         QCOMPARE(lower.pixelColor(lower.rect().center()).alpha(), 0);
     }
 
+    // A configuração some da conta durante o evento: o input continua com a cópia, sem mudar no ar.
+    void removedSettingKeepsTheLookOnAir()
+    {
+        PresentationSetting telao = setting(7, 4, PresentationSetting::Style::Fullscreen);
+        telao.hasAppearance = true;
+        telao.appearance.backgroundColor = QColor(0x33, 0x66, 0x99);
+        m_store->saveSettings({setting(1, 4, PresentationSetting::Style::Fullscreen),
+                               setting(2, 2, PresentationSetting::Style::LowerThird), telao});
+        m_host->addInput(1, stateWith(7));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+        QVERIFY(m_hub->runAction(Actions::Stop, 1));
+        const QImage before(m_host->frames.value(1));
+        QVERIFY(!m_hub->inputView(1).value(QStringLiteral("settingRemoved")).toBool());
+
+        m_store->saveSettings({setting(1, 4, PresentationSetting::Style::Fullscreen),
+                               setting(2, 2, PresentationSetting::Style::LowerThird)}); // sincronização sem a 7
+        QVERIFY(m_hub->runAction(Actions::Next, 1));
+        QVERIFY(m_hub->runAction(Actions::Stop, 1));
+
+        const QImage after(m_host->frames.value(1));
+        QCOMPARE(after.pixelColor(after.rect().center()).rgb(), telao.appearance.backgroundColor.rgb());
+        QCOMPARE(after, before);
+        const QVariantMap view = m_hub->inputView(1);
+        QCOMPARE(view.value(QStringLiteral("settingId")).toInt(), 7);
+        QVERIFY(view.value(QStringLiteral("settingRemoved")).toBool());
+        QCOMPARE(view.value(QStringLiteral("linesPerSlide")).toInt(), 4);
+    }
+
+    // A padrão e o primeiro da lista nunca caem numa configuração removida.
+    void fallbackSkipsRemovedSettings()
+    {
+        m_store->saveSettings({setting(2, 2, PresentationSetting::Style::LowerThird)}); // a 1 sumiu
+        QCOMPARE(m_hub->settingFor(99).id, 2);
+        QCOMPARE(m_hub->settingFor(1).id, 1); // id exato vale mesmo removido
+    }
+
     void nextHymnFollowsTheQueue()
     {
         m_host->addInput(1, stateWith(1));

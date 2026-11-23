@@ -81,6 +81,8 @@ QVariantList AccountService::settings() const
 {
     QVariantList result;
     for (const PresentationSetting &setting : m_store->settings()) {
+        if (setting.removed)
+            continue; // cópia local de quem já a usava; não se escolhe de novo
         result.append(QVariantMap{{QStringLiteral("id"), setting.id},
                                   {QStringLiteral("name"), setting.name},
                                   {QStringLiteral("isDefault"), setting.isDefault},

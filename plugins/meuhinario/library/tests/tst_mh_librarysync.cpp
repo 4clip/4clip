@@ -189,6 +189,8 @@ private slots:
     {
         Fixture f;
         f.prepareCache();
+        f.store.saveSettings({ApiJson::settingFromJson(samples::settingJson(1, true))});
+        f.store.saveImage(1, {samples::pngBytes(), QStringLiteral("png")});
         f.transport.replyJson(Settings, 200, samples::dataList({}));
         f.transport.replyJson(Hymnals, 200, samples::dataList({samples::hymnalJson(2, QStringLiteral("Harpa"))}));
         f.transport.reply(Package2, 404, "{}");
@@ -198,6 +200,12 @@ private slots:
         QCOMPARE(f.finished.size(), 1);
         QVERIFY(!f.store.isOffline(2));
         QVERIFY(!f.store.hymn(50));
+        // Configuração que sumiu da conta: marcada, com a imagem, e sem pedir imagem de novo.
+        const QList<PresentationSetting> settings = f.store.settings();
+        QCOMPARE(settings.size(), 1);
+        QVERIFY(settings.constFirst().removed);
+        QVERIFY(!f.store.imageFile(1).isEmpty());
+        QVERIFY(!f.transport.routes().contains(Image1));
     }
 
     // Contrato com o servidor: If-None-Match com o checksum guardado; 304 sem corpo = não mudou.

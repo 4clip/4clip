@@ -80,6 +80,7 @@ struct PresentationSetting
     bool hasBackgroundImage = false;
     QString backgroundImageFile; // arquivo local já baixado (cache); vazio se não há
     QDateTime updatedAt;
+    bool removed = false; // sumiu da conta; cópia local só para quem já a usava (nunca vem da API)
 
     bool operator==(const PresentationSetting &) const = default;
 };

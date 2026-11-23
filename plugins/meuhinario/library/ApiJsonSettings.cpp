@@ -154,6 +154,7 @@ PresentationSetting settingFromJson(const QJsonObject &object)
     setting.appearance = appearanceFromJson(value("appearance").toObject(), defaultAppearance(setting.style));
     setting.hasBackgroundImage = toBool(value("has_background_image"));
     setting.updatedAt = dateFromJson(value("updated_at"));
+    setting.removed = toBool(value("removed")); // só no cache local
     return setting;
 }
 
@@ -172,6 +173,7 @@ QJsonObject toJson(const PresentationSetting &setting)
         {QStringLiteral("appearance"), setting.hasAppearance ? QJsonValue(toJson(setting.appearance)) : QJsonValue()},
         {QStringLiteral("has_background_image"), setting.hasBackgroundImage},
         {QStringLiteral("updated_at"), dateToJson(setting.updatedAt)},
+        {QStringLiteral("removed"), setting.removed},
     };
 }
 

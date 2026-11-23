@@ -35,8 +35,9 @@ public:
 
     // Configurações com backgroundImageFile preenchido quando a imagem está no cache.
     QList<PresentationSetting> settings() const;
-    // Troca a lista inteira e apaga imagens de configurações que sumiram ou ficaram sem fundo.
-    bool saveSettings(const QList<PresentationSetting> &settings);
+    // Troca a lista; as que sumiram ficam marcadas como removidas, com imagem, até sair da conta.
+    // Apaga a imagem das que continuam na conta mas ficaram sem fundo.
+    bool saveSettings(const QList<PresentationSetting> &fresh);
     QString imageFile(int settingId) const;
     bool saveImage(int settingId, const BackgroundImage &image);
 

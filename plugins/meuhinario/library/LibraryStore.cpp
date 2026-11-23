@@ -77,16 +77,25 @@ QList<PresentationSetting> LibraryStore::settings() const
     return settings;
 }
 
-bool LibraryStore::saveSettings(const QList<PresentationSetting> &settings)
+bool LibraryStore::saveSettings(const QList<PresentationSetting> &fresh)
 {
     QHash<int, bool> keepsImage;
-    for (const PresentationSetting &setting : settings)
+    QList<PresentationSetting> kept;
+    for (PresentationSetting setting : fresh) {
+        setting.removed = false; // voltou para a conta (ou nunca saiu)
         keepsImage.insert(setting.id, setting.hasBackgroundImage);
-    for (const PresentationSetting &old : this->settings()) {
-        if (!keepsImage.value(old.id))
-            removeImages(old.id);
+        kept.append(setting);
     }
-    return writeItems(file(SettingsFile), ApiJson::toJsonArray(settings));
+    for (PresentationSetting old : settings()) {
+        const auto found = keepsImage.constFind(old.id);
+        if (found == keepsImage.cend()) {
+            old.removed = true; // cópia guardada para os inputs que já a usam; a imagem fica
+            kept.append(old);
+        } else if (!found.value()) {
+            removeImages(old.id);
+        }
+    }
+    return writeItems(file(SettingsFile), ApiJson::toJsonArray(kept));
 }
 
 QString LibraryStore::imageFile(int settingId) const

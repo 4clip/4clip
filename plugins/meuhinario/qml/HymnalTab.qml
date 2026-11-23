@@ -40,6 +40,17 @@ ColumnLayout {
             current: root.view.settingId || 0
             onChosen: settingId => root.hub.setInputSetting(root.inputId, settingId)
         }
+
+        // A configuração sumiu da conta: o input segue com a cópia do cache até o operador trocar.
+        Text {
+            Layout.fillWidth: true
+            visible: root.view.settingRemoved === true
+            text: qsTr("Configuração removida no Meu Hinário. Este input continua com a cópia guardada; escolha outra para trocar.")
+            color: Theme.warningText
+            font.family: Theme.sans
+            font.pixelSize: 12
+            wrapMode: Text.WordWrap
+        }
     }
 
     FormSection {

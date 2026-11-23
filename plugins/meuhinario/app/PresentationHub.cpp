@@ -134,7 +134,9 @@ QVariantMap PresentationHub::inputView(int inputId) const
     const InputBinding binding = m_bindings.value(inputId);
     const Presentation show = m_presentations.value(binding.presentation);
     const int lines = linesFor(inputId);
-    return {{QStringLiteral("settingId"), settingFor(binding.settingId).id},
+    const PresentationSetting setting = settingFor(binding.settingId);
+    return {{QStringLiteral("settingId"), setting.id},
+            {QStringLiteral("settingRemoved"), setting.removed},
             {QStringLiteral("presentation"), binding.presentation},
             {QStringLiteral("hymn"), show.hymn().id > 0 ? hymnView(show.hymn()) : QVariantMap()},
             {QStringLiteral("visible"), show.visible()},
@@ -250,11 +252,14 @@ PresentationSetting PresentationHub::settingFor(int settingId) const
         if (setting.id == settingId)
             return setting;
     }
+    // Id exato vale mesmo removido (o visual no ar não muda sozinho); o resto, só entre as da conta.
     const auto fallback = std::find_if(settings.cbegin(), settings.cend(),
-                                       [](const PresentationSetting &setting) { return setting.isDefault; });
+        [](const PresentationSetting &setting) { return setting.isDefault && !setting.removed; });
     if (fallback != settings.cend())
         return *fallback;
-    return settings.value(0, PresentationSetting{});
+    const auto first = std::find_if(settings.cbegin(), settings.cend(),
+        [](const PresentationSetting &setting) { return !setting.removed; });
+    return first != settings.cend() ? *first : PresentationSetting{};
 }
 
 int PresentationHub::linesFor(InputId input) const

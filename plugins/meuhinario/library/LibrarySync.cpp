@@ -113,7 +113,7 @@ void LibrarySync::planImages(const QList<PresentationSetting> &fresh)
 
 bool LibrarySync::needsImage(const PresentationSetting &fresh, const QList<PresentationSetting> &cached) const
 {
-    if (!fresh.hasBackgroundImage)
+    if (!fresh.hasBackgroundImage || fresh.removed)
         return false;
     const auto old = std::find_if(cached.cbegin(), cached.cend(),
         [&fresh](const PresentationSetting &s) { return s.id == fresh.id; });
