@@ -4,6 +4,7 @@
 #include "MemorySecretStore.h"
 #include "PluginInput.h"
 #include "PluginRegistry.h"
+#include "PluginRundownCues.h"
 #include "ProjectSerializer.h"
 #include "Shortcut.h"
 
@@ -20,6 +21,8 @@ namespace {
 const QString PluginId = QStringLiteral("test.plugin");
 const QString TypeId = QStringLiteral("thing");
 const QString NextAction = QStringLiteral("test.next");
+const QString CueAction = QStringLiteral("test.cue");
+const QString CuesQuery = QStringLiteral("test.cues");
 
 // Plugin mínimo: registra um tipo, duas ações e guarda o que recebeu.
 class FakePlugin final : public plugin::TakePlugin
@@ -50,8 +53,11 @@ public:
         type.nextAction = NextAction;
         type.cardActions = {NextAction};
         type.draftControlsQml = draftControls;
+        type.rundownCuesQuery = CuesQuery;
         host.registerInputType(type);
         host.registerAction({NextAction, QStringLiteral("Teste › Próxima"), QStringLiteral("next")});
+        host.registerAction({CueAction, QStringLiteral("Teste › Abrir"), QStringLiteral("play"), {QStringLiteral("hymn")},
+                             false});
         ++activations;
     }
 
@@ -71,6 +77,31 @@ public:
         return true;
     }
 
+    bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params) override
+    {
+        ranWith.append(params);
+        return runAction(actionId, input);
+    }
+
+    // Ofertas da Programação: uma boa e duas que o host descarta (ação sem registro, sem rótulo).
+    std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params) override
+    {
+        if (queryId != CuesQuery)
+            return std::nullopt;
+        queriedInputs.append(params.value(QStringLiteral("input")).toInt());
+        const auto offer = [](const QString &key, const QString &label, const QString &action) {
+            return QVariantMap{{QStringLiteral("key"), key},
+                               {QStringLiteral("label"), label},
+                               {QStringLiteral("action"), action},
+                               {QStringLiteral("params"), QVariantMap{{QStringLiteral("hymn"), 15}}}};
+        };
+        return QVariantMap{{QStringLiteral("cues"),
+                            QVariantList{offer(QStringLiteral("hymn:15"), QStringLiteral("Hino 15"), CueAction),
+                                         offer(QStringLiteral("hymn:16"), QStringLiteral("Hino 16"),
+                                               QStringLiteral("test.missing")),
+                                         offer(QStringLiteral("hymn:17"), QString(), CueAction)}}};
+    }
+
     plugin::PluginHost *m_host = nullptr;
     int m_apiVersion;
     QString m_id;
@@ -79,6 +110,8 @@ public:
     int *deactivationsAfterRemoval = nullptr; // conta mesmo depois de o registro destruir o plugin
     int inputsChangedCalls = 0;
     QList<QPair<QString, InputId>> ran;
+    QList<QVariantMap> ranWith;
+    QList<InputId> queriedInputs;
     QUrl draftControls; // InputType::draftControlsQml registrado no activate
 };
 
@@ -336,6 +369,50 @@ private slots:
         QCOMPARE(info.value(QStringLiteral("cardActions")).toList().size(), 1);
         registry->deactivate(PluginId);
         QVERIFY(!registry->inputInfo(2).value(QStringLiteral("active")).toBool());
+    }
+
+    void rundownCuesComeFromTheInputPlugin()
+    {
+        registry->activate(PluginId);
+        QCOMPARE(registry->inputInfo(2).value(QStringLiteral("rundownCues")).toString(), CuesQuery);
+        PluginRundownCues cues(registry.get());
+        const QList<RundownCue> offers = cues.offers(2);
+        QCOMPARE(offers.size(), 1); // sem ação registrada ou sem rótulo: fora
+        QCOMPARE(offers.constFirst().key, QStringLiteral("hymn:15"));
+        QCOMPARE(offers.constFirst().label, QStringLiteral("Hino 15"));
+        QCOMPARE(offers.constFirst().action, CueAction);
+        QCOMPARE(offers.constFirst().params.value(QStringLiteral("hymn")).toInt(), 15);
+        QCOMPARE(plugin->queriedInputs, QList<InputId>{2});
+
+        QVERIFY(cues.offers(1).isEmpty()); // câmera: nenhuma consulta
+        QCOMPARE(plugin->queriedInputs.size(), 1);
+
+        QVERIFY(cues.run(2, offers.constFirst()));
+        QCOMPARE(plugin->ran.constLast(), qMakePair(CueAction, InputId(2)));
+        QCOMPARE(plugin->ranWith.constLast().value(QStringLiteral("hymn")).toInt(), 15);
+
+        registry->deactivate(PluginId);
+        QVERIFY(cues.offers(2).isEmpty());
+        QVERIFY(!cues.run(2, offers.constFirst()));
+    }
+
+    void cueForInputOfAnotherPluginIsRefused()
+    {
+        auto other = std::make_unique<FakePlugin>(plugin::ApiVersion, QStringLiteral("test.other"));
+        FakePlugin *otherPlugin = other.get();
+        registry->add(std::move(other));
+        Input foreign = pluginInput(3);
+        foreign.settings = PluginInput::settingsFor(QStringLiteral("test.other"), TypeId, {});
+        inputs->setInputs({camera(1), pluginInput(2), foreign});
+        registry->activate(PluginId);
+        registry->activate(QStringLiteral("test.other"));
+
+        PluginRundownCues cues(registry.get());
+        const RundownCue cue{CueAction, {{QStringLiteral("hymn"), 15}}, QStringLiteral("hymn:15"), QStringLiteral("Hino 15")};
+        QVERIFY(!cues.run(3, cue)); // a ação é do primeiro plugin; o input, do outro
+        QVERIFY(!cues.run(1, cue)); // câmera
+        QVERIFY(plugin->ran.isEmpty());
+        QVERIFY(otherPlugin->ran.isEmpty());
     }
 
     void newDraftIsAValidPluginInput()

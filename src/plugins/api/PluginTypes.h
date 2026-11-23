@@ -65,6 +65,12 @@ struct InputType
     // de estrofe do Hinário. Vazio: nada. Acrescentado sem mudar ApiVersion; não atravessa a
     // ponte dos plugins instalados (como draftPreview), então fica vazio para eles.
     QUrl draftControlsQml;
+    // Consulta (TakePlugin::query) com o que um input deste tipo põe na Programação (hinos da
+    // fila). Recebe {"input": id}; responde {"cues": [{key, label, action, params}]}. A ação é
+    // do próprio plugin e roda com TakePlugin::runActionWith só ao levar o item ao ar (nunca no
+    // preview). Vazio: nenhuma. Acrescentado sem mudar ApiVersion; não atravessa a ponte dos
+    // plugins instalados (como draftControlsQml).
+    QString rundownCuesQuery;
 };
 
 // Uma ação que atalhos, gatilhos e a API podem disparar.

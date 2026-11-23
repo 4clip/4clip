@@ -3,6 +3,7 @@
 #include "Engine.h"
 #include "InputModel.h"
 #include "Logging.h"
+#include "RundownCues.h"
 #include "SwitcherController.h"
 
 namespace take {
@@ -38,12 +39,28 @@ void RundownPlayback::cue(RundownItemId id)
     m_switcher->selectPreview(item->input);
 }
 
-void RundownPlayback::take(RundownItemId id)
+bool RundownPlayback::take(RundownItemId id)
 {
     if (!m_rundown.item(id) || !m_switcher || m_switcher->transitioning())
-        return;
+        return false;
+    if (!runCue(id)) {
+        emit cueRefused(id);
+        return false;
+    }
     cue(id);
     m_switcher->quickPlay();
+    return true;
+}
+
+// Cópia do item: o plugin roda código nosso de volta e a lista pode mudar durante o pedido.
+bool RundownPlayback::runCue(RundownItemId id)
+{
+    const RundownItem item = *m_rundown.item(id);
+    if (item.cue.isEmpty())
+        return true;
+    const bool ran = m_cues && m_cues->run(item.input, item.cue);
+    qCDebug(lcSwitcher) << "Programação: pedido" << item.cue.action << "do item" << id << (ran ? "rodou" : "recusado");
+    return ran;
 }
 
 void RundownPlayback::reset()

@@ -14,6 +14,7 @@ class HymnBrowser;
 class HymnCommands;
 class HymnDraftPreview;
 class HymnDraftStanzas;
+class HymnRundownCues;
 class HymnSource;
 class HymnTitleSearch;
 class LibraryStore;
@@ -68,7 +69,8 @@ public:
     void inputsChanged() override;
     bool runAction(const QString &actionId, InputId input) override;
     bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params) override;
-    // Actions::Search (HymnTitleSearch): {"results": [{hymnal, number, title}]}.
+    // Actions::Search (HymnTitleSearch): {"results": [{hymnal, number, title}]};
+    // Actions::RundownCuesQuery (HymnRundownCues): {"cues": [{key, label, action, params}]}.
     std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params) override;
     // Prévia do "Adicionar input" (HymnDraftPreview): só lê as apresentações (o hino buscado na
     // rede fica no cache).
@@ -80,6 +82,7 @@ private:
     void registerAll();
     void registerActions();
     void registerApiActions();
+    void registerRundownActions();
 
     plugin::PluginHost *m_host = nullptr;
     std::unique_ptr<QObject> m_root; // dono de tudo o que vive enquanto o plugin está ativo
@@ -94,6 +97,7 @@ private:
     QPointer<HymnDraftStanzas> m_stanzas; // estrofes do rascunho, lidas pelo QML do diálogo
     std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Take)
     std::unique_ptr<HymnTitleSearch> m_search; // consulta Actions::Search, com o índice em memória
+    std::unique_ptr<HymnRundownCues> m_cues; // hinos da fila na Programação do Take
 };
 
 } // namespace take::meuhinario

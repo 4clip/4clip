@@ -9,6 +9,7 @@
 namespace take {
 
 class InputModel;
+class RundownCues;
 class RundownModel;
 class RundownPlayback;
 class SwitcherController;
@@ -17,8 +18,9 @@ class SwitcherController;
 // arrastar para reordenar, soltar sobre outro para agrupar, selecionar e agrupar), e manda
 // itens ao preview e ao ar. As regras estão nas peças que ele compõe e que têm teste:
 // RundownEditor (edição), RundownSelection (seleção), RundownPlayback (no ar, próximo e
-// avançar sozinho) e RundownModel (o que a tela mostra). Por ser a fachada do QML, a API
-// pública passa de 12 métodos; cada um só valida e repassa.
+// avançar sozinho), RundownModel (o que a tela mostra) e as ofertas de plugin (RundownCues:
+// hinos da fila como itens). Por ser a fachada do QML, a API pública passa de 12 métodos;
+// cada um só valida e repassa.
 class RundownController : public QObject
 {
     Q_OBJECT
@@ -30,6 +32,8 @@ class RundownController : public QObject
     Q_PROPERTY(QString startTime READ startTime NOTIFY changed)
     Q_PROPERTY(int selectedCount READ selectedCount NOTIFY selectionChanged)
     Q_PROPERTY(bool canUngroup READ canUngroup NOTIFY selectionChanged)
+    // Aviso de item que não foi ao ar porque o plugin recusou o pedido; vazio sem aviso.
+    Q_PROPERTY(QString problem READ problem NOTIFY problemChanged)
 
 public:
     RundownController(InputModel *inputs, SwitcherController *switcher, QObject *parent = nullptr);
@@ -42,8 +46,19 @@ public:
     QString startTime() const;
     int selectedCount() const { return int(m_selection.ids().size()); }
     bool canUngroup() const;
+    QString problem() const { return m_problem; }
+
+    // Quem oferece e roda os pedidos de plugin (de outro dono; nullptr: nenhuma oferta).
+    void setCues(RundownCues *cues);
 
     Q_INVOKABLE void addInput(int inputId);
+    // Ofertas do plugin dono do input, em ordem: [{key, label}]. Vazio sem ofertas.
+    Q_INVOKABLE QVariantList cueOffers(int inputId) const;
+    // Item com a oferta `key`, procurada de novo (a fila pode ter mudado com o menu aberto).
+    Q_INVOKABLE void addCue(int inputId, const QString &key);
+    // Um item por oferta, na ordem.
+    Q_INVOKABLE void addAllCues(int inputId);
+    Q_INVOKABLE void dismissProblem();
     Q_INVOKABLE void remove(int itemId);
     Q_INVOKABLE void move(int itemId, int toIndex, int blockId);
     Q_INVOKABLE void dropOn(int itemId, int targetItemId);
@@ -65,8 +80,12 @@ public:
 signals:
     void changed();
     void selectionChanged();
+    void problemChanged();
 
 private:
+    QList<RundownCue> offersFor(int inputId) const;
+    void showRefusal(RundownItemId id);
+    void setProblem(const QString &problem);
     void commit();
     void updateMarks();
     void dropMissingInputs();
@@ -78,6 +97,8 @@ private:
     RundownSelection m_selection;
     RundownModel *m_model = nullptr;
     RundownPlayback *m_playback = nullptr;
+    RundownCues *m_cues = nullptr;
+    QString m_problem;
 };
 
 } // namespace take

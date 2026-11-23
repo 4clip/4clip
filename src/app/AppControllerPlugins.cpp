@@ -12,6 +12,8 @@
 #include "PluginContext.h"
 #include "PluginPlatform.h"
 #include "PluginRegistry.h"
+#include "PluginRundownCues.h"
+#include "RundownController.h"
 #include "PluginStoreController.h"
 #include "ShortcutController.h"
 #include "ShortcutRunner.h"
@@ -40,6 +42,8 @@ void AppController::createPlugins(Engine *engine)
     m_triggers->setPluginActions(m_plugins);
     m_shortcuts->setPluginActions(m_plugins);
     m_draftPreview->setPluginDrafts(m_plugins->drafts()); // solto no ~AppController
+    m_rundownCues = std::make_unique<PluginRundownCues>(m_plugins);
+    m_rundown->setCues(m_rundownCues.get()); // solto no ~AppController
     connect(m_plugins, &PluginRegistry::changed, m_shortcuts, &ShortcutController::pluginActionsChanged);
     createInstalledPlugins();
 }

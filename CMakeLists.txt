@@ -324,6 +324,7 @@ qt_add_qml_module(takeui
         qml/ProgramStatusLine.qml
         qml/RundownPanel.qml
         qml/RundownAddMenu.qml
+        qml/RundownAddCueRows.qml
         qml/RundownBlockHeader.qml
         qml/RundownCard.qml
         qml/RundownInlineEdit.qml
@@ -725,6 +726,7 @@ qt_add_qml_module(takeui
         src/controllers/RtmpProbe.h
         src/controllers/RundownController.cpp
         src/controllers/RundownController.h
+        src/controllers/RundownCues.h
         src/controllers/RundownPlayback.cpp
         src/controllers/RundownPlayback.h
         src/controllers/RundownSelection.cpp
@@ -823,6 +825,8 @@ qt_add_qml_module(takeui
         src/plugins/host/PluginEventRules.h
         src/plugins/host/PluginRegistry.cpp
         src/plugins/host/PluginRegistry.h
+        src/plugins/host/PluginRundownCues.cpp
+        src/plugins/host/PluginRundownCues.h
         src/plugins/ui/ExternalPluginModel.cpp
         src/plugins/ui/ExternalPluginModel.h
         src/plugins/ui/ExternalPluginSet.cpp

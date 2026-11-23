@@ -52,6 +52,7 @@
 #include "ExternalPluginsController.h"
 #include "PluginEventBridge.h"
 #include "PluginRegistry.h"
+#include "PluginRundownCues.h"
 #include "PluginStoreController.h"
 #include "RecordingController.h"
 #include "ReplayController.h"
@@ -221,6 +222,7 @@ AppController::~AppController()
     // O pedido de prévia aberto no registro de plugins acaba antes de qualquer filho sair: assim
     // a ordem de criação de m_draftPreview e m_plugins não decide se o encerramento é seguro.
     m_draftPreview->setPluginDrafts(nullptr);
+    m_rundown->setCues(nullptr); // m_rundownCues sai antes dos filhos
     // Antes do relógio (m_webhookScheduler), que eles usam.
     m_triggers->setWebhooks(nullptr);
     delete m_webhookEvents;

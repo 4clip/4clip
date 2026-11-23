@@ -332,6 +332,38 @@ private slots:
         QVERIFY(project.outputs == OutputSettings{});
     }
 
+    // Item da Programação com pedido ao plugin (hino da fila): volta igual; item comum não grava "cue".
+    void rundownCueSurvivesSaveAndLoad()
+    {
+        Project original = makeDemoProject();
+        const InputId input = original.inputs.first().id;
+        RundownItem plain;
+        plain.id = 1;
+        plain.input = input;
+        RundownItem withCue = plain;
+        withCue.id = 2;
+        withCue.cue = {QStringLiteral("meuhinario.cue"), {{QStringLiteral("hymn"), 123}}, QStringLiteral("hymn:123"),
+                       QStringLiteral("Hino 15 · Castelo forte")};
+        original.rundown.items = {plain, withCue};
+
+        const QJsonArray items = rootOf(original).value(QStringLiteral("rundown")).toObject()
+                                     .value(QStringLiteral("items")).toArray();
+        QCOMPARE(items.size(), 2);
+        QVERIFY(!items.at(0).toObject().contains(QStringLiteral("cue")));
+        QVERIFY(items.at(1).toObject().contains(QStringLiteral("cue")));
+
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(original), &back, &error));
+        QCOMPARE(back.rundown.items.size(), 2);
+        QVERIFY(back.rundown.items.at(0).cue.isEmpty());
+        const RundownCue &cue = back.rundown.items.at(1).cue;
+        QCOMPARE(cue.action, withCue.cue.action);
+        QCOMPARE(cue.key, withCue.cue.key);
+        QCOMPARE(cue.label, withCue.cue.label);
+        QCOMPARE(cue.params.value(QStringLiteral("hymn")).toInt(), 123);
+    }
+
     void unknownPartNamesAreIgnored()
     {
         const PresetParts parts = PresetParts::fromNames({QStringLiteral("outputs"), QStringLiteral("webhooks")});

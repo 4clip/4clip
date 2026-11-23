@@ -14,6 +14,14 @@ take_set_compiler_options(tst_mh_commands)
 add_test(NAME tst_mh_commands COMMAND tst_mh_commands)
 set_tests_properties(tst_mh_commands PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# Hinos da fila como itens da Programação do Take (consulta e ação Cue).
+qt_add_executable(tst_mh_rundowncues tst_mh_rundowncues.cpp FakeHost.h)
+target_link_libraries(tst_mh_rundowncues PRIVATE meuhinario_plugin Qt6::Test)
+set_target_properties(tst_mh_rundowncues PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+take_set_compiler_options(tst_mh_rundowncues)
+add_test(NAME tst_mh_rundowncues COMMAND tst_mh_rundowncues)
+set_tests_properties(tst_mh_rundowncues PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # Prévia do "Adicionar input": o quadro do rascunho, sem mexer nas apresentações.
 qt_add_executable(tst_mh_draft tst_mh_draft.cpp FakeHost.h)
 target_link_libraries(tst_mh_draft PRIVATE meuhinario_plugin Qt6::Test)

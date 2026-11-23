@@ -14,7 +14,20 @@ using RundownBlockId = int;
 constexpr RundownItemId NoRundownItem = 0;
 constexpr RundownBlockId NoBlock = 0;
 
-// Um passo do roteiro: um input com a duração prevista. Itens do mesmo bloco ficam sempre
+// Pedido ao plugin dono do input antes de o item ir ao ar (ex.: abrir o hino 15 no input
+// Hinário). Vazio (sem ação) na maioria dos itens.
+struct RundownCue
+{
+    QString action;     // ação com parâmetros do plugin dono do input ("meuhinario.cue")
+    QVariantMap params; // {"hymn": 123}
+    QString key;        // id da oferta do plugin ("hymn:123"), para achar a oferta de novo
+    QString label;      // "Hino 15 · Castelo forte": o que o cartão mostra (fica no preset)
+
+    bool isEmpty() const { return action.isEmpty(); }
+    bool operator==(const RundownCue &) const = default;
+};
+
+// Um passo do roteiro: um input com a duração prevista e, às vezes, um pedido ao plugin. Itens do mesmo bloco ficam sempre
 // seguidos na lista (RundownEditor garante).
 struct RundownItem
 {
@@ -22,6 +35,7 @@ struct RundownItem
     InputId input = NoInput;
     int plannedMs = 0; // usada quando o input não tem mídia com duração conhecida
     RundownBlockId block = NoBlock;
+    RundownCue cue;
 
     bool operator==(const RundownItem &) const = default;
 };

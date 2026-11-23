@@ -172,6 +172,13 @@ plugin, e só se ele oferece. Acrescentado sem mudar `ApiVersion`:
 - `InputType::draftControlsQml` (padrão vazio): QML do plugin carregado sob a prévia
   (`PluginDraftControls.qml`, com `form` e `controller`), ex.: as setas de estrofe do Hinário.
   Só mexe no rascunho (`settings.state`); nada vai ao ar. Também não atravessa a ponte.
+- `InputType::rundownCuesQuery` (padrão vazio): id de uma consulta (`TakePlugin::query`) com o
+  que um input do tipo põe na Programação (ex.: os hinos da fila do Hinário). Recebe
+  `{"input": id}` e responde `{"cues": [{key, label, action, params}]}`; `action` é uma ação do
+  próprio plugin com parâmetros. O host (`PluginRundownCues`) descarta oferta sem `key`, sem
+  `label` ou com ação não registrada, e roda a ação com `runActionWith(action, input, params)`
+  **só ao levar o item ao ar**, antes do corte; `false` = o item não vai ao ar e a Programação
+  avisa. Ação de um plugin no input de outro é recusada. Não atravessa a ponte.
 - `TakePlugin::showDraft(Draft{id, typeId, state}) -> bool` (padrão `false`) e
   `TakePlugin::clearDraft()`: `state` é o que o formulário montou (`settings.state`), como o input
   receberia ao ser adicionado. O plugin desenha o que esse input mostraria e **não muda o

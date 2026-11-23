@@ -19,8 +19,8 @@ class RundownEditor
 public:
     explicit RundownEditor(Rundown &rundown);
 
-    // Item novo no fim, fora de bloco.
-    RundownItemId add(InputId input);
+    // Item novo no fim, fora de bloco; `cue` vazio na maioria (hino da fila: com o pedido).
+    RundownItemId add(InputId input, const RundownCue &cue = {});
     bool remove(const QList<RundownItemId> &ids);
     // Tira os itens cujos inputs não existem mais.
     bool keepInputs(const std::function<bool(InputId)> &exists);

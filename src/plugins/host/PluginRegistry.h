@@ -81,7 +81,8 @@ public:
     Q_INVOKABLE void deactivate(const QString &pluginId);
     // Objeto de controle que o plugin registrou (QML do plugin); nullptr se inativo.
     Q_INVOKABLE QObject *controller(const QString &pluginId) const;
-    // Do input de plugin: {plugin, typeId, name, tabQml, cardActions: [{id, label, icon}], active}.
+    // Do input de plugin: {plugin, typeId, name, tabQml, cardActions: [{id, label, icon}], active,
+    // rundownCues (id da consulta de itens da Programação; vazio sem ela)}.
     Q_INVOKABLE QVariantMap inputInfo(int inputId) const;
     // Rascunho de um input novo do tipo (para InputsController.add).
     Q_INVOKABLE QVariantMap newDraft(const QString &pluginId, const QString &typeId) const;

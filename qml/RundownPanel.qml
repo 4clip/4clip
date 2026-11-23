@@ -108,6 +108,32 @@ Item {
             }
         }
 
+        // Item que não foi ao ar porque o plugin recusou o pedido (hino fora deste computador).
+        RowLayout {
+            Layout.fillWidth: true
+            visible: App.rundown.problem.length > 0
+            spacing: 8
+
+            Text {
+                Layout.fillWidth: true
+                text: App.rundown.problem
+                color: Theme.warningText
+                font.family: Theme.sans
+                font.pixelSize: 12
+                elide: Text.ElideRight
+            }
+            TButton {
+                implicitWidth: 22
+                implicitHeight: 22
+                leftPadding: 0
+                rightPadding: 0
+                textSize: 12
+                text: "×"
+                Accessible.name: qsTr("Fechar aviso")
+                onClicked: App.rundown.dismissProblem()
+            }
+        }
+
         Flickable {
             id: strip
             Layout.fillWidth: true
@@ -139,7 +165,7 @@ Item {
                     delegate: RundownItem {
                         id: rundownItem
                         draggedItemId: root.draggedItemId
-                        onDragStarted: itemId => root.beginDrag(itemId, rundownItem.name)
+                        onDragStarted: itemId => root.beginDrag(itemId, rundownItem.cue.length > 0 ? rundownItem.cue : rundownItem.name)
                         onDragMoved: scenePoint => ghost.follow(scenePoint)
                         onDragFinished: root.endDrag()
                     }

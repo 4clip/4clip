@@ -8,6 +8,7 @@
 namespace take {
 
 class InputModel;
+class RundownCues;
 class SwitcherController;
 
 // Qual item da programação está no ar e em preview, qual é o próximo, e o "avançar sozinho".
@@ -17,6 +18,9 @@ class SwitcherController;
 //  - quando o preview vai ao ar, o item em preview passa a ser o item no ar;
 //  - fim de mídia (MediaState::Ended) do item no ar, num bloco com "avançar sozinho": o próximo
 //    item do mesmo bloco vai ao ar (Quick Play). No último item do bloco a programação para.
+// Item com pedido a plugin (RundownCue): o pedido roda ao levar ao ar, antes do Quick Play, e
+// nunca no preview (o telão por saída externa mostraria a troca sem o operador cortar). Pedido
+// recusado: o item não vai ao ar e sai cueRefused.
 class RundownPlayback : public QObject
 {
     Q_OBJECT
@@ -30,8 +34,12 @@ public:
     // Depois do item no ar; sem item no ar, o primeiro da programação.
     RundownItemId next() const;
 
-    void cue(RundownItemId id);  // input do item no preview
-    void take(RundownItemId id); // preview + Quick Play, como o duplo clique na grade
+    // Quem roda os pedidos dos itens (de outro dono; nullptr: itens com pedido não vão ao ar).
+    void setCues(RundownCues *cues) { m_cues = cues; }
+
+    void cue(RundownItemId id); // input do item no preview
+    // Pedido do item, preview + Quick Play, como o duplo clique na grade. false: não foi ao ar.
+    bool take(RundownItemId id);
     // A programação mudou (itens apagados, ordem): revalida os itens marcados.
     void rundownChanged();
     // Outra programação aberta: esquece no ar, preview e avanços (os ids de item se repetem).
@@ -39,8 +47,10 @@ public:
 
 signals:
     void changed();
+    void cueRefused(take::RundownItemId id);
 
 private:
+    bool runCue(RundownItemId id);
     RundownItemId match(InputId input, RundownItemId preferred) const;
     void followProgram();
     void followPreview();
@@ -51,6 +61,7 @@ private:
     const Rundown &m_rundown;
     const InputModel *m_inputs = nullptr;
     QPointer<SwitcherController> m_switcher;
+    RundownCues *m_cues = nullptr;
     RundownItemId m_onAir = NoRundownItem;
     RundownItemId m_preview = NoRundownItem;
     RundownItemId m_previousOnAir = NoRundownItem;

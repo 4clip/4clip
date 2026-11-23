@@ -14,6 +14,7 @@ Item {
     required property int inputId
     required property int number
     required property string name
+    required property string cue
     required property string duration
     required property bool hasMedia
     required property int blockId
@@ -113,6 +114,7 @@ Item {
         inputId: item.inputId
         number: item.number
         name: item.name
+        cue: item.cue
         duration: item.duration
         hasMedia: item.hasMedia
         compact: item.compact

@@ -6,14 +6,40 @@ namespace take {
 
 namespace {
 
-QVariantMap itemToMap(const RundownItem &item)
+QVariantMap cueToMap(const RundownCue &cue)
 {
     return {
+        {QStringLiteral("action"), cue.action},
+        {QStringLiteral("params"), cue.params},
+        {QStringLiteral("key"), cue.key},
+        {QStringLiteral("label"), cue.label},
+    };
+}
+
+// Sem chave ou sem ação: item comum (presets antigos não têm "cue").
+RundownCue cueFromMap(const QVariantMap &map)
+{
+    RundownCue cue;
+    cue.action = map.value(QStringLiteral("action")).toString();
+    if (cue.action.isEmpty())
+        return {};
+    cue.params = map.value(QStringLiteral("params")).toMap();
+    cue.key = map.value(QStringLiteral("key")).toString();
+    cue.label = map.value(QStringLiteral("label")).toString();
+    return cue;
+}
+
+QVariantMap itemToMap(const RundownItem &item)
+{
+    QVariantMap map{
         {QStringLiteral("id"), item.id},
         {QStringLiteral("input"), item.input},
         {QStringLiteral("plannedMs"), item.plannedMs},
         {QStringLiteral("block"), item.block},
     };
+    if (!item.cue.isEmpty())
+        map.insert(QStringLiteral("cue"), cueToMap(item.cue));
+    return map;
 }
 
 RundownItem itemFromMap(const QVariantMap &map)
@@ -23,6 +49,7 @@ RundownItem itemFromMap(const QVariantMap &map)
     item.input = map.value(QStringLiteral("input"), NoInput).toInt();
     item.plannedMs = std::max(0, map.value(QStringLiteral("plannedMs"), Rundown::DefaultPlannedMs).toInt());
     item.block = map.value(QStringLiteral("block"), NoBlock).toInt();
+    item.cue = cueFromMap(map.value(QStringLiteral("cue")).toMap());
     return item;
 }
 

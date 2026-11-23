@@ -32,6 +32,13 @@ inline const QString QueueMove = QStringLiteral("meuhinario.queueMove");
 // número tem o texto `query`, no hinário `hymnal` (opcional), até `limit`. Ver HymnTitleSearch.
 inline const QString Search = QStringLiteral("meuhinario.search");
 
+// Programação do Take (HymnRundownCues): abre o hino `hymn` (id) na apresentação do input ao
+// levar o item ao ar. Só a Programação a usa; não vai para a API (remote = false).
+inline const QString Cue = QStringLiteral("meuhinario.cue");
+// Consulta (TakePlugin::query, InputType::rundownCuesQuery): os hinos da fila da apresentação
+// do input `input` como itens da Programação.
+inline const QString RundownCuesQuery = QStringLiteral("meuhinario.rundownCues");
+
 // Nomes dos parâmetros.
 inline const QString ValueParam = QStringLiteral("value");
 inline const QString NumberParam = QStringLiteral("number");
@@ -41,6 +48,8 @@ inline const QString FromParam = QStringLiteral("from");
 inline const QString ToParam = QStringLiteral("to");
 inline const QString QueryParam = QStringLiteral("query");
 inline const QString LimitParam = QStringLiteral("limit");
+inline const QString HymnParam = QStringLiteral("hymn");
+inline const QString InputParam = QStringLiteral("input");
 inline const QString ChorusValue = QStringLiteral("chorus");
 
 } // namespace take::meuhinario::Actions

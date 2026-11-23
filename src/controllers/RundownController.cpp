@@ -1,11 +1,15 @@
 #include "RundownController.h"
 
 #include "InputModel.h"
+#include "Logging.h"
+#include "RundownCues.h"
 #include "RundownEditor.h"
 #include "RundownModel.h"
 #include "RundownPlayback.h"
 #include "RundownTime.h"
 #include "SwitcherController.h"
+
+#include <algorithm>
 
 namespace take {
 
@@ -34,6 +38,7 @@ RundownController::RundownController(InputModel *inputs, SwitcherController *swi
 {
     Q_ASSERT(m_inputs && m_switcher);
     connect(m_playback, &RundownPlayback::changed, this, &RundownController::updateMarks);
+    connect(m_playback, &RundownPlayback::cueRefused, this, &RundownController::showRefusal);
     // Input apagado do projeto (ou projeto trocado): os itens dele saem da programação.
     connect(inputs, &QAbstractItemModel::rowsRemoved, this, &RundownController::dropMissingInputs);
     connect(inputs, &QAbstractItemModel::modelReset, this, &RundownController::dropMissingInputs);
@@ -65,12 +70,61 @@ bool RundownController::canUngroup() const
     return false;
 }
 
+void RundownController::setCues(RundownCues *cues)
+{
+    m_cues = cues;
+    m_playback->setCues(cues);
+}
+
 void RundownController::addInput(int inputId)
 {
     if (!m_inputs->contains(inputId))
         return;
     RundownEditor(m_rundown).add(inputId);
     commit();
+}
+
+QVariantList RundownController::cueOffers(int inputId) const
+{
+    QVariantList list;
+    for (const RundownCue &offer : offersFor(inputId))
+        list.append(QVariantMap{{QStringLiteral("key"), offer.key}, {QStringLiteral("label"), offer.label}});
+    return list;
+}
+
+void RundownController::addCue(int inputId, const QString &key)
+{
+    const QList<RundownCue> offers = offersFor(inputId);
+    const auto found = std::find_if(offers.cbegin(), offers.cend(), [&key](const RundownCue &c) { return c.key == key; });
+    if (found == offers.cend()) {
+        qCDebug(lcSwitcher) << "Programação: oferta" << key << "não existe mais no input" << inputId;
+        return;
+    }
+    RundownEditor(m_rundown).add(inputId, *found);
+    commit();
+}
+
+void RundownController::addAllCues(int inputId)
+{
+    const QList<RundownCue> offers = offersFor(inputId);
+    if (offers.isEmpty())
+        return;
+    RundownEditor editor(m_rundown);
+    for (const RundownCue &offer : offers)
+        editor.add(inputId, offer);
+    commit();
+}
+
+void RundownController::dismissProblem()
+{
+    setProblem({});
+}
+
+QList<RundownCue> RundownController::offersFor(int inputId) const
+{
+    if (!m_cues || !m_inputs->contains(inputId))
+        return {};
+    return m_cues->offers(inputId);
 }
 
 void RundownController::remove(int itemId)
@@ -156,12 +210,34 @@ bool RundownController::setPlannedDuration(int itemId, const QString &text)
 
 void RundownController::take(int itemId)
 {
-    m_playback->take(itemId);
+    if (m_playback->take(itemId))
+        setProblem({});
 }
 
 void RundownController::takeNext()
 {
-    m_playback->take(m_playback->next());
+    if (m_playback->take(m_playback->next()))
+        setProblem({});
+}
+
+void RundownController::showRefusal(RundownItemId id)
+{
+    const RundownItem *item = m_rundown.item(id);
+    if (!item)
+        return;
+    const Input *input = m_inputs->find(item->input);
+    const QString name = input ? input->name : QString();
+    setProblem(tr("Não deu para preparar “%1” no input %2. Confira se o plugin está ativo e se o conteúdo "
+                  "está neste computador.")
+                   .arg(item->cue.label, name));
+}
+
+void RundownController::setProblem(const QString &problem)
+{
+    if (problem == m_problem)
+        return;
+    m_problem = problem;
+    emit problemChanged();
 }
 
 // Depois de toda edição: modelo sincronizado, seleção e marcas revalidadas, avisos.

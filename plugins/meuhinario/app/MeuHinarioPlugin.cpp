@@ -7,6 +7,7 @@
 #include "HymnDraftPreview.h"
 #include "HymnDraftStanzas.h"
 #include "HymnEvents.h"
+#include "HymnRundownCues.h"
 #include "HymnSource.h"
 #include "HymnTitleSearch.h"
 #include "LibraryStore.h"
@@ -82,6 +83,7 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
     QObject::connect(m_account, &AccountService::libraryChanged, m_draft, &HymnDraftPreview::libraryChanged);
     m_commands = std::make_unique<HymnCommands>(m_hub, m_store.get());
     m_search = std::make_unique<HymnTitleSearch>(m_store.get());
+    m_cues = std::make_unique<HymnRundownCues>(m_hub, m_store.get());
     const MeuHinarioController::Parts parts{m_account.data(), m_browser.data(), m_hub.data(), m_stanzas.data()};
     host.registerController(new MeuHinarioController(parts, root));
     registerAll();
@@ -92,6 +94,7 @@ void MeuHinarioPlugin::deactivate()
 {
     m_commands.reset();
     m_search.reset();
+    m_cues.reset();
     m_root.reset(); // apaga conta, busca, apresentações (os QPointer viram nulos)
     m_store.reset();
     m_host = nullptr;
@@ -111,6 +114,8 @@ bool MeuHinarioPlugin::runAction(const QString &actionId, InputId input)
 // Parâmetros a mais numa ação que não os usa são ignorados (meuhinario.next&value=1 avança).
 bool MeuHinarioPlugin::runActionWith(const QString &actionId, InputId input, const QVariantMap &params)
 {
+    if (actionId == Actions::Cue)
+        return m_cues && m_cues->run(input, params);
     if (params.isEmpty() || !HymnCommands::handles(actionId))
         return runAction(actionId, input);
     return m_commands && m_commands->run(actionId, input, params);
@@ -118,6 +123,8 @@ bool MeuHinarioPlugin::runActionWith(const QString &actionId, InputId input, con
 
 std::optional<QVariantMap> MeuHinarioPlugin::query(const QString &queryId, const QVariantMap &params)
 {
+    if (queryId == Actions::RundownCuesQuery && m_cues)
+        return m_cues->offers(HymnRundownCues::inputOf(params));
     if (queryId != Actions::Search || !m_search)
         return std::nullopt;
     return QVariantMap{{QStringLiteral("results"), m_search->find(HymnTitleSearch::requestFrom(params))}};
@@ -159,6 +166,7 @@ void MeuHinarioPlugin::registerAll()
     type.previousAction = Actions::Previous;
     type.draftPreview = true;
     type.draftControlsQml = qml("HymnalDraftControls.qml");
+    type.rundownCuesQuery = Actions::RundownCuesQuery;
     m_host->registerInputType(type);
     registerActions();
     m_host->registerSettingsPage(qml("MeuHinarioSettings.qml"));
@@ -199,6 +207,15 @@ void MeuHinarioPlugin::registerApiActions()
     add(Actions::QueueRemove, translated(QT_TRANSLATE_NOOP("MeuHinario", "Tirar hino da fila")), {Actions::IndexParam});
     add(Actions::QueueMove, translated(QT_TRANSLATE_NOOP("MeuHinario", "Mudar a ordem da fila")),
         {Actions::FromParam, Actions::ToParam});
+    registerRundownActions();
+}
+
+// Só a Programação do Take (HymnRundownCues): fica fora da API (remote = false).
+void MeuHinarioPlugin::registerRundownActions()
+{
+    const QString prefix = translated(QT_TRANSLATE_NOOP("MeuHinario", "Meu Hinário › %1"));
+    m_host->registerAction({Actions::Cue, prefix.arg(translated(QT_TRANSLATE_NOOP("MeuHinario", "Abrir hino da Programação"))),
+                            QStringLiteral("play"), {Actions::HymnParam}, false});
 }
 
 } // namespace take::meuhinario

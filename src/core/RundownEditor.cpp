@@ -17,10 +17,10 @@ RundownEditor::RundownEditor(Rundown &rundown)
 {
 }
 
-RundownItemId RundownEditor::add(InputId input)
+RundownItemId RundownEditor::add(InputId input, const RundownCue &cue)
 {
     const RundownItemId id = m_rundown.nextItemId();
-    m_rundown.items.append({id, input, Rundown::DefaultPlannedMs, NoBlock});
+    m_rundown.items.append({id, input, Rundown::DefaultPlannedMs, NoBlock, cue});
     return id;
 }
 

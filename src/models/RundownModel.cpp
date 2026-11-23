@@ -23,6 +23,17 @@ const QList<int> &structureRoles()
     return roles;
 }
 
+// Item que continua (mesmo id) com outro rótulo: só com outra programação aberta, porque os
+// ids de item se repetem entre presets. Itens novos chegam pelo beginInsertRows.
+bool cueLabelsChanged(const QList<RundownItem> &before, const QList<RundownItem> &after)
+{
+    return std::any_of(after.cbegin(), after.cend(), [&before](const RundownItem &item) {
+        const auto old = std::find_if(before.cbegin(), before.cend(),
+                                      [&item](const RundownItem &b) { return b.id == item.id; });
+        return old != before.cend() && old->cue.label != item.cue.label;
+    });
+}
+
 // Distância ao item de referência; empate: o que vem depois ganha (é o que vai ao ar a seguir).
 int focusKey(int row, int anchor)
 {
@@ -72,6 +83,7 @@ QVariant RundownModel::data(const QModelIndex &index, int role) const
     case PreviewRole: return item.id == m_marks.preview && item.id != m_marks.onAir;
     case NextRole: return item.id == m_marks.next;
     case SelectedRole: return m_marks.selected.contains(item.id);
+    case CueRole: return item.cue.label;
     default: return blockData(row, role);
     }
 }
@@ -98,16 +110,20 @@ QHash<int, QByteArray> RundownModel::roleNames() const
         {PreviewRole, "inPreview"},
         {NextRole, "isNext"},
         {SelectedRole, "selected"},
+        {CueRole, "cue"},
     };
 }
 
 void RundownModel::sync(const Rundown &rundown)
 {
+    const bool cuesChanged = cueLabelsChanged(m_rundown.items, rundown.items);
     syncRows(rundown.items);
     m_rundown = rundown;
     refreshTiming();
     refreshCompact();
     emitRoles(structureRoles());
+    if (cuesChanged)
+        emitRoles({CueRole});
 }
 
 void RundownModel::setMarks(const RundownMarks &marks)

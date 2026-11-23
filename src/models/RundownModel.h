@@ -54,6 +54,7 @@ public:
         PreviewRole,
         NextRole,
         SelectedRole,
+        CueRole, // rótulo do pedido ao plugin ("Hino 15 · Castelo forte"); vazio no item comum
     };
 
     explicit RundownModel(const InputModel *inputs, QObject *parent = nullptr);

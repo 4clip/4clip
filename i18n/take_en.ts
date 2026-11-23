@@ -4820,6 +4820,11 @@
         <source>Mudar a ordem da fila</source>
         <translation>Reorder the queue</translation>
     </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="217"/>
+        <source>Abrir hino da Programação</source>
+        <translation>Open hymn from the rundown</translation>
+    </message>
 </context>
 <context>
     <name>MeuHinarioSettings</name>
@@ -8456,6 +8461,19 @@
     </message>
 </context>
 <context>
+    <name>RundownAddCueRows</name>
+    <message>
+        <location filename="../qml/RundownAddCueRows.qml" line="57"/>
+        <source>Todos os %1, em ordem</source>
+        <translation>All %1, in order</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownAddCueRows.qml" line="72"/>
+        <source>Pôr %1 na programação</source>
+        <translation>Add %1 to the rundown</translation>
+    </message>
+</context>
+<context>
     <name>RundownAddMenu</name>
     <message>
         <location filename="../qml/RundownAddMenu.qml" line="33"/>
@@ -8502,6 +8520,11 @@
         <location filename="../qml/RundownCard.qml" line="211"/>
         <source>Duração prevista de %1</source>
         <translation>Planned duration of %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCard.qml" line="35"/>
+        <source>%1 no input %2</source>
+        <translation>%1 on input %2</translation>
     </message>
 </context>
 <context>
@@ -8578,6 +8601,11 @@
         <location filename="../qml/RundownPanel.qml" line="223"/>
         <source>Adicionar</source>
         <translation>Add</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="125"/>
+        <source>Fechar aviso</source>
+        <translation>Close notice</translation>
     </message>
 </context>
 <context>
@@ -13663,6 +13691,11 @@
         <source>Bloco %1</source>
         <translation>Block %1</translation>
     </message>
+    <message>
+        <location filename="../src/controllers/RundownController.cpp" line="236"/>
+        <source>Não deu para preparar “%1” no input %2. Confira se o plugin está ativo e se o conteúdo está neste computador.</source>
+        <translation>Couldn’t prepare “%1” on input %2. Check that the plugin is active and that the content is on this computer.</translation>
+    </message>
 </context>
 <context>
     <name>take::ShortcutController</name>
@@ -14114,6 +14147,14 @@
         <location filename="../plugins/meuhinario/app/HymnDraftStanzas.cpp" line="58"/>
         <source>%1ª estrofe de %2</source>
         <translation>Verse %1 of %2</translation>
+    </message>
+</context>
+<context>
+    <name>take::meuhinario::HymnRundownCues</name>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnRundownCues.cpp" line="15"/>
+        <source>Hino %1 · %2</source>
+        <translation>Hymn %1 · %2</translation>
     </message>
 </context>
 <context>

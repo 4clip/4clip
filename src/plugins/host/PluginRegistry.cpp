@@ -204,6 +204,7 @@ QVariantMap PluginRegistry::inputInfo(int inputId) const
     info.insert(QStringLiteral("name"), type->name);
     info.insert(QStringLiteral("tabQml"), type->tabQml);
     info.insert(QStringLiteral("cardActions"), actionsOf(*entry->context, type->cardActions));
+    info.insert(QStringLiteral("rundownCues"), type->rundownCuesQuery);
     return info;
 }
 

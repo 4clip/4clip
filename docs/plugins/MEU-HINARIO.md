@@ -69,6 +69,7 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   | `meuhinario.queueAdd` (`number`, `hymnal`) | só API: põe o hino no fim da fila |
   | `meuhinario.queueRemove` (`index`) | só API: tira da fila a posição `index` (0 = a primeira); o hino aberto não sai |
   | `meuhinario.queueMove` (`from`, `to`) | só API: leva o hino da posição `from` para a `to` (mesma posição, dentro da fila: dá certo sem mudar nada) |
+  | `meuhinario.cue` (`hymn`) | só Programação (não vai para a API): abre o hino `hymn` (id) na apresentação do input ao levar o item ao ar |
 
   As cinco últimas pedem parâmetros (`HymnCommands`): o hino é procurado pelo número no cache
   deste computador (sem internet), no hinário pedido (nome, título ou id, `HymnalFilter`) ou, sem
@@ -270,8 +271,8 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
    e QML do plugin.
 6. **Telão + câmera:** dois inputs na mesma apresentação, conferido com saída externa e
    overlay ao mesmo tempo.
-7. **Depois:** controle pelo celular (API da etapa 5), Bíblia no mesmo plugin, hinos da fila
-   como itens da Programação.
+7. **Depois:** controle pelo celular (API da etapa 5), Bíblia no mesmo plugin. Hinos da fila
+   como itens da Programação: feito (ver "Implementação atual").
 
 ## Em aberto
 
@@ -311,6 +312,16 @@ O que existe e o que mudou em relação ao desenho acima:
   hinários pessoais e as configurações de apresentação.
 - **Aba Hinário:** fica dentro da aba Geral do painel de propriedades (no lugar do formulário
   do tipo), não como aba separada.
+- **Programação:** no "+ Adicionar" da Programação, sob o input Hinário, aparecem os hinos da
+  fila da apresentação daquele input ("Hino 15 · Castelo forte"; com 2 ou mais, "Todos os N,
+  em ordem"). O item guarda o input e o pedido (`RundownCue`: ação `meuhinario.cue`, `hymn`,
+  rótulo) no preset; tirar o hino da fila não tira o item. O hino só abre **ao levar o item ao
+  ar** (duplo clique, "Próximo", "avançar sozinho"), antes do Quick Play, na primeira tela com a
+  letra visível; o clique (preview) não abre, porque a apresentação é compartilhada e o telão
+  por saída externa mudaria sem o operador cortar. Se o hino já é o atual, nada muda. Hino fora
+  do cache ou plugin inativo: o item não vai ao ar e a Programação mostra um aviso. Consulta
+  `meuhinario.rundownCues` (`InputType::rundownCuesQuery`), `app/HymnRundownCues`, teste
+  `tst_mh_rundowncues`.
 - **Código:** `plugins/meuhinario/{domain,library,app,qml,tests}`; testes `tst_mh_*` no
   `ctest`, mais `tests/tst_pluginregistry` para o núcleo.
 - **Não conferido:** login real no navegador contra o servidor de produção (precisa da

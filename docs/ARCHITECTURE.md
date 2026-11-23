@@ -70,7 +70,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ ProgramLoudness              LUFS do program (EBU R128) e faixa para o operador
    ├─ MediaController              tocar/pausar, ir a um ponto, item anterior/próximo, repetir
    ├─ RundownController            Programação: itens, blocos, horário, seleção e avanço
-   │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback)
+   │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback; RundownCues:
+   │     pedidos de plugin, implementado por PluginRundownCues)
    ├─ PlaylistController           Playlist do rodapé (a do vMix): inputs ao ar sozinhos, cada um
    │    (Playlist, PlaylistModel)  pelo seu tempo, com a transição escolhida
    ├─ ColorPickerController        conta-gotas do chroma key: quadro cru do input (sem os filtros
@@ -212,6 +213,13 @@ desagrupar, mover, soltar sobre outro item) estão em `RundownEditor` (domínio,
 `RundownPlayback` segue o program e o preview do switcher para marcar NO AR / PREVIEW e
 manda o próximo item ao ar quando a mídia do atual termina. Itens de inputs apagados saem
 sozinhos; abrir outro preset zera as marcas.
+
+Item com pedido de plugin (`RundownCue`: ação, parâmetros, chave e rótulo; ex.: hino 15 da
+fila do Hinário): as ofertas vêm da interface `RundownCues` (no app, `PluginRundownCues`, pela
+consulta `InputType::rundownCuesQuery` do plugin dono do input) e entram pelo "+ Adicionar".
+O pedido roda **só ao levar o item ao ar** (`RundownPlayback::take`, antes do Quick Play),
+nunca no preview: o telão por saída externa mostraria a troca sem o operador cortar. Recusado,
+o item não vai ao ar e `RundownController::problem` mostra o aviso no painel.
 
 ## Playlist do rodapé
 

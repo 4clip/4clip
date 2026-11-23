@@ -63,6 +63,7 @@ class ShortcutRunner;
 class PresetLinkController;
 class PresetsController;
 class PluginRegistry;
+class PluginRundownCues;
 class ExternalPluginsController;
 class PluginStoreController;
 class PerformanceStats;
@@ -438,6 +439,7 @@ private:
     MissingMediaController *m_missingMedia = nullptr;
     MediaPackController *m_mediaPack = nullptr;
     PluginRegistry *m_plugins = nullptr;
+    std::unique_ptr<PluginRundownCues> m_rundownCues; // solto do m_rundown no ~AppController
     ExternalPluginsController *m_externalPlugins = nullptr;
     PluginStoreController *m_pluginStore = nullptr;
     LanguageController *m_language = nullptr;

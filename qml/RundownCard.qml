@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 // Cartão de um item da programação. Inteiro: número, nome, miniatura, selo e duração.
+// Item com pedido de plugin (hino da fila): o título é o rótulo do pedido no lugar do nome.
 // Compacto (pouco espaço): número e nome na vertical. Clique manda ao preview, duplo clique
 // leva ao ar (como na grade); Cmd/Ctrl e Shift só selecionam.
 Rectangle {
@@ -12,6 +13,8 @@ Rectangle {
     property int inputId: -1
     property int number: 0
     property string name
+    // Rótulo do pedido ao plugin ("Hino 15 · Castelo forte"); vazio no item comum.
+    property string cue
     property string duration
     property bool hasMedia: false
     property bool compact: false
@@ -23,6 +26,7 @@ Rectangle {
     property bool groupTarget: false
 
     readonly property bool marked: onAir || inPreview || selected || groupTarget
+    readonly property string title: cue.length > 0 ? cue : name
 
     radius: 7
     color: Theme.card
@@ -30,7 +34,7 @@ Rectangle {
     border.color: onAir ? Theme.program : (inPreview ? Theme.preview : (marked ? Theme.accent : Theme.cardBorder))
 
     Accessible.role: Accessible.Button
-    Accessible.name: card.name
+    Accessible.name: card.cue.length > 0 ? qsTr("%1 no input %2").arg(card.cue).arg(card.name) : card.name
 
     component Badge: Rectangle {
         property int value
@@ -107,7 +111,7 @@ Rectangle {
             anchors.verticalCenterOffset: compactBadge.height / 2
             width: parent.height - compactBadge.height - 8
             rotation: -90
-            text: card.name
+            text: card.title
             color: Theme.text
             font.family: Theme.sans
             font.pixelSize: 11
@@ -136,7 +140,7 @@ Rectangle {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - 30 - (remove.visible ? remove.width + 5 : 0)
-                text: card.name
+                text: card.title
                 color: Theme.text
                 font.family: Theme.sans
                 font.pixelSize: 12
@@ -153,7 +157,7 @@ Rectangle {
                 rightPadding: 0
                 textSize: 11
                 text: "×"
-                Accessible.name: qsTr("Tirar %1 da programação").arg(card.name)
+                Accessible.name: qsTr("Tirar %1 da programação").arg(card.title)
                 onClicked: App.rundown.remove(card.itemId)
             }
         }
@@ -208,7 +212,7 @@ Rectangle {
                     pixelSize: 10
                     // Mídia com duração conhecida manda; os outros itens têm duração prevista.
                     editable: !card.hasMedia
-                    accessibleName: qsTr("Duração prevista de %1").arg(card.name)
+                    accessibleName: qsTr("Duração prevista de %1").arg(card.title)
                     onCommitted: value => App.rundown.setPlannedDuration(card.itemId, value)
                 }
             }

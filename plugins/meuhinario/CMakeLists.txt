@@ -43,6 +43,8 @@ qt_add_qml_module(meuhinario_plugin
         app/HymnalState.h
         app/HymnEvents.cpp
         app/HymnEvents.h
+        app/HymnRundownCues.cpp
+        app/HymnRundownCues.h
         app/HymnSource.cpp
         app/HymnSource.h
         app/HymnTitleSearch.cpp
