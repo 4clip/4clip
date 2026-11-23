@@ -1388,7 +1388,7 @@ qt_add_resources(take "branding"
 set(TAKE_LRELEASE_OPTIONS -nounfinished)
 qt_add_translations(take
     TS_FILES i18n/take_en.ts
-    SOURCE_TARGETS take takeui meuhinario_plugin biblia_plugin take_plugin_packages take_plugin_external take_plugin_store
+    SOURCE_TARGETS take takeui meuhinario_library meuhinario_plugin biblia_plugin take_plugin_packages take_plugin_external take_plugin_store
                    take-plugin-pack
     LRELEASE_OPTIONS ${TAKE_LRELEASE_OPTIONS}
 )

@@ -140,7 +140,8 @@ ColumnLayout {
             TButton {
                 required property var modelData
                 Layout.fillWidth: true
-                implicitHeight: 40
+                // A prévia tem duas linhas (mockup): a altura acompanha o texto.
+                implicitHeight: Math.max(40, implicitContentHeight + 16)
                 alignLeft: true
                 text: modelData.tag
                 subtitle: modelData.preview

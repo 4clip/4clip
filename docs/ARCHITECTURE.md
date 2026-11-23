@@ -224,7 +224,7 @@ inativo, conteúdo fora deste computador, input de outro plugin), o item não va
 `RundownController::problem` mostra o aviso no painel até o próximo item que entrar certo (ou até fechar o aviso). O
 pedido fica no preset (`"cue"` no item, só quando existe) com o rótulo, para o cartão mostrar
 "Hino 15 · Castelo forte" mesmo com o plugin desligado; tirar o conteúdo da fila do plugin não
-tira o item. Testes: `tst_rundowncontroller`, `tst_projectserializer`, `tst_pluginregistry`.
+tira o item. Testes: `tst_rundowncueitems`, `tst_projectserializer`, `tst_pluginregistry`.
 
 ## Playlist do rodapé
 

@@ -45,7 +45,7 @@ private slots:
         const auto version = versions.get(QStringLiteral("mini"));
         QVERIFY(version);
         QCOMPARE(version->package.version().abbreviation, QStringLiteral("BT"));
-        QCOMPARE(version->search.find(QStringLiteral("combinado")).hits.size(), 1);
+        QCOMPARE(version->search.find(QStringLiteral("versiculo combinado")).hits.size(), 1);
         versions.load(QStringLiteral("mini")); // já carregada: nada
         QTest::qWait(50);
         QCOMPARE(loaded.size(), 1);

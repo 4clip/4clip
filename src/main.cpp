@@ -131,6 +131,16 @@ std::unique_ptr<take::Engine> createEngine(QString *error)
     return std::make_unique<take::SimulatedEngine>();
 }
 
+// Os plugins que vêm com o Take; os instalados (.takeplugin) entram depois deles e antes de
+// ativar os guardados.
+void loadPlugins(take::AppController &controller)
+{
+    controller.plugins()->add(std::make_unique<take::meuhinario::MeuHinarioPlugin>());
+    controller.plugins()->add(std::make_unique<take::biblia::BibliaPlugin>());
+    controller.externalPlugins()->loadInstalled();
+    controller.plugins()->activateSaved();
+}
+
 } // namespace
 
 int main(int argc, char *argv[])
@@ -153,12 +163,8 @@ int main(int argc, char *argv[])
     if (!engineError.isEmpty())
         controller.showError(engineError);
 
-    // Plugins antes do primeiro projeto: os inputs deles já chegam com quem os desenhe. Os
-    // instalados (.takeplugin) entram depois dos do Take e antes de ativar os guardados.
-    controller.plugins()->add(std::make_unique<take::meuhinario::MeuHinarioPlugin>());
-    controller.plugins()->add(std::make_unique<take::biblia::BibliaPlugin>());
-    controller.externalPlugins()->loadInstalled();
-    controller.plugins()->activateSaved();
+    // Plugins antes do primeiro projeto: os inputs deles já chegam com quem os desenhe.
+    loadPlugins(controller);
 
     // O preset marcado para abrir ao iniciar; sem ele, o projeto de exemplo por trás da
     // tela de presets (o QML mostra a tela quando nenhum preset foi aberto).

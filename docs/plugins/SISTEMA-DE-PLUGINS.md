@@ -213,7 +213,7 @@ instalados (processo separado) não levam `draftPreview`, `draftControlsQml`, `r
 itens na Programação (ver [SDK.md](SDK.md)). Testes: `tst_plugindrafts` (registro, controlador e
 `FakeEngine`), `tst_mh_draft` (Meu Hinário com `FakeHost`, estrofes do rascunho),
 `tst_pluginregistry` (`draftControlsQml` na lista de tipos, `rundownCues` no `inputInfo`, ofertas filtradas, ação de
-outro plugin recusada), `tst_rundowncontroller` (pedido só ao levar ao ar, recusa com aviso) e
+outro plugin recusada), `tst_rundowncueitems` (pedido só ao levar ao ar, recusa com aviso) e
 `tst_mh_rundowncues` (hinos da fila do Meu Hinário).
 
 ### Ações (atalhos, gatilhos, API)

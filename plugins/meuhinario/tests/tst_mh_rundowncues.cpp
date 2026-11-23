@@ -181,5 +181,5 @@ private:
     std::unique_ptr<HymnRundownCues> m_cues;
 };
 
-QTEST_GUILESS_MAIN(TestRundownCues)
+QTEST_MAIN(TestRundownCues)
 #include "tst_mh_rundowncues.moc"

@@ -61,7 +61,11 @@ public:
     // o desenho padrão do panel.html.
     PresentationSetting settingFor(int settingId) const;
     // A apresentação de um input Hinário (vazio se não é do plugin).
-    QString presentationOf(InputId input) const { return m_bindings.value(input).presentation; }
+    QString presentationOf(InputId input) const
+    {
+        const auto found = m_bindings.constFind(input);
+        return found == m_bindings.cend() ? QString() : found->presentation;
+    }
     // Como presentHymn/enqueue, numa apresentação qualquer (API do Take com `input`).
     void presentHymnIn(const QString &presentation, int hymnId);
     void enqueueIn(const QString &presentation, int hymnId);
