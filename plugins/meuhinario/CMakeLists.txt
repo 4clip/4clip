@@ -16,6 +16,7 @@ qt_add_qml_module(meuhinario_plugin
     OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/TakeMeuHinario
     DEPENDENCIES TakeUi
     QML_FILES
+        qml/HymnalDraftControls.qml
         qml/HymnalForm.qml
         qml/HymnalTab.qml
         qml/HymnalWindow.qml
@@ -34,6 +35,8 @@ qt_add_qml_module(meuhinario_plugin
         app/HymnCommands.h
         app/HymnDraftPreview.cpp
         app/HymnDraftPreview.h
+        app/HymnDraftStanzas.cpp
+        app/HymnDraftStanzas.h
         app/HymnalFilter.cpp
         app/HymnalFilter.h
         app/HymnalState.cpp

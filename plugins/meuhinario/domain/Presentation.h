@@ -31,6 +31,10 @@ public:
         setHymn(hymn);
         m_visible = true;
     }
+    // Como startHymn, começando na estrofe `verse` (Presentation::verse, ex.: a escolhida no
+    // "Adicionar input") quando o hino tem essa estrofe com letra; senão (inexistente, tela final,
+    // negativa), na primeira tela. Devolve a estrofe em que ficou.
+    int startHymnAt(const Hymn &hymn, int verse);
 
     bool visible() const { return m_visible; }
     void setVisible(bool visible) { m_visible = visible; }

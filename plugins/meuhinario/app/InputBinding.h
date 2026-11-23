@@ -12,6 +12,7 @@ namespace take::meuhinario {
 //   presentation  qual apresentação ele mostra ("main" = a de todos os inputs Hinário)
 //   show          estado da apresentação (Presentation::toMap), repetido em cada input dela
 //   firstHymn     hino escolhido no "Adicionar input" (só até o plugin aplicar)
+//   firstVerse    Presentation::verse da primeira tela do primeiro hino (só até o plugin aplicar)
 struct InputBinding
 {
     static inline const QString MainPresentation = QStringLiteral("main");
@@ -20,6 +21,7 @@ struct InputBinding
     QString presentation = MainPresentation;
     QVariantMap show;
     int firstHymn = 0;
+    int firstVerse = 0;
 
     static InputBinding fromState(const QVariantMap &state);
     QVariantMap toState(const Presentation &current) const;

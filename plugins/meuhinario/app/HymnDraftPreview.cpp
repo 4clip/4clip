@@ -1,5 +1,6 @@
 #include "HymnDraftPreview.h"
 
+#include "HymnDraftStanzas.h"
 #include "PluginHost.h"
 #include "PresentationHub.h"
 
@@ -13,33 +14,54 @@ constexpr int DraftFrameKey = 0;
 } // namespace
 
 HymnDraftPreview::HymnDraftPreview(plugin::PluginHost *host, const PresentationHub *hub, HymnSource *source,
-                                   const QString &framesDir, QObject *parent)
+                                   HymnDraftStanzas *stanzas, const QString &framesDir, QObject *parent)
     : QObject(parent)
     , m_host(host)
     , m_hub(hub)
     , m_source(source)
+    , m_stanzas(stanzas)
     , m_frames(framesDir)
 {
-    Q_ASSERT(host && hub && source);
+    Q_ASSERT(host && hub && source && stanzas);
     connect(hub, &PresentationHub::changed, this, &HymnDraftPreview::hubChanged);
 }
 
+// Rascunho novo com o mesmo primeiro hino (outra estrofe, outra configuração): o hino que já
+// veio (ou está vindo) serve; só o quadro é refeito, com o id do rascunho novo.
 void HymnDraftPreview::show(const plugin::Draft &draft)
 {
+    const InputBinding next = InputBinding::fromState(draft.state);
+    const bool keep = keepsFirstHymn(next);
     m_draftId = draft.id;
-    m_binding = InputBinding::fromState(draft.state);
-    m_firstHymn.reset();
-    m_fetching = false;
+    m_binding = next;
     m_sent = false;
-    draw();
+    if (!keep) {
+        forgetFirstHymn();
+        draw();
+    } else if (m_firstHymn) {
+        sendFirstHymn();
+    } // senão a busca em andamento responde a este rascunho
 }
 
 // O último quadro fica no disco até o próximo (o motor pode estar terminando de lê-lo).
 void HymnDraftPreview::clear()
 {
     m_draftId = 0;
+    forgetFirstHymn();
+}
+
+bool HymnDraftPreview::keepsFirstHymn(const InputBinding &next) const
+{
+    return m_draftId != 0 && next.firstHymn > 0 && next.firstHymn == m_binding.firstHymn
+           && (m_firstHymn || m_fetching);
+}
+
+void HymnDraftPreview::forgetFirstHymn()
+{
     m_firstHymn.reset();
     m_fetching = false;
+    ++m_fetchRound;
+    m_stanzas->clear();
 }
 
 void HymnDraftPreview::libraryChanged()
@@ -55,10 +77,10 @@ void HymnDraftPreview::draw()
         return;
     }
     // Hino fora do cache vem da rede (e fica no cache, como ao abrir um hino na busca).
-    const int draftId = m_draftId;
+    const int round = ++m_fetchRound;
     m_fetching = true;
-    m_source->fetch(m_binding.firstHymn, this, [this, draftId](std::optional<Hymn> hymn) {
-        if (draftId != m_draftId)
+    m_source->fetch(m_binding.firstHymn, this, [this, round](std::optional<Hymn> hymn) {
+        if (round != m_fetchRound)
             return;
         m_fetching = false;
         m_firstHymn = std::move(hymn);
@@ -83,7 +105,9 @@ void HymnDraftPreview::sendFirstHymn()
 {
     Presentation show;
     if (m_firstHymn)
-        show.startHymn(*m_firstHymn);
+        m_stanzas->show(m_firstHymn, show.startHymnAt(*m_firstHymn, m_binding.firstVerse));
+    else
+        m_stanzas->clear();
     send(show);
 }
 

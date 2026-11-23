@@ -206,6 +206,23 @@ private slots:
         QVERIFY(!m_host->refs.first().state.contains(QStringLiteral("firstHymn")));
     }
 
+    // A estrofe escolhida no "Adicionar input" (verse 2 = 2ª estrofe, depois do coro).
+    void firstVerseIsAppliedWhenTheInputIsAdded()
+    {
+        m_host->addInput(1, {{QStringLiteral("setting"), 1}, {QStringLiteral("firstHymn"), 42},
+                             {QStringLiteral("firstVerse"), 2}});
+        m_hub->syncInputs();
+        QCOMPARE(m_hub->current().value(QStringLiteral("id")).toInt(), 42);
+        QVERIFY(m_hub->current().value(QStringLiteral("visible")).toBool());
+        const Presentation show = m_hub->presentation(InputBinding::MainPresentation);
+        QCOMPARE(show.verse(), 2);
+        QCOMPARE(show.offset(), 0);
+        QVERIFY(show.queue().contains(42));
+        const QVariantMap state = m_host->refs.first().state;
+        QVERIFY(!state.contains(QStringLiteral("firstHymn")));
+        QVERIFY(!state.contains(QStringLiteral("firstVerse")));
+    }
+
     void missingSettingFallsBackToTheDefault()
     {
         m_host->addInput(1, stateWith(99));

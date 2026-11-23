@@ -173,7 +173,7 @@ void PresentationHub::presentHymnIn(const QString &presentation, int hymnId)
     if (presentation.isEmpty())
         return;
     m_presentations[presentation].enqueue(hymnId);
-    loadHymn(presentation, hymnId, true);
+    loadHymn(presentation, hymnId, 0);
 }
 
 void PresentationHub::enqueue(int hymnId)
@@ -282,20 +282,20 @@ bool PresentationHub::changeHymn(InputId input, int delta)
     const int hymnId = m_presentations.value(presentation).neighbour(delta);
     if (hymnId <= 0)
         return false;
-    loadHymn(presentation, hymnId, true);
+    loadHymn(presentation, hymnId, 0);
     return true;
 }
 
-// Troca o hino (restart: primeira tela, letra visível) ou só atualiza os dados dele.
-void PresentationHub::loadHymn(const QString &presentation, int hymnId, bool restart)
+// Troca o hino (startVerse: começa nessa estrofe, letra visível) ou só atualiza os dados dele.
+void PresentationHub::loadHymn(const QString &presentation, int hymnId, std::optional<int> startVerse)
 {
-    m_source->fetch(hymnId, this, [this, presentation, restart](std::optional<Hymn> hymn) {
+    m_source->fetch(hymnId, this, [this, presentation, startVerse](std::optional<Hymn> hymn) {
         if (!hymn || !m_presentations.contains(presentation))
             return;
         m_known.remember(*hymn);
         Presentation &show = m_presentations[presentation];
-        if (restart) {
-            show.startHymn(*hymn);
+        if (startVerse) {
+            show.startHymnAt(*hymn, *startVerse);
         } else {
             show.updateHymn(*hymn);
         }
@@ -324,7 +324,7 @@ void PresentationHub::adoptPresentations(const QList<plugin::InputRef> &refs)
     for (auto it = m_presentations.cbegin(); it != m_presentations.cend(); ++it) {
         const int hymnId = it.value().hymn().id;
         if (hymnId > 0)
-            loadHymn(it.key(), hymnId, false);
+            loadHymn(it.key(), hymnId, std::nullopt);
     }
 }
 
@@ -335,8 +335,9 @@ void PresentationHub::applyFirstHymns(const QList<plugin::InputRef> &refs)
         if (binding.firstHymn <= 0)
             continue;
         const int hymnId = std::exchange(binding.firstHymn, 0);
+        const int verse = std::exchange(binding.firstVerse, 0); // inválida: primeira tela
         m_presentations[binding.presentation].enqueue(hymnId);
-        loadHymn(binding.presentation, hymnId, true);
+        loadHymn(binding.presentation, hymnId, verse);
     }
 }
 

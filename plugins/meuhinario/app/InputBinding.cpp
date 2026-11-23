@@ -8,6 +8,7 @@ const QString SettingKey = QStringLiteral("setting");
 const QString PresentationKey = QStringLiteral("presentation");
 const QString ShowKey = QStringLiteral("show");
 const QString FirstHymnKey = QStringLiteral("firstHymn");
+const QString FirstVerseKey = QStringLiteral("firstVerse");
 
 } // namespace
 
@@ -20,6 +21,7 @@ InputBinding InputBinding::fromState(const QVariantMap &state)
         binding.presentation = presentation;
     binding.show = state.value(ShowKey).toMap();
     binding.firstHymn = state.value(FirstHymnKey).toInt();
+    binding.firstVerse = state.value(FirstVerseKey).toInt();
     return binding;
 }
 

@@ -212,6 +212,12 @@ Popup {
                         plugin: editing.kind === InputKind.Plugin
                     }
 
+                    PluginDraftControls {
+                        Layout.fillWidth: true
+                        visible: editing.kind === InputKind.Plugin
+                        form: editing
+                    }
+
                     BrowserPreviewInfo {
                         visible: editing.kind === InputKind.Browser
                         Layout.fillWidth: true

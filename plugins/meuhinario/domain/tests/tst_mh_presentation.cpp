@@ -39,6 +39,23 @@ private slots:
         QCOMPARE(presentation.slides(Screen).first().text, QStringLiteral("L1\nL2\nL3\nL4"));
     }
 
+    void startHymnAtValidAndInvalidVerse()
+    {
+        Presentation presentation;
+        QCOMPARE(presentation.startHymnAt(sampleHymn(), 1), 1); // o refrão
+        QVERIFY(presentation.visible());
+        QCOMPARE(presentation.offset(), 0);
+        QCOMPARE(presentation.currentSlide(Camera).text, QStringLiteral("R1\nR2"));
+
+        for (int invalid : {2, 9, -3}) { // 2 é a tela final
+            Presentation other;
+            other.jumpTo(1, 1);
+            QCOMPARE(other.startHymnAt(sampleHymn(), invalid), 0);
+            QCOMPARE(other.offset(), 0);
+            QVERIFY(other.visible());
+        }
+    }
+
     void stepStopsAtStart()
     {
         Presentation presentation;

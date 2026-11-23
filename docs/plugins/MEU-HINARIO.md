@@ -123,8 +123,17 @@ Os mockups precisam ser **atualizados** antes da implementação da interface:
   apresentações: a fila e o que está no ar não mudam até "Adicionar input". O único efeito é o do
   `HymnSource`: um primeiro hino fora do cache é buscado na rede (uma vez por rascunho) e fica no
   cache, mesmo se o input for cancelado. Sem internet, a prévia fica sem imagem ("Nada para mostrar ainda. Escolha ao lado o que o input vai mostrar; se já escolheu, confira a internet.") e o hino é buscado de novo quando a
-  biblioteca muda (a conta sincronizou). É o quadro PNG, não o `panel.html`; as setas de
-  estrofe da prévia ainda não existem.
+  biblioteca muda (a conta sincronizou). É o quadro PNG, não o `panel.html`.
+- **Estrofes no Adicionar input:** com primeiro hino, o formulário mostra "Hino N · ESTROFES"
+  ("Clique para escolher a primeira tela") e, sob a prévia (`InputType::draftControlsQml` →
+  `HymnalDraftControls.qml`), a posição ("2ª estrofe de 4 · com coro", ou "Coro") e as setas
+  "Estrofe anterior" / "Próxima estrofe" (o coro conta como item, como na lista). Tudo grava só
+  `state.firstVerse` do rascunho; a prévia redesenha a partir dela sem buscar o hino de novo
+  (`HymnDraftStanzas`, `HymnDraftPreview`). Ao adicionar, o hino abre naquela estrofe com a letra
+  visível (`Presentation::startHymnAt`; estrofe inválida: a primeira tela) e `firstVerse` some do
+  state. Trocar de primeiro hino volta para a primeira tela. Sem primeiro hino, a prévia mostra a
+  apresentação real e as setas ficam desabilitadas: o rascunho não anda a apresentação. Desvio do
+  mockup: a posição fica numa linha acima das setas, não no cabeçalho da prévia (que é do Take).
 - **Sem conta:** o formulário mostra só "Entrar no Meu Hinário" (código no navegador) e
   explica que as configurações de apresentação vêm da conta.
 - **Cartão na grade:** igual ao de Slides, com ‹ › e ▶/■; miniatura real da letra.

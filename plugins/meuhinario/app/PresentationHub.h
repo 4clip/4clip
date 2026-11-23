@@ -11,6 +11,8 @@
 #include <QObject>
 #include <QVariantList>
 
+#include <optional>
+
 namespace take::plugin {
 class PluginHost;
 }
@@ -89,7 +91,9 @@ private:
     int linesFor(InputId input) const;
     bool step(InputId input, int delta);
     bool changeHymn(InputId input, int delta);
-    void loadHymn(const QString &presentation, int hymnId, bool restart);
+    // Busca o hino e o põe na apresentação. `startVerse`: começa nessa estrofe com a letra
+    // visível (Presentation::startHymnAt); nullopt: só atualiza os dados, mantendo a posição.
+    void loadHymn(const QString &presentation, int hymnId, std::optional<int> startVerse);
     void adoptPresentations(const QList<plugin::InputRef> &refs);
     void applyFirstHymns(const QList<plugin::InputRef> &refs);
     void commit(const QString &presentation);

@@ -13,6 +13,7 @@ class AccountService;
 class HymnBrowser;
 class HymnCommands;
 class HymnDraftPreview;
+class HymnDraftStanzas;
 class HymnSource;
 class HymnTitleSearch;
 class LibraryStore;
@@ -27,17 +28,27 @@ class MeuHinarioController : public QObject
     Q_PROPERTY(QObject *account READ account CONSTANT)
     Q_PROPERTY(QObject *browser READ browser CONSTANT)
     Q_PROPERTY(QObject *hub READ hub CONSTANT)
+    // Estrofes do primeiro hino do rascunho do "Adicionar input" (HymnDraftStanzas).
+    Q_PROPERTY(QObject *draft READ draft CONSTANT)
 
 public:
-    MeuHinarioController(QObject *account, QObject *browser, QObject *hub, QObject *parent = nullptr);
-    QObject *account() const { return m_account; }
-    QObject *browser() const { return m_browser; }
-    QObject *hub() const { return m_hub; }
+    // Os objetos que o QML lê; todos do plugin, vivos enquanto ele está ativo.
+    struct Parts
+    {
+        QObject *account = nullptr;
+        QObject *browser = nullptr;
+        QObject *hub = nullptr;
+        QObject *draft = nullptr;
+    };
+
+    explicit MeuHinarioController(const Parts &parts, QObject *parent = nullptr);
+    QObject *account() const { return m_parts.account; }
+    QObject *browser() const { return m_parts.browser; }
+    QObject *hub() const { return m_parts.hub; }
+    QObject *draft() const { return m_parts.draft; }
 
 private:
-    QObject *m_account;
-    QObject *m_browser;
-    QObject *m_hub;
+    Parts m_parts;
 };
 
 // Plugin do Meu Hinário: input Hinário com as letras e as configurações de apresentação da
@@ -80,6 +91,7 @@ private:
     QPointer<HymnBrowser> m_browser;
     QPointer<PresentationHub> m_hub;
     QPointer<HymnDraftPreview> m_draft;
+    QPointer<HymnDraftStanzas> m_stanzas; // estrofes do rascunho, lidas pelo QML do diálogo
     std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Take)
     std::unique_ptr<HymnTitleSearch> m_search; // consulta Actions::Search, com o índice em memória
 };

@@ -30,7 +30,7 @@ class PluginRegistry : public QObject, public PluginActions
     // [{id, name, version, vendor, description, permissions, active, settingsPage, problem, external}]
     Q_PROPERTY(QVariantList plugins READ plugins NOTIFY changed)
     // Tipos de input dos plugins ativos, para o "Adicionar input":
-    // [{plugin, typeId, name, category, hint, formQml}]
+    // [{plugin, typeId, name, category, hint, formQml, draftControlsQml}]
     Q_PROPERTY(QVariantList inputTypes READ inputTypes NOTIFY changed)
     // Janelas próprias dos plugins ativos: [{plugin, url}] (Main.qml cria uma para cada).
     Q_PROPERTY(QVariantList windows READ windows NOTIFY changed)

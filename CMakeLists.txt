@@ -360,6 +360,7 @@ qt_add_qml_module(takeui
         qml/PluginsInstalledSection.qml
         qml/PluginWindows.qml
         qml/PluginCardActions.qml
+        qml/PluginDraftControls.qml
         qml/PluginInputForm.qml
     SOURCES
         src/core/DemoProject.cpp

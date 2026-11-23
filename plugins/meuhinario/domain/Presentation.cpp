@@ -53,6 +53,17 @@ void Presentation::setHymn(const Hymn &hymn)
     first();
 }
 
+int Presentation::startHymnAt(const Hymn &hymn, int verse)
+{
+    startHymn(hymn);
+    const QList<Slide> all = Slides::create(hymn.lyric, Slides::MaxLinesPerSlide);
+    const bool exists = std::any_of(all.cbegin(), all.cend(),
+                                    [verse](const Slide &slide) { return slide.verse == verse && !slide.end; });
+    if (verse > 0 && exists)
+        jumpTo(verse, 0);
+    return m_verse;
+}
+
 void Presentation::updateHymn(const Hymn &hymn)
 {
     if (hymn.id != m_hymn.id) {

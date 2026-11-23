@@ -5,6 +5,7 @@
 #include "FakeTransport.h"
 #include "FrameWriter.h"
 #include "HymnDraftPreview.h"
+#include "HymnDraftStanzas.h"
 #include "LibraryStore.h"
 #include "MeuHinarioClient.h"
 #include "MeuHinarioPlugin.h"
@@ -12,6 +13,7 @@
 
 #include <QFileInfo>
 #include <QImage>
+#include <QSignalSpy>
 #include <QTest>
 
 using namespace take;
@@ -67,13 +69,15 @@ private slots:
         m_source = std::make_unique<HymnSource>(m_client.get(), m_store.get());
         m_hub = std::make_unique<PresentationHub>(m_host.get(), m_source.get(), m_store.get(),
                                                   m_host->storagePath() + QStringLiteral("/frames"));
-        m_draft = std::make_unique<HymnDraftPreview>(m_host.get(), m_hub.get(), m_source.get(),
+        m_stanzas = std::make_unique<HymnDraftStanzas>();
+        m_draft = std::make_unique<HymnDraftPreview>(m_host.get(), m_hub.get(), m_source.get(), m_stanzas.get(),
                                                      m_host->storagePath() + QStringLiteral("/draft-frames"));
     }
 
     void cleanup()
     {
         m_draft.reset();
+        m_stanzas.reset();
         m_hub.reset();
         m_source.reset();
         m_client.reset();
@@ -259,6 +263,95 @@ private slots:
         QCOMPARE(m_transport->requests.size(), 2);
     }
 
+    // hymn(42): verse 0 = 1ª estrofe, 1 = coro, 2 = 2ª estrofe, 3 = tela final.
+    void firstVerseStartsAtThatStanza()
+    {
+        presentOnInput(15);
+        const QVariantList queue = m_hub->queue();
+        m_draft->show(draft(1, {{QStringLiteral("firstHymn"), 42}, {QStringLiteral("setting"), 2},
+                                {QStringLiteral("firstVerse"), 2}}));
+
+        QCOMPARE(m_host->draftFrames.size(), 1);
+        QCOMPARE(QImage(m_host->draftFrames.last().second), expectedScreen(42, 2, 2));
+        QVERIFY(QImage(m_host->draftFrames.last().second) != expectedFirstScreen(42, 2));
+        QCOMPARE(m_hub->current().value(QStringLiteral("id")).toInt(), 15); // nada foi ao ar
+        QCOMPARE(m_hub->presentation(InputBinding::MainPresentation).verse(), 0);
+        QCOMPARE(m_hub->queue(), queue);
+    }
+
+    void invalidFirstVerseFallsBackToFirstScreen()
+    {
+        int id = 0;
+        for (int invalid : {3, 9, -1}) { // 3 é a tela final
+            m_draft->show(draft(++id, {{QStringLiteral("firstHymn"), 42}, {QStringLiteral("setting"), 2},
+                                       {QStringLiteral("firstVerse"), invalid}}));
+            QCOMPARE(m_host->draftFrames.last().first, id);
+            QCOMPARE(QImage(m_host->draftFrames.last().second), expectedFirstScreen(42, 2));
+            QCOMPARE(m_stanzas->previousVerse(), -1); // as setas partem da primeira tela
+            QCOMPARE(m_stanzas->nextVerse(), 1);
+        }
+    }
+
+    // Cada clique numa estrofe ou seta gera rascunho novo com o mesmo hino: só o quadro muda.
+    void sameFirstHymnIsNotFetchedAgainWhenTheVerseChanges()
+    {
+        m_transport->replyJson(QStringLiteral("GET /api/v1/hymns/99"), 200,
+                              {{QStringLiteral("data"), samples::hymnJson(99, 99, 1, QStringLiteral("Novo"))}});
+        m_draft->show(draft(6, {{QStringLiteral("firstHymn"), 99}}));
+        m_draft->show(draft(7, {{QStringLiteral("firstHymn"), 99}, {QStringLiteral("firstVerse"), 1}}));
+        QTRY_COMPARE(m_host->draftFrames.size(), 1); // a busca em andamento responde ao rascunho 7
+        QCOMPARE(m_host->draftFrames.last().first, 7);
+        QCOMPARE(m_stanzas->nextVerse(), -1); // está no coro, a última estrofe
+
+        m_draft->show(draft(8, {{QStringLiteral("firstHymn"), 99}, {QStringLiteral("firstVerse"), 0}}));
+        QCOMPARE(m_host->draftFrames.size(), 2);
+        QCOMPARE(m_host->draftFrames.last().first, 8);
+        QVERIFY(QFileInfo::exists(m_host->draftFrames.last().second));
+        QTest::qWait(20);
+        QCOMPARE(m_transport->requests.size(), 1);
+    }
+
+    void stanzasFollowTheDraft()
+    {
+        presentOnInput(15);
+        QSignalSpy changed(m_stanzas.get(), &HymnDraftStanzas::changed);
+        m_draft->show(draft(1, {{QStringLiteral("firstHymn"), 42}}));
+        QCOMPARE(changed.size(), 1);
+        QCOMPARE(m_stanzas->hymnTitle(), QStringLiteral("Hino 42 · ESTROFES"));
+        const QVariantList stanzas = m_stanzas->stanzas();
+        QCOMPARE(stanzas.size(), 3);
+        QCOMPARE(stanzas.at(1).toMap().value(QStringLiteral("verse")).toInt(), 1);
+        QVERIFY(stanzas.at(1).toMap().value(QStringLiteral("chorus")).toBool());
+        QVERIFY(stanzas.at(0).toMap().value(QStringLiteral("current")).toBool());
+        QVERIFY(!stanzas.at(2).toMap().value(QStringLiteral("current")).toBool());
+        QCOMPARE(m_stanzas->previousVerse(), -1);
+        QCOMPARE(m_stanzas->nextVerse(), 1);
+        QCOMPARE(m_stanzas->position(), QStringLiteral("1ª estrofe de 2 · com coro"));
+
+        m_draft->show(draft(2, {{QStringLiteral("firstHymn"), 42}, {QStringLiteral("firstVerse"), 2}}));
+        QCOMPARE(changed.size(), 2);
+        QVERIFY(m_stanzas->stanzas().at(2).toMap().value(QStringLiteral("current")).toBool());
+        QCOMPARE(m_stanzas->previousVerse(), 1);
+        QCOMPARE(m_stanzas->nextVerse(), -1);
+        QCOMPARE(m_stanzas->position(), QStringLiteral("2ª estrofe de 2 · com coro"));
+
+        QVERIFY(m_hub->runAction(Actions::Next, 1)); // o hub avisa, as estrofes não mudam
+        m_draft->show(draft(3, {{QStringLiteral("firstHymn"), 42}, {QStringLiteral("firstVerse"), 2},
+                                {QStringLiteral("setting"), 2}}));
+        QCOMPARE(changed.size(), 2);
+
+        m_draft->show(draft(4, {{QStringLiteral("firstHymn"), 42}, {QStringLiteral("firstVerse"), 1}}));
+        QCOMPARE(m_stanzas->position(), QStringLiteral("Coro"));
+
+        m_draft->show(draft(5, {}));
+        QCOMPARE(changed.size(), 4);
+        QVERIFY(m_stanzas->stanzas().isEmpty());
+        QVERIFY(m_stanzas->hymnTitle().isEmpty());
+        QVERIFY(m_stanzas->position().isEmpty());
+        QCOMPARE(m_stanzas->previousVerse(), -1);
+        QCOMPARE(m_stanzas->nextVerse(), -1);
+    }
+
     // O plugin oferece a prévia só para o Hinário e só ativo.
     void pluginOffersThePreviewForTheHymnalType()
     {
@@ -268,6 +361,7 @@ private slots:
         QVERIFY(!plugin.showDraft(draft(1, {})));
         plugin.activate(host);
         QVERIFY(host.types.first().draftPreview);
+        QVERIFY(!host.types.first().draftControlsQml.isEmpty()); // setas de estrofe
         QVERIFY(!plugin.showDraft({1, QStringLiteral("other"), {}}));
         QVERIFY(plugin.showDraft(draft(1, {})));
         QCOMPARE(host.draftFrames.last(), (QPair<int, QString>(1, QString()))); // sem input Hinário
@@ -277,10 +371,12 @@ private slots:
     }
 
 private:
-    QImage expectedFirstScreen(int hymnId, int settingId) const
+    QImage expectedFirstScreen(int hymnId, int settingId) const { return expectedScreen(hymnId, settingId, 0); }
+
+    QImage expectedScreen(int hymnId, int settingId, int verse) const
     {
         Presentation show;
-        show.startHymn(hymn(hymnId));
+        show.startHymnAt(hymn(hymnId), verse);
         const PresentationSetting chosen = m_hub->settingFor(settingId);
         FrameWriter writer(m_host->storagePath() + QStringLiteral("/expected"));
         return QImage(writer.write(0, chosen, show.currentSlide(chosen.linesPerSlide), RenderOptions()));
@@ -299,6 +395,7 @@ private:
     std::unique_ptr<MeuHinarioClient> m_client;
     std::unique_ptr<HymnSource> m_source;
     std::unique_ptr<PresentationHub> m_hub;
+    std::unique_ptr<HymnDraftStanzas> m_stanzas;
     std::unique_ptr<HymnDraftPreview> m_draft;
 };
 

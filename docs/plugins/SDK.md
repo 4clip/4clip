@@ -125,5 +125,6 @@ como "Feito para outra versão do Take" em vez de cair e reiniciar sem dizer o m
 Ainda não atravessam processos: consultas (`TakePlugin::query`), ações com parâmetros e
 `Action::remote` (as ações dos instalados ficam fora da API de outro aparelho), `publishState` e
 modelos de lista no controlador, e a prévia do rascunho no "Adicionar input"
-(`InputType::draftPreview`, `TakePlugin::showDraft`/`clearDraft`, `PluginHost::setDraftFrame`):
+(`InputType::draftPreview`, `InputType::draftControlsQml`, `TakePlugin::showDraft`/`clearDraft`,
+`PluginHost::setDraftFrame`):
 num tipo de plugin instalado, o diálogo mostra o aviso "Este plugin não mostra prévia aqui".

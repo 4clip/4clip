@@ -169,6 +169,9 @@ plugin, e só se ele oferece. Acrescentado sem mudar `ApiVersion`:
 - `InputType::draftPreview` (padrão `false`): o tipo tem prévia. Sem ela, o diálogo mostra o
   aviso "Este plugin não mostra prévia aqui. A imagem aparece no cartão depois de adicionar.",
   sem chamar o plugin (nada pisca enquanto o operador mexe no formulário).
+- `InputType::draftControlsQml` (padrão vazio): QML do plugin carregado sob a prévia
+  (`PluginDraftControls.qml`, com `form` e `controller`), ex.: as setas de estrofe do Hinário.
+  Só mexe no rascunho (`settings.state`); nada vai ao ar. Também não atravessa a ponte.
 - `TakePlugin::showDraft(Draft{id, typeId, state}) -> bool` (padrão `false`) e
   `TakePlugin::clearDraft()`: `state` é o que o formulário montou (`settings.state`), como o input
   receberia ao ser adicionado. O plugin desenha o que esse input mostraria e **não muda o

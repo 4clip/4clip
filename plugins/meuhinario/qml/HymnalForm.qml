@@ -5,7 +5,8 @@ import QtQuick.Layouts
 import TakeUi
 
 // "Adicionar input › Hinário": configuração de apresentação, apresentação (a mesma dos outros
-// inputs Hinário ou nova) e, se quiser, o primeiro hino. Tudo vai em settings.state.
+// inputs Hinário ou nova) e, se quiser, o primeiro hino e a estrofe em que ele começa
+// (firstVerse; as estrofes vêm de controller.draft). Tudo vai em settings.state.
 ColumnLayout {
     id: root
 
@@ -14,6 +15,7 @@ ColumnLayout {
     required property var controller
     readonly property var account: controller.account
     readonly property var browser: controller.browser
+    readonly property var draft: controller.draft
     readonly property var values: form.setting("state", {})
 
     spacing: 20
@@ -21,6 +23,14 @@ ColumnLayout {
     function setState(key, value) {
         const copy = Object.assign({}, form.setting("state", {}))
         copy[key] = value
+        form.setSetting("state", copy)
+    }
+
+    // Outro primeiro hino começa na primeira tela: as duas chaves numa mudança só do rascunho.
+    function setFirstHymn(hymnId) {
+        const copy = Object.assign({}, form.setting("state", {}))
+        copy.firstHymn = hymnId
+        copy.firstVerse = 0
         form.setSetting("state", copy)
     }
 
@@ -104,7 +114,39 @@ ColumnLayout {
                 subtitle: modelData.hymnalName
                 fill: selected ? Theme.selected : Theme.button
                 stroke: selected ? Theme.accent : Theme.fieldBorder
-                onClicked: root.setState("firstHymn", selected ? 0 : modelData.id)
+                onClicked: root.setFirstHymn(selected ? 0 : modelData.id)
+            }
+        }
+    }
+
+    // Estrofes do primeiro hino (mockup AddHymnal): a escolhida é a primeira tela do input.
+    FormSection {
+        Layout.fillWidth: true
+        visible: root.draft.stanzas.length > 0
+        title: root.draft.hymnTitle
+
+        Text {
+            Layout.fillWidth: true
+            text: qsTr("Clique para escolher a primeira tela")
+            color: Theme.textSecondary
+            font.family: Theme.sans
+            font.pixelSize: 12
+            wrapMode: Text.WordWrap
+        }
+
+        Repeater {
+            model: root.draft.stanzas
+
+            TButton {
+                required property var modelData
+                Layout.fillWidth: true
+                implicitHeight: 40
+                alignLeft: true
+                text: modelData.tag
+                subtitle: modelData.preview
+                fill: modelData.current ? Theme.selected : Theme.button
+                stroke: modelData.current ? Theme.accent : Theme.fieldBorder
+                onClicked: root.setState("firstVerse", modelData.verse)
             }
         }
     }

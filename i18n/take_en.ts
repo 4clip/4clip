@@ -3423,6 +3423,19 @@
     </message>
 </context>
 <context>
+    <name>HymnalDraftControls</name>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalDraftControls.qml" line="43"/>
+        <source>Estrofe anterior</source>
+        <translation>Previous verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalDraftControls.qml" line="50"/>
+        <source>Próxima estrofe</source>
+        <translation>Next verse</translation>
+    </message>
+</context>
+<context>
     <name>HymnalForm</name>
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="47"/>
@@ -3468,6 +3481,11 @@
         <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="103"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalForm.qml" line="130"/>
+        <source>Clique para escolher a primeira tela</source>
+        <translation>Click to choose the first screen</translation>
     </message>
 </context>
 <context>
@@ -14073,6 +14091,29 @@
         <location filename="../plugins/meuhinario/app/HymnBrowser.cpp" line="129"/>
         <source>%1ª estrofe</source>
         <translation>Verse %1</translation>
+    </message>
+</context>
+<context>
+    <name>take::meuhinario::HymnDraftStanzas</name>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnDraftStanzas.cpp" line="45"/>
+        <source>Hino %1 · ESTROFES</source>
+        <translation>HYMN %1 · VERSES</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnDraftStanzas.cpp" line="55"/>
+        <source>Coro</source>
+        <translation>Chorus</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnDraftStanzas.cpp" line="57"/>
+        <source>%1ª estrofe de %2 · com coro</source>
+        <translation>Verse %1 of %2 · with chorus</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/HymnDraftStanzas.cpp" line="58"/>
+        <source>%1ª estrofe de %2</source>
+        <translation>Verse %1 of %2</translation>
     </message>
 </context>
 <context>

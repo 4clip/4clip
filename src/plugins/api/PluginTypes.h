@@ -61,6 +61,10 @@ struct InputType
     // Acrescentado sem mudar ApiVersion; os plugins instalados (processo separado) ainda não
     // levam prévia pela ponte.
     bool draftPreview = false;
+    // Controles sob a prévia do "Adicionar input" (recebe `form` e `controller`), ex.: as setas
+    // de estrofe do Hinário. Vazio: nada. Acrescentado sem mudar ApiVersion; não atravessa a
+    // ponte dos plugins instalados (como draftPreview), então fica vazio para eles.
+    QUrl draftControlsQml;
 };
 
 // Uma ação que atalhos, gatilhos e a API podem disparar.

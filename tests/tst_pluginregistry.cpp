@@ -49,6 +49,7 @@ public:
         type.name = QStringLiteral("Coisa");
         type.nextAction = NextAction;
         type.cardActions = {NextAction};
+        type.draftControlsQml = draftControls;
         host.registerInputType(type);
         host.registerAction({NextAction, QStringLiteral("Teste › Próxima"), QStringLiteral("next")});
         ++activations;
@@ -78,6 +79,7 @@ public:
     int *deactivationsAfterRemoval = nullptr; // conta mesmo depois de o registro destruir o plugin
     int inputsChangedCalls = 0;
     QList<QPair<QString, InputId>> ran;
+    QUrl draftControls; // InputType::draftControlsQml registrado no activate
 };
 
 const QString ExternalId = QStringLiteral("test.external");
@@ -167,6 +169,19 @@ private slots:
         registry->activateSaved();
         QCOMPARE(plugin->activations, 1); // o novo plugin foi ativado sozinho
         QVERIFY(registry->plugins().constFirst().toMap().value(QStringLiteral("active")).toBool());
+    }
+
+    void inputTypesCarryDraftControls()
+    {
+        const QString key = QStringLiteral("draftControlsQml");
+        registry->activate(PluginId);
+        QVERIFY(registry->inputTypes().constFirst().toMap().value(key).toUrl().isEmpty());
+
+        registry->deactivate(PluginId);
+        const QUrl controls(QStringLiteral("qrc:/test/Controls.qml"));
+        plugin->draftControls = controls;
+        registry->activate(PluginId);
+        QCOMPARE(registry->inputTypes().constFirst().toMap().value(key).toUrl(), controls);
     }
 
     void otherApiVersionIsNotActivated()

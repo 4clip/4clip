@@ -5,6 +5,7 @@
 #include "HymnBrowser.h"
 #include "HymnCommands.h"
 #include "HymnDraftPreview.h"
+#include "HymnDraftStanzas.h"
 #include "HymnEvents.h"
 #include "HymnSource.h"
 #include "HymnTitleSearch.h"
@@ -33,11 +34,9 @@ QUrl qml(const char *file)
 
 } // namespace
 
-MeuHinarioController::MeuHinarioController(QObject *account, QObject *browser, QObject *hub, QObject *parent)
+MeuHinarioController::MeuHinarioController(const Parts &parts, QObject *parent)
     : QObject(parent)
-    , m_account(account)
-    , m_browser(browser)
-    , m_hub(hub)
+    , m_parts(parts)
 {
 }
 
@@ -75,14 +74,16 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
     m_browser = new HymnBrowser(m_source, m_client, m_store.get(), root);
     m_hub = new PresentationHub(&host, m_source, m_store.get(), QDir(host.storagePath()).filePath(QStringLiteral("frames")),
                                 root);
-    m_draft = new HymnDraftPreview(&host, m_hub, m_source, QDir(host.storagePath()).filePath(QStringLiteral("draft-frames")),
-                                   root);
+    m_stanzas = new HymnDraftStanzas(root);
+    m_draft = new HymnDraftPreview(&host, m_hub, m_source, m_stanzas,
+                                   QDir(host.storagePath()).filePath(QStringLiteral("draft-frames")), root);
     QObject::connect(m_account, &AccountService::libraryChanged, m_hub, &PresentationHub::redrawAll);
     QObject::connect(m_account, &AccountService::libraryChanged, m_browser, &HymnBrowser::refresh);
     QObject::connect(m_account, &AccountService::libraryChanged, m_draft, &HymnDraftPreview::libraryChanged);
     m_commands = std::make_unique<HymnCommands>(m_hub, m_store.get());
     m_search = std::make_unique<HymnTitleSearch>(m_store.get());
-    host.registerController(new MeuHinarioController(m_account, m_browser, m_hub, root));
+    const MeuHinarioController::Parts parts{m_account.data(), m_browser.data(), m_hub.data(), m_stanzas.data()};
+    host.registerController(new MeuHinarioController(parts, root));
     registerAll();
     m_account->sync();
 }
@@ -140,6 +141,8 @@ void MeuHinarioPlugin::retranslate()
 {
     if (m_host)
         registerAll();
+    if (m_stanzas)
+        m_stanzas->retranslate();
 }
 
 void MeuHinarioPlugin::registerAll()
@@ -155,6 +158,7 @@ void MeuHinarioPlugin::registerAll()
     type.nextAction = Actions::Next;
     type.previousAction = Actions::Previous;
     type.draftPreview = true;
+    type.draftControlsQml = qml("HymnalDraftControls.qml");
     m_host->registerInputType(type);
     registerActions();
     m_host->registerSettingsPage(qml("MeuHinarioSettings.qml"));

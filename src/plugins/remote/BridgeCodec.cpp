@@ -79,6 +79,7 @@ Action actionFromMap(const QVariantMap &map)
     return {map.value(IdKey).toString(), map.value(LabelKey).toString(), map.value(IconKey).toString()};
 }
 
+// draftPreview e draftControlsQml não vão pela ponte: ficam vazios para os plugins instalados.
 QVariantMap toMap(const InputType &type)
 {
     return {{TypeIdKey, type.typeId},           {NameKey, type.name},

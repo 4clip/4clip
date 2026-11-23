@@ -143,7 +143,8 @@ QVariantList PluginRegistry::inputTypes() const
                                       {QStringLiteral("name"), type.name},
                                       {QStringLiteral("category"), type.category},
                                       {QStringLiteral("hint"), type.hint},
-                                      {QStringLiteral("formQml"), type.formQml}});
+                                      {QStringLiteral("formQml"), type.formQml},
+                                      {QStringLiteral("draftControlsQml"), type.draftControlsQml}});
         }
     }
     return result;
