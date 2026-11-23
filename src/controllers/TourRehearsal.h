@@ -13,12 +13,14 @@ class InputModel;
 class InputsController;
 class OverlayController;
 class SwitcherController;
+class TourCameras;
 
 // Faz no preset de treino, de verdade, as ações dos passos do tour (câmera e título adicionados,
 // câmera no preview e no program, título no Overlay 1). Atende o "Fazer por mim" do cartão (uma
 // ação) e o desenvolvimento (--open=tour:<passo>, capturas: as ações antes de um passo). Usa os
 // mesmos controladores que a tela; o TourProgress vê as ações como veria as do operador. A câmera
-// e o título usados são os primeiros da grade, tenha o operador ou o Take os adicionado.
+// e o título usados são os primeiros da grade, tenha o operador ou o Take os adicionado. Sem
+// câmera ligada (TourCameras), a captura de tela faz o papel da câmera, como no diálogo.
 class TourRehearsal : public QObject
 {
     Q_OBJECT
@@ -30,6 +32,7 @@ public:
         SwitcherController *switcher = nullptr;
         OverlayController *overlays = nullptr;
         const InputModel *model = nullptr;
+        const TourCameras *cameras = nullptr;
     };
 
     explicit TourRehearsal(Parts parts, QObject *parent = nullptr);
@@ -49,6 +52,8 @@ signals:
 
 private:
     InputId addSample(InputKind::Value kind, const QVariantMap &filled);
+    InputId addCamera();
+    QVariantMap sampleScreen() const;
     void cameraToPreview();
     void cameraToProgram();
     void titleToOverlay();

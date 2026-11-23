@@ -139,6 +139,7 @@ qt_add_qml_module(takeui
         qml/AddInputCommonFields.qml
         qml/AddInputDialog.qml
         qml/AddInputFooter.qml
+        qml/AddInputTour.qml
         qml/PropertiesPanel.qml
         qml/GroupChips.qml
         qml/ModalState.qml
@@ -196,7 +197,10 @@ qt_add_qml_module(takeui
         qml/TourActionNote.qml
         qml/TourDialogHint.qml
         qml/TourCard.qml
+        qml/TourCutout.qml
         qml/TourOverlay.qml
+        qml/TourRing.qml
+        qml/TourSpotlight.qml
         qml/TourStepTexts.qml
         qml/TourTarget.qml
         qml/TourTargets.qml
@@ -834,8 +838,12 @@ qt_add_qml_module(takeui
         src/controllers/OnAirWatch.h
         src/controllers/OnboardingController.cpp
         src/controllers/OnboardingController.h
+        src/controllers/TourCameras.cpp
+        src/controllers/TourCameras.h
         src/controllers/TourController.cpp
         src/controllers/TourController.h
+        src/controllers/TourDialogGuide.cpp
+        src/controllers/TourDialogGuide.h
         src/controllers/TourProgress.cpp
         src/controllers/TourProgress.h
         src/controllers/TourRehearsal.cpp

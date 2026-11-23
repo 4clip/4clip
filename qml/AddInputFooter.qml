@@ -7,6 +7,8 @@ RowLayout {
     id: footer
 
     required property InputDraftState form
+    // A ação principal, para o tour apontar.
+    readonly property alias addButton: addButton
 
     signal canceled()
     signal accepted()
@@ -30,6 +32,7 @@ RowLayout {
     }
 
     TButton {
+        id: addButton
         text: qsTr("Adicionar input")
         fill: Theme.primary
         stroke: Theme.primary

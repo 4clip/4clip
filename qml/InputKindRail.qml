@@ -20,7 +20,39 @@ Rectangle {
 
     color: Theme.frame
 
+    // O botão de um tipo (não plugin), para o tour destacá-lo; null se não houver. Lê `count` para
+    // um binding se refazer quando a lista de tipos é recriada (troca de idioma).
+    function buttonFor(kind) {
+        for (let i = 0; i < kindRepeater.count; ++i) {
+            const entry = kindRepeater.itemAt(i) as KindEntry
+            if (entry && entry.modelData.kind === kind && kind !== InputKind.Plugin)
+                return entry.button
+        }
+        return null
+    }
+
+    // Rola o trilho até o botão do tipo ficar à vista (janela baixa, tipo no fim da lista).
+    function reveal(kind) {
+        const button = buttonFor(kind)
+        if (!button)
+            return
+        const top = button.mapToItem(column, 0, 0).y
+        const bottom = top + button.height
+        const maxY = Math.max(0, flick.contentHeight - flick.height)
+        if (top < flick.contentY)
+            flick.contentY = Math.max(0, top)
+        else if (bottom > flick.contentY + flick.height)
+            flick.contentY = Math.min(maxY, bottom - flick.height)
+    }
+
+    component KindEntry: Column {
+        required property var modelData
+        required property int index
+        property Item button: null
+    }
+
     Flickable {
+        id: flick
         anchors.fill: parent
         anchors.margins: 10
         contentHeight: column.implicitHeight
@@ -34,13 +66,12 @@ Rectangle {
             spacing: 2
 
             Repeater {
+                id: kindRepeater
                 model: App.inputLibrary.kinds
 
-                delegate: Column {
+                delegate: KindEntry {
                     id: entry
 
-                    required property var modelData
-                    required property int index
                     readonly property bool startsCategory: index === 0
                         || App.inputLibrary.kinds[index - 1].category !== modelData.category
                     readonly property bool current: rail.currentKind === modelData.kind
@@ -49,6 +80,7 @@ Rectangle {
 
                     width: column.width
                     spacing: 2
+                    button: kindButton
 
                     Text {
                         visible: entry.startsCategory
@@ -64,6 +96,7 @@ Rectangle {
                     }
 
                     TButton {
+                        id: kindButton
                         width: parent.width
                         implicitHeight: 36
                         alignLeft: true

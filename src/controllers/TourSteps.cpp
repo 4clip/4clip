@@ -52,9 +52,27 @@ bool isAction(Step step)
     return kind(step) == Kind::Action;
 }
 
-int suggestedKind(Step step)
+QList<InputKind::Value> cameraKinds(Cameras cameras)
 {
-    return Table[step].suggestedKind;
+    if (cameras == Cameras::Missing)
+        return {InputKind::Camera, InputKind::Screen};
+    return {InputKind::Camera};
+}
+
+bool countsAsCamera(InputKind::Value kind, Cameras cameras)
+{
+    return cameraKinds(cameras).contains(kind);
+}
+
+InputKind::Value cameraKind(Cameras cameras)
+{
+    return cameras == Cameras::Missing ? InputKind::Screen : InputKind::Camera;
+}
+
+int suggestedKind(Step step, Cameras cameras)
+{
+    const int kind = Table[step].suggestedKind;
+    return kind == InputKind::Camera ? int(cameraKind(cameras)) : kind;
 }
 
 bool newToPreview(Step step)

@@ -5,6 +5,7 @@
 #include "Logging.h"
 #include "OverlayController.h"
 #include "SwitcherController.h"
+#include "TourCameras.h"
 
 namespace take {
 
@@ -30,7 +31,7 @@ TourRehearsal::TourRehearsal(Parts parts, QObject *parent)
     : QObject(parent)
     , m_parts(parts)
 {
-    Q_ASSERT(parts.inputs && parts.switcher && parts.overlays && parts.model);
+    Q_ASSERT(parts.inputs && parts.switcher && parts.overlays && parts.model && parts.cameras);
     connect(parts.switcher, &SwitcherController::transitioningChanged, this, &TourRehearsal::readinessChanged);
 }
 
@@ -48,7 +49,7 @@ void TourRehearsal::play(TourSteps::Step step)
 {
     switch (step) {
     case TourSteps::AddCamera:
-        addSample(InputKind::Camera, sampleCamera());
+        addCamera();
         break;
     case TourSteps::AddTitle:
         addSample(InputKind::Title, sampleTitle());
@@ -104,8 +105,27 @@ void TourRehearsal::titleToOverlay()
 
 InputId TourRehearsal::firstCamera()
 {
-    const InputId found = m_parts.model->firstOfKind(InputKind::Camera);
-    return found != NoInput ? found : addSample(InputKind::Camera, sampleCamera());
+    for (InputKind::Value kind : TourSteps::cameraKinds(m_parts.cameras->state())) {
+        const InputId found = m_parts.model->firstOfKind(kind);
+        if (found != NoInput)
+            return found;
+    }
+    return addCamera();
+}
+
+// A câmera padrão do sistema ou, sem câmera ligada, a captura da primeira tela.
+InputId TourRehearsal::addCamera()
+{
+    const InputKind::Value kind = TourSteps::cameraKind(m_parts.cameras->state());
+    return addSample(kind, kind == InputKind::Screen ? sampleScreen() : sampleCamera());
+}
+
+QVariantMap TourRehearsal::sampleScreen() const
+{
+    const QVariantList screens = m_parts.inputs->devices(InputKind::Screen);
+    const QVariantMap first = screens.value(0).toMap();
+    return {{QStringLiteral("settings"), QVariantMap{{QStringLiteral("display"), first.value(QStringLiteral("id"))}}},
+            {QStringLiteral("sourceLabel"), first.value(QStringLiteral("name"))}};
 }
 
 InputId TourRehearsal::firstTitle()

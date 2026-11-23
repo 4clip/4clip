@@ -1774,16 +1774,33 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   operador configurar vai para o preset dele, não para o de treino. Recusa de `start` sai por
   `refused`, e a janela principal fecha o diálogo que pediu o tour para o aviso aparecer. A tabela dos passos (tipo,
   alvo, tipo sugerido ao diálogo "Adicionar input" e se o input novo vai ao preview) fica em
-  `TourSteps.cpp`; os textos, em `qml/TourStepTexts.qml` (idioma ao vivo, com a faixa
-  `dialogHint` que o `TourDialogHint` mostra dentro do diálogo). `suggestedKind` e
+  `TourSteps.cpp`; os textos, em `qml/TourStepTexts.qml` (idioma ao vivo, com os da faixa
+  `TourDialogHint` dentro do diálogo, por dica: `addInputHint`). `suggestedKind` e
   `newToPreview` (sinal `draftHintChanged`) fazem o diálogo abrir já em Câmera ou em Título e,
   no passo do título, sem mandar o título ao preview (o interruptor fica travado desligado): a
   câmera continua lá e o CUT do passo seguinte a põe no ar. Quem manda o input novo ao preview é o `InputsController::add`
   (campo `toPreview` do rascunho), não o QML. Todo passo de ação por fazer tem "Fazer por mim"
   (`canDoForMe`, com sinal próprio, `doForMe`): o `TourRehearsal` faz a ação de verdade e o tour
   avança pelo caminho normal. Durante uma transição (`TourRehearsal::canPlay`) o botão some.
+- **`TourDialogGuide`** (funções puras, como `TourSteps`; o enum `Hint` e o valor `tourGuide`
+  vão ao QML): o que o diálogo "Adicionar input" destaca em cada passo, pela ordem do
+  formulário: o tipo no trilho (`ChooseKind`), a fonte (`FillSource`: a câmera, o texto do
+  título), o nome, só se estiver vazio (`NameInput`), e o botão "Adicionar input" (`Confirm`).
+  Usa `InputDraft::validateSource`/`validate` para saber o que já está bom. Os passos com
+  diálogo e o tipo que cada um pede vêm de `TourSteps::suggestedKind` (uma tabela só). O QML
+  pergunta por `TourController::addInputHint(draft)` (vazio fora do tour e nos passos sem
+  diálogo) e lê `suggestedKind` no mesmo binding para ele se refazer com o passo e as câmeras.
+- **Sem câmera ligada** (`TourCameras`, que guarda a resposta do motor e só pergunta de novo
+  quando o tour começa e quando o diálogo "Adicionar input" abre, `refreshCameras`): a captura
+  de tela faz o papel da câmera. O critério fica só em `TourSteps` (`Cameras`, `cameraKinds`,
+  `countsAsCamera`, `cameraKind`, `suggestedKind(step, cameras)`): o diálogo já abre em Captura
+  de tela e a dica pede ela, o `TourProgress` aceita a tela nos passos da câmera, o
+  `TourRehearsal` ("Fazer por mim") adiciona a captura da primeira tela, e os cartões dos passos
+  falam da captura de tela (`cameraMissing`, textos `withoutCamera` do `TourStepTexts`). Com
+  câmera ligada, uma captura de tela não cumpre os passos da câmera.
 - **`TourProgress`**: o que o operador já fez, lido dos sinais reais: `InputModel` (câmera e
-  título adicionados), `SwitcherController` (câmera no preview, câmera no program) e
+  título adicionados; sem câmera ligada, a captura de tela vale como a câmera, também no
+  preview e no program), `SwitcherController` (câmera no preview, câmera no program) e
   `OverlayController` (título no overlay 1). Ação feita fica feita: voltar não desfaz, e uma
   ação feita antes da hora pula o passo dela. Pôr a câmera direto no program cumpre também o
   passo do preview (`TourSteps::implied`).
@@ -1815,7 +1832,14 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   `TourOverlay` (véu de quatro retângulos em volta do recorte: o clique no alvo passa, o resto
   fica bloqueado; liga `ModalState.videoCovered` para as janelas nativas de vídeo não ficarem
   por cima, sem contar como diálogo: os atalhos do switcher seguem valendo; Tab circula só
-  pelos botões do cartão),
+  pelos botões do cartão; enquanto um diálogo aponta o passo, `TourTargets.dialogSpotlight`, o
+  contorno `TourRing` e o cartão somem e o véu fica; outros popups não escondem nada),
+  `TourSpotlight` (diálogos são `Popup` e ficam acima do `TourOverlay`: cada diálogo que o tour
+  usa desenha o próprio destaque, escurecimento leve e `TourRing` em volta do controle, sem
+  `MouseArea`, sem bloquear cliques; o véu e o escurecimento são o mesmo `TourCutout`, e o
+  recorte com folga vem de `TourTargets.holeIn`; no "Adicionar input" quem liga dica, alvos
+  `addInput.kind/source/name/confirm` e destaque é o `AddInputTour`, e o texto vai na faixa
+  `TourDialogHint`),
   `TourCard` (posição: à direita do alvo, à esquerda, acima ou abaixo; sem alvo, no centro) e
   `TourTarget { name; item }`, declarado ao lado do elemento real, que se registra no singleton
   `TourTargets` (`topBar` e `footerBar` não são passos: o véu usa para pôr a faixa do modo

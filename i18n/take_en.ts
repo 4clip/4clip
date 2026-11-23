@@ -32,32 +32,32 @@
 <context>
     <name>AddInputCommonFields</name>
     <message>
-        <location filename="../qml/AddInputCommonFields.qml" line="15"/>
+        <location filename="../qml/AddInputCommonFields.qml" line="17"/>
         <source>Nome do input</source>
         <translation>Input name</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputCommonFields.qml" line="16"/>
+        <location filename="../qml/AddInputCommonFields.qml" line="18"/>
         <source>Aparece na grade e no controle remoto.</source>
         <translation>Shown in the grid and on the remote control.</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputCommonFields.qml" line="26"/>
+        <location filename="../qml/AddInputCommonFields.qml" line="29"/>
         <source>Adicionar à aba</source>
         <translation>Add to tab</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputCommonFields.qml" line="29"/>
+        <location filename="../qml/AddInputCommonFields.qml" line="32"/>
         <source>Só em Todos</source>
         <translation>Only in All</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputCommonFields.qml" line="37"/>
+        <location filename="../qml/AddInputCommonFields.qml" line="40"/>
         <source>Mandar direto para o preview</source>
         <translation>Send straight to preview</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputCommonFields.qml" line="38"/>
+        <location filename="../qml/AddInputCommonFields.qml" line="41"/>
         <source>Fica pronto para o próximo corte.</source>
         <translation>Ready for the next cut.</translation>
     </message>
@@ -65,17 +65,17 @@
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="118"/>
+        <location filename="../qml/AddInputDialog.qml" line="122"/>
         <source>Adicionar input</source>
         <translation>Add input</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="138"/>
+        <location filename="../qml/AddInputDialog.qml" line="142"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="202"/>
+        <location filename="../qml/AddInputDialog.qml" line="211"/>
         <source>SEM FUNDO</source>
         <translation>NO BACKGROUND</translation>
     </message>
@@ -91,22 +91,22 @@
 <context>
     <name>AddInputFooter</name>
     <message>
-        <location filename="../qml/AddInputFooter.qml" line="19"/>
+        <location filename="../qml/AddInputFooter.qml" line="21"/>
         <source>Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.</source>
         <translation>Pages with a transparent background work best as Overlay 1–4, on top of the camera.</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputFooter.qml" line="20"/>
+        <location filename="../qml/AddInputFooter.qml" line="22"/>
         <source>Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.</source>
         <translation>Pick a name volunteers recognize at a glance, like “Pulpit Camera”.</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputFooter.qml" line="28"/>
+        <location filename="../qml/AddInputFooter.qml" line="30"/>
         <source>Cancelar</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputFooter.qml" line="33"/>
+        <location filename="../qml/AddInputFooter.qml" line="36"/>
         <source>Adicionar input</source>
         <translation>Add input</translation>
     </message>
@@ -2629,44 +2629,44 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="42"/>
-        <location filename="../qml/DeviceForm.qml" line="55"/>
+        <location filename="../qml/DeviceForm.qml" line="43"/>
+        <location filename="../qml/DeviceForm.qml" line="57"/>
         <source>Câmera</source>
         <translation type="unfinished">Camera</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="42"/>
-        <location filename="../qml/DeviceForm.qml" line="55"/>
+        <location filename="../qml/DeviceForm.qml" line="43"/>
+        <location filename="../qml/DeviceForm.qml" line="57"/>
         <source>Tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="47"/>
+        <location filename="../qml/DeviceForm.qml" line="48"/>
         <source>Nenhuma câmera encontrada. Confira o cabo e se ela está ligada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="48"/>
+        <location filename="../qml/DeviceForm.qml" line="49"/>
         <source>Nenhuma tela encontrada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="43"/>
+        <location filename="../qml/DeviceForm.qml" line="44"/>
         <source>Webcams, placas de captura e a câmera do iPhone (Continuidade).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="44"/>
+        <location filename="../qml/DeviceForm.qml" line="45"/>
         <source>A tela inteira vira um input, como um projetor ligado ao computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="63"/>
+        <location filename="../qml/DeviceForm.qml" line="65"/>
         <source>Mostrar o cursor do mouse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="64"/>
+        <location filename="../qml/DeviceForm.qml" line="66"/>
         <source>Deixe desligado para slides e letras.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3801,17 +3801,17 @@
 <context>
     <name>InputForm</name>
     <message>
-        <location filename="../qml/InputForm.qml" line="35"/>
+        <location filename="../qml/InputForm.qml" line="37"/>
         <source>Plugin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputForm.qml" line="35"/>
+        <location filename="../qml/InputForm.qml" line="37"/>
         <source>O plugin deste input está desativado. Ative em Configurações › Plugins.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputForm.qml" line="104"/>
+        <location filename="../qml/InputForm.qml" line="107"/>
         <source>Este tipo ainda não está disponível.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3906,12 +3906,12 @@
 <context>
     <name>InputKindRail</name>
     <message>
-        <location filename="../qml/InputKindRail.qml" line="73"/>
+        <location filename="../qml/InputKindRail.qml" line="106"/>
         <source>em breve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputKindRail.qml" line="88"/>
+        <location filename="../qml/InputKindRail.qml" line="121"/>
         <source>Plugins</source>
         <translation type="unfinished">Plugins</translation>
     </message>
@@ -8648,17 +8648,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="15"/>
+        <location filename="../qml/SlideForm.qml" line="16"/>
         <source>Título</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="18"/>
+        <location filename="../qml/SlideForm.qml" line="20"/>
         <source>Nome do pregador</source>
         <translation>Preacher’s name</translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="26"/>
+        <location filename="../qml/SlideForm.qml" line="28"/>
         <source>Texto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9944,36 +9944,39 @@
     </message>
 </context>
 <context>
+    <name>TourDialogHint</name>
+    <message>
+        <location filename="../qml/TourDialogHint.qml" line="11"/>
+        <source>Tour, passo %1: %2</source>
+        <translation>Tour, step %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>TourStepTexts</name>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="9"/>
+        <location filename="../qml/TourStepTexts.qml" line="10"/>
         <source>Vamos montar seu primeiro evento</source>
         <translation>Let’s set up your first event</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="10"/>
+        <location filename="../qml/TourStepTexts.qml" line="11"/>
         <source>Em 5 minutos você vai pôr uma câmera no ar, colocar um nome por cima e saber onde ligar a transmissão. Pode sair quando quiser.</source>
         <translation>In 5 minutes you will put a camera on air, add a name on top and learn where to start the stream. You can leave at any time.</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="12"/>
+        <location filename="../qml/TourStepTexts.qml" line="13"/>
         <source>Adicione a primeira câmera</source>
         <translation>Add the first camera</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="13"/>
+        <location filename="../qml/TourStepTexts.qml" line="14"/>
         <source>Todo conteúdo do Take é um input. Comece pela câmera: escolha qual é e veja a imagem antes de adicionar.</source>
         <translation>Everything in Take is an input. Start with the camera: choose which one it is and check the picture before adding it.</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="14"/>
+        <location filename="../qml/TourStepTexts.qml" line="15"/>
         <source>Clique em “+ Input” e escolha Câmera</source>
         <translation>Click “+ Input” and choose Camera</translation>
-    </message>
-    <message>
-        <location filename="../qml/TourStepTexts.qml" line="15"/>
-        <source>Tour, passo %1: escolha a câmera, confira a imagem à direita e clique em “Adicionar input”, embaixo à direita.</source>
-        <translation>Tour, step %1: choose the camera, check the picture on the right and click “Add input”, at the bottom right.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="16"/>
@@ -9992,98 +9995,188 @@
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="19"/>
-        <source>Tour, passo %1: escreva o nome do pregador em Título e clique em “Adicionar input”, embaixo à direita. No tour, o título não vai direto para o preview.</source>
-        <translation>Tour, step %1: type the preacher’s name in Title and click “Add input”, at the bottom right. During the tour, the title does not go straight to preview.</translation>
-    </message>
-    <message>
-        <location filename="../qml/TourStepTexts.qml" line="20"/>
         <source>Mande a câmera ao preview</source>
         <translation>Send the camera to preview</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="21"/>
+        <location filename="../qml/TourStepTexts.qml" line="20"/>
         <source>Clique no cartão da câmera. Ela aparece no preview, à esquerda, com a borda verde. Só você vê o preview.</source>
         <translation>Click the camera card. It shows up in preview, on the left, with the green border. Only you see the preview.</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="22"/>
+        <location filename="../qml/TourStepTexts.qml" line="21"/>
         <source>Clique no cartão da câmera que você adicionou</source>
         <translation>Click the card of the camera you added</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="23"/>
+        <location filename="../qml/TourStepTexts.qml" line="22"/>
         <source>Ponha no ar</source>
         <translation>Put it on air</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="24"/>
+        <location filename="../qml/TourStepTexts.qml" line="23"/>
         <source>CUT troca na hora. Quick Play troca com a transição marcada (Fade). O que está no preview vai para o program.</source>
         <translation>CUT switches at once. Quick Play switches with the selected transition (Fade). Whatever is in preview goes to program.</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="25"/>
+        <location filename="../qml/TourStepTexts.qml" line="24"/>
         <source>Aperte Quick Play ou CUT</source>
         <translation>Press Quick Play or CUT</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="26"/>
+        <location filename="../qml/TourStepTexts.qml" line="25"/>
         <source>Isto é o program</source>
         <translation>This is the program</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="27"/>
+        <location filename="../qml/TourStepTexts.qml" line="26"/>
         <source>O program, com a borda vermelha, é o que vai para o telão, a transmissão e a gravação. Repare na etiqueta PROGRAM no cartão da câmera.</source>
         <translation>The program, with the red border, is what goes to the screen, the stream and the recording. Notice the PROGRAM tag on the camera card.</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="29"/>
+        <location filename="../qml/TourStepTexts.qml" line="28"/>
         <source>Nome por cima, sem trocar a câmera</source>
         <translation>A name on top, without switching the camera</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="30"/>
+        <location filename="../qml/TourStepTexts.qml" line="29"/>
         <source>Os overlays entram por cima do que está no ar. Clique no botão 1 do cartão do título para pô-lo no Overlay 1; o mesmo botão tira.</source>
         <translation>Overlays go on top of what is on air. Click button 1 on the title card to put it on Overlay 1; the same button takes it off.</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="31"/>
+        <location filename="../qml/TourStepTexts.qml" line="30"/>
         <source>No cartão do título, clique no botão 1</source>
         <translation>On the title card, click button 1</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="32"/>
+        <location filename="../qml/TourStepTexts.qml" line="31"/>
         <source>Gravar e transmitir</source>
         <translation>Record and stream</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="33"/>
+        <location filename="../qml/TourStepTexts.qml" line="32"/>
         <source>Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Configurações › Transmissão.</source>
         <translation>When the event starts, Record and Stream are here. Destinations (YouTube, Facebook) are set up once in Settings › Streaming.</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="35"/>
+        <location filename="../qml/TourStepTexts.qml" line="34"/>
         <source>Pronto para o seu primeiro evento</source>
         <translation>Ready for your first event</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="36"/>
+        <location filename="../qml/TourStepTexts.qml" line="35"/>
         <source>Você já sabe o caminho: input no preview, Quick Play ou CUT, overlay por cima. Agora crie o preset do seu evento ou veja mais:</source>
         <translation>You know the way now: input to preview, Quick Play or CUT, overlay on top. Now create the preset for your event or see more:</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="42"/>
+        <location filename="../qml/TourStepTexts.qml" line="41"/>
         <source>Ver os atalhos do teclado</source>
         <translation>See the keyboard shortcuts</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="43"/>
+        <location filename="../qml/TourStepTexts.qml" line="42"/>
         <source>Configurar a transmissão</source>
         <translation>Set up streaming</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="44"/>
+        <location filename="../qml/TourStepTexts.qml" line="43"/>
         <source>Conectar o celular (Take Remoto)</source>
         <translation>Connect your phone (Take Remote)</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="49"/>
+        <source>Adicione a captura de tela</source>
+        <translation>Add the screen capture</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="50"/>
+        <source>Todo conteúdo do Take é um input. Nenhuma câmera ligada: no tour, a captura de tela faz o papel dela. Escolha a tela e veja a imagem antes de adicionar.</source>
+        <translation>Everything in Take is an input. No camera is connected: during the tour, the screen capture stands in for it. Choose the screen and check the picture before adding it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="51"/>
+        <source>Clique em “+ Input” e escolha Captura de tela</source>
+        <translation>Click “+ Input” and choose Screen capture</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="52"/>
+        <source>Mande a captura de tela ao preview</source>
+        <translation>Send the screen capture to preview</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="53"/>
+        <source>Clique no cartão da captura de tela. Ela aparece no preview, à esquerda, com a borda verde. Só você vê o preview.</source>
+        <translation>Click the screen capture card. It shows up in preview, on the left, with the green border. Only you see the preview.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="54"/>
+        <source>Clique no cartão da captura de tela que você adicionou</source>
+        <translation>Click the card of the screen capture you added</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="55"/>
+        <source>O program, com a borda vermelha, é o que vai para o telão, a transmissão e a gravação. Repare na etiqueta PROGRAM no cartão da captura de tela.</source>
+        <translation>Program, with the red border, is what goes to the big screen, the stream and the recording. Notice the PROGRAM tag on the screen capture card.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="56"/>
+        <source>Nome por cima, sem trocar a imagem</source>
+        <translation>A name on top, without switching the picture</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="65"/>
+        <source>Nenhuma câmera encontrada. Para seguir o tour, escolha “%1” na lista à esquerda.</source>
+        <translation>No camera found. To go on with the tour, choose “%1” in the list on the left.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="66"/>
+        <source>Escolha “%1” na lista à esquerda.</source>
+        <translation>Choose “%1” in the list on the left.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="70"/>
+        <source>Dê um nome fácil de reconhecer, como “%1”.</source>
+        <translation>Give it a name that is easy to recognize, like “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="73"/>
+        <source>Clique em “Adicionar input”, embaixo à direita. No tour, o título entra na grade sem ir para o preview.</source>
+        <translation>Click “Add input”, at the bottom right. During the tour, the title joins the grid without going to preview.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="74"/>
+        <source>Confira a imagem na prévia e clique em “Adicionar input”, embaixo à direita.</source>
+        <translation>Check the picture in the preview and click “Add input”, at the bottom right.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="81"/>
+        <source>Escreva o nome do pregador no campo Título, por exemplo “Pr. João Silva”.</source>
+        <translation>Type the preacher’s name in the Title field, for example “Pr. John Smith”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="83"/>
+        <source>Escolha qual tela capturar. A imagem aparece na prévia à direita.</source>
+        <translation>Choose which screen to capture. The picture shows up in the preview on the right.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="84"/>
+        <source>Escolha qual câmera usar. A imagem aparece na prévia à direita.</source>
+        <translation>Choose which camera to use. The picture shows up in the preview on the right.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="89"/>
+        <source>Pregador</source>
+        <translation>Preacher</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="91"/>
+        <source>Tela dos slides</source>
+        <translation>Slides screen</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="92"/>
+        <source>Câmera Púlpito</source>
+        <translation>Pulpit Camera</translation>
     </message>
 </context>
 <context>
@@ -11866,7 +11959,7 @@
     <message>
         <location filename="../qml/WelcomeArtFlow.qml" line="57"/>
         <source>Câmera Púlpito</source>
-        <translation type="unfinished">Pulpit Camera</translation>
+        <translation>Pulpit Camera</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtFlow.qml" line="59"/>
@@ -12115,7 +12208,7 @@
     <message>
         <location filename="../qml/WelcomeArtSwitcher.qml" line="104"/>
         <source>Câmera Púlpito</source>
-        <translation type="unfinished">Pulpit Camera</translation>
+        <translation>Pulpit Camera</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeArtSwitcher.qml" line="105"/>
@@ -13205,7 +13298,7 @@
 <context>
     <name>take::TourRehearsal</name>
     <message>
-        <location filename="../src/controllers/TourRehearsal.cpp" line="26"/>
+        <location filename="../src/controllers/TourRehearsal.cpp" line="27"/>
         <source>Nome do pregador</source>
         <translation>Preacher’s name</translation>
     </message>

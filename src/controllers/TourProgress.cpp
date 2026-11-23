@@ -4,6 +4,9 @@
 #include "Logging.h"
 #include "OverlayController.h"
 #include "SwitcherController.h"
+#include "TourCameras.h"
+
+#include <algorithm>
 
 namespace take {
 
@@ -17,7 +20,7 @@ TourProgress::TourProgress(Parts parts, QObject *parent)
     : QObject(parent)
     , m_parts(parts)
 {
-    Q_ASSERT(parts.inputs && parts.switcher && parts.overlays);
+    Q_ASSERT(parts.inputs && parts.switcher && parts.overlays && parts.cameras);
     watch();
 }
 
@@ -30,6 +33,7 @@ void TourProgress::watch()
     connect(m_parts.switcher, &SwitcherController::previewIdChanged, this, changed);
     connect(m_parts.switcher, &SwitcherController::programIdChanged, this, changed);
     connect(m_parts.overlays, &OverlayController::channelsChanged, this, changed);
+    connect(m_parts.cameras, &TourCameras::changed, this, changed);
 }
 
 void TourProgress::begin()
@@ -70,18 +74,31 @@ bool TourProgress::holds(TourSteps::Step step) const
 {
     switch (step) {
     case TourSteps::AddCamera:
-        return m_parts.inputs->countOfKind(InputKind::Camera) > 0;
+        return hasCamera();
     case TourSteps::AddTitle:
         return m_parts.inputs->countOfKind(InputKind::Title) > 0;
     case TourSteps::CameraToPreview:
-        return isKind(m_parts.switcher->previewId(), InputKind::Camera);
+        return isCamera(m_parts.switcher->previewId());
     case TourSteps::CameraToProgram:
-        return isKind(m_parts.switcher->programId(), InputKind::Camera);
+        return isCamera(m_parts.switcher->programId());
     case TourSteps::TitleOverlay:
         return isKind(m_parts.overlays->channels()[TitleOverlayChannel], InputKind::Title);
     default:
         return false;
     }
+}
+
+bool TourProgress::hasCamera() const
+{
+    const QList<InputKind::Value> kinds = TourSteps::cameraKinds(m_parts.cameras->state());
+    return std::any_of(kinds.cbegin(), kinds.cend(),
+                       [this](InputKind::Value kind) { return m_parts.inputs->countOfKind(kind) > 0; });
+}
+
+bool TourProgress::isCamera(InputId input) const
+{
+    const Input *found = m_parts.inputs->find(input);
+    return found && TourSteps::countsAsCamera(found->kind, m_parts.cameras->state());
 }
 
 bool TourProgress::isKind(InputId input, InputKind::Value kind) const

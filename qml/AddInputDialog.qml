@@ -18,9 +18,11 @@ Popup {
     height: Math.min(760, (parent ? parent.height : 760) - 48)
     closePolicy: Popup.CloseOnEscape
 
-    // Abre no tipo que o tour sugere (ou Câmera), na aba que estava aberta na grade.
+    // Abre no tipo que o tour sugere (ou Câmera), na aba que estava aberta na grade. No tour, a
+    // sugestão depende de haver câmera ligada agora (sem nenhuma, a captura de tela).
     function openForNew(group) {
         initialGroup = group || ""
+        App.tour.refreshCameras()
         chooseKind(App.tour.suggestedKind >= 0 ? App.tour.suggestedKind : InputKind.Camera)
         open()
     }
@@ -101,133 +103,156 @@ Popup {
         border.color: Theme.panelBorder
     }
 
-    contentItem: ColumnLayout {
-        spacing: 0
-
-        // Título
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 60
-            Layout.leftMargin: 20
-            Layout.rightMargin: 12
-            spacing: 12
-
-            Column {
-                Layout.fillWidth: true
-                Text {
-                    text: qsTr("Adicionar input")
-                    color: Theme.text
-                    font.family: Theme.sans
-                    font.pixelSize: 17
-                    font.weight: Font.DemiBold
-                }
-                Text {
-                    text: editing.kind >= 0 ? inputForm.info.name || "" : ""
-                    color: Theme.textSecondary
-                    font.family: Theme.sans
-                    font.pixelSize: 12
-                }
-            }
-            TButton {
-                implicitWidth: 36
-                implicitHeight: 36
-                leftPadding: 0
-                rightPadding: 0
-                text: "×"
-                textSize: 18
-                Accessible.name: qsTr("Fechar")
-                onClicked: dialog.close()
-            }
-        }
-
-        // No tour, o que falta fazer aqui dentro (o cartão do tour fica sob o diálogo).
-        TourDialogHint {
-            Layout.fillWidth: true
-            Layout.leftMargin: 20
-            Layout.rightMargin: 12
-            Layout.bottomMargin: 12
-        }
-
-        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
-
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
+    contentItem: Item {
+        ColumnLayout {
+            anchors.fill: parent
             spacing: 0
 
-            InputKindRail {
-                Layout.preferredWidth: 220
-                Layout.fillHeight: true
-                currentKind: editing.kind
-                suggestedKind: App.tour.suggestedKind
-                currentPlugin: (editing.draft.settings || {}).plugin || ""
-                currentType: (editing.draft.settings || {}).type || ""
-                onKindChosen: kind => dialog.chooseKind(kind)
-                onPluginTypeChosen: (plugin, typeId) => dialog.choosePluginType(plugin, typeId)
+            // Título
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 60
+                Layout.leftMargin: 20
+                Layout.rightMargin: 12
+                spacing: 12
+
+                Column {
+                    Layout.fillWidth: true
+                    Text {
+                        text: qsTr("Adicionar input")
+                        color: Theme.text
+                        font.family: Theme.sans
+                        font.pixelSize: 17
+                        font.weight: Font.DemiBold
+                    }
+                    Text {
+                        text: editing.kind >= 0 ? inputForm.info.name || "" : ""
+                        color: Theme.textSecondary
+                        font.family: Theme.sans
+                        font.pixelSize: 12
+                    }
+                }
+                TButton {
+                    implicitWidth: 36
+                    implicitHeight: 36
+                    leftPadding: 0
+                    rightPadding: 0
+                    text: "×"
+                    textSize: 18
+                    Accessible.name: qsTr("Fechar")
+                    onClicked: dialog.close()
+                }
             }
 
-            Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; color: Theme.panelBorder }
+            // No tour, o que fazer no controle destacado (o cartão do tour fica sob o diálogo).
+            TourDialogHint {
+                Layout.fillWidth: true
+                Layout.leftMargin: 20
+                Layout.rightMargin: 12
+                Layout.bottomMargin: 12
+                message: tourGuide.message
+            }
 
-            Flickable {
+            Rectangle { id: headerRule; Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
+
+            RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                contentHeight: inputForm.implicitHeight + 40
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                ScrollBar.vertical: ScrollBar {}
+                spacing: 0
 
-                InputForm {
-                    id: inputForm
-                    x: 20
-                    y: 20
-                    width: parent.width - 40
-                    form: editing
+                InputKindRail {
+                    id: kindRail
+                    Layout.preferredWidth: 220
+                    Layout.fillHeight: true
+                    currentKind: editing.kind
+                    suggestedKind: App.tour.suggestedKind
+                    currentPlugin: (editing.draft.settings || {}).plugin || ""
+                    currentType: (editing.draft.settings || {}).type || ""
+                    onKindChosen: kind => dialog.chooseKind(kind)
+                    onPluginTypeChosen: (plugin, typeId) => dialog.choosePluginType(plugin, typeId)
+                }
+
+                Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; color: Theme.panelBorder }
+
+                Flickable {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    contentHeight: inputForm.implicitHeight + 40
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
+                    ScrollBar.vertical: ScrollBar {}
+
+                    InputForm {
+                        id: inputForm
+                        x: 20
+                        y: 20
+                        width: parent.width - 40
+                        form: editing
+                    }
+                }
+
+                Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; color: Theme.panelBorder }
+
+                // Prévia e opções comuns a todos os tipos. Largura fixa: sem o fillWidth: false, o
+                // fillWidth dos campos "sobe" para a coluna e ela toma o lugar do formulário.
+                ColumnLayout {
+                    Layout.fillWidth: false
+                    Layout.preferredWidth: 300
+                    Layout.maximumWidth: 300
+                    Layout.fillHeight: true
+                    Layout.margins: 16
+                    spacing: 16
+
+                    DraftPreview {
+                        readonly property bool transparent: editing.kind === InputKind.Browser
+                                                            && editing.setting("transparent", true)
+
+                        Layout.fillWidth: true
+                        tag: transparent ? qsTr("SEM FUNDO") : ""
+                        plugin: editing.kind === InputKind.Plugin
+                    }
+
+                    BrowserPreviewInfo {
+                        visible: editing.kind === InputKind.Browser
+                        Layout.fillWidth: true
+                        form: editing
+                    }
+
+                    AddInputCommonFields {
+                        id: commonFields
+                        Layout.fillWidth: true
+                        form: editing
+                    }
+
+                    Item { Layout.fillHeight: true }
                 }
             }
 
-            Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; color: Theme.panelBorder }
+            Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
 
-            // Prévia e opções comuns a todos os tipos. Largura fixa: sem o fillWidth: false, o
-            // fillWidth dos campos "sobe" para a coluna e ela toma o lugar do formulário.
-            ColumnLayout {
-                Layout.fillWidth: false
-                Layout.preferredWidth: 300
-                Layout.maximumWidth: 300
-                Layout.fillHeight: true
-                Layout.margins: 16
-                spacing: 16
-
-                DraftPreview {
-                    Layout.fillWidth: true
-                    tag: editing.kind === InputKind.Browser && editing.setting("transparent", true) ? qsTr("SEM FUNDO") : ""
-                    plugin: editing.kind === InputKind.Plugin
-                }
-
-                BrowserPreviewInfo {
-                    visible: editing.kind === InputKind.Browser
-                    Layout.fillWidth: true
-                    form: editing
-                }
-
-                AddInputCommonFields {
-                    Layout.fillWidth: true
-                    form: editing
-                }
-
-                Item { Layout.fillHeight: true }
+            AddInputFooter {
+                id: footer
+                Layout.fillWidth: true
+                Layout.preferredHeight: 64
+                Layout.leftMargin: 20
+                Layout.rightMargin: 16
+                form: editing
+                onCanceled: dialog.close()
+                onAccepted: dialog.addInput()
             }
         }
 
-        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
-
-        AddInputFooter {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 64
-            Layout.leftMargin: 20
-            Layout.rightMargin: 16
+        // Destaque do tour sobre o corpo do diálogo (abaixo da faixa), fora do layout.
+        AddInputTour {
+            id: tourGuide
+            anchors.fill: parent
+            anchors.topMargin: headerRule.y + headerRule.height
             form: editing
-            onCanceled: dialog.close()
-            onAccepted: dialog.addInput()
+            rail: kindRail
+            sourceField: inputForm.sourceField
+            nameField: commonFields.nameField
+            addButton: footer.addButton
+            opened: dialog.opened
         }
     }
 }

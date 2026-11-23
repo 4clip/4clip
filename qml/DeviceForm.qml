@@ -12,6 +12,7 @@ FormSection {
     readonly property var devices: App.inputLibrary.devices(kind)
 
     title: isCamera ? qsTr("Dispositivo") : qsTr("O que capturar")
+    sourceField: picker
 
     function choose(index) {
         if (index < 0 || index >= devices.length)
@@ -48,6 +49,7 @@ FormSection {
                               : qsTr("Nenhuma tela encontrada.")
 
         TComboBox {
+            id: picker
             Layout.fillWidth: true
             model: root.devices
             enabled: root.devices.length > 0

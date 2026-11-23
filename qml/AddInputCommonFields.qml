@@ -7,6 +7,8 @@ ColumnLayout {
     id: common
 
     required property InputDraftState form
+    // O campo do nome, para o tour apontar.
+    readonly property alias nameField: nameInput
 
     spacing: 16
 
@@ -15,6 +17,7 @@ ColumnLayout {
         label: qsTr("Nome do input")
         info: qsTr("Aparece na grade e no controle remoto.")
         TTextField {
+            id: nameInput
             Layout.fillWidth: true
             text: common.form.value("name", "")
             onTextEdited: common.form.set("name", text)

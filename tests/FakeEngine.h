@@ -31,8 +31,11 @@ public:
     void removeInput(InputId input) override { removedInputs.append(input); }
     QList<DeviceInfo> devices(InputKind::Value kind) const override
     {
-        return kind == InputKind::Camera ? QList<DeviceInfo>{{QStringLiteral("cam-1"), QStringLiteral("Câmera 1")}}
-                                         : QList<DeviceInfo>{};
+        if (kind == InputKind::Camera)
+            return {{QStringLiteral("cam-1"), QStringLiteral("Câmera 1")}};
+        if (kind == InputKind::Screen)
+            return {{QStringLiteral("display-1"), QStringLiteral("Tela 1")}};
+        return {};
     }
     void setInputImage(InputId input, const ImageAdjust &image) override { imageCalls.append({input, image}); }
     void setInputPlacement(InputId input, const Placement &placement) override

@@ -10,6 +10,8 @@ ColumnLayout {
 
     property InputDraftState form
     readonly property var info: kindInfo(form.kind)
+    // O controle principal da fonte do formulário aberto (FormSection.sourceField), para o tour.
+    readonly property Item sourceField: (formLoader.item as FormSection)?.sourceField ?? null
 
     spacing: 20
 
@@ -36,6 +38,7 @@ ColumnLayout {
     }
 
     Loader {
+        id: formLoader
         Layout.fillWidth: true
         // Recria o formulário ao trocar de tipo, para cada um começar do próprio padrão.
         sourceComponent: !root.info.available ? unavailable

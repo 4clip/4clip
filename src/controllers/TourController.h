@@ -1,15 +1,18 @@
 #pragma once
 
+#include "TourDialogGuide.h"
 #include "TourRehearsal.h"
 #include "TourSteps.h"
 
 #include <QObject>
 #include <QPointer>
 #include <QString>
+#include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
 namespace take {
 
+class TourCameras;
 class TourProgress;
 class TrainingSession;
 
@@ -35,9 +38,12 @@ class TourController : public QObject
     // Passo de ação por fazer que o Take sabe fazer sozinho: o cartão mostra "Fazer por mim".
     // Falso também durante uma transição (TourRehearsal::canPlay).
     Q_PROPERTY(bool canDoForMe READ canDoForMe NOTIFY canDoForMeChanged)
-    // Tipo (InputKind) em que o diálogo "Adicionar input" abre neste passo; -1 fora do tour ou
-    // sem sugestão.
+    // Tipo (InputKind) em que o diálogo "Adicionar input" abre neste passo e que a dica dele pede
+    // (sem câmera ligada, a captura de tela no lugar da câmera); -1 fora do tour ou sem sugestão.
     Q_PROPERTY(int suggestedKind READ suggestedKind NOTIFY draftHintChanged)
+    // Nenhuma câmera ligada (TourCameras): a captura de tela faz o papel dela, e os textos dos
+    // passos falam dela.
+    Q_PROPERTY(bool cameraMissing READ cameraMissing NOTIFY cameraMissingChanged)
     // Se o input novo vai direto ao preview; true fora do tour (uso normal).
     Q_PROPERTY(bool newToPreview READ newToPreview NOTIFY draftHintChanged)
 
@@ -45,7 +51,14 @@ public:
     enum StepKind { InfoStep, ActionStep, FinalStep };
     Q_ENUM(StepKind)
 
-    TourController(TrainingSession *training, TourProgress *progress, QObject *parent = nullptr);
+    struct Parts
+    {
+        TrainingSession *training = nullptr;
+        TourProgress *progress = nullptr;
+        TourCameras *cameras = nullptr;
+    };
+
+    explicit TourController(Parts parts, QObject *parent = nullptr);
 
     bool active() const { return m_active; }
     int step() const { return m_step; }
@@ -56,6 +69,7 @@ public:
     bool canDoForMe() const { return m_canDoForMe; }
     int suggestedKind() const { return m_draftHint.suggestedKind; }
     bool newToPreview() const { return m_draftHint.newToPreview; }
+    bool cameraMissing() const;
 
     // Entra no modo treino e mostra o primeiro passo. Recusa com algo no ar.
     Q_INVOKABLE bool start();
@@ -73,6 +87,13 @@ public:
     // Configurações ("atalhos", "transmissao", "api"). O que o operador configurar lá vale para
     // o preset dele, não para o de treino, que some ao sair.
     Q_INVOKABLE void openLink(const QString &page);
+    // Dica do diálogo "Adicionar input" para o passo atual com o rascunho `draft`; NoHint fora do
+    // tour e nos passos sem diálogo. Muda também com o passo e com as câmeras, que mudam
+    // suggestedKind: o binding do QML lê suggestedKind para se refazer.
+    Q_INVOKABLE take::TourDialogGuide::Guide addInputHint(const QVariantMap &draft) const;
+    // O diálogo "Adicionar input" vai abrir: pergunta de novo se há câmera (a ligada depois do
+    // começo do tour vale a partir daqui). Fora do tour, nada (não enumera dispositivos à toa).
+    Q_INVOKABLE void refreshCameras();
     // Desenvolvimento (--open=tour:<passo>, capturas): mostra um passo logo depois de start(),
     // com as ações dos passos anteriores feitas pelo TourRehearsal (se houver) e a dele por fazer.
     Q_INVOKABLE void showStep(int step);
@@ -88,6 +109,7 @@ signals:
     void activeChanged();
     void stepChanged();
     void draftHintChanged();
+    void cameraMissingChanged();
     void canDoForMeChanged();
     // O operador chegou ao fim (para não oferecer o tour como novidade de novo).
     void completed();
@@ -117,6 +139,7 @@ private:
 
     TrainingSession *m_training = nullptr;
     TourProgress *m_progress = nullptr;
+    TourCameras *m_cameras = nullptr;
     QPointer<TourRehearsal> m_rehearsal;
     int m_step = 0;
     bool m_active = false;

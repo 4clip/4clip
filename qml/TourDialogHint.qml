@@ -1,12 +1,12 @@
 import QtQuick
 
 // Faixa do tour dentro do diálogo "Adicionar input" (o cartão do passo fica sob o Popup): diz o
-// que falta fazer ali, na mesma caixa azul do cartão (TourActionBox). Some fora do tour e nos
-// passos sem dica (o layout do diálogo ignora item invisível).
+// que fazer no controle destacado (AddInputTour), na mesma caixa azul do cartão (TourActionBox).
+// Some fora do tour e sem dica (o layout do diálogo ignora item invisível).
 TourActionBox {
-    readonly property TourStepTexts texts: TourStepTexts {}
-    readonly property string message: App.tour.active ? texts.step(App.tour.step).dialogHint : ""
+    // O texto da dica (TourStepTexts.addInputHint); vazio: sem faixa.
+    property string message
 
     visible: message.length > 0
-    text: message.length > 0 ? message.arg(App.tour.step + 1) : ""
+    text: message.length > 0 ? qsTr("Tour, passo %1: %2").arg(App.tour.step + 1).arg(message) : ""
 }

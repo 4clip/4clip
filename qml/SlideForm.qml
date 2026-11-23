@@ -9,11 +9,13 @@ FormSection {
     property InputDraftState form
 
     title: qsTr("Texto na tela")
+    sourceField: titleField
 
     FormField {
         Layout.fillWidth: true
         label: qsTr("Título")
         TTextField {
+            id: titleField
             Layout.fillWidth: true
             placeholderText: qsTr("Nome do pregador")
             text: root.form.value("slideTitle", "")

@@ -8,6 +8,7 @@
 #include "PresetFiles.h"
 #include "PresetsController.h"
 #include "SwitcherController.h"
+#include "TourCameras.h"
 #include "TourController.h"
 #include "TourProgress.h"
 #include "TourRehearsal.h"
@@ -39,8 +40,11 @@ protected:
     PresetsController *presets = nullptr;
     TrainingMode *mode = nullptr;
     TrainingSession *session = nullptr;
+    TourCameras *cameras = nullptr;
     TourProgress *progress = nullptr;
     TourController *tour = nullptr;
+    // O que o motor responde a "há câmera ligada?" (TourCameras); o tour pergunta ao começar.
+    bool cameraConnected = true;
     Project current;
     bool onAir = false;
 
@@ -125,7 +129,8 @@ protected:
     void attachRehearsal()
     {
         library = std::make_unique<InputsController>(engine, inputs, switcher, overlays);
-        rehearsal = std::make_unique<TourRehearsal>(TourRehearsal::Parts{library.get(), switcher, overlays, inputs});
+        rehearsal = std::make_unique<TourRehearsal>(
+            TourRehearsal::Parts{library.get(), switcher, overlays, inputs, cameras});
         tour->setRehearsal(rehearsal.get());
     }
 
@@ -163,8 +168,10 @@ protected:
                                            current.description = description;
                                        }},
                                       nullptr);
-        progress = new TourProgress({inputs, switcher, overlays}, nullptr);
-        tour = new TourController(session, progress, nullptr);
+        cameraConnected = true;
+        cameras = new TourCameras([this] { return cameraConnected; }, nullptr);
+        progress = new TourProgress({inputs, switcher, overlays, cameras}, nullptr);
+        tour = new TourController({session, progress, cameras}, nullptr);
         QObject::connect(presets, &PresetsController::aboutToReplace, tour, &TourController::abandon);
         open(makeDemoProject());
     }
@@ -175,6 +182,7 @@ protected:
         library.reset();
         delete tour;
         delete progress;
+        delete cameras;
         delete session;
         delete mode;
         delete presets;

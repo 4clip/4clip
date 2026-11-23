@@ -7,6 +7,8 @@ ColumnLayout {
 
     property string title
     property string info: ""
+    // O controle principal da fonte (a câmera, o texto do título): o tour aponta para ele.
+    property Item sourceField: null
     default property alias content: body.data
 
     spacing: 10

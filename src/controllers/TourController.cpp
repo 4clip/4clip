@@ -1,20 +1,24 @@
 #include "TourController.h"
 
 #include "Logging.h"
+#include "TourCameras.h"
 #include "TourProgress.h"
 #include "TourRehearsal.h"
 #include "TrainingSession.h"
 
 namespace take {
 
-TourController::TourController(TrainingSession *training, TourProgress *progress, QObject *parent)
+TourController::TourController(Parts parts, QObject *parent)
     : QObject(parent)
-    , m_training(training)
-    , m_progress(progress)
+    , m_training(parts.training)
+    , m_progress(parts.progress)
+    , m_cameras(parts.cameras)
 {
-    Q_ASSERT(training && progress);
-    connect(progress, &TourProgress::accomplished, this, &TourController::accomplished);
-    connect(training, &TrainingSession::refused, this, &TourController::refused);
+    Q_ASSERT(parts.training && parts.progress && parts.cameras);
+    connect(m_progress, &TourProgress::accomplished, this, &TourController::accomplished);
+    connect(m_training, &TrainingSession::refused, this, &TourController::refused);
+    connect(m_cameras, &TourCameras::changed, this, &TourController::cameraMissingChanged);
+    connect(m_cameras, &TourCameras::changed, this, &TourController::updateDraftHint);
 }
 
 TourController::StepKind TourController::kind() const
@@ -33,6 +37,24 @@ TourController::StepKind TourController::kind() const
 QString TourController::target() const
 {
     return TourSteps::target(TourSteps::Step(m_step));
+}
+
+bool TourController::cameraMissing() const
+{
+    return m_cameras->state() == TourSteps::Cameras::Missing;
+}
+
+TourDialogGuide::Guide TourController::addInputHint(const QVariantMap &draft) const
+{
+    if (!m_active)
+        return {};
+    return TourDialogGuide::forAddInput(TourSteps::Step(m_step), draft, m_cameras->state());
+}
+
+void TourController::refreshCameras()
+{
+    if (m_active)
+        m_cameras->refresh();
 }
 
 bool TourController::actionDone() const
@@ -69,6 +91,7 @@ bool TourController::start()
         return true;
     if (!m_training->begin())
         return false;
+    m_cameras->refresh();
     m_progress->begin();
     m_active = true;
     m_step = TourSteps::Intro;
@@ -180,7 +203,7 @@ void TourController::updateDraftHint()
     DraftHint hint;
     if (m_active) {
         const auto step = TourSteps::Step(m_step);
-        hint = {TourSteps::suggestedKind(step), TourSteps::newToPreview(step)};
+        hint = {TourSteps::suggestedKind(step, m_cameras->state()), TourSteps::newToPreview(step)};
     }
     if (hint == m_draftHint)
         return;

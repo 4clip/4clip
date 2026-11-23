@@ -36,10 +36,22 @@ QString target(Step step);
 QList<Step> implied(Step step);
 bool isAction(Step step);
 
-// Passo sem tipo sugerido para o diálogo "Adicionar input".
+// Se há câmera ligada ao computador (TourCameras). Sem nenhuma, a captura de tela faz o papel
+// da câmera no tour: o diálogo pede ela, o progresso aceita e o "Fazer por mim" a adiciona.
+enum class Cameras { Connected, Missing };
+
+// Os tipos que valem como "a câmera" do tour, na ordem de preferência. A câmera vale sempre;
+// a captura de tela, só sem câmera ligada (quem tem câmera e mexe numa tela não avança).
+QList<InputKind::Value> cameraKinds(Cameras cameras);
+bool countsAsCamera(InputKind::Value kind, Cameras cameras);
+// O tipo que o tour pede (e adiciona no "Fazer por mim") para fazer o papel da câmera.
+InputKind::Value cameraKind(Cameras cameras);
+
+// Passo sem tipo sugerido para o diálogo "Adicionar input" (o passo não usa o diálogo).
 constexpr int NoSuggestedKind = -1;
-// O tipo (InputKind::Value) em que o diálogo "Adicionar input" abre neste passo.
-int suggestedKind(Step step);
+// O tipo (InputKind::Value) em que o diálogo "Adicionar input" abre neste passo e que ele pede:
+// a câmera vira a captura de tela sem câmera ligada.
+int suggestedKind(Step step, Cameras cameras);
 // Se o input adicionado neste passo vai direto ao preview. Falso no do título: a câmera
 // continua no preview e o CUT do passo seguinte a põe no ar.
 bool newToPreview(Step step);
