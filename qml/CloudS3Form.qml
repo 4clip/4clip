@@ -47,7 +47,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 mono: true
                 text: form.s3.bucket || ""
-                placeholderText: "gravacoes-igreja"
+                placeholderText: qsTr("gravacoes-igreja")
                 Accessible.name: qsTr("Balde (bucket)")
                 onEditingFinished: form.set("bucket", text.trim())
             }

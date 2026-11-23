@@ -28,7 +28,7 @@ FormSection {
             Layout.fillWidth: true
             mono: true
             text: root.url
-            placeholderText: "rtmp://servidor/live/chave"
+            placeholderText: qsTr("rtmp://servidor/live/chave")
             Accessible.name: qsTr("Endereço do stream")
             onTextEdited: root.form.set("settings", StreamUrls.withPastedUrl(root.form.value("settings", {}), text))
             onEditingFinished: {

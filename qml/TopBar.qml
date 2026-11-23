@@ -156,7 +156,7 @@ Rectangle {
         Stat { label: "GPU"; value: App.stats.gpu < 0 ? "—" : Math.round(App.stats.gpu) + "%" }
 
         StatusPill { label: "REC"; time: App.output.recordingTime; active: App.output.recording }
-        StatusPill { label: "AO VIVO"; time: App.output.streamingTime; active: App.output.streaming }
+        StatusPill { label: qsTr("AO VIVO"); time: App.output.streamingTime; active: App.output.streaming }
     }
 
     Connections {
