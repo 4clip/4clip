@@ -1,8 +1,8 @@
 # Windows x64 (MSVC): compila o Take, roda os testes, monta Take-Windows-x64.zip com a libobs
 # dos binários oficiais do OBS Studio e faz um teste de fumaça do pacote. Ver docs/BUILD.md.
 #
-# Minutos do Actions são contados em dobro no Windows: um job só, com cache do Qt, do vcpkg, do
-# OBS e do compilador (sccache), e push novo cancela o run anterior da mesma branch.
+# Minutos do Actions são contados em dobro no Windows: um job e um build só, com cache do Qt, do
+# vcpkg, do OBS e do compilador (sccache), e push novo cancela o run anterior da mesma branch.
 name: Windows
 
 on:
@@ -103,7 +103,10 @@ jobs:
       - name: sccache
         uses: mozilla-actions/sccache-action@v0.0.9
 
-      - name: Configurar os testes (sem libobs)
+      # Um build só, com a libobs e com os testes: os testes linkam só no takeui (o mesmo com ou
+      # sem a libobs), e os testes com a libobs de verdade são só do macOS (tests/CMakeLists.txt).
+      # A pasta build/tests vem dos primeiros runs: mudar o caminho perde o cache do sccache.
+      - name: Configurar
         shell: pwsh
         run: >
           cmake -S . -B build/tests -G Ninja
@@ -111,34 +114,24 @@ jobs:
           -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR;$env:TAKE_VCPKG_PREFIX"
           -DOPENSSL_ROOT_DIR="$env:TAKE_VCPKG_PREFIX"
           -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
-          -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=OFF
+          -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF
 
-      - name: Compilar os testes
-        id: build-tests
-        run: cmake --build build/tests -- -k 0
+      # A ferramenta de empacotar plugins roda durante o build: o Qt e o OpenSSL no PATH.
+      - name: Compilar
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
+          cmake --build build/tests -- -k 0
 
       - name: Testes
         shell: pwsh
         run: |
           $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
-          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2
-
-      - name: Configurar o pacote (com libobs)
-        shell: pwsh
-        run: >
-          cmake -S . -B build/package -G Ninja
-          -DCMAKE_BUILD_TYPE=Release
-          -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR;$env:TAKE_VCPKG_PREFIX"
-          -DOPENSSL_ROOT_DIR="$env:TAKE_VCPKG_PREFIX"
-          -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
-          -DTAKE_BUILD_TESTS=OFF -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF
-
-      - name: Compilar o Take.exe
-        run: cmake --build build/package --target take -- -k 0
+          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 4
 
       - name: Montar Take-Windows-x64.zip
         shell: pwsh
-        run: tools/package-windows.ps1 -BuildDir build/package -QtDir $env:QT_ROOT_DIR -VcpkgPrefix $env:TAKE_VCPKG_PREFIX -OutDir dist
+        run: tools/package-windows.ps1 -BuildDir build/tests -QtDir $env:QT_ROOT_DIR -VcpkgPrefix $env:TAKE_VCPKG_PREFIX -OutDir dist
 
       - name: Teste de fumaça do pacote
         shell: pwsh
