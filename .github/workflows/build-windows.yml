@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  QT_VERSION: '6.12.1'
+  QT_VERSION: '6.10.3' # o aqtinstall ainda não lê o repositório novo do Qt 6.11+
   OBS_VERSION: '33.0.1'
   VCPKG_PACKAGES: 'openssl:x64-windows zlib:x64-windows'
   SCCACHE_GHA_ENABLED: 'true'
