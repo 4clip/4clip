@@ -31,6 +31,8 @@ class MeuHinarioController : public QObject
     Q_PROPERTY(QObject *hub READ hub CONSTANT)
     // Estrofes do primeiro hino do rascunho do "Adicionar input" (HymnDraftStanzas).
     Q_PROPERTY(QObject *draft READ draft CONSTANT)
+    // Posição e tamanho da janela Hinário neste computador (WindowPlacement).
+    Q_PROPERTY(QObject *placement READ placement CONSTANT)
 
 public:
     // Os objetos que o QML lê; todos do plugin, vivos enquanto ele está ativo.
@@ -40,6 +42,7 @@ public:
         QObject *browser = nullptr;
         QObject *hub = nullptr;
         QObject *draft = nullptr;
+        QObject *placement = nullptr;
     };
 
     explicit MeuHinarioController(const Parts &parts, QObject *parent = nullptr);
@@ -47,6 +50,7 @@ public:
     QObject *browser() const { return m_parts.browser; }
     QObject *hub() const { return m_parts.hub; }
     QObject *draft() const { return m_parts.draft; }
+    QObject *placement() const { return m_parts.placement; }
 
 private:
     Parts m_parts;

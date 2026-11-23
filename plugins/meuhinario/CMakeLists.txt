@@ -63,6 +63,8 @@ qt_add_qml_module(meuhinario_plugin
         app/SlideOutput.h
         app/SyncSchedule.cpp
         app/SyncSchedule.h
+        app/WindowPlacement.cpp
+        app/WindowPlacement.h
 )
 
 # panel.html do Meu Hinário (cópia versionada, MIT; ver docs/plugins/MEU-HINARIO.md), servido

@@ -54,3 +54,11 @@ set_target_properties(tst_mh_account PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUT
 take_set_compiler_options(tst_mh_account)
 add_test(NAME tst_mh_account COMMAND tst_mh_account)
 set_tests_properties(tst_mh_account PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# Janela Hinário lembra posição e tamanho, só quando o lugar salvo ainda cabe numa tela.
+qt_add_executable(tst_mh_windowplacement tst_mh_windowplacement.cpp)
+target_link_libraries(tst_mh_windowplacement PRIVATE meuhinario_plugin Qt6::Test)
+set_target_properties(tst_mh_windowplacement PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+take_set_compiler_options(tst_mh_windowplacement)
+add_test(NAME tst_mh_windowplacement COMMAND tst_mh_windowplacement)
+set_tests_properties(tst_mh_windowplacement PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

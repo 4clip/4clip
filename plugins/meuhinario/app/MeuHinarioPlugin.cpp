@@ -15,6 +15,7 @@
 #include "NetworkTransport.h"
 #include "PresentationHub.h"
 #include "SyncSchedule.h"
+#include "WindowPlacement.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -85,7 +86,10 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
     m_commands = std::make_unique<HymnCommands>(m_hub, m_store.get());
     m_search = std::make_unique<HymnTitleSearch>(m_store.get());
     m_cues = std::make_unique<HymnRundownCues>(m_hub, m_store.get());
-    const MeuHinarioController::Parts parts{m_account.data(), m_browser.data(), m_hub.data(), m_stanzas.data()};
+    auto *placement = new WindowPlacement(QDir(host.storagePath()).filePath(QStringLiteral("window.json")),
+                                          &WindowPlacement::connectedScreenAreas, root);
+    const MeuHinarioController::Parts parts{m_account.data(), m_browser.data(), m_hub.data(), m_stanzas.data(),
+                                            placement};
     host.registerController(new MeuHinarioController(parts, root));
     registerAll();
     m_account->sync();

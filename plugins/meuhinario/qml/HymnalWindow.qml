@@ -17,6 +17,7 @@ Window {
     readonly property var browser: controller.browser
     readonly property var account: controller.account
     readonly property var opened: browser.opened
+    readonly property var placement: controller.placement
 
     transientParent: hostWindow
     title: qsTr("Hinário · Meu Hinário")
@@ -26,7 +27,31 @@ Window {
     minimumHeight: 520
     color: Theme.panel
     visible: hub.windowOpen
-    onClosing: hub.windowOpen = false
+    onClosing: {
+        window.savePlacement()
+        window.hub.windowOpen = false
+    }
+    // Lembra onde a janela estava (WindowPlacement): volta ao abrir, guarda ao fechar.
+    onVisibleChanged: visible ? window.restorePlacement() : window.savePlacement()
+    Component.onCompleted: if (visible) window.restorePlacement()
+
+    // Padrão: centrada na tela da janela principal (ou na desta janela, sem a principal).
+    function centeredRect() {
+        const area = window.hostWindow && window.hostWindow.screen ? window.hostWindow.screen : Screen
+        return Qt.rect(area.virtualX + Math.max(0, Math.round((area.width - window.width) / 2)),
+                       area.virtualY + Math.max(0, Math.round((area.height - window.height) / 2)),
+                       window.width, window.height)
+    }
+    function restorePlacement() {
+        const rect = window.placement.restore(window.centeredRect())
+        window.width = rect.width
+        window.height = rect.height
+        window.x = rect.x
+        window.y = rect.y
+    }
+    function savePlacement() {
+        window.placement.save(Qt.rect(window.x, window.y, window.width, window.height))
+    }
 
     Shortcut {
         sequence: "Esc"
