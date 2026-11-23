@@ -123,9 +123,7 @@ jobs:
           $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
           ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2
 
-      # Roda mesmo com falha nos testes: um run mostra os erros dos dois builds.
       - name: Configurar o pacote (com libobs)
-        if: success() || steps.build-tests.outcome == 'failure'
         shell: pwsh
         run: >
           cmake -S . -B build/package -G Ninja
@@ -136,8 +134,7 @@ jobs:
           -DTAKE_BUILD_TESTS=OFF -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF
 
       - name: Compilar o Take.exe
-        if: success() || steps.build-tests.outcome == 'failure'
-        run: cmake --build build/package --target take
+        run: cmake --build build/package --target take -- -k 0
 
       - name: Montar Take-Windows-x64.zip
         shell: pwsh
