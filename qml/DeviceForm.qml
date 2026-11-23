@@ -19,6 +19,17 @@ FormSection {
             return
         form.setSetting(settingKey, devices[index].id)
         form.set("sourceLabel", devices[index].name)
+        if (isCamera)
+            keepResolutionFor(devices[index].id)
+    }
+
+    // Câmera nova que não aceita a resolução escolhida: o rascunho volta à automática, a que o
+    // motor usaria, para o preset não guardar uma resolução que a tela não mostra.
+    function keepResolutionFor(device) {
+        const saved = form.setting("resolution", "auto")
+        const kept = App.inputLibrary.effectiveResolution(device, saved)
+        if (kept !== saved)
+            form.setSetting("resolution", kept)
     }
 
     // Já vem com o primeiro dispositivo escolhido: menos um clique no caso comum.
@@ -57,6 +68,12 @@ FormSection {
             Accessible.name: root.isCamera ? qsTr("Câmera") : qsTr("Tela")
             onActivated: index => root.choose(index)
         }
+    }
+
+    CameraFormatFields {
+        visible: root.isCamera
+        Layout.fillWidth: true
+        form: root.form
     }
 
     TSwitchRow {

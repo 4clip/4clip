@@ -58,6 +58,59 @@ private slots:
         delete engine;
     }
 
+    // A automática vem sempre primeiro; depois só as que a câmera aceita, na ordem do Take.
+    void cameraResolutionsAlwaysStartWithAuto()
+    {
+        engine->fakeResolutions = {QStringLiteral("1280x720"), QStringLiteral("1920x1080")};
+        const QVariantList list = library->cameraResolutions(QStringLiteral("cam-1"));
+        QCOMPARE(list.size(), 3);
+        QCOMPARE(list.at(0).toMap().value(QStringLiteral("id")).toString(), QStringLiteral("auto"));
+        QCOMPARE(list.at(1).toMap().value(QStringLiteral("id")).toString(), QStringLiteral("1920x1080"));
+        QCOMPARE(list.at(1).toMap().value(QStringLiteral("width")).toInt(), 1920);
+        QCOMPARE(list.at(1).toMap().value(QStringLiteral("height")).toInt(), 1080);
+        QCOMPARE(list.at(2).toMap().value(QStringLiteral("id")).toString(), QStringLiteral("1280x720"));
+        QCOMPARE(engine->resolutionQueries, QStringList{QStringLiteral("cam-1")});
+    }
+
+    // Sem câmera escolhida, o motor nem é consultado; resolução estranha do motor é ignorada.
+    void cameraResolutionsWithoutDeviceIsOnlyAuto()
+    {
+        engine->fakeResolutions = {QStringLiteral("1920x1080"), QStringLiteral("123x45")};
+        const QVariantList list = library->cameraResolutions(QString());
+        QCOMPARE(list.size(), 1);
+        QCOMPARE(list.first().toMap().value(QStringLiteral("id")).toString(), QStringLiteral("auto"));
+        QVERIFY(engine->resolutionQueries.isEmpty());
+        QCOMPARE(library->cameraResolutions(QStringLiteral("cam-1")).size(), 2);
+    }
+
+    // A tela mostra a resolução que vale: a gravada que a câmera não aceita aparece como automática.
+    void effectiveResolutionFallsBackToAuto()
+    {
+        engine->fakeResolutions = {QStringLiteral("1920x1080")};
+        QCOMPARE(library->effectiveResolution(QStringLiteral("cam-1"), QStringLiteral("1920x1080")),
+                 QStringLiteral("1920x1080"));
+        QCOMPARE(library->effectiveResolution(QStringLiteral("cam-1"), QStringLiteral("3840x2160")),
+                 QStringLiteral("auto"));
+        QCOMPARE(library->effectiveResolution(QString(), QStringLiteral("1920x1080")), QStringLiteral("auto"));
+    }
+
+    // O QML marca o id que o motor aplica: ausente ou desconhecido é Ajustar.
+    void frameFitOfNormalizesUnknownIds()
+    {
+        QCOMPARE(library->frameFitOf({}), QStringLiteral("fit"));
+        QCOMPARE(library->frameFitOf({{QStringLiteral("frameFit"), QStringLiteral("zoomed")}}), QStringLiteral("fit"));
+        QCOMPARE(library->frameFitOf({{QStringLiteral("frameFit"), QStringLiteral("stretch")}}),
+                 QStringLiteral("stretch"));
+    }
+
+    void frameFitOnlyForVideoSources()
+    {
+        QVERIFY(library->frameFitSupported(int(InputKind::Camera)));
+        QVERIFY(library->frameFitSupported(int(InputKind::Stream)));
+        QVERIFY(!library->frameFitSupported(int(InputKind::Image)));
+        QVERIFY(!library->frameFitSupported(-1));
+    }
+
     void addCreatesInputWithNextIdAndDetail()
     {
         QSignalSpy added(library, &InputsController::inputAdded);

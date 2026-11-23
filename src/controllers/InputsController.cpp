@@ -1,6 +1,8 @@
 #include "InputsController.h"
 
 #include "BrowserSource.h"
+#include "CameraResolution.h"
+#include "FrameFit.h"
 #include "InputCatalog.h"
 #include "InputDraft.h"
 #include "InputModel.h"
@@ -270,13 +272,58 @@ bool InputsController::hasAudio(int kind) const
     return InputKind::hasAudio(static_cast<InputKind::Value>(kind));
 }
 
-// "Permitir interação" do Navegador não recria a página (BrowserSource::engineSettings), nem a
-// repetição do Vídeo (VideoLoop::sourceSettings), nem o áudio do Stream (connectionSettings).
-bool InputsController::affectsSource(const Input &before, const Input &after)
+bool InputsController::frameFitSupported(int kind) const
 {
-    const auto engineSettings = [](const Input &input) {
-        return StreamSource::connectionSettings(BrowserSource::engineSettings(VideoLoop::sourceSettings(input)));
-    };
+    return FrameFits::appliesTo(static_cast<InputKind::Value>(kind));
+}
+
+QString InputsController::frameFitOf(const QVariantMap &settings) const
+{
+    return FrameFits::idOf(FrameFits::fromId(settings.value(FrameFits::key()).toString()));
+}
+
+QStringList InputsController::supportedResolutions(const QString &device) const
+{
+    return m_engine && !device.isEmpty() ? m_engine->cameraResolutions(device) : QStringList();
+}
+
+QString InputsController::effectiveResolution(const QString &device, const QString &wanted) const
+{
+    return CameraResolution::effective(wanted, supportedResolutions(device));
+}
+
+QVariantList InputsController::cameraResolutions(const QString &device) const
+{
+    const QStringList supported = supportedResolutions(device);
+    QVariantList result;
+    for (const QString &id : QStringList{CameraResolution::automatic()} + CameraResolution::known()) {
+        if (CameraResolution::effective(id, supported) != id)
+            continue;
+        const QSize size = CameraResolution::size(id);
+        result.append(QVariantMap{{QStringLiteral("id"), id},
+                                  {QStringLiteral("width"), size.width()},
+                                  {QStringLiteral("height"), size.height()}});
+    }
+    return result;
+}
+
+// "Permitir interação" do Navegador não recria a página (BrowserSource::engineSettings), nem a
+// repetição do Vídeo (VideoLoop::sourceSettings), nem o áudio do Stream (connectionSettings),
+// nem o enquadramento (FrameFits::sourceSettings). A resolução da câmera conta pela que vai ao
+// aparelho: trocar uma que ele não aceita por "Automática" não reabre a câmera no ar.
+QVariantMap InputsController::engineSettings(const Input &input) const
+{
+    QVariantMap settings = FrameFits::sourceSettings(
+        StreamSource::connectionSettings(BrowserSource::engineSettings(VideoLoop::sourceSettings(input))));
+    if (input.kind == InputKind::Camera) {
+        const QString device = input.settings.value(QStringLiteral("device")).toString();
+        settings.insert(CameraResolution::key(), effectiveResolution(device, CameraResolution::of(input)));
+    }
+    return settings;
+}
+
+bool InputsController::affectsSource(const Input &before, const Input &after) const
+{
     return engineSettings(before) != engineSettings(after)
         || before.secret != after.secret
         || before.slide.title != after.slide.title || before.slide.body != after.slide.body;
@@ -288,6 +335,8 @@ void InputsController::applyInPlace(const Input &before, const Input &after)
         m_engine->setMediaLooping(after.id, VideoLoop::of(after));
     if (before.image != after.image)
         m_engine->setInputImage(after.id, after.image);
+    if (FrameFits::changed(before, after))
+        m_engine->setInputFrameFit(after.id, FrameFits::of(after));
     if (before.placement != after.placement)
         m_engine->setInputPlacement(after.id, after.placement);
     if (before.audio != after.audio)

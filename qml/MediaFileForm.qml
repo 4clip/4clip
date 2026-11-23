@@ -70,7 +70,7 @@ FormSection {
             Repeater {
                 model: [
                     { id: "contain", name: qsTr("Ajustar"), hint: qsTr("Mostra tudo, com bordas") },
-                    { id: "fill", name: qsTr("Preencher"), hint: qsTr("Estica até a tela toda") },
+                    { id: "fill", name: qsTr("Esticar"), hint: qsTr("Ocupa tudo, pode deformar") },
                     { id: "corner", name: qsTr("Canto"), hint: qsTr("Tamanho real, no canto") }
                 ]
 

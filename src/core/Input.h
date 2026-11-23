@@ -37,9 +37,11 @@ struct Input
     bool muted = false;
 
     // Configuração da fonte, por tipo. Chaves conhecidas:
-    //   Camera: "device" = id do dispositivo, ou "default" para a primeira câmera do sistema.
+    //   Camera: "device" = id do dispositivo, ou "default" para a primeira câmera do sistema;
+    //           "resolution" (CameraResolution).
     //   Screen: "display" = UUID do monitor; "showCursor".
     //   Image: "file", "fit" (contain | fill | corner).   Video: "file", "loop".
+    //   Camera, Screen, Video e Stream: "frameFit" (FrameFits), o enquadramento no quadro.
     //   List: "items" = [{file, seconds}] (ver MediaItem), "loop", "shuffle".
     //   Slides: "file" = PDF; as páginas viram itens de uma sequência avançada pelo operador.
     //   Stream: "url", "srtMode", "latencyMs", "reconnect", "buffering", "secretId",

@@ -32,6 +32,7 @@ public:
     void removeInput(InputId input) override;
     void stepSequence(InputId input, int delta) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
+    QStringList cameraResolutions(const QString &device) const override;
     QList<DeviceInfo> audioOutputDevices() const override;
     void setPreviewSource(InputId) override {}
     void setProgramSource(InputId) override {}

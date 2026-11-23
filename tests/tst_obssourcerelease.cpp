@@ -99,6 +99,30 @@ private slots:
         QVERIFY(!ObsCameraTypes::isCameraType(nullptr));
     }
 
+    // A resolução que chega ao plugin de câmera: aceita grava use_preset e o preset do
+    // AVFoundation; automática ou recusada pelo aparelho não grava nada (padrão do plugin).
+    void cameraResolutionGoesToThePluginOnlyWhenAccepted()
+    {
+        const QStringList supported = {QStringLiteral("1920x1080"), QStringLiteral("1280x720")};
+
+        OBSDataAutoRelease accepted = obs_data_create();
+        QVERIFY(ObsCameraTypes::applyResolution(accepted, QStringLiteral("1280x720"), supported));
+        QVERIFY(obs_data_has_user_value(accepted, "use_preset"));
+        QVERIFY(obs_data_get_bool(accepted, "use_preset"));
+        QCOMPARE(QByteArray(obs_data_get_string(accepted, "preset")),
+                 QByteArray("AVCaptureSessionPreset1280x720"));
+
+        OBSDataAutoRelease automatic = obs_data_create();
+        QVERIFY(ObsCameraTypes::applyResolution(automatic, QStringLiteral("auto"), supported));
+        QVERIFY(!obs_data_has_user_value(automatic, "use_preset"));
+        QVERIFY(!obs_data_has_user_value(automatic, "preset"));
+
+        OBSDataAutoRelease refused = obs_data_create();
+        QVERIFY(!ObsCameraTypes::applyResolution(refused, QStringLiteral("3840x2160"), supported));
+        QVERIFY(!obs_data_has_user_value(refused, "use_preset"));
+        QVERIFY(!obs_data_has_user_value(refused, "preset"));
+    }
+
     // A regressão do crash: câmera é vigiada mesmo sem sonda de sinal (antes só o stream era).
     void watchHoldsCamerasAndStreams()
     {

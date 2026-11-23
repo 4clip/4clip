@@ -42,6 +42,12 @@ public:
     {
         placementCalls.append({input, placement});
     }
+    void setInputFrameFit(InputId input, FrameFit fit) override { frameFitCalls.append({input, fit}); }
+    QStringList cameraResolutions(const QString &device) const override
+    {
+        resolutionQueries.append(device);
+        return fakeResolutions;
+    }
     void setInputAudio(InputId input, const InputAudio &audio) override { audioCalls.append({input, audio}); }
     void setInputMuted(InputId input, bool muted) override { inputMuteCalls.append({input, muted}); }
     void setInputStreamAudio(InputId input, bool receive) override { streamAudioCalls.append({input, receive}); }
@@ -256,6 +262,9 @@ public:
     QList<InputId> removedInputs;
     QList<QPair<InputId, ImageAdjust>> imageCalls;
     QList<QPair<InputId, Placement>> placementCalls;
+    QList<QPair<InputId, FrameFit>> frameFitCalls;
+    QStringList fakeResolutions;              // o que cameraResolutions devolve
+    mutable QStringList resolutionQueries;    // os aparelhos consultados
     QList<QPair<InputId, InputAudio>> audioCalls;
     QList<QPair<InputId, bool>> inputMuteCalls;
     QList<QPair<InputId, bool>> streamAudioCalls;

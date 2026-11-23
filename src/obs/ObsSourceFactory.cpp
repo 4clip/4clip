@@ -1,6 +1,7 @@
 #include "ObsSourceFactory.h"
 
 #include "BrowserUrl.h"
+#include "CameraResolution.h"
 #include "MacDevices.h"
 #include "ObsBrowserSource.h"
 #include "ObsCameraTypes.h"
@@ -11,6 +12,8 @@
 #include "Logging.h"
 
 #include <QCoreApplication>
+
+#include <utility>
 
 namespace take {
 
@@ -116,7 +119,7 @@ std::vector<ObsLayer> ObsSourceFactory::cameraLayers(const Input &input, const V
 
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
-    layers.push_back({camera(input, device), LayerFit::Contain});
+    layers.push_back(framed(camera(input, device), input));
     return layers;
 }
 
@@ -176,7 +179,7 @@ std::vector<ObsLayer> ObsSourceFactory::screenLayers(const Input &input, const V
 
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
-    layers.push_back({create("screen_capture", input.name, settings), LayerFit::Contain});
+    layers.push_back(framed(create("screen_capture", input.name, settings), input));
     return layers;
 }
 
@@ -222,7 +225,7 @@ std::vector<ObsLayer> ObsSourceFactory::videoLayers(const Input &input, const Vi
 
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
-    layers.push_back({create("ffmpeg_source", input.name, settings), LayerFit::Contain});
+    layers.push_back(framed(create("ffmpeg_source", input.name, settings), input));
     return layers;
 }
 
@@ -238,7 +241,7 @@ std::vector<ObsLayer> ObsSourceFactory::streamLayers(const Input &input, const V
     }
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
-    layers.push_back({ObsStreamSource::create(input, m_hardwareDecoding), LayerFit::Contain});
+    layers.push_back(framed(ObsStreamSource::create(input, m_hardwareDecoding), input));
     return layers;
 }
 
@@ -272,6 +275,11 @@ LayerFit ObsSourceFactory::imageFit(const Input &input)
     return LayerFit::Contain;
 }
 
+ObsLayer ObsSourceFactory::framed(OBSSourceAutoRelease source, const Input &input)
+{
+    return {std::move(source), LayerFit::Frame, FrameFits::of(input)};
+}
+
 OBSSourceAutoRelease ObsSourceFactory::create(const char *type, const QString &name, obs_data_t *settings) const
 {
     OBSSourceAutoRelease source = obs_source_create_private(type, utf8(name).constData(), settings);
@@ -288,7 +296,16 @@ OBSSourceAutoRelease ObsSourceFactory::camera(const Input &input, const QString 
     // Sem buffer: cada quadro da câmera vai para a tela assim que chega (obs_source_set_async_unbuffered
     // no plugin). Já é o padrão das três versões do plugin; fica escrito para nunca virar buffer.
     obs_data_set_bool(settings, "buffering", false);
+    applyResolution(settings, input, device);
     return obs_source_create_private(utf8(type).constData(), utf8(input.name).constData(), settings);
+}
+
+// Pedida e não aceita por esta câmera (preset de outro computador): fica na automática e avisa.
+void ObsSourceFactory::applyResolution(obs_data_t *settings, const Input &input, const QString &device)
+{
+    const QString wanted = CameraResolution::of(input);
+    if (!ObsCameraTypes::applyResolution(settings, wanted, MacDevices::cameraResolutions(device)))
+        qCWarning(lcEngine) << "Resolução" << wanted << "não suportada pela câmera" << input.name << "; usando a automática";
 }
 
 OBSSourceAutoRelease ObsSourceFactory::text(const QString &name, const QString &content, int size,

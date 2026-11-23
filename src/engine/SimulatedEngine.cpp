@@ -138,6 +138,14 @@ QList<DeviceInfo> SimulatedEngine::devices(InputKind::Value kind) const
     }
 }
 
+// As câmeras simuladas aceitam as resoluções de uma webcam HD comum.
+QStringList SimulatedEngine::cameraResolutions(const QString &device) const
+{
+    if (!device.startsWith(QLatin1String("sim-cam-")))
+        return {};
+    return {QStringLiteral("1920x1080"), QStringLiteral("1280x720"), QStringLiteral("640x480")};
+}
+
 QList<DeviceInfo> SimulatedEngine::audioOutputDevices() const
 {
     return {{QStringLiteral("sim-speakers"), tr("Alto-falantes simulados")},

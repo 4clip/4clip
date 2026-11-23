@@ -48,8 +48,10 @@ public:
     void updateInput(const Input &input) override;
     void removeInput(InputId input) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
+    QStringList cameraResolutions(const QString &device) const override;
     void setInputImage(InputId input, const ImageAdjust &image) override;
     void setInputPlacement(InputId input, const Placement &placement) override;
+    void setInputFrameFit(InputId input, FrameFit fit) override;
     void setInputAudio(InputId input, const InputAudio &audio) override;
     void setInputMuted(InputId input, bool muted) override;
     void setInputStreamAudio(InputId input, bool receive) override;

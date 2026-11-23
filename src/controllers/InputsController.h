@@ -6,6 +6,7 @@
 
 #include <QObject>
 #include <QPointer>
+#include <QStringList>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
@@ -85,6 +86,16 @@ public:
     Q_INVOKABLE QVariantList devices(int kind) const;
     // O tipo pode trazer som (aba Áudio mostra os controles).
     Q_INVOKABLE bool hasAudio(int kind) const;
+    // O tipo tem enquadramento (Ajustar, Preencher...) no topo da aba Posição.
+    Q_INVOKABLE bool frameFitSupported(int kind) const;
+    // [{id, width, height}] das resoluções que a câmera `device` aceita, sempre começando pela
+    // automática (id "auto", 0×0). Câmera vazia ou desconhecida: só a automática.
+    Q_INVOKABLE QVariantList cameraResolutions(const QString &device) const;
+    // A resolução que vale para `wanted` na câmera `device`: ela mesma se o aparelho a aceita,
+    // senão "auto" (CameraResolution::effective). A tela mostra esta, nunca a gravada.
+    Q_INVOKABLE QString effectiveResolution(const QString &device, const QString &wanted) const;
+    // Id do enquadramento gravado nas configurações; ausente ou desconhecido: "fit".
+    Q_INVOKABLE QString frameFitOf(const QVariantMap &settings) const;
 
     // O idioma mudou: os nomes e motivos dos tipos precisam ser lidos de novo.
     void retranslate()
@@ -104,7 +115,9 @@ private:
     static void keepSecret(Input &input, const Input &current, const QVariantMap &draft);
     QString problemWith(const Input &input) const;
     static QString presetName(const QString &key);
-    static bool affectsSource(const Input &before, const Input &after);
+    QStringList supportedResolutions(const QString &device) const;
+    QVariantMap engineSettings(const Input &input) const;
+    bool affectsSource(const Input &before, const Input &after) const;
     static int firstFreePort(int from, const QList<Input> &inputs);
     void applyInPlace(const Input &before, const Input &after);
     void forgetReferencesTo(InputId removed);

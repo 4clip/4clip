@@ -169,6 +169,66 @@ private slots:
         QVERIFY(engine->layerCalls.isEmpty());
     }
 
+    // Enquadramento na mesma fonte: a câmera no ar não pisca. Falhava antes: a chave nova nas
+    // settings recriava a câmera (updateInput).
+    void changingFrameFitDoesNotRecreateTheSource()
+    {
+        QVariantMap draft = library->draftFor(1);
+        QVariantMap settings = draft.value(QStringLiteral("settings")).toMap();
+        settings.insert(QStringLiteral("frameFit"), QStringLiteral("fill"));
+        draft.insert(QStringLiteral("settings"), settings);
+
+        QVERIFY(library->update(1, draft));
+
+        QVERIFY(engine->updatedInputs.isEmpty());
+        QCOMPARE(engine->frameFitCalls.size(), 1);
+        QCOMPARE(engine->frameFitCalls.first().first, 1);
+        QCOMPARE(engine->frameFitCalls.first().second, FrameFit::Fill);
+        QCOMPARE(inputs->find(1)->settings.value(QStringLiteral("frameFit")).toString(), QStringLiteral("fill"));
+    }
+
+    // A resolução é da fonte: a câmera reabre no formato novo.
+    void changingResolutionRecreatesTheCamera()
+    {
+        engine->fakeResolutions = {QStringLiteral("1920x1080"), QStringLiteral("1280x720")};
+        QVariantMap draft = library->draftFor(1);
+        QVariantMap settings = draft.value(QStringLiteral("settings")).toMap();
+        settings.insert(QStringLiteral("resolution"), QStringLiteral("1280x720"));
+        draft.insert(QStringLiteral("settings"), settings);
+
+        QVERIFY(library->update(1, draft));
+
+        QCOMPARE(engine->updatedInputs, QList<InputId>{1});
+        QVERIFY(engine->frameFitCalls.isEmpty());
+    }
+
+    // Resolução gravada que a câmera não aceita já abre na automática: escolher "Automática" não
+    // reabre a câmera no ar. Falhava antes: o texto cru ("3840x2160" contra "auto") recriava a fonte.
+    void unsupportedResolutionToAutoDoesNotRecreate()
+    {
+        engine->fakeResolutions = {QStringLiteral("1920x1080")};
+        QVariantMap draft = library->draftFor(1);
+        QVariantMap settings = draft.value(QStringLiteral("settings")).toMap();
+        settings.insert(QStringLiteral("resolution"), QStringLiteral("3840x2160"));
+        draft.insert(QStringLiteral("settings"), settings);
+        QVERIFY(library->update(1, draft));
+        QVERIFY(engine->updatedInputs.isEmpty());
+
+        settings.insert(QStringLiteral("resolution"), QStringLiteral("auto"));
+        draft.insert(QStringLiteral("settings"), settings);
+        QVERIFY(library->update(1, draft));
+
+        QVERIFY(engine->updatedInputs.isEmpty());
+        QCOMPARE(inputs->find(1)->settings.value(QStringLiteral("resolution")).toString(), QStringLiteral("auto"));
+    }
+
+    // Sem mexer no enquadramento, nada vai ao motor (outra aba mudou).
+    void otherTabsDoNotSendFrameFit()
+    {
+        QVERIFY(library->update(1, draftWithGain(1)));
+        QVERIFY(engine->frameFitCalls.isEmpty());
+    }
+
     void eachTabGoesToItsOwnCommand()
     {
         Input input = *inputs->find(1);

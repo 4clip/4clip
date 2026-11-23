@@ -1,6 +1,9 @@
 // Compilado como Objective-C++ no macOS.
 #include "MacDevices.h"
 
+#include "CameraResolution.h"
+#include "ObsCameraTypes.h"
+
 #include <QCoreApplication>
 
 #if defined(__APPLE__)
@@ -60,6 +63,21 @@ QString defaultCameraId()
     return device ? QString::fromNSString(device.uniqueID) : QString();
 }
 
+QStringList cameraResolutions(const QString &deviceId)
+{
+    const QString id = deviceId == QLatin1String("default") ? defaultCameraId() : deviceId;
+    AVCaptureDevice *device = id.isEmpty() ? nil : [AVCaptureDevice deviceWithUniqueID:id.toNSString()];
+    if (!device)
+        return {};
+    QStringList result;
+    for (const QString &resolution : CameraResolution::known()) {
+        NSString *preset = ObsCameraTypes::sessionPreset(CameraResolution::size(resolution)).toNSString();
+        if ([device supportsAVCaptureSessionPreset:preset])
+            result.append(resolution);
+    }
+    return result;
+}
+
 QList<DeviceInfo> displays()
 {
     constexpr uint32_t MaxDisplays = 16;
@@ -81,6 +99,7 @@ QList<DeviceInfo> displays()
 
 QList<DeviceInfo> cameras() { return {}; }
 QString defaultCameraId() { return {}; }
+QStringList cameraResolutions(const QString &) { return {}; }
 QList<DeviceInfo> displays() { return {}; }
 
 #endif

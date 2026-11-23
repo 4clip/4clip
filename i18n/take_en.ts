@@ -1826,6 +1826,63 @@
     </message>
 </context>
 <context>
+    <name>CameraFormatFields</name>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="22"/>
+        <source>Automática</source>
+        <translation>Automatic</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="22"/>
+        <source>%1×%2</source>
+        <translation>%1×%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="25"/>
+        <source>Formato do vídeo</source>
+        <translation>Video format</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="26"/>
+        <source>Deixe em “Automática”: o Take usa o que a câmera está enviando. Trocar reabre a câmera, que fica preta por um instante.</source>
+        <translation>Leave it on “Automatic”: Take uses what the camera is sending. Changing it reopens the camera, which goes black for a moment.</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="37"/>
+        <location filename="../qml/CameraFormatFields.qml" line="49"/>
+        <source>Resolução</source>
+        <translation>Resolution</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="40"/>
+        <source>Esta câmera não aceita %1; usando a automática.</source>
+        <translation>This camera does not support %1; using automatic.</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="42"/>
+        <source>Esta câmera não informa as resoluções; fica na automática.</source>
+        <translation>This camera does not report its resolutions; it stays on automatic.</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="58"/>
+        <location filename="../qml/CameraFormatFields.qml" line="66"/>
+        <source>Quadros por segundo</source>
+        <translation>Frames per second</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="65"/>
+        <location filename="../qml/CameraFormatFields.qml" line="80"/>
+        <source>Automático</source>
+        <translation>Automatic</translation>
+    </message>
+    <message>
+        <location filename="../qml/CameraFormatFields.qml" line="74"/>
+        <location filename="../qml/CameraFormatFields.qml" line="81"/>
+        <source>Formato de pixel</source>
+        <translation>Pixel format</translation>
+    </message>
+</context>
+<context>
     <name>ChannelBuses</name>
     <message>
         <location filename="../qml/ChannelBuses.qml" line="30"/>
@@ -2327,7 +2384,7 @@
     <message>
         <location filename="../qml/CloudS3Form.qml" line="110"/>
         <source>Automático</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Automatic</translation>
     </message>
     <message>
         <location filename="../qml/CloudS3Form.qml" line="111"/>
@@ -2629,44 +2686,44 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="43"/>
-        <location filename="../qml/DeviceForm.qml" line="57"/>
+        <location filename="../qml/DeviceForm.qml" line="54"/>
+        <location filename="../qml/DeviceForm.qml" line="68"/>
         <source>Câmera</source>
         <translation type="unfinished">Camera</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="43"/>
-        <location filename="../qml/DeviceForm.qml" line="57"/>
+        <location filename="../qml/DeviceForm.qml" line="54"/>
+        <location filename="../qml/DeviceForm.qml" line="68"/>
         <source>Tela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="48"/>
+        <location filename="../qml/DeviceForm.qml" line="59"/>
         <source>Nenhuma câmera encontrada. Confira o cabo e se ela está ligada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="49"/>
+        <location filename="../qml/DeviceForm.qml" line="60"/>
         <source>Nenhuma tela encontrada.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="44"/>
+        <location filename="../qml/DeviceForm.qml" line="55"/>
         <source>Webcams, placas de captura e a câmera do iPhone (Continuidade).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="45"/>
+        <location filename="../qml/DeviceForm.qml" line="56"/>
         <source>A tela inteira vira um input, como um projetor ligado ao computador.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="65"/>
+        <location filename="../qml/DeviceForm.qml" line="82"/>
         <source>Mostrar o cursor do mouse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="66"/>
+        <location filename="../qml/DeviceForm.qml" line="83"/>
         <source>Deixe desligado para slides e letras.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3223,6 +3280,59 @@
         <location filename="../qml/FooterPlaylistRow.qml" line="86"/>
         <source>Tirar %1 da Playlist</source>
         <translation>Remove %1 from the Playlist</translation>
+    </message>
+</context>
+<context>
+    <name>FrameFitChoice</name>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="16"/>
+        <source>Enquadramento</source>
+        <translation>Framing</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="17"/>
+        <source>Como a imagem ocupa o quadro do input. Zoom e posição abaixo valem por cima disto.</source>
+        <translation>How the picture fills the input frame. Zoom and position below apply on top of this.</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="27"/>
+        <source>Ajustar</source>
+        <translation>Fit</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="27"/>
+        <source>Mostra tudo, sem cortar</source>
+        <translation>Shows everything, no cropping</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="28"/>
+        <source>Preencher</source>
+        <translation>Fill</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="28"/>
+        <source>Cobre a tela, corta sobras</source>
+        <translation>Covers the screen, crops the excess</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="29"/>
+        <source>Esticar</source>
+        <translation>Stretch</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="29"/>
+        <source>Ocupa tudo, pode deformar</source>
+        <translation>Fills everything, may distort</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="30"/>
+        <source>Tamanho original</source>
+        <translation>Original size</translation>
+    </message>
+    <message>
+        <location filename="../qml/FrameFitChoice.qml" line="30"/>
+        <source>Pixel a pixel, no centro</source>
+        <translation>Pixel for pixel, centered</translation>
     </message>
 </context>
 <context>
@@ -4356,7 +4466,7 @@
     <message>
         <location filename="../qml/MediaFileForm.qml" line="72"/>
         <source>Ajustar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fit</translation>
     </message>
     <message>
         <location filename="../qml/MediaFileForm.qml" line="72"/>
@@ -4365,13 +4475,13 @@
     </message>
     <message>
         <location filename="../qml/MediaFileForm.qml" line="73"/>
-        <source>Preencher</source>
-        <translation type="unfinished"></translation>
+        <source>Esticar</source>
+        <translation>Stretch</translation>
     </message>
     <message>
         <location filename="../qml/MediaFileForm.qml" line="73"/>
-        <source>Estica até a tela toda</source>
-        <translation type="unfinished"></translation>
+        <source>Ocupa tudo, pode deformar</source>
+        <translation>Fills everything, may distort</translation>
     </message>
     <message>
         <location filename="../qml/MediaFileForm.qml" line="74"/>
@@ -6500,87 +6610,87 @@
 <context>
     <name>PositionTab</name>
     <message>
-        <location filename="../qml/PositionTab.qml" line="101"/>
+        <location filename="../qml/PositionTab.qml" line="107"/>
         <source>Zoom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="102"/>
-        <source>1× ocupa o quadro inteiro; 0,5× fica com metade do tamanho.</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/PositionTab.qml" line="108"/>
+        <source>1× mostra o enquadramento escolhido; acima de 1× aproxima, abaixo de 1× afasta.</source>
+        <translation>1× shows the chosen framing; above 1× zooms in, below 1× zooms out.</translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="105"/>
+        <location filename="../qml/PositionTab.qml" line="111"/>
         <source>%1×</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="111"/>
+        <location filename="../qml/PositionTab.qml" line="117"/>
         <source>Pan X</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="112"/>
+        <location filename="../qml/PositionTab.qml" line="118"/>
         <source>Desloca o centro na horizontal: 1 leva o centro à borda direita, -1 à esquerda.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="121"/>
+        <location filename="../qml/PositionTab.qml" line="127"/>
         <source>Pan Y</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="122"/>
+        <location filename="../qml/PositionTab.qml" line="128"/>
         <source>Desloca o centro na vertical: 1 leva o centro à borda de cima, -1 à de baixo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="131"/>
+        <location filename="../qml/PositionTab.qml" line="137"/>
         <source>Rotação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="132"/>
+        <location filename="../qml/PositionTab.qml" line="138"/>
         <source>Graus no sentido horário, em torno do centro do input.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="135"/>
+        <location filename="../qml/PositionTab.qml" line="141"/>
         <source>%1°</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="143"/>
+        <location filename="../qml/PositionTab.qml" line="149"/>
         <source>Restaurar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="151"/>
+        <location filename="../qml/PositionTab.qml" line="157"/>
         <source>Recorte (px)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="152"/>
+        <location filename="../qml/PositionTab.qml" line="158"/>
         <source>Pixels cortados de cada borda da imagem original, antes do zoom.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="159"/>
+        <location filename="../qml/PositionTab.qml" line="165"/>
         <source>Esquerda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="160"/>
+        <location filename="../qml/PositionTab.qml" line="166"/>
         <source>Topo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="161"/>
+        <location filename="../qml/PositionTab.qml" line="167"/>
         <source>Direita</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/PositionTab.qml" line="162"/>
+        <location filename="../qml/PositionTab.qml" line="168"/>
         <source>Base</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10650,7 +10760,7 @@
     <message>
         <location filename="../qml/VideoProcessingCard.qml" line="41"/>
         <source>Automático</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Automatic</translation>
     </message>
     <message>
         <location filename="../qml/VideoProcessingCard.qml" line="53"/>
@@ -12660,12 +12770,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="439"/>
+        <location filename="../src/engine/Engine.h" line="453"/>
         <source>Este motor não guarda replay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="452"/>
+        <location filename="../src/engine/Engine.h" line="466"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12774,47 +12884,47 @@
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="67"/>
+        <location filename="../src/controllers/InputsController.cpp" line="69"/>
         <source>Tela cheia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="68"/>
+        <location filename="../src/controllers/InputsController.cpp" line="70"/>
         <source>PiP canto direito alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="69"/>
+        <location filename="../src/controllers/InputsController.cpp" line="71"/>
         <source>PiP canto esquerdo alto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="70"/>
+        <location filename="../src/controllers/InputsController.cpp" line="72"/>
         <source>PiP canto direito baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="71"/>
+        <location filename="../src/controllers/InputsController.cpp" line="73"/>
         <source>PiP canto esquerdo baixo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="72"/>
+        <location filename="../src/controllers/InputsController.cpp" line="74"/>
         <source>Metade esquerda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="73"/>
+        <location filename="../src/controllers/InputsController.cpp" line="75"/>
         <source>Metade direita</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="133"/>
+        <location filename="../src/controllers/InputsController.cpp" line="135"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="321"/>
+        <location filename="../src/controllers/InputsController.cpp" line="370"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13199,22 +13309,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="143"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="151"/>
         <source>Alto-falantes simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="144"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="152"/>
         <source>Fones simulados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="238"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="246"/>
         <source>o input foi apagado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="303"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="311"/>
         <source>O replay está desligado.</source>
         <translation type="unfinished"></translation>
     </message>

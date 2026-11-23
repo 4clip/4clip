@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Aba do painel de propriedades. Posição: zoom, pan, rotação e recorte.
+// Aba do painel de propriedades. Posição: enquadramento (vídeo), zoom, pan, rotação e recorte.
 // Edita o rascunho `form` (InputDraftState); o painel aplica ao vivo.
 ColumnLayout {
     id: root
@@ -57,6 +57,12 @@ ColumnLayout {
         }
     }
 
+    FrameFitChoice {
+        visible: root.form ? App.inputLibrary.frameFitSupported(root.form.kind) : false
+        Layout.fillWidth: true
+        form: root.form
+    }
+
     // Miniatura do quadro: o retângulo mostra onde o input fica (só desenho).
     Rectangle {
         id: frame
@@ -99,7 +105,7 @@ ColumnLayout {
     TSliderRow {
         Layout.fillWidth: true
         label: qsTr("Zoom")
-        info: qsTr("1× ocupa o quadro inteiro; 0,5× fica com metade do tamanho.")
+        info: qsTr("1× mostra o enquadramento escolhido; acima de 1× aproxima, abaixo de 1× afasta.")
         from: 0.1; to: 3; stepSize: 0.01
         value: root.zoom
         display: qsTr("%1×").arg(Number(root.zoom).toLocaleString(Qt.locale(), "f", 2))

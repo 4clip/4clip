@@ -15,6 +15,7 @@ take_add_test(tst_switchercontroller)
 take_add_test(tst_transitionscontroller)
 take_add_test(tst_stingerpreload)
 take_add_test(tst_videocolor)
+take_add_test(tst_framefit)
 take_add_test(tst_transitions)
 take_add_test(tst_shortcutcontroller)
 take_add_test(tst_midimessage)
@@ -228,6 +229,17 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obsdraftpreview)
     add_test(NAME tst_obsdraftpreview COMMAND tst_obsdraftpreview)
     set_tests_properties(tst_obsdraftpreview PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Enquadramento da fonte de vídeo (Ajustar, Preencher, Esticar, Tamanho original), com o vídeo curto.
+    qt_add_executable(tst_obsframefit MACOSX_BUNDLE tst_obsframefit.cpp)
+    target_link_libraries(tst_obsframefit PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsframefit)
+    target_compile_definitions(tst_obsframefit PRIVATE
+        TAKE_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
+    take_bundle_libobs(tst_obsframefit)
+    add_test(NAME tst_obsframefit COMMAND tst_obsframefit)
+    set_tests_properties(tst_obsframefit PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Mídia de um input Vídeo no ar (Repetir na mesma fonte), com o mesmo vídeo curto.

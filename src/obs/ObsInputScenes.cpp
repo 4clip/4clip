@@ -2,6 +2,7 @@
 
 #include "ObsAudioFilters.h"
 #include "ObsBrowserSource.h"
+#include "ObsFrameFit.h"
 #include "ObsImageFilters.h"
 #include "ObsLayerStack.h"
 #include "ObsLayout.h"
@@ -198,6 +199,12 @@ void ObsInputScenes::setPlacement(InputId input, const Placement &placement, con
         ObsPlacement::apply(entry->contentItem, placement, format);
 }
 
+void ObsInputScenes::setFrameFit(InputId input, FrameFit fit, const VideoFormat &format)
+{
+    if (Entry *entry = find(input))
+        ObsFrameFit::apply(entry->frameItem, fit, format);
+}
+
 void ObsInputScenes::setAudio(InputId input, const InputAudio &audio)
 {
     if (Entry *entry = find(input)) {
@@ -324,6 +331,7 @@ void ObsInputScenes::releaseSources(Entry &entry)
     entry.layers.clear();
     entry.webPage = {};
     entry.webPageItem = nullptr;
+    entry.frameItem = nullptr;
 }
 
 std::vector<obs_source_t *> ObsInputScenes::layerSources(const Entry &entry)
@@ -446,8 +454,11 @@ void ObsInputScenes::fillScene(Entry &entry, const Input &input, const ObsSource
     entry.silentPage = browser && !page.pageAudio;
     entry.silentStream = input.kind == InputKind::Stream && !StreamSource::fromSettings(input.settings).receiveAudio;
     entry.layers = factory.layersFor(input, format);
-    for (const ObsLayer &layer : entry.layers)
-        addLayer(entry.content, layer, format);
+    for (const ObsLayer &layer : entry.layers) {
+        obs_sceneitem_t *item = addLayer(entry.content, layer, format);
+        if (layer.fit == LayerFit::Frame)
+            entry.frameItem = item;
+    }
     entry.player = makePlayer(entry.content, input, factory, format);
 }
 
@@ -500,6 +511,7 @@ obs_sceneitem_t *ObsInputScenes::addLayer(obs_scene_t *scene, const ObsLayer &la
     case LayerFit::Contain: ObsLayout::fitInto(item, format, ObsLayout::SafeMargin, OBS_BOUNDS_SCALE_INNER); break;
     case LayerFit::TopRight: ObsLayout::pinTopRight(item, format); break;
     case LayerFit::Whole: ObsLayout::fitInto(item, format, 0.0f, OBS_BOUNDS_SCALE_INNER); break;
+    case LayerFit::Frame: ObsFrameFit::apply(item, layer.frame, format); break;
     }
     return item;
 }

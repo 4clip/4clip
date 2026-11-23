@@ -116,6 +116,7 @@ qt_add_qml_module(takeui
         qml/FormSection.qml
         qml/InputDraftState.qml
         qml/DeviceForm.qml
+        qml/CameraFormatFields.qml
         qml/MediaFileForm.qml
         qml/SlideForm.qml
         qml/InputForm.qml
@@ -327,6 +328,7 @@ qt_add_qml_module(takeui
         qml/RundownToggle.qml
         qml/ImageTab.qml
         qml/PositionTab.qml
+        qml/FrameFitChoice.qml
         qml/AudioTab.qml
         qml/LayersTab.qml
         qml/TriggersTab.qml
@@ -372,12 +374,16 @@ qt_add_qml_module(takeui
         src/core/BrowserSource.h
         src/core/BrowserUrl.cpp
         src/core/BrowserUrl.h
+        src/core/CameraResolution.cpp
+        src/core/CameraResolution.h
         src/core/ImageAdjust.cpp
         src/core/ImageAdjust.h
         src/core/FormatMeasurement.cpp
         src/core/FormatMeasurement.h
         src/core/FrameColor.cpp
         src/core/FrameColor.h
+        src/core/FrameFit.cpp
+        src/core/FrameFit.h
         src/core/ImpactEstimate.cpp
         src/core/ImpactEstimate.h
         src/core/InputAudio.cpp
@@ -1180,6 +1186,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEngineSignals.cpp
         src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp
+        src/obs/ObsFrameFit.cpp
         src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
         src/obs/ObsInputAudioTap.cpp
@@ -1240,6 +1247,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEncoders.h
         src/obs/ObsEngine.h
         src/obs/ObsEngineParts.h
+        src/obs/ObsFrameFit.h
         src/obs/ObsGpuProfiler.h
         src/obs/ObsImageFilters.h
         src/obs/ObsInputAudioTap.h

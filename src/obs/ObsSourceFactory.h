@@ -1,5 +1,6 @@
 #pragma once
 
+#include "FrameFit.h"
 #include "Input.h"
 #include "Project.h"
 
@@ -20,12 +21,14 @@ enum class LayerFit {
     Contain,  // cabe inteira numa área com margem, centralizada (texto, imagens)
     TopRight, // tamanho natural, no canto superior direito da área segura (selos, logos)
     Whole,    // cabe inteira no quadro todo, sem margem (páginas do navegador)
+    Frame,    // segue o enquadramento do input (`ObsLayer::frame`, ObsFrameFit): câmera, tela, vídeo, stream
 };
 
 struct ObsLayer
 {
     OBSSourceAutoRelease source;
     LayerFit fit = LayerFit::Fill;
+    FrameFit frame = FrameFit::Fit; // só LayerFit::Frame
 };
 
 // Traduz um Input do domínio nas fontes da libobs que o desenham.
@@ -62,9 +65,12 @@ private:
     std::vector<ObsLayer> streamLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> browserLayers(const Input &input, const VideoFormat &format) const;
     static LayerFit imageFit(const Input &input);
+    // A fonte de vídeo do input, no enquadramento dele (FrameFits).
+    static ObsLayer framed(OBSSourceAutoRelease source, const Input &input);
     OBSSourceAutoRelease create(const char *type, const QString &name, obs_data_t *settings) const;
 
     OBSSourceAutoRelease camera(const Input &input, const QString &device) const;
+    static void applyResolution(obs_data_t *settings, const Input &input, const QString &device);
     OBSSourceAutoRelease text(const QString &name, const QString &content, int size, QColor color) const;
 
     QStringList m_inputTypes;

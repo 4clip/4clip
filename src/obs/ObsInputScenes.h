@@ -57,6 +57,8 @@ public:
     // Abas das propriedades, aplicadas sem recriar fontes.
     void setImage(InputId input, const ImageAdjust &image);
     void setPlacement(InputId input, const Placement &placement, const VideoFormat &format);
+    // Enquadramento da fonte de vídeo (ObsFrameFit); sem fonte de vídeo (placeholder), nada.
+    void setFrameFit(InputId input, FrameFit fit, const VideoFormat &format);
     void setAudio(InputId input, const InputAudio &audio);
     // Mudo do input em todas as fontes com som; a página do Navegador sem "Áudio da página"
     // continua muda.
@@ -110,6 +112,7 @@ private:
         std::unique_ptr<ObsSequencePlayer> player; // só Lista e Slides
         ObsLayer webPage;                          // só input de plugin com página (setWebPage)
         obs_sceneitem_t *webPageItem = nullptr;    // dentro de `content`, sem posse
+        obs_sceneitem_t *frameItem = nullptr;      // a camada LayerFit::Frame em `content`, sem posse
         QString plugin;                            // id do plugin (só input de plugin)
         bool pausesOffAir = false;                 // input Navegador com "Pausar quando fora do ar"
         bool muted = false;                        // mudo do input (♪ do cartão)

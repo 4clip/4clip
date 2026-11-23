@@ -4,6 +4,7 @@
 #include "Input.h"
 #include "InputSignal.h"
 #include "FormatMeasurement.h"
+#include "FrameFit.h"
 #include "PageInput.h"
 #include "Project.h"
 #include "Transition.h"
@@ -239,6 +240,12 @@ public:
         Q_UNUSED(input)
         Q_UNUSED(placement)
     }
+    // Enquadramento da fonte no quadro do input (FrameFits: Câmera, Tela, Vídeo, Stream).
+    virtual void setInputFrameFit(InputId input, FrameFit fit)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(fit)
+    }
     virtual void setInputAudio(InputId input, const InputAudio &audio)
     {
         Q_UNUSED(input)
@@ -360,6 +367,13 @@ public:
     virtual QList<DeviceInfo> devices(InputKind::Value kind) const
     {
         Q_UNUSED(kind)
+        return {};
+    }
+    // Resoluções (ids de CameraResolution::known, sem a automática) que a câmera `device` aceita.
+    // "default" é a câmera padrão do sistema. Vazio: não se sabe (a câmera fica na automática).
+    virtual QStringList cameraResolutions(const QString &device) const
+    {
+        Q_UNUSED(device)
         return {};
     }
 

@@ -4,6 +4,7 @@
 
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 namespace take {
 
@@ -14,6 +15,9 @@ namespace MacDevices {
 // `id` = uniqueID do AVCaptureDevice (configuração "device" do plugin de câmera).
 QList<DeviceInfo> cameras();
 QString defaultCameraId();
+// Resoluções (CameraResolution::known, sem a automática) cujo preset a câmera aceita; "default" é
+// a câmera padrão. Câmera que não existe (desligada, de outro computador): vazio.
+QStringList cameraResolutions(const QString &deviceId);
 
 // `id` = UUID do monitor (configuração "display_uuid" do plugin de captura de tela).
 QList<DeviceInfo> displays();

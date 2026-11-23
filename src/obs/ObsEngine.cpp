@@ -273,6 +273,11 @@ QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
     return MacDevices::forKind(kind);
 }
 
+QStringList ObsEngine::cameraResolutions(const QString &device) const
+{
+    return MacDevices::cameraResolutions(device);
+}
+
 void ObsEngine::setInputImage(InputId input, const ImageAdjust &image)
 {
     m_obs->scenes.setImage(input, image);
@@ -281,6 +286,11 @@ void ObsEngine::setInputImage(InputId input, const ImageAdjust &image)
 void ObsEngine::setInputPlacement(InputId input, const Placement &placement)
 {
     m_obs->scenes.setPlacement(input, placement, m_format);
+}
+
+void ObsEngine::setInputFrameFit(InputId input, FrameFit fit)
+{
+    m_obs->scenes.setFrameFit(input, fit, m_format);
 }
 
 void ObsEngine::setInputAudio(InputId input, const InputAudio &audio)

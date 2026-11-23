@@ -106,6 +106,19 @@ private slots:
         QCOMPARE(back.inputs.first().settings.value(QStringLiteral("items")).toList().size(), 1);
     }
 
+    // Nada no caminho do preset filtra as chaves novas da câmera.
+    void frameFitAndResolutionSurviveRoundTrip()
+    {
+        Project original = makeDemoProject();
+        original.inputs[0].settings.insert(QStringLiteral("frameFit"), QStringLiteral("fill"));
+        original.inputs[0].settings.insert(QStringLiteral("resolution"), QStringLiteral("1280x720"));
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(original), &back, &error));
+        QCOMPARE(back.inputs.first().settings.value(QStringLiteral("frameFit")).toString(), QStringLiteral("fill"));
+        QCOMPARE(back.inputs.first().settings.value(QStringLiteral("resolution")).toString(), QStringLiteral("1280x720"));
+    }
+
     void kindIsWrittenByName()
     {
         const QJsonObject root = QJsonDocument::fromJson(ProjectSerializer::toJson(makeDemoProject())).object();
