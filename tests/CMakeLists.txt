@@ -94,13 +94,13 @@ take_add_test(tst_externaloutputcontroller)
 
 # Runtime do NDI de mentira (fakendi/): o completo e um "antigo", sem NDIlib_send_send_audio_v3.
 # Cada um numa pasta própria do build, nunca num caminho que o app procura.
-add_library(take_fake_ndi SHARED fakendi/FakeNdiRuntime.cpp)
+add_library(take_fake_ndi SHARED fakendi/FakeNdiRuntime.cpp fakendi/FakeNdiRecords.h)
 set_target_properties(take_fake_ndi PROPERTIES OUTPUT_NAME ndi
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi"
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi")
 target_include_directories(take_fake_ndi PRIVATE ${PROJECT_SOURCE_DIR}/src/ndi)
 take_set_compiler_options(take_fake_ndi)
-add_library(take_fake_ndi_old SHARED fakendi/FakeNdiRuntime.cpp)
+add_library(take_fake_ndi_old SHARED fakendi/FakeNdiRuntime.cpp fakendi/FakeNdiRecords.h)
 target_compile_definitions(take_fake_ndi_old PRIVATE TAKE_FAKE_NDI_WITHOUT_AUDIO_V3)
 set_target_properties(take_fake_ndi_old PROPERTIES OUTPUT_NAME ndi
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi-old"
@@ -109,11 +109,18 @@ target_include_directories(take_fake_ndi_old PRIVATE ${PROJECT_SOURCE_DIR}/src/n
 take_set_compiler_options(take_fake_ndi_old)
 
 take_add_test(tst_ndiruntime)
-target_sources(tst_ndiruntime PRIVATE fakendi/FakeNdiControl.h)
+target_sources(tst_ndiruntime PRIVATE fakendi/FakeNdiControl.h fakendi/FakeNdiRecords.h)
 target_compile_definitions(tst_ndiruntime PRIVATE
     TAKE_FAKE_NDI="$<TARGET_FILE:take_fake_ndi>"
     TAKE_FAKE_NDI_OLD="$<TARGET_FILE:take_fake_ndi_old>")
 add_dependencies(tst_ndiruntime take_fake_ndi take_fake_ndi_old)
+
+# Fila e thread de envio da saída NDI (NdiSendWorker, NdiSender) com o runtime falso.
+take_add_test(tst_ndisendworker)
+target_sources(tst_ndisendworker PRIVATE fakendi/FakeNdiControl.h fakendi/FakeNdiRecords.h)
+target_compile_definitions(tst_ndisendworker PRIVATE TAKE_FAKE_NDI="$<TARGET_FILE:take_fake_ndi>")
+add_dependencies(tst_ndisendworker take_fake_ndi)
+
 take_add_test(tst_multiviewcontroller)
 take_add_test(tst_multiviewmeters)
 take_add_test(tst_inputmeterfeed)
@@ -232,6 +239,20 @@ if(TAKE_WITH_LIBOBS)
     add_test(NAME tst_obscaptures COMMAND tst_obscaptures)
     # CFFIXED_USER_HOME: as pastas "do usuário" (configuração dos módulos da libobs) ficam no build.
     set_tests_properties(tst_obscaptures PROPERTIES TIMEOUT 120 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Saída NDI pelo ObsEngine com a libobs de verdade e o runtime falso do NDI (fakendi/): program
+    # em UYVY, input em BGRA, troca de fonte sem refazer o sender, troca de formato no ar, áudio
+    # do Master e input apagado.
+    qt_add_executable(tst_obsndi MACOSX_BUNDLE tst_obsndi.cpp fakendi/FakeNdiControl.h fakendi/FakeNdiRecords.h)
+    target_link_libraries(tst_obsndi PRIVATE takeobs Qt6::Test)
+    target_include_directories(tst_obsndi PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    take_set_compiler_options(tst_obsndi)
+    target_compile_definitions(tst_obsndi PRIVATE TAKE_FAKE_NDI="$<TARGET_FILE:take_fake_ndi>")
+    add_dependencies(tst_obsndi take_fake_ndi)
+    take_bundle_libobs(tst_obsndi)
+    add_test(NAME tst_obsndi COMMAND tst_obsndi)
+    set_tests_properties(tst_obsndi PROPERTIES TIMEOUT 120 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # MultiCorder de input só de áudio (WAV) com a libobs de verdade: o vídeo com som da pasta

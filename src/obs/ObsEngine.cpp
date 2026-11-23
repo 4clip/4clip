@@ -100,6 +100,7 @@ bool ObsEngine::initialize(const Options &options, QString *error)
         },
         m_obs->masterBus->audio());
 
+    createNdiOutputs();
     m_obs->iso = std::make_unique<ObsIsoRecorder>(m_obs->encoders, ObsIsoRecorder::reportingTo(this));
     m_obs->replay = std::make_unique<ObsReplayBuffer>(m_obs->encoders, ObsReplayBuffer::reportingTo(this));
     m_obs->video = std::make_unique<ObsVideoReset>(ObsVideoReset::Parts{
@@ -216,7 +217,13 @@ bool ObsEngine::resetVideo(const VideoFormat &format)
         return true;
     cancelPerformanceTest(); // a saída do teste seguraria o vídeo (obs_reset_video recusaria)
     QString error;
-    if (!m_obs->video->apply(format, &m_format, &error)) {
+    // As saídas NDI seguram o vídeo (callbacks e views): soltam e voltam no formato que ficar
+    // valendo, com o mesmo sender. Com uma trava ligada a troca nem começa: nada a soltar.
+    if (!m_obs->video->locked())
+        m_obs->ndi->suspend();
+    const bool applied = m_obs->video->apply(format, &m_format, &error);
+    m_obs->ndi->resume();
+    if (!applied) {
         emit errorOccurred(error);
         return false;
     }
@@ -261,6 +268,7 @@ void ObsEngine::removeInput(InputId input)
     if (input == m_preview)
         setPreviewSource(NoInput);
     m_obs->iso->dropInput(input); // o view do ISO seguraria a cena (e a câmera) do input
+    m_obs->ndi->dropInput(input); // idem o view da saída NDI, que para
     {
         const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), input); // o solo de `input` fica mudo
         m_obs->scenes.remove(input);
@@ -329,6 +337,7 @@ void ObsEngine::setPreviewSource(InputId input)
 {
     m_preview = input;
     m_obs->displays.setPreview(m_obs->scenes.sceneSource(input));
+    m_obs->ndi->retargetPreview();
     refreshShown();
 }
 

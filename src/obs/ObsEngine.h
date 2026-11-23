@@ -105,13 +105,14 @@ public:
     QList<AudioOutputRoute> silentAudioOutputs() const override;
     int audioSampleRate() const override;
 
-    // NDI: o runtime é procurado ao iniciar (ObsEngineNdi.cpp, NdiRuntime) e o estado sai por
-    // ndiRuntime(); o envio em si chega no item seguinte do NDI, então por enquanto a saída
-    // continua sem suporte (com runtime pronto, a tela diz só "indisponível").
+    // NDI: ligado em ObsEngineNdi.cpp. O runtime é procurado ao iniciar (NdiRuntime) e o estado
+    // sai por ndiRuntime(); com ele pronto, as saídas NDI vão pelo ObsNdiOutputs.
     // TODO(etapa 4): placa SDI/HDMI (plugin DeckLink) e câmera virtual (extensão de sistema do
     // macOS) ainda não vêm na libobs do Take. Sem suporte, a tela de Saídas mostra esses
-    // destinos desligados e um pedido falha pelo padrão do Engine.
-    bool supportsEngineOutput(EngineOutputKind) const override { return false; }
+    // destinos desligados e um pedido falha (estado false).
+    bool supportsEngineOutput(EngineOutputKind kind) const override;
+    void startEngineOutput(int slot, const EngineOutputRequest &request) override;
+    void stopEngineOutput(int slot) override;
     RuntimeState ndiRuntime() const override;
 
     bool supportsDisplays() const override { return true; }
@@ -137,8 +138,10 @@ private:
     explicit ObsEngine(QObject *parent);
     bool initialize(const Options &options, QString *error);
     void createAudio(const AudioSinkFactory &sinks);
-    // Runtime do NDI: ligado em ObsEngineNdi.cpp.
+    // Runtime e saídas do NDI: ligados em ObsEngineNdi.cpp.
     void createNdiRuntime(const QStringList &libraries);
+    void createNdiOutputs();
+    void reportEngineOutput(int slot, bool active, const QString &error);
 
     // Transições: ligadas em ObsEngineTransitions.cpp.
     struct PendingTransition

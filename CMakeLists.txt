@@ -603,12 +603,19 @@ qt_add_qml_module(takeui
         src/engine/SimulatedPerformanceTest.cpp
         src/engine/SimulatedPerformanceTest.h
         src/ndi/NdiAbi.h
+        src/ndi/NdiBufferSlots.cpp
+        src/ndi/NdiBufferSlots.h
+        src/ndi/NdiFrames.h
         src/ndi/NdiLibrary.cpp
         src/ndi/NdiLibrary.h
         src/ndi/NdiLibraryPaths.cpp
         src/ndi/NdiLibraryPaths.h
         src/ndi/NdiRuntime.cpp
         src/ndi/NdiRuntime.h
+        src/ndi/NdiSendWorker.cpp
+        src/ndi/NdiSendWorker.h
+        src/ndi/NdiSender.cpp
+        src/ndi/NdiSender.h
         src/models/ApiClientModel.cpp
         src/models/ApiClientModel.h
         src/models/ApiTokenModel.cpp
@@ -1256,6 +1263,10 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsSignalProbe.cpp
         src/obs/ObsMediaMonitor.cpp
         src/obs/ObsMergeTransition.cpp
+        src/obs/ObsNdiAudioFeed.cpp
+        src/obs/ObsNdiOutput.cpp
+        src/obs/ObsNdiOutputs.cpp
+        src/obs/ObsNdiVideoFeed.cpp
         src/obs/ObsPageInput.cpp
         src/obs/ObsPerformanceTest.cpp
         src/obs/ObsLoudness.cpp
@@ -1263,6 +1274,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsPlacement.cpp
         src/obs/ObsProgramBus.cpp
         src/obs/ObsProgramEncoders.cpp
+        src/obs/ObsRawVideoOutput.cpp
         src/obs/ObsRecorder.cpp
         src/obs/ObsReplayBuffer.cpp
         src/obs/ObsVideoColor.cpp
@@ -1316,6 +1328,10 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsSignalProbe.h
         src/obs/ObsMediaMonitor.h
         src/obs/ObsMergeTransition.h
+        src/obs/ObsNdiAudioFeed.h
+        src/obs/ObsNdiOutput.h
+        src/obs/ObsNdiOutputs.h
+        src/obs/ObsNdiVideoFeed.h
         src/obs/ObsPageInput.h
         src/obs/ObsPerformanceTest.h
         src/obs/ObsLoudness.h
@@ -1323,6 +1339,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsPlacement.h
         src/obs/ObsProgramBus.h
         src/obs/ObsProgramEncoders.h
+        src/obs/ObsRawVideoOutput.h
         src/obs/ObsRecorder.h
         src/obs/ObsReplayBuffer.h
         src/obs/ObsVideoColor.h

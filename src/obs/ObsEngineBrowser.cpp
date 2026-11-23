@@ -32,6 +32,8 @@ void ObsEngine::refreshShown()
             views.grid.append(key);
     }
     views.grid += m_obs->displays.inputTargets();
+    if (m_obs->ndi)
+        views.grid += m_obs->ndi->inputTargets(); // o input numa saída NDI está sendo mostrado
     m_obs->shown.show(views, m_obs->scenes);
 }
 

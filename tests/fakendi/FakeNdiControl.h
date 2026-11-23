@@ -1,5 +1,8 @@
 #pragma once
 
+#include "FakeNdiRecords.h"
+
+#include <QByteArray>
 #include <QLibrary>
 #include <QString>
 
@@ -23,6 +26,33 @@ public:
     void setCpuSupported(bool supported) { call<void (*)(bool)>("take_fake_ndi_set_cpu_supported", supported); }
     int initializeCalls() { return call<int (*)()>("take_fake_ndi_initialize_calls"); }
     int destroyCalls() { return call<int (*)()>("take_fake_ndi_destroy_calls"); }
+    int sendersCreated() { return call<int (*)()>("take_fake_ndi_senders_created"); }
+    int sendersDestroyed() { return call<int (*)()>("take_fake_ndi_senders_destroyed"); }
+    // Envios de vídeo parados agora em holdVideo(true).
+    int heldVideo() { return call<int (*)()>("take_fake_ndi_held_video"); }
+    void holdVideo(bool hold) { call<void (*)(bool)>("take_fake_ndi_hold_video", hold); }
+
+    QString lastSenderName()
+    {
+        constexpr int Capacity = 256;
+        QByteArray name(Capacity, '\0');
+        call<void (*)(char *, int)>("take_fake_ndi_last_sender_name", name.data(), Capacity);
+        return QString::fromUtf8(name.constData());
+    }
+
+    FakeNdiVideo lastVideo()
+    {
+        FakeNdiVideo video;
+        call<void (*)(FakeNdiVideo *)>("take_fake_ndi_last_video", &video);
+        return video;
+    }
+
+    FakeNdiAudio lastAudio()
+    {
+        FakeNdiAudio audio;
+        call<void (*)(FakeNdiAudio *)>("take_fake_ndi_last_audio", &audio);
+        return audio;
+    }
 
 private:
     template<typename Fn, typename... Args>

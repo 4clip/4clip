@@ -15,6 +15,7 @@
 #include "ObsLoudness.h"
 #include "ObsMasterBus.h"
 #include "ObsMediaMonitor.h"
+#include "ObsNdiOutputs.h"
 #include "ObsProgramBus.h"
 #include "ObsProgramEncoders.h"
 #include "ObsRecorder.h"
@@ -60,6 +61,9 @@ struct ObsEngine::Parts
     ObsProgramEncoders encoders; // gravação, replay e MultiCorder seguram referências
     std::unique_ptr<ObsRecorder> recorder;
     std::unique_ptr<ObsStreamer> streamer;
+    // Saídas NDI: views seguram cenas e os feeds se ligam ao Master; sai antes deles e antes do
+    // runtime do NDI (os senders usam a api dele).
+    std::unique_ptr<ObsNdiOutputs> ndi;
     std::unique_ptr<ObsIsoRecorder> iso;     // views seguram cenas: sai antes das cenas
     std::unique_ptr<ObsReplayBuffer> replay;
     std::unique_ptr<ObsVideoReset> video;
@@ -69,7 +73,7 @@ struct ObsEngine::Parts
     os_cpu_usage_info_t *cpuUsage = nullptr;
 
     // Quem segura fontes de inputs e precisa soltá-las em volta de um rebuild (ObsSourcesRebuild).
-    ObsSourcesRebuild::Holders sourceHolders() { return {audioOutputs.get(), iso.get(), &scenes}; }
+    ObsSourcesRebuild::Holders sourceHolders() { return {audioOutputs.get(), iso.get(), &scenes, ndi.get()}; }
 
     ~Parts()
     {
