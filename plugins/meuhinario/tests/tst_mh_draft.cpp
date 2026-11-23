@@ -3,7 +3,7 @@
 #include "Actions.h"
 #include "ApiSamples.h"
 #include "FakeTransport.h"
-#include "FrameWriter.h"
+#include "OutputAliases.h"
 #include "HymnDraftPreview.h"
 #include "HymnDraftStanzas.h"
 #include "LibraryStore.h"
@@ -18,7 +18,8 @@
 
 using namespace take;
 using namespace take::meuhinario;
-using take::meuhinario::test::FakeHost;
+using take::plugincommon::FakeTransport;
+using take::plugincommon::test::FakeHost;
 
 namespace {
 

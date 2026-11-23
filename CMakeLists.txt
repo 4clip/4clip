@@ -1159,6 +1159,7 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Network)
 if(TAKE_BUILD_TESTS)
     enable_testing() # antes dos plugins: os testes deles também entram no ctest
 endif()
+add_subdirectory(plugins/common) # biblioteca comum dos plugins (desenho, rede, servidor local)
 add_subdirectory(plugins/meuhinario)
 
 # Plugins instaláveis (docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis"): pacote

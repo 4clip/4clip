@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ApiResult.h"
-#include "ApiTransport.h"
+#include "TransportAliases.h"
 #include "LibraryTypes.h"
 
 #include <QObject>

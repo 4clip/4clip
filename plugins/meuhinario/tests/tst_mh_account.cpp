@@ -13,7 +13,8 @@
 #include <memory>
 
 using namespace take::meuhinario;
-using take::meuhinario::test::FakeHost;
+using take::plugincommon::FakeTransport;
+using take::plugincommon::test::FakeHost;
 
 namespace {
 

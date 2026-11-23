@@ -1,5 +1,7 @@
 #include "HymnSearch.h"
 
+#include "SearchText.h"
+
 #include <algorithm>
 #include <tuple>
 
@@ -40,15 +42,7 @@ QList<Hymn> HymnSearch::find(const HymnFilter &filter) const
 
 QString HymnSearch::normalize(const QString &text)
 {
-    const QString decomposed = text.normalized(QString::NormalizationForm_D);
-    QString plain;
-    plain.reserve(decomposed.size());
-    for (const QChar c : decomposed) {
-        if (c.category() == QChar::Mark_NonSpacing)
-            continue;
-        plain.append(c.isLetterOrNumber() ? c.toCaseFolded() : QLatin1Char(' '));
-    }
-    return plain.simplified();
+    return plugincommon::SearchText::normalize(text);
 }
 
 bool HymnSearch::isNumberQuery(const QString &text)

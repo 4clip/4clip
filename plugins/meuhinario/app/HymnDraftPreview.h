@@ -1,6 +1,6 @@
 #pragma once
 
-#include "FrameWriter.h"
+#include "OutputAliases.h"
 #include "HymnFrame.h"
 #include "HymnSource.h"
 #include "InputBinding.h"

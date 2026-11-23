@@ -12,7 +12,7 @@
 #include "HymnTitleSearch.h"
 #include "LibraryStore.h"
 #include "MeuHinarioClient.h"
-#include "NetworkTransport.h"
+#include "TransportAliases.h"
 #include "PresentationHub.h"
 #include "SyncSchedule.h"
 #include "WindowPlacement.h"
@@ -67,8 +67,8 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
     QObject *root = m_root.get();
     const QString base = qEnvironmentVariable("TAKE_MEUHINARIO_URL");
     NetworkTransport::Options options;
-    if (!base.isEmpty())
-        options.baseUrl = QUrl(base);
+    options.baseUrl = QUrl(base.isEmpty() ? QStringLiteral("https://meuhinario.com.br") : base);
+    options.product = QStringLiteral("MeuHinarioPlugin");
     m_transport = new NetworkTransport(options, root);
     m_client = new MeuHinarioClient(m_transport, root);
     m_store = std::make_unique<LibraryStore>(QDir(host.storagePath()).filePath(QStringLiteral("library")));

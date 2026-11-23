@@ -5,7 +5,7 @@
 #include "InputBinding.h"
 #include "KnownHymns.h"
 #include "PluginTypes.h"
-#include "SlideOutput.h"
+#include "OutputAliases.h"
 
 #include <QHash>
 #include <QObject>

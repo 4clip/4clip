@@ -13,6 +13,4 @@ endfunction()
 
 meuhinario_add_test(tst_mh_slides)
 meuhinario_add_test(tst_mh_presentation)
-meuhinario_add_test(tst_mh_renderer)
 meuhinario_add_test(tst_mh_stanzaposition)
-meuhinario_add_test(tst_mh_panelmessage)

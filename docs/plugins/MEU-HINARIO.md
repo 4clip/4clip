@@ -81,7 +81,8 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   plugin responde por `TakePlugin::query` com `{"results": [{"hymnal", "number", "title"}]}`.
   Parâmetros (texto): `query`, `hymnal` (opcional, como acima), `limit` (padrão 20, máximo 50).
   `HymnTitleSearch` procura no mesmo cache do `HymnOpen` (`LibraryStore::allHymns`), sem
-  diferenciar maiúsculas nem acentos (`HymnSearch::normalize`), por trecho do título e pelo
+  diferenciar maiúsculas nem acentos (`HymnSearch::normalize`, que delega a
+  `plugincommon::SearchText::normalize`), por trecho do título e pelo
   número. Ordem: número igual, título que começa com o texto, título que contém o texto, número
   que começa com os dígitos; empate na ordem do repertório. O plugin corta o `limit` em 50. O
   índice (títulos já normalizados, sem as letras) fica em memória e só é refeito quando
@@ -263,6 +264,14 @@ plugins/meuhinario/
   resources/ panel.html (cópia versionada), fontes
 ```
 
+O desenho da tela (`SlideRenderer`, `PanelMessage`, `Appearance`, `PresentationSetting`, `Slide`),
+o transporte HTTP (`ApiTransport`, `NetworkTransport`), o `JsonFile`, a saída do input
+(`FrameWriter`, `PanelServer`, `SlideOutput`) e o `panel.html` moram em `plugins/common`
+(`take::plugincommon`), divididos com o plugin Bíblia. O Meu Hinário os usa pelos mesmos nomes,
+com declarações `using` em `domain/PanelAliases.h`, `library/TransportAliases.h` e
+`app/OutputAliases.h`; o `MeuHinarioPlugin` passa a raiz `https://meuhinario.com.br` (ou
+`TAKE_MEUHINARIO_URL`) e o produto `MeuHinarioPlugin` do User-Agent ao `NetworkTransport`.
+
 Regras do switcher continuam nos controladores do Take; o plugin não sabe o que está no ar
 além do que o host conta para resolver "o input Hinário no ar". Nenhum código libobs no plugin.
 
@@ -323,20 +332,21 @@ O que existe e o que mudou em relação ao desenho acima:
   códigos e tokens vencidos, `ETag: "<checksum>"` com `304` e `?since=` no pacote do hinário,
   ETag no pacote da Bíblia. Deploy é manual.
 - **Desenho da letra:** com o motor libobs e o obs-browser no pacote (`showsWebPages`), é o
-  próprio `panel.html` do Meu Hinário numa fonte web local: `app/SlideOutput` pede ao host, uma
+  próprio `panel.html` do Meu Hinário numa fonte web local: `SlideOutput` pede ao host, uma
   vez por input, a página `http://127.0.0.1:<porta>/panel/<token>` (transparente, 1920×1080)
-  do `app/PanelServer` (servidor local só em 127.0.0.1, porta do sistema, token aleatório de
+  do `PanelServer` (servidor local só em 127.0.0.1, porta do sistema, token aleatório de
   128 bits por input, permissão `localServer` no manifesto) e manda cada tela como a mensagem
-  `state` (`domain/PanelMessage`: texto, referência, oculto, estilo, fundo, imagem de fundo em
+  `state` (`PanelMessage`: texto, referência, oculto, estilo, fundo, imagem de fundo em
   `/storage/…` só a registrada, cor do refrão, `fontSize`, `appearance`) pelo WebSocket
   `/panel/<token>/ws`, com `session` por execução e `revision` crescente; uma conexão nova
-  recebe o estado atual na hora. A cópia está em `resources/panel.html` (do commit `bac1e41` do
-  Meu Hinário, licença MIT, mesmo autor), dentro do plugin por `qt_add_resources`; a fonte
+  recebe o estado atual na hora. A cópia está em `plugins/common/resources/panel.html` (do commit
+  `bac1e41` do Meu Hinário, licença MIT, mesmo autor), no alvo `takeplugin_common` por
+  `qt_add_resources` (recurso `:/plugincommon/panel.html`); a fonte
   "classic" (VAGRundschrift) não vem junto, então `font=classic` cai para Arial. Sem a fonte de
   navegador (motor simulado, `TAKE_WITH_BROWSER=OFF`) ou se o host recusar a página, fica o
-  desenho em QPainter (`domain/SlideRenderer`, imitando o `panel.html`) com um PNG por tela
-  (`app/FrameWriter`) via `PluginHost::setInputFrame`. O PNG sai também com a página: o host o
-  guarda por baixo dela e volta a ele se o plugin for desativado. Testes: `tst_mh_panelmessage`,
+  desenho em QPainter (`SlideRenderer`, imitando o `panel.html`) com um PNG por tela
+  (`FrameWriter`) via `PluginHost::setInputFrame`. O PNG sai também com a página: o host o
+  guarda por baixo dela e volta a ele se o plugin for desativado. Testes: `tst_pc_panelmessage`,
   `tst_mh_panel` (servidor, página, WebSocket, input removido fecha a conexão) e o
   `tst_obsbrowser` do Take (o `panel.html` pintando o fundo pedido na libobs).
 - **Cache:** arquivos JSON (`library/LibraryStore`), não SQLite. Token no Keychain
@@ -360,7 +370,7 @@ O que existe e o que mudou em relação ao desenho acima:
   `app/HymnDraftStanzas`); grava só `state.firstVerse` e o input abre ali
   (`Presentation::startHymnAt`). Ver "Estrofes no Adicionar input" acima; teste `tst_mh_draft`.
 - **Parado:** só o fundo da configuração (cor e imagem); letra e referência somem e o lower
-  third fica transparente. Travado nos testes `tst_mh_panelmessage` e `tst_mh_hub`.
+  third fica transparente. Travado nos testes `tst_pc_panelmessage` e `tst_mh_hub`.
 - **Sincronização:** pacote condicional (`If-None-Match`/`304`, ver "O que o plugin registra"),
   a cada 15 min (`app/SyncSchedule`), cancelada ao sair da conta (`LibrarySync::cancel`) com o
   aviso `logoutNotice` quando o servidor não respondeu. Testes `tst_mh_librarysync` e

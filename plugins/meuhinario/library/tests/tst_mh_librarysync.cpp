@@ -10,6 +10,7 @@
 #include <QTest>
 
 using namespace take::meuhinario;
+using take::plugincommon::FakeTransport;
 
 namespace {
 

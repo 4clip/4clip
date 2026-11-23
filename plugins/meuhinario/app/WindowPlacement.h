@@ -1,6 +1,6 @@
 #pragma once
 
-#include "JsonFile.h"
+#include "TransportAliases.h"
 
 #include <QList>
 #include <QObject>

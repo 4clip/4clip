@@ -3,8 +3,9 @@
 #   library/  API do Meu Hinário, login por código, cache em disco, sincronização
 #   app/      o TakePlugin e os objetos que o QML usa
 #   qml/      formulário, aba, janela Hinário e página de configurações (módulo TakeMeuHinario)
-#   resources/ panel.html do Meu Hinário (desenho da letra numa fonte web local)
-# Só depende do contrato de plugins (take_plugin_api), nunca do resto do Take.
+# O desenho da letra, o transporte HTTP, o servidor local e o panel.html vêm da biblioteca comum
+# dos plugins (plugins/common: takeplugin_render e takeplugin_common).
+# Só depende do contrato de plugins (take_plugin_api) e de plugins/common, nunca do resto do Take.
 add_subdirectory(domain)
 add_subdirectory(library)
 
@@ -27,8 +28,6 @@ qt_add_qml_module(meuhinario_plugin
         app/AccountService.cpp
         app/AccountService.h
         app/Actions.h
-        app/FrameWriter.cpp
-        app/FrameWriter.h
         app/HymnBrowser.cpp
         app/HymnBrowser.h
         app/HymnCommands.cpp
@@ -55,30 +54,19 @@ qt_add_qml_module(meuhinario_plugin
         app/KnownHymns.h
         app/MeuHinarioPlugin.cpp
         app/MeuHinarioPlugin.h
-        app/PanelServer.cpp
-        app/PanelServer.h
+        app/OutputAliases.h
         app/PresentationHub.cpp
         app/PresentationHub.h
-        app/SlideOutput.cpp
-        app/SlideOutput.h
         app/SyncSchedule.cpp
         app/SyncSchedule.h
         app/WindowPlacement.cpp
         app/WindowPlacement.h
 )
 
-# panel.html do Meu Hinário (cópia versionada, MIT; ver docs/plugins/MEU-HINARIO.md), servido
-# pelo PanelServer às fontes web dos inputs Hinário.
-qt_add_resources(meuhinario_plugin meuhinario_panel
-    PREFIX /meuhinario
-    BASE resources
-    FILES resources/panel.html
-)
-
 target_include_directories(meuhinario_plugin PUBLIC app)
 find_package(Qt6 REQUIRED COMPONENTS Network WebSockets)
-target_link_libraries(meuhinario_plugin PUBLIC take_plugin_api meuhinario_domain meuhinario_library Qt6::Quick
-                                               Qt6::Network Qt6::WebSockets)
+target_link_libraries(meuhinario_plugin PUBLIC take_plugin_api takeplugin_common meuhinario_domain meuhinario_library
+                                               Qt6::Quick Qt6::Network Qt6::WebSockets)
 take_set_compiler_options(meuhinario_plugin)
 
 if(TAKE_BUILD_TESTS)

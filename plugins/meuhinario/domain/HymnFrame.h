@@ -2,7 +2,7 @@
 
 #include "MeuHinarioTypes.h"
 #include "Presentation.h"
-#include "RenderOptions.h"
+#include "PanelAliases.h"
 #include "Slides.h"
 
 namespace take::meuhinario {

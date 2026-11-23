@@ -7,6 +7,10 @@
 
 #include <memory>
 
+namespace take::plugincommon {
+class NetworkTransport;
+}
+
 namespace take::meuhinario {
 
 class AccountService;
@@ -19,7 +23,6 @@ class HymnSource;
 class HymnTitleSearch;
 class LibraryStore;
 class MeuHinarioClient;
-class NetworkTransport;
 class PresentationHub;
 
 // O que o QML do plugin recebe como `controller`.
@@ -90,7 +93,7 @@ private:
 
     plugin::PluginHost *m_host = nullptr;
     std::unique_ptr<QObject> m_root; // dono de tudo o que vive enquanto o plugin está ativo
-    QPointer<NetworkTransport> m_transport;
+    QPointer<plugincommon::NetworkTransport> m_transport;
     QPointer<MeuHinarioClient> m_client;
     std::unique_ptr<LibraryStore> m_store;
     QPointer<AccountService> m_account;

@@ -1,0 +1,18 @@
+find_package(Qt6 6.8 REQUIRED COMPONENTS Test Network)
+
+function(plugincommon_add_test name)
+    qt_add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE ${ARGN} Qt6::Test)
+    set_target_properties(${name} PROPERTIES AUTOMOC ON MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+    if(COMMAND take_set_compiler_options)
+        take_set_compiler_options(${name})
+    endif()
+    add_test(NAME ${name} COMMAND ${name})
+    set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endfunction()
+
+# Desenho da tela em QPainter e mensagem `state` do panel.html (movidos do Meu Hinário).
+plugincommon_add_test(tst_pc_renderer takeplugin_render)
+plugincommon_add_test(tst_pc_panelmessage takeplugin_render)
+# NetworkTransport contra um servidor HTTP de teste em 127.0.0.1: cabeçalhos, User-Agent e URL.
+plugincommon_add_test(tst_pc_transport takeplugin_common Qt6::Network)

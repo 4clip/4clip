@@ -6,6 +6,7 @@
 #include <QTest>
 
 using namespace take::meuhinario;
+using take::plugincommon::FakeTransport;
 using namespace std::chrono_literals;
 
 namespace {

@@ -1802,6 +1802,18 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   webhooks e cada evento publicado aos webhooks (`WebhookController::publishExternal`) e à API
   (`ApiState::publishExternal`, com o nome declarado).
 - O primeiro plugin, Meu Hinário, está em `plugins/meuhinario/` ([MEU-HINARIO.md](plugins/MEU-HINARIO.md)).
+- Biblioteca comum dos plugins que vêm com o Take: `plugins/common/` (namespace
+  `take::plugincommon`), em dois alvos estáticos. `takeplugin_render` (só QtCore/QtGui): estilo do
+  painel (`PanelStyle`: `Appearance`, `PresentationSetting`), `Slide`, desenho em QPainter
+  (`SlideRenderer` e auxiliares), mensagem `state` do `panel.html` (`PanelMessage`) e
+  `SearchText::normalize` da busca local. `takeplugin_common` (liga o render, `take_plugin_api`,
+  QtNetwork e QtWebSockets): transporte HTTP (`ApiTransport`, `NetworkTransport`, com cabeçalhos
+  da resposta e o produto no User-Agent), `JsonFile` atômico, saída da tela do input
+  (`FrameWriter`, `PanelServer`, `SlideOutput`) e o `panel.html` como recurso
+  `:/plugincommon/panel.html`; log em `take.plugin.common`. `takeplugin_testsupport` (INTERFACE)
+  traz `FakeTransport` e `FakeHost` aos testes dos plugins. O Meu Hinário usa esses tipos por
+  declarações `using` (`PanelAliases.h`, `TransportAliases.h`, `OutputAliases.h`). Testes
+  `tst_pc_*`.
 - **Plugins instalados** (pacote `.takeplugin`, processo separado): bibliotecas próprias, sem QML
   nem dependência do takeui: `src/plugins/packages` (zip seguro, manifesto, hash, assinatura
   ed25519, instalação lado a lado), `src/plugins/external` + `src/plugins/remote` (`ExternalPlugin`,

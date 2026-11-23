@@ -15,7 +15,7 @@
 
 using namespace take;
 using namespace take::meuhinario;
-using take::meuhinario::test::FakeHost;
+using take::plugincommon::test::FakeHost;
 
 namespace {
 

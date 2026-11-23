@@ -51,14 +51,19 @@ src/plugins/host/            PluginRegistry, PluginHost, PluginInputTypes, Plugi
    │                          de ações) — com testes
 src/plugins/api/             SÓ cabeçalhos do contrato: TakePlugin, PluginHost (interface),
    │                         PluginManifest, PluginInputType, PluginAction, PluginSourceSpec
-plugins/meuhinario/          o plugin: alvo CMake próprio que liga só em take_plugin_api + Qt
+plugins/common/              biblioteca comum dos plugins do Take (take::plugincommon):
+   │                         takeplugin_render (desenho, Slide, PanelMessage, busca) e
+   │                         takeplugin_common (HTTP, JsonFile, PanelServer, panel.html)
+plugins/meuhinario/          o plugin: alvo CMake próprio que liga só em take_plugin_api,
+                             plugins/common e Qt
 Engine                       ganha só capacidades genéricas (ex.: "fonte web local");
                              código libobs continua só em ObsEngine/src/obs
 core/                        InputKind::Plugin + identificação do tipo de plugin no Input
 ```
 
 A regra de dependência é reforçada pelo CMake: o alvo de um plugin liga em `take_plugin_api`
-(cabeçalhos + tipos de dados) e em Qt, **nunca** em `take_core`, `take_controllers` ou no motor.
+(cabeçalhos + tipos de dados), na biblioteca comum `plugins/common` (que também só liga em
+`take_plugin_api` e Qt) e em Qt, **nunca** em `take_core`, `take_controllers` ou no motor.
 Um `#include "controllers/..."` dentro de `plugins/` não compila.
 
 ## Contrato (versão 1)

@@ -112,7 +112,7 @@ private:
     QTemporaryDir dir;
     std::unique_ptr<ObsEngine> engine;
     std::unique_ptr<OnePageServer> server;
-    std::unique_ptr<meuhinario::PanelServer> panel;
+    std::unique_ptr<plugincommon::PanelServer> panel;
     QHash<int, QImage> frames;
 
     QString writePage(const QString &name, const QString &html) const
@@ -291,7 +291,7 @@ private slots:
     // WebSocket e a página pinta o fundo pedido (letra oculta: só o fundo).
     void meuHinarioPanelDrawsTheState()
     {
-        panel = std::make_unique<meuhinario::PanelServer>();
+        panel = std::make_unique<plugincommon::PanelServer>();
         BrowserSource page;
         page.url = panel->pageUrl(PluginPageInput).toString();
         page.size = PageSize;

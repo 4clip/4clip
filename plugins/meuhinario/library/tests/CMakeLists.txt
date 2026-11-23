@@ -2,8 +2,8 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
 
 # Testes da camada de rede e cache. Nenhum faz rede de verdade: FakeTransport responde.
 function(meuhinario_library_test name)
-    qt_add_executable(${name} ${name}.cpp FakeTransport.h ApiSamples.h)
-    target_link_libraries(${name} PRIVATE meuhinario_library Qt6::Test)
+    qt_add_executable(${name} ${name}.cpp ApiSamples.h)
+    target_link_libraries(${name} PRIVATE meuhinario_library takeplugin_testsupport Qt6::Test)
     target_include_directories(${name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     set_target_properties(${name} PROPERTIES AUTOMOC ON MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
     if(COMMAND take_set_compiler_options)
