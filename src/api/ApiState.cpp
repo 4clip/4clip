@@ -243,7 +243,7 @@ void ApiState::watchAudio()
     connect(m_targets.audio.settings, &AudioSettingsController::changed, this, &ApiState::refresh);
 }
 
-// Hoje só o PluginRegistry publica estados (o "hymnal" do Meu Hinário).
+// Hoje só o PluginRegistry publica estados (o "hymnal" do Meu Hinário e o "bible" da Bíblia).
 void ApiState::watchPlugins()
 {
     if (!m_targets.plugins)

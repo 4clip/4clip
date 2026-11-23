@@ -26,7 +26,7 @@ QString translated(const char *text)
     return QCoreApplication::translate("Biblia", text);
 }
 
-// Os arquivos QML entram no módulo TakeBiblia com a interface (próxima etapa).
+// Arquivos de qml/ no módulo TakeBiblia (QML_FILES do plugins/biblia/CMakeLists.txt).
 QUrl qml(const char *file)
 {
     return QUrl(QStringLiteral("qrc:/qt/qml/TakeBiblia/qml/%1").arg(QLatin1String(file)));

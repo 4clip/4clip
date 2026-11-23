@@ -12,3 +12,6 @@ biblia_add_test(tst_bb_look biblia_plugin)
 # panel.html por fonte web local: a página pedida uma vez e o PNG junto.
 biblia_add_test(tst_bb_output biblia_plugin takeplugin_testsupport)
 biblia_add_test(tst_bb_models biblia_plugin takeplugin_testsupport)
+# Contrato com o QML (qml/): arquivos registrados no módulo, settings.state do formulário e a
+# sequência que abre um resultado da busca.
+biblia_add_test(tst_bb_interface biblia_plugin takeplugin_testsupport)

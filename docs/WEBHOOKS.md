@@ -79,7 +79,7 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `overlay.on` | Um overlay (1 a 4) entrou. | `overlay` (1–4), `input` |
 | `overlay.off` | Um overlay saiu. | `overlay`, `input` (o que saiu) |
 | `hymn.changed` | O hinário trocou de hino ou de estrofe (plugin Meu Hinário ativo). Andar telas dentro da mesma estrofe, parar e mostrar de novo não contam; abrir o preset também não. Cada apresentação publica o seu (telão e retorno ligados a apresentações diferentes). | `presentation` (`main` = a de todos os inputs Hinário; outra quando o input foi ligado a outra), `hymnal`, `number`, `title`, `stanza` (1 = primeira estrofe; no refrão, a da estrofe de antes), `stanzas` (sem contar o refrão), `chorus` (true no refrão), `text` (primeira linha da estrofe; no refrão, a do refrão), `lines` (a estrofe inteira, linhas separadas por `\n`) |
-| `bible.changed` | Indisponível: nenhum plugin ativo publica (espera um plugin de Bíblia). | — |
+| `bible.changed` | A Bíblia mostrou outra passagem ou outro versículo (plugin Bíblia ativo). Andar as partes de um versículo dividido, ocultar, mostrar de novo e abrir o preset não contam. | `version` (sigla da versão), `reference` (o versículo, sem a versão: `João 3:16`; combinado: `4 Macabeus 8:28–29`), `book` (código USFM, ex.: `JHN`), `chapter`, `verse` (o primeiro número), `text` (o versículo inteiro, sem o número) |
 | `preset.loaded` | Um preset (.take) foi aberto. | `preset`, `path`, `inputs` (quantidade) |
 | `preset.saved` | O preset foi salvo. | `preset`, `path`, `autosave` (true no salvamento automático) |
 | `app.started` | O Take terminou de abrir. | `version`, `machine` (nome do computador) |

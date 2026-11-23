@@ -269,6 +269,15 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
         {"hymnal": "Harpa Cristã", "number": 15, "title": "Conversão", "current": true},
         {"hymnal": "Harpa Cristã", "number": 291, "title": "Rocha eterna", "current": false}
       ]
+    },
+    "bible": {
+      "input": 14, "version": "BPM", "versionName": "[Nome da versão]",
+      "reference": "Salmos 23:1–6", "book": "PSA", "chapter": 23, "start": 1, "end": 6,
+      "verse": 2, "visible": true, "screen": 2, "screens": 6,
+      "queue": [
+        {"reference": "Salmos 23:1–6 · BPM", "current": true},
+        {"reference": "João 3:16–18 · BPM", "current": false}
+      ]
     }
   }
 }
@@ -316,6 +325,17 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   por `\n`, sem o `*` do refrão; é o que mostrar como letra), `hidden` (letra
   oculta: "Parar" ou sem hino; o fundo continua no ar) e a fila do evento (`queue`, na ordem;
   `current` marca o hino atual; um hino que sumiu do cache vem com os campos `null`).
+- `bible`: só com o plugin **Bíblia** ativo e ao menos um input Bíblia no preset (senão o campo
+  não vem). A leitura é uma só por preset, compartilhada pelos inputs Bíblia; `input` é o
+  primeiro input Bíblia da grade, e `screen`/`screens` contam as telas no visual dele (um
+  versículo longo pode virar duas telas; outro input Bíblia pode ter outra conta). As ações sem
+  `input` agem no Bíblia que está no ar (sem nenhum no ar, no primeiro da grade). `version`
+  é a sigla e `versionName` o nome (vazio enquanto a versão carrega); `reference` sem a versão,
+  com dois-pontos e meia-risca (`Salmos 23:1–6`); `book` é o código USFM (`PSA`, `JHN`); `verse`
+  é o versículo atual (o primeiro número de um versículo combinado, como 28 em 28–29). Sem
+  passagem, `version`, `versionName`, `reference`, `book`, `chapter`, `start`, `end` e `verse`
+  vêm `null`. `visible`: o texto está na tela (falso em "Ocultar"; o fundo continua). `queue` é
+  a fila do evento, na ordem, com a sigla da versão em `reference` e `current` na leitura atual.
 
 ### 4. Eventos
 
@@ -341,6 +361,7 @@ permissão `read`):
 | `transitions` | `{"transitions": [...]}`, o mesmo do `state`: um botão de transição mudou de tipo ou de duração |
 | `project` | `{"project": "Evento de domingo"}`: um preset foi aberto (sempre, mesmo com o nome igual: reabrir o mesmo ou outro com o mesmo nome também avisa, porque os inputs podem ser outros) ou o preset aberto foi renomeado (só quando o nome muda) |
 | `hymnal` | `{"hymnal": {...} \| null}`: o `hymnal` do `state` mudou (estrofe, hino, letra oculta, fila); `null` quando o plugin é desativado ou o último input Hinário sai do preset |
+| `bible` | `{"bible": {...} \| null}`: o `bible` do `state` mudou (versículo, tela, passagem, oculto, fila); `null` quando o plugin Bíblia é desativado ou o último input Bíblia sai do preset |
 
 Gravar, transmitir, o MultiCorder e o replay mudam quando o motor confirma, não no instante do
 pedido.
@@ -355,6 +376,15 @@ estrofe inteira (o mesmo do `state.hymnal`); o refrão não conta em `stanza`/`s
 
 ```json
 {"type": "event", "event": "hymn.changed", "data": {"presentation": "main", "hymnal": "Harpa Cristã", "number": 15, "title": "…", "stanza": 2, "stanzas": 4, "chorus": false, "text": "…", "lines": "…\n…"}}
+```
+
+O plugin **Bíblia** publica `bible.changed` quando muda a passagem ou o versículo (não por parte
+de um versículo dividido, nem ao ocultar/mostrar ou abrir o preset): `version` (sigla),
+`reference` do versículo, sem a versão, `book`, `chapter`, `verse` e `text` (o versículo inteiro,
+sem o número).
+
+```json
+{"type": "event", "event": "bible.changed", "data": {"version": "BPM", "reference": "João 3:16", "book": "JHN", "chapter": 3, "verse": 16, "text": "…"}}
 ```
 
 ### 5. Outras mensagens
@@ -730,6 +760,23 @@ Ações do Meu Hinário: `meuhinario.next`, `.previous`, `.first`, `.present`, `
 `.queueAdd` (`number`, `hymnal`), `.queueRemove` (`index`) e `.queueMove` (`from`, `to`).
 `.openWindow` existe para atalhos e gatilhos, mas não pela API. A busca não é uma ação (não muda
 nada): só pela função `HymnSearch`.
+
+Ações da Bíblia (plugin Bíblia): `biblia.next`, `.previous` (andam uma tela: o versículo, ou a
+parte seguinte de um versículo dividido; param no fim da passagem), `.first`, `.present`,
+`.stop`, `.toggle`, `.nextPassage`, `.previousPassage` (sem parâmetros) e, só pela API,
+`.open` e `.queueAdd` (`reference`, como o operador digita: `Sl 23.1-3`, `Jo 3:16`, `Salmos 23`;
+`version`, a sigla ou o id de uma versão baixada, opcional: sem ela, a da leitura atual ou a
+primeira baixada), `.queueRemove` (`index`, na ordem do `state.bible.queue`; a leitura atual não
+sai), `.queueMove` (`from`, `to`) e `.verse` (`value`, o número do versículo dentro da passagem).
+Referência que não se entende, faixa entre capítulos ou versão não baixada: falha. Versão
+baixada mas ainda não carregada na memória (logo depois de abrir o Take): a primeira chamada
+falha e começa a carga; repita em seguida.
+`.openWindow` existe para atalhos e gatilhos, mas não pela API. A busca por palavra não está na
+API.
+
+```
+GET /api/v1/function?name=PluginAction&action=biblia.open&reference=Jo%203:16&version=BPM
+```
 
 `StartMultiCorder` e `StopMultiCorder` têm os nomes das funções do vMix. O vMix não tem um
 "salvar replay" de um passo só (lá se marca entrada e saída e se exporta), então `SaveReplay` é

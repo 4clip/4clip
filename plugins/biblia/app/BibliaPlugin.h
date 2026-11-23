@@ -24,7 +24,7 @@ class VersionsPanel;
 
 // Plugin Bíblia: input com versículos por referência, em várias versões baixadas do Meu Hinário
 // (sem conta) e usadas sem internet. Separado do plugin Meu Hinário (não lê dado dele). Ver o
-// desenho em docs/plugins (BIBLIA.md, quando a interface entrar).
+// desenho em docs/plugins/BIBLIA.md.
 class BibliaPlugin final : public plugin::TakePlugin
 {
 public:

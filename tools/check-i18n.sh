@@ -28,7 +28,7 @@ missing=$(perl -CSD -Mutf8 -ne '
         }
     }
     close ARGV if eof;
-' qml/*.qml)
+' qml/*.qml plugins/*/qml/*.qml)
 if [[ -n "$missing" ]]; then
     echo "$missing"
     status=1

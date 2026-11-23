@@ -1430,6 +1430,376 @@
     </message>
 </context>
 <context>
+    <name>BibleForm</name>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="56"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="82"/>
+        <source>Bíblia</source>
+        <translation>Bible</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="86"/>
+        <source>Baixe uma versão da Bíblia para usar sem internet.</source>
+        <translation>Download a Bible version to use without internet.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="108"/>
+        <source>Passagem</source>
+        <translation>Passage</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="119"/>
+        <source>NO PREVIEW</source>
+        <translation>IN PREVIEW</translation>
+    </message>
+</context>
+<context>
+    <name>BibleSettings</name>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleSettings.qml" line="19"/>
+        <source>Versões da Bíblia</source>
+        <translation>Bible versions</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleSettings.qml" line="20"/>
+        <source>Baixe a versão uma vez e use sem internet no evento. O texto vem do Meu Hinário, sem conta.</source>
+        <translation>Download a version once and use it without internet during the event. The text comes from Meu Hinário, no account needed.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleSettings.qml" line="36"/>
+        <source>Espaço usado: %1</source>
+        <translation>Space used: %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleSettings.qml" line="43"/>
+        <source>Lista de versões: sem internet (mostrando a última lista)</source>
+        <translation>Version list: no internet (showing the last list)</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleSettings.qml" line="44"/>
+        <source>Lista de versões: atualizada</source>
+        <translation>Version list: up to date</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleSettings.qml" line="53"/>
+        <source>Atualizar lista</source>
+        <translation>Refresh list</translation>
+    </message>
+</context>
+<context>
+    <name>BibleTab</name>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="52"/>
+        <source>Passagem atual</source>
+        <translation>Current passage</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="63"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="64"/>
+        <source>Nenhuma passagem</source>
+        <translation>No passage</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="72"/>
+        <source>Abra a janela Bíblia para escolher</source>
+        <translation>Open the Bible window to choose</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="73"/>
+        <source>Carregando a Bíblia…</source>
+        <translation>Loading the Bible…</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="74"/>
+        <source>Tela %1 de %2</source>
+        <translation>Screen %1 of %2</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="82"/>
+        <source>Abrir Bíblia</source>
+        <translation>Open Bible</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="94"/>
+        <source>‹ Versículo anterior</source>
+        <translation>‹ Previous verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="100"/>
+        <source>Próximo ›</source>
+        <translation>Next ›</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="107"/>
+        <source>■ Parar</source>
+        <translation>■ Stop</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="107"/>
+        <source>▶︎ Apresentar</source>
+        <translation>▶︎ Present</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="117"/>
+        <source>Versículos · clique para pular</source>
+        <translation>Verses · click to jump</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="123"/>
+        <source>ATUAL</source>
+        <translation>CURRENT</translation>
+    </message>
+</context>
+<context>
+    <name>BibleTabMissing</name>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTabMissing.qml" line="34"/>
+        <source>A versão %1 não está neste computador.</source>
+        <translation>Version %1 is not on this computer.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTabMissing.qml" line="44"/>
+        <source>Baixar agora</source>
+        <translation>Download now</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleTabMissing.qml" line="51"/>
+        <source>Sem internet: dá para baixar quando o Take se conectar.</source>
+        <translation>No internet: you can download it when Take connects.</translation>
+    </message>
+</context>
+<context>
+    <name>BibleWindow</name>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="23"/>
+        <source>Adicione um input Bíblia ao preset para apresentar e montar a fila.</source>
+        <translation>Add a Bible input to the preset to present and build the queue.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="27"/>
+        <source>Bíblia</source>
+        <translation>Bible</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="61"/>
+        <source>Baixe uma versão da Bíblia para usar sem internet.</source>
+        <translation>Download a Bible version to use without internet.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="100"/>
+        <source>ATUAL</source>
+        <translation>CURRENT</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="120"/>
+        <source>Pôr na fila</source>
+        <translation>Add to queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="126"/>
+        <source>Apresentar agora</source>
+        <translation>Present now</translation>
+    </message>
+</context>
+<context>
+    <name>Biblia</name>
+    <message>
+        <location filename="../plugins/biblia/app/BibleEvents.cpp" line="32"/>
+        <source>Versículo mudou</source>
+        <translation>Bible verse changed</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibleEvents.cpp" line="33"/>
+        <source>Quando a Bíblia mostra outra passagem ou outro versículo.</source>
+        <translation>When the Bible shows another passage or another verse.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibleEvents.cpp" line="40"/>
+        <source>[Texto do versículo]</source>
+        <translation>[Verse text]</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="47"/>
+        <source>Versículos da Bíblia como input, com a referência na tela. Baixe a versão uma vez e use sem internet.</source>
+        <translation>Bible verses as an input, with the reference on screen. Download a version once and use it without internet.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="139"/>
+        <source>Bíblia</source>
+        <translation>Bible</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="140"/>
+        <source>Plugins</source>
+        <translation>Plugins</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="141"/>
+        <source>Versículos por referência, em várias versões</source>
+        <translation>Verses by reference, in several versions</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="156"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="176"/>
+        <source>Bíblia › %1</source>
+        <translation>Bible › %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="161"/>
+        <source>Versículo anterior</source>
+        <translation>Previous verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="162"/>
+        <source>Próximo versículo</source>
+        <translation>Next verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="163"/>
+        <source>Mostrar / ocultar</source>
+        <translation>Show / hide</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="164"/>
+        <source>Mostrar</source>
+        <translation>Show</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="165"/>
+        <source>Ocultar</source>
+        <translation>Hide</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="166"/>
+        <source>Voltar ao início da passagem</source>
+        <translation>Back to the start of the passage</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="167"/>
+        <source>Próxima leitura da fila</source>
+        <translation>Next reading in the queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="168"/>
+        <source>Leitura anterior da fila</source>
+        <translation>Previous reading in the queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="169"/>
+        <source>Abrir janela Bíblia</source>
+        <translation>Open Bible window</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="181"/>
+        <source>Abrir passagem pela referência</source>
+        <translation>Open passage by reference</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="182"/>
+        <source>Pôr passagem na fila</source>
+        <translation>Add passage to the queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="183"/>
+        <source>Tirar passagem da fila</source>
+        <translation>Remove passage from the queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="184"/>
+        <source>Mudar a ordem da fila</source>
+        <translation>Reorder the queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="186"/>
+        <source>Ir para o versículo</source>
+        <translation>Go to verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ErrorTexts.cpp" line="23"/>
+        <source>Sem internet. Tente de novo quando o Take se conectar.</source>
+        <translation>No internet. Try again when Take connects.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ErrorTexts.cpp" line="25"/>
+        <source>Esta versão não está mais disponível no Meu Hinário.</source>
+        <translation>This version is no longer available on Meu Hinário.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ErrorTexts.cpp" line="27"/>
+        <source>Muitos downloads seguidos. Espere um minuto e tente de novo.</source>
+        <translation>Too many downloads in a row. Wait a minute and try again.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ErrorTexts.cpp" line="29"/>
+        <source>O Meu Hinário não respondeu agora. Tente de novo em instantes.</source>
+        <translation>Meu Hinário did not respond. Try again in a moment.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ErrorTexts.cpp" line="31"/>
+        <source>O pacote desta versão é grande demais (mais de 30 MB).</source>
+        <translation>This version&apos;s package is too large (over 30 MB).</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ErrorTexts.cpp" line="33"/>
+        <source>O download chegou com defeito (conferência do conteúdo falhou). Tente de novo.</source>
+        <translation>The download arrived damaged (content check failed). Try again.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ErrorTexts.cpp" line="36"/>
+        <source>O pacote desta versão não está no formato esperado.</source>
+        <translation>This version&apos;s package is not in the expected format.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ErrorTexts.cpp" line="38"/>
+        <source>Não foi possível gravar a versão neste computador.</source>
+        <translation>Could not save the version on this computer.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ReadingOutput.cpp" line="42"/>
+        <location filename="../plugins/biblia/app/ReadingOutput.cpp" line="53"/>
+        <source>Nenhuma passagem</source>
+        <translation>No passage</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ReadingOutput.cpp" line="46"/>
+        <source>Carregando a Bíblia…</source>
+        <translation>Loading the Bible…</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ReadingOutput.cpp" line="47"/>
+        <source>Versão %1 não baixada</source>
+        <translation>Version %1 not downloaded</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ReadingOutput.cpp" line="56"/>
+        <source>%1 · oculto</source>
+        <translation>%1 · hidden</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ReadingOutput.cpp" line="57"/>
+        <source>%1 · %2/%3</source>
+        <translation>%1 · %2/%3</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/models/PassageQueueModel.cpp" line="27"/>
+        <source>%1 · 1 versículo</source>
+        <translation>%1 · 1 verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/models/PassageQueueModel.cpp" line="28"/>
+        <source>%1 · %2 versículos</source>
+        <translation>%1 · %2 verses</translation>
+    </message>
+</context>
+<context>
     <name>BrowserForm</name>
     <message>
         <location filename="../qml/BrowserForm.qml" line="22"/>
@@ -2739,6 +3109,79 @@
         <location filename="../qml/DialogHeader.qml" line="42"/>
         <source>Fechar</source>
         <translation>Close</translation>
+    </message>
+</context>
+<context>
+    <name>DisplayOptions</name>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="30"/>
+        <source>Exibição</source>
+        <translation>Display</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="39"/>
+        <source>Modelo</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="42"/>
+        <source>Tela cheia</source>
+        <translation>Full screen</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="42"/>
+        <source>Lower third</source>
+        <translation>Lower third</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="43"/>
+        <source>Sobre a câmera</source>
+        <translation>Over the camera</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="48"/>
+        <source>Referência</source>
+        <translation>Reference</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="51"/>
+        <source>No topo</source>
+        <translation>At the top</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="51"/>
+        <source>No rodapé</source>
+        <translation>At the bottom</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="58"/>
+        <source>Dividir versículos longos automaticamente</source>
+        <translation>Split long verses automatically</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="59"/>
+        <source>Textos com mais de 3 linhas viram duas telas, sem cortar palavras</source>
+        <translation>Texts longer than 3 lines become two screens, without breaking words</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="65"/>
+        <source>Um versículo por tela</source>
+        <translation>One verse per screen</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="66"/>
+        <source>Desligado: mostra o trecho inteiro de uma vez, se couber</source>
+        <translation>Off: shows the whole passage at once, if it fits</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="72"/>
+        <source>Mostrar a versão junto da referência</source>
+        <translation>Show the version next to the reference</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="73"/>
+        <source>Ex.: Salmos 23:1 · BPM</source>
+        <translation>E.g.: Psalms 23:1 · BPM</translation>
     </message>
 </context>
 <context>
@@ -5629,6 +6072,77 @@
     </message>
 </context>
 <context>
+    <name>PassagePicker</name>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="17"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="18"/>
+        <source>Baixar outra versão…</source>
+        <translation>Download another version…</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="50"/>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="62"/>
+        <source>Versão</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="51"/>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="78"/>
+        <source>Livro</source>
+        <translation>Book</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="52"/>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="85"/>
+        <source>Capítulo</source>
+        <translation>Chapter</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="53"/>
+        <source>Do vers.</source>
+        <translation>From verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="54"/>
+        <source>Até o</source>
+        <translation>To</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="90"/>
+        <source>Do versículo</source>
+        <translation>From verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="95"/>
+        <source>Até o versículo</source>
+        <translation>To verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="112"/>
+        <source>Carregando a Bíblia…</source>
+        <translation>Loading the Bible…</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="114"/>
+        <source>%1 %2 · 1 versículo</source>
+        <translation>%1 %2 · 1 verse</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="115"/>
+        <source>%1 %2 · %3 versículos</source>
+        <translation>%1 %2 · %3 verses</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/PassagePicker.qml" line="122"/>
+        <source>Seleção: %1</source>
+        <translation>Selection: %1</translation>
+    </message>
+</context>
+<context>
     <name>PerformanceTestCard</name>
     <message>
         <location filename="../qml/PerformanceTestCard.qml" line="19"/>
@@ -7904,6 +8418,60 @@
     </message>
 </context>
 <context>
+    <name>ReadingQueue</name>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="35"/>
+        <source>LEITURAS DE HOJE</source>
+        <translation>TODAY&apos;S READINGS</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="44"/>
+        <source>· fila do evento, na ordem</source>
+        <translation>· event queue, in order</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="53"/>
+        <source>Adicionar %1</source>
+        <translation>Add %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="61"/>
+        <source>Nenhuma leitura na fila.</source>
+        <translation>No readings in the queue.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="83"/>
+        <source>Abrir</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="91"/>
+        <source>Subir %1 na fila</source>
+        <translation>Move %1 up in the queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="98"/>
+        <source>Descer %1 na fila</source>
+        <translation>Move %1 down in the queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="105"/>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="125"/>
+        <source>Tirar %1 da fila</source>
+        <translation>Remove %1 from the queue</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="121"/>
+        <source>Entra na fila ao adicionar o input</source>
+        <translation>Joins the queue when the input is added</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="133"/>
+        <source>A fila também aparece na janela Bíblia, para quem estiver operando.</source>
+        <translation>The queue also shows in the Bible window, for whoever is operating.</translation>
+    </message>
+</context>
+<context>
     <name>RecordingCloudCard</name>
     <message>
         <location filename="../qml/RecordingCloudCard.qml" line="20"/>
@@ -8488,6 +9056,75 @@
         <location filename="../qml/RecordingSplitField.qml" line="51"/>
         <source>Duração de cada parte</source>
         <translation>Length of each part</translation>
+    </message>
+</context>
+<context>
+    <name>ReferenceSearch</name>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="34"/>
+        <source>Mais de %1 resultados na versão selecionada · refine a busca</source>
+        <translation>More than %1 results in the selected version · refine the search</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="36"/>
+        <source>Nenhum resultado na versão selecionada</source>
+        <translation>No results in the selected version</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="38"/>
+        <source>1 resultado na versão selecionada · clique para abrir</source>
+        <translation>1 result in the selected version · click to open</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="39"/>
+        <source>%1 resultados na versão selecionada · clique para abrir</source>
+        <translation>%1 results in the selected version · click to open</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="42"/>
+        <source>Buscar</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="46"/>
+        <source>Por referência</source>
+        <translation>By reference</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="46"/>
+        <source>Por palavra</source>
+        <translation>By word</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="60"/>
+        <source>Sl 23.1-3</source>
+        <translation>Sl 23.1-3</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="61"/>
+        <source>Referência</source>
+        <translation>Reference</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="75"/>
+        <source>Ir</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="82"/>
+        <source>Não entendi essa referência. Tente “Livro capítulo.versículo”, ex.: Rm 8.28.</source>
+        <translation>I didn&apos;t understand that reference. Try “Book chapter.verse”, e.g.: Rm 8.28.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="83"/>
+        <source>Abreviações aceitas: Sl, Jo, Is, Rm, Mt, 1Co…</source>
+        <translation>Accepted abbreviations: Sl, Jo, Is, Rm, Mt, 1Co…</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="93"/>
+        <location filename="../plugins/biblia/qml/ReferenceSearch.qml" line="94"/>
+        <source>Palavra ou expressão</source>
+        <translation>Word or phrase</translation>
     </message>
 </context>
 <context>
@@ -11277,6 +11914,62 @@
         <location filename="../src/cloud/UploadRunner.cpp" line="84"/>
         <source>O arquivo %1 mudou durante o envio; o envio recomeça do zero.</source>
         <translation>The file %1 changed during the upload; the upload starts over.</translation>
+    </message>
+</context>
+<context>
+    <name>VerseList</name>
+    <message>
+        <location filename="../plugins/biblia/qml/VerseList.qml" line="42"/>
+        <source>Versículo %1</source>
+        <translation>Verse %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VerseList.qml" line="70"/>
+        <source>(sem texto nesta versão)</source>
+        <translation>(no text in this version)</translation>
+    </message>
+</context>
+<context>
+    <name>VersionDownloadsCard</name>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="21"/>
+        <source>Sem internet: a lista de versões aparece quando o Take se conectar.</source>
+        <translation>No internet: the version list shows up when Take connects.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="79"/>
+        <source>%1 · revisão %2 · parcial</source>
+        <translation>%1 · revision %2 · partial</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="80"/>
+        <source>%1 · revisão %2</source>
+        <translation>%1 · revision %2</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="98"/>
+        <source>Baixando…</source>
+        <translation>Downloading…</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="98"/>
+        <source>Baixar</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="105"/>
+        <source>Atualizar</source>
+        <translation>Update</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="111"/>
+        <source>Remover</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="119"/>
+        <source>Tire a Bíblia do ar para atualizar a versão.</source>
+        <translation>Take the Bible off air to update the version.</translation>
     </message>
 </context>
 <context>
@@ -14113,6 +14806,22 @@
         <location filename="../src/webhooks/WebhookTester.cpp" line="40"/>
         <source>Segredo de assinatura indisponível no cofre do sistema</source>
         <translation>Signing secret unavailable in the system keychain</translation>
+    </message>
+</context>
+<context>
+    <name>take::biblia::BiblePicker</name>
+    <message>
+        <location filename="../plugins/biblia/app/BiblePicker.cpp" line="176"/>
+        <source>Entendido: %1</source>
+        <translation>Understood: %1</translation>
+    </message>
+</context>
+<context>
+    <name>take::biblia::VersionsPanel</name>
+    <message>
+        <location filename="../plugins/biblia/app/VersionsPanel.cpp" line="119"/>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
     </message>
 </context>
 <context>

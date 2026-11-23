@@ -1,4 +1,5 @@
 #include "AppController.h"
+#include "BibliaPlugin.h"
 #include "DemoProject.h"
 #include "ExternalPluginsController.h"
 #include "IncomingLinks.h"
@@ -33,6 +34,7 @@
 Q_IMPORT_QML_PLUGIN(TakeUiPlugin)
 // Plugins que vêm com o Take (QML deles em módulos próprios).
 Q_IMPORT_QML_PLUGIN(TakeMeuHinarioPlugin)
+Q_IMPORT_QML_PLUGIN(TakeBibliaPlugin)
 
 namespace {
 
@@ -154,6 +156,7 @@ int main(int argc, char *argv[])
     // Plugins antes do primeiro projeto: os inputs deles já chegam com quem os desenhe. Os
     // instalados (.takeplugin) entram depois dos do Take e antes de ativar os guardados.
     controller.plugins()->add(std::make_unique<take::meuhinario::MeuHinarioPlugin>());
+    controller.plugins()->add(std::make_unique<take::biblia::BibliaPlugin>());
     controller.externalPlugins()->loadInstalled();
     controller.plugins()->activateSaved();
 

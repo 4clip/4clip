@@ -1,11 +1,10 @@
-# Plugin Bíblia (vem com o Take). Ver o desenho em docs/plugins (BIBLIA.md, quando a interface
-# entrar).
+# Plugin Bíblia (vem com o Take). Desenho, decisões e estado em docs/plugins/BIBLIA.md.
 #   domain/   lógica pura: pacote, passagens, referências, telas, leitura e busca (testes próprios)
 #   library/  lista de versões e pacote do Meu Hinário (sem conta), disco, carga e downloads
 #   app/      o TakePlugin (BibliaPlugin) e os objetos que o QML usa (módulo TakeBiblia)
+#   qml/      formulário, aba, janela e página de configurações (módulo TakeBiblia)
 #   tests/    testes do app/ com o FakeHost comum; data/bible-mini.json é o pacote sintético
-# O qml/ entra na próxima etapa, junto com o registro em src/main.cpp: por enquanto o plugin
-# compila e é testado, sem aparecer no Take.
+# Registrado em src/main.cpp logo depois do Meu Hinário.
 # Só depende do contrato de plugins (take_plugin_api) e de plugins/common, nunca do resto do Take.
 
 # Teste do plugin: executável QtTest com o pacote sintético em :/bibletest/bible-mini.json e o
@@ -34,13 +33,25 @@ add_subdirectory(library)
 
 qt_add_library(biblia_plugin STATIC)
 
-# Só SOURCES por enquanto; os QML_FILES (formulário, aba, janela, configurações) vêm com a
-# interface. formQml/tabQml/página/janela do BibliaPlugin já apontam para eles.
 qt_add_qml_module(biblia_plugin
     URI TakeBiblia
     VERSION 1.0
     OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/TakeBiblia
     DEPENDENCIES TakeUi
+    QML_FILES
+        qml/BibleForm.qml
+        qml/BibleSettings.qml
+        qml/BibleTab.qml
+        qml/BibleTabMissing.qml
+        qml/BibleWindow.qml
+        qml/ChoiceRow.qml
+        qml/DisplayOptions.qml
+        qml/PassagePicker.qml
+        qml/QueueRow.qml
+        qml/ReadingQueue.qml
+        qml/ReferenceSearch.qml
+        qml/VerseList.qml
+        qml/VersionDownloadsCard.qml
     SOURCES
         app/Actions.h
         app/BibleBinding.cpp
