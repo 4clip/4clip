@@ -2175,6 +2175,33 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   usa a primeira câmera e o primeiro título da grade (`InputModel::firstOfKind`), tenha o
   operador ou o Take os adicionado, e adiciona um de exemplo se o operador apagou o dele.
 
+## Build e distribuição
+
+Como compilar e empacotar fora do macOS: [BUILD.md](BUILD.md). O que muda por sistema fica atrás
+de arquivos próprios, nunca espalhado em `#ifdef`:
+
+- **Nomes da libobs** (`src/obs/ObsPlatformNames.h`): o único `#if` de sistema dos tipos de fonte
+  e de encoder. Entrada de áudio (`coreaudio_input_capture` / `wasapi_input_capture`), captura de
+  tela (`screen_capture` / `monitor_capture`), câmeras (`macos-avcapture`… / `dshow_input`, que
+  `ObsCameraTypes` usa), H.264 de hardware na ordem de preferência (VideoToolbox / NVENC, Quick
+  Sync, AMF; `ObsStreamer`) e os pedaços de id que marcam encoder de hardware (`ObsEncoders`
+  prefere hardware na gravação), e a fonte dos títulos.
+- **Arquivos e configurações da libobs** (`src/obs/ObsPlatform.h`, uma implementação por sistema:
+  `ObsPlatformMac.cpp`, `ObsPlatformWindows.cpp`): onde ficam a libobs, o módulo gráfico
+  (OpenGL / Direct3D 11) e os plugins no pacote (`ObsRuntime::Paths`), a pasta de dados que a
+  libobs não acha sozinha (`data/libobs` no Windows), e as configurações da captura de tela e da
+  resolução da câmera, que cada plugin grava de um jeito.
+- **Câmeras e telas** (`src/obs/PlatformDevices.h`): `MacDevices.cpp` pergunta ao AVFoundation e
+  ao CoreGraphics; `WindowsDevices.cpp` lê as listas dos próprios plugins (`video_device_id` do
+  win-dshow, `monitor_id` do win-capture) por `obs_get_source_properties`, sem criar fonte.
+- **Plugins da libobs e o pacote** (`cmake/Libobs.cmake`): a lista `TAKE_OBS_PLUGINS`, os
+  auxiliares e a cópia para junto do executável, por sistema (no Windows,
+  `cmake/bundle-obs-windows.cmake`). Os avisos de terceiros (`THIRD-PARTY-NOTICES.txt`) saem do
+  mesmo script nos dois sistemas; no Windows vão ao lado do `Take.exe`.
+- **Distribuição**: Windows x64 pelo GitHub Actions (`.github/workflows/build-windows.yml`):
+  testes sem a libobs, `Take-Windows-x64.zip` com a libobs dos binários oficiais do OBS Studio
+  (mesma versão do macOS) e teste de fumaça do zip (motor simulado e libobs, com captura).
+
 ## Licença
 
 A libobs é GPL v2. Como o Take vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.
@@ -2195,8 +2222,10 @@ Terceiros que o Take.app leva com a fonte de navegador (`TAKE_WITH_BROWSER`):
 
 ### Avisos de terceiros no pacote
 
-O build monta `Contents/Resources/THIRD-PARTY-NOTICES.txt` no Take.app (só macOS por enquanto;
-`cmake/ThirdPartyNotices.cmake` chama `cmake/make-third-party-notices.sh`). Nada é baixado:
+O build monta `Contents/Resources/THIRD-PARTY-NOTICES.txt` no Take.app (no Windows, ao lado do
+`Take.exe`, com uma seção a mais sobre o runtime do Visual C++ acrescentada por
+`tools/package-windows.ps1`; `cmake/ThirdPartyNotices.cmake` chama
+`cmake/make-third-party-notices.sh`). Nada é baixado:
 
 - **Textos fixos versionados** em `resources/licenses/`, copiados dos arquivos que já estavam na
   máquina: GPL v2 (`COPYING` do obs-studio), GPL v3, LGPL v3 e LGPL v2.1 (do FFmpeg do

@@ -15,8 +15,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # O aqtinstall ainda não lê o repositório novo do Qt 6.11+; o Take pede 6.8 ou mais novo.
-  QT_VERSION: '6.10.3'
+  # A mesma versão do Homebrew no macOS (tools/install-qt-windows.ps1; o aqtinstall ainda não lê
+  # o repositório novo do Qt 6.11+, e o Take usa a API de callback do QAudioSink, do 6.11).
+  QT_VERSION: '6.12.0'
   # A mesma versão do OBS usada no macOS (tools/fetch-libobs.sh).
   OBS_VERSION: '33.0.1'
   VCPKG_PACKAGES: 'openssl:x64-windows zlib:x64-windows'
@@ -34,13 +35,23 @@ jobs:
         with:
           arch: x64
 
-      - name: Qt
-        uses: jurplel/install-qt-action@v4
+      - name: Cache do Qt
+        id: qt-cache
+        uses: actions/cache/restore@v4
         with:
-          version: ${{ env.QT_VERSION }}
-          arch: win64_msvc2022_64
-          modules: qtpdf qtmultimedia qtwebsockets qthttpserver qtnetworkauth qtremoteobjects qtshadertools
-          cache: true
+          path: ${{ runner.temp }}/Qt
+          key: qt-${{ env.QT_VERSION }}-msvc2022_64-${{ hashFiles('tools/install-qt-windows.ps1') }}
+
+      - name: Qt
+        shell: pwsh
+        run: tools/install-qt-windows.ps1 -Version $env:QT_VERSION -OutDir "${{ runner.temp }}/Qt"
+
+      - name: Guardar o cache do Qt
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/Qt
+          key: ${{ steps.qt-cache.outputs.cache-primary-key }}
 
       # restore/save separados: o cache fica guardado mesmo quando um passo seguinte falha.
       - name: Cache do vcpkg (OpenSSL e zlib)
