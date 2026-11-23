@@ -14,8 +14,7 @@ ColumnLayout {
     required property int inputId
     required property var controller
     readonly property var values: form.setting("state", {})
-    // Reler `home` refaz a consulta quando o jogo do preset muda (ou aparece).
-    readonly property var info: root.controller.home !== null ? root.controller.draftInfo() : ({})
+    readonly property var info: root.controller.draftInfo
     readonly property bool hasMatch: info.hasMatch === true
     readonly property var setup: values.setup || root.controller.sportDefaults("football")
 

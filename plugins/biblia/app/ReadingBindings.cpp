@@ -1,6 +1,6 @@
 #include "ReadingBindings.h"
 
-#include <algorithm>
+#include "TargetInput.h"
 
 namespace take::biblia {
 
@@ -54,12 +54,7 @@ bool ReadingBindings::applyDraftAdds(BibleReading &reading)
 
 InputId ReadingBindings::targetOf(InputId input, const QList<InputId> &onAir) const
 {
-    if (input != NoInput)
-        return m_bindings.contains(input) ? input : NoInput;
-    const auto live = std::find_if(onAir.cbegin(), onAir.cend(), [this](InputId each) { return contains(each); });
-    if (live != onAir.cend())
-        return *live;
-    return first();
+    return plugincommon::targetInput(input, onAir, m_order);
 }
 
 } // namespace take::biblia

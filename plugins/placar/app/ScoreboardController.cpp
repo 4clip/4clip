@@ -24,6 +24,7 @@ ScoreboardController::ScoreboardController(MatchHub *hub, OnAirWatch *onAir, QOb
     });
     connect(hub, &MatchHub::clockTicked, this, &ScoreboardController::clockTextChanged);
     connect(hub, &MatchHub::resumeNoticeChanged, this, &ScoreboardController::resumeNoticeChanged);
+    connect(hub, &MatchHub::looksChanged, this, &ScoreboardController::looksChanged);
     if (onAir) {
         connect(onAir, &OnAirWatch::changed, this, &ScoreboardController::onAirChanged);
         connect(hub, &MatchHub::changed, onAir, &OnAirWatch::check); // inputs que entram e saem
@@ -55,19 +56,36 @@ QVariantMap ScoreboardController::away() const
     return teamMap(Side::Away);
 }
 
-// {name, short, color, points, sets, shootout, inPlay}: inPlay é o número que +1/−1 mexem agora.
+// {name, short, color, points, sets, shootout, inPlay, canRemove}: inPlay é o número que +1/−1
+// mexem agora; canRemove, se o −1 vale agora.
 QVariantMap ScoreboardController::teamMap(Side side) const
 {
     if (!hasMatch())
         return {};
     QVariantMap map = ControllerMaps::team(m_hub->view(), side);
     map.insert(QStringLiteral("inPlay"), m_hub->match().pointsInPlay(side));
+    map.insert(QStringLiteral("canRemove"), m_hub->match().canRemovePoint(side));
     return map;
 }
 
 QVariantList ScoreboardController::pointButtons() const
 {
     return hasMatch() ? ControllerMaps::pointButtons(m_hub->match().rules()) : QVariantList();
+}
+
+bool ScoreboardController::canChangePoints() const
+{
+    return hasMatch() && m_hub->match().canChangePoints();
+}
+
+bool ScoreboardController::canGoNext() const
+{
+    return hasMatch() && m_hub->match().canGoNext();
+}
+
+bool ScoreboardController::canGoBack() const
+{
+    return hasMatch() && m_hub->match().canGoBack();
 }
 
 QString ScoreboardController::periodLabel() const
@@ -143,6 +161,16 @@ QVariantList ScoreboardController::sportOptions() const
 QVariantList ScoreboardController::teamColors() const
 {
     return ControllerMaps::teamColors();
+}
+
+QVariantMap ScoreboardController::setupLimits() const
+{
+    return ControllerMaps::setupLimits();
+}
+
+QVariantMap ScoreboardController::looks() const
+{
+    return m_hub ? m_hub->looks() : QVariantMap();
 }
 
 QVariantMap ScoreboardController::resumeNotice() const
@@ -244,6 +272,11 @@ bool ScoreboardController::matchStarted() const
     return hasMatch() && m_hub->match().hasStarted(m_hub->nowMs());
 }
 
+bool ScoreboardController::changesSetup(const QVariantMap &values) const
+{
+    return hasMatch() && GameSetup::fromMap(values).normalized() != m_hub->match().setup();
+}
+
 bool ScoreboardController::resolveResume(const QString &choice)
 {
     if (!m_hub)
@@ -273,12 +306,17 @@ void ScoreboardController::setInputLook(int inputId, const QString &layout, cons
 
 QVariantMap ScoreboardController::draftInfo() const
 {
-    return hasMatch() ? ControllerMaps::draftInfo(true, m_hub->view()) : ControllerMaps::draftInfo(false, {});
+    return ControllerMaps::draftInfo(hasMatch() ? std::optional<ScoreboardView>(m_hub->view()) : std::nullopt);
 }
 
 QVariantMap ScoreboardController::sportDefaults(const QString &sportKey) const
 {
     return SportRules::defaultsFor(SportKeys::sportOf(sportKey).value_or(Sport::Football)).toMap();
+}
+
+QVariantMap ScoreboardController::setupFields(const QString &sportKey) const
+{
+    return ControllerMaps::setupFields(SportKeys::sportOf(sportKey).value_or(Sport::Football));
 }
 
 QString ScoreboardController::setupHint(const QVariantMap &values) const

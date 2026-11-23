@@ -35,6 +35,7 @@ void AppController::createPlugins(Engine *engine)
     services.secrets = m_secrets.get();
     services.storageRoot = AppPaths::dataFolder(QStringLiteral("plugins")); // com TAKE_SETTINGS, ao lado do .ini
     services.onAir = [this] { return inputsOnAir(); };
+    services.live = [this] { return inputsLive(); };
     services.isReservedEvent = &WebhookEvents::isReserved; // nenhum plugin publica stream.started
     services.isReservedStateKey = &ApiState::isReservedKey; // nem um estado "program"
     m_plugins = new PluginRegistry(m_settings, std::move(services), this);
@@ -52,12 +53,7 @@ void AppController::createPlugins(Engine *engine)
 // do activateSaved; uma versão nova espera o plugin sair do program e dos overlays.
 void AppController::createInstalledPlugins()
 {
-    const auto onAir = [this] {
-        QList<InputId> result{m_switcher->programId()};
-        for (InputId overlay : m_overlays->channels())
-            result.append(overlay);
-        return result;
-    };
+    const auto onAir = [this] { return inputsLive(); };
     m_externalPlugins = new ExternalPluginsController({m_settings, m_plugins, m_inputs, onAir,
                                                        ExternalPluginsController::defaultRoot(), {}},
                                                       this);

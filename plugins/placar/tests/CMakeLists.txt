@@ -31,3 +31,6 @@ placar_add_test(tst_sb_events)
 placar_add_test(tst_sb_draft)
 # Retomada: recovery.json a cada mudança, o mais novo oferecido ao abrir, relógio sempre parado.
 placar_add_test(tst_sb_recovery)
+# O modelo "Evento esportivo" do core cita o plugin e o tipo do Placar em texto: confere as cópias
+# (só o teste liga o core; o código do core continua sem depender do plugin).
+placar_add_test(tst_sb_template takeui)

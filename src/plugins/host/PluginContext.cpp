@@ -183,10 +183,19 @@ void PluginContext::setInputStatus(InputId input, const QString &status)
 
 QList<InputId> PluginContext::inputsOnAir() const
 {
+    return m_services.onAir ? ownInputs(m_services.onAir()) : QList<InputId>();
+}
+
+QList<InputId> PluginContext::inputsLive() const
+{
+    return m_services.live ? ownInputs(m_services.live()) : QList<InputId>();
+}
+
+// Só os inputs deste plugin, sem repetir, na ordem dada.
+QList<InputId> PluginContext::ownInputs(const QList<InputId> &inputs) const
+{
     QList<InputId> result;
-    if (!m_services.onAir)
-        return result;
-    for (InputId input : m_services.onAir()) {
+    for (InputId input : inputs) {
         if (owns(input) && !result.contains(input))
             result.append(input);
     }

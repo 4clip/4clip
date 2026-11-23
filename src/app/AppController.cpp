@@ -429,10 +429,18 @@ void AppController::createCloudUpload(Engine *engine)
 // Do mais importante ao menos: program, overlays (do 1 ao 4), preview.
 QList<InputId> AppController::inputsOnAir() const
 {
+    QList<InputId> result = inputsLive();
+    if (m_switcher->previewId() != NoInput)
+        result.append(m_switcher->previewId());
+    return result;
+}
+
+// O que a transmissão mostra agora: program e overlays (do 1 ao 4), sem o preview.
+QList<InputId> AppController::inputsLive() const
+{
     QList<InputId> result{m_switcher->programId()};
     for (InputId overlay : m_overlays->channels())
         result.append(overlay);
-    result.append(m_switcher->previewId());
     result.removeAll(NoInput);
     return result;
 }

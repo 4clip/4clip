@@ -7,8 +7,9 @@ import TakeUi
 // Os pontos de um time com os botões (aba e janela Placar): faixa da cor do time, lado, sigla,
 // nome (opcional), o número grande, sets (vôlei) ou pênaltis e −1 / +1 (+2 e +3 no basquete).
 // `team`: controller.home ou controller.away ({name, short, color, points, sets, shootout,
-// inPlay}); inPlay é o número que os botões mexem agora (os pênaltis, no período deles). A cor do
-// time é dado do jogo, não do tema.
+// inPlay, canRemove}); inPlay é o número que os botões mexem agora (os pênaltis, no período
+// deles). O que vale agora (−1, +pontos) vem do controlador. A cor do time é dado do jogo, não do
+// tema.
 Rectangle {
     id: root
 
@@ -19,7 +20,6 @@ Rectangle {
     property bool showName: false
     property int numberSize: 32
     property int buttonHeight: 36
-    readonly property bool over: controller.periodKind === "end"
 
     implicitHeight: column.implicitHeight
     radius: Theme.radiusCard
@@ -109,7 +109,7 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     implicitHeight: root.buttonHeight
-                    enabled: !root.over && (root.team.inPlay || 0) > 0
+                    enabled: root.team.canRemove === true
                     text: "−1"
                     textSize: root.buttonHeight >= 56 ? 22 : 13
                     Accessible.name: qsTr("%1 menos 1 ponto").arg(root.sideLabel)
@@ -123,7 +123,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.preferredWidth: modelData === 1 ? 2 : 1
                         implicitHeight: root.buttonHeight
-                        enabled: !root.over
+                        enabled: root.controller.canChangePoints
                         text: "+" + modelData
                         textSize: root.buttonHeight >= 56 ? 24 : 13
                         fill: Theme.primary

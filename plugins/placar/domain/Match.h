@@ -20,24 +20,32 @@ class Match
 {
 public:
     static constexpr int MaxAddedMinutes = 30;
+    static constexpr int MaxPoints = 9999; // pontos, sets e pênaltis de um time (o preset lê até aqui)
 
     explicit Match(GameSetup setup = {}, Teams teams = {});
 
     // Pontos: no período de pênaltis vão para `shootout`; com sets, para os pontos do set.
-    bool addPoints(Side side, int delta); // false: ficaria negativo, delta 0 ou Fim de jogo
+    bool addPoints(Side side, int delta); // false: ficaria fora de 0–MaxPoints, delta 0 ou Fim de jogo
     bool setPoints(Side side, int value);
+    bool canChangePoints() const { return !isOver(); }
+    bool canRemovePoint(Side side) const { return canChangePoints() && pointsInPlay(side) > 0; }
     bool nextPeriod();     // vôlei: fecha o set dando-o a quem tem mais pontos (empate: false)
     bool previousPeriod(); // vôlei: reabre o último set fechado
+    // O que nextPeriod / previousPeriod fariam agora (a tela desliga › e ‹ com isso).
+    bool canGoNext() const;
+    bool canGoBack() const;
     bool goToPeriod(int index); // "Ir para": qualquer período, extras inclusos
     bool toggleClock(qint64 nowMs); // false sem relógio no período
     bool startClock(qint64 nowMs);
     bool pauseClock(qint64 nowMs);
-    bool setClock(qint64 displayedMs, qint64 nowMs); // "32:10" como mostrado
-    bool adjustClock(qint64 deltaMs, qint64 nowMs);  // sobre o mostrado; nunca abaixo de 0:00
+    // "32:10" como mostrado; false fora do período (progressivo: antes do começo dele, como 40:00
+    // no 2º tempo; regressivo: acima da duração dele).
+    bool setClock(qint64 displayedMs, qint64 nowMs);
+    bool adjustClock(qint64 deltaMs, qint64 nowMs);  // sobre o mostrado; para nos limites do período
     bool addAddedMinutes(int delta);  // 0–30; só com relógio progressivo no período
     bool setAddedMinutes(int minutes);
     bool setTeam(Side side, const Team &team); // sigla em maiúsculas, até 4 letras
-    void changeSetup(const GameSetup &setup);  // outro esporte/tempo: zera o jogo
+    bool changeSetup(const GameSetup &setup);  // outro esporte/tempo: zera o jogo; o mesmo: false
     void reset(); // 0 × 0, primeiro período, relógio no começo, sem acréscimos; times ficam
     // Relógio regressivo que chegou a 0:00 para sozinho; o app chama a cada tique.
     bool settle(qint64 nowMs); // true se parou agora

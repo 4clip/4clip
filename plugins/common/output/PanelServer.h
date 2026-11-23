@@ -15,7 +15,7 @@ class QWebSocket;
 namespace take::plugincommon {
 
 // Servidor local do plugin (permissão "localServer"): só em 127.0.0.1, porta escolhida pelo
-// sistema (ou a dada em Options), aberto no primeiro uso. Cada input ganha um caminho com token
+// sistema, aberto no primeiro uso. Cada input ganha um caminho com token
 // aleatório (/panel/<token>) que serve a página do plugin (por padrão o panel.html do Meu
 // Hinário, cópia em plugins/common/resources/, recurso :/plugincommon/panel.html), e o estado da
 // tela vai por WebSocket em /panel/<token>/ws, como o contrato do panel.html: `revision` só
@@ -31,7 +31,6 @@ public:
     {
         QString pathPrefix = QStringLiteral("/panel/"); // começa e termina com "/"
         QString pageResource = QStringLiteral(":/plugincommon/panel.html");
-        quint16 port = 0; // 0: o sistema escolhe (TAKE_PLUGIN_PORT de um plugin instalado)
     };
 
     explicit PanelServer(QObject *parent = nullptr);

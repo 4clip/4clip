@@ -25,6 +25,7 @@ QJsonObject clockObject(const ScoreboardView &view)
         {QStringLiteral("running"), view.running},
         {QStringLiteral("direction"), SportKeys::directionKey(view.direction)},
         {QStringLiteral("ms"), view.clockMs},
+        {QStringLiteral("at"), view.clockAtMs},
     };
 }
 

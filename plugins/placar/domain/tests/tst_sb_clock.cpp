@@ -76,6 +76,21 @@ private slots:
         QVERIFY(match.adjustClock(Second, 0)); // +1 s no mostrado
         QCOMPARE(match.clockDisplayMs(0), 5 * Minute + Second);
         QVERIFY(!match.setClock(-1, 0));
+        QVERIFY(!match.setClock(25 * Minute, 0)); // acima da duração do período: recusado
+        QCOMPARE(match.clockDisplayMs(0), 5 * Minute + Second);
+    }
+
+    // Antes ia em silêncio para 45:00, e a tela não mostrava o aviso de valor inválido.
+    void setClockBeforeTheStartOfTheSecondHalfIsRefused()
+    {
+        Match match = matchOf(Sport::Football);
+        QVERIFY(match.goToPeriod(2));
+        QVERIFY(match.setClock(50 * Minute, 0));
+        QVERIFY(!match.setClock(40 * Minute, 0));
+        QCOMPARE(match.clockDisplayMs(0), 50 * Minute);
+        QVERIFY(match.setClock(45 * Minute, 0)); // o começo do período vale
+        QVERIFY(match.adjustClock(-Minute, 0));  // o ajuste para no começo
+        QCOMPARE(match.clockDisplayMs(0), 45 * Minute);
     }
 
     void countdownStopsAtZero()

@@ -122,6 +122,15 @@ private slots:
         QCOMPARE(broken, SportRules::defaultsFor(Sport::Football));
     }
 
+    void eachSportShowsItsOwnSetupFields()
+    {
+        const GameSetup::Fields football = GameSetup::fieldsFor(Sport::Football);
+        QVERIFY(football.periodMinutes && football.direction && !football.bestOf && !football.periods);
+        const GameSetup::Fields volley = GameSetup::fieldsFor(Sport::Volleyball);
+        QVERIFY(!volley.periodMinutes && !volley.direction && volley.bestOf && !volley.periods);
+        QVERIFY(GameSetup::fieldsFor(Sport::Other).periods);
+    }
+
     void setupRoundTripsThroughTheMap()
     {
         const GameSetup setup {Sport::Basketball, 12, ClockDirection::Up, 3, 3};

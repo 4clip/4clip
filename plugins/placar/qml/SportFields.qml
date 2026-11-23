@@ -7,8 +7,9 @@ import TakeUi
 // Esporte e tempo de jogo no formulário (a aba usa SportCompactFields, em listas): esporte, duração
 // de cada período, contagem, melhor de 3/5 sets (vôlei) e quantos períodos (outro esporte).
 // `setup`: {sport, periodMinutes, direction, bestOf, periods}; cada mudança sai inteira em
-// `edited(setup)`. Trocar de esporte volta aos padrões dele (controller.sportDefaults) e o texto
-// de ajuda vem do C++ (controller.setupHint).
+// `edited(setup)`. Trocar de esporte volta aos padrões dele (controller.sportDefaults; o mesmo
+// esporte escolhido de novo não muda nada). Os campos de cada esporte, os limites e o texto de
+// ajuda vêm do C++ (setupFields, setupLimits, setupHint).
 ColumnLayout {
     id: root
 
@@ -16,8 +17,8 @@ ColumnLayout {
     property var setup: ({})
     signal edited(var setup)
 
-    readonly property bool isVolley: setup.sport === "volleyball"
-    readonly property bool isOther: setup.sport === "other"
+    readonly property var fields: controller.setupFields(setup.sport || "")
+    readonly property var limits: controller.setupLimits
 
     function changed(key, value) {
         const copy = Object.assign({}, root.setup)
@@ -50,7 +51,10 @@ ColumnLayout {
                     chosen: root.setup.sport === modelData.key
                     Accessible.checkable: true
                     Accessible.checked: chosen
-                    onClicked: root.edited(root.controller.sportDefaults(modelData.key))
+                    onClicked: {
+                        if (modelData.key !== root.setup.sport)
+                            root.edited(root.controller.sportDefaults(modelData.key))
+                    }
                 }
             }
         }
@@ -62,10 +66,11 @@ ColumnLayout {
 
         RowLayout {
             Layout.fillWidth: true
-            visible: !root.isVolley
+            visible: root.fields.periodMinutes || root.fields.direction
             spacing: 16
 
             FormField {
+                visible: root.fields.periodMinutes
                 label: qsTr("Duração de cada período")
 
                 RowLayout {
@@ -75,7 +80,7 @@ ColumnLayout {
                         Layout.preferredWidth: 72
                         mono: true
                         text: String(root.setup.periodMinutes || "")
-                        validator: IntValidator { bottom: 1; top: 90 }
+                        validator: IntValidator { bottom: root.limits.minMinutes; top: root.limits.maxMinutes }
                         Accessible.name: qsTr("Duração de cada período, em minutos")
                         onEditingFinished: {
                             if (acceptableInput)
@@ -93,6 +98,7 @@ ColumnLayout {
 
             FormField {
                 Layout.fillWidth: true
+                visible: root.fields.direction
                 label: qsTr("Contagem")
 
                 // Uma embaixo da outra: lado a lado, os rótulos longos eram cortados.
@@ -118,33 +124,32 @@ ColumnLayout {
 
         RowLayout {
             Layout.fillWidth: true
-            visible: root.isVolley
+            visible: root.fields.bestOf
             spacing: 6
 
-            TChoiceButton {
-                Layout.fillWidth: true
-                text: qsTr("Melhor de 3 sets")
-                chosen: root.setup.bestOf === 3
-                onClicked: root.changed("bestOf", 3)
-            }
-            TChoiceButton {
-                Layout.fillWidth: true
-                text: qsTr("Melhor de 5 sets")
-                chosen: root.setup.bestOf === 5
-                onClicked: root.changed("bestOf", 5)
+            Repeater {
+                model: root.limits.bestOfOptions
+
+                TChoiceButton {
+                    required property int modelData
+                    Layout.fillWidth: true
+                    text: qsTr("Melhor de %1 sets").arg(modelData)
+                    chosen: root.setup.bestOf === modelData
+                    onClicked: root.changed("bestOf", modelData)
+                }
             }
         }
 
         FormField {
             Layout.fillWidth: true
-            visible: root.isOther
+            visible: root.fields.periods
             label: qsTr("Quantos períodos")
 
             RowLayout {
                 spacing: 6
 
                 Repeater {
-                    model: [1, 2, 3, 4]
+                    model: root.limits.periodOptions
 
                     TChoiceButton {
                         required property int modelData

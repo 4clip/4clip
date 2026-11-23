@@ -33,8 +33,8 @@ public:
     // Aplica, uma vez, o que o "Adicionar input" pediu (queueAdd na fila, firstPassage aberta e
     // visível no versículo escolhido) e apaga dos vínculos. true se algo foi aplicado.
     bool applyDraftAdds(BibleReading &reading);
-    // O input Bíblia de uma ação: o pedido (se é Bíblia); sem input, o primeiro de `onAir` que é
-    // Bíblia, senão o primeiro da grade. NoInput se não há nenhum.
+    // O input Bíblia de uma ação (plugincommon::targetInput): o pedido (se é Bíblia); sem input,
+    // o primeiro de `onAir` que é Bíblia, senão o primeiro da grade. NoInput se não há nenhum.
     InputId targetOf(InputId input, const QList<InputId> &onAir) const;
 
 private:

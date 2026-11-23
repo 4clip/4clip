@@ -97,10 +97,7 @@ Change MatchEditor::setTeam(Side side, const Team &team)
 
 Change MatchEditor::changeSetup(const GameSetup &setup)
 {
-    return edit(Change::Reset, UndoClock::Restore, [&](Match &game, qint64) {
-        game.changeSetup(setup);
-        return true;
-    });
+    return edit(Change::Reset, UndoClock::Restore, [&](Match &game, qint64) { return game.changeSetup(setup); });
 }
 
 Change MatchEditor::reset()

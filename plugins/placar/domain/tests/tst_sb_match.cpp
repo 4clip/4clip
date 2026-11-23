@@ -3,6 +3,8 @@
 
 #include <QTest>
 
+#include <limits>
+
 using namespace take::placar;
 
 namespace {
@@ -40,6 +42,20 @@ private slots:
         QVERIFY(!match.setPoints(Side::Away, -3));
         QVERIFY(match.setPoints(Side::Away, 5));
         QVERIFY(!match.setPoints(Side::Away, 5)); // igual: nada muda
+    }
+
+    // Antes 10000 era aceito ao vivo e voltava 0 ao reabrir; INT_MAX + 1 estourava o int.
+    void pointsStopAtTheLimitThePresetReads()
+    {
+        Match match = football();
+        QVERIFY(!match.setPoints(Side::Home, Match::MaxPoints + 1));
+        QVERIFY(match.setPoints(Side::Home, Match::MaxPoints));
+        QVERIFY(!match.addPoints(Side::Home, 1));
+        QVERIFY(!match.addPoints(Side::Home, std::numeric_limits<int>::max()));
+        QCOMPARE(match.score(Side::Home).points, Match::MaxPoints);
+        QVERIFY(!match.addPoints(Side::Away, std::numeric_limits<int>::min()));
+        QVERIFY(match.canRemovePoint(Side::Home));
+        QVERIFY(!match.canRemovePoint(Side::Away)); // 0: o −1 fica desligado
     }
 
     void shootoutGoalsGoToTheShootoutCount()
@@ -157,6 +173,35 @@ private slots:
         QCOMPARE(match.setup().sport, Sport::Volleyball);
         QVERIFY(match.rules().usesSets);
         QCOMPARE(match.score(Side::Home).points, 0);
+    }
+
+    // Antes o mesmo esporte escolhido de novo zerava o jogo.
+    void theSameSetupChangesNothing()
+    {
+        Match match = football();
+        QVERIFY(match.addPoints(Side::Home, 1));
+        QVERIFY(!match.changeSetup(SportRules::defaultsFor(Sport::Football)));
+        QCOMPARE(match.score(Side::Home).points, 1);
+        GameSetup shorter = match.setup();
+        shorter.periodMinutes = 40;
+        QVERIFY(match.changeSetup(shorter));
+        QCOMPARE(match.score(Side::Home).points, 0);
+    }
+
+    void nextAndBackFollowTheRules()
+    {
+        Match match = football();
+        QVERIFY(match.canGoNext());
+        QVERIFY(!match.canGoBack());
+        QVERIFY(match.goToPeriod(FootballEnd));
+        QVERIFY(!match.canGoNext());
+        QVERIFY(!match.canChangePoints());
+        Match volley(SportRules::defaultsFor(Sport::Volleyball));
+        QVERIFY(!volley.canGoNext()); // set empatado não fecha
+        QVERIFY(volley.addPoints(Side::Home, 1));
+        QVERIFY(volley.canGoNext());
+        QVERIFY(volley.nextPeriod());
+        QVERIFY(volley.canGoBack());
     }
 
     void pointsInPlayFollowThePeriod()

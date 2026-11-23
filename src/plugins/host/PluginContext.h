@@ -26,6 +26,7 @@ public:
         SecretStore *secrets = nullptr;
         QString storageRoot;                       // pasta-mãe; o plugin ganha <root>/<id>
         std::function<QList<InputId>()> onAir;     // program, overlays, preview
+        std::function<QList<InputId>()> live;      // program e overlays (sem o preview)
         std::function<void()> registrationChanged; // tipos, ações ou páginas mudaram
         // Evento de plugin já conferido aqui (declarado, JSON): o registro decide se sai.
         std::function<bool(const QString &pluginId, const QString &event, const QJsonObject &data)> publish;
@@ -58,6 +59,7 @@ public:
     void setDraftFrame(int draft, const QString &imageFile) override;
     void setInputStatus(InputId input, const QString &status) override;
     QList<InputId> inputsOnAir() const override;
+    QList<InputId> inputsLive() const override;
     bool publishEvent(const QString &name, const QVariantMap &data) override;
     bool publishState(const QString &key, const QVariantMap &state) override;
 
@@ -76,6 +78,7 @@ public:
     const QHash<QString, QJsonObject> &states() const { return m_states; }
     const plugin::InputType *typeOf(InputId input) const;
     bool owns(InputId input) const;
+    QList<InputId> ownInputs(const QList<InputId> &inputs) const;
     void clearRegistrations();
 
 private:

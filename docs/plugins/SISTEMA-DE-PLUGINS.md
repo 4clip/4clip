@@ -266,6 +266,14 @@ números começando por minúscula, nunca um campo do Take (`program`, `project`
 vazio tira a chave. Desativar o plugin tira o estado dele. Acrescentado sem mudar `ApiVersion`
 (o padrão recusa); os plugins instalados (processo separado) ainda não publicam estado.
 
+### No ar para a transmissão
+
+`PluginHost::inputsOnAir()` devolve os inputs do plugin no program, nos overlays e no preview (o
+que uma ação sem input deve preferir). `PluginHost::inputsLive()` devolve só program e overlays,
+sem o preview: é o que a transmissão mostra e o que um selo vermelho de "no ar" deve usar (a
+janela Placar). Acrescentado sem mudar `ApiVersion` (o padrão devolve vazio); os plugins
+instalados (processo separado) ainda não recebem essa lista.
+
 ### Eventos (webhooks e API)
 
 Um plugin pode avisar outros sistemas do que acontece nele (hino trocado, versículo mostrado).
@@ -550,8 +558,8 @@ acima de 512 MiB e CRC ou tamanho que não conferem.
 
 **Ainda não feito:** módulo `TakeUi.Plugin` sem `App` e interceptador de URLs para o QML do
 pacote (ver "Segurança do QML do pacote"); traduções `.qm` do QML do pacote; modelos de lista
-(`QAbstractItemModelReplica`) no controlador; consultas, ações com parâmetros, `Action::remote` e
-`publishState` pela ponte; conferir as importações já na instalação (hoje só ao iniciar o
+(`QAbstractItemModelReplica`) no controlador; consultas, ações com parâmetros, `Action::remote`,
+`publishState` e `inputsLive` pela ponte; conferir as importações já na instalação (hoje só ao iniciar o
 processo); o Meu Hinário como plugin externo; o botão Instalar no cartão "Plugin X não instalado"; o link `take://plugin/<id>`;
 estatística de instalações e relatório de falhas (o Take não chama `POST /installs` nem
 `/crash-reports`); apagar dados e segredos ao desinstalar (hoje ficam); distribuição do

@@ -76,7 +76,7 @@
   let state = null;
   let session = '';
   let revision = -1;
-  let anchor = 0;      // performance.now() quando o estado chegou
+  let anchor = 0;      // performance.now() do instante em que clock.ms valia
   let timer = 0;
 
   const stage = document.getElementById('stage');
@@ -87,7 +87,7 @@
     stage.style.transform = 'scale(' + (window.innerHeight / 1080) + ')';
   }
 
-  // Tempo mostrado agora: o do envio mais o que passou (progressivo) ou menos (regressivo, até 0).
+  // Tempo mostrado agora: o medido mais o que passou (progressivo) ou menos (regressivo, até 0).
   function clockMs() {
     const clock = state.clock;
     if (!clock.running) return clock.ms;
@@ -236,13 +236,21 @@
     timer = setTimeout(tick, rest + 5);
   }
 
+  // Quanto passou desde que clock.ms foi medido (clock.at, hora do sistema; o Take roda no mesmo
+  // computador). A página que recarrega ou reconecta recebe o último estado de novo, que pode ter
+  // sido medido há muito tempo: sem isso, o relógio voltaria ao tempo daquele envio.
+  function sinceMeasured(clock) {
+    if (!clock || !Number.isFinite(clock.at) || clock.at <= 0) return 0;
+    return Math.max(0, Date.now() - clock.at);
+  }
+
   function receive(message) {
     if (!message || message.type !== 'state' || !Number.isInteger(message.revision)) return;
     if (message.session === session && message.revision < revision) return;
     session = message.session;
     revision = message.revision;
     state = message;
-    anchor = performance.now();
+    anchor = performance.now() - sinceMeasured(message.clock);
     render();
   }
 

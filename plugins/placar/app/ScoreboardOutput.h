@@ -1,6 +1,6 @@
 #pragma once
 
-#include "FrameWriter.h"
+#include "FrameFiles.h"
 #include "InputId.h"
 #include "PanelServer.h"
 #include "ScoreboardLook.h"
@@ -43,7 +43,7 @@ private:
     bool ensurePage(InputId input);
 
     plugin::PluginHost *m_host = nullptr;
-    plugincommon::FrameWriter m_frames;
+    plugincommon::FrameFiles m_frames;
     plugincommon::PanelServer m_server;
     QSet<InputId> m_pages; // inputs cuja página o host já aceitou
 };

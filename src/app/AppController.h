@@ -386,6 +386,7 @@ private:
     void createOnboarding();
     void createTrainingMode();
     QList<InputId> inputsOnAir() const;
+    QList<InputId> inputsLive() const;
 
     QPointer<Engine> m_engine;
 

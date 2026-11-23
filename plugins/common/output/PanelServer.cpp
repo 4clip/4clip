@@ -106,7 +106,7 @@ bool PanelServer::ensureListening()
 {
     if (m_http.isListening())
         return true;
-    if (!m_http.listen(QHostAddress::LocalHost, m_options.port)) {
+    if (!m_http.listen(QHostAddress::LocalHost, 0)) {
         qCWarning(lcPluginCommon) << "Servidor local do plugin não abriu:" << m_http.errorString();
         return false;
     }

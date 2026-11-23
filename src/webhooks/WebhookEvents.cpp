@@ -108,7 +108,7 @@ const QList<WebhookEventInfo> Events {
         R"({"cpu_percent":93,"gpu_percent":71,"fps":29.1,"render_ms":31.2,"lagged_frames":48})"),
 };
 
-// Eventos que plugins publicam (hino do Meu Hinário, Bíblia). Enquanto nenhum plugin ativo os
+// Eventos que plugins publicam (hino do Meu Hinário, Bíblia, Placar). Enquanto nenhum plugin ativo os
 // declara, aparecem desligados no grupo deles, com o motivo; o plugin traz rótulo e exemplo.
 const QList<WebhookEventInfo> Awaited {
     event("hymn.changed", "church", QT_TRANSLATE_NOOP("WebhookEvents", "Hino ou estrofe mudou"),
@@ -117,6 +117,9 @@ const QList<WebhookEventInfo> Awaited {
     event("bible.changed", "church", QT_TRANSLATE_NOOP("WebhookEvents", "Versículo mudou"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando a Bíblia mostra outra passagem."),
         R"({"version":"ARA","reference":"João 3:16","text":"[Texto do versículo]"})", NoPluginReason),
+    event("scoreboard.changed", "input", QT_TRANSLATE_NOOP("WebhookEvents", "Placar mudou"),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando os pontos, o período ou os times do placar mudam."),
+        R"({"home":"SED","away":"VNV","homePoints":2,"awayPoints":1,"period":"2º tempo","change":"points"})", NoPluginReason),
 };
 
 QJsonObject parse(const QByteArray &json)

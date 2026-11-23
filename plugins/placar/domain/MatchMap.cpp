@@ -6,8 +6,6 @@ namespace take::placar {
 
 namespace {
 
-constexpr int MaxPoints = 9999;
-
 QString key(const char *name)
 {
     return QString::fromLatin1(name);
@@ -15,7 +13,7 @@ QString key(const char *name)
 
 int countIn(const QVariantMap &map, const char *name)
 {
-    return MapValues::intIn(map.value(key(name)), 0, MaxPoints, 0);
+    return MapValues::intIn(map.value(key(name)), 0, Match::MaxPoints, 0);
 }
 
 } // namespace
@@ -105,8 +103,8 @@ QList<SetScore> MatchMap::setsOf(const QVariantList &list, int max)
         const QVariantList pair = item.toList();
         if (pair.size() != 2 || sets.size() >= max)
             continue;
-        sets.append(SetScore {MapValues::intIn(pair.at(0), 0, MaxPoints, 0),
-                              MapValues::intIn(pair.at(1), 0, MaxPoints, 0)});
+        sets.append(SetScore {MapValues::intIn(pair.at(0), 0, Match::MaxPoints, 0),
+                              MapValues::intIn(pair.at(1), 0, Match::MaxPoints, 0)});
     }
     return sets;
 }

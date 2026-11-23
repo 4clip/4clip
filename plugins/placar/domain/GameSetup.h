@@ -14,12 +14,26 @@ struct GameSetup
     static constexpr int MaxPeriodMinutes = 90;
     static constexpr int MinPeriods = 1; // só "Outro"
     static constexpr int MaxPeriods = 4;
+    static constexpr int ShortBestOf = 3; // vôlei: melhor de 3 sets
+    static constexpr int LongBestOf = 5;  // vôlei: melhor de 5 sets
+
+    // Os campos que o formulário e a aba mostram para cada esporte.
+    struct Fields
+    {
+        bool periodMinutes = true; // duração de cada período (sem sets)
+        bool direction = true;     // contagem progressiva ou regressiva (sem sets)
+        bool bestOf = false;       // melhor de 3 ou 5 sets (vôlei)
+        bool periods = false;      // quantos períodos (só "Outro")
+    };
 
     Sport sport = Sport::Football;
     int periodMinutes = 45; // duração de cada período regular
     ClockDirection direction = ClockDirection::Up;
-    int bestOf = 5;  // vôlei: 3 ou 5
+    int bestOf = LongBestOf; // vôlei: ShortBestOf ou LongBestOf
     int periods = 2; // só "Outro"
+
+    static Fields fieldsFor(Sport sport);
+    static bool isValidBestOf(int sets) { return sets == ShortBestOf || sets == LongBestOf; }
 
     GameSetup normalized() const;
     QVariantMap toMap() const;

@@ -11,7 +11,7 @@ namespace take::placar {
 
 namespace {
 
-// Chave do quadro no FrameWriter próprio da prévia (pasta separada da dos inputs).
+// Chave do quadro no FrameFiles próprio da prévia (pasta separada da dos inputs).
 constexpr int DraftFrameKey = 0;
 
 } // namespace
@@ -43,7 +43,7 @@ void ScoreboardDraftPreview::clear()
 
 void ScoreboardDraftPreview::draw()
 {
-    if (m_draftId == 0)
+    if (m_draftId == 0 || !m_hub)
         return;
     const ScoreboardView view = viewOfDraft();
     const QJsonObject drawn = ScoreboardMessage::state(view, m_binding.look);
@@ -56,8 +56,11 @@ void ScoreboardDraftPreview::draw()
 
 ScoreboardView ScoreboardDraftPreview::viewOfDraft() const
 {
-    if (m_hub->hasMatch())
-        return m_hub->view();
+    if (m_hub->hasMatch()) {
+        ScoreboardView now = m_hub->view();
+        now.clockAtMs = 0; // só a página usa; sem ele, quadro igual ao último não é regravado
+        return now;
+    }
     const DraftGame draft = m_binding.draft.value_or(DraftGame {});
     return PlacarTexts::viewOf(Match(draft.setup, PlacarTexts::withDefaults(draft.teams)), 0);
 }

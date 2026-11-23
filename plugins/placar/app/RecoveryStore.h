@@ -16,6 +16,7 @@ class RecoveryStore
 {
 public:
     static constexpr int MaxGames = 10;
+    static inline const QString FileName = QStringLiteral("recovery.json"); // em storagePath()
 
     explicit RecoveryStore(const QString &filePath);
 

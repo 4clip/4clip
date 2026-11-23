@@ -129,6 +129,11 @@ private slots:
         QVERIFY(!f.run(Actions::SetScore, {{Actions::TeamParam, QStringLiteral("home")}, {Actions::ValueParam, QStringLiteral("-1")}}));
         QVERIFY(!f.run(Actions::SetScore, {{Actions::TeamParam, QStringLiteral("home")}, {Actions::ValueParam, QStringLiteral("dois")}}));
         QVERIFY(!f.run(Actions::SetScore, {{Actions::TeamParam, QStringLiteral("away")}, {Actions::ValueParam, QStringLiteral("3")}})); // igual
+        // Acima do que o preset guarda: antes era aceito e voltava 0 ao reabrir.
+        QVERIFY(!f.run(Actions::SetScore, {{Actions::TeamParam, QStringLiteral("home")}, {Actions::ValueParam, QStringLiteral("10000")}}));
+        QVERIFY(f.run(Actions::SetScore, {{Actions::TeamParam, QStringLiteral("home")}, {Actions::ValueParam, QStringLiteral("9999")}}));
+        QVERIFY(!f.run(Actions::HomePlus));
+        QCOMPARE(f.points(Side::Home), 9999);
     }
 
     void setClockParameters()
@@ -141,6 +146,10 @@ private slots:
         QCOMPARE(f.hub->match().clockDisplayMs(f.now), qint64(1930 * 1000));
         QVERIFY(!f.run(Actions::SetClock, value(QStringLiteral("abc"))));
         QVERIFY(!f.run(Actions::SetClock, value(QStringLiteral("10:75"))));
+        QVERIFY(f.run(Actions::NextPeriod));
+        QVERIFY(f.run(Actions::NextPeriod)); // 2º tempo, que começa em 45:00
+        QVERIFY(!f.run(Actions::SetClock, value(QStringLiteral("40:00"))));
+        QCOMPARE(f.hub->match().clockDisplayMs(f.now), qint64(45 * 60 * 1000));
     }
 
     void setPeriodCountsFromOne()
@@ -173,6 +182,22 @@ private slots:
         QCOMPARE(f.points(Side::Home), 1);
         QVERIFY(MatchCommands::needsParameters(Actions::SetScore));
         QVERIFY(!MatchCommands::needsParameters(Actions::HomePlus));
+    }
+
+    // Uma tabela só: cada ação tem rótulo, ícone e operação; as de API declaram os parâmetros.
+    void everyCommandIsDescribedOnce()
+    {
+        QStringList ids;
+        for (const MatchCommands::Command &command : MatchCommands::all()) {
+            QVERIFY2(!ids.contains(command.id), qPrintable(command.id));
+            ids.append(command.id);
+            QVERIFY(command.label && *command.label);
+            QVERIFY(command.icon && *command.icon);
+            QCOMPARE(MatchCommands::needsParameters(command.id), !command.parameters.isEmpty());
+            QVERIFY(command.parameters.isEmpty() ? bool(command.run) : bool(command.runWith));
+        }
+        QCOMPARE(ids.size(), 21);
+        QVERIFY(!ids.contains(Actions::OpenWindow)); // não mexe no jogo: é do plugin
     }
 };
 

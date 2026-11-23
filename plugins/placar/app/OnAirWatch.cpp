@@ -43,12 +43,12 @@ void OnAirWatch::check()
     emit changed();
 }
 
-// Os nomes vêm da grade (InputRef::name), na ordem de importância do inputsOnAir.
+// Os nomes vêm da grade (InputRef::name), na ordem de importância do inputsLive.
 QStringList OnAirWatch::namesOnAir() const
 {
     const QList<plugin::InputRef> refs = m_host->inputs();
     QStringList names;
-    for (InputId input : m_host->inputsOnAir()) {
+    for (InputId input : m_host->inputsLive()) {
         if (!m_isScoreboard(input))
             continue;
         for (const plugin::InputRef &ref : refs) {

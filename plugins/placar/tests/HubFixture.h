@@ -43,10 +43,23 @@ struct HubFixture
     HubFixture()
     {
         host.inputType = PlacarPlugin::ScoreboardType;
-        hub = std::make_unique<MatchHub>(&host, host.storagePath() + QStringLiteral("/frames"), clock());
+        restart();
     }
     HubFixture(const HubFixture &) = delete;
     HubFixture &operator=(const HubFixture &) = delete;
+
+    // Hub novo (como o plugin ativado de novo): lê o recovery.json da pasta do host outra vez.
+    void restart() { hub = std::make_unique<MatchHub>(&host, parts(), clock()); }
+
+    MatchHub::Parts parts()
+    {
+        MatchHub::Parts made;
+        made.output = std::make_unique<ScoreboardOutput>(&host, host.storagePath() + QStringLiteral("/frames"));
+        made.resume = std::make_unique<ResumeFlow>(std::make_unique<RecoveryStore>(recoveryPath()));
+        return made;
+    }
+
+    QString recoveryPath() const { return host.storagePath() + QLatin1Char('/') + RecoveryStore::FileName; }
 
     ClockSource clock()
     {

@@ -6,7 +6,8 @@ import TakeUi
 // esporte, duração de cada período, contagem, melhor de 3/5 sets (vôlei) e quantos períodos
 // (outro esporte). `setup`: {sport, periodMinutes, direction, bestOf, periods}; cada mudança sai
 // inteira em `edited(setup)` e quem usa decide se pede confirmação. revert() volta as listas ao
-// `setup` (confirmação cancelada).
+// `setup` (confirmação cancelada). Os campos de cada esporte e os limites vêm do C++
+// (setupFields, setupLimits); o mesmo esporte escolhido de novo não muda nada.
 ColumnLayout {
     id: root
 
@@ -14,8 +15,8 @@ ColumnLayout {
     property var setup: ({})
     signal edited(var setup)
 
-    readonly property bool isVolley: setup.sport === "volleyball"
-    readonly property bool isOther: setup.sport === "other"
+    readonly property var fields: controller.setupFields(setup.sport || "")
+    readonly property var limits: controller.setupLimits
 
     spacing: 10
 
@@ -52,13 +53,16 @@ ColumnLayout {
                 valueRole: "key"
                 currentIndex: count > 0 ? indexOfValue(root.setup.sport) : -1
                 Accessible.name: qsTr("Esporte")
-                onActivated: index => root.edited(root.controller.sportDefaults(valueAt(index)))
+                onActivated: index => {
+                    if (valueAt(index) !== root.setup.sport)
+                        root.edited(root.controller.sportDefaults(valueAt(index)))
+                }
             }
         }
         FormField {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
-            visible: !root.isVolley
+            visible: root.fields.periodMinutes
             label: qsTr("Duração de cada período")
 
             RowLayout {
@@ -69,7 +73,7 @@ ColumnLayout {
                     Layout.preferredWidth: 72
                     mono: true
                     text: String(root.setup.periodMinutes || "")
-                    validator: IntValidator { bottom: 1; top: 90 }
+                    validator: IntValidator { bottom: root.limits.minMinutes; top: root.limits.maxMinutes }
                     Accessible.name: qsTr("Duração de cada período, em minutos")
                     onEditingFinished: {
                         const minutes = parseInt(text, 10)
@@ -88,7 +92,7 @@ ColumnLayout {
         FormField {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
-            visible: !root.isVolley
+            visible: root.fields.direction
             label: qsTr("Contagem")
 
             TComboBox {
@@ -106,16 +110,13 @@ ColumnLayout {
         FormField {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
-            visible: root.isVolley
+            visible: root.fields.bestOf
             label: qsTr("Sets")
 
             TComboBox {
                 id: bestOfBox
                 Layout.fillWidth: true
-                model: [
-                    { id: 3, name: qsTr("Melhor de 3 sets") },
-                    { id: 5, name: qsTr("Melhor de 5 sets") }
-                ]
+                model: root.limits.bestOfOptions.map(sets => ({ id: sets, name: qsTr("Melhor de %1 sets").arg(sets) }))
                 currentIndex: indexOfValue(root.setup.bestOf)
                 Accessible.name: qsTr("Sets")
                 onActivated: index => root.changed("bestOf", valueAt(index))
@@ -124,13 +125,13 @@ ColumnLayout {
         FormField {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
-            visible: root.isOther
+            visible: root.fields.periods
             label: qsTr("Quantos períodos")
 
             TComboBox {
                 id: periodsBox
                 Layout.fillWidth: true
-                model: [1, 2, 3, 4].map(n => ({ id: n, name: String(n) }))
+                model: root.limits.periodOptions.map(n => ({ id: n, name: String(n) }))
                 currentIndex: indexOfValue(root.setup.periods)
                 Accessible.name: qsTr("Quantos períodos")
                 onActivated: index => root.changed("periods", valueAt(index))
@@ -140,7 +141,7 @@ ColumnLayout {
 
     Text {
         Layout.fillWidth: true
-        text: qsTr("Mudar o esporte com o jogo começado zera o jogo (pede confirmação).")
+        text: qsTr("Mudar o esporte ou o tempo com o jogo começado zera o jogo (pede confirmação).")
         color: Theme.textSecondary
         font.family: Theme.sans
         font.pixelSize: 12

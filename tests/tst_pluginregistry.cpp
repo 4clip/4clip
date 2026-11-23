@@ -160,6 +160,7 @@ private:
     std::unique_ptr<InputModel> inputs;
     MemorySecretStore secrets;
     QList<InputId> onAir;
+    QList<InputId> live;
     std::unique_ptr<PluginRegistry> registry;
     FakePlugin *plugin = nullptr;
 
@@ -172,6 +173,7 @@ private:
         services.secrets = &secrets;
         services.storageRoot = dir.filePath(QStringLiteral("plugins"));
         services.onAir = [this] { return onAir; };
+        services.live = [this] { return live; };
         registry = std::make_unique<PluginRegistry>(settings.get(), services);
         auto owned = std::make_unique<FakePlugin>(apiVersion);
         plugin = owned.get();
@@ -187,6 +189,7 @@ private slots:
         inputs = std::make_unique<InputModel>();
         inputs->setInputs({camera(1), pluginInput(2)});
         onAir.clear();
+        live.clear();
         build();
     }
 
@@ -345,6 +348,18 @@ private slots:
         plugin->m_host->writeSecret(QStringLiteral("token"), QStringLiteral("abc"));
         QCOMPARE(secrets.read(QStringLiteral("plugin/test.plugin/token")), QStringLiteral("abc"));
         QVERIFY(plugin->m_host->storagePath().endsWith(QStringLiteral("plugins/test.plugin")));
+    }
+
+    // O preview não é "no ar" para a transmissão: inputsLive é só program e overlays.
+    void liveInputsLeaveThePreviewOutAndAreOnlyOwn()
+    {
+        registry->activate(PluginId);
+        onAir = {1, 2};
+        live = {1};
+        QCOMPARE(plugin->m_host->inputsOnAir(), QList<InputId>{2});
+        QVERIFY(plugin->m_host->inputsLive().isEmpty()); // o 2 está só no preview; o 1 é câmera
+        live = {2, 2};
+        QCOMPARE(plugin->m_host->inputsLive(), QList<InputId>{2});
     }
 
     void frameAndStatusOnlyForOwnInputs()

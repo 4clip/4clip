@@ -61,6 +61,10 @@ public:
     virtual void setInputStatus(InputId input, const QString &status) = 0;
     // Inputs deste plugin que estão no ar, do mais importante ao menos: program, overlays, preview.
     virtual QList<InputId> inputsOnAir() const = 0;
+    // Só os que a transmissão mostra agora: program e overlays, sem o preview (o vermelho de "no
+    // ar" das telas). Acrescentado sem mudar ApiVersion: o padrão devolve vazio (plugins em
+    // processo separado ainda não recebem esta lista; use inputsOnAir).
+    virtual QList<InputId> inputsLive() const { return {}; }
 
     // Publica um evento declarado em Manifest::events para os webhooks e a API. `data` só com
     // valores de JSON (texto, número, booleano, nulo, listas e mapas deles). false: recusado

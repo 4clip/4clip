@@ -26,6 +26,7 @@ struct ScoreboardView
     QString periodShort; // "2T"
     std::array<TeamView, SideCount> teams;
     qint64 clockMs = 0; // tempo mostrado no instante em que a vista foi montada
+    qint64 clockAtMs = 0; // esse instante na hora do sistema (época, ms); 0: não se sabe
     bool clockVisible = false;
     bool running = false;
     ClockDirection direction = ClockDirection::Up;

@@ -232,6 +232,62 @@ private slots:
         QVERIFY(controller.inputLook(99).isEmpty()); // não é Placar
     }
 
+    // O que a tela liga e desliga vem do jogo, não de comparações no QML.
+    void controllerTellsWhatCanBeDoneNow()
+    {
+        HubFixture f;
+        ScoreboardController controller(f.hub.get(), nullptr);
+        f.addInput(1, draftState());
+        QVERIFY(controller.canChangePoints());
+        QVERIFY(controller.canGoNext());
+        QVERIFY(!controller.canGoBack());
+        QVERIFY(!controller.home().value(QStringLiteral("canRemove")).toBool());
+        QVERIFY(controller.addPoints(QStringLiteral("home"), 1));
+        QVERIFY(controller.home().value(QStringLiteral("canRemove")).toBool());
+        QVERIFY(controller.goToPeriod(6)); // futebol: Fim de jogo
+        QVERIFY(!controller.canChangePoints());
+        QVERIFY(!controller.canGoNext());
+        QVERIFY(!controller.home().value(QStringLiteral("canRemove")).toBool());
+        const QVariantMap limits = controller.setupLimits();
+        QCOMPARE(limits.value(QStringLiteral("maxMinutes")).toInt(), GameSetup::MaxPeriodMinutes);
+        QCOMPARE(limits.value(QStringLiteral("bestOfOptions")).toList(), (QVariantList {3, 5}));
+        QVERIFY(controller.setupFields(QStringLiteral("volleyball")).value(QStringLiteral("bestOf")).toBool());
+        QVERIFY(!controller.setupFields(QStringLiteral("football")).value(QStringLiteral("bestOf")).toBool());
+    }
+
+    // Antes escolher de novo o mesmo esporte (ou a mesma contagem) zerava o jogo.
+    void theSameSetupIsNotAChange()
+    {
+        HubFixture f;
+        ScoreboardController controller(f.hub.get(), nullptr);
+        f.addInput(1, draftState());
+        QVERIFY(controller.addPoints(QStringLiteral("home"), 1));
+        const qint64 revision = f.hub->match().revision();
+        QVERIFY(!controller.changesSetup(controller.setup()));
+        QVERIFY(!controller.setSetup(controller.setup()));
+        QCOMPARE(f.points(Side::Home), 1);
+        QCOMPARE(f.hub->match().revision(), revision);
+        QVariantMap shorter = controller.setup();
+        shorter.insert(QStringLiteral("periodMinutes"), 40);
+        QVERIFY(controller.changesSetup(shorter));
+    }
+
+    void looksAndDraftInfoNotifyWhenTheyChange()
+    {
+        HubFixture f;
+        ScoreboardController controller(f.hub.get(), nullptr);
+        QVERIFY(!controller.draftInfo().value(QStringLiteral("hasMatch")).toBool());
+        f.addInput(1, draftState());
+        QVERIFY(controller.draftInfo().value(QStringLiteral("hasMatch")).toBool());
+        QSignalSpy looks(&controller, &ScoreboardController::looksChanged);
+        controller.setInputLook(1, QStringLiteral("full"), QStringLiteral("topLeft"));
+        QCOMPARE(looks.count(), 1);
+        QCOMPARE(controller.looks().value(QStringLiteral("1")).toMap().value(QStringLiteral("layout")).toString(),
+                 QStringLiteral("full"));
+        controller.setInputLook(1, QStringLiteral("full"), QStringLiteral("topLeft")); // igual
+        QCOMPARE(looks.count(), 1);
+    }
+
     void controllerTellsWhatPlusAndMinusChange()
     {
         HubFixture f;
@@ -304,16 +360,30 @@ private slots:
         controller.setWindowOpen(true);
         QCOMPARE(controller.onAirText(), QStringLiteral("Fora do ar"));
         QCOMPARE(changed.count(), 0);
-        f.host.onAir = {2, 7}; // 7: de outro tipo, fora da conta
+        f.host.live = {2, 7}; // 7: de outro tipo, fora da conta
         onAir.check();
         QCOMPARE(controller.onAirText(), QStringLiteral("No ar: Hinário 2"));
         QVERIFY(controller.onAir());
         QCOMPARE(changed.count(), 1);
         onAir.check(); // nada mudou
         QCOMPARE(changed.count(), 1);
-        f.host.onAir = {2, 1};
+        f.host.live = {2, 1};
         onAir.check();
         QCOMPARE(controller.onAirText(), QStringLiteral("No ar: Hinário 2, Hinário 1"));
+    }
+
+    // Antes o preview contava, e a janela dizia "No ar" em vermelho com o placar fora da transmissão.
+    void onlyInThePreviewIsOffAir()
+    {
+        HubFixture f;
+        OnAirWatch onAir(&f.host, [&f](InputId input) { return f.hub->contains(input); });
+        ScoreboardController controller(f.hub.get(), &onAir);
+        f.addInput(1, draftState());
+        f.host.onAir = {1}; // inputsOnAir inclui o preview
+        f.host.live = {};   // program e overlays: nada do Placar
+        controller.setWindowOpen(true);
+        QCOMPARE(controller.onAirText(), QStringLiteral("Fora do ar"));
+        QVERIFY(!controller.onAir());
     }
 };
 

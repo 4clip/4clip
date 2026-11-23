@@ -41,7 +41,6 @@ public:
 private:
     void registerAll();
     void registerActions();
-    void registerApiActions();
 
     plugin::PluginHost *m_host = nullptr;
     std::unique_ptr<QObject> m_root; // dono de tudo o que vive enquanto o plugin está ativo

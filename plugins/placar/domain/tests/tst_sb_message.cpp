@@ -18,6 +18,7 @@ ScoreboardView view()
                    TeamView {QStringLiteral("Mocidade Vila Nova"), QStringLiteral("VNV"),
                              TeamColors::colorOf(QStringLiteral("blue")), TeamScore {1, 0, 3}}};
     value.clockMs = 4032000;
+    value.clockAtMs = 1764531671000;
     value.clockVisible = true;
     value.running = true;
     value.direction = ClockDirection::Up;
@@ -43,6 +44,7 @@ private slots:
         QCOMPARE(state.value(QStringLiteral("corner")).toString(), QStringLiteral("topRight"));
         const QJsonObject clock = state.value(QStringLiteral("clock")).toObject();
         QCOMPARE(clock.value(QStringLiteral("ms")).toInteger(), 4032000);
+        QCOMPARE(clock.value(QStringLiteral("at")).toInteger(), 1764531671000);
         QVERIFY(clock.value(QStringLiteral("running")).toBool());
         QVERIFY(clock.value(QStringLiteral("visible")).toBool());
         QCOMPARE(clock.value(QStringLiteral("direction")).toString(), QStringLiteral("up"));

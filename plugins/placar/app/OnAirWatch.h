@@ -15,8 +15,9 @@ class PluginHost;
 
 namespace take::placar {
 
-// "No ar agora" da janela Placar: os nomes dos inputs Placar que estão no ar (program, overlays,
-// preview, na ordem do PluginHost::inputsOnAir). O Take não avisa o plugin quando o program muda,
+// "No ar agora" da janela Placar: os nomes dos inputs Placar que a transmissão mostra (program e
+// overlays, na ordem do PluginHost::inputsLive; o preview não conta, como no vermelho de "no ar"
+// do resto do Take). O Take não avisa o plugin quando o program muda,
 // então, como o VersionsPanel da Bíblia, olha uma vez por segundo, e só enquanto a janela está
 // aberta (setActive). O texto só muda (changed) quando muda de fato.
 class OnAirWatch : public QObject

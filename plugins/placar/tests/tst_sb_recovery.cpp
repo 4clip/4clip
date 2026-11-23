@@ -5,7 +5,6 @@
 #include "PlacarTexts.h"
 #include "RecoveryStore.h"
 
-#include <QDir>
 #include <QTest>
 
 using namespace take;
@@ -20,7 +19,7 @@ constexpr qint64 ThreeHours = 3LL * 60 * 60 * Second;
 
 QString recoveryPath(const HubFixture &f)
 {
-    return QDir(f.host.storagePath()).filePath(MatchHub::RecoveryFile);
+    return f.recoveryPath();
 }
 
 // O mesmo jogo, mais adiantado: `homePoints` e a revisão `revision`.
@@ -38,7 +37,7 @@ QVariantMap advanced(QVariantMap game, int homePoints, qint64 revision)
 void restartWithRecovery(HubFixture &f, const QVariantMap &game, qint64 savedAt)
 {
     RecoveryStore(recoveryPath(f)).save(game, savedAt);
-    f.hub = std::make_unique<MatchHub>(&f.host, f.host.storagePath() + QStringLiteral("/frames"), f.clock());
+    f.restart();
 }
 
 QString kindOf(const HubFixture &f)
@@ -127,6 +126,20 @@ private slots:
         QVERIFY(!f.hub->hasResumeNotice());
     }
 
+    // Antes o mais novo continuava no recovery.json e o aviso voltava a cada abertura do preset.
+    void keepingThePresetGameIsRemembered()
+    {
+        HubFixture f;
+        const QVariantMap preset = savedGame(1, 3);
+        restartWithRecovery(f, advanced(preset, 4, 5), SampleWallMs);
+        f.addInput(1, {{QStringLiteral("game"), preset}});
+        QVERIFY(f.hub->resolveResume(MatchHub::ResumeChoice::Secondary));
+        f.restart(); // o Take aberto de novo, sem mexer no placar
+        f.hub->syncInputs();
+        QVERIFY(!f.hub->hasResumeNotice());
+        QCOMPARE(f.points(Side::Home), 1);
+    }
+
     void runningClockComesBackPausedWithTheQuestion()
     {
         HubFixture f;
@@ -179,6 +192,9 @@ private slots:
         f.wall = SampleWallMs + StoppedMs;
         f.addInput(1, {{QStringLiteral("game"), saved}});
         QCOMPARE(kindOf(f), QStringLiteral("running"));
+        // Antes o botão dizia "Somar (+3:05)" e o relógio regressivo descia.
+        QCOMPARE(f.hub->resumeNotice().value(QStringLiteral("secondary")).toString(),
+                 QStringLiteral("Descontar o tempo parado (−3:05)"));
         QVERIFY(f.hub->resolveResume(MatchHub::ResumeChoice::Secondary));
         QCOMPARE(ClockText::of(f.hub->match().clockDisplayMs(f.now)), QStringLiteral("15:55"));
     }

@@ -44,6 +44,7 @@ public:
     void setDraftFrame(int draft, const QString &file) override { draftFrames.append({draft, file}); }
     void setInputStatus(InputId input, const QString &status) override { statuses.insert(input, status); }
     QList<InputId> inputsOnAir() const override { return onAir; }
+    QList<InputId> inputsLive() const override { return live; }
     bool publishEvent(const QString &name, const QVariantMap &data) override
     {
         events.append({name, data});
@@ -79,6 +80,7 @@ public:
     QList<QPair<int, QString>> draftFrames; // setDraftFrame, em ordem
     QHash<InputId, QString> statuses;
     QList<InputId> onAir;
+    QList<InputId> live; // program e overlays (sem o preview)
     QList<QPair<QString, QVariantMap>> events; // publishEvent, em ordem
     QHash<QString, QVariantMap> states;        // publishState, o último de cada chave
 };

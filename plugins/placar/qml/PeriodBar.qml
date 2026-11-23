@@ -4,7 +4,7 @@ import TakeUi
 
 // O período do jogo (aba e janela Placar): rótulo atual com ‹ e ›; na aba também o "Ir para"
 // com todos os períodos, prorrogação e pênaltis inclusos (só entram por aqui). O que cada botão
-// pode fazer é do controlador: a tela só desliga ‹ no primeiro período e › no "Fim de jogo".
+// pode fazer é do controlador (canGoBack, canGoNext): a tela só lê.
 ColumnLayout {
     id: root
 
@@ -25,7 +25,7 @@ ColumnLayout {
             implicitHeight: root.buttonSize
             leftPadding: 0
             rightPadding: 0
-            enabled: root.controller.periodIndex > 0
+            enabled: root.controller.canGoBack
             text: "‹"
             textSize: 18
             Accessible.name: qsTr("Período anterior")
@@ -62,7 +62,7 @@ ColumnLayout {
             implicitHeight: root.buttonSize
             leftPadding: 0
             rightPadding: 0
-            enabled: root.controller.periodKind !== "end"
+            enabled: root.controller.canGoNext
             text: "›"
             textSize: 18
             Accessible.name: qsTr("Próximo período")

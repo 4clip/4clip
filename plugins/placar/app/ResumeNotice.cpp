@@ -41,6 +41,15 @@ QVariantMap newerMap(const ResumeOffer &offer)
         PlacarTexts::translated(QT_TRANSLATE_NOOP("Placar", "Usar o mais novo")), PlacarTexts::translated(QT_TRANSLATE_NOOP("Placar", "Manter o do preset")));
 }
 
+// O botão diz o que acontece: o progressivo soma (+3:05), o regressivo desconta (−3:05).
+QString catchUpLabel(const ResumeOffer &offer)
+{
+    const QString stopped = ClockText::of(offer.stoppedMs);
+    if (offer.direction == ClockDirection::Down)
+        return PlacarTexts::translated(QT_TRANSLATE_NOOP("Placar", "Descontar o tempo parado (−%1)")).arg(stopped);
+    return PlacarTexts::translated(QT_TRANSLATE_NOOP("Placar", "Somar o tempo parado (+%1)")).arg(stopped);
+}
+
 QVariantMap runningMap(const ResumeOffer &offer)
 {
     return noticeMap(
@@ -48,7 +57,7 @@ QVariantMap runningMap(const ResumeOffer &offer)
         PlacarTexts::translated(QT_TRANSLATE_NOOP("Placar", "O relógio estava correndo quando o placar foi salvo, às %1. Ele voltou parado."))
             .arg(PlacarTexts::timeOfDay(offer.clock.savedAtMs)),
         PlacarTexts::translated(QT_TRANSLATE_NOOP("Placar", "Continuar de %1")).arg(ClockText::of(offer.clock.ms)),
-        PlacarTexts::translated(QT_TRANSLATE_NOOP("Placar", "Somar o tempo parado (+%1)")).arg(ClockText::of(offer.stoppedMs)));
+        catchUpLabel(offer));
 }
 
 } // namespace
@@ -76,12 +85,13 @@ ResumeOffer runningClock(const QVariantMap &game, qint64 wallNowMs)
     offer.kind = ResumeOffer::Kind::Running;
     offer.clock = clock;
     offer.stoppedMs = stopped;
+    offer.direction = GameSetup::fromMap(game.value(QStringLiteral("setup")).toMap()).direction;
     return offer;
 }
 
-qint64 catchUpMs(const ResumeOffer &offer, const Match &match)
+qint64 catchUpMs(const ResumeOffer &offer)
 {
-    return match.setup().direction == ClockDirection::Down ? -offer.stoppedMs : offer.stoppedMs;
+    return offer.direction == ClockDirection::Down ? -offer.stoppedMs : offer.stoppedMs;
 }
 
 QVariantMap toMap(const ResumeOffer &offer)

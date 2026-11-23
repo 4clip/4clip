@@ -4,8 +4,7 @@
 #include "PlacarTexts.h"
 #include "PluginHost.h"
 #include "ScoreboardState.h"
-
-#include <QDir>
+#include "TargetInput.h"
 
 #include <utility>
 
@@ -22,40 +21,51 @@ QString uidOf(const QVariantMap &game)
 
 } // namespace
 
-MatchHub::MatchHub(plugin::PluginHost *host, const QString &framesDir, ClockSource clock, QObject *parent)
+MatchHub::MatchHub(plugin::PluginHost *host, Parts parts, ClockSource clock, QObject *parent)
     : QObject(parent)
     , m_host(host)
     , m_editor(std::move(clock))
-    , m_output(host, framesDir)
+    , m_output(std::move(parts.output))
+    , m_resume(std::move(parts.resume))
     , m_events(host)
-    , m_recovery(QDir(host->storagePath()).filePath(RecoveryFile))
 {
-    Q_ASSERT(m_host);
+    Q_ASSERT(m_host && m_output && m_resume);
     connect(&m_ticker, &ClockTicker::ticked, this, &MatchHub::tick);
+    connect(m_resume.get(), &ResumeFlow::noticeChanged, this, &MatchHub::resumeNoticeChanged);
 }
 
+MatchHub::~MatchHub() = default;
+
+// Com a hora do sistema do instante em que o relógio foi lido (a página conta a partir dela).
 ScoreboardView MatchHub::view() const
 {
-    return PlacarTexts::viewOf(m_editor.match(), m_editor.nowMs());
+    ScoreboardView now = PlacarTexts::viewOf(m_editor.match(), m_editor.nowMs());
+    now.clockAtMs = m_editor.wallMs();
+    return now;
 }
 
 InputId MatchHub::targetOf(InputId input) const
 {
-    if (input != NoInput)
-        return contains(input) ? input : NoInput;
-    for (InputId onAir : m_host->inputsOnAir()) {
-        if (contains(onAir))
-            return onAir;
-    }
-    return m_bindings.first();
+    return plugincommon::targetInput(input, m_host->inputsOnAir(), m_bindings.order());
+}
+
+QVariantMap MatchHub::looks() const
+{
+    QVariantMap map;
+    for (InputId input : m_bindings.order())
+        map.insert(QString::number(input), m_bindings.lookOf(input).toMap());
+    return map;
 }
 
 // O jogo vem do input com a maior revisão; o que o "Adicionar input" pediu só vale quando o
 // preset ainda não tem jogo. Abrir o preset não é mudança: sem revisão nova, sem evento.
 void MatchHub::syncInputs()
 {
+    const QVariantMap looksBefore = looks();
     for (InputId gone : m_bindings.reset(m_host->inputs()))
-        m_output.forget(gone);
+        m_output->forget(gone);
+    if (looks() != looksBefore)
+        emit looksChanged();
     if (m_bindings.isEmpty()) {
         release();
         return;
@@ -99,8 +109,8 @@ void MatchHub::setLook(InputId input, const ScoreboardLook &look)
     m_bindings.setLook(input, look);
     m_host->setInputState(input, m_bindings.binding(input).toState(m_gameMap));
     if (m_hasMatch)
-        m_output.show(input, view(), look);
-    emit changed();
+        m_output->show(input, view(), look);
+    emit looksChanged();
 }
 
 void MatchHub::tick()
@@ -116,7 +126,7 @@ void MatchHub::tick()
     m_shownSecond = shownSecond();
     const ScoreboardView now = view();
     for (InputId input : m_bindings.order())
-        m_output.tick(input, now, m_bindings.lookOf(input));
+        m_output->tick(input, now, m_bindings.lookOf(input));
     emit clockTicked();
 }
 
@@ -128,25 +138,18 @@ void MatchHub::retranslate()
     redrawAll(now);
     publishState(now);
     emit changed();
-    if (hasResumeNotice())
-        emit resumeNoticeChanged(); // os textos do aviso no idioma novo
+    m_resume->retranslate(); // os textos do aviso no idioma novo
 }
 
 bool MatchHub::resolveResume(ResumeChoice choice)
 {
-    const ResumeOffer offer = m_offer;
-    const bool primary = choice == ResumeChoice::Primary;
-    switch (offer.kind) {
-    case ResumeOffer::Kind::None: return false;
-    case ResumeOffer::Kind::Newer:
-        if (primary)
-            return useNewer(offer);
-        setOffer(ResumeNotice::runningClock(m_gameMap, m_editor.wallMs())); // o do preset, ainda sem commit
-        return true;
-    case ResumeOffer::Kind::Running:
-        if (!primary)
-            return addStoppedTime(offer);
-        setOffer({}); // continua do tempo gravado, parado
+    const ResumeFlow::Step step = m_resume->resolve(choice, m_gameMap, m_editor.wallMs());
+    switch (step.kind) {
+    case ResumeFlow::Step::Kind::None: return false;
+    case ResumeFlow::Step::Kind::Done: return true;
+    case ResumeFlow::Step::Kind::UseGame: useGame(step.game); return true;
+    case ResumeFlow::Step::Kind::AdjustClock:
+        edit([&](MatchEditor &editor) { return editor.adjustClock(step.clockDeltaMs); });
         return true;
     }
     return false;
@@ -165,7 +168,7 @@ void MatchHub::loadGame()
         m_editor.load(Match::fromMap(saved));
         m_gameMap = saved;
         m_hasMatch = true;
-        setOffer(ResumeNotice::onOpen(saved, m_recovery.find(uidOf(saved)), m_editor.wallMs()));
+        m_resume->open(saved, m_editor.wallMs());
         return;
     }
     const std::optional<DraftGame> draft = m_bindings.firstDraft();
@@ -180,7 +183,7 @@ void MatchHub::startGame(const Match &game)
     m_editor.setRevision(1);
     m_gameMap = m_editor.match().toMap(m_editor.nowMs(), m_editor.wallMs());
     m_hasMatch = true;
-    setOffer({});
+    m_resume->clear();
 }
 
 // Sem input Placar: solta o jogo e para o tique (o que foi feito ficou nos inputs que saíram).
@@ -191,7 +194,7 @@ void MatchHub::release()
     m_editor.load(Match());
     m_shownSecond = -1;
     m_ticker.stop();
-    setOffer({});
+    m_resume->clear();
     m_host->publishState(ScoreboardState::Key, {});
     emit changed();
 }
@@ -203,8 +206,7 @@ void MatchHub::commit(Change change)
     m_editor.setRevision(m_editor.match().revision() + 1);
     m_gameMap = m_editor.match().toMap(m_editor.nowMs(), m_editor.wallMs());
     saveStates();
-    m_recovery.save(m_gameMap, m_editor.wallMs());
-    setOffer({}); // mexer no jogo responde ao aviso de retomada
+    m_resume->record(m_gameMap, m_editor.wallMs()); // mexer no jogo responde ao aviso de retomada
     const ScoreboardView now = view();
     redrawAll(now);
     publishState(now);
@@ -225,7 +227,7 @@ void MatchHub::redrawAll(const ScoreboardView &scoreboard)
 {
     const QString status = PlacarTexts::status(scoreboard);
     for (InputId input : m_bindings.order()) {
-        m_output.show(input, scoreboard, m_bindings.lookOf(input));
+        m_output->show(input, scoreboard, m_bindings.lookOf(input));
         m_host->setInputStatus(input, status);
     }
     m_shownSecond = shownSecond();
@@ -250,31 +252,13 @@ qint64 MatchHub::shownSecond() const
     return m_editor.match().clockDisplayMs(m_editor.nowMs()) / SecondMs;
 }
 
-void MatchHub::setOffer(const ResumeOffer &offer)
-{
-    const bool had = hasResumeNotice();
-    m_offer = offer;
-    if (had || hasResumeNotice())
-        emit resumeNoticeChanged();
-}
-
 // O jogo do recovery.json no lugar do do preset: commit com a revisão dele + 1 (vai a todos os
 // inputs e ao preset), depois a pergunta do relógio, se ele corria quando foi gravado.
-bool MatchHub::useNewer(const ResumeOffer &offer)
+void MatchHub::useGame(const QVariantMap &game)
 {
-    m_editor.load(Match::fromMap(offer.newer));
+    m_editor.load(Match::fromMap(game));
     commit(Change::Resume);
-    setOffer(ResumeNotice::runningClock(offer.newer, m_editor.wallMs()));
-    return true;
-}
-
-// Soma ao relógio (parado) o tempo entre a gravação e agora; o Desfazer volta.
-bool MatchHub::addStoppedTime(const ResumeOffer &offer)
-{
-    setOffer({});
-    const qint64 delta = ResumeNotice::catchUpMs(offer, m_editor.match());
-    edit([&](MatchEditor &editor) { return editor.adjustClock(delta); });
-    return true;
+    m_resume->askAboutClock(game, m_editor.wallMs());
 }
 
 } // namespace take::placar

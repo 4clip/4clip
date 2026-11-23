@@ -6,6 +6,8 @@
 
 #include <QUuid>
 
+#include <limits>
+
 namespace take::placar {
 
 Match::Match(GameSetup setup, Teams teams)
@@ -20,12 +22,15 @@ bool Match::addPoints(Side side, int delta)
 {
     if (delta == 0 || isOver())
         return false;
-    return setPoints(side, pointsOf(side) + delta);
+    const qint64 value = qint64(pointsOf(side)) + delta; // sem estouro de int com delta enorme
+    if (value < 0 || value > MaxPoints)
+        return false;
+    return setPoints(side, int(value));
 }
 
 bool Match::setPoints(Side side, int value)
 {
-    if (isOver() || value < 0)
+    if (isOver() || value < 0 || value > MaxPoints)
         return false;
     int &points = pointsOf(side);
     if (points == value)
@@ -56,6 +61,22 @@ bool Match::previousPeriod()
         return false;
     enterPeriod(previous);
     return true;
+}
+
+bool Match::canGoNext() const
+{
+    if (isOver())
+        return false;
+    if (m_rules.usesSets)
+        return m_scores.at(0).points != m_scores.at(1).points;
+    return MatchPeriods::next(m_rules.periods, m_periodIndex) >= 0;
+}
+
+bool Match::canGoBack() const
+{
+    if (m_rules.usesSets)
+        return !m_setScores.isEmpty();
+    return MatchPeriods::previous(m_rules.periods, m_periodIndex) >= 0;
 }
 
 bool Match::goToPeriod(int index)
@@ -94,10 +115,10 @@ bool Match::setClock(qint64 displayedMs, qint64 nowMs)
     if (!periodHasClock() || displayedMs < 0)
         return false;
     const Period current = period();
-    const qint64 elapsed = m_setup.direction == ClockDirection::Down
-        ? qBound<qint64>(0, current.lengthMs - displayedMs, current.lengthMs)
-        : qMax<qint64>(0, displayedMs - current.startMs);
-    m_clock.set(elapsed, nowMs);
+    const bool down = m_setup.direction == ClockDirection::Down;
+    if (down ? displayedMs > current.lengthMs : displayedMs < current.startMs)
+        return false;
+    m_clock.set(down ? current.lengthMs - displayedMs : displayedMs - current.startMs, nowMs);
     return true;
 }
 
@@ -105,7 +126,12 @@ bool Match::adjustClock(qint64 deltaMs, qint64 nowMs)
 {
     if (!periodHasClock() || deltaMs == 0)
         return false;
-    return setClock(qMax<qint64>(0, clockDisplayMs(nowMs) + deltaMs), nowMs);
+    // Os ajustes param nos limites do período (0:00 e o começo dele, ou a duração no regressivo).
+    const Period current = period();
+    const bool down = m_setup.direction == ClockDirection::Down;
+    const qint64 low = down ? 0 : current.startMs;
+    const qint64 high = down ? current.lengthMs : std::numeric_limits<qint64>::max();
+    return setClock(qBound<qint64>(low, clockDisplayMs(nowMs) + deltaMs, high), nowMs);
 }
 
 bool Match::addAddedMinutes(int delta)
@@ -131,11 +157,15 @@ bool Match::setTeam(Side side, const Team &team)
     return true;
 }
 
-void Match::changeSetup(const GameSetup &setup)
+bool Match::changeSetup(const GameSetup &setup)
 {
-    m_setup = setup.normalized();
+    const GameSetup chosen = setup.normalized();
+    if (chosen == m_setup)
+        return false;
+    m_setup = chosen;
     m_rules = SportRules::of(m_setup);
     reset();
+    return true;
 }
 
 void Match::reset()

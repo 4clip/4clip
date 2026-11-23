@@ -31,8 +31,15 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 | 9 | Nome do plugin **traduzido** ("Placar" / "Scoreboard") | Não é marca, ao contrário de "Meu Hinário". |
 | 10 | Cartão com **Casa +1, relógio, Visitante +1 e Abrir** | −1 só na aba, na janela e por atalho (cartão pequeno, menos erro). |
 | 11 | Evento no grupo **"Inputs"** dos webhooks | Não é coisa da igreja. |
-| 12 | Saída pela biblioteca comum (`PanelServer`, `FrameWriter` de `plugins/common`) | O desenho previa `PageServer`/`FrameFiles` próprios; a biblioteca comum já existia e ganhou prefixo de caminho (`/sb/`), sem código duplicado. |
+| 12 | Saída pela biblioteca comum (`PanelServer`, `FrameFiles` de `plugins/common`) | O desenho previa `PageServer`/`FrameFiles` próprios; a biblioteca comum já existia e ganhou prefixo de caminho (`/sb/`) e o `FrameFiles` (só gravar PNG; o `FrameWriter` das letras o usa), sem código duplicado. |
 | 13 | Vaga de plugin leva também o **detalhe** do cartão ("Placar · Placar") | O substituto é um título ("Título"); sem trocar o detalhe, o cartão do input de plugin diria "Título". |
+| 14 | "No ar agora" da janela usa o novo `PluginHost::inputsLive` (program e overlays) | O desenho (5.5) diz program ou overlay; o `inputsOnAir` inclui o preview, e o vermelho de "no ar" não pode aparecer com o placar fora da transmissão. Plugins em processo separado ainda recebem a lista vazia (a ponte não mudou). |
+| 15 | Pontos de 0 a 9999 (`Match::MaxPoints`) | É o que o preset lê de volta; acima disso o comando é recusado, em vez de ir ao ar e voltar 0 ao reabrir. |
+| 16 | "Ajustar para" fora do período é recusado | No progressivo acumulado, um tempo antes do começo do período (40:00 no 2º tempo) e, no regressivo, acima da duração, mostram o aviso de valor inválido em vez de virar outro tempo em silêncio. |
+| 17 | Escolher de novo o mesmo esporte, tempo ou contagem não muda nada | Não pede confirmação, não zera o jogo, não grava Desfazer nem publica evento. |
+| 18 | "Manter o do preset" grava o jogo do preset no `recovery.json` | O aviso de placar mais novo não volta a cada abertura do preset. |
+| 19 | No regressivo, o aviso diz "Descontar o tempo parado (−3:05)" | O relógio desce: "Somar (+…)" dizia o contrário. |
+| 20 | `scoreboard.changed` entra nos eventos esperados do Take (`WebhookEvents`, grupo Inputs) | Com o Placar desligado ele aparece desligado com o motivo, como `hymn.changed` e `bible.changed`, e a documentação dos webhooks passa a valer. |
 
 ## Modelo do jogo (`domain/`, `placar_domain`)
 
@@ -51,11 +58,14 @@ Só QtCore/QtGui, sem nada do Take; namespace `take::placar`.
 | Basquete | 1º e 2º quarto, Intervalo, 3º e 4º quarto (10 min) | regressivo, para em 0:00 | +1, +2, +3 | Prorrogação 1 a 3 (5 min) |
 | Outro | 1º a Nº período (20 min) | à escolha | +1 | — |
 
-- `Match`: pontos (nunca negativos; nos pênaltis vão para `shootout`), períodos (trocar pausa o
+- `Match`: pontos (de 0 a 9999; nos pênaltis vão para `shootout`), períodos (trocar pausa o
   relógio, leva ao começo do período novo e zera acréscimos; `nextPeriod` segue só a sequência
   regular até "Fim de jogo"; vôlei fecha o set dando-o a quem tem mais pontos, empate recusa),
   relógio (`MatchClock`, sem tempo próprio: quem chama passa `nowMs`), acréscimos (0–30, só
-  progressivo) e zerar (mantém os times). `MatchPeriods` separa a navegação de períodos.
+  progressivo) e zerar (mantém os times). `MatchPeriods` separa a navegação de períodos. O que a
+  tela pode fazer agora também vem dele (`canChangePoints`, `canRemovePoint`, `canGoNext`,
+  `canGoBack`), e os campos e limites do formulário vêm de `GameSetup` (`fieldsFor`, `ShortBestOf`,
+  `LongBestOf`, minutos e períodos): o QML não repete regra.
 - `MatchHistory`: até 20 fotos para o Desfazer. Iniciar e pausar não gravam; desfazer um ponto não
   mexe no relógio que corre; desfazer período, zerar ou ajuste volta o relógio pausado.
 - `MatchMap`: jogo ↔ `QVariantMap` com `version`; valor fora dos limites (preset editado à mão)
@@ -72,10 +82,12 @@ Só QtCore/QtGui, sem nada do Take; namespace `take::placar`.
 
 1. **Motor com obs-browser:** `resources/scoreboard.html` servida pelo `PanelServer` comum em
    `http://127.0.0.1:<porta>/sb/<token>`, 1920×1080 transparente. O estado vai por WebSocket só
-   quando algo muda; a mensagem leva `clockMs` e `running`, e a página ancora o relógio em
-   `performance.now()` e troca o texto uma vez por segundo (sem animação contínua: o CEF só
-   repinta quando muda). Regressivo para em 0:00 na página e no hub (`settle`).
-2. **Sempre**, o quadro PNG (`FrameWriter` + `ScoreboardPainter`) a cada mudança: é a imagem do
+   quando algo muda; a mensagem leva `clock.ms`, `clock.at` (a hora do sistema em que `ms` vale)
+   e `running`, e a página ancora o relógio em `performance.now()` menos o que passou desde
+   `at` (página recarregada ou reconectada recebe o último estado de novo e continua certa) e
+   troca o texto uma vez por segundo (sem animação contínua: o CEF só repinta quando muda).
+   Regressivo para em 0:00 na página e no hub (`settle`).
+2. **Sempre**, o quadro PNG (`FrameFiles` + `ScoreboardPainter`) a cada mudança: é a imagem do
    motor simulado, de um motor sem obs-browser e a que fica se o plugin for desligado. Sem
    página e com o relógio correndo, um PNG novo por segundo (`ClockTicker`, 250 ms, só avisa a
    virada do segundo), com compressão baixa.
@@ -88,16 +100,20 @@ Só QtCore/QtGui, sem nada do Take; namespace `take::placar`.
 - **Aba "Placar"** (`ScoreboardTab.qml`): aviso de retomada, pontos, relógio (Iniciar/Pausar,
   ±1 s, ±1 min, "Ajustar para", acréscimos), período (‹ ›, "Ir para", Desfazer, Zerar jogo…),
   times (nome, sigla até 4 letras, cor), esporte e tempo (trocar com o jogo começado pede
-  confirmação: zera o jogo), visual deste input e "Abrir janela Placar".
+  confirmação, "Mudar o esporte ou o tempo zera o jogo. Continuar?"; escolher o mesmo não faz
+  nada), visual deste input e "Abrir janela Placar".
 - **Janela Placar** (`ScoreboardWindow.qml`, 1120×700, mínimo 860×520, não modal): dois painéis
   grandes de time, relógio e período no centro, rodapé com Desfazer, Zerar jogo, "No ar agora"
-  (`OnAirWatch`, uma vez por segundo só com a janela aberta) e a dica dos atalhos. Esc fecha.
+  (`OnAirWatch`, program e overlays, uma vez por segundo só com a janela aberta) e a dica dos
+  atalhos. Esc fecha. Na largura mínima os times encolhem até 200 px e o centro fica com 380 px.
 - **Ações** (`app/PlacarActions.h`, rótulo "Placar › %1", todas `remote` menos `openWindow`):
   `placar.homePlus`, `.awayPlus`, `.homeMinus`, `.awayMinus`, `.homePlus2`, `.homePlus3`,
   `.awayPlus2`, `.awayPlus3`, `.clockToggle`, `.clockStart`, `.clockPause`, `.nextPeriod`,
   `.previousPeriod`, `.addedPlus`, `.addedMinus`, `.undo`, `.reset`, `.openWindow`; só pela API,
   com parâmetros: `.setScore` (`team`, `value`), `.setClock` (`value` "32:10" ou segundos),
-  `.setPeriod` (`value`, 1 = primeiro) e `.setAdded` (`value`). Ver [API.md](../API.md).
+  `.setPeriod` (`value`, 1 = primeiro) e `.setAdded` (`value`). Ver [API.md](../API.md). Todas as
+  do jogo (rótulo, ícone, parâmetros e operação) estão numa tabela só, `MatchCommands::all()`; o
+  input em que agem é o do `plugincommon::targetInput` (o pedido, o Placar no ar ou o primeiro).
 - **API:** `state.scoreboard` (`publishState`, nunca por segundo) e o evento `scoreboard.changed`
   (pontos, período, times, zerar, desfazer; nunca no tique nem ao abrir o preset).
 - Sem página em Configurações nesta etapa.
@@ -112,7 +128,10 @@ Cada input guarda (`setInputState`, `InputBinding`) `{version, match, layout, co
 O preset só vai ao arquivo ao salvar (o automático é a cada 5 min), então o `RecoveryStore` grava
 `recovery.json` na pasta do plugin a cada mudança (até 10 jogos). Ao abrir o preset, o
 `ResumeNotice` oferece "Usar o mais novo" quando o arquivo local tem revisão maior, e, se o
-relógio corria (gravação com menos de 3 h), "Continuar de %1" ou "Somar o tempo parado (+%1)".
+relógio corria (gravação com menos de 3 h), "Continuar de %1" ou "Somar o tempo parado (+%1)"
+(no regressivo, "Descontar o tempo parado (−%1)"). "Manter o do preset" grava o jogo do preset no
+`recovery.json`, e o aviso não volta. Quem junta isso é o `ResumeFlow`: o `MatchHub` recebe ele e
+a saída (`ScoreboardOutput`) prontos do `PlacarPlugin` e só aplica o passo que ele devolve.
 
 ## Modelo "Evento esportivo"
 
@@ -135,13 +154,14 @@ plugins/placar/
   domain/        placar_domain e os testes tst_sb_rules, _clock, _match, _volley, _history, _map,
                  _clocktext, _painter, _message
   app/           PlacarPlugin (manifesto, tipo, ações, janela), MatchHub (jogo do preset, vínculos,
-                 commit), MatchEditor (operações + Desfazer), MatchCommands (ação → operação),
+                 commit), MatchEditor (operações + Desfazer), MatchCommands (tabela das ações),
                  InputBinding, ScoreboardOutput, ScoreboardState, ScoreboardEvents, ClockTicker,
-                 ClockSource, RecoveryStore, ResumeNotice, OnAirWatch, ScoreboardDraftPreview,
+                 ClockSource, ResumeFlow, RecoveryStore, ResumeNotice, OnAirWatch, ScoreboardDraftPreview,
                  ScoreboardController (o `controller` do QML), ControllerMaps, PlacarTexts, PeriodTexts
   qml/           módulo TakePlacar: ScoreboardForm, ScoreboardTab, ScoreboardWindow e as peças
   resources/     scoreboard.html (HTML, CSS e JS no mesmo arquivo, sem rede)
-  tests/         tst_sb_plugin, _hub, _commands, _output, _pageserver, _events, _recovery, _draft
+  tests/         tst_sb_plugin, _hub, _commands, _output, _pageserver, _events, _recovery, _draft,
+                 _template (os ids do plugin que o modelo "Evento esportivo" cita em texto)
 ```
 
 Contexto de tradução de todo o plugin: `"Placar"`. Registrado em `src/main.cpp` com

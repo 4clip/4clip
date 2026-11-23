@@ -116,6 +116,31 @@ private slots:
         QTest::qWait(100);
         QCOMPARE(messages.size(), 1); // o relógio corre dentro da página
     }
+
+    // A página recarregada (ou que reconecta) recebe o último estado de novo: com `clock.at` ela
+    // soma o que passou desde a medida. Antes contava do instante da chegada e ficava atrasada.
+    void reconnectedPageCanRebuildTheRunningClock()
+    {
+        HubFixture f;
+        QUrl url = pageOf(f);
+        QVERIFY(f.run(Actions::ClockToggle));
+        constexpr qint64 Later = 20 * 60 * 1000; // 20 minutos depois, sem commit no meio
+        f.now += Later;
+        f.wall += Later;
+        f.hub->tick();
+        url.setScheme(QStringLiteral("ws"));
+        url.setPath(url.path() + QStringLiteral("/ws"));
+        QWebSocket socket;
+        QSignalSpy messages(&socket, &QWebSocket::textMessageReceived);
+        socket.open(url);
+        QTRY_COMPARE(messages.size(), 1);
+        const QJsonObject clock = parse(messages.at(0).at(0)).value(QStringLiteral("clock")).toObject();
+        QVERIFY(clock.value(QStringLiteral("running")).toBool());
+        const qint64 measuredAt = clock.value(QStringLiteral("at")).toInteger();
+        QVERIFY(measuredAt > 0);
+        const qint64 rebuilt = clock.value(QStringLiteral("ms")).toInteger() + (f.wall - measuredAt);
+        QCOMPARE(rebuilt, f.hub->match().clockDisplayMs(f.now));
+    }
 };
 
 QTEST_MAIN(PageServerTest)

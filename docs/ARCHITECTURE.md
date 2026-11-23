@@ -1833,7 +1833,9 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   `SearchText::normalize` da busca local. `takeplugin_common` (liga o render, `take_plugin_api`,
   QtNetwork e QtWebSockets): transporte HTTP (`ApiTransport`, `NetworkTransport`, com cabeçalhos
   da resposta e o produto no User-Agent), `JsonFile` atômico, saída da tela do input
-  (`FrameWriter`, `PanelServer`, `SlideOutput`) e o `panel.html` como recurso
+  (`FrameFiles` grava os PNG, `FrameWriter` desenha letras e grava com ele, `PanelServer`,
+  `SlideOutput`), o input em que uma ação age (`targetInput`: o pedido, o do plugin no ar ou o
+  primeiro da grade; Placar e Bíblia) e o `panel.html` como recurso
   `:/plugincommon/panel.html`; log em `take.plugin.common`. `takeplugin_testsupport` (INTERFACE)
   traz `FakeTransport` e `FakeHost` aos testes dos plugins. O Meu Hinário usa esses tipos por
   declarações `using` (`PanelAliases.h`, `TransportAliases.h`, `OutputAliases.h`). Testes
@@ -1881,18 +1883,24 @@ Desenho e estado em [plugins/PLACAR.md](plugins/PLACAR.md). Em resumo:
   só QtCore/QtGui: esportes e regras, partida, relógio, Desfazer, serialização e desenho em
   `QImage`), `app/` e `qml/` (`placar_plugin`, módulo QML `TakePlacar`, ligado ao `take` com
   `placar_pluginplugin`) e `resources/scoreboard.html`. Só depende de `take_plugin_api` e de
-  `plugins/common` (`PanelServer` com o caminho `/sb/`, `FrameWriter`).
+  `plugins/common` (`PanelServer` com o caminho `/sb/`, `FrameFiles`, `targetInput`).
 - Tipo de input "Placar" (`scoreboard`): **um jogo por preset**, mostrado por todos os inputs
   Placar (cada um com o seu visual: barra no topo ou tela cheia). O jogo é repetido no estado de
   cada input; vale o de maior `revision`. O `MatchHub` é o núcleo: a cada mudança grava o estado
   nos inputs, redesenha (página e PNG), atualiza o cartão, publica `state.scoreboard`, o evento
-  `scoreboard.changed` (pontos, período, times, zerar, desfazer) e o `recovery.json` local.
-- Relógio dentro da página (`performance.now()`), sem mensagem por segundo; sem obs-browser, um
-  PNG por segundo só com o relógio correndo (`ClockTicker`).
+  `scoreboard.changed` (pontos, período, times, zerar, desfazer) e o `recovery.json` local. A
+  saída (`ScoreboardOutput`) e a retomada (`ResumeFlow`) chegam prontas pelo construtor
+  (`MatchHub::Parts`, montadas pelo `PlacarPlugin`).
+- Relógio dentro da página (`performance.now()`, ancorado na hora do sistema `clock.at` em que o
+  tempo foi medido), sem mensagem por segundo; sem obs-browser, um PNG por segundo só com o
+  relógio correndo (`ClockTicker`).
+- "No ar agora" da janela Placar: `PluginHost::inputsLive` (program e overlays, sem o preview;
+  `AppController::inputsLive`, também usado na troca de versão dos plugins instalados).
 - Ações `placar.*` em atalhos, gatilhos e na API (`PluginAction`), todas `remote` menos
   `placar.openWindow`; nenhuma é `next`/`previous` (as setas não mexem no placar).
 - Ao abrir um preset, o relógio volta pausado e o `ResumeNotice` oferece o placar mais novo
-  gravado neste computador ou continuar/somar o tempo parado.
+  gravado neste computador ou continuar/pôr o tempo parado (somar no progressivo, descontar no
+  regressivo).
 - O modelo "Evento esportivo" traz o placar por vaga de plugin (ver "Presets: modelos por tipo de
   evento").
 

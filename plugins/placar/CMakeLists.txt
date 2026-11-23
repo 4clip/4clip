@@ -59,6 +59,8 @@ qt_add_qml_module(placar_plugin
         app/PlacarTexts.h
         app/RecoveryStore.cpp
         app/RecoveryStore.h
+        app/ResumeFlow.cpp
+        app/ResumeFlow.h
         app/ResumeNotice.cpp
         app/ResumeNotice.h
         app/ScoreboardController.cpp

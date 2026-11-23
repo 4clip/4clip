@@ -5,6 +5,7 @@
 #   net/       transporte HTTP (ApiTransport, NetworkTransport)
 #   storage/   arquivo JSON gravado de forma atômica
 #   output/    saída da tela do input: PNG, servidor local e panel.html
+#   input/     regras comuns sobre os inputs do plugin (em qual input uma ação age)
 #   resources/ panel.html do Meu Hinário (cópia versionada, MIT; ver docs/plugins/MEU-HINARIO.md)
 # Só depende do contrato de plugins (take_plugin_api), nunca do resto do Take.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Network WebSockets)
@@ -39,6 +40,8 @@ add_library(takeplugin_common STATIC
     net/NetworkTransport.h net/NetworkTransport.cpp
     net/MeuHinarioServer.h
     storage/JsonFile.h storage/JsonFile.cpp
+    input/TargetInput.h input/TargetInput.cpp
+    output/FrameFiles.h output/FrameFiles.cpp
     output/FrameWriter.h output/FrameWriter.cpp
     output/PanelServer.h output/PanelServer.cpp
     output/SlideOutput.h output/SlideOutput.cpp
@@ -49,6 +52,7 @@ target_include_directories(takeplugin_common PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/net
     ${CMAKE_CURRENT_SOURCE_DIR}/storage
     ${CMAKE_CURRENT_SOURCE_DIR}/output
+    ${CMAKE_CURRENT_SOURCE_DIR}/input
 )
 target_link_libraries(takeplugin_common PUBLIC takeplugin_render take_plugin_api Qt6::Network Qt6::WebSockets)
 target_compile_features(takeplugin_common PUBLIC cxx_std_20)

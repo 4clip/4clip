@@ -13,6 +13,11 @@ Window {
     required property var controller
     property var hostWindow
     readonly property var sport: controller.sportOptions.find(option => option.key === controller.sport) || ({})
+    // Na largura mínima (860), os times encolhem até padMinimumWidth e o centro (relógio, ajustes
+    // e acréscimos) nunca fica menor que centerMinimumWidth: nada passa por cima de nada.
+    readonly property int padWidth: 330
+    readonly property int padMinimumWidth: 200
+    readonly property int centerMinimumWidth: 380
 
     transientParent: hostWindow
     title: qsTr("Placar")
@@ -75,7 +80,10 @@ Window {
                 spacing: 16
 
                 TeamScorePad {
-                    Layout.preferredWidth: 330
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: window.padWidth
+                    Layout.minimumWidth: window.padMinimumWidth
+                    Layout.maximumWidth: window.padWidth
                     Layout.fillHeight: true
                     controller: window.controller
                     side: "home"
@@ -87,11 +95,15 @@ Window {
                 }
                 ScoreboardWindowCenter {
                     Layout.fillWidth: true
+                    Layout.minimumWidth: window.centerMinimumWidth
                     Layout.fillHeight: true
                     controller: window.controller
                 }
                 TeamScorePad {
-                    Layout.preferredWidth: 330
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: window.padWidth
+                    Layout.minimumWidth: window.padMinimumWidth
+                    Layout.maximumWidth: window.padWidth
                     Layout.fillHeight: true
                     controller: window.controller
                     side: "away"

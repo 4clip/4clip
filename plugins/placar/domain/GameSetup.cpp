@@ -5,14 +5,11 @@
 
 namespace take::placar {
 
-namespace {
-
-bool isValidBestOf(int sets)
+GameSetup::Fields GameSetup::fieldsFor(Sport sport)
 {
-    return sets == 3 || sets == 5;
+    const bool sets = SportRules::of(SportRules::defaultsFor(sport)).usesSets;
+    return Fields {!sets, !sets, sets, sport == Sport::Other};
 }
-
-} // namespace
 
 GameSetup GameSetup::normalized() const
 {
@@ -46,7 +43,7 @@ GameSetup GameSetup::fromMap(const QVariantMap &map)
                                            MaxPeriodMinutes, setup.periodMinutes);
     setup.direction
         = SportKeys::directionOf(map.value(QStringLiteral("direction")).toString()).value_or(setup.direction);
-    const int sets = MapValues::intIn(map.value(QStringLiteral("bestOf")), 3, 5, setup.bestOf);
+    const int sets = MapValues::intIn(map.value(QStringLiteral("bestOf")), ShortBestOf, LongBestOf, setup.bestOf);
     setup.bestOf = isValidBestOf(sets) ? sets : setup.bestOf;
     setup.periods = MapValues::intIn(map.value(QStringLiteral("periods")), MinPeriods, MaxPeriods, setup.periods);
     return setup;

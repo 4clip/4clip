@@ -16,3 +16,5 @@ plugincommon_add_test(tst_pc_renderer takeplugin_render)
 plugincommon_add_test(tst_pc_panelmessage takeplugin_render)
 # NetworkTransport contra um servidor HTTP de teste em 127.0.0.1: cabeçalhos, User-Agent e URL.
 plugincommon_add_test(tst_pc_transport takeplugin_common Qt6::Network)
+# Em qual input uma ação de plugin age (Placar, Bíblia).
+plugincommon_add_test(tst_pc_targetinput takeplugin_common)

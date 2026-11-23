@@ -41,7 +41,7 @@ public:
     Change previousPeriod();
     Change goToPeriod(int index);
     Change setTeam(Side side, const Team &team);
-    Change changeSetup(const GameSetup &setup); // outro esporte ou tempo: zera o jogo
+    Change changeSetup(const GameSetup &setup); // outro esporte ou tempo: zera o jogo; o mesmo: None
     Change reset();
     Change undo();
     // Regressivo que chegou a 0:00 parou (o hub chama a cada tique); sem foto.

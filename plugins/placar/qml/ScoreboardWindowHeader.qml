@@ -3,7 +3,8 @@ import QtQuick.Layouts
 import TakeUi
 
 // Cabeçalho da janela Placar: título, esporte e times, "No ar agora" (vermelho quando algum input
-// Placar está no program, num overlay ou no preview) e o botão de fechar.
+// Placar está no program ou num overlay; o preview não conta) e o botão de fechar. Nomes longos
+// são cortados no fim, para o selo e o ✕ caberem na largura mínima.
 Rectangle {
     id: root
 
@@ -21,9 +22,12 @@ Rectangle {
         spacing: 12
 
         ColumnLayout {
+            Layout.fillWidth: true
             spacing: 2
 
             Text {
+                Layout.fillWidth: true
+                elide: Text.ElideRight
                 text: qsTr("Placar")
                 color: Theme.text
                 font.family: Theme.sans
@@ -31,15 +35,17 @@ Rectangle {
                 font.weight: Font.DemiBold
             }
             Text {
+                Layout.fillWidth: true
                 visible: root.subtitle.length > 0
+                elide: Text.ElideRight
                 text: root.subtitle
                 color: Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 12
             }
         }
-        Item { Layout.fillWidth: true }
         Rectangle {
+            Layout.maximumWidth: root.width / 3
             implicitWidth: onAirLabel.implicitWidth + 16
             implicitHeight: 24
             radius: 5
@@ -50,6 +56,8 @@ Rectangle {
             Text {
                 id: onAirLabel
                 anchors.centerIn: parent
+                width: Math.min(implicitWidth, parent.width - 16)
+                elide: Text.ElideRight
                 text: root.controller.onAirText.toUpperCase()
                 color: root.controller.onAir ? Theme.programLabel : Theme.textSecondary
                 font.family: Theme.sans

@@ -158,6 +158,17 @@ private slots:
         QVERIFY(!webhooks->availableEvents().contains(Hymn));
     }
 
+    // O Placar desligado: scoreboard.changed aparece desligado no grupo Inputs (antes sumia).
+    void inputGroupWaitsForTheScoreboardPlugin()
+    {
+        const QVariantMap scoreboard
+            = groupEvents(webhooks->catalog(), QStringLiteral("input")).value(QStringLiteral("scoreboard.changed")).toMap();
+        QVERIFY(!scoreboard.isEmpty());
+        QVERIFY(!scoreboard.value(QStringLiteral("available")).toBool());
+        QCOMPARE(scoreboard.value(QStringLiteral("reason")).toString(), QStringLiteral("Nenhum plugin ativo publica"));
+        QCOMPARE(scoreboard.value(QStringLiteral("label")).toString(), QStringLiteral("Placar mudou"));
+    }
+
     void catalogFollowsTheActivePlugins()
     {
         QSignalSpy spy(webhooks, &WebhookController::catalogChanged);

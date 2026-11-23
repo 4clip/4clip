@@ -32,6 +32,26 @@ QVariantMap team(const ScoreboardView &view, Side side)
     return map;
 }
 
+QVariantMap setupLimits()
+{
+    QVariantList periodOptions;
+    for (int periods = GameSetup::MinPeriods; periods <= GameSetup::MaxPeriods; ++periods)
+        periodOptions.append(periods);
+    return {{QStringLiteral("minMinutes"), GameSetup::MinPeriodMinutes},
+            {QStringLiteral("maxMinutes"), GameSetup::MaxPeriodMinutes},
+            {QStringLiteral("bestOfOptions"), QVariantList {GameSetup::ShortBestOf, GameSetup::LongBestOf}},
+            {QStringLiteral("periodOptions"), periodOptions}};
+}
+
+QVariantMap setupFields(Sport sport)
+{
+    const GameSetup::Fields fields = GameSetup::fieldsFor(sport);
+    return {{QStringLiteral("periodMinutes"), fields.periodMinutes},
+            {QStringLiteral("direction"), fields.direction},
+            {QStringLiteral("bestOf"), fields.bestOf},
+            {QStringLiteral("periods"), fields.periods}};
+}
+
 QVariantList periods(const Match &match)
 {
     QVariantList list;
@@ -82,15 +102,15 @@ QVariantList pointButtons(const SportRules &rules)
     return list;
 }
 
-QVariantMap draftInfo(bool hasMatch, const ScoreboardView &view)
+QVariantMap draftInfo(const std::optional<ScoreboardView> &game)
 {
     const auto identity = [&](Side side) {
-        if (!hasMatch)
+        if (!game)
             return teamIdentity(PlacarTexts::defaultTeam(side));
-        const TeamView &shown = view.team(side);
+        const TeamView &shown = game->team(side);
         return teamIdentity(Team {shown.name, shown.shortName, shown.color});
     };
-    return {{QStringLiteral("hasMatch"), hasMatch},
+    return {{QStringLiteral("hasMatch"), game.has_value()},
             {QStringLiteral("home"), identity(Side::Home)},
             {QStringLiteral("away"), identity(Side::Away)}};
 }

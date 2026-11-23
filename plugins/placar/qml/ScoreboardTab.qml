@@ -5,21 +5,25 @@ import TakeUi
 // Aba "Placar" do painel de propriedades (mockup ScoreboardTab): aviso de retomada, pontos,
 // relógio, período (com "Ir para", Desfazer e Zerar), times, esporte e tempo, o visual deste
 // input e o botão da janela Placar. Todos os inputs Placar do preset mostram o mesmo jogo: só o
-// visual é deste input. Mudar esporte ou tempo com o jogo começado pede confirmação (zera o jogo).
+// visual é deste input. Mudar esporte ou tempo com o jogo começado pede confirmação (zera o jogo);
+// escolher de novo o que já está não muda nada.
 ColumnLayout {
     id: root
 
     required property InputDraftState form
     required property int inputId
     required property var controller
-    // Reler `home` refaz a consulta quando o jogo muda (o visual também muda por ele).
-    readonly property var look: controller.home !== null ? controller.inputLook(inputId) : ({})
+    readonly property var look: controller.looks[String(inputId)] || ({})
     property var pendingSetup: null
 
     spacing: 18
     enabled: controller.hasMatch
 
     function chooseSetup(chosen) {
+        if (!root.controller.changesSetup(chosen)) {
+            sportFields.revert() // o mesmo de antes: nada a zerar
+            return
+        }
         if (!root.controller.matchStarted()) {
             root.controller.setSetup(chosen)
             return
@@ -147,7 +151,7 @@ ColumnLayout {
 
     ConfirmDialog {
         id: setupConfirm
-        title: qsTr("Mudar o esporte zera o jogo. Continuar?")
+        title: qsTr("Mudar o esporte ou o tempo zera o jogo. Continuar?")
         message: qsTr("Os pontos voltam a 0 × 0 e o relógio ao começo. Os times continuam.")
         confirmText: qsTr("Continuar")
         onConfirmed: {
