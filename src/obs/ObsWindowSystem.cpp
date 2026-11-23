@@ -5,6 +5,10 @@
 
 #include <algorithm>
 
+#if defined(__linux__)
+#include <obs-nix-platform.h>
+#endif
+
 namespace take::ObsWindowSystem {
 
 void chooseQtPlatform()
