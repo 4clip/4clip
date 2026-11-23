@@ -45,6 +45,7 @@ class MediaPackController;
 class MissingMediaController;
 class MultiCorderController;
 class MultiviewController;
+class NdiDiscoveryController;
 class OnAirWatch;
 class OnboardingController;
 class OutputHealth;
@@ -97,6 +98,7 @@ class WorkspaceController;
 // motor e abre projetos. Cada área da interface fala com o seu controlador:
 //   App.inputLibrary  adicionar, editar, duplicar e remover inputs
 //   App.draftPreview  prévia ao vivo do diálogo "Adicionar input" (VideoTarget.Draft)
+//   App.ndiSources  fontes NDI na rede (aba NDI do "Adicionar input")
 //   App.browser   input Navegador: recarregar a página
 //   App.language  idioma da interface (escolha guardada, troca ao vivo)
 //   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso, tema)
@@ -177,6 +179,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("ReplayController.h")
     Q_MOC_INCLUDE("SampleRateController.h")
     Q_MOC_INCLUDE("DraftPreviewController.h")
+    Q_MOC_INCLUDE("NdiDiscoveryController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
     Q_MOC_INCLUDE("TourController.h")
@@ -206,6 +209,7 @@ class AppController : public QObject
     Q_PROPERTY(take::MultiCorderController *multiCorder READ multiCorder CONSTANT)
     Q_PROPERTY(take::ReplayController *replay READ replay CONSTANT)
     Q_PROPERTY(take::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
+    Q_PROPERTY(take::NdiDiscoveryController *ndiSources READ ndiSources CONSTANT)
     Q_PROPERTY(take::BrowserController *browser READ browser CONSTANT)
     Q_PROPERTY(take::BrowserInteractionController *browserInteraction READ browserInteraction CONSTANT)
     Q_PROPERTY(take::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
@@ -303,6 +307,7 @@ public:
     MultiCorderController *multiCorder() const { return m_multiCorder; }
     ReplayController *replay() const { return m_replay; }
     DraftPreviewController *draftPreview() const { return m_draftPreview; }
+    NdiDiscoveryController *ndiSources() const { return m_ndiSources; }
     BrowserController *browser() const { return m_browser; }
     BrowserInteractionController *browserInteraction() const { return m_browserInteraction; }
     CloudSettingsController *cloudSettings() const { return m_cloudSettings; }
@@ -422,6 +427,7 @@ private:
     InputsController *m_inputLibrary = nullptr;
     std::unique_ptr<InputSecrets> m_inputSecrets;
     InputSignalWatch *m_inputSignals = nullptr;
+    NdiDiscoveryController *m_ndiSources = nullptr;
     TriggerController *m_triggers = nullptr;
     GroupsController *m_groupLibrary = nullptr;
     OutputHealth *m_health = nullptr;

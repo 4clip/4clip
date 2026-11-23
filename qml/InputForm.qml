@@ -48,6 +48,7 @@ ColumnLayout {
                        : root.form.kind === InputKind.List ? playlist
                        : root.form.kind === InputKind.Slides ? slides
                        : root.form.kind === InputKind.Stream ? stream
+                       : root.form.kind === InputKind.Network ? ndi
                        : root.form.kind === InputKind.Browser ? browser
                        : slide
     }
@@ -65,6 +66,11 @@ ColumnLayout {
     Component {
         id: stream
         StreamForm { form: root.form }
+    }
+
+    Component {
+        id: ndi
+        NdiForm { form: root.form }
     }
 
     Component {

@@ -124,6 +124,8 @@ add_dependencies(tst_ndisendworker take_fake_ndi)
 # Input NDI sem a libobs: o domínio (NdiSource) e a busca e a recepção (NdiFinder, NdiDiscovery,
 # NdiReceiver) com o runtime falso.
 take_add_test(tst_ndisource)
+# Aba NDI do Adicionar input: a procura ligada pela tela e a lista de fontes (FakeEngine).
+take_add_test(tst_ndidiscoverycontroller)
 take_add_test(tst_ndireceive)
 target_sources(tst_ndireceive PRIVATE fakendi/FakeNdiControl.h fakendi/FakeNdiRecords.h)
 target_compile_definitions(tst_ndireceive PRIVATE TAKE_FAKE_NDI="$<TARGET_FILE:take_fake_ndi>")

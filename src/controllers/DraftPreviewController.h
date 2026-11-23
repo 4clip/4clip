@@ -50,7 +50,7 @@ class DraftPreviewController : public QObject
     Q_PROPERTY(bool timeline READ timeline NOTIFY statusChanged)
     // Controles do vídeo do rascunho (tocar/pausar, voltar ao início, posição).
     Q_PROPERTY(take::DraftMediaTransport *media READ media CONSTANT)
-    // Stream: valor de InputSignal da prévia (conectando, recebendo, sem sinal); None nos outros.
+    // Stream e NDI: valor de InputSignal da prévia (conectando, recebendo, sem sinal); None nos outros.
     Q_PROPERTY(int signalState READ signalState NOTIFY signalStateChanged)
 
 public:

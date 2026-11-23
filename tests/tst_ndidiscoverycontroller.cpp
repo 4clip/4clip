@@ -1,0 +1,226 @@
+#include "FakeEngine.h"
+#include "NdiDiscoveryController.h"
+#include "NdiSourceModel.h"
+#include "NdiSourceName.h"
+
+#include <QAbstractItemModelTester>
+#include <QSignalSpy>
+#include <QTest>
+
+using namespace take;
+using take::test::FakeEngine;
+
+// Fontes NDI da aba NDI do "Adicionar input": procurar só com a tela aberta, uma vez só; sem
+// runtime, nada; a lista muda por diferença (sem reset) e marca a saída deste Take.
+class TestNdiDiscoveryController : public QObject
+{
+    Q_OBJECT
+
+private:
+    static const QString Here() { return QStringLiteral("ESTUDIO"); }
+
+    FakeEngine *engine = nullptr;
+    NdiDiscoveryController *discovery = nullptr;
+
+    static NdiSourceInfo source(const QString &name, const QString &address = {})
+    {
+        return {name, address};
+    }
+
+    NdiSourceModel *model() const { return discovery->sources(); }
+
+    QString nameAt(int row) const
+    {
+        return model()->data(model()->index(row), NdiSourceModel::NameRole).toString();
+    }
+
+private slots:
+    void init()
+    {
+        engine = new FakeEngine(this);
+        discovery = new NdiDiscoveryController(engine, this, Here());
+    }
+
+    void cleanup()
+    {
+        delete discovery;
+        delete engine;
+    }
+
+    void activeTurnsDiscoveryOnAndOffOnce()
+    {
+        QSignalSpy changed(discovery, &NdiDiscoveryController::activeChanged);
+        discovery->setActive(true);
+        discovery->setActive(true); // a lista aparece duas vezes na tela: uma procura só
+        QVERIFY(discovery->active());
+        discovery->setActive(false);
+        discovery->setActive(false);
+
+        QCOMPARE(engine->ndiDiscoveryCalls, (QList<bool>{true, false}));
+        QCOMPARE(changed.size(), 2);
+    }
+
+    void withoutRuntimeNothingIsAskedOfTheEngine_data()
+    {
+        QTest::addColumn<int>("state");
+        QTest::newRow("sem runtime") << int(RuntimeState::Missing);
+        QTest::newRow("versão antiga") << int(RuntimeState::Incomplete);
+        QTest::newRow("motor sem NDI") << int(RuntimeState::NotInThisEngine);
+    }
+
+    void withoutRuntimeNothingIsAskedOfTheEngine()
+    {
+        QFETCH(int, state);
+        engine->ndi = RuntimeState(state);
+        QSignalSpy changed(discovery, &NdiDiscoveryController::activeChanged);
+
+        discovery->setActive(true);
+        discovery->searchAgain();
+
+        QVERIFY(!discovery->active());
+        QVERIFY(engine->ndiDiscoveryCalls.isEmpty());
+        QCOMPARE(changed.size(), 0);
+    }
+
+    void searchAgainRestartsAndEmptiesTheList()
+    {
+        discovery->setActive(true);
+        emit engine->ndiSourcesChanged({source(QStringLiteral("SALA-2 (Câmera 1)"))});
+        QCOMPARE(model()->count(), 1);
+
+        discovery->searchAgain();
+
+        QCOMPARE(engine->ndiDiscoveryCalls, (QList<bool>{true, false, true}));
+        QCOMPARE(model()->count(), 0);
+        QVERIFY(discovery->active());
+    }
+
+    void searchAgainWhileOffDoesNothing()
+    {
+        discovery->searchAgain();
+        QVERIFY(engine->ndiDiscoveryCalls.isEmpty());
+    }
+
+    void listOnlyCountsWhileActive()
+    {
+        emit engine->ndiSourcesChanged({source(QStringLiteral("SALA-2 (Câmera 1)"))});
+        QCOMPARE(model()->count(), 0); // ninguém procurou: resposta atrasada não entra
+
+        discovery->setActive(true);
+        emit engine->ndiSourcesChanged({source(QStringLiteral("SALA-2 (Câmera 1)"))});
+        QCOMPARE(model()->count(), 1);
+
+        discovery->setActive(false);
+        QCOMPARE(model()->count(), 0);
+    }
+
+    void modelAppliesDifferencesWithoutReset()
+    {
+        QAbstractItemModelTester tester(model(), QAbstractItemModelTester::FailureReportingMode::QtTest);
+        QSignalSpy reset(model(), &QAbstractItemModel::modelReset);
+        QSignalSpy inserted(model(), &QAbstractItemModel::rowsInserted);
+        QSignalSpy removed(model(), &QAbstractItemModel::rowsRemoved);
+        QSignalSpy changed(model(), &QAbstractItemModel::dataChanged);
+        QSignalSpy counted(model(), &NdiSourceModel::countChanged);
+        discovery->setActive(true);
+
+        const QString pulpit = QStringLiteral("PULPITO-CAM (Câmera 1)");
+        const QString lyrics = QStringLiteral("NOTEBOOK-MIDIA (Letras)");
+        const QString back = QStringLiteral("GERAL-CAM (Câmera 2)");
+        emit engine->ndiSourcesChanged({source(pulpit, QStringLiteral("192.168.0.21:5961")), source(lyrics)});
+        QCOMPARE(inserted.size(), 2);
+
+        // A letra sumiu, o púlpito mudou de endereço e a câmera do fundo apareceu.
+        emit engine->ndiSourcesChanged({source(back), source(pulpit, QStringLiteral("192.168.0.30:5961"))});
+
+        QCOMPARE(reset.size(), 0);
+        QCOMPARE(removed.size(), 1);
+        QCOMPARE(inserted.size(), 3);
+        QCOMPARE(changed.size(), 1);
+        QCOMPARE(changed.first().at(2).value<QList<int>>(), QList<int>{NdiSourceModel::AddressRole});
+        QCOMPARE(model()->count(), 2);
+        QCOMPARE(nameAt(0), pulpit); // quem ficou não muda de lugar
+        QCOMPARE(nameAt(1), back);
+        QCOMPARE(model()->data(model()->index(0), NdiSourceModel::AddressRole).toString(),
+                 QStringLiteral("192.168.0.30:5961"));
+        QCOMPARE(counted.size(), 1); // 0 -> 2; depois 2 -> 1 -> 2 termina igual e não avisa de novo
+    }
+
+    void sameListChangesNothing()
+    {
+        discovery->setActive(true);
+        const NdiSourceList list{source(QStringLiteral("SALA-2 (Câmera 1)"), QStringLiteral("10.0.0.2:5961"))};
+        emit engine->ndiSourcesChanged(list);
+        QSignalSpy changed(model(), &QAbstractItemModel::dataChanged);
+        QSignalSpy inserted(model(), &QAbstractItemModel::rowsInserted);
+
+        emit engine->ndiSourcesChanged(list);
+
+        QCOMPARE(changed.size(), 0);
+        QCOMPARE(inserted.size(), 0);
+    }
+
+    void repeatedNamesCountOnce()
+    {
+        discovery->setActive(true);
+        const QString name = QStringLiteral("SALA-2 (Câmera 1)");
+        emit engine->ndiSourcesChanged({source(name), source(name)});
+        QCOMPARE(model()->count(), 1);
+        QVERIFY(model()->contains(name));
+        QVERIFY(!model()->contains(QStringLiteral("SALA-2")));
+    }
+
+    void rolesSplitMachineAndSourceAndMarkOwnOutput()
+    {
+        discovery->setActive(true);
+        emit engine->ndiSourcesChanged({source(QStringLiteral("estudio (Take 3)")),
+                                        source(QStringLiteral("SALA-2 (Take 1)")),
+                                        source(QStringLiteral("ESTUDIO (Letras)"))});
+
+        const auto role = [this](int row, int role) { return model()->data(model()->index(row), role); };
+        QCOMPARE(role(0, NdiSourceModel::MachineRole).toString(), QStringLiteral("estudio"));
+        QCOMPARE(role(0, NdiSourceModel::SourceNameRole).toString(), QStringLiteral("Take 3"));
+        QVERIFY(role(0, NdiSourceModel::OwnOutputRole).toBool());  // saída deste Take
+        QVERIFY(!role(1, NdiSourceModel::OwnOutputRole).toBool()); // Take de outro computador
+        QVERIFY(!role(2, NdiSourceModel::OwnOutputRole).toBool()); // outro programa aqui
+    }
+
+    void sourceNameParts_data()
+    {
+        QTest::addColumn<QString>("name");
+        QTest::addColumn<QString>("machine");
+        QTest::addColumn<QString>("source");
+        QTest::newRow("comum") << "PULPITO-CAM (Câmera 1)" << "PULPITO-CAM" << "Câmera 1";
+        QTest::newRow("parênteses dentro") << "MIDIA (Letras (telão))" << "MIDIA" << "Letras (telão)";
+        QTest::newRow("sem parênteses") << "CAMERA-SOLTA" << "CAMERA-SOLTA" << "";
+        QTest::newRow("vazio") << "" << "" << "";
+    }
+
+    void sourceNameParts()
+    {
+        QFETCH(QString, name);
+        QFETCH(QString, machine);
+        QFETCH(QString, source);
+        QCOMPARE(NdiSourceName::machine(name), machine);
+        QCOMPARE(NdiSourceName::source(name), source);
+    }
+
+    void takeOutputNeedsThisMachineAndTheTakeSender()
+    {
+        QVERIFY(NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 12)"), Here()));
+        QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take)"), Here()));
+        QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 1 extra)"), Here()));
+        QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 1)"), QString()));
+    }
+
+    void destroyingWhileActiveTurnsDiscoveryOff()
+    {
+        discovery->setActive(true);
+        delete discovery;
+        discovery = nullptr;
+        QCOMPARE(engine->ndiDiscoveryCalls, (QList<bool>{true, false}));
+    }
+};
+
+QTEST_GUILESS_MAIN(TestNdiDiscoveryController)
+#include "tst_ndidiscoverycontroller.moc"

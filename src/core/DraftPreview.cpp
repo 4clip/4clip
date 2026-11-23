@@ -3,6 +3,7 @@
 #include "BrowserSource.h"
 #include "InputCatalog.h"
 #include "InputDraft.h"
+#include "NdiSource.h"
 #include "PluginInput.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
@@ -30,6 +31,7 @@ bool hasSource(const Input &draft)
     case InputKind::Screen: return !setting(draft, "display").isEmpty();
     case InputKind::List: return !draft.settings.value(QStringLiteral("items")).toList().isEmpty();
     case InputKind::Title: return !draft.slide.isEmpty();
+    case InputKind::Network: return !NdiSource::fromSettings(draft.settings).ndiName.isEmpty();
     case InputKind::Stream:
     case InputKind::Browser: return !setting(draft, "url").isEmpty();
     default: return usesFile(draft.kind) && !setting(draft, "file").isEmpty();

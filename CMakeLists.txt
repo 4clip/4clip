@@ -106,7 +106,12 @@ qt_add_qml_module(takeui
         qml/OutputVideo.qml
         qml/OutputWindow.qml
         qml/OutputsPage.qml
+        qml/NdiBandwidthChoice.qml
+        qml/NdiForm.qml
         qml/NdiInstallHint.qml
+        qml/NdiRadioMark.qml
+        qml/NdiSourceList.qml
+        qml/NdiSourceRow.qml
         qml/ErrorBanner.qml
         qml/CardFrame.qml
         qml/TTextField.qml
@@ -396,6 +401,8 @@ qt_add_qml_module(takeui
         src/core/InputAudio.h
         src/core/NdiSource.cpp
         src/core/NdiSource.h
+        src/core/NdiSourceName.cpp
+        src/core/NdiSourceName.h
         src/core/NetworkAudio.cpp
         src/core/NetworkAudio.h
         src/core/NewInputAudio.cpp
@@ -643,6 +650,8 @@ qt_add_qml_module(takeui
         src/models/InputModel.h
         src/models/MultiviewModel.cpp
         src/models/MultiviewModel.h
+        src/models/NdiSourceModel.cpp
+        src/models/NdiSourceModel.h
         src/models/PerformanceResultModel.cpp
         src/models/PerformanceResultModel.h
         src/models/PlaylistModel.cpp
@@ -745,6 +754,10 @@ qt_add_qml_module(takeui
         src/controllers/MultiviewController.h
         src/controllers/MultiviewMeters.cpp
         src/controllers/MultiviewMeters.h
+        src/controllers/NdiDiscoveryController.cpp
+        src/controllers/NdiDiscoveryController.h
+        src/controllers/NdiInputAvailability.cpp
+        src/controllers/NdiInputAvailability.h
         src/controllers/OutputSourceChoices.cpp
         src/controllers/OutputSourceChoices.h
         src/controllers/OutputHealth.cpp

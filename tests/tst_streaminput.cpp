@@ -42,10 +42,11 @@ private:
     static const QString Passphrase() { return QStringLiteral("senha muito'secreta=1"); }
 
 private slots:
-    void streamIsAvailableAndNdiStillWaits()
+    // O NDI também está no catálogo; quem diz se ele dá para usar é o motor (InputsController).
+    void streamAndNdiAreDifferentKindsInTheCatalog()
     {
         QVERIFY(InputCatalog::isAvailable(InputKind::Stream));
-        QVERIFY(!InputCatalog::isAvailable(InputKind::Network));
+        QVERIFY(InputCatalog::isAvailable(InputKind::Network));
         QVERIFY(InputKind::hasAudio(InputKind::Stream));
         QVERIFY(InputKind::displayName(InputKind::Network) != InputKind::displayName(InputKind::Stream));
     }

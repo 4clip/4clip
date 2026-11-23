@@ -52,6 +52,10 @@ Popup {
             editing.setSetting("url", value)
             return
         }
+        if (editing.kind === InputKind.Network) { // o nome completo da fonte, "MÁQUINA (fonte)"
+            editing.setSetting("ndiName", value)
+            return
+        }
         if (editing.kind === InputKind.Stream) { // como colar na aba de URL
             editing.set("settings", StreamUrls.withPastedUrl(editing.value("settings", {}), value))
             return

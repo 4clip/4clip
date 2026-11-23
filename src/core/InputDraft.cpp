@@ -3,6 +3,7 @@
 #include "BrowserUrl.h"
 #include "InputCatalog.h"
 #include "MediaItem.h"
+#include "NdiSource.h"
 #include "PluginInput.h"
 #include "StreamUrl.h"
 
@@ -112,6 +113,8 @@ QString sourceProblem(const Input &input)
         return PluginInput::isValid(input) ? QString() : Text::tr("Input de plugin sem plugin ou tipo definido.");
     case InputKind::Stream:
         return StreamUrl::problem(StreamSource::fromSettings(input.settings), input.secret);
+    case InputKind::Network:
+        return NdiSource::fromSettings(input.settings).problem();
     case InputKind::Browser:
         return BrowserUrl::problem(setting(input, "url"));
     default:
@@ -119,10 +122,13 @@ QString sourceProblem(const Input &input)
     }
 }
 
-// Stream e Navegador: o detalhe sai do endereço (o QML não precisa montar "SRT · recebe na
-// porta 9000" nem "Navegador · localhost:3000").
+// Stream, NDI e Navegador: o detalhe sai do endereço ou do nome da fonte (o QML não precisa
+// montar "SRT · recebe na porta 9000", "NDI · PULPITO-CAM (Câmera 1)" nem "Navegador ·
+// localhost:3000").
 QString sourceLabelOf(const Input &input, const QVariantMap &draft)
 {
+    if (input.kind == InputKind::Network)
+        return NdiSource::fromSettings(input.settings).ndiName;
     if (input.kind == InputKind::Stream)
         return StreamUrl::label(StreamSource::fromSettings(input.settings));
     if (input.kind == InputKind::Browser)

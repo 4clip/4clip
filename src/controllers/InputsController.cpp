@@ -12,6 +12,7 @@
 #include "LayerRules.h"
 #include "Logging.h"
 #include "MediaItem.h"
+#include "NdiInputAvailability.h"
 #include "SlideDeck.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
@@ -39,15 +40,24 @@ QVariantList InputsController::kinds() const
 {
     QVariantList result;
     for (const InputKindInfo &info : InputCatalog::all()) {
+        const QString reason = info.unavailableReason.isEmpty() ? engineProblem(info.kind) : info.unavailableReason;
         result.append(QVariantMap{
             {QStringLiteral("kind"), int(info.kind)},
             {QStringLiteral("name"), InputKind::displayName(info.kind)},
             {QStringLiteral("category"), info.category},
-            {QStringLiteral("available"), info.unavailableReason.isEmpty()},
-            {QStringLiteral("reason"), info.unavailableReason},
+            {QStringLiteral("available"), reason.isEmpty()},
+            {QStringLiteral("reason"), reason},
         });
     }
     return result;
+}
+
+// O que o catálogo não sabe: o tipo depende de algo que este motor tem ou não (o NDI, do runtime).
+QString InputsController::engineProblem(InputKind::Value kind) const
+{
+    if (kind != InputKind::Network)
+        return {};
+    return NdiInputAvailability::problem(m_engine ? m_engine->ndiRuntime() : RuntimeState::NotInThisEngine);
 }
 
 QVariantList InputsController::placementPresets() const
@@ -180,9 +190,9 @@ void InputsController::previous(int inputId)
 void InputsController::reconnect(int inputId)
 {
     const Input *input = m_inputs->find(inputId);
-    if (!input || input->kind != InputKind::Stream)
+    if (!input || (input->kind != InputKind::Stream && input->kind != InputKind::Network))
         return;
-    qCInfo(lcSwitcher) << "Reconectando o stream do input" << inputId;
+    qCInfo(lcSwitcher) << "Reconectando o input" << inputId;
     m_engine->updateInput(*input);
 }
 
@@ -310,11 +320,13 @@ QVariantList InputsController::cameraResolutions(const QString &device) const
 // "Permitir interação" do Navegador não recria a página (BrowserSource::engineSettings), nem a
 // repetição do Vídeo (VideoLoop::sourceSettings), nem o áudio do Stream (connectionSettings),
 // nem o enquadramento (FrameFits::sourceSettings). A resolução da câmera conta pela que vai ao
-// aparelho: trocar uma que ele não aceita por "Automática" não reabre a câmera no ar.
+// aparelho: trocar uma que ele não aceita por "Automática" não reabre a câmera no ar. O áudio do
+// NDI recria a fonte: o receptor escolhe na criação se recebe o som (ObsNdiCapture).
 QVariantMap InputsController::engineSettings(const Input &input) const
 {
-    QVariantMap settings = FrameFits::sourceSettings(
-        StreamSource::connectionSettings(BrowserSource::engineSettings(VideoLoop::sourceSettings(input))));
+    QVariantMap settings = FrameFits::sourceSettings(BrowserSource::engineSettings(VideoLoop::sourceSettings(input)));
+    if (input.kind == InputKind::Stream)
+        settings = StreamSource::connectionSettings(settings);
     if (input.kind == InputKind::Camera) {
         const QString device = input.settings.value(QStringLiteral("device")).toString();
         settings.insert(CameraResolution::key(), effectiveResolution(device, CameraResolution::of(input)));
@@ -363,6 +375,8 @@ void InputsController::forgetReferencesTo(InputId removed)
 
 QString InputsController::problemWith(const Input &input) const
 {
+    if (const QString unusable = engineProblem(input.kind); !unusable.isEmpty())
+        return unusable;
     const QString error = InputDraft::validate(input);
     if (!error.isEmpty())
         return error;

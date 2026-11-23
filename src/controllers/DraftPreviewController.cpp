@@ -172,7 +172,9 @@ void DraftPreviewController::putOnEngine(const Input &source, const Input &shown
     m_engine->setDraftPreview(source);
     m_onEngine = shown;
     m_media->attach(); // a mídia da fonte anterior não vale para a nova
-    setSignal(shown.kind == InputKind::Stream ? InputSignal::Connecting : InputSignal::None);
+    // Stream e NDI: o motor mede o sinal (conectando, recebendo, sem sinal) desde o começo.
+    const bool measured = shown.kind == InputKind::Stream || shown.kind == InputKind::Network;
+    setSignal(measured ? InputSignal::Connecting : InputSignal::None);
     setState(stateWith(Showing));
 }
 

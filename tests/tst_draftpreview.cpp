@@ -191,6 +191,28 @@ private slots:
         QVERIFY(preview.problem().isEmpty());
     }
 
+    // NDI: sem fonte escolhida, nada; com fonte, a prévia vai ao motor e o sinal começa
+    // "conectando", como no Stream.
+    void ndiDraftNeedsASourceAndMeasuresTheSignal()
+    {
+        FakeEngine engine;
+        engine.draftPreview = true;
+        InputModel inputs;
+        DraftPreviewController preview(&engine, &inputs, nullptr, DebounceMs);
+        QVariantMap draft{{QStringLiteral("kind"), int(InputKind::Network)}};
+
+        preview.show(draft);
+        QCOMPARE(preview.status(), DraftPreviewController::Empty);
+
+        draft.insert(QStringLiteral("settings"), QVariantMap{{QStringLiteral("ndiName"), QStringLiteral("SALA-2 (Câmera 1)")}});
+        preview.show(draft);
+        QTRY_COMPARE(preview.status(), DraftPreviewController::Showing);
+        QCOMPARE(preview.feed(), DraftPreviewController::CaptureFeed);
+        QCOMPARE(preview.signalState(), int(InputSignal::Connecting));
+        QCOMPARE(engine.draftPreviews.size(), 1);
+        QVERIFY(engine.draftPreviews.first().muted);
+    }
+
     void pluginHasNoLivePreview()
     {
         FakeEngine engine;

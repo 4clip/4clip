@@ -27,9 +27,8 @@ QList<InputKindInfo> all()
         {InputKind::Camera, capture, {}},
         {InputKind::Screen, capture, {}},
         {InputKind::Stream, capture, {}},
-        {InputKind::Network, capture,
-         Text::tr("O NDI precisa do runtime do NDI instalado neste computador; "
-                  "ele entra junto com as saídas NDI (etapa 4).")},
+        // NDI: depende do runtime que o motor achou; quem recusa é o InputsController.
+        {InputKind::Network, capture, {}},
         {InputKind::Video, media, {}},
         {InputKind::Image, media, {}},
         {InputKind::List, media, {}},

@@ -34,6 +34,7 @@
 #include "MissingMediaController.h"
 #include "MultiCorderController.h"
 #include "MultiviewController.h"
+#include "NdiDiscoveryController.h"
 #include "OnAirWatch.h"
 #include "OutputHealth.h"
 #include "OverlayController.h"
@@ -254,6 +255,7 @@ void AppController::openProject(const Project &opened)
 {
     Project project = opened;
     m_inputSecrets->fill(project.inputs); // senhas do SRT: do cofre, nunca do preset
+    m_ndiSources->setActive(false);        // a procura é da tela do preset anterior
     m_webhookEvents->beginProjectChange(); // abrir é preset.loaded, não input.added/program
     m_projectName = project.name;
     m_projectDescription = project.description;
@@ -373,6 +375,7 @@ void AppController::createInputSources(Engine *engine)
     connect(engine, &Engine::sequencePositionChanged, m_inputs, &InputModel::setSequencePosition);
     connect(engine, &Engine::mediaStatusChanged, m_inputs, &InputModel::setMediaStatus);
     m_inputSignals = new InputSignalWatch(engine, m_inputs, {}, this);
+    m_ndiSources = new NdiDiscoveryController(engine, this);
     m_inputSecrets = std::make_unique<InputSecrets>(m_secrets.get());
     m_inputLibrary->setSecrets(m_inputSecrets.get());
     m_inputLibrary->setNewInputAudio([this] { return m_audioSettings->settings().newInputs; });

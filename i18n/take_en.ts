@@ -4439,11 +4439,6 @@
         <translation>Presentation</translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="31"/>
-        <source>O NDI precisa do runtime do NDI instalado neste computador; ele entra junto com as saídas NDI (etapa 4).</source>
-        <translation>NDI needs the NDI runtime installed on this computer; it comes along with the NDI outputs (stage 4).</translation>
-    </message>
-    <message>
         <location filename="../src/core/InputCatalog.cpp" line="46"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
@@ -5840,6 +5835,95 @@
     </message>
 </context>
 <context>
+    <name>NdiBandwidthChoice</name>
+    <message>
+        <location filename="../qml/NdiBandwidthChoice.qml" line="6"/>
+        <source>Largura de banda</source>
+        <translation>Bandwidth</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiBandwidthChoice.qml" line="22"/>
+        <source>Alta · qualidade total</source>
+        <translation>High · full quality</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiBandwidthChoice.qml" line="22"/>
+        <source>Para o program. Usa cerca de 130 Mb/s por câmera</source>
+        <translation>For the program. Uses about 130 Mb/s per camera</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiBandwidthChoice.qml" line="23"/>
+        <source>Baixa · só prévia</source>
+        <translation>Low · preview only</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiBandwidthChoice.qml" line="23"/>
+        <source>Economiza a rede. Use em multiview ou Wi-Fi</source>
+        <translation>Saves the network. Use for multiview or Wi-Fi</translation>
+    </message>
+</context>
+<context>
+    <name>NdiForm</name>
+    <message>
+        <location filename="../qml/NdiForm.qml" line="46"/>
+        <source>Receber o áudio da fonte</source>
+        <translation>Receive the source audio</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiForm.qml" line="47"/>
+        <source>Desligue se o som vem da mesa de som</source>
+        <translation>Turn off if the sound comes from the mixing desk</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiForm.qml" line="54"/>
+        <source>Enviar tally para a câmera</source>
+        <translation>Send tally to the camera</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiForm.qml" line="55"/>
+        <source>A luz vermelha da câmera acende quando ela está no ar</source>
+        <translation>The camera red light turns on when it is on air</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiForm.qml" line="65"/>
+        <source>Procurar também nestes IPs (opcional)</source>
+        <translation>Also search these IPs (optional)</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiForm.qml" line="66"/>
+        <source>Use se a câmera está em outra rede (outro roteador ou VLAN) e não aparece na lista.</source>
+        <translation>Use it if the camera is on another network (another router or VLAN) and does not show up in the list.</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiForm.qml" line="71"/>
+        <source>Ex.: 192.168.1.30, 10.0.0.12</source>
+        <translation>E.g. 192.168.1.30, 10.0.0.12</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiForm.qml" line="65"/>
+        <source>Procurar também nestes IPs</source>
+        <translation>Also search these IPs</translation>
+    </message>
+</context>
+<context>
+    <name>NdiInputAvailability</name>
+    <message>
+        <location filename="../src/controllers/NdiInputAvailability.cpp" line="23"/>
+        <source>O NDI precisa do NDI Tools instalado neste computador. Instale e abra o Take de novo.</source>
+        <translation>NDI needs NDI Tools installed on this computer. Install it and open Take again.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/NdiInputAvailability.cpp" line="25"/>
+        <source>A versão do NDI deste computador é antiga demais. Atualize o NDI Tools e abra o Take de novo.</source>
+        <translation>The NDI version on this computer is too old. Update NDI Tools and open Take again.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/NdiInputAvailability.cpp" line="28"/>
+        <source>O motor de vídeo em uso não recebe NDI.</source>
+        <translation>The video engine in use does not receive NDI.</translation>
+    </message>
+</context>
+<context>
     <name>NdiInstallHint</name>
     <message>
         <location filename="../qml/NdiInstallHint.qml" line="29"/>
@@ -5858,6 +5942,62 @@
         <location filename="../src/core/NdiSource.cpp" line="48"/>
         <source>Escolha uma fonte NDI na lista.</source>
         <translation>Choose an NDI source from the list.</translation>
+    </message>
+</context>
+<context>
+    <name>NdiSourceList</name>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="31"/>
+        <source>FONTES NDI NA REDE</source>
+        <translation>NDI SOURCES ON THE NETWORK</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="39"/>
+        <source>Procurando fontes na rede…</source>
+        <translation>Searching for sources on the network…</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="40"/>
+        <source>1 fonte encontrada</source>
+        <translation>1 source found</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="41"/>
+        <source>%1 fontes encontradas</source>
+        <translation>%1 sources found</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="50"/>
+        <source>Procurar de novo</source>
+        <translation>Search again</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="80"/>
+        <source>NOME</source>
+        <translation>NAME</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="7"/>
+        <source>IP</source>
+        <translation>IP</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="117"/>
+        <source>%1 · fora da rede agora</source>
+        <translation>%1 · off the network now</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="141"/>
+        <source>A câmera não aparece? Ela precisa estar na mesma rede e com o NDI ligado.</source>
+        <translation>Camera not showing up? It must be on the same network with NDI turned on.</translation>
+    </message>
+</context>
+<context>
+    <name>NdiSourceRow</name>
+    <message>
+        <location filename="../qml/NdiSourceRow.qml" line="69"/>
+        <source>Saída deste Take</source>
+        <translation>Output of this Take</translation>
     </message>
 </context>
 <context>

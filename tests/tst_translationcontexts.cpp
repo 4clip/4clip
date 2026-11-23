@@ -5,6 +5,7 @@
 #include "LayerRules.h"
 #include "MediaCopier.h"
 #include "MediaPackPlan.h"
+#include "NdiInputAvailability.h"
 #include "NdiSource.h"
 #include "PresetFiles.h"
 #include "ProjectSerializer.h"
@@ -55,6 +56,12 @@ private slots:
     }
 
     void browserUrl() { QCOMPARE(BrowserUrl::problem({}), QStringLiteral("Type the page address.")); }
+
+    void ndiInputAvailability()
+    {
+        QCOMPARE(NdiInputAvailability::problem(RuntimeState::Missing),
+                 QStringLiteral("NDI needs NDI Tools installed on this computer. Install it and open Take again."));
+    }
 
     void ndiSource() { QCOMPARE(NdiSource().problem(), QStringLiteral("Choose an NDI source from the list.")); }
 

@@ -1,8 +1,7 @@
 #include "EngineOutputSync.h"
 
 #include "Logging.h"
-
-#include <QSysInfo>
+#include "NdiSourceName.h"
 
 namespace take {
 
@@ -41,13 +40,12 @@ QString senderName(EngineOutputKind kind, int slot)
 }
 
 // Como no vMix: o nome do computador e o do sender ("ESTUDIO (Take 3)"). É uma estimativa: o
-// NDI usa o nome de rede da máquina, que pode diferir do machineHostName.
+// NDI usa o nome de rede da máquina, que pode diferir do machineHostName (NdiSourceName).
 QString displayNameOf(EngineOutputKind kind, int slot)
 {
     if (kind == EngineOutputKind::VirtualCamera)
         return senderName(kind, slot);
-    const QString host = QSysInfo::machineHostName().section(QLatin1Char('.'), 0, 0).toUpper();
-    return QStringLiteral("%1 (%2)").arg(host, senderName(kind, slot));
+    return QStringLiteral("%1 (%2)").arg(NdiSourceName::localMachine(), senderName(kind, slot));
 }
 
 QString ndiReason(RuntimeState state)

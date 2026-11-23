@@ -1,8 +1,10 @@
 #include "DemoProject.h"
 #include "FakeEngine.h"
+#include "InputDraft.h"
 #include "InputModel.h"
 #include "InputsController.h"
 #include "MediaController.h"
+#include "NdiSource.h"
 #include "OverlayController.h"
 #include "SwitcherController.h"
 
@@ -24,6 +26,17 @@ private:
     SwitcherController *switcher = nullptr;
     OverlayController *overlays = nullptr;
     InputsController *library = nullptr;
+
+    static QVariantMap ndiDraft(const QString &source)
+    {
+        NdiSource ndi;
+        ndi.ndiName = source;
+        return {
+            {QStringLiteral("kind"), int(InputKind::Network)},
+            {QStringLiteral("name"), QStringLiteral("Câmera NDI")},
+            {QStringLiteral("settings"), ndi.toSettings()},
+        };
+    }
 
     static QVariantMap cameraDraft(const QString &name, const QString &device = QStringLiteral("cam-1"))
     {
@@ -150,12 +163,85 @@ private slots:
         QVERIFY(!library->lastError().isEmpty());
     }
 
-    void unavailableKindIsRefused()
+    // Trilho do Adicionar input: o NDI depende do runtime que o motor achou.
+    void ndiKindFollowsTheEngineRuntime_data()
     {
-        const QVariantMap draft{{QStringLiteral("kind"), int(InputKind::Network)},
-                                {QStringLiteral("name"), QStringLiteral("Câmera NDI")}};
+        QTest::addColumn<int>("state");
+        QTest::addColumn<bool>("available");
+        QTest::addColumn<QString>("reasonPart");
+        QTest::newRow("pronto") << int(RuntimeState::Ready) << true << QString();
+        QTest::newRow("sem runtime") << int(RuntimeState::Missing) << false << QStringLiteral("Instale");
+        QTest::newRow("versão antiga") << int(RuntimeState::Incomplete) << false << QStringLiteral("Atualize");
+        QTest::newRow("motor sem NDI") << int(RuntimeState::NotInThisEngine) << false << QStringLiteral("motor");
+    }
+
+    void ndiKindFollowsTheEngineRuntime()
+    {
+        QFETCH(int, state);
+        QFETCH(bool, available);
+        QFETCH(QString, reasonPart);
+        engine->ndi = RuntimeState(state);
+
+        QVariantMap ndi;
+        for (const QVariant &kind : library->kinds()) {
+            if (kind.toMap().value(QStringLiteral("kind")).toInt() == int(InputKind::Network))
+                ndi = kind.toMap();
+        }
+        QCOMPARE(ndi.value(QStringLiteral("available")).toBool(), available);
+        const QString reason = ndi.value(QStringLiteral("reason")).toString();
+        QCOMPARE(reason.isEmpty(), available);
+        QVERIFY2(reason.contains(reasonPart), qPrintable(reason));
+    }
+
+    // Sem runtime, nem um rascunho com fonte escolhida passa (preset vindo de outro computador).
+    void ndiWithoutRuntimeIsRefusedWithTheReason()
+    {
+        engine->ndi = RuntimeState::Missing;
+        const QVariantMap draft = ndiDraft(QStringLiteral("PULPITO-CAM (Câmera 1)"));
         QCOMPARE(library->add(draft), NoInput);
-        QVERIFY(library->check(draft).contains(QStringLiteral("NDI")));
+        QVERIFY(library->lastError().contains(QStringLiteral("NDI Tools")));
+        QVERIFY(engine->addedInputs.isEmpty());
+    }
+
+    void ndiWithoutSourceIsRefused()
+    {
+        const QVariantMap draft = ndiDraft(QString());
+        QCOMPARE(library->add(draft), NoInput);
+        QCOMPARE(library->check(draft), NdiSource().problem());
+    }
+
+    void ndiWithSourceIsAddedWithTheSourceAsDetail()
+    {
+        const int id = library->add(ndiDraft(QStringLiteral("PULPITO-CAM (Câmera 1)")));
+        QVERIFY(id != NoInput);
+        QCOMPARE(engine->addedInputs, QList<InputId>{id});
+        QCOMPARE(inputs->find(id)->detail, QStringLiteral("NDI · PULPITO-CAM (Câmera 1)"));
+        // Ao reabrir nas propriedades, o detalhe não se repete.
+        QCOMPARE(InputDraft::toInput(library->draftFor(id), id).detail, inputs->find(id)->detail);
+    }
+
+    // O receptor NDI escolhe na criação se recebe o som: mudar recria a fonte (o Stream só cala).
+    void ndiAudioChangeRebuildsTheSource()
+    {
+        const int id = library->add(ndiDraft(QStringLiteral("PULPITO-CAM (Câmera 1)")));
+        QVariantMap draft = library->draftFor(id);
+        QVariantMap settings = draft.value(QStringLiteral("settings")).toMap();
+        settings.insert(QStringLiteral("receiveAudio"), false);
+        draft.insert(QStringLiteral("settings"), settings);
+
+        QVERIFY(library->update(id, draft));
+
+        QCOMPARE(engine->updatedInputs, QList<InputId>{id});
+        QVERIFY(engine->streamAudioCalls.isEmpty());
+    }
+
+    void reconnectRebuildsAnNdiInput()
+    {
+        const int id = library->add(ndiDraft(QStringLiteral("PULPITO-CAM (Câmera 1)")));
+        library->reconnect(id);
+        QCOMPARE(engine->updatedInputs, QList<InputId>{id});
+        library->reconnect(1); // câmera: não reconecta
+        QCOMPARE(engine->updatedInputs, QList<InputId>{id});
     }
 
     void mediaRequiresAnExistingFile()

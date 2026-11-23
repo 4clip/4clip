@@ -62,7 +62,7 @@ public:
     // Lista/Playlist e Slides: próximo e anterior item (página).
     Q_INVOKABLE void next(int inputId);
     Q_INVOKABLE void previous(int inputId);
-    // Stream: refaz a conexão agora (sem "reconectar sozinho", é o jeito de voltar).
+    // Stream e NDI: refaz a conexão agora (sem "reconectar sozinho", é o jeito de voltar).
     Q_INVOKABLE void reconnect(int inputId);
     // ♪ do cartão: inverte o mudo do input no modelo e no motor (cala todas as fontes dele).
     Q_INVOKABLE void toggleMute(int inputId);
@@ -114,6 +114,7 @@ private:
     bool accept(Input &input, const QVariantMap &draft);
     static void keepSecret(Input &input, const Input &current, const QVariantMap &draft);
     QString problemWith(const Input &input) const;
+    QString engineProblem(InputKind::Value kind) const;
     static QString presetName(const QString &key);
     QStringList supportedResolutions(const QString &device) const;
     QVariantMap engineSettings(const Input &input) const;
