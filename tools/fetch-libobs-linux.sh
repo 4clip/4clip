@@ -48,7 +48,7 @@ APT_PACKAGES=(
     build-essential ninja-build pkg-config nasm curl ca-certificates patchelf extra-cmake-modules
     libx11-dev libx11-xcb-dev libxcb1-dev libxcb-xinput-dev libxcb-composite0-dev libxcb-xfixes0-dev
     libxcb-randr0-dev libxcb-shm0-dev libxcb-xinerama0-dev libxcomposite-dev libxinerama-dev
-    libxfixes-dev libxrandr-dev libxss-dev libgl-dev libegl-dev libgles-dev libwayland-dev
+    libxfixes-dev libxrandr-dev libxss-dev libgl-dev libopengl-dev libegl-dev libgles-dev libwayland-dev
     libxkbcommon-dev uuid-dev libjansson-dev uthash-dev libsimde-dev libpulse-dev libv4l-dev
     libudev-dev libva-dev libpci-dev libdrm-dev libx264-dev libfreetype-dev libfontconfig-dev
     libcurl4-openssl-dev libspeexdsp-dev zlib1g-dev libssl-dev
@@ -151,7 +151,9 @@ fix_runpaths() {
     log "RUNPATH relativo"
     find "$PREFIX/lib" -maxdepth 1 -name '*.so*' -type f -exec patchelf --set-rpath '$ORIGIN' {} \;
     find "$PREFIX/lib/obs-modules" -name '*.so' -type f -exec patchelf --set-rpath '$ORIGIN:$ORIGIN/../..' {} \;
-    patchelf --set-rpath '$ORIGIN/../lib' "$PREFIX/bin/obs-ffmpeg-mux"
+    for helper in "$PREFIX"/bin/obs-*; do
+        patchelf --set-rpath '$ORIGIN/../lib' "$helper"
+    done
     # O ObsRuntime abre o módulo gráfico pelo nome sem versão.
     [[ -e "$PREFIX/lib/libobs-opengl.so" ]] || ln -s "$(basename "$(ls "$PREFIX"/lib/libobs-opengl.so.* | head -1)")" \
         "$PREFIX/lib/libobs-opengl.so"

@@ -2,7 +2,7 @@
 # Monta o Take-Linux-x86_64.AppImage a partir de um build do Take (cmake --build) com linuxdeploy e
 # linuxdeploy-plugin-qt. Com a libobs (TAKE_WITH_LIBOBS=ON), leva o prefixo de
 # tools/fetch-libobs-linux.sh no mesmo layout em usr/: lib/ (libobs, módulo gráfico, FFmpeg,
-# mbedTLS), lib/obs-modules/core/ (plugins), share/obs/ (dados) e bin/obs-ffmpeg-mux.
+# mbedTLS), lib/obs-modules/core/ (plugins), share/obs/ (dados) e os auxiliares em bin/.
 #
 # Uso: tools/package-linux.sh <pasta do build> <AppImage de saída> [prefixo da libobs]
 # Variáveis: QT_ROOT_DIR (Qt usado no build; padrão: o do CMakeCache), TAKE_LINUXDEPLOY_DIR (onde
@@ -60,7 +60,8 @@ install_libobs() {
     cp -a "$OBS_PREFIX"/lib/*.so* "$usr/lib/"
     cp -a "$OBS_PREFIX/lib/obs-modules" "$usr/lib/"
     cp -a "$OBS_PREFIX/share/obs" "$usr/share/"
-    cp -a "$OBS_PREFIX/bin/obs-ffmpeg-mux" "$usr/bin/"
+    # obs-ffmpeg-mux (gravação) e obs-nvenc-test (se há NVENC): a libobs os procura ao lado do Take.
+    cp -a "$OBS_PREFIX"/bin/obs-* "$usr/bin/"
 }
 
 run_linuxdeploy() {
@@ -78,7 +79,8 @@ run_linuxdeploy() {
     export LDAI_OUTPUT="$OUTPUT"
     local deps=()
     if [[ -n "$OBS_PREFIX" ]]; then
-        deps=(--deploy-deps-only "$APPDIR/usr/lib/obs-modules/core" --deploy-deps-only "$APPDIR/usr/bin/obs-ffmpeg-mux")
+        deps=(--deploy-deps-only "$APPDIR/usr/lib/obs-modules/core" --deploy-deps-only "$APPDIR/usr/bin/obs-ffmpeg-mux"
+            --deploy-deps-only "$APPDIR/usr/bin/obs-nvenc-test")
     fi
     "$TOOLS/linuxdeploy-$ARCH.AppImage" --appdir "$APPDIR" \
         --executable "$APPDIR/usr/bin/Take" \

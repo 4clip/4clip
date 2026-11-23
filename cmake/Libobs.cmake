@@ -57,6 +57,10 @@ set(TAKE_OBS_BROWSER_PLUGIN obs-browser)
 set(TAKE_OBS_HELPERS
     obs-ffmpeg-mux
 )
+# Linux: o obs-nvenc roda o obs-nvenc-test (também ao lado do executável) para saber se há NVENC.
+if(UNIX AND NOT APPLE)
+    list(APPEND TAKE_OBS_HELPERS obs-nvenc-test)
+endif()
 
 # Bibliotecas de que libobs e os plugins acima dependem (ficam em Contents/Frameworks).
 set(TAKE_OBS_DYLIBS
