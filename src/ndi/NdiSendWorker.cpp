@@ -136,11 +136,11 @@ float *NdiSendWorker::blockData(int slot)
     return m_blocks.data() + std::size_t(slot) * NdiAudioChannels * AudioBlockFrames;
 }
 
-void NdiSendWorker::finishPush(NdiBufferSlots &slots, int slot)
+void NdiSendWorker::finishPush(NdiBufferSlots &queue, int slot)
 {
     {
         const std::lock_guard lock(m_mutex);
-        slots.publish(slot);
+        queue.publish(slot);
     }
     m_wake.notify_one();
 }

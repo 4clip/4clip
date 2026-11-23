@@ -159,7 +159,7 @@ FakeNdiVideo recordOf(const VideoFrameV2 &frame, int count)
     return video;
 }
 
-FakeNdiAudio recordOf(const AudioFrameV3 &frame, int count)
+[[maybe_unused]] FakeNdiAudio recordOf(const AudioFrameV3 &frame, int count)
 {
     FakeNdiAudio audio;
     audio.blocks = count;

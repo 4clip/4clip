@@ -18,6 +18,15 @@ namespace take::test {
 // biblioteca fica carregada.
 class FakeNdiControl
 {
+    // Definida antes do uso: o tipo de retorno é deduzido.
+    template<typename Fn, typename... Args>
+    auto call(const char *name, Args... args)
+    {
+        const auto function = reinterpret_cast<Fn>(m_library.resolve(name));
+        Q_ASSERT(function);
+        return function(args...);
+    }
+
 public:
     explicit FakeNdiControl(const QString &path)
         : m_library(path)
@@ -96,14 +105,6 @@ public:
     }
 
 private:
-    template<typename Fn, typename... Args>
-    auto call(const char *name, Args... args)
-    {
-        const auto function = reinterpret_cast<Fn>(m_library.resolve(name));
-        Q_ASSERT(function);
-        return function(args...);
-    }
-
     QLibrary m_library;
     bool m_loaded = false;
 };

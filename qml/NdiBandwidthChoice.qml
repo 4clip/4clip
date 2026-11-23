@@ -26,8 +26,12 @@ FormSection {
             delegate: TChoiceButton {
                 required property var modelData
 
+                // Colunas iguais e texto à esquerda, quebrando a explicação (como no mockup).
                 Layout.fillWidth: true
+                Layout.preferredWidth: 1
                 implicitHeight: 58
+                alignLeft: true
+                subtitleLines: 2
                 text: modelData.name
                 subtitle: modelData.hint
                 chosen: root.form.setting("bandwidth", "high") === modelData.id

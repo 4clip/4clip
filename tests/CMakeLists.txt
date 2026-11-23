@@ -278,6 +278,16 @@ if(TAKE_WITH_LIBOBS)
     set_tests_properties(tst_obsndiinput PROPERTIES TIMEOUT 120 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
+    # NDI de verdade, manual (TAKE_NDI_REAL=1; sem isso pula): a saída do program achada e
+    # recebida pela libndi instalada (NDI Tools) e um sender de teste entrando num input NDI.
+    qt_add_executable(tst_obsndireal MACOSX_BUNDLE tst_obsndireal.cpp)
+    target_link_libraries(tst_obsndireal PRIVATE takeobs Qt6::Test)
+    take_set_compiler_options(tst_obsndireal)
+    take_bundle_libobs(tst_obsndireal)
+    add_test(NAME tst_obsndireal COMMAND tst_obsndireal)
+    set_tests_properties(tst_obsndireal PROPERTIES TIMEOUT 120 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
     # MultiCorder de input só de áudio (WAV) com a libobs de verdade: o vídeo com som da pasta
     # fixtures no program, gravado pela fonte de mídia.
     qt_add_executable(tst_obsaudioiso MACOSX_BUNDLE tst_obsaudioiso.cpp)

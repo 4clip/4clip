@@ -19,12 +19,12 @@
         <translation>Video engine: %1</translation>
     </message>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="86"/>
+        <location filename="../qml/AboutDialog.qml" line="95"/>
         <source>Licenças de terceiros</source>
         <translation>Third-party licenses</translation>
     </message>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="93"/>
+        <location filename="../qml/AboutDialog.qml" line="102"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
@@ -70,17 +70,17 @@
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="122"/>
+        <location filename="../qml/AddInputDialog.qml" line="126"/>
         <source>Adicionar input</source>
         <translation>Add input</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="142"/>
+        <location filename="../qml/AddInputDialog.qml" line="146"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="211"/>
+        <location filename="../qml/AddInputDialog.qml" line="215"/>
         <source>SEM FUNDO</source>
         <translation>NO BACKGROUND</translation>
     </message>
@@ -4439,12 +4439,12 @@
         <translation>Presentation</translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="46"/>
+        <location filename="../src/core/InputCatalog.cpp" line="45"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../src/core/InputCatalog.cpp" line="50"/>
+        <location filename="../src/core/InputCatalog.cpp" line="49"/>
         <source>Tipo desconhecido.</source>
         <translation>Unknown type.</translation>
     </message>
@@ -4452,58 +4452,58 @@
 <context>
     <name>InputDraft</name>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="64"/>
+        <location filename="../src/core/InputDraft.cpp" line="65"/>
         <source>Adicione pelo menos um arquivo à lista.</source>
         <translation>Add at least one file to the list.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="69"/>
+        <location filename="../src/core/InputDraft.cpp" line="70"/>
         <source>Tipo de arquivo não suportado: %1</source>
         <translation>Unsupported file type: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="71"/>
-        <location filename="../src/core/InputDraft.cpp" line="91"/>
+        <location filename="../src/core/InputDraft.cpp" line="72"/>
+        <location filename="../src/core/InputDraft.cpp" line="92"/>
         <source>Arquivo não encontrado: %1</source>
         <translation>File not found: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="80"/>
+        <location filename="../src/core/InputDraft.cpp" line="81"/>
         <source>Escolha um arquivo PDF que exista neste computador.</source>
         <translation>Choose a PDF file that exists on this computer.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="82"/>
+        <location filename="../src/core/InputDraft.cpp" line="83"/>
         <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
         <translation>Only PDF for now. In PowerPoint or Keynote, export the presentation as PDF.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="90"/>
+        <location filename="../src/core/InputDraft.cpp" line="91"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation>Choose a file that exists on this computer.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="99"/>
+        <location filename="../src/core/InputDraft.cpp" line="100"/>
         <source>Escolha uma câmera.</source>
         <translation>Choose a camera.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="101"/>
+        <location filename="../src/core/InputDraft.cpp" line="102"/>
         <source>Escolha a tela que será capturada.</source>
         <translation>Choose the screen to capture.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="110"/>
+        <location filename="../src/core/InputDraft.cpp" line="111"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation>Write the text that will appear on screen.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="112"/>
+        <location filename="../src/core/InputDraft.cpp" line="113"/>
         <source>Input de plugin sem plugin ou tipo definido.</source>
         <translation>Plugin input without a plugin or type set.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="189"/>
+        <location filename="../src/core/InputDraft.cpp" line="195"/>
         <source>Dê um nome ao input.</source>
         <translation>Give the input a name.</translation>
     </message>
@@ -4521,9 +4521,13 @@
         <translation>This input&apos;s plugin is disabled. Enable it in Settings › Plugins.</translation>
     </message>
     <message>
-        <location filename="../qml/InputForm.qml" line="107"/>
+        <location filename="../qml/InputForm.qml" line="113"/>
+        <source>Este tipo não está disponível neste computador.</source>
+        <translation>This type is not available on this computer.</translation>
+    </message>
+    <message>
         <source>Este tipo ainda não está disponível.</source>
-        <translation>This type is not available yet.</translation>
+        <translation type="vanished">This type is not available yet.</translation>
     </message>
 </context>
 <context>
@@ -4616,9 +4620,13 @@
 <context>
     <name>InputKindRail</name>
     <message>
-        <location filename="../qml/InputKindRail.qml" line="106"/>
         <source>em breve</source>
-        <translation>coming soon</translation>
+        <translation type="vanished">coming soon</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputKindRail.qml" line="106"/>
+        <source>indisponível</source>
+        <translation>unavailable</translation>
     </message>
     <message>
         <location filename="../qml/InputKindRail.qml" line="121"/>
@@ -5837,7 +5845,7 @@
 <context>
     <name>NdiBandwidthChoice</name>
     <message>
-        <location filename="../qml/NdiBandwidthChoice.qml" line="6"/>
+        <location filename="../qml/NdiBandwidthChoice.qml" line="14"/>
         <source>Largura de banda</source>
         <translation>Bandwidth</translation>
     </message>
@@ -5885,22 +5893,22 @@
         <translation>The camera red light turns on when it is on air</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="65"/>
+        <location filename="../qml/NdiForm.qml" line="66"/>
         <source>Procurar também nestes IPs (opcional)</source>
         <translation>Also search these IPs (optional)</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="66"/>
+        <location filename="../qml/NdiForm.qml" line="67"/>
         <source>Use se a câmera está em outra rede (outro roteador ou VLAN) e não aparece na lista.</source>
         <translation>Use it if the camera is on another network (another router or VLAN) and does not show up in the list.</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="71"/>
+        <location filename="../qml/NdiForm.qml" line="72"/>
         <source>Ex.: 192.168.1.30, 10.0.0.12</source>
         <translation>E.g. 192.168.1.30, 10.0.0.12</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="65"/>
+        <location filename="../qml/NdiForm.qml" line="73"/>
         <source>Procurar também nestes IPs</source>
         <translation>Also search these IPs</translation>
     </message>
@@ -5977,7 +5985,7 @@
         <translation>NAME</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="7"/>
+        <location filename="../qml/NdiSourceList.qml" line="89"/>
         <source>IP</source>
         <translation>IP</translation>
     </message>
@@ -6245,47 +6253,47 @@
         <translation>Black</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="22"/>
+        <location filename="../qml/OutputLabels.qml" line="29"/>
         <source>%1 · indisponível</source>
         <translation>%1 · unavailable</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="27"/>
+        <location filename="../qml/OutputLabels.qml" line="40"/>
         <source>Tela cheia · segundo monitor (automático)</source>
         <translation>Fullscreen · second monitor (automatic)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="29"/>
+        <location filename="../qml/OutputLabels.qml" line="42"/>
         <source>Janela (para testar com um monitor)</source>
         <translation>Window (to test with one monitor)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="30"/>
+        <location filename="../qml/OutputLabels.qml" line="43"/>
         <source>NDI na rede</source>
         <translation>NDI on the network</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="31"/>
+        <location filename="../qml/OutputLabels.qml" line="44"/>
         <source>Placa SDI/HDMI</source>
         <translation>SDI/HDMI card</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="32"/>
+        <location filename="../qml/OutputLabels.qml" line="45"/>
         <source>Câmera virtual (Zoom, Meet)</source>
         <translation>Virtual camera (Zoom, Meet)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="38"/>
+        <location filename="../qml/OutputLabels.qml" line="51"/>
         <source>Tela cheia · %1 (desconectado)</source>
         <translation>Fullscreen · %1 (disconnected)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="40"/>
+        <location filename="../qml/OutputLabels.qml" line="53"/>
         <source>Tela cheia · Monitor %1 (%2, onde está o Take)</source>
         <translation>Fullscreen · Monitor %1 (%2, where Take is)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="41"/>
+        <location filename="../qml/OutputLabels.qml" line="54"/>
         <source>Tela cheia · Monitor %1 (%2)</source>
         <translation>Fullscreen · Monitor %1 (%2)</translation>
     </message>
@@ -6303,22 +6311,22 @@
 <context>
     <name>OutputRow</name>
     <message>
-        <location filename="../qml/OutputRow.qml" line="57"/>
+        <location filename="../qml/OutputRow.qml" line="58"/>
         <source>Saída %1</source>
         <translation>Output %1</translation>
     </message>
     <message>
-        <location filename="../qml/OutputRow.qml" line="70"/>
+        <location filename="../qml/OutputRow.qml" line="71"/>
         <source>Fonte da saída %1</source>
         <translation>Output %1 source</translation>
     </message>
     <message>
-        <location filename="../qml/OutputRow.qml" line="81"/>
+        <location filename="../qml/OutputRow.qml" line="82"/>
         <source>Destino da saída %1</source>
         <translation>Output %1 destination</translation>
     </message>
     <message>
-        <location filename="../qml/OutputRow.qml" line="113"/>
+        <location filename="../qml/OutputRow.qml" line="115"/>
         <source>Ativar saída %1</source>
         <translation>Enable output %1</translation>
     </message>
@@ -6326,72 +6334,72 @@
 <context>
     <name>OutputStatus</name>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="25"/>
+        <location filename="../qml/OutputStatus.qml" line="27"/>
         <source>Desligada</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="26"/>
+        <location filename="../qml/OutputStatus.qml" line="28"/>
         <source>%1 · %2×%3 · %4 Hz</source>
         <translation>%1 · %2×%3 · %4 Hz</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="27"/>
+        <location filename="../qml/OutputStatus.qml" line="29"/>
         <source>Numa janela no monitor do Take</source>
         <translation>In a window on Take&apos;s monitor</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="28"/>
+        <location filename="../qml/OutputStatus.qml" line="30"/>
         <source>Sem segundo monitor: abriu numa janela</source>
         <translation>No second monitor: opened in a window</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="29"/>
+        <location filename="../qml/OutputStatus.qml" line="31"/>
         <source>Iniciando…</source>
         <translation>Starting…</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="31"/>
+        <location filename="../qml/OutputStatus.qml" line="33"/>
         <source>Não iniciou</source>
         <translation>Did not start</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="32"/>
+        <location filename="../qml/OutputStatus.qml" line="34"/>
         <source>Monitor desconectado</source>
         <translation>Monitor disconnected</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="33"/>
+        <location filename="../qml/OutputStatus.qml" line="35"/>
         <source>Monitor já usado pela Saída %1</source>
         <translation>Monitor already used by Output %1</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="36"/>
+        <location filename="../qml/OutputStatus.qml" line="38"/>
         <source>O multiview só vai para um monitor</source>
         <translation>Multiview can only go to a monitor</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="37"/>
+        <location filename="../qml/OutputStatus.qml" line="47"/>
         <source>Indisponível neste computador</source>
         <translation>Unavailable on this computer</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="37"/>
+        <location filename="../qml/OutputStatus.qml" line="39"/>
         <source>Tela preta: nada é enviado</source>
         <translation>Black: nothing is sent</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="43"/>
+        <location filename="../qml/OutputStatus.qml" line="53"/>
         <source>Visível na rede como %1</source>
         <translation>Visible on the network as %1</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="45"/>
+        <location filename="../qml/OutputStatus.qml" line="55"/>
         <source>Aparece como “%1”</source>
         <translation>Shows up as “%1”</translation>
     </message>
     <message>
-        <location filename="../qml/OutputStatus.qml" line="46"/>
+        <location filename="../qml/OutputStatus.qml" line="56"/>
         <source>No ar</source>
         <translation>On air</translation>
     </message>
@@ -6402,7 +6410,7 @@
     </message>
     <message>
         <location filename="../qml/OutputStatus.qml" line="46"/>
-        <source>Versão do NDI antiga demais: atualize o NDI Tools</source>
+        <source>NDI antigo demais: atualize o NDI Tools</source>
         <translation>NDI version too old: update NDI Tools</translation>
     </message>
 </context>
@@ -6470,7 +6478,7 @@
         <translation>OUTPUTS</translation>
     </message>
     <message>
-        <location filename="../qml/OutputsPage.qml" line="85"/>
+        <location filename="../qml/OutputsPage.qml" line="90"/>
         <source>Tela cheia ocupa o monitor inteiro (o cursor some). Para sair dela sem mouse, desative aqui, use o botão Tela cheia do rodapé ou aperte Esc na saída.</source>
         <translation>Fullscreen takes up the whole monitor (the cursor is hidden). To leave it without a mouse, turn it off here, use the Fullscreen button in the footer or press Esc on the output.</translation>
     </message>
@@ -12386,8 +12394,8 @@
 <context>
     <name>TButton</name>
     <message>
-        <location filename="../qml/TButton.qml" line="35"/>
-        <location filename="../qml/TButton.qml" line="36"/>
+        <location filename="../qml/TButton.qml" line="37"/>
+        <location filename="../qml/TButton.qml" line="38"/>
         <source>Atalho: %1</source>
         <translation>Shortcut: %1</translation>
     </message>
@@ -15304,7 +15312,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="127"/>
+        <location filename="../src/main.cpp" line="141"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation>libobs did not start (%1). Take opened with the simulated engine.</translation>
     </message>
@@ -15505,12 +15513,12 @@
 <context>
     <name>take::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="453"/>
+        <location filename="../src/engine/Engine.h" line="457"/>
         <source>Este motor não guarda replay.</source>
         <translation>This engine cannot save replays.</translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="466"/>
+        <location filename="../src/engine/Engine.h" line="470"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation>This engine cannot run performance tests.</translation>
     </message>
@@ -15619,47 +15627,47 @@
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="69"/>
+        <location filename="../src/controllers/InputsController.cpp" line="79"/>
         <source>Tela cheia</source>
         <translation>Fullscreen</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="70"/>
+        <location filename="../src/controllers/InputsController.cpp" line="80"/>
         <source>PiP canto direito alto</source>
         <translation>PiP top right corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="71"/>
+        <location filename="../src/controllers/InputsController.cpp" line="81"/>
         <source>PiP canto esquerdo alto</source>
         <translation>PiP top left corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="72"/>
+        <location filename="../src/controllers/InputsController.cpp" line="82"/>
         <source>PiP canto direito baixo</source>
         <translation>PiP bottom right corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="73"/>
+        <location filename="../src/controllers/InputsController.cpp" line="83"/>
         <source>PiP canto esquerdo baixo</source>
         <translation>PiP bottom left corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="74"/>
+        <location filename="../src/controllers/InputsController.cpp" line="84"/>
         <source>Metade esquerda</source>
         <translation>Left half</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="75"/>
+        <location filename="../src/controllers/InputsController.cpp" line="85"/>
         <source>Metade direita</source>
         <translation>Right half</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="135"/>
+        <location filename="../src/controllers/InputsController.cpp" line="145"/>
         <source>%1 (cópia)</source>
         <translation>%1 (copy)</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="370"/>
+        <location filename="../src/controllers/InputsController.cpp" line="384"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation>Port %1 is already used by the input “%2”. Use another port.</translation>
     </message>
@@ -16066,12 +16074,12 @@
         <translation>Simulated headphones</translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="246"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="267"/>
         <source>o input foi apagado</source>
         <translation>the input was deleted</translation>
     </message>
     <message>
-        <location filename="../src/engine/SimulatedEngine.cpp" line="311"/>
+        <location filename="../src/engine/SimulatedEngine.cpp" line="332"/>
         <source>O replay está desligado.</source>
         <translation>Replay is off.</translation>
     </message>

@@ -18,7 +18,7 @@ QString source(const QString &name);
 QString localMachine();
 
 // A fonte é uma saída NDI de um Take neste computador: "<localMachine> (Take N)". A máquina é
-// comparada sem diferenciar maiúsculas.
+// comparada sem diferenciar maiúsculas e sem o domínio (o NDI do macOS anuncia "ESTUDIO.LOCAL").
 bool isTakeOutput(const QString &name, const QString &localMachine);
 
 } // namespace NdiSourceName

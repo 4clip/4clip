@@ -12,6 +12,8 @@ Button {
     property color subInk: Theme.textSecondary
     property string subtitle: ""
     property bool alignLeft: false
+    // Linhas do subtítulo antes de cortar com "…" (cartões de escolha com explicação longa).
+    property int subtitleLines: 1
     property int textSize: 13
     // Função de atalho deste botão (nome em App.shortcuts.actions, ex.: "cut"): o atalho
     // aparece ao passar o mouse e na descrição de acessibilidade.
@@ -84,6 +86,8 @@ Button {
                 color: control.subInk
                 font.family: Theme.sans
                 font.pixelSize: 11
+                wrapMode: control.subtitleLines > 1 ? Text.WordWrap : Text.NoWrap
+                maximumLineCount: control.subtitleLines
                 elide: Text.ElideRight
             }
         }

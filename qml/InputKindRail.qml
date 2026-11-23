@@ -103,7 +103,7 @@ Rectangle {
                         leftPadding: 10
                         textSize: 13
                         text: entry.modelData.name
-                        subtitle: entry.modelData.available ? "" : qsTr("em breve")
+                        subtitle: entry.modelData.available ? "" : qsTr("indisponível")
                         fill: entry.current ? Theme.selected : "transparent"
                         stroke: entry.current || entry.suggested ? Theme.accent : "transparent"
                         ink: entry.current ? Theme.selectedText : (entry.modelData.available ? Theme.textButton : Theme.textTertiary)

@@ -43,7 +43,7 @@ RowLayout {
     function unavailableText() {
         switch (reasonKey) {
         case "ndiMissing": return qsTr("O NDI não está instalado neste computador")
-        case "ndiIncomplete": return qsTr("Versão do NDI antiga demais: atualize o NDI Tools")
+        case "ndiIncomplete": return qsTr("NDI antigo demais: atualize o NDI Tools")
         default: return qsTr("Indisponível neste computador")
         }
     }

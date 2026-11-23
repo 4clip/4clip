@@ -110,7 +110,7 @@ ColumnLayout {
                 id: reason
                 anchors.fill: parent
                 anchors.margins: 16
-                text: qsTr("Este tipo ainda não está disponível.") + "\n" + root.info.reason
+                text: qsTr("Este tipo não está disponível neste computador.") + "\n" + root.info.reason
                 color: Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 13

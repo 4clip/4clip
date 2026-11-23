@@ -219,7 +219,9 @@ fazem o vMix e o DistroAV. Instalar o NDI com o Take aberto pede reabrir (sem "p
   fim. Uma biblioteca que abriu nunca é descarregada (só a que falhou na resolução).
 - Estado em `RuntimeState` (`src/engine/RuntimeState.h`, incluído pelo `Engine.h`, sem NDI no
   nome): `NotInThisEngine`, `Missing`, `Incomplete`, `Ready`, por `Engine::ndiRuntime()`. O
-  `SimulatedEngine` diz `Ready`; o `FakeEngine` é configurável (e, sem `Ready`, não suporta NDI).
+  `SimulatedEngine` diz `Ready` (com `TAKE_SIMULATED_NDI=missing|incomplete` finge o NDI ausente ou
+  antigo, para conferir as telas sem o NDI; nenhuma biblioteca é aberta); o `FakeEngine` é
+  configurável (e, sem `Ready`, não suporta NDI).
 - `src/ndi/NdiAbi.h` tem declarações **próprias** do C API (nomes, assinaturas e layouts, com
   `static_assert` de tamanho), sem copiar os headers do SDK. Com `-DTAKE_NDI_SDK_DIR="/Library/NDI
   SDK for Apple"` o `NdiAbiCheck.cpp` confere tudo contra os headers oficiais (só compila, não vai
@@ -237,6 +239,10 @@ fazem o vMix e o DistroAV. Instalar o NDI com o Take aberto pede reabrir (sem "p
   sintéticos entregues e devolvidos e o último tally); `tst_ndiruntime` cobre a ordem de busca e
   os estados, `tst_ndisendworker` a fila e a thread de envio, `tst_obsndi` (libobs) a saída inteira,
   `tst_ndireceive` a busca e a recepção sem a libobs e `tst_obsndiinput` (libobs) o input NDI.
+  `tst_obsndireal` é o teste de verdade, manual (`TAKE_NDI_REAL=1`; sem isso pula): com a libndi
+  instalada, um receptor do próprio teste acha e recebe a saída do program (1080p UYVY, imagem e
+  som do Master) e um sender de teste (barras e tom) entra num input NDI. O NDI do macOS anuncia
+  `MÁQUINA.LOCAL (Take N)`; a interface estima `MÁQUINA (Take N)` e compara só o primeiro rótulo.
 - Saída (send) e input (find/recv) são obrigatórios na tabela do `NdiLibrary`: um runtime sem
   algum deles fica `Incomplete` e nenhum dos dois é oferecido.
 

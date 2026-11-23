@@ -219,6 +219,8 @@ void SimulatedEngine::tickAudio()
 
 bool SimulatedEngine::supportsEngineOutput(EngineOutputKind kind) const
 {
+    if (kind == EngineOutputKind::Ndi)
+        return m_ndiRuntime == RuntimeState::Ready;
     return kind != EngineOutputKind::Sdi;
 }
 
@@ -238,8 +240,8 @@ void SimulatedEngine::stopEngineOutput(int slot)
 
 void SimulatedEngine::setNdiDiscovery(bool on)
 {
-    m_ndiDiscovery = on;
-    if (!on)
+    m_ndiDiscovery = on && m_ndiRuntime == RuntimeState::Ready;
+    if (!m_ndiDiscovery)
         return;
     QMetaObject::invokeMethod(
         this,

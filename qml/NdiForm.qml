@@ -62,6 +62,7 @@ ColumnLayout {
         FormField {
             Layout.fillWidth: true
             enabled: false
+            opacity: enabled ? 1 : 0.45 // desligado como os outros campos (TButton, SettingsNav)
             label: qsTr("Procurar também nestes IPs (opcional)")
             info: qsTr("Use se a câmera está em outra rede (outro roteador ou VLAN) e não aparece na lista.")
 

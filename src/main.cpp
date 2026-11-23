@@ -111,6 +111,20 @@ void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
     });
 }
 
+// O motor simulado. TAKE_SIMULATED_NDI=missing|incomplete finge o NDI ausente ou antigo, para
+// capturar e conferir a tela de Saídas e o Adicionar input sem o NDI (nenhuma biblioteca é
+// carregada: o simulado nunca abre a libndi).
+std::unique_ptr<take::Engine> createSimulatedEngine()
+{
+    auto engine = std::make_unique<take::SimulatedEngine>();
+    const QString ndi = qEnvironmentVariable("TAKE_SIMULATED_NDI");
+    if (ndi == QLatin1String("missing"))
+        engine->setNdiRuntime(take::RuntimeState::Missing);
+    else if (ndi == QLatin1String("incomplete"))
+        engine->setNdiRuntime(take::RuntimeState::Incomplete);
+    return engine;
+}
+
 // libobs quando o build tem TAKE_WITH_LIBOBS e ela inicia; senão, o motor simulado.
 // TAKE_ENGINE=simulated força o simulado (útil para trabalhar só na interface).
 std::unique_ptr<take::Engine> createEngine(QString *error)
@@ -130,7 +144,7 @@ std::unique_ptr<take::Engine> createEngine(QString *error)
 #else
     Q_UNUSED(error)
 #endif
-    return std::make_unique<take::SimulatedEngine>();
+    return createSimulatedEngine();
 }
 
 // Os plugins que vêm com o Take; os instalados (.takeplugin) entram depois deles e antes de

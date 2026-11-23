@@ -61,8 +61,10 @@ public:
     bool supportsEngineOutput(EngineOutputKind kind) const override;
     void startEngineOutput(int slot, const EngineOutputRequest &request) override;
     void stopEngineOutput(int slot) override;
-    // Finge o NDI instalado, para a tela de Saídas funcionar sem a libobs.
-    RuntimeState ndiRuntime() const override { return RuntimeState::Ready; }
+    // Finge o NDI instalado, para a tela de Saídas funcionar sem a libobs. setNdiRuntime muda o
+    // estado fingido (capturas da tela sem o NDI; ver TAKE_SIMULATED_NDI no main.cpp).
+    RuntimeState ndiRuntime() const override { return m_ndiRuntime; }
+    void setNdiRuntime(RuntimeState state) { m_ndiRuntime = state; }
     // Duas fontes fixas e plausíveis na rede, na fila do Qt, enquanto a busca estiver ligada.
     void setNdiDiscovery(bool on) override;
     void setAudioVolume(int, double) override {}
@@ -112,6 +114,7 @@ private:
     QString m_recordingPath;
     bool m_recording = false;
     bool m_ndiDiscovery = false;
+    RuntimeState m_ndiRuntime = RuntimeState::Ready;
     QList<Meter> m_meters;
     QHash<InputId, SequenceCursor> m_sequences;
     SimulatedPerformanceTest *m_performanceTest = new SimulatedPerformanceTest(this);

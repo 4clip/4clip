@@ -43,7 +43,9 @@ QString localMachine()
 bool isTakeOutput(const QString &name, const QString &localMachine)
 {
     static const QRegularExpression takeSender(QStringLiteral("^Take \\d+$"));
-    return !localMachine.isEmpty() && machine(name).compare(localMachine, Qt::CaseInsensitive) == 0
+    // O NDI do macOS anuncia "MÁQUINA.LOCAL (fonte)": conta só o primeiro rótulo.
+    const QString host = machine(name).section(QLatin1Char('.'), 0, 0);
+    return !localMachine.isEmpty() && host.compare(localMachine, Qt::CaseInsensitive) == 0
            && takeSender.match(source(name)).hasMatch();
 }
 

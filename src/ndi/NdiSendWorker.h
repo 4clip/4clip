@@ -64,7 +64,7 @@ private:
     void copyBlock(int slot, const NdiAudioBlock &block);
     bool fitsVideo(const NdiVideoPicture &picture) const;
     float *blockData(int slot);
-    void finishPush(NdiBufferSlots &slots, int slot);
+    void finishPush(NdiBufferSlots &queue, int slot);
     static bool drop(std::atomic<std::uint64_t> &counter);
 
     std::unique_ptr<NdiSender> m_sender;

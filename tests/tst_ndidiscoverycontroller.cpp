@@ -2,6 +2,7 @@
 #include "NdiDiscoveryController.h"
 #include "NdiSourceModel.h"
 #include "NdiSourceName.h"
+#include "SimulatedEngine.h"
 
 #include <QAbstractItemModelTester>
 #include <QSignalSpy>
@@ -208,6 +209,9 @@ private slots:
     void takeOutputNeedsThisMachineAndTheTakeSender()
     {
         QVERIFY(NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 12)"), Here()));
+        // Como o NDI 6 do macOS anuncia (conferido com o NDI Tools 6.4).
+        QVERIFY(NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO.LOCAL (Take 4)"), Here()));
+        QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO2.LOCAL (Take 4)"), Here()));
         QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take)"), Here()));
         QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 1 extra)"), Here()));
         QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 1)"), QString()));
@@ -219,6 +223,21 @@ private slots:
         delete discovery;
         discovery = nullptr;
         QCOMPARE(engine->ndiDiscoveryCalls, (QList<bool>{true, false}));
+    }
+
+    // O simulado sem o NDI (capturas com TAKE_SIMULATED_NDI) não oferece a saída nem procura.
+    void simulatedEngineWithoutNdiNeitherSendsNorSearches()
+    {
+        SimulatedEngine simulated;
+        QVERIFY(simulated.supportsEngineOutput(EngineOutputKind::Ndi));
+        simulated.setNdiRuntime(RuntimeState::Missing);
+        QVERIFY(!simulated.supportsEngineOutput(EngineOutputKind::Ndi));
+        QVERIFY(simulated.supportsEngineOutput(EngineOutputKind::VirtualCamera));
+
+        QSignalSpy found(&simulated, &Engine::ndiSourcesChanged);
+        simulated.setNdiDiscovery(true);
+        QTest::qWait(50);
+        QVERIFY(found.isEmpty());
     }
 };
 
