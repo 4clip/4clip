@@ -19,6 +19,7 @@ Rectangle {
     required property int refreshRate
     required property int conflictWith
     required property string networkName
+    required property string reasonKey
 
     property var sourceChoices: []
     property var destinationChoices: []
@@ -102,6 +103,7 @@ Rectangle {
             refreshRate: row.refreshRate
             conflictWith: row.conflictWith
             networkName: row.networkName
+            reasonKey: row.reasonKey
         }
 
         Item {

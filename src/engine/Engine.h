@@ -7,6 +7,7 @@
 #include "FrameFit.h"
 #include "PageInput.h"
 #include "Project.h"
+#include "RuntimeState.h"
 #include "Transition.h"
 
 #include <QImage>
@@ -145,7 +146,9 @@ struct EngineOutputRequest
 {
     EngineOutputKind kind = EngineOutputKind::Ndi;
     DisplayTarget source; // Program, Preview ou um input
-    QString name;         // como aparece para os outros (nome NDI, nome da câmera)
+    // Como aparece para os outros. No NDI é o nome do sender na rede, sem o nome do computador
+    // ("Take 3"): o próprio NDI acrescenta ("ESTUDIO (Take 3)"). Na câmera virtual, o nome dela.
+    QString name;
 
     bool operator==(const EngineOutputRequest &other) const
     {
@@ -573,6 +576,10 @@ public:
         emit engineOutputStateChanged(slot, false);
     }
     virtual void stopEngineOutput(int slot) { Q_UNUSED(slot) }
+    // O runtime do NDI de que a saída (e depois o input) NDI dependem. Só informa: quem decide o
+    // que oferecer ao operador é o controlador. Missing e Incomplete explicam por que
+    // supportsEngineOutput(Ndi) é false; NotInThisEngine quando o motor nem procura o NDI.
+    virtual RuntimeState ndiRuntime() const { return RuntimeState::NotInThisEngine; }
 
 signals:
     void transitionProgress(double position);

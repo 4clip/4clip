@@ -47,11 +47,13 @@ bool isConnected(const QList<ScreenInfo> &screens, const QString &id)
     return std::any_of(screens.cbegin(), screens.cend(), [&id](const ScreenInfo &screen) { return screen.id == id; });
 }
 
-QVariantMap destinationChoice(const OutputDestination &destination, bool available)
+// `reason`: por que está indisponível (EngineOutputSync::unavailableReason); "" se disponível.
+QVariantMap destinationChoice(const OutputDestination &destination, bool available, const QString &reason)
 {
     return {{QStringLiteral("id"), destination.key()},
             {QStringLiteral("kind"), destination.key()},
-            {QStringLiteral("available"), available}};
+            {QStringLiteral("available"), available},
+            {QStringLiteral("reason"), reason}};
 }
 
 QVariantMap screenChoice(const ScreenInfo &screen, int number, bool connected)
@@ -62,7 +64,8 @@ QVariantMap screenChoice(const ScreenInfo &screen, int number, bool connected)
             {QStringLiteral("name"), screen.name},
             {QStringLiteral("primary"), screen.primary},
             {QStringLiteral("connected"), connected},
-            {QStringLiteral("available"), connected}};
+            {QStringLiteral("available"), connected},
+            {QStringLiteral("reason"), QString()}};
 }
 
 } // namespace
@@ -108,14 +111,15 @@ QVariantList ExternalOutputController::sources() const
 QVariantList ExternalOutputController::destinations() const
 {
     using Kind = OutputDestination::Kind;
-    QVariantList list{destinationChoice({Kind::AutoScreen, {}}, true)};
+    QVariantList list{destinationChoice({Kind::AutoScreen, {}}, true, {})};
     const QList<ScreenInfo> screens = m_screens ? m_screens->screens() : QList<ScreenInfo>{};
     for (int i = 0; i < screens.size(); ++i)
         list.append(screenChoice(screens.at(i), i + 1, true));
     list.append(missingScreens());
-    list.append(destinationChoice({Kind::Window, {}}, true));
+    list.append(destinationChoice({Kind::Window, {}}, true, {}));
     for (Kind kind : {Kind::Ndi, Kind::Sdi, Kind::VirtualCamera})
-        list.append(destinationChoice({kind, {}}, m_engineOutputs->supports(kind)));
+        list.append(destinationChoice({kind, {}}, m_engineOutputs->supports(kind),
+                                      m_engineOutputs->unavailableReason(kind)));
     return list;
 }
 
@@ -309,8 +313,9 @@ QList<ExternalOutputRow> ExternalOutputController::buildRows(const OutputPlaceme
         if (row.screenIndex >= 0 && row.screenIndex < screens.size())
             row.screen = screens.at(row.screenIndex);
         row.conflictWith = placements[i].conflictWith;
-        if (const auto request = EngineOutputSync::requestFor(m_outputs[i], i))
-            row.networkName = request->name;
+        row.networkName = EngineOutputSync::displayName(m_outputs[i], i);
+        if (row.status == Status::Unavailable)
+            row.reasonKey = m_engineOutputs->unavailableReason(m_outputs[i].destination.kind);
         rows.append(row);
     }
     return rows;

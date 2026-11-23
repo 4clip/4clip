@@ -78,6 +78,7 @@ bool ObsEngine::initialize(const Options &options, QString *error)
     m_obs->runtime.setAudioSampleRate(options.audioSampleRate);
     if (!m_obs->runtime.start(ObsRuntime::Paths::fromBundle(), m_format, error))
         return false;
+    createNdiRuntime(options.ndiLibraries);
 
     m_obs->masterBus = std::make_unique<ObsMasterBus>(m_obs->runtime.audioSampleRate());
     m_obs->encoders.setMasterAudio(m_obs->masterBus->audio());

@@ -31,7 +31,8 @@ class ExternalOutputController : public QObject
     Q_PROPERTY(take::ExternalOutputModel *outputs READ outputs CONSTANT)
     // {id, kind, number, name}: ver OutputSourceChoices.
     Q_PROPERTY(QVariantList sources READ sources NOTIFY sourcesChanged)
-    // {id, kind, number, name, primary, connected, available}.
+    // {id, kind, number, name, primary, connected, available, reason}. `reason` diz por que um
+    // destino do motor está indisponível: ver EngineOutputSync::unavailableReason.
     Q_PROPERTY(QVariantList destinations READ destinations NOTIFY destinationsChanged)
     // O botão Tela cheia do rodapé: a primeira saída que manda o program para um monitor ou
     // janela (ProgramScreenOutput). `screenOutputActive` é o pedido (o interruptor); o status e

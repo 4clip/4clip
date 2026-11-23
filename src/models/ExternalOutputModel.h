@@ -31,6 +31,9 @@ struct ExternalOutputRow
     ScreenInfo screen; // vazio se não há monitor
     int conflictWith = 0;
     QString networkName; // nome com que aparece para os outros (NDI, câmera virtual)
+    // Status Unavailable: por que o motor não faz o destino ("ndiMissing", "ndiIncomplete",
+    // "engine"); vazio nos outros casos (ver EngineOutputSync::unavailableReason).
+    QString reasonKey;
 
     bool operator==(const ExternalOutputRow &) const = default;
     bool showsWindow() const
@@ -65,6 +68,7 @@ public:
         RefreshRateRole,
         ConflictWithRole,
         NetworkNameRole,
+        ReasonKeyRole,                 // ExternalOutputRow::reasonKey
     };
     Q_ENUM(Role)
 

@@ -187,9 +187,50 @@ ligada) e o multiview (layout, quadros por layout, relógio, tally, nomes, medid
   `engineOutputStateChanged`. O `EngineOutputSync` só manda o que mudou e guarda o estado
   confirmado (iniciando, no ar, falhou). O multiview não vai ao motor (é composto pelo QML), e
   "Tela preta" (ou input apagado) também não: a saída do motor para, nunca manda o program.
-  O `SimulatedEngine` simula NDI e câmera virtual; o `ObsEngine` ainda não tem nenhum dos três
-  (etapa 4: plugins DistroAV e DeckLink, extensão de câmera virtual do macOS) e a tela mostra
-  esses destinos como indisponíveis.
+  O `SimulatedEngine` simula NDI e câmera virtual; o `ObsEngine` ainda não envia nenhum dos três
+  (SDI e câmera virtual na etapa 4: plugin DeckLink, extensão de câmera virtual do macOS; o envio
+  NDI vem no lote do NDI) e a tela mostra esses destinos como indisponíveis.
+- NDI: o `EngineOutputRequest::name` é só o nome do sender (`"Take 3"`); o NDI acrescenta o
+  computador. A tabela mostra a estimativa `ESTUDIO (Take 3)` (`EngineOutputSync::displayName`).
+  O nome é pelo número da saída, para o receptor não perder a fonte quando ela muda.
+- Por que um destino do motor está indisponível: `EngineOutputSync::unavailableReason` devolve
+  uma chave (`""`, `"ndiMissing"`, `"ndiIncomplete"`, `"engine"`) que vai em `reason` nas escolhas
+  de `destinations` e no papel `reasonKey` das linhas; o QML (`OutputLabels`, `OutputStatus`)
+  transforma em texto, para o idioma trocar ao vivo. Sem o NDI instalado, `NdiInstallHint.qml`
+  aparece abaixo da tabela com o botão que abre a página do NDI Tools.
+
+## NDI: runtime carregado em execução (`src/ndi`)
+
+O Take nunca linka a libndi nem a leva dentro do Take.app: o SDK do NDI tem licença própria e
+proprietária, e o Take pretende ser GPL v2 (ver "Licença"). O `NdiRuntime` carrega, uma vez ao
+criar o `ObsEngine` (`ObsEngineNdi.cpp`), a biblioteca que o usuário instalou (`QLibrary`), como
+fazem o vMix e o DistroAV. Instalar o NDI com o Take aberto pede reabrir (sem "procurar de novo").
+
+- `NdiLibraryPaths::standard()` (função pura do ambiente) dá a ordem no macOS:
+  `$NDI_RUNTIME_DIR_V6`, `$NDI_RUNTIME_DIR_V5`, `/usr/local/lib`, o SDK em
+  `/Library/NDI SDK for Apple/lib/macOS` e a `libndi.dylib` comum do "NDI Scan Converter.app" (NDI
+  Tools 6). Nunca as `libndi_advanced.dylib` (NDI Advanced SDK, outra licença). Só as variáveis
+  oficiais da NDI valem; os testes passam o caminho pelo construtor (`ObsEngineOptions::ndiLibraries`).
+- `NdiLibrary` abre uma candidata e resolve os símbolos por uma tabela (obrigatórios e opcionais),
+  sem `NDIlib_v6_load`. `NdiRuntime` fica com a primeira que existe, abre, tem os obrigatórios,
+  aceita a CPU (`NDIlib_is_supported_CPU`) e inicia (`NDIlib_initialize`); chama `NDIlib_destroy` no
+  fim. Uma biblioteca que abriu nunca é descarregada (só a que falhou na resolução).
+- Estado em `RuntimeState` (`src/engine/RuntimeState.h`, incluído pelo `Engine.h`, sem NDI no
+  nome): `NotInThisEngine`, `Missing`, `Incomplete`, `Ready`, por `Engine::ndiRuntime()`. O
+  `SimulatedEngine` diz `Ready`; o `FakeEngine` é configurável (e, sem `Ready`, não suporta NDI).
+- `src/ndi/NdiAbi.h` tem declarações **próprias** do C API (nomes, assinaturas e layouts, com
+  `static_assert` de tamanho), sem copiar os headers do SDK. Com `-DTAKE_NDI_SDK_DIR="/Library/NDI
+  SDK for Apple"` o `NdiAbiCheck.cpp` confere tudo contra os headers oficiais (só compila, não vai
+  para o app). Não existe opção de build com/sem NDI: a detecção é sempre em execução.
+- `cmake/Info.plist.in` declara `_ndi._tcp` em `NSBonjourServices` (sem isso o macOS 15+ bloqueia o
+  anúncio e a descoberta do NDI). O Take é assinado ad-hoc, sem hardened runtime: carregar a dylib
+  de outro Team ID funciona. Com hardened runtime (notarização) vai precisar do entitlement
+  `com.apple.security.cs.disable-library-validation`.
+- NDI® é marca registrada da Vizrt NDI AB: a linha está no "Sobre o Take". Como o runtime não vai
+  no pacote, não há licença dele nos avisos de terceiros.
+- Testes: `tests/fakendi/FakeNdiRuntime.cpp` vira duas bibliotecas de mentira (completa e
+  "antiga", sem `NDIlib_send_send_audio_v3`), inspecionadas pelas funções `take_fake_ndi_*`
+  (`FakeNdiControl.h`); `tst_ndiruntime` cobre a ordem de busca e os estados.
 - O botão Tela cheia do rodapé (`App.output.fullscreenOutput`) e a primeira saída que leva o
   program a um monitor ou janela são o mesmo interruptor (ligados no `AppController`; regra em
   `ProgramScreenOutput`). Ele nunca liga NDI, SDI ou câmera virtual: sem saída assim, ajusta

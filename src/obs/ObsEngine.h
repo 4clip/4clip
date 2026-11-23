@@ -20,6 +20,9 @@ struct ObsEngineOptions
     // Onde as mixagens tocam (buses com saída física, fones). Vazio: as do sistema
     // (systemAudioSinks). Os testes passam portas falsas.
     AudioSinkFactory audioSinks;
+    // Onde procurar o runtime do NDI, em ordem. Vazio: NdiLibraryPaths::standard() (o app). Os
+    // testes passam o runtime falso.
+    QStringList ndiLibraries;
 };
 
 // Motor de vídeo real, sobre a libobs. Só traduz comandos do Engine em chamadas
@@ -102,10 +105,14 @@ public:
     QList<AudioOutputRoute> silentAudioOutputs() const override;
     int audioSampleRate() const override;
 
-    // TODO(etapa 4): NDI (plugin DistroAV), placa SDI/HDMI (plugin DeckLink) e câmera virtual
-    // (extensão de sistema do macOS) ainda não vêm na libobs do Take. Sem suporte, a tela de
-    // Saídas mostra esses destinos desligados e um pedido falha pelo padrão do Engine.
+    // NDI: o runtime é procurado ao iniciar (ObsEngineNdi.cpp, NdiRuntime) e o estado sai por
+    // ndiRuntime(); o envio em si chega no item seguinte do NDI, então por enquanto a saída
+    // continua sem suporte (com runtime pronto, a tela diz só "indisponível").
+    // TODO(etapa 4): placa SDI/HDMI (plugin DeckLink) e câmera virtual (extensão de sistema do
+    // macOS) ainda não vêm na libobs do Take. Sem suporte, a tela de Saídas mostra esses
+    // destinos desligados e um pedido falha pelo padrão do Engine.
     bool supportsEngineOutput(EngineOutputKind) const override { return false; }
+    RuntimeState ndiRuntime() const override;
 
     bool supportsDisplays() const override { return true; }
     DisplayId createDisplay(WId nativeView, QSize pixelSize, DisplayTarget target) override;
@@ -130,6 +137,8 @@ private:
     explicit ObsEngine(QObject *parent);
     bool initialize(const Options &options, QString *error);
     void createAudio(const AudioSinkFactory &sinks);
+    // Runtime do NDI: ligado em ObsEngineNdi.cpp.
+    void createNdiRuntime(const QStringList &libraries);
 
     // Transições: ligadas em ObsEngineTransitions.cpp.
     struct PendingTransition

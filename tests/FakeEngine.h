@@ -229,7 +229,12 @@ public:
     }
     QString gpuName() const override { return QStringLiteral("GPU de teste"); }
 
-    bool supportsEngineOutput(EngineOutputKind kind) const override { return !unsupportedOutputs.contains(kind); }
+    // NDI sem runtime pronto (`ndi`) também não é suportado, como no motor real.
+    bool supportsEngineOutput(EngineOutputKind kind) const override
+    {
+        return !unsupportedOutputs.contains(kind) && (kind != EngineOutputKind::Ndi || ndi == RuntimeState::Ready);
+    }
+    RuntimeState ndiRuntime() const override { return ndi; }
     void startEngineOutput(int slot, const EngineOutputRequest &request) override
     {
         engineOutputStarts.append({slot, request});
@@ -332,6 +337,7 @@ public:
     VideoProcessing videoProcessing;
     bool refuseVideoProcessing = false;
     QList<EngineOutputKind> unsupportedOutputs;
+    RuntimeState ndi = RuntimeState::Ready; // o runtime do NDI que o motor diz ter
     QList<QPair<int, EngineOutputRequest>> engineOutputStarts;
     QList<int> engineOutputStops;
     bool fadeToBlack = false;

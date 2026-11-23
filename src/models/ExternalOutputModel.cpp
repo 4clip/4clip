@@ -70,6 +70,7 @@ QVariant ExternalOutputModel::value(const ExternalOutputRow &row, int index, int
     case RefreshRateRole: return row.screen.refreshHz;
     case ConflictWithRole: return row.conflictWith;
     case NetworkNameRole: return row.networkName;
+    case ReasonKeyRole: return row.reasonKey;
     default: return {};
     }
 }
@@ -94,6 +95,7 @@ QHash<int, QByteArray> ExternalOutputModel::roleNames() const
         {RefreshRateRole, "refreshRate"},
         {ConflictWithRole, "conflictWith"},
         {NetworkNameRole, "networkName"},
+        {ReasonKeyRole, "reasonKey"},
     };
 }
 

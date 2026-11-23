@@ -106,6 +106,7 @@ qt_add_qml_module(takeui
         qml/OutputVideo.qml
         qml/OutputWindow.qml
         qml/OutputsPage.qml
+        qml/NdiInstallHint.qml
         qml/ErrorBanner.qml
         qml/CardFrame.qml
         qml/TTextField.qml
@@ -582,6 +583,7 @@ qt_add_qml_module(takeui
         src/engine/MasterBusFeed.h
         src/engine/PluginOutputs.cpp
         src/engine/PluginOutputs.h
+        src/engine/RuntimeState.h
         src/media/AudioTimeline.cpp
         src/media/AudioTimeline.h
         src/media/SlideDeck.cpp
@@ -600,6 +602,13 @@ qt_add_qml_module(takeui
         src/engine/SimulatedSignals.h
         src/engine/SimulatedPerformanceTest.cpp
         src/engine/SimulatedPerformanceTest.h
+        src/ndi/NdiAbi.h
+        src/ndi/NdiLibrary.cpp
+        src/ndi/NdiLibrary.h
+        src/ndi/NdiLibraryPaths.cpp
+        src/ndi/NdiLibraryPaths.h
+        src/ndi/NdiRuntime.cpp
+        src/ndi/NdiRuntime.h
         src/models/ApiClientModel.cpp
         src/models/ApiClientModel.h
         src/models/ApiTokenModel.cpp
@@ -1076,6 +1085,7 @@ target_include_directories(takeui PUBLIC
     src/engine
     src/media
     src/models
+    src/ndi
     src/controllers
     src/presets
     src/platform
@@ -1144,6 +1154,17 @@ if(UNIX AND NOT APPLE)
 endif()
 
 take_set_compiler_options(takeui)
+
+# Conferência opcional do src/ndi/NdiAbi.h (declarações próprias do C API do NDI) contra os
+# headers do SDK, só em tempo de compilação. Sem o SDK (o normal) nada muda: o runtime do NDI é
+# sempre carregado em execução. No macOS: -DTAKE_NDI_SDK_DIR="/Library/NDI SDK for Apple".
+set(TAKE_NDI_SDK_DIR "" CACHE PATH "Pasta do SDK do NDI (só para conferir o NdiAbi.h; opcional)")
+if(TAKE_NDI_SDK_DIR AND EXISTS "${TAKE_NDI_SDK_DIR}/include/Processing.NDI.Lib.h")
+    add_library(take_ndi_abi_check OBJECT src/ndi/NdiAbiCheck.cpp)
+    target_include_directories(take_ndi_abi_check PRIVATE src/ndi "${TAKE_NDI_SDK_DIR}/include")
+    take_set_compiler_options(take_ndi_abi_check)
+    add_dependencies(takeui take_ndi_abi_check) # falha o build se o layout divergir
+endif()
 
 # Só o GoogleApp.cpp recebe a identidade do Google (mudar o client ID não recompila o resto).
 set(take_google_definitions "")
@@ -1217,6 +1238,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEngineAudio.cpp
         src/obs/ObsEngineBrowser.cpp
         src/obs/ObsEngineInputFrame.cpp
+        src/obs/ObsEngineNdi.cpp
         src/obs/ObsEngineSignals.cpp
         src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp

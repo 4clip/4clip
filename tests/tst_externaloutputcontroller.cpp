@@ -53,6 +53,14 @@ private:
 
     QVariant role(int row, int role) const { return outputs->outputs()->data(outputs->outputs()->index(row), role); }
     QString status(int row) const { return role(row, ExternalOutputModel::StatusRole).toString(); }
+    QVariantMap destination(const QString &id) const
+    {
+        for (const QVariant &choice : outputs->destinations()) {
+            if (choice.toMap().value(QStringLiteral("id")).toString() == id)
+                return choice.toMap();
+        }
+        return {};
+    }
 
 private slots:
     void init()
@@ -144,9 +152,69 @@ private slots:
         QCOMPARE(slot, 2);
         QCOMPARE(request.kind, EngineOutputKind::Ndi);
         QCOMPARE(request.source.kind, DisplayTarget::Kind::Program);
-        QVERIFY(request.name.endsWith(QStringLiteral("(Take 3)")));
+        QCOMPARE(request.name, QStringLiteral("Take 3")); // o NDI acrescenta o computador
         QCOMPARE(status(2), QStringLiteral("live"));
-        QCOMPARE(role(2, ExternalOutputModel::NetworkNameRole).toString(), request.name);
+        QVERIFY(role(2, ExternalOutputModel::NetworkNameRole).toString().endsWith(QStringLiteral(" (Take 3)")));
+        QCOMPARE(role(2, ExternalOutputModel::ReasonKeyRole).toString(), QString());
+    }
+
+    void ndiWithoutRuntimeSaysToInstallIt()
+    {
+        engine->ndi = RuntimeState::Missing;
+        QCOMPARE(destination(QStringLiteral("ndi")).value(QStringLiteral("available")).toBool(), false);
+        QCOMPARE(destination(QStringLiteral("ndi")).value(QStringLiteral("reason")).toString(),
+                 QStringLiteral("ndiMissing"));
+
+        outputs->setActive(2, true); // a Saída 3 já vem em NDI
+        QCOMPARE(status(2), QStringLiteral("unavailable"));
+        QCOMPARE(role(2, ExternalOutputModel::ReasonKeyRole).toString(), QStringLiteral("ndiMissing"));
+        QVERIFY(engine->engineOutputStarts.isEmpty());
+    }
+
+    void ndiTooOldSaysToUpdateIt()
+    {
+        engine->ndi = RuntimeState::Incomplete;
+        QCOMPARE(destination(QStringLiteral("ndi")).value(QStringLiteral("reason")).toString(),
+                 QStringLiteral("ndiIncomplete"));
+        outputs->setActive(2, true);
+        QCOMPARE(role(2, ExternalOutputModel::ReasonKeyRole).toString(), QStringLiteral("ndiIncomplete"));
+    }
+
+    void ndiReadyButEngineWithoutTheOutputIsJustUnavailable()
+    {
+        engine->unsupportedOutputs = {EngineOutputKind::Ndi};
+        QCOMPARE(destination(QStringLiteral("ndi")).value(QStringLiteral("reason")).toString(),
+                 QStringLiteral("engine"));
+        outputs->setActive(2, true);
+        QCOMPARE(role(2, ExternalOutputModel::ReasonKeyRole).toString(), QStringLiteral("engine"));
+    }
+
+    void availableDestinationsHaveNoReason()
+    {
+        for (const QVariant &choice : outputs->destinations())
+            QCOMPARE(choice.toMap().value(QStringLiteral("reason")).toString(), QString());
+    }
+
+    // Preset salvo num computador com NDI, aberto num sem: a saída ligada não vai ao motor e a
+    // linha diz o motivo.
+    void presetWithNdiOnAComputerWithoutItExplainsAndSendsNothing()
+    {
+        engine->ndi = RuntimeState::Missing;
+        ExternalOutputs saved = OutputSettings::defaultOutputs();
+        saved[2].active = true;
+        outputs->reset(saved);
+        QCOMPARE(status(2), QStringLiteral("unavailable"));
+        QCOMPARE(role(2, ExternalOutputModel::ReasonKeyRole).toString(), QStringLiteral("ndiMissing"));
+        QVERIFY(engine->engineOutputStarts.isEmpty());
+    }
+
+    void reasonClearsWhenTheOutputIsNoLongerUnavailable()
+    {
+        engine->ndi = RuntimeState::Missing;
+        outputs->setActive(2, true);
+        outputs->setDestination(2, QStringLiteral("window"));
+        QCOMPARE(status(2), QStringLiteral("window"));
+        QCOMPARE(role(2, ExternalOutputModel::ReasonKeyRole).toString(), QString());
     }
 
     void changingTheSourceOfALiveOutputRestartsItWithTheNewSource()

@@ -80,6 +80,11 @@ ColumnLayout {
                 destinationChoices: page.labels.destinations(page.outputs.destinations)
             }
 
+            NdiInstallHint {
+                Layout.fillWidth: true
+                visible: page.labels.needsNdi(page.outputs.destinations)
+            }
+
             Text {
                 Layout.fillWidth: true
                 text: qsTr("Tela cheia ocupa o monitor inteiro (o cursor some). Para sair dela sem mouse, desative aqui, use o botão Tela cheia do rodapé ou aperte Esc na saída.")

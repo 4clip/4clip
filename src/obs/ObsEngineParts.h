@@ -4,6 +4,7 @@
 // de áreas inteiras (áudio, teste de desempenho) morar fora de ObsEngine.cpp.
 
 #include "AudioMixOutputs.h"
+#include "NdiRuntime.h"
 #include "ObsAudioMixer.h"
 #include "ObsDisplays.h"
 #include "ObsDraftPreview.h"
@@ -39,6 +40,9 @@ namespace take {
 struct ObsEngine::Parts
 {
     ObsRuntime runtime;
+    // Runtime do NDI (NDIlib_destroy no fim): logo abaixo do runtime, para sair depois de tudo o
+    // que um dia usar a api dele (senders, receivers).
+    std::unique_ptr<NdiRuntime> ndiRuntime;
     // Master do Take (limiter): sai depois de tudo o que se liga ao audio_t dele (fones no
     // Master, encoders, saídas, loudness) e antes do obs_shutdown do runtime.
     std::unique_ptr<ObsMasterBus> masterBus;

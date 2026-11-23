@@ -17,9 +17,22 @@ QtObject {
         return choices.map(choice => ({ id: choice.id, name: source(choice) }))
     }
 
+    // Indisponível: o motivo vem como chave (choice.reason); sem o NDI instalado o texto já diz
+    // o que fazer.
     function destination(choice) {
         const label = destinationName(choice)
-        return choice.available ? label : qsTr("%1 · indisponível").arg(label)
+        if (choice.available)
+            return label
+        switch (choice.reason) {
+        case "ndiMissing": return qsTr("NDI na rede · instale o NDI Tools")
+        case "ndiIncomplete": return qsTr("NDI na rede · atualize o NDI Tools")
+        default: return qsTr("%1 · indisponível").arg(label)
+        }
+    }
+
+    // Algum destino NDI está indisponível porque falta o NDI (ou ele é antigo demais).
+    function needsNdi(choices) {
+        return choices.some(choice => choice.reason === "ndiMissing" || choice.reason === "ndiIncomplete")
     }
 
     function destinationName(choice) {

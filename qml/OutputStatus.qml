@@ -14,6 +14,8 @@ RowLayout {
     property int refreshRate
     property int conflictWith
     property string networkName
+    // Status "unavailable": por que o motor não faz o destino ("ndiMissing", "ndiIncomplete").
+    property string reasonKey
 
     readonly property bool working: ["fullscreen", "window", "live"].indexOf(status) >= 0
     readonly property bool problem: ["disconnected", "inUse", "unavailable", "failed", "noSecondScreen"].indexOf(status) >= 0
@@ -34,7 +36,15 @@ RowLayout {
         default:
             if (sourceKind === "multiview")
                 return qsTr("O multiview só vai para um monitor")
-            return sourceKind === "none" ? qsTr("Tela preta: nada é enviado") : qsTr("Indisponível neste computador")
+            return sourceKind === "none" ? qsTr("Tela preta: nada é enviado") : unavailableText()
+        }
+    }
+
+    function unavailableText() {
+        switch (reasonKey) {
+        case "ndiMissing": return qsTr("O NDI não está instalado neste computador")
+        case "ndiIncomplete": return qsTr("Versão do NDI antiga demais: atualize o NDI Tools")
+        default: return qsTr("Indisponível neste computador")
         }
     }
 

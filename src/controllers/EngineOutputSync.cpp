@@ -31,13 +31,32 @@ std::optional<DisplayTarget> displayTarget(const OutputSource &source)
     return std::nullopt;
 }
 
-// Como no vMix: o nome do computador e o número da saída ("ESTUDIO (Take 3)").
-QString networkName(EngineOutputKind kind, int slot)
+// Nome do sender pelo número da saída ("Take 3"): estável quando a fonte muda, e sem o nome do
+// computador, que o próprio NDI acrescenta.
+QString senderName(EngineOutputKind kind, int slot)
 {
     if (kind == EngineOutputKind::VirtualCamera)
         return QStringLiteral("Take");
+    return QStringLiteral("Take %1").arg(slot + 1);
+}
+
+// Como no vMix: o nome do computador e o do sender ("ESTUDIO (Take 3)"). É uma estimativa: o
+// NDI usa o nome de rede da máquina, que pode diferir do machineHostName.
+QString displayNameOf(EngineOutputKind kind, int slot)
+{
+    if (kind == EngineOutputKind::VirtualCamera)
+        return senderName(kind, slot);
     const QString host = QSysInfo::machineHostName().section(QLatin1Char('.'), 0, 0).toUpper();
-    return QStringLiteral("%1 (Take %2)").arg(host).arg(slot + 1);
+    return QStringLiteral("%1 (%2)").arg(host, senderName(kind, slot));
+}
+
+QString ndiReason(RuntimeState state)
+{
+    switch (state) {
+    case RuntimeState::Missing: return QStringLiteral("ndiMissing");
+    case RuntimeState::Incomplete: return QStringLiteral("ndiIncomplete");
+    default: return {};
+    }
 }
 
 } // namespace
@@ -62,7 +81,22 @@ std::optional<EngineOutputRequest> EngineOutputSync::requestFor(const ExternalOu
     const std::optional<DisplayTarget> target = displayTarget(output.source);
     if (!kind || !target)
         return std::nullopt;
-    return EngineOutputRequest{*kind, *target, networkName(*kind, slot)};
+    return EngineOutputRequest{*kind, *target, senderName(*kind, slot)};
+}
+
+QString EngineOutputSync::displayName(const ExternalOutput &output, int slot)
+{
+    const std::optional<EngineOutputRequest> request = requestFor(output, slot);
+    return request ? displayNameOf(request->kind, slot) : QString();
+}
+
+QString EngineOutputSync::unavailableReason(OutputDestination::Kind kind) const
+{
+    const std::optional<EngineOutputKind> engine = engineKind(kind);
+    if (!engine || supports(kind))
+        return {};
+    const QString ndiKey = *engine == EngineOutputKind::Ndi && m_engine ? ndiReason(m_engine->ndiRuntime()) : QString();
+    return ndiKey.isEmpty() ? QStringLiteral("engine") : ndiKey;
 }
 
 void EngineOutputSync::apply(const Requests &requests)

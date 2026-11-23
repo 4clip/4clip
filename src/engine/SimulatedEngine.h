@@ -61,6 +61,8 @@ public:
     bool supportsEngineOutput(EngineOutputKind kind) const override;
     void startEngineOutput(int slot, const EngineOutputRequest &request) override;
     void stopEngineOutput(int slot) override;
+    // Finge o NDI instalado, para a tela de Saídas funcionar sem a libobs.
+    RuntimeState ndiRuntime() const override { return RuntimeState::Ready; }
     void setAudioVolume(int, double) override {}
     void setAudioMuted(int channel, bool muted) override;
     // Prévia do "Adicionar input": um quadro desenhado (SimulatedDraftFrame) na miniatura

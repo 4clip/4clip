@@ -1,0 +1,146 @@
+// Runtime do NDI de mentira para os testes: exporta as mesmas funções NDIlib_* que o Take
+// resolve (NdiLibrary), com as declarações do NdiAbi.h, e guarda o que foi chamado num estado
+// global. O teste inspeciona e configura pelas funções take_fake_ndi_* (FakeNdiControl.h). Nunca
+// fica num caminho que o app procura. Sem Qt: é uma biblioteca C++ simples.
+//
+// Com TAKE_FAKE_NDI_WITHOUT_AUDIO_V3, falta NDIlib_send_send_audio_v3: um runtime "antigo", que
+// o Take precisa recusar como incompleto. As funções do input (find/recv) entram com o input NDI.
+
+#include "NdiAbi.h"
+
+#include <mutex>
+#include <string>
+
+#if defined(_WIN32)
+#define TAKE_FAKE_NDI_EXPORT extern "C" __declspec(dllexport)
+#else
+#define TAKE_FAKE_NDI_EXPORT extern "C" __attribute__((visibility("default")))
+#endif
+
+using namespace take::ndi;
+
+struct take::ndi::SendInstanceTag
+{
+    std::string name;
+    Source source;
+};
+
+namespace {
+
+struct FakeState
+{
+    std::mutex mutex;
+    bool cpuSupported = true;
+    int initializeCalls = 0;
+    int destroyCalls = 0;
+    int sendersCreated = 0;
+    int sendersDestroyed = 0;
+    int videoFrames = 0;
+    int audioFrames = 0;
+};
+
+FakeState &state()
+{
+    static FakeState instance;
+    return instance;
+}
+
+int valueOf(int FakeState::*counter)
+{
+    std::lock_guard lock(state().mutex);
+    return state().*counter;
+}
+
+void bump(int FakeState::*counter)
+{
+    std::lock_guard lock(state().mutex);
+    ++(state().*counter);
+}
+
+} // namespace
+
+TAKE_FAKE_NDI_EXPORT bool NDIlib_initialize()
+{
+    bump(&FakeState::initializeCalls);
+    return true;
+}
+
+TAKE_FAKE_NDI_EXPORT void NDIlib_destroy()
+{
+    bump(&FakeState::destroyCalls);
+}
+
+TAKE_FAKE_NDI_EXPORT const char *NDIlib_version()
+{
+    return "Fake NDI 6.0 (testes do Take)";
+}
+
+TAKE_FAKE_NDI_EXPORT bool NDIlib_is_supported_CPU()
+{
+    std::lock_guard lock(state().mutex);
+    return state().cpuSupported;
+}
+
+TAKE_FAKE_NDI_EXPORT SendInstance NDIlib_send_create(const SendCreate *create)
+{
+    bump(&FakeState::sendersCreated);
+    auto *sender = new SendInstanceTag{create && create->name ? create->name : "", {}};
+    sender->source = {sender->name.c_str(), nullptr};
+    return sender;
+}
+
+TAKE_FAKE_NDI_EXPORT void NDIlib_send_destroy(SendInstance sender)
+{
+    bump(&FakeState::sendersDestroyed);
+    delete sender;
+}
+
+TAKE_FAKE_NDI_EXPORT void NDIlib_send_send_video_v2(SendInstance, const VideoFrameV2 *)
+{
+    bump(&FakeState::videoFrames);
+}
+
+#ifndef TAKE_FAKE_NDI_WITHOUT_AUDIO_V3
+TAKE_FAKE_NDI_EXPORT void NDIlib_send_send_audio_v3(SendInstance, const AudioFrameV3 *)
+{
+    bump(&FakeState::audioFrames);
+}
+#endif
+
+TAKE_FAKE_NDI_EXPORT int NDIlib_send_get_no_connections(SendInstance, std::uint32_t)
+{
+    return 0;
+}
+
+TAKE_FAKE_NDI_EXPORT const Source *NDIlib_send_get_source_name(SendInstance sender)
+{
+    return sender ? &sender->source : nullptr;
+}
+
+// Inspeção e configuração pelo teste.
+
+TAKE_FAKE_NDI_EXPORT void take_fake_ndi_reset()
+{
+    std::lock_guard lock(state().mutex);
+    FakeState &fake = state();
+    fake.cpuSupported = true;
+    fake.initializeCalls = fake.destroyCalls = 0;
+    fake.sendersCreated = fake.sendersDestroyed = 0;
+    fake.videoFrames = fake.audioFrames = 0;
+}
+
+TAKE_FAKE_NDI_EXPORT void take_fake_ndi_set_cpu_supported(bool supported)
+{
+    std::lock_guard lock(state().mutex);
+    state().cpuSupported = supported;
+}
+
+TAKE_FAKE_NDI_EXPORT int take_fake_ndi_initialize_calls()
+{
+    return valueOf(&FakeState::initializeCalls);
+}
+
+TAKE_FAKE_NDI_EXPORT int take_fake_ndi_destroy_calls()
+{
+    return valueOf(&FakeState::destroyCalls);
+}

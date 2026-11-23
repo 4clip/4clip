@@ -73,6 +73,15 @@ Popup {
         Line {
             text: qsTr("Motor de vídeo: %1").arg(App.engineName)
         }
+        // Marca de terceiro: o nome não passa pelo qsTr, só a frase. O runtime do NDI não vai
+        // no pacote (o usuário instala), então não há licença dele nos avisos de terceiros.
+        Line {
+            readonly property string ndiMark: "NDI®"
+            readonly property string ndiSite: "https://ndi.video/"
+            Layout.topMargin: 8
+            text: qsTr("%1 é marca registrada da Vizrt NDI AB. %2").arg(ndiMark).arg(ndiSite)
+            font.pixelSize: 11
+        }
 
         RowLayout {
             Layout.alignment: Qt.AlignHCenter

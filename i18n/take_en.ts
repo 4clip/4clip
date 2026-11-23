@@ -28,6 +28,11 @@
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
+    <message>
+        <location filename="../qml/AboutDialog.qml" line="82"/>
+        <source>%1 é marca registrada da Vizrt NDI AB. %2</source>
+        <translation>%1 is a registered trademark of Vizrt NDI AB. %2</translation>
+    </message>
 </context>
 <context>
     <name>AddInputCommonFields</name>
@@ -5835,6 +5840,19 @@
     </message>
 </context>
 <context>
+    <name>NdiInstallHint</name>
+    <message>
+        <location filename="../qml/NdiInstallHint.qml" line="29"/>
+        <source>Para mandar vídeo pela rede em NDI, instale o NDI Tools (gratuito) e abra o Take de novo.</source>
+        <translation>To send video over the network with NDI, install NDI Tools (free) and open Take again.</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiInstallHint.qml" line="38"/>
+        <source>Baixar o NDI Tools</source>
+        <translation>Download NDI Tools</translation>
+    </message>
+</context>
+<context>
     <name>NoticeBanner</name>
     <message>
         <location filename="../qml/NoticeBanner.qml" line="52"/>
@@ -6123,6 +6141,16 @@
         <source>Tela cheia · Monitor %1 (%2)</source>
         <translation>Fullscreen · Monitor %1 (%2)</translation>
     </message>
+    <message>
+        <location filename="../qml/OutputLabels.qml" line="27"/>
+        <source>NDI na rede · instale o NDI Tools</source>
+        <translation>NDI on the network · install NDI Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputLabels.qml" line="28"/>
+        <source>NDI na rede · atualize o NDI Tools</source>
+        <translation>NDI on the network · update NDI Tools</translation>
+    </message>
 </context>
 <context>
     <name>OutputRow</name>
@@ -6218,6 +6246,16 @@
         <location filename="../qml/OutputStatus.qml" line="46"/>
         <source>No ar</source>
         <translation>On air</translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputStatus.qml" line="45"/>
+        <source>O NDI não está instalado neste computador</source>
+        <translation>NDI is not installed on this computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputStatus.qml" line="46"/>
+        <source>Versão do NDI antiga demais: atualize o NDI Tools</source>
+        <translation>NDI version too old: update NDI Tools</translation>
     </message>
 </context>
 <context>
