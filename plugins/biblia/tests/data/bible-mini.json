@@ -1,0 +1,290 @@
+{
+ "schema_version": 1,
+ "version": {
+  "id": "mini",
+  "name": "Bíblia de Teste",
+  "abbreviation": "BT",
+  "language": "pt-BR",
+  "revision": "1",
+  "license": "Dados sintéticos de teste",
+  "license_url": "https://example.com/licenca",
+  "source_url": "https://example.com/fonte",
+  "attribution": "Dados sintéticos",
+  "notice": "Só para testes.",
+  "coverage": "partial"
+ },
+ "books": [
+  {
+   "id": "PSA",
+   "name": "Salmos",
+   "chapters": {
+    "23": [
+     {
+      "number": 1,
+      "end": 1,
+      "text": "[Texto 1] Salmo de teste, versículo 1."
+     },
+     {
+      "number": 2,
+      "end": 2,
+      "text": "[Texto 2] Salmo de teste, versículo 2."
+     },
+     {
+      "number": 3,
+      "end": 3,
+      "text": "[Texto 3] Salmo de teste, versículo 3."
+     },
+     {
+      "number": 4,
+      "end": 4,
+      "text": "[Texto 4] palavra01  palavra02  palavra03  palavra04  palavra05  palavra06  palavra07  palavra08  palavra09  palavra10  palavra11  palavra12  palavra13  palavra14 😀 fim01 fim02 fim03 fim04 fim05 fim06"
+     },
+     {
+      "number": 5,
+      "end": 5,
+      "text": "[Texto 5] Salmo de teste, versículo 5."
+     },
+     {
+      "number": 6,
+      "end": 6,
+      "text": "[Texto 6] Salmo de teste, versículo 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "JHN",
+   "name": "João",
+   "chapters": {
+    "3": [
+     {
+      "number": 1,
+      "end": 1,
+      "text": "[Texto 1] Verso curto de teste."
+     },
+     {
+      "number": 2,
+      "end": 2,
+      "text": "[Texto 2] Verso curto de teste."
+     },
+     {
+      "number": 3,
+      "end": 3,
+      "text": "[Texto 3] Verso curto de teste."
+     },
+     {
+      "number": 4,
+      "end": 4,
+      "text": "[Texto 4] Verso curto de teste."
+     },
+     {
+      "number": 5,
+      "end": 5,
+      "text": "[Texto 5] Verso curto de teste."
+     },
+     {
+      "number": 6,
+      "end": 6,
+      "text": "[Texto 6] Verso curto de teste."
+     },
+     {
+      "number": 7,
+      "end": 7,
+      "text": "[Texto 7] Verso curto de teste."
+     },
+     {
+      "number": 8,
+      "end": 8,
+      "text": "[Texto 8] Verso curto de teste."
+     },
+     {
+      "number": 9,
+      "end": 9,
+      "text": "[Texto 9] Verso curto de teste."
+     },
+     {
+      "number": 10,
+      "end": 10,
+      "text": "[Texto 10] Verso curto de teste."
+     },
+     {
+      "number": 11,
+      "end": 11,
+      "text": "[Texto 11] Verso curto de teste."
+     },
+     {
+      "number": 12,
+      "end": 12,
+      "text": "[Texto 12] Verso curto de teste."
+     },
+     {
+      "number": 13,
+      "end": 13,
+      "text": "[Texto 13] Verso curto de teste."
+     },
+     {
+      "number": 14,
+      "end": 14,
+      "text": "[Texto 14] Verso curto de teste."
+     },
+     {
+      "number": 15,
+      "end": 15,
+      "text": "[Texto 15] Verso curto de teste."
+     },
+     {
+      "number": 16,
+      "end": 16,
+      "text": "[Texto 16] Verso curto de teste."
+     },
+     {
+      "number": 17,
+      "end": 17,
+      "text": ""
+     },
+     {
+      "number": 18,
+      "end": 18,
+      "text": "[Texto 18] Verso curto de teste."
+     },
+     {
+      "number": 19,
+      "end": 19,
+      "text": "[Texto 19] Verso curto de teste."
+     },
+     {
+      "number": 20,
+      "end": 20,
+      "text": "[Texto 20] Verso curto de teste."
+     },
+     {
+      "number": 21,
+      "end": 21,
+      "text": "[Texto 21] Verso curto de teste."
+     },
+     {
+      "number": 22,
+      "end": 22,
+      "text": "[Texto 22] Verso curto de teste."
+     },
+     {
+      "number": 23,
+      "end": 23,
+      "text": "[Texto 23] Verso curto de teste."
+     },
+     {
+      "number": 24,
+      "end": 24,
+      "text": "[Texto 24] Verso curto de teste."
+     },
+     {
+      "number": 25,
+      "end": 25,
+      "text": "[Texto 25] Verso curto de teste."
+     },
+     {
+      "number": 26,
+      "end": 26,
+      "text": "[Texto 26] Verso curto de teste."
+     },
+     {
+      "number": 27,
+      "end": 27,
+      "text": "[Texto 27] Verso curto de teste."
+     },
+     {
+      "number": 28,
+      "end": 28,
+      "text": "[Texto 28] Verso curto de teste."
+     },
+     {
+      "number": 29,
+      "end": 29,
+      "text": "[Texto 29] Verso curto de teste."
+     },
+     {
+      "number": 30,
+      "end": 30,
+      "text": "[Texto 30] Verso curto de teste."
+     },
+     {
+      "number": 31,
+      "end": 31,
+      "text": "[Texto 31] Verso curto de teste."
+     },
+     {
+      "number": 32,
+      "end": 32,
+      "text": "[Texto 32] Verso curto de teste."
+     },
+     {
+      "number": 33,
+      "end": 33,
+      "text": "[Texto 33] Verso curto de teste."
+     },
+     {
+      "number": 34,
+      "end": 34,
+      "text": "[Texto 34] Verso curto de teste."
+     },
+     {
+      "number": 35,
+      "end": 35,
+      "text": "[Texto 35] Verso curto de teste."
+     },
+     {
+      "number": 36,
+      "end": 36,
+      "text": "[Texto 36] Verso curto de teste."
+     }
+    ]
+   }
+  },
+  {
+   "id": "JOB",
+   "name": "Jó",
+   "chapters": {
+    "1": [
+     {
+      "number": 1,
+      "end": 1,
+      "text": "[Texto 1] Capítulo de teste."
+     },
+     {
+      "number": 2,
+      "end": 2,
+      "text": "[Texto 2] Capítulo de teste."
+     },
+     {
+      "number": 3,
+      "end": 3,
+      "text": "[Texto 3] Capítulo de teste."
+     }
+    ]
+   }
+  },
+  {
+   "id": "4MA",
+   "name": "4 Macabeus",
+   "chapters": {
+    "8": [
+     {
+      "number": 27,
+      "end": 27,
+      "text": "[Texto 27] Antes do combinado."
+     },
+     {
+      "number": 28,
+      "end": 29,
+      "text": "[Texto 28-29] Versículo combinado de teste."
+     },
+     {
+      "number": 30,
+      "end": 30,
+      "text": "[Texto 30] Depois do combinado."
+     }
+    ]
+   }
+  }
+ ]
+}

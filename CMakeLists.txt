@@ -1161,6 +1161,7 @@ if(TAKE_BUILD_TESTS)
 endif()
 add_subdirectory(plugins/common) # biblioteca comum dos plugins (desenho, rede, servidor local)
 add_subdirectory(plugins/meuhinario)
+add_subdirectory(plugins/biblia) # só domínio e biblioteca, ainda fora do app
 
 # Plugins instaláveis (docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis"): pacote
 # .takeplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
