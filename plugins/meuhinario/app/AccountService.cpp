@@ -30,8 +30,8 @@ AccountService::AccountService(plugin::PluginHost *host, MeuHinarioClient *clien
     connect(&m_sync, &LibrarySync::runningChanged, this, &AccountService::syncChanged);
     connect(&m_sync, &LibrarySync::finished, this, &AccountService::onSyncFinished);
     connect(&m_sync, &LibrarySync::failed, this, &AccountService::onSyncFailed);
-    connect(&m_sync, &LibrarySync::sessionExpired, this, &AccountService::forgetSession);
-    connect(m_client, &MeuHinarioClient::sessionExpired, this, &AccountService::forgetSession);
+    connect(&m_sync, &LibrarySync::sessionExpired, this, &AccountService::onSessionExpired);
+    connect(m_client, &MeuHinarioClient::sessionExpired, this, &AccountService::onSessionExpired);
 }
 
 QString AccountService::userName() const
@@ -46,11 +46,13 @@ QString AccountService::userEmail() const
     return account ? account->email : QString();
 }
 
-QString AccountService::logoutNotice() const
+QString AccountService::notice() const
 {
+    if (m_sessionExpired)
+        return tr("O acesso deste computador ao Meu Hinário expirou ou foi desconectado. Os hinos e as configurações guardados continuam aqui; entre de novo para sincronizar.");
     if (!m_logoutUnanswered)
         return {};
-    return tr("Você saiu da conta neste computador, mas o Meu Hinário não respondeu. O acesso deste computador continua valendo na conta até ser revogado lá.");
+    return tr("Você saiu da conta neste computador, mas o Meu Hinário não respondeu. O acesso deste computador continua valendo na conta. Para revogar, entre no site do Meu Hinário em Minha conta › Dispositivos conectados.");
 }
 
 QString AccountService::syncText() const
@@ -153,9 +155,16 @@ void AccountService::openAccountPage()
 
 void AccountService::onApproved(const DeviceGrant &grant)
 {
+    // Outra conta depois de uma sessão expirada: os hinos da anterior não ficam neste computador.
+    const std::optional<Account> previous = m_store->account();
+    if (previous && previous->id != grant.user.id) {
+        m_store->clear();
+        emit libraryChanged();
+    }
     m_host->writeSecret(TokenKey, grant.token);
     m_client->setToken(grant.token);
     m_logoutUnanswered = false;
+    m_sessionExpired = false;
     m_store->saveAccount(grant.user);
     emit accountChanged();
     sync();
@@ -178,16 +187,36 @@ void AccountService::onSyncFailed(const QString &reason)
     emit libraryChanged();
 }
 
-void AccountService::forgetSession()
+// Só o token: o que está no ar e o cache continuam (sem conta, o Take usa o que está guardado).
+void AccountService::forgetToken()
 {
     m_login.cancel();
-    m_sync.cancel(); // antes do clear(): uma resposta em voo não pode regravar o cache
+    m_sync.cancel(); // uma resposta em voo não pode regravar o cache
     m_host->removeSecret(TokenKey);
     m_client->setToken({});
-    m_store->clear();
     m_lastSync = {};
+}
+
+// Sair (pedido do operador): token e cache somem.
+void AccountService::forgetSession()
+{
+    forgetToken();
+    m_sessionExpired = false;
+    m_store->clear();
     emit accountChanged();
     emit libraryChanged();
+}
+
+// 401 (token vencido ou desconectado na conta), que pode chegar pela sincronização automática no
+// meio do evento: sai da conta, mas o hino no ar, a fila e as configurações não mudam.
+void AccountService::onSessionExpired()
+{
+    if (!signedIn())
+        return;
+    forgetToken();
+    m_sessionExpired = true;
+    emit accountChanged();
+    emit syncChanged();
 }
 
 } // namespace take::meuhinario

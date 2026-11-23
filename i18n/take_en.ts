@@ -1432,27 +1432,27 @@
 <context>
     <name>BibleForm</name>
     <message>
-        <location filename="../plugins/biblia/qml/BibleForm.qml" line="56"/>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="42"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleForm.qml" line="82"/>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="62"/>
         <source>Bíblia</source>
         <translation>Bible</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleForm.qml" line="86"/>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="66"/>
         <source>Baixe uma versão da Bíblia para usar sem internet.</source>
         <translation>Download a Bible version to use without internet.</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleForm.qml" line="108"/>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="88"/>
         <source>Passagem</source>
         <translation>Passage</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleForm.qml" line="119"/>
+        <location filename="../plugins/biblia/qml/BibleForm.qml" line="99"/>
         <source>NO PREVIEW</source>
         <translation>IN PREVIEW</translation>
     </message>
@@ -1493,67 +1493,67 @@
 <context>
     <name>BibleTab</name>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="52"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="42"/>
         <source>Passagem atual</source>
         <translation>Current passage</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="63"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="53"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="64"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="54"/>
         <source>Nenhuma passagem</source>
         <translation>No passage</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="72"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="62"/>
         <source>Abra a janela Bíblia para escolher</source>
         <translation>Open the Bible window to choose</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="73"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="63"/>
         <source>Carregando a Bíblia…</source>
         <translation>Loading the Bible…</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="74"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="64"/>
         <source>Tela %1 de %2</source>
         <translation>Screen %1 of %2</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="82"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="72"/>
         <source>Abrir Bíblia</source>
         <translation>Open Bible</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="94"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="84"/>
         <source>‹ Versículo anterior</source>
         <translation>‹ Previous verse</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="100"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="90"/>
         <source>Próximo ›</source>
         <translation>Next ›</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="107"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="97"/>
         <source>■ Parar</source>
         <translation>■ Stop</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="107"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="97"/>
         <source>▶︎ Apresentar</source>
         <translation>▶︎ Present</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="117"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="107"/>
         <source>Versículos · clique para pular</source>
         <translation>Verses · click to jump</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleTab.qml" line="123"/>
+        <location filename="../plugins/biblia/qml/BibleTab.qml" line="113"/>
         <source>ATUAL</source>
         <translation>CURRENT</translation>
     </message>
@@ -1579,32 +1579,35 @@
 <context>
     <name>BibleWindow</name>
     <message>
-        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="23"/>
         <source>Adicione um input Bíblia ao preset para apresentar e montar a fila.</source>
-        <translation>Add a Bible input to the preset to present and build the queue.</translation>
+        <translation type="vanished">Add a Bible input to the preset to present and build the queue.</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="27"/>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="29"/>
         <source>Bíblia</source>
         <translation>Bible</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="61"/>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="63"/>
         <source>Baixe uma versão da Bíblia para usar sem internet.</source>
         <translation>Download a Bible version to use without internet.</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="100"/>
-        <source>ATUAL</source>
-        <translation>CURRENT</translation>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="103"/>
+        <source>ESCOLHIDO</source>
+        <translation>CHOSEN</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="120"/>
+        <source>ATUAL</source>
+        <translation type="vanished">CURRENT</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="123"/>
         <source>Pôr na fila</source>
         <translation>Add to queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="126"/>
+        <location filename="../plugins/biblia/qml/BibleWindow.qml" line="132"/>
         <source>Apresentar agora</source>
         <translation>Present now</translation>
     </message>
@@ -1632,93 +1635,93 @@
         <translation>Bible verses as an input, with the reference on screen. Download a version once and use it without internet.</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="139"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="136"/>
         <source>Bíblia</source>
         <translation>Bible</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="140"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="137"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="141"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="138"/>
         <source>Versículos por referência, em várias versões</source>
         <translation>Verses by reference, in several versions</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="156"/>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="176"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="153"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="173"/>
         <source>Bíblia › %1</source>
         <translation>Bible › %1</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="161"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="158"/>
         <source>Versículo anterior</source>
         <translation>Previous verse</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="162"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="159"/>
         <source>Próximo versículo</source>
         <translation>Next verse</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="163"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="160"/>
         <source>Mostrar / ocultar</source>
         <translation>Show / hide</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="164"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="161"/>
         <source>Mostrar</source>
         <translation>Show</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="165"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="162"/>
         <source>Ocultar</source>
         <translation>Hide</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="166"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="163"/>
         <source>Voltar ao início da passagem</source>
         <translation>Back to the start of the passage</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="167"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="164"/>
         <source>Próxima leitura da fila</source>
         <translation>Next reading in the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="168"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="165"/>
         <source>Leitura anterior da fila</source>
         <translation>Previous reading in the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="169"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="166"/>
         <source>Abrir janela Bíblia</source>
         <translation>Open Bible window</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="181"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="178"/>
         <source>Abrir passagem pela referência</source>
         <translation>Open passage by reference</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="182"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="179"/>
         <source>Pôr passagem na fila</source>
         <translation>Add passage to the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="183"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="180"/>
         <source>Tirar passagem da fila</source>
         <translation>Remove passage from the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="184"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="181"/>
         <source>Mudar a ordem da fila</source>
         <translation>Reorder the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="186"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="183"/>
         <source>Ir para o versículo</source>
         <translation>Go to verse</translation>
     </message>
@@ -3160,8 +3163,12 @@
     </message>
     <message>
         <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="59"/>
+        <source>Textos com mais de 3 linhas viram mais de uma tela, sem cortar palavras</source>
+        <translation>Texts longer than 3 lines become more than one screen, without breaking words</translation>
+    </message>
+    <message>
         <source>Textos com mais de 3 linhas viram duas telas, sem cortar palavras</source>
-        <translation>Texts longer than 3 lines become two screens, without breaking words</translation>
+        <translation type="vanished">Texts longer than 3 lines become two screens, without breaking words</translation>
     </message>
     <message>
         <location filename="../plugins/biblia/qml/DisplayOptions.qml" line="65"/>
@@ -3932,6 +3939,29 @@
     </message>
 </context>
 <context>
+    <name>HymnalSidebar</name>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalSidebar.qml" line="24"/>
+        <source>HINÁRIOS</source>
+        <translation>HYMNALS</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalSidebar.qml" line="33"/>
+        <source>Todos</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalSidebar.qml" line="33"/>
+        <source>Favoritos</source>
+        <translation>Favorites</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalSidebar.qml" line="43"/>
+        <source>sem internet</source>
+        <translation>offline</translation>
+    </message>
+</context>
+<context>
     <name>HymnalTab</name>
     <message>
         <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="35"/>
@@ -4010,113 +4040,109 @@
         <translation>Hymnal · Meu Hinário</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="85"/>
         <source>HINÁRIOS</source>
-        <translation>HYMNALS</translation>
+        <translation type="vanished">HYMNALS</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="88"/>
         <source>Todos</source>
-        <translation>All</translation>
+        <translation type="vanished">All</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="88"/>
         <source>Favoritos</source>
-        <translation>Favorites</translation>
+        <translation type="vanished">Favorites</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="98"/>
         <source>sem internet</source>
-        <translation>offline</translation>
+        <translation type="vanished">offline</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="125"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="84"/>
         <source>Número ou título</source>
         <translation>Number or title</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="131"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="90"/>
         <source>RESULTADOS · %1 · buscando no Meu Hinário…</source>
         <translation>RESULTS · %1 · searching Meu Hinário…</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="132"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="91"/>
         <source>RESULTADOS · %1</source>
         <translation>RESULTS · %1</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="147"/>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="296"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="106"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="255"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="157"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="116"/>
         <source>Nenhum hino encontrado. Confira o número ou troque o hinário.</source>
         <translation>No hymn found. Check the number or switch hymnals.</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="158"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="117"/>
         <source>Sem internet, só aparecem os hinos guardados neste computador.</source>
         <translation>Offline, only the hymns stored on this computer show up.</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="179"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="138"/>
         <source>HINO %1</source>
         <translation>HYMN %1</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="179"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="138"/>
         <source>ESCOLHA UM HINO</source>
         <translation>CHOOSE A HYMN</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="194"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="153"/>
         <source>▶︎ Apresentar agora</source>
         <translation>▶︎ Present now</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="202"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="161"/>
         <source>+ Pôr na fila</source>
         <translation>+ Add to queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="209"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="168"/>
         <source>“Apresentar agora” troca o hino dos inputs Hinário na primeira tela. Não corta: quem põe no ar é o switcher.</source>
         <translation>“Present now” switches the Hymnal inputs to this hymn, at the first slide. It does not cut: the switcher puts it on air.</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="260"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="219"/>
         <source>FILA DO EVENTO · %1</source>
         <translation>EVENT QUEUE · %1</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="263"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="222"/>
         <source>Vai no preset. “Próximo hino” (cartão, atalho ou gatilho) segue esta ordem.</source>
         <translation>Saved in the preset. “Next hymn” (card, shortcut or trigger) follows this order.</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="297"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="256"/>
         <source>Hino #%1</source>
         <translation>Hymn #%1</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="304"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="263"/>
         <source>Apresentando</source>
         <translation>Presenting</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="313"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="272"/>
         <source>Subir na fila</source>
         <translation>Move up</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="319"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="278"/>
         <source>Descer na fila</source>
         <translation>Move down</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="326"/>
+        <location filename="../plugins/meuhinario/qml/HymnalWindow.qml" line="285"/>
         <source>Tirar da fila</source>
         <translation>Remove from queue</translation>
     </message>
@@ -5173,104 +5199,104 @@
         <translation>[Whole verse, one line per break]</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="56"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="61"/>
         <source>Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</source>
         <translation>Meu Hinário hymns as an input, with your account&apos;s presentation settings.</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="169"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="179"/>
         <source>Hinário</source>
         <translation>Hymnal</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="170"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="180"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="171"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="181"/>
         <source>Letras do Meu Hinário, tela por tela</source>
         <translation>Meu Hinário lyrics, slide by slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="188"/>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="208"/>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="226"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="198"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="218"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="236"/>
         <source>Meu Hinário › %1</source>
         <translation>Meu Hinário › %1</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="193"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="203"/>
         <source>Tela anterior</source>
         <translation>Previous slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="194"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="204"/>
         <source>Apresentar / parar</source>
         <translation>Present / stop</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="195"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="205"/>
         <source>Próxima tela</source>
         <translation>Next slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="196"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="206"/>
         <source>Apresentar</source>
         <translation>Present</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="197"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="207"/>
         <source>Parar de apresentar</source>
         <translation>Stop presenting</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="198"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="208"/>
         <source>Próximo hino da fila</source>
         <translation>Next hymn in queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="199"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="209"/>
         <source>Hino anterior da fila</source>
         <translation>Previous hymn in queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="200"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="210"/>
         <source>Voltar à primeira tela</source>
         <translation>Back to first slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="201"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="211"/>
         <source>Abrir janela Hinário</source>
         <translation>Open Hymnal window</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="212"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="222"/>
         <source>Ir para a estrofe</source>
         <translation>Go to verse</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="213"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="223"/>
         <source>Abrir hino pelo número</source>
         <translation>Open hymn by number</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="215"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="225"/>
         <source>Pôr hino na fila</source>
         <translation>Add hymn to queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="217"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="227"/>
         <source>Tirar hino da fila</source>
         <translation>Remove hymn from queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="218"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="228"/>
         <source>Mudar a ordem da fila</source>
         <translation>Reorder the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="227"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="237"/>
         <source>Abrir hino da Programação</source>
         <translation>Open hymn from the rundown</translation>
     </message>
@@ -8502,7 +8528,7 @@
         <translation>Joins the queue when the input is added</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="133"/>
+        <location filename="../plugins/biblia/qml/ReadingQueue.qml" line="135"/>
         <source>A fila também aparece na janela Bíblia, para quem estiver operando.</source>
         <translation>The queue also shows in the Bible window, for whoever is operating.</translation>
     </message>
@@ -9291,22 +9317,22 @@
         <translation>+ Add</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="209"/>
+        <location filename="../qml/RundownPanel.qml" line="212"/>
         <source>Monte o roteiro do evento: clique em Adicionar e escolha os inputs na ordem em que vão ao ar.</source>
         <translation>Build the event rundown: click Add and pick the inputs in the order they go on air.</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="232"/>
+        <location filename="../qml/RundownPanel.qml" line="235"/>
         <source>Adicionar item à programação</source>
         <translation>Add item to the rundown</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="249"/>
+        <location filename="../qml/RundownPanel.qml" line="252"/>
         <source>Adicionar</source>
         <translation>Add</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="132"/>
+        <location filename="../qml/RundownPanel.qml" line="135"/>
         <source>Fechar aviso</source>
         <translation>Close notice</translation>
     </message>
@@ -11968,44 +11994,69 @@
 <context>
     <name>VersionDownloadsCard</name>
     <message>
-        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="21"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="22"/>
         <source>Sem internet: a lista de versões aparece quando o Take se conectar.</source>
         <translation>No internet: the version list shows up when Take connects.</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="79"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="82"/>
         <source>%1 · revisão %2 · parcial</source>
         <translation>%1 · revision %2 · partial</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="80"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="83"/>
         <source>%1 · revisão %2</source>
         <translation>%1 · revision %2</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="98"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="101"/>
         <source>Baixando…</source>
         <translation>Downloading…</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="98"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="101"/>
         <source>Baixar</source>
         <translation>Download</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="105"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="108"/>
         <source>Atualizar</source>
         <translation>Update</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="111"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="115"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="158"/>
         <source>Remover</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="119"/>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="128"/>
+        <source>Tire a Bíblia do ar e do preview para atualizar ou remover esta versão.</source>
+        <translation>Take the Bible off air and out of preview to update or remove this version.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="129"/>
+        <source>Tire a Bíblia do ar e do preview para remover esta versão.</source>
+        <translation>Take the Bible off air and out of preview to remove this version.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="130"/>
+        <source>Tire a Bíblia do ar e do preview para atualizar a versão.</source>
+        <translation>Take the Bible off air and out of preview to update the version.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="156"/>
+        <source>Remover %1?</source>
+        <translation>Remove %1?</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/qml/VersionDownloadsCard.qml" line="157"/>
+        <source>A versão sai deste computador. Sem internet não dá para baixar de novo.</source>
+        <translation>The version will be removed from this computer. Without internet you cannot download it again.</translation>
+    </message>
+    <message>
         <source>Tire a Bíblia do ar para atualizar a versão.</source>
-        <translation>Take the Bible off air to update the version.</translation>
+        <translation type="vanished">Take the Bible off air to update the version.</translation>
     </message>
 </context>
 <context>
@@ -14446,12 +14497,19 @@
 <context>
     <name>take::RundownController</name>
     <message>
-        <location filename="../src/controllers/RundownController.cpp" line="268"/>
+        <location filename="../src/controllers/RundownController.cpp" line="247"/>
         <source>Bloco %1</source>
         <translation>Block %1</translation>
     </message>
     <message>
-        <location filename="../src/controllers/RundownController.cpp" line="230"/>
+        <source>Não deu para preparar “%1” no input %2. Confira se o plugin está ativo e se o conteúdo está neste computador.</source>
+        <translation type="vanished">Couldn’t prepare “%1” on input %2. Check that the plugin is active and that the content is on this computer.</translation>
+    </message>
+</context>
+<context>
+    <name>take::RundownProblem</name>
+    <message>
+        <location filename="../src/controllers/RundownProblem.cpp" line="26"/>
         <source>Não deu para preparar “%1” no input %2. Confira se o plugin está ativo e se o conteúdo está neste computador.</source>
         <translation>Couldn’t prepare “%1” on input %2. Check that the plugin is active and that the content is on this computer.</translation>
     </message>
@@ -14853,9 +14911,22 @@
     </message>
 </context>
 <context>
+    <name>take::biblia::ReadingHub</name>
+    <message>
+        <location filename="../plugins/biblia/app/ReadingHub.cpp" line="111"/>
+        <source>Adicione um input Bíblia ao preset para apresentar e montar a fila.</source>
+        <translation>Add a Bible input to the preset to present and build the queue.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/biblia/app/ReadingHub.cpp" line="113"/>
+        <source>Esta passagem não tem texto na versão escolhida neste computador. Confira a versão nas Configurações › Plugins › Bíblia.</source>
+        <translation>This passage has no text in the chosen version on this computer. Check the version in Settings › Plugins › Bible.</translation>
+    </message>
+</context>
+<context>
     <name>take::biblia::VersionsPanel</name>
     <message>
-        <location filename="../plugins/biblia/app/VersionsPanel.cpp" line="119"/>
+        <location filename="../plugins/biblia/app/VersionsPanel.cpp" line="121"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
@@ -14863,32 +14934,41 @@
 <context>
     <name>take::meuhinario::AccountService</name>
     <message>
-        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="53"/>
         <source>Você saiu da conta neste computador, mas o Meu Hinário não respondeu. O acesso deste computador continua valendo na conta até ser revogado lá.</source>
-        <translation>You signed out on this computer, but Meu Hinário did not respond. This computer&apos;s access stays valid on the account until it is revoked there.</translation>
+        <translation type="vanished">You signed out on this computer, but Meu Hinário did not respond. This computer&apos;s access stays valid on the account until it is revoked there.</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="59"/>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="52"/>
+        <source>O acesso deste computador ao Meu Hinário expirou ou foi desconectado. Os hinos e as configurações guardados continuam aqui; entre de novo para sincronizar.</source>
+        <translation>This computer’s access to Meu Hinário expired or was disconnected. The saved hymns and settings are still here; sign in again to sync.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="55"/>
+        <source>Você saiu da conta neste computador, mas o Meu Hinário não respondeu. O acesso deste computador continua valendo na conta. Para revogar, entre no site do Meu Hinário em Minha conta › Dispositivos conectados.</source>
+        <translation>You signed out on this computer, but Meu Hinário did not respond. This computer’s access is still valid on the account. To revoke it, go to My account › Connected devices on the Meu Hinário website.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="61"/>
         <source>Sincronizando…</source>
         <translation>Syncing…</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="63"/>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="65"/>
         <source>Ainda não sincronizado neste computador</source>
         <translation>Not synced on this computer yet</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="64"/>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="66"/>
         <source>Sincronizado às %1</source>
         <translation>Synced at %1</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="102"/>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="104"/>
         <source>Take · %1</source>
         <translation>Take · %1</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="176"/>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="185"/>
         <source>Sem conexão com o Meu Hinário: usando o que está guardado (%1)</source>
         <translation>No connection to Meu Hinário: using saved data (%1)</translation>
     </message>

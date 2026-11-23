@@ -38,7 +38,7 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 | D18 | Sem setas nem bloco de informações na prévia do "Adicionar input" (a coluna é do host); clicar num versículo da faixa escolhe o que a prévia mostra | Limite do host |
 | D19 | API só por `PluginAction` (`biblia.*`), `state.bible` e o evento `bible.changed`; sem funções com nome (`BibleNext`…) em `src/api` | O genérico já serve |
 | D20 | Licença e atribuição da versão **não aparecem** (pedido do usuário): só nome, sigla, revisão, "parcial" e tamanho | Pedido explícito |
-| D21 | Atualizar uma versão baixada fica desligado enquanto um input Bíblia está no ar ("Tire a Bíblia do ar para atualizar a versão.") | Nada muda o texto no ar sem o operador |
+| D21 | Atualizar uma versão baixada, ou remover a versão da leitura, fica desligado enquanto um input Bíblia está no ar **ou no preview** ("Tire a Bíblia do ar e do preview para atualizar a versão."); remover pede confirmação ("Sem internet não dá para baixar de novo.") | Nada muda o texto no ar sem o operador; o `PluginHost::inputsOnAir` não separa o preview, então o texto diz os dois (revisão do lote) |
 | D22 | O modelo de preset de igreja não ganha input Bíblia | O plugin começa desligado |
 | D23 | Vocabulário: "evento" (a fila do mockup vira "fila do evento"); plurais explícitos ("1 versículo" / "%1 versículos") | Regras do projeto |
 
@@ -46,15 +46,15 @@ Decisões da interface (item `biblia-interface`):
 
 | # | Decisão | Motivo |
 |---|---|---|
-| I1 | Rodapé da fila: "A fila também aparece na janela Bíblia, para quem estiver operando." (o mockup diz "painel principal e app do celular") | A fila não aparece no painel principal do Take e o app Take Remoto (`mobile/`) ainda não tem tela de Bíblia; ela só está no `state.bible.queue` da API |
-| I2 | Selo do versículo atual: "NO PREVIEW" no formulário (como o mockup) e "ATUAL" na aba e na janela | O plugin não sabe se o input está no program; nunca escreve "no ar" |
+| I1 | Rodapé da fila, só no formulário: "A fila também aparece na janela Bíblia, para quem estiver operando." (o mockup diz "painel principal e app do celular"); na própria janela não aparece | A fila não aparece no painel principal do Take e o app Take Remoto (`mobile/`) ainda não tem tela de Bíblia; ela só está no `state.bible.queue` da API |
+| I2 | Selo do versículo: "NO PREVIEW" no formulário (como o mockup), "ATUAL" na aba (o versículo da leitura) e "ESCOLHIDO" na janela, onde "Apresentar agora" começa (`ReadingHub::present` respeita o `verse`) | O plugin não sabe se o input está no program; nunca escreve "no ar". Na janela a seleção não é a leitura |
 | I3 | Ordenar a fila na janela com ↑/↓ (sem arrastar); "Abrir" abre a leitura mantendo mostrado/oculto | Alvos de 36 px e teclado; arrastar fica para depois |
 | I4 | Itens acrescentados no formulário aparecem depois da fila do preset, com "Entra na fila ao adicionar o input" e o botão de tirar; o rótulo vai junto no `queueAdd` (`label`, ignorado pelo plugin) | Mostrar o que vai acontecer sem mudar a fila antes da hora |
 | I5 | Capítulo numa lista; "Do vers." e "Até o" em campos de número que aplicam ao sair e voltam ao que o seletor encaixou | O seletor é quem encaixa versículos combinados e vazios |
-| I6 | Versão inicial do seletor: a do primeiro versículo já escolhido (se ainda baixada); senão a primeira baixada | Conservador; sem preferência gravada |
+| I6 | Versão inicial do seletor: a do primeiro versículo já escolhido (se ainda baixada); senão a primeira baixada. Essa regra e a da fila do formulário (sem repetir passagem, sem o versículo da prévia) ficam no `QueueDraft` (C++, `tst_bb_interface`) | Conservador; sem preferência gravada |
 | I7 | Sem versão baixada, formulário e janela mostram só "Baixe uma versão da Bíblia para usar sem internet." e a lista de versões | Sem versão, nada mais funciona |
-| I8 | "Apresentar agora" e "Pôr na fila" sem input Bíblia no preset: aviso "Adicione um input Bíblia ao preset para apresentar e montar a fila." | A leitura mora nos inputs (preset) |
-| I9 | Aba: versão da leitura que não está neste computador mostra "A versão %1 não está neste computador." e "Baixar agora", desligado sem internet (lista de versões é a última gravada) com o motivo | Fiel ao desenho; o download falharia |
+| I8 | "Apresentar agora" e "Pôr na fila" recusados: o motivo vem do hub (`ReadingHub::refusal`): sem input Bíblia, "Adicione um input Bíblia ao preset para apresentar e montar a fila."; passagem sem texto na versão, um aviso para conferir a versão | A leitura mora nos inputs (preset); o QML só mostra |
+| I9 | Aba: versão da leitura que não está neste computador mostra "A versão %1 não está neste computador." e "Baixar agora", desligado sem internet (lista de versões é a última gravada) com o motivo. Enquanto isso (e enquanto a versão carrega), ‹ › e "Apresentar" ficam desligados; "Parar" continua | Fiel ao desenho; o download falharia; as ações seriam recusadas sem retorno |
 | I10 | Busca por palavra sem resultado: "Nenhum resultado na versão selecionada" | Evita "0 resultados" |
 | I11 | A janela Bíblia **não** lembra posição e tamanho (a do Hinário lembra, com `WindowPlacement` do Meu Hinário) | Precisa de C++ próprio no plugin; fica como pendência |
 
@@ -85,9 +85,11 @@ Decisões da interface (item `biblia-interface`):
   `firstPassage` (com `verse`) e `queueAdd`; o plugin aplica uma vez ao criar o input.
 - **Aba do input** (dentro da aba Geral do painel de propriedades): passagem atual e "Tela %1 de
   %2", "Abrir Bíblia", "‹ Versículo anterior", "Próximo ›", "▶︎ Apresentar"/"■ Parar", os
-  versículos da passagem (clique pula e mostra) e a exibição deste input.
+  versículos da passagem (`ReadingHub::verses`, um `VerseListModel`: andar na passagem só
+  avisa as linhas que mudaram; clique pula e mostra) e a exibição deste input.
 - **Janela Bíblia** (não modal, 1120×700, Esc fecha): busca, seletor com os versículos,
-  "Pôr na fila" e "Apresentar agora" (troca a passagem dos inputs Bíblia sem cortar) e a fila
+  "Pôr na fila" e "Apresentar agora" (troca a passagem dos inputs Bíblia sem cortar, a partir
+  do versículo ESCOLHIDO) e a fila
   (abrir, subir, descer, tirar; a leitura atual não sai).
 - **Configurações › Plugins › Bíblia:** versões do Meu Hinário (Baixar, Baixando…, Atualizar,
   Remover, erro em vermelho), "Espaço usado", estado da lista e "Atualizar lista".
@@ -102,7 +104,7 @@ plugins/biblia/
             LoadedVersions (carga fora da interface), VersionDownloads
   app/      biblia_plugin: BibliaPlugin, ReadingHub (+ ReadingBindings, ReadingView,
             ReadingOutput, ReadingMaps), BibleCommands, BibleEvents, BibleState,
-            BibleDraftPreview, VersionsPanel, BiblePicker, VerseFinder e os modelos
+            BibleDraftPreview, VersionsPanel, BiblePicker, VerseFinder, QueueDraft e os modelos
   qml/      módulo TakeBiblia: BibleForm, BibleTab (+ BibleTabMissing), BibleWindow,
             BibleSettings, ReferenceSearch, PassagePicker, VerseList, DisplayOptions,
             ReadingQueue (+ QueueRow), VersionDownloadsCard, ChoiceRow
@@ -117,9 +119,11 @@ dos seletores (`BiblePicker`, `VerseFinder`); nenhuma regra de leitura mora nele
 - Domínio: `tst_bb_package`, `_passage`, `_reference`, `_format`, `_slides`, `_style`,
   `_reading`, `_versesearch`.
 - Biblioteca: `tst_bb_client`, `_store`, `_downloads`, `_loaded` (rede falsa, sem internet).
-- App: `tst_bb_hub`, `_commands`, `_events`, `_draft`, `_look`, `_output`, `_models` e
+- App: `tst_bb_hub`, `_commands`, `_events`, `_draft`, `_look`, `_output`, `_models`,
   `tst_bb_interface` (arquivos QML registrados existem no módulo, o `settings.state` do
-  formulário é o que o plugin lê, abrir um resultado da busca escolhe só aquele versículo).
+  formulário é o que o plugin lê, abrir um resultado da busca escolhe só aquele versículo, as
+  regras do `QueueDraft`) e `tst_bb_window` (versículo escolhido, motivo da recusa, versículos
+  da leitura sem reset, índice velho da fila, remover a versão no ar ou no preview).
 
 ## Fica de fora
 

@@ -114,8 +114,14 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
 - **Sair da conta:** `DELETE /api/v1/tokens/current` com o token atual; aqui o token, o cache e
   a rodada de sincronização em voo (`LibrarySync::cancel`, respostas atrasadas ignoradas) somem
   na hora. Se o servidor não respondeu (sem rede ou erro dele; 401 conta como já revogado), a
-  página avisa que o acesso deste computador continua valendo na conta até ser revogado lá
-  (`AccountService::logoutNotice`, some no próximo login).
+  página avisa que o acesso deste computador continua valendo na conta e diz onde revogar
+  (site do Meu Hinário › Minha conta › Dispositivos conectados) (`AccountService::notice`,
+  some no próximo login).
+- **Sessão expirada ou desconectada na conta (401 sem o operador pedir):** pode chegar pela
+  sincronização automática no meio do evento. Só o token sai; hinos, configurações e a conta
+  guardados ficam, então o hino no ar, a fila e a Programação não mudam. A página mostra "o
+  acesso expirou ou foi desconectado; entre de novo para sincronizar" (`AccountService::notice`).
+  Entrar com **outra** conta apaga o cache da anterior antes de sincronizar.
 
 ## Experiência do operador
 
@@ -163,10 +169,11 @@ janelas de ferramenta do vMix; com ela aberta o switcher inteiro continua respon
   <kbd>Esc</kbd> com a janela em foco fecha.
 - **Uma por apresentação:** abrir de novo só traz a mesma janela para a frente.
 - **Lembra posição e tamanho** neste computador (`<pasta do plugin>/window.json`, não no
-  preset). Quem tem um segundo monitor de operação pode deixá-la lá o evento todo. Só volta ao
-  lugar guardado se o centro dele cai numa tela ligada e o tamanho respeita o mínimo; senão abre
-  centrada na tela da janela principal. Ainda não sabe evitar o monitor de uma saída externa em
-  tela cheia (o telão): o host não conta ao plugin quais telas são saídas.
+  preset). Só volta ao lugar guardado se o centro dele cai na **tela da janela principal** do
+  Take e o tamanho respeita o mínimo; senão abre centrada nela (`WindowPlacement`, em C++).
+  Assim ela nunca abre no monitor que virou o telão. Quem opera com dois monitores de operação
+  perde o "lembrar no outro monitor" até o host dizer ao plugin quais telas são saídas
+  (decisão conservadora da revisão do lote).
 - **O que tem:** hinários e favoritos, busca por número ou título, as estrofes do hino
   escolhido, "Apresentar agora", "Pôr na fila" e a fila do evento (ordenar, tirar).
 - **Uso típico:** antes do evento, abrir e montar a fila; durante, usar cartão e setas e
@@ -284,7 +291,8 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
 - `LibrarySync` com rede falsa: primeira carga, incremental, configuração removida, token
   expirado, sem internet, pacote 304 e cancelamento com respostas atrasadas.
 - `AccountService` (`tst_mh_account`): seletores sem configurações removidas, sair revoga com o token antigo, sem rede esquece e avisa,
-  token já expirado não avisa, sair no meio da sincronização deixa o cache vazio.
+  token já expirado não avisa, sair no meio da sincronização deixa o cache vazio, 401 da
+  sincronização mantém o cache, e o plugin ligado sincroniza no relógio sem mudar o hino no ar.
 - Plugin no `FakePlugin`/host: ações chegam ao input certo; input de outro tipo é recusado.
 - `HymnCommands` (`tst_mh_commands`): estrofe, abrir e pôr na fila pelo número, tirar e mover
   na fila (posições inválidas e o hino aberto recusados, o state acompanha), a consulta de busca.
@@ -361,7 +369,10 @@ O que existe e o que mudou em relação ao desenho acima:
   rótulo) no preset; tirar o hino da fila não tira o item. O hino só abre **ao levar o item ao
   ar** (duplo clique, "Próximo", "avançar sozinho"), antes do Quick Play, na primeira tela com a
   letra visível; o clique (preview) não abre, porque a apresentação é compartilhada e o telão
-  por saída externa mudaria sem o operador cortar. Se o hino já é o atual, nada muda. Hino fora
+  por saída externa mudaria sem o operador cortar. Se o hino já é o atual, visível e no meio da
+  letra, nada muda; oculto (■) ou na tela final, recomeça visível (o roteiro repete o hino).
+  Dois itens seguidos no mesmo input ("Todos os N"): o segundo só troca o hino no ar, sem
+  transição do input para ele mesmo e sem perder o preview montado. Hino fora
   do cache ou plugin inativo: o item não vai ao ar e a Programação mostra um aviso. Consulta
   `meuhinario.rundownCues` (`InputType::rundownCuesQuery`), `app/HymnRundownCues`, teste
   `tst_mh_rundowncues`.
@@ -372,14 +383,17 @@ O que existe e o que mudou em relação ao desenho acima:
 - **Parado:** só o fundo da configuração (cor e imagem); letra e referência somem e o lower
   third fica transparente. Travado nos testes `tst_pc_panelmessage` e `tst_mh_hub`.
 - **Sincronização:** pacote condicional (`If-None-Match`/`304`, ver "O que o plugin registra"),
-  a cada 15 min (`app/SyncSchedule`), cancelada ao sair da conta (`LibrarySync::cancel`) com o
-  aviso `logoutNotice` quando o servidor não respondeu. Testes `tst_mh_librarysync` e
+  a cada 15 min (`app/SyncSchedule`, intervalo injetável no construtor do plugin para o teste),
+  cancelada ao sair da conta (`LibrarySync::cancel`) com o aviso `notice` quando o servidor não
+  respondeu; 401 esquece só o token. Testes `tst_mh_librarysync` e
   `tst_mh_account`.
 - **Configuração removida na conta:** fica no cache marcada como `removed`, com a imagem; o
   input não muda no ar e a aba Hinário avisa até o operador escolher outra
   (`tst_mh_librarystore`, `tst_mh_librarysync`, `tst_mh_hub`, `tst_mh_account`).
-- **Janela lembrada:** `app/WindowPlacement` (`window.json` na pasta do plugin), aplicada pelo
-  `HymnalWindow.qml` ao abrir e guardada ao fechar; teste `tst_mh_windowplacement`.
+- **Janela lembrada:** `app/WindowPlacement` (`window.json` na pasta do plugin; centro na tela
+  da janela principal, senão centrada nela), aplicada pelo `HymnalWindow.qml` ao abrir e
+  guardada ao fechar; teste `tst_mh_windowplacement`. A coluna "Hinários" da janela é o
+  `HymnalSidebar.qml`.
 - **Código:** `plugins/meuhinario/{domain,library,app,qml,tests}`; testes `tst_mh_*` no
   `ctest`, mais `tests/tst_pluginregistry` para o núcleo.
 - **Não conferido:** login real no navegador contra o servidor de produção (precisa da

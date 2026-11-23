@@ -37,6 +37,7 @@ add_library(takeplugin_common STATIC
     PluginCommonLogging.h PluginCommonLogging.cpp
     net/ApiTransport.h net/ApiTransport.cpp
     net/NetworkTransport.h net/NetworkTransport.cpp
+    net/MeuHinarioServer.h
     storage/JsonFile.h storage/JsonFile.cpp
     output/FrameWriter.h output/FrameWriter.cpp
     output/PanelServer.h output/PanelServer.cpp

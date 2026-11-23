@@ -41,15 +41,35 @@ void RundownPlayback::cue(RundownItemId id)
 
 bool RundownPlayback::take(RundownItemId id)
 {
-    if (!m_rundown.item(id) || !m_switcher || m_switcher->transitioning())
+    const RundownItem *item = m_rundown.item(id);
+    if (!item || !m_switcher || m_switcher->transitioning())
         return false;
+    const bool alreadyOnProgram = item->input == m_switcher->programId(); // antes do pedido (cópia)
     if (!runCue(id)) {
         emit cueRefused(id);
         return false;
     }
+    if (alreadyOnProgram) {
+        markOnAir(id);
+        return true;
+    }
     cue(id);
     m_switcher->quickPlay();
     return true;
+}
+
+// Item do input que já está no program (dois hinos seguidos no mesmo input Hinário): o pedido
+// já trocou o conteúdo no ar; sem preview nem transição do input para ele mesmo, e o preview
+// montado (a câmera) fica.
+void RundownPlayback::markOnAir(RundownItemId id)
+{
+    if (id == m_onAir)
+        return;
+    m_previousOnAir = m_onAir;
+    m_advancedFrom = NoRundownItem;
+    setMarks(id, m_preview == id ? NoRundownItem : m_preview);
+    if (m_preview == NoRundownItem)
+        followPreview();
 }
 
 // Cópia do item: o plugin roda código nosso de volta e a lista pode mudar durante o pedido.

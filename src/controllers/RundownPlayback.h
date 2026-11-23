@@ -20,7 +20,9 @@ class SwitcherController;
 //    item do mesmo bloco vai ao ar (Quick Play). No último item do bloco a programação para.
 // Item com pedido a plugin (RundownCue): o pedido roda ao levar ao ar, antes do Quick Play, e
 // nunca no preview (o telão por saída externa mostraria a troca sem o operador cortar). Pedido
-// recusado: o item não vai ao ar e sai cueRefused.
+// recusado: o item não vai ao ar e sai cueRefused. Item cujo input já está no program (dois
+// hinos seguidos no mesmo input): só o pedido roda e o item vira o no ar, sem preview nem
+// transição (o conteúdo troca no ar, como o ‹ › do hino).
 class RundownPlayback : public QObject
 {
     Q_OBJECT
@@ -51,6 +53,7 @@ signals:
 
 private:
     bool runCue(RundownItemId id);
+    void markOnAir(RundownItemId id);
     RundownItemId match(InputId input, RundownItemId preferred) const;
     void followProgram();
     void followPreview();

@@ -114,12 +114,15 @@ Item {
             visible: App.rundown.problem.length > 0
             spacing: 8
 
+            // Quebra a linha: a parte que diz o que fazer não pode sumir no corte.
             Text {
                 Layout.fillWidth: true
                 text: App.rundown.problem
                 color: Theme.warningText
                 font.family: Theme.sans
                 font.pixelSize: 12
+                wrapMode: Text.WordWrap
+                maximumLineCount: 3
                 elide: Text.ElideRight
             }
             TButton {

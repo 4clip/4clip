@@ -7,6 +7,7 @@
 namespace take::meuhinario {
 
 class LibraryStore;
+class Presentation;
 class PresentationHub;
 
 // Hinos da fila como itens da Programação do Take (InputType::rundownCuesQuery):
@@ -14,7 +15,8 @@ class PresentationHub;
 //    na ordem, que estão no cache deste computador: {"cues": [{key, label, action, params}]}.
 //  - run: a ação Actions::Cue, que o Take roda ao levar o item ao ar (nunca no preview). Abre o
 //    hino na apresentação do input, na primeira tela com a letra visível. Se ele já é o hino
-//    atual, nada muda (não volta para o começo no meio do hino). Sem rede: hino fora do cache é
+//    atual, visível e no meio da letra, nada muda (não volta para o começo no meio do hino);
+//    oculto ou na tela final, recomeça (repetir o hino no roteiro). Sem rede: hino fora do cache é
 //    recusado, porque o resultado precisa ser imediato na hora do corte.
 class HymnRundownCues
 {
@@ -28,6 +30,8 @@ public:
     static InputId inputOf(const QVariantMap &params);
 
 private:
+    static bool continues(const Presentation &show, int hymnId);
+
     PresentationHub *m_hub = nullptr;
     const LibraryStore *m_store = nullptr;
 };

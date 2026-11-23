@@ -10,26 +10,18 @@ Loader {
     property InputDraftState form
     readonly property var plugin: (loader.form.draft.settings || {}).plugin || ""
     readonly property var typeId: (loader.form.draft.settings || {}).type || ""
-    readonly property var type: findType()
-    readonly property url source: loader.form.inputId < 0 ? (loader.type.formQml || "")
+    // Ler inputTypes refaz a busca quando um plugin liga ou desliga.
+    readonly property var type: App.plugins.inputTypes.length >= 0 ? App.plugins.inputType(loader.plugin, loader.typeId) : ({})
+    readonly property url formUrl: loader.form.inputId < 0 ? (loader.type.formQml || "")
                                                        : (App.plugins.inputInfo(loader.form.inputId).tabQml || "")
 
-    function findType() {
-        const types = App.plugins.inputTypes
-        for (let i = 0; i < types.length; ++i) {
-            if (types[i].plugin === plugin && types[i].typeId === typeId)
-                return types[i]
-        }
-        return {}
-    }
-
     function reload() {
-        if (source.toString().length > 0)
-            setSource(source, { form: loader.form, inputId: loader.form.inputId,
+        if (formUrl.toString().length > 0)
+            setSource(formUrl, { form: loader.form, inputId: loader.form.inputId,
                                 controller: App.plugins.controller(loader.plugin) })
     }
 
     Layout.fillWidth: true
-    onSourceChanged: reload()
+    onFormUrlChanged: reload()
     Component.onCompleted: reload()
 }

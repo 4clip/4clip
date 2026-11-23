@@ -217,6 +217,17 @@ private slots:
         QCOMPARE(registry->inputTypes().constFirst().toMap().value(key).toUrl(), controls);
     }
 
+    // A busca que as telas do "Adicionar input" usam (formulário e controles da prévia).
+    void inputTypeFindsTheActiveType()
+    {
+        QVERIFY(registry->inputType(PluginId, TypeId).isEmpty()); // inativo
+        registry->activate(PluginId);
+        const QVariantMap type = registry->inputType(PluginId, TypeId);
+        QCOMPARE(type, registry->inputTypes().constFirst().toMap());
+        QVERIFY(registry->inputType(PluginId, QStringLiteral("outro")).isEmpty());
+        QVERIFY(registry->inputType(QStringLiteral("outro.plugin"), TypeId).isEmpty());
+    }
+
     void otherApiVersionIsNotActivated()
     {
         build(plugin::ApiVersion + 1);

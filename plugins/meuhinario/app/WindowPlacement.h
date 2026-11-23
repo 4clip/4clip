@@ -2,41 +2,41 @@
 
 #include "TransportAliases.h"
 
-#include <QList>
 #include <QObject>
 #include <QRect>
 #include <QSize>
 
-#include <functional>
+class QWindow;
 
 namespace take::meuhinario {
 
 // Posição e tamanho da janela Hinário neste computador, em <storagePath>/window.json (nunca no
-// preset). Só devolve o retângulo salvo se ele ainda cabe numa tela ligada e respeita o tamanho
-// mínimo da janela; senão, quem chama recebe o padrão que passou.
+// preset). A janela abre na tela da janela principal do Take: o retângulo salvo só volta se o
+// centro dele cai nessa tela e se respeita o tamanho mínimo; senão, a janela abre centrada nela.
+// Assim um monitor que virou a saída do telão (ou foi desligado) nunca recebe a janela.
 class WindowPlacement : public QObject
 {
     Q_OBJECT
 
 public:
-    // As áreas úteis das telas ligadas (availableGeometry); trocada nos testes.
-    using ScreenAreas = std::function<QList<QRect>()>;
-
     // O mesmo minimumWidth/minimumHeight de HymnalWindow.qml.
     static constexpr QSize MinimumSize{860, 520};
 
-    WindowPlacement(const QString &path, ScreenAreas screens, QObject *parent = nullptr);
-    // As telas de QGuiApplication::screens().
-    static QList<QRect> connectedScreenAreas();
+    explicit WindowPlacement(const QString &path, QObject *parent = nullptr);
 
-    Q_INVOKABLE QRect restore(const QRect &fallback) const;
+    // `size`: o tamanho padrão da janela; `screenArea`: a área útil da tela da janela principal.
+    QRect restore(const QSize &size, const QRect &screenArea) const;
+    // Pelo QML: a tela de `hostWindow` (a janela principal; sem ela, a tela principal).
+    Q_INVOKABLE QRect restoreNear(QObject *hostWindow, const QSize &size) const;
     Q_INVOKABLE void save(const QRect &rect) const;
 
+    static QRect centered(const QSize &size, const QRect &screenArea);
+
 private:
-    bool fits(const QRect &rect) const;
+    static QRect areaOf(const QWindow *window);
+    static bool fits(const QRect &rect, const QRect &screenArea);
 
     JsonFile m_file;
-    ScreenAreas m_screens;
 };
 
 } // namespace take::meuhinario

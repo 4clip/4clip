@@ -1,10 +1,12 @@
 #pragma once
 
+#include "SyncSchedule.h"
 #include "TakePlugin.h"
 
 #include <QObject>
 #include <QPointer>
 
+#include <chrono>
 #include <memory>
 
 namespace take::plugincommon {
@@ -24,6 +26,7 @@ class HymnTitleSearch;
 class LibraryStore;
 class MeuHinarioClient;
 class PresentationHub;
+class WindowPlacement;
 
 // O que o QML do plugin recebe como `controller`.
 class MeuHinarioController : public QObject
@@ -67,7 +70,8 @@ public:
     static inline const QString Id = QStringLiteral("br.com.meuhinario");
     static inline const QString HymnalType = QStringLiteral("hymnal");
 
-    MeuHinarioPlugin();
+    // `syncInterval`: a sincronização automática (15 min; menor nos testes).
+    explicit MeuHinarioPlugin(std::chrono::milliseconds syncInterval = SyncSchedule::DefaultInterval);
     ~MeuHinarioPlugin() override;
 
     plugin::Manifest manifest() const override;
@@ -86,11 +90,14 @@ public:
     void retranslate() override;
 
 private:
+    void createParts(plugin::PluginHost &host, QObject *root);
+    void connectParts();
     void registerAll();
     void registerActions();
     void registerApiActions();
     void registerRundownActions();
 
+    std::chrono::milliseconds m_syncInterval;
     plugin::PluginHost *m_host = nullptr;
     std::unique_ptr<QObject> m_root; // dono de tudo o que vive enquanto o plugin está ativo
     QPointer<plugincommon::NetworkTransport> m_transport;
@@ -102,6 +109,7 @@ private:
     QPointer<PresentationHub> m_hub;
     QPointer<HymnDraftPreview> m_draft;
     QPointer<HymnDraftStanzas> m_stanzas; // estrofes do rascunho, lidas pelo QML do diálogo
+    QPointer<WindowPlacement> m_placement;
     std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Take)
     std::unique_ptr<HymnTitleSearch> m_search; // consulta Actions::Search, com o índice em memória
     std::unique_ptr<HymnRundownCues> m_cues; // hinos da fila na Programação do Take

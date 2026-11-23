@@ -20,24 +20,14 @@ ColumnLayout {
     readonly property bool hasPassage: (view.reference || "").length > 0
     readonly property bool installed: versions.installed.some(v => v.id === view.version)
     readonly property bool missing: (view.version || "").length > 0 && !installed
+    // Versão baixada ainda carregando: as ações seriam recusadas até o texto estar em memória.
+    readonly property bool canAct: hasPassage && !missing && view.available === true
 
     spacing: 20
 
     function run(action) {
         App.plugins.run(action, root.inputId)
     }
-
-    // Os versículos da passagem num ListModel com os papéis do VerseList (todos na faixa).
-    function refill() {
-        verseModel.clear()
-        for (const verse of (root.view.verses || []))
-            verseModel.append({ number: verse.number, label: verse.label, text: verse.preview,
-                                blank: verse.blank, inRange: true, current: verse.current })
-    }
-    onViewChanged: refill()
-    Component.onCompleted: refill()
-
-    ListModel { id: verseModel }
 
     BibleTabMissing {
         Layout.fillWidth: true
@@ -90,20 +80,20 @@ ColumnLayout {
 
             TButton {
                 implicitHeight: 36
-                enabled: root.hasPassage
+                enabled: root.canAct
                 text: qsTr("‹ Versículo anterior")
                 onClicked: root.run("biblia.previous")
             }
             TButton {
                 implicitHeight: 36
-                enabled: root.hasPassage
+                enabled: root.canAct
                 text: qsTr("Próximo ›")
                 onClicked: root.run("biblia.next")
             }
             Item { Layout.fillWidth: true }
             TButton {
                 implicitHeight: 36
-                enabled: root.hasPassage
+                enabled: root.view.visible ? root.hasPassage : root.canAct // parar sempre funciona
                 text: root.view.visible ? qsTr("■ Parar") : qsTr("▶︎ Apresentar")
                 ink: root.view.visible ? Theme.dangerText : Theme.success
                 onClicked: root.run("biblia.toggle")
@@ -113,13 +103,13 @@ ColumnLayout {
 
     FormSection {
         Layout.fillWidth: true
-        visible: verseModel.count > 0
+        visible: root.hub.verses.count > 0
         title: qsTr("Versículos · clique para pular")
 
         VerseList {
             Layout.fillWidth: true
             Layout.preferredHeight: Math.min(contentHeight, 320)
-            model: verseModel
+            model: root.hub.verses
             badge: qsTr("ATUAL")
             onPicked: number => root.hub.jump(root.inputId, number)
         }

@@ -30,21 +30,7 @@ QVariantMap inputView(const ReadingView &view, const BibleReading &reading, cons
             {QStringLiteral("visible"), reading.visible()},
             {QStringLiteral("available"), text.version(passage.version) != nullptr},
             {QStringLiteral("screen"), reading.screenIndex(screens) + 1},
-            {QStringLiteral("screens"), int(screens.size())},
-            {QStringLiteral("verses"), verses(view, reading)}};
-}
-
-QVariantList verses(const ReadingView &view, const BibleReading &reading)
-{
-    QVariantList list;
-    for (const Verse &verse : view.text().verses(reading.passage())) {
-        list.append(QVariantMap{{QStringLiteral("number"), verse.number},
-                                {QStringLiteral("label"), verse.label()},
-                                {QStringLiteral("preview"), verse.text},
-                                {QStringLiteral("blank"), verse.isBlank()},
-                                {QStringLiteral("current"), verse.contains(reading.verse())}});
-    }
-    return list;
+            {QStringLiteral("screens"), int(screens.size())}};
 }
 
 } // namespace take::biblia::ReadingMaps

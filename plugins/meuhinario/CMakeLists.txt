@@ -19,6 +19,7 @@ qt_add_qml_module(meuhinario_plugin
     QML_FILES
         qml/HymnalDraftControls.qml
         qml/HymnalForm.qml
+        qml/HymnalSidebar.qml
         qml/HymnalTab.qml
         qml/HymnalWindow.qml
         qml/LoginCard.qml

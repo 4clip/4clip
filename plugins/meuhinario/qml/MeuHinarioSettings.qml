@@ -59,12 +59,12 @@ ColumnLayout {
         }
     }
 
-    // Saiu sem resposta do servidor: o acesso deste computador pode continuar valendo na conta.
-    // Texto traduzido no AccountService; some no próximo login.
+    // Saiu sem resposta do servidor (o acesso pode continuar valendo na conta) ou a sessão expirou
+    // (os hinos guardados ficam). Texto traduzido no AccountService; some no próximo login.
     Text {
         Layout.fillWidth: true
         visible: text.length > 0
-        text: root.account.logoutNotice
+        text: root.account.notice
         color: Theme.warningText
         font.family: Theme.sans
         font.pixelSize: 12

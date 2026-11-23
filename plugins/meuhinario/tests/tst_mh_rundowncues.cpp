@@ -121,6 +121,30 @@ private slots:
         QCOMPARE(m_hub->inputView(1).value(QStringLiteral("index")).toInt(), index);
     }
 
+    // O roteiro repete o hino depois de ■ (letra oculta): o take não leva só o fundo ao ar.
+    void runSameHymnStoppedStartsVisible()
+    {
+        QVERIFY(m_cues->run(1, hymnParam(15)));
+        QVERIFY(m_hub->runAction(Actions::Next, 1));
+        QVERIFY(m_hub->runAction(Actions::Stop, 1));
+        QVERIFY(m_cues->run(1, hymnParam(15)));
+        const QVariantMap view = m_hub->inputView(1);
+        QVERIFY(view.value(QStringLiteral("visible")).toBool());
+        QCOMPARE(view.value(QStringLiteral("index")).toInt(), 0);
+    }
+
+    // Parou na tela final (vazia): a repetição recomeça do começo.
+    void runSameHymnAtTheEndStartsOver()
+    {
+        QVERIFY(m_cues->run(1, hymnParam(15)));
+        while (m_hub->runAction(Actions::Next, 1)) {
+        }
+        const QVariantMap end = m_hub->inputView(1);
+        QCOMPARE(end.value(QStringLiteral("index")).toInt(), end.value(QStringLiteral("count")).toInt() - 1);
+        QVERIFY(m_cues->run(1, hymnParam(15)));
+        QCOMPARE(m_hub->inputView(1).value(QStringLiteral("index")).toInt(), 0);
+    }
+
     void runHymnOutsideCacheIsRefused()
     {
         QVERIFY(!m_cues->run(1, hymnParam(MissingHymn)));

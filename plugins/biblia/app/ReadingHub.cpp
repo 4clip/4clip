@@ -18,6 +18,7 @@ ReadingHub::ReadingHub(plugin::PluginHost *host, LoadedVersions *versions, const
     , m_output(host, versions, m_view, framesDir)
     , m_events(host)
     , m_queue(new PassageQueueModel(this))
+    , m_verses(new VerseListModel(this))
 {
     m_events.remember(m_reading);
     connect(versions, &LoadedVersions::loaded, this, [this] { redrawAll(); });
@@ -89,12 +90,28 @@ bool ReadingHub::runAction(const QString &actionId, InputId input)
     return done;
 }
 
-bool ReadingHub::presentPassage(const Passage &passage)
+bool ReadingHub::presentPassage(const Passage &passage, int verse)
 {
     if (!hasInputs() || !acceptsPassage(passage) || !m_reading.open(passage, true))
         return false;
+    if (verse > passage.start)
+        m_reading.jumpToVerse(verse); // fora da passagem: fica no começo
     commit();
     return true;
+}
+
+bool ReadingHub::present(const QVariantMap &passage)
+{
+    return presentPassage(Passage::fromMap(passage), passage.value(QStringLiteral("verse")).toInt());
+}
+
+QString ReadingHub::refusal(const QVariantMap &passage) const
+{
+    if (!hasInputs())
+        return tr("Adicione um input Bíblia ao preset para apresentar e montar a fila.");
+    if (!acceptsPassage(Passage::fromMap(passage)))
+        return tr("Esta passagem não tem texto na versão escolhida neste computador. Confira a versão nas Configurações › Plugins › Bíblia.");
+    return {};
 }
 
 // Já na fila: nada muda, e conta como feito (o operador pediu o que já é verdade).
@@ -108,6 +125,8 @@ bool ReadingHub::enqueuePassage(const Passage &passage)
 
 bool ReadingHub::openQueued(int index)
 {
+    if (index < 0 || index >= m_reading.queue().size())
+        return false; // índice velho do QML (a fila mudou pela API)
     const Passage passage = m_reading.queue().at(index);
     if (!passage.isValid() || !m_reading.open(passage, m_reading.visible()))
         return false;
@@ -203,8 +222,20 @@ void ReadingHub::redrawAll()
         m_output.redraw(input, m_bindings.styleOf(input), m_reading);
     publishState();
     m_queue->setRows(PassageQueueModel::rowsOf(m_reading, m_view.text()));
+    refreshVerses();
     ++m_revision;
     emit changed();
+}
+
+// Mesma passagem: só as linhas cujo `current` mudou avisam (dataChanged).
+void ReadingHub::refreshVerses()
+{
+    const QList<Verse> verses = m_view.text().verses(m_reading.passage());
+    m_verses->setVerses(verses);
+    if (verses.isEmpty())
+        m_verses->setRange(0, 0, 0);
+    else
+        m_verses->setRange(verses.constFirst().number, verses.constLast().end, m_reading.verse());
 }
 
 void ReadingHub::publishState()

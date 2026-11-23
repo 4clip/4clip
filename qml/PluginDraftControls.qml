@@ -10,17 +10,9 @@ Loader {
     property InputDraftState form
     readonly property var plugin: (loader.form.draft.settings || {}).plugin || ""
     readonly property var typeId: (loader.form.draft.settings || {}).type || ""
-    readonly property var type: findType()
+    // Ler inputTypes refaz a busca quando um plugin liga ou desliga.
+    readonly property var type: App.plugins.inputTypes.length >= 0 ? App.plugins.inputType(loader.plugin, loader.typeId) : ({})
     readonly property url controlsUrl: loader.form.inputId < 0 ? (loader.type.draftControlsQml || "") : ""
-
-    function findType() {
-        const types = App.plugins.inputTypes
-        for (let i = 0; i < types.length; ++i) {
-            if (types[i].plugin === plugin && types[i].typeId === typeId)
-                return types[i]
-        }
-        return {}
-    }
 
     function reload() {
         if (controlsUrl.toString().length > 0)

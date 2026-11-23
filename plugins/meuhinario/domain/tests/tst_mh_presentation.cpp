@@ -56,6 +56,21 @@ private slots:
         }
     }
 
+    // A tela final é a mesma em qualquer número de linhas por tela.
+    void finalScreenInAnyLinesPerSlide()
+    {
+        Presentation presentation;
+        QVERIFY(!presentation.atFinalScreen()); // sem hino
+        presentation.setHymn(sampleHymn());
+        QVERIFY(!presentation.atFinalScreen());
+        while (presentation.step(+1, Screen)) {
+        }
+        QVERIFY(presentation.atFinalScreen());
+        QVERIFY(presentation.currentSlide(Camera).end);
+        QVERIFY(presentation.step(-1, Camera));
+        QVERIFY(!presentation.atFinalScreen());
+    }
+
     void stepStopsAtStart()
     {
         Presentation presentation;

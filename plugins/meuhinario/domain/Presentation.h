@@ -50,6 +50,8 @@ public:
     int slideIndex(int linesPerSlide) const;
     // Tela atual; sem telas, uma tela `end` vazia.
     Slide currentSlide(int linesPerSlide) const;
+    // Na última tela do hino (a `end` vazia do fim), em qualquer `linesPerSlide`.
+    bool atFinalScreen() const;
 
     // Anda `delta` telas (±1) na granularidade de `linesPerSlide`. Para nas pontas: fora da
     // lista devolve false e não muda nada. A última tela é a `end` (vazia).

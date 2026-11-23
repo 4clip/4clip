@@ -56,7 +56,7 @@ FormSection {
     TSwitchRow {
         Layout.fillWidth: true
         title: qsTr("Dividir versículos longos automaticamente")
-        status: qsTr("Textos com mais de 3 linhas viram duas telas, sem cortar palavras")
+        status: qsTr("Textos com mais de 3 linhas viram mais de uma tela, sem cortar palavras")
         checked: root.split
         onToggled: on => root.change("split", on)
     }

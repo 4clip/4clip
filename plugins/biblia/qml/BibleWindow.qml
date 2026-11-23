@@ -7,7 +7,8 @@ import TakeUi
 import TakeBiblia
 
 // Janela Bíblia: mesa de trabalho fora do ar (não modal). Busca, a passagem com os versículos,
-// "Apresentar agora" (troca a passagem dos inputs Bíblia, sem cortar), "Pôr na fila" e a fila do
+// "Apresentar agora" (troca a passagem dos inputs Bíblia, sem cortar, a partir do versículo
+// escolhido), "Pôr na fila" e a fila do
 // evento. Abre pelo botão da aba, pela lupa do cartão ou pelo atalho; Esc fecha. Não lembra a
 // posição nem o tamanho (o plugin não tem onde guardar isso ainda).
 Window {
@@ -19,8 +20,9 @@ Window {
     readonly property var versions: controller.versions
     property string message: ""
 
-    function act(done) {
-        window.message = done ? "" : qsTr("Adicione um input Bíblia ao preset para apresentar e montar a fila.")
+    // Recusado: o hub diz por quê (sem input Bíblia, passagem sem texto na versão).
+    function act(done, passage) {
+        window.message = done ? "" : window.hub.refusal(passage)
     }
 
     transientParent: hostWindow
@@ -97,7 +99,8 @@ Window {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 model: passagePicker.verses
-                badge: qsTr("ATUAL")
+                // O escolhido aqui não é o atual da leitura: é onde "Apresentar agora" começa.
+                badge: qsTr("ESCOLHIDO")
                 onPicked: number => passagePicker.pickVerse(number)
             }
             Text {
@@ -118,7 +121,10 @@ Window {
                     implicitHeight: 36
                     enabled: passagePicker.valid
                     text: qsTr("Pôr na fila")
-                    onClicked: window.act(window.hub.enqueue(passagePicker.passage()))
+                    onClicked: {
+                        const passage = passagePicker.passage()
+                        window.act(window.hub.enqueue(passage), passage)
+                    }
                 }
                 TButton {
                     implicitHeight: 36
@@ -127,7 +133,10 @@ Window {
                     fill: Theme.primary
                     stroke: Theme.primary
                     ink: Theme.textOnPrimary
-                    onClicked: window.act(window.hub.present(passagePicker.passage()))
+                    onClicked: {
+                        const passage = passagePicker.passage()
+                        window.act(window.hub.present(passage), passage)
+                    }
                 }
             }
         }

@@ -7,6 +7,7 @@
 #include "ReadingBindings.h"
 #include "ReadingOutput.h"
 #include "ReadingView.h"
+#include "VerseListModel.h"
 
 #include <QObject>
 #include <QVariantMap>
@@ -31,6 +32,10 @@ class ReadingHub : public QObject
     // Muda a cada alteração: o QML relê inputView/current quando ela muda.
     Q_PROPERTY(int revision READ revision NOTIFY changed)
     Q_PROPERTY(take::biblia::PassageQueueModel *queue READ queue CONSTANT)
+    // Versículos da passagem da leitura, todos na faixa, com o atual marcado (aba do input).
+    Q_PROPERTY(take::biblia::VerseListModel *verses READ verses CONSTANT)
+    // Há input Bíblia no preset (sem ele, apresentar e pôr na fila são recusados).
+    Q_PROPERTY(bool hasInputs READ hasInputs NOTIFY changed)
     // {reference, abbreviation, visible, screen, screens, available} da passagem atual, nas telas
     // do input das ações sem input; vazio sem passagem.
     Q_PROPERTY(QVariantMap current READ current NOTIFY changed)
@@ -42,6 +47,7 @@ public:
 
     int revision() const { return m_revision; }
     PassageQueueModel *queue() const { return m_queue; }
+    VerseListModel *verses() const { return m_verses; }
     QVariantMap current() const;
     bool windowOpen() const { return m_windowOpen; }
     void setWindowOpen(bool open);
@@ -60,13 +66,15 @@ public:
 
     // C++ (BibleCommands) e invocáveis. false: sem input Bíblia, passagem inválida, posição fora
     // da fila, a passagem atual (remover), versículo fora da passagem.
-    bool presentPassage(const Passage &passage);
+    // `verse` > 0: começa nesse versículo da passagem (o escolhido na janela); senão, no primeiro.
+    bool presentPassage(const Passage &passage, int verse = 0);
     bool enqueuePassage(const Passage &passage);
     bool removeQueued(int index);
     bool moveQueued(int from, int to);
     bool jumpTo(InputId input, int verse);
 
-    Q_INVOKABLE bool present(const QVariantMap &passage) { return presentPassage(Passage::fromMap(passage)); }
+    // {version, book, chapter, start, end, verse?} (BiblePicker::passage).
+    Q_INVOKABLE bool present(const QVariantMap &passage);
     Q_INVOKABLE bool enqueue(const QVariantMap &passage) { return enqueuePassage(Passage::fromMap(passage)); }
     Q_INVOKABLE bool openQueued(int index);
     Q_INVOKABLE bool removeFromQueue(int index) { return removeQueued(index); }
@@ -76,6 +84,8 @@ public:
     // vazio se não é um input Bíblia.
     Q_INVOKABLE QVariantMap inputView(int inputId) const;
     Q_INVOKABLE void setInputStyle(int inputId, const QVariantMap &style);
+    // Por que present/enqueue recusariam `passage` (texto traduzido); vazio se aceitariam.
+    Q_INVOKABLE QString refusal(const QVariantMap &passage) const;
 
 signals:
     void changed();
@@ -88,6 +98,7 @@ private:
     void commit();
     void redrawAll();
     void publishState();
+    void refreshVerses();
 
     plugin::PluginHost *m_host = nullptr;
     ReadingView m_view;
@@ -96,6 +107,7 @@ private:
     ReadingBindings m_bindings;
     BibleReading m_reading;
     PassageQueueModel *m_queue = nullptr;
+    VerseListModel *m_verses = nullptr;
     int m_revision = 0;
     bool m_windowOpen = false;
 };

@@ -213,6 +213,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_videoSettings->retranslate();
         m_cloudSettings->retranslate();
         m_cloudUpload->retranslate();
+        m_rundown->retranslate();
         emit languageChanged();
     });
 }

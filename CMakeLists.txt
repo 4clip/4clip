@@ -726,9 +726,13 @@ qt_add_qml_module(takeui
         src/controllers/RtmpProbe.h
         src/controllers/RundownController.cpp
         src/controllers/RundownController.h
+        src/controllers/RundownCueOffers.cpp
+        src/controllers/RundownCueOffers.h
         src/controllers/RundownCues.h
         src/controllers/RundownPlayback.cpp
         src/controllers/RundownPlayback.h
+        src/controllers/RundownProblem.cpp
+        src/controllers/RundownProblem.h
         src/controllers/RundownSelection.cpp
         src/controllers/RundownSelection.h
         src/controllers/GroupsController.h
@@ -824,6 +828,7 @@ qt_add_qml_module(takeui
         src/plugins/host/PluginEventRules.cpp
         src/plugins/host/PluginEventRules.h
         src/plugins/host/PluginRegistry.cpp
+        src/plugins/host/PluginRegistryInputTypes.cpp
         src/plugins/host/PluginRegistry.h
         src/plugins/host/PluginRundownCues.cpp
         src/plugins/host/PluginRundownCues.h

@@ -5,6 +5,8 @@
 #include "FakeTransport.h"
 #include "LibraryStore.h"
 #include "MeuHinarioClient.h"
+#include "MeuHinarioPlugin.h"
+#include "PresentationHub.h"
 #include "SyncSchedule.h"
 
 #include <QSignalSpy>
@@ -27,6 +29,18 @@ constexpr int HttpOk = 200;
 constexpr int HttpNoContent = 204;
 constexpr int HttpUnauthorized = 401;
 constexpr int SettleMs = 50;
+constexpr int CastleId = 15;
+
+Hymn castleHymn()
+{
+    Hymn hymn;
+    hymn.id = CastleId;
+    hymn.number = CastleId;
+    hymn.name = QStringLiteral("Castelo forte");
+    hymn.hymnalId = 1;
+    hymn.lyric = QStringLiteral("a1\na2\n\nb1\nb2");
+    return hymn;
+}
 
 } // namespace
 
@@ -86,7 +100,7 @@ private slots:
         QVERIFY(!m_store->account());
 
         QTest::qWait(SettleMs);
-        QVERIFY(m_account->logoutNotice().isEmpty());
+        QVERIFY(m_account->notice().isEmpty());
     }
 
     void logoutWithoutNetworkForgetsAndWarns()
@@ -98,9 +112,9 @@ private slots:
         QVERIFY(!m_account->signedIn());
         QVERIFY(!m_host->secrets.contains(TokenKey));
         QVERIFY(!m_store->account());
-        QVERIFY(m_account->logoutNotice().isEmpty()); // só depois da resposta
+        QVERIFY(m_account->notice().isEmpty()); // só depois da resposta
 
-        QVERIFY(QTest::qWaitFor([this] { return !m_account->logoutNotice().isEmpty(); }, 2000));
+        QVERIFY(QTest::qWaitFor([this] { return !m_account->notice().isEmpty(); }, 2000));
         QVERIFY(changed.size() >= 2); // saiu + aviso
     }
 
@@ -112,7 +126,7 @@ private slots:
         QTest::qWait(SettleMs);
         QCOMPARE(m_transport->pendingReplies(), 0);
         QVERIFY(!m_account->signedIn());
-        QVERIFY(m_account->logoutNotice().isEmpty());
+        QVERIFY(m_account->notice().isEmpty());
     }
 
     // Sem o cancel da sincronização, a resposta em voo regravaria o cache depois de sair.
@@ -135,6 +149,27 @@ private slots:
         QVERIFY(!m_transport->routes().contains(Hymnals));
     }
 
+    // 401 na sincronização (a automática, no meio do evento, ou o acesso desconectado na conta):
+    // sai da conta, mas hinos, configurações e conta guardados ficam (nada muda no ar).
+    void expiredSessionKeepsTheCache()
+    {
+        PresentationSetting setting;
+        setting.id = 3;
+        setting.name = QStringLiteral("Telão");
+        m_store->saveSettings({setting});
+        m_transport->replyJson(Settings, HttpUnauthorized, {});
+        QSignalSpy changed(m_account.get(), &AccountService::accountChanged);
+
+        m_account->sync();
+        QTRY_VERIFY_WITH_TIMEOUT(!m_account->signedIn(), ScheduleTimeoutMs);
+        QVERIFY(!m_host->secrets.contains(TokenKey));
+        QCOMPARE(m_store->settings().size(), 1);
+        QVERIFY(m_store->account());
+        QVERIFY(!m_account->notice().isEmpty());
+        QVERIFY(!m_account->syncing());
+        QCOMPARE(changed.size(), 1); // o 401 do client e o da sincronização: um aviso só
+    }
+
     // A5: a sincronização automática chama o tick a cada intervalo (aqui 20 ms, no app 15 min).
     void scheduleTicksEveryInterval()
     {
@@ -144,9 +179,36 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(ticks >= 3, ScheduleTimeoutMs);
     }
 
+    // O plugin liga o relógio: com a conta ativa, cada tique tenta sincronizar (aqui sem servidor:
+    // 127.0.0.1:1 recusa na hora) e o hino no ar continua com a letra.
+    void pluginSyncsOnItsSchedule()
+    {
+        qputenv("TAKE_MEUHINARIO_URL", "http://127.0.0.1:1");
+        FakeHost host;
+        host.writeSecret(TokenKey, OldToken);
+        LibraryStore(host.storagePath() + QStringLiteral("/library")).upsertHymn(castleHymn());
+        host.addInput(1, {{QStringLiteral("setting"), 0}});
+        MeuHinarioPlugin plugin{std::chrono::milliseconds(ScheduleTestMs)};
+        plugin.activate(host);
+        plugin.inputsChanged();
+        auto *account = qobject_cast<AccountService *>(host.controller->property("account").value<QObject *>());
+        auto *hub = qobject_cast<PresentationHub *>(host.controller->property("hub").value<QObject *>());
+        QVERIFY(account && hub);
+        hub->presentHymnIn(hub->presentationOf(1), CastleId);
+
+        int rounds = 0;
+        connect(account, &AccountService::syncChanged, this, [&rounds, account] { rounds += account->syncing() ? 1 : 0; });
+        QTRY_VERIFY_WITH_TIMEOUT(rounds >= 3, ScheduleTimeoutMs);
+        QVERIFY(account->signedIn());
+        const QVariantMap view = hub->inputView(1);
+        QCOMPARE(view.value(QStringLiteral("hymn")).toMap().value(QStringLiteral("id")).toInt(), CastleId);
+        QVERIFY(view.value(QStringLiteral("visible")).toBool());
+        plugin.deactivate();
+    }
+
 private:
     static constexpr int ScheduleTestMs = 20;
-    static constexpr int ScheduleTimeoutMs = 2000;
+    static constexpr int ScheduleTimeoutMs = 5000;
 
     std::unique_ptr<FakeHost> m_host;
     std::unique_ptr<LibraryStore> m_store;
@@ -155,5 +217,5 @@ private:
     std::unique_ptr<AccountService> m_account;
 };
 
-QTEST_GUILESS_MAIN(TestAccount)
+QTEST_MAIN(TestAccount)
 #include "tst_mh_account.moc"

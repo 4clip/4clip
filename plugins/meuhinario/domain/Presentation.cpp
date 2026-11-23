@@ -95,6 +95,12 @@ Slide Presentation::currentSlide(int linesPerSlide) const
     return index >= 0 ? all.at(index) : Slide { QString(), false, true, 0, 0 };
 }
 
+bool Presentation::atFinalScreen() const
+{
+    const QList<Slide> all = slides(Slides::MinLinesPerSlide);
+    return !all.isEmpty() && indexAt(all, m_verse, m_offset) == all.size() - 1;
+}
+
 bool Presentation::step(int delta, int linesPerSlide)
 {
     const QList<Slide> all = slides(linesPerSlide);

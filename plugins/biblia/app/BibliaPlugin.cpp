@@ -8,7 +8,7 @@
 #include "BibleEvents.h"
 #include "BibleStore.h"
 #include "LoadedVersions.h"
-#include "NetworkTransport.h"
+#include "MeuHinarioServer.h"
 #include "ReadingHub.h"
 #include "VersionDownloads.h"
 #include "VersionsPanel.h"
@@ -66,11 +66,8 @@ void BibliaPlugin::activate(plugin::PluginHost &host)
 void BibliaPlugin::createParts(plugin::PluginHost &host, QObject *root)
 {
     const QDir storage(host.storagePath());
-    const QString base = qEnvironmentVariable("TAKE_BIBLIA_URL");
-    plugincommon::NetworkTransport::Options options;
-    options.baseUrl = QUrl(base.isEmpty() ? QStringLiteral("https://meuhinario.com.br") : base);
-    options.product = QStringLiteral("BibliaPlugin");
-    m_transport = new plugincommon::NetworkTransport(options, root);
+    m_transport = new plugincommon::NetworkTransport(
+        plugincommon::meuHinarioServer("TAKE_BIBLIA_URL", QStringLiteral("BibliaPlugin")), root);
     m_client = new BibleClient(m_transport, root);
     m_store = std::make_unique<BibleStore>(storage.filePath(QStringLiteral("library")));
     m_versions = new LoadedVersions(m_store.get(), root);

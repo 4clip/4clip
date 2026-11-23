@@ -84,6 +84,8 @@ public:
     // Do input de plugin: {plugin, typeId, name, tabQml, cardActions: [{id, label, icon}], active,
     // rundownCues (id da consulta de itens da Programação; vazio sem ela)}.
     Q_INVOKABLE QVariantMap inputInfo(int inputId) const;
+    // O tipo `typeId` do plugin ativo `pluginId`, como em inputTypes; vazio se não há.
+    Q_INVOKABLE QVariantMap inputType(const QString &pluginId, const QString &typeId) const;
     // Rascunho de um input novo do tipo (para InputsController.add).
     Q_INVOKABLE QVariantMap newDraft(const QString &pluginId, const QString &typeId) const;
     // Para os botões do cartão e do painel. false se não havia o que fazer.

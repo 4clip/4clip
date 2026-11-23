@@ -12,6 +12,7 @@
 #include "HymnTitleSearch.h"
 #include "LibraryStore.h"
 #include "MeuHinarioClient.h"
+#include "MeuHinarioServer.h"
 #include "TransportAliases.h"
 #include "PresentationHub.h"
 #include "SyncSchedule.h"
@@ -43,7 +44,11 @@ MeuHinarioController::MeuHinarioController(const Parts &parts, QObject *parent)
 {
 }
 
-MeuHinarioPlugin::MeuHinarioPlugin() = default;
+MeuHinarioPlugin::MeuHinarioPlugin(std::chrono::milliseconds syncInterval)
+    : m_syncInterval(syncInterval)
+{
+}
+
 MeuHinarioPlugin::~MeuHinarioPlugin() = default;
 
 plugin::Manifest MeuHinarioPlugin::manifest() const
@@ -64,40 +69,45 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
 {
     m_host = &host;
     m_root = std::make_unique<QObject>();
-    QObject *root = m_root.get();
-    const QString base = qEnvironmentVariable("TAKE_MEUHINARIO_URL");
-    NetworkTransport::Options options;
-    options.baseUrl = QUrl(base.isEmpty() ? QStringLiteral("https://meuhinario.com.br") : base);
-    options.product = QStringLiteral("MeuHinarioPlugin");
-    m_transport = new NetworkTransport(options, root);
-    m_client = new MeuHinarioClient(m_transport, root);
-    m_store = std::make_unique<LibraryStore>(QDir(host.storagePath()).filePath(QStringLiteral("library")));
-    m_account = new AccountService(&host, m_client, m_store.get(), root);
-    m_source = new HymnSource(m_client, m_store.get(), root);
-    m_browser = new HymnBrowser(m_source, m_client, m_store.get(), root);
-    m_hub = new PresentationHub(&host, m_source, m_store.get(), QDir(host.storagePath()).filePath(QStringLiteral("frames")),
-                                root);
-    m_stanzas = new HymnDraftStanzas(root);
-    m_draft = new HymnDraftPreview(&host, m_hub, m_source, m_stanzas,
-                                   QDir(host.storagePath()).filePath(QStringLiteral("draft-frames")), root);
-    QObject::connect(m_account, &AccountService::libraryChanged, m_hub, &PresentationHub::redrawAll);
-    QObject::connect(m_account, &AccountService::libraryChanged, m_browser, &HymnBrowser::refresh);
-    QObject::connect(m_account, &AccountService::libraryChanged, m_draft, &HymnDraftPreview::libraryChanged);
-    m_commands = std::make_unique<HymnCommands>(m_hub, m_store.get());
-    m_search = std::make_unique<HymnTitleSearch>(m_store.get());
-    m_cues = std::make_unique<HymnRundownCues>(m_hub, m_store.get());
-    auto *placement = new WindowPlacement(QDir(host.storagePath()).filePath(QStringLiteral("window.json")),
-                                          &WindowPlacement::connectedScreenAreas, root);
+    createParts(host, m_root.get());
+    connectParts();
     const MeuHinarioController::Parts parts{m_account.data(), m_browser.data(), m_hub.data(), m_stanzas.data(),
-                                            placement};
-    host.registerController(new MeuHinarioController(parts, root));
+                                            m_placement.data()};
+    host.registerController(new MeuHinarioController(parts, m_root.get()));
     registerAll();
     m_account->sync();
     // A cada 15 min; sem conta ou com rodada em andamento, o sync não faz nada.
-    new SyncSchedule(SyncSchedule::DefaultInterval, [account = m_account] {
+    new SyncSchedule(m_syncInterval, [account = m_account] {
         if (account)
             account->sync();
-    }, root);
+    }, m_root.get());
+}
+
+void MeuHinarioPlugin::createParts(plugin::PluginHost &host, QObject *root)
+{
+    const QDir storage(host.storagePath());
+    m_transport = new NetworkTransport(
+        plugincommon::meuHinarioServer("TAKE_MEUHINARIO_URL", QStringLiteral("MeuHinarioPlugin")), root);
+    m_client = new MeuHinarioClient(m_transport, root);
+    m_store = std::make_unique<LibraryStore>(storage.filePath(QStringLiteral("library")));
+    m_account = new AccountService(&host, m_client, m_store.get(), root);
+    m_source = new HymnSource(m_client, m_store.get(), root);
+    m_browser = new HymnBrowser(m_source, m_client, m_store.get(), root);
+    m_hub = new PresentationHub(&host, m_source, m_store.get(), storage.filePath(QStringLiteral("frames")), root);
+    m_stanzas = new HymnDraftStanzas(root);
+    m_draft = new HymnDraftPreview(&host, m_hub, m_source, m_stanzas, storage.filePath(QStringLiteral("draft-frames")),
+                                   root);
+    m_placement = new WindowPlacement(storage.filePath(QStringLiteral("window.json")), root);
+    m_commands = std::make_unique<HymnCommands>(m_hub, m_store.get());
+    m_search = std::make_unique<HymnTitleSearch>(m_store.get());
+    m_cues = std::make_unique<HymnRundownCues>(m_hub, m_store.get());
+}
+
+void MeuHinarioPlugin::connectParts()
+{
+    QObject::connect(m_account, &AccountService::libraryChanged, m_hub, &PresentationHub::redrawAll);
+    QObject::connect(m_account, &AccountService::libraryChanged, m_browser, &HymnBrowser::refresh);
+    QObject::connect(m_account, &AccountService::libraryChanged, m_draft, &HymnDraftPreview::libraryChanged);
 }
 
 void MeuHinarioPlugin::deactivate()

@@ -183,6 +183,20 @@ private slots:
         QVERIFY(rundown->problem().isEmpty());
     }
 
+    // Trocar o idioma com o aviso aberto: o QML relê o texto (traduzido na leitura).
+    void problemFollowsTheLanguage()
+    {
+        rundown->addCue(3, QStringLiteral("hymn:15"));
+        cues->accept = false;
+        rundown->take(1);
+        QSignalSpy problem(rundown, &RundownController::problemChanged);
+        rundown->retranslate();
+        QCOMPARE(problem.size(), 1);
+        rundown->dismissProblem();
+        rundown->retranslate(); // sem aviso: nada a reler
+        QCOMPARE(problem.size(), 2);
+    }
+
     // O clique manda ao preview sem abrir o hino (o telão por saída externa mudaria sem corte).
     void clickDoesNotRunCue()
     {
@@ -204,6 +218,27 @@ private slots:
         QCOMPARE(cues->ran.size(), 1);
         QCOMPARE(cues->ran.constFirst().second, QStringLiteral("hymn:42"));
         QCOMPARE(switcher->programId(), 3);
+    }
+
+    // "Todos os hinos": vários itens no mesmo input. Com o primeiro no ar, o segundo só troca o
+    // hino (o pedido roda), sem transição do input para ele mesmo e sem perder o preview montado.
+    void nextItemOnTheSameInputOnlyRunsTheCue()
+    {
+        rundown->addAllCues(3);
+        rundown->takeNext();
+        finishTransition();
+        QCOMPARE(switcher->programId(), 3);
+        switcher->selectPreview(1); // a câmera, montada para depois do hino
+
+        rundown->takeNext();
+        QCOMPARE(cues->ran.size(), 2);
+        QCOMPARE(cues->ran.at(1).second, QStringLiteral("hymn:42"));
+        QVERIFY(!switcher->transitioning());
+        QCOMPARE(switcher->programId(), 3);
+        QCOMPARE(switcher->previewId(), 1);
+        QVERIFY(!role(0, RundownModel::OnAirRole).toBool());
+        QVERIFY(role(1, RundownModel::OnAirRole).toBool());
+        QVERIFY(rundown->problem().isEmpty());
     }
 
     // Sem quem rode os pedidos (plugin fora): o item com pedido não vai ao ar.

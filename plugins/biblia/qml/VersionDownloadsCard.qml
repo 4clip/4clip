@@ -6,8 +6,9 @@ import TakeUi
 
 // Versões da Bíblia do Meu Hinário (sem conta) e as baixadas: nome, sigla, revisão, selo
 // "parcial", estado e o botão do momento. Atualizar uma versão baixada fica desligado enquanto
-// um input Bíblia está no ar (`versions.updateBlocked`). Licença e atribuição da versão não
-// aparecem (pedido do usuário). `versions`: o VersionsPanel do plugin (controller.versions).
+// um input Bíblia está no ar ou no preview (`versions.updateBlocked`), e remover a versão da
+// leitura também (`versions.removeBlockedVersion`); remover pede confirmação. Licença e
+// atribuição da versão não aparecem (pedido do usuário). `versions`: o VersionsPanel do plugin.
 ColumnLayout {
     id: root
 
@@ -42,6 +43,8 @@ ColumnLayout {
             required property string error
             readonly property string status: row.model.state
             readonly property bool installed: status === "installed" || status === "update"
+            readonly property bool removeBlocked: row.versionId === root.versions.removeBlockedVersion
+            readonly property bool updateBlocked: row.status === "update" && root.versions.updateBlocked
 
             Layout.fillWidth: true
             implicitHeight: content.implicitHeight + 20
@@ -108,15 +111,23 @@ ColumnLayout {
                     TButton {
                         implicitHeight: 36
                         visible: row.installed
+                        enabled: !row.removeBlocked
                         text: qsTr("Remover")
                         ink: Theme.dangerText
-                        onClicked: root.versions.remove(row.versionId)
+                        onClicked: {
+                            removeConfirmation.versionId = row.versionId
+                            removeConfirmation.versionName = row.name
+                            removeConfirmation.open()
+                        }
                     }
                 }
                 Text {
                     Layout.fillWidth: true
-                    visible: row.status === "update" && root.versions.updateBlocked
-                    text: qsTr("Tire a Bíblia do ar para atualizar a versão.")
+                    visible: row.updateBlocked || row.removeBlocked
+                    text: row.removeBlocked && row.updateBlocked
+                          ? qsTr("Tire a Bíblia do ar e do preview para atualizar ou remover esta versão.")
+                          : row.removeBlocked ? qsTr("Tire a Bíblia do ar e do preview para remover esta versão.")
+                                              : qsTr("Tire a Bíblia do ar e do preview para atualizar a versão.")
                     color: Theme.warningText
                     font.family: Theme.sans
                     font.pixelSize: 11
@@ -133,5 +144,18 @@ ColumnLayout {
                 }
             }
         }
+    }
+
+    // Sem internet no evento não dá para baixar de novo: remover pergunta antes.
+    ConfirmDialog {
+        id: removeConfirmation
+
+        property string versionId
+        property string versionName
+
+        title: qsTr("Remover %1?").arg(removeConfirmation.versionName)
+        message: qsTr("A versão sai deste computador. Sem internet não dá para baixar de novo.")
+        confirmText: qsTr("Remover")
+        onConfirmed: root.versions.remove(removeConfirmation.versionId)
     }
 }

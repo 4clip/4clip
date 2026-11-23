@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Rundown.h"
+#include "RundownCueOffers.h"
+#include "RundownProblem.h"
 #include "RundownSelection.h"
 
 #include <QObject>
@@ -18,9 +20,9 @@ class SwitcherController;
 // arrastar para reordenar, soltar sobre outro para agrupar, selecionar e agrupar), e manda
 // itens ao preview e ao ar. As regras estão nas peças que ele compõe e que têm teste:
 // RundownEditor (edição), RundownSelection (seleção), RundownPlayback (no ar, próximo e
-// avançar sozinho), RundownModel (o que a tela mostra) e as ofertas de plugin (RundownCues:
-// hinos da fila como itens). Por ser a fachada do QML, a API pública passa de 12 métodos;
-// cada um só valida e repassa.
+// avançar sozinho), RundownModel (o que a tela mostra), RundownCueOffers (ofertas de plugin:
+// hinos da fila como itens) e RundownProblem (aviso de pedido recusado). Por ser a fachada do
+// QML, a API pública passa de 12 métodos; cada um só valida e repassa.
 class RundownController : public QObject
 {
     Q_OBJECT
@@ -46,7 +48,9 @@ public:
     QString startTime() const;
     int selectedCount() const { return int(m_selection.ids().size()); }
     bool canUngroup() const;
-    QString problem() const { return m_problem; }
+    QString problem() const { return m_problem.text(); }
+    // O idioma mudou: o aviso aberto é traduzido de novo.
+    void retranslate();
 
     // Quem oferece e roda os pedidos de plugin (de outro dono; nullptr: nenhuma oferta).
     void setCues(RundownCues *cues);
@@ -83,9 +87,8 @@ signals:
     void problemChanged();
 
 private:
-    QList<RundownCue> offersFor(int inputId) const;
     void showRefusal(RundownItemId id);
-    void setProblem(const QString &problem);
+    void clearProblem();
     void commit();
     void updateMarks();
     void dropMissingInputs();
@@ -97,8 +100,8 @@ private:
     RundownSelection m_selection;
     RundownModel *m_model = nullptr;
     RundownPlayback *m_playback = nullptr;
-    RundownCues *m_cues = nullptr;
-    QString m_problem;
+    RundownCueOffers m_offers;
+    RundownProblem m_problem;
 };
 
 } // namespace take

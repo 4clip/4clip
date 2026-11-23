@@ -20,13 +20,8 @@ ColumnLayout {
     readonly property var values: form.setting("state", {})
     readonly property bool hasVersion: versions.installedCount > 0
     // A do primeiro versículo já escolhido (se ainda baixada); senão a primeira baixada.
-    readonly property string initialVersion: {
-        const installed = root.versions.installed
-        const chosen = (root.values.firstPassage || {}).version || ""
-        if (installed.some(v => v.id === chosen))
-            return chosen
-        return installed.length > 0 ? installed[0].id : ""
-    }
+    readonly property string initialVersion: queueDraft.initialVersion(versions.installed,
+                                                                       (values.firstPassage || {}).version || "")
 
     spacing: 20
 
@@ -44,26 +39,11 @@ ColumnLayout {
     }
 
     function addToQueue() {
-        const passage = passagePicker.passage()
-        if (!passage.book)
-            return
-        delete passage.verse
-        const pending = (root.values.queueAdd || []).slice()
-        const same = p => p.version === passage.version && p.book === passage.book && p.chapter === passage.chapter
-                          && p.start === passage.start && p.end === passage.end
-        if (pending.some(same))
-            return
-        passage.label = qsTr("%1 · %2").arg(passagePicker.reference).arg(root.abbreviationOf(passage.version))
-        pending.push(passage)
-        root.setState("queueAdd", pending)
+        const label = qsTr("%1 · %2").arg(passagePicker.reference).arg(root.abbreviationOf(passagePicker.versionId))
+        root.setState("queueAdd", queueDraft.added(root.values.queueAdd || [], passagePicker.passage(), label))
     }
 
-    function removePending(index) {
-        const pending = (root.values.queueAdd || []).slice()
-        pending.splice(index, 1)
-        root.setState("queueAdd", pending)
-    }
-
+    QueueDraft { id: queueDraft }
     BiblePicker {
         id: passagePicker
         library: root.controller.library
@@ -135,6 +115,6 @@ ColumnLayout {
         pending: root.values.queueAdd || []
         addLabel: passagePicker.valid ? passagePicker.compactReference : ""
         onAddClicked: root.addToQueue()
-        onPendingRemoved: index => root.removePending(index)
+        onPendingRemoved: index => root.setState("queueAdd", queueDraft.removed(root.values.queueAdd || [], index))
     }
 }

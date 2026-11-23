@@ -10,13 +10,14 @@ using namespace take::meuhinario;
 
 namespace {
 
-const QRect Monitor(0, 0, 1920, 1080);
-const QRect Fallback(100, 100, 1120, 700);
+const QRect MainScreen(0, 0, 1920, 1080);
+const QRect Projector(1920, 0, 1920, 1080); // segundo monitor, à direita: a saída do telão
+const QSize DefaultSize(1120, 700);
 
 } // namespace
 
-// A janela Hinário volta onde estava, a não ser que o lugar salvo já não sirva: fora das telas
-// ligadas, menor que o mínimo ou com o arquivo estragado.
+// A janela Hinário abre na tela da janela principal: volta onde estava se o lugar salvo cai nela
+// (e respeita o mínimo); senão, centrada nela. Nunca no monitor do telão.
 class TestWindowPlacement : public QObject
 {
     Q_OBJECT
@@ -33,20 +34,27 @@ private slots:
     {
         const QRect saved(300, 200, 1000, 640);
         placement().save(saved);
-        QCOMPARE(placement().restore(Fallback), saved);
+        QCOMPARE(placement().restore(DefaultSize, MainScreen), saved);
     }
 
-    void rectOutsideAnyScreenFallsBack()
+    void withoutSavedRectOpensCentered()
     {
-        // Estava num segundo monitor, à direita, que foi desligado.
-        placement().save(QRect(2200, 100, 1000, 640));
-        QCOMPARE(placement().restore(Fallback), Fallback);
+        QCOMPARE(placement().restore(DefaultSize, MainScreen), QRect(400, 190, 1120, 700));
+        // Tela deslocada (a principal à direita de outra) e menor que a janela.
+        QCOMPARE(WindowPlacement::centered(DefaultSize, QRect(1920, 25, 1000, 600)), QRect(1920, 25, 1120, 700));
+    }
+
+    // Fechada no segundo monitor no ensaio; no evento ele é o telão em tela cheia.
+    void rectOnAnotherScreenOpensOnTheMainScreen()
+    {
+        placement().save(QRect(Projector.x() + 200, 100, 1000, 640));
+        QCOMPARE(placement().restore(DefaultSize, MainScreen), WindowPlacement::centered(DefaultSize, MainScreen));
     }
 
     void tooSmallFallsBack()
     {
         placement().save(QRect(100, 100, WindowPlacement::MinimumSize.width() - 1, 640));
-        QCOMPARE(placement().restore(Fallback), Fallback);
+        QCOMPARE(placement().restore(DefaultSize, MainScreen), WindowPlacement::centered(DefaultSize, MainScreen));
     }
 
     void corruptFileFallsBack()
@@ -55,13 +63,13 @@ private slots:
         QVERIFY(file.open(QIODevice::WriteOnly));
         file.write("{ not json");
         file.close();
-        QCOMPARE(placement().restore(Fallback), Fallback);
+        QCOMPARE(placement().restore(DefaultSize, MainScreen), WindowPlacement::centered(DefaultSize, MainScreen));
     }
 
 private:
     WindowPlacement &placement()
     {
-        m_placement = std::make_unique<WindowPlacement>(m_path, [] { return QList<QRect>{Monitor}; });
+        m_placement = std::make_unique<WindowPlacement>(m_path);
         return *m_placement;
     }
 

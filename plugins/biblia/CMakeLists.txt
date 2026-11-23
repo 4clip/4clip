@@ -76,6 +76,8 @@ qt_add_qml_module(biblia_plugin
         app/PanelLook.h
         app/PassageText.cpp
         app/PassageText.h
+        app/QueueDraft.cpp
+        app/QueueDraft.h
         app/ReadingBindings.cpp
         app/ReadingBindings.h
         app/ReadingHub.cpp

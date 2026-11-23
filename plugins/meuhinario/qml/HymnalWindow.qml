@@ -35,15 +35,9 @@ Window {
     onVisibleChanged: visible ? window.restorePlacement() : window.savePlacement()
     Component.onCompleted: if (visible) window.restorePlacement()
 
-    // Padrão: centrada na tela da janela principal (ou na desta janela, sem a principal).
-    function centeredRect() {
-        const area = window.hostWindow && window.hostWindow.screen ? window.hostWindow.screen : Screen
-        return Qt.rect(area.virtualX + Math.max(0, Math.round((area.width - window.width) / 2)),
-                       area.virtualY + Math.max(0, Math.round((area.height - window.height) / 2)),
-                       window.width, window.height)
-    }
+    // WindowPlacement: o lugar salvo, se cai na tela da janela principal; senão, centrada nela.
     function restorePlacement() {
-        const rect = window.placement.restore(window.centeredRect())
+        const rect = window.placement.restoreNear(window.hostWindow, Qt.size(window.width, window.height))
         window.width = rect.width
         window.height = rect.height
         window.x = rect.x
@@ -70,47 +64,12 @@ Window {
         anchors.fill: parent
         spacing: 0
 
-        // Hinários
-        Rectangle {
+        HymnalSidebar {
             Layout.fillWidth: false
             Layout.preferredWidth: 220
             Layout.fillHeight: true
-            color: Theme.frame
-
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: 12
-                spacing: 2
-
-                SectionLabel { text: qsTr("HINÁRIOS"); Layout.bottomMargin: 6 }
-
-                Repeater {
-                    model: [{ id: 0, name: qsTr("Todos") }, { id: -1, name: qsTr("Favoritos") }]
-                           .concat(window.account.hymnals)
-
-                    TButton {
-                        required property var modelData
-                        readonly property bool current: window.browser.hymnal === modelData.id
-                        Layout.fillWidth: true
-                        implicitHeight: 34
-                        alignLeft: true
-                        text: modelData.name
-                        subtitle: modelData.offline === false && !window.account.online ? qsTr("sem internet") : ""
-                        fill: current ? Theme.selected : "transparent"
-                        stroke: current ? Theme.accent : "transparent"
-                        onClicked: window.browser.hymnal = modelData.id
-                    }
-                }
-                Item { Layout.fillHeight: true }
-                Text {
-                    Layout.fillWidth: true
-                    text: window.account.syncText
-                    color: window.account.online ? Theme.textTertiary : Theme.warning
-                    font.family: Theme.sans
-                    font.pixelSize: 11
-                    wrapMode: Text.WordWrap
-                }
-            }
+            account: window.account
+            browser: window.browser
         }
 
         // Busca e resultados

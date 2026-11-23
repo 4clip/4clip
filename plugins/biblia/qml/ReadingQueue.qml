@@ -128,8 +128,10 @@ ColumnLayout {
         }
     }
 
+    // Só no formulário: na janela Bíblia o operador já está vendo a fila.
     Text {
         Layout.fillWidth: true
+        visible: !root.manageQueue
         text: qsTr("A fila também aparece na janela Bíblia, para quem estiver operando.")
         color: Theme.textTertiary
         font.family: Theme.sans

@@ -15,3 +15,6 @@ biblia_add_test(tst_bb_models biblia_plugin takeplugin_testsupport)
 # Contrato com o QML (qml/): arquivos registrados no módulo, settings.state do formulário e a
 # sequência que abre um resultado da busca.
 biblia_add_test(tst_bb_interface biblia_plugin takeplugin_testsupport)
+# Janela e aba Bíblia: versículo escolhido, motivo da recusa, versículos da leitura, índice velho
+# da fila e remover a versão no ar.
+biblia_add_test(tst_bb_window biblia_plugin takeplugin_testsupport)

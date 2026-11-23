@@ -52,7 +52,7 @@ VersionsPanel::VersionsPanel(VersionDownloads *downloads, const BibleStore *stor
     connect(downloads, &VersionDownloads::changed, this, &VersionsPanel::rebuild);
     connect(&m_onAir, &QTimer::timeout, this, &VersionsPanel::checkOnAir);
     m_onAir.start(OnAirCheckMs);
-    m_updateBlocked = !m_host->inputsOnAir().isEmpty();
+    checkOnAir();
     rebuild();
 }
 
@@ -68,7 +68,7 @@ bool VersionsPanel::download(const QString &id)
 bool VersionsPanel::remove(const QString &id)
 {
     checkOnAir();
-    if (m_updateBlocked && id == m_hub->reading().passage().version)
+    if (id == m_removeBlocked)
         return false;
     return m_downloads->remove(id);
 }
@@ -96,9 +96,11 @@ void VersionsPanel::rebuild()
 void VersionsPanel::checkOnAir()
 {
     const bool blocked = !m_host->inputsOnAir().isEmpty();
-    if (blocked == m_updateBlocked)
+    const QString reading = blocked ? m_hub->reading().passage().version : QString();
+    if (blocked == m_updateBlocked && reading == m_removeBlocked)
         return;
     m_updateBlocked = blocked;
+    m_removeBlocked = reading;
     emit changed();
 }
 

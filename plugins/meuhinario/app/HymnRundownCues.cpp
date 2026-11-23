@@ -55,9 +55,16 @@ bool HymnRundownCues::run(InputId input, const QVariantMap &params)
     const int hymnId = params.value(Actions::HymnParam).toInt();
     if (presentation.isEmpty() || hymnId <= 0 || !m_store->hymn(hymnId))
         return false;
-    if (m_hub->presentation(presentation).hymn().id != hymnId)
+    if (!continues(m_hub->presentation(presentation), hymnId))
         m_hub->presentHymnIn(presentation, hymnId);
     return true;
+}
+
+// O mesmo hino visível no meio da letra segue onde está; oculto (■) ou na tela final, volta ao
+// começo visível: o take nunca leva ao ar só o fundo.
+bool HymnRundownCues::continues(const Presentation &show, int hymnId)
+{
+    return show.hymn().id == hymnId && show.visible() && !show.atFinalScreen();
 }
 
 InputId HymnRundownCues::inputOf(const QVariantMap &params)

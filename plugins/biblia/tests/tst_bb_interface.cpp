@@ -2,6 +2,7 @@
 
 #include "BibleBinding.h"
 #include "BiblePicker.h"
+#include "QueueDraft.h"
 #include "BibliaPlugin.h"
 #include "VerseFinder.h"
 
@@ -84,6 +85,43 @@ private slots:
 
     // Passagem ainda não válida (versão carregando): o formulário grava firstPassage vazio, e o
     // plugin usa a leitura do preset.
+    // "Pôr na fila" do formulário: sem o versículo da prévia, com rótulo, sem repetir a passagem
+    // (comparada como Passage, não campo a campo no JS); remover confere o índice.
+    void queueDraftAddsAndRemoves()
+    {
+        const QueueDraft draft;
+        QVariantMap picked = psalm23(1, 3).toMap();
+        picked.insert(QStringLiteral("verse"), 2);
+        QVariantList pending = draft.added({}, picked, QStringLiteral("Salmos 23:1–3 · BT"));
+        QCOMPARE(pending.size(), 1);
+        const QVariantMap entry = pending.constFirst().toMap();
+        QVERIFY(!entry.contains(QStringLiteral("verse")));
+        QCOMPARE(entry.value(QStringLiteral("label")).toString(), QStringLiteral("Salmos 23:1–3 · BT"));
+        QCOMPARE(Passage::fromMap(entry), psalm23(1, 3));
+
+        QCOMPARE(draft.added(pending, psalm23(1, 3).toMap(), QStringLiteral("outro rótulo")).size(), 1);
+        QCOMPARE(draft.added(pending, QVariantMap(), QString()).size(), 1); // nada escolhido
+        pending = draft.added(pending, john3().toMap(), QStringLiteral("João"));
+        QCOMPARE(pending.size(), 2);
+
+        QCOMPARE(draft.removed(pending, 5), pending);
+        QCOMPARE(draft.removed(pending, -1), pending);
+        const QVariantList left = draft.removed(pending, 0);
+        QCOMPARE(left.size(), 1);
+        QCOMPARE(Passage::fromMap(left.constFirst().toMap()), john3());
+    }
+
+    void initialVersionPrefersTheChosenOneIfStillInstalled()
+    {
+        const QueueDraft draft;
+        const QVariantList installed{QVariantMap{{QStringLiteral("id"), QStringLiteral("a")}},
+                                     QVariantMap{{QStringLiteral("id"), QStringLiteral("b")}}};
+        QCOMPARE(draft.initialVersion(installed, QStringLiteral("b")), QStringLiteral("b"));
+        QCOMPARE(draft.initialVersion(installed, QStringLiteral("removida")), QStringLiteral("a"));
+        QCOMPARE(draft.initialVersion(installed, QString()), QStringLiteral("a"));
+        QVERIFY(draft.initialVersion({}, QStringLiteral("b")).isEmpty());
+    }
+
     void emptyFirstPassageMeansTheCurrentReading()
     {
         const BibleBinding binding = BibleBinding::fromState({{QStringLiteral("firstPassage"), QVariantMap()},

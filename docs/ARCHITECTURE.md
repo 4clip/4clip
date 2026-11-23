@@ -70,8 +70,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ ProgramLoudness              LUFS do program (EBU R128) e faixa para o operador
    ├─ MediaController              tocar/pausar, ir a um ponto, item anterior/próximo, repetir
    ├─ RundownController            Programação: itens, blocos, horário, seleção e avanço
-   │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback; RundownCues:
-   │     pedidos de plugin, implementado por PluginRundownCues)
+   │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback, RundownCueOffers,
+   │     RundownProblem; RundownCues: pedidos de plugin, implementado por PluginRundownCues)
    ├─ PlaylistController           Playlist do rodapé (a do vMix): inputs ao ar sozinhos, cada um
    │    (Playlist, PlaylistModel)  pelo seu tempo, com a transição escolhida
    ├─ ColorPickerController        conta-gotas do chroma key: quadro cru do input (sem os filtros
@@ -217,11 +217,15 @@ sozinhos; abrir outro preset zera as marcas.
 Item com pedido de plugin (`RundownCue`: ação, parâmetros, chave e rótulo; ex.: hino 15 da
 fila do Hinário): as ofertas vêm da interface `RundownCues` (no app, `PluginRundownCues`, pela
 consulta `InputType::rundownCuesQuery` do plugin dono do input) e entram pelo "+ Adicionar".
+As ofertas e o "+ Adicionar" ficam em `RundownCueOffers`.
 O pedido roda **só ao levar o item ao ar** (`RundownPlayback::take`, antes do Quick Play),
 nunca no preview: a apresentação do plugin é compartilhada e o telão por saída externa (que o
 switcher não conta como "no ar") mostraria a troca sem o operador cortar. Recusado (plugin
 inativo, conteúdo fora deste computador, input de outro plugin), o item não vai ao ar e
-`RundownController::problem` mostra o aviso no painel até o próximo item que entrar certo (ou até fechar o aviso). O
+`RundownController::problem` mostra o aviso no painel até o próximo item que entrar certo (ou até fechar o aviso);
+o `RundownProblem` guarda o item recusado e traduz na leitura (trocar o idioma troca o aviso aberto). Item cujo
+input já está no program (dois hinos seguidos no mesmo input Hinário): só o pedido roda e o item vira o no ar, sem
+preview nem transição do input para ele mesmo (o preview montado fica). O
 pedido fica no preset (`"cue"` no item, só quando existe) com o rótulo, para o cartão mostrar
 "Hino 15 · Castelo forte" mesmo com o plugin desligado; tirar o conteúdo da fila do plugin não
 tira o item. Testes: `tst_rundowncueitems`, `tst_projectserializer`, `tst_pluginregistry`.
@@ -1770,10 +1774,13 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   `take_plugin_api` só expõe isso; plugins em `plugins/` linkam só nele, nunca no resto do Take.
 - `src/plugins/host/` tem o `PluginRegistry` (App.plugins: ativar em Configurações › Plugins,
   tipos para o "Adicionar input", ações, janelas) e o `PluginContext` (o host de cada plugin,
-  com escopo de inputs, segredos `plugin/<id>/` e pasta própria). O `PluginRegistry.cpp` está no
-  limite do size-report (445 de 450 linhas de código): antes da próxima mudança nele, tire uma
-  parte para um colaborador, como `PluginDraftRequests` e `PluginEventRules` (candidatos:
-  `watchInputs`/`ownerOf*`, ou ligar `draftFrame`/`draftTarget` dentro do `PluginDraftRequests`).
+  com escopo de inputs, segredos `plugin/<id>/` e pasta própria). O que o QML lê dos tipos de
+  input (`inputTypes`, `inputType`, `windows`, `inputInfo`, `newDraft`) fica em
+  `PluginRegistryInputTypes.cpp`, como o `AppControllerPlugins.cpp` faz com o `AppController`;
+  o `PluginRegistry.cpp` ficou com 364 linhas de código. A classe continua grande: na próxima
+  mudança, tire uma parte para um colaborador, como `PluginDraftRequests` e `PluginEventRules`
+  (candidatos: `watchInputs`/`ownerOf*`, ou ligar `draftFrame`/`draftTarget` dentro do
+  `PluginDraftRequests`).
 - Pasta própria dos plugins do Take: `AppPaths::dataFolder("plugins")` (src/app/AppPaths, que
   também dá as pastas dos webhooks e da nuvem). Com `TAKE_SETTINGS=arquivo.ini`, ela fica ao lado
   do .ini (cache e conta do Meu Hinário, quadros, quadros da prévia): quem roda com TAKE_SETTINGS

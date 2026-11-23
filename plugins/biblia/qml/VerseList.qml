@@ -7,9 +7,9 @@ import TakeUi
 
 // Versículos de um capítulo ou de uma passagem (mockup AddBible): número e texto, a faixa
 // escolhida realçada e o versículo atual com o selo `badge` ("NO PREVIEW" no formulário, "ATUAL"
-// na aba e na janela: o plugin não sabe se o input está no program, então nunca diz "no ar").
-// Registro sem texto na versão aparece apagado e não é clicável. Modelo: o VerseListModel do
-// BiblePicker ou um ListModel com os mesmos papéis (number, label, text, blank, inRange, current).
+// na aba, "ESCOLHIDO" na janela: o plugin não sabe se o input está no program, então nunca diz
+// "no ar"). Registro sem texto na versão aparece apagado e não é clicável. Modelo: um
+// VerseListModel (o do BiblePicker ou o ReadingHub::verses da leitura).
 ListView {
     id: root
 
