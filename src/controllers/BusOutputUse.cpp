@@ -25,9 +25,9 @@ QString BusOutputUse::deactivationRefusal(int mix) const
     if (!AudioMixes::isBus(mix))
         return {};
     const QString letter = AudioMixes::letter(mix);
-    if (m_output && m_output->streaming() && streamingChose(mix))
+    if (streamingOnAirUses(mix))
         return tr("O bus %1 leva o som da transmissão no ar. Pare a transmissão antes de desligá-lo.").arg(letter);
-    if (recordingOnAir() && recordingChose(mix))
+    if (recordingOnAirUses(mix))
         return tr("O bus %1 leva o som da gravação no ar. Pare a gravação, o MultiCorder e o replay antes de "
                   "desligá-lo.")
             .arg(letter);
@@ -65,11 +65,19 @@ bool BusOutputUse::recordingChose(int mix) const
     return m_recording && m_recording->settings().audioMix == mix;
 }
 
-// Gravação, MultiCorder e replay usam a mixagem da gravação.
-bool BusOutputUse::recordingOnAir() const
+// A trava olha a mixagem que foi ao ar (guardada na partida), não a escolha atual: trocar a
+// escolha no ar não muda o encoder, que continua lendo o bus.
+bool BusOutputUse::streamingOnAirUses(int mix) const
 {
-    return (m_output && m_output->recording()) || (m_multiCorder && m_multiCorder->active())
-           || (m_replay && m_replay->active());
+    return m_output && m_output->streaming() && m_output->streamingMixes().contains(mix);
+}
+
+// Gravação, MultiCorder e replay: cada um com a mixagem da sua partida.
+bool BusOutputUse::recordingOnAirUses(int mix) const
+{
+    return (m_output && m_output->recording() && m_output->recordingMix() == mix)
+           || (m_multiCorder && m_multiCorder->active() && m_multiCorder->audioMix() == mix)
+           || (m_replay && m_replay->active() && m_replay->audioMix() == mix);
 }
 
 } // namespace take

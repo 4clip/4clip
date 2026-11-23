@@ -1,5 +1,7 @@
 #include "MultiviewModel.h"
 
+#include <algorithm>
+
 namespace take {
 
 namespace {
@@ -67,11 +69,14 @@ QHash<int, QByteArray> MultiviewModel::roleNames() const
     };
 }
 
-QList<int> MultiviewModel::cellRoles()
+// Todos os papéis de roleNames menos os níveis (que vêm de setLevels, não das células): um papel
+// novo entra sozinho na comparação de setCells, em qualquer lugar do enum.
+QList<int> MultiviewModel::cellRoles() const
 {
-    QList<int> roles;
-    for (int role = NumberRole; role <= MutedRole; ++role)
-        roles.append(role);
+    QList<int> roles = roleNames().keys();
+    roles.removeAll(LevelLeftRole);
+    roles.removeAll(LevelRightRole);
+    std::sort(roles.begin(), roles.end());
     return roles;
 }
 

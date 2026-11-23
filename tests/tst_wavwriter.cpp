@@ -1,4 +1,5 @@
 #include "AudioTimeline.h"
+#include "TimedWavFile.h"
 #include "WavWriter.h"
 
 #include <QFile>
@@ -6,6 +7,7 @@
 #include <QTest>
 
 #include <array>
+#include <vector>
 
 using namespace take;
 
@@ -40,6 +42,18 @@ private:
     }
 
     QString path(const char *name) const { return dir.filePath(QString::fromLatin1(name)); }
+
+    // Quadro `frame` do arquivo é silêncio (as 6 bytes zeradas)?
+    static bool silentFrame(const QByteArray &bytes, quint64 frame)
+    {
+        const QByteArray sample = bytes.mid(qsizetype(WavWriter::HeaderBytes + frame * WavWriter::BytesPerFrame),
+                                            WavWriter::BytesPerFrame);
+        return sample == QByteArray(WavWriter::BytesPerFrame, '\0');
+    }
+
+    static constexpr quint64 NanosecondsPerMillisecond = 1'000'000;
+    static quint64 frames(int ms) { return quint64(Rate) * quint64(ms) / 1000; }
+    static quint64 at(int ms) { return quint64(ms) * NanosecondsPerMillisecond; }
 
 private slots:
     void headerDescribesPcm24Stereo()
@@ -154,6 +168,48 @@ private slots:
         // Horas de gravação não estouram a conta em nanossegundos.
         const quint64 tenHours = 10ULL * 3600 * AudioTimeline::NanosecondsPerSecond;
         QCOMPARE(timeline.expectedFrames(tenHours), quint64(10ULL * 3600 * Rate));
+    }
+
+    // A fonte começa a tocar entre dois drains depois de um tempo calada: o silêncio que falta vai
+    // ANTES do som que chegou, nunca no meio dele ([som][silêncio][resto do som] era um corte).
+    void timedFilePutsTheSilenceBeforeTheSoundThatArrived()
+    {
+        TimedWavFile file(Rate, 0);
+        QVERIFY(file.open(path("tempo.wav")));
+        QVERIFY(file.drain(at(100))); // 0,1 s calado: abaixo da tolerância
+        QVERIFY(file.drain(at(200)));
+        QCOMPARE(file.framesWritten(), quint64(0));
+
+        const std::vector<float> sound(frames(100), 0.5F);
+        file.push(sound.data(), nullptr, int(frames(30))); // o som começa em 0,27 s
+        QVERIFY(file.drain(at(300)));
+        file.push(sound.data(), nullptr, int(frames(100)));
+        QVERIFY(file.drain(at(400)));
+        QVERIFY(file.finish(at(400)));
+
+        const QByteArray bytes = contents(path("tempo.wav"));
+        QCOMPARE(file.framesWritten(), frames(400));
+        QVERIFY(silentFrame(bytes, 0));
+        QVERIFY(silentFrame(bytes, frames(270) - 1));
+        for (quint64 frame = frames(270); frame < frames(400); frame += frames(10))
+            QVERIFY2(!silentFrame(bytes, frame), qPrintable(QString::number(frame)));
+    }
+
+    // Som contínuo, em blocos: nada de silêncio no meio.
+    void timedFileKeepsContinuousSoundWhole()
+    {
+        TimedWavFile file(Rate, 0);
+        QVERIFY(file.open(path("continuo.wav")));
+        const std::vector<float> block(frames(100), 0.25F);
+        for (int i = 1; i <= 10; ++i) {
+            file.push(block.data(), block.data(), int(block.size()));
+            QVERIFY(file.drain(at(100 * i)));
+        }
+        QVERIFY(file.finish(at(1000)));
+        const QByteArray bytes = contents(path("continuo.wav"));
+        QCOMPARE(file.framesWritten(), frames(1000));
+        for (quint64 frame = 0; frame < frames(1000); frame += frames(10))
+            QVERIFY(!silentFrame(bytes, frame));
     }
 };
 

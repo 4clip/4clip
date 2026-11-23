@@ -20,7 +20,8 @@ private:
 
     RecordingController *make(const QString &preset = QStringLiteral("Culto de domingo"))
     {
-        auto *controller = new RecordingController([preset] { return preset; }, [this] { return when; }, this);
+        auto *controller = new RecordingController([preset] { return preset; }, [this] { return when; },
+                                                   keepChosenMix, this);
         controller->update({{QStringLiteral("folder"), dir.path()}});
         return controller;
     }

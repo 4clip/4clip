@@ -25,14 +25,8 @@ QVariantMap busMap(int mix, const AudioBus &bus)
 } // namespace
 
 AudioSettingsController::AudioSettingsController(Engine *engine, QObject *parent)
-    : AudioSettingsController(engine, BusLock(), parent)
-{
-}
-
-AudioSettingsController::AudioSettingsController(Engine *engine, BusLock busLock, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
-    , m_busLock(std::move(busLock))
     , m_guard(engine)
 {
     Q_ASSERT(engine);
@@ -42,7 +36,8 @@ AudioSettingsController::AudioSettingsController(Engine *engine, BusLock busLock
 
 void AudioSettingsController::reset(const AudioSettings &settings)
 {
-    const AudioSettings clamped = settings.clamped();
+    AudioSettings clamped = settings.clamped();
+    keepLockedBusesActive(clamped);
     if (clamped == m_settings)
         return;
     const bool busesDiffer = clamped.buses != m_settings.buses;
@@ -177,8 +172,7 @@ QString AudioSettingsController::apply(const AudioSettings &settings)
     const QString refusal = lockedBus(next);
     if (!refusal.isEmpty()) {
         qCInfo(lcApp) << "Bus no ar não foi desligado:" << refusal;
-        emit errorOccurred(refusal);
-        emit busesChanged(); // a tela desfaz o switch que o operador mexeu
+        emit errorOccurred(refusal); // nada mudou: o switch da tela volta sozinho (Qt.binding)
         return refusal;
     }
     const bool busesDiffer = next.buses != m_settings.buses;
@@ -208,6 +202,20 @@ QString AudioSettingsController::lockedBus(const AudioSettings &next) const
             return refusal;
     }
     return {};
+}
+
+void AudioSettingsController::keepLockedBusesActive(AudioSettings &next)
+{
+    if (!m_busLock)
+        return;
+    for (int mix = AudioMixes::FirstBus; mix < AudioMixes::Count; ++mix) {
+        if (!m_settings.bus(mix).active || next.bus(mix).active || m_busLock(mix).isEmpty())
+            continue;
+        next.bus(mix).active = true;
+        qCInfo(lcApp) << "Bus no ar continua ligado ao abrir o projeto:" << AudioMixes::letter(mix);
+        emit errorOccurred(
+            tr("O bus %1 continua ligado: ele leva o som de uma saída no ar.").arg(AudioMixes::letter(mix)));
+    }
 }
 
 void AudioSettingsController::sendOutputs()

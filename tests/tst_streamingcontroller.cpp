@@ -22,7 +22,7 @@ private slots:
     void init()
     {
         secrets = new MemorySecretStore;
-        streaming = new StreamingController(secrets, this);
+        streaming = new StreamingController(secrets, keepChosenMix, this);
     }
 
     void cleanup()

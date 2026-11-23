@@ -99,7 +99,7 @@ ColumnLayout {
         FormField {
             Layout.fillWidth: true
             label: qsTr("Mixagem do áudio")
-            info: qsTr("O Master leva tudo. Um bus leva só os canais do mixer enviados a ele; o som de vídeos, páginas e vinhetas fica só no Master. Vale para o program, o MultiCorder e o replay.")
+            info: qsTr("O Master leva tudo. Um bus leva só os canais do mixer enviados a ele; o som de vídeos, páginas e vinhetas fica só no Master, e o limiter do Master não passa para o bus. Vale para o program, o MultiCorder e o replay.")
             status: page.recording.audioMixEffective !== page.settings.audioMix
                     ? qsTr("O bus escolhido está desligado: vai o Master.") : ""
             statusIsWarning: true

@@ -89,8 +89,8 @@ private slots:
         switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         overlays = new OverlayController(engine, inputs, this);
         secrets = new MemorySecretStore;
-        streaming = new StreamingController(secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+        streaming = new StreamingController(secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, keepChosenMix, this);
         output = new OutputController(engine, streaming, recording, this);
         media = new MediaController(engine, inputs, this);
         settings = new QSettings(dir.filePath(QStringLiteral("s%1.ini").arg(++settingsCount)), QSettings::IniFormat, this);

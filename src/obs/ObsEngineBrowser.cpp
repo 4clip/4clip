@@ -11,7 +11,7 @@ namespace take {
 
 void ObsEngine::setInputWebPage(InputId input, const BrowserSource &page)
 {
-    const SoloSuspended solo(m_obs->audioOutputs.get()); // a página nova pode ser a fonte do solo
+    const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), input); // a página nova pode ser a fonte do solo
     m_obs->scenes.setWebPage(input, page, m_format);
 }
 

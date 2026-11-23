@@ -1,6 +1,5 @@
 #include "AppController.h"
 
-#include "AudioMixes.h"
 #include "AudioModel.h"
 #include "AudioRouting.h"
 #include "AudioSettingsController.h"
@@ -12,6 +11,8 @@
 #include "RecordingController.h"
 #include "SampleRateController.h"
 #include "StreamingController.h"
+
+#include <functional>
 
 namespace take {
 
@@ -26,6 +27,7 @@ void AppController::createAudio(Engine *engine)
     // Mixagem por destino e na gravação: um bus desligado leva a saída ao Master, e um bus no ar
     // não pode ser desligado.
     m_busOutputUse = new BusOutputUse({m_streaming, m_recording, m_output, m_multiCorder, m_replay}, this);
+    m_audioSettings->setBusLock(std::bind_front(&BusOutputUse::deactivationRefusal, m_busOutputUse));
     connect(m_audioSettings, &AudioSettingsController::busesChanged, m_streaming, &StreamingController::mixesChanged);
     connect(m_audioSettings, &AudioSettingsController::busesChanged, m_recording, &RecordingController::mixesChanged);
     m_headphonesSolo = new HeadphonesSolo(engine, m_inputs, m_audioSettings, this);
@@ -33,12 +35,6 @@ void AppController::createAudio(Engine *engine)
     // Medidores por input (multiview); m_multiview já existe desde createExternalOutputs.
     m_inputMeters = new InputMeterFeed(engine, m_inputs, this);
     new MultiviewMeters({m_multiview, m_switcher, m_inputMeters, m_audio}, this);
-}
-
-// Os controladores de saída nascem antes das configurações de áudio; até lá, só o Master.
-int AppController::effectiveMix(int mix) const
-{
-    return m_audioSettings ? m_audioSettings->settings().effectiveMix(mix) : AudioMixes::Master;
 }
 
 } // namespace take

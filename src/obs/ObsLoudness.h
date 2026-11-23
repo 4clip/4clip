@@ -17,7 +17,8 @@ public:
     // Atenção: chamado na thread de áudio da libobs (LUFS momentânea e curta).
     using Callback = std::function<void(double momentaryLufs, double shortTermLufs)>;
 
-    explicit ObsLoudness(Callback onLoudness, audio_t *source = nullptr);
+    // `source`: o audio_t medido (o Master do Take; nulo: o Master cru da libobs).
+    ObsLoudness(Callback onLoudness, audio_t *source);
     ~ObsLoudness();
     ObsLoudness(const ObsLoudness &) = delete;
     ObsLoudness &operator=(const ObsLoudness &) = delete;

@@ -380,8 +380,6 @@ private:
     void createPerformanceTest(Engine *engine);
     void createMidi();
     void createAudio(Engine *engine);
-    // A mixagem que vale para uma saída que escolheu `mix` (bus desligado: Master).
-    int effectiveMix(int mix) const;
     void createPresetMedia(Engine *engine);
     void createInputSources(Engine *engine);
     void createOnboarding();
@@ -400,6 +398,8 @@ private:
     SwitcherController *m_switcher = nullptr;
     OverlayController *m_overlays = nullptr;
     std::unique_ptr<SecretStore> m_secrets;
+    // Antes das saídas: transmissão e gravação resolvem a mixagem efetiva por ele.
+    AudioSettingsController *m_audioSettings = nullptr;
     StreamingController *m_streaming = nullptr;
     RecordingController *m_recording = nullptr;
     OutputController *m_output = nullptr;
@@ -451,7 +451,6 @@ private:
     std::unique_ptr<WebhookScheduler> m_webhookScheduler;
     WebhookEventSource *m_webhookEvents = nullptr;
     WebhookController *m_webhooks = nullptr;
-    AudioSettingsController *m_audioSettings = nullptr;
     AudioRouting *m_audioRouting = nullptr;
     BusOutputUse *m_busOutputUse = nullptr;
     HeadphonesSolo *m_headphonesSolo = nullptr;

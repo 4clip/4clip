@@ -397,26 +397,29 @@ obs_source_t *ObsInputScenes::soloSource(InputId input) const
     if (it == m_entries.end())
         return nullptr;
     const Entry &entry = it->second;
-    std::vector<obs_source_t *> candidates = audioSources(entry);
-    if (entry.player) // Lista: o item atual no momento do solo
-        candidates.insert(candidates.begin(), entry.player->currentMediaSource());
-    for (obs_source_t *source : candidates) {
-        if (source && (obs_source_get_output_flags(source) & OBS_SOURCE_AUDIO) && !isSilenced(entry, source))
-            return source;
-    }
-    return nullptr;
+    obs_source_t *current = entry.player ? entry.player->currentMediaSource() : nullptr;
+    if (audible(entry, current)) // Lista: o item atual no momento do solo
+        return current;
+    const std::vector<obs_source_t *> sources = audibleSources(entry);
+    return sources.empty() ? nullptr : sources.front();
 }
 
 std::vector<obs_source_t *> ObsInputScenes::meteredSources(InputId input) const
 {
     const auto it = m_entries.find(input);
-    if (it == m_entries.end())
-        return {};
-    std::vector<obs_source_t *> sources;
-    for (obs_source_t *source : audioSources(it->second)) {
-        if (source && (obs_source_get_output_flags(source) & OBS_SOURCE_AUDIO) && !isSilenced(it->second, source))
-            sources.push_back(source);
-    }
+    return it == m_entries.end() ? std::vector<obs_source_t *>() : audibleSources(it->second);
+}
+
+// O critério único do solo e do medidor: fonte com som e não calada por configuração.
+bool ObsInputScenes::audible(const Entry &entry, obs_source_t *source)
+{
+    return source && (obs_source_get_output_flags(source) & OBS_SOURCE_AUDIO) && !isSilenced(entry, source);
+}
+
+std::vector<obs_source_t *> ObsInputScenes::audibleSources(const Entry &entry)
+{
+    std::vector<obs_source_t *> sources = audioSources(entry);
+    std::erase_if(sources, [&entry](obs_source_t *source) { return !audible(entry, source); });
     return sources;
 }
 

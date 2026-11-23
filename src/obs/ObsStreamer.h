@@ -23,9 +23,9 @@ public:
     // por falha. Atenção: pode vir de uma thread da libobs.
     using StateCallback = std::function<void(bool active, const QString &error)>;
 
-    // `masterAudio`: o audio_t do Master do Take (ObsMasterBus) para destinos no Master;
-    // nullptr usa o áudio da libobs.
-    explicit ObsStreamer(StateCallback onState, audio_t *masterAudio = nullptr);
+    // `masterAudio`: o audio_t do Master do Take (ObsMasterBus) para destinos no Master
+    // (ObsEncoders::mixAudio).
+    ObsStreamer(StateCallback onState, audio_t *masterAudio);
     ~ObsStreamer();
     ObsStreamer(const ObsStreamer &) = delete;
     ObsStreamer &operator=(const ObsStreamer &) = delete;

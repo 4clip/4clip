@@ -38,7 +38,7 @@ private:
     QList<InputId> wanted() const;
 
     QPointer<Engine> m_engine;
-    const InputModel *m_inputs = nullptr;
+    QPointer<const InputModel> m_inputs; // de outro dono: sem ele, nenhum input existe
     QHash<const QObject *, QList<InputId>> m_requests;
     QList<InputId> m_sent; // o último pedido ao motor
     QHash<InputId, InputAudioLevel> m_levels;

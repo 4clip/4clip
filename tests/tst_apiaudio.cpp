@@ -79,8 +79,8 @@ private slots:
         inputs->setInputs(demo.inputs);
         switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         overlays = new OverlayController(engine, inputs, this);
-        streaming = new StreamingController(&secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, keepChosenMix, this);
         output = new OutputController(engine, streaming, recording, this);
         media = new MediaController(engine, inputs, this);
         channels = new AudioModel(this);
@@ -88,8 +88,8 @@ private slots:
         connect(channels, &AudioModel::volumeChanged, engine, &Engine::setAudioVolume);
         connect(channels, &AudioModel::muteChanged, engine, &Engine::setAudioMuted);
         lockedBus = -1;
-        audioSettings = new AudioSettingsController(
-            engine, [this](int mix) { return mix == lockedBus ? QStringLiteral("no ar") : QString(); }, this);
+        audioSettings = new AudioSettingsController(engine, this);
+        audioSettings->setBusLock([this](int mix) { return mix == lockedBus ? QStringLiteral("no ar") : QString(); });
         routing = new AudioRouting(engine, channels, audioSettings, this);
         channels->setChannels(demo.audioChannels);
         routing->reset();

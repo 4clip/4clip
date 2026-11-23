@@ -52,8 +52,8 @@ private slots:
     {
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
-        streaming = new StreamingController(&secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, keepChosenMix, this);
         recording->update({{QStringLiteral("folder"), dir.path()}});
         output = new OutputController(engine, streaming, recording, this);
         multiCorder = new MultiCorderController({engine, inputs, recording, output}, this);
@@ -137,6 +137,31 @@ private slots:
         QVERIFY(replay->active());
         QVERIFY(!output->recording());
         QVERIFY(!use->deactivationRefusal(BusC).isEmpty());
+    }
+
+    // O encoder no ar continua lendo o bus da partida: trocar a escolha do destino no ar não
+    // destrava o bus (senão desligá-lo calaria a transmissão), e o bus escolhido no ar não trava.
+    void changingTheChoiceOnAirKeepsTheBusThatWentOnAir()
+    {
+        const QString id = addReadyDestination(BusA);
+        output->toggleStreaming();
+        QVERIFY(output->streaming());
+        streaming->updateDestination(id, {{QStringLiteral("audioMix"), BusB}});
+
+        QVERIFY(!use->deactivationRefusal(BusA).isEmpty());
+        QVERIFY(use->deactivationRefusal(BusB).isEmpty());
+    }
+
+    void changingTheRecordingChoiceOnAirKeepsTheBusThatWentOnAir()
+    {
+        recording->update({{QStringLiteral("audioMix"), BusB}});
+        output->toggleRecording();
+        QVERIFY(output->recording());
+        recording->update({{QStringLiteral("audioMix"), AudioMixes::Master}});
+
+        QVERIFY(!use->deactivationRefusal(BusB).isEmpty());
+        output->toggleRecording();
+        QVERIFY(use->deactivationRefusal(BusB).isEmpty());
     }
 };
 

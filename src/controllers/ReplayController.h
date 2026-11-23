@@ -36,6 +36,8 @@ public:
     ReplayController(Engine *engine, RecordingController *recording, QObject *parent = nullptr);
 
     bool active() const { return m_state == State::Running; }
+    // Mixagem de áudio do buffer pedido ao motor (vale enquanto active()).
+    int audioMix() const { return m_running.encoding.audioMix; }
     int megabytes() const { return m_megabytes; }
     static int minSeconds() { return MultiCorderSettings::ReplayMinSeconds; }
     static int maxSeconds() { return MultiCorderSettings::ReplayMaxSeconds; }

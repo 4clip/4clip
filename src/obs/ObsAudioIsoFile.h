@@ -1,13 +1,9 @@
 #pragma once
 
-#include "AudioRing.h"
-#include "AudioTimeline.h"
 #include "InputId.h"
-#include "WavWriter.h"
+#include "TimedWavFile.h"
 
 #include <obs.hpp>
-
-#include <vector>
 
 namespace take {
 
@@ -16,9 +12,9 @@ namespace take {
 // Áudio, no formato do motor (float planar estéreo) e antes do volume e do mudo: o WAV é o
 // material bruto do input, como a imagem ISO, e ignora o mudo.
 //
-// O callback roda na thread de áudio da fonte e só escreve num AudioRing (sem trava, sem
-// alocar). drain(), na thread do Qt, passa o anel para o disco e completa com silêncio o tempo
-// em que a fonte não tocou (AudioTimeline). Segura uma referência à fonte: solte (attach(nullptr))
+// O callback roda na thread de áudio da fonte e só entrega o som ao TimedWavFile (sem trava, sem
+// alocar). drain(), na thread do Qt, passa o som para o disco e completa com silêncio o tempo
+// em que a fonte não tocou, antes do som novo. Segura uma referência à fonte: solte (attach(nullptr))
 // antes de ela ser refeita e ligue na nova depois.
 class ObsAudioIsoFile
 {
@@ -38,22 +34,17 @@ public:
     bool finish(quint64 nowNs);
 
     InputId input() const { return m_input; }
-    QString error() const { return m_writer.error(); }
+    QString error() const { return m_file.error(); }
 
 private:
     static void receive(void *param, obs_source_t *source, const audio_data *data, bool muted);
     void detach();
-    bool writeAvailable();
+    void logDropped();
 
     const InputId m_input;
-    const int m_sampleRate;
     OBSSource m_source;
-    AudioRing m_ring;
-    AudioTimeline m_timeline;
-    WavWriter m_writer;
-    std::vector<float> m_block; // quadros intercalados lidos do anel, antes do disco
-    quint64 m_dropped = 0;      // o que o anel já descartou e o log já contou
-    int m_drainsSinceHeader = 0;
+    TimedWavFile m_file;
+    quint64 m_dropped = 0; // o que o anel já descartou e o log já contou
 };
 
 } // namespace take

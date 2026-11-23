@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 import TakeUi
@@ -12,20 +13,21 @@ Rectangle {
     required property var outputUse // {letter, mix, streaming, recording} (BusOutputUse.busUse)
     required property AudioSettingsController audio
 
-    // "2 canais · fones · transmissão · gravação · saída física": quem usa o bus.
+    // "transmissão · gravação · 2 canais · fones · saída física": quem usa o bus. As saídas vêm
+    // primeiro: são elas que travam o desligamento, e a coluna estreita corta o fim.
     function usageText() {
         if (!modelData.active)
             return qsTr("Desligado")
         const parts = []
+        if (outputUse && outputUse.streaming)
+            parts.push(qsTr("transmissão"))
+        if (outputUse && outputUse.recording)
+            parts.push(qsTr("gravação"))
         const channels = usage ? usage.channels : 0
         if (channels > 0)
             parts.push(channels === 1 ? qsTr("1 canal") : qsTr("%1 canais").arg(channels))
         if (usage && usage.headphones)
             parts.push(qsTr("fones"))
-        if (outputUse && outputUse.streaming)
-            parts.push(qsTr("transmissão"))
-        if (outputUse && outputUse.recording)
-            parts.push(qsTr("gravação"))
         if (modelData.outputDevice.length > 0)
             parts.push(qsTr("saída física"))
         return parts.length > 0 ? parts.join(" · ") : qsTr("Sem uso no momento")
@@ -86,12 +88,18 @@ Rectangle {
             onChosen: id => row.audio.updateBus(row.modelData.letter, { outputDevice: id })
         }
         Text {
+            id: usageLabel
             Layout.preferredWidth: 140
             text: row.usageText()
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12
             elide: Text.ElideRight
+            // Cortado: o texto inteiro aparece ao passar o mouse.
+            ToolTip.visible: usageHover.hovered && truncated
+            ToolTip.delay: 300
+            ToolTip.text: text
+            HoverHandler { id: usageHover }
         }
         Item {
             Layout.preferredWidth: 64

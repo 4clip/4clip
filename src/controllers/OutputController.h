@@ -1,9 +1,11 @@
 #pragma once
 
+#include "AudioMixes.h"
 #include "Engine.h"
 
 #include <QObject>
 #include <QPointer>
+#include <QSet>
 #include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
@@ -45,6 +47,10 @@ public:
     void setTrainingMode(TrainingMode *training);
     // Primeiro arquivo da gravação pedida por último (vazio antes de gravar).
     QString recordingFile() const { return m_recordingFile; }
+    // Mixagens de áudio pedidas ao motor na última partida da transmissão (uma por destino) e
+    // da gravação. Valem enquanto a saída está no ar: trocar a escolha no ar não muda o encoder.
+    QSet<int> streamingMixes() const { return m_streamingMixes; }
+    int recordingMix() const { return m_recordingMix; }
 
     Q_INVOKABLE void toggleRecording();
     Q_INVOKABLE void toggleStreaming();
@@ -79,6 +85,8 @@ private:
     int m_streamingSeconds = 0;
     bool m_fullscreenOutput = false;
     QString m_recordingFile;
+    QSet<int> m_streamingMixes;
+    int m_recordingMix = AudioMixes::Master;
 };
 
 } // namespace take

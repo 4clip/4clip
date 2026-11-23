@@ -59,6 +59,9 @@ void OutputController::startStreaming()
         emit failed(error);
         return;
     }
+    m_streamingMixes.clear();
+    for (const StreamTarget &target : targets)
+        m_streamingMixes.insert(target.audioMix);
     m_engine->setStreamTargets(targets);
     m_engine->setStreaming(true);
     if (m_streamingConfig->recordWithStream() && !m_recording)
@@ -75,6 +78,7 @@ void OutputController::startRecording()
         return;
     }
     m_recordingFile = target.path;
+    m_recordingMix = target.audioMix;
     m_engine->setRecordingTarget(target);
     m_engine->setRecording(true);
 }

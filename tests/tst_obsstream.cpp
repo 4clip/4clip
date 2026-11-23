@@ -83,7 +83,7 @@ private:
         sender->service = obs_service_create("rtmp_custom", "SRT de teste", serviceSettings, nullptr);
         sender->video = ObsEncoders::createVideo({RecordingTarget::Codec::H264, 1500, 128}, "SRT de teste",
                                                  obs_get_video());
-        sender->audio = ObsEncoders::createAudio(128, AudioMixes::Master, "SRT de teste");
+        sender->audio = ObsEncoders::createAudio(128, AudioMixes::Master, "SRT de teste", nullptr);
         sender->output = obs_output_create("ffmpeg_mpegts_muxer", "SRT de teste", nullptr, nullptr);
         if (!sender->service || !sender->video || !sender->audio || !sender->output)
             return nullptr;

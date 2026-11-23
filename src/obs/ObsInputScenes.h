@@ -76,8 +76,8 @@ public:
     // que não está calada por configuração (página sem "Áudio da página", Stream sem áudio). Uma
     // só: o anel do solo tem um produtor. Lista: o item atual. Quem a segura (ObsInputAudioTap)
     // precisa soltá-la antes de as fontes serem refeitas (e antes da espera do ObsSourceRelease
-    // aqui dentro): SoloSuspended (ObsEngineParts.h) em volta de rebuild, update, remove,
-    // setWebPage e setStreamAudio. Caminho novo que refaz fontes precisa do mesmo.
+    // aqui dentro): ObsSourcesRebuild em volta de rebuild, update, remove, setWebPage e
+    // setStreamAudio. Caminho novo que refaz fontes precisa do mesmo.
     obs_source_t *soloSource(InputId input) const;
     // Fontes com som que o medidor do input mede (sem transferir posse): todas as do input
     // (Lista: todos os itens), menos as caladas por configuração (página sem "Áudio da página",
@@ -125,6 +125,8 @@ private:
     static std::vector<obs_source_t *> audioSources(const Entry &entry);
     static void applyMute(const Entry &entry);
     static bool isSilenced(const Entry &entry, obs_source_t *source);
+    static bool audible(const Entry &entry, obs_source_t *source);
+    static std::vector<obs_source_t *> audibleSources(const Entry &entry);
     static std::vector<obs_source_t *> layerSources(const Entry &entry);
     static void releaseSources(Entry &entry);
     void fillScene(Entry &entry, const Input &input, const ObsSourceFactory &factory, const VideoFormat &format) const;

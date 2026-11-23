@@ -111,8 +111,8 @@ private slots:
         switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
         switcher->reset(Pulpit, Hymn);
         overlays = new OverlayController(engine, inputs, this);
-        streaming = new StreamingController(&secrets, this);
-        recordingConfig = new RecordingController([] { return QStringLiteral("Culto"); }, {}, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recordingConfig = new RecordingController([] { return QStringLiteral("Evento"); }, {}, keepChosenMix, this);
         recordingConfig->update({{QStringLiteral("folder"), recordingDir.path()}});
         output = new OutputController(engine, streaming, recordingConfig, this);
         triggers = new TriggerController(inputs, switcher, overlays, output, this);

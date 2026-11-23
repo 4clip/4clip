@@ -95,8 +95,8 @@ private slots:
     void busOnAirCannotBeTurnedOff()
     {
         const QString reason = QStringLiteral("no ar");
-        AudioSettingsController locked(engine, [&reason](int mix) { return mix == BusA ? reason : QString(); },
-                                       nullptr);
+        AudioSettingsController locked(engine);
+        locked.setBusLock([&reason](int mix) { return mix == BusA ? reason : QString(); });
         locked.updateBus(QStringLiteral("A"), {{QStringLiteral("active"), true}});
         locked.updateBus(QStringLiteral("B"), {{QStringLiteral("active"), true}});
         QVERIFY(locked.settings().bus(BusA).active);

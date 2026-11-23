@@ -38,6 +38,7 @@ MultiCorderController::MultiCorderController(Parts parts, QObject *parent)
     connect(m_output, &OutputController::recordingChanged, this, &MultiCorderController::followRecording);
     connect(m_recording, &RecordingController::changed, this, &MultiCorderController::recordingSettingsChanged);
     m_marks = m_recording->settings().multiCorder.isoInputs;
+    m_isoRate = m_recording->isoGigabytesPerInput();
     watchInputs();
     pushAudioOnly();
     m_clock.setInterval(TickMs);
@@ -89,13 +90,15 @@ QVariantList MultiCorderController::inputs() const
     const QList<Input> &all = m_inputs->inputs();
     for (int row = 0; row < all.size(); ++row) {
         const Input &input = all.at(row);
+        const bool audioOnly = MultiCorderSettings::contentOf(input) == IsoContent::AudioOnly;
         list.append(QVariantMap{
             {QStringLiteral("id"), input.id},
             {QStringLiteral("number"), row + 1},
             {QStringLiteral("name"), input.name},
             {QStringLiteral("detail"), input.detail},
             {QStringLiteral("marked"), marked.contains(input.id)},
-            {QStringLiteral("audioOnly"), MultiCorderSettings::contentOf(input) == IsoContent::AudioOnly},
+            {QStringLiteral("audioOnly"), audioOnly},
+            {QStringLiteral("gigabytesPerHour"), audioOnly ? RecordingSettings::wavGigabytesPerHour() : m_isoRate},
         });
     }
     return list;
@@ -108,16 +111,18 @@ QList<InputId> MultiCorderController::markedInputs() const
     return marked;
 }
 
-// O preset (RecordingController::reset) e as marcas mudam por lá; o resto da gravação (pasta,
-// disco, nome) não muda a lista.
+// O preset (RecordingController::reset), as marcas e a qualidade (GB/h de cada linha) mudam por
+// lá; o resto da gravação (pasta, disco, nome) não muda a lista.
 void MultiCorderController::recordingSettingsChanged()
 {
     if (pruneMarks())
         return; // setMultiCorder volta aqui com as marcas já limpas
     const QList<InputId> marks = m_recording->settings().multiCorder.isoInputs;
-    if (marks == m_marks)
+    const double isoRate = m_recording->isoGigabytesPerInput();
+    if (marks == m_marks && isoRate == m_isoRate)
         return;
     m_marks = marks;
+    m_isoRate = isoRate;
     emit inputsChanged();
 }
 
@@ -170,7 +175,9 @@ void MultiCorderController::begin()
     m_files.clear();
     for (const IsoTarget &file : files)
         m_files.append(file.path);
-    m_engine->startIsoRecording(files, m_recording->isoEncoding());
+    const OutputEncoding encoding = m_recording->isoEncoding();
+    m_audioMix = encoding.audioMix;
+    m_engine->startIsoRecording(files, encoding);
 }
 
 // Dois inputs com o mesmo nome (ou iguais depois da limpeza: "Câmera 1/2" e "Câmera 1 2") não

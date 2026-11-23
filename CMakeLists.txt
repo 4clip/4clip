@@ -550,6 +550,8 @@ qt_add_qml_module(takeui
         src/media/AudioTimeline.h
         src/media/SlideDeck.cpp
         src/media/SlideDeck.h
+        src/media/TimedWavFile.cpp
+        src/media/TimedWavFile.h
         src/media/WavWriter.cpp
         src/media/WavWriter.h
         src/engine/SimulatedDraftFrame.cpp
@@ -1193,6 +1195,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsRuntime.cpp
         src/obs/ObsSequencePlayer.cpp
         src/obs/ObsShownInputs.cpp
+        src/obs/ObsSourcesRebuild.cpp
         src/obs/ObsSourceFactory.cpp
         src/obs/ObsStinger.cpp
         src/obs/ObsStingerCache.cpp
@@ -1251,6 +1254,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsRuntime.h
         src/obs/ObsSequencePlayer.h
         src/obs/ObsShownInputs.h
+        src/obs/ObsSourcesRebuild.h
         src/obs/ObsSourceFactory.h
         src/obs/ObsStinger.h
         src/obs/ObsStingerCache.h

@@ -97,7 +97,7 @@ SettingsCard {
                 to: 0
                 stepSize: 0.5
                 value: card.settings.limiterCeilingDb
-                onMoved: value => card.audio.update({ limiterCeilingDb: Math.round(value * 2) / 2 })
+                onMoved: value => card.audio.update({ limiterCeilingDb: value }) // o passo fica com AudioSettings
             }
         }
     }

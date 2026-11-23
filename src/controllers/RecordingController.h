@@ -51,11 +51,11 @@ public:
     using Clock = std::function<QDateTime()>;
     static constexpr int RecentCount = 3;
 
-    // `presetName` dá o nome do preset aberto ({preset}); `clock` a hora (testes fixam).
-    RecordingController(std::function<QString()> presetName, Clock clock = {}, QObject *parent = nullptr);
-    // `effectiveMix` resolve a mixagem escolhida para a gravação (bus desligado: Master).
+    // `presetName` dá o nome do preset aberto ({preset}); `clock` a hora (testes fixam; vazio: a
+    // do sistema); `effectiveMix` resolve a mixagem escolhida para a gravação (bus desligado:
+    // Master).
     RecordingController(std::function<QString()> presetName, Clock clock, EffectiveMix effectiveMix,
-                        QObject *parent);
+                        QObject *parent = nullptr);
 
     void reset(const RecordingSettings &settings);
     const RecordingSettings &settings() const { return m_settings; }
@@ -74,7 +74,7 @@ public:
     static QString diskLevel(double hours);
     QVariantMap disk() const;
     QVariantList recent() const;
-    int audioMixEffective() const { return resolveMix(m_effectiveMix, m_settings.audioMix); }
+    int audioMixEffective() const { return m_effectiveMix(m_settings.audioMix); }
 
     // Troca os campos presentes em `fields` (os de RecordingSettings::toMap).
     Q_INVOKABLE void update(const QVariantMap &fields);

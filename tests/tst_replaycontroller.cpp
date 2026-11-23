@@ -30,7 +30,8 @@ private slots:
     void init()
     {
         engine = new FakeEngine(this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, [this] { return when; }, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, [this] { return when; },
+                                            keepChosenMix, this);
         recording->update({{QStringLiteral("folder"), dir.path()}});
         replay = new ReplayController(engine, recording, this);
     }

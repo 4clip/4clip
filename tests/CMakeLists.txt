@@ -260,7 +260,7 @@ if(TAKE_WITH_LIBOBS)
     # Buses e fones com a libobs de verdade: raw callback de cada mixagem num anel, com portas
     # de saída falsas (nunca toca som). Vídeo com som da pasta fixtures no program.
     qt_add_executable(tst_obsaudio MACOSX_BUNDLE tst_obsaudio.cpp)
-    target_link_libraries(tst_obsaudio PRIVATE takeobs Qt6::Test)
+    target_link_libraries(tst_obsaudio PRIVATE takeobs Qt6::Test Qt6::Network)
     take_set_compiler_options(tst_obsaudio)
     target_compile_definitions(tst_obsaudio PRIVATE TAKE_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
     take_bundle_libobs(tst_obsaudio)

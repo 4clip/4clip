@@ -142,8 +142,8 @@ private slots:
         QDir(dir->path()).mkpath(QStringLiteral("Filmes"));
         settings = std::make_unique<QSettings>(dir->filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
         engine = new FakeEngine(this);
-        streaming = new StreamingController(&secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, keepChosenMix, this);
         recording->update({{QStringLiteral("folder"), dir->path()}});
         output = new OutputController(engine, streaming, recording, this);
         inputs = new InputModel(this);

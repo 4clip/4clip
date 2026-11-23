@@ -2,14 +2,19 @@
 #include "ObsAudioFilters.h"
 #include "ObsEngine.h"
 #include "ObsMasterBus.h"
+#include "ObsSourceRelease.h"
+#include "StreamSource.h"
 
+#include <QElapsedTimer>
 #include <QHash>
 #include <QStandardPaths>
 #include <QTest>
+#include <QUdpSocket>
 
 #include <obs.hpp>
 
 #include <atomic>
+#include <functional>
 #include <memory>
 
 using namespace take;
@@ -64,6 +69,34 @@ private:
         audio.eqMidDb = db;
         audio.eqHighDb = db;
         return audio;
+    }
+
+    // Input Stream (SRT) escutando numa porta livre do 127.0.0.1, com "Receber o áudio" ligado:
+    // a fonte segura a porta, e o motor espera a libobs soltá-la (ObsSourceRelease) antes de abrir
+    // a nova. Ninguém precisa mandar nada: basta a fonte existir.
+    static Input listeningStream(InputId id)
+    {
+        QUdpSocket socket;
+        socket.bind(QHostAddress::LocalHost, 0);
+        StreamSource source;
+        source.url = QStringLiteral("srt://127.0.0.1:%1").arg(socket.localPort());
+        source.srtMode = StreamSource::SrtMode::Listener;
+        source.receiveAudio = true;
+        Input input;
+        input.id = id;
+        input.name = QStringLiteral("Stream");
+        input.kind = InputKind::Stream;
+        input.settings = source.toSettings();
+        return input;
+    }
+
+    // Milissegundos que `step` levou.
+    static qint64 timed(const std::function<void()> &step)
+    {
+        QElapsedTimer timer;
+        timer.start();
+        step();
+        return timer.elapsed();
     }
 
     static int filterIndex(obs_source_t *source, const char *name)
@@ -278,6 +311,45 @@ private slots:
         const QHash<QString, Listened> heard = heardNow();
         QVERIFY2(heard.value(QStringLiteral("fones")).peak > AudiblePeak, "o solo parou com a fonte refeita");
         QVERIFY2(heard.value(QStringLiteral("master")).peak < SilentPeak, "o input mudo chegou ao Master");
+    }
+
+    // O solo segura a fonte do input (referência forte): em update, rebuild e remove ele a solta
+    // antes da espera do ObsSourceRelease. Sem isso, cada chamada esperaria ReleaseTimeoutMs com
+    // a porta (ou a câmera) antiga ainda presa. O Stream tem a espera e não precisa de dispositivo.
+    void soloReleasesTheStreamBeforeWaitingForThePort()
+    {
+        constexpr InputId StreamId = 5;
+        const AudioOutputRoute phones{0, QStringLiteral("fones")};
+        engine->setAudioOutputs({{0, QStringLiteral("master")}, phones});
+        const Input stream = listeningStream(StreamId);
+        engine->addInput(stream);
+        // Cada passo começa com o solo preso na fonte atual: um passo sem a guarda não esconde o
+        // seguinte.
+        const auto soloOnStream = [&] {
+            engine->setAudioSolo(phones, NoInput);
+            engine->setAudioSolo(phones, StreamId);
+            QTest::qWait(300); // a fonte abre a porta
+        };
+
+        soloOnStream();
+        const qint64 update = timed([&] { engine->updateInput(stream); });
+        Project project;
+        project.name = QStringLiteral("Teste de áudio");
+        project.inputs = {videoWithSound(), stream};
+        project.program = 1;
+        soloOnStream();
+        const qint64 reload = timed([&] { engine->loadProject(project); });
+        engine->setProgramSource(1);
+        soloOnStream();
+        const qint64 remove = timed([&] { engine->removeInput(StreamId); });
+        qInfo() << "Solo no stream: update" << update << "ms | loadProject" << reload << "ms | remove" << remove
+                << "ms";
+        QVERIFY2(update < ObsSourceRelease::ReleaseTimeoutMs, "updateInput esperou a referência do solo");
+        QVERIFY2(reload < ObsSourceRelease::ReleaseTimeoutMs, "loadProject esperou a referência do solo");
+        QVERIFY2(remove < ObsSourceRelease::ReleaseTimeoutMs, "removeInput esperou a referência do solo");
+
+        engine->setAudioSolo(phones, NoInput);
+        engine->setInputMuted(1, false);
     }
 
     void removingRoutesStopsCapture()

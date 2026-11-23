@@ -106,7 +106,7 @@ private slots:
     void init()
     {
         secrets = std::make_unique<MemorySecretStore>();
-        streaming = new StreamingController(secrets.get(), this);
+        streaming = new StreamingController(secrets.get(), keepChosenMix, this);
         tester = new StreamConnectionTest(streaming, ShortTimeoutMs, this);
     }
 

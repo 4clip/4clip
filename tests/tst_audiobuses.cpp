@@ -346,6 +346,41 @@ private slots:
         QCOMPARE(buses.count(), 2);
     }
 
+    // Desligar um bus travado (no ar) é recusado sem aviso de mudança: nada mudou, e quem ouve
+    // busesChanged (destinos, gravação, listas da tela) não refaz nada à toa.
+    void refusedDeactivationDoesNotNotify()
+    {
+        activate(QStringLiteral("A"));
+        settings->setBusLock([](int mix) { return mix == BusA ? QStringLiteral("no ar") : QString(); });
+        QSignalSpy buses(settings, &AudioSettingsController::busesChanged);
+        QSignalSpy changed(settings, &AudioSettingsController::changed);
+        QSignalSpy errors(settings, &AudioSettingsController::errorOccurred);
+
+        QCOMPARE(settings->setBusActive(BusA, false), QStringLiteral("no ar"));
+        settings->updateBus(QStringLiteral("A"), {{QStringLiteral("active"), false}});
+
+        QVERIFY(settings->settings().bus(BusA).active);
+        QCOMPARE(errors.count(), 2);
+        QCOMPARE(buses.count(), 0);
+        QCOMPARE(changed.count(), 0);
+    }
+
+    // Abrir no ar um preset com o bus desligado não cala a saída: o bus continua ligado, com aviso.
+    void openingAProjectKeepsTheBusOnAir()
+    {
+        activate(QStringLiteral("A"));
+        activate(QStringLiteral("B"));
+        settings->setBusLock([](int mix) { return mix == BusA ? QStringLiteral("no ar") : QString(); });
+        QSignalSpy errors(settings, &AudioSettingsController::errorOccurred);
+
+        settings->reset(AudioSettings{});
+
+        QVERIFY(settings->settings().bus(BusA).active);
+        QVERIFY(!settings->settings().bus(BusB).active);
+        QCOMPARE(errors.count(), 1);
+        QVERIFY(errors.first().first().toString().contains(QStringLiteral("A")));
+    }
+
     // O fone USB da técnica sai: o bus A, que toca em outra interface, não é recriado.
     void deviceChangeReappliesOnlyThatDevice()
     {

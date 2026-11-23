@@ -30,8 +30,9 @@ class MultiCorderController : public QObject
     // Confirmado pelo motor (algum arquivo ISO gravando).
     Q_PROPERTY(bool active READ active NOTIFY activeChanged)
     Q_PROPERTY(QString time READ time NOTIFY timeChanged)
-    // [{id, number, name, detail, marked, audioOnly}] de todos os inputs, na ordem da grade.
-    // audioOnly: o input grava WAV (só o som dele), não MP4/MOV.
+    // [{id, number, name, detail, marked, audioOnly, gigabytesPerHour}] de todos os inputs, na
+    // ordem da grade. audioOnly: o input grava WAV (só o som dele), não MP4/MOV; gigabytesPerHour:
+    // o que o arquivo dele ocupa por hora (WAV ou MP4/MOV na qualidade da gravação).
     Q_PROPERTY(QVariantList inputs READ inputs NOTIFY inputsChanged)
     Q_PROPERTY(int markedCount READ markedCount NOTIFY inputsChanged)
 
@@ -47,6 +48,8 @@ public:
     explicit MultiCorderController(Parts parts, QObject *parent = nullptr);
 
     bool active() const { return m_active; }
+    // Mixagem de áudio pedida ao motor na última partida (vale enquanto active()).
+    int audioMix() const { return m_audioMix; }
     QString time() const;
     QVariantList inputs() const;
     int markedCount() const { return int(markedInputs().size()); }
@@ -94,8 +97,10 @@ private:
     QPointer<TrainingMode> m_training;
     QTimer m_clock;
     QList<InputId> m_marks;          // as marcas que a lista mostra (inputsChanged só se mudam)
+    double m_isoRate = 0;            // GB/h do MP4/MOV de um input, que a lista mostra
     QHash<InputId, QString> m_names; // nomes dos inputs na partida, para os avisos de falha
     QStringList m_files;             // arquivos da partida, avisados por `recorded` ao parar
+    int m_audioMix = AudioMixes::Master;
     bool m_active = false;
     bool m_startedWithRecording = false;
     int m_seconds = 0;

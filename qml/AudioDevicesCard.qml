@@ -50,6 +50,8 @@ SettingsCard {
             Layout.alignment: Qt.AlignTop
             label: qsTr("Saída dos fones")
             info: qsTr("Um dispositivo para ouvir o Master ou um bus ativo, separado do monitoramento.")
+            // Como no mockup SettingsAudio: o campo também é o destino do solo (HeadphonesSolo).
+            status: qsTr("Recebe o \"Solo nos fones\" de cada input.")
 
             AudioOutputCombo {
                 Layout.fillWidth: true

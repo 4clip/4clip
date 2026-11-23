@@ -80,6 +80,8 @@
 #include <QNetworkAccessManager>
 #include <QSettings>
 
+#include <functional>
+
 namespace take {
 
 namespace {
@@ -107,9 +109,12 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_switcher(new SwitcherController(engine, m_inputs, m_transitions, this))
     , m_overlays(new OverlayController(engine, m_inputs, this))
     , m_secrets(makeSystemSecretStore())
-    , m_streaming(new StreamingController(m_secrets.get(), [this](int mix) { return effectiveMix(mix); }, this))
+    , m_audioSettings(new AudioSettingsController(engine, this))
+    , m_streaming(new StreamingController(
+          m_secrets.get(), std::bind_front(&AudioSettingsController::effectiveMix, m_audioSettings), this))
     , m_recording(new RecordingController([this] { return m_projectName; }, {},
-                                          [this](int mix) { return effectiveMix(mix); }, this))
+                                          std::bind_front(&AudioSettingsController::effectiveMix, m_audioSettings),
+                                          this))
     , m_output(new OutputController(engine, m_streaming, m_recording, this))
     , m_multiCorder(new MultiCorderController({engine, m_inputs, m_recording, m_output}, this))
     , m_replay(new ReplayController(engine, m_recording, this))
@@ -144,9 +149,6 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_shortcuts(new ShortcutController(m_settings, m_inputs, m_shortcutRunner, this))
     , m_displays(new DisplayHost(engine, this))
     , m_thumbnails(new ThumbnailHost(engine, this))
-    , m_audioSettings(new AudioSettingsController(
-          engine, [this](int mix) { return m_busOutputUse ? m_busOutputUse->deactivationRefusal(mix) : QString(); },
-          this))
 {
     Q_ASSERT(engine);
 
@@ -266,7 +268,6 @@ void AppController::openProject(const Project &opened)
     m_transitions->reset(project.transitions);
     m_engine->loadProject(project);
     m_audioRouting->reset(); // só o Master e os buses ativos valem no motor
-    m_headphonesSolo->reset(); // solo é da operação, não do preset
     m_recording->reset(project.recording); // depois do motor: o replay do preset liga no vídeo novo
     m_triggers->reset(project.program); // antes do switcher: abrir não dispara gatilhos
     m_switcher->reset(project.program, project.preview);

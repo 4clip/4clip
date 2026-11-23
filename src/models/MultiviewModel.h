@@ -76,7 +76,7 @@ private:
 
     static QVariant value(const MultiviewCell &cell, int index, int role);
     // Papéis que vêm do quadro (todos menos os níveis).
-    static QList<int> cellRoles();
+    QList<int> cellRoles() const;
 
     QList<MultiviewCell> m_cells;
     QList<Level> m_levels; // um por quadro, fora de MultiviewCell: muda o tempo todo

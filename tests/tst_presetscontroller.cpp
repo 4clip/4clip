@@ -364,7 +364,7 @@ private slots:
         const QString file = path(QStringLiteral("sem-transmissao"));
         QVERIFY(presets->saveAs(file, QStringLiteral("Sem transmissão"), {}, {QStringLiteral("shortcuts")}));
         MemorySecretStore secrets;
-        StreamingController streaming(&secrets);
+        StreamingController streaming(&secrets, keepChosenMix);
         streaming.addDestination(QStringLiteral("youtube"));
         current.streaming = streaming.settings();
         QVERIFY(presets->save());
@@ -384,7 +384,7 @@ private slots:
     void streamingKeyNeverGoesIntoThePresetFile()
     {
         MemorySecretStore secrets;
-        StreamingController streaming(&secrets);
+        StreamingController streaming(&secrets, keepChosenMix);
         const QString id = streaming.addDestination(QStringLiteral("youtube"));
         streaming.setKey(id, QStringLiteral("chave-super-secreta-42"));
         current.streaming = streaming.settings();

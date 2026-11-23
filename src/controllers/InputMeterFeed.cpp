@@ -59,7 +59,7 @@ void InputMeterFeed::onLevels(const QList<InputAudioLevel> &levels)
 void InputMeterFeed::forgetMissing()
 {
     for (auto it = m_levels.begin(); it != m_levels.end();) {
-        if (m_inputs->contains(it.key()))
+        if (m_inputs && m_inputs->contains(it.key()))
             ++it;
         else
             it = m_levels.erase(it);
@@ -89,7 +89,7 @@ QList<InputId> InputMeterFeed::wanted() const
     QList<InputId> inputs;
     for (const QList<InputId> &requested : m_requests) {
         for (InputId input : requested) {
-            if (m_inputs->contains(input))
+            if (m_inputs && m_inputs->contains(input))
                 inputs.append(input);
         }
     }

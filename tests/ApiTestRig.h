@@ -51,8 +51,9 @@ public:
     TransitionsController *transitions = new TransitionsController([](const QString &) { return true; }, this);
     SwitcherController *switcher = new SwitcherController(engine, inputs, transitions, this);
     OverlayController *overlays = new OverlayController(engine, inputs, this);
-    StreamingController *streaming = new StreamingController(&secrets, this);
-    RecordingController *recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+    StreamingController *streaming = new StreamingController(&secrets, keepChosenMix, this);
+    RecordingController *recording = new RecordingController([] { return QStringLiteral("Evento"); }, {},
+                                                             keepChosenMix, this);
     OutputController *output = new OutputController(engine, streaming, recording, this);
     MediaController *media = new MediaController(engine, inputs, this);
     // Miniaturas e snapshots: o motor falso só "gera" miniaturas com engine->thumbnails = true.

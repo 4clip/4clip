@@ -10,6 +10,7 @@
 #include <QtQml/qqmlregistration.h>
 
 #include <functional>
+#include <utility>
 
 namespace take {
 
@@ -44,12 +45,18 @@ public:
     using BusLock = std::function<QString(int mix)>;
 
     explicit AudioSettingsController(Engine *engine, QObject *parent = nullptr);
-    // `busLock` trava o desligamento de buses em uso (BusOutputUse::deactivationRefusal).
-    AudioSettingsController(Engine *engine, BusLock busLock, QObject *parent);
+    // A trava do desligamento de buses em uso (BusOutputUse::deactivationRefusal). Quem compõe
+    // liga assim que as saídas existem (as saídas dependem destas configurações, pela mixagem
+    // efetiva); sem trava (testes só de áudio), todo bus pode ser desligado.
+    void setBusLock(BusLock busLock) { m_busLock = std::move(busLock); }
 
     // Projeto aberto: o motor recebe as saídas dos buses e fones (o resto vem em loadProject).
+    // Um bus que o projeto desliga mas que leva o som de uma saída no ar continua ligado (aviso
+    // em errorOccurred): abrir um preset no ar não cala a transmissão.
     void reset(const AudioSettings &settings);
     const AudioSettings &settings() const { return m_settings; }
+    // A mixagem que vale para uma saída que escolheu `mix` (bus desligado: Master).
+    int effectiveMix(int mix) const { return m_settings.effectiveMix(mix); }
 
     QVariantMap settingsMap() const { return m_settings.toMap(); }
     int referenceDb() const { return m_settings.referenceDb; }
@@ -85,6 +92,7 @@ private:
     // Vazio se aplicou (ou nada mudou); senão, o motivo da recusa (já emitido em errorOccurred).
     QString apply(const AudioSettings &settings);
     QString lockedBus(const AudioSettings &next) const;
+    void keepLockedBusesActive(AudioSettings &next);
     void sendOutputs();
     void reapplyIfChosenAgain(const QVariantMap &fields, const QString &key, const QString &current);
 

@@ -69,8 +69,9 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(someInputs());
-        streaming = new StreamingController(&secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, [this] { return when; }, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, [this] { return when; },
+                                            keepChosenMix, this);
         recording->update({{QStringLiteral("folder"), dir.path()}});
         output = new OutputController(engine, streaming, recording, this);
         multiCorder = new MultiCorderController({engine, inputs, recording, output}, this);

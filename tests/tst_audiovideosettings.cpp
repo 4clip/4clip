@@ -84,8 +84,8 @@ private slots:
     void init()
     {
         engine = new FakeEngine(this);
-        streaming = new StreamingController(&secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, keepChosenMix, this);
         recording->update({{QStringLiteral("folder"), recordingDir.path()}});
         output = new OutputController(engine, streaming, recording, this);
         audio = new AudioSettingsController(engine, this);

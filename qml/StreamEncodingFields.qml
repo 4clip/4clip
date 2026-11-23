@@ -48,7 +48,7 @@ GridLayout {
         Layout.fillWidth: true
         Layout.columnSpan: 2
         label: qsTr("Mixagem do áudio")
-        info: qsTr("O Master leva tudo. Um bus leva só os canais do mixer enviados a ele; o som de vídeos, páginas e vinhetas fica só no Master.")
+        info: qsTr("O Master leva tudo. Um bus leva só os canais do mixer enviados a ele; o som de vídeos, páginas e vinhetas fica só no Master, e o limiter do Master não passa para o bus.")
         status: fields.busOff ? qsTr("O bus escolhido está desligado: vai o Master.") : ""
         statusIsWarning: true
 

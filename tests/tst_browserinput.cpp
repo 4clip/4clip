@@ -256,8 +256,8 @@ private slots:
         const int page = library->add(draftFor(QStringLiteral("https://igreja.example/telao"), QStringLiteral("Telão")));
         addCamera();
         MemorySecretStore store;
-        StreamingController streaming(&store);
-        RecordingController recording([] { return QStringLiteral("Evento"); }, {});
+        StreamingController streaming(&store, keepChosenMix);
+        RecordingController recording([] { return QStringLiteral("Evento"); }, {}, keepChosenMix);
         OutputController output(engine, &streaming, &recording);
         MediaController media(engine, inputs);
         ApiTargets targets{inputs, switcher, overlays, &output, &media};

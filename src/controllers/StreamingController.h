@@ -31,9 +31,8 @@ class StreamingController : public QObject
     Q_PROPERTY(bool recordWithStream READ recordWithStream WRITE setRecordWithStream NOTIFY changed)
 
 public:
-    explicit StreamingController(SecretStore *secrets, QObject *parent = nullptr);
     // `effectiveMix` resolve a mixagem escolhida em cada destino (bus desligado: Master).
-    StreamingController(SecretStore *secrets, EffectiveMix effectiveMix, QObject *parent);
+    StreamingController(SecretStore *secrets, EffectiveMix effectiveMix, QObject *parent = nullptr);
 
     void reset(const StreamSettings &settings);
     const StreamSettings &settings() const { return m_settings; }

@@ -137,7 +137,7 @@ void ObsEngine::loadProject(const Project &requested)
     const bool formatRefused = !resetVideo(project.format);
     m_obs->shown.clear(); // solta as cenas antigas junto com o rebuild
     {
-        const SoloSuspended solo(m_obs->audioOutputs.get());
+        const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), NoInput);
         m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
     }
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
@@ -247,12 +247,10 @@ void ObsEngine::addInput(const Input &input)
 
 void ObsEngine::updateInput(const Input &input)
 {
-    m_obs->iso->retargetAudio(input.id, nullptr); // o WAV solta a fonte que o update refaz
     {
-        const SoloSuspended solo(m_obs->audioOutputs.get());
+        const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), input.id); // solo e WAV voltam na fonte nova
         m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     }
-    m_obs->iso->retargetAudio(input.id, m_obs->scenes.mediaSource(input.id)); // e continua na nova
     refreshShown(); // "Pausar fora do ar" pode ter mudado
 }
 
@@ -263,7 +261,7 @@ void ObsEngine::removeInput(InputId input)
         setPreviewSource(NoInput);
     m_obs->iso->dropInput(input); // o view do ISO seguraria a cena (e a câmera) do input
     {
-        const SoloSuspended solo(m_obs->audioOutputs.get()); // o solo de `input` fica mudo
+        const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), input); // o solo de `input` fica mudo
         m_obs->scenes.remove(input);
     }
     retargetDisplays(); // solta a cena (e a câmera dela) que um display do input ainda segurava
@@ -297,7 +295,7 @@ void ObsEngine::setInputMuted(InputId input, bool muted)
 
 void ObsEngine::setInputStreamAudio(InputId input, bool receive)
 {
-    const SoloSuspended solo(m_obs->audioOutputs.get()); // o solo escuta o stream só com o áudio ligado
+    const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), input); // o solo escuta o stream só com o áudio ligado
     m_obs->scenes.setStreamAudio(input, receive);
 }
 

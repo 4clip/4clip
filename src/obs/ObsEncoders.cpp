@@ -75,7 +75,12 @@ OBSEncoderAutoRelease createVideo(const OutputEncoding &encoding, const char *na
     return encoder;
 }
 
-OBSEncoderAutoRelease createAudio(int kbps, int mix, const char *name, audio_t *master)
+audio_t *mixAudio(int mix, audio_t *masterAudio)
+{
+    return mix == AudioMixes::Master && masterAudio ? masterAudio : obs_get_audio();
+}
+
+OBSEncoderAutoRelease createAudio(int kbps, int mix, const char *name, audio_t *masterAudio)
 {
     const int mixer = AudioMixes::isValid(mix) ? mix : AudioMixes::Master;
     const QString id = firstAvailable({"CoreAudio_AAC", "ffmpeg_aac"});
@@ -86,7 +91,7 @@ OBSEncoderAutoRelease createAudio(int kbps, int mix, const char *name, audio_t *
     OBSEncoderAutoRelease encoder = obs_audio_encoder_create(id.toUtf8().constData(), name, settings,
                                                                      size_t(mixer), nullptr);
     if (encoder) // no audio_t do Master do Take, a soma está na mixagem 0, como na libobs
-        obs_encoder_set_audio(encoder, mixer == AudioMixes::Master && master ? master : obs_get_audio());
+        obs_encoder_set_audio(encoder, mixAudio(mixer, masterAudio));
     return encoder;
 }
 

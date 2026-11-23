@@ -8,17 +8,12 @@
 
 namespace take {
 
-StreamingController::StreamingController(SecretStore *secrets, QObject *parent)
-    : StreamingController(secrets, EffectiveMix(), parent)
-{
-}
-
 StreamingController::StreamingController(SecretStore *secrets, EffectiveMix effectiveMix, QObject *parent)
     : QObject(parent)
     , m_secrets(secrets)
     , m_effectiveMix(std::move(effectiveMix))
 {
-    Q_ASSERT(secrets);
+    Q_ASSERT(secrets && m_effectiveMix);
 }
 
 void StreamingController::reset(const StreamSettings &settings)
@@ -38,7 +33,7 @@ QVariantList StreamingController::destinations() const
         map.insert(QStringLiteral("hasKey"), key);
         map.insert(QStringLiteral("problem"), destination.problem(key));
         map.insert(QStringLiteral("megabits"), destination.megabits());
-        map.insert(QStringLiteral("audioMixEffective"), resolveMix(m_effectiveMix, destination.audioMix));
+        map.insert(QStringLiteral("audioMixEffective"), m_effectiveMix(destination.audioMix));
         list.append(map);
     }
     return list;
@@ -170,7 +165,7 @@ StreamTarget StreamingController::targetFor(const StreamDestination &destination
     target.height = profile.height;
     target.videoKbps = profile.videoKbps;
     target.audioKbps = destination.audioKbps;
-    target.audioMix = resolveMix(m_effectiveMix, destination.audioMix);
+    target.audioMix = m_effectiveMix(destination.audioMix);
     target.hardwareEncoder = destination.encoder == StreamDestination::Encoder::Hardware;
     target.reconnect = m_settings.reconnect;
     return target;

@@ -186,8 +186,8 @@ private slots:
     void apiStateHasSignalAndReason()
     {
         MemorySecretStore store;
-        StreamingController streaming(&store);
-        RecordingController recording([] { return QStringLiteral("Evento"); }, {});
+        StreamingController streaming(&store, keepChosenMix);
+        RecordingController recording([] { return QStringLiteral("Evento"); }, {}, keepChosenMix);
         OutputController output(engine, &streaming, &recording);
         MediaController media(engine, inputs);
         ApiState state({inputs, switcher, overlays, &output, &media});

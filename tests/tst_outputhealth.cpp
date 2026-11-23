@@ -40,8 +40,8 @@ private slots:
     {
         QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));
         engine = new FakeEngine(this);
-        streaming = new StreamingController(&secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, keepChosenMix, this);
         output = new OutputController(engine, streaming, recording, this);
         health = new OutputHealth(engine, output, this);
     }

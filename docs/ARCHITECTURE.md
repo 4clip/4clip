@@ -388,8 +388,9 @@ referência só muda os medidores do mixer.
     da fonte) e ignora o mudo. O atraso (`delayMs`) não entra no solo. Uma fonte só: o anel tem
     um produtor. A captura segura a fonte, então tudo o que refaz ou remove fontes de inputs
     (`loadProject`, `updateInput`, `removeInput`, `setInputWebPage`) ou muda a fonte escutada
-    (`setInputStreamAudio`) roda dentro de `SoloSuspended` (`ObsEngineParts.h`), que solta a
-    captura antes e a recria depois. Antes de `ObsInputScenes` de propósito: a espera do
+    (`setInputStreamAudio`) roda dentro de `ObsSourcesRebuild`, a guarda única de quem segura
+    fontes de inputs: solta a captura do solo e o WAV do MultiCorder do input antes e os religa
+    nas fontes novas depois. Antes de `ObsInputScenes` de propósito: a espera do
     `ObsSourceRelease` (câmera e porta de stream soltas antes de a nova abrir) fica lá dentro e,
     com a referência do solo, esgotaria o tempo com a câmera antiga aberta.
   - Por que não o monitoramento da libobs: é um dispositivo só, global, e serve aos canais do
@@ -430,18 +431,25 @@ referência só muda os medidores do mixer.
 - **Transmissão e gravação**: cada destino (`StreamDestination::audioMix`) e a gravação
   (`RecordingSettings::audioMix`, que vale para o program, os ISOs do MultiCorder e o replay)
   escolhem o Master ou um bus. Um bus desligado vira Master na hora de começar
-  (`AudioSettings::effectiveMix`, injetado como `EffectiveMix` no `StreamingController` e no
-  `RecordingController`; `audioMixEffective` avisa a tela). Na libobs,
-  `obs_audio_encoder_create(…, mixer)` fixa a mixagem na criação: `ObsEncoders::createAudio`
-  recebe a mixagem (o Master lê o audio_t do Master do Take, com o limiter) e
+  (`AudioSettingsController::effectiveMix`, injetado como `EffectiveMix`, obrigatório, no
+  `StreamingController` e no `RecordingController`; por isso o `AppController` cria as
+  configurações de áudio antes das saídas; testes sem áudio passam `keepChosenMix`;
+  `audioMixEffective` avisa a tela). Na libobs, `obs_audio_encoder_create(…, mixer)` fixa a
+  mixagem na criação: `ObsEncoders::createAudio` recebe a mixagem e o audio_t do Master do Take
+  (obrigatório; `ObsEncoders::mixAudio` é a regra única: Master lê o Master do Take, com o
+  limiter; os buses, a libobs, sem limiter) e
   `ObsProgramEncoders` guarda o AAC por (taxa, mixagem); o encoder de vídeo
   não depende dela. Um bus leva só os canais do mixer enviados a ele (vídeos, páginas, vinhetas
   e stinger ficam só no Master), e a tela diz isso. Trocar a mixagem vale na próxima
   transmissão ou gravação (o replay religa, como em qualquer mudança de qualidade).
   `BusOutputUse` mostra na coluna USO quem escolheu cada bus e recusa desligar um bus usado por
-  uma transmissão no ar ou pela gravação/MultiCorder/replay ativos (`AudioSettingsController`
-  recebe a trava pelo construtor; a API devolve a recusa). Pendente: abrir no ar um preset que
-  desliga o bus em uso não é travado; a trava olha a escolha atual, não a do encoder já no ar.
+  uma transmissão no ar ou pela gravação/MultiCorder/replay ativos. A trava olha a mixagem que
+  foi ao ar (guardada na partida por `OutputController`, `MultiCorderController` e
+  `ReplayController`), não a escolha atual: trocar a escolha no ar não destrava o bus. O
+  `AppController` liga a trava com `AudioSettingsController::setBusLock` assim que as saídas
+  existem; a recusa só avisa (`errorOccurred`), sem `busesChanged` (nada mudou; o switch volta
+  pelo `Qt.binding`), e a API devolve o motivo. Abrir no ar um preset que desliga o bus em uso
+  mantém o bus ligado, com aviso (`AudioSettingsController::reset`).
 - **Medidor do Master**: o mais alto dos canais que vão ao Master de fato (bit M e sem mudo); o
   medidor da libobs mede a fonte antes do mudo e do roteamento.
 - **API**: `ApiAudioFunctions` (nomes do vMix) e o `audio` do state/evento (`ApiAudioState`).
@@ -694,16 +702,19 @@ duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação 
 - **WAV na libobs:** um input só de áudio não tem view nem encoder. `ObsAudioIsoSet` (dono dos
   `ObsAudioIsoFile`) liga `obs_source_add_audio_capture_callback` na fonte de mídia do input
   (`ObsInputScenes::mediaSource`): som depois dos filtros da aba Áudio, antes do volume e do mudo
-  (o mudo é ignorado: material bruto, como a imagem ISO). O callback, na thread de áudio, só
+  (o mudo é ignorado: material bruto, como a imagem ISO). O relógio e o disco ficam no
+  `TimedWavFile` (`src/media`, sem libobs, testado sozinho): o callback, na thread de áudio, só
   escreve num `AudioRing` (2 s); um `QTimer` de 100 ms na thread do Qt passa o anel para o
-  `WavWriter` (`src/media`, PCM 24 bits estéreo na taxa do motor, cabeçalho reescrito a cada
-  ~1 s para o arquivo tocar mesmo se o Mac travar) e completa com silêncio o tempo em que a fonte
-  não tocou (`AudioTimeline`, tolerância de 250 ms), para o WAV ficar no tempo dos MP4. Mídia
+  `WavWriter` (PCM 24 bits estéreo na taxa do motor, cabeçalho reescrito a cada ~1 s para o
+  arquivo tocar mesmo se o Mac travar) e completa com silêncio o tempo em que a fonte não tocou
+  (`AudioTimeline`, tolerância de 250 ms), para o WAV ficar no tempo dos MP4. O silêncio vai
+  ANTES do som que espera no anel (a conta soma o que está no anel ao que já foi gravado): o som
+  que volta depois de uma pausa fica no fim do intervalo, sem corte no meio e sem adiantar. Mídia
   parada (fora do ar com `restart_on_activate`) vira silêncio. `updateInput` refaz a fonte: o
-  `ObsEngine` solta o WAV antes (`retargetAudio(id, nullptr)`) e liga na nova depois. Input
+  `ObsSourcesRebuild` solta o WAV antes e liga na fonte nova depois. Input
   apagado e outro preset fecham o WAV como os vídeos; só WAV, o `stop` avisa `state(false)` na hora.
   O RIFF tem 32 bits: passando de ~4 GB (~4 h a 48 kHz) o arquivo para com aviso (sem RF64).
-  `tests/tst_wavwriter` confere o formato e o relógio; `tests/tst_obsaudioiso` (build com libobs)
+  `tests/tst_wavwriter` confere o formato, o relógio e o lugar do silêncio; `tests/tst_obsaudioiso` (build com libobs)
   grava o WAV, edita, apaga o input e troca de preset no meio.
 
 ## Envio para a nuvem

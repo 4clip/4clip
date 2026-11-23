@@ -70,8 +70,8 @@ private slots:
         transitions = new TransitionsController(this);
         switcher = new SwitcherController(engine, inputs, transitions, this);
         overlays = new OverlayController(engine, inputs, this);
-        streaming = new StreamingController(&secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, {}, keepChosenMix, this);
         recording->update({{QStringLiteral("folder"), dir.path()}});
         output = new OutputController(engine, streaming, recording, this);
         media = new MediaController(engine, inputs, this);

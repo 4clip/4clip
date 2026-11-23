@@ -51,11 +51,6 @@ QString existingAncestor(QString path)
 
 } // namespace
 
-RecordingController::RecordingController(std::function<QString()> presetName, Clock clock, QObject *parent)
-    : RecordingController(std::move(presetName), std::move(clock), EffectiveMix(), parent)
-{
-}
-
 RecordingController::RecordingController(std::function<QString()> presetName, Clock clock,
                                          EffectiveMix effectiveMix, QObject *parent)
     : QObject(parent)
@@ -63,7 +58,7 @@ RecordingController::RecordingController(std::function<QString()> presetName, Cl
     , m_clock(clock ? std::move(clock) : Clock([] { return QDateTime::currentDateTime(); }))
     , m_effectiveMix(std::move(effectiveMix))
 {
-    Q_ASSERT(m_presetName);
+    Q_ASSERT(m_presetName && m_effectiveMix);
 }
 
 void RecordingController::reset(const RecordingSettings &settings)

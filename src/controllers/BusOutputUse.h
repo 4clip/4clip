@@ -16,7 +16,8 @@ namespace take {
 
 // Quem usa cada bus (A–E) fora do mixer: os destinos de transmissão e a gravação que escolheram
 // a mixagem dele. Também guarda a regra de não desligar um bus que leva o som de uma saída no
-// ar: o encoder continuaria lendo a mixagem, agora sem canais (saída calada).
+// ar: o encoder continuaria lendo a mixagem, agora sem canais (saída calada). A trava vale pela
+// mixagem que foi ao ar na partida de cada saída, não pela escolha atual.
 class BusOutputUse : public QObject
 {
     Q_OBJECT
@@ -52,7 +53,8 @@ private:
     QVariantList computeUse() const;
     bool streamingChose(int mix) const;
     bool recordingChose(int mix) const;
-    bool recordingOnAir() const;
+    bool streamingOnAirUses(int mix) const;
+    bool recordingOnAirUses(int mix) const;
 
     QPointer<StreamingController> m_streaming;
     QPointer<RecordingController> m_recording;

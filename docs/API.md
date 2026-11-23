@@ -592,15 +592,18 @@ API. Todas exigem a permissão `audio`.
 | `SetMasterVolume` | `value` (0–100) | Volume da faixa Master: vale para todos os canais do mixer. O som dos inputs da grade (vídeo, câmera) **não** muda. |
 | `MasterAudio` | | Liga/desliga o som da faixa Master: mudo de todos os canais do mixer. O som dos inputs da grade continua indo para a transmissão e a gravação. |
 | `MasterAudioOn` / `MasterAudioOff` | | Tira o mudo / põe no mudo da faixa Master (só os canais do mixer, como acima). |
-| `BusAAudio` … `BusEAudio` | | Liga/desliga o bus (Configurações › Áudio › Ativo). |
-| `BusAAudioOn` … `BusEAudioOff` | | Liga / desliga o bus (se já está, nada muda). |
+| `BusAAudio` … `BusEAudio` | | Liga/desliga o bus (Configurações › Áudio › Ativo). Desligar falha como em `BusAAudioOff`. |
+| `BusAAudioOn` … `BusEAudioOff` | | Liga / desliga o bus (se já está, nada muda). Desligar um bus que leva o som de uma transmissão no ar, ou de gravação, MultiCorder ou replay ativos, falha com o motivo e o bus continua ligado. |
 
 - Os buses são A–E: a libobs mistura até 6 saídas, o Master e 5 buses (o vMix tem A–G).
 - Não há volume por bus (`SetBusAVolume` do vMix) nem fade de volume (`SetVolumeFade`): a libobs
   não tem volume por mixagem; o nível de um canal num bus é o do fader dele. O volume e o mudo
   do Master também valem nos buses.
-- A transmissão e a gravação usam sempre o Master. Um bus toca na saída física escolhida em
-  Configurações › Áudio ou nos fones.
+- A transmissão (cada destino) e a gravação (com o MultiCorder e o replay) usam o Master, a
+  menos que escolham um bus em Configurações › Transmissão e Configurações › Gravação ("Mixagem
+  do áudio"). Um bus escolhido que está desligado leva a saída ao Master. O limiter do Master não
+  vale nos buses. Um bus também toca na saída física escolhida em Configurações › Áudio ou nos
+  fones.
 
 ### Hinário (Meu Hinário)
 

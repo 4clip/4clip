@@ -66,8 +66,9 @@ private slots:
         engine = new FakeEngine(this);
         inputs = new InputModel(this);
         inputs->setInputs(someInputs());
-        streaming = new StreamingController(&secrets, this);
-        recording = new RecordingController([] { return QStringLiteral("Evento"); }, [this] { return when; }, this);
+        streaming = new StreamingController(&secrets, keepChosenMix, this);
+        recording = new RecordingController([] { return QStringLiteral("Evento"); }, [this] { return when; },
+                                            keepChosenMix, this);
         recording->update({{QStringLiteral("folder"), dir.path()}});
         output = new OutputController(engine, streaming, recording, this);
         multiCorder = new MultiCorderController({engine, inputs, recording, output}, this);
@@ -150,6 +151,26 @@ private slots:
         QCOMPARE(recording->isoGigabytesPerHour(), recording->isoGigabytesPerInput() + recording->wavGigabytesPerHour());
         QCOMPARE(changed.size(), 1);
         QVERIFY(multiCorder->inputs().at(4).toMap().value(QStringLiteral("audioOnly")).toBool());
+    }
+
+    // Cada linha traz o próprio GB/h (WAV ou MP4/MOV), e trocar a qualidade da ISO avisa a lista.
+    void rowsCarryTheirOwnRate()
+    {
+        inputs->setInputs({input(1, QStringLiteral("Púlpito"), InputKind::Camera),
+                           input(2, QStringLiteral("Hino"), InputKind::Video, QStringLiteral("/m/hino.mp3"))});
+        const auto rate = [this](int row) {
+            return multiCorder->inputs().at(row).toMap().value(QStringLiteral("gigabytesPerHour")).toDouble();
+        };
+        QCOMPARE(rate(1), RecordingSettings::wavGigabytesPerHour());
+        QCOMPARE(rate(0), recording->isoGigabytesPerInput());
+        const double before = rate(0);
+
+        QSignalSpy changed(multiCorder, &MultiCorderController::inputsChanged);
+        recording->update({{QStringLiteral("isoQuality"), QStringLiteral("proresProxy")}});
+        QCOMPARE(changed.size(), 1);
+        QVERIFY(rate(0) > before);
+        QCOMPARE(rate(0), recording->isoGigabytesPerInput());
+        QCOMPARE(rate(1), RecordingSettings::wavGigabytesPerHour());
     }
 
     // Câmera e som com o mesmo nome: a extensão já separa os arquivos, sem " (2)".

@@ -52,8 +52,7 @@ SettingsCard {
                     required property var modelData
                     Layout.fillWidth: true
                     input: modelData
-                    gigabytesPerHour: modelData.audioOnly === true ? App.recording.wavGigabytesPerHour
-                                                                   : App.recording.isoGigabytesPerInput
+                    gigabytesPerHour: modelData.gigabytesPerHour
                 }
             }
 

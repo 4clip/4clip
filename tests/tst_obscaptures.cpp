@@ -285,10 +285,10 @@ private slots:
     // A libobs fixa a mixagem na criação do encoder: o AAC lê o bus pedido; inválido vira o Master.
     void audioEncoderReadsTheChosenMix()
     {
-        const OBSEncoderAutoRelease bus = ObsEncoders::createAudio(160, 2, "Teste · bus B");
+        const OBSEncoderAutoRelease bus = ObsEncoders::createAudio(160, 2, "Teste · bus B", nullptr);
         QVERIFY(bus);
         QCOMPARE(int(obs_encoder_get_mixer_index(bus)), 2);
-        const OBSEncoderAutoRelease invalid = ObsEncoders::createAudio(160, 9, "Teste · inválido");
+        const OBSEncoderAutoRelease invalid = ObsEncoders::createAudio(160, 9, "Teste · inválido", nullptr);
         QVERIFY(invalid);
         QCOMPARE(int(obs_encoder_get_mixer_index(invalid)), AudioMixes::Master);
     }

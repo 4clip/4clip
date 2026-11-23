@@ -3,6 +3,7 @@
 // fones" com ObsInputAudioTap) e medidores por input (ObsInputMeters). Fora de ObsEngine.cpp
 // para não crescer o motor.
 #include "ObsAudioTap.h"
+#include "ObsEncoders.h"
 #include "ObsEngineParts.h"
 #include "ObsInputAudioTap.h"
 
@@ -26,7 +27,7 @@ void ObsEngine::createAudio(const AudioSinkFactory &sinks)
     m_obs->audioOutputs = std::make_unique<AudioMixOutputs>(
         sinks ? sinks : systemAudioSinks(),
         [sampleRate, master](int mix, AudioRing &ring) {
-            return std::make_unique<ObsAudioTap>(mix == AudioMixes::Master ? master : nullptr, mix, ring, sampleRate);
+            return std::make_unique<ObsAudioTap>(ObsEncoders::mixAudio(mix, master), mix, ring, sampleRate);
         },
         sampleRate, [this](InputId input, AudioRing &ring) -> std::unique_ptr<AudioTap> {
             obs_source_t *source = m_obs->scenes.soloSource(input);
