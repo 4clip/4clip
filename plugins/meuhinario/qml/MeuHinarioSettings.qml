@@ -59,6 +59,18 @@ ColumnLayout {
         }
     }
 
+    // Saiu sem resposta do servidor: o acesso deste computador pode continuar valendo na conta.
+    // Texto traduzido no AccountService; some no próximo login.
+    Text {
+        Layout.fillWidth: true
+        visible: text.length > 0
+        text: root.account.logoutNotice
+        color: Theme.warningText
+        font.family: Theme.sans
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+    }
+
     SettingsCard {
         Layout.fillWidth: true
         visible: root.account.signedIn

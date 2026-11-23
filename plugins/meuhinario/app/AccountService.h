@@ -22,6 +22,8 @@ class AccountService : public QObject
     Q_PROPERTY(bool signedIn READ signedIn NOTIFY accountChanged)
     Q_PROPERTY(QString userName READ userName NOTIFY accountChanged)
     Q_PROPERTY(QString userEmail READ userEmail NOTIFY accountChanged)
+    // Depois de sair sem resposta do servidor: o token pode continuar valendo na conta.
+    Q_PROPERTY(QString logoutNotice READ logoutNotice NOTIFY accountChanged)
     Q_PROPERTY(QObject *login READ login CONSTANT)
     Q_PROPERTY(bool syncing READ syncing NOTIFY syncChanged)
     Q_PROPERTY(bool online READ online NOTIFY syncChanged)
@@ -38,6 +40,7 @@ public:
     bool signedIn() const { return m_client->hasToken(); }
     QString userName() const;
     QString userEmail() const;
+    QString logoutNotice() const;
     QObject *login() { return &m_login; }
     bool syncing() const { return m_sync.isRunning(); }
     bool online() const { return m_online; }
@@ -65,6 +68,7 @@ private:
     void onSyncFinished();
     void onSyncFailed(const QString &reason);
     void forgetSession();
+    void onLoggedOut(ApiError error);
 
     plugin::PluginHost *m_host = nullptr;
     MeuHinarioClient *m_client = nullptr;
@@ -74,6 +78,7 @@ private:
     bool m_online = true;
     QDateTime m_lastSync;
     QString m_syncError;
+    bool m_logoutUnanswered = false; // o DELETE do token não chegou ao servidor (ou falhou lá)
 };
 
 } // namespace take::meuhinario

@@ -200,6 +200,66 @@ private slots:
         QVERIFY(!f.store.hymn(50));
     }
 
+    // Contrato com o servidor: If-None-Match com o checksum guardado; 304 sem corpo = não mudou.
+    void notModifiedPackageKeepsTheCache()
+    {
+        Fixture f;
+        f.prepareCache();
+        f.replyServer(QStringLiteral("2026-02-01T08:00:00Z"), QStringLiteral("c1"));
+        f.sync.start();
+        QVERIFY(f.waitDone());
+        const std::optional<HymnalPackage> before = f.store.package(2);
+        QVERIFY(before);
+
+        f.transport.requests.clear();
+        f.transport.replyJson(Settings, 200, samples::dataList({samples::settingJson(1, true, QStringLiteral("2026-02-01T08:00:00Z"))}));
+        f.transport.replyJson(Hymnals, 200, samples::dataList({samples::hymnalJson(2, QStringLiteral("Harpa"))}));
+        f.transport.reply(Package2, 304, {});
+        f.transport.replyJson(QStringLiteral("GET /api/v1/hymns/50"), 200,
+            {{QStringLiteral("data"), samples::hymnJson(50, 5, 1, QStringLiteral("Atualizado"))}});
+        f.sync.start();
+        QVERIFY(QTest::qWaitFor([&f] { return f.finished.size() == 2; }, 2000));
+        QVERIFY(f.failed.isEmpty());
+
+        const ApiRequest packageRequest = f.transport.requests.at(f.transport.routes().indexOf(Package2));
+        QCOMPARE(packageRequest.headers.first().first, QByteArray("If-None-Match"));
+        QCOMPARE(packageRequest.headers.first().second, QByteArray("\"c1\""));
+        QVERIFY(f.store.isOffline(2));
+        QVERIFY(f.store.package(2) == before);
+        QCOMPARE(f.store.hymnsOf(2).size(), 2);
+    }
+
+    // Ao sair da conta: a rodada em voo é largada e nada do que chegar depois grava no cache.
+    void cancelIgnoresLateReplies()
+    {
+        Fixture f;
+        f.replyServer(QStringLiteral("2026-02-01T08:00:00Z"), QStringLiteral("c1"));
+        QSignalSpy running(&f.sync, &LibrarySync::runningChanged);
+        QVERIFY(f.sync.start());
+        QCOMPARE(f.transport.routes(), QStringList{Settings}); // pedido em voo, resposta pendente
+
+        f.sync.cancel();
+        QVERIFY(!f.sync.isRunning());
+        QCOMPARE(running.size(), 2);
+        QTest::qWait(50); // a resposta das configurações chega e é ignorada
+
+        QVERIFY(f.finished.isEmpty());
+        QVERIFY(f.failed.isEmpty());
+        QCOMPARE(f.transport.routes(), QStringList{Settings});
+        QVERIFY(f.store.settings().isEmpty());
+        QVERIFY(f.store.hymnals().isEmpty());
+
+        f.sync.cancel(); // parada: não faz nada
+        QCOMPARE(running.size(), 2);
+
+        f.transport.requests.clear();
+        f.replyServer(QStringLiteral("2026-02-01T08:00:00Z"), QStringLiteral("c1"));
+        QVERIFY(f.sync.start()); // a próxima rodada funciona
+        QVERIFY(f.waitDone());
+        QCOMPARE(f.finished.size(), 1);
+        QCOMPARE(f.store.settings().size(), 2);
+    }
+
     void hymnsOfOfflineHymnalsAreNotFetchedOneByOne()
     {
         Fixture f;

@@ -46,6 +46,13 @@ QString AccountService::userEmail() const
     return account ? account->email : QString();
 }
 
+QString AccountService::logoutNotice() const
+{
+    if (!m_logoutUnanswered)
+        return {};
+    return tr("Você saiu da conta neste computador, mas o Meu Hinário não respondeu. O acesso deste computador continua valendo na conta até ser revogado lá.");
+}
+
 QString AccountService::syncText() const
 {
     if (m_sync.isRunning())
@@ -108,8 +115,20 @@ void AccountService::openVerificationPage()
 
 void AccountService::logout()
 {
-    m_client->logout(this, [](const ApiResult<NoContent> &) {});
+    // O client manda o DELETE com o token atual e já o esquece; a resposta só decide o aviso.
+    m_client->logout(this, [this](const ApiResult<NoContent> &result) { onLoggedOut(result.error); });
     forgetSession();
+}
+
+void AccountService::onLoggedOut(ApiError error)
+{
+    // 401: o token já não valia (revogado ou expirado), então não há o que avisar. Se alguém
+    // entrou de novo antes da resposta, o aviso seria sobre uma sessão que já não existe.
+    const bool unanswered = error != ApiError::None && error != ApiError::SessionExpired;
+    if (!unanswered || signedIn() || m_logoutUnanswered)
+        return;
+    m_logoutUnanswered = true;
+    emit accountChanged();
 }
 
 void AccountService::sync()
@@ -134,6 +153,7 @@ void AccountService::onApproved(const DeviceGrant &grant)
 {
     m_host->writeSecret(TokenKey, grant.token);
     m_client->setToken(grant.token);
+    m_logoutUnanswered = false;
     m_store->saveAccount(grant.user);
     emit accountChanged();
     sync();
@@ -159,6 +179,7 @@ void AccountService::onSyncFailed(const QString &reason)
 void AccountService::forgetSession()
 {
     m_login.cancel();
+    m_sync.cancel(); // antes do clear(): uma resposta em voo não pode regravar o cache
     m_host->removeSecret(TokenKey);
     m_client->setToken({});
     m_store->clear();

@@ -107,6 +107,14 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   (`HymnCommands`) agem na apresentação do input pedido ou, sem input, na principal.
 - **Página em Configurações › Plugins › Meu Hinário:** conta (entrar/sair), sincronização
   (última, agora), hinários offline e espaço usado.
+- **Pacote só quando mudou:** o Take manda `If-None-Match: "<checksum guardado>"` no
+  `GET /api/v1/hymnals/{id}/package`; o servidor responde `ETag: "<checksum do corpo>"` (forte)
+  e `304` sem corpo quando casa, e o cache fica como está.
+- **Sair da conta:** `DELETE /api/v1/tokens/current` com o token atual; aqui o token, o cache e
+  a rodada de sincronização em voo (`LibrarySync::cancel`, respostas atrasadas ignoradas) somem
+  na hora. Se o servidor não respondeu (sem rede ou erro dele; 401 conta como já revogado), a
+  página avisa que o acesso deste computador continua valendo na conta até ser revogado lá
+  (`AccountService::logoutNotice`, some no próximo login).
 
 ## Experiência do operador
 
@@ -252,7 +260,9 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
   dois inputs com `lines_per_slide` diferentes ficando na mesma estrofe.
 - `PanelMessage`: estado completo, `revision` crescente, transparente em lower third.
 - `LibrarySync` com rede falsa: primeira carga, incremental, configuração removida, token
-  expirado, sem internet.
+  expirado, sem internet, pacote 304 e cancelamento com respostas atrasadas.
+- `AccountService` (`tst_mh_account`): sair revoga com o token antigo, sem rede esquece e avisa,
+  token já expirado não avisa, sair no meio da sincronização deixa o cache vazio.
 - Plugin no `FakePlugin`/host: ações chegam ao input certo; input de outro tipo é recusado.
 - `HymnCommands` (`tst_mh_commands`): estrofe, abrir e pôr na fila pelo número, tirar e mover
   na fila (posições inválidas e o hino aberto recusados, o state acompanha), a consulta de busca.

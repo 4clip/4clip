@@ -14088,6 +14088,11 @@
 <context>
     <name>take::meuhinario::AccountService</name>
     <message>
+        <location filename="../plugins/meuhinario/app/AccountService.cpp" line="53"/>
+        <source>Você saiu da conta neste computador, mas o Meu Hinário não respondeu. O acesso deste computador continua valendo na conta até ser revogado lá.</source>
+        <translation>You signed out on this computer, but Meu Hinário did not respond. This computer&apos;s access stays valid on the account until it is revoked there.</translation>
+    </message>
+    <message>
         <location filename="../plugins/meuhinario/app/AccountService.cpp" line="52"/>
         <source>Sincronizando…</source>
         <translation>Syncing…</translation>

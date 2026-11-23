@@ -8,6 +8,7 @@
 
 #include <deque>
 #include <functional>
+#include <memory>
 
 namespace take::meuhinario {
 
@@ -24,8 +25,9 @@ class MeuHinarioClient;
 //
 // Qualquer falha de rede ou de servidor encerra a rodada com failed(); o que já foi gravado
 // fica. 401 emite sessionExpired() e failed(). Só uma rodada por vez: start() durante uma
-// rodada devolve false. Quando sincronizar (ao entrar, a cada 15 min, nunca mudando o texto no
-// ar) é decisão de quem chama.
+// rodada devolve false. cancel() larga a rodada em voo sem finished() nem failed(): as respostas
+// que chegarem depois são ignoradas (ao sair da conta, nada pode regravar o cache). Quando
+// sincronizar (ao entrar, a cada 15 min, nunca mudando o texto no ar) é decisão de quem chama.
 class LibrarySync : public QObject
 {
     Q_OBJECT
@@ -35,6 +37,7 @@ public:
     LibrarySync(MeuHinarioClient *client, LibraryStore *store, QObject *parent = nullptr);
 
     Q_INVOKABLE bool start();
+    void cancel();
     bool isRunning() const { return m_running; }
 
 signals:
@@ -52,7 +55,7 @@ private:
     void insertNext(const QList<Step> &steps);
     void stop(ApiError error);
     void setRunning(bool running);
-    // true quando o resultado permite seguir; false encerrou a rodada.
+    // true quando o resultado permite seguir; false encerrou a rodada (ou ela já foi cancelada).
     bool proceed(ApiError error);
 
     void fetchSettings();
@@ -66,6 +69,9 @@ private:
 
     QPointer<MeuHinarioClient> m_client;
     LibraryStore *m_store = nullptr;
+    // Contexto de todos os pedidos da rodada: destruído no cancel(), o transporte não entrega
+    // as respostas que ainda estavam em voo.
+    std::unique_ptr<QObject> m_round;
     std::deque<Step> m_steps;
     bool m_running = false;
 };

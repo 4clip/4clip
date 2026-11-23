@@ -1,0 +1,129 @@
+#include "FakeHost.h"
+
+#include "AccountService.h"
+#include "ApiSamples.h"
+#include "FakeTransport.h"
+#include "LibraryStore.h"
+#include "MeuHinarioClient.h"
+
+#include <QSignalSpy>
+#include <QTest>
+
+#include <memory>
+
+using namespace take::meuhinario;
+using take::meuhinario::test::FakeHost;
+
+namespace {
+
+const QString TokenKey = QStringLiteral("token");
+const QString OldToken = QStringLiteral("token-antigo");
+const QString Revoke = QStringLiteral("DELETE /api/v1/tokens/current");
+const QString Settings = QStringLiteral("GET /api/v1/presentation-settings");
+const QString Hymnals = QStringLiteral("GET /api/v1/hymnals");
+constexpr int HttpOk = 200;
+constexpr int HttpNoContent = 204;
+constexpr int HttpUnauthorized = 401;
+constexpr int SettleMs = 50;
+
+} // namespace
+
+// Saída da conta: revoga o token no servidor, esquece tudo aqui e avisa quando o servidor não
+// respondeu (o acesso deste computador pode continuar valendo na conta).
+class TestAccount : public QObject
+{
+    Q_OBJECT
+
+private slots:
+    void init()
+    {
+        m_host = std::make_unique<FakeHost>();
+        m_host->writeSecret(TokenKey, OldToken);
+        m_store = std::make_unique<LibraryStore>(m_host->storagePath() + QStringLiteral("/library"));
+        m_store->saveAccount({7, QStringLiteral("Ana"), QStringLiteral("ana@example.com")});
+        m_transport = std::make_unique<FakeTransport>();
+        m_client = std::make_unique<MeuHinarioClient>(m_transport.get());
+        m_account = std::make_unique<AccountService>(m_host.get(), m_client.get(), m_store.get());
+        QVERIFY(m_account->signedIn());
+    }
+
+    void cleanup()
+    {
+        m_account.reset();
+        m_client.reset();
+        m_transport.reset();
+        m_store.reset();
+        m_host.reset();
+    }
+
+    void logoutRevokesWithTheOldToken()
+    {
+        m_transport->reply(Revoke, HttpNoContent, {});
+        m_account->logout();
+
+        QCOMPARE(m_transport->routes(), QStringList{Revoke});
+        QCOMPARE(m_transport->requests.first().bearerToken, OldToken);
+        QVERIFY(!m_account->signedIn());
+        QVERIFY(!m_host->secrets.contains(TokenKey));
+        QVERIFY(!m_store->account());
+
+        QTest::qWait(SettleMs);
+        QVERIFY(m_account->logoutNotice().isEmpty());
+    }
+
+    void logoutWithoutNetworkForgetsAndWarns()
+    {
+        m_transport->replyOffline(Revoke);
+        QSignalSpy changed(m_account.get(), &AccountService::accountChanged);
+        m_account->logout();
+
+        QVERIFY(!m_account->signedIn());
+        QVERIFY(!m_host->secrets.contains(TokenKey));
+        QVERIFY(!m_store->account());
+        QVERIFY(m_account->logoutNotice().isEmpty()); // só depois da resposta
+
+        QVERIFY(QTest::qWaitFor([this] { return !m_account->logoutNotice().isEmpty(); }, 2000));
+        QVERIFY(changed.size() >= 2); // saiu + aviso
+    }
+
+    void logoutAfterExpiredTokenDoesNotWarn()
+    {
+        m_transport->replyJson(Revoke, HttpUnauthorized, {});
+        m_account->logout();
+
+        QTest::qWait(SettleMs);
+        QCOMPARE(m_transport->pendingReplies(), 0);
+        QVERIFY(!m_account->signedIn());
+        QVERIFY(m_account->logoutNotice().isEmpty());
+    }
+
+    // Sem o cancel da sincronização, a resposta em voo regravaria o cache depois de sair.
+    void logoutDuringSyncLeavesCacheEmpty()
+    {
+        m_transport->replyJson(Settings, HttpOk, samples::dataList({samples::settingJson(3, false)}));
+        m_transport->replyJson(Hymnals, HttpOk, samples::dataList({samples::hymnalJson(2, QStringLiteral("Harpa"))}));
+        m_transport->reply(Revoke, HttpNoContent, {});
+        m_account->sync();
+        QVERIFY(m_account->syncing());
+
+        m_account->logout();
+        QVERIFY(!m_account->syncing());
+
+        QTest::qWait(SettleMs);
+        QVERIFY(!m_account->syncing());
+        QVERIFY(m_store->settings().isEmpty());
+        QVERIFY(m_store->hymnals().isEmpty());
+        QVERIFY(!m_store->account());
+        QVERIFY(!m_transport->routes().contains(Hymnals));
+    }
+
+private:
+    std::unique_ptr<FakeHost> m_host;
+    std::unique_ptr<LibraryStore> m_store;
+    std::unique_ptr<FakeTransport> m_transport;
+    std::unique_ptr<MeuHinarioClient> m_client;
+    std::unique_ptr<AccountService> m_account;
+};
+
+QTEST_GUILESS_MAIN(TestAccount)
+#include "tst_mh_account.moc"

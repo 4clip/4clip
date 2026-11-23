@@ -45,3 +45,12 @@ set_target_properties(tst_mh_panel PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTAB
 take_set_compiler_options(tst_mh_panel)
 add_test(NAME tst_mh_panel COMMAND tst_mh_panel)
 set_tests_properties(tst_mh_panel PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# Saída da conta: revoga o token, cancela a sincronização em voo e avisa sem resposta.
+qt_add_executable(tst_mh_account tst_mh_account.cpp FakeHost.h)
+target_link_libraries(tst_mh_account PRIVATE meuhinario_plugin Qt6::Test)
+target_include_directories(tst_mh_account PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../library/tests) # FakeTransport, ApiSamples
+set_target_properties(tst_mh_account PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+take_set_compiler_options(tst_mh_account)
+add_test(NAME tst_mh_account COMMAND tst_mh_account)
+set_tests_properties(tst_mh_account PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

@@ -23,10 +23,21 @@ bool LibrarySync::start()
     if (m_running || !m_client)
         return false;
     m_steps = {[this] { fetchSettings(); }, [this] { fetchHymnals(); }, [this] { refreshLooseHymns(); }};
+    m_round = std::make_unique<QObject>();
     setRunning(true);
     emit started();
     runNext();
     return true;
+}
+
+void LibrarySync::cancel()
+{
+    if (!m_running)
+        return;
+    m_steps.clear();
+    m_round.reset();
+    setRunning(false);
+    qCDebug(lcMeuHinario) << "sincronização cancelada";
 }
 
 void LibrarySync::runNext()
@@ -48,6 +59,9 @@ void LibrarySync::insertNext(const QList<Step> &steps)
 
 bool LibrarySync::proceed(ApiError error)
 {
+    // Cancelada durante esta mesma resposta (o 401 do client já fez a conta sair): ignora.
+    if (!m_running)
+        return false;
     if (error == ApiError::None)
         return true;
     stop(error);
@@ -75,7 +89,7 @@ void LibrarySync::setRunning(bool running)
 void LibrarySync::fetchSettings()
 {
     emit progress(QCoreApplication::translate("MeuHinario", "Baixando configurações de apresentação"));
-    m_client->presentationSettings(this, [this](const ApiResult<QList<PresentationSetting>> &result) {
+    m_client->presentationSettings(m_round.get(), [this](const ApiResult<QList<PresentationSetting>> &result) {
         if (proceed(result.error))
             planImages(result.value);
     });
@@ -110,7 +124,7 @@ bool LibrarySync::needsImage(const PresentationSetting &fresh, const QList<Prese
 void LibrarySync::fetchImage(const PresentationSetting &setting)
 {
     emit progress(QCoreApplication::translate("MeuHinario", "Baixando o fundo de “%1”").arg(setting.name));
-    m_client->settingImage(setting.id, this, [this, id = setting.id](const ApiResult<BackgroundImage> &result) {
+    m_client->settingImage(setting.id, m_round.get(), [this, id = setting.id](const ApiResult<BackgroundImage> &result) {
         // Sem imagem no servidor (404) ou imagem inválida: segue sem fundo e tenta na próxima.
         const bool missing = result.error == ApiError::NotFound || result.error == ApiError::InvalidResponse;
         if (!missing && !proceed(result.error))
@@ -124,7 +138,7 @@ void LibrarySync::fetchImage(const PresentationSetting &setting)
 void LibrarySync::fetchHymnals()
 {
     emit progress(QCoreApplication::translate("MeuHinario", "Atualizando a lista de hinários"));
-    m_client->hymnals(this, [this](const ApiResult<QList<Hymnal>> &result) {
+    m_client->hymnals(m_round.get(), [this](const ApiResult<QList<Hymnal>> &result) {
         if (!proceed(result.error))
             return;
         m_store->saveHymnals(result.value);
@@ -142,7 +156,7 @@ void LibrarySync::fetchPackage(const Hymnal &hymnal)
 {
     emit progress(QCoreApplication::translate("MeuHinario", "Baixando o hinário “%1”").arg(hymnal.name));
     const QString known = m_store->package(hymnal.id).value_or(HymnalPackage()).checksum;
-    m_client->hymnalPackage(hymnal.id, known, this,
+    m_client->hymnalPackage(hymnal.id, known, m_round.get(),
         [this, id = hymnal.id, known](const ApiResult<std::optional<HymnalPackage>> &result) {
             if (result.error == ApiError::NotFound)
                 m_store->setOffline(id, false);
@@ -170,7 +184,7 @@ void LibrarySync::refreshLooseHymns()
 
 void LibrarySync::refreshHymn(const Hymn &hymn)
 {
-    m_client->hymn(hymn.id, this, [this, id = hymn.id](const ApiResult<Hymn> &result) {
+    m_client->hymn(hymn.id, m_round.get(), [this, id = hymn.id](const ApiResult<Hymn> &result) {
         if (result.error == ApiError::NotFound)
             m_store->removeHymn(id);
         else if (!proceed(result.error))
