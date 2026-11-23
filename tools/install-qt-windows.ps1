@@ -34,7 +34,7 @@ if (Test-Path (Join-Path $Target 'lib/cmake/Qt6/Qt6Config.cmake')) {
     exit 0
 }
 $Downloads = Join-Path ([IO.Path]::GetTempPath()) "qt-$Version"
-New-Item -ItemType Directory -Force $OutDir, $Downloads | Out-Null
+New-Item -ItemType Directory -Force $Target, $Downloads | Out-Null
 
 $Updates = @{}
 foreach ($package in $Packages) {
@@ -49,7 +49,8 @@ foreach ($package in $Packages) {
         $url = "$($package.Repo)/$($package.Name)/$($node.Version)$archive"
         Write-Host "Baixando $archive"
         Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $file
-        & 7z x -y "-o$OutDir" $file | Out-Null
+        # Os arquivos do repositório novo são relativos à pasta do kit (bin/, lib/, include/...).
+        & 7z x -y "-o$Target" $file | Out-Null
         if ($LASTEXITCODE) { throw "7z falhou em $archive" }
         Remove-Item $file
     }

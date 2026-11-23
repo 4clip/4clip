@@ -114,6 +114,7 @@ jobs:
           -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=OFF
 
       - name: Compilar os testes
+        id: build-tests
         run: cmake --build build/tests -- -k 0
 
       - name: Testes
@@ -124,7 +125,7 @@ jobs:
 
       # Roda mesmo com falha nos testes: um run mostra os erros dos dois builds.
       - name: Configurar o pacote (com libobs)
-        if: ${{ !cancelled() }}
+        if: success() || steps.build-tests.outcome == 'failure'
         shell: pwsh
         run: >
           cmake -S . -B build/package -G Ninja
@@ -135,7 +136,7 @@ jobs:
           -DTAKE_BUILD_TESTS=OFF -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF
 
       - name: Compilar o Take.exe
-        if: ${{ !cancelled() }}
+        if: success() || steps.build-tests.outcome == 'failure'
         run: cmake --build build/package --target take
 
       - name: Montar Take-Windows-x64.zip
