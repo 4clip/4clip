@@ -3,6 +3,7 @@
 #include "Logging.h"
 #include "ObsEncoderScaling.h"
 #include "ObsEncoders.h"
+#include "ObsPlatformNames.h"
 
 #include <QCoreApplication>
 #include <QStringList>
@@ -24,24 +25,32 @@ struct Text
     Q_DECLARE_TR_FUNCTIONS(ObsStreamer)
 };
 
-QString firstEncoder(std::initializer_list<const char *> candidates)
+// H.264 da transmissão: o de hardware do sistema primeiro quando pedido; senão o x264 primeiro.
+QStringList h264Candidates(bool hardwareFirst)
+{
+    QStringList hardware;
+    for (const char *id : ObsPlatformNames::HardwareH264)
+        hardware.append(QString::fromLatin1(id));
+    const QString software = QString::fromLatin1(ObsPlatformNames::SoftwareH264);
+    return hardwareFirst ? hardware + QStringList{software} : QStringList{software} + hardware;
+}
+
+QString firstEncoder(const QStringList &candidates)
 {
     QStringList available;
     const char *id = nullptr;
     for (size_t index = 0; obs_enum_encoder_types(index, &id); ++index)
         available.append(QString::fromUtf8(id));
-    for (const char *candidate : candidates) {
-        if (available.contains(QString::fromLatin1(candidate)))
-            return QString::fromLatin1(candidate);
+    for (const QString &candidate : candidates) {
+        if (available.contains(candidate))
+            return candidate;
     }
     return {};
 }
 
 OBSEncoderAutoRelease videoEncoder(const StreamTarget &target, obs_scale_type scaleType)
 {
-    const QString id = target.hardwareEncoder
-                           ? firstEncoder({"com.apple.videotoolbox.videoencoder.ave.avc", "obs_x264"})
-                           : firstEncoder({"obs_x264", "com.apple.videotoolbox.videoencoder.ave.avc"});
+    const QString id = firstEncoder(h264Candidates(target.hardwareEncoder));
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_int(settings, "bitrate", target.videoKbps);
     obs_data_set_string(settings, "rate_control", "CBR");

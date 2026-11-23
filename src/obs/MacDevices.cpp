@@ -1,5 +1,5 @@
 // Compilado como Objective-C++ no macOS.
-#include "MacDevices.h"
+#include "PlatformDevices.h"
 
 #include "CameraResolution.h"
 #include "ObsCameraTypes.h"
@@ -13,7 +13,7 @@
 #endif
 
 namespace take {
-namespace MacDevices {
+namespace PlatformDevices {
 
 #if defined(__APPLE__)
 
@@ -113,5 +113,5 @@ QList<DeviceInfo> forKind(InputKind::Value kind)
     }
 }
 
-} // namespace MacDevices
+} // namespace PlatformDevices
 } // namespace take

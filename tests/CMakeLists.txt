@@ -239,7 +239,10 @@ target_compile_definitions(tst_translationcontexts PRIVATE TAKE_SOURCE_DIR="${PR
 
 # Build com libobs: o .app precisa levar os programas auxiliares da libobs (gravar usa o
 # obs-ffmpeg-mux). Falha se o empacotamento deixar algum de fora.
-if(TAKE_WITH_LIBOBS)
+# Só no macOS por enquanto: os testes com a libobs de verdade são .app (MACOSX_BUNDLE) e usam
+# CFFIXED_USER_HOME. No Windows e no Linux o pacote é conferido pelo teste de fumaça do CI
+# (.github/workflows/build-windows.yml e build-linux.yml), que abre o Take com a libobs.
+if(TAKE_WITH_LIBOBS AND APPLE)
     # MultiCorder e replay com a libobs de verdade: o teste é um .app com a libobs dentro
     # (Contents/Frameworks, PlugIns e o obs-ffmpeg-mux), como o Take. Pula se ela não iniciar.
     qt_add_executable(tst_obscaptures MACOSX_BUNDLE tst_obscaptures.cpp)

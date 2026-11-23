@@ -35,14 +35,16 @@ inline constexpr quint32 UnixSymlink = 0120000;
 inline constexpr quint16 Zip64Marker16 = 0xFFFF;
 inline constexpr quint32 Zip64Marker32 = 0xFFFFFFFF;
 
+// Byte a byte, sem qFromLittleEndian sobre constData(): o GCC (-O3) não sabe que o QByteArray
+// tem o tamanho conferido antes e acusa -Warray-bounds no dado vazio compartilhado.
 inline quint16 u16(const QByteArray &bytes, qsizetype at)
 {
-    return qFromLittleEndian<quint16>(bytes.constData() + at);
+    return quint16(quint8(bytes.at(at)) | quint16(quint8(bytes.at(at + 1))) << 8);
 }
 
 inline quint32 u32(const QByteArray &bytes, qsizetype at)
 {
-    return qFromLittleEndian<quint32>(bytes.constData() + at);
+    return quint32(u16(bytes, at)) | quint32(u16(bytes, at + 2)) << 16;
 }
 
 } // namespace take::plugin::packages::ZipFormat

@@ -16,6 +16,7 @@
 
 #ifdef TAKE_WITH_LIBOBS
 #include "ObsEngine.h"
+#include "ObsWindowSystem.h"
 #endif
 
 #include <QCoreApplication>
@@ -164,7 +165,13 @@ void loadPlugins(take::AppController &controller)
 
 int main(int argc, char *argv[])
 {
+#ifdef TAKE_WITH_LIBOBS
+    take::ObsWindowSystem::chooseQtPlatform(); // antes do QGuiApplication
+#endif
     QGuiApplication app(argc, argv);
+#ifdef TAKE_WITH_LIBOBS
+    take::ObsWindowSystem::attach(); // antes de a libobs iniciar (createEngine)
+#endif
     describeApplication();
     // Windows e Linux: o link take:// chega como argumento. Com um Take já aberto, ele recebe
     // o link e este processo termina aqui, antes de criar motor ou janela.
