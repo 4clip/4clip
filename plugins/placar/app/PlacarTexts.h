@@ -30,6 +30,10 @@ ScoreboardView viewOf(const Match &match, qint64 nowMs);
 // parado" quando o período tem relógio e ele está parado; vôlei e pênaltis com o número de dentro
 // entre parênteses ("SED 1 (18) × (21) 2 VNV · 3º set").
 QString status(const ScoreboardView &view);
+// Só os pontos, como na linha do cartão: "SED 2 × 1 VNV" (vôlei e pênaltis com parênteses).
+QString score(const ScoreboardView &view);
+// Hora do dia de um instante (época em ms) no formato curto do idioma: "20:41".
+QString timeOfDay(qint64 wallMs);
 
 } // namespace PlacarTexts
 

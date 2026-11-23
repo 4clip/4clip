@@ -5,6 +5,8 @@
 #include "PluginHost.h"
 #include "ScoreboardState.h"
 
+#include <QDir>
+
 #include <utility>
 
 namespace take::placar {
@@ -26,6 +28,7 @@ MatchHub::MatchHub(plugin::PluginHost *host, const QString &framesDir, ClockSour
     , m_editor(std::move(clock))
     , m_output(host, framesDir)
     , m_events(host)
+    , m_recovery(QDir(host->storagePath()).filePath(RecoveryFile))
 {
     Q_ASSERT(m_host);
     connect(&m_ticker, &ClockTicker::ticked, this, &MatchHub::tick);
@@ -125,6 +128,28 @@ void MatchHub::retranslate()
     redrawAll(now);
     publishState(now);
     emit changed();
+    if (hasResumeNotice())
+        emit resumeNoticeChanged(); // os textos do aviso no idioma novo
+}
+
+bool MatchHub::resolveResume(ResumeChoice choice)
+{
+    const ResumeOffer offer = m_offer;
+    const bool primary = choice == ResumeChoice::Primary;
+    switch (offer.kind) {
+    case ResumeOffer::Kind::None: return false;
+    case ResumeOffer::Kind::Newer:
+        if (primary)
+            return useNewer(offer);
+        setOffer(ResumeNotice::runningClock(m_gameMap, m_editor.wallMs())); // o do preset, ainda sem commit
+        return true;
+    case ResumeOffer::Kind::Running:
+        if (!primary)
+            return addStoppedTime(offer);
+        setOffer({}); // continua do tempo gravado, parado
+        return true;
+    }
+    return false;
 }
 
 // Mantém o jogo em memória quando ele continua no preset (input novo, renomeado, apagado com
@@ -140,6 +165,7 @@ void MatchHub::loadGame()
         m_editor.load(Match::fromMap(saved));
         m_gameMap = saved;
         m_hasMatch = true;
+        setOffer(ResumeNotice::onOpen(saved, m_recovery.find(uidOf(saved)), m_editor.wallMs()));
         return;
     }
     const std::optional<DraftGame> draft = m_bindings.firstDraft();
@@ -154,6 +180,7 @@ void MatchHub::startGame(const Match &game)
     m_editor.setRevision(1);
     m_gameMap = m_editor.match().toMap(m_editor.nowMs(), m_editor.wallMs());
     m_hasMatch = true;
+    setOffer({});
 }
 
 // Sem input Placar: solta o jogo e para o tique (o que foi feito ficou nos inputs que saíram).
@@ -164,6 +191,7 @@ void MatchHub::release()
     m_editor.load(Match());
     m_shownSecond = -1;
     m_ticker.stop();
+    setOffer({});
     m_host->publishState(ScoreboardState::Key, {});
     emit changed();
 }
@@ -175,6 +203,8 @@ void MatchHub::commit(Change change)
     m_editor.setRevision(m_editor.match().revision() + 1);
     m_gameMap = m_editor.match().toMap(m_editor.nowMs(), m_editor.wallMs());
     saveStates();
+    m_recovery.save(m_gameMap, m_editor.wallMs());
+    setOffer({}); // mexer no jogo responde ao aviso de retomada
     const ScoreboardView now = view();
     redrawAll(now);
     publishState(now);
@@ -218,6 +248,33 @@ void MatchHub::updateTicker()
 qint64 MatchHub::shownSecond() const
 {
     return m_editor.match().clockDisplayMs(m_editor.nowMs()) / SecondMs;
+}
+
+void MatchHub::setOffer(const ResumeOffer &offer)
+{
+    const bool had = hasResumeNotice();
+    m_offer = offer;
+    if (had || hasResumeNotice())
+        emit resumeNoticeChanged();
+}
+
+// O jogo do recovery.json no lugar do do preset: commit com a revisão dele + 1 (vai a todos os
+// inputs e ao preset), depois a pergunta do relógio, se ele corria quando foi gravado.
+bool MatchHub::useNewer(const ResumeOffer &offer)
+{
+    m_editor.load(Match::fromMap(offer.newer));
+    commit(Change::Resume);
+    setOffer(ResumeNotice::runningClock(offer.newer, m_editor.wallMs()));
+    return true;
+}
+
+// Soma ao relógio (parado) o tempo entre a gravação e agora; o Desfazer volta.
+bool MatchHub::addStoppedTime(const ResumeOffer &offer)
+{
+    setOffer({});
+    const qint64 delta = ResumeNotice::catchUpMs(offer, m_editor.match());
+    edit([&](MatchEditor &editor) { return editor.adjustClock(delta); });
+    return true;
 }
 
 } // namespace take::placar

@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import TakeUi
 
-// Esporte e tempo de jogo (formulário; a aba usa o mesmo na etapa sb-telas): esporte, duração
+// Esporte e tempo de jogo no formulário (a aba usa SportCompactFields, em listas): esporte, duração
 // de cada período, contagem, melhor de 3/5 sets (vôlei) e quantos períodos (outro esporte).
 // `setup`: {sport, periodMinutes, direction, bestOf, periods}; cada mudança sai inteira em
 // `edited(setup)`. Trocar de esporte volta aos padrões dele (controller.sportDefaults) e o texto

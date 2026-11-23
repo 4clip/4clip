@@ -4,6 +4,8 @@
 #include "TeamColors.h"
 
 #include <QCoreApplication>
+#include <QDateTime>
+#include <QLocale>
 
 #include <array>
 #include <utility>
@@ -94,24 +96,11 @@ struct PairedScore
     int awayOuter = 0;
 };
 
-QString pairedScore(const ScoreboardView &view, const PairedScore &score)
+QString pairedScore(const ScoreboardView &view, const PairedScore &numbers)
 {
     return QStringLiteral("%1 %2 (%3) × (%4) %5 %6")
-        .arg(view.team(Side::Home).shortName, QString::number(score.homeOuter), QString::number(score.homeInner),
-             QString::number(score.awayInner), QString::number(score.awayOuter), view.team(Side::Away).shortName);
-}
-
-QString scoreText(const ScoreboardView &view)
-{
-    const TeamScore &home = view.team(Side::Home).score;
-    const TeamScore &away = view.team(Side::Away).score;
-    if (view.usesSets)
-        return pairedScore(view, {home.sets, home.points, away.points, away.sets});
-    if (view.showsShootout)
-        return pairedScore(view, {home.points, home.shootout, away.shootout, away.points});
-    return QStringLiteral("%1 %2 × %3 %4")
-        .arg(view.team(Side::Home).shortName, QString::number(home.points), QString::number(away.points),
-             view.team(Side::Away).shortName);
+        .arg(view.team(Side::Home).shortName, QString::number(numbers.homeOuter), QString::number(numbers.homeInner),
+             QString::number(numbers.awayInner), QString::number(numbers.awayOuter), view.team(Side::Away).shortName);
 }
 
 } // namespace
@@ -188,9 +177,27 @@ ScoreboardView viewOf(const Match &match, qint64 nowMs)
     return view;
 }
 
+QString score(const ScoreboardView &view)
+{
+    const TeamScore &home = view.team(Side::Home).score;
+    const TeamScore &away = view.team(Side::Away).score;
+    if (view.usesSets)
+        return pairedScore(view, {home.sets, home.points, away.points, away.sets});
+    if (view.showsShootout)
+        return pairedScore(view, {home.points, home.shootout, away.shootout, away.points});
+    return QStringLiteral("%1 %2 × %3 %4")
+        .arg(view.team(Side::Home).shortName, QString::number(home.points), QString::number(away.points),
+             view.team(Side::Away).shortName);
+}
+
+QString timeOfDay(qint64 wallMs)
+{
+    return QLocale().toString(QDateTime::fromMSecsSinceEpoch(wallMs).time(), QLocale::ShortFormat);
+}
+
 QString status(const ScoreboardView &view)
 {
-    const QString text = QStringLiteral("%1 · %2").arg(scoreText(view), view.periodLabel);
+    const QString text = QStringLiteral("%1 · %2").arg(score(view), view.periodLabel);
     if (view.clockVisible && !view.running)
         return translated(QT_TRANSLATE_NOOP("Placar", "%1 · relógio parado")).arg(text);
     return text;

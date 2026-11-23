@@ -14,7 +14,7 @@ namespace take::placar {
 
 // O evento scoreboard.changed (webhooks e API do Take, grupo "Inputs"): a declaração no manifesto
 // e a publicação quando pontos, período ou times mudam, ou ao zerar e desfazer. Iniciar e pausar
-// o relógio, ajustá-lo, acréscimos, o tique e abrir o preset não publicam.
+// o relógio, ajustá-lo, acréscimos, o tique, abrir o preset e a retomada não publicam.
 // data: {home: "SED", away: "VNV", homePoints, awayPoints, period: "2º tempo",
 //        change: "points" | "period" | "teams" | "reset" | "undo"}.
 class ScoreboardEvents

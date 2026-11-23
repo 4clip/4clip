@@ -157,6 +157,21 @@ bool Match::settle(qint64 nowMs)
     return true;
 }
 
+int Match::pointsInPlay(Side side) const
+{
+    const TeamScore &teamScore = m_scores.at(sideIndex(side));
+    return period().kind == PeriodKind::Shootout ? teamScore.shootout : teamScore.points;
+}
+
+bool Match::hasStarted(qint64 nowMs) const
+{
+    for (const TeamScore &teamScore : m_scores) {
+        if (teamScore != TeamScore {})
+            return true;
+    }
+    return !m_setScores.isEmpty() || m_periodIndex > 0 || m_added > 0 || m_clock.elapsed(nowMs) > 0;
+}
+
 qint64 Match::clockDisplayMs(qint64 nowMs) const
 {
     const Period current = period();

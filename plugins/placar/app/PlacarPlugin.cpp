@@ -3,6 +3,7 @@
 #include "ClockSource.h"
 #include "MatchCommands.h"
 #include "MatchHub.h"
+#include "OnAirWatch.h"
 #include "PlacarActions.h"
 #include "PlacarTexts.h"
 #include "ScoreboardController.h"
@@ -52,7 +53,9 @@ void PlacarPlugin::activate(plugin::PluginHost &host)
     const QDir storage(host.storagePath());
     m_hub = new MatchHub(&host, storage.filePath(QStringLiteral("frames")), ClockSource::system(), m_root.get());
     m_draft = new ScoreboardDraftPreview(&host, m_hub, storage.filePath(QStringLiteral("draft-frames")), m_root.get());
-    m_controller = new ScoreboardController(m_hub, m_root.get());
+    QPointer<MatchHub> hub = m_hub;
+    m_onAir = new OnAirWatch(&host, [hub](InputId input) { return hub && hub->contains(input); }, m_root.get());
+    m_controller = new ScoreboardController(m_hub, m_onAir, m_root.get());
     host.registerController(m_controller);
     registerAll();
 }
@@ -71,6 +74,11 @@ void PlacarPlugin::inputsChanged()
 
 bool PlacarPlugin::runAction(const QString &actionId, InputId input)
 {
+    if (actionId == Actions::OpenWindow) {
+        if (m_controller)
+            m_controller->setWindowOpen(true); // sem placar no preset, a janela diz como adicionar
+        return !m_controller.isNull();
+    }
     return m_hub && m_hub->runAction(actionId, input);
 }
 
@@ -105,8 +113,7 @@ void PlacarPlugin::retranslate()
         m_controller->retranslate();
 }
 
-// Sem aba, janela e página de configurações nesta etapa: a aba e a janela Placar entram na
-// etapa sb-telas (com a ação placar.openWindow e o botão "Abrir" do cartão); configurações, nenhuma.
+// Tipo com formulário, aba e botões do cartão; a janela Placar; sem página em Configurações.
 void PlacarPlugin::registerAll()
 {
     plugin::InputType type;
@@ -115,10 +122,12 @@ void PlacarPlugin::registerAll()
     type.category = translated(QT_TRANSLATE_NOOP("Placar", "Plugins"));
     type.hint = translated(QT_TRANSLATE_NOOP("Placar", "Pontos, períodos e cronômetro do jogo"));
     type.formQml = qml("ScoreboardForm.qml");
-    type.cardActions = {Actions::HomePlus, Actions::ClockToggle, Actions::AwayPlus};
+    type.tabQml = qml("ScoreboardTab.qml");
+    type.cardActions = {Actions::HomePlus, Actions::ClockToggle, Actions::AwayPlus, Actions::OpenWindow};
     type.draftPreview = true;
     m_host->registerInputType(type);
     registerActions();
+    m_host->registerWindow(qml("ScoreboardWindow.qml"));
 }
 
 void PlacarPlugin::registerActions()
@@ -144,6 +153,9 @@ void PlacarPlugin::registerActions()
     add(Actions::AddedMinus, QT_TRANSLATE_NOOP("Placar", "Acréscimos −1 min"), "minus");
     add(Actions::Undo, QT_TRANSLATE_NOOP("Placar", "Desfazer a última mudança"), "previous");
     add(Actions::Reset, QT_TRANSLATE_NOOP("Placar", "Zerar o jogo"), "stop");
+    // Janela: só na frente do computador (remote = false).
+    m_host->registerAction({Actions::OpenWindow, prefix.arg(translated(QT_TRANSLATE_NOOP("Placar", "Abrir janela Placar"))),
+                            QStringLiteral("open"), {}, false});
     registerApiActions();
 }
 

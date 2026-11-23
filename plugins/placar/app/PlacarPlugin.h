@@ -10,6 +10,7 @@
 namespace take::placar {
 
 class MatchHub;
+class OnAirWatch;
 class ScoreboardController;
 class ScoreboardDraftPreview;
 
@@ -46,6 +47,7 @@ private:
     std::unique_ptr<QObject> m_root; // dono de tudo o que vive enquanto o plugin está ativo
     QPointer<MatchHub> m_hub;
     QPointer<ScoreboardDraftPreview> m_draft;
+    QPointer<OnAirWatch> m_onAir;
     QPointer<ScoreboardController> m_controller;
 };
 

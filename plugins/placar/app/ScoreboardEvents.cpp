@@ -38,7 +38,8 @@ QString ScoreboardEvents::changeKey(Change change)
     case Change::None:
     case Change::ClockRun:
     case Change::ClockSet:
-    case Change::Added: return {};
+    case Change::Added:
+    case Change::Resume: return {};
     }
     return {};
 }

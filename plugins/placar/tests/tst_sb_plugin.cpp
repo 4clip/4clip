@@ -2,6 +2,7 @@
 
 #include "PlacarActions.h"
 #include "PlacarPlugin.h"
+#include "ScoreboardController.h"
 #include "ScoreboardEvents.h"
 
 #include <QFile>
@@ -30,8 +31,9 @@ const plugin::Action *findAction(const FakeHost &host, const QString &id)
 } // namespace
 
 // Registro do plugin Placar: manifesto, tipo de input com prévia e botões do cartão, ações com
-// `remote` (celular e API marcam gol), as da API com parâmetros, o evento declarado; sem janela
-// nem página de configurações nesta etapa; e ações recusadas sem input Placar no preset.
+// `remote` (celular e API marcam gol), as da API com parâmetros, o evento declarado; aba e janela
+// Placar (abrir só na frente do computador), sem página de configurações; e ações recusadas sem
+// input Placar no preset.
 class PluginTest : public QObject
 {
     Q_OBJECT
@@ -62,10 +64,12 @@ private slots:
         QCOMPARE(type.category, QStringLiteral("Plugins"));
         QVERIFY(type.draftPreview);
         QVERIFY2(isResource(type.formQml), qPrintable(type.formQml.toString()));
-        QCOMPARE(type.cardActions, (QStringList {Actions::HomePlus, Actions::ClockToggle, Actions::AwayPlus}));
+        QVERIFY2(isResource(type.tabQml), qPrintable(type.tabQml.toString()));
+        QCOMPARE(type.cardActions,
+                 (QStringList {Actions::HomePlus, Actions::ClockToggle, Actions::AwayPlus, Actions::OpenWindow}));
         QVERIFY(type.nextAction.isEmpty()); // as setas não mexem no placar
         QVERIFY(type.previousAction.isEmpty());
-        QVERIFY(host.window.isEmpty());       // janela Placar: etapa sb-telas
+        QVERIFY2(isResource(host.window), qPrintable(host.window.toString()));
         QVERIFY(host.settingsPage.isEmpty()); // sem página em Configurações
         QVERIFY(host.controller != nullptr);
         QVERIFY(QFile::exists(QStringLiteral(":/placar/scoreboard.html")));
@@ -93,6 +97,25 @@ private slots:
         QCOMPARE(setScore->parameters, (QStringList {Actions::TeamParam, Actions::ValueParam}));
         for (const QString &id : {Actions::SetClock, Actions::SetPeriod, Actions::SetAdded})
             QCOMPARE(findAction(host, id)->parameters, QStringList {Actions::ValueParam});
+        plugin.deactivate();
+    }
+
+    void openWindowIsLocalAndOpensTheWindow()
+    {
+        FakeHost host;
+        PlacarPlugin plugin;
+        plugin.activate(host);
+        const plugin::Action *open = findAction(host, Actions::OpenWindow);
+        QVERIFY(open);
+        QVERIFY(!open->remote); // nem API nem celular abrem janelas
+        QCOMPARE(open->icon, QStringLiteral("open"));
+        auto *controller = qobject_cast<ScoreboardController *>(host.controller);
+        QVERIFY(controller);
+        QVERIFY(!controller->windowOpen());
+        QVERIFY(plugin.runAction(Actions::OpenWindow, NoInput)); // mesmo sem placar no preset
+        QVERIFY(controller->windowOpen());
+        QVERIFY(plugin.runAction(Actions::OpenWindow, NoInput)); // de novo: continua aberta
+        QVERIFY(controller->windowOpen());
         plugin.deactivate();
     }
 

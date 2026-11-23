@@ -14,9 +14,10 @@ function(placar_add_test name)
     set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endfunction()
 
-# Registro: tipo, ações (remote), evento, sem janela nem configurações nesta etapa, QML no módulo.
+# Registro: tipo, ações (remote), evento, aba e janela Placar, sem configurações, QML no módulo.
 placar_add_test(tst_sb_plugin)
-# Jogo do preset: criado pelo formulário, repetido em todos os inputs, maior revisão vence.
+# Jogo do preset: criado pelo formulário, repetido em todos os inputs, maior revisão vence; e o
+# `controller` do QML (aba e janela).
 placar_add_test(tst_sb_hub)
 # Cada ação (atalhos, cartão, API) e os parâmetros da API.
 placar_add_test(tst_sb_commands)
@@ -28,3 +29,5 @@ placar_add_test(tst_sb_pageserver Qt6::Network Qt6::WebSockets)
 placar_add_test(tst_sb_events)
 # Prévia do "Adicionar input" sem criar jogo nem mexer no jogo existente.
 placar_add_test(tst_sb_draft)
+# Retomada: recovery.json a cada mudança, o mais novo oferecido ao abrir, relógio sempre parado.
+placar_add_test(tst_sb_recovery)

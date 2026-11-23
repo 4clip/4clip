@@ -1,6 +1,8 @@
 #include "HubFixture.h"
 
+#include "OnAirWatch.h"
 #include "PlacarActions.h"
+#include "ScoreboardController.h"
 #include "ScoreboardState.h"
 
 #include <QTest>
@@ -210,6 +212,108 @@ private slots:
         f.addInput(2);
         f.host.onAir = {2};
         QCOMPARE(f.hub->targetOf(NoInput), 2);
+    }
+
+    // O `controller` do QML (aba e janela Placar): só repassa ao hub, validando o que vem da tela.
+
+    void controllerIgnoresUnknownSidesAndChoices()
+    {
+        HubFixture f;
+        ScoreboardController controller(f.hub.get(), nullptr);
+        f.addInput(1, draftState());
+        QVERIFY(!controller.addPoints(QStringLiteral("left"), 1));
+        QVERIFY(controller.addPoints(QStringLiteral("away"), 1));
+        QCOMPARE(f.points(Side::Away), 1);
+        QVERIFY(!controller.resolveResume(QStringLiteral("primary"))); // sem aviso
+        QVERIFY(!controller.resolveResume(QStringLiteral("maybe")));
+        QVERIFY(!controller.setClockText(QStringLiteral("abc")));
+        QVERIFY(controller.setClockText(QStringLiteral("32:10")));
+        QCOMPARE(controller.clockText(), QStringLiteral("32:10"));
+        QVERIFY(controller.inputLook(99).isEmpty()); // não é Placar
+    }
+
+    void controllerTellsWhatPlusAndMinusChange()
+    {
+        HubFixture f;
+        ScoreboardController controller(f.hub.get(), nullptr);
+        f.addInput(1, draftState());
+        QVERIFY(controller.addPoints(QStringLiteral("home"), 2));
+        QCOMPARE(controller.home().value(QStringLiteral("inPlay")).toInt(), 2);
+        QCOMPARE(controller.periodKind(), QStringLiteral("regular"));
+        QVERIFY(controller.goToPeriod(5)); // futebol: pênaltis
+        QCOMPARE(controller.periodKind(), QStringLiteral("shootout"));
+        QVERIFY(controller.showsShootout());
+        QCOMPARE(controller.home().value(QStringLiteral("points")).toInt(), 2);
+        QCOMPARE(controller.home().value(QStringLiteral("inPlay")).toInt(), 0); // +1 vai aos pênaltis
+        QVERIFY(!controller.usesSets());
+    }
+
+    void controllerSaysWhenTheMatchStarted()
+    {
+        HubFixture f;
+        ScoreboardController controller(f.hub.get(), nullptr);
+        QVERIFY(!controller.matchStarted()); // sem jogo
+        f.addInput(1, draftState());
+        QVERIFY(!controller.matchStarted());
+        QVERIFY(controller.toggleClock());
+        f.now += 1000;
+        QVERIFY(controller.matchStarted()); // o relógio andou
+        QVERIFY(controller.reset());
+        QVERIFY(!controller.matchStarted());
+        QVERIFY(controller.setSetup(SportRules::defaultsFor(Sport::Basketball).toMap()));
+        QCOMPARE(controller.sport(), QStringLiteral("basketball"));
+        QCOMPARE(controller.pointButtons(), (QVariantList {1, 2, 3}));
+    }
+
+    void controllerForwardsTheResumeNotice()
+    {
+        HubFixture f;
+        ScoreboardController controller(f.hub.get(), nullptr);
+        QSignalSpy noticed(&controller, &ScoreboardController::resumeNoticeChanged);
+        f.wall = SampleWallMs + 60 * 1000;
+        f.addInput(1, {{QStringLiteral("game"), savedGame(0, 4, true)}});
+        QCOMPARE(noticed.count(), 1);
+        QCOMPARE(controller.resumeNotice().value(QStringLiteral("kind")).toString(), QStringLiteral("running"));
+        QVERIFY(controller.resolveResume(QStringLiteral("secondary")));
+        QVERIFY(controller.resumeNotice().isEmpty());
+        QCOMPARE(controller.clockText(), QStringLiteral("2:00")); // 1:00 + 1 min parado
+        QVERIFY(!controller.clockRunning());
+    }
+
+    void windowOpenNotifiesOnlyOnChange()
+    {
+        HubFixture f;
+        ScoreboardController controller(f.hub.get(), nullptr);
+        QSignalSpy opened(&controller, &ScoreboardController::windowOpenChanged);
+        controller.setWindowOpen(true);
+        controller.setWindowOpen(true);
+        QCOMPARE(opened.count(), 1);
+        controller.setWindowOpen(false);
+        QCOMPARE(opened.count(), 2);
+        QCOMPARE(controller.onAirText(), QStringLiteral("Fora do ar")); // sem OnAirWatch
+    }
+
+    void onAirTextListsScoreboardsOnAir()
+    {
+        HubFixture f;
+        OnAirWatch onAir(&f.host, [&f](InputId input) { return f.hub->contains(input); });
+        ScoreboardController controller(f.hub.get(), &onAir);
+        f.addInput(1, draftState());
+        f.addInput(2);
+        QSignalSpy changed(&controller, &ScoreboardController::onAirChanged);
+        controller.setWindowOpen(true);
+        QCOMPARE(controller.onAirText(), QStringLiteral("Fora do ar"));
+        QCOMPARE(changed.count(), 0);
+        f.host.onAir = {2, 7}; // 7: de outro tipo, fora da conta
+        onAir.check();
+        QCOMPARE(controller.onAirText(), QStringLiteral("No ar: Hinário 2"));
+        QVERIFY(controller.onAir());
+        QCOMPARE(changed.count(), 1);
+        onAir.check(); // nada mudou
+        QCOMPARE(changed.count(), 1);
+        f.host.onAir = {2, 1};
+        onAir.check();
+        QCOMPARE(controller.onAirText(), QStringLiteral("No ar: Hinário 2, Hinário 1"));
     }
 };
 

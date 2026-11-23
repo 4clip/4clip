@@ -159,6 +159,35 @@ private slots:
         QCOMPARE(match.score(Side::Home).points, 0);
     }
 
+    void pointsInPlayFollowThePeriod()
+    {
+        Match match = football();
+        QVERIFY(match.addPoints(Side::Home, 2));
+        QCOMPARE(match.pointsInPlay(Side::Home), 2);
+        QVERIFY(match.goToPeriod(FootballShootout));
+        QCOMPARE(match.pointsInPlay(Side::Home), 0); // nos pênaltis, +1/−1 mexem nos pênaltis
+        QVERIFY(match.addPoints(Side::Home, 1));
+        QCOMPARE(match.pointsInPlay(Side::Home), 1);
+    }
+
+    void startedAfterPointsPeriodOrClock()
+    {
+        Match fresh = football();
+        QVERIFY(!fresh.hasStarted(0));
+        Match scored = football();
+        QVERIFY(scored.addPoints(Side::Away, 1));
+        QVERIFY(scored.hasStarted(0));
+        Match later = football();
+        QVERIFY(later.nextPeriod());
+        QVERIFY(later.hasStarted(0));
+        Match ticking = football();
+        QVERIFY(ticking.startClock(0));
+        QVERIFY(!ticking.hasStarted(0));
+        QVERIFY(ticking.hasStarted(1000));
+        ticking.reset();
+        QVERIFY(!ticking.hasStarted(5000));
+    }
+
     void eachMatchHasItsOwnUid()
     {
         QVERIFY(!football().uid().isEmpty());

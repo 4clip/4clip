@@ -2,7 +2,7 @@
 # (etapa sb-modelo).
 #   domain/     regras dos esportes, partida, relógio, desfazer, serialização e desenho (testes próprios)
 #   app/        o TakePlugin (PlacarPlugin), o jogo do preset (MatchHub) e o `controller` do QML
-#   qml/        formulário "Adicionar input" (módulo TakePlacar); aba e janela na etapa sb-telas
+#   qml/        formulário "Adicionar input", aba do painel e janela Placar (módulo TakePlacar)
 #   resources/  scoreboard.html, a página da fonte de navegador (servida pelo PanelServer comum)
 #   tests/      testes do app/ com o FakeHost comum
 # Registrado em src/main.cpp depois da Bíblia, com FirstRun::Active.
@@ -17,11 +17,22 @@ qt_add_qml_module(placar_plugin
     OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/TakePlacar
     DEPENDENCIES TakeUi
     QML_FILES
+        qml/ClockPanel.qml
         qml/ColorSwatches.qml
         qml/LookFields.qml
+        qml/MatchActions.qml
+        qml/PeriodBar.qml
+        qml/ResumeBanner.qml
         qml/ScoreboardForm.qml
+        qml/ScoreboardTab.qml
+        qml/ScoreboardWindow.qml
+        qml/ScoreboardWindowCenter.qml
+        qml/ScoreboardWindowHeader.qml
+        qml/SportCompactFields.qml
         qml/SportFields.qml
         qml/TeamFields.qml
+        qml/TeamRow.qml
+        qml/TeamScorePad.qml
     SOURCES
         app/ClockSource.cpp
         app/ClockSource.h
@@ -37,6 +48,8 @@ qt_add_qml_module(placar_plugin
         app/MatchEditor.h
         app/MatchHub.cpp
         app/MatchHub.h
+        app/OnAirWatch.cpp
+        app/OnAirWatch.h
         app/PeriodTexts.cpp
         app/PeriodTexts.h
         app/PlacarActions.h
@@ -44,6 +57,10 @@ qt_add_qml_module(placar_plugin
         app/PlacarPlugin.h
         app/PlacarTexts.cpp
         app/PlacarTexts.h
+        app/RecoveryStore.cpp
+        app/RecoveryStore.h
+        app/ResumeNotice.cpp
+        app/ResumeNotice.h
         app/ScoreboardController.cpp
         app/ScoreboardController.h
         app/ScoreboardDraftPreview.cpp

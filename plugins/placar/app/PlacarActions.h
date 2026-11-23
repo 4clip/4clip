@@ -26,6 +26,8 @@ inline const QString AddedMinus = QStringLiteral("placar.addedMinus");
 inline const QString Undo = QStringLiteral("placar.undo");
 // Sem confirmação por atalho (atalho não tem diálogo); o Desfazer volta tudo.
 inline const QString Reset = QStringLiteral("placar.reset");
+// Abre a janela Placar (só na frente do computador: não vai à API nem ao celular).
+inline const QString OpenWindow = QStringLiteral("placar.openWindow");
 
 // Com parâmetros (só pela API do Take; atalhos e gatilhos não mandam parâmetros):
 // pontos do time `team` ("home"/"away") no período atual (set, pênaltis) = `value`.

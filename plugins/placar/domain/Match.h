@@ -55,6 +55,11 @@ public:
     bool periodHasClock() const { return m_rules.hasClock && period().hasClock(); }
     bool allowsAddedTimeNow() const { return m_rules.allowsAddedTime && periodHasClock(); }
     bool isOver() const { return period().kind == PeriodKind::End; }
+    // O número que +1/−1 mexem agora: os pênaltis no período de pênaltis, senão os pontos (do set).
+    int pointsInPlay(Side side) const;
+    // O jogo já começou: algum ponto, set ou pênalti, depois do 1º período, com acréscimos ou
+    // com o relógio já andado. Mudar o esporte depois disso pede confirmação (a tela pergunta).
+    bool hasStarted(qint64 nowMs) const;
     const MatchClock &clock() const { return m_clock; }
     qint64 clockDisplayMs(qint64 nowMs) const;
     int addedMinutes() const { return m_added; }

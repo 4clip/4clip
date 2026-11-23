@@ -72,7 +72,7 @@ private slots:
         QCOMPARE(lastChange(f.host), QStringLiteral("reset"));
         QVERIFY(f.run(Actions::Undo));
         QCOMPARE(lastChange(f.host), QStringLiteral("undo"));
-        ScoreboardController controller(f.hub.get());
+        ScoreboardController controller(f.hub.get(), nullptr);
         QVERIFY(controller.setTeam(QStringLiteral("home"), QStringLiteral("Sede"), QStringLiteral("sde"), {}));
         QCOMPARE(lastChange(f.host), QStringLiteral("teams"));
         QCOMPARE(f.hub->match().team(Side::Home).shortName, QStringLiteral("SDE"));

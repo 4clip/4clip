@@ -2363,6 +2363,99 @@
     </message>
 </context>
 <context>
+    <name>ClockPanel</name>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="28"/>
+        <source>Pausar</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="28"/>
+        <source>Iniciar</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="49"/>
+        <source>Relógio: %1</source>
+        <translation>Clock: %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="60"/>
+        <source>+%1</source>
+        <translation>+%1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="81"/>
+        <source>Relógio correndo</source>
+        <translation>Clock running</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="81"/>
+        <source>Relógio parado</source>
+        <translation>Clock stopped</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="100"/>
+        <source>Ajustar o relógio</source>
+        <translation>Adjust the clock</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="104"/>
+        <source>−1 min</source>
+        <translation>−1 min</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="105"/>
+        <source>−1 s</source>
+        <translation>−1 s</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="106"/>
+        <source>+1 s</source>
+        <translation>+1 s</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="107"/>
+        <source>+1 min</source>
+        <translation>+1 min</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="126"/>
+        <source>Ajustar para</source>
+        <translation>Set to</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="127"/>
+        <source>Use minutos e segundos, como 32:10.</source>
+        <translation>Use minutes and seconds, like 32:10.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="138"/>
+        <source>Tempo do relógio, minutos e segundos</source>
+        <translation>Clock time, minutes and seconds</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="145"/>
+        <source>Aplicar</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="154"/>
+        <source>Acréscimos</source>
+        <translation>Added time</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="164"/>
+        <source>Acréscimos menos 1 minuto</source>
+        <translation>Added time minus 1 minute</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="180"/>
+        <source>Acréscimos mais 1 minuto</source>
+        <translation>Added time plus 1 minute</translation>
+    </message>
+</context>
+<context>
     <name>CloudBandwidthField</name>
     <message>
         <location filename="../qml/CloudBandwidthField.qml" line="13"/>
@@ -4934,6 +5027,34 @@
     </message>
 </context>
 <context>
+    <name>MatchActions</name>
+    <message>
+        <location filename="../plugins/placar/qml/MatchActions.qml" line="21"/>
+        <source>Desfazer</source>
+        <translation>Undo</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/MatchActions.qml" line="29"/>
+        <source>Zerar jogo…</source>
+        <translation>Reset game…</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/MatchActions.qml" line="38"/>
+        <source>Zerar o jogo?</source>
+        <translation>Reset the game?</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/MatchActions.qml" line="39"/>
+        <source>Os pontos voltam a 0 × 0 e o relógio ao começo. Os times continuam.</source>
+        <translation>The score goes back to 0 × 0 and the clock to the start. The teams stay.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/MatchActions.qml" line="40"/>
+        <source>Zerar</source>
+        <translation>Reset</translation>
+    </message>
+</context>
+<context>
     <name>MediaCopier</name>
     <message>
         <location filename="../src/presets/MediaCopier.cpp" line="40"/>
@@ -6354,6 +6475,29 @@
     </message>
 </context>
 <context>
+    <name>PeriodBar</name>
+    <message>
+        <location filename="../plugins/placar/qml/PeriodBar.qml" line="31"/>
+        <source>Período anterior</source>
+        <translation>Previous period</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/PeriodBar.qml" line="65"/>
+        <source>Próximo período</source>
+        <translation>Next period</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/PeriodBar.qml" line="73"/>
+        <source>Ir para</source>
+        <translation>Go to</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/PeriodBar.qml" line="82"/>
+        <source>Ir para o período</source>
+        <translation>Go to period</translation>
+    </message>
+</context>
+<context>
     <name>Placar</name>
     <message>
         <location filename="../plugins/placar/app/PeriodTexts.cpp" line="25"/>
@@ -6874,6 +7018,51 @@
         <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="160"/>
         <source>Acréscimos em minutos</source>
         <translation>Added time in minutes</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/ResumeNotice.cpp" line="39"/>
+        <source>Este jogo tem um placar mais novo salvo neste computador às %1: %2.</source>
+        <translation>This game has a newer score saved on this computer at %1: %2.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/ResumeNotice.cpp" line="41"/>
+        <source>Usar o mais novo</source>
+        <translation>Use the newer one</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/ResumeNotice.cpp" line="41"/>
+        <source>Manter o do preset</source>
+        <translation>Keep the preset&apos;s</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/ResumeNotice.cpp" line="48"/>
+        <source>O relógio estava correndo quando o placar foi salvo, às %1. Ele voltou parado.</source>
+        <translation>The clock was running when the score was saved, at %1. It came back stopped.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/ResumeNotice.cpp" line="50"/>
+        <source>Continuar de %1</source>
+        <translation>Continue from %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/ResumeNotice.cpp" line="51"/>
+        <source>Somar o tempo parado (+%1)</source>
+        <translation>Add the stopped time (+%1)</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/OnAirWatch.cpp" line="23"/>
+        <source>Fora do ar</source>
+        <translation>Off air</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/OnAirWatch.cpp" line="24"/>
+        <source>No ar: %1</source>
+        <translation>On air: %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="157"/>
+        <source>Abrir janela Placar</source>
+        <translation>Open Scoreboard window</translation>
     </message>
 </context>
 <context>
@@ -10054,6 +10243,148 @@
     </message>
 </context>
 <context>
+    <name>ScoreboardTab</name>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="38"/>
+        <source>Jogo</source>
+        <translation>Game</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="49"/>
+        <source>Casa</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="57"/>
+        <source>Visitante</source>
+        <translation>Away</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="66"/>
+        <source>Relógio</source>
+        <translation>Clock</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="76"/>
+        <source>Período</source>
+        <translation>Period</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="90"/>
+        <source>Times</source>
+        <translation>Teams</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="110"/>
+        <source>Esporte e tempo</source>
+        <translation>Sport and time</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="133"/>
+        <source>Só este input muda. Os outros inputs Placar continuam com o visual deles e o mesmo jogo.</source>
+        <translation>Only this input changes. The other Scoreboard inputs keep their own look and the same game.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="144"/>
+        <source>Abrir janela Placar</source>
+        <translation>Open Scoreboard window</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="150"/>
+        <source>Mudar o esporte zera o jogo. Continuar?</source>
+        <translation>Changing the sport resets the game. Continue?</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="151"/>
+        <source>Os pontos voltam a 0 × 0 e o relógio ao começo. Os times continuam.</source>
+        <translation>The score goes back to 0 × 0 and the clock to the start. The teams stay.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="152"/>
+        <source>Continuar</source>
+        <translation>Continue</translation>
+    </message>
+</context>
+<context>
+    <name>ScoreboardWindow</name>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindow.qml" line="18"/>
+        <source>Placar</source>
+        <translation>Scoreboard</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindow.qml" line="40"/>
+        <source>%1 · %2 × %3</source>
+        <translation>%1 · %2 × %3</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindow.qml" line="51"/>
+        <source>Nenhum placar neste preset. Adicione um input Placar em Adicionar input › Plugins.</source>
+        <translation>No scoreboard in this preset. Add a Scoreboard input in Add input › Plugins.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindow.qml" line="82"/>
+        <source>Casa</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindow.qml" line="98"/>
+        <source>Visitante</source>
+        <translation>Away</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindow.qml" line="126"/>
+        <source>Atalhos em Configurações › Atalhos: “Placar › Casa +1”, “Placar › Relógio: iniciar / pausar”…</source>
+        <translation>Shortcuts in Settings › Shortcuts: “Scoreboard › Home +1”, “Scoreboard › Clock: start / pause”…</translation>
+    </message>
+</context>
+<context>
+    <name>ScoreboardWindowCenter</name>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindowCenter.qml" line="18"/>
+        <source>Jogo encerrado. Mostre o input de tela cheia com o resultado.</source>
+        <translation>Game over. Show the full screen input with the result.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindowCenter.qml" line="20"/>
+        <source>Disputa de pênaltis: cada +1 conta um gol na disputa.</source>
+        <translation>Penalty shootout: each +1 counts a goal in the shootout.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindowCenter.qml" line="22"/>
+        <source>Sem relógio no vôlei. Use › para fechar o set: ele vai para quem tem mais pontos.</source>
+        <translation>No clock in volleyball. Use › to close the set: it goes to whoever has more points.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindowCenter.qml" line="23"/>
+        <source>Sem relógio neste período. Use › para seguir.</source>
+        <translation>No clock in this period. Use › to move on.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindowCenter.qml" line="39"/>
+        <source>Período</source>
+        <translation>Period</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindowCenter.qml" line="86"/>
+        <source>%1–%2</source>
+        <translation>%1–%2</translation>
+    </message>
+</context>
+<context>
+    <name>ScoreboardWindowHeader</name>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindowHeader.qml" line="27"/>
+        <source>Placar</source>
+        <translation>Scoreboard</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/ScoreboardWindowHeader.qml" line="67"/>
+        <source>Fechar janela Placar</source>
+        <translation>Close Scoreboard window</translation>
+    </message>
+</context>
+<context>
     <name>SequenceControls</name>
     <message>
         <location filename="../qml/SequenceControls.qml" line="59"/>
@@ -10731,6 +11062,69 @@
         <location filename="../src/core/SmartTabs.cpp" line="78"/>
         <source>Igreja</source>
         <translation>Church</translation>
+    </message>
+</context>
+<context>
+    <name>SportCompactFields</name>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="45"/>
+        <source>Esporte</source>
+        <translation>Sport</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="62"/>
+        <source>Duração de cada período</source>
+        <translation>Length of each period</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="73"/>
+        <source>Duração de cada período, em minutos</source>
+        <translation>Length of each period, in minutes</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="81"/>
+        <source>minutos</source>
+        <translation>minutes</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="92"/>
+        <source>Contagem</source>
+        <translation>Counting</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="98"/>
+        <source>Progressiva (0:00 para cima)</source>
+        <translation>Up (from 0:00)</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="99"/>
+        <source>Regressiva (até 0:00)</source>
+        <translation>Down (to 0:00)</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="110"/>
+        <source>Sets</source>
+        <translation>Sets</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="116"/>
+        <source>Melhor de 3 sets</source>
+        <translation>Best of 3 sets</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="117"/>
+        <source>Melhor de 5 sets</source>
+        <translation>Best of 5 sets</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="128"/>
+        <source>Quantos períodos</source>
+        <translation>How many periods</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="143"/>
+        <source>Mudar o esporte com o jogo começado zera o jogo (pede confirmação).</source>
+        <translation>Changing the sport after the game has started resets it (asks first).</translation>
     </message>
 </context>
 <context>
@@ -11949,6 +12343,62 @@
         <location filename="../plugins/placar/qml/TeamFields.qml" line="98"/>
         <source>Cor do time %1</source>
         <translation>Team color: %1</translation>
+    </message>
+</context>
+<context>
+    <name>TeamRow</name>
+    <message>
+        <location filename="../plugins/placar/qml/TeamRow.qml" line="53"/>
+        <source>Nome do time %1</source>
+        <translation>%1 team name</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/TeamRow.qml" line="64"/>
+        <source>Sigla</source>
+        <translation>Short name</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/TeamRow.qml" line="72"/>
+        <source>Sigla do time %1</source>
+        <translation>%1 team short name</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/TeamRow.qml" line="86"/>
+        <source>Cor do time %1</source>
+        <translation>%1 team color</translation>
+    </message>
+</context>
+<context>
+    <name>TeamScorePad</name>
+    <message>
+        <location filename="../plugins/placar/qml/TeamScorePad.qml" line="31"/>
+        <source>%1 mais 1 ponto</source>
+        <translation>%1 plus 1 point</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/TeamScorePad.qml" line="32"/>
+        <source>%1 mais %2 pontos</source>
+        <translation>%1 plus %2 points</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/TeamScorePad.qml" line="90"/>
+        <source>Pontos de %1: %2</source>
+        <translation>%1 points: %2</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/TeamScorePad.qml" line="95"/>
+        <source>Sets: %1</source>
+        <translation>Sets: %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/TeamScorePad.qml" line="96"/>
+        <source>Pênaltis: %1</source>
+        <translation>Penalties: %1</translation>
+    </message>
+    <message>
+        <location filename="../plugins/placar/qml/TeamScorePad.qml" line="115"/>
+        <source>%1 menos 1 ponto</source>
+        <translation>%1 minus 1 point</translation>
     </message>
 </context>
 <context>

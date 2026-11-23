@@ -3,6 +3,7 @@
 #include "ClockText.h"
 #include "ControllerMaps.h"
 #include "MatchHub.h"
+#include "OnAirWatch.h"
 #include "PlacarTexts.h"
 
 #include <QColor>
@@ -11,9 +12,10 @@
 
 namespace take::placar {
 
-ScoreboardController::ScoreboardController(MatchHub *hub, QObject *parent)
+ScoreboardController::ScoreboardController(MatchHub *hub, OnAirWatch *onAir, QObject *parent)
     : QObject(parent)
     , m_hub(hub)
+    , m_onAir(onAir)
 {
     Q_ASSERT(hub);
     connect(hub, &MatchHub::changed, this, [this] {
@@ -21,6 +23,11 @@ ScoreboardController::ScoreboardController(MatchHub *hub, QObject *parent)
         emit clockTextChanged();
     });
     connect(hub, &MatchHub::clockTicked, this, &ScoreboardController::clockTextChanged);
+    connect(hub, &MatchHub::resumeNoticeChanged, this, &ScoreboardController::resumeNoticeChanged);
+    if (onAir) {
+        connect(onAir, &OnAirWatch::changed, this, &ScoreboardController::onAirChanged);
+        connect(hub, &MatchHub::changed, onAir, &OnAirWatch::check); // inputs que entram e saem
+    }
 }
 
 bool ScoreboardController::hasMatch() const
@@ -40,12 +47,22 @@ QVariantMap ScoreboardController::setup() const
 
 QVariantMap ScoreboardController::home() const
 {
-    return hasMatch() ? ControllerMaps::team(m_hub->view(), Side::Home) : QVariantMap();
+    return teamMap(Side::Home);
 }
 
 QVariantMap ScoreboardController::away() const
 {
-    return hasMatch() ? ControllerMaps::team(m_hub->view(), Side::Away) : QVariantMap();
+    return teamMap(Side::Away);
+}
+
+// {name, short, color, points, sets, shootout, inPlay}: inPlay é o número que +1/−1 mexem agora.
+QVariantMap ScoreboardController::teamMap(Side side) const
+{
+    if (!hasMatch())
+        return {};
+    QVariantMap map = ControllerMaps::team(m_hub->view(), side);
+    map.insert(QStringLiteral("inPlay"), m_hub->match().pointsInPlay(side));
+    return map;
 }
 
 QVariantList ScoreboardController::pointButtons() const
@@ -56,6 +73,11 @@ QVariantList ScoreboardController::pointButtons() const
 QString ScoreboardController::periodLabel() const
 {
     return hasMatch() ? m_hub->view().periodLabel : QString();
+}
+
+QString ScoreboardController::periodKind() const
+{
+    return hasMatch() ? periodKindKey(m_hub->match().period().kind) : QString();
 }
 
 int ScoreboardController::periodIndex() const
@@ -98,6 +120,16 @@ QVariantList ScoreboardController::setScores() const
     return hasMatch() ? ControllerMaps::setScores(m_hub->match().setScores()) : QVariantList();
 }
 
+bool ScoreboardController::usesSets() const
+{
+    return hasMatch() && m_hub->match().rules().usesSets;
+}
+
+bool ScoreboardController::showsShootout() const
+{
+    return hasMatch() && m_hub->view().showsShootout;
+}
+
 bool ScoreboardController::canUndo() const
 {
     return hasMatch() && m_hub->canUndo();
@@ -111,6 +143,31 @@ QVariantList ScoreboardController::sportOptions() const
 QVariantList ScoreboardController::teamColors() const
 {
     return ControllerMaps::teamColors();
+}
+
+QVariantMap ScoreboardController::resumeNotice() const
+{
+    return m_hub ? m_hub->resumeNotice() : QVariantMap();
+}
+
+QString ScoreboardController::onAirText() const
+{
+    return m_onAir ? m_onAir->text() : PlacarTexts::translated(QT_TRANSLATE_NOOP("Placar", "Fora do ar"));
+}
+
+bool ScoreboardController::onAir() const
+{
+    return m_onAir && m_onAir->any();
+}
+
+void ScoreboardController::setWindowOpen(bool open)
+{
+    if (m_windowOpen == open)
+        return;
+    m_windowOpen = open;
+    if (m_onAir)
+        m_onAir->setActive(open);
+    emit windowOpenChanged();
 }
 
 bool ScoreboardController::addPoints(const QString &side, int delta)
@@ -182,6 +239,22 @@ bool ScoreboardController::setSetup(const QVariantMap &values)
     return m_hub && m_hub->edit([&](MatchEditor &editor) { return editor.changeSetup(chosen); });
 }
 
+bool ScoreboardController::matchStarted() const
+{
+    return hasMatch() && m_hub->match().hasStarted(m_hub->nowMs());
+}
+
+bool ScoreboardController::resolveResume(const QString &choice)
+{
+    if (!m_hub)
+        return false;
+    if (choice == QLatin1String("primary"))
+        return m_hub->resolveResume(MatchHub::ResumeChoice::Primary);
+    if (choice == QLatin1String("secondary"))
+        return m_hub->resolveResume(MatchHub::ResumeChoice::Secondary);
+    return false;
+}
+
 QVariantMap ScoreboardController::inputLook(int inputId) const
 {
     return m_hub && m_hub->contains(inputId) ? m_hub->lookOf(inputId).toMap() : QVariantMap();
@@ -227,6 +300,7 @@ void ScoreboardController::retranslate()
     emit languageChanged();
     emit matchChanged();
     emit clockTextChanged();
+    emit onAirChanged();
 }
 
 } // namespace take::placar
