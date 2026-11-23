@@ -12,7 +12,8 @@ namespace take::placar {
 // não traduz nada. Período em PeriodTexts.
 namespace PlacarTexts {
 
-QString translated(const char *text); // QCoreApplication::translate("Placar", text)
+// Traduz no contexto "Placar"; quem chama marca o texto com QT_TRANSLATE_NOOP("Placar", ...).
+QString translated(const char *text);
 
 QString sportName(Sport sport);  // "Futebol"
 QString sportHint(Sport sport);  // "2 × 45 min", sob o nome no formulário

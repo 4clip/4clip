@@ -99,7 +99,7 @@ private slots:
                                            return project;
                                        },
                                        [this](const Project &project) { inputs->setInputs(project.inputs); },
-                                       [](const QString &, const QString &) {}};
+                                       [](const QString &, const QString &) {}, {}};
         presets = std::make_unique<PresetsController>(PresetHistory(settings.get()), hooks);
         mediaFolder.clear();
         locator = std::make_unique<MissingMediaController>(

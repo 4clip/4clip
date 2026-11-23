@@ -95,7 +95,8 @@ ColumnLayout {
                 Layout.fillWidth: true
                 label: qsTr("Contagem")
 
-                RowLayout {
+                // Uma embaixo da outra: lado a lado, os rótulos longos eram cortados.
+                ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 6
 

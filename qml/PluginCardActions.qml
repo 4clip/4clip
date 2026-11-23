@@ -39,7 +39,8 @@ Item {
         anchors.bottom: parent.bottom
         anchors.margins: 6
         visible: controls.status.length > 0 || !controls.info.active
-        implicitWidth: statusText.implicitWidth + 12
+        // Nunca passa da largura do cartão: texto longo (o placar) é cortado no fim.
+        width: Math.min(statusText.implicitWidth + 12, controls.width - 12)
         implicitHeight: 20
         radius: 4
         color: Theme.videoOverlay
@@ -47,6 +48,8 @@ Item {
         Text {
             id: statusText
             anchors.centerIn: parent
+            width: Math.min(implicitWidth, parent.width - 12)
+            elide: Text.ElideRight
             text: controls.info.active ? controls.status : qsTr("Plugin desativado")
             color: Theme.videoText
             font.family: Theme.sans

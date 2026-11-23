@@ -45,7 +45,8 @@ private slots:
         current = makeDemoProject();
         onAir = false;
         PresetsController::Hooks hooks{[this] { return current; }, [this](const Project &project) { current = project; },
-                                       [this](const QString &name, const QString &) { current.name = name; }};
+                                       [this](const QString &name, const QString &) { current.name = name; },
+                                       {}};
         presets = std::make_unique<PresetsController>(PresetHistory(settings.get()), hooks);
         link = std::make_unique<PresetLinkController>(
             PresetLinkController::Parts{presets.get(), [this] { return onAir; }});

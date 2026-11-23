@@ -35,8 +35,10 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: 2
 
+            // fillWidth nos textos: sem ele a coluna não cresce e o rótulo fica colado no ‹.
             Text {
-                Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
                 visible: root.caption.length > 0
                 text: root.caption.toUpperCase()
                 color: Theme.textSecondary
@@ -46,7 +48,8 @@ ColumnLayout {
                 font.letterSpacing: 1.2
             }
             Text {
-                Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
                 text: root.controller.periodLabel
                 color: Theme.text
                 font.family: Theme.sans

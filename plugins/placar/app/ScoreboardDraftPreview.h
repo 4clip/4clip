@@ -3,6 +3,7 @@
 #include "FrameWriter.h"
 #include "InputBinding.h"
 #include "PluginTypes.h"
+#include "ScoreboardView.h"
 
 #include <QJsonObject>
 #include <QObject>

@@ -2381,6 +2381,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/qml/ClockPanel.qml" line="60"/>
+        <location filename="../plugins/placar/qml/ClockPanel.qml" line="170"/>
         <source>+%1</source>
         <translation>+%1</translation>
     </message>
@@ -2923,7 +2924,8 @@
 <context>
     <name>ColorSwatches</name>
     <message>
-        <location filename="../plugins/placar/qml/ColorSwatches.qml" line="7"/>
+        <location filename="../plugins/placar/qml/ColorSwatches.qml" line="60"/>
+        <location filename="../plugins/placar/qml/ColorSwatches.qml" line="72"/>
         <source>Outra cor</source>
         <translation>Other color</translation>
     </message>
@@ -6482,17 +6484,17 @@
         <translation>Previous period</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/PeriodBar.qml" line="65"/>
+        <location filename="../plugins/placar/qml/PeriodBar.qml" line="68"/>
         <source>Próximo período</source>
         <translation>Next period</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/PeriodBar.qml" line="73"/>
+        <location filename="../plugins/placar/qml/PeriodBar.qml" line="76"/>
         <source>Ir para</source>
         <translation>Go to</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/PeriodBar.qml" line="82"/>
+        <location filename="../plugins/placar/qml/PeriodBar.qml" line="85"/>
         <source>Ir para o período</source>
         <translation>Go to period</translation>
     </message>
@@ -6506,6 +6508,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/app/PeriodTexts.cpp" line="26"/>
+        <location filename="../plugins/placar/app/ScoreboardEvents.cpp" line="25"/>
         <source>2º tempo</source>
         <translation>2nd half</translation>
     </message>
@@ -6616,6 +6619,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/app/PeriodTexts.cpp" line="44"/>
+        <location filename="../plugins/placar/app/PeriodTexts.cpp" line="47"/>
         <source>PR2</source>
         <translation>OT2</translation>
     </message>
@@ -6656,6 +6660,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/app/PeriodTexts.cpp" line="70"/>
+        <location filename="../plugins/placar/app/PeriodTexts.cpp" line="72"/>
         <source>P%1</source>
         <translation>P%1</translation>
     </message>
@@ -6690,192 +6695,192 @@
         <translation>END</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="16"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="18"/>
         <source>Futebol</source>
         <translation>Football</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="17"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="19"/>
         <source>Futsal</source>
         <translation>Futsal</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="18"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="20"/>
         <source>Vôlei</source>
         <translation>Volleyball</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="19"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="21"/>
         <source>Basquete</source>
         <translation>Basketball</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="20"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="22"/>
         <source>Outro</source>
         <translation>Other</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="24"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="26"/>
         <source>Vermelho</source>
         <translation>Red</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="25"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="27"/>
         <source>Azul</source>
         <translation>Blue</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="26"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="28"/>
         <source>Verde</source>
         <translation>Green</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="27"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="29"/>
         <source>Amarelo</source>
         <translation>Yellow</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="28"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="30"/>
         <source>Laranja</source>
         <translation>Orange</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="29"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="31"/>
         <source>Roxo</source>
         <translation>Purple</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="30"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="32"/>
         <source>Grená</source>
         <translation>Maroon</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="31"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="33"/>
         <source>Celeste</source>
         <translation>Sky blue</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="32"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="34"/>
         <source>Rosa</source>
         <translation>Pink</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="33"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="35"/>
         <source>Preto</source>
         <translation>Black</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="34"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="36"/>
         <source>Branco</source>
         <translation>White</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="35"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="37"/>
         <source>Cinza</source>
         <translation>Gray</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="56"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="58"/>
         <source>1º tempo, intervalo, 2º tempo.</source>
         <translation>1st half, halftime, 2nd half.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="57"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="59"/>
         <source>4 quartos, com intervalo depois do 2º.</source>
         <translation>4 quarters, with halftime after the 2nd.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="59"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="61"/>
         <source>Melhor de 3 sets.</source>
         <translation>Best of 3 sets.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="60"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="62"/>
         <source>Melhor de 5 sets.</source>
         <translation>Best of 5 sets.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="62"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="64"/>
         <source>1 período.</source>
         <translation>1 period.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="63"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="65"/>
         <source>%1 períodos.</source>
         <translation>%1 periods.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="72"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="74"/>
         <source>Sem relógio. &quot;Próximo período&quot; dá o set a quem tem mais pontos.</source>
         <translation>No clock. &quot;Next period&quot; gives the set to whoever has more points.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="75"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="76"/>
         <source>O relógio do 2º tempo começa em %1:00, como na TV, e passa do fim com os acréscimos (+3). Prorrogação e pênaltis ficam em &quot;Ir para&quot;, no painel.</source>
         <translation>The 2nd half clock starts at %1:00, like on TV, and runs past the end with added time (+3). Extra time and penalties are under &quot;Go to&quot;, in the panel.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="78"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="79"/>
         <source>O relógio para sozinho em 0:00.</source>
         <translation>The clock stops by itself at 0:00.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="79"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="80"/>
         <source>O relógio conta para cima e passa do fim com os acréscimos.</source>
         <translation>The clock counts up and runs past the end with added time.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="81"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="82"/>
         <source>%1 Pontos de +1, +2 e +3. Prorrogação fica em &quot;Ir para&quot;.</source>
         <translation>%1 Points of +1, +2 and +3. Overtime is under &quot;Go to&quot;.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="85"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="86"/>
         <source>%1 Prorrogação e pênaltis ficam em &quot;Ir para&quot;, no painel.</source>
         <translation>%1 Extra time and penalties are under &quot;Go to&quot;, in the panel.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="139"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="127"/>
         <source>2 × %1 min</source>
         <translation>2 × %1 min</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="140"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="128"/>
         <source>4 × %1 min</source>
         <translation>4 × %1 min</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="141"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="129"/>
         <source>Sets</source>
         <translation>Sets</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="142"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="130"/>
         <source>Do seu jeito</source>
         <translation>Your way</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="159"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="147"/>
         <source>Casa</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="159"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="147"/>
         <source>CAS</source>
         <translation>HOM</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="161"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="149"/>
         <source>Visitante</source>
         <translation>Away</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="161"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="149"/>
         <source>VIS</source>
         <translation>AWY</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="196"/>
+        <location filename="../plugins/placar/app/PlacarTexts.cpp" line="202"/>
         <source>%1 · relógio parado</source>
         <translation>%1 · clock stopped</translation>
     </message>
@@ -6890,7 +6895,8 @@
         <translation>When the scoreboard&apos;s points, period or teams change.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="38"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="39"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="121"/>
         <source>Placar</source>
         <translation>Scoreboard</translation>
     </message>
@@ -6900,122 +6906,123 @@
         <translation>Scoreboard with teams, points, periods and a clock, for games and tournaments.</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="115"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="122"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="116"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="123"/>
         <source>Pontos, períodos e cronômetro do jogo</source>
         <translation>Points, periods and game clock</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="126"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="135"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="165"/>
         <source>Placar › %1</source>
         <translation>Scoreboard › %1</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="130"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="139"/>
         <source>Casa +1</source>
         <translation>Home +1</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="131"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="140"/>
         <source>Visitante +1</source>
         <translation>Away +1</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="132"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="141"/>
         <source>Casa −1</source>
         <translation>Home −1</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="133"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="142"/>
         <source>Visitante −1</source>
         <translation>Away −1</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="134"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="143"/>
         <source>Casa +2</source>
         <translation>Home +2</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="135"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="144"/>
         <source>Casa +3</source>
         <translation>Home +3</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="136"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="145"/>
         <source>Visitante +2</source>
         <translation>Away +2</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="137"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="146"/>
         <source>Visitante +3</source>
         <translation>Away +3</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="138"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="147"/>
         <source>Relógio: iniciar / pausar</source>
         <translation>Clock: start / pause</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="139"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="148"/>
         <source>Relógio: iniciar</source>
         <translation>Clock: start</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="140"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="149"/>
         <source>Relógio: pausar</source>
         <translation>Clock: pause</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="141"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="150"/>
         <source>Próximo período</source>
         <translation>Next period</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="142"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="151"/>
         <source>Período anterior</source>
         <translation>Previous period</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="143"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="152"/>
         <source>Acréscimos +1 min</source>
         <translation>Added time +1 min</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="144"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="153"/>
         <source>Acréscimos −1 min</source>
         <translation>Added time −1 min</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="145"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="154"/>
         <source>Desfazer a última mudança</source>
         <translation>Undo the last change</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="146"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="155"/>
         <source>Zerar o jogo</source>
         <translation>Reset the game</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="157"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="169"/>
         <source>Pontos do time</source>
         <translation>Team points</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="158"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="170"/>
         <source>Acertar o relógio</source>
         <translation>Set the clock</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="159"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="171"/>
         <source>Ir para o período</source>
         <translation>Go to period</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="160"/>
+        <location filename="../plugins/placar/app/PlacarPlugin.cpp" line="172"/>
         <source>Acréscimos em minutos</source>
         <translation>Added time in minutes</translation>
     </message>
@@ -7051,6 +7058,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/app/OnAirWatch.cpp" line="23"/>
+        <location filename="../plugins/placar/app/ScoreboardController.cpp" line="155"/>
         <source>Fora do ar</source>
         <translation>Off air</translation>
     </message>
@@ -7195,12 +7203,12 @@
 <context>
     <name>PluginCardActions</name>
     <message>
-        <location filename="../qml/PluginCardActions.qml" line="28"/>
+        <location filename="../qml/PluginCardActions.qml" line="29"/>
         <source>Buscar</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/PluginCardActions.qml" line="47"/>
+        <location filename="../qml/PluginCardActions.qml" line="53"/>
         <source>Plugin desativado</source>
         <translation>Plugin disabled</translation>
     </message>
@@ -8570,7 +8578,7 @@
         <location filename="../src/core/templates/ChurchTemplate.cpp" line="20"/>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="53"/>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="45"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="52"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="57"/>
         <location filename="../src/core/templates/WeddingTemplate.cpp" line="53"/>
         <source>Câmeras</source>
         <translation>Cameras</translation>
@@ -8724,7 +8732,7 @@
         <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
         <location filename="../src/core/templates/ChurchTemplate.cpp" line="58"/>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="37"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="41"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="46"/>
         <location filename="../src/core/templates/WeddingTemplate.cpp" line="45"/>
         <source>3 câmeras</source>
         <translation>3 cameras</translation>
@@ -8873,7 +8881,7 @@
     </message>
     <message>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="35"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="28"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="33"/>
         <source>Intervalo</source>
         <translation>Break</translation>
     </message>
@@ -8971,7 +8979,7 @@
     </message>
     <message>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="46"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="53"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="58"/>
         <source>Grafismos</source>
         <translation>Graphics</translation>
     </message>
@@ -8986,98 +8994,99 @@
         <translation>Guest Mic</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="21"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="26"/>
         <source>Câmera Principal</source>
         <translation>Main Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="22"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="27"/>
         <source>Câmera Detalhe</source>
         <translation>Close-up Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="23"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="28"/>
         <source>Câmera Banco</source>
         <translation>Bench Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="24"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="41"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="29"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="46"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="71"/>
         <source>Placar</source>
         <translation>Scoreboard</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="24"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="30"/>
         <source>CASA 0 × 0 VISITANTE</source>
         <translation>HOME 0 × 0 AWAY</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="24"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="30"/>
         <source>1º tempo</source>
         <translation>1st half</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="26"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="31"/>
         <source>Jogador</source>
         <translation>Player</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="27"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="32"/>
         <source>[NOME DO JOGADOR]</source>
         <translation>[PLAYER NAME]</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="27"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="32"/>
         <source>[Time · número]</source>
         <translation>[Team · number]</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="28"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="33"/>
         <source>INTERVALO</source>
         <translation>HALF TIME</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="28"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="33"/>
         <source>Voltamos já</source>
         <translation>Back soon</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="30"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="35"/>
         <source>Logo do campeonato</source>
         <translation>League logo</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="31"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="36"/>
         <source>Vinheta de replay</source>
         <translation>Replay bumper</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="39"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="44"/>
         <source>Evento esportivo</source>
         <translation>Sports event</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="40"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="45"/>
         <source>Câmera principal, detalhe e banco, placar pronto, replay ligado e 60 quadros por segundo.</source>
         <translation>Main, close-up and bench cameras, scoreboard ready, replay on and 60 frames per second.</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="41"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="46"/>
         <source>Replay</source>
         <translation>Replay</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="42"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="47"/>
         <source>1080p60</source>
         <translation>1080p60</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="55"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="60"/>
         <source>Narração</source>
         <translation>Commentary</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="56"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="61"/>
         <source>Som ambiente</source>
         <translation>Ambient sound</translation>
     </message>
@@ -10251,11 +10260,13 @@
     </message>
     <message>
         <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="49"/>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="96"/>
         <source>Casa</source>
         <translation>Home</translation>
     </message>
     <message>
         <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="57"/>
+        <location filename="../plugins/placar/qml/ScoreboardTab.qml" line="103"/>
         <source>Visitante</source>
         <translation>Away</translation>
     </message>
@@ -11068,6 +11079,7 @@
     <name>SportCompactFields</name>
     <message>
         <location filename="../plugins/placar/qml/SportCompactFields.qml" line="45"/>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="54"/>
         <source>Esporte</source>
         <translation>Sport</translation>
     </message>
@@ -11088,6 +11100,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/qml/SportCompactFields.qml" line="92"/>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="102"/>
         <source>Contagem</source>
         <translation>Counting</translation>
     </message>
@@ -11103,6 +11116,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/qml/SportCompactFields.qml" line="110"/>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="120"/>
         <source>Sets</source>
         <translation>Sets</translation>
     </message>
@@ -11118,6 +11132,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/qml/SportCompactFields.qml" line="128"/>
+        <location filename="../plugins/placar/qml/SportCompactFields.qml" line="135"/>
         <source>Quantos períodos</source>
         <translation>How many periods</translation>
     </message>
@@ -11131,6 +11146,7 @@
     <name>SportFields</name>
     <message>
         <location filename="../plugins/placar/qml/SportFields.qml" line="32"/>
+        <location filename="../plugins/placar/qml/SportFields.qml" line="38"/>
         <source>Esporte</source>
         <translation>Sport</translation>
     </message>
@@ -11160,32 +11176,32 @@
         <translation>Counting</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/SportFields.qml" line="104"/>
+        <location filename="../plugins/placar/qml/SportFields.qml" line="105"/>
         <source>Progressiva (0:00 para cima)</source>
         <translation>Up (from 0:00)</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/SportFields.qml" line="110"/>
+        <location filename="../plugins/placar/qml/SportFields.qml" line="111"/>
         <source>Regressiva (até 0:00)</source>
         <translation>Down (to 0:00)</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/SportFields.qml" line="125"/>
+        <location filename="../plugins/placar/qml/SportFields.qml" line="126"/>
         <source>Melhor de 3 sets</source>
         <translation>Best of 3 sets</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/SportFields.qml" line="131"/>
+        <location filename="../plugins/placar/qml/SportFields.qml" line="132"/>
         <source>Melhor de 5 sets</source>
         <translation>Best of 5 sets</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/SportFields.qml" line="140"/>
+        <location filename="../plugins/placar/qml/SportFields.qml" line="141"/>
         <source>Quantos períodos</source>
         <translation>How many periods</translation>
     </message>
     <message>
-        <location filename="../plugins/placar/qml/SportFields.qml" line="153"/>
+        <location filename="../plugins/placar/qml/SportFields.qml" line="154"/>
         <source>Quantos períodos: %1</source>
         <translation>How many periods: %1</translation>
     </message>
@@ -12364,6 +12380,7 @@
     </message>
     <message>
         <location filename="../plugins/placar/qml/TeamRow.qml" line="86"/>
+        <location filename="../plugins/placar/qml/TeamRow.qml" line="98"/>
         <source>Cor do time %1</source>
         <translation>%1 team color</translation>
     </message>
@@ -15097,7 +15114,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="125"/>
+        <location filename="../src/main.cpp" line="127"/>
         <source>A libobs não iniciou (%1). O Take abriu com o motor simulado.</source>
         <translation>libobs did not start (%1). Take opened with the simulated engine.</translation>
     </message>
@@ -15610,7 +15627,7 @@
 <context>
     <name>take::PluginRegistry</name>
     <message>
-        <location filename="../src/plugins/host/PluginRegistry.cpp" line="76"/>
+        <location filename="../src/plugins/host/PluginRegistry.cpp" line="62"/>
         <source>Feito para outra versão do Take (API %1).</source>
         <translation>Made for another version of Take (API %1).</translation>
     </message>
