@@ -1,0 +1,74 @@
+# Monta o pacote portátil do Take para Windows x64 a partir de um build Release (com ou sem a
+# libobs): <OutDir>/Take/ com o Take.exe e tudo de que ele precisa, e <OutDir>/Take-Windows-x64.zip.
+# Precisa do ambiente do MSVC (VCToolsRedistDir, para as DLLs do runtime do Visual C++).
+#   -BuildDir     pasta do build (onde está o Take.exe; take_bundle_libobs já pôs a libobs ali)
+#   -QtDir        pasta do kit do Qt (a que tem bin/windeployqt.exe)
+#   -VcpkgPrefix  pasta com bin/ do OpenSSL e do zlib (vcpkg installed/x64-windows)
+#   -OutDir       onde montar (padrão: dist)
+# Uso: pwsh tools/package-windows.ps1 -BuildDir build/windows-obs -QtDir C:/Qt/6.10.3/msvc2022_64 `
+#          -VcpkgPrefix C:/vcpkg/installed/x64-windows
+param(
+    [Parameter(Mandatory)] [string]$BuildDir,
+    [Parameter(Mandatory)] [string]$QtDir,
+    [Parameter(Mandatory)] [string]$VcpkgPrefix,
+    [string]$OutDir = 'dist'
+)
+$ErrorActionPreference = 'Stop'
+$Root = Resolve-Path (Join-Path $PSScriptRoot '..')
+$Stage = Join-Path $OutDir 'Take'
+$ZipName = 'Take-Windows-x64.zip'
+
+if (-not (Test-Path (Join-Path $BuildDir 'Take.exe'))) { throw "Take.exe não encontrado em $BuildDir" }
+if (Test-Path $Stage) { Remove-Item -Recurse -Force $Stage }
+New-Item -ItemType Directory -Force $Stage | Out-Null
+
+# O executável, os avisos de terceiros e a libobs (DLLs, auxiliares obs-*.exe, core/ e data/).
+Copy-Item (Join-Path $BuildDir 'Take.exe') $Stage
+foreach ($pattern in @('*.dll', 'obs-*.exe', 'THIRD-PARTY-NOTICES.txt')) {
+    Get-ChildItem -Path $BuildDir -Filter $pattern -File | Copy-Item -Destination $Stage
+}
+foreach ($dir in @('core', 'data')) {
+    $source = Join-Path $BuildDir $dir
+    if (Test-Path $source) { Copy-Item -Recurse $source (Join-Path $Stage $dir) }
+}
+
+# Qt: DLLs, plugins (plataforma, imagens, TLS, multimídia) e os módulos QML que a interface importa.
+$QmlDirs = @('qml', 'plugins') | ForEach-Object { '--qmldir'; (Join-Path $Root $_) }
+& (Join-Path $QtDir 'bin/windeployqt.exe') --release --no-compiler-runtime --no-system-d3d-compiler `
+    @QmlDirs (Join-Path $Stage 'Take.exe')
+if ($LASTEXITCODE) { throw 'windeployqt falhou' }
+
+# OpenSSL (assinatura dos pacotes de plugin) e zlib.
+Get-ChildItem -Path (Join-Path $VcpkgPrefix 'bin') -Filter '*.dll' | Copy-Item -Destination $Stage
+
+# Runtime do Visual C++ ao lado do exe (instalação local do app, permitida pela Microsoft): o
+# pacote abre sem instalar o vc_redist.
+$Crt = Get-ChildItem -Directory (Join-Path $env:VCToolsRedistDir 'x64') -Filter 'Microsoft.VC*.CRT' | Select-Object -First 1
+if (-not $Crt) { throw 'Runtime do Visual C++ não encontrado (rode no ambiente do MSVC)' }
+Get-ChildItem -Path $Crt.FullName -Filter '*.dll' | Copy-Item -Destination $Stage
+
+$Notices = Join-Path $Stage 'THIRD-PARTY-NOTICES.txt'
+if (Test-Path $Notices) {
+    @'
+
+
+== Runtime do Microsoft Visual C++ ==
+
+vcruntime140.dll, msvcp140.dll e as demais DLLs do Microsoft Visual C++ Redistributable
+(Microsoft Corporation), distribuídas junto do programa como permitem os termos do Visual Studio.
+'@ | Add-Content -Encoding utf8 $Notices
+} else {
+    Write-Warning 'Pacote sem THIRD-PARTY-NOTICES.txt'
+}
+
+$Zip = Join-Path $OutDir $ZipName
+if (Test-Path $Zip) { Remove-Item -Force $Zip }
+Push-Location $OutDir
+try {
+    & 7z a -tzip -mx=7 $ZipName 'Take' | Out-Null
+    if ($LASTEXITCODE) { throw '7z falhou' }
+} finally {
+    Pop-Location
+}
+$Size = [math]::Round((Get-Item $Zip).Length / 1MB, 1)
+Write-Host "Pronto: $Zip ($Size MB)"

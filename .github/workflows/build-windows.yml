@@ -1,5 +1,8 @@
 # Windows x64 (MSVC): compila o Take, roda os testes, monta Take-Windows-x64.zip com a libobs
 # dos binários oficiais do OBS Studio e faz um teste de fumaça do pacote. Ver docs/BUILD.md.
+#
+# Minutos do Actions são contados em dobro no Windows: um job só, com cache do Qt, do vcpkg, do
+# OBS e do compilador (sccache), e push novo cancela o run anterior da mesma branch.
 name: Windows
 
 on:
@@ -12,7 +15,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  QT_VERSION: '6.10.3' # o aqtinstall ainda não lê o repositório novo do Qt 6.11+
+  # O aqtinstall ainda não lê o repositório novo do Qt 6.11+; o Take pede 6.8 ou mais novo.
+  QT_VERSION: '6.10.3'
+  # A mesma versão do OBS usada no macOS (tools/fetch-libobs.sh).
   OBS_VERSION: '33.0.1'
   VCPKG_PACKAGES: 'openssl:x64-windows zlib:x64-windows'
   SCCACHE_GHA_ENABLED: 'true'
@@ -20,7 +25,7 @@ env:
 jobs:
   windows:
     runs-on: windows-2022
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
@@ -37,8 +42,10 @@ jobs:
           modules: qtpdf qtmultimedia qtwebsockets qthttpserver qtnetworkauth qtremoteobjects qtshadertools
           cache: true
 
+      # restore/save separados: o cache fica guardado mesmo quando um passo seguinte falha.
       - name: Cache do vcpkg (OpenSSL e zlib)
-        uses: actions/cache@v4
+        id: vcpkg-cache
+        uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/vcpkg-cache
           key: vcpkg-${{ runner.os }}-${{ env.VCPKG_PACKAGES }}-v1
@@ -53,10 +60,39 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           "TAKE_VCPKG_PREFIX=$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows" | Out-File $env:GITHUB_ENV -Append
 
+      - name: Guardar o cache do vcpkg
+        if: steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-cache
+          key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
+
+      - name: Cache da libobs (zip do OBS e cabeçalhos)
+        id: obs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            external/obs-windows
+            external/obs-studio-src
+          key: obs-windows-${{ env.OBS_VERSION }}-${{ hashFiles('tools/fetch-libobs-windows.ps1') }}
+
+      - name: libobs (binários oficiais do OBS e cabeçalhos)
+        shell: pwsh
+        run: tools/fetch-libobs-windows.ps1 -Version $env:OBS_VERSION
+
+      - name: Guardar o cache da libobs
+        if: steps.obs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            external/obs-windows
+            external/obs-studio-src
+          key: ${{ steps.obs-cache.outputs.cache-primary-key }}
+
       - name: sccache
         uses: mozilla-actions/sccache-action@v0.0.9
 
-      - name: Configurar (sem libobs, com testes)
+      - name: Configurar os testes (sem libobs)
         shell: pwsh
         run: >
           cmake -S . -B build/tests -G Ninja
@@ -66,7 +102,7 @@ jobs:
           -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
           -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=OFF
 
-      - name: Compilar (sem libobs)
+      - name: Compilar os testes
         run: cmake --build build/tests -- -k 0
 
       - name: Testes
@@ -74,3 +110,45 @@ jobs:
         run: |
           $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
           ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2
+
+      # Roda mesmo com falha nos testes: um run mostra os erros dos dois builds.
+      - name: Configurar o pacote (com libobs)
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: >
+          cmake -S . -B build/package -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR;$env:TAKE_VCPKG_PREFIX"
+          -DOPENSSL_ROOT_DIR="$env:TAKE_VCPKG_PREFIX"
+          -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+          -DTAKE_BUILD_TESTS=OFF -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF
+
+      - name: Compilar o Take.exe
+        if: ${{ !cancelled() }}
+        run: cmake --build build/package --target take
+
+      - name: Montar Take-Windows-x64.zip
+        shell: pwsh
+        run: tools/package-windows.ps1 -BuildDir build/package -QtDir $env:QT_ROOT_DIR -VcpkgPrefix $env:TAKE_VCPKG_PREFIX -OutDir dist
+
+      - name: Teste de fumaça do pacote
+        shell: pwsh
+        run: tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip -WorkDir smoke
+
+      - name: Capturas do teste de fumaça
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Take-Windows-smoke
+          path: |
+            smoke/*.png
+            smoke/*.log
+          if-no-files-found: ignore
+
+      - name: Guardar o pacote
+        uses: actions/upload-artifact@v4
+        with:
+          name: Take-Windows-x64
+          path: dist/Take-Windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0

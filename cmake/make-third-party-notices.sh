@@ -3,7 +3,8 @@
 # sem baixar nada. Chamado por take_add_third_party_notices (cmake/ThirdPartyNotices.cmake).
 #   $1  arquivo de saída                     $2  resources/licenses (textos fixos versionados)
 #   $3  versão do Take                       $4  ON quando o pacote leva a libobs
-#   $5  ON quando leva a fonte de navegador  $6  OBS.app de origem (vazio sem libobs)
+#   $5  ON quando leva a fonte de navegador  $6  OBS de origem (vazio sem libobs): o OBS.app no
+#       macOS; no Windows, a pasta do zip do OBS (TAKE_OBS_WINDOWS, com take-obs-version.txt)
 #   $7  pasta dos SBOMs do Qt (share/qt/sbom; vazia se não achou)
 #   $8… um argumento por repositório do Qt que vai no pacote, "repo:Módulo Módulo…"
 #       (TAKE_QT_NOTICE_MODULES no CMakeLists.txt, ao lado dos find_package do Qt)
@@ -37,6 +38,31 @@ license_text() {
 
 plist_version() {
     plutil -extract CFBundleShortVersionString raw "$1" 2>/dev/null || echo "?"
+}
+
+# Versão do OBS de origem: Info.plist do OBS.app, ou o take-obs-version.txt que
+# tools/fetch-libobs-windows.ps1 grava na pasta do zip do Windows.
+obs_version() {
+    if [ -f "$obs_app/Contents/Info.plist" ]; then
+        plist_version "$obs_app/Contents/Info.plist"
+    else
+        cat "$obs_app/take-obs-version.txt" 2>/dev/null || echo "?"
+    fi
+}
+
+# libavcodec do OBS de origem (dylib no OBS.app; avcodec-NN.dll no zip do Windows).
+obs_avcodec() {
+    for lib in "$obs_app/Contents/Frameworks/libavcodec.dylib" "$obs_app"/bin/64bit/avcodec-*.dll; do
+        if [ -f "$lib" ]; then
+            echo "$lib"
+            return 0
+        fi
+    done
+}
+
+# Trechos de texto de um binário (o `strings` não existe no Git Bash do Windows).
+printable_strings() {
+    LC_ALL=C tr -c '[:print:]' '\n' < "$1" 2>/dev/null
 }
 
 header() {
@@ -126,7 +152,7 @@ meu_hinario() {
 libobs() {
     section "libobs (OBS Studio)"
     cat <<EOF
-libobs e plugins do OBS Studio $(plist_version "$obs_app/Contents/Info.plist") (Hugh Bailey e colaboradores do OBS
+libobs e plugins do OBS Studio $(obs_version) (Hugh Bailey e colaboradores do OBS
 Project), sob a GNU GPL v2 ou posterior.
 EOF
 }
@@ -134,8 +160,11 @@ EOF
 # Uma linha por biblioteca; as do FFmpeg saem da linha de configuração gravada no libavcodec.
 libobs_libraries() {
     section "Bibliotecas que acompanham a libobs"
-    avcodec="$obs_app/Contents/Frameworks/libavcodec.dylib"
-    config=$(strings "$avcodec" 2>/dev/null | grep -m1 -e '--enable-shared' || true)
+    avcodec=$(obs_avcodec)
+    config=""
+    if [ -n "$avcodec" ]; then
+        config=$(printable_strings "$avcodec" | grep -m1 -e '--enable-shared' || true)
+    fi
     echo "- FFmpeg (libavcodec, libavdevice, libavfilter, libavformat, libavutil, libswresample,"
     echo "  libswscale; colaboradores do FFmpeg): $(ffmpeg_license "$config")"
     for lib in $(printf '%s\n' "$config" | grep -o -e '--enable-lib[a-z0-9]*' | sed 's/--enable-//' | sort -u); do
@@ -177,7 +206,7 @@ known_license() {
 obs_browser() {
     section "obs-browser"
     cat <<EOF
-Plugin obs-browser do OBS Studio $(plist_version "$obs_app/Contents/Info.plist") (colaboradores do OBS Project), sob a
+Plugin obs-browser do OBS Studio $(obs_version) (colaboradores do OBS Project), sob a
 GNU GPL v2 ou posterior. Ele liga o Chromium Embedded Framework abaixo.
 EOF
 }

@@ -1,7 +1,8 @@
 #include "ObsEngine.h"
 
 #include "Logging.h"
-#include "MacDevices.h"
+#include "ObsPlatform.h"
+#include "PlatformDevices.h"
 #include "ObsDeviceGate.h"
 #include "ObsEngineParts.h"
 #include "ObsMediaMonitor.h"
@@ -76,7 +77,7 @@ ObsEngine::~ObsEngine()
 bool ObsEngine::initialize(const Options &options, QString *error)
 {
     m_obs->runtime.setAudioSampleRate(options.audioSampleRate);
-    if (!m_obs->runtime.start(ObsRuntime::Paths::fromBundle(), m_format, error))
+    if (!m_obs->runtime.start(ObsPlatform::installedPaths(), m_format, error))
         return false;
     createNdiRuntime(options.ndiLibraries);
 
@@ -282,12 +283,12 @@ void ObsEngine::removeInput(InputId input)
 
 QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
 {
-    return MacDevices::forKind(kind);
+    return PlatformDevices::forKind(kind);
 }
 
 QStringList ObsEngine::cameraResolutions(const QString &device) const
 {
-    return MacDevices::cameraResolutions(device);
+    return PlatformDevices::cameraResolutions(device);
 }
 
 void ObsEngine::setInputImage(InputId input, const ImageAdjust &image)

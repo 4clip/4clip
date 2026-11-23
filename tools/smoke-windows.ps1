@@ -1,0 +1,62 @@
+# Teste de fumaça do pacote do Windows: descompacta o Take-Windows-x64.zip numa pasta limpa e abre
+# o Take.exe sem tela (QT_QPA_PLATFORM=offscreen), sem câmera nem microfone (TAKE_NO_DEVICES), e
+# com a captura da janela (TAKE_SCREENSHOT), que fecha o app sozinha. Duas vezes:
+#   1. motor simulado (TAKE_ENGINE=simulated): a interface abre só com o que está no zip;
+#   2. motor padrão: com a libobs, o log tem de dizer que ela iniciou ("libobs ... iniciada").
+# Sem placa de vídeo (runner do CI), o Direct3D 11 usa o WARP, o renderizador de software do Windows.
+#   -Zip      o pacote                -WorkDir  pasta de trabalho (apagada antes)
+#   -NoLibobs pula a exigência do passo 2 (pacote montado sem a libobs)
+param(
+    [Parameter(Mandatory)] [string]$Zip,
+    [Parameter(Mandatory)] [string]$WorkDir,
+    [switch]$NoLibobs
+)
+$ErrorActionPreference = 'Stop'
+$TimeoutSeconds = 180
+
+if (Test-Path $WorkDir) { Remove-Item -Recurse -Force $WorkDir }
+New-Item -ItemType Directory -Force $WorkDir | Out-Null
+$WorkDir = (Resolve-Path $WorkDir).Path
+Expand-Archive -Path $Zip -DestinationPath $WorkDir
+$Exe = Join-Path $WorkDir 'Take/Take.exe'
+if (-not (Test-Path $Exe)) { throw "Take.exe não está em Take/ dentro do zip" }
+
+function Invoke-Take([string]$Name, [hashtable]$Environment) {
+    $png = Join-Path $WorkDir "$Name.png"
+    $log = Join-Path $WorkDir "$Name.log"
+    $env:QT_QPA_PLATFORM = 'offscreen'
+    $env:TAKE_NO_DEVICES = '1'
+    $env:TAKE_SCREENSHOT = $png
+    $env:TAKE_SCREENSHOT_DELAY_MS = '4000'
+    # Logs do Qt no stderr (um app de janela do Windows escreveria só no depurador).
+    $env:QT_FORCE_STDERR_LOGGING = '1'
+    # Configurações e presets numa pasta só deste teste.
+    $env:APPDATA = Join-Path $WorkDir "$Name-appdata"
+    $env:LOCALAPPDATA = Join-Path $WorkDir "$Name-localappdata"
+    Remove-Item Env:TAKE_ENGINE -ErrorAction SilentlyContinue
+    foreach ($key in $Environment.Keys) { Set-Item "Env:$key" $Environment[$key] }
+
+    $process = Start-Process -FilePath $Exe -PassThru -NoNewWindow `
+        -RedirectStandardError $log -RedirectStandardOutput (Join-Path $WorkDir "$Name.out")
+    if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
+        $process.Kill()
+        Get-Content $log -ErrorAction SilentlyContinue | Select-Object -Last 80
+        throw "$Name`: o Take não fechou em $TimeoutSeconds s"
+    }
+    Get-Content $log -ErrorAction SilentlyContinue | Select-Object -Last 80
+    if ($process.ExitCode -ne 0) { throw "$Name`: o Take saiu com o código $($process.ExitCode)" }
+    if (-not (Test-Path $png) -or (Get-Item $png).Length -eq 0) { throw "$Name`: captura $png não foi gravada" }
+    Write-Host "$Name`: ok, captura em $png"
+    return Get-Content -Raw $log
+}
+
+Invoke-Take 'simulado' @{ TAKE_ENGINE = 'simulated' } | Out-Null
+
+$log = Invoke-Take 'libobs' @{}
+if ($log -match 'libobs \S+ iniciada') {
+    Write-Host 'libobs: iniciou no pacote.'
+} elseif ($NoLibobs) {
+    Write-Host 'libobs: pacote sem a libobs (motor simulado).'
+} else {
+    throw 'libobs: o log não diz que a libobs iniciou (veja libobs.log acima)'
+}

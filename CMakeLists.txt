@@ -1247,14 +1247,25 @@ add_subdirectory(plugins/exemplo-externo)
 # takeobs: motor real sobre a libobs (opcional). Os testes não dependem dele.
 # ---------------------------------------------------------------------------
 if(TAKE_WITH_LIBOBS)
-    enable_language(OBJCXX)
-    set(CMAKE_OBJCXX_STANDARD 20)
-    set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+    if(APPLE)
+        enable_language(OBJCXX)
+        set(CMAKE_OBJCXX_STANDARD 20)
+        set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+    endif()
     include(cmake/Libobs.cmake)
     take_find_libobs()
 
+    # O que muda por sistema (src/obs/ObsPlatform.h, PlatformDevices.h): uma implementação cada.
+    if(WIN32)
+        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp)
+        set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
+    else()
+        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp)
+        set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupport.mm)
+    endif()
+
     set(TAKE_OBS_SOURCES
-        src/obs/MacDevices.cpp
+        ${TAKE_OBS_PLATFORM_SOURCES}
         src/obs/ObsAudioFilters.cpp
         src/obs/ObsAudioIsoFile.cpp
         src/obs/ObsAudioIsoSet.cpp
@@ -1327,9 +1338,11 @@ if(TAKE_WITH_LIBOBS)
     )
     add_library(takeobs STATIC
         ${TAKE_OBS_SOURCES}
+        ${TAKE_OBS_PLATFORM_EXTRA}
         src/obs/CefAppSupport.h
-        src/obs/CefAppSupport.mm
-        src/obs/MacDevices.h
+        src/obs/PlatformDevices.h
+        src/obs/ObsPlatform.h
+        src/obs/ObsPlatformNames.h
         src/obs/ObsAudioFilters.h
         src/obs/ObsAudioIsoFile.h
         src/obs/ObsAudioIsoSet.h

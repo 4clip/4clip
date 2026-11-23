@@ -1,6 +1,7 @@
 #include "ObsAudioMixer.h"
 
 #include "Logging.h"
+#include "ObsPlatformNames.h"
 
 #include <QStringList>
 
@@ -202,7 +203,7 @@ std::unique_ptr<ObsAudioMixer::Strip> ObsAudioMixer::createStrip(int index, cons
 {
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_string(settings, "device_id", channel.device.toUtf8().constData());
-    OBSSourceAutoRelease source = obs_source_create_private("coreaudio_input_capture",
+    OBSSourceAutoRelease source = obs_source_create_private(ObsPlatformNames::AudioInput,
                                                             channel.name.toUtf8().constData(), settings);
     if (!source) {
         qCWarning(lcEngine) << "Canal de áudio sem fonte:" << channel.name << channel.device;

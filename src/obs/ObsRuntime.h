@@ -13,12 +13,11 @@ class ObsRuntime
 public:
     struct Paths
     {
-        QString frameworks;   // onde estão libobs.framework e libobs-opengl.dylib
-        QString plugins;      // onde estão os .plugin
+        QString libraries;    // a libobs e o módulo gráfico (Contents/Frameworks; a pasta do Take.exe)
+        QString plugins;      // os plugins da libobs (Contents/PlugIns; core/)
+        QString data;         // dados da libobs fora dela (vazio no macOS; data/ no Windows)
         QString moduleConfig; // configurações gravadas pelos plugins
-
-        // Layout dentro do Take.app (Contents/Frameworks e Contents/PlugIns).
-        static Paths fromBundle();
+        // O layout de cada sistema: ObsPlatform::installedPaths().
     };
 
     ObsRuntime() = default;

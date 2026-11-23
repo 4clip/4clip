@@ -11,7 +11,7 @@
 namespace take {
 
 // Encoders da libobs usados por gravação, MultiCorder e replay: escolhe o id (de preferência o
-// de hardware da Apple, VideoToolbox) e cria com as mesmas configurações em todos.
+// de hardware do sistema, ObsPlatformNames::HardwareMarks) e cria com as mesmas configurações em todos.
 namespace ObsEncoders {
 
 // Id do encoder de vídeo do codec pedido; vazio se a libobs não tem nenhum.

@@ -1,32 +1,56 @@
 # Integração com a libobs.
 #
-# Desenvolvimento (hoje): binários do OBS.app oficial + cabeçalhos do código-fonte na
-# mesma versão, os dois em external/ (veja tools/fetch-libobs.sh).
-#   TAKE_OBS_APP     caminho do OBS.app            (padrão: external/obs/OBS.app)
-#   TAKE_OBS_SOURCE  caminho do código obs-studio  (padrão: external/obs-studio-src)
+# Binários oficiais do OBS Studio + cabeçalhos do código-fonte na mesma versão, em external/:
+#   macOS:   tools/fetch-libobs.sh            (OBS.app)
+#   Windows: tools/fetch-libobs-windows.ps1   (zip do OBS; a import library obs.lib sai do obs.dll)
+#   TAKE_OBS_APP      caminho do OBS.app                 (padrão: external/obs/OBS.app)
+#   TAKE_OBS_WINDOWS  pasta do zip do OBS para Windows   (padrão: external/obs-windows)
+#   TAKE_OBS_SOURCE   caminho do código obs-studio       (padrão: external/obs-studio-src)
 #
 # Distribuição (etapa futura): compilar a libobs nós mesmos e apontar estas variáveis
 # para o resultado; o resto do build não muda.
 
 set(TAKE_OBS_APP "${PROJECT_SOURCE_DIR}/external/obs/OBS.app" CACHE PATH "OBS.app com libobs.framework e plugins")
+set(TAKE_OBS_WINDOWS "${PROJECT_SOURCE_DIR}/external/obs-windows" CACHE PATH "Zip do OBS Studio para Windows x64, extraído")
 set(TAKE_OBS_SOURCE "${PROJECT_SOURCE_DIR}/external/obs-studio-src" CACHE PATH "Código-fonte do obs-studio (cabeçalhos)")
 
-# Plugins copiados para todo pacote com libobs (take_bundle_libobs). Lista explícita: plugins
-# do OBS com interface Qt própria (frontend-tools, painéis decklink) ficam de fora.
-set(TAKE_OBS_PLUGINS
-    coreaudio-encoder
-    image-source
-    mac-avcapture
-    mac-capture
-    mac-videotoolbox
-    obs-ffmpeg
-    obs-filters
-    obs-outputs
-    obs-transitions
-    obs-x264
-    rtmp-services
-    text-freetype2
-)
+# Plugins copiados para todo pacote com libobs (take_bundle_libobs), por sistema. Lista
+# explícita: plugins do OBS com interface Qt própria (frontend-tools, painéis decklink) ficam de
+# fora. Os nomes dos tipos de fonte e de encoder de cada sistema ficam em src/obs/ObsPlatformNames.h.
+if(WIN32)
+    # obs-nvenc, obs-qsv11 e o AMF (dentro do obs-ffmpeg) só registram encoders quando a placa
+    # existe (cada um roda o seu obs-*-test.exe).
+    set(TAKE_OBS_PLUGINS
+        image-source
+        obs-ffmpeg
+        obs-filters
+        obs-nvenc
+        obs-outputs
+        obs-qsv11
+        obs-transitions
+        obs-x264
+        rtmp-services
+        text-freetype2
+        win-capture
+        win-dshow
+        win-wasapi
+    )
+else()
+    set(TAKE_OBS_PLUGINS
+        coreaudio-encoder
+        image-source
+        mac-avcapture
+        mac-capture
+        mac-videotoolbox
+        obs-ffmpeg
+        obs-filters
+        obs-outputs
+        obs-transitions
+        obs-x264
+        rtmp-services
+        text-freetype2
+    )
+endif()
 
 # Fonte de navegador (TAKE_WITH_BROWSER): fora da lista acima, porque depende do CEF e do
 # obs-frontend-api.dylib, que só take_bundle_obs_browser copia (num pacote sem eles o plugin
@@ -37,12 +61,21 @@ set(TAKE_OBS_PLUGINS
 # pacote (os testes obs sem navegador).
 set(TAKE_OBS_BROWSER_PLUGIN obs-browser)
 
-# Programas auxiliares que a libobs procura ao lado do executável (Contents/MacOS).
-# obs-ffmpeg-mux: processo separado que grava o arquivo (ffmpeg_muxer). Sem ele, gravar falha
-# com "Não foi possível iniciar o processo auxiliar de gravação".
-set(TAKE_OBS_HELPERS
-    obs-ffmpeg-mux
-)
+# Programas auxiliares que a libobs procura ao lado do executável (Contents/MacOS; no Windows,
+# a pasta do Take.exe). obs-ffmpeg-mux: processo separado que grava o arquivo (ffmpeg_muxer). Sem
+# ele, gravar falha com "Não foi possível iniciar o processo auxiliar de gravação". No Windows,
+# os obs-*-test.exe dizem se a placa tem NVENC, Quick Sync ou AMF.
+if(WIN32)
+    set(TAKE_OBS_HELPERS obs-ffmpeg-mux obs-amf-test obs-nvenc-test obs-qsv-test)
+else()
+    set(TAKE_OBS_HELPERS obs-ffmpeg-mux)
+endif()
+
+# Windows: DLLs de bin/64bit do zip do OBS que NÃO vão para o pacote (o resto vai: obs.dll, o
+# módulo gráfico, FFmpeg, x264, SRT, RIST, curl...). O Qt do OBS fica de fora: o Take leva o dele
+# e nenhum plugin da lista acima usa Qt.
+set(TAKE_OBS_WINDOWS_EXCLUDED_DLLS
+    "Qt6*.dll" obs-frontend-api.dll obs-scripting.dll lua51.dll datachannel.dll)
 
 # Bibliotecas de que libobs e os plugins acima dependem (ficam em Contents/Frameworks).
 set(TAKE_OBS_DYLIBS
@@ -56,8 +89,12 @@ set(TAKE_OBS_DYLIBS
 )
 
 function(take_find_libobs)
+    if(WIN32)
+        take_find_libobs_windows()
+        return()
+    endif()
     if(NOT APPLE)
-        message(FATAL_ERROR "TAKE_WITH_LIBOBS: por enquanto só macOS. Windows entra quando compilarmos a libobs.")
+        message(FATAL_ERROR "TAKE_WITH_LIBOBS: por enquanto só macOS e Windows.")
     endif()
 
     set(framework "${TAKE_OBS_APP}/Contents/Frameworks/libobs.framework")
@@ -91,9 +128,51 @@ function(take_find_libobs)
     set_property(TARGET OBS::libobs PROPERTY INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${headers};${generated};${TAKE_SIMDE_INCLUDE_DIR}")
 endfunction()
 
-# Copia libobs, dependências e plugins permitidos para dentro do .app, no mesmo
-# layout do OBS.app: Contents/Frameworks e Contents/PlugIns.
+# Windows: obs.dll e a import library gerada por tools/fetch-libobs-windows.ps1.
+function(take_find_libobs_windows)
+    set(bin "${TAKE_OBS_WINDOWS}/bin/64bit")
+    set(implib "${TAKE_OBS_WINDOWS}/lib/obs.lib")
+    set(headers "${TAKE_OBS_SOURCE}/libobs")
+    if(NOT EXISTS "${bin}/obs.dll" OR NOT EXISTS "${implib}" OR NOT EXISTS "${headers}/obs.h")
+        message(FATAL_ERROR
+            "libobs não encontrada.\n"
+            "  esperado: ${bin}/obs.dll\n"
+            "            ${implib}\n"
+            "            ${headers}/obs.h\n"
+            "Rode tools/fetch-libobs-windows.ps1 ou ajuste TAKE_OBS_WINDOWS / TAKE_OBS_SOURCE.")
+    endif()
+
+    set(OBS_RELEASE_CANDIDATE 0)
+    set(OBS_BETA 0)
+    set(generated "${CMAKE_BINARY_DIR}/generated/libobs")
+    configure_file("${headers}/obsconfig.h.in" "${generated}/obsconfig.h")
+
+    add_library(OBS::libobs SHARED IMPORTED GLOBAL)
+    set_target_properties(OBS::libobs PROPERTIES
+        IMPORTED_LOCATION "${bin}/obs.dll"
+        IMPORTED_IMPLIB "${implib}"
+        INTERFACE_INCLUDE_DIRECTORIES "${headers};${generated}"
+    )
+    set_property(TARGET OBS::libobs PROPERTY INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${headers};${generated}")
+endfunction()
+
+# Copia libobs, dependências e plugins permitidos para junto do executável: no macOS dentro do
+# .app, no mesmo layout do OBS.app (Contents/Frameworks e Contents/PlugIns); no Windows ao lado do
+# .exe, no layout do zip do OBS (DLLs na pasta do exe, core/<plugin>/ e data/libobs/).
 function(take_bundle_libobs target)
+    if(WIN32)
+        # Listas com "|": o ";" não atravessa os argumentos do comando.
+        list(JOIN TAKE_OBS_PLUGINS "|" plugins)
+        list(JOIN TAKE_OBS_HELPERS "|" helpers)
+        list(JOIN TAKE_OBS_WINDOWS_EXCLUDED_DLLS "|" excluded)
+        add_custom_command(TARGET ${target} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} "-DOBS=${TAKE_OBS_WINDOWS}" "-DDEST=$<TARGET_FILE_DIR:${target}>"
+                    "-DPLUGINS=${plugins}" "-DHELPERS=${helpers}" "-DEXCLUDED=${excluded}"
+                    -P "${PROJECT_SOURCE_DIR}/cmake/bundle-obs-windows.cmake"
+            COMMENT "Copiando libobs e plugins para junto de ${target}.exe"
+            VERBATIM)
+        return()
+    endif()
     set(contents "$<TARGET_BUNDLE_CONTENT_DIR:${target}>")
     set(source_frameworks "${TAKE_OBS_APP}/Contents/Frameworks")
     set(source_plugins "${TAKE_OBS_APP}/Contents/PlugIns")
@@ -127,6 +206,10 @@ endfunction()
 # um build anterior com ON deixou: o input Navegador vira placeholder e os plugins voltam aos
 # quadros desenhados.
 function(take_bundle_obs_browser target)
+    if(WIN32)
+        # Windows: a fonte de navegador (CEF em core/obs-browser) ainda não vai no pacote.
+        return()
+    endif()
     set(contents "$<TARGET_BUNDLE_CONTENT_DIR:${target}>")
     set(stamps "${CMAKE_CURRENT_BINARY_DIR}/obs-browser-stamps/${target}")
     if(NOT TAKE_WITH_BROWSER)
