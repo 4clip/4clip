@@ -30,8 +30,9 @@ struct PresetSaveTarget
 };
 
 // Presets (.take): salvar, abrir, recentes, modelos, abrir ao iniciar e salvamento
-// automático. Não conhece modelos nem motor: recebe três funções do App para ler o
-// projeto atual, abrir um projeto e trocar o nome dele (sem recarregar o motor).
+// automático. Não conhece modelos nem motor: recebe funções do App para ler o projeto
+// atual, abrir um projeto, trocar o nome dele (sem recarregar o motor) e saber se um plugin
+// está ativo (as vagas de plugin dos modelos).
 class PresetsController : public QObject
 {
     Q_OBJECT
@@ -65,6 +66,9 @@ public:
         std::function<Project()> snapshot;
         std::function<void(const Project &)> open;
         std::function<void(const QString &name, const QString &description)> rename;
+        // O plugin está ativo? Decide as vagas de plugin dos modelos (TemplatePluginSlots).
+        // Vazio: nenhum plugin, o modelo abre só com os substitutos do core.
+        std::function<bool(const QString &pluginId)> pluginActive;
     };
 
     PresetsController(PresetHistory history, Hooks hooks, QObject *parent = nullptr);

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Janela Placar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:disabled{cursor:default;filter:none;opacity:0.45}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div role="dialog" aria-label="Placar" style="position: relative; width: 1120px; height: 700px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="height: 56px; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 20px; border-bottom: 1px solid #23262E; box-sizing: border-box">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #17233D; color: #8AB4FF; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM12 6v12M7 10v4M16 10h2v4h-2z"></path></svg>
+    </span>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <strong style="font-size: 16px; font-weight: 600">Placar</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Futebol · {{home.name}} × {{away.name}}</span>
+    </div>
+    <span style="flex: 1 1 auto"></span>
+    <span style="height: 24px; padding: 0 8px; border-radius: 5px; background: #C8261B; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; display: flex; align-items: center; gap: 6px">
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #FFFFFF"></span>NO AR: OVERLAY 1
+    </span>
+    <a href="Main.dc.html" aria-label="Fechar janela Placar" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 330px minmax(0, 1fr) 330px; gap: 16px; padding: 16px; box-sizing: border-box">
+
+    <sc-for list="{{sides}}" as="t" hint-placeholder-count="2">
+      <section aria-label="{{t.aria}}" style="order: {{t.order}}; display: flex; flex-direction: column; border-radius: 12px; background: #1A1D23; border: 1px solid #262A33; overflow: hidden">
+        <span aria-hidden="true" style="height: 8px; background: {{t.color}}"></span>
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">{{t.side}}</span>
+          <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 600">{{t.short}}</span>
+          <span style="font-size: 12.5px; color: #C9CDD4; text-align: center">{{t.name}}</span>
+          <span aria-live="polite" style="flex: 1 1 auto; display: flex; align-items: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 112px; font-weight: 600; line-height: 1">{{t.points}}</span>
+          <div style="width: 100%; display: grid; grid-template-columns: 1fr 2fr; gap: 8px">
+            <button onClick="{{t.minus}}" disabled="{{t.cantMinus}}" aria-label="{{t.minusLabel}}" style="height: 64px; border-radius: 10px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 22px; font-weight: 700">−1</button>
+            <button onClick="{{t.plus}}" aria-label="{{t.plusLabel}}" style="height: 64px; border-radius: 10px; border: 0; background: #3B6FE0; color: #FFFFFF; font-size: 26px; font-weight: 700">+1</button>
+          </div>
+        </div>
+      </section>
+    </sc-for>
+
+    <section aria-label="Relógio e período" style="order: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px; background: #1A1D23; border: 1px solid #262A33">
+        <button onClick="{{prevPeriod}}" disabled="{{isFirstPeriod}}" aria-label="Período anterior" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 20px; font-weight: 700">‹</button>
+        <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 2px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PERÍODO</span>
+          <strong style="font-size: 18px">{{periodLabel}}</strong>
+        </div>
+        <button onClick="{{nextPeriod}}" disabled="{{isLastPeriod}}" aria-label="Próximo período" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 20px; font-weight: 700">›</button>
+      </div>
+
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; border-radius: 12px; background: #1A1D23; border: 1px solid #262A33">
+        <sc-if value="{{hasClock}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%">
+            <div style="display: flex; align-items: baseline; gap: 10px">
+              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 72px; font-weight: 600; line-height: 1; color: {{clockColor}}">{{clock}}</span>
+              <sc-if value="{{hasAdded}}" hint-placeholder-val="{{true}}">
+                <span style="height: 28px; padding: 0 8px; border-radius: 6px; background: #2A2410; color: #FACC15; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; font-weight: 600; display: flex; align-items: center">+{{added}}</span>
+              </sc-if>
+            </div>
+            <span style="font-size: 12px; color: {{clockStateColor}}">{{clockState}}</span>
+            <button onClick="{{toggleClock}}" aria-pressed="{{running}}" style="width: 260px; height: 56px; border-radius: 10px; border: {{toggleBorder}}; background: {{toggleBg}}; color: {{toggleFg}}; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">
+              <sc-if value="{{running}}" hint-placeholder-val="{{true}}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg>
+              </sc-if>
+              <sc-if value="{{paused}}" hint-placeholder-val="{{false}}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg>
+              </sc-if>
+              <span>{{toggleLabel}}</span>
+            </button>
+            <div role="group" aria-label="Ajustar o relógio" style="display: flex; gap: 6px">
+              <sc-for list="{{nudges}}" as="n" hint-placeholder-count="4">
+                <button onClick="{{n.go}}" style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600">{{n.label}}</button>
+              </sc-for>
+            </div>
+            <div style="display: flex; align-items: flex-end; gap: 16px">
+              <label style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Ajustar para</span>
+                <span style="display: flex; gap: 6px">
+                  <input type="text" value="{{setTo}}" onChange="{{setSetTo}}" aria-label="Tempo do relógio, minutos e segundos" style="width: 90px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace">
+                  <button onClick="{{applySetTo}}" style="height: 36px; padding: 0 12px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Aplicar</button>
+                </span>
+              </label>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; font-weight: 600; color: #C9CDD4">Acréscimos</span>
+                <span style="display: flex; align-items: center; gap: 6px">
+                  <button onClick="{{addedMinus}}" disabled="{{noAdded}}" aria-label="Acréscimos menos 1 minuto" style="width: 36px; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 700">−</button>
+                  <span style="min-width: 44px; text-align: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600">{{addedText}}</span>
+                  <button onClick="{{addedPlus}}" aria-label="Acréscimos mais 1 minuto" style="width: 36px; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 700">+</button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{noClock}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+            <strong style="font-size: 18px">{{noClockTitle}}</strong>
+            <span style="font-size: 12px; color: #9BA1AC; max-width: 320px">{{noClockHint}}</span>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+
+  <footer style="height: 64px; flex: 0 0 auto; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-top: 1px solid #23262E">
+    <button onClick="{{undo}}" disabled="{{cantUndo}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600; display: flex; align-items: center; gap: 8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>
+      <span>{{undoLabel}}</span>
+    </button>
+    <button onClick="{{askReset}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #5A2A2A; background: #2A1717; color: #FFB4AB; font-weight: 600">Zerar jogo…</button>
+    <span style="flex: 1 1 auto"></span>
+    <span style="font-size: 12px; color: #9BA1AC; text-align: right">Atalhos em Configurações › Atalhos: "Placar › Casa +1", "Placar › Relógio: iniciar / pausar"…</span>
+  </footer>
+
+  <sc-if value="{{confirming}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; background: #0B0C0FB3; display: flex; align-items: center; justify-content: center">
+      <div role="alertdialog" aria-label="Zerar o jogo" style="width: 420px; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 12px; background: #14161B; border: 1px solid #333844">
+        <strong style="font-size: 16px">Zerar o jogo?</strong>
+        <span style="color: #C9CDD4">Os pontos voltam a 0 × 0 e o relógio ao começo. Os times continuam.</span>
+        <div style="display: flex; justify-content: flex-end; gap: 8px">
+          <button onClick="{{cancelReset}}" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">Cancelar</button>
+          <button onClick="{{doReset}}" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #C8261B; color: #FFFFFF; font-weight: 600">Zerar</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      home: 2, away: 1, period: 2, running: true, clockSec: 67 * 60 + 12, added: 3,
+      setTo: '67:12', history: [{ desc: 'gol de SED', snap: { home: 1, away: 1, period: 2, clockSec: 66 * 60 + 40, added: 3, running: true } }], confirming: false
+    };
+  }
+
+  periods() {
+    return [
+      { label: '1º tempo', clock: true, start: 0 },
+      { label: 'Intervalo', clock: false },
+      { label: '2º tempo', clock: true, start: 45 * 60 },
+      { label: 'Fim de jogo', clock: false }
+    ];
+  }
+
+  fmt(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  // Desfazer guarda uma foto do jogo antes de cada mudança (até 20), como o MatchHistory.
+  push(desc, patch) {
+    const s = this.state;
+    const snap = { home: s.home, away: s.away, period: s.period, clockSec: s.clockSec, added: s.added, running: s.running };
+    this.setState({ ...patch, history: [{ desc, snap }].concat(s.history).slice(0, 20) });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const P = this.periods();
+    const per = P[s.period];
+    const team = (key, side, name, short, color, order) => {
+      const pts = s[key];
+      return {
+        side, name, short, color, order, points: pts,
+        aria: 'Time ' + side.toLowerCase() + ': ' + name,
+        cantMinus: pts === 0,
+        plusLabel: side + ' mais 1 ponto',
+        minusLabel: side + ' menos 1 ponto',
+        plus: () => { const o = {}; o[key] = pts + 1; this.push('gol de ' + short, o); },
+        minus: () => { if (pts > 0) { const o = {}; o[key] = pts - 1; this.push('−1 de ' + short, o); } }
+      };
+    };
+    const goPeriod = (i) => {
+      const np = P[i];
+      this.push('troca de período', { period: i, running: false, added: 0, clockSec: np.clock ? np.start : s.clockSec, setTo: np.clock ? this.fmt(np.start) : s.setTo });
+    };
+    const nudge = (d, label) => ({ label, go: () => { const v = Math.max(0, s.clockSec + d); this.setState({ clockSec: v, setTo: this.fmt(v) }); } });
+    const parse = (t) => { const m = /^(\d+):([0-5]\d)$/.exec(t.trim()); return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null; };
+    return {
+      home: { name: 'Mocidade Sede' },
+      away: { name: 'Mocidade Vila Nova' },
+      sides: [
+        team('home', 'Casa', 'Mocidade Sede', 'SED', '#D92D20', 0),
+        team('away', 'Visitante', 'Mocidade Vila Nova', 'VNV', '#1D4ED8', 2)
+      ],
+      periodLabel: per.label,
+      isFirstPeriod: s.period === 0,
+      isLastPeriod: s.period === P.length - 1,
+      prevPeriod: () => { if (s.period > 0) goPeriod(s.period - 1); },
+      nextPeriod: () => { if (s.period < P.length - 1) goPeriod(s.period + 1); },
+      hasClock: per.clock,
+      noClock: !per.clock,
+      noClockTitle: per.label,
+      noClockHint: s.period === 1 ? 'Sem relógio no intervalo. Use › para começar o 2º tempo em 45:00.' : 'Jogo encerrado. Mostre o input de tela cheia com o resultado.',
+      clock: this.fmt(s.clockSec),
+      clockColor: s.running ? '#E6E8EC' : '#9BA1AC',
+      clockState: s.running ? 'Relógio correndo' : 'Relógio parado',
+      clockStateColor: s.running ? '#4ADE80' : '#FACC15',
+      running: s.running,
+      paused: !s.running,
+      toggleLabel: s.running ? 'Pausar' : 'Iniciar',
+      toggleBg: s.running ? '#1E2128' : '#3B6FE0',
+      toggleFg: s.running ? '#E6E8EC' : '#FFFFFF',
+      toggleBorder: s.running ? '1px solid #333844' : '0',
+      toggleClock: () => this.setState({ running: !s.running }),
+      nudges: [nudge(-60, '−1 min'), nudge(-1, '−1 s'), nudge(1, '+1 s'), nudge(60, '+1 min')],
+      setTo: s.setTo,
+      setSetTo: (e) => this.setState({ setTo: e.target.value }),
+      applySetTo: () => { const v = parse(s.setTo); if (v !== null) this.push('ajuste do relógio', { clockSec: v }); },
+      hasAdded: s.added > 0,
+      added: s.added,
+      addedText: s.added > 0 ? '+' + s.added : '0',
+      noAdded: s.added === 0,
+      addedPlus: () => this.push('acréscimos', { added: Math.min(30, s.added + 1) }),
+      addedMinus: () => this.push('acréscimos', { added: Math.max(0, s.added - 1) }),
+      cantUndo: s.history.length === 0,
+      undoLabel: s.history.length ? 'Desfazer: ' + s.history[0].desc : 'Desfazer',
+      undo: () => {
+        if (!s.history.length) return;
+        const h = s.history[0];
+        // Desfazer um ponto não mexe no relógio; desfazer período, ajuste ou zerar volta o relógio pausado.
+        const clockToo = h.desc.indexOf('gol') !== 0 && h.desc.indexOf('−1') !== 0 && h.desc !== 'acréscimos';
+        const restored = clockToo ? { ...h.snap, running: false } : { home: h.snap.home, away: h.snap.away, period: h.snap.period, added: h.snap.added };
+        this.setState({ ...restored, setTo: this.fmt(clockToo ? h.snap.clockSec : s.clockSec), history: s.history.slice(1) });
+      },
+      confirming: s.confirming,
+      askReset: () => this.setState({ confirming: true }),
+      cancelReset: () => this.setState({ confirming: false }),
+      doReset: () => this.push('zerar', { confirming: false, home: 0, away: 0, period: 0, running: false, clockSec: 0, added: 0, setTo: '0:00' })
+    };
+  }
+}
+</script>
+</body>
+</html>

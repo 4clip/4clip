@@ -13,16 +13,21 @@ namespace {
 const QString Cameras = QStringLiteral("cameras");
 const QString Graphics = QStringLiteral("graphics");
 constexpr double SportsFps = 60.0;
+constexpr InputId ScoreboardInput = 4;
+// O plugin Placar (plugins/placar), só como texto: o core não depende dele.
+const QString PlacarPluginId = QStringLiteral("app.take.placar");
+const QString ScoreboardType = QStringLiteral("scoreboard");
 
 QList<Input> inputs()
 {
-    // O placar é um título comum: o operador edita os números à mão e o liga num overlay.
+    // O placar é o substituto da vaga do plugin Placar (pluginSlots): sem o plugin ativo, fica
+    // um título comum, com os números editados à mão; o operador o liga num overlay.
     return {
         systemCamera(1, TemplateText::tr("Câmera Principal"), {Cameras}),
         camera(2, TemplateText::tr("Câmera Detalhe"), {Cameras}),
         camera(3, TemplateText::tr("Câmera Banco"), {Cameras}),
-        title(4, TemplateText::tr("Placar"), {TemplateText::tr("CASA 0 × 0 VISITANTE"), TemplateText::tr("1º tempo")},
-              {Graphics}),
+        title(ScoreboardInput, TemplateText::tr("Placar"),
+              {TemplateText::tr("CASA 0 × 0 VISITANTE"), TemplateText::tr("1º tempo")}, {Graphics}),
         lowerThird(5, TemplateText::tr("Jogador"),
                    {TemplateText::tr("[NOME DO JOGADOR]"), TemplateText::tr("[Time · número]")}, {Graphics}),
         title(6, TemplateText::tr("Intervalo"), {TemplateText::tr("INTERVALO"), TemplateText::tr("Voltamos já")},
@@ -58,6 +63,13 @@ Project create()
     project.preview = 2;
     // Sem overlay ligado: título e imagem sem arquivo cobririam o program; o operador liga quando quiser.
     return project;
+}
+
+QList<TemplatePluginSlot> pluginSlots()
+{
+    // Estado vazio: o plugin cria o jogo com os padrões dele (futebol, "Casa" × "Visitante").
+    const QString placar = TemplateText::tr("Placar");
+    return {{ScoreboardInput, PlacarPluginId, ScoreboardType, QStringLiteral("%1 · %2").arg(placar, placar), {}}};
 }
 
 } // namespace SportsTemplate

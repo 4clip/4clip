@@ -24,26 +24,28 @@ ProjectTemplate sampleInfo()
             ProjectTemplate::Section::Example};
 }
 
-// Um modelo: o cartão da tela e a montagem do projeto. Modelo novo = um arquivo em
-// src/core/templates e uma linha aqui; a ordem da lista é a ordem da tela.
+// Um modelo: o cartão da tela, a montagem do projeto e as vagas de plugin (nullptr: nenhuma).
+// Modelo novo = um arquivo em src/core/templates e uma linha aqui; a ordem da lista é a ordem
+// da tela.
 struct Entry
 {
     ProjectTemplate (*info)();
     Project (*create)();
+    QList<TemplatePluginSlot> (*pluginSlots)();
 };
 
 const auto &registry()
 {
     static const auto entries = std::to_array<Entry>({
-        {&BasicTemplates::emptyInfo, &BasicTemplates::empty},
-        {&ChurchTemplate::info, &ChurchTemplate::create},
-        {&SportsTemplate::info, &SportsTemplate::create},
-        {&ConferenceTemplate::info, &ConferenceTemplate::create},
-        {&WeddingTemplate::info, &WeddingTemplate::create},
-        {&PodcastTemplate::info, &PodcastTemplate::create},
-        {&BasicTemplates::twoCamerasInfo, &BasicTemplates::twoCameras},
-        {&BasicTemplates::simpleStreamInfo, &BasicTemplates::simpleStream},
-        {&sampleInfo, &makeDemoProject},
+        {&BasicTemplates::emptyInfo, &BasicTemplates::empty, nullptr},
+        {&ChurchTemplate::info, &ChurchTemplate::create, nullptr},
+        {&SportsTemplate::info, &SportsTemplate::create, &SportsTemplate::pluginSlots},
+        {&ConferenceTemplate::info, &ConferenceTemplate::create, nullptr},
+        {&WeddingTemplate::info, &WeddingTemplate::create, nullptr},
+        {&PodcastTemplate::info, &PodcastTemplate::create, nullptr},
+        {&BasicTemplates::twoCamerasInfo, &BasicTemplates::twoCameras, nullptr},
+        {&BasicTemplates::simpleStreamInfo, &BasicTemplates::simpleStream, nullptr},
+        {&sampleInfo, &makeDemoProject, nullptr},
     });
     return entries;
 }
@@ -76,6 +78,15 @@ Project create(const QString &key)
             return entry.create();
     }
     return BasicTemplates::empty();
+}
+
+QList<TemplatePluginSlot> pluginSlots(const QString &key)
+{
+    for (const Entry &entry : registry()) {
+        if (entry.info().key == key)
+            return entry.pluginSlots ? entry.pluginSlots() : QList<TemplatePluginSlot>();
+    }
+    return {};
 }
 
 } // namespace ProjectTemplates

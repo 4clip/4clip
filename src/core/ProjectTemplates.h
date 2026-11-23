@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Project.h"
+#include "TemplatePluginSlot.h"
 
 #include <QList>
 #include <QString>
@@ -34,6 +35,10 @@ QString sectionKey(ProjectTemplate::Section section);
 
 // Projeto novo do modelo; chave desconhecida dá o preset vazio.
 Project create(const QString &key);
+
+// Inputs do modelo que um plugin pode ocupar (TemplatePluginSlots::apply). Vazio para os modelos
+// sem vaga e para chave desconhecida. Quem abre o modelo decide se o plugin está ativo.
+QList<TemplatePluginSlot> pluginSlots(const QString &key);
 
 } // namespace ProjectTemplates
 } // namespace take

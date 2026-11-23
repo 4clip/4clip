@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Propriedades do placar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:disabled{cursor:default;filter:none;opacity:0.45}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<aside aria-label="Propriedades do input" style="width: 460px; height: 1040px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #14161B; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #23262E">
+    <div style="position: relative; width: 96px; height: 54px; flex: 0 0 auto; border-radius: 6px; background: #181B22; border: 2px solid #F04438; overflow: hidden">
+      <div style="position: absolute; top: 4px; left: 4px; display: flex; height: 10px; border-radius: 2px; overflow: hidden; background: #0B0C0FE6; font-size: 6px; font-weight: 700; color: #FFFFFF">
+        <span style="width: 2px; background: #D92D20"></span>
+        <span style="padding: 0 2px; display: flex; align-items: center">SED</span>
+        <span style="padding: 0 2px; display: flex; align-items: center; background: #FFFFFF1A">{{home.points}}×{{away.points}}</span>
+        <span style="padding: 0 2px; display: flex; align-items: center">VNV</span>
+        <span style="width: 2px; background: #1D4ED8"></span>
+      </div>
+      <span style="position: absolute; bottom: 3px; left: 3px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 4px; background: #0B0C0F; font-size: 10px; font-weight: 700; color: #E6E8EC; display: flex; align-items: center; justify-content: center">4</span>
+    </div>
+    <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+      <strong style="font-size: 15px">Placar</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Placar · Futebol · barra no topo</span>
+      <span style="align-self: flex-start; height: 18px; padding: 0 6px; border-radius: 4px; background: #C8261B; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; display: flex; align-items: center">OVERLAY 1</span>
+    </div>
+    <a href="Main.dc.html" aria-label="Fechar painel" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <nav aria-label="Seções" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px; border-bottom: 1px solid #23262E">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
+      <button aria-pressed="{{t.on}}" style="height: 32px; padding: 0 11px; border-radius: 7px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 12px; font-weight: 600">{{t.label}}</button>
+    </sc-for>
+  </nav>
+
+  <div style="flex: 1 1 auto; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 18px">
+
+    <sc-if value="{{showResume}}" hint-placeholder-val="{{true}}">
+      <div role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 9px; background: #2A2410; border: 1px solid #5C4A12">
+        <div style="display: flex; gap: 10px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span style="color: #FACC15">O relógio estava correndo quando o placar foi salvo, às 20:41. Ele voltou parado.</span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button onClick="{{resumeKeep}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600">Continuar de 67:12</button>
+          <button onClick="{{resumeAdd}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Somar o tempo parado (+3:05)</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">JOGO</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{scores}}" as="sc" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span aria-hidden="true" style="width: 8px; height: 20px; border-radius: 2px; background: {{sc.color}}"></span>
+              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600">{{sc.short}}</span>
+              <span style="flex: 1 1 auto"></span>
+              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 32px; font-weight: 600; line-height: 1">{{sc.points}}</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px">
+              <button onClick="{{sc.minus}}" disabled="{{sc.cantMinus}}" aria-label="{{sc.minusLabel}}" style="height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 700">−1</button>
+              <button onClick="{{sc.plus}}" aria-label="{{sc.plusLabel}}" style="height: 36px; border-radius: 7px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 700">+1</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">RELÓGIO</span>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 34px; font-weight: 600; color: {{clockColor}}">67:12</span>
+        <span style="height: 24px; padding: 0 7px; border-radius: 6px; background: #2A2410; color: #FACC15; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; display: flex; align-items: center">+{{added}}</span>
+        <span style="flex: 1 1 auto"></span>
+        <button onClick="{{toggle}}" aria-pressed="{{running}}" style="width: 120px; height: 40px; border-radius: 8px; border: {{toggleBorder}}; background: {{toggleBg}}; color: {{toggleFg}}; font-weight: 700">{{toggleLabel}}</button>
+      </div>
+      <div role="group" aria-label="Ajustar o relógio" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px">
+        <sc-for list="{{nudges}}" as="n" hint-placeholder-count="4">
+          <button style="height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600">{{n}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: flex-end; gap: 12px">
+        <label style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Ajustar para</span>
+          <input type="text" value="67:12" aria-label="Tempo do relógio, minutos e segundos" style="width: 96px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace">
+        </label>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Acréscimos</span>
+          <span style="display: flex; align-items: center; gap: 6px">
+            <button onClick="{{addedMinus}}" aria-label="Acréscimos menos 1 minuto" style="width: 36px; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 700">−</button>
+            <span style="min-width: 36px; text-align: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600">+{{added}}</span>
+            <button onClick="{{addedPlus}}" aria-label="Acréscimos mais 1 minuto" style="width: 36px; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 700">+</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PERÍODO</span>
+      <div style="display: flex; align-items: center; gap: 6px">
+        <button aria-label="Período anterior" style="width: 36px; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 18px; font-weight: 700">‹</button>
+        <strong style="flex: 1 1 auto; text-align: center; font-size: 15px">2º tempo</strong>
+        <button aria-label="Próximo período" style="width: 36px; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-size: 18px; font-weight: 700">›</button>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Ir para</span>
+        <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+          <option>1º tempo</option>
+          <option>Intervalo</option>
+          <option selected>2º tempo</option>
+          <option>Prorrogação · 1º tempo</option>
+          <option>Prorrogação · 2º tempo</option>
+          <option>Pênaltis</option>
+          <option>Fim de jogo</option>
+        </select>
+      </label>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600">Desfazer</button>
+        <button style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid #5A2A2A; background: #2A1717; color: #FFB4AB; font-weight: 600">Zerar jogo…</button>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">TIMES</span>
+      <sc-for list="{{teams}}" as="tm" hint-placeholder-count="2">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px 36px; gap: 6px; align-items: end">
+          <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+            <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">{{tm.side}}</span>
+            <input type="text" value="{{tm.name}}" style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0">
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Sigla</span>
+            <input type="text" maxlength="4" value="{{tm.short}}" style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; min-width: 0">
+          </label>
+          <button aria-label="{{tm.colorLabel}}" style="width: 36px; height: 36px; padding: 0; border-radius: 7px; border: 1px solid #333844; background: {{tm.color}}"></button>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ESPORTE E TEMPO</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <label style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Esporte</span>
+          <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit">
+            <option selected>Futebol</option>
+            <option>Futsal</option>
+            <option>Vôlei</option>
+            <option>Basquete</option>
+            <option>Outro</option>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Duração de cada período</span>
+          <span style="display: flex; align-items: center; gap: 6px">
+            <input type="number" value="45" min="1" max="90" style="width: 72px; height: 36px; padding: 0 8px; box-sizing: border-box; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace">
+            <span style="color: #9BA1AC">minutos</span>
+          </span>
+        </label>
+      </div>
+      <span style="font-size: 11.5px; color: #9BA1AC">Mudar o esporte com o jogo começado zera o jogo (pede confirmação).</span>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">VISUAL DESTE INPUT</span>
+      <div role="group" aria-label="Visual" style="display: flex; gap: 6px">
+        <sc-for list="{{layouts}}" as="l" hint-placeholder-count="2">
+          <button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}; font-weight: 600">{{l.label}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{isBar}}" hint-placeholder-val="{{true}}">
+        <div role="group" aria-label="Posição da barra" style="display: flex; gap: 6px">
+          <sc-for list="{{corners}}" as="c" hint-placeholder-count="3">
+            <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex: 1 1 0; height: 36px; border-radius: 7px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-weight: 600">{{c.label}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <span style="font-size: 11.5px; color: #9BA1AC">Só este input muda. Os outros inputs Placar continuam com o visual deles e o mesmo jogo.</span>
+    </section>
+
+    <a href="ScoreboardControl.dc.html" style="height: 40px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #E6E8EC; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Abrir janela Placar</a>
+  </div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":460,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { home: 2, away: 1, running: false, added: 3, layout: 'bar', corner: 'topLeft', resume: true };
+  }
+
+  seg(on, label, pick) {
+    return { label, on, bg: on ? '#17233D' : '#1E2128', bd: on ? '#4F8BFF' : '#333844', fg: on ? '#FFFFFF' : '#C9CDD4', pick };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const score = (key, side, short, color) => ({
+      short, color, points: s[key], cantMinus: s[key] === 0,
+      plusLabel: side + ' mais 1 ponto', minusLabel: side + ' menos 1 ponto',
+      plus: () => { const o = { resume: false }; o[key] = s[key] + 1; this.setState(o); },
+      minus: () => { if (s[key] > 0) { const o = { resume: false }; o[key] = s[key] - 1; this.setState(o); } }
+    });
+    const tabs = ['Geral', 'Placar', 'Imagem', 'Posição', 'Áudio', 'Camadas', 'Gatilhos'].map((label) => this.seg(label === 'Placar', label, null));
+    return {
+      tabs,
+      home: { points: s.home },
+      away: { points: s.away },
+      showResume: s.resume,
+      resumeKeep: () => this.setState({ resume: false }),
+      resumeAdd: () => this.setState({ resume: false }),
+      scores: [score('home', 'Casa', 'SED', '#D92D20'), score('away', 'Visitante', 'VNV', '#1D4ED8')],
+      clockColor: s.running ? '#E6E8EC' : '#9BA1AC',
+      running: s.running,
+      toggleLabel: s.running ? 'Pausar' : 'Iniciar',
+      toggleBg: s.running ? '#1E2128' : '#3B6FE0',
+      toggleFg: s.running ? '#E6E8EC' : '#FFFFFF',
+      toggleBorder: s.running ? '1px solid #333844' : '0',
+      toggle: () => this.setState({ running: !s.running, resume: false }),
+      nudges: ['−1 min', '−1 s', '+1 s', '+1 min'],
+      added: s.added,
+      addedPlus: () => this.setState({ added: Math.min(30, s.added + 1) }),
+      addedMinus: () => this.setState({ added: Math.max(0, s.added - 1) }),
+      teams: [
+        { side: 'Casa', name: 'Mocidade Sede', short: 'SED', color: '#D92D20', colorLabel: 'Cor do time da casa: vermelho' },
+        { side: 'Visitante', name: 'Mocidade Vila Nova', short: 'VNV', color: '#1D4ED8', colorLabel: 'Cor do time visitante: azul' }
+      ],
+      layouts: [this.seg(s.layout === 'bar', 'Barra no topo', () => this.setState({ layout: 'bar' })), this.seg(s.layout === 'full', 'Tela cheia', () => this.setState({ layout: 'full' }))],
+      isBar: s.layout === 'bar',
+      corners: [['topLeft', 'Esquerda'], ['topCenter', 'Centro'], ['topRight', 'Direita']].map(([k, label]) => this.seg(s.corner === k, label, () => this.setState({ corner: k })))
+    };
+  }
+}
+</script>
+</body>
+</html>

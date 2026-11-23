@@ -538,6 +538,8 @@ qt_add_qml_module(takeui
         src/core/templates/TemplateText.h
         src/core/templates/WeddingTemplate.cpp
         src/core/templates/WeddingTemplate.h
+        src/core/TemplatePluginSlot.cpp
+        src/core/TemplatePluginSlot.h
         src/core/TrainingProject.cpp
         src/core/TrainingProject.h
         src/presets/MediaCopier.cpp

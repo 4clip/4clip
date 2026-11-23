@@ -5,6 +5,7 @@
 #include "MissingMedia.h"
 #include "PresetFiles.h"
 #include "ProjectTemplates.h"
+#include "TemplatePluginSlot.h"
 #include "TrainingMode.h"
 
 #include <QFileInfo>
@@ -191,7 +192,8 @@ void PresetsController::newFromTemplate(const QString &key)
 {
     emit aboutToReplace();
     forgetPacked();
-    const Project project = ProjectTemplates::create(key);
+    Project project = ProjectTemplates::create(key);
+    TemplatePluginSlots::apply(project, ProjectTemplates::pluginSlots(key), m_hooks.pluginActive);
     m_hooks.open(project);
     setPresetParts(project.parts);
     setCurrentPath({});

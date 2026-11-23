@@ -142,6 +142,10 @@ AppController::AppController(Engine *engine, QObject *parent)
                                        [this](const Project &project) { openProject(project); },
                                        [this](const QString &name, const QString &description) {
                                            renameProject(name, description);
+                                       },
+                                       // m_plugins nasce depois (createPlugins): até lá, nenhum ativo.
+                                       [this](const QString &pluginId) {
+                                           return m_plugins && m_plugins->isActive(pluginId);
                                        }},
                                       this))
     , m_language(new LanguageController(QStringLiteral(":/i18n"), m_settings, this))

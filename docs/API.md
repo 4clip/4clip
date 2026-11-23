@@ -278,6 +278,16 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
         {"reference": "Salmos 23:1–6 · BPM", "current": true},
         {"reference": "João 3:16–18 · BPM", "current": false}
       ]
+    },
+    "scoreboard": {
+      "input": 4, "match": "main", "sport": "football",
+      "period": {"index": 2, "kind": "regular", "label": "2º tempo", "short": "2T"},
+      "clock": {"visible": true, "running": true, "direction": "up", "ms": 4032000, "at": 1764531671000},
+      "added": 3,
+      "home": {"name": "Mocidade Sede", "short": "SED", "color": "#D92D20", "points": 2, "sets": 0, "shootout": 0},
+      "away": {"name": "Mocidade Vila Nova", "short": "VNV", "color": "#1D4ED8", "points": 1, "sets": 0, "shootout": 0},
+      "sets": [],
+      "revision": 37
     }
   }
 }
@@ -336,6 +346,17 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   passagem, `version`, `versionName`, `reference`, `book`, `chapter`, `start`, `end` e `verse`
   vêm `null`. `visible`: o texto está na tela (falso em "Ocultar"; o fundo continua). `queue` é
   a fila do evento, na ordem, com a sigla da versão em `reference` e `current` na leitura atual.
+- `scoreboard`: só com o plugin **Placar** ativo e ao menos um input Placar no preset (senão o
+  campo não vem). O jogo é um só por preset (`match` `"main"`), mostrado por todos os inputs
+  Placar; `input` é o Placar no ar (program, overlays, preview), senão o primeiro da grade.
+  `sport`: `football`, `futsal`, `volleyball`, `basketball` ou `other`. `period.index` conta a
+  partir de 0 na lista do esporte (intervalos, prorrogação e pênaltis inclusos); `kind`:
+  `regular`, `break`, `extra`, `shootout` ou `end`; `label` e `short` no idioma do Take. **O
+  relógio não é enviado a cada segundo:** `clock.ms` vale no instante `clock.at` (hora do sistema,
+  em ms desde 1970); com `running`, some o tempo passado desde `at` (`direction` `down`: subtraia,
+  parando em 0). `clock.visible` é falso nos períodos sem relógio (vôlei, intervalo, pênaltis,
+  fim). `added`: acréscimos em minutos (0 sem acréscimos). `color` em hex. `sets` só no vôlei:
+  os sets fechados, `[casa, visitante]` cada um. `revision` cresce a cada mudança do jogo.
 
 ### 4. Eventos
 
@@ -362,6 +383,7 @@ permissão `read`):
 | `project` | `{"project": "Evento de domingo"}`: um preset foi aberto (sempre, mesmo com o nome igual: reabrir o mesmo ou outro com o mesmo nome também avisa, porque os inputs podem ser outros) ou o preset aberto foi renomeado (só quando o nome muda) |
 | `hymnal` | `{"hymnal": {...} \| null}`: o `hymnal` do `state` mudou (estrofe, hino, letra oculta, fila); `null` quando o plugin é desativado ou o último input Hinário sai do preset |
 | `bible` | `{"bible": {...} \| null}`: o `bible` do `state` mudou (versículo, tela, passagem, oculto, fila); `null` quando o plugin Bíblia é desativado ou o último input Bíblia sai do preset |
+| `scoreboard` | `{"scoreboard": {...} \| null}`: o `scoreboard` do `state` mudou (pontos, período, relógio iniciado, pausado ou ajustado, acréscimos, times, esporte); nunca pelo relógio correndo; `null` quando o plugin Placar é desativado ou o último input Placar sai do preset |
 
 Gravar, transmitir, o MultiCorder e o replay mudam quando o motor confirma, não no instante do
 pedido.
@@ -385,6 +407,15 @@ sem o número).
 
 ```json
 {"type": "event", "event": "bible.changed", "data": {"version": "BPM", "reference": "João 3:16", "book": "JHN", "chapter": 3, "verse": 16, "text": "…"}}
+```
+
+O plugin **Placar** publica `scoreboard.changed` quando mudam os pontos, o período ou os times, ao
+zerar e ao desfazer (`change`: `points`, `period`, `teams`, `reset` ou `undo`); nunca pelo relógio,
+ao iniciar ou pausar, nem ao abrir o preset. `home`/`away` são as siglas e `period` o nome do
+período no idioma do Take.
+
+```json
+{"type": "event", "event": "scoreboard.changed", "data": {"home": "SED", "away": "VNV", "homePoints": 2, "awayPoints": 1, "period": "2º tempo", "change": "points"}}
 ```
 
 ### 5. Outras mensagens
@@ -776,6 +807,24 @@ API.
 
 ```
 GET /api/v1/function?name=PluginAction&action=biblia.open&reference=Jo%203:16&version=BPM
+```
+
+Ações do Placar (plugin Placar; um jogo por preset, então `input` só importa para a resposta: sem
+input Placar no preset, a função falha): `placar.homePlus`, `.awayPlus`, `.homeMinus`,
+`.awayMinus`, `.homePlus2`, `.homePlus3`, `.awayPlus2`, `.awayPlus3` (pontos; nos pênaltis vão
+para os pênaltis, no vôlei para o set atual; nunca abaixo de 0), `.clockToggle`, `.clockStart`,
+`.clockPause`, `.nextPeriod`, `.previousPeriod` (pausam o relógio e o levam ao começo do
+período; `.nextPeriod` não entra em prorrogação nem pênaltis), `.addedPlus`, `.addedMinus`
+(acréscimos, só com relógio progressivo), `.undo` e `.reset` (zera pontos, período e relógio sem
+confirmação; os times ficam; `.undo` volta) e, só pela API, `.setScore` (`team`: `home` ou
+`away`; `value`: os pontos), `.setClock` (`value`: o relógio como mostrado, `32:10`, ou em
+segundos), `.setPeriod` (`value`: 1 = o primeiro período da lista, intervalos, prorrogação e
+pênaltis inclusos) e `.setAdded` (`value`: 0–30 minutos). Parâmetro inválido: falha.
+`.openWindow` existe para atalhos e gatilhos, mas não pela API. Funções com nome próprio
+(`Score*`) ficam para quando o app do celular ganhar a tela de placar.
+
+```
+GET /api/v1/function?name=PluginAction&action=placar.setClock&value=32:10
 ```
 
 `StartMultiCorder` e `StopMultiCorder` têm os nomes das funções do vMix. O vMix não tem um

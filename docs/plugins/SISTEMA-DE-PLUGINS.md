@@ -119,6 +119,13 @@ public:
 propriedades e os **controles do cartão** (lista de ações: anterior, próxima, apresentar/parar)
 com o estado mostrado (ex.: "Hino 15 · 2/5").
 
+Os botões do cartão (`InputType::cardActions`, na ordem da barra) são desenhados pelo
+`PluginCardActions.qml` a partir do `Action::icon` de cada ação: `previous` ‹, `next` ›,
+`toggle` ▶︎ ■, `play` ▶︎, `stop` ■, `search` "Buscar", `plus` "+1" e `open` "Abrir" (os dois
+últimos entraram com o [Placar](PLACAR.md): Casa +1, relógio, Visitante +1 e Abrir). Ícone
+desconhecido aparece como "•"; ícone novo é uma linha no `glyph()` e outra no comentário de
+`Action::icon` (`PluginTypes.h`).
+
 No núcleo, um input de plugin é um `Input` comum com `kind = InputKind::Plugin` (acrescentado
 **no fim** do enum) e, em `config`, `plugin` (id do manifesto), `type` (typeId),
 `pluginVersion` e `state` (o `QVariantMap` que o plugin pediu para guardar). Abas Imagem,

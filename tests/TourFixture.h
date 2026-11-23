@@ -83,7 +83,8 @@ protected:
                 [this](const QString &name, const QString &description) {
                     current.name = name;
                     current.description = description;
-                }};
+                },
+                {}};
     }
 
     QString savedPreset()

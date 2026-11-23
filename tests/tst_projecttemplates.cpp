@@ -284,13 +284,33 @@ private slots:
                                      QStringLiteral("Avisos"), QStringLiteral("Encerramento")}));
     }
 
-    // Sem plugin no modelo: o core não sabe se o Meu Hinário está instalado.
+    // Sem plugin no modelo: o core não sabe se o Meu Hinário ou o Placar estão ativos (quem abre
+    // o modelo preenche as vagas de plugin).
     void eventTemplatesHaveNoPluginInputs()
     {
         for (const QString &key : eventKeys()) {
             for (const Input &input : ProjectTemplates::create(key).inputs)
                 QVERIFY2(input.kind != InputKind::Plugin, qPrintable(key));
         }
+    }
+
+    // As vagas de plugin (TemplatePluginSlots) apontam para inputs que o modelo cria, com o
+    // plugin e o tipo preenchidos; só o esportivo tem vaga (o placar).
+    void pluginSlotsPointToExistingInputs()
+    {
+        for (const ProjectTemplate &model : ProjectTemplates::all()) {
+            const Project project = ProjectTemplates::create(model.key);
+            for (const TemplatePluginSlot &slot : ProjectTemplates::pluginSlots(model.key)) {
+                QVERIFY2(inputOf(project, slot.placeholder), qPrintable(model.key));
+                QVERIFY2(!slot.plugin.isEmpty() && !slot.type.isEmpty(), qPrintable(model.key));
+            }
+        }
+        const QList<TemplatePluginSlot> sports = ProjectTemplates::pluginSlots(QStringLiteral("sports"));
+        QCOMPARE(sports.size(), 1);
+        QCOMPARE(sports.first().plugin, QStringLiteral("app.take.placar"));
+        QCOMPARE(sports.first().type, QStringLiteral("scoreboard"));
+        QVERIFY(ProjectTemplates::pluginSlots(QStringLiteral("church")).isEmpty());
+        QVERIFY(ProjectTemplates::pluginSlots(QStringLiteral("nope")).isEmpty());
     }
 
     void unknownKeyGivesEmpty()

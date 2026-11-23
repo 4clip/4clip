@@ -85,7 +85,8 @@ private:
                 switcher->reset(project.program, project.preview);
                 source->endProjectChange();
             },
-            [this](const QString &name, const QString &) { current.name = name; }};
+            [this](const QString &name, const QString &) { current.name = name; },
+            {}};
         presets = new PresetsController(PresetHistory(settings.get()), hooks, this);
     }
 

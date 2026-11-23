@@ -616,7 +616,7 @@ montado em C++, no idioma atual da interface. "Culto" é a **única exceção** 
 de culto" (pedido do usuário): vale só para o nome desse modelo; a descrição e os outros textos
 continuam com "evento".
 
-- `ProjectTemplates.cpp` é só o registro: uma lista de `{info, create}` na ordem da tela. Modelo
+- `ProjectTemplates.cpp` é só o registro: uma lista de `{info, create, pluginSlots}` na ordem da tela. Modelo
   novo = um par `.h/.cpp` em `src/core/templates/` (`ChurchTemplate`, `SportsTemplate`…) e uma linha
   no registro. `ProjectTemplate::section` (`Start`, `Basic`, `Event`, `Example`) vai ao QML como
   `section` ("start", "basic", "event", "example"); o QML só filtra a lista por ela: "start" é o
@@ -631,9 +631,15 @@ continuam com "evento".
   e reaberto continua igual.
 - Regras só dos modelos de evento (seção `Event`): program na câmera do aparelho padrão (abre com
   imagem) e preview em outra câmera, **nenhum overlay ligado** (título é tela cheia e imagem sem
-  arquivo escreve "sem arquivo" no canto; os dois iriam ao ar) e **nenhum input de plugin** (o
-  core não sabe se o Meu Hinário está instalado). O placar do esportivo é um título comum na aba
-  Grafismos, editado à mão e ligado num overlay pelo operador; o casamento grava junto com a
+  arquivo escreve "sem arquivo" no canto; os dois iriam ao ar) e **nenhum input de plugin** saído
+  do `create` (o core não sabe que plugins estão ativos). Um modelo pode declarar **vagas de
+  plugin** (`TemplatePluginSlot`, `ProjectTemplates::pluginSlots`): o input substituto do core
+  vira o input do plugin, com o mesmo id, nome, abas e posição, só se o plugin estiver ativo
+  (`TemplatePluginSlots::apply`, chamado pelo `PresetsController::newFromTemplate` com o gancho
+  `Hooks::pluginActive`, que o `AppController` liga ao `PluginRegistry::isActive`). Os ids do
+  plugin e do tipo são texto, como os `pluginAction` dos atalhos. O placar do esportivo (input 4,
+  aba Grafismos) é a vaga do plugin Placar (ver "Placar (plugin)"); com o plugin desligado fica o
+  título comum, editado à mão. Nenhum dos dois entra num overlay sozinho; o casamento grava junto com a
   transmissão; o podcast põe o program na saída de câmera virtual (procurada pelo destino),
   desligada. "Master + bus A" só pré-roteia: o bus A continua desligado até o operador ligá-lo.
 - Por que C++ e não `.take` embutido: o `.take` congelaria o idioma, envelheceria calado quando o
@@ -1603,7 +1609,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto), Navegador (página da web ou overlay HTML pelo obs-browser; ver "Input Navegador e páginas de plugin") e Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Controles do vídeo na prévia do diálogo (tocar/pausar, voltar ao início, tempo; ver a seção da prévia) e "Repetir" do Vídeo ligado e desligado no ar pela barra de mídia e pelas propriedades, na mesma fonte (`Engine::setMediaLooping`, regra em `core/VideoLoop`: o painel aberto antes do ↻ não desfaz a repetição ao salvar; na Lista a repetição continua só pelas propriedades, refazendo a fonte). Prévia dos plugins no diálogo pelo próprio plugin (o Hinário desenha o quadro; ver a seção da prévia). Falta: no Hinário, a página `panel.html` na prévia do mockup AddHymnal, trecho (entrada/saída) do vídeo do mockup AddVideo, NDI (precisa do runtime do NDI), PowerPoint direto (hoje: exportar PDF); no Navegador, as ferramentas do Chromium (a depuração remota do CEF não dá para abrir só sob pedido; ver "Input Navegador"), com a interação feita (prévia e modo Interagir); no Stream, do mockup AddNetwork: "Testar conexão", "Escutar em" para `udp://@`/`rist://@` (o SRT listener já escuta numa interface só). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (enquadramento Ajustar/Preencher/Esticar/Tamanho original de Câmera, Tela, Vídeo e Stream, zoom, pan, rotação, recorte, posições prontas; resolução da câmera no formulário dela), Áudio (ganho, atraso, noise gate, equalizador de 3 bandas, compressor e solo nos fones; envio por input aos buses na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
 4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome; transmissão sem as chaves, atalhos do preset e saídas/multiview como partes opcionais, ver "Presets: o que o preset guarda"), tela de presets (novo, modelos por tipo de evento, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Falta: login na conta do YouTube (evento agendado), NDI/SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe), verificar atualizações. Tema claro e "Do sistema": feitos (ver Configurações › Geral acima). Vídeo: espaço e faixa de cor do program e escala da transmissão em outra resolução com o filtro do preset (ver "Configurações de áudio e vídeo"); baixa latência sempre ligada (câmeras sem buffer); escolher a GPU fica desligado (Mac com uma só).
 5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` vem do plugin Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Para o app Take Remoto (`mobile/`): QR do pareamento (gerador próprio em `src/core/QrCode`), anúncio mDNS `_take._tcp` (Bonjour no macOS; Windows 10+ por `DnsServiceRegister` e Linux por Avahi escritos, **ainda não compilados nem testados**), nome do preset e do computador no hello/state (evento `project`), snapshot JPEG pelo HTTP (das miniaturas) e funções do hinário (`HymnNext`, `HymnStanza`…, busca `HymnSearch` no cache local, fila com `HymnQueueAdd`/`HymnQueueRemove`/`HymnQueueMove` e `PluginAction`, com o `hymnal` no state). Falta: compilar e conferir o anúncio mDNS no Windows e no Linux (inclusive o nome com ponto no Windows e o link com a libavahi-common).
-6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor), a fonte web local (`WebPage` do `PluginHost`, pelo mesmo `browser_source` do input Navegador; ver "Input Navegador e páginas de plugin"), os plugins externos em processo separado com pacote `.takeplugin` e loja (ver "Plugins") e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário, letra desenhada pelo `panel.html` do Meu Hinário quando o motor tem o obs-browser) e o plugin Bíblia (versões baixadas do Meu Hinário sem conta e conferidas por sha256, usadas sem internet; busca por referência e por palavra, leitura e fila do evento compartilhadas pelos inputs Bíblia, visual por input, aba, janela Bíblia, Configurações › Plugins › Bíblia, `bible.changed` e `state.bible`; ver [BIBLIA.md](plugins/BIBLIA.md)). Os plugins externos levam pela ponte também a página web (só na porta que o Take reservou para o processo), o QML do pacote (`qml/`, importações conferidas) e o controlador como réplica dinâmica; `NextItem`/`PreviousItem` da API seguem as setas (ação próxima/anterior do plugin). Falta: a prévia do rascunho no "Adicionar input" para os plugins externos, módulo `TakeUi.Plugin` sem `App` para o QML do pacote, modelos de lista no controlador, consultas/parâmetros/`publishState` pela ponte; tela de Bíblia no app do celular. Hinário e Bíblia não são tipos de input do Take; vêm por plugin.
+6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor), a fonte web local (`WebPage` do `PluginHost`, pelo mesmo `browser_source` do input Navegador; ver "Input Navegador e páginas de plugin"), os plugins externos em processo separado com pacote `.takeplugin` e loja (ver "Plugins") e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário, letra desenhada pelo `panel.html` do Meu Hinário quando o motor tem o obs-browser) e o plugin Bíblia (versões baixadas do Meu Hinário sem conta e conferidas por sha256, usadas sem internet; busca por referência e por palavra, leitura e fila do evento compartilhadas pelos inputs Bíblia, visual por input, aba, janela Bíblia, Configurações › Plugins › Bíblia, `bible.changed` e `state.bible`; ver [BIBLIA.md](plugins/BIBLIA.md)). Também o plugin Placar, ativo na primeira vez (times, pontos, períodos e relógio por esporte, um jogo por preset mostrado por todos os inputs Placar, barra no topo ou tela cheia, relógio correndo dentro da página, cartão com +1 e relógio, aba, janela Placar, Desfazer, recuperação do jogo depois de queda, ações `placar.*` pela API, `scoreboard.changed` e `state.scoreboard`, e o modelo "Evento esportivo" com o placar quando o plugin está ativo; ver [PLACAR.md](plugins/PLACAR.md)). Os plugins externos levam pela ponte também a página web (só na porta que o Take reservou para o processo), o QML do pacote (`qml/`, importações conferidas) e o controlador como réplica dinâmica; `NextItem`/`PreviousItem` da API seguem as setas (ação próxima/anterior do plugin). Falta: a prévia do rascunho no "Adicionar input" para os plugins externos, módulo `TakeUi.Plugin` sem `App` para o QML do pacote, modelos de lista no controlador, consultas/parâmetros/`publishState` pela ponte; tela de Bíblia e de placar no app do celular. Hinário, Bíblia e Placar não são tipos de input do Take; vêm por plugin.
 
 ## API
 
@@ -1817,6 +1823,9 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   (`biblia_domain`), `library/` (`biblia_library`), `app/` e `qml/` (`biblia_plugin`, módulo QML
   `TakeBiblia`, ligado ao `take` com `biblia_pluginplugin`). Só depende de `take_plugin_api` e de
   `plugins/common`; começa desligado.
+- O plugin Placar está em `plugins/placar/` ([PLACAR.md](plugins/PLACAR.md); resumo em "Placar
+  (plugin)" abaixo). É o único que começa **ativo** (`PluginRegistry::Source::firstRun` =
+  `FirstRun::Active`; a escolha guardada do operador vence).
 - Biblioteca comum dos plugins que vêm com o Take: `plugins/common/` (namespace
   `take::plugincommon`), em dois alvos estáticos. `takeplugin_render` (só QtCore/QtGui): estilo do
   painel (`PanelStyle`: `Appearance`, `PresentationSetting`), `Slide`, desenho em QPainter
@@ -1863,6 +1872,29 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
     em `AppDataLocation/plugins/<id>`). `TAKE_PLUGIN_PACKAGES_DIR=<pasta>` aponta outra (capturas e
     testes). Testes: `tst_externalplugins`, `tst_pluginstore` (loja falsa em 127.0.0.1) e os
     `tst_pkg_*`, `tst_ext_*`, `tst_store_*` das bibliotecas.
+
+## Placar (plugin)
+
+Desenho e estado em [plugins/PLACAR.md](plugins/PLACAR.md). Em resumo:
+
+- Plugin que vem com o Take, compilado junto, em `plugins/placar/`: `domain/` (`placar_domain`,
+  só QtCore/QtGui: esportes e regras, partida, relógio, Desfazer, serialização e desenho em
+  `QImage`), `app/` e `qml/` (`placar_plugin`, módulo QML `TakePlacar`, ligado ao `take` com
+  `placar_pluginplugin`) e `resources/scoreboard.html`. Só depende de `take_plugin_api` e de
+  `plugins/common` (`PanelServer` com o caminho `/sb/`, `FrameWriter`).
+- Tipo de input "Placar" (`scoreboard`): **um jogo por preset**, mostrado por todos os inputs
+  Placar (cada um com o seu visual: barra no topo ou tela cheia). O jogo é repetido no estado de
+  cada input; vale o de maior `revision`. O `MatchHub` é o núcleo: a cada mudança grava o estado
+  nos inputs, redesenha (página e PNG), atualiza o cartão, publica `state.scoreboard`, o evento
+  `scoreboard.changed` (pontos, período, times, zerar, desfazer) e o `recovery.json` local.
+- Relógio dentro da página (`performance.now()`), sem mensagem por segundo; sem obs-browser, um
+  PNG por segundo só com o relógio correndo (`ClockTicker`).
+- Ações `placar.*` em atalhos, gatilhos e na API (`PluginAction`), todas `remote` menos
+  `placar.openWindow`; nenhuma é `next`/`previous` (as setas não mexem no placar).
+- Ao abrir um preset, o relógio volta pausado e o `ResumeNotice` oferece o placar mais novo
+  gravado neste computador ou continuar/somar o tempo parado.
+- O modelo "Evento esportivo" traz o placar por vaga de plugin (ver "Presets: modelos por tipo de
+  evento").
 
 ## Boas-vindas e tour do primeiro evento
 

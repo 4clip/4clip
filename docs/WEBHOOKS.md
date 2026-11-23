@@ -80,6 +80,7 @@ posição na grade (muda ao reordenar) e `type` é o tipo (`camera`, `screen`, `
 | `overlay.off` | Um overlay saiu. | `overlay`, `input` (o que saiu) |
 | `hymn.changed` | O hinário trocou de hino ou de estrofe (plugin Meu Hinário ativo). Andar telas dentro da mesma estrofe, parar e mostrar de novo não contam; abrir o preset também não. Cada apresentação publica o seu (telão e retorno ligados a apresentações diferentes). | `presentation` (`main` = a de todos os inputs Hinário; outra quando o input foi ligado a outra), `hymnal`, `number`, `title`, `stanza` (1 = primeira estrofe; no refrão, a da estrofe de antes), `stanzas` (sem contar o refrão), `chorus` (true no refrão), `text` (primeira linha da estrofe; no refrão, a do refrão), `lines` (a estrofe inteira, linhas separadas por `\n`) |
 | `bible.changed` | A Bíblia mostrou outra passagem ou outro versículo (plugin Bíblia ativo). Andar as partes de um versículo dividido, ocultar, mostrar de novo e abrir o preset não contam. | `version` (sigla da versão), `reference` (o versículo, sem a versão: `João 3:16`; combinado: `4 Macabeus 8:28–29`), `book` (código USFM, ex.: `JHN`), `chapter`, `verse` (o primeiro número), `text` (o versículo inteiro, sem o número) |
+| `scoreboard.changed` | O placar mudou (plugin Placar ativo): pontos, período ou times, e também ao zerar e ao desfazer. O relógio correndo, iniciar ou pausar e abrir o preset não contam. Fica no grupo **Inputs** da tela de cadastro. | `home`, `away` (as siglas dos times), `homePoints`, `awayPoints`, `period` (nome do período no idioma do Take, ex.: `2º tempo`), `change` (`points`, `period`, `teams`, `reset` ou `undo`) |
 | `preset.loaded` | Um preset (.take) foi aberto. | `preset`, `path`, `inputs` (quantidade) |
 | `preset.saved` | O preset foi salvo. | `preset`, `path`, `autosave` (true no salvamento automático) |
 | `app.started` | O Take terminou de abrir. | `version`, `machine` (nome do computador) |
@@ -112,11 +113,13 @@ do campo **Endereço público da transmissão** de cada destino, em **Configura�
 
 ### Eventos de plugins
 
-Os eventos do grupo **Igreja** vêm de plugins (Configurações › Plugins): cada plugin declara os
-que publica, com rótulo, quando e exemplo, e a tela de cadastro mostra os dos plugins ativos.
+Os eventos do grupo **Igreja** (e o `scoreboard.changed`, no grupo **Inputs**) vêm de plugins
+(Configurações › Plugins): cada plugin declara os que publica, com rótulo, quando e exemplo, e a
+tela de cadastro mostra os dos plugins ativos.
 
-- Plugin desativado: os eventos dele não saem. Na tela de cadastro, `hymn.changed` e
-  `bible.changed` aparecem desligados com o motivo "Nenhum plugin ativo publica".
+- Plugin desativado: os eventos dele não saem. Na tela de cadastro, `hymn.changed`,
+  `bible.changed` e `scoreboard.changed` aparecem desligados com o motivo "Nenhum plugin ativo
+  publica".
 - Um webhook que já assinava o evento **continua salvo** com ele: a lista mostra o evento como
   "indisponível" e o cadastro (rótulo "Evento de plugin", com o nome técnico embaixo) deixa
   desmarcá-lo. Webhook novo não pode assinar um evento que

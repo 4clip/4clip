@@ -142,6 +142,7 @@ Janela única (raiz 1120×760, fundo `#14161B`, borda `#23262E`, raio 12px, over
    - MÍDIA: Vídeo e áudio (AddVideo), Imagem e cor (AddImage), Lista / Playlist (AddList)
    - APRESENTAÇÃO: Slides PDF / PowerPoint (AddSlides), Título e lower third (AddTitle), Navegador (AddBrowser)
    - ~~IGREJA: Hinário (AddHymnal), Bíblia (AddBible)~~ — fora do Take: hinário e bíblia vêm por plugin (Meu Hinário). As telas AddHymnal, AddBible e MobileHymnal ficam só como referência.
+   - PLUGINS: Placar (AddScoreboard) — tipo do plugin Placar, que vem com o Take; a aba dele no painel de propriedades é ScoreboardTab e a janela de operação, ScoreboardControl.
    - Topo do trilho: "Todos os tipos" → AddInput.dc.html
 3. **Área central**: formulário do tipo (seções com rótulos, dicas, padrões).
 4. **Coluna direita** (largura ~300px): **preview ao vivo** 16:9 do input, informações (resolução, fps, áudio), e opções comuns: "Nome do input", "Adicionar à aba" (select: Todos, Câmeras, Louvor, Palavra, Avisos), "Mandar direto para o preview" (toggle).
@@ -160,7 +161,7 @@ Raiz 390×844, fundo `#0B0C0F`. SEM barra de status falsa do sistema. Barra supe
 
 ## Mapa completo de arquivos (para links)
 
-Main, Properties, AddInput, AddCamera, AddScreen, AddNetwork, AddVideo, AddImage, AddList, AddSlides, AddTitle, AddBrowser, AddHymnal, AddBible, SettingsGeneral, SettingsAudio, Streaming, YouTubeConnect, Recording, Outputs, Shortcuts, Webhooks, WebhookNew, ApiWebsocket, TabsManage, PresetsHome, PresetSave, MobileConnect, MobileInputs, MobileAudio, MobileHymnal  (todos `.dc.html`, mesma pasta).
+Main, Properties, AddInput, AddCamera, AddScreen, AddNetwork, AddVideo, AddImage, AddList, AddSlides, AddTitle, AddBrowser, AddHymnal, AddBible, AddScoreboard, ScoreboardTab, ScoreboardControl, SettingsGeneral, SettingsAudio, Streaming, YouTubeConnect, Recording, Outputs, Shortcuts, Webhooks, WebhookNew, ApiWebsocket, TabsManage, PresetsHome, PresetSave, MobileConnect, MobileInputs, MobileAudio, MobileHymnal  (todos `.dc.html`, mesma pasta).
 
 ## Regras de trabalho
 

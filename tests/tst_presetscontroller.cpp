@@ -1,6 +1,7 @@
 #include "DemoProject.h"
 #include "MemorySecretStore.h"
 #include "PresetFiles.h"
+#include "PluginInput.h"
 #include "PresetsController.h"
 #include "StreamingController.h"
 #include "TrainingMode.h"
@@ -29,6 +30,7 @@ private:
     std::unique_ptr<PresetsController> presets;
     Project current;
     QList<Project> opened;
+    QStringList activePlugins; // o que o "registro de plugins" do App diria
 
     QString path(const QString &name) const { return dir->filePath(name + QStringLiteral(".take")); }
 
@@ -39,6 +41,15 @@ private:
     }
 
     static QJsonObject rootOf(const QString &file) { return QJsonDocument::fromJson(contents(file)).object(); }
+
+    static const Input *inputOf(const Project &project, InputId id)
+    {
+        for (const Input &input : project.inputs) {
+            if (input.id == id)
+                return &input;
+        }
+        return nullptr;
+    }
 
     void makeController()
     {
@@ -51,7 +62,8 @@ private:
             [this](const QString &name, const QString &description) {
                 current.name = name;
                 current.description = description;
-            }};
+            },
+            [this](const QString &pluginId) { return activePlugins.contains(pluginId); }};
         presets = std::make_unique<PresetsController>(PresetHistory(settings.get()), hooks);
     }
 
@@ -62,6 +74,7 @@ private slots:
         settings = std::make_unique<QSettings>(dir->filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
         current = makeDemoProject();
         opened.clear();
+        activePlugins.clear();
         makeController();
     }
 
@@ -209,6 +222,29 @@ private slots:
         QVERIFY(presets->currentPath().isEmpty());
         QCOMPARE(opened.last().format.fps, 60.0);
         QCOMPARE(presets->parts(), PresetParts{}.names());
+    }
+
+    // Vaga de plugin do modelo esportivo: com o Placar ativo, o input 4 é o do plugin.
+    void newFromTemplateFillsThePluginSlotWhenActive()
+    {
+        activePlugins = {QStringLiteral("app.take.placar")};
+        presets->newFromTemplate(QStringLiteral("sports"));
+        const Input *scoreboard = inputOf(opened.last(), 4);
+        QVERIFY(scoreboard);
+        QCOMPARE(scoreboard->kind, InputKind::Plugin);
+        QVERIFY(PluginInput::isPlugin(*scoreboard, QStringLiteral("app.take.placar")));
+        QCOMPARE(PluginInput::typeOf(*scoreboard), QStringLiteral("scoreboard"));
+        QCOMPARE(scoreboard->name, QStringLiteral("Placar"));
+    }
+
+    void newFromTemplateKeepsThePlaceholderWhenInactive()
+    {
+        activePlugins = {QStringLiteral("app.take.meuhinario")};
+        presets->newFromTemplate(QStringLiteral("sports"));
+        const Input *scoreboard = inputOf(opened.last(), 4);
+        QVERIFY(scoreboard);
+        QCOMPARE(scoreboard->kind, InputKind::Title);
+        QCOMPARE(scoreboard->name, QStringLiteral("Placar"));
     }
 
     void suggestedPathCleansTheName()
