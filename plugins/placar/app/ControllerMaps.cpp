@@ -1,0 +1,98 @@
+#include "ControllerMaps.h"
+
+#include "PeriodTexts.h"
+#include "PlacarTexts.h"
+#include "TeamColors.h"
+
+namespace take::placar::ControllerMaps {
+
+namespace {
+
+QString hex(const QColor &color)
+{
+    return color.name(QColor::HexRgb).toUpper();
+}
+
+QVariantMap teamIdentity(const Team &team)
+{
+    return {{QStringLiteral("name"), team.name},
+            {QStringLiteral("short"), team.shortName},
+            {QStringLiteral("color"), hex(team.color)}};
+}
+
+} // namespace
+
+QVariantMap team(const ScoreboardView &view, Side side)
+{
+    const TeamView &shown = view.team(side);
+    QVariantMap map = teamIdentity(Team {shown.name, shown.shortName, shown.color});
+    map.insert(QStringLiteral("points"), shown.score.points);
+    map.insert(QStringLiteral("sets"), shown.score.sets);
+    map.insert(QStringLiteral("shootout"), shown.score.shootout);
+    return map;
+}
+
+QVariantList periods(const Match &match)
+{
+    QVariantList list;
+    const QList<Period> &all = match.rules().periods;
+    for (qsizetype index = 0; index < all.size(); ++index) {
+        list.append(QVariantMap {{QStringLiteral("index"), int(index)},
+                                 {QStringLiteral("label"), PeriodTexts::label(match.setup().sport, all.at(index))},
+                                 {QStringLiteral("extra"), all.at(index).isOptional()}});
+    }
+    return list;
+}
+
+QVariantList setScores(const QList<SetScore> &sets)
+{
+    QVariantList list;
+    for (const SetScore &set : sets)
+        list.append(QVariant(QVariantList {set.home, set.away}));
+    return list;
+}
+
+QVariantList sportOptions()
+{
+    QVariantList list;
+    for (Sport sport : SportKeys::all()) {
+        list.append(QVariantMap {{QStringLiteral("key"), SportKeys::key(sport)},
+                                 {QStringLiteral("label"), PlacarTexts::sportName(sport)},
+                                 {QStringLiteral("hint"), PlacarTexts::sportHint(sport)}});
+    }
+    return list;
+}
+
+QVariantList teamColors()
+{
+    QVariantList list;
+    for (const TeamColor &color : TeamColors::all()) {
+        list.append(QVariantMap {{QStringLiteral("key"), color.key},
+                                 {QStringLiteral("color"), hex(color.color)},
+                                 {QStringLiteral("label"), PlacarTexts::colorLabel(color.key)}});
+    }
+    return list;
+}
+
+QVariantList pointButtons(const SportRules &rules)
+{
+    QVariantList list;
+    for (int points : rules.pointButtons)
+        list.append(points);
+    return list;
+}
+
+QVariantMap draftInfo(bool hasMatch, const ScoreboardView &view)
+{
+    const auto identity = [&](Side side) {
+        if (!hasMatch)
+            return teamIdentity(PlacarTexts::defaultTeam(side));
+        const TeamView &shown = view.team(side);
+        return teamIdentity(Team {shown.name, shown.shortName, shown.color});
+    };
+    return {{QStringLiteral("hasMatch"), hasMatch},
+            {QStringLiteral("home"), identity(Side::Home)},
+            {QStringLiteral("away"), identity(Side::Away)}};
+}
+
+} // namespace take::placar::ControllerMaps

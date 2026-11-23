@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- Placar do Take na fonte de navegador (obs-browser), servido pelo plugin em /sb/<token>.
+     Mesmo desenho do quadro PNG (BarPainter, FullScreenPainter): barra no topo transparente ou
+     tela cheia opaca. O estado chega por WebSocket em /sb/<token>/ws só quando o jogo muda
+     (ScoreboardMessage); o relógio corre aqui dentro, uma atualização por segundo, sem animação
+     (página parada não é repintada). Sem rede: nada de fonte ou script de fora. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Placar</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #fff; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+
+  /* Barra: margem de 96 px nas laterais e 54 px no topo (5% de 1920×1080). */
+  #bar { position: absolute; top: 54px; display: flex; align-items: stretch; }
+  #bar.topLeft { left: 96px; }
+  #bar.topRight { right: 96px; }
+  #bar.topCenter { left: 50%; transform: translateX(-50%); }
+  .row { display: flex; height: 64px; }
+  .rows.sets .row { height: 44px; }
+  .cell { display: flex; flex-direction: column; align-items: center; justify-content: center;
+          padding: 0 14px; background: rgba(17, 24, 39, 0.92); font-weight: 700; font-size: 26px; white-space: nowrap; }
+  .num { min-width: 44px; box-sizing: border-box; font-size: 34px; }
+  .rows.sets .num { font-size: 26px; }
+  .note { font-size: 14px; line-height: 14px; }
+  .stripe { width: 8px; padding: 0; }
+  .times { color: #9CA3AF; }
+  .clock { background: rgba(31, 41, 55, 0.92); font-size: 34px; }
+  .clock.paused, .paused { color: #9CA3AF; }
+  .added { background: rgba(250, 204, 21, 0.92); color: #111827; }
+  .period { background: rgba(55, 65, 81, 0.92); }
+  .rows { display: flex; flex-direction: column; }
+
+  /* Tela cheia: fundo escuro sólido. */
+  #full { position: absolute; inset: 0; background: #0B0F19; }
+  #full .label { position: absolute; left: 0; right: 0; top: 80px; height: 90px; text-align: center;
+                 font-size: 56px; font-weight: 700; color: #D1D5DB; line-height: 90px; }
+  .team { position: absolute; top: 0; width: 38%; }
+  .team.home { left: 8%; }
+  .team.away { right: 8%; }
+  .team .name { position: absolute; top: 220px; height: 120px; width: 100%; box-sizing: border-box; padding: 0 24px;
+                font-size: 52px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+                overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .team .points { position: absolute; top: 360px; height: 300px; width: 100%; text-align: center;
+                  font-size: 260px; font-weight: 700; line-height: 300px; }
+  .team .detail { position: absolute; top: 670px; height: 70px; width: 100%; text-align: center;
+                  font-size: 56px; font-weight: 700; color: #D1D5DB; line-height: 70px; }
+  .dot { display: inline-block; width: 28px; height: 28px; border-radius: 14px; background: #D1D5DB; margin: 0 7px; vertical-align: middle; }
+  #fullTimes { position: absolute; left: 0; right: 0; top: 360px; height: 300px; text-align: center;
+               font-size: 120px; font-weight: 700; color: #9CA3AF; line-height: 300px; }
+  #fullBottom { position: absolute; left: 0; right: 0; top: 800px; height: 150px; text-align: center;
+                font-size: 120px; font-weight: 700; line-height: 150px; }
+  #fullBottom.sets { font-size: 48px; color: #D1D5DB; }
+  #fullAdded { font-size: 64px; color: #FACC15; margin-left: 24px; font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bar" class="hidden"></div>
+  <div id="full" class="hidden">
+    <div class="label" id="fullPeriod"></div>
+    <div class="team home"><div class="name"></div><div class="points mono"></div><div class="detail mono"></div></div>
+    <div id="fullTimes">×</div>
+    <div class="team away"><div class="name"></div><div class="points mono"></div><div class="detail mono"></div></div>
+    <div id="fullBottom" class="mono"></div>
+  </div>
+</div>
+<script>
+'use strict';
+(() => {
+  const SecondMs = 1000;
+  let state = null;
+  let session = '';
+  let revision = -1;
+  let anchor = 0;      // performance.now() quando o estado chegou
+  let timer = 0;
+
+  const stage = document.getElementById('stage');
+  const bar = document.getElementById('bar');
+  const full = document.getElementById('full');
+
+  function fit() {
+    stage.style.transform = 'scale(' + (window.innerHeight / 1080) + ')';
+  }
+
+  // Tempo mostrado agora: o do envio mais o que passou (progressivo) ou menos (regressivo, até 0).
+  function clockMs() {
+    const clock = state.clock;
+    if (!clock.running) return clock.ms;
+    const passed = performance.now() - anchor;
+    return clock.direction === 'down' ? Math.max(0, clock.ms - passed) : clock.ms + passed;
+  }
+
+  // Sempre m:ss, segundos truncados (como ClockText::of).
+  function clockText(ms) {
+    const seconds = Math.floor(Math.max(0, ms) / SecondMs);
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function stripe(color) {
+    const node = el('div', 'cell stripe');
+    node.style.background = color;
+    return node;
+  }
+
+  function numberCell(value, note) {
+    const node = el('div', 'cell num mono');
+    node.appendChild(el('span', '', String(value)));
+    if (note) node.appendChild(el('span', 'note', note));
+    return node;
+  }
+
+  function shootoutNote(team) {
+    return state.showsShootout ? '(' + team.shootout + ')' : '';
+  }
+
+  function clockCells(row) {
+    if (state.clock.visible) {
+      const clock = el('div', 'cell clock mono' + (state.clock.running ? '' : ' paused'), clockText(clockMs()));
+      clock.id = 'barClock';
+      row.appendChild(clock);
+    }
+    if (state.added > 0) row.appendChild(el('div', 'cell added', '+' + state.added));
+    if (state.period.short) row.appendChild(el('div', 'cell period', state.period.short));
+  }
+
+  // ■ SED │ 2 │ × │ 1 │ VNV ■ │ 67:12 │ +3 │ 2T
+  function singleRow() {
+    const row = el('div', 'row');
+    row.append(stripe(state.home.color), el('div', 'cell', state.home.short),
+      numberCell(state.home.points, shootoutNote(state.home)), el('div', 'cell times', '×'),
+      numberCell(state.away.points, shootoutNote(state.away)), el('div', 'cell', state.away.short),
+      stripe(state.away.color));
+    clockCells(row);
+    bar.appendChild(row);
+  }
+
+  // ■ SED │ 1 │ 18 │ SET 3   (vôlei: sets e pontos do set)
+  // ■ VNV │ 2 │ 21 │
+  function setRows() {
+    const rows = el('div', 'rows sets');
+    for (const team of [state.home, state.away]) {
+      const row = el('div', 'row');
+      row.append(stripe(team.color), el('div', 'cell', team.short), numberCell(team.sets), numberCell(team.points));
+      rows.appendChild(row);
+    }
+    bar.appendChild(rows);
+    if (state.period.short) bar.appendChild(el('div', 'cell period', state.period.short));
+  }
+
+  function renderBar() {
+    bar.replaceChildren();
+    bar.className = state.corner;
+    if (state.usesSets) setRows(); else singleRow();
+  }
+
+  // Preto ou branco, o que tiver mais contraste com a cor do time (como TeamColors::textOn).
+  function textOn(hex) {
+    const value = parseInt(hex.slice(1), 16);
+    const luminance = (0.299 * (value >> 16 & 255) + 0.587 * (value >> 8 & 255) + 0.114 * (value & 255)) / 255;
+    return luminance > 0.55 ? '#000' : '#fff';
+  }
+
+  function renderTeam(node, team) {
+    const name = node.querySelector('.name');
+    name.textContent = team.name;
+    name.style.background = team.color;
+    name.style.color = textOn(team.color);
+    node.querySelector('.points').textContent = team.points;
+    const detail = node.querySelector('.detail');
+    detail.replaceChildren();
+    if (state.usesSets) {
+      for (let i = 0; i < team.sets; ++i) detail.appendChild(el('span', 'dot'));
+    } else if (state.showsShootout) {
+      detail.textContent = '(' + team.shootout + ')';
+    }
+  }
+
+  function renderFullBottom() {
+    const bottom = document.getElementById('fullBottom');
+    bottom.replaceChildren();
+    bottom.className = 'mono' + (state.usesSets ? ' sets' : '');
+    if (state.usesSets) {
+      bottom.textContent = state.sets.map(set => set[0] + '–' + set[1]).join(' · ');
+      return;
+    }
+    if (!state.clock.visible) return;
+    const clock = el('span', state.clock.running ? '' : 'paused', clockText(clockMs()));
+    clock.id = 'fullClock';
+    bottom.appendChild(clock);
+    if (state.added > 0) bottom.appendChild(el('span', '', '+' + state.added)).id = 'fullAdded';
+  }
+
+  function renderFull() {
+    document.getElementById('fullPeriod').textContent = state.period.label;
+    renderTeam(full.querySelector('.team.home'), state.home);
+    renderTeam(full.querySelector('.team.away'), state.away);
+    renderFullBottom();
+  }
+
+  function render() {
+    const isFull = state.layout === 'full';
+    bar.classList.toggle('hidden', isFull);
+    full.classList.toggle('hidden', !isFull);
+    if (isFull) renderFull(); else renderBar();
+    scheduleTick();
+  }
+
+  // Só o texto do relógio muda, na virada de cada segundo; parado, nenhum timer.
+  function tick() {
+    const text = clockText(clockMs());
+    for (const id of ['barClock', 'fullClock']) {
+      const node = document.getElementById(id);
+      if (node) node.textContent = text;
+    }
+    scheduleTick();
+  }
+
+  function scheduleTick() {
+    clearTimeout(timer);
+    if (!state || !state.clock.visible || !state.clock.running) return;
+    const ms = clockMs();
+    if (state.clock.direction === 'down' && ms <= 0) return; // parou em 0:00
+    const rest = state.clock.direction === 'down' ? (ms % SecondMs || SecondMs) : SecondMs - (ms % SecondMs);
+    timer = setTimeout(tick, rest + 5);
+  }
+
+  function receive(message) {
+    if (!message || message.type !== 'state' || !Number.isInteger(message.revision)) return;
+    if (message.session === session && message.revision < revision) return;
+    session = message.session;
+    revision = message.revision;
+    state = message;
+    anchor = performance.now();
+    render();
+  }
+
+  function connect() {
+    const socket = new WebSocket('ws://' + location.host + location.pathname + '/ws');
+    socket.onmessage = event => {
+      try { receive(JSON.parse(event.data)); } catch (error) { /* mensagem estragada: fica o último estado */ }
+    };
+    socket.onclose = () => setTimeout(connect, 1500);
+  }
+
+  window.addEventListener('resize', fit);
+  fit();
+  connect();
+})();
+</script>
+</body>
+</html>

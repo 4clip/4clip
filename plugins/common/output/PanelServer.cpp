@@ -10,14 +10,14 @@
 #include <QTcpSocket>
 #include <QWebSocket>
 
+#include <utility>
+
 namespace take::plugincommon {
 
 namespace {
 
-const QString PanelPrefix = QStringLiteral("/panel/");
 const QString SocketSuffix = QStringLiteral("/ws");
 const QString StoragePrefix = QStringLiteral("/storage/");
-const QString PanelResource = QStringLiteral(":/plugincommon/panel.html");
 constexpr qsizetype MaxRequestHeader = 8 * 1024;
 constexpr int TokenWords = 4; // 128 bits
 
@@ -42,7 +42,13 @@ QByteArray contentTypeOf(const QString &file)
 } // namespace
 
 PanelServer::PanelServer(QObject *parent)
+    : PanelServer(Options{}, parent)
+{
+}
+
+PanelServer::PanelServer(Options options, QObject *parent)
     : QObject(parent)
+    , m_options(std::move(options))
     , m_sockets(QStringLiteral("Take"), QWebSocketServer::NonSecureMode)
     , m_session(randomToken())
 {
@@ -59,7 +65,7 @@ QUrl PanelServer::pageUrl(int input)
     QString &token = m_tokens[input];
     if (token.isEmpty())
         token = randomToken();
-    return QUrl(QStringLiteral("http://127.0.0.1:%1%2%3").arg(m_http.serverPort()).arg(PanelPrefix, token));
+    return QUrl(QStringLiteral("http://127.0.0.1:%1%2%3").arg(m_http.serverPort()).arg(m_options.pathPrefix, token));
 }
 
 void PanelServer::forget(int input)
@@ -100,7 +106,7 @@ bool PanelServer::ensureListening()
 {
     if (m_http.isListening())
         return true;
-    if (!m_http.listen(QHostAddress::LocalHost, 0)) {
+    if (!m_http.listen(QHostAddress::LocalHost, m_options.port)) {
         qCWarning(lcPluginCommon) << "Servidor local do plugin não abriu:" << m_http.errorString();
         return false;
     }
@@ -141,7 +147,7 @@ void PanelServer::readRequest(QTcpSocket *socket)
 void PanelServer::serve(QTcpSocket *socket, const QString &path)
 {
     if (inputOfPath(path, {}) >= 0) {
-        QFile panel(PanelResource);
+        QFile panel(m_options.pageResource);
         if (panel.open(QIODevice::ReadOnly)) {
             reply(socket, "200 OK", "text/html; charset=utf-8", panel.readAll());
             return;
@@ -181,12 +187,13 @@ void PanelServer::acceptWebSocket()
     }
 }
 
-// /panel/<token> (página) ou /panel/<token>/ws (WebSocket): o input do token, ou -1.
+// <prefixo><token> (página) ou <prefixo><token>/ws (WebSocket): o input do token, ou -1.
 int PanelServer::inputOfPath(const QString &path, const QString &suffix) const
 {
-    if (!path.startsWith(PanelPrefix) || !path.endsWith(suffix))
+    const QString &prefix = m_options.pathPrefix;
+    if (!path.startsWith(prefix) || !path.endsWith(suffix))
         return -1;
-    const QString token = path.mid(PanelPrefix.size(), path.size() - PanelPrefix.size() - suffix.size());
+    const QString token = path.mid(prefix.size(), path.size() - prefix.size() - suffix.size());
     for (auto it = m_tokens.cbegin(); it != m_tokens.cend(); ++it) {
         if (it.value() == token)
             return it.key();

@@ -204,6 +204,27 @@ private slots:
         QVERIFY(registry->plugins().constFirst().toMap().value(QStringLiteral("active")).toBool());
     }
 
+    // O Placar vem ativo na primeira vez (FirstRun::Active); depois vale a escolha do operador.
+    void firstRunActiveStartsWithoutAChoiceAndAChoiceWins()
+    {
+        auto first = std::make_unique<FakePlugin>(plugin::ApiVersion, ExternalId);
+        FakePlugin *raw = first.get();
+        registry->add(std::move(first), {PluginRegistry::Origin::Builtin, {}, PluginRegistry::FirstRun::Active});
+        registry->activateSaved();
+        QCOMPARE(raw->activations, 1);
+        QVERIFY(registry->isActive(ExternalId));
+        QCOMPARE(plugin->activations, 0); // o padrão continua começar desligado
+
+        registry->deactivate(ExternalId); // escolha guardada: desligado
+        registry->remove(ExternalId);
+        auto again = std::make_unique<FakePlugin>(plugin::ApiVersion, ExternalId);
+        FakePlugin *second = again.get();
+        registry->add(std::move(again), {PluginRegistry::Origin::Builtin, {}, PluginRegistry::FirstRun::Active});
+        registry->activateSaved();
+        QCOMPARE(second->activations, 0);
+        QVERIFY(!registry->isActive(ExternalId));
+    }
+
     void inputTypesCarryDraftControls()
     {
         const QString key = QStringLiteral("draftControlsQml");

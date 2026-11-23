@@ -1167,7 +1167,7 @@ endif()
 add_subdirectory(plugins/common) # biblioteca comum dos plugins (desenho, rede, servidor local)
 add_subdirectory(plugins/meuhinario)
 add_subdirectory(plugins/biblia)
-add_subdirectory(plugins/placar) # Placar: por enquanto só o domínio (etapa sb-dominio)
+add_subdirectory(plugins/placar) # Placar: domínio, plugin (TakePlacar) e página do placar
 
 # Plugins instaláveis (docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis"): pacote
 # .takeplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
@@ -1343,7 +1343,7 @@ endif()
 qt_add_executable(take src/main.cpp)
 
 target_link_libraries(take PRIVATE takeui takeuiplugin meuhinario_plugin meuhinario_pluginplugin
-    biblia_plugin biblia_pluginplugin)
+    biblia_plugin biblia_pluginplugin placar_plugin placar_pluginplugin)
 if(TAKE_WITH_LIBOBS)
     target_link_libraries(take PRIVATE takeobs)
     target_compile_definitions(take PRIVATE TAKE_WITH_LIBOBS)
@@ -1394,7 +1394,7 @@ qt_add_resources(take "branding"
 set(TAKE_LRELEASE_OPTIONS -nounfinished)
 qt_add_translations(take
     TS_FILES i18n/take_en.ts
-    SOURCE_TARGETS take takeui meuhinario_library meuhinario_plugin biblia_plugin take_plugin_packages take_plugin_external take_plugin_store
+    SOURCE_TARGETS take takeui meuhinario_library meuhinario_plugin biblia_plugin placar_plugin take_plugin_packages take_plugin_external take_plugin_store
                    take-plugin-pack
     LRELEASE_OPTIONS ${TAKE_LRELEASE_OPTIONS}
 )

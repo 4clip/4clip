@@ -6,6 +6,7 @@
 #include "LanguageController.h"
 #include "MeuHinarioPlugin.h"
 #include "PackageQmlGuard.h"
+#include "PlacarPlugin.h"
 #include "PluginRegistry.h"
 #include "PresetLinkController.h"
 #include "PresetsController.h"
@@ -35,6 +36,7 @@ Q_IMPORT_QML_PLUGIN(TakeUiPlugin)
 // Plugins que vêm com o Take (QML deles em módulos próprios).
 Q_IMPORT_QML_PLUGIN(TakeMeuHinarioPlugin)
 Q_IMPORT_QML_PLUGIN(TakeBibliaPlugin)
+Q_IMPORT_QML_PLUGIN(TakePlacarPlugin)
 
 namespace {
 
@@ -137,6 +139,9 @@ void loadPlugins(take::AppController &controller)
 {
     controller.plugins()->add(std::make_unique<take::meuhinario::MeuHinarioPlugin>());
     controller.plugins()->add(std::make_unique<take::biblia::BibliaPlugin>());
+    // O Placar começa ativo (FirstRun::Active): o modelo "Evento esportivo" conta com ele.
+    controller.plugins()->add(std::make_unique<take::placar::PlacarPlugin>(),
+                              {take::PluginRegistry::Origin::Builtin, {}, take::PluginRegistry::FirstRun::Active});
     controller.externalPlugins()->loadInstalled();
     controller.plugins()->activateSaved();
 }

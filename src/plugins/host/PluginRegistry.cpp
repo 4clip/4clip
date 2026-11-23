@@ -56,6 +56,7 @@ void PluginRegistry::add(std::unique_ptr<plugin::TakePlugin> plugin, const Sourc
     entry.manifest = plugin->manifest();
     entry.plugin = std::move(plugin);
     entry.origin = source.origin;
+    entry.firstRun = source.firstRun;
     entry.sourceProblem = source.problem;
     if (entry.manifest.apiVersion != plugin::ApiVersion)
         entry.apiProblem = tr("Feito para outra versão do Take (API %1).").arg(entry.manifest.apiVersion);
@@ -365,7 +366,7 @@ void PluginRegistry::saveActive(const Entry &entry)
 
 bool PluginRegistry::wasActive(const Entry &entry) const
 {
-    return m_settings->value(activeKey(entry.manifest.id), false).toBool();
+    return m_settings->value(activeKey(entry.manifest.id), entry.firstRun == FirstRun::Active).toBool();
 }
 
 // Projeto aberto, input adicionado ou removido: os plugins são avisados uma vez só, depois

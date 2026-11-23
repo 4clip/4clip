@@ -1,5 +1,73 @@
-# Plugin Placar (vem com o Take). Ver o desenho em docs/plugins/PLACAR.md (etapa sb-modelo).
-#   domain/   regras dos esportes, partida, relógio, desfazer, serialização e desenho (testes próprios)
-# As próximas etapas acrescentam app/ (o TakePlugin), qml/ e resources/ (página do placar).
-# Só depende do contrato de plugins (take_plugin_api) e do Qt, nunca do resto do Take.
+# Plugin Placar (vem com o Take, ativo na primeira vez). Ver o desenho em docs/plugins/PLACAR.md
+# (etapa sb-modelo).
+#   domain/     regras dos esportes, partida, relógio, desfazer, serialização e desenho (testes próprios)
+#   app/        o TakePlugin (PlacarPlugin), o jogo do preset (MatchHub) e o `controller` do QML
+#   qml/        formulário "Adicionar input" (módulo TakePlacar); aba e janela na etapa sb-telas
+#   resources/  scoreboard.html, a página da fonte de navegador (servida pelo PanelServer comum)
+#   tests/      testes do app/ com o FakeHost comum
+# Registrado em src/main.cpp depois da Bíblia, com FirstRun::Active.
+# Só depende do contrato de plugins (take_plugin_api) e de plugins/common, nunca do resto do Take.
 add_subdirectory(domain)
+
+qt_add_library(placar_plugin STATIC)
+
+qt_add_qml_module(placar_plugin
+    URI TakePlacar
+    VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/TakePlacar
+    DEPENDENCIES TakeUi
+    QML_FILES
+        qml/ColorSwatches.qml
+        qml/LookFields.qml
+        qml/ScoreboardForm.qml
+        qml/SportFields.qml
+        qml/TeamFields.qml
+    SOURCES
+        app/ClockSource.cpp
+        app/ClockSource.h
+        app/ClockTicker.cpp
+        app/ClockTicker.h
+        app/ControllerMaps.cpp
+        app/ControllerMaps.h
+        app/InputBinding.cpp
+        app/InputBinding.h
+        app/MatchCommands.cpp
+        app/MatchCommands.h
+        app/MatchEditor.cpp
+        app/MatchEditor.h
+        app/MatchHub.cpp
+        app/MatchHub.h
+        app/PeriodTexts.cpp
+        app/PeriodTexts.h
+        app/PlacarActions.h
+        app/PlacarPlugin.cpp
+        app/PlacarPlugin.h
+        app/PlacarTexts.cpp
+        app/PlacarTexts.h
+        app/ScoreboardController.cpp
+        app/ScoreboardController.h
+        app/ScoreboardDraftPreview.cpp
+        app/ScoreboardDraftPreview.h
+        app/ScoreboardEvents.cpp
+        app/ScoreboardEvents.h
+        app/ScoreboardOutput.cpp
+        app/ScoreboardOutput.h
+        app/ScoreboardState.cpp
+        app/ScoreboardState.h
+)
+
+# A página do placar, servida em /sb/<token> (recurso :/placar/scoreboard.html, ScoreboardOutput).
+qt_add_resources(placar_plugin placar_page
+    PREFIX /placar
+    BASE resources
+    FILES resources/scoreboard.html
+)
+
+target_include_directories(placar_plugin PUBLIC app)
+target_link_libraries(placar_plugin PUBLIC take_plugin_api placar_domain takeplugin_common Qt6::Quick
+    Qt6::Network Qt6::WebSockets)
+take_set_compiler_options(placar_plugin)
+
+if(TAKE_BUILD_TESTS)
+    add_subdirectory(tests)
+endif()

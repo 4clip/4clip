@@ -78,7 +78,10 @@ struct Action
 {
     QString id;    // "meuhinario.next": estável, vai em atalhos e gatilhos
     QString label; // "Meu Hinário › Próxima tela" (traduzido)
-    QString icon;  // nome curto para botões: "previous", "next", "play", "stop", "search"
+    // Nome curto para botões. O cartão da grade (PluginCardActions.qml) desenha "previous" ‹,
+    // "next" ›, "toggle" ▶︎ ■, "play" ▶︎, "stop" ■, "search" Buscar, "plus" +1 e "open" Abrir;
+    // outro nome aparece como "•" (vale para atalhos e a API, que só mostram o rótulo).
+    QString icon;
     // Parâmetros que a ação exige ("value", "number"…), lidos por TakePlugin::runActionWith.
     // Com algum, a ação só vale pela API: atalhos e gatilhos não têm como mandá-los.
     QStringList parameters = {};

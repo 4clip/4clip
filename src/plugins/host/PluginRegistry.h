@@ -47,6 +47,9 @@ public:
     // De onde veio o plugin: vem com o Take ou foi instalado (pacote .takeplugin, processo
     // separado). O registro trata os dois igual; a origem só vai para a tela.
     enum class Origin { Builtin, External };
+    // Ativo ou não na primeira vez que o Take abre com o plugin (nenhuma escolha guardada). Depois
+    // vale a escolha do operador em Configurações › Plugins.
+    enum class FirstRun { Inactive, Active };
 
     struct Source
     {
@@ -54,6 +57,9 @@ public:
         // Motivo (traduzido) de não ativar, vindo de quem instalou: sem assinatura sem a opção
         // de desenvolvedor, arquivos alterados, outra plataforma. Vazio: nenhum.
         QString problem;
+        // Só o Placar começa ativo (sem rede, segredo nem conta; o modelo "Evento esportivo"
+        // conta com ele). Os outros esperam o operador ligar.
+        FirstRun firstRun = FirstRun::Inactive;
     };
 
     PluginRegistry(QSettings *settings, PluginContext::Services services, QObject *parent = nullptr);
@@ -130,6 +136,7 @@ private:
         plugin::Manifest manifest;
         bool active = false;
         Origin origin = Origin::Builtin;
+        FirstRun firstRun = FirstRun::Inactive;
         QString apiProblem;    // feito para outra versão da API
         QString sourceProblem; // vindo de quem instalou (Source::problem)
 

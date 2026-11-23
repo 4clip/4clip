@@ -5,8 +5,9 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Input de plugin: linha de estado ("Hino 15 · 2/6") e os botões que o plugin declarou
-// (anterior, apresentar/parar, próxima, abrir janela), por cima da miniatura. Os botões
-// aparecem ao passar o mouse, como as setas de Lista e Slides.
+// (anterior, apresentar/parar, próxima, abrir janela; no Placar, +1 e o relógio), por cima da
+// miniatura. Os botões aparecem ao passar o mouse, como as setas de Lista e Slides. Ícones
+// aceitos: os de glyph() (lista em PluginTypes.h, Action::icon); outro vira "•".
 Item {
     id: controls
 
@@ -26,6 +27,8 @@ Item {
         case "play": return "▶︎"
         case "stop": return "■"
         case "search": return qsTr("Buscar")
+        case "plus": return "+1"
+        case "open": return qsTr("Abrir")
         default: return "•"
         }
     }
@@ -80,7 +83,8 @@ Item {
                     text: controls.glyph(action.modelData.icon)
                     color: Theme.videoText
                     font.family: Theme.sans
-                    font.pixelSize: action.modelData.icon === "search" ? 11 : 15
+                    // Palavras ("Buscar", "Abrir") em letra menor que os símbolos.
+                    font.pixelSize: action.modelData.icon === "search" || action.modelData.icon === "open" ? 11 : 15
                     font.weight: Font.Bold
                 }
 
