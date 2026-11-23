@@ -93,18 +93,21 @@ take_add_test(tst_outputrouting)
 take_add_test(tst_externaloutputcontroller)
 
 # Runtime do NDI de mentira (fakendi/): o completo e um "antigo", sem NDIlib_send_send_audio_v3.
-# Cada um numa pasta própria do build, nunca num caminho que o app procura.
+# Cada um numa pasta própria do build, nunca num caminho que o app procura (no Windows, a import
+# library ndi.lib também: as duas no mesmo lugar dariam dois alvos gerando o mesmo arquivo).
 add_library(take_fake_ndi SHARED fakendi/FakeNdiRuntime.cpp fakendi/FakeNdiRecords.h)
 set_target_properties(take_fake_ndi PROPERTIES OUTPUT_NAME ndi
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi"
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi")
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi"
+    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi")
 target_include_directories(take_fake_ndi PRIVATE ${PROJECT_SOURCE_DIR}/src/ndi)
 take_set_compiler_options(take_fake_ndi)
 add_library(take_fake_ndi_old SHARED fakendi/FakeNdiRuntime.cpp fakendi/FakeNdiRecords.h)
 target_compile_definitions(take_fake_ndi_old PRIVATE TAKE_FAKE_NDI_WITHOUT_AUDIO_V3)
 set_target_properties(take_fake_ndi_old PROPERTIES OUTPUT_NAME ndi
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi-old"
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi-old")
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi-old"
+    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fakendi-old")
 target_include_directories(take_fake_ndi_old PRIVATE ${PROJECT_SOURCE_DIR}/src/ndi)
 take_set_compiler_options(take_fake_ndi_old)
 
