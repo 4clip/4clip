@@ -67,12 +67,15 @@ processo precisa sair com 0, gerar a captura e carregar só bibliotecas do siste
 ### Testes no CI do macOS
 
 Minuto de macOS custa 10 vezes o de Linux no plano grátis, e compilar os ~150 executáveis de
-teste em Release levaria mais de uma hora no runner de 3 núcleos. Por isso o macOS roda um
-subconjunto (variável `MAC_TESTS` do workflow): `tst_switchercontroller`,
-`tst_overlaycontroller`, `tst_outputcontroller`, `tst_inputscontroller`,
-`tst_thirdpartynotices`, `tst_languagecontroller`, `tst_obscaptures` (a libobs de verdade,
-dentro de um .app) e os testes dos avisos de terceiros dentro do pacote. A suíte inteira roda
-nos runners mais baratos.
+teste dobraria o tempo do run. Por isso o macOS roda um subconjunto (variável `MAC_TESTS` do
+workflow): `tst_switchercontroller`, `tst_overlaycontroller`, `tst_outputcontroller`,
+`tst_inputscontroller`, `tst_thirdpartynotices`, `tst_languagecontroller` e os testes dos
+avisos de terceiros dentro do pacote. A suíte inteira roda nos runners mais baratos.
+
+`tst_obscaptures` (gravação de verdade pela libobs) fica fora do CI: a máquina virtual do
+runner não tem o codificador de vídeo do hardware, e o MultiCorder grava "0 vídeos". Num Mac
+de verdade ele passa com o mesmo preset; a libobs carregando do pacote é conferida pelo smoke
+test.
 
 ### Custos e caches
 
