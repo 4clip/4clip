@@ -193,6 +193,13 @@ int InputModel::countOfKind(InputKind::Value kind) const
                              [kind](const Input &input) { return input.kind == kind; }));
 }
 
+InputId InputModel::firstOfKind(InputKind::Value kind) const
+{
+    const auto found = std::find_if(m_inputs.cbegin(), m_inputs.cend(),
+                                    [kind](const Input &input) { return input.kind == kind; });
+    return found != m_inputs.cend() ? found->id : NoInput;
+}
+
 const Input *InputModel::find(InputId id) const
 {
     const int row = rowOf(id);

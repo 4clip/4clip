@@ -15,6 +15,7 @@ FormSection {
         label: qsTr("Título")
         TTextField {
             Layout.fillWidth: true
+            placeholderText: qsTr("Nome do pregador")
             text: root.form.value("slideTitle", "")
             onTextEdited: root.form.set("slideTitle", text)
         }

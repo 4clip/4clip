@@ -18,24 +18,24 @@ Popup {
     height: Math.min(760, (parent ? parent.height : 760) - 48)
     closePolicy: Popup.CloseOnEscape
 
-    // Abre já no tipo Câmera, na aba que estava aberta na grade.
+    // Abre no tipo que o tour sugere (ou Câmera), na aba que estava aberta na grade.
     function openForNew(group) {
         initialGroup = group || ""
-        chooseKind(InputKind.Camera)
+        chooseKind(App.tour.suggestedKind >= 0 ? App.tour.suggestedKind : InputKind.Camera)
         open()
     }
 
     function chooseKind(kind) {
         const draft = App.inputLibrary.newDraft(kind)
         draft.groups = initialGroup.length > 0 ? [initialGroup] : []
-        draft.toPreview = true
+        draft.toPreview = App.tour.newToPreview // falso no passo do título do tour
         editing.draft = draft
     }
 
     function choosePluginType(plugin, typeId) {
         const draft = App.plugins.newDraft(plugin, typeId)
         draft.groups = initialGroup.length > 0 ? [initialGroup] : []
-        draft.toPreview = true
+        draft.toPreview = App.tour.newToPreview
         editing.draft = draft
     }
 
@@ -69,17 +69,14 @@ Popup {
     // A prévia sai antes: a câmera ou a porta do SRT do rascunho fica livre para o input novo (o
     // motor espera a fonte da prévia fechar antes de abrir a do input). Antes de tudo, o campo
     // com foco entrega o texto (o CSS do Navegador vale ao sair do campo, e o botão não tira o
-    // foco ao ser clicado).
+    // foco ao ser clicado). O "Mandar direto para o preview" (toPreview) é feito pelo C++.
     function addInput() {
         dialog.contentItem.forceActiveFocus()
         App.draftPreview.clear()
-        const id = App.inputLibrary.add(editing.draft)
-        if (id < 0) {
+        if (App.inputLibrary.add(editing.draft) < 0) {
             App.draftPreview.show(editing.draft)
             return
         }
-        if (editing.value("toPreview", true))
-            App.switcher.selectPreview(id)
         close()
     }
 
@@ -143,6 +140,14 @@ Popup {
             }
         }
 
+        // No tour, o que falta fazer aqui dentro (o cartão do tour fica sob o diálogo).
+        TourDialogHint {
+            Layout.fillWidth: true
+            Layout.leftMargin: 20
+            Layout.rightMargin: 12
+            Layout.bottomMargin: 12
+        }
+
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
 
         RowLayout {
@@ -154,6 +159,7 @@ Popup {
                 Layout.preferredWidth: 220
                 Layout.fillHeight: true
                 currentKind: editing.kind
+                suggestedKind: App.tour.suggestedKind
                 currentPlugin: (editing.draft.settings || {}).plugin || ""
                 currentType: (editing.draft.settings || {}).type || ""
                 onKindChosen: kind => dialog.chooseKind(kind)
@@ -203,35 +209,9 @@ Popup {
                     form: editing
                 }
 
-                FormField {
+                AddInputCommonFields {
                     Layout.fillWidth: true
-                    label: qsTr("Nome do input")
-                    info: qsTr("Aparece na grade e no controle remoto.")
-                    TTextField {
-                        Layout.fillWidth: true
-                        text: editing.value("name", "")
-                        onTextEdited: editing.set("name", text)
-                    }
-                }
-
-                FormField {
-                    Layout.fillWidth: true
-                    label: qsTr("Adicionar à aba")
-                    TComboBox {
-                        id: groupPicker
-                        Layout.fillWidth: true
-                        model: [{ id: "", name: qsTr("Só em Todos") }].concat(App.groups.options)
-                        currentIndex: count > 0 ? indexOfValue((editing.value("groups", [])[0]) || "") : -1
-                        onActivated: editing.set("groups", currentValue ? [currentValue] : [])
-                    }
-                }
-
-                TSwitchRow {
-                    Layout.fillWidth: true
-                    title: qsTr("Mandar direto para o preview")
-                    info: qsTr("Fica pronto para o próximo corte.")
-                    checked: editing.value("toPreview", true)
-                    onToggled: on => editing.set("toPreview", on)
+                    form: editing
                 }
 
                 Item { Layout.fillHeight: true }
@@ -240,38 +220,14 @@ Popup {
 
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
 
-        // Rodapé
-        RowLayout {
+        AddInputFooter {
             Layout.fillWidth: true
             Layout.preferredHeight: 64
             Layout.leftMargin: 20
             Layout.rightMargin: 16
-            spacing: 10
-
-            Text {
-                Layout.fillWidth: true
-                text: editing.problem.length > 0 ? editing.problem
-                    : editing.kind === InputKind.Browser ? qsTr("Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.")
-                    : qsTr("Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.")
-                color: editing.problem.length > 0 ? Theme.warning : Theme.textSecondary
-                font.family: Theme.sans
-                font.pixelSize: 12
-                elide: Text.ElideRight
-            }
-
-            TButton {
-                text: qsTr("Cancelar")
-                onClicked: dialog.close()
-            }
-
-            TButton {
-                text: qsTr("Adicionar input")
-                fill: Theme.primary
-                stroke: Theme.primary
-                ink: Theme.textOnPrimary
-                enabled: editing.kind >= 0 && editing.problem.length === 0
-                onClicked: dialog.addInput()
-            }
+            form: editing
+            onCanceled: dialog.close()
+            onAccepted: dialog.addInput()
         }
     }
 }

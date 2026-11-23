@@ -26,71 +26,89 @@
     <message>
         <location filename="../qml/AboutDialog.qml" line="93"/>
         <source>Fechar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Close</translation>
+    </message>
+</context>
+<context>
+    <name>AddInputCommonFields</name>
+    <message>
+        <location filename="../qml/AddInputCommonFields.qml" line="15"/>
+        <source>Nome do input</source>
+        <translation>Input name</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddInputCommonFields.qml" line="16"/>
+        <source>Aparece na grade e no controle remoto.</source>
+        <translation>Shown in the grid and on the remote control.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddInputCommonFields.qml" line="26"/>
+        <source>Adicionar à aba</source>
+        <translation>Add to tab</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddInputCommonFields.qml" line="29"/>
+        <source>Só em Todos</source>
+        <translation>Only in All</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddInputCommonFields.qml" line="37"/>
+        <source>Mandar direto para o preview</source>
+        <translation>Send straight to preview</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddInputCommonFields.qml" line="38"/>
+        <source>Fica pronto para o próximo corte.</source>
+        <translation>Ready for the next cut.</translation>
     </message>
 </context>
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="121"/>
-        <location filename="../qml/AddInputDialog.qml" line="268"/>
+        <location filename="../qml/AddInputDialog.qml" line="118"/>
         <source>Adicionar input</source>
-        <translation type="unfinished"></translation>
+        <translation>Add input</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="141"/>
+        <location filename="../qml/AddInputDialog.qml" line="138"/>
         <source>Fechar</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="196"/>
+        <location filename="../qml/AddInputDialog.qml" line="202"/>
         <source>SEM FUNDO</source>
         <translation>NO BACKGROUND</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="208"/>
-        <source>Nome do input</source>
-        <translation type="unfinished"></translation>
+        <source>Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.</source>
+        <translation type="vanished">Pages with a transparent background work best as Overlay 1–4, on top of the camera.</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="209"/>
-        <source>Aparece na grade e no controle remoto.</source>
-        <translation type="unfinished"></translation>
+        <source>Cancelar</source>
+        <translation type="obsolete">Cancel</translation>
     </message>
+</context>
+<context>
+    <name>AddInputFooter</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="219"/>
-        <source>Adicionar à aba</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AddInputDialog.qml" line="223"/>
-        <source>Só em Todos</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AddInputDialog.qml" line="231"/>
-        <source>Mandar direto para o preview</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AddInputDialog.qml" line="232"/>
-        <source>Fica pronto para o próximo corte.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/AddInputDialog.qml" line="254"/>
+        <location filename="../qml/AddInputFooter.qml" line="19"/>
         <source>Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.</source>
         <translation>Pages with a transparent background work best as Overlay 1–4, on top of the camera.</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="255"/>
+        <location filename="../qml/AddInputFooter.qml" line="20"/>
         <source>Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pick a name volunteers recognize at a glance, like “Pulpit Camera”.</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="263"/>
+        <location filename="../qml/AddInputFooter.qml" line="28"/>
         <source>Cancelar</source>
-        <translation type="unfinished">Cancel</translation>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddInputFooter.qml" line="33"/>
+        <source>Adicionar input</source>
+        <translation>Add input</translation>
     </message>
 </context>
 <context>
@@ -2658,7 +2676,7 @@
     <message>
         <location filename="../qml/DialogHeader.qml" line="42"/>
         <source>Fechar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Close</translation>
     </message>
 </context>
 <context>
@@ -2875,7 +2893,7 @@
     <message>
         <location filename="../qml/ErrorBanner.qml" line="33"/>
         <source>Fechar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Close</translation>
     </message>
     <message>
         <location filename="../qml/ErrorBanner.qml" line="37"/>
@@ -3809,7 +3827,7 @@
         <location filename="../qml/InputGrid.qml" line="120"/>
         <location filename="../qml/InputGrid.qml" line="134"/>
         <source>Adicionar input</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Add input</translation>
     </message>
     <message>
         <location filename="../qml/InputGrid.qml" line="142"/>
@@ -3822,7 +3840,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="247"/>
+        <location filename="../qml/InputGrid.qml" line="249"/>
         <source>Nenhum input encontrado para “%1”.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3888,12 +3906,12 @@
 <context>
     <name>InputKindRail</name>
     <message>
-        <location filename="../qml/InputKindRail.qml" line="70"/>
+        <location filename="../qml/InputKindRail.qml" line="73"/>
         <source>em breve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/InputKindRail.qml" line="85"/>
+        <location filename="../qml/InputKindRail.qml" line="88"/>
         <source>Plugins</source>
         <translation type="unfinished">Plugins</translation>
     </message>
@@ -4969,7 +4987,7 @@
     <message>
         <location filename="../qml/NoticeBanner.qml" line="52"/>
         <source>Fechar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Close</translation>
     </message>
     <message>
         <location filename="../qml/NoticeBanner.qml" line="56"/>
@@ -7210,7 +7228,7 @@
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="237"/>
         <source>Nome do input</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Input name</translation>
     </message>
     <message>
         <location filename="../qml/PropertiesPanel.qml" line="247"/>
@@ -8103,7 +8121,7 @@
     <message>
         <location filename="../qml/SettingsDialog.qml" line="176"/>
         <source>Fechar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Close</translation>
     </message>
 </context>
 <context>
@@ -8606,7 +8624,7 @@
     <message>
         <location filename="../qml/ShortcutsSheet.qml" line="121"/>
         <source>Fechar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Close</translation>
     </message>
 </context>
 <context>
@@ -8635,7 +8653,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="25"/>
+        <location filename="../qml/SlideForm.qml" line="18"/>
+        <source>Nome do pregador</source>
+        <translation>Preacher’s name</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideForm.qml" line="26"/>
         <source>Texto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9852,14 +9875,19 @@
 <context>
     <name>TourActionNote</name>
     <message>
-        <location filename="../qml/TourActionNote.qml" line="47"/>
+        <location filename="../qml/TourActionNote.qml" line="23"/>
         <source>Você já fez isso. Avance quando quiser.</source>
-        <translation type="unfinished"></translation>
+        <translation>You already did this. Go on whenever you like.</translation>
     </message>
     <message>
-        <location filename="../qml/TourActionNote.qml" line="48"/>
+        <location filename="../qml/TourActionNote.qml" line="24"/>
+        <source>O tour avança sozinho quando você fizer isso, ou use “Fazer por mim”.</source>
+        <translation>The tour moves on by itself when you do this, or use “Do it for me”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourActionNote.qml" line="25"/>
         <source>O tour avança sozinho quando você fizer isso.</source>
-        <translation type="unfinished"></translation>
+        <translation>The tour moves on by itself when you do this.</translation>
     </message>
 </context>
 <context>
@@ -9867,175 +9895,195 @@
     <message>
         <location filename="../qml/TourCard.qml" line="55"/>
         <source>Tour, passo %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tour, step %1: %2</translation>
     </message>
     <message>
         <location filename="../qml/TourCard.qml" line="76"/>
         <source>FIM DO TOUR</source>
-        <translation type="unfinished"></translation>
+        <translation>END OF TOUR</translation>
     </message>
     <message>
         <location filename="../qml/TourCard.qml" line="76"/>
         <source>PASSO %1 DE %2</source>
-        <translation type="unfinished"></translation>
+        <translation>STEP %1 OF %2</translation>
     </message>
     <message>
         <location filename="../qml/TourCard.qml" line="89"/>
         <source>Sair do tour</source>
-        <translation type="unfinished"></translation>
+        <translation>Leave tour</translation>
     </message>
     <message>
-        <location filename="../qml/TourCard.qml" line="187"/>
+        <location filename="../qml/TourCard.qml" line="188"/>
         <source>Voltar</source>
-        <translation type="unfinished"></translation>
+        <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/TourCard.qml" line="199"/>
+        <location filename="../qml/TourCard.qml" line="200"/>
+        <source>Fazer por mim</source>
+        <translation>Do it for me</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="202"/>
+        <source>O Take faz esta ação no preset de treino e o tour continua.</source>
+        <translation>Take does this action in the practice preset and the tour goes on.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourCard.qml" line="213"/>
         <source>Criar meu evento</source>
-        <translation type="unfinished"></translation>
+        <translation>Create my event</translation>
     </message>
     <message>
-        <location filename="../qml/TourCard.qml" line="199"/>
+        <location filename="../qml/TourCard.qml" line="213"/>
         <source>Avançar</source>
-        <translation type="unfinished"></translation>
+        <translation>Next</translation>
     </message>
     <message>
-        <location filename="../qml/TourCard.qml" line="199"/>
+        <location filename="../qml/TourCard.qml" line="213"/>
         <source>Entendi</source>
-        <translation type="unfinished"></translation>
+        <translation>Got it</translation>
     </message>
 </context>
 <context>
     <name>TourStepTexts</name>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="8"/>
-        <source>Vamos montar seu primeiro evento</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/TourStepTexts.qml" line="9"/>
-        <source>Em 5 minutos você vai pôr uma câmera no ar, colocar um nome por cima e saber onde ligar a transmissão. Pode sair quando quiser.</source>
-        <translation type="unfinished"></translation>
+        <source>Vamos montar seu primeiro evento</source>
+        <translation>Let’s set up your first event</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="11"/>
-        <source>Adicione a primeira câmera</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/TourStepTexts.qml" line="10"/>
+        <source>Em 5 minutos você vai pôr uma câmera no ar, colocar um nome por cima e saber onde ligar a transmissão. Pode sair quando quiser.</source>
+        <translation>In 5 minutes you will put a camera on air, add a name on top and learn where to start the stream. You can leave at any time.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="12"/>
-        <source>Todo conteúdo do Take é um input. Comece pela câmera: escolha qual é e veja a imagem antes de adicionar.</source>
-        <translation type="unfinished"></translation>
+        <source>Adicione a primeira câmera</source>
+        <translation>Add the first camera</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="13"/>
-        <source>Clique em “+ Input” e escolha Câmera</source>
-        <translation type="unfinished"></translation>
+        <source>Todo conteúdo do Take é um input. Comece pela câmera: escolha qual é e veja a imagem antes de adicionar.</source>
+        <translation>Everything in Take is an input. Start with the camera: choose which one it is and check the picture before adding it.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="14"/>
-        <source>Agora um título</source>
-        <translation type="unfinished"></translation>
+        <source>Clique em “+ Input” e escolha Câmera</source>
+        <translation>Click “+ Input” and choose Camera</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="15"/>
-        <source>Títulos e lower thirds mostram o nome de quem fala. Adicione um com o nome do pregador; ele entra na grade como a câmera.</source>
-        <translation type="unfinished"></translation>
+        <source>Tour, passo %1: escolha a câmera, confira a imagem à direita e clique em “Adicionar input”, embaixo à direita.</source>
+        <translation>Tour, step %1: choose the camera, check the picture on the right and click “Add input”, at the bottom right.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="16"/>
-        <source>Adicione um “Título e lower third”</source>
-        <translation type="unfinished"></translation>
+        <source>Agora um título</source>
+        <translation>Now a title</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="17"/>
-        <source>Mande a câmera ao preview</source>
-        <translation type="unfinished"></translation>
+        <source>Títulos e lower thirds mostram o nome de quem fala. No cartão “Adicionar input”, o último da grade, o Take já abre no tipo Título: escreva o nome do pregador e adicione. Ele entra na grade como a câmera.</source>
+        <translation>Titles and lower thirds show the name of the speaker. In the “Add input” card, the last one in the grid, Take opens straight on the Title type: type the preacher’s name and add it. It joins the grid like the camera.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="18"/>
-        <source>Clique no cartão da câmera. Ela aparece no preview, à esquerda, com a borda verde. Só você vê o preview.</source>
-        <translation type="unfinished"></translation>
+        <source>Clique no cartão “Adicionar input” da grade e adicione o título</source>
+        <translation>Click the “Add input” card in the grid and add the title</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="19"/>
-        <source>Clique no cartão da câmera que você adicionou</source>
-        <translation type="unfinished"></translation>
+        <source>Tour, passo %1: escreva o nome do pregador em Título e clique em “Adicionar input”, embaixo à direita. No tour, o título não vai direto para o preview.</source>
+        <translation>Tour, step %1: type the preacher’s name in Title and click “Add input”, at the bottom right. During the tour, the title does not go straight to preview.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="20"/>
-        <source>Ponha no ar</source>
-        <translation type="unfinished"></translation>
+        <source>Mande a câmera ao preview</source>
+        <translation>Send the camera to preview</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="21"/>
-        <source>CUT troca na hora. Quick Play troca com a transição marcada (Fade). O que está no preview vai para o program.</source>
-        <translation type="unfinished"></translation>
+        <source>Clique no cartão da câmera. Ela aparece no preview, à esquerda, com a borda verde. Só você vê o preview.</source>
+        <translation>Click the camera card. It shows up in preview, on the left, with the green border. Only you see the preview.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="22"/>
-        <source>Aperte Quick Play ou CUT</source>
-        <translation type="unfinished"></translation>
+        <source>Clique no cartão da câmera que você adicionou</source>
+        <translation>Click the card of the camera you added</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="23"/>
-        <source>Isto é o program</source>
-        <translation type="unfinished"></translation>
+        <source>Ponha no ar</source>
+        <translation>Put it on air</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="24"/>
-        <source>O program, com a borda vermelha, é o que vai para o telão, a transmissão e a gravação. Repare na etiqueta PROGRAM no cartão da câmera.</source>
-        <translation type="unfinished"></translation>
+        <source>CUT troca na hora. Quick Play troca com a transição marcada (Fade). O que está no preview vai para o program.</source>
+        <translation>CUT switches at once. Quick Play switches with the selected transition (Fade). Whatever is in preview goes to program.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="25"/>
+        <source>Aperte Quick Play ou CUT</source>
+        <translation>Press Quick Play or CUT</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="26"/>
-        <source>Nome por cima, sem trocar a câmera</source>
-        <translation type="unfinished"></translation>
+        <source>Isto é o program</source>
+        <translation>This is the program</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="27"/>
-        <source>Os overlays entram por cima do que está no ar. Clique no botão 1 do cartão do título para pô-lo no Overlay 1; o mesmo botão tira.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/TourStepTexts.qml" line="28"/>
-        <source>No cartão do título, clique no botão 1</source>
-        <translation type="unfinished"></translation>
+        <source>O program, com a borda vermelha, é o que vai para o telão, a transmissão e a gravação. Repare na etiqueta PROGRAM no cartão da câmera.</source>
+        <translation>The program, with the red border, is what goes to the screen, the stream and the recording. Notice the PROGRAM tag on the camera card.</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="29"/>
-        <source>Gravar e transmitir</source>
-        <translation type="unfinished"></translation>
+        <source>Nome por cima, sem trocar a câmera</source>
+        <translation>A name on top, without switching the camera</translation>
     </message>
     <message>
         <location filename="../qml/TourStepTexts.qml" line="30"/>
+        <source>Os overlays entram por cima do que está no ar. Clique no botão 1 do cartão do título para pô-lo no Overlay 1; o mesmo botão tira.</source>
+        <translation>Overlays go on top of what is on air. Click button 1 on the title card to put it on Overlay 1; the same button takes it off.</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="31"/>
+        <source>No cartão do título, clique no botão 1</source>
+        <translation>On the title card, click button 1</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="32"/>
+        <source>Gravar e transmitir</source>
+        <translation>Record and stream</translation>
+    </message>
+    <message>
+        <location filename="../qml/TourStepTexts.qml" line="33"/>
         <source>Quando o evento começar, Gravar e Transmitir ficam aqui. Os destinos (YouTube, Facebook) se configuram uma vez em Configurações › Transmissão.</source>
         <translation>When the event starts, Record and Stream are here. Destinations (YouTube, Facebook) are set up once in Settings › Streaming.</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="32"/>
+        <location filename="../qml/TourStepTexts.qml" line="35"/>
         <source>Pronto para o seu primeiro evento</source>
-        <translation type="unfinished"></translation>
+        <translation>Ready for your first event</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="33"/>
+        <location filename="../qml/TourStepTexts.qml" line="36"/>
         <source>Você já sabe o caminho: input no preview, Quick Play ou CUT, overlay por cima. Agora crie o preset do seu evento ou veja mais:</source>
-        <translation type="unfinished"></translation>
+        <translation>You know the way now: input to preview, Quick Play or CUT, overlay on top. Now create the preset for your event or see more:</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="39"/>
+        <location filename="../qml/TourStepTexts.qml" line="42"/>
         <source>Ver os atalhos do teclado</source>
-        <translation type="unfinished"></translation>
+        <translation>See the keyboard shortcuts</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="40"/>
+        <location filename="../qml/TourStepTexts.qml" line="43"/>
         <source>Configurar a transmissão</source>
-        <translation type="unfinished"></translation>
+        <translation>Set up streaming</translation>
     </message>
     <message>
-        <location filename="../qml/TourStepTexts.qml" line="41"/>
+        <location filename="../qml/TourStepTexts.qml" line="44"/>
         <source>Conectar o celular (Take Remoto)</source>
-        <translation type="unfinished"></translation>
+        <translation>Connect your phone (Take Remote)</translation>
     </message>
 </context>
 <context>
@@ -12123,7 +12171,7 @@
     <message>
         <location filename="../qml/WelcomeFooter.qml" line="87"/>
         <source>Voltar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Back</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeFooter.qml" line="94"/>
@@ -12138,7 +12186,7 @@
     <message>
         <location filename="../qml/WelcomeFooter.qml" line="103"/>
         <source>Avançar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Next</translation>
     </message>
 </context>
 <context>
@@ -12449,7 +12497,7 @@
 <context>
     <name>take::AudioSettingsController</name>
     <message>
-        <location filename="../src/controllers/AudioSettingsController.cpp" line="216"/>
+        <location filename="../src/controllers/AudioSettingsController.cpp" line="217"/>
         <source>O bus %1 continua ligado: ele leva o som de uma saída no ar.</source>
         <translation>Bus %1 stays on: it carries the sound of an output on air.</translation>
     </message>
@@ -12668,12 +12716,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="130"/>
+        <location filename="../src/controllers/InputsController.cpp" line="133"/>
         <source>%1 (cópia)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="318"/>
+        <location filename="../src/controllers/InputsController.cpp" line="321"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13157,9 +13205,9 @@
 <context>
     <name>take::TourRehearsal</name>
     <message>
-        <location filename="../src/controllers/TourRehearsal.cpp" line="48"/>
+        <location filename="../src/controllers/TourRehearsal.cpp" line="26"/>
         <source>Nome do pregador</source>
-        <translation type="unfinished"></translation>
+        <translation>Preacher’s name</translation>
     </message>
 </context>
 <context>

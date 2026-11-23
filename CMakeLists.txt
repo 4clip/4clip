@@ -136,7 +136,9 @@ qt_add_qml_module(takeui
         qml/DraftMediaControls.qml
         qml/DraftPreview.qml
         qml/InputKindRail.qml
+        qml/AddInputCommonFields.qml
         qml/AddInputDialog.qml
+        qml/AddInputFooter.qml
         qml/PropertiesPanel.qml
         qml/GroupChips.qml
         qml/ModalState.qml
@@ -190,7 +192,9 @@ qt_add_qml_module(takeui
         qml/OnboardingConnections.qml
         qml/OnboardingLayer.qml
         qml/PresetShortcuts.qml
+        qml/TourActionBox.qml
         qml/TourActionNote.qml
+        qml/TourDialogHint.qml
         qml/TourCard.qml
         qml/TourOverlay.qml
         qml/TourStepTexts.qml

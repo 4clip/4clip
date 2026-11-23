@@ -1,5 +1,7 @@
 #pragma once
 
+#include "InputKind.h"
+
 #include <QList>
 #include <QString>
 
@@ -33,6 +35,14 @@ QString target(Step step);
 // Ações que este passo também cumpre: pôr a câmera no ar já passou pelo preview.
 QList<Step> implied(Step step);
 bool isAction(Step step);
+
+// Passo sem tipo sugerido para o diálogo "Adicionar input".
+constexpr int NoSuggestedKind = -1;
+// O tipo (InputKind::Value) em que o diálogo "Adicionar input" abre neste passo.
+int suggestedKind(Step step);
+// Se o input adicionado neste passo vai direto ao preview. Falso no do título: a câmera
+// continua no preview e o CUT do passo seguinte a põe no ar.
+bool newToPreview(Step step);
 bool valid(int step);
 
 } // namespace TourSteps

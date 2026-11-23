@@ -49,7 +49,8 @@ public:
     QString lastError() const { return m_lastError; }
     QVariantList placementPresets() const;
 
-    // Devolve o id do input criado, ou -1 se o rascunho não passou na validação.
+    // Devolve o id do input criado, ou -1 se o rascunho não passou na validação. Com
+    // `toPreview` verdadeiro no rascunho, o input novo vai ao preview (se o switcher aceitar).
     Q_INVOKABLE int add(const QVariantMap &draft);
     Q_INVOKABLE bool update(int inputId, const QVariantMap &draft);
     Q_INVOKABLE int duplicate(int inputId);

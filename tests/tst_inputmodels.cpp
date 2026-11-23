@@ -7,6 +7,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
+#include <utility>
+
 using namespace take;
 
 class TestInputModels : public QObject
@@ -28,6 +30,24 @@ private:
     }
 
 private slots:
+    void firstOfKindFollowsGridOrder()
+    {
+        InputModel model;
+        QCOMPARE(model.firstOfKind(InputKind::Title), NoInput);
+        QList<Input> list;
+        for (const auto &[id, kind] : {std::pair{1, InputKind::Camera}, {2, InputKind::Title}, {3, InputKind::Title}}) {
+            Input input;
+            input.id = id;
+            input.kind = kind;
+            list.append(input);
+        }
+        model.setInputs(list);
+        QCOMPARE(model.firstOfKind(InputKind::Title), 2);
+        QCOMPARE(model.firstOfKind(InputKind::Image), NoInput);
+        QVERIFY(model.move(3, 0));
+        QCOMPARE(model.firstOfKind(InputKind::Title), 3);
+    }
+
     void moveChangesOrderAndNumbersWithoutReset()
     {
         InputModel model;

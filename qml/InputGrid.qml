@@ -239,6 +239,8 @@ Flickable {
         height: Math.max(0, Math.min(grid.height - scroller.contentY, scroller.height))
     }
     TourTarget { name: "inputGrid"; item: usedArea }
+    // Passo do título: só o cartão de adicionar, que abre o diálogo já no tipo Título.
+    TourTarget { name: "addCard"; item: addCard }
 
     Text {
         visible: cards.count === 0 && App.searchText.length > 0

@@ -1772,8 +1772,16 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   alvo destacado e `start` / `next` / `back` / `leave` / `finish` / `openLink`. Os links do
   último passo (`openLink`) saem do treino antes de pedir a página de Configurações: o que o
   operador configurar vai para o preset dele, não para o de treino. Recusa de `start` sai por
-  `refused`, e a janela principal fecha o diálogo que pediu o tour para o aviso aparecer. A tabela dos passos (tipo e
-  alvo) fica em `TourSteps.cpp`; os textos, em `qml/TourStepTexts.qml` (idioma ao vivo).
+  `refused`, e a janela principal fecha o diálogo que pediu o tour para o aviso aparecer. A tabela dos passos (tipo,
+  alvo, tipo sugerido ao diálogo "Adicionar input" e se o input novo vai ao preview) fica em
+  `TourSteps.cpp`; os textos, em `qml/TourStepTexts.qml` (idioma ao vivo, com a faixa
+  `dialogHint` que o `TourDialogHint` mostra dentro do diálogo). `suggestedKind` e
+  `newToPreview` (sinal `draftHintChanged`) fazem o diálogo abrir já em Câmera ou em Título e,
+  no passo do título, sem mandar o título ao preview (o interruptor fica travado desligado): a
+  câmera continua lá e o CUT do passo seguinte a põe no ar. Quem manda o input novo ao preview é o `InputsController::add`
+  (campo `toPreview` do rascunho), não o QML. Todo passo de ação por fazer tem "Fazer por mim"
+  (`canDoForMe`, com sinal próprio, `doForMe`): o `TourRehearsal` faz a ação de verdade e o tour
+  avança pelo caminho normal. Durante uma transição (`TourRehearsal::canPlay`) o botão some.
 - **`TourProgress`**: o que o operador já fez, lido dos sinais reais: `InputModel` (câmera e
   título adicionados), `SwitcherController` (câmera no preview, câmera no program) e
   `OverlayController` (título no overlay 1). Ação feita fica feita: voltar não desfaz, e uma
@@ -1815,9 +1823,11 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   rodapé). `OnboardingLayer` junta o véu, as boas-vindas e o `OnboardingConnections`,
   que liga os sinais à janela principal. Capturas:
   `--open=welcome[:1-5]` e `--open=tour[:1-9]`; no tour, `TourController::showStep` pede ao
-  `TourRehearsal` (só desenvolvimento) as ações dos passos anteriores, feitas pelos mesmos
-  controladores da tela (câmera e título de exemplo, câmera no preview e no program, título
-  no Overlay 1), para o passo aparecer como no meio do tour.
+  `TourRehearsal` as ações dos passos anteriores, feitas pelos mesmos controladores da tela
+  (câmera e título de exemplo, câmera no preview e no program, título no Overlay 1), para o
+  passo aparecer como no meio do tour. O mesmo `TourRehearsal` atende o "Fazer por mim"; ele
+  usa a primeira câmera e o primeiro título da grade (`InputModel::firstOfKind`), tenha o
+  operador ou o Take os adicionado, e adiciona um de exemplo se o operador apagou o dele.
 
 ## Licença
 

@@ -28,7 +28,7 @@ Rectangle {
         const buttons = [leave]
         for (let i = 0; i < links.count; ++i)
             buttons.push(links.itemAt(i))
-        buttons.push(back, primary)
+        buttons.push(back, doForMe, primary)
         const shown = buttons.filter(button => button && button.visible && button.enabled)
         if (shown.length === 0)
             return
@@ -137,6 +137,7 @@ Rectangle {
             visible: card.isAction
             action: card.current.action
             done: App.tour.actionDone
+            canDoForMe: App.tour.canDoForMe
         }
 
         ColumnLayout {
@@ -187,6 +188,19 @@ Rectangle {
                 text: qsTr("Voltar")
                 ink: Theme.textButton
                 onClicked: App.tour.back()
+                onTabbed: step => card.moveFocus(step)
+            }
+            CardButton {
+                id: doForMe
+                // Ação por fazer: o Take a faz no preset de treino e o tour segue pelo caminho
+                // normal; o operador nunca fica preso num passo.
+                visible: App.tour.canDoForMe
+                implicitHeight: 36
+                textSize: 12
+                text: qsTr("Fazer por mim")
+                ink: Theme.textButton
+                Accessible.description: qsTr("O Take faz esta ação no preset de treino e o tour continua.")
+                onClicked: App.tour.doForMe()
                 onTabbed: step => card.moveFocus(step)
             }
             Item { Layout.fillWidth: true }

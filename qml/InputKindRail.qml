@@ -10,6 +10,8 @@ Rectangle {
     id: rail
 
     property int currentKind: -1
+    // Tipo que o tour sugere neste passo (contorno de acento); -1: nenhum.
+    property int suggestedKind: -1
     // Tipo de plugin escolhido (quando currentKind é InputKind.Plugin).
     property string currentPlugin: ""
     property string currentType: ""
@@ -43,6 +45,7 @@ Rectangle {
                         || App.inputLibrary.kinds[index - 1].category !== modelData.category
                     readonly property bool current: rail.currentKind === modelData.kind
                                                     && modelData.kind !== InputKind.Plugin
+                    readonly property bool suggested: rail.suggestedKind === modelData.kind && !current
 
                     width: column.width
                     spacing: 2
@@ -69,7 +72,7 @@ Rectangle {
                         text: entry.modelData.name
                         subtitle: entry.modelData.available ? "" : qsTr("em breve")
                         fill: entry.current ? Theme.selected : "transparent"
-                        stroke: entry.current ? Theme.accent : "transparent"
+                        stroke: entry.current || entry.suggested ? Theme.accent : "transparent"
                         ink: entry.current ? Theme.selectedText : (entry.modelData.available ? Theme.textButton : Theme.textTertiary)
                         onClicked: rail.kindChosen(entry.modelData.kind)
                     }

@@ -56,6 +56,8 @@ public:
     bool remove(InputId id);
     InputId nextId() const;
     int countOfKind(InputKind::Value kind) const;
+    // Primeiro input do tipo na ordem da grade; NoInput se não houver.
+    InputId firstOfKind(InputKind::Value kind) const;
     // Posição de uma sequência, informada pelo motor (estado de execução, não vai para o preset).
     void setSequencePosition(InputId id, int index, int count);
     void setMediaStatus(InputId id, int positionMs, int durationMs, int state);

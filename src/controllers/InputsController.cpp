@@ -86,6 +86,9 @@ int InputsController::add(const QVariantMap &draft)
     m_engine->addInput(input);
     qCInfo(lcSwitcher) << "Input adicionado:" << input.id << input.name;
     emit inputAdded(input.id);
+    // "Mandar direto para o preview" do diálogo; ausente (TourRehearsal, cópias): fica na grade.
+    if (draft.value(QStringLiteral("toPreview"), false).toBool())
+        m_switcher->selectPreview(input.id);
     return input.id;
 }
 

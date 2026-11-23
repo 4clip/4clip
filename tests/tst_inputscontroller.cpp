@@ -72,6 +72,21 @@ private slots:
         QVERIFY(library->lastError().isEmpty());
     }
 
+    // "Mandar direto para o preview" do diálogo: só com toPreview ligado o input novo vai ao preview.
+    void addSendsToPreviewOnlyWhenAsked()
+    {
+        QVariantMap draft = cameraDraft(QStringLiteral("Câmera Lateral"));
+        const int kept = library->add(draft);
+        QCOMPARE(switcher->previewId(), 4); // sem toPreview: fica só na grade
+        draft.insert(QStringLiteral("toPreview"), false);
+        library->add(draft);
+        QCOMPARE(switcher->previewId(), 4);
+        draft.insert(QStringLiteral("toPreview"), true);
+        const int sent = library->add(draft);
+        QCOMPARE(switcher->previewId(), sent);
+        QVERIFY(kept != sent);
+    }
+
     void invalidDraftIsRefusedWithReason()
     {
         const int id = library->add(cameraDraft(QStringLiteral("Sem câmera"), QString()));

@@ -1,5 +1,6 @@
 #include "TourRehearsal.h"
 
+#include "InputModel.h"
 #include "InputsController.h"
 #include "Logging.h"
 #include "OverlayController.h"
@@ -19,17 +20,22 @@ QVariantMap sampleCamera()
 
 } // namespace
 
+// O nome de exemplo é traduzido; fica aqui (e não no namespace anônimo) por causa do tr().
+QVariantMap TourRehearsal::sampleTitle() const
+{
+    return {{QStringLiteral("slideTitle"), tr("Nome do pregador")}};
+}
+
 TourRehearsal::TourRehearsal(Parts parts, QObject *parent)
     : QObject(parent)
     , m_parts(parts)
 {
-    Q_ASSERT(parts.inputs && parts.switcher && parts.overlays);
+    Q_ASSERT(parts.inputs && parts.switcher && parts.overlays && parts.model);
+    connect(parts.switcher, &SwitcherController::transitioningChanged, this, &TourRehearsal::readinessChanged);
 }
 
 void TourRehearsal::playBefore(TourSteps::Step step)
 {
-    m_camera = NoInput;
-    m_title = NoInput;
     for (int index = 0; index < step; ++index) {
         const auto earlier = TourSteps::Step(index);
         if (TourSteps::isAction(earlier))
@@ -42,23 +48,70 @@ void TourRehearsal::play(TourSteps::Step step)
 {
     switch (step) {
     case TourSteps::AddCamera:
-        m_camera = addSample(InputKind::Camera, sampleCamera());
+        addSample(InputKind::Camera, sampleCamera());
         break;
     case TourSteps::AddTitle:
-        m_title = addSample(InputKind::Title, {{QStringLiteral("slideTitle"), tr("Nome do pregador")}});
+        addSample(InputKind::Title, sampleTitle());
         break;
     case TourSteps::CameraToPreview:
-        m_parts.switcher->selectPreview(m_camera);
+        cameraToPreview();
         break;
     case TourSteps::CameraToProgram:
-        m_parts.switcher->cut();
+        cameraToProgram();
         break;
     case TourSteps::TitleOverlay:
-        m_parts.overlays->toggle(TitleOverlayChannel, m_title);
+        titleToOverlay();
         break;
     default:
         break;
     }
+}
+
+bool TourRehearsal::canPlay(TourSteps::Step step) const
+{
+    const bool usesSwitcher = step == TourSteps::CameraToPreview || step == TourSteps::CameraToProgram;
+    return !usesSwitcher || !m_parts.switcher->transitioning();
+}
+
+void TourRehearsal::cameraToPreview()
+{
+    const InputId camera = firstCamera();
+    if (camera != NoInput)
+        m_parts.switcher->selectPreview(camera);
+}
+
+// Com outro input no preview (o título, por exemplo), o CUT poria ele no ar: a câmera vai antes.
+// Com uma transição em andamento, o CUT completaria a dela (canPlay já esconde o botão).
+void TourRehearsal::cameraToProgram()
+{
+    if (!canPlay(TourSteps::CameraToProgram))
+        return;
+    const InputId camera = firstCamera();
+    if (camera == NoInput)
+        return;
+    m_parts.switcher->selectPreview(camera);
+    if (m_parts.switcher->previewId() == camera)
+        m_parts.switcher->cut();
+}
+
+// toggle desligaria o canal se o título já estivesse nele.
+void TourRehearsal::titleToOverlay()
+{
+    const InputId title = firstTitle();
+    if (title != NoInput && m_parts.overlays->channels()[TitleOverlayChannel] != title)
+        m_parts.overlays->toggle(TitleOverlayChannel, title);
+}
+
+InputId TourRehearsal::firstCamera()
+{
+    const InputId found = m_parts.model->firstOfKind(InputKind::Camera);
+    return found != NoInput ? found : addSample(InputKind::Camera, sampleCamera());
+}
+
+InputId TourRehearsal::firstTitle()
+{
+    const InputId found = m_parts.model->firstOfKind(InputKind::Title);
+    return found != NoInput ? found : addSample(InputKind::Title, sampleTitle());
 }
 
 // Rascunho padrão do tipo (como o diálogo abre) com o que o operador preencheria.

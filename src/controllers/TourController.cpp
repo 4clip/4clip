@@ -40,6 +40,29 @@ bool TourController::actionDone() const
     return kind() == ActionStep && m_progress->done(TourSteps::Step(m_step));
 }
 
+void TourController::setRehearsal(TourRehearsal *rehearsal)
+{
+    if (m_rehearsal == rehearsal)
+        return;
+    if (m_rehearsal)
+        disconnect(m_rehearsal, nullptr, this, nullptr);
+    m_rehearsal = rehearsal;
+    if (rehearsal) {
+        connect(rehearsal, &TourRehearsal::readinessChanged, this, &TourController::updateCanDoForMe);
+        // O QPointer já está nulo quando destroyed chega.
+        connect(rehearsal, &QObject::destroyed, this, &TourController::updateCanDoForMe);
+    }
+    updateCanDoForMe();
+}
+
+void TourController::doForMe()
+{
+    if (!m_canDoForMe)
+        return;
+    qCInfo(lcApp) << "Tour: fazer por mim, passo" << m_step + 1;
+    m_rehearsal->play(TourSteps::Step(m_step));
+}
+
 bool TourController::start()
 {
     if (m_active)
@@ -52,6 +75,8 @@ bool TourController::start()
     qCInfo(lcApp) << "Tour: começou";
     emit activeChanged();
     emit stepChanged();
+    updateDraftHint();
+    updateCanDoForMe();
     return true;
 }
 
@@ -127,6 +152,8 @@ void TourController::goTo(int step)
         return;
     m_step = step;
     emit stepChanged();
+    updateDraftHint();
+    updateCanDoForMe();
     if (m_step == TourSteps::Finish)
         emit completed();
 }
@@ -144,6 +171,32 @@ void TourController::stop()
     m_progress->stop();
     m_active = false;
     emit activeChanged();
+    updateDraftHint();
+    updateCanDoForMe();
+}
+
+void TourController::updateDraftHint()
+{
+    DraftHint hint;
+    if (m_active) {
+        const auto step = TourSteps::Step(m_step);
+        hint = {TourSteps::suggestedKind(step), TourSteps::newToPreview(step)};
+    }
+    if (hint == m_draftHint)
+        return;
+    m_draftHint = hint;
+    emit draftHintChanged();
+}
+
+// Passo de ação por fazer, com o TourRehearsal pronto para fazê-lo agora.
+void TourController::updateCanDoForMe()
+{
+    const auto step = TourSteps::Step(m_step);
+    const bool can = m_active && kind() == ActionStep && !actionDone() && m_rehearsal && m_rehearsal->canPlay(step);
+    if (can == m_canDoForMe)
+        return;
+    m_canDoForMe = can;
+    emit canDoForMeChanged();
 }
 
 } // namespace take

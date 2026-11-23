@@ -1,170 +1,20 @@
-#include "DemoProject.h"
-#include "FakeEngine.h"
-#include "InputsController.h"
-#include "InputModel.h"
-#include "OverlayController.h"
-#include "PresetFiles.h"
-#include "PresetsController.h"
-#include "SwitcherController.h"
-#include "TourController.h"
-#include "TourProgress.h"
-#include "TourRehearsal.h"
-#include "TrainingMode.h"
-#include "TrainingProject.h"
-#include "TrainingSession.h"
-#include "TransitionsController.h"
+#include "TourFixture.h"
 
-#include <QSettings>
 #include <QSignalSpy>
-#include <QTemporaryDir>
 #include <QTest>
 
-#include <memory>
-
 using namespace take;
-using take::test::FakeEngine;
+using take::test::TourFixture;
 
 // Tour do primeiro evento: cada passo de ação avança com a ação certa (e só com ela), voltar não
 // desfaz, ação feita antes pula o passo, e o modo treino entra e sai devolvendo o preset de antes.
-class TestTourController : public QObject
+class TestTourController : public QObject, protected TourFixture
 {
     Q_OBJECT
 
-private:
-    std::unique_ptr<QTemporaryDir> dir;
-    std::unique_ptr<QSettings> settings;
-    FakeEngine *engine = nullptr;
-    InputModel *inputs = nullptr;
-    TransitionsController *transitions = nullptr;
-    SwitcherController *switcher = nullptr;
-    OverlayController *overlays = nullptr;
-    PresetsController *presets = nullptr;
-    TrainingMode *mode = nullptr;
-    TrainingSession *session = nullptr;
-    TourProgress *progress = nullptr;
-    TourController *tour = nullptr;
-    Project current;
-    bool onAir = false;
-
-    Project snapshot() const
-    {
-        Project project = current;
-        project.inputs = inputs->inputs();
-        project.program = switcher->programId();
-        project.preview = switcher->previewId();
-        project.overlays = overlays->channels();
-        return project;
-    }
-
-    void open(const Project &project)
-    {
-        current = project;
-        inputs->setInputs(project.inputs);
-        switcher->reset(project.program, project.preview);
-        overlays->reset(project.overlays);
-    }
-
-    InputId add(InputKind::Value kind, const QString &name)
-    {
-        Input input;
-        input.id = inputs->nextId();
-        input.kind = kind;
-        input.name = name;
-        inputs->append(input);
-        return input.id;
-    }
-
-    PresetsController::Hooks hooks()
-    {
-        return {[this] { return snapshot(); },
-                [this](const Project &project) { open(project); },
-                [this](const QString &name, const QString &description) {
-                    current.name = name;
-                    current.description = description;
-                }};
-    }
-
-    QString savedPreset()
-    {
-        const QString file = dir->filePath(QStringLiteral("domingo.take"));
-        if (!presets->saveAs(file, QStringLiteral("Domingo"), {}))
-            return {};
-        return file;
-    }
-
-    // Do começo até o passo `step` (0 a 8), fazendo cada ação de verdade.
-    struct Made
-    {
-        InputId camera = NoInput;
-        InputId title = NoInput;
-    };
-    Made walkTo(int step)
-    {
-        Made made;
-        tour->start();
-        if (step >= TourSteps::AddCamera)
-            tour->next();
-        if (step >= TourSteps::AddTitle)
-            made.camera = add(InputKind::Camera, QStringLiteral("Câmera Púlpito"));
-        if (step >= TourSteps::CameraToPreview)
-            made.title = add(InputKind::Title, QStringLiteral("Pregador"));
-        if (step >= TourSteps::CameraToProgram)
-            switcher->selectPreview(made.camera);
-        if (step >= TourSteps::ProgramInfo)
-            switcher->cut();
-        if (step >= TourSteps::TitleOverlay)
-            tour->next();
-        if (step >= TourSteps::RecordAndStream)
-            overlays->toggle(0, made.title);
-        if (step >= TourSteps::Finish)
-            tour->next();
-        return made;
-    }
-
 private slots:
-    void init()
-    {
-        dir = std::make_unique<QTemporaryDir>();
-        settings = std::make_unique<QSettings>(dir->filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
-        engine = new FakeEngine(this);
-        inputs = new InputModel(this);
-        transitions = new TransitionsController(this);
-        switcher = new SwitcherController(engine, inputs, transitions, this);
-        overlays = new OverlayController(engine, inputs, this);
-        presets = new PresetsController(PresetHistory(settings.get()), hooks(), this);
-        mode = new TrainingMode(this);
-        onAir = false;
-        presets->setTrainingMode(mode);
-        session = new TrainingSession({presets,
-                                       mode,
-                                       [this] { return snapshot(); },
-                                       [this] { return onAir; },
-                                       [this](const QString &name, const QString &description) {
-                                           current.name = name;
-                                           current.description = description;
-                                       }},
-                                      this);
-        progress = new TourProgress({inputs, switcher, overlays}, this);
-        tour = new TourController(session, progress, this);
-        connect(presets, &PresetsController::aboutToReplace, tour, &TourController::abandon);
-        open(makeDemoProject());
-    }
-
-    void cleanup()
-    {
-        delete tour;
-        delete progress;
-        delete session;
-        delete mode;
-        delete presets;
-        delete overlays;
-        delete switcher;
-        delete transitions;
-        delete inputs;
-        delete engine;
-        settings.reset();
-        dir.reset();
-    }
+    void init() { setUpTour(); }
+    void cleanup() { tearDownTour(); }
 
     void startOpensTheTrainingPresetInMemory()
     {
@@ -464,9 +314,7 @@ private slots:
     // Capturas (--open=tour:<passo>): o passo aparece com as ações de antes feitas e a dele não.
     void showStepWithRehearsalPlaysOnlyTheEarlierActions()
     {
-        InputsController library(engine, inputs, switcher, overlays);
-        TourRehearsal rehearsal({&library, switcher, overlays});
-        tour->setRehearsal(&rehearsal);
+        attachRehearsal();
         tour->start();
         tour->showStep(TourSteps::TitleOverlay);
         QCOMPARE(tour->step(), int(TourSteps::TitleOverlay));
@@ -479,9 +327,7 @@ private slots:
 
     void showStepWithRehearsalLeavesTheStepsOwnActionUndone()
     {
-        InputsController library(engine, inputs, switcher, overlays);
-        TourRehearsal rehearsal({&library, switcher, overlays});
-        tour->setRehearsal(&rehearsal);
+        attachRehearsal();
         tour->start();
         tour->showStep(TourSteps::CameraToPreview);
         QCOMPARE(tour->step(), int(TourSteps::CameraToPreview));
