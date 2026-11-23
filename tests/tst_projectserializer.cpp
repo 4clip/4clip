@@ -1,7 +1,6 @@
 #include "DemoProject.h"
 #include "MissingMedia.h"
 #include "ProjectSerializer.h"
-#include "ProjectTemplates.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -193,17 +192,6 @@ private slots:
         QCOMPARE(missing.size(), 1);
         QCOMPARE(missing.first().input, 2);
         QVERIFY(missing.first().file.endsWith(QStringLiteral("x.mp4")));
-    }
-
-    void everyTemplateCreatesAProject()
-    {
-        for (const ProjectTemplate &model : ProjectTemplates::all()) {
-            const Project project = ProjectTemplates::create(model.key);
-            QVERIFY2(!project.name.isEmpty(), qPrintable(model.key));
-            QVERIFY2(!project.audioChannels.isEmpty(), qPrintable(model.key));
-        }
-        QVERIFY(ProjectTemplates::create(QStringLiteral("empty")).inputs.isEmpty());
-        QCOMPARE(ProjectTemplates::create(QStringLiteral("nope")).inputs.size(), 0);
     }
 
     // --- Processamento de vídeo (Configurações › Vídeo e saída) ---

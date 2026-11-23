@@ -69,7 +69,7 @@ Project makeDemoProject()
         makeInput(2, "Câmera Geral", InputKind::Camera, "Câmera · SDI 1", {cameras}),
         makeInput(3, "Câmera Coral", InputKind::Camera, "Câmera · SDI 2", {cameras, louvor}),
         makeInput(4, "Boas-vindas", InputKind::Title, "Título · abertura", {louvor},
-                  {u8("CULTO DE DOMINGO"), u8("Seja bem-vindo")}),
+                  {u8("EVENTO DE DOMINGO"), u8("Seja bem-vindo")}),
         makeInput(5, "Pregador", InputKind::Title, "Título · lower third", {palavra},
                   {u8("[NOME DO PREGADOR]"), u8("[Tema da mensagem]")}),
         makeInput(6, "Vinheta de abertura", InputKind::Video, "Vídeo · 00:18", {louvor}, {}, true),

@@ -190,6 +190,27 @@ private slots:
         QVERIFY(opened.last().inputs.isEmpty());
     }
 
+    void templatesCarrySection()
+    {
+        const QStringList sections{QStringLiteral("start"), QStringLiteral("basic"), QStringLiteral("event"), QStringLiteral("example")};
+        const QVariantList templates = presets->templates();
+        QVERIFY(!templates.isEmpty());
+        for (const QVariant &item : templates) {
+            const QVariantMap map = item.toMap();
+            QVERIFY2(sections.contains(map.value(QStringLiteral("section")).toString()),
+                     qPrintable(map.value(QStringLiteral("key")).toString()));
+        }
+    }
+
+    void newFromTemplateOpensEventTemplate()
+    {
+        QVERIFY(presets->saveAs(path(QStringLiteral("a")), QStringLiteral("A"), {}));
+        presets->newFromTemplate(QStringLiteral("sports"));
+        QVERIFY(presets->currentPath().isEmpty());
+        QCOMPARE(opened.last().format.fps, 60.0);
+        QCOMPARE(presets->parts(), PresetParts{}.names());
+    }
+
     void suggestedPathCleansTheName()
     {
         const QString suggested = presets->suggestedPath(dir->path(), QStringLiteral("Culto: 10/11"));

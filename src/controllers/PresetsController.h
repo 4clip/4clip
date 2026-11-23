@@ -42,7 +42,7 @@ class PresetsController : public QObject
     Q_PROPERTY(QString currentPath READ currentPath NOTIFY currentPathChanged)
     // [{path, name, description, inputs, format, when, folder, missing, autoOpen}]
     Q_PROPERTY(QVariantList recent READ recent NOTIFY recentChanged)
-    // [{key, name, description, tags}]
+    // [{key, name, description, tags, section}]; section: "basic", "event" ou "example"
     Q_PROPERTY(QVariantList templates READ templates NOTIFY templatesChanged)
     Q_PROPERTY(bool autosave READ autosave WRITE setAutosave NOTIFY autosaveChanged)
     Q_PROPERTY(QString defaultFolder READ defaultFolder CONSTANT)

@@ -12,16 +12,25 @@ namespace take {
 // conteúdo criado saem no idioma atual da interface.
 struct ProjectTemplate
 {
+    // Onde o modelo aparece na tela: em "Começar" (o preset vazio), por tipo de evento, nos
+    // básicos ou o projeto de exemplo (estes dois em "Outros modelos").
+    enum class Section { Start, Basic, Event, Example };
+
     QString key;
     QString name;
     QString description;
     QStringList tags;
+    Section section = Section::Basic;
 };
 
 namespace ProjectTemplates {
 
-// "empty", "twoCameras", "simpleStream", "sample" (o projeto de exemplo), nesta ordem.
+// "empty"; por tipo de evento "church", "sports", "conference", "wedding", "podcast"; depois
+// "twoCameras", "simpleStream" e "sample" (o projeto de exemplo), nesta ordem.
 QList<ProjectTemplate> all();
+
+// "start", "basic", "event", "example": a chave da seção que vai ao QML.
+QString sectionKey(ProjectTemplate::Section section);
 
 // Projeto novo do modelo; chave desconhecida dá o preset vazio.
 Project create(const QString &key);

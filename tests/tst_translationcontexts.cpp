@@ -89,6 +89,12 @@ private slots:
 
     void projectTemplates() { QCOMPARE(ProjectTemplates::create({}).name, QStringLiteral("New preset")); }
 
+    // Os modelos por evento ficam em src/core/templates e precisam do mesmo contexto.
+    void eventTemplatesTranslate()
+    {
+        QCOMPARE(ProjectTemplates::create(QStringLiteral("sports")).name, QStringLiteral("Sports event"));
+    }
+
     void projectSerializer()
     {
         Project project;

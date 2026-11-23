@@ -4813,7 +4813,7 @@
     <message>
         <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="56"/>
         <source>Sair</source>
-        <translation type="unfinished">Exit</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/MeuHinarioSettings.qml" line="65"/>
@@ -7016,44 +7016,49 @@
 <context>
     <name>PresetsStart</name>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="37"/>
+        <location filename="../qml/PresetsStart.qml" line="35"/>
         <source>Começar</source>
-        <translation type="unfinished"></translation>
+        <translation>Start</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="41"/>
+        <location filename="../qml/PresetsStart.qml" line="39"/>
         <source>Novo preset vazio</source>
-        <translation type="unfinished">New empty preset</translation>
+        <translation>New empty preset</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="42"/>
+        <location filename="../qml/PresetsStart.qml" line="40"/>
         <source>1080p30, sem inputs</source>
-        <translation type="unfinished"></translation>
+        <translation>1080p30, no inputs</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="46"/>
+        <location filename="../qml/PresetsStart.qml" line="44"/>
         <source>Abrir arquivo…</source>
-        <translation type="unfinished"></translation>
+        <translation>Open file…</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="47"/>
+        <location filename="../qml/PresetsStart.qml" line="45"/>
         <source>Arquivo .take de outro computador ou pendrive</source>
-        <translation type="unfinished"></translation>
+        <translation>.take file from another computer or USB drive</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="51"/>
-        <source>Novo a partir de modelo</source>
-        <translation type="unfinished"></translation>
+        <location filename="../qml/PresetsStart.qml" line="65"/>
+        <source>Por tipo de evento</source>
+        <translation>By event type</translation>
     </message>
     <message>
         <location filename="../qml/PresetsStart.qml" line="71"/>
-        <source>Fazer o tour</source>
-        <translation type="unfinished"></translation>
+        <source>Outros modelos</source>
+        <translation>Other templates</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsStart.qml" line="72"/>
+        <location filename="../qml/PresetsStart.qml" line="54"/>
+        <source>Fazer o tour</source>
+        <translation>Take the tour</translation>
+    </message>
+    <message>
+        <location filename="../qml/PresetsStart.qml" line="55"/>
         <source>Fazer o tour do primeiro evento</source>
-        <translation type="unfinished"></translation>
+        <translation>Take the first-event tour</translation>
     </message>
 </context>
 <context>
@@ -7128,173 +7133,642 @@
 <context>
     <name>ProjectTemplates</name>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="37"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="45"/>
+        <source>Câmera · escolha o aparelho</source>
+        <translation>Camera · choose the device</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="51"/>
+        <source>Título</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="79"/>
         <source>Master</source>
         <translation>Master</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="53"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="20"/>
         <source>Novo preset</source>
         <translation>New preset</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="61"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="98"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="27"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="36"/>
         <source>Evento com 2 câmeras</source>
         <translation>Event with 2 cameras</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="63"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="38"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="20"/>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="53"/>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="45"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="52"/>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="53"/>
         <source>Câmeras</source>
         <translation>Cameras</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="64"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="41"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="29"/>
         <source>Câmera Púlpito</source>
         <translation>Pulpit Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="65"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="83"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="38"/>
         <source>Câmera · padrão do sistema</source>
         <translation>Camera · system default</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="67"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="42"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="30"/>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="21"/>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="21"/>
         <source>Câmera Geral</source>
         <translation>Wide Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="67"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="83"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="61"/>
         <source>Câmera</source>
         <translation>Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="39"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="34"/>
         <source>Pregador</source>
         <translation>Preacher</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="69"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="57"/>
         <source>Título · lower third</source>
         <translation>Title · lower third</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="40"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="35"/>
         <source>[NOME DO PREGADOR]</source>
         <translation>[PREACHER&apos;S NAME]</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="70"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="40"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="35"/>
         <source>[Tema da mensagem]</source>
         <translation>[Message theme]</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="72"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="43"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="38"/>
         <source>Logo da igreja</source>
         <translation>Church logo</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="72"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="68"/>
         <source>Imagem</source>
         <translation>Image</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="73"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="44"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="68"/>
         <source>Mesa de som</source>
         <translation>Sound desk</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="82"/>
-        <location filename="../src/core/ProjectTemplates.cpp" line="101"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="52"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="60"/>
         <source>Transmissão simples</source>
         <translation>Simple stream</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="85"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="62"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="36"/>
         <source>Vinheta de abertura</source>
         <translation>Opening bumper</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="85"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="63"/>
         <source>Vídeo</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="86"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="63"/>
         <source>Microfone</source>
         <translation>Microphone</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="13"/>
         <source>Novo preset vazio</source>
         <translation>New empty preset</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="97"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="13"/>
         <source>1080p30, sem inputs.</source>
         <translation>1080p30, no inputs.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="99"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="28"/>
         <source>Púlpito e geral, mesa de som, logo e lower third do pregador.</source>
         <translation>Pulpit and wide shots, sound desk, logo and the preacher&apos;s lower third.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="29"/>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="45"/>
         <source>2 câmeras</source>
         <translation>2 cameras</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="29"/>
         <source>Áudio da mesa</source>
         <translation>Sound desk audio</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="100"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="29"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="58"/>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="45"/>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="37"/>
         <source>Lower third</source>
         <translation>Lower third</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="53"/>
         <source>Uma câmera e um vídeo de abertura. Bom para começar.</source>
         <translation>One camera and an opening video. Good for getting started.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="54"/>
         <source>1 câmera</source>
         <translation>1 camera</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="102"/>
+        <location filename="../src/core/templates/BasicTemplates.cpp" line="54"/>
         <source>Vinheta</source>
         <translation>Bumper</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="103"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="21"/>
         <source>Exemplo: evento de domingo</source>
         <translation>Example: Sunday event</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="104"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
         <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
         <translation>The demo project, with tabs, titles, a list and slides to explore.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="105"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="58"/>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="37"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="41"/>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="45"/>
         <source>3 câmeras</source>
         <translation>3 cameras</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="105"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
         <source>Abas</source>
         <translation>Tabs</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="105"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
         <source>Exemplo</source>
         <translation>Example</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="21"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="45"/>
+        <source>Louvor</source>
+        <translation>Worship</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="22"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="46"/>
+        <source>Palavra</source>
+        <translation>Sermon</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="23"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="47"/>
+        <source>Avisos</source>
+        <translation>Announcements</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="31"/>
+        <source>Câmera Louvor</source>
+        <translation>Worship Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="32"/>
+        <source>Boas-vindas</source>
+        <translation>Welcome</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="33"/>
+        <source>SEJA BEM-VINDO</source>
+        <translation>WELCOME</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="33"/>
+        <source>[Nome da igreja]</source>
+        <translation>[Church name]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="37"/>
+        <source>Avisos da semana</source>
+        <translation>This week&apos;s announcements</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="44"/>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="24"/>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="33"/>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="27"/>
+        <source>Abertura</source>
+        <translation>Opening</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="48"/>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="36"/>
+        <source>Encerramento</source>
+        <translation>Closing</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="56"/>
+        <source>Culto</source>
+        <translation>Church service</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="57"/>
+        <source>Púlpito, geral e louvor, lower third do pregador, avisos, logo e roteiro do evento.</source>
+        <translation>Pulpit, wide and worship cameras, preacher lower third, announcements, logo and event rundown.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="58"/>
+        <source>Roteiro</source>
+        <translation>Rundown</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="69"/>
+        <source>Mic Púlpito</source>
+        <translation>Pulpit Mic</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="19"/>
+        <source>Câmera Palco</source>
+        <translation>Stage Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="20"/>
+        <source>Câmera Plateia</source>
+        <translation>Audience Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="21"/>
+        <source>Slides da palestra</source>
+        <translation>Talk slides</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="22"/>
+        <source>Palestrante</source>
+        <translation>Speaker</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="23"/>
+        <source>[NOME DO PALESTRANTE]</source>
+        <translation>[SPEAKER NAME]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="23"/>
+        <source>[Cargo · organização]</source>
+        <translation>[Role · organization]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="25"/>
+        <source>[NOME DO EVENTO]</source>
+        <translation>[EVENT NAME]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="25"/>
+        <source>[Data · local]</source>
+        <translation>[Date · venue]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="26"/>
+        <source>Logo do evento</source>
+        <translation>Event logo</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="27"/>
+        <source>Vinheta de intervalo</source>
+        <translation>Break bumper</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="34"/>
+        <source>Palestra</source>
+        <translation>Talk</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="35"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="28"/>
+        <source>Intervalo</source>
+        <translation>Break</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="43"/>
+        <source>Conferência ou palestra</source>
+        <translation>Conference or talk</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="44"/>
+        <source>Palco e plateia, slides do palestrante, nome e cargo em lower third e intervalo.</source>
+        <translation>Stage and audience, speaker slides, name and role in a lower third, and a break.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="45"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="73"/>
+        <source>Slides</source>
+        <translation>Slides</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="54"/>
+        <source>Palestras</source>
+        <translation>Talks</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="56"/>
+        <source>Mic Palco</source>
+        <translation>Stage Mic</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ConferenceTemplate.cpp" line="57"/>
+        <source>Mic Plateia</source>
+        <translation>Audience Mic</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="19"/>
+        <source>Câmera Apresentador</source>
+        <translation>Host Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="20"/>
+        <source>Câmera Convidado</source>
+        <translation>Guest Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="22"/>
+        <source>Apresentador</source>
+        <translation>Host</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="23"/>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="24"/>
+        <source>[NOME]</source>
+        <translation>[NAME]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="23"/>
+        <source>[Nome do programa]</source>
+        <translation>[Show name]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="24"/>
+        <source>Convidado</source>
+        <translation>Guest</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="25"/>
+        <source>[NOME DO CONVIDADO]</source>
+        <translation>[GUEST NAME]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="25"/>
+        <source>[Quem é]</source>
+        <translation>[Who they are]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="26"/>
+        <source>Logo do programa</source>
+        <translation>Show logo</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="35"/>
+        <source>Podcast ou entrevista</source>
+        <translation>Podcast or interview</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="36"/>
+        <source>Apresentador, convidado e geral, um microfone para cada e nomes em lower third.</source>
+        <translation>Host, guest and wide cameras, one microphone each and names in lower thirds.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="37"/>
+        <source>2 microfones</source>
+        <translation>2 microphones</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="46"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="53"/>
+        <source>Grafismos</source>
+        <translation>Graphics</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="48"/>
+        <source>Mic Apresentador</source>
+        <translation>Host Mic</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/PodcastTemplate.cpp" line="49"/>
+        <source>Mic Convidado</source>
+        <translation>Guest Mic</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="21"/>
+        <source>Câmera Principal</source>
+        <translation>Main Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="22"/>
+        <source>Câmera Detalhe</source>
+        <translation>Close-up Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="23"/>
+        <source>Câmera Banco</source>
+        <translation>Bench Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="24"/>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="41"/>
+        <source>Placar</source>
+        <translation>Scoreboard</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="24"/>
+        <source>CASA 0 × 0 VISITANTE</source>
+        <translation>HOME 0 × 0 AWAY</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="24"/>
+        <source>1º tempo</source>
+        <translation>1st half</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="26"/>
+        <source>Jogador</source>
+        <translation>Player</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="27"/>
+        <source>[NOME DO JOGADOR]</source>
+        <translation>[PLAYER NAME]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="27"/>
+        <source>[Time · número]</source>
+        <translation>[Team · number]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="28"/>
+        <source>INTERVALO</source>
+        <translation>HALF TIME</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="28"/>
+        <source>Voltamos já</source>
+        <translation>Back soon</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="30"/>
+        <source>Logo do campeonato</source>
+        <translation>League logo</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="31"/>
+        <source>Vinheta de replay</source>
+        <translation>Replay bumper</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="39"/>
+        <source>Evento esportivo</source>
+        <translation>Sports event</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="40"/>
+        <source>Câmera principal, detalhe e banco, placar pronto, replay ligado e 60 quadros por segundo.</source>
+        <translation>Main, close-up and bench cameras, scoreboard ready, replay on and 60 frames per second.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="41"/>
+        <source>Replay</source>
+        <translation>Replay</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="42"/>
+        <source>1080p60</source>
+        <translation>1080p60</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="55"/>
+        <source>Narração</source>
+        <translation>Commentary</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/SportsTemplate.cpp" line="56"/>
+        <source>Som ambiente</source>
+        <translation>Ambient sound</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="19"/>
+        <source>Câmera Altar</source>
+        <translation>Altar Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="20"/>
+        <source>Câmera Corredor</source>
+        <translation>Aisle Camera</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="22"/>
+        <source>Noivos</source>
+        <translation>Couple</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="22"/>
+        <source>[NOME] &amp; [NOME]</source>
+        <translation>[NAME] &amp; [NAME]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="22"/>
+        <source>[Data]</source>
+        <translation>[Date]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="24"/>
+        <source>Homenageado</source>
+        <translation>Honoree</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="24"/>
+        <source>[Pai da noiva]</source>
+        <translation>[Father of the bride]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="26"/>
+        <source>Vídeo dos noivos</source>
+        <translation>Couple video</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="27"/>
+        <source>Foto dos noivos</source>
+        <translation>Couple photo</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="33"/>
+        <source>Entrada</source>
+        <translation>Entrance</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="34"/>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="54"/>
+        <source>Cerimônia</source>
+        <translation>Ceremony</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="35"/>
+        <source>Votos e alianças</source>
+        <translation>Vows and rings</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="36"/>
+        <source>Saída</source>
+        <translation>Exit</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="43"/>
+        <source>Casamento</source>
+        <translation>Wedding</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="44"/>
+        <source>Altar, corredor e geral, nomes dos noivos, homenagens e gravação junto com a transmissão.</source>
+        <translation>Altar, aisle and wide cameras, the couple&apos;s names, tributes and recording alongside the stream.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="45"/>
+        <source>Gravação</source>
+        <translation>Recording</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="45"/>
+        <source>Títulos</source>
+        <translation>Titles</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="56"/>
+        <source>Mic Celebrante</source>
+        <translation>Officiant Mic</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/WeddingTemplate.cpp" line="57"/>
+        <source>Música</source>
+        <translation>Music</translation>
     </message>
 </context>
 <context>
@@ -8320,7 +8794,7 @@
     <message>
         <location filename="../qml/SettingsGeneralPage.qml" line="172"/>
         <source>Fazer o tour do primeiro evento</source>
-        <translation type="unfinished"></translation>
+        <translation>Take the first-event tour</translation>
     </message>
     <message>
         <location filename="../qml/SettingsGeneralPage.qml" line="19"/>

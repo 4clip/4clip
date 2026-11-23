@@ -161,6 +161,9 @@ qt_add_qml_module(takeui
         qml/PresetPartNotice.qml
         qml/PresetSaveDialog.qml
         qml/PresetsFooter.qml
+        qml/PresetSectionLabel.qml
+        qml/PresetStartButton.qml
+        qml/PresetTemplateSection.qml
         qml/PresetsHome.qml
         qml/PresetsStart.qml
         qml/SettingsDialog.qml
@@ -518,6 +521,21 @@ qt_add_qml_module(takeui
         src/core/ProjectSerializer.h
         src/core/ProjectTemplates.cpp
         src/core/ProjectTemplates.h
+        src/core/templates/BasicTemplates.cpp
+        src/core/templates/BasicTemplates.h
+        src/core/templates/ChurchTemplate.cpp
+        src/core/templates/ChurchTemplate.h
+        src/core/templates/ConferenceTemplate.cpp
+        src/core/templates/ConferenceTemplate.h
+        src/core/templates/PodcastTemplate.cpp
+        src/core/templates/PodcastTemplate.h
+        src/core/templates/SportsTemplate.cpp
+        src/core/templates/SportsTemplate.h
+        src/core/templates/TemplateParts.cpp
+        src/core/templates/TemplateParts.h
+        src/core/templates/TemplateText.h
+        src/core/templates/WeddingTemplate.cpp
+        src/core/templates/WeddingTemplate.h
         src/core/TrainingProject.cpp
         src/core/TrainingProject.h
         src/presets/MediaCopier.cpp
@@ -1042,6 +1060,7 @@ qt_add_qml_module(takeui
 # então cada pasta precisa estar no include path (PUBLIC: os testes também usam).
 target_include_directories(takeui PUBLIC
     src/core
+    src/core/templates
     src/engine
     src/media
     src/models

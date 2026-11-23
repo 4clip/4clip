@@ -153,8 +153,9 @@ janelas de ferramenta do vMix; com ela aberta o switcher inteiro continua respon
 No [protótipo](prototipo-meu-hinario.html), o passo 5 mostra a janela sobre a tela Ao vivo;
 os quatro jeitos de abrir funcionam lá.
 
-Textos genéricos do Take não falam de "culto": use "evento". O vocabulário dentro do plugin
-segue o do Meu Hinário.
+Textos genéricos do Take não falam de "culto": use "evento". Única exceção, pedida pelo usuário:
+o nome do modelo "Culto" na tela de presets (a descrição dele segue com "evento"). O vocabulário
+dentro do plugin segue o do Meu Hinário.
 
 ## Desenho da letra: `panel.html` numa fonte web local
 

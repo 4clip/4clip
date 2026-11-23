@@ -67,7 +67,8 @@ QVariantList PresetsController::templates() const
         list.append(QVariantMap{{QStringLiteral("key"), model.key},
                                 {QStringLiteral("name"), model.name},
                                 {QStringLiteral("description"), model.description},
-                                {QStringLiteral("tags"), model.tags}});
+                                {QStringLiteral("tags"), model.tags},
+                                {QStringLiteral("section"), ProjectTemplates::sectionKey(model.section)}});
     }
     return list;
 }

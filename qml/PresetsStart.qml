@@ -1,10 +1,8 @@
-pragma ComponentBehavior: Bound
-
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Coluna "Começar" da tela de presets: preset vazio, abrir arquivo e modelos.
+// Coluna "Começar" da tela de presets: preset vazio, abrir arquivo e modelos por tipo de evento.
 Rectangle {
     id: column
 
@@ -34,37 +32,22 @@ Rectangle {
             width: parent.width - 40
             spacing: 12
 
-            SectionLabel { label: qsTr("Começar") }
+            PresetSectionLabel { label: qsTr("Começar") }
 
-            StartButton {
+            PresetStartButton {
                 id: newEmpty
                 title: qsTr("Novo preset vazio")
                 caption: qsTr("1080p30, sem inputs")
                 onClicked: column.templateChosen("empty")
             }
-            StartButton {
+            PresetStartButton {
                 title: qsTr("Abrir arquivo…")
                 caption: qsTr("Arquivo .take de outro computador ou pendrive")
                 onClicked: column.openFileRequested()
             }
-
-            SectionLabel { label: qsTr("Novo a partir de modelo"); Layout.topMargin: 12 }
-
-            Repeater {
-                model: App.presets.templates.filter(model => model.key !== "empty")
-
-                StartButton {
-                    required property var modelData
-                    title: modelData.name
-                    caption: modelData.description
-                    tags: modelData.tags
-                    onClicked: column.templateChosen(modelData.key)
-                }
-            }
-
             // Link discreto para quem ainda não conhece o Take; em destaque até o tour ser feito.
+            // Fica logo abaixo de "Abrir arquivo…", para caber sem rolar na janela de 1440x900.
             TButton {
-                Layout.topMargin: 12
                 implicitHeight: 36
                 leftPadding: 0
                 textSize: 12
@@ -75,82 +58,20 @@ Rectangle {
                 ink: App.onboarding.tourCompleted ? Theme.textSecondary : Theme.accentText
                 onClicked: column.tourRequested()
             }
-        }
-    }
 
-    component SectionLabel: Text {
-        property string label
-        text: label.toUpperCase()
-        color: Theme.textSecondary
-        font.family: Theme.sans
-        font.pixelSize: 11
-        font.weight: Font.Bold
-        font.letterSpacing: 1.2
-    }
-
-    component StartButton: Rectangle {
-        id: button
-
-        property string title
-        property string caption
-        property var tags: []
-        signal clicked
-
-        Layout.fillWidth: true
-        implicitHeight: Math.max(52, info.implicitHeight + 20)
-        radius: Theme.radiusControl
-        color: hover.hovered ? Theme.button : Theme.card
-        border.color: Theme.cardBorder
-        activeFocusOnTab: true
-        Accessible.role: Accessible.Button
-        Accessible.name: title
-
-        Keys.onReturnPressed: clicked()
-        Keys.onSpacePressed: clicked()
-
-        ColumnLayout {
-            id: info
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.margins: 12
-            spacing: 4
-
-            Text {
-                text: button.title
-                color: Theme.text
-                font.family: Theme.sans
-                font.pixelSize: 13
-                font.weight: Font.DemiBold
+            // Os modelos já vêm do C++ na ordem da tela; aqui só se separam por seção.
+            PresetTemplateSection {
+                Layout.topMargin: 12
+                label: qsTr("Por tipo de evento")
+                templates: App.presets.templates.filter(model => model.section === "event")
+                onChosen: key => column.templateChosen(key)
             }
-            Text {
-                Layout.fillWidth: true
-                text: button.caption
-                color: Theme.textSecondary
-                font.family: Theme.sans
-                font.pixelSize: 12
-                wrapMode: Text.WordWrap
+            PresetTemplateSection {
+                Layout.topMargin: 12
+                label: qsTr("Outros modelos")
+                templates: App.presets.templates.filter(model => model.section === "basic" || model.section === "example")
+                onChosen: key => column.templateChosen(key)
             }
-            Text {
-                Layout.fillWidth: true
-                visible: button.tags.length > 0
-                text: button.tags.join(" · ")
-                color: Theme.accentText
-                font.family: Theme.sans
-                font.pixelSize: 11
-                wrapMode: Text.WordWrap
-            }
-        }
-
-        HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
-        TapHandler { onTapped: button.clicked() }
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            color: "transparent"
-            border.color: Theme.accentText
-            border.width: 2
-            visible: button.activeFocus
         }
     }
 }
