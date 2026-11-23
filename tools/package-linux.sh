@@ -76,6 +76,8 @@ run_linuxdeploy() {
     # offscreen: o teste de fumaça do CI (sem tela).
     export EXTRA_PLATFORM_PLUGINS="libqoffscreen.so"
     export EXTRA_QT_MODULES="multimedia;tls"
+    # O Qt Multimedia usa o backend do FFmpeg; o do GStreamer puxaria o GStreamer inteiro.
+    export LINUXDEPLOY_EXCLUDED_LIBRARIES="libgstreamermediaplugin.so"
     export LDAI_OUTPUT="$OUTPUT"
     local deps=()
     if [[ -n "$OBS_PREFIX" ]]; then
