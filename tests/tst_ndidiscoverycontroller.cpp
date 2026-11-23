@@ -216,7 +216,7 @@ private slots:
                                         source(QStringLiteral("SALA-2 (Take 1)")),
                                         source(QStringLiteral("ESTUDIO (Letras)"))});
 
-        const auto role = [this](int row, int role) { return model()->data(model()->index(row), role); };
+        const auto role = [this](int row, int dataRole) { return model()->data(model()->index(row), dataRole); };
         QCOMPARE(role(0, NdiSourceModel::MachineRole).toString(), QStringLiteral("estudio"));
         QCOMPARE(role(0, NdiSourceModel::SourceNameRole).toString(), QStringLiteral("Take 3"));
         QVERIFY(role(0, NdiSourceModel::OwnOutputRole).toBool());  // saída deste Take

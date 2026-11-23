@@ -45,7 +45,7 @@ declare -A OBS_SHA256=(
 )
 
 APT_PACKAGES=(
-    build-essential ninja-build pkg-config nasm curl ca-certificates patchelf
+    build-essential ninja-build pkg-config nasm curl ca-certificates patchelf extra-cmake-modules
     libx11-dev libx11-xcb-dev libxcb1-dev libxcb-xinput-dev libxcb-composite0-dev libxcb-xfixes0-dev
     libxcb-randr0-dev libxcb-shm0-dev libxcb-xinerama0-dev libxcomposite-dev libxinerama-dev
     libxfixes-dev libxrandr-dev libxss-dev libgl-dev libegl-dev libgles-dev libwayland-dev

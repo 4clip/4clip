@@ -20,9 +20,11 @@ void attach()
 #if defined(__linux__)
     obs_set_nix_platform(OBS_NIX_PLATFORM_X11_EGL);
     // Sem o xcb (offscreen, nos testes e no CI) a libobs abre a própria conexão pelo DISPLAY.
+#if QT_CONFIG(xcb)
     auto *x11 = qGuiApp->nativeInterface<QNativeInterface::QX11Application>();
     if (x11)
         obs_set_nix_platform_display(x11->display());
+#endif
 #endif
 }
 

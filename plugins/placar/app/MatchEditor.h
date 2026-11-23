@@ -7,9 +7,9 @@
 namespace take::placar {
 
 // O que uma operação mudou no jogo (None: nada). Decide o que o hub faz depois: todas gravam o
-// estado e redesenham; Points, Period, Teams, Reset e Undo também publicam scoreboard.changed.
+// estado e redesenham; Points, Period, TeamData, Reset e Undo também publicam scoreboard.changed.
 // Resume: o operador escolheu o placar mais novo gravado neste computador (retomada); não é evento.
-enum class Change { None, Points, Period, ClockRun, ClockSet, Added, Teams, Reset, Undo, Resume };
+enum class Change { None, Points, Period, ClockRun, ClockSet, Added, TeamData, Reset, Undo, Resume };
 
 // O jogo do preset com o Desfazer: cada operação lê a hora (ClockSource), grava a foto de antes
 // no MatchHistory quando muda algo (iniciar e pausar o relógio não gravam) e diz o que mudou.

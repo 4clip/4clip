@@ -92,7 +92,7 @@ Change MatchEditor::goToPeriod(int index)
 
 Change MatchEditor::setTeam(Side side, const Team &team)
 {
-    return edit(Change::Teams, UndoClock::Keep, [&](Match &game, qint64) { return game.setTeam(side, team); });
+    return edit(Change::TeamData, UndoClock::Keep, [&](Match &game, qint64) { return game.setTeam(side, team); });
 }
 
 Change MatchEditor::changeSetup(const GameSetup &setup)

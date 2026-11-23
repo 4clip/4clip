@@ -2175,6 +2175,56 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   usa a primeira câmera e o primeiro título da grade (`InputModel::firstOfKind`), tenha o
   operador ou o Take os adicionado, e adiciona um de exemplo se o operador apagou o dele.
 
+## Build e distribuição
+
+Detalhes em [BUILD.md](BUILD.md). O empacotamento não muda as camadas: só build, scripts em
+`tools/` e workflows em `.github/workflows/`.
+
+### O que muda por sistema na libobs (`src/obs`)
+
+Regra de negócio nenhuma muda: só nomes de fontes e encoders, onde ficam os arquivos da libobs no
+pacote e como a libobs desenha nas janelas do Qt.
+
+- `ObsPlatformNames.h`: o único `#if` de sistema dos nomes (entrada de áudio, captura de tela,
+  câmeras, H.264 de hardware, fonte dos títulos, configuração com o id da câmera). Um bloco por
+  sistema: Windows, Linux e, no `#else`, macOS. Sistema novo acrescenta um bloco.
+- `ObsPlatform.h`: pastas da libobs no pacote, módulo gráfico, arquivos de um plugin e as
+  configurações de captura de tela e de resolução da câmera. Uma implementação por sistema
+  (`ObsPlatformMac.cpp`, `ObsPlatformLinux.cpp`, `ObsPlatformWindows.cpp`), escolhida no
+  `CMakeLists.txt`.
+- `PlatformDevices.h`: câmeras e telas. `MacDevices.cpp` (AVFoundation) e `LinuxDevices.cpp`,
+  que lê as listas dos próprios plugins (`v4l2_input` "device_id", `xshm_input_v2` "screen").
+- `ObsWindowSystem`: o que a libobs precisa do sistema de janelas. No Linux ela desenha por EGL no
+  X11 e recebe a conexão do Qt com o servidor X (`obs_set_nix_platform_display`) antes de iniciar;
+  sem pedido do usuário em `QT_QPA_PLATFORM`, o Take abre no xcb (no Wayland, pelo XWayland).
+
+### Linux (x86_64)
+
+- **Workflow:** `.github/workflows/build-linux.yml` (Ubuntu 22.04, GCC 12, Qt 6.12.0 pelo
+  aqtinstall) compila com a libobs, roda o ctest, compila também sem a libobs, monta
+  `Take-Linux-x86_64.AppImage` e faz o teste de fumaça.
+- **libobs:** `tools/fetch-libobs-linux.sh` compila do código a mesma versão do macOS (lida do
+  `tools/fetch-libobs.sh`), sem a interface do OBS, sem navegador, sem obs-websocket, num prefixo
+  (`external/obs-linux`, `TAKE_OBS_PREFIX`). O 22.04 não tem o FFmpeg 8 nem o mbedTLS 3 que ela
+  pede: os dois são compilados no mesmo prefixo (FFmpeg sem `--enable-gpl`). Downloads com soma
+  SHA-256 conferida. `cmake/Libobs.cmake` tem o ramo Linux (`take_find_libobs_linux`); num build
+  de desenvolvimento o ObsRuntime acha plugins e dados no prefixo (`TAKE_OBS_DEV_ROOT`).
+- **Plugins no Linux:** `linux-v4l2` (câmeras), `linux-capture` (tela no X11),
+  `linux-pulseaudio` (entrada de áudio; o PipeWire atende pelo mesmo protocolo), `obs-nvenc` e
+  VA-API (no `obs-ffmpeg`) como H.264 de hardware, além dos comuns aos sistemas.
+- **Pacote:** `tools/package-linux.sh` instala o Take num AppDir, copia o prefixo da libobs no
+  mesmo layout em `usr/` (`lib/`, `lib/obs-modules/core/`, `share/obs/`, `bin/obs-ffmpeg-mux`)
+  e roda o linuxdeploy com o linuxdeploy-plugin-qt (`QML_SOURCES_PATHS` = `qml` e `plugins`).
+  A libobs acha os dados dela em `../share/obs` a partir do executável.
+- **Teste de fumaça:** `tools/smoke-linux.sh` abre o AppImage (`--appimage-extract-and-run`) com
+  o motor simulado (offscreen) e com a libobs num X virtual (`xvfb-run`, Mesa llvmpipe), e guarda
+  as capturas (`TAKE_SCREENSHOT`) como artifact.
+- **Ainda não no Linux:** fonte de navegador (obs-browser/CEF), captura de tela no Wayland puro
+  (PipeWire), lista de resoluções da câmera (a câmera fica na automática), MIDI, segredos no
+  chaveiro do sistema, os testes com a libobs de verdade (`tst_obs*`, hoje só no macOS) e o
+  `THIRD-PARTY-NOTICES.txt` montado no build (o AppImage leva os textos de
+  `resources/licenses` em `usr/share/doc/take`).
+
 ## Licença
 
 A libobs é GPL v2. Como o Take vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.
