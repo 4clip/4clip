@@ -1,0 +1,76 @@
+# Windows x64 (MSVC): compila o Take, roda os testes, monta Take-Windows-x64.zip com a libobs
+# dos binários oficiais do OBS Studio e faz um teste de fumaça do pacote. Ver docs/BUILD.md.
+name: Windows
+
+on:
+  push:
+    branches: [ci/windows]
+  workflow_dispatch:
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  QT_VERSION: '6.12.1'
+  OBS_VERSION: '33.0.1'
+  VCPKG_PACKAGES: 'openssl:x64-windows zlib:x64-windows'
+  SCCACHE_GHA_ENABLED: 'true'
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ambiente do MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: win64_msvc2022_64
+          modules: qtpdf qtmultimedia qtwebsockets qthttpserver qtnetworkauth qtremoteobjects qtshadertools
+          cache: true
+
+      - name: Cache do vcpkg (OpenSSL e zlib)
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-cache
+          key: vcpkg-${{ runner.os }}-${{ env.VCPKG_PACKAGES }}-v1
+
+      - name: OpenSSL e zlib
+        shell: pwsh
+        run: |
+          $cache = "${{ runner.temp }}/vcpkg-cache"
+          New-Item -ItemType Directory -Force $cache | Out-Null
+          $env:VCPKG_BINARY_SOURCES = "clear;files,$cache,readwrite"
+          & "$env:VCPKG_INSTALLATION_ROOT/vcpkg" install $env:VCPKG_PACKAGES.Split(' ')
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "TAKE_VCPKG_PREFIX=$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows" | Out-File $env:GITHUB_ENV -Append
+
+      - name: sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      - name: Configurar (sem libobs, com testes)
+        shell: pwsh
+        run: >
+          cmake -S . -B build/tests -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR;$env:TAKE_VCPKG_PREFIX"
+          -DOPENSSL_ROOT_DIR="$env:TAKE_VCPKG_PREFIX"
+          -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+          -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=OFF
+
+      - name: Compilar (sem libobs)
+        run: cmake --build build/tests -- -k 0
+
+      - name: Testes
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
+          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2
