@@ -4830,6 +4830,31 @@
         <source>Abrir hino da Programação</source>
         <translation>Open hymn from the rundown</translation>
     </message>
+    <message>
+        <location filename="../plugins/meuhinario/library/LibrarySync.cpp" line="91"/>
+        <source>Baixando configurações de apresentação</source>
+        <translation>Downloading presentation settings</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/library/LibrarySync.cpp" line="126"/>
+        <source>Baixando o fundo de “%1”</source>
+        <translation>Downloading the background of “%1”</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/library/LibrarySync.cpp" line="140"/>
+        <source>Atualizando a lista de hinários</source>
+        <translation>Updating the hymnal list</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/library/LibrarySync.cpp" line="157"/>
+        <source>Baixando o hinário “%1”</source>
+        <translation>Downloading the hymnal “%1”</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/library/LibrarySync.cpp" line="180"/>
+        <source>Atualizando os hinos salvos</source>
+        <translation>Updating the saved hymns</translation>
+    </message>
 </context>
 <context>
     <name>MeuHinarioSettings</name>

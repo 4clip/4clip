@@ -218,8 +218,13 @@ Item com pedido de plugin (`RundownCue`: ação, parâmetros, chave e rótulo; e
 fila do Hinário): as ofertas vêm da interface `RundownCues` (no app, `PluginRundownCues`, pela
 consulta `InputType::rundownCuesQuery` do plugin dono do input) e entram pelo "+ Adicionar".
 O pedido roda **só ao levar o item ao ar** (`RundownPlayback::take`, antes do Quick Play),
-nunca no preview: o telão por saída externa mostraria a troca sem o operador cortar. Recusado,
-o item não vai ao ar e `RundownController::problem` mostra o aviso no painel.
+nunca no preview: a apresentação do plugin é compartilhada e o telão por saída externa (que o
+switcher não conta como "no ar") mostraria a troca sem o operador cortar. Recusado (plugin
+inativo, conteúdo fora deste computador, input de outro plugin), o item não vai ao ar e
+`RundownController::problem` mostra o aviso no painel até o próximo item que entrar certo (ou até fechar o aviso). O
+pedido fica no preset (`"cue"` no item, só quando existe) com o rótulo, para o cartão mostrar
+"Hino 15 · Castelo forte" mesmo com o plugin desligado; tirar o conteúdo da fila do plugin não
+tira o item. Testes: `tst_rundowncontroller`, `tst_projectserializer`, `tst_pluginregistry`.
 
 ## Playlist do rodapé
 

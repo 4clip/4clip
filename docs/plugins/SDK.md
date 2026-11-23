@@ -128,3 +128,5 @@ modelos de lista no controlador, e a prévia do rascunho no "Adicionar input"
 (`InputType::draftPreview`, `InputType::draftControlsQml`, `TakePlugin::showDraft`/`clearDraft`,
 `PluginHost::setDraftFrame`):
 num tipo de plugin instalado, o diálogo mostra o aviso "Este plugin não mostra prévia aqui".
+Também fica de fora `InputType::rundownCuesQuery` (itens da Programação com pedido ao plugin):
+um tipo instalado não oferece nada no "+ Adicionar" além do próprio input.

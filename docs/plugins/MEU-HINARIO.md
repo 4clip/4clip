@@ -1,7 +1,7 @@
 # Plugin Meu Hinário — desenho
 
-Estado: desenho aprovado em 17/11/2026; primeira implementação em 18/11/2026 (ver
-"Implementação atual" no fim). Depende do
+Estado: desenho aprovado em 17/11/2026; primeira implementação em 18/11/2026; pendências
+fechadas em 23/11/2026 (ver "Implementação atual" no fim). Depende do
 [sistema de plugins](SISTEMA-DE-PLUGINS.md). Projeto do Meu Hinário (Laravel):
 `~/Projects/meuhinario`, do mesmo autor; pode receber mudanças para atender o Take.
 
@@ -161,9 +161,11 @@ janelas de ferramenta do vMix; com ela aberta o switcher inteiro continua respon
   barra superior; atalho <kbd>⌥H</kbd> (ação `meuhinario.openWindow`, que também fecha).
   <kbd>Esc</kbd> com a janela em foco fecha.
 - **Uma por apresentação:** abrir de novo só traz a mesma janela para a frente.
-- **Lembra posição e tamanho** neste computador (`QSettings`, não no preset). Quem tem um
-  segundo monitor de operação pode deixá-la lá o evento todo. Nunca abre num monitor ocupado
-  por uma saída externa em tela cheia (o telão).
+- **Lembra posição e tamanho** neste computador (`<pasta do plugin>/window.json`, não no
+  preset). Quem tem um segundo monitor de operação pode deixá-la lá o evento todo. Só volta ao
+  lugar guardado se o centro dele cai numa tela ligada e o tamanho respeita o mínimo; senão abre
+  centrada na tela da janela principal. Ainda não sabe evitar o monitor de uma saída externa em
+  tela cheia (o telão): o host não conta ao plugin quais telas são saídas.
 - **O que tem:** hinários e favoritos, busca por número ou título, as estrofes do hino
   escolhido, "Apresentar agora", "Pôr na fila" e a fila do evento (ordenar, tirar).
 - **Uso típico:** antes do evento, abrir e montar a fila; durante, usar cartão e setas e
@@ -292,24 +294,34 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
    e QML do plugin.
 6. **Telão + câmera:** dois inputs na mesma apresentação, conferido com saída externa e
    overlay ao mesmo tempo.
-7. **Depois:** controle pelo celular (API da etapa 5), Bíblia no mesmo plugin. Hinos da fila
-   como itens da Programação: feito (ver "Implementação atual").
+7. **Depois:** controle pelo celular (API da etapa 5). Hinos da fila como itens da
+   Programação: **feito** (ver "Implementação atual"). Bíblia: virou plugin próprio (abaixo).
 
 ## Em aberto
 
 - Licença do `panel.html`: a cópia já sai declarada como MIT no `THIRD-PARTY-NOTICES.txt` do
   pacote (`docs/ARCHITECTURE.md`, "Avisos de terceiros no pacote"). Falta preencher o titular
   dos direitos e o ano em `resources/licenses/MIT-MeuHinario.txt` (marcador `[PREENCHER: ...]`).
-- Se a Bíblia entra neste plugin ou num segundo plugin do mesmo pacote.
+- Selo "Meu Hinário" na barra superior: sem mockup e sem ponto de extensão de barra para
+  plugins; abrem a janela o ⌥H, a lupa do cartão e o botão da aba.
+- `?since=` no pacote: o servidor já aceita (branch `take-pendencias`), mas o Take continua
+  pedindo o pacote inteiro com `If-None-Match`; os pacotes já são condicionais e os hinos
+  avulsos são poucos.
 
-## Implementação atual (18/11/2026)
+Decidido: a **Bíblia é um plugin próprio** (`br.com.meuhinario.biblia`, em `plugins/biblia`,
+desenho em `docs/plugins/BIBLIA.md`), não parte deste. Um plugin não lê dados de outro, e a
+Bíblia não precisa de conta: usa a API pública `/api/v1/bible/...` do Meu Hinário.
+
+## Implementação atual (23/11/2026)
 
 O que existe e o que mudou em relação ao desenho acima:
 
 - **Meu Hinário (Laravel)**, commit `ad9adae` na `main`: login por código
   (`POST /api/v1/device-codes`, `POST /api/v1/device-codes/token`, página `/dispositivo`) e
-  `GET /api/v1/hymnals/{id}/package`. Testes Pest. Falta: listar/revogar dispositivos na
-  conta, limpeza dos códigos expirados, `?since=` e ETag no pacote. Deploy é manual.
+  `GET /api/v1/hymnals/{id}/package`. Testes Pest. Na branch `take-pendencias` (ainda sem
+  merge nem deploy): dispositivos conectados na conta (listar e revogar), limpeza agendada dos
+  códigos e tokens vencidos, `ETag: "<checksum>"` com `304` e `?since=` no pacote do hinário,
+  ETag no pacote da Bíblia. Deploy é manual.
 - **Desenho da letra:** com o motor libobs e o obs-browser no pacote (`showsWebPages`), é o
   próprio `panel.html` do Meu Hinário numa fonte web local: `app/SlideOutput` pede ao host, uma
   vez por input, a página `http://127.0.0.1:<porta>/panel/<token>` (transparente, 1920×1080)
@@ -343,6 +355,21 @@ O que existe e o que mudou em relação ao desenho acima:
   do cache ou plugin inativo: o item não vai ao ar e a Programação mostra um aviso. Consulta
   `meuhinario.rundownCues` (`InputType::rundownCuesQuery`), `app/HymnRundownCues`, teste
   `tst_mh_rundowncues`.
+- **Estrofes no rascunho:** a prévia do "Adicionar input" lista as estrofes do primeiro hino e
+  tem as setas sob o quadro (`HymnalDraftControls.qml` por `InputType::draftControlsQml`,
+  `app/HymnDraftStanzas`); grava só `state.firstVerse` e o input abre ali
+  (`Presentation::startHymnAt`). Ver "Estrofes no Adicionar input" acima; teste `tst_mh_draft`.
+- **Parado:** só o fundo da configuração (cor e imagem); letra e referência somem e o lower
+  third fica transparente. Travado nos testes `tst_mh_panelmessage` e `tst_mh_hub`.
+- **Sincronização:** pacote condicional (`If-None-Match`/`304`, ver "O que o plugin registra"),
+  a cada 15 min (`app/SyncSchedule`), cancelada ao sair da conta (`LibrarySync::cancel`) com o
+  aviso `logoutNotice` quando o servidor não respondeu. Testes `tst_mh_librarysync` e
+  `tst_mh_account`.
+- **Configuração removida na conta:** fica no cache marcada como `removed`, com a imagem; o
+  input não muda no ar e a aba Hinário avisa até o operador escolher outra
+  (`tst_mh_librarystore`, `tst_mh_librarysync`, `tst_mh_hub`, `tst_mh_account`).
+- **Janela lembrada:** `app/WindowPlacement` (`window.json` na pasta do plugin), aplicada pelo
+  `HymnalWindow.qml` ao abrir e guardada ao fechar; teste `tst_mh_windowplacement`.
 - **Código:** `plugins/meuhinario/{domain,library,app,qml,tests}`; testes `tst_mh_*` no
   `ctest`, mais `tests/tst_pluginregistry` para o núcleo.
 - **Não conferido:** login real no navegador contra o servidor de produção (precisa da

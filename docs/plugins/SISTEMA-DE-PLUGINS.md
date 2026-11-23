@@ -203,9 +203,13 @@ mesma fonte temporária dos tipos nativos: fora do projeto, do ar e muda.
 
 Só quadro, por enquanto: a página web (`setInputWebPage`) é de input de verdade, e a prévia do
 Meu Hinário desenha o PNG (`FrameWriter`) também quando o motor tem obs-browser. Os plugins
-instalados (processo separado) não levam `draftPreview`, `showDraft` nem `setDraftFrame` pela
-ponte (`BridgeCodec`), então mostram o aviso (ver [SDK.md](SDK.md)). Testes: `tst_plugindrafts` (registro, controlador e `FakeEngine`) e `tst_mh_draft` (Meu
-Hinário com `FakeHost`).
+instalados (processo separado) não levam `draftPreview`, `draftControlsQml`, `rundownCuesQuery`,
+`showDraft` nem `setDraftFrame` pela ponte (`BridgeCodec`), então mostram o aviso e não oferecem
+itens na Programação (ver [SDK.md](SDK.md)). Testes: `tst_plugindrafts` (registro, controlador e
+`FakeEngine`), `tst_mh_draft` (Meu Hinário com `FakeHost`, estrofes do rascunho),
+`tst_pluginregistry` (`draftControlsQml` na lista de tipos, `rundownCues` no `inputInfo`, ofertas filtradas, ação de
+outro plugin recusada), `tst_rundowncontroller` (pedido só ao levar ao ar, recusa com aviso) e
+`tst_mh_rundowncues` (hinos da fila do Meu Hinário).
 
 ### Ações (atalhos, gatilhos, API)
 
