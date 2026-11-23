@@ -216,6 +216,13 @@ mesma estrofe mesmo com quebras diferentes.
 - **Quando sincroniza:** ao entrar, ao abrir o Take, a cada 15 min com internet e pelo botão
   "Sincronizar agora". **Nunca durante uma apresentação em andamento** se isso mudar o
   texto no ar: hino editado no app atualiza na próxima vez que for apresentado.
+  - O relógio é o `SyncSchedule` (criado no `activate`, chama `AccountService::sync`, que não
+    faz nada sem conta nem com uma rodada em andamento).
+  - **Texto no ar não muda:** a `Presentation` guarda a própria cópia do `Hymn`; o
+    `redrawAll` depois da sincronização redesenha com essa cópia. O texto novo entra na
+    próxima vez que o hino for aberto.
+  - **Configurações mudam na hora:** cor, fonte e fundo vindos da sincronização são aplicados
+    no próximo redesenho, mesmo com o hino no ar (como já acontecia ao sincronizar pelo botão).
 - **Sem internet:** busca local (número e título normalizados) no cache; indicador discreto
   "Offline · sincronizado há 2 h". Nada no ar depende da rede.
 - **Configuração apagada na conta:** o input mantém a cópia do cache e mostra o aviso

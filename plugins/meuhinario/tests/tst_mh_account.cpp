@@ -5,6 +5,7 @@
 #include "FakeTransport.h"
 #include "LibraryStore.h"
 #include "MeuHinarioClient.h"
+#include "SyncSchedule.h"
 
 #include <QSignalSpy>
 #include <QTest>
@@ -117,7 +118,19 @@ private slots:
         QVERIFY(!m_transport->routes().contains(Hymnals));
     }
 
+    // A5: a sincronização automática chama o tick a cada intervalo (aqui 20 ms, no app 15 min).
+    void scheduleTicksEveryInterval()
+    {
+        int ticks = 0;
+        SyncSchedule schedule(std::chrono::milliseconds(ScheduleTestMs), [&ticks] { ++ticks; });
+        QCOMPARE(ticks, 0); // nunca na hora de criar: o activate já sincroniza
+        QTRY_VERIFY_WITH_TIMEOUT(ticks >= 3, ScheduleTimeoutMs);
+    }
+
 private:
+    static constexpr int ScheduleTestMs = 20;
+    static constexpr int ScheduleTimeoutMs = 2000;
+
     std::unique_ptr<FakeHost> m_host;
     std::unique_ptr<LibraryStore> m_store;
     std::unique_ptr<FakeTransport> m_transport;

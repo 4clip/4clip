@@ -14,6 +14,7 @@
 #include "MeuHinarioClient.h"
 #include "NetworkTransport.h"
 #include "PresentationHub.h"
+#include "SyncSchedule.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -88,6 +89,11 @@ void MeuHinarioPlugin::activate(plugin::PluginHost &host)
     host.registerController(new MeuHinarioController(parts, root));
     registerAll();
     m_account->sync();
+    // A cada 15 min; sem conta ou com rodada em andamento, o sync não faz nada.
+    new SyncSchedule(SyncSchedule::DefaultInterval, [account = m_account] {
+        if (account)
+            account->sync();
+    }, root);
 }
 
 void MeuHinarioPlugin::deactivate()
