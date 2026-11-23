@@ -213,6 +213,25 @@ private slots:
         QVERIFY(engine.draftPreviews.first().muted);
     }
 
+    // Sem o NDI neste computador, o rascunho com fonte (vinda de --open ou do rascunho anterior)
+    // não vai ao motor: antes ficava "Conectando" para sempre.
+    void ndiDraftWithoutTheRuntimeIsUnsupported()
+    {
+        FakeEngine engine;
+        engine.draftPreview = true;
+        engine.ndi = RuntimeState::Missing;
+        InputModel inputs;
+        DraftPreviewController preview(&engine, &inputs, nullptr, DebounceMs);
+
+        preview.show({{QStringLiteral("kind"), int(InputKind::Network)},
+                      {QStringLiteral("settings"), QVariantMap{{QStringLiteral("ndiName"), QStringLiteral("PC (Câmera)")}}}});
+
+        QCOMPARE(preview.status(), DraftPreviewController::Unsupported);
+        QTest::qWait(WaitMs);
+        QVERIFY(engine.draftPreviews.isEmpty());
+        QCOMPARE(preview.signalState(), int(InputSignal::None));
+    }
+
     void pluginHasNoLivePreview()
     {
         FakeEngine engine;

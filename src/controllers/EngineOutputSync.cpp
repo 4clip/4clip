@@ -1,7 +1,6 @@
 #include "EngineOutputSync.h"
 
 #include "Logging.h"
-#include "NdiSourceName.h"
 
 namespace take {
 
@@ -40,12 +39,12 @@ QString senderName(EngineOutputKind kind, int slot)
 }
 
 // Como no vMix: o nome do computador e o do sender ("ESTUDIO (Take 3)"). É uma estimativa: o
-// NDI usa o nome de rede da máquina, que pode diferir do machineHostName (NdiSourceName).
-QString displayNameOf(EngineOutputKind kind, int slot)
+// NDI usa o nome de rede da máquina, que pode diferir do machineHostName (NdiMachineName).
+QString displayNameOf(EngineOutputKind kind, int slot, const QString &localMachine)
 {
     if (kind == EngineOutputKind::VirtualCamera)
         return senderName(kind, slot);
-    return QStringLiteral("%1 (%2)").arg(NdiSourceName::localMachine(), senderName(kind, slot));
+    return QStringLiteral("%1 (%2)").arg(localMachine, senderName(kind, slot));
 }
 
 QString ndiReason(RuntimeState state)
@@ -59,9 +58,10 @@ QString ndiReason(RuntimeState state)
 
 } // namespace
 
-EngineOutputSync::EngineOutputSync(Engine *engine, QObject *parent)
+EngineOutputSync::EngineOutputSync(Engine *engine, const QString &localMachine, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
+    , m_localMachine(localMachine)
 {
     Q_ASSERT(engine);
     connect(engine, &Engine::engineOutputStateChanged, this, &EngineOutputSync::onEngineState);
@@ -82,10 +82,10 @@ std::optional<EngineOutputRequest> EngineOutputSync::requestFor(const ExternalOu
     return EngineOutputRequest{*kind, *target, senderName(*kind, slot)};
 }
 
-QString EngineOutputSync::displayName(const ExternalOutput &output, int slot)
+QString EngineOutputSync::displayName(const ExternalOutput &output, int slot) const
 {
     const std::optional<EngineOutputRequest> request = requestFor(output, slot);
-    return request ? displayNameOf(request->kind, slot) : QString();
+    return request ? displayNameOf(request->kind, slot, m_localMachine) : QString();
 }
 
 QString EngineOutputSync::unavailableReason(OutputDestination::Kind kind) const

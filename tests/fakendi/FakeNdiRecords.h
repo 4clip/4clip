@@ -18,6 +18,11 @@ struct FakeNdiVideo
     std::int64_t timecode = 0;
     int firstByte = -1;
     int lastByte = -1; // o último byte do quadro (confere a cópia linha a linha)
+    // Só em BGRA/BGRX, numa amostra de linhas: o maior B, G ou R (0 = quadro preto) e o menor e
+    // o maior alfa (BGRA com alfa < 255 = há transparência para a key).
+    int maxColor = -1;
+    int minAlpha = -1;
+    int maxAlpha = -1;
 };
 
 struct FakeNdiAudio
@@ -31,6 +36,7 @@ struct FakeNdiAudio
     std::int64_t timecode = 0;
     float firstLeft = 0.0f;
     float firstRight = 0.0f;
+    float peak = 0.0f; // o maior valor absoluto do canal esquerdo no bloco
 };
 
 // Recepção (input NDI): receivers, o que foi pedido ao criar o último, quadros entregues e

@@ -1,5 +1,6 @@
 #include "DraftPreviewController.h"
 
+#include "InputAvailability.h"
 #include "InputDraft.h"
 #include "InputModel.h"
 #include "Logging.h"
@@ -106,6 +107,12 @@ void DraftPreviewController::retranslate()
 
 void DraftPreviewController::evaluate()
 {
+    // O tipo que este computador não tem (o NDI sem runtime) nem chega à prévia: sem isso o
+    // rascunho iria ao motor e ficaria "Conectando" para sempre.
+    if (!InputAvailability::problem(m_draft->kind, m_engine).isEmpty()) {
+        holdBack(stateWith(Unsupported));
+        return;
+    }
     const DraftPreview::Check check = DraftPreview::check(*m_draft);
     if (check.status != DraftPreview::Status::Ready) {
         holdBack(stateWith(statusFor(check.status), check.problem));
@@ -173,7 +180,7 @@ void DraftPreviewController::putOnEngine(const Input &source, const Input &shown
     m_onEngine = shown;
     m_media->attach(); // a mídia da fonte anterior não vale para a nova
     // Stream e NDI: o motor mede o sinal (conectando, recebendo, sem sinal) desde o começo.
-    const bool measured = shown.kind == InputKind::Stream || shown.kind == InputKind::Network;
+    const bool measured = InputKind::receivesFromNetwork(shown.kind);
     setSignal(measured ? InputSignal::Connecting : InputSignal::None);
     setState(stateWith(Showing));
 }

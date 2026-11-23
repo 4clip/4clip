@@ -6,7 +6,7 @@
 
 namespace take {
 
-NdiDiscoveryController::NdiDiscoveryController(Engine *engine, QObject *parent, const QString &localMachine)
+NdiDiscoveryController::NdiDiscoveryController(Engine *engine, const QString &localMachine, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
     , m_sources(new NdiSourceModel(this))
@@ -14,6 +14,9 @@ NdiDiscoveryController::NdiDiscoveryController(Engine *engine, QObject *parent, 
 {
     Q_ASSERT(engine);
     connect(engine, &Engine::ndiSourcesChanged, this, &NdiDiscoveryController::onSources);
+    m_settle.setSingleShot(true);
+    m_settle.setInterval(SettleMs);
+    connect(&m_settle, &QTimer::timeout, this, [this] { setSearched(true); });
 }
 
 // A descoberta não fica ligada no motor depois que a tela some (o App é destruído antes dele).
@@ -23,17 +26,20 @@ NdiDiscoveryController::~NdiDiscoveryController()
         m_engine->setNdiDiscovery(false);
 }
 
-void NdiDiscoveryController::setActive(bool active)
+void NdiDiscoveryController::watch()
 {
-    if (m_active == active || (active && !runtimeReady()))
+    if (!runtimeReady())
         return;
-    m_active = active;
-    if (!active)
-        m_sources->clear();
-    qCDebug(lcSwitcher) << "Procura de fontes NDI" << (active ? "ligada" : "desligada");
-    if (m_engine)
-        m_engine->setNdiDiscovery(active);
-    emit activeChanged();
+    if (++m_watchers == 1)
+        start();
+}
+
+void NdiDiscoveryController::unwatch()
+{
+    if (m_watchers == 0)
+        return;
+    if (--m_watchers == 0)
+        stop();
 }
 
 void NdiDiscoveryController::searchAgain()
@@ -41,8 +47,40 @@ void NdiDiscoveryController::searchAgain()
     if (!m_active || !m_engine)
         return;
     m_sources->clear();
+    setSearched(false);
     m_engine->setNdiDiscovery(false);
     m_engine->setNdiDiscovery(true);
+    m_settle.start();
+}
+
+void NdiDiscoveryController::start()
+{
+    m_active = true;
+    qCDebug(lcSwitcher) << "Procura de fontes NDI ligada";
+    if (m_engine)
+        m_engine->setNdiDiscovery(true);
+    m_settle.start();
+    emit activeChanged();
+}
+
+void NdiDiscoveryController::stop()
+{
+    m_active = false;
+    m_settle.stop();
+    setSearched(false);
+    m_sources->clear();
+    qCDebug(lcSwitcher) << "Procura de fontes NDI desligada";
+    if (m_engine)
+        m_engine->setNdiDiscovery(false);
+    emit activeChanged();
+}
+
+void NdiDiscoveryController::setSearched(bool searched)
+{
+    if (m_searched == searched)
+        return;
+    m_searched = searched;
+    emit searchedChanged();
 }
 
 bool NdiDiscoveryController::runtimeReady() const

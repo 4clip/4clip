@@ -143,6 +143,27 @@ TAKE_FAKE_NDI_EXPORT void NDIlib_send_destroy(SendInstance sender)
 
 namespace {
 
+constexpr int BgraBytesPerPixel = 4;
+constexpr int AlphaByte = 3;
+constexpr int SampledLineStep = 8; // uma linha em cada 8: o bastante e barato a 30 quadros/s
+
+// Cor e alfa de um quadro BGRA/BGRX (ver FakeNdiVideo).
+void measureBgra(const VideoFrameV2 &frame, FakeNdiVideo &video)
+{
+    video.maxColor = 0;
+    video.minAlpha = 255;
+    video.maxAlpha = 0;
+    for (int y = 0; y < frame.yres; y += SampledLineStep) {
+        const std::uint8_t *line = frame.data + std::size_t(y) * std::size_t(frame.lineStrideBytes);
+        for (int x = 0; x < frame.xres; ++x) {
+            const std::uint8_t *pixel = line + std::size_t(x) * BgraBytesPerPixel;
+            video.maxColor = std::max({video.maxColor, int(pixel[0]), int(pixel[1]), int(pixel[2])});
+            video.minAlpha = std::min(video.minAlpha, int(pixel[AlphaByte]));
+            video.maxAlpha = std::max(video.maxAlpha, int(pixel[AlphaByte]));
+        }
+    }
+}
+
 FakeNdiVideo recordOf(const VideoFrameV2 &frame, int count)
 {
     FakeNdiVideo video;
@@ -155,8 +176,21 @@ FakeNdiVideo recordOf(const VideoFrameV2 &frame, int count)
     if (frame.data && frame.yres > 0 && frame.lineStrideBytes > 0) {
         video.firstByte = frame.data[0];
         video.lastByte = frame.data[std::size_t(frame.yres) * std::size_t(frame.lineStrideBytes) - 1];
+        if (frame.fourCc == FourCcBgra || frame.fourCc == FourCcBgrx)
+            measureBgra(frame, video);
     }
     return video;
+}
+
+[[maybe_unused]] float peakOf(const AudioFrameV3 &frame)
+{
+    float peak = 0.0f;
+    for (int index = 0; index < frame.samples; ++index) {
+        float sample = 0.0f;
+        std::memcpy(&sample, frame.data + std::size_t(index) * sizeof(float), sizeof(float));
+        peak = std::max(peak, std::fabs(sample));
+    }
+    return peak;
 }
 
 [[maybe_unused]] FakeNdiAudio recordOf(const AudioFrameV3 &frame, int count)
@@ -171,6 +205,7 @@ FakeNdiVideo recordOf(const VideoFrameV2 &frame, int count)
     audio.timecode = frame.timecode;
     if (frame.data && frame.samples > 0) {
         std::memcpy(&audio.firstLeft, frame.data, sizeof(float));
+        audio.peak = peakOf(frame);
         if (frame.channels > 1)
             std::memcpy(&audio.firstRight, frame.data + frame.channelStrideBytes, sizeof(float));
     }

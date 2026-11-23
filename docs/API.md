@@ -241,7 +241,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
       {"id": 2, "number": 2, "name": "Câmera Geral", "kind": "camera", "state": "off"},
       {"id": 6, "number": 3, "name": "Congregação Centro", "kind": "stream", "state": "off", "signal": "live"},
       {"id": 7, "number": 4, "name": "Celular", "kind": "stream", "state": "off", "signal": "failed", "reason": "port_in_use"},
-      {"id": 8, "number": 5, "name": "Contagem", "kind": "browser", "state": "off", "url": "http://localhost:3000/placar"}
+      {"id": 8, "number": 5, "name": "Contagem", "kind": "browser", "state": "off", "url": "http://localhost:3000/placar"},
+      {"id": 9, "number": 6, "name": "Câmera NDI", "kind": "network", "state": "off", "signal": "lost"}
     ],
     "audio": {
       "channels": [
@@ -299,11 +300,12 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
 - `inputs`: na ordem da grade. `id` é estável (não muda ao reordenar); `number` é a posição na
   grade (1 = primeiro). `kind`: `camera`, `screen`, `network` (NDI), `stream` (SRT, RTMP, HLS...),
   `video`, `image`, `list`, `slides`, `title`, `browser`, `plugin`.
-- `signal`: só nos inputs `stream`, o sinal medido agora: `connecting` (ainda não chegou nada;
-  no SRT listener, esperando quem envia), `live` (recebendo) ou `lost` (chegava e parou; o Take
-  tenta reconectar se o input pede) ou `failed` (não tem como receber; o motivo vem em `reason`).
+- `signal`: só nos inputs que recebem pela rede, `stream` e `network` (NDI), o sinal medido
+  agora: `connecting` (ainda não chegou nada; no SRT listener, esperando quem envia; no NDI, a
+  fonte ainda não respondeu), `live` (recebendo) ou `lost` (chegava e parou; o Take tenta
+  reconectar se o input pede) ou `failed` (não tem como receber; o motivo vem em `reason`).
   Ao mudar, sai o evento `inputs`.
-- `reason`: só com `signal` `failed`. `port_in_use`: a porta em que o input espera o sinal (SRT
+- `reason`: só com `signal` `failed`, e hoje só nos inputs `stream` (motivos de porta). `port_in_use`: a porta em que o input espera o sinal (SRT
   listener, `udp://@`, `rist://@`) está em uso por outro programa. `address_missing`: o SRT
   listener escuta numa interface só ("Escutar em") e esse endereço não está em nenhuma rede deste
   computador. Nos dois, o Take confere de novo a cada 2 s e, quando der para escutar, volta
@@ -377,7 +379,7 @@ permissão `read`):
 | `streaming` | `{"active": true \| false}` |
 | `multiCorder` | `{"active": true \| false}` |
 | `replay` | `{"active": true \| false}`: o replay começou ou parou de guardar os últimos segundos |
-| `inputs` | `{"inputs": [{"id", "number", "name", "kind", "signal"?, "reason"?, "url"?}]}`: a lista mudou (input novo, removido, renomeado, reordenado, editado), o `signal` de um input `stream` mudou ou o endereço (`url`) de um input `browser` mudou |
+| `inputs` | `{"inputs": [{"id", "number", "name", "kind", "signal"?, "reason"?, "url"?}]}`: a lista mudou (input novo, removido, renomeado, reordenado, editado), o `signal` de um input `stream` ou `network` (NDI) mudou ou o endereço (`url`) de um input `browser` mudou |
 | `audio` | o mesmo `audio` do `state`: mudou volume, mudo, nome ou envio de um canal, ou um bus foi ligado, desligado ou renomeado (nunca pelos medidores) |
 | `transitions` | `{"transitions": [...]}`, o mesmo do `state`: um botão de transição mudou de tipo ou de duração |
 | `project` | `{"project": "Evento de domingo"}`: um preset foi aberto (sempre, mesmo com o nome igual: reabrir o mesmo ou outro com o mesmo nome também avisa, porque os inputs podem ser outros) ou o preset aberto foi renomeado (só quando o nome muda) |

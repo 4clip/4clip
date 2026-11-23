@@ -91,7 +91,7 @@ private slots:
         output = new OutputController(engine, streaming, recording, this);
         inputs = new InputModel(this);
         inputs->setInputs({camera(1), camera(2)});
-        externals = new ExternalOutputController(engine, &screens, inputs, this);
+        externals = new ExternalOutputController(engine, &screens, inputs, QStringLiteral("ESTUDIO"), this);
         onAir = new OnAirWatch(output, externals, this);
         video = new VideoSettingsController({engine, inputs, onAir}, this);
     }

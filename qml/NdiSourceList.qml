@@ -14,8 +14,12 @@ ColumnLayout {
     readonly property var sources: App.ndiSources.sources
     readonly property int count: sources.count
     readonly property string chosen: form.setting("ndiName", "")
-    // Ler `count` refaz a conta quando a lista muda.
-    readonly property bool chosenMissing: chosen.length > 0 && count >= 0 && !sources.contains(chosen)
+    // A rede já teve tempo de responder: antes disso, ausência não quer dizer nada.
+    readonly property bool searched: App.ndiSources.searched
+    // A fonte escolhida não está na lista (ler `count` refaz a conta quando a lista muda). Só
+    // vira "fora da rede" depois de `searched`; antes, a linha mostra só o nome.
+    readonly property bool chosenAbsent: chosen.length > 0 && count >= 0 && !sources.contains(chosen)
+    readonly property bool chosenMissing: searched && chosenAbsent
     readonly property int addressWidth: 128
 
     spacing: 10
@@ -36,7 +40,8 @@ ColumnLayout {
                 font.letterSpacing: 1.2
             }
             Text {
-                text: root.count === 0 ? qsTr("Procurando fontes na rede…")
+                text: root.count === 0 ? (root.searched ? qsTr("Nenhuma fonte NDI encontrada")
+                                                        : qsTr("Procurando fontes na rede…"))
                     : root.count === 1 ? qsTr("1 fonte encontrada")
                     : qsTr("%1 fontes encontradas").arg(root.count)
                 color: Theme.textSecondary
@@ -55,7 +60,7 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        visible: root.count > 0 || root.chosenMissing
+        visible: root.count > 0 || root.chosenAbsent
         implicitHeight: rows.implicitHeight
         radius: Theme.radiusControl
         color: Theme.card
@@ -98,7 +103,7 @@ ColumnLayout {
             // A fonte do input que não está na rede agora: continua escolhida até o operador trocar.
             Rectangle {
                 Layout.fillWidth: true
-                visible: root.chosenMissing
+                visible: root.chosenAbsent
                 implicitHeight: 48
                 color: Theme.selected
 
@@ -114,8 +119,8 @@ ColumnLayout {
                     NdiRadioMark { checked: true }
                     Text {
                         Layout.fillWidth: true
-                        text: qsTr("%1 · fora da rede agora").arg(root.chosen)
-                        color: Theme.warningText
+                        text: root.chosenMissing ? qsTr("%1 · fora da rede agora").arg(root.chosen) : root.chosen
+                        color: root.chosenMissing ? Theme.warningText : Theme.text
                         font.family: Theme.sans
                         font.pixelSize: 12
                         elide: Text.ElideRight

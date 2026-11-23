@@ -12,7 +12,7 @@
 #include "LayerRules.h"
 #include "Logging.h"
 #include "MediaItem.h"
-#include "NdiInputAvailability.h"
+#include "InputAvailability.h"
 #include "SlideDeck.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
@@ -40,7 +40,7 @@ QVariantList InputsController::kinds() const
 {
     QVariantList result;
     for (const InputKindInfo &info : InputCatalog::all()) {
-        const QString reason = info.unavailableReason.isEmpty() ? engineProblem(info.kind) : info.unavailableReason;
+        const QString reason = InputAvailability::problem(info.kind, m_engine);
         result.append(QVariantMap{
             {QStringLiteral("kind"), int(info.kind)},
             {QStringLiteral("name"), InputKind::displayName(info.kind)},
@@ -50,14 +50,6 @@ QVariantList InputsController::kinds() const
         });
     }
     return result;
-}
-
-// O que o catálogo não sabe: o tipo depende de algo que este motor tem ou não (o NDI, do runtime).
-QString InputsController::engineProblem(InputKind::Value kind) const
-{
-    if (kind != InputKind::Network)
-        return {};
-    return NdiInputAvailability::problem(m_engine ? m_engine->ndiRuntime() : RuntimeState::NotInThisEngine);
 }
 
 QVariantList InputsController::placementPresets() const
@@ -190,7 +182,7 @@ void InputsController::previous(int inputId)
 void InputsController::reconnect(int inputId)
 {
     const Input *input = m_inputs->find(inputId);
-    if (!input || (input->kind != InputKind::Stream && input->kind != InputKind::Network))
+    if (!input || !InputKind::receivesFromNetwork(input->kind))
         return;
     qCInfo(lcSwitcher) << "Reconectando o input" << inputId;
     m_engine->updateInput(*input);
@@ -375,7 +367,7 @@ void InputsController::forgetReferencesTo(InputId removed)
 
 QString InputsController::problemWith(const Input &input) const
 {
-    if (const QString unusable = engineProblem(input.kind); !unusable.isEmpty())
+    if (const QString unusable = InputAvailability::problem(input.kind, m_engine); !unusable.isEmpty())
         return unusable;
     const QString error = InputDraft::validate(input);
     if (!error.isEmpty())

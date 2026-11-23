@@ -1,5 +1,6 @@
 #include "ObsNdiVideoFeed.h"
 
+#include "Logging.h"
 #include "NdiFrames.h"
 #include "NdiSendWorker.h"
 #include "ObsRawVideoOutput.h"
@@ -28,7 +29,8 @@ bool currentVideo(obs_video_info *ovi, QString *error)
 {
     if (obs_get_video_info(ovi))
         return true;
-    *error = QCoreApplication::translate("ObsEngine", "o vídeo da libobs não está pronto");
+    qCWarning(lcEngine) << "NDI: obs_get_video_info falhou (vídeo da libobs não iniciado)";
+    *error = QCoreApplication::translate("ObsEngine", "o vídeo ainda não está pronto; desligue e ligue a saída de novo");
     return false;
 }
 

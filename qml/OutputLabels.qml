@@ -18,14 +18,15 @@ QtObject {
     }
 
     // Indisponível: o motivo vem como chave (choice.reason); sem o NDI instalado o texto já diz
-    // o que fazer.
+    // o que fazer. Curto ("NDI · ..."): o combo da coluna DESTINO cortava o "NDI Tools" de
+    // "NDI na rede · instale o NDI Tools".
     function destination(choice) {
         const label = destinationName(choice)
         if (choice.available)
             return label
         switch (choice.reason) {
-        case "ndiMissing": return qsTr("NDI na rede · instale o NDI Tools")
-        case "ndiIncomplete": return qsTr("NDI na rede · atualize o NDI Tools")
+        case "ndiMissing": return qsTr("NDI · instale o NDI Tools")
+        case "ndiIncomplete": return qsTr("NDI · atualize o NDI Tools")
         default: return qsTr("%1 · indisponível").arg(label)
         }
     }

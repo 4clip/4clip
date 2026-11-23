@@ -38,5 +38,10 @@ bool bringsLiveFrames(Value kind)
     return kind == Camera || kind == Network || kind == Stream;
 }
 
+bool receivesFromNetwork(Value kind)
+{
+    return kind == Network || kind == Stream;
+}
+
 } // namespace InputKind
 } // namespace take

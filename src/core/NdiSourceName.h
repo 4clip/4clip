@@ -13,11 +13,8 @@ QString machine(const QString &name);
 // "PULPITO-CAM (Câmera 1)" -> "Câmera 1". Sem parênteses, vazio.
 QString source(const QString &name);
 
-// Como o NDI costuma chamar este computador: o nome de rede sem o domínio, em maiúsculas
-// ("ESTUDIO"). É uma estimativa (o NDI pode usar outro nome), a mesma das Saídas externas.
-QString localMachine();
-
-// A fonte é uma saída NDI de um Take neste computador: "<localMachine> (Take N)". A máquina é
+// A fonte é uma saída NDI de um Take neste computador: "<localMachine> (Take N)", com o nome do
+// computador recebido de quem chama (NdiMachineName, no App: o core não lê o sistema). A máquina é
 // comparada sem diferenciar maiúsculas e sem o domínio (o NDI do macOS anuncia "ESTUDIO.LOCAL").
 bool isTakeOutput(const QString &name, const QString &localMachine);
 

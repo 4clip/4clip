@@ -45,8 +45,9 @@ class ExternalOutputController : public QObject
     Q_PROPERTY(int screenOutputScreen READ screenOutputScreen NOTIFY screenOutputStateChanged)
 
 public:
+    // `ndiMachine`: como o NDI chama este computador (NdiMachineName), no nome das saídas NDI.
     ExternalOutputController(Engine *engine, ScreenList *screens, const InputModel *inputs,
-                             QObject *parent = nullptr);
+                             const QString &ndiMachine, QObject *parent = nullptr);
 
     void reset(const ExternalOutputs &outputs);
     const ExternalOutputs &settings() const { return m_outputs; }

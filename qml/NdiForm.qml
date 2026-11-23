@@ -12,13 +12,25 @@ ColumnLayout {
     spacing: 20
 
     // Procura fontes só enquanto o formulário está na tela: o diálogo fechado ou o painel
-    // escondido deixam este item invisível, e o controlador desliga a procura no motor.
+    // escondido deixam este item invisível e ele solta a procura. O controlador conta quem olha
+    // (o painel de propriedades e o "Adicionar input" ao mesmo tempo) e só desliga com o último.
+    property bool watching: false
+
     function watchSources() {
-        App.ndiSources.active = root.visible
+        if (root.watching === root.visible)
+            return
+        root.watching = root.visible
+        if (root.watching)
+            App.ndiSources.watch()
+        else
+            App.ndiSources.unwatch()
     }
     onVisibleChanged: watchSources()
     Component.onCompleted: watchSources()
-    Component.onDestruction: App.ndiSources.active = false
+    Component.onDestruction: {
+        if (root.watching)
+            App.ndiSources.unwatch()
+    }
 
     // Só nas propriedades (input já adicionado): o sinal agora e "Reconectar".
     StreamSignalStatus {

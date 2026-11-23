@@ -14,6 +14,7 @@ namespace {
 // A partir daqui o vídeo é HD: matriz 709 (abaixo, 601), como as câmeras.
 constexpr std::uint32_t HdHeight = 720;
 constexpr int StereoChannels = 2;
+constexpr std::uint64_t NsPerMs = 1000000;
 
 ndi::RecvBandwidth bandwidthOf(NdiSource::Bandwidth bandwidth)
 {
@@ -86,7 +87,17 @@ void ObsNdiCapture::run()
     while (!m_stopping.load(std::memory_order_relaxed)) {
         applyTally();
         m_receiver->capture(CaptureTimeoutMs, *this);
+        clearIfStale();
     }
+}
+
+// Uma vez só por queda: sem isso a libobs continuaria desenhando o último quadro recebido.
+void ObsNdiCapture::clearIfStale()
+{
+    if (m_lastVideoNs == 0 || os_gettime_ns() - m_lastVideoNs < StaleVideoMs * NsPerMs)
+        return;
+    m_lastVideoNs = 0;
+    obs_source_output_video2(m_source, nullptr);
 }
 
 void ObsNdiCapture::applyTally()
@@ -109,6 +120,7 @@ void ObsNdiCapture::receiveVideo(const ndi::VideoFrameV2 &video)
     frame.width = std::uint32_t(video.xres);
     frame.height = std::uint32_t(video.yres);
     frame.timestamp = os_gettime_ns();
+    m_lastVideoNs = frame.timestamp;
     frame.format = *format;
     if (*format == VIDEO_FORMAT_UYVY)
         describeYuv(frame);

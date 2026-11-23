@@ -39,7 +39,7 @@ private slots:
     void init()
     {
         engine = new FakeEngine(this);
-        discovery = new NdiDiscoveryController(engine, this, Here());
+        discovery = new NdiDiscoveryController(engine, Here(), this);
     }
 
     void cleanup()
@@ -48,17 +48,54 @@ private slots:
         delete engine;
     }
 
-    void activeTurnsDiscoveryOnAndOffOnce()
+    void watchersTurnDiscoveryOnAndOffOnce()
     {
         QSignalSpy changed(discovery, &NdiDiscoveryController::activeChanged);
-        discovery->setActive(true);
-        discovery->setActive(true); // a lista aparece duas vezes na tela: uma procura só
+        discovery->watch();
+        discovery->watch(); // a lista aparece duas vezes na tela: uma procura só
         QVERIFY(discovery->active());
-        discovery->setActive(false);
-        discovery->setActive(false);
+        discovery->unwatch();
+        discovery->unwatch();
+        discovery->unwatch(); // a mais: ignorado
 
         QCOMPARE(engine->ndiDiscoveryCalls, (QList<bool>{true, false}));
         QCOMPARE(changed.size(), 2);
+        QCOMPARE(discovery->watchers(), 0);
+    }
+
+    // O painel de propriedades aberto e o "Adicionar input" que fecha: o painel continua com a
+    // procura e a lista (antes, fechar o diálogo esvaziava a lista do painel).
+    void releasingOneWatcherKeepsTheOther()
+    {
+        discovery->watch(); // painel de propriedades
+        discovery->watch(); // Adicionar input › NDI
+        emit engine->ndiSourcesChanged({source(QStringLiteral("SALA-2 (Câmera 1)"))});
+
+        discovery->unwatch(); // o diálogo fechou
+
+        QVERIFY(discovery->active());
+        QCOMPARE(model()->count(), 1);
+        QCOMPARE(engine->ndiDiscoveryCalls, QList<bool>{true});
+        discovery->unwatch();
+        QVERIFY(!discovery->active());
+        QCOMPARE(model()->count(), 0);
+    }
+
+    // Lista vazia logo depois de ligar não é "nenhuma fonte": o NDI ainda está ouvindo a rede.
+    void searchedOnlyAfterTheNetworkHadTimeToAnswer()
+    {
+        QSignalSpy searched(discovery, &NdiDiscoveryController::searchedChanged);
+        discovery->watch();
+        emit engine->ndiSourcesChanged({});
+        QVERIFY(!discovery->searched());
+
+        QTRY_VERIFY_WITH_TIMEOUT(discovery->searched(), NdiDiscoveryController::SettleMs * 2);
+        discovery->searchAgain();
+        QVERIFY(!discovery->searched());
+        QTRY_VERIFY_WITH_TIMEOUT(discovery->searched(), NdiDiscoveryController::SettleMs * 2);
+        discovery->unwatch();
+        QVERIFY(!discovery->searched());
+        QCOMPARE(searched.size(), 4);
     }
 
     void withoutRuntimeNothingIsAskedOfTheEngine_data()
@@ -75,8 +112,9 @@ private slots:
         engine->ndi = RuntimeState(state);
         QSignalSpy changed(discovery, &NdiDiscoveryController::activeChanged);
 
-        discovery->setActive(true);
+        discovery->watch();
         discovery->searchAgain();
+        discovery->unwatch();
 
         QVERIFY(!discovery->active());
         QVERIFY(engine->ndiDiscoveryCalls.isEmpty());
@@ -85,7 +123,7 @@ private slots:
 
     void searchAgainRestartsAndEmptiesTheList()
     {
-        discovery->setActive(true);
+        discovery->watch();
         emit engine->ndiSourcesChanged({source(QStringLiteral("SALA-2 (Câmera 1)"))});
         QCOMPARE(model()->count(), 1);
 
@@ -107,11 +145,11 @@ private slots:
         emit engine->ndiSourcesChanged({source(QStringLiteral("SALA-2 (Câmera 1)"))});
         QCOMPARE(model()->count(), 0); // ninguém procurou: resposta atrasada não entra
 
-        discovery->setActive(true);
+        discovery->watch();
         emit engine->ndiSourcesChanged({source(QStringLiteral("SALA-2 (Câmera 1)"))});
         QCOMPARE(model()->count(), 1);
 
-        discovery->setActive(false);
+        discovery->unwatch();
         QCOMPARE(model()->count(), 0);
     }
 
@@ -123,7 +161,7 @@ private slots:
         QSignalSpy removed(model(), &QAbstractItemModel::rowsRemoved);
         QSignalSpy changed(model(), &QAbstractItemModel::dataChanged);
         QSignalSpy counted(model(), &NdiSourceModel::countChanged);
-        discovery->setActive(true);
+        discovery->watch();
 
         const QString pulpit = QStringLiteral("PULPITO-CAM (Câmera 1)");
         const QString lyrics = QStringLiteral("NOTEBOOK-MIDIA (Letras)");
@@ -149,7 +187,7 @@ private slots:
 
     void sameListChangesNothing()
     {
-        discovery->setActive(true);
+        discovery->watch();
         const NdiSourceList list{source(QStringLiteral("SALA-2 (Câmera 1)"), QStringLiteral("10.0.0.2:5961"))};
         emit engine->ndiSourcesChanged(list);
         QSignalSpy changed(model(), &QAbstractItemModel::dataChanged);
@@ -163,7 +201,7 @@ private slots:
 
     void repeatedNamesCountOnce()
     {
-        discovery->setActive(true);
+        discovery->watch();
         const QString name = QStringLiteral("SALA-2 (Câmera 1)");
         emit engine->ndiSourcesChanged({source(name), source(name)});
         QCOMPARE(model()->count(), 1);
@@ -173,7 +211,7 @@ private slots:
 
     void rolesSplitMachineAndSourceAndMarkOwnOutput()
     {
-        discovery->setActive(true);
+        discovery->watch();
         emit engine->ndiSourcesChanged({source(QStringLiteral("estudio (Take 3)")),
                                         source(QStringLiteral("SALA-2 (Take 1)")),
                                         source(QStringLiteral("ESTUDIO (Letras)"))});
@@ -219,7 +257,7 @@ private slots:
 
     void destroyingWhileActiveTurnsDiscoveryOff()
     {
-        discovery->setActive(true);
+        discovery->watch();
         delete discovery;
         discovery = nullptr;
         QCOMPARE(engine->ndiDiscoveryCalls, (QList<bool>{true, false}));

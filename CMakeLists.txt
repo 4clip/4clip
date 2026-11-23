@@ -756,6 +756,8 @@ qt_add_qml_module(takeui
         src/controllers/MultiviewMeters.h
         src/controllers/NdiDiscoveryController.cpp
         src/controllers/NdiDiscoveryController.h
+        src/controllers/InputAvailability.cpp
+        src/controllers/InputAvailability.h
         src/controllers/NdiInputAvailability.cpp
         src/controllers/NdiInputAvailability.h
         src/controllers/OutputSourceChoices.cpp
@@ -959,6 +961,8 @@ qt_add_qml_module(takeui
         src/app/AppController.h
         src/app/AppPaths.cpp
         src/app/AppPaths.h
+        src/app/NdiMachineName.cpp
+        src/app/NdiMachineName.h
         src/app/IncomingLinks.cpp
         src/app/IncomingLinks.h
         src/app/LinkRelay.cpp
@@ -1461,10 +1465,15 @@ qt_add_resources(take "branding"
 # -nounfinished: só tradução revisada vai para o .qm. O lupdate sugere sozinho (unfinished) o
 # inglês de textos iguais em outras telas; sem isso, a sugestão iria ao ar sem revisão.
 set(TAKE_LRELEASE_OPTIONS -nounfinished)
+# O motor libobs (takeobs) só existe com TAKE_WITH_LIBOBS, mas os textos dele (falhas de saída,
+# placeholders) vão para o operador: entram pelos arquivos, em qualquer build, para o
+# update_translations do build sem libobs não os dar como sumidos.
+file(GLOB TAKE_OBS_TR_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/obs/*.cpp)
 qt_add_translations(take
     TS_FILES i18n/take_en.ts
     SOURCE_TARGETS take takeui meuhinario_library meuhinario_plugin biblia_plugin placar_plugin take_plugin_packages take_plugin_external take_plugin_store
                    take-plugin-pack
+    SOURCES ${TAKE_OBS_TR_SOURCES}
     LRELEASE_OPTIONS ${TAKE_LRELEASE_OPTIONS}
 )
 

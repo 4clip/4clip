@@ -114,7 +114,6 @@ private:
     bool accept(Input &input, const QVariantMap &draft);
     static void keepSecret(Input &input, const Input &current, const QVariantMap &draft);
     QString problemWith(const Input &input) const;
-    QString engineProblem(InputKind::Value kind) const;
     static QString presetName(const QString &key);
     QStringList supportedResolutions(const QString &device) const;
     QVariantMap engineSettings(const Input &input) const;

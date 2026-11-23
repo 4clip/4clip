@@ -5009,6 +5009,14 @@
     </message>
 </context>
 <context>
+    <name>MacDevices</name>
+    <message>
+        <location filename="../src/obs/MacDevices.cpp" line="41"/>
+        <source>Tela %1</source>
+        <translation>Screen %1</translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
         <location filename="../qml/Main.qml" line="14"/>
@@ -5873,42 +5881,42 @@
 <context>
     <name>NdiForm</name>
     <message>
-        <location filename="../qml/NdiForm.qml" line="46"/>
+        <location filename="../qml/NdiForm.qml" line="58"/>
         <source>Receber o áudio da fonte</source>
         <translation>Receive the source audio</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="47"/>
+        <location filename="../qml/NdiForm.qml" line="59"/>
         <source>Desligue se o som vem da mesa de som</source>
         <translation>Turn off if the sound comes from the mixing desk</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="54"/>
+        <location filename="../qml/NdiForm.qml" line="66"/>
         <source>Enviar tally para a câmera</source>
         <translation>Send tally to the camera</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="55"/>
+        <location filename="../qml/NdiForm.qml" line="67"/>
         <source>A luz vermelha da câmera acende quando ela está no ar</source>
         <translation>The camera red light turns on when it is on air</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="66"/>
+        <location filename="../qml/NdiForm.qml" line="78"/>
         <source>Procurar também nestes IPs (opcional)</source>
         <translation>Also search these IPs (optional)</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="67"/>
+        <location filename="../qml/NdiForm.qml" line="79"/>
         <source>Use se a câmera está em outra rede (outro roteador ou VLAN) e não aparece na lista.</source>
         <translation>Use it if the camera is on another network (another router or VLAN) and does not show up in the list.</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="72"/>
+        <location filename="../qml/NdiForm.qml" line="84"/>
         <source>Ex.: 192.168.1.30, 10.0.0.12</source>
         <translation>E.g. 192.168.1.30, 10.0.0.12</translation>
     </message>
     <message>
-        <location filename="../qml/NdiForm.qml" line="73"/>
+        <location filename="../qml/NdiForm.qml" line="85"/>
         <source>Procurar também nestes IPs</source>
         <translation>Also search these IPs</translation>
     </message>
@@ -5955,47 +5963,52 @@
 <context>
     <name>NdiSourceList</name>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="31"/>
+        <location filename="../qml/NdiSourceList.qml" line="35"/>
         <source>FONTES NDI NA REDE</source>
         <translation>NDI SOURCES ON THE NETWORK</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="39"/>
+        <location filename="../qml/NdiSourceList.qml" line="43"/>
+        <source>Nenhuma fonte NDI encontrada</source>
+        <translation>No NDI sources found</translation>
+    </message>
+    <message>
+        <location filename="../qml/NdiSourceList.qml" line="44"/>
         <source>Procurando fontes na rede…</source>
         <translation>Searching for sources on the network…</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="40"/>
+        <location filename="../qml/NdiSourceList.qml" line="45"/>
         <source>1 fonte encontrada</source>
         <translation>1 source found</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="41"/>
+        <location filename="../qml/NdiSourceList.qml" line="46"/>
         <source>%1 fontes encontradas</source>
         <translation>%1 sources found</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="50"/>
+        <location filename="../qml/NdiSourceList.qml" line="55"/>
         <source>Procurar de novo</source>
         <translation>Search again</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="80"/>
+        <location filename="../qml/NdiSourceList.qml" line="85"/>
         <source>NOME</source>
         <translation>NAME</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="89"/>
+        <location filename="../qml/NdiSourceList.qml" line="94"/>
         <source>IP</source>
         <translation>IP</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="117"/>
+        <location filename="../qml/NdiSourceList.qml" line="122"/>
         <source>%1 · fora da rede agora</source>
         <translation>%1 · off the network now</translation>
     </message>
     <message>
-        <location filename="../qml/NdiSourceList.qml" line="141"/>
+        <location filename="../qml/NdiSourceList.qml" line="146"/>
         <source>A câmera não aparece? Ela precisa estar na mesma rede e com o NDI ligado.</source>
         <translation>Camera not showing up? It must be on the same network with NDI turned on.</translation>
     </message>
@@ -6019,6 +6032,169 @@
         <location filename="../qml/NoticeBanner.qml" line="56"/>
         <source>Fechar aviso</source>
         <translation>Close notice</translation>
+    </message>
+</context>
+<context>
+    <name>ObsEngine</name>
+    <message>
+        <location filename="../src/obs/ObsNdiOutput.cpp" line="18"/>
+        <source>o NDI não criou a fonte na rede</source>
+        <translation>NDI did not create the source on the network</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsNdiOutputs.cpp" line="27"/>
+        <source>o input não existe no motor</source>
+        <translation>the input does not exist in the engine</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsNdiOutputs.cpp" line="47"/>
+        <source>o NDI não está pronto neste computador</source>
+        <translation>NDI is not ready on this computer</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsNdiOutputs.cpp" line="58"/>
+        <source>A saída %1 em NDI não iniciou: %2</source>
+        <translation>Output %1 over NDI did not start: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsNdiVideoFeed.cpp" line="33"/>
+        <source>o vídeo ainda não está pronto; desligue e ligue a saída de novo</source>
+        <translation>the video is not ready yet; turn the output off and on again</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsNdiVideoFeed.cpp" line="92"/>
+        <source>não foi possível criar o vídeo da saída</source>
+        <translation>could not create the output video</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsRawVideoOutput.cpp" line="43"/>
+        <source>o vídeo não chegou ao NDI; desligue e ligue a saída de novo</source>
+        <translation>the video did not reach NDI; turn the output off and on again</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsVideoReset.cpp" line="32"/>
+        <location filename="../src/obs/ObsVideoReset.cpp" line="46"/>
+        <source>O formato não muda com gravação ou transmissão ativa.</source>
+        <translation>The format cannot change while recording or streaming.</translation>
+    </message>
+</context>
+<context>
+    <name>ObsRecorder</name>
+    <message>
+        <location filename="../src/obs/ObsRecorder.cpp" line="63"/>
+        <source>A saída de gravação (ffmpeg_muxer) não está disponível.</source>
+        <translation>The recording output (ffmpeg_muxer) is not available.</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsRecorder.cpp" line="76"/>
+        <source>A gravação não iniciou: %1</source>
+        <translation>Recording did not start: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsRecorder.cpp" line="77"/>
+        <source>motivo desconhecido</source>
+        <translation>unknown reason</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsRecorder.cpp" line="139"/>
+        <source>A gravação parou com erro (código %1).</source>
+        <translation>Recording stopped with an error (code %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsRecorder.cpp" line="161"/>
+        <source>Nenhum encoder de vídeo ou áudio disponível para gravar neste formato.</source>
+        <translation>No video or audio encoder is available to record in this format.</translation>
+    </message>
+</context>
+<context>
+    <name>ObsRuntime</name>
+    <message>
+        <location filename="../src/obs/ObsRuntime.cpp" line="94"/>
+        <source>Não foi possível iniciar a libobs.</source>
+        <translation>Could not start libobs.</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsRuntime.cpp" line="131"/>
+        <source>A placa de vídeo não aceitou o formato %1 (código %2).</source>
+        <translation>The graphics card did not accept the %1 format (code %2).</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsRuntime.cpp" line="155"/>
+        <source>Não foi possível iniciar o áudio da libobs.</source>
+        <translation>Could not start libobs audio.</translation>
+    </message>
+</context>
+<context>
+    <name>ObsSourceFactory</name>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="72"/>
+        <source>arquivo ainda não escolhido</source>
+        <translation>no file chosen yet</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="120"/>
+        <source>sem câmera configurada</source>
+        <translation>no camera set up</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="153"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="218"/>
+        <source>sem arquivo</source>
+        <translation>no file</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="165"/>
+        <source>nenhum arquivo ainda</source>
+        <translation>no file yet</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="176"/>
+        <source>sem tela escolhida</source>
+        <translation>no screen chosen</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="243"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="278"/>
+        <source>endereço inválido</source>
+        <translation>invalid address</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="258"/>
+        <source>sem fonte NDI escolhida</source>
+        <translation>no NDI source chosen</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="263"/>
+        <source>NDI não instalado neste computador</source>
+        <translation>NDI not installed on this computer</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="282"/>
+        <source>navegador não incluído neste pacote</source>
+        <translation>browser not included in this package</translation>
+    </message>
+</context>
+<context>
+    <name>ObsStreamer</name>
+    <message>
+        <location filename="../src/obs/ObsStreamer.cpp" line="116"/>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsStreamer.cpp" line="119"/>
+        <source>Não foi possível transmitir para %1</source>
+        <translation>Could not stream to %1</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsStreamer.cpp" line="142"/>
+        <source>saída RTMP ou encoder indisponível</source>
+        <translation>RTMP output or encoder unavailable</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsStreamer.cpp" line="169"/>
+        <source>A transmissão para %1 caiu (código %2).</source>
+        <translation>The stream to %1 dropped (code %2).</translation>
     </message>
 </context>
 <context>
@@ -6253,59 +6429,67 @@
         <translation>Black</translation>
     </message>
     <message>
+        <location filename="../qml/OutputLabels.qml" line="28"/>
+        <source>NDI · instale o NDI Tools</source>
+        <translation>NDI · install NDI Tools</translation>
+    </message>
+    <message>
         <location filename="../qml/OutputLabels.qml" line="29"/>
+        <source>NDI · atualize o NDI Tools</source>
+        <translation>NDI · update NDI Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/OutputLabels.qml" line="30"/>
         <source>%1 · indisponível</source>
         <translation>%1 · unavailable</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="40"/>
+        <location filename="../qml/OutputLabels.qml" line="41"/>
         <source>Tela cheia · segundo monitor (automático)</source>
         <translation>Fullscreen · second monitor (automatic)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="42"/>
+        <location filename="../qml/OutputLabels.qml" line="43"/>
         <source>Janela (para testar com um monitor)</source>
         <translation>Window (to test with one monitor)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="43"/>
+        <location filename="../qml/OutputLabels.qml" line="44"/>
         <source>NDI na rede</source>
         <translation>NDI on the network</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="44"/>
+        <location filename="../qml/OutputLabels.qml" line="45"/>
         <source>Placa SDI/HDMI</source>
         <translation>SDI/HDMI card</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="45"/>
+        <location filename="../qml/OutputLabels.qml" line="46"/>
         <source>Câmera virtual (Zoom, Meet)</source>
         <translation>Virtual camera (Zoom, Meet)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="51"/>
+        <location filename="../qml/OutputLabels.qml" line="52"/>
         <source>Tela cheia · %1 (desconectado)</source>
         <translation>Fullscreen · %1 (disconnected)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="53"/>
+        <location filename="../qml/OutputLabels.qml" line="54"/>
         <source>Tela cheia · Monitor %1 (%2, onde está o Take)</source>
         <translation>Fullscreen · Monitor %1 (%2, where Take is)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="54"/>
+        <location filename="../qml/OutputLabels.qml" line="55"/>
         <source>Tela cheia · Monitor %1 (%2)</source>
         <translation>Fullscreen · Monitor %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="27"/>
         <source>NDI na rede · instale o NDI Tools</source>
-        <translation>NDI on the network · install NDI Tools</translation>
+        <translation type="vanished">NDI on the network · install NDI Tools</translation>
     </message>
     <message>
-        <location filename="../qml/OutputLabels.qml" line="28"/>
         <source>NDI na rede · atualize o NDI Tools</source>
-        <translation>NDI on the network · update NDI Tools</translation>
+        <translation type="vanished">NDI on the network · update NDI Tools</translation>
     </message>
 </context>
 <context>
@@ -15627,47 +15811,47 @@
 <context>
     <name>take::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="79"/>
+        <location filename="../src/controllers/InputsController.cpp" line="71"/>
         <source>Tela cheia</source>
         <translation>Fullscreen</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="80"/>
+        <location filename="../src/controllers/InputsController.cpp" line="72"/>
         <source>PiP canto direito alto</source>
         <translation>PiP top right corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="81"/>
+        <location filename="../src/controllers/InputsController.cpp" line="73"/>
         <source>PiP canto esquerdo alto</source>
         <translation>PiP top left corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="82"/>
+        <location filename="../src/controllers/InputsController.cpp" line="74"/>
         <source>PiP canto direito baixo</source>
         <translation>PiP bottom right corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="83"/>
+        <location filename="../src/controllers/InputsController.cpp" line="75"/>
         <source>PiP canto esquerdo baixo</source>
         <translation>PiP bottom left corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="84"/>
+        <location filename="../src/controllers/InputsController.cpp" line="76"/>
         <source>Metade esquerda</source>
         <translation>Left half</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="85"/>
+        <location filename="../src/controllers/InputsController.cpp" line="77"/>
         <source>Metade direita</source>
         <translation>Right half</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="145"/>
+        <location filename="../src/controllers/InputsController.cpp" line="137"/>
         <source>%1 (cópia)</source>
         <translation>%1 (copy)</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="384"/>
+        <location filename="../src/controllers/InputsController.cpp" line="376"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation>Port %1 is already used by the input “%2”. Use another port.</translation>
     </message>
@@ -15704,6 +15888,146 @@
         <location filename="../src/controllers/MultiCorderController.cpp" line="265"/>
         <source>MultiCorder: %1 não está gravando (%2).</source>
         <translation>MultiCorder: %1 is not recording (%2).</translation>
+    </message>
+</context>
+<context>
+    <name>take::ObsAudioIsoSet</name>
+    <message>
+        <location filename="../src/obs/ObsAudioIsoSet.cpp" line="44"/>
+        <source>o áudio da libobs não está pronto</source>
+        <translation>libobs audio is not ready</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsAudioIsoSet.cpp" line="62"/>
+        <source>o input não tem som para gravar</source>
+        <translation>the input has no sound to record</translation>
+    </message>
+</context>
+<context>
+    <name>take::ObsEngine</name>
+    <message>
+        <location filename="../src/obs/ObsEngine.cpp" line="151"/>
+        <source>Sem dispositivo de áudio para: %1.</source>
+        <translation>No audio device for: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsEngine.cpp" line="185"/>
+        <source>O processamento não muda com gravação ou transmissão ativa.</source>
+        <translation>Processing cannot change while recording or streaming.</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsEngineTransitions.cpp" line="101"/>
+        <source>O vídeo do stinger &quot;%1&quot; não abriu. A transição foi feita com Fade.</source>
+        <translation>The stinger video &quot;%1&quot; did not open. The transition used Fade.</translation>
+    </message>
+</context>
+<context>
+    <name>take::ObsIsoRecorder</name>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="66"/>
+        <source>nenhum encoder de áudio disponível</source>
+        <translation>no audio encoder available</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="105"/>
+        <source>o input não existe no motor</source>
+        <translation>the input does not exist in the engine</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="116"/>
+        <source>o vídeo da libobs não está pronto</source>
+        <translation>libobs video is not ready</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="123"/>
+        <source>não foi possível criar o vídeo do input</source>
+        <translation>could not create the input video</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="128"/>
+        <source>nenhum encoder de vídeo disponível neste formato</source>
+        <translation>no video encoder available in this format</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="141"/>
+        <source>a saída de gravação (ffmpeg_muxer) não está disponível</source>
+        <translation>the recording output (ffmpeg_muxer) is not available</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="149"/>
+        <source>a saída não iniciou</source>
+        <translation>the output did not start</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="178"/>
+        <source>o input foi apagado</source>
+        <translation>the input was deleted</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="247"/>
+        <source>parou com erro (código %1)</source>
+        <translation>stopped with an error (code %1)</translation>
+    </message>
+</context>
+<context>
+    <name>take::ObsPerformanceTest</name>
+    <message>
+        <location filename="../src/obs/ObsPerformanceTest.cpp" line="106"/>
+        <source>Não foi possível preparar o teste de desempenho (pasta temporária).</source>
+        <translation>Could not prepare the performance test (temporary folder).</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsPerformanceTest.cpp" line="174"/>
+        <source>Não foi possível criar o vídeo do teste em %1.</source>
+        <translation>Could not create the test video in %1.</translation>
+    </message>
+</context>
+<context>
+    <name>take::ObsReplayBuffer</name>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="43"/>
+        <source>a libobs não terminou o arquivo a tempo</source>
+        <translation>libobs did not finish the file in time</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="65"/>
+        <source>O replay não iniciou: %1</source>
+        <translation>Replay did not start: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="65"/>
+        <source>motivo desconhecido</source>
+        <translation>unknown reason</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="84"/>
+        <source>Nenhum encoder de vídeo ou áudio disponível para o replay.</source>
+        <translation>No video or audio encoder is available for replay.</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="95"/>
+        <source>A saída de replay (replay_buffer) não está disponível.</source>
+        <translation>The replay output (replay_buffer) is not available.</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="158"/>
+        <source>o replay parou antes de terminar o arquivo</source>
+        <translation>replay stopped before finishing the file</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="166"/>
+        <source>o replay está desligado</source>
+        <translation>replay is off</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="170"/>
+        <source>o replay anterior ainda está sendo salvo</source>
+        <translation>the previous replay is still being saved</translation>
+    </message>
+    <message>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="238"/>
+        <source>O replay parou de guardar os últimos segundos. Desligue e ligue de novo em Configurações › Gravação.</source>
+        <translation>Replay stopped keeping the last seconds. Turn it off and on again in Settings › Recording.</translation>
     </message>
 </context>
 <context>

@@ -69,7 +69,7 @@ private slots:
         screens = new FakeScreens;
         inputs = new InputModel(this);
         inputs->setInputs({input(Pulpit, QStringLiteral("Câmera Púlpito")), input(Slides, QStringLiteral("Slides"))});
-        outputs = new ExternalOutputController(engine, screens, inputs, this);
+        outputs = new ExternalOutputController(engine, screens, inputs, QStringLiteral("ESTUDIO"), this);
     }
 
     void cleanup()
@@ -154,7 +154,7 @@ private slots:
         QCOMPARE(request.source.kind, DisplayTarget::Kind::Program);
         QCOMPARE(request.name, QStringLiteral("Take 3")); // o NDI acrescenta o computador
         QCOMPARE(status(2), QStringLiteral("live"));
-        QVERIFY(role(2, ExternalOutputModel::NetworkNameRole).toString().endsWith(QStringLiteral(" (Take 3)")));
+        QCOMPARE(role(2, ExternalOutputModel::NetworkNameRole).toString(), QStringLiteral("ESTUDIO (Take 3)"));
         QCOMPARE(role(2, ExternalOutputModel::ReasonKeyRole).toString(), QString());
     }
 

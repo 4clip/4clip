@@ -71,11 +71,11 @@ QVariantMap screenChoice(const ScreenInfo &screen, int number, bool connected)
 } // namespace
 
 ExternalOutputController::ExternalOutputController(Engine *engine, ScreenList *screens, const InputModel *inputs,
-                                                   QObject *parent)
+                                                   const QString &ndiMachine, QObject *parent)
     : QObject(parent)
     , m_screens(screens)
     , m_inputs(inputs)
-    , m_engineOutputs(new EngineOutputSync(engine, this))
+    , m_engineOutputs(new EngineOutputSync(engine, ndiMachine, this))
     , m_model(new ExternalOutputModel(this))
 {
     Q_ASSERT(screens && inputs);
@@ -313,7 +313,7 @@ QList<ExternalOutputRow> ExternalOutputController::buildRows(const OutputPlaceme
         if (row.screenIndex >= 0 && row.screenIndex < screens.size())
             row.screen = screens.at(row.screenIndex);
         row.conflictWith = placements[i].conflictWith;
-        row.networkName = EngineOutputSync::displayName(m_outputs[i], i);
+        row.networkName = m_engineOutputs->displayName(m_outputs[i], i);
         if (row.status == Status::Unavailable)
             row.reasonKey = m_engineOutputs->unavailableReason(m_outputs[i].destination.kind);
         rows.append(row);

@@ -147,7 +147,7 @@ private slots:
         recording->update({{QStringLiteral("folder"), dir->path()}});
         output = new OutputController(engine, streaming, recording, this);
         inputs = new InputModel(this);
-        externals = new ExternalOutputController(engine, &screens, inputs, this);
+        externals = new ExternalOutputController(engine, &screens, inputs, QStringLiteral("ESTUDIO"), this);
         onAir = new OnAirWatch(output, externals, this);
         sleep.forget();
         makePreferences();

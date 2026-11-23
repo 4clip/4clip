@@ -69,7 +69,7 @@ private slots:
         output = new OutputController(engine, streaming, recording, this);
         multiCorder = new MultiCorderController({engine, inputs, recording, output}, this);
         replay = new ReplayController(engine, recording, this);
-        externalOutputs = new ExternalOutputController(engine, &screens, inputs, this);
+        externalOutputs = new ExternalOutputController(engine, &screens, inputs, QStringLiteral("ESTUDIO"), this);
         training = new TrainingMode(this);
         output->setTrainingMode(training);
         multiCorder->setTrainingMode(training);

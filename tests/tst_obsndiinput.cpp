@@ -5,6 +5,7 @@
 #include "fakendi/FakeNdiControl.h"
 
 #include <QHash>
+#include <QImage>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
@@ -29,6 +30,9 @@ constexpr int SilenceMs = 1500;
 constexpr int TallyTimeoutMs = 2000;
 constexpr int DiscoveryTimeoutMs = 4000;
 constexpr double AudibleDb = -40.0;
+constexpr int FrameTimeoutMs = 2000;
+constexpr int GrayLevel = 64;  // o cinza do falso (Y = 0x80) passa disto
+constexpr int BlackLevel = 16; // o fundo preto do input fica abaixo disto
 
 Input titleInput()
 {
@@ -84,6 +88,17 @@ private:
         const int before = fake.receive().receiversDestroyed;
         engine->removeInput(input);
         return QTest::qWaitFor([&] { return fake.receive().receiversDestroyed > before; }, SignalTimeoutMs);
+    }
+
+    // Brilho do centro do quadro do input (fundo preto + fonte NDI); -1 se o quadro não veio.
+    int centerGray(InputId input)
+    {
+        QSignalSpy ready(engine.get(), &Engine::inputFrameReady);
+        engine->requestInputFrame(input);
+        if (!ready.wait(FrameTimeoutMs))
+            return -1;
+        const QImage frame = ready.first().at(1).value<QImage>();
+        return frame.isNull() ? -1 : qGray(frame.pixel(frame.width() / 2, frame.height() / 2));
     }
 
 private slots:
@@ -155,10 +170,15 @@ private slots:
         constexpr InputId Id = 12;
         engine->addInput(ndiInput(Id, camera()));
         QVERIFY(waitForSignal(Id, InputSignal::Live));
+        QTRY_VERIFY_WITH_TIMEOUT(centerGray(Id) > GrayLevel, SignalTimeoutMs);
         fake.setSources({});
         QVERIFY(waitForSignal(Id, InputSignal::Lost));
+        // Sem vídeo, o input fica preto: não congela no último quadro recebido.
+        QVERIFY(centerGray(Id) >= 0);
+        QVERIFY(centerGray(Id) < BlackLevel);
         fake.setSources({{Camera, CameraAddress}});
         QVERIFY(waitForSignal(Id, InputSignal::Live));
+        QTRY_VERIFY_WITH_TIMEOUT(centerGray(Id) > GrayLevel, SignalTimeoutMs);
         QVERIFY(removeAndWaitForTheReceiver(Id));
     }
 

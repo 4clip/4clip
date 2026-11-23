@@ -91,6 +91,16 @@ private slots:
         video.settings = quiet.toSettings(); // a chave não vale fora do Stream e do NDI
         QVERIFY(NetworkAudio::received(video));
     }
+
+    // Uma regra só para "recebe pela rede" (sinal medido, Reconectar, som opcional).
+    void onlyStreamAndNdiReceiveFromTheNetwork()
+    {
+        QVERIFY(InputKind::receivesFromNetwork(InputKind::Network));
+        QVERIFY(InputKind::receivesFromNetwork(InputKind::Stream));
+        QVERIFY(!InputKind::receivesFromNetwork(InputKind::Camera));
+        QVERIFY(!InputKind::receivesFromNetwork(InputKind::Browser));
+        QVERIFY(!InputKind::receivesFromNetwork(InputKind::Video));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestNdiSource)

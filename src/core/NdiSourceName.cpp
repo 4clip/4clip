@@ -1,7 +1,6 @@
 #include "NdiSourceName.h"
 
 #include <QRegularExpression>
-#include <QSysInfo>
 
 namespace take {
 namespace NdiSourceName {
@@ -33,11 +32,6 @@ QString source(const QString &name)
         return {};
     const qsizetype start = opening + Opening.size();
     return name.mid(start, name.size() - start - 1);
-}
-
-QString localMachine()
-{
-    return QSysInfo::machineHostName().section(QLatin1Char('.'), 0, 0).toUpper();
 }
 
 bool isTakeOutput(const QString &name, const QString &localMachine)

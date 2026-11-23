@@ -1,12 +1,19 @@
+#include "AudioSettings.h"
+#include "InputAudio.h"
 #include "NdiAbi.h"
+#include "NdiSource.h"
 #include "ObsEngine.h"
 #include "OutputSettings.h"
 #include "fakendi/FakeNdiControl.h"
 
+#include <QElapsedTimer>
+#include <QImage>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QTest>
 
+#include <algorithm>
 #include <memory>
 
 using namespace take;
@@ -18,6 +25,18 @@ namespace {
 const QString FakeNdi = QStringLiteral(TAKE_FAKE_NDI);
 constexpr int FrameTimeoutMs = 8000;
 constexpr int StateTimeoutMs = 2000;
+constexpr int Opaque = 255;
+constexpr InputId LogoInput = 3;
+constexpr InputId CameraInput = 4;
+const QString Camera = QStringLiteral("PULPITO-CAM (Câmera 1)");
+// O tom do falso (-12 dB) com +12 dB de ganho chega ao Master em ~0 dB; o limiter em -6 dB o
+// segura abaixo de 0,5. O áudio da libobs sem o Master (sem limiter) passaria de 0,9.
+constexpr double ToneGainDb = 12.0;
+constexpr double CeilingDb = -6.0;
+constexpr float ToneHeard = 0.3f;
+constexpr float BelowCeiling = 0.56f;
+constexpr int LimiterSettleMs = 500;
+constexpr int PeakWatchMs = 1000;
 
 Input titleInput(InputId id, const QString &text)
 {
@@ -38,6 +57,43 @@ EngineOutputRequest ndiRequest(DisplayTarget::Kind kind, InputId input, int slot
     return request;
 }
 
+// PNG com a metade esquerda transparente (logo sobre o program).
+QString halfTransparentPng(const QTemporaryDir &dir)
+{
+    QImage image(640, 360, QImage::Format_ARGB32);
+    image.fill(Qt::transparent);
+    for (int y = 0; y < image.height(); ++y) {
+        for (int x = image.width() / 2; x < image.width(); ++x)
+            image.setPixelColor(x, y, Qt::red);
+    }
+    const QString path = dir.filePath(QStringLiteral("logo.png"));
+    image.save(path);
+    return path;
+}
+
+Input logoInput(const QString &file)
+{
+    Input logo;
+    logo.id = LogoInput;
+    logo.name = QStringLiteral("Logo");
+    logo.kind = InputKind::Image;
+    logo.settings.insert(QStringLiteral("file"), file);
+    logo.settings.insert(QStringLiteral("fit"), QStringLiteral("fill"));
+    return logo;
+}
+
+Input cameraInput()
+{
+    NdiSource source;
+    source.ndiName = Camera;
+    Input input;
+    input.id = CameraInput;
+    input.name = QStringLiteral("Câmera NDI");
+    input.kind = InputKind::Network;
+    input.settings = source.toSettings();
+    return input;
+}
+
 } // namespace
 
 // Saída NDI com a libobs de verdade (build com TAKE_WITH_LIBOBS; .app com a libobs dentro, como
@@ -49,6 +105,7 @@ class TestObsNdi : public QObject
 
 private:
     FakeNdiControl fake{FakeNdi};
+    QTemporaryDir dir;
     std::unique_ptr<ObsEngine> engine;
     QList<Input> inputs{titleInput(1, QStringLiteral("Bem-vindos")), titleInput(2, QStringLiteral("Avisos"))};
 
@@ -145,13 +202,56 @@ private slots:
         QCOMPARE(fake.sendersDestroyed(), 0);
     }
 
+    // A key do vMix/OBS: o input com transparência sai em BGRA com o alfa de verdade.
+    void inputKeepsTheAlphaForTheKey()
+    {
+        QVERIFY(dir.isValid());
+        engine->addInput(logoInput(halfTransparentPng(dir)));
+        QVERIFY(startAndConfirm(2, ndiRequest(DisplayTarget::Kind::Input, LogoInput, 2)));
+        // A imagem pode levar alguns quadros para carregar.
+        QTRY_VERIFY_WITH_TIMEOUT(fake.lastVideo().fourCc == ndi::FourCcBgra && fake.lastVideo().maxAlpha == Opaque,
+                                 FrameTimeoutMs);
+        QCOMPARE(fake.lastVideo().minAlpha, 0);
+        engine->removeInput(LogoInput);
+    }
+
+    // Com o limiter do Master num teto baixo, o tom só passa abaixo dele se o áudio vier do Master.
     void audioComesFromTheMaster()
     {
+        fake.setSources({{Camera, QString()}});
+        engine->addInput(cameraInput());
+        InputAudio loud;
+        loud.gainDb = ToneGainDb;
+        engine->setInputAudio(CameraInput, loud);
+        AudioSettings limited;
+        limited.limiter = true;
+        limited.limiterCeilingDb = CeilingDb;
+        engine->setAudioSettings(limited);
+        engine->setProgramSource(CameraInput);
         QVERIFY(startAndConfirm(0, ndiRequest(DisplayTarget::Kind::Program, NoInput, 0)));
-        QTRY_VERIFY_WITH_TIMEOUT(fake.lastAudio().blocks > 0, FrameTimeoutMs);
+
+        QTRY_VERIFY2_WITH_TIMEOUT(fake.lastAudio().peak > ToneHeard,
+                                  qPrintable(QStringLiteral("pico %1, blocos %2, som recebido %3")
+                                                 .arg(fake.lastAudio().peak)
+                                                 .arg(fake.lastAudio().blocks)
+                                                 .arg(fake.receive().audioCaptured)),
+                                  FrameTimeoutMs);
         QCOMPARE(fake.lastAudio().sampleRate, engine->audioSampleRate());
         QCOMPARE(fake.lastAudio().channels, 2);
         QCOMPARE(fake.lastAudio().fourCc, std::int32_t(ndi::FourCcFltp));
+        QTest::qWait(LimiterSettleMs);
+        float loudest = 0.0f;
+        QElapsedTimer watch;
+        watch.start();
+        while (watch.elapsed() < PeakWatchMs) {
+            loudest = std::max(loudest, fake.lastAudio().peak);
+            QTest::qWait(5);
+        }
+        QVERIFY2(loudest < BelowCeiling, qPrintable(QStringLiteral("pico %1").arg(loudest)));
+
+        engine->setProgramSource(1);
+        engine->setAudioSettings(AudioSettings());
+        engine->removeInput(CameraInput);
     }
 
     void formatChangeKeepsTheOutputOnTheAir()

@@ -1,5 +1,7 @@
 #include "ObsRawVideoOutput.h"
 
+#include "Logging.h"
+
 #include <QCoreApplication>
 
 #include <cstdint>
@@ -37,7 +39,8 @@ std::unique_ptr<ObsRawVideoOutput> ObsRawVideoOutput::start(video_t *video, cons
         if (obs_output_start(raw->m_output))
             return raw;
     }
-    *error = QCoreApplication::translate("ObsEngine", "a libobs recusou mandar o vídeo para o NDI");
+    qCWarning(lcEngine) << "NDI: a libobs recusou a saída raw (obs_output_start ou view sem vídeo)";
+    *error = QCoreApplication::translate("ObsEngine", "o vídeo não chegou ao NDI; desligue e ligue a saída de novo");
     return nullptr;
 }
 

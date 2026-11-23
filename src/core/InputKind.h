@@ -38,6 +38,9 @@ bool hasAudio(Value kind);
 // Traz quadro novo a cada tique, vindo de fora (câmera, stream da rede): pesa no computador
 // mesmo fora do ar (Impacto no computador).
 bool bringsLiveFrames(Value kind);
+// Recebe pela rede (Stream e NDI): o motor mede o sinal (conectando, no ar, perdido), há
+// "Reconectar" e o som da fonte é opcional (NetworkAudio). Tipo de rede novo entra aqui.
+bool receivesFromNetwork(Value kind);
 
 } // namespace InputKind
 } // namespace take

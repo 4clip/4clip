@@ -266,7 +266,11 @@ O motor recebe (abaixo); a tela está em "Input NDI no Adicionar input".
   funções: a libobs destrói a fonte numa thread própria.
 - `src/obs`: `ObsNdiSource` registra o tipo `take_ndi_source` (input, vídeo assíncrono e som,
   `type_data` = tabela do runtime) ao criar o `NdiRuntime`, antes da `ObsSourceFactory` listar os
-  tipos. Cada fonte tem um `ObsNdiCapture`: thread própria chamando `capture(100 ms)`; vídeo UYVY
+  tipos. Cada fonte tem um `ObsNdiCapture`: thread própria chamando `capture(33 ms)` (cerca de um
+  quadro: é também o máximo que a destruição espera, e recriar vários inputs NDI na troca de
+  formato não segura a thread do Qt); sem vídeo por 1 s, a imagem é limpa
+  (`obs_source_output_video2(nullptr)`) e aparece o fundo preto, como o Stream com
+  `clear_on_media_end`, antes de o sinal virar `Lost` (3 s); vídeo UYVY
   (709 a partir de 720 linhas, 601 abaixo, faixa limitada) ou BGRA/BGRX (faixa cheia) por
   `obs_source_output_video2`, som planar em float (mono, estéreo, ou só os dois primeiros canais)
   por `obs_source_output_audio`, com a hora da chegada; fonte sem buffer. Ao destruir: para a
@@ -291,18 +295,26 @@ O motor recebe (abaixo); a tela está em "Input NDI no Adicionar input".
   `NdiInputAvailability::problem(Engine::ndiRuntime())`, que dá o motivo traduzido (instale ou
   atualize o NDI Tools; motor sem NDI). Preset de outro computador com input NDI: o painel mostra
   o motivo e não grava enquanto o runtime faltar.
-- `NdiDiscoveryController` (`App.ndiSources`): `active` é ligado pelo `NdiForm.qml` enquanto ele
-  está visível (diálogo aberto ou painel de propriedades) e desligado ao sumir, ao ser destruído e
-  ao abrir outro preset (`AppController::openProject`). Sem runtime pronto, ligar não faz nada.
-  `searchAgain()` desliga e liga a procura. A lista só vale com `active` e é esvaziada ao desligar.
+- `NdiDiscoveryController` (`App.ndiSources`): conta quem está olhando. Cada `NdiForm.qml` chama
+  `watch()` ao ficar visível e `unwatch()` ao sumir ou ser destruído; a procura liga com o
+  primeiro e só desliga com o último (fechar o "Adicionar input" não esvazia a lista do painel de
+  propriedades aberto). Abrir outro preset não mexe na procura: as fontes da rede não dependem
+  do preset, e cada tela solta a sua. Sem runtime pronto, `watch()` não faz nada. `active` é só
+  leitura. `searched` fica verdadeiro `SettleMs` (3 s) depois de ligar ou de `searchAgain()`: só
+  então a lista vazia vira "Nenhuma fonte NDI encontrada" e a fonte escolhida ausente vira "fora
+  da rede agora" (antes disso o NDI ainda está ouvindo a rede). A lista é esvaziada ao desligar.
+- O nome deste computador para o NDI (`app/NdiMachineName`, lido do sistema na raiz de
+  composição) entra pelo construtor no `NdiDiscoveryController` e no `ExternalOutputController`
+  (que o passa ao `EngineOutputSync`): os dois usam o mesmo, e o `core/` não lê o sistema.
 - `NdiSourceModel`: papéis `name`, `machine`, `sourceName`, `address`, `ownOutput`; fonte que
   sumiu sai, nova entra no fim, endereço novo avisa só esse papel (nunca reset). `ownOutput`
-  marca `<este computador> (Take N)` (`core/NdiSourceName`, a mesma estimativa do nome que a tela
-  de Saídas mostra): escolher continua permitido, a linha só avisa "Saída deste Take".
+  marca `<este computador> (Take N)` (`core/NdiSourceName` com o nome do `NdiMachineName`, a
+  mesma estimativa do nome que a tela de Saídas mostra): escolher continua permitido, a linha só avisa "Saída deste Take".
 - QML: `NdiForm` (sinal e "Reconectar" nas propriedades pelo `StreamSignalStatus`, lista,
   `NdiBandwidthChoice`, "Receber o áudio da fonte", "Enviar tally para a câmera" e o campo
   "Procurar também nestes IPs" desligado até a procura aceitar IPs extras), `NdiSourceList`
-  (contagem, "Procurar de novo", fonte escolhida fora da rede no topo) e `NdiSourceRow`. Diferenças
+  (contagem, "Procurando…" até `searched` e depois "Nenhuma fonte NDI encontrada", "Procurar de
+  novo", fonte escolhida fora da rede no topo só depois de `searched`) e `NdiSourceRow`. Diferenças
   do mockup `AddNetwork` (aba NDI): o NDI é o item "NDI" do trilho (o Stream é outro tipo), sem a
   coluna de formato (a procura não sabe a resolução sem conectar) e sem a faixa de rede na
   contagem.
