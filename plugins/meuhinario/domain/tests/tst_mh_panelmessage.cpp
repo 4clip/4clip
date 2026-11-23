@@ -57,6 +57,29 @@ private slots:
         QVERIFY(PanelMessage::state(setting, end, {}, {}).value(QStringLiteral("hidden")).toBool());
     }
 
+    // Parado: só a letra e a referência somem; o fundo da configuração (cor e imagem) continua.
+    void hiddenKeepsBackgroundAndImage()
+    {
+        PresentationSetting setting;
+        setting.hasAppearance = true;
+        setting.appearance.backgroundColor = QColor(0x33, 0x66, 0x99);
+        setting.appearance.backgroundImage = true;
+        setting.hasBackgroundImage = true;
+        setting.backgroundImageFile = QStringLiteral("/cache/fundo.jpg");
+        const QString path = QStringLiteral("/storage/fundo-1.jpg");
+        RenderOptions options;
+        options.hidden = true;
+        options.reference = QStringLiteral("Hino 15");
+
+        const QJsonObject message = PanelMessage::state(setting, verse(QStringLiteral("a1\na2")), options, path);
+        QVERIFY(message.value(QStringLiteral("hidden")).toBool());
+        QVERIFY(message.value(QStringLiteral("text")).toString().isEmpty());
+        QVERIFY(message.value(QStringLiteral("reference")).toString().isEmpty());
+        QCOMPARE(message.value(QStringLiteral("background")).toString(), QStringLiteral("#336699"));
+        QCOMPARE(message.value(QStringLiteral("backgroundImage")).toString(), path);
+        QCOMPARE(message.value(QStringLiteral("style")).toString(), QStringLiteral("full"));
+    }
+
     void appearanceAndBackgroundImage()
     {
         PresentationSetting setting;

@@ -138,6 +138,27 @@ private slots:
         QVERIFY(m_hub->inputView(1).value(QStringLiteral("visible")).toBool());
     }
 
+    // Parado: a letra some e o fundo da configuração continua no quadro (lower third vazado).
+    void stopKeepsTheBackground()
+    {
+        PresentationSetting telao = setting(3, 4, PresentationSetting::Style::Fullscreen);
+        telao.hasAppearance = true;
+        telao.appearance.backgroundColor = QColor(0x33, 0x66, 0x99);
+        m_store->saveSettings({setting(1, 4, PresentationSetting::Style::Fullscreen),
+                               setting(2, 2, PresentationSetting::Style::LowerThird), telao});
+        m_host->addInput(1, stateWith(3));
+        m_host->addInput(2, stateWith(2));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+        QVERIFY(m_hub->runAction(Actions::Stop, 1));
+
+        const QImage frame(m_host->frames.value(1));
+        QCOMPARE(frame.size(), QSize(1920, 1080));
+        QCOMPARE(frame.pixelColor(frame.rect().center()).rgb(), telao.appearance.backgroundColor.rgb());
+        const QImage lower(m_host->frames.value(2));
+        QCOMPARE(lower.pixelColor(lower.rect().center()).alpha(), 0);
+    }
+
     void nextHymnFollowsTheQueue()
     {
         m_host->addInput(1, stateWith(1));

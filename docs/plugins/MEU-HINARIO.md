@@ -53,7 +53,8 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
 - **Tipo de input** `hymnal` ("Hinário", categoria "Texto e apresentação" no trilho do
   "Adicionar input").
 - **Controles do cartão:** ‹ (tela anterior), › (próxima), ▶/■ (apresentar/parar) e a linha de
-  estado "Hino 15 · 2/6" ou "Parado".
+  estado "Hino 15 · 2/6" ou "Parado". Parado: a letra some e o fundo da configuração continua
+  (lower third fica transparente).
 - **Ações** (atalhos, gatilhos e, na etapa 5, API/celular):
 
   | Id | Ação |
@@ -269,8 +270,6 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
   pacote (`docs/ARCHITECTURE.md`, "Avisos de terceiros no pacote"). Falta preencher o titular
   dos direitos e o ano em `resources/licenses/MIT-MeuHinario.txt` (marcador `[PREENCHER: ...]`).
 - Se a Bíblia entra neste plugin ou num segundo plugin do mesmo pacote.
-- Aparência de "parado": fundo da configuração ou transparente total (seguir o `panel.html`
-  com `hidden: true` por padrão).
 
 ## Implementação atual (18/11/2026)
 
