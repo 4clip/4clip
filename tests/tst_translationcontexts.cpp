@@ -5,6 +5,7 @@
 #include "LayerRules.h"
 #include "MediaCopier.h"
 #include "MediaPackPlan.h"
+#include "NdiSource.h"
 #include "PresetFiles.h"
 #include "ProjectSerializer.h"
 #include "ProjectTemplates.h"
@@ -54,6 +55,8 @@ private slots:
     }
 
     void browserUrl() { QCOMPARE(BrowserUrl::problem({}), QStringLiteral("Type the page address.")); }
+
+    void ndiSource() { QCOMPARE(NdiSource().problem(), QStringLiteral("Choose an NDI source from the list.")); }
 
     void inputCatalog()
     {

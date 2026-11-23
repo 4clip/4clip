@@ -5853,6 +5853,14 @@
     </message>
 </context>
 <context>
+    <name>NdiSource</name>
+    <message>
+        <location filename="../src/core/NdiSource.cpp" line="48"/>
+        <source>Escolha uma fonte NDI na lista.</source>
+        <translation>Choose an NDI source from the list.</translation>
+    </message>
+</context>
+<context>
     <name>NoticeBanner</name>
     <message>
         <location filename="../qml/NoticeBanner.qml" line="52"/>

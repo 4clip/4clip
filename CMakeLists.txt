@@ -394,6 +394,10 @@ qt_add_qml_module(takeui
         src/core/ImpactEstimate.h
         src/core/InputAudio.cpp
         src/core/InputAudio.h
+        src/core/NdiSource.cpp
+        src/core/NdiSource.h
+        src/core/NetworkAudio.cpp
+        src/core/NetworkAudio.h
         src/core/NewInputAudio.cpp
         src/core/NewInputAudio.h
         src/core/InputId.h
@@ -581,6 +585,7 @@ qt_add_qml_module(takeui
         src/engine/ListenerPortProbe.h
         src/engine/MasterBusFeed.cpp
         src/engine/MasterBusFeed.h
+        src/engine/NdiSourceInfo.h
         src/engine/PluginOutputs.cpp
         src/engine/PluginOutputs.h
         src/engine/RuntimeState.h
@@ -605,11 +610,17 @@ qt_add_qml_module(takeui
         src/ndi/NdiAbi.h
         src/ndi/NdiBufferSlots.cpp
         src/ndi/NdiBufferSlots.h
+        src/ndi/NdiDiscovery.cpp
+        src/ndi/NdiDiscovery.h
+        src/ndi/NdiFinder.cpp
+        src/ndi/NdiFinder.h
         src/ndi/NdiFrames.h
         src/ndi/NdiLibrary.cpp
         src/ndi/NdiLibrary.h
         src/ndi/NdiLibraryPaths.cpp
         src/ndi/NdiLibraryPaths.h
+        src/ndi/NdiReceiver.cpp
+        src/ndi/NdiReceiver.h
         src/ndi/NdiRuntime.cpp
         src/ndi/NdiRuntime.h
         src/ndi/NdiSendWorker.cpp
@@ -1264,8 +1275,10 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsMediaMonitor.cpp
         src/obs/ObsMergeTransition.cpp
         src/obs/ObsNdiAudioFeed.cpp
+        src/obs/ObsNdiCapture.cpp
         src/obs/ObsNdiOutput.cpp
         src/obs/ObsNdiOutputs.cpp
+        src/obs/ObsNdiSource.cpp
         src/obs/ObsNdiVideoFeed.cpp
         src/obs/ObsPageInput.cpp
         src/obs/ObsPerformanceTest.cpp
@@ -1329,8 +1342,10 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsMediaMonitor.h
         src/obs/ObsMergeTransition.h
         src/obs/ObsNdiAudioFeed.h
+        src/obs/ObsNdiCapture.h
         src/obs/ObsNdiOutput.h
         src/obs/ObsNdiOutputs.h
+        src/obs/ObsNdiSource.h
         src/obs/ObsNdiVideoFeed.h
         src/obs/ObsPageInput.h
         src/obs/ObsPerformanceTest.h

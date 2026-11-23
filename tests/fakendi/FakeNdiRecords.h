@@ -1,7 +1,7 @@
 #pragma once
 
 // O que o runtime falso do NDI (FakeNdiRuntime.cpp) guarda do último quadro e do último bloco de
-// áudio enviados, lido pelo teste com FakeNdiControl. Tipos C simples: passam pela fronteira da
+// áudio enviados e da recepção (input NDI), lido pelo teste com FakeNdiControl. Tipos C simples: passam pela fronteira da
 // biblioteca (extern "C") sem depender do Qt.
 
 #include <cstdint>
@@ -31,6 +31,25 @@ struct FakeNdiAudio
     std::int64_t timecode = 0;
     float firstLeft = 0.0f;
     float firstRight = 0.0f;
+};
+
+// Recepção (input NDI): receivers, o que foi pedido ao criar o último, quadros entregues e
+// devolvidos e o último tally.
+struct FakeNdiReceive
+{
+    int receiversCreated = 0;
+    int receiversDestroyed = 0;
+    int bandwidth = -1; // RecvBandwidth do último receiver
+    int color = -1;     // RecvColor do último receiver
+    bool allowVideoFields = false;
+    int videoCaptured = 0;
+    int videoFreed = 0;
+    int audioCaptured = 0;
+    int audioFreed = 0;
+    int metadataFreed = 0;
+    int tallyCalls = 0;
+    bool tallyProgram = false;
+    bool tallyPreview = false;
 };
 
 } // namespace take::test

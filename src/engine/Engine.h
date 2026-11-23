@@ -5,6 +5,7 @@
 #include "InputSignal.h"
 #include "FormatMeasurement.h"
 #include "FrameFit.h"
+#include "NdiSourceInfo.h"
 #include "PageInput.h"
 #include "Project.h"
 #include "RuntimeState.h"
@@ -580,6 +581,10 @@ public:
     // que oferecer ao operador é o controlador. Missing e Incomplete explicam por que
     // supportsEngineOutput(Ndi) é false; NotInThisEngine quando o motor nem procura o NDI.
     virtual RuntimeState ndiRuntime() const { return RuntimeState::NotInThisEngine; }
+    // Procura fontes NDI na rede enquanto ligado (o Adicionar input aberto na aba NDI). A lista
+    // chega por ndiSourcesChanged sempre que muda, e uma vez logo depois de ligar (na fila do
+    // Qt). Desligar para de procurar. Sem runtime do NDI pronto: nada.
+    virtual void setNdiDiscovery(bool on) { Q_UNUSED(on) }
 
 signals:
     void transitionProgress(double position);
@@ -609,7 +614,7 @@ signals:
     // DraftThumbnailKey para a mídia da prévia do "Adicionar input"; ao soltar a prévia (ou a
     // mídia de um input sumir), um último aviso com MediaState::None.
     void mediaStatusChanged(int input, int positionMs, int durationMs, int state);
-    // Sinal de um input que recebe pela rede (Stream), valor de InputSignal: Connecting ao criar
+    // Sinal de um input que recebe pela rede (Stream, NDI), valor de InputSignal: Connecting ao criar
     // ou refazer a fonte, Live quando quadros (vídeo ou som) chegam, Lost quando param por alguns
     // segundos (a fonte continua tentando, se o input pede), PortInUse quando a porta em que ele
     // escuta está com outro programa (sempre depois de Connecting: só quando continua ocupada na
@@ -618,6 +623,8 @@ signals:
     // de "Escutar em" não é deste computador. Só avisa quando muda. `input` é
     // DraftThumbnailKey para a prévia do "Adicionar input". Input removido: sem aviso.
     void inputSignalChanged(int input, int signal);
+    // Fontes NDI na rede agora, enquanto setNdiDiscovery(true) (thread do Qt).
+    void ndiSourcesChanged(const QList<take::NdiSourceInfo> &sources);
     // Saúde das saídas (taxa, quadros perdidos), uma vez por segundo.
     void outputStatsUpdated(const take::OutputStats &stats);
     // Loudness do program (EBU R128), em LUFS: momentânea (400 ms) e curta (3 s).

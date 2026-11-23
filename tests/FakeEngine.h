@@ -235,6 +235,8 @@ public:
         return !unsupportedOutputs.contains(kind) && (kind != EngineOutputKind::Ndi || ndi == RuntimeState::Ready);
     }
     RuntimeState ndiRuntime() const override { return ndi; }
+    // Só registra: o teste emite ndiSourcesChanged à mão.
+    void setNdiDiscovery(bool on) override { ndiDiscoveryCalls.append(on); }
     void startEngineOutput(int slot, const EngineOutputRequest &request) override
     {
         engineOutputStarts.append({slot, request});
@@ -338,6 +340,7 @@ public:
     bool refuseVideoProcessing = false;
     QList<EngineOutputKind> unsupportedOutputs;
     RuntimeState ndi = RuntimeState::Ready; // o runtime do NDI que o motor diz ter
+    QList<bool> ndiDiscoveryCalls;          // cada setNdiDiscovery, em ordem
     QList<QPair<int, EngineOutputRequest>> engineOutputStarts;
     QList<int> engineOutputStops;
     bool fadeToBlack = false;

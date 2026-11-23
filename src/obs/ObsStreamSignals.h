@@ -12,7 +12,7 @@
 
 namespace take {
 
-// Lê o contador de sinal (ObsSignalProbe) de cada fonte de stream e devolve só o que mudou:
+// Lê o contador de sinal (ObsSignalProbe) de cada fonte de stream ou NDI e devolve só o que mudou:
 // fonte nova (input criado ou refeito) começa em Connecting e é avisada; quem sumiu é esquecido
 // sem aviso. A regra de estado é do SignalTracker; aqui só a leitura da libobs. Uma fonte que
 // espera a porta (ObsStreamSource::waitsForPort) confere de novo a cada ListenerPortProbe::RetryMs:

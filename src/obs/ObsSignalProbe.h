@@ -8,8 +8,9 @@
 namespace take {
 
 // Filtro privado do Take que só conta os quadros de vídeo e os blocos de som que passam por uma
-// fonte (sem mexer neles): é como o motor sabe se um input Stream está recebendo. Fica no fim da
-// cadeia de filtros da ffmpeg_source do stream; a contagem é lida na thread do Qt (atômica).
+// fonte (sem mexer neles): é como o motor sabe se um input Stream ou NDI está recebendo. Fica no
+// fim da cadeia de filtros da fonte (ffmpeg_source do stream, take_ndi_source do NDI); a
+// contagem é lida na thread do Qt (atômica).
 class ObsSignalProbe
 {
 public:

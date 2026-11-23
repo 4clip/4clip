@@ -106,7 +106,8 @@ public:
     int audioSampleRate() const override;
 
     // NDI: ligado em ObsEngineNdi.cpp. O runtime é procurado ao iniciar (NdiRuntime) e o estado
-    // sai por ndiRuntime(); com ele pronto, as saídas NDI vão pelo ObsNdiOutputs.
+    // sai por ndiRuntime(); com ele pronto, as saídas NDI vão pelo ObsNdiOutputs, a busca de
+    // fontes pelo NdiDiscovery e o input NDI pela fonte take_ndi_source (ObsNdiSource).
     // TODO(etapa 4): placa SDI/HDMI (plugin DeckLink) e câmera virtual (extensão de sistema do
     // macOS) ainda não vêm na libobs do Take. Sem suporte, a tela de Saídas mostra esses
     // destinos desligados e um pedido falha (estado false).
@@ -114,6 +115,7 @@ public:
     void startEngineOutput(int slot, const EngineOutputRequest &request) override;
     void stopEngineOutput(int slot) override;
     RuntimeState ndiRuntime() const override;
+    void setNdiDiscovery(bool on) override;
 
     bool supportsDisplays() const override { return true; }
     DisplayId createDisplay(WId nativeView, QSize pixelSize, DisplayTarget target) override;
@@ -141,6 +143,8 @@ private:
     // Runtime e saídas do NDI: ligados em ObsEngineNdi.cpp.
     void createNdiRuntime(const QStringList &libraries);
     void createNdiOutputs();
+    // Program e preview nas fontes NDI (tally); depois de trocar um deles ou refazer fontes.
+    void applyNdiTally();
     void reportEngineOutput(int slot, bool active, const QString &error);
 
     // Transições: ligadas em ObsEngineTransitions.cpp.
@@ -173,7 +177,7 @@ private:
     void publishMedia();
     // Mídia de um input, ou da prévia do rascunho (DraftThumbnailKey); nullptr se não tem.
     struct obs_source *mediaSourceOf(InputId input) const;
-    // Sinal dos inputs Stream e do rascunho: ligado em ObsEngineSignals.cpp.
+    // Sinal dos inputs Stream e NDI e do rascunho: ligado em ObsEngineSignals.cpp.
     void publishSignals();
     void publishThumbnails();
     void publishInputLevels();
@@ -186,6 +190,7 @@ private:
     VideoProcessing m_processing;
     RecordingTarget m_recordingTarget;
     InputId m_preview = NoInput;
+    InputId m_program = NoInput; // só para o tally dos inputs NDI
     QTimer m_progressTimer;
     QTimer m_transitionWait; // stinger cujo vídeo ainda está abrindo
     QTimer m_preloadWait;    // stingers pré-carregados ainda abrindo

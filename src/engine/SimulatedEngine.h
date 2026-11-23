@@ -63,6 +63,8 @@ public:
     void stopEngineOutput(int slot) override;
     // Finge o NDI instalado, para a tela de Saídas funcionar sem a libobs.
     RuntimeState ndiRuntime() const override { return RuntimeState::Ready; }
+    // Duas fontes fixas e plausíveis na rede, na fila do Qt, enquanto a busca estiver ligada.
+    void setNdiDiscovery(bool on) override;
     void setAudioVolume(int, double) override {}
     void setAudioMuted(int channel, bool muted) override;
     // Prévia do "Adicionar input": um quadro desenhado (SimulatedDraftFrame) na miniatura
@@ -109,6 +111,7 @@ private:
     QList<InputId> m_isoInputs; // inputs com ISO gravando (só o estado)
     QString m_recordingPath;
     bool m_recording = false;
+    bool m_ndiDiscovery = false;
     QList<Meter> m_meters;
     QHash<InputId, SequenceCursor> m_sequences;
     SimulatedPerformanceTest *m_performanceTest = new SimulatedPerformanceTest(this);

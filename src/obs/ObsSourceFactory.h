@@ -63,6 +63,7 @@ private:
     std::vector<ObsLayer> pluginLayers(const Input &input) const;
     std::vector<ObsLayer> videoLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> streamLayers(const Input &input, const VideoFormat &format) const;
+    std::vector<ObsLayer> networkLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> browserLayers(const Input &input, const VideoFormat &format) const;
     static LayerFit imageFit(const Input &input);
     // A fonte de vídeo do input, no enquadramento dele (FrameFits).

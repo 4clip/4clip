@@ -4,7 +4,9 @@
 #include "CameraResolution.h"
 #include "MacDevices.h"
 #include "ObsBrowserSource.h"
+#include "NdiSource.h"
 #include "ObsCameraTypes.h"
+#include "ObsNdiSource.h"
 #include "ObsStreamSource.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
@@ -64,6 +66,7 @@ std::vector<ObsLayer> ObsSourceFactory::layersFor(const Input &input, const Vide
     case InputKind::Plugin: return pluginLayers(input);
     case InputKind::Video: return videoLayers(input, format);
     case InputKind::Stream: return streamLayers(input, format);
+    case InputKind::Network: return networkLayers(input, format);
     case InputKind::Browser: return browserLayers(input, format);
     default:
         return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "arquivo ainda não escolhido"),
@@ -242,6 +245,25 @@ std::vector<ObsLayer> ObsSourceFactory::streamLayers(const Input &input, const V
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
     layers.push_back(framed(ObsStreamSource::create(input, m_hardwareDecoding), input));
+    return layers;
+}
+
+// Como o Stream: fundo preto atrás da fonte (sem sinal, o input fica preto). Sem fonte escolhida
+// (preset editado à mão) ou sem o runtime do NDI neste computador (preset de outro computador),
+// placeholder com o motivo.
+std::vector<ObsLayer> ObsSourceFactory::networkLayers(const Input &input, const VideoFormat &format) const
+{
+    if (const QString problem = NdiSource::fromSettings(input.settings).problem(); !problem.isEmpty()) {
+        qCWarning(lcEngine).noquote() << "NDI" << input.name << "não abre:" << problem;
+        return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "sem fonte NDI escolhida"),
+                                 format);
+    }
+    if (!m_inputTypes.contains(QString::fromLatin1(ObsNdiSource::Id)))
+        return placeholderLayers(
+            input, QCoreApplication::translate("ObsSourceFactory", "NDI não instalado neste computador"), format);
+    std::vector<ObsLayer> layers;
+    layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
+    layers.push_back(framed(ObsNdiSource::create(input), input));
     return layers;
 }
 

@@ -1,6 +1,6 @@
-// NDI do ObsEngine: o runtime (NdiRuntime) procurado uma vez ao iniciar e as saídas NDI
-// (ObsNdiOutputs). A recepção (input NDI) entra aqui no item seguinte do NDI. Fora de
-// ObsEngine.cpp para não crescer o motor.
+// NDI do ObsEngine: o runtime (NdiRuntime) procurado uma vez ao iniciar, as saídas NDI
+// (ObsNdiOutputs), a busca de fontes (NdiDiscovery) e o tally dos inputs NDI (ObsNdiSource). Fora
+// de ObsEngine.cpp para não crescer o motor.
 #include "NdiLibraryPaths.h"
 #include "ObsEngineParts.h"
 
@@ -13,6 +13,13 @@ void ObsEngine::createNdiRuntime(const QStringList &libraries)
 {
     const QStringList candidates = libraries.isEmpty() ? NdiLibraryPaths::standard() : libraries;
     m_obs->ndiRuntime = std::make_unique<NdiRuntime>(candidates);
+    const ndi::NdiApi *api = m_obs->ndiRuntime->api();
+    if (!api)
+        return;
+    // Antes da fábrica de fontes: ela só oferece o input NDI se o tipo existe.
+    ObsNdiSource::registerType(*api);
+    m_obs->ndiDiscovery = std::make_unique<NdiDiscovery>(
+        *api, [this](const NdiSourceList &sources) { emit ndiSourcesChanged(sources); });
 }
 
 // Toda saída NDI leva o Master do Take, qualquer que seja a fonte do vídeo. A cena do preview é
@@ -54,6 +61,24 @@ void ObsEngine::stopEngineOutput(int slot)
 {
     m_obs->ndi->stop(slot);
     refreshShown();
+}
+
+void ObsEngine::setNdiDiscovery(bool on)
+{
+    if (!m_obs->ndiDiscovery)
+        return;
+    if (on)
+        m_obs->ndiDiscovery->start();
+    else
+        m_obs->ndiDiscovery->stop();
+}
+
+// Tally só pelo que o motor já sabe: input em program acende o vermelho, em preview o verde.
+// Overlays e camadas não acendem nesta etapa. Cada fonte NDI ignora se o input desligou o tally.
+void ObsEngine::applyNdiTally()
+{
+    for (const auto &[input, source] : m_obs->scenes.probedSources())
+        ObsNdiSource::setTally(source, {input == m_program, input == m_preview});
 }
 
 // Na fila do Qt, como o SimulatedEngine: o pedido termina antes da confirmação chegar.

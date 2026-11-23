@@ -236,6 +236,25 @@ void SimulatedEngine::stopEngineOutput(int slot)
         this, [this, slot] { emit engineOutputStateChanged(slot, false); }, Qt::QueuedConnection);
 }
 
+void SimulatedEngine::setNdiDiscovery(bool on)
+{
+    m_ndiDiscovery = on;
+    if (!on)
+        return;
+    QMetaObject::invokeMethod(
+        this,
+        [this] {
+            if (!m_ndiDiscovery)
+                return;
+            const NdiSourceList sources{
+                {QStringLiteral("SALA-2 (Take 1)"), QStringLiteral("192.168.0.21:5961")},
+                {QStringLiteral("NOTEBOOK-MIDIA (Letras)"), QStringLiteral("192.168.0.34:5962")},
+            };
+            emit ndiSourcesChanged(sources);
+        },
+        Qt::QueuedConnection);
+}
+
 void SimulatedEngine::removeInput(InputId input)
 {
     m_sequences.remove(input);

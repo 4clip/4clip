@@ -1,4 +1,4 @@
-// Sinal dos inputs Stream (conectando, ao vivo, sem sinal), lido junto com as mídias.
+// Sinal dos inputs Stream e NDI (conectando, ao vivo, sem sinal), lido junto com as mídias.
 
 #include "ObsEngineParts.h"
 #include "ObsStreamSource.h"

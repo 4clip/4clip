@@ -27,7 +27,9 @@ void ObsEngine::createTransitions()
 void ObsEngine::setProgramSource(InputId input)
 {
     cancelPendingTransition();
+    m_program = input;
     m_obs->bus->setProgram(m_obs->scenes.sceneSource(input));
+    applyNdiTally();
 }
 
 void ObsEngine::startTransition(const TransitionSpec &spec)

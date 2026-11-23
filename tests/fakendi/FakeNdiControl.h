@@ -4,7 +4,11 @@
 
 #include <QByteArray>
 #include <QLibrary>
+#include <QList>
+#include <QPair>
 #include <QString>
+
+#include <vector>
 
 namespace take::test {
 
@@ -37,6 +41,43 @@ public:
         constexpr int Capacity = 256;
         QByteArray name(Capacity, '\0');
         call<void (*)(char *, int)>("take_fake_ndi_last_sender_name", name.data(), Capacity);
+        return QString::fromUtf8(name.constData());
+    }
+
+    // As fontes "na rede" (nome completo, endereço): a busca devolve estas, e só um receiver de
+    // uma delas recebe quadros.
+    void setSources(const QList<QPair<QString, QString>> &sources)
+    {
+        QList<QByteArray> names;
+        QList<QByteArray> addresses;
+        for (const auto &[name, address] : sources) {
+            names.append(name.toUtf8());
+            addresses.append(address.toUtf8());
+        }
+        std::vector<const char *> namePointers;
+        std::vector<const char *> addressPointers;
+        for (qsizetype index = 0; index < names.size(); ++index) {
+            namePointers.push_back(names.at(index).constData());
+            addressPointers.push_back(addresses.at(index).constData());
+        }
+        call<void (*)(const char *const *, const char *const *, int)>(
+            "take_fake_ndi_set_sources", namePointers.data(), addressPointers.data(), int(names.size()));
+    }
+    int findersCreated() { return call<int (*)()>("take_fake_ndi_finders_created"); }
+    int findersDestroyed() { return call<int (*)()>("take_fake_ndi_finders_destroyed"); }
+
+    FakeNdiReceive receive()
+    {
+        FakeNdiReceive record;
+        call<void (*)(FakeNdiReceive *)>("take_fake_ndi_receive", &record);
+        return record;
+    }
+
+    QString lastReceiverSource()
+    {
+        constexpr int Capacity = 256;
+        QByteArray name(Capacity, '\0');
+        call<void (*)(char *, int)>("take_fake_ndi_last_receiver_source", name.data(), Capacity);
         return QString::fromUtf8(name.constData());
     }
 

@@ -4,6 +4,7 @@
 // de áreas inteiras (áudio, teste de desempenho) morar fora de ObsEngine.cpp.
 
 #include "AudioMixOutputs.h"
+#include "NdiDiscovery.h"
 #include "NdiRuntime.h"
 #include "ObsAudioMixer.h"
 #include "ObsDisplays.h"
@@ -16,6 +17,7 @@
 #include "ObsMasterBus.h"
 #include "ObsMediaMonitor.h"
 #include "ObsNdiOutputs.h"
+#include "ObsNdiSource.h"
 #include "ObsProgramBus.h"
 #include "ObsProgramEncoders.h"
 #include "ObsRecorder.h"
@@ -44,6 +46,20 @@ struct ObsEngine::Parts
     // Runtime do NDI (NDIlib_destroy no fim): logo abaixo do runtime, para sair depois de tudo o
     // que um dia usar a api dele (senders, receivers).
     std::unique_ptr<NdiRuntime> ndiRuntime;
+    // As fontes NDI (receivers) são destruídas pela libobs numa thread própria: antes do
+    // NDIlib_destroy, espera essa fila esvaziar (tudo abaixo já soltou as fontes).
+    struct NdiSourcesDrain
+    {
+        ~NdiSourcesDrain()
+        {
+            if (!obs_initialized())
+                return;
+            obs_wait_for_destroy_queue();
+            obs_wait_for_destroy_queue(); // quem soltou na thread de áudio enfileira depois
+        }
+    } ndiSourcesDrain;
+    // Busca de fontes NDI (Adicionar input): usa a api do runtime, sai antes dele.
+    std::unique_ptr<NdiDiscovery> ndiDiscovery;
     // Master do Take (limiter): sai depois de tudo o que se liga ao audio_t dele (fones no
     // Master, encoders, saídas, loudness) e antes do obs_shutdown do runtime.
     std::unique_ptr<ObsMasterBus> masterBus;

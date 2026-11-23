@@ -121,6 +121,14 @@ target_sources(tst_ndisendworker PRIVATE fakendi/FakeNdiControl.h fakendi/FakeNd
 target_compile_definitions(tst_ndisendworker PRIVATE TAKE_FAKE_NDI="$<TARGET_FILE:take_fake_ndi>")
 add_dependencies(tst_ndisendworker take_fake_ndi)
 
+# Input NDI sem a libobs: o domínio (NdiSource) e a busca e a recepção (NdiFinder, NdiDiscovery,
+# NdiReceiver) com o runtime falso.
+take_add_test(tst_ndisource)
+take_add_test(tst_ndireceive)
+target_sources(tst_ndireceive PRIVATE fakendi/FakeNdiControl.h fakendi/FakeNdiRecords.h)
+target_compile_definitions(tst_ndireceive PRIVATE TAKE_FAKE_NDI="$<TARGET_FILE:take_fake_ndi>")
+add_dependencies(tst_ndireceive take_fake_ndi)
+
 take_add_test(tst_multiviewcontroller)
 take_add_test(tst_multiviewmeters)
 take_add_test(tst_inputmeterfeed)
@@ -253,6 +261,19 @@ if(TAKE_WITH_LIBOBS)
     take_bundle_libobs(tst_obsndi)
     add_test(NAME tst_obsndi COMMAND tst_obsndi)
     set_tests_properties(tst_obsndi PROPERTIES TIMEOUT 120 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Input NDI pelo ObsEngine com a libobs de verdade e o runtime falso do NDI: sinal pelo
+    # contador, som só com "Receber o áudio da fonte", quadros devolvidos, tally e busca de fontes.
+    qt_add_executable(tst_obsndiinput MACOSX_BUNDLE tst_obsndiinput.cpp fakendi/FakeNdiControl.h fakendi/FakeNdiRecords.h)
+    target_link_libraries(tst_obsndiinput PRIVATE takeobs Qt6::Test)
+    target_include_directories(tst_obsndiinput PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    take_set_compiler_options(tst_obsndiinput)
+    target_compile_definitions(tst_obsndiinput PRIVATE TAKE_FAKE_NDI="$<TARGET_FILE:take_fake_ndi>")
+    add_dependencies(tst_obsndiinput take_fake_ndi)
+    take_bundle_libobs(tst_obsndiinput)
+    add_test(NAME tst_obsndiinput COMMAND tst_obsndiinput)
+    set_tests_properties(tst_obsndiinput PROPERTIES TIMEOUT 120 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;TAKE_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # MultiCorder de input só de áudio (WAV) com a libobs de verdade: o vídeo com som da pasta

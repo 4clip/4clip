@@ -1,5 +1,6 @@
 #include "ObsInputScenes.h"
 
+#include "NetworkAudio.h"
 #include "ObsAudioFilters.h"
 #include "ObsBrowserSource.h"
 #include "ObsFrameFit.h"
@@ -13,7 +14,6 @@
 #include "ObsStreamSource.h"
 #include "PluginInput.h"
 #include "SlideDeck.h"
-#include "StreamSource.h"
 
 #include <QSize>
 
@@ -452,7 +452,7 @@ void ObsInputScenes::fillScene(Entry &entry, const Input &input, const ObsSource
     entry.pausesOffAir = browser && page.stopOffAir;
     entry.muted = input.muted;
     entry.silentPage = browser && !page.pageAudio;
-    entry.silentStream = input.kind == InputKind::Stream && !StreamSource::fromSettings(input.settings).receiveAudio;
+    entry.silentStream = !NetworkAudio::received(input);
     entry.layers = factory.layersFor(input, format);
     for (const ObsLayer &layer : entry.layers) {
         obs_sceneitem_t *item = addLayer(entry.content, layer, format);

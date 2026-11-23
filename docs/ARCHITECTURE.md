@@ -231,8 +231,51 @@ fazem o vMix e o DistroAV. Instalar o NDI com o Take aberto pede reabrir (sem "p
 - Testes: `tests/fakendi/FakeNdiRuntime.cpp` vira duas bibliotecas de mentira (completa e
   "antiga", sem `NDIlib_send_send_audio_v3`), inspecionadas pelas funções `take_fake_ndi_*`
   (`FakeNdiControl.h`, registros em `FakeNdiRecords.h`: último quadro, último bloco de áudio, nome
-  do sender, envio de vídeo "parado" para encher a fila); `tst_ndiruntime` cobre a ordem de busca e
-  os estados, `tst_ndisendworker` a fila e a thread de envio, `tst_obsndi` (libobs) a saída inteira.
+  do sender, envio de vídeo "parado" para encher a fila; fontes "na rede", receivers, quadros
+  sintéticos entregues e devolvidos e o último tally); `tst_ndiruntime` cobre a ordem de busca e
+  os estados, `tst_ndisendworker` a fila e a thread de envio, `tst_obsndi` (libobs) a saída inteira,
+  `tst_ndireceive` a busca e a recepção sem a libobs e `tst_obsndiinput` (libobs) o input NDI.
+- Saída (send) e input (find/recv) são obrigatórios na tabela do `NdiLibrary`: um runtime sem
+  algum deles fica `Incomplete` e nenhum dos dois é oferecido.
+
+### Input NDI no motor
+
+Item 3 do lote NDI: o motor recebe; a tela (Adicionar input › NDI) entra no item seguinte, e até
+lá o trilho continua "em breve".
+
+- Domínio: `NdiSource` (`src/core`) lê e grava `Input::settings` de `InputKind::Network` (o nome
+  fica, gravado nos presets): `ndiName` (nome completo `MÁQUINA (fonte)`; vazio = nenhuma),
+  `bandwidth` (`high`/`low`; ausente ou inválido = `high`), `receiveAudio` e `tally` (ausentes =
+  ligados). `problem()` diz por que não abre (sem fonte escolhida).
+- Contrato: `Engine::setNdiDiscovery(bool)` procura fontes enquanto ligado e
+  `ndiSourcesChanged(QList<NdiSourceInfo>)` avisa a lista quando muda (e uma vez logo depois de
+  ligar). `NdiSourceInfo` (nome e endereço) mora em `src/engine/NdiSourceInfo.h`, incluído pelo
+  `Engine.h`, para o `src/ndi` não depender do motor. `SimulatedEngine` devolve duas fontes fixas;
+  `FakeEngine` só registra as chamadas (`ndiDiscoveryCalls`).
+- `src/ndi`: `NdiFinder` (RAII da busca, mostra as fontes deste computador), `NdiDiscovery` (cria
+  o finder ao ligar, lê a cada segundo na thread do Qt, avisa só quando muda) e `NdiReceiver` (RAII
+  da recepção, UYVY ou BGRA, progressivo, nome "Take"; `capture` entrega a um `NdiFrameSink` e
+  sempre devolve o quadro ao NDI; `setTally`). O receiver guarda uma **cópia** da tabela de
+  funções: a libobs destrói a fonte numa thread própria.
+- `src/obs`: `ObsNdiSource` registra o tipo `take_ndi_source` (input, vídeo assíncrono e som,
+  `type_data` = tabela do runtime) ao criar o `NdiRuntime`, antes da `ObsSourceFactory` listar os
+  tipos. Cada fonte tem um `ObsNdiCapture`: thread própria chamando `capture(100 ms)`; vídeo UYVY
+  (709 a partir de 720 linhas, 601 abaixo, faixa limitada) ou BGRA/BGRX (faixa cheia) por
+  `obs_source_output_video2`, som planar em float (mono, estéreo, ou só os dois primeiros canais)
+  por `obs_source_output_audio`, com a hora da chegada; fonte sem buffer. Ao destruir: para a
+  thread, junta e só então solta o receiver.
+- `ObsSourceFactory::networkLayers`: fundo preto + a fonte no enquadramento do input, com o
+  `take_signal_probe` (sinal Connecting/Live/Lost pelo mesmo caminho do Stream: `ObsStreamSignals`
+  e `InputSignalWatch` não olham o tipo). Sem fonte escolhida ou sem o tipo registrado (runtime
+  ausente, preset de outro computador): placeholder com o motivo. "Receber o áudio" desligado
+  também cala a fonte no `ObsInputScenes` (como o Stream).
+- Tally: só pelo que o motor já sabe. `setProgramSource` acende o program e `setPreviewSource` o
+  preview (`ObsEngine::applyNdiTally`, também depois de criar ou refazer fontes); a fonte ignora se
+  o input desligou o tally, e a thread de captura é quem chama o NDI. Overlays e camadas não
+  acendem nesta etapa.
+- Ordem em `ObsEngine::Parts`: logo abaixo do `ndiRuntime`, um dreno que espera a fila de
+  destruição da libobs (`obs_wait_for_destroy_queue`) antes do `NDIlib_destroy`, e o
+  `ndiDiscovery` (o finder sai antes do runtime).
 
 ### Saída NDI no ObsEngine
 
@@ -1682,6 +1725,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 | Saída NDI              | program: mix principal em UYVY; preview/input: `obs_view` próprio + `obs_view_add2` em BGRA; quadros crus por uma saída privada só de vídeo (`ObsRawVideoOutput`, `take_raw_video`) + `audio_output_connect` no Master → `NdiSendWorker` → libndi carregada em execução |
 | SDI / câm. virtual     | etapa 4: `obs_output` do plugin DeckLink e `virtualcam_output`, um por saída externa |
 | Input Stream (SRT, RTMP, HLS) | `ffmpeg_source` de rede (`ObsStreamSource`) com o filtro `take_signal_probe` contando quadros (sinal) |
+| Input NDI              | fonte própria `take_ndi_source` (vídeo assíncrono + som, `ObsNdiSource`/`ObsNdiCapture` com `NdiReceiver`) com o `take_signal_probe`; busca por `NdiDiscovery` |
 | Input Navegador, página de plugin | `browser_source` do obs-browser (`ObsBrowserSource`), "showing" só quando o Take mostra o input (`ObsShownInputs`); a do plugin por cima da imagem dele |
 | Preview no app         | `obs_display` desenhando dentro de um item QML (janela nativa) |
 | Conta-gotas (quadro cru) | cena privada temporária com os itens da cena conteúdo (mesmas fontes, sem os filtros dela), `gs_texrender` + `gs_stagesurface` lidos na hora (`ObsInputFrame`) |

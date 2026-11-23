@@ -90,7 +90,7 @@ public:
     // item tem a própria fonte, sempre sem repetir; a repetição é do ObsSequencePlayer).
     void setMediaLooping(InputId input, bool looping);
 
-    // Fontes com contador de sinal (inputs Stream), sem transferir posse.
+    // Fontes com contador de sinal (inputs Stream e NDI), sem transferir posse.
     std::vector<std::pair<InputId, obs_source_t *>> probedSources() const;
 
     // Input Navegador com "Pausar fora do ar": a página só roda no preview e no program.
@@ -118,7 +118,7 @@ private:
         bool muted = false;                        // mudo do input (♪ do cartão)
         bool silentPage = false;                   // input Navegador sem "Áudio da página"
         bool silentWebPage = false;                // página do plugin sem "Áudio da página"
-        bool silentStream = false;                 // input Stream sem "Receber o áudio do stream"
+        bool silentStream = false;                 // Stream ou NDI sem "Receber o áudio" da fonte
         InputAudio audio;                          // aba Áudio, para a página do plugin que chega depois
     };
 

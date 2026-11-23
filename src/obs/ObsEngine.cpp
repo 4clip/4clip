@@ -144,6 +144,7 @@ void ObsEngine::loadProject(const Project &requested)
     }
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
     refreshShown();
+    applyNdiTally();
     const QStringList silent = m_obs->audio->load(project.audioChannels, project.audio);
     m_obs->masterBus->setSettings(project.audio);
     if (!silent.isEmpty())
@@ -251,6 +252,7 @@ void ObsEngine::addInput(const Input &input)
     m_obs->scenes.add(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     retargetDisplays();
     refreshShown();
+    applyNdiTally();
 }
 
 void ObsEngine::updateInput(const Input &input)
@@ -260,6 +262,7 @@ void ObsEngine::updateInput(const Input &input)
         m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     }
     refreshShown(); // "Pausar fora do ar" pode ter mudado
+    applyNdiTally(); // fonte nova: a luz volta a valer
 }
 
 void ObsEngine::removeInput(InputId input)
@@ -339,6 +342,7 @@ void ObsEngine::setPreviewSource(InputId input)
     m_obs->displays.setPreview(m_obs->scenes.sceneSource(input));
     m_obs->ndi->retargetPreview();
     refreshShown();
+    applyNdiTally();
 }
 
 void ObsEngine::setOverlay(int slot, InputId input)

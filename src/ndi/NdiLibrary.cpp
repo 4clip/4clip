@@ -11,7 +11,7 @@ namespace {
 
 enum class Requirement {
     Required, // sem ele o runtime não serve
-    Optional, // resolvido se existir (log, ou recurso de um item seguinte do NDI)
+    Optional, // resolvido se existir (só log)
 };
 
 struct Symbol
@@ -27,8 +27,8 @@ Symbol symbol(const char *name, Fn &slot, Requirement requirement)
     return {name, requirement, [&slot](QFunctionPointer address) { slot = reinterpret_cast<Fn>(address); }};
 }
 
-// A tabela é dado, não regra: um símbolo por linha. As funções do input NDI (find/recv) ficam
-// opcionais até o input existir; aí passam a obrigatórias.
+// A tabela é dado, não regra: um símbolo por linha. Saída (send) e input (find/recv) são
+// obrigatórios: um runtime sem algum deles fica "incompleto" e nenhum dos dois é oferecido.
 std::vector<Symbol> symbols(ndi::NdiApi &api)
 {
     using enum Requirement;
@@ -43,16 +43,16 @@ std::vector<Symbol> symbols(ndi::NdiApi &api)
         symbol("NDIlib_send_send_audio_v3", api.sendAudio, Required),
         symbol("NDIlib_send_get_no_connections", api.sendConnections, Required),
         symbol("NDIlib_send_get_source_name", api.sendSourceName, Optional),
-        symbol("NDIlib_find_create_v2", api.findCreate, Optional),
-        symbol("NDIlib_find_destroy", api.findDestroy, Optional),
-        symbol("NDIlib_find_get_current_sources", api.findSources, Optional),
-        symbol("NDIlib_recv_create_v3", api.recvCreate, Optional),
-        symbol("NDIlib_recv_destroy", api.recvDestroy, Optional),
-        symbol("NDIlib_recv_capture_v3", api.recvCapture, Optional),
-        symbol("NDIlib_recv_free_video_v2", api.recvFreeVideo, Optional),
-        symbol("NDIlib_recv_free_audio_v3", api.recvFreeAudio, Optional),
-        symbol("NDIlib_recv_free_metadata", api.recvFreeMetadata, Optional),
-        symbol("NDIlib_recv_set_tally", api.recvSetTally, Optional),
+        symbol("NDIlib_find_create_v2", api.findCreate, Required),
+        symbol("NDIlib_find_destroy", api.findDestroy, Required),
+        symbol("NDIlib_find_get_current_sources", api.findSources, Required),
+        symbol("NDIlib_recv_create_v3", api.recvCreate, Required),
+        symbol("NDIlib_recv_destroy", api.recvDestroy, Required),
+        symbol("NDIlib_recv_capture_v3", api.recvCapture, Required),
+        symbol("NDIlib_recv_free_video_v2", api.recvFreeVideo, Required),
+        symbol("NDIlib_recv_free_audio_v3", api.recvFreeAudio, Required),
+        symbol("NDIlib_recv_free_metadata", api.recvFreeMetadata, Required),
+        symbol("NDIlib_recv_set_tally", api.recvSetTally, Required),
     };
 }
 
