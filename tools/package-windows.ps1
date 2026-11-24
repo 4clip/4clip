@@ -34,7 +34,7 @@ foreach ($dir in @('core', 'data')) {
 
 # Qt: DLLs, plugins (plataforma, imagens, TLS, multimídia) e os módulos QML que a interface importa.
 $QmlDirs = @('qml', 'plugins') | ForEach-Object { '--qmldir'; (Join-Path $Root $_) }
-& (Join-Path $QtDir 'bin/windeployqt.exe') --release --no-compiler-runtime --no-system-d3d-compiler --no-qmltooling `
+& (Join-Path $QtDir 'bin/windeployqt.exe') --release --no-compiler-runtime --no-system-d3d-compiler --skip-plugin-types qmltooling `
     @QmlDirs (Join-Path $Stage 'Airo.exe')
 if ($LASTEXITCODE) { throw 'windeployqt falhou' }
 
