@@ -3,6 +3,7 @@
 #include "ObsWsCodes.h"
 #include "ObsWsRequests.h"
 
+#include <QDeadlineTimer>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QObject>
@@ -16,8 +17,9 @@ namespace airo {
 // Cada pedido passa pela mesma tabela e permissão de um pedido avulso, com as permissões do token
 // na hora dele. SerialRealtime e Parallel rodam em série (o resultado é o mesmo: os pedidos do
 // Airo são instantâneos); SerialFrame não é suportado (cada pedido responde 206). Sleep
-// {sleepMillis} só no SerialRealtime, sem travar o laço de eventos. O lote para se a conexão cair
-// ou for fechada pelo servidor (call() devolve nullopt) e então não responde nada.
+// {sleepMillis} só no SerialRealtime, sem travar o laço de eventos e nunca mais curto que o
+// pedido. O lote para se a conexão cair ou for fechada pelo servidor (call() devolve nullopt) e
+// então não responde nada.
 class ObsWsBatch : public QObject
 {
     Q_OBJECT
@@ -56,6 +58,8 @@ private:
     // O resultado de um pedido; nullopt se ele é um Sleep que vai continuar o lote depois.
     std::optional<ObsWsResult> run(const QJsonObject &request, const ObsWsCall &call);
     std::optional<ObsWsResult> sleep(const QJsonObject &request, const ObsWsCall &call);
+    void wakeUpAfter(int millis, const QJsonObject &request, const QDeadlineTimer &deadline);
+    void wakeUp(const QJsonObject &request, const QDeadlineTimer &deadline);
     void record(const QJsonObject &request, const ObsWsResult &result);
     void finish();
 

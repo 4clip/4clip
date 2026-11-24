@@ -403,7 +403,7 @@ private slots:
         batch->start();
         QVERIFY(finished.isEmpty()); // o Sleep não trava
         QVERIFY(finished.wait(ObsWsTestRig::WaitMs));
-        QVERIFY(clock.elapsed() >= 50);
+        QVERIFY2(clock.elapsed() >= 60, qPrintable(QStringLiteral("dormiu %1 ms").arg(clock.elapsed())));
         const QJsonObject response = finished.first().first().toJsonObject();
         QCOMPARE(response.value(QStringLiteral("op")).toInt(), int(ObsWs::OpCode::RequestBatchResponse));
         const QJsonArray results = response.value(QStringLiteral("d")).toObject().value(QStringLiteral("results")).toArray();

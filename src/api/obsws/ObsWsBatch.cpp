@@ -2,7 +2,10 @@
 
 #include "ObsWsMessages.h"
 
+#include <QDeadlineTimer>
 #include <QTimer>
+
+#include <algorithm>
 
 namespace airo {
 
@@ -93,11 +96,26 @@ std::optional<ObsWsResult> ObsWsBatch::sleep(const QJsonObject &request, const O
     const ObsWsRequestData data(request.value(QStringLiteral("requestData")));
     if (auto invalid = data.checkNumber(SleepKey, 0, MaxSleepMs))
         return invalid;
-    QTimer::singleShot(int(data.value(SleepKey).toDouble()), this, [this, request] {
-        record(request, ObsWsResult::success());
-        runNext();
-    });
+    const int millis = int(data.value(SleepKey).toDouble());
+    wakeUpAfter(millis, request, QDeadlineTimer(millis, Qt::PreciseTimer));
     return std::nullopt;
+}
+
+void ObsWsBatch::wakeUpAfter(int millis, const QJsonObject &request, const QDeadlineTimer &deadline)
+{
+    QTimer::singleShot(millis, Qt::PreciseTimer, this, [this, request, deadline] { wakeUp(request, deadline); });
+}
+
+// O Sleep do OBS dura pelo menos sleepMillis. O timer do Windows anda no tique do sistema
+// (~15,6 ms) e pode disparar antes do prazo medido pelo relógio monotônico: então espera o resto.
+void ObsWsBatch::wakeUp(const QJsonObject &request, const QDeadlineTimer &deadline)
+{
+    if (!deadline.hasExpired()) {
+        wakeUpAfter(std::max(1, int(deadline.remainingTime())), request, deadline);
+        return;
+    }
+    record(request, ObsWsResult::success());
+    runNext();
 }
 
 void ObsWsBatch::record(const QJsonObject &request, const ObsWsResult &result)
