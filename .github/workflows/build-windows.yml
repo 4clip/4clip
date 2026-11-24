@@ -156,7 +156,7 @@ jobs:
 
       - name: Teste de fumaça do pacote
         shell: pwsh
-        run: tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip -WorkDir smoke
+        run: tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip -WorkDir smoke -QtDir $env:QT_ROOT_DIR
 
       - name: Capturas do teste de fumaça
         if: always()

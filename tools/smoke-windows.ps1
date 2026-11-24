@@ -6,10 +6,12 @@
 #      sem tela primeiro e, se não der, com a janela nativa do Windows.
 # Sem placa de vídeo (runner do CI), o Direct3D 11 usa o WARP, o renderizador de software do Windows.
 #   -Zip      o pacote                -WorkDir  pasta de trabalho (apagada antes)
+#   -QtDir    kit do Qt: o plugin de plataforma "offscreen" vem dele (o pacote só leva o "windows")
 #   -NoLibobs pula a exigência do passo 2 (pacote montado sem a libobs)
 param(
     [Parameter(Mandatory)] [string]$Zip,
     [Parameter(Mandatory)] [string]$WorkDir,
+    [Parameter(Mandatory)] [string]$QtDir,
     [switch]$NoLibobs
 )
 $ErrorActionPreference = 'Stop'
@@ -21,6 +23,8 @@ $WorkDir = (Resolve-Path $WorkDir).Path
 Expand-Archive -Path $Zip -DestinationPath $WorkDir
 $Exe = Join-Path $WorkDir 'Take/Take.exe'
 if (-not (Test-Path $Exe)) { throw "Take.exe não está em Take/ dentro do zip" }
+# Só na cópia descompactada para o teste: o Take do usuário abre sempre com a janela do Windows.
+Copy-Item (Join-Path $QtDir 'plugins/platforms/qoffscreen.dll') (Join-Path $WorkDir 'Take/platforms')
 
 # Devolve o log; com -Soft, devolve $null em vez de falhar (para tentar de novo de outro jeito).
 function Invoke-Take([string]$Name, [hashtable]$Environment, [switch]$Soft) {
