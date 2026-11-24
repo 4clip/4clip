@@ -2,8 +2,15 @@
 
 #include <QtGlobal>
 
+// As consultas de tempo do OpenGL no contexto da libobs (libobs-opengl nos dois sistemas).
+#if defined(__APPLE__)
 #define GL_SILENCE_DEPRECATION
 #include <OpenGL/gl3.h>
+#else
+#define GL_GLEXT_PROTOTYPES
+#include <GL/gl.h>
+#include <GL/glext.h>
+#endif
 
 namespace take {
 

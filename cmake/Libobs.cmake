@@ -1,24 +1,33 @@
 # Integração com a libobs.
 #
-# Desenvolvimento (hoje): binários do OBS.app oficial + cabeçalhos do código-fonte na
-# mesma versão, os dois em external/ (veja tools/fetch-libobs.sh).
+# macOS: binários do OBS.app oficial + cabeçalhos do código-fonte na mesma versão, os dois em
+# external/ (veja tools/fetch-libobs.sh).
 #   TAKE_OBS_APP     caminho do OBS.app            (padrão: external/obs/OBS.app)
 #   TAKE_OBS_SOURCE  caminho do código obs-studio  (padrão: external/obs-studio-src)
 #
-# Distribuição (etapa futura): compilar a libobs nós mesmos e apontar estas variáveis
-# para o resultado; o resto do build não muda.
+# Linux: a libobs e os plugins compilados do código, na mesma versão do macOS, sem a interface do
+# OBS, num prefixo (veja tools/fetch-libobs-linux.sh).
+#   TAKE_OBS_PREFIX  prefixo da instalação (padrão: external/obs-linux)
+#
+# Windows entra com o ramo dele em take_find_libobs e take_bundle_libobs.
 
 set(TAKE_OBS_APP "${PROJECT_SOURCE_DIR}/external/obs/OBS.app" CACHE PATH "OBS.app com libobs.framework e plugins")
 set(TAKE_OBS_SOURCE "${PROJECT_SOURCE_DIR}/external/obs-studio-src" CACHE PATH "Código-fonte do obs-studio (cabeçalhos)")
+set(TAKE_OBS_PREFIX "${PROJECT_SOURCE_DIR}/external/obs-linux" CACHE PATH "Prefixo da libobs compilada no Linux")
+
+if(UNIX AND NOT APPLE)
+    # Fonte de navegador no Linux ainda não: o obs-browser pede o CEF do OBS compilado junto.
+    set(TAKE_WITH_BROWSER OFF)
+endif()
 
 # Plugins copiados para todo pacote com libobs (take_bundle_libobs). Lista explícita: plugins
 # do OBS com interface Qt própria (frontend-tools, painéis decklink) ficam de fora.
+# Os do sistema fazem o papel dos do macOS: captura de câmera (mac-avcapture | linux-v4l2), de
+# tela e de áudio (mac-capture | linux-capture e linux-pulseaudio) e os encoders de hardware
+# (mac-videotoolbox | obs-nvenc; VA-API vem no obs-ffmpeg). Plugin da lista ausente do pacote é
+# pulado ao carregar (ObsRuntime::loadPlugins).
 set(TAKE_OBS_PLUGINS
-    coreaudio-encoder
     image-source
-    mac-avcapture
-    mac-capture
-    mac-videotoolbox
     obs-ffmpeg
     obs-filters
     obs-outputs
@@ -27,6 +36,11 @@ set(TAKE_OBS_PLUGINS
     rtmp-services
     text-freetype2
 )
+if(APPLE)
+    list(APPEND TAKE_OBS_PLUGINS coreaudio-encoder mac-avcapture mac-capture mac-videotoolbox)
+else()
+    list(APPEND TAKE_OBS_PLUGINS linux-capture linux-pulseaudio linux-v4l2 obs-nvenc)
+endif()
 
 # Fonte de navegador (TAKE_WITH_BROWSER): fora da lista acima, porque depende do CEF e do
 # obs-frontend-api.dylib, que só take_bundle_obs_browser copia (num pacote sem eles o plugin
@@ -43,6 +57,10 @@ set(TAKE_OBS_BROWSER_PLUGIN obs-browser)
 set(TAKE_OBS_HELPERS
     obs-ffmpeg-mux
 )
+# Linux: o obs-nvenc roda o obs-nvenc-test (também ao lado do executável) para saber se há NVENC.
+if(UNIX AND NOT APPLE)
+    list(APPEND TAKE_OBS_HELPERS obs-nvenc-test)
+endif()
 
 # Bibliotecas de que libobs e os plugins acima dependem (ficam em Contents/Frameworks).
 set(TAKE_OBS_DYLIBS
@@ -56,8 +74,11 @@ set(TAKE_OBS_DYLIBS
 )
 
 function(take_find_libobs)
-    if(NOT APPLE)
-        message(FATAL_ERROR "TAKE_WITH_LIBOBS: por enquanto só macOS. Windows entra quando compilarmos a libobs.")
+    if(UNIX AND NOT APPLE)
+        take_find_libobs_linux()
+        return()
+    elseif(NOT APPLE)
+        message(FATAL_ERROR "TAKE_WITH_LIBOBS: ainda não há ramo para este sistema em cmake/Libobs.cmake.")
     endif()
 
     set(framework "${TAKE_OBS_APP}/Contents/Frameworks/libobs.framework")
@@ -91,9 +112,47 @@ function(take_find_libobs)
     set_property(TARGET OBS::libobs PROPERTY INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${headers};${generated};${TAKE_SIMDE_INCLUDE_DIR}")
 endfunction()
 
+# Linux: libobs.so e os cabeçalhos instalados por tools/fetch-libobs-linux.sh (o obsconfig.h vem
+# pronto do build dela). TAKE_OBS_DEV_ROOT diz ao ObsRuntime onde achar plugins e dados quando o
+# executável não está num pacote (build de desenvolvimento e testes).
+function(take_find_libobs_linux)
+    set(headers "${TAKE_OBS_PREFIX}/include/obs")
+    find_library(TAKE_LIBOBS_LIBRARY NAMES obs PATHS "${TAKE_OBS_PREFIX}/lib" NO_DEFAULT_PATH)
+    if(NOT TAKE_LIBOBS_LIBRARY OR NOT EXISTS "${headers}/obs.h" OR NOT EXISTS "${headers}/obsconfig.h")
+        message(FATAL_ERROR
+            "libobs não encontrada em ${TAKE_OBS_PREFIX}.\n"
+            "Rode tools/fetch-libobs-linux.sh ou ajuste TAKE_OBS_PREFIX.")
+    endif()
+    # Em ARM (build de conferência no Docker) os cabeçalhos traduzem SSE com o SIMDe (libsimde-dev).
+    find_path(TAKE_SIMDE_INCLUDE_DIR simde/x86/sse2.h)
+    set(includes "${headers}")
+    if(TAKE_SIMDE_INCLUDE_DIR)
+        list(APPEND includes "${TAKE_SIMDE_INCLUDE_DIR}")
+    endif()
+    add_library(OBS::libobs SHARED IMPORTED GLOBAL)
+    set_target_properties(OBS::libobs PROPERTIES
+        IMPORTED_LOCATION "${TAKE_LIBOBS_LIBRARY}"
+        INTERFACE_INCLUDE_DIRECTORIES "${includes}"
+        INTERFACE_COMPILE_DEFINITIONS "TAKE_OBS_DEV_ROOT=\"${TAKE_OBS_PREFIX}/bin\""
+    )
+    set_property(TARGET OBS::libobs PROPERTY INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${includes}")
+endfunction()
+
 # Copia libobs, dependências e plugins permitidos para dentro do .app, no mesmo
-# layout do OBS.app: Contents/Frameworks e Contents/PlugIns.
+# layout do OBS.app: Contents/Frameworks e Contents/PlugIns. No Linux o pacote é o AppImage
+# (tools/package-linux.sh); aqui só o obs-ffmpeg-mux vai para o lado do executável, que é onde a
+# libobs o procura, e o resto é lido do prefixo (TAKE_OBS_DEV_ROOT).
 function(take_bundle_libobs target)
+    if(UNIX AND NOT APPLE)
+        foreach(helper IN LISTS TAKE_OBS_HELPERS)
+            add_custom_command(TARGET ${target} POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different "${TAKE_OBS_PREFIX}/bin/${helper}"
+                        "$<TARGET_FILE_DIR:${target}>/${helper}"
+                COMMENT "Copiando ${helper} para o lado de ${target}"
+                VERBATIM)
+        endforeach()
+        return()
+    endif()
     set(contents "$<TARGET_BUNDLE_CONTENT_DIR:${target}>")
     set(source_frameworks "${TAKE_OBS_APP}/Contents/Frameworks")
     set(source_plugins "${TAKE_OBS_APP}/Contents/PlugIns")
@@ -127,6 +186,9 @@ endfunction()
 # um build anterior com ON deixou: o input Navegador vira placeholder e os plugins voltam aos
 # quadros desenhados.
 function(take_bundle_obs_browser target)
+    if(NOT APPLE)
+        return()
+    endif()
     set(contents "$<TARGET_BUNDLE_CONTENT_DIR:${target}>")
     set(stamps "${CMAKE_CURRENT_BINARY_DIR}/obs-browser-stamps/${target}")
     if(NOT TAKE_WITH_BROWSER)

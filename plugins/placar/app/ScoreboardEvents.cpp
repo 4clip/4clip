@@ -32,7 +32,7 @@ QString ScoreboardEvents::changeKey(Change change)
     switch (change) {
     case Change::Points: return QStringLiteral("points");
     case Change::Period: return QStringLiteral("period");
-    case Change::Teams: return QStringLiteral("teams");
+    case Change::TeamData: return QStringLiteral("teams");
     case Change::Reset: return QStringLiteral("reset");
     case Change::Undo: return QStringLiteral("undo");
     case Change::None:

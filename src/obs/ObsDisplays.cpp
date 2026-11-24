@@ -1,5 +1,6 @@
-// Compilado como Objective-C++ no macOS: gs_window guarda a NSView como `id`.
 #include "ObsDisplays.h"
+
+#include "ObsWindowSystem.h"
 
 #include <algorithm>
 #include <vector>
@@ -9,21 +10,6 @@ namespace take {
 namespace {
 
 constexpr uint32_t BackgroundColor = 0x000000;
-
-gs_init_data initData(WId nativeView, QSize pixelSize)
-{
-    gs_init_data data = {};
-#if defined(__APPLE__)
-    data.window.view = (id)reinterpret_cast<void *>(nativeView);
-#elif defined(_WIN32)
-    data.window.hwnd = reinterpret_cast<void *>(nativeView);
-#endif
-    data.cx = static_cast<uint32_t>(std::max(1, pixelSize.width()));
-    data.cy = static_cast<uint32_t>(std::max(1, pixelSize.height()));
-    data.format = GS_BGRA;
-    data.zsformat = GS_ZS_NONE;
-    return data;
-}
 
 // Desenha o quadro do canvas (base) centralizado na janela, mantendo a proporção.
 template<typename Render>
@@ -59,7 +45,7 @@ ObsDisplays::~ObsDisplays()
 
 DisplayId ObsDisplays::create(WId nativeView, QSize pixelSize, DisplayTarget target, obs_source_t *inputScene)
 {
-    const gs_init_data data = initData(nativeView, pixelSize);
+    const gs_init_data data = ObsWindowSystem::displayData(nativeView, pixelSize);
     OBSDisplay display = obs_display_create(&data, BackgroundColor);
     if (!display)
         return NoDisplay;

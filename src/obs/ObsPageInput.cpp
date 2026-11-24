@@ -26,10 +26,10 @@ obs_sceneitem_t *findItem(obs_scene_t *scene, ItemFilter accepts)
     obs_scene_enum_items(
         scene,
         [](obs_scene_t *, obs_sceneitem_t *item, void *data) {
-            auto *search = static_cast<Search *>(data);
-            if (!search->accepts(item))
+            auto *state = static_cast<Search *>(data);
+            if (!state->accepts(item))
                 return true;
-            search->found = item;
+            state->found = item;
             return false;
         },
         &search);

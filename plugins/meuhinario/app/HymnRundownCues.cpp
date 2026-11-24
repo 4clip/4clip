@@ -39,9 +39,12 @@ HymnRundownCues::HymnRundownCues(PresentationHub *hub, const LibraryStore *store
 QVariantMap HymnRundownCues::offers(InputId input) const
 {
     QVariantList cues;
-    const QString presentation = m_hub->presentationOf(input);
-    if (!presentation.isEmpty()) {
-        for (const int hymnId : m_hub->presentation(presentation).queue()) {
+    const QString presentationId = m_hub->presentationOf(input);
+    if (!presentationId.isEmpty()) {
+        // Cópia local: queue() devolve referência para dentro da apresentação, que o hub devolve
+        // por valor (no for direto ela morreria antes do laço).
+        const Presentation presentation = m_hub->presentation(presentationId);
+        for (const int hymnId : presentation.queue()) {
             if (const std::optional<Hymn> hymn = m_store->hymn(hymnId))
                 cues.append(cueOf(*hymn));
         }

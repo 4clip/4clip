@@ -1,0 +1,8 @@
+#include "CefAppSupport.h"
+
+namespace take {
+
+// Fora do macOS o CEF não pede nada ao objeto da aplicação (CefAppSupport.mm é só do macOS).
+void CefAppSupport::install() {}
+
+} // namespace take

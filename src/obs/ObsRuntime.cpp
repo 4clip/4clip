@@ -2,13 +2,13 @@
 
 #include "CefAppSupport.h"
 #include "Logging.h"
+#include "ObsPlatform.h"
 #include "ObsVideoColor.h"
 #include "StreamUrl.h"
 
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
-#include <QStandardPaths>
 #include <QStringList>
 
 #include <obs.h>
@@ -65,16 +65,6 @@ void passProgramPathToPlugins()
 
 } // namespace
 
-ObsRuntime::Paths ObsRuntime::Paths::fromBundle()
-{
-    const QDir contents(QCoreApplication::applicationDirPath() + QStringLiteral("/.."));
-    return {
-        contents.absoluteFilePath(QStringLiteral("Frameworks")),
-        contents.absoluteFilePath(QStringLiteral("PlugIns")),
-        QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/obs-modules"),
-    };
-}
-
 ObsRuntime::~ObsRuntime()
 {
     if (m_started)
@@ -89,6 +79,7 @@ bool ObsRuntime::start(const Paths &paths, const VideoFormat &format, QString *e
     base_set_log_handler(forwardLog, nullptr);
 
     QDir().mkpath(paths.moduleConfig);
+    ObsPlatform::addDataPaths(paths);
     passProgramPathToPlugins();
     if (!obs_startup("pt-BR", paths.moduleConfig.toUtf8().constData(), nullptr)) {
         *error = QCoreApplication::translate("ObsRuntime", "Não foi possível iniciar a libobs.");
@@ -108,7 +99,7 @@ bool ObsRuntime::start(const Paths &paths, const VideoFormat &format, QString *e
 
 bool ObsRuntime::resetVideo(const VideoFormat &format, QString *error)
 {
-    const QByteArray graphicsModule = (m_paths.frameworks + QStringLiteral("/libobs-opengl.dylib")).toUtf8();
+    const QByteArray graphicsModule = ObsPlatform::graphicsModule(m_paths);
 
     obs_video_info video = {};
     video.graphics_module = graphicsModule.constData();
@@ -161,17 +152,15 @@ bool ObsRuntime::resetAudio(QString *error)
 void ObsRuntime::loadPlugins()
 {
     for (const QString &name : allowedPlugins()) {
-        const QString bundle = m_paths.plugins + QLatin1Char('/') + name + QStringLiteral(".plugin/Contents");
-        const QByteArray binary = (bundle + QStringLiteral("/MacOS/") + name).toUtf8();
-        const QByteArray data = (bundle + QStringLiteral("/Resources")).toUtf8();
+        const ObsPlatform::ModuleFiles files = ObsPlatform::moduleFiles(m_paths, name);
         // Plugins opcionais (obs-browser) só vêm nos pacotes que os copiam.
-        if (!QFileInfo::exists(QString::fromUtf8(binary))) {
+        if (!QFileInfo::exists(QString::fromUtf8(files.binary))) {
             qCDebug(lcEngine) << "Plugin fora do pacote:" << name;
             continue;
         }
 
         obs_module_t *module = nullptr;
-        const int result = obs_open_module(&module, binary.constData(), data.constData());
+        const int result = obs_open_module(&module, files.binary.constData(), files.data.constData());
         if (result != MODULE_SUCCESS || !obs_init_module(module)) {
             qCWarning(lcEngine) << "Plugin não carregou:" << name << "código" << result;
             continue;

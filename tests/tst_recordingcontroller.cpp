@@ -3,6 +3,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -234,6 +235,8 @@ private slots:
         const QString locked = own.filePath(QStringLiteral("trancada"));
         QVERIFY(QDir().mkpath(locked));
         QVERIFY(QFile::setPermissions(locked, QFileDevice::ReadOwner | QFileDevice::ExeOwner));
+        if (QFileInfo(locked).isWritable()) // root (contêiner do Linux) escreve mesmo sem permissão
+            QSKIP("A pasta sem permissão de escrita continua gravável para este usuário (root).");
         RecordingController *controller = make();
         controller->update({{QStringLiteral("folder"), locked + QStringLiteral("/Volume/Take")}});
 

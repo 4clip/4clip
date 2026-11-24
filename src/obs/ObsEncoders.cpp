@@ -1,5 +1,7 @@
 #include "ObsEncoders.h"
 
+#include "ObsPlatformNames.h"
+
 #include <QStringList>
 
 #include <algorithm>
@@ -12,6 +14,13 @@ namespace {
 constexpr long long ProResProxy = 0x6170636F;
 // Formato em que encoding.videoKbps do ProRes vale (1080p30).
 constexpr double ReferencePixelsPerSecond = 1920.0 * 1080.0 * 30.0;
+
+// Encoder de hardware do sistema (VideoToolbox no macOS; NVENC, Quick Sync ou AMF no Windows).
+bool isHardware(const QString &id)
+{
+    return std::any_of(ObsPlatformNames::HardwareMarks.cbegin(), ObsPlatformNames::HardwareMarks.cend(),
+                       [&id](const char *mark) { return id.contains(QLatin1String(mark)); });
+}
 
 const char *codecName(RecordingTarget::Codec codec)
 {
@@ -35,7 +44,7 @@ QString videoEncoderId(RecordingTarget::Codec codec)
             || qstrcmp(encoderCodec, codecName(codec)) != 0)
             continue;
         const QString candidate = QString::fromUtf8(id);
-        if (candidate.contains(QLatin1String("videotoolbox")))
+        if (isHardware(candidate))
             return candidate;
         if (fallback.isEmpty())
             fallback = candidate;

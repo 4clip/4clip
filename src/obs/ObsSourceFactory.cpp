@@ -2,7 +2,9 @@
 
 #include "BrowserUrl.h"
 #include "CameraResolution.h"
-#include "MacDevices.h"
+#include "ObsPlatform.h"
+#include "ObsPlatformNames.h"
+#include "PlatformDevices.h"
 #include "ObsBrowserSource.h"
 #include "NdiSource.h"
 #include "ObsCameraTypes.h"
@@ -113,7 +115,7 @@ std::vector<ObsLayer> ObsSourceFactory::cameraLayers(const Input &input, const V
     QString device = input.settings.value(QStringLiteral("device")).toString();
     const QString type = firstAvailable(ObsCameraTypes::Preferred);
     if (device == QLatin1String("default"))
-        device = MacDevices::defaultCameraId();
+        device = PlatformDevices::defaultCameraId();
 
     qCInfo(lcEngine) << "Câmera" << input.name << "tipo" << type << "dispositivo" << (device.isEmpty() ? QStringLiteral("(nenhum)") : device);
     if (device.isEmpty() || type.isEmpty())
@@ -176,13 +178,11 @@ std::vector<ObsLayer> ObsSourceFactory::screenLayers(const Input &input, const V
         return placeholderLayers(input, QCoreApplication::translate("ObsSourceFactory", "sem tela escolhida"), format);
 
     OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_int(settings, "type", 0); // tela inteira
-    obs_data_set_string(settings, "display_uuid", utf8(display).constData());
-    obs_data_set_bool(settings, "show_cursor", input.settings.value(QStringLiteral("showCursor"), true).toBool());
+    ObsPlatform::setScreenCapture(settings, display, input.settings.value(QStringLiteral("showCursor"), true).toBool());
 
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), Qt::black, format), LayerFit::Fill});
-    layers.push_back(framed(create("screen_capture", input.name, settings), input));
+    layers.push_back(framed(create(ObsPlatformNames::ScreenCapture, input.name, settings), input));
     return layers;
 }
 
@@ -314,7 +314,7 @@ OBSSourceAutoRelease ObsSourceFactory::camera(const Input &input, const QString 
 {
     const QString type = firstAvailable(ObsCameraTypes::Preferred);
     OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_string(settings, "device", utf8(device).constData());
+    obs_data_set_string(settings, ObsPlatformNames::CameraDeviceSetting, utf8(device).constData());
     // Sem buffer: cada quadro da câmera vai para a tela assim que chega (obs_source_set_async_unbuffered
     // no plugin). Já é o padrão das três versões do plugin; fica escrito para nunca virar buffer.
     obs_data_set_bool(settings, "buffering", false);
@@ -326,7 +326,7 @@ OBSSourceAutoRelease ObsSourceFactory::camera(const Input &input, const QString 
 void ObsSourceFactory::applyResolution(obs_data_t *settings, const Input &input, const QString &device)
 {
     const QString wanted = CameraResolution::of(input);
-    if (!ObsCameraTypes::applyResolution(settings, wanted, MacDevices::cameraResolutions(device)))
+    if (!ObsCameraTypes::applyResolution(settings, wanted, PlatformDevices::cameraResolutions(device)))
         qCWarning(lcEngine) << "Resolução" << wanted << "não suportada pela câmera" << input.name << "; usando a automática";
 }
 
@@ -336,7 +336,7 @@ OBSSourceAutoRelease ObsSourceFactory::text(const QString &name, const QString &
     const QString type = firstAvailable({"text_ft2_source_v2", "text_ft2_source"});
 
     OBSDataAutoRelease font = obs_data_create();
-    obs_data_set_string(font, "face", "Helvetica Neue");
+    obs_data_set_string(font, "face", ObsPlatformNames::TextFont);
     obs_data_set_string(font, "style", "Bold");
     obs_data_set_int(font, "size", size);
     obs_data_set_int(font, "flags", 0);

@@ -1,6 +1,7 @@
 #include "ObsCameraTypes.h"
 
 #include "CameraResolution.h"
+#include "ObsPlatform.h"
 
 #include <algorithm>
 #include <cstring>
@@ -25,8 +26,7 @@ bool applyResolution(obs_data_t *settings, const QString &wanted, const QStringL
     const QString resolution = CameraResolution::effective(wanted, supported);
     if (resolution == CameraResolution::automatic())
         return wanted == CameraResolution::automatic();
-    obs_data_set_bool(settings, "use_preset", true);
-    obs_data_set_string(settings, "preset", sessionPreset(CameraResolution::size(resolution)).toUtf8().constData());
+    ObsPlatform::setCameraResolution(settings, CameraResolution::size(resolution));
     return true;
 }
 

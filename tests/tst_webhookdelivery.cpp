@@ -449,7 +449,10 @@ private slots:
         QVERIFY(controller->secret(id).startsWith(QStringLiteral("whsec_")));
         QCOMPARE(controller->selectedId(), id);
         const QString old = controller->secret(id);
-        QCOMPARE(controller->regenerateSecret(id), controller->secret(id));
+        // Em variável: a ordem em que o QCOMPARE avalia os dois lados não é definida (o GCC lê o
+        // segredo antes de regerar).
+        const QString regenerated = controller->regenerateSecret(id);
+        QCOMPARE(regenerated, controller->secret(id));
         QVERIFY(controller->secret(id) != old);
         QVERIFY(controller->blank().value(QStringLiteral("secret")).toString().startsWith(QStringLiteral("whsec_")));
     }
