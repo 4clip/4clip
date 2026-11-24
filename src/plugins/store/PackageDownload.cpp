@@ -19,7 +19,7 @@ constexpr int HttpOk = 200;
 PackageDownload::PackageDownload(StoreRelease release, const QString &directory, QObject *parent)
     : QObject(parent),
       m_release(std::move(release)),
-      m_file(QDir(directory).filePath(QStringLiteral("take-plugin-XXXXXX.takeplugin")))
+      m_file(std::make_unique<QTemporaryFile>(QDir(directory).filePath(QStringLiteral("take-plugin-XXXXXX.takeplugin"))))
 {}
 
 PackageDownload::~PackageDownload() = default;
@@ -30,8 +30,8 @@ void PackageDownload::start(QNetworkAccessManager &network, const QUrl &url)
         emit failed(tr("O pacote é grande demais para baixar."));
         return;
     }
-    if (!m_file.open()) {
-        emit failed(tr("Não foi possível gravar o pacote baixado: %1").arg(m_file.errorString()));
+    if (!m_file->open()) {
+        emit failed(tr("Não foi possível gravar o pacote baixado: %1").arg(m_file->errorString()));
         return;
     }
     m_reply = new StoreReply(network.get(StoreReply::request(url, DownloadTimeout)), this);
@@ -58,7 +58,7 @@ void PackageDownload::checkDeclaredLength()
 
 void PackageDownload::receive()
 {
-    if (!isSuccessResponse())
+    if (!m_file || !isSuccessResponse())
         return;
     const QString error = consume(m_reply->reply().readAll());
     if (!error.isEmpty())
@@ -70,8 +70,8 @@ QString PackageDownload::consume(const QByteArray &chunk)
     m_received += chunk.size();
     if (m_received > m_release.size)
         return tooLarge();
-    if (m_file.write(chunk) != chunk.size())
-        return tr("Não foi possível gravar o pacote baixado: %1").arg(m_file.errorString());
+    if (m_file->write(chunk) != chunk.size())
+        return tr("Não foi possível gravar o pacote baixado: %1").arg(m_file->errorString());
     m_hash.addData(chunk);
     emit progress(m_received, m_release.size);
     return {};
@@ -91,13 +91,14 @@ void PackageDownload::complete()
         reason = verify();
     if (!reason.isEmpty()) {
         qCWarning(lcPluginStore) << "Download recusado:" << m_reply->reply().url().toDisplayString() << reason;
-        m_file.remove();
+        m_file->remove();
         emit failed(reason);
         return;
     }
-    m_file.setAutoRemove(false);
-    m_file.close();
-    emit finished(m_file.fileName());
+    m_file->setAutoRemove(false);
+    const QString path = m_file->fileName();
+    m_file.reset(); // fecha o arquivo de fato (o close() do QTemporaryFile não fecha)
+    emit finished(path);
 }
 
 QString PackageDownload::verify() const

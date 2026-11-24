@@ -142,7 +142,10 @@ jobs:
               & $exe.FullName -o "$out,txt" | Out-Null
               Write-Host "===== $name (código $LASTEXITCODE)"
               Pop-Location
-              if (Test-Path $out) { Get-Content $out | Select-String -NotMatch '^PASS ' | Select-Object -First 60 | Out-Host }
+              # Só as falhas (com as linhas de local e valores) e o resumo; os logs QINFO ficam de fora.
+              if (Test-Path $out) {
+                Select-String -Path $out -Pattern '^(FAIL!|XPASS|QFATAL|Totals)' -Context 0,4 | Select-Object -First 40 | Out-Host
+              }
             }
             exit 1
           }

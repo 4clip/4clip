@@ -10,6 +10,7 @@
 #include "MemorySecretStore.h"
 #include "PluginInput.h"
 #include "PluginRegistry.h"
+#include "PluginSession.h"
 #include "TrustedPluginKeys.h"
 #include "plugins/PkgTestSupport.h"
 
@@ -106,10 +107,14 @@ public:
 
     ~Fixture() { reset(); }
 
+    // Os processos desligados ainda saem no prazo de saída: espera por eles, porque no Windows o
+    // executável de um processo vivo não pode ser apagado (desinstalar, apagar a pasta do teste).
     void reset()
     {
         controller.reset();
         registry.reset();
+        QVERIFY2(QTest::qWaitFor([] { return qApp->findChildren<PluginSession *>().isEmpty(); }, WaitMs),
+                 "O processo do plugin não saiu no prazo");
     }
 
     void rebuild()
