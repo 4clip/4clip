@@ -1005,8 +1005,12 @@
     </message>
     <message>
         <location filename="../qml/AudioBusesCard.qml" line="20"/>
+        <source>O Airo mistura até 6 saídas: o Master e 5 buses. A transmissão e a gravação usam o Master, a menos que você escolha outro bus nelas; um bus toca na saída física escolhida ou nos fones.</source>
+        <translation>Airo mixes up to 6 outputs: the Master and 5 buses. The stream and the recording use the Master unless you pick another bus for them; a bus plays on the chosen physical output or on the headphones.</translation>
+    </message>
+    <message>
         <source>A libobs mistura até 6 saídas: o Master e 5 buses. A transmissão e a gravação usam o Master, a menos que você escolha outro bus nelas; um bus toca na saída física escolhida ou nos fones.</source>
-        <translation>libobs mixes up to 6 outputs: the Master and 5 buses. The stream and the recording use the Master unless you pick another bus for them; a bus plays on the chosen physical output or on the headphones.</translation>
+        <translation type="vanished">libobs mixes up to 6 outputs: the Master and 5 buses. The stream and the recording use the Master unless you pick another bus for them; a bus plays on the chosen physical output or on the headphones.</translation>
     </message>
     <message>
         <location filename="../qml/AudioBusesCard.qml" line="54"/>
@@ -6110,8 +6114,12 @@
     <name>ObsRuntime</name>
     <message>
         <location filename="../src/obs/ObsRuntime.cpp" line="85"/>
+        <source>Não foi possível preparar o vídeo.</source>
+        <translation>Could not prepare the video.</translation>
+    </message>
+    <message>
         <source>Não foi possível iniciar a libobs.</source>
-        <translation>Could not start libobs.</translation>
+        <translation type="vanished">Could not start libobs.</translation>
     </message>
     <message>
         <location filename="../src/obs/ObsRuntime.cpp" line="122"/>
@@ -6120,8 +6128,12 @@
     </message>
     <message>
         <location filename="../src/obs/ObsRuntime.cpp" line="146"/>
+        <source>Não foi possível preparar o áudio; confira a taxa de amostragem em Configurações › Áudio.</source>
+        <translation>Could not prepare the audio; check the sample rate in Settings › Audio.</translation>
+    </message>
+    <message>
         <source>Não foi possível iniciar o áudio da libobs.</source>
-        <translation>Could not start libobs audio.</translation>
+        <translation type="vanished">Could not start libobs audio.</translation>
     </message>
 </context>
 <context>
@@ -15886,8 +15898,12 @@
     <name>airo::ObsAudioIsoSet</name>
     <message>
         <location filename="../src/obs/ObsAudioIsoSet.cpp" line="44"/>
+        <source>o áudio ainda não está pronto; desligue e ligue o MultiCorder de novo</source>
+        <translation>the audio is not ready yet; turn the MultiCorder off and on again</translation>
+    </message>
+    <message>
         <source>o áudio da libobs não está pronto</source>
-        <translation>libobs audio is not ready</translation>
+        <translation type="vanished">libobs audio is not ready</translation>
     </message>
     <message>
         <location filename="../src/obs/ObsAudioIsoSet.cpp" line="62"/>
@@ -15927,8 +15943,12 @@
     </message>
     <message>
         <location filename="../src/obs/ObsIsoRecorder.cpp" line="116"/>
+        <source>o vídeo ainda não está pronto; desligue e ligue o MultiCorder de novo</source>
+        <translation>the video is not ready yet; turn the MultiCorder off and on again</translation>
+    </message>
+    <message>
         <source>o vídeo da libobs não está pronto</source>
-        <translation>libobs video is not ready</translation>
+        <translation type="vanished">libobs video is not ready</translation>
     </message>
     <message>
         <location filename="../src/obs/ObsIsoRecorder.cpp" line="123"/>
@@ -15978,8 +15998,12 @@
     <name>airo::ObsReplayBuffer</name>
     <message>
         <location filename="../src/obs/ObsReplayBuffer.cpp" line="43"/>
+        <source>o arquivo não ficou pronto a tempo; tente salvar o replay de novo</source>
+        <translation>the file was not ready in time; try saving the replay again</translation>
+    </message>
+    <message>
         <source>a libobs não terminou o arquivo a tempo</source>
-        <translation>libobs did not finish the file in time</translation>
+        <translation type="vanished">libobs did not finish the file in time</translation>
     </message>
     <message>
         <location filename="../src/obs/ObsReplayBuffer.cpp" line="65"/>
@@ -16787,8 +16811,12 @@
     <name>main</name>
     <message>
         <location filename="../src/main.cpp" line="142"/>
+        <source>O motor de vídeo não iniciou (%1). O Airo abriu no modo simulado, sem câmeras nem transmissão; feche e abra o Airo de novo.</source>
+        <translation>The video engine did not start (%1). Airo opened in simulated mode, without cameras or streaming; close and open Airo again.</translation>
+    </message>
+    <message>
         <source>A libobs não iniciou (%1). O Airo abriu com o motor simulado.</source>
-        <translation>libobs did not start (%1). Airo opened with the simulated engine.</translation>
+        <translation type="vanished">libobs did not start (%1). Airo opened with the simulated engine.</translation>
     </message>
 </context>
 </TS>

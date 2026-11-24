@@ -82,7 +82,8 @@ bool ObsRuntime::start(const Paths &paths, const VideoFormat &format, QString *e
     ObsPlatform::addDataPaths(paths);
     passProgramPathToPlugins();
     if (!obs_startup("pt-BR", paths.moduleConfig.toUtf8().constData(), nullptr)) {
-        *error = QCoreApplication::translate("ObsRuntime", "Não foi possível iniciar a libobs.");
+        qCWarning(lcEngine) << "obs_startup falhou; configuração dos módulos em" << paths.moduleConfig;
+        *error = QCoreApplication::translate("ObsRuntime", "Não foi possível preparar o vídeo.");
         return false;
     }
     m_started = true;
@@ -143,7 +144,9 @@ bool ObsRuntime::resetAudio(QString *error)
     audio.samples_per_sec = uint32_t(m_sampleRate);
     audio.speakers = SPEAKERS_STEREO;
     if (!obs_reset_audio(&audio)) {
-        *error = QCoreApplication::translate("ObsRuntime", "Não foi possível iniciar o áudio da libobs.");
+        qCWarning(lcEngine) << "obs_reset_audio falhou com" << m_sampleRate << "Hz";
+        *error = QCoreApplication::translate(
+            "ObsRuntime", "Não foi possível preparar o áudio; confira a taxa de amostragem em Configurações › Áudio.");
         return false;
     }
     return true;

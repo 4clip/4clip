@@ -39,8 +39,10 @@ ObsReplayBuffer::ObsReplayBuffer(ObsProgramEncoders &encoders, Callbacks callbac
 {
     m_saveTimeout.setSingleShot(true);
     m_saveTimeout.setInterval(SaveTimeoutMs);
-    connect(&m_saveTimeout, &QTimer::timeout, this,
-            [this] { m_callbacks.failed(tr("a libobs não terminou o arquivo a tempo")); });
+    connect(&m_saveTimeout, &QTimer::timeout, this, [this] {
+        qCWarning(lcOutput) << "Replay: a libobs não avisou o arquivo salvo em" << SaveTimeoutMs << "ms";
+        m_callbacks.failed(tr("o arquivo não ficou pronto a tempo; tente salvar o replay de novo"));
+    });
 }
 
 ObsReplayBuffer::~ObsReplayBuffer()

@@ -113,7 +113,8 @@ bool ObsIsoRecorder::attachVideo(Track &track, const OutputEncoding &encoding, o
 {
     obs_video_info ovi{};
     if (!obs_get_video_info(&ovi)) {
-        *error = tr("o vídeo da libobs não está pronto");
+        qCWarning(lcOutput) << "MultiCorder: obs_get_video_info falhou; o vídeo da libobs não está pronto";
+        *error = tr("o vídeo ainda não está pronto; desligue e ligue o MultiCorder de novo");
         return false;
     }
     track.view = obs_view_create();

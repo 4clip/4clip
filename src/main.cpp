@@ -4,6 +4,7 @@
 #include "ExternalPluginsController.h"
 #include "IncomingLinks.h"
 #include "LanguageController.h"
+#include "Logging.h"
 #include "MeuHinarioPlugin.h"
 #include "PackageQmlGuard.h"
 #include "PlacarPlugin.h"
@@ -139,7 +140,11 @@ std::unique_ptr<airo::Engine> createEngine(QString *error)
         QString obsError;
         if (auto obs = airo::ObsEngine::create(&obsError, options))
             return obs;
-        *error = QCoreApplication::translate("main", "A libobs não iniciou (%1). O Airo abriu com o motor simulado.")
+        // O smoke test (tools/smoke-macos.sh) procura esta linha no log.
+        qCWarning(lcEngine).noquote() << "A libobs não iniciou:" << obsError;
+        *error = QCoreApplication::translate(
+                     "main", "O motor de vídeo não iniciou (%1). O Airo abriu no modo simulado, sem câmeras nem "
+                             "transmissão; feche e abra o Airo de novo.")
                      .arg(obsError);
     }
 #else

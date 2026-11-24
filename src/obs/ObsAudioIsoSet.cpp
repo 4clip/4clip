@@ -39,9 +39,11 @@ std::vector<ObsAudioIsoSet::Failure> ObsAudioIsoSet::start(const QList<IsoTarget
         return failures;
     obs_audio_info audio{};
     const bool ready = obs_get_audio_info(&audio) && audio.samples_per_sec > 0;
+    if (!ready)
+        qCWarning(lcOutput) << "ISO (WAV): obs_get_audio_info sem taxa; o áudio da libobs não está pronto";
     const quint64 startNs = os_gettime_ns();
     for (const IsoTarget &target : targets) {
-        QString error = tr("o áudio da libobs não está pronto");
+        QString error = tr("o áudio ainda não está pronto; desligue e ligue o MultiCorder de novo");
         std::unique_ptr<ObsAudioIsoFile> file;
         if (ready)
             file = openFile(target, media(target.input), int(audio.samples_per_sec), startNs, &error);
