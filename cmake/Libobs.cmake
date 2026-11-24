@@ -161,10 +161,10 @@ endfunction()
 # .exe, no layout do zip do OBS (DLLs na pasta do exe, core/<plugin>/ e data/libobs/).
 function(take_bundle_libobs target)
     if(WIN32)
-        # Listas com "|": o ";" não atravessa os argumentos do comando.
-        list(JOIN TAKE_OBS_PLUGINS "|" plugins)
-        list(JOIN TAKE_OBS_HELPERS "|" helpers)
-        list(JOIN TAKE_OBS_WINDOWS_EXCLUDED_DLLS "|" excluded)
+        # Listas com ",": o ";" não atravessa os argumentos do comando, e o "|" o cmd.exe lê como pipe.
+        list(JOIN TAKE_OBS_PLUGINS "," plugins)
+        list(JOIN TAKE_OBS_HELPERS "," helpers)
+        list(JOIN TAKE_OBS_WINDOWS_EXCLUDED_DLLS "," excluded)
         add_custom_command(TARGET ${target} POST_BUILD
             COMMAND ${CMAKE_COMMAND} "-DOBS=${TAKE_OBS_WINDOWS}" "-DDEST=$<TARGET_FILE_DIR:${target}>"
                     "-DPLUGINS=${plugins}" "-DHELPERS=${helpers}" "-DEXCLUDED=${excluded}"

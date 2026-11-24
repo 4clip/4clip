@@ -3,17 +3,17 @@
 #   *.dll, obs-*.exe      obs.dll, módulo gráfico (libobs-d3d11), FFmpeg... e os auxiliares
 #   data/libobs/          efeitos da libobs (ObsPlatformWindows.cpp passa a pasta à libobs)
 #   core/<plugin>/        <plugin>.dll e data/ de cada plugin permitido
-# Uso: cmake -DOBS=<pasta do zip> -DDEST=<pasta do exe> -DPLUGINS=a|b -DHELPERS=a|b
-#            -DEXCLUDED=Qt6*.dll|x.dll -P bundle-obs-windows.cmake
+# Uso: cmake -DOBS=<pasta do zip> -DDEST=<pasta do exe> -DPLUGINS=a,b -DHELPERS=a,b
+#            -DEXCLUDED=Qt6*.dll,x.dll -P bundle-obs-windows.cmake
 # file(COPY) não recopia arquivo que não mudou: o link seguinte fica rápido.
 foreach(var OBS DEST PLUGINS HELPERS)
     if(NOT DEFINED ${var})
         message(FATAL_ERROR "bundle-obs-windows.cmake: falta -D${var}")
     endif()
 endforeach()
-string(REPLACE "|" ";" PLUGINS "${PLUGINS}")
-string(REPLACE "|" ";" HELPERS "${HELPERS}")
-string(REPLACE "|" ";" EXCLUDED "${EXCLUDED}")
+string(REPLACE "," ";" PLUGINS "${PLUGINS}")
+string(REPLACE "," ";" HELPERS "${HELPERS}")
+string(REPLACE "," ";" EXCLUDED "${EXCLUDED}")
 
 set(bin "${OBS}/bin/64bit")
 file(GLOB dlls "${bin}/*.dll")
