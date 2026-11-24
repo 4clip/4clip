@@ -2,7 +2,8 @@
 # o Take.exe sem tela (QT_QPA_PLATFORM=offscreen), sem câmera nem microfone (TAKE_NO_DEVICES), e
 # com a captura da janela (TAKE_SCREENSHOT), que fecha o app sozinha. Duas vezes:
 #   1. motor simulado (TAKE_ENGINE=simulated): a interface abre só com o que está no zip;
-#   2. motor padrão: com a libobs, o log tem de dizer que ela iniciou ("libobs ... iniciada").
+#   2. motor padrão: com a libobs, o log tem de dizer que ela iniciou ("libobs ... iniciada");
+#      sem tela primeiro e, se não der, com a janela nativa do Windows.
 # Sem placa de vídeo (runner do CI), o Direct3D 11 usa o WARP, o renderizador de software do Windows.
 #   -Zip      o pacote                -WorkDir  pasta de trabalho (apagada antes)
 #   -NoLibobs pula a exigência do passo 2 (pacote montado sem a libobs)
@@ -12,7 +13,7 @@ param(
     [switch]$NoLibobs
 )
 $ErrorActionPreference = 'Stop'
-$TimeoutSeconds = 180
+$TimeoutSeconds = 120
 
 if (Test-Path $WorkDir) { Remove-Item -Recurse -Force $WorkDir }
 New-Item -ItemType Directory -Force $WorkDir | Out-Null
@@ -21,7 +22,8 @@ Expand-Archive -Path $Zip -DestinationPath $WorkDir
 $Exe = Join-Path $WorkDir 'Take/Take.exe'
 if (-not (Test-Path $Exe)) { throw "Take.exe não está em Take/ dentro do zip" }
 
-function Invoke-Take([string]$Name, [hashtable]$Environment) {
+# Devolve o log; com -Soft, devolve $null em vez de falhar (para tentar de novo de outro jeito).
+function Invoke-Take([string]$Name, [hashtable]$Environment, [switch]$Soft) {
     $png = Join-Path $WorkDir "$Name.png"
     $log = Join-Path $WorkDir "$Name.log"
     $env:QT_QPA_PLATFORM = 'offscreen'
@@ -38,21 +40,33 @@ function Invoke-Take([string]$Name, [hashtable]$Environment) {
 
     $process = Start-Process -FilePath $Exe -PassThru -NoNewWindow `
         -RedirectStandardError $log -RedirectStandardOutput (Join-Path $WorkDir "$Name.out")
+    $problem = $null
     if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
         $process.Kill()
-        Get-Content $log -ErrorAction SilentlyContinue | Select-Object -Last 80
-        throw "$Name`: o Take não fechou em $TimeoutSeconds s"
+        $problem = "$Name`: o Take não fechou em $TimeoutSeconds s"
+    } elseif ($process.ExitCode -ne 0) {
+        $problem = "$Name`: o Take saiu com o código $($process.ExitCode)"
+    } elseif (-not (Test-Path $png) -or (Get-Item $png).Length -eq 0) {
+        $problem = "$Name`: captura $png não foi gravada"
     }
-    Get-Content $log -ErrorAction SilentlyContinue | Select-Object -Last 80
-    if ($process.ExitCode -ne 0) { throw "$Name`: o Take saiu com o código $($process.ExitCode)" }
-    if (-not (Test-Path $png) -or (Get-Item $png).Length -eq 0) { throw "$Name`: captura $png não foi gravada" }
+    Get-Content $log -ErrorAction SilentlyContinue | Select-Object -Last 80 | Out-Host
+    if ($problem) {
+        if ($Soft) { Write-Warning $problem; return $null }
+        throw $problem
+    }
     Write-Host "$Name`: ok, captura em $png"
     return Get-Content -Raw $log
 }
 
 Invoke-Take 'simulado' @{ TAKE_ENGINE = 'simulated' } | Out-Null
 
-$log = Invoke-Take 'libobs' @{}
+# Com a libobs, primeiro sem tela (offscreen). Se a janela sem tela não fechar ou não capturar
+# (os displays da libobs precisam de uma janela nativa de verdade), de novo com a plataforma
+# nativa do Windows: o runner do CI tem uma área de trabalho.
+$log = Invoke-Take 'libobs' @{} -Soft
+if ($null -eq $log) {
+    $log = Invoke-Take 'libobs-janela' @{ QT_QPA_PLATFORM = 'windows' }
+}
 if ($log -match 'libobs \S+ iniciada') {
     Write-Host 'libobs: iniciou no pacote.'
 } elseif ($NoLibobs) {
