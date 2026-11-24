@@ -1,0 +1,78 @@
+# Release: tag v* (git tag v0.1.0 && git push origin v0.1.0).
+#
+# Gera os três pacotes pelo build.yml (workflow_call; na tag o job macos também roda) e cria a
+# release da tag neste repositório com os três arquivos. Se existir o secret
+# PUBLIC_RELEASES_TOKEN (criado à mão por quem administra a organização, com escrita só no
+# repositório do site), cria a mesma release no repositório público, de onde o site baixa
+# (releases/latest/download/<nome>). Sem o secret, avisa e a cópia é feita à mão (docs/BUILD.md).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PUBLIC_REPO: airo-app/airo-app.github.io
+  PACKAGES: >-
+    Take-macOS-arm64.dmg
+    Take-Windows-x64.zip
+    Take-Linux-x86_64.AppImage
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  release:
+    name: Publicar a release
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar os pacotes do build
+        uses: actions/download-artifact@v4
+        with:
+          pattern: Take-*
+          path: dist
+          merge-multiple: true
+
+      - name: Conferir os três arquivos
+        run: |
+          rm -f dist/*.png dist/*.log
+          for name in $PACKAGES; do
+            test -s "dist/$name" || { echo "::error::Falta dist/$name"; exit 1; }
+          done
+          ls -l dist
+
+      - name: Release no repositório privado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          read -ra names <<< "$PACKAGES"
+          files=("${names[@]/#/dist/}")
+          gh release create "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
+            --title "Take ${TAG#v}" --generate-notes --verify-tag
+
+      - name: Release no repositório público
+        env:
+          PUBLIC_TOKEN: ${{ secrets.PUBLIC_RELEASES_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ -z "$PUBLIC_TOKEN" ]; then
+            echo "::warning::Sem o secret PUBLIC_RELEASES_TOKEN: a release não foi copiada para $PUBLIC_REPO. Copie à mão (docs/BUILD.md)."
+            exit 0
+          fi
+          read -ra names <<< "$PACKAGES"
+          files=("${names[@]/#/dist/}")
+          GH_TOKEN="$PUBLIC_TOKEN" gh release create "$TAG" "${files[@]}" --repo "$PUBLIC_REPO" \
+            --title "Take ${TAG#v}" \
+            --notes "Downloads do Take ${TAG#v} para macOS (Apple Silicon), Windows x64 e Linux x86_64."

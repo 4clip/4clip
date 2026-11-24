@@ -1,0 +1,436 @@
+# Build dos três sistemas: compila, roda os testes, monta o pacote e faz o teste de fumaça.
+# Passos e decisões em docs/BUILD.md.
+#
+# Minutos do Actions são limitados (repositório privado: Windows conta 2x e macOS 10x):
+# - linux e windows rodam em todo push na main e em pull request;
+# - macos só no "Run workflow", em tag (pelo release.yml) e em commit com [mac] na mensagem;
+# - push novo cancela o run anterior da mesma ref; Qt, libobs, OpenSSL/vcpkg e o cache do
+#   compilador ficam em cache.
+# O release.yml chama este arquivo (workflow_call) para gerar os três pacotes da release.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux x86_64 (AppImage)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    env:
+      QT_VERSION: '6.12.0'
+      # A mesma versão do OBS usada no macOS (tools/fetch-libobs.sh).
+      OBS_VERSION: '33.0.1'
+      APPIMAGE_NAME: Take-Linux-x86_64.AppImage
+      LC_ALL: C.UTF-8
+      # GCC 12: C++20 mais completo que o 11 padrão, e a libstdc++ dele é a que o 22.04 já traz.
+      CC: gcc-12
+      CXX: g++-12
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 1500M
+      CCACHE_COMPRESS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependências do apt (libobs, Qt xcb, Avahi, xvfb e Mesa)
+        run: |
+          tools/fetch-libobs-linux.sh --apt-only
+          sudo apt-get install -y -qq --no-install-recommends ccache libavahi-client-dev \
+            libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-render-util0 libxcb-shape0 libxcb-xkb1 libgl1-mesa-dri libegl-mesa0 xvfb xauth
+
+      - name: Qt ${{ env.QT_VERSION }}
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          modules: qtpdf qthttpserver qtwebsockets qtnetworkauth qtmultimedia qtremoteobjects qtimageformats qtshadertools qttasktree
+          cache: true
+
+      # restore/save separados: o cache fica guardado mesmo quando um passo seguinte falha.
+      - name: Cache da libobs
+        id: obs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: external/obs-linux
+          key: obs-linux-ubuntu22.04-${{ env.OBS_VERSION }}-${{ hashFiles('tools/fetch-libobs-linux.sh') }}
+
+      - name: libobs ${{ env.OBS_VERSION }} (FFmpeg, mbedTLS e OBS do código)
+        if: steps.obs-cache.outputs.cache-hit != 'true'
+        run: tools/fetch-libobs-linux.sh "$OBS_VERSION"
+
+      - name: Guardar o cache da libobs
+        if: steps.obs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: external/obs-linux
+          key: ${{ steps.obs-cache.outputs.cache-primary-key }}
+
+      - name: Cache do ccache
+        uses: actions/cache/restore@v4
+        with:
+          path: .ccache
+          key: ccache-linux-${{ github.sha }}
+          restore-keys: ccache-linux-
+
+      - name: Configurar (com libobs)
+        run: >
+          cmake -S . -B build/linux -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
+          -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          -DTAKE_WARNINGS_AS_ERRORS=ON
+          -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=ON
+
+      - name: Compilar (Take e testes)
+        id: build
+        run: |
+          ccache --zero-stats
+          cmake --build build/linux -- -k 0
+          ccache --show-stats
+
+      - name: Guardar o ccache
+        if: always() && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .ccache
+          key: ccache-linux-${{ github.sha }}
+
+      - name: Testes
+        run: ctest --test-dir build/linux --output-on-failure --timeout 300 -j 4
+
+      - name: Montar ${{ env.APPIMAGE_NAME }}
+        run: tools/package-linux.sh build/linux "dist/$APPIMAGE_NAME" external/obs-linux
+
+      - name: Teste de fumaça do AppImage
+        run: tools/smoke-linux.sh "dist/$APPIMAGE_NAME" smoke
+
+      - name: Capturas do teste de fumaça
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Take-Linux-smoke
+          path: |
+            smoke/*.png
+            smoke/*.log
+          if-no-files-found: ignore
+
+      - name: Guardar o pacote
+        uses: actions/upload-artifact@v4
+        with:
+          name: Take-Linux-x86_64
+          path: dist/${{ env.APPIMAGE_NAME }}
+          if-no-files-found: error
+          compression-level: 0
+
+      # O mesmo código sem a libobs (só o motor simulado), na mesma pasta de build depois do pacote:
+      # muda só o main.cpp e o link, o resto já está compilado.
+      - name: Compilar sem libobs
+        run: |
+          cmake build/linux -DTAKE_WITH_LIBOBS=OFF
+          cmake --build build/linux --target take
+
+  windows:
+    name: Windows x64 (zip)
+    runs-on: windows-2022
+    timeout-minutes: 150
+    env:
+      # Qt do repositório oficial (tools/install-qt-windows.ps1; o aqtinstall ainda não lê o
+      # repositório novo do Qt 6.11+, e o Take usa a API de callback do QAudioSink, do 6.11).
+      QT_VERSION: '6.12.0'
+      # A mesma versão do OBS usada no macOS (tools/fetch-libobs.sh).
+      OBS_VERSION: '33.0.1'
+      VCPKG_PACKAGES: 'openssl:x64-windows zlib:x64-windows'
+      SCCACHE_GHA_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ambiente do MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Cache do Qt
+        id: qt-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/Qt
+          key: qt-${{ env.QT_VERSION }}-msvc2022_64-${{ hashFiles('tools/install-qt-windows.ps1') }}
+
+      - name: Qt
+        shell: pwsh
+        run: tools/install-qt-windows.ps1 -Version $env:QT_VERSION -OutDir "${{ runner.temp }}/Qt"
+
+      - name: Guardar o cache do Qt
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/Qt
+          key: ${{ steps.qt-cache.outputs.cache-primary-key }}
+
+      # restore/save separados: o cache fica guardado mesmo quando um passo seguinte falha.
+      - name: Cache do vcpkg (OpenSSL e zlib)
+        id: vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-cache
+          key: vcpkg-${{ runner.os }}-${{ env.VCPKG_PACKAGES }}-v1
+
+      - name: OpenSSL e zlib
+        shell: pwsh
+        run: |
+          $cache = "${{ runner.temp }}/vcpkg-cache"
+          New-Item -ItemType Directory -Force $cache | Out-Null
+          $env:VCPKG_BINARY_SOURCES = "clear;files,$cache,readwrite"
+          & "$env:VCPKG_INSTALLATION_ROOT/vcpkg" install $env:VCPKG_PACKAGES.Split(' ')
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "TAKE_VCPKG_PREFIX=$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows" | Out-File $env:GITHUB_ENV -Append
+
+      - name: Guardar o cache do vcpkg
+        if: steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-cache
+          key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
+
+      - name: Cache da libobs (zip do OBS e cabeçalhos)
+        id: obs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            external/obs-windows
+            external/obs-studio-src
+          key: obs-windows-${{ env.OBS_VERSION }}-${{ hashFiles('tools/fetch-libobs-windows.ps1') }}
+
+      - name: libobs (binários oficiais do OBS e cabeçalhos)
+        shell: pwsh
+        run: tools/fetch-libobs-windows.ps1 -Version $env:OBS_VERSION
+
+      - name: Guardar o cache da libobs
+        if: steps.obs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            external/obs-windows
+            external/obs-studio-src
+          key: ${{ steps.obs-cache.outputs.cache-primary-key }}
+
+      - name: sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      # Um build só, com a libobs e com os testes: os testes linkam só no takeui (o mesmo com ou
+      # sem a libobs), e os testes com a libobs de verdade são só do macOS (tests/CMakeLists.txt).
+      # A pasta build/tests vem dos primeiros runs: mudar o caminho perde o cache do sccache.
+      - name: Configurar
+        shell: pwsh
+        run: >
+          cmake -S . -B build/tests -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR;$env:TAKE_VCPKG_PREFIX"
+          -DOPENSSL_ROOT_DIR="$env:TAKE_VCPKG_PREFIX"
+          -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+          -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF
+
+      # A ferramenta de empacotar plugins roda durante o build: o Qt e o OpenSSL no PATH.
+      - name: Compilar
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
+          cmake --build build/tests -- -k 0
+
+      - name: Testes
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
+          # Dois por vez e uma segunda chance: o runner tem 4 núcleos lentos, e os testes com
+          # prazo (rede local, processos de plugin) estouram quando muitos rodam juntos.
+          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2 --repeat until-pass:2
+          if ($LASTEXITCODE) {
+            # De novo, só os que falharam, gravando o resultado do QtTest num arquivo (a saída
+            # deles no pipe do ctest se perde no Windows).
+            $failed = Get-Content build/tests/Testing/Temporary/LastTestsFailed.log | ForEach-Object { ($_ -split ':', 2)[1] }
+            foreach ($name in $failed) {
+              $exe = Get-ChildItem -Recurse -Filter "$name.exe" build/tests | Select-Object -First 1
+              $out = Join-Path $env:RUNNER_TEMP "$name.txt"
+              $env:QT_QPA_PLATFORM = 'offscreen'; $env:TAKE_NO_DEVICES = '1'
+              Push-Location $exe.DirectoryName
+              & $exe.FullName -o "$out,txt" | Out-Null
+              Write-Host "===== $name (código $LASTEXITCODE)"
+              Pop-Location
+              # Só as falhas (com as linhas de local e valores) e o resumo; os logs QINFO ficam de fora.
+              if (Test-Path $out) {
+                Select-String -Path $out -Pattern '^(FAIL!|XPASS|QFATAL|Totals)' -Context 0,4 | Select-Object -First 40 | Out-Host
+              }
+            }
+            exit 1
+          }
+
+      - name: Montar Take-Windows-x64.zip
+        shell: pwsh
+        run: tools/package-windows.ps1 -BuildDir build/tests -QtDir $env:QT_ROOT_DIR -VcpkgPrefix $env:TAKE_VCPKG_PREFIX -OutDir dist
+
+      - name: Teste de fumaça do pacote
+        shell: pwsh
+        run: tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip -WorkDir smoke -QtDir $env:QT_ROOT_DIR
+
+      - name: Capturas do teste de fumaça
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Take-Windows-smoke
+          path: |
+            smoke/*.png
+            smoke/*.log
+          if-no-files-found: ignore
+
+      - name: Guardar o pacote
+        uses: actions/upload-artifact@v4
+        with:
+          name: Take-Windows-x64
+          path: dist/Take-Windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  macos:
+    name: macOS arm64 (DMG)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.ref, 'refs/tags/') ||
+      contains(github.event.head_commit.message, '[mac]')
+    runs-on: macos-26
+    timeout-minutes: 180
+    env:
+      QT_VERSION: 6.12.0
+      OBS_VERSION: 33.0.1
+      DMG_NAME: Take-macOS-arm64.dmg
+      LC_ALL: en_US.UTF-8
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 1500M
+      CCACHE_COMPRESS: 'true'
+      CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+      # Testes que rodam aqui: regras centrais e avisos de terceiros dentro do .app. Precisa bater
+      # com os alvos do passo "Compilar". tst_obscaptures fica de fora: a máquina virtual do runner
+      # não tem o codificador de vídeo do hardware e a gravação da libobs falha ali (passa num Mac
+      # de verdade); a libobs carregando do pacote é conferida pelo smoke test. A suíte inteira
+      # roda nos jobs linux e windows.
+      MAC_TESTS: >-
+        ^(tst_switchercontroller|tst_overlaycontroller|tst_outputcontroller|tst_inputscontroller|tst_thirdpartynotices|tst_languagecontroller|bundle_has_third_party_notices|third_party_notices_script)$
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Qt ${{ env.QT_VERSION }}
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: mac
+          target: desktop
+          arch: clang_64
+          modules: qtpdf qthttpserver qtwebsockets qtnetworkauth qtmultimedia qtremoteobjects qtimageformats qtshadertools qttasktree
+          cache: true
+
+      - name: Ferramentas (SIMDe, ccache, Ninja)
+        run: brew install simde ccache ninja
+
+      - name: Cache do OBS ${{ env.OBS_VERSION }}
+        uses: actions/cache@v6
+        with:
+          path: |
+            external/downloads/obs-studio-${{ env.OBS_VERSION }}-macos-apple.dmg
+            external/obs-studio-src
+          key: obs-macos-${{ env.OBS_VERSION }}-${{ hashFiles('tools/fetch-libobs.sh') }}
+
+      - name: libobs (OBS.app e cabeçalhos)
+        run: tools/fetch-libobs.sh "$OBS_VERSION"
+
+      - name: Cache da OpenSSL
+        id: openssl-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: external/openssl
+          key: openssl-macos-${{ hashFiles('tools/build-openssl-macos.sh') }}
+
+      - name: OpenSSL estática
+        if: steps.openssl-cache.outputs.cache-hit != 'true'
+        run: tools/build-openssl-macos.sh
+
+      - name: Guardar a OpenSSL
+        if: steps.openssl-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: external/openssl
+          key: ${{ steps.openssl-cache.outputs.cache-primary-key }}
+
+      - name: Cache do ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache
+          key: ccache-macos-release-${{ github.sha }}
+          restore-keys: ccache-macos-release-
+
+      - name: Configurar (preset macos-release)
+        run: |
+          cmake --preset macos-release \
+            -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_OBJCXX_COMPILER_LAUNCHER=ccache
+
+      - name: Compilar (Take.app e os testes do macOS)
+        id: build
+        run: |
+          ccache --zero-stats
+          cmake --build --preset macos-release --target take \
+            tst_switchercontroller tst_overlaycontroller tst_outputcontroller tst_inputscontroller \
+            tst_thirdpartynotices tst_languagecontroller
+          ccache --show-stats
+
+      # Guardado mesmo se um passo seguinte falhar: o próximo run não recompila tudo.
+      - name: Guardar o ccache
+        if: always() && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v6
+        with:
+          path: .ccache
+          key: ccache-macos-release-${{ github.sha }}
+
+      - name: Testes (subconjunto)
+        run: ctest --preset macos-release -R "$MAC_TESTS" --timeout 300
+
+      - name: Empacotar (macdeployqt, assinatura ad-hoc, DMG)
+        run: tools/package-macos.sh build/macos-release/Take.app "dist/$DMG_NAME"
+
+      - name: Smoke test (abrir o Take.app do DMG)
+        run: tools/smoke-macos.sh "dist/$DMG_NAME" smoke
+
+      - name: Enviar o DMG
+        uses: actions/upload-artifact@v7
+        with:
+          name: Take-macOS-arm64
+          path: dist/${{ env.DMG_NAME }}
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Enviar as capturas do smoke test
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Take-macOS-smoke
+          path: smoke/
+          retention-days: 30
+          if-no-files-found: ignore
