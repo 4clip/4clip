@@ -1,9 +1,8 @@
 #include "ObsGpuProfiler.h"
 
-#include <QtGlobal>
+#include "ObsGpuQueries.h"
 
-#define GL_SILENCE_DEPRECATION
-#include <OpenGL/gl3.h>
+#include <QtGlobal>
 
 namespace take {
 
@@ -40,9 +39,9 @@ ObsGpuProfiler::~ObsGpuProfiler()
     m_start = nullptr;
     m_end = nullptr;
     obs_enter_graphics();
-    for (GLuint &query : m_queries) {
+    for (const unsigned query : m_queries) {
         if (query != 0)
-            glDeleteQueries(1, &query);
+            ObsGpuQueries::destroy(query);
     }
     obs_leave_graphics();
 }
@@ -101,18 +100,21 @@ void ObsGpuProfiler::renderMarker(void *data, gs_effect_t *effect)
         marker->owner->endFrame();
 }
 
-// Na thread de vídeo, com o contexto OpenGL da libobs. A consulta deste espaço foi posta
-// Pending quadros atrás; se ainda não terminou, é descartada em vez de esperar.
+// Na thread de vídeo, com o contexto gráfico da libobs. A consulta deste espaço foi posta
+// Pending quadros atrás; se ainda não terminou, é descartada em vez de esperar. Sem consultas de
+// tempo no módulo gráfico (ObsGpuQueries::create devolve 0), não mede nada.
 void ObsGpuProfiler::beginFrame()
 {
     m_slot = (m_slot + 1) % Pending;
     const auto slot = size_t(m_slot);
     if (m_queries.at(slot) == 0)
-        glGenQueries(1, &m_queries.at(slot));
+        m_queries.at(slot) = ObsGpuQueries::create();
     else if (m_used.at(slot))
         collect(m_queries.at(slot));
     m_used.at(slot) = false;
-    glBeginQuery(GL_TIME_ELAPSED, m_queries.at(slot));
+    if (m_queries.at(slot) == 0)
+        return;
+    ObsGpuQueries::begin(m_queries.at(slot));
     m_open = true;
 }
 
@@ -120,19 +122,14 @@ void ObsGpuProfiler::endFrame()
 {
     if (!m_open)
         return;
-    glEndQuery(GL_TIME_ELAPSED);
+    ObsGpuQueries::end();
     m_open = false;
     m_used.at(size_t(m_slot)) = true;
 }
 
 void ObsGpuProfiler::collect(unsigned query)
 {
-    GLint available = 0;
-    glGetQueryObjectiv(query, GL_QUERY_RESULT_AVAILABLE, &available);
-    if (!available)
-        return;
-    GLuint64 ns = 0;
-    glGetQueryObjectui64v(query, GL_QUERY_RESULT, &ns);
+    const quint64 ns = ObsGpuQueries::elapsedNs(query);
     if (ns == 0)
         return;
     const std::lock_guard lock(m_mutex);

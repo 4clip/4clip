@@ -1257,10 +1257,12 @@ if(TAKE_WITH_LIBOBS)
 
     # O que muda por sistema (src/obs/ObsPlatform.h, PlatformDevices.h): uma implementação cada.
     if(WIN32)
-        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp)
+        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp
+                                      src/obs/ObsGpuQueriesNone.cpp)
         set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
     else()
-        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp)
+        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp
+                                      src/obs/ObsGpuQueriesGl.cpp)
         set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupport.mm)
     endif()
 
@@ -1360,6 +1362,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEngineParts.h
         src/obs/ObsFrameFit.h
         src/obs/ObsGpuProfiler.h
+        src/obs/ObsGpuQueries.h
         src/obs/ObsImageFilters.h
         src/obs/ObsInputAudioTap.h
         src/obs/ObsInputMeters.h
