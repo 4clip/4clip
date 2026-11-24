@@ -27,6 +27,8 @@ public:
     // Outra versão do mesmo plugin: a anterior para e a nova volta ativa se estava.
     void replace(const plugin::packages::InstalledPlugin &installed, const QString &problem);
     void remove(const QString &pluginId);
+    // O plugin já desativado: o processo que ainda sai termina agora (antes de apagar os arquivos).
+    void endProcesses(const QString &pluginId);
     bool contains(const QString &pluginId) const { return m_plugins.contains(pluginId); }
     ExternalPluginStatus *status(const QString &pluginId) const;
 

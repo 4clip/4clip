@@ -255,6 +255,10 @@ private slots:
         QUdpSocket local;
         QVERIFY(local.bind(QHostAddress::LocalHost, 0, QAbstractSocket::DontShareAddress));
         QCOMPARE(ListenerPortProbe::check(QStringLiteral("127.0.0.1"), local.localPort()), ListenerPortProbe::State::InUse);
+#ifdef Q_OS_WIN
+        QSKIP("No Windows um endereço só pode ser ocupado por cima de quem está em todas as interfaces "
+              "(o listener abre do mesmo jeito): a porta fica livre para ele");
+#endif
         auto everywhere = occupyPort();
         QVERIFY(everywhere);
         QCOMPARE(ListenerPortProbe::check(QStringLiteral("127.0.0.1"), everywhere->localPort()),

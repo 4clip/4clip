@@ -128,6 +128,9 @@ private slots:
 
     void linkLeavingTheFolderIsRefused()
     {
+#ifdef Q_OS_WIN
+        QSKIP("No Windows o QFile::link cria um atalho .lnk (arquivo comum), não um link simbólico");
+#endif
         QTemporaryDir package;
         QTemporaryDir outside;
         write(package, QStringLiteral("qml/Config.qml"), "import QtQuick\nItem {}\n");
@@ -141,6 +144,9 @@ private slots:
     // Link de pasta (com um qmldir do outro lado): o iterador não o segue, mas ele é recusado.
     void linkToAFolderBlocksThePackage()
     {
+#ifdef Q_OS_WIN
+        QSKIP("No Windows o QFile::link cria um atalho .lnk (arquivo comum), não um link simbólico");
+#endif
         QTemporaryDir package;
         QTemporaryDir outside;
         write(package, QStringLiteral("qml/Config.qml"), "import QtQuick\nimport \"x\"\nItem {}\n");

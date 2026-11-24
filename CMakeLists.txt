@@ -1257,13 +1257,16 @@ if(TAKE_WITH_LIBOBS)
 
     # O que muda por sistema (src/obs/ObsPlatform.h, PlatformDevices.h): uma implementação cada.
     if(WIN32)
-        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp)
+        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp
+                                      src/obs/ObsGpuQueriesNone.cpp)
         set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
     elseif(APPLE)
-        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp)
+        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp
+                                      src/obs/ObsGpuQueriesGl.cpp)
         set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupport.mm)
     else()
-        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformLinux.cpp src/obs/LinuxDevices.cpp)
+        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformLinux.cpp src/obs/LinuxDevices.cpp
+                                      src/obs/ObsGpuQueriesGl.cpp)
         set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
     endif()
 
@@ -1364,6 +1367,7 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsEngineParts.h
         src/obs/ObsFrameFit.h
         src/obs/ObsGpuProfiler.h
+        src/obs/ObsGpuQueries.h
         src/obs/ObsImageFilters.h
         src/obs/ObsInputAudioTap.h
         src/obs/ObsInputMeters.h
@@ -1419,7 +1423,7 @@ if(TAKE_WITH_LIBOBS)
     if(APPLE)
         target_link_libraries(takeobs PRIVATE "-framework AVFoundation" "-framework AppKit" "-framework CoreGraphics" "-framework Foundation")
     elseif(UNIX)
-        # Consultas de tempo da placa (ObsGpuProfiler) no contexto OpenGL da libobs.
+        # Consultas de tempo da placa (ObsGpuQueriesGl.cpp) no contexto OpenGL da libobs.
         find_package(OpenGL REQUIRED COMPONENTS OpenGL)
         target_link_libraries(takeobs PRIVATE OpenGL::OpenGL)
     endif()

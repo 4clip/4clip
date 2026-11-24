@@ -7,6 +7,8 @@
 #include <QPointer>
 #include <QTemporaryFile>
 
+#include <memory>
+
 class QNetworkAccessManager;
 
 namespace take::store {
@@ -43,7 +45,9 @@ private:
     QString verify() const;
 
     StoreRelease m_release;
-    QTemporaryFile m_file;
+    // Ponteiro para fechar de verdade ao terminar: o close() do QTemporaryFile mantém o arquivo
+    // aberto, e no Windows um arquivo aberto não pode ser apagado por quem o recebe.
+    std::unique_ptr<QTemporaryFile> m_file;
     QCryptographicHash m_hash{QCryptographicHash::Sha256};
     qint64 m_received = 0;
     StoreReply *m_reply = nullptr;

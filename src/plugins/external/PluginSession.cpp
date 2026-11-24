@@ -67,6 +67,12 @@ void PluginSession::stop()
     m_killTimer.start(isReady() ? m_timing.stopGraceMs : 0);
 }
 
+void PluginSession::stopNow()
+{
+    m_stopRequested = true;
+    m_process->terminate();
+}
+
 void PluginSession::detachHost()
 {
     m_host = nullptr;

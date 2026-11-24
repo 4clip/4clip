@@ -49,6 +49,9 @@ private:
 private slots:
     void generatesKeysOnce()
     {
+#ifdef Q_OS_WIN
+        QSKIP("O Windows não tem as permissões de grupo e outros do POSIX: a chave fica protegida pela pasta do usuário");
+#endif
         const QString prefix = m_dir.filePath(QStringLiteral("unica"));
         QCOMPARE(run({QStringLiteral("--genkey"), prefix}), 0);
         const QString privateKey = prefix + QStringLiteral(".key");

@@ -192,7 +192,7 @@ void PluginStoreController::finishDownload(const QString &pluginId, const QStrin
     const QString error = installDownloaded(pluginId, filePath);
     m_downloading.remove(pluginId);
     if (filePath != m_awaitingFile)
-        QFile::remove(filePath);
+        removeDownloaded(filePath);
     if (!error.isEmpty())
         fail(error);
 }
@@ -238,8 +238,15 @@ void PluginStoreController::cancelAll()
 void PluginStoreController::forgetAwaitingFile()
 {
     if (!m_awaitingFile.isEmpty())
-        QFile::remove(m_awaitingFile);
+        removeDownloaded(m_awaitingFile);
     m_awaitingFile.clear();
+}
+
+void PluginStoreController::removeDownloaded(const QString &filePath)
+{
+    QFile file(filePath);
+    if (!file.remove())
+        qCWarning(lcPlugins) << "Pacote baixado não foi apagado:" << filePath << file.errorString();
 }
 
 void PluginStoreController::downloadFailed(const QString &pluginId, const QString &reason)

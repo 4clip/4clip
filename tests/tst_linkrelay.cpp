@@ -1,12 +1,17 @@
 #include "LinkRelay.h"
 #include "UrlSchemeRegistration.h"
 
+#include <QDeadlineTimer>
 #include <QLocalSocket>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QUuid>
+
+#include <chrono>
+#include <functional>
+#include <future>
 
 using namespace take;
 
@@ -20,15 +25,39 @@ private:
     QString name;
 
     static constexpr int WaitMs = 2000;
+    static constexpr int PollMs = 10;
 
+    // Manda de outra thread, como faria o outro processo, com o laço de eventos desta rodando:
+    // no Windows o pipe do QLocalServer não tem buffer, e a escrita só termina quando o servidor
+    // (nesta thread) lê. Mandando daqui mesmo, as duas pontas se esperariam até o prazo.
+    static bool fromAnotherThread(const std::function<bool()> &send)
+    {
+        std::future<bool> sent = std::async(std::launch::async, send);
+        QDeadlineTimer deadline(WaitMs * 2);
+        while (sent.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready && !deadline.hasExpired())
+            QTest::qWait(PollMs);
+        return sent.get();
+    }
+
+    bool send(const QUrl &link) const
+    {
+        return fromAnotherThread([name = name, link] { return LinkRelay::send(name, link); });
+    }
+
+    // Bytes quaisquer no canal. Não confere se a escrita terminou: o relay pode derrubar a
+    // conexão no meio (mensagem grande demais), e o que importa é o que ele faz com elas.
     void sendRaw(const QByteArray &bytes) const
     {
-        QLocalSocket socket;
-        socket.connectToServer(name, QIODevice::WriteOnly);
-        QVERIFY(socket.waitForConnected(WaitMs));
-        socket.write(bytes);
-        QVERIFY(socket.waitForBytesWritten(WaitMs));
-        socket.disconnectFromServer();
+        fromAnotherThread([name = name, bytes] {
+            QLocalSocket socket;
+            socket.connectToServer(name, QIODevice::ReadWrite); // como LinkRelay::send
+            if (!socket.waitForConnected(WaitMs))
+                return false;
+            socket.write(bytes);
+            const bool written = socket.bytesToWrite() == 0 || socket.waitForBytesWritten(WaitMs);
+            socket.disconnectFromServer();
+            return written;
+        });
     }
 
 private slots:
@@ -56,9 +85,9 @@ private slots:
         QSignalSpy received(&relay, &LinkRelay::received);
         const QUrl link(QStringLiteral("take://open?preset=Ora%C3%A7%C3%A3o%20de%20quarta"));
 
-        QVERIFY(LinkRelay::send(name, link));
+        QVERIFY(send(link));
 
-        QVERIFY(received.wait(WaitMs));
+        QVERIFY(received.count() == 1 || received.wait(WaitMs));
         QCOMPARE(received.first().first().toUrl(), link);
     }
 
@@ -95,9 +124,9 @@ private slots:
 
         sendRaw(bytes);
         // Um link bom logo depois: o primeiro pedido não chegou e o canal continua de pé.
-        QVERIFY(LinkRelay::send(name, QUrl(QStringLiteral("take://open?preset=depois"))));
+        QVERIFY(send(QUrl(QStringLiteral("take://open?preset=depois"))));
 
-        QVERIFY(received.wait(WaitMs));
+        QVERIFY(received.count() == 1 || received.wait(WaitMs));
         QCOMPARE(received.count(), 1);
         QCOMPARE(received.first().first().toUrl(), QUrl(QStringLiteral("take://open?preset=depois")));
     }
@@ -111,9 +140,9 @@ private slots:
         QSignalSpy toFirst(&first, &LinkRelay::received);
         QSignalSpy toSecond(&second, &LinkRelay::received);
 
-        QVERIFY(LinkRelay::send(name, QUrl(QStringLiteral("take://open"))));
+        QVERIFY(send(QUrl(QStringLiteral("take://open"))));
 
-        QVERIFY(toFirst.wait(WaitMs));
+        QVERIFY(toFirst.count() == 1 || toFirst.wait(WaitMs));
         QCOMPARE(toSecond.count(), 0);
     }
 

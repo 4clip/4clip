@@ -158,8 +158,9 @@ QString relativeTo(const QString &file, const QString &folder)
 {
     if (file.isEmpty() || folder.isEmpty() || QDir::isRelativePath(file))
         return file;
+    // Os dois absolutos do mesmo jeito: no Windows "/p" vira "C:/p" (unidade da pasta atual).
     const QString base = QDir::cleanPath(QFileInfo(folder).absoluteFilePath()) + QLatin1Char('/');
-    const QString clean = QDir::cleanPath(file);
+    const QString clean = QDir::cleanPath(QFileInfo(file).absoluteFilePath());
     return clean.startsWith(base) ? clean.mid(base.size()) : file;
 }
 

@@ -52,7 +52,18 @@ void ExternalPlugin::deactivate()
     // Ela se apaga sozinha ao terminar; ao fechar o Take, a aplicação apaga a que restar.
     session->setParent(QCoreApplication::instance());
     session->detachHost();
+    m_leaving.removeAll(nullptr);
+    m_leaving.append(session);
     session->stop();
+}
+
+void ExternalPlugin::endLeavingProcesses()
+{
+    const QList<QPointer<PluginSession>> leaving = std::exchange(m_leaving, {});
+    for (const QPointer<PluginSession> &session : leaving) {
+        if (session)
+            session->stopNow();
+    }
 }
 
 void ExternalPlugin::inputsChanged()

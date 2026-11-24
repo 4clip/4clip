@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
+#include <QStandardPaths>
 #include <QtTest>
 
 #include <memory>
@@ -268,8 +269,8 @@ private slots:
         QCOMPARE(plugin.status()->restarts(), 0);
     }
 
-    // Trocar de versão ou desinstalar destrói o plugin logo depois de desligar: a sessão que está
-    // saindo continua viva (prazo de saída inteiro) e some sozinha quando o processo termina.
+    // Trocar de versão destrói o plugin logo depois de desligar: a sessão que está saindo
+    // continua viva (prazo de saída inteiro) e some sozinha quando o processo termina.
     void destroyingAfterDeactivateKeepsTheExitGrace()
     {
         auto plugin = std::make_unique<ExternalPlugin>(exemploSpec(), fastOptions());
@@ -284,16 +285,38 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<take::PluginSession *>().isEmpty(), WaitMs);
     }
 
+    // Desinstalar apaga os arquivos logo depois de desligar: o processo termina antes, sem o
+    // prazo de saída (no Windows o executável de um processo vivo não pode ser apagado).
+    void endingLeavingProcessesWaitsForTheExit()
+    {
+        ExternalPlugin plugin(exemploSpec(), fastOptions());
+        plugin.activate(*m_host);
+        waitRunning(plugin, *m_host, 1);
+        plugin.deactivate();
+        const QList<take::PluginSession *> leaving = qApp->findChildren<take::PluginSession *>();
+        QCOMPARE(leaving.size(), 1);
+        QSignalSpy ended(leaving.first(), &take::PluginSession::ended);
+        plugin.endLeavingProcesses();
+        QCOMPARE(ended.count(), 1); // já saiu, sem voltar ao laço de eventos
+        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<take::PluginSession *>().isEmpty(), WaitMs);
+    }
+
     // Um executável que nunca conecta (ou nunca chama hello) não fica "Iniciando" para sempre:
     // o prazo derruba, a RestartPolicy tenta de novo e, depois das quedas, para.
     void silentExecutableTimesOut()
     {
+#ifdef Q_OS_WIN
+        // O cmd.exe sem argumentos espera comandos na entrada e nunca fala com o Take.
+        const QString script = QStandardPaths::findExecutable(QStringLiteral("cmd"));
+        QVERIFY(!script.isEmpty());
+#else
         const QString script = m_host->storage.filePath(QStringLiteral("mudo.sh"));
         QFile file(script);
         QVERIFY(file.open(QIODevice::WriteOnly));
         file.write("#!/bin/sh\nexec sleep 30\n");
         file.close();
         QVERIFY(file.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+#endif
         take::ExternalPluginSpec spec = exemploSpec();
         spec.executable = script;
         spec.workingDirectory = m_host->storage.path();

@@ -1,0 +1,177 @@
+# Windows x64 (MSVC): compila o Take, roda os testes, monta Take-Windows-x64.zip com a libobs
+# dos binários oficiais do OBS Studio e faz um teste de fumaça do pacote. Ver docs/BUILD.md.
+#
+# Minutos do Actions são contados em dobro no Windows: um job e um build só, com cache do Qt, do
+# vcpkg, do OBS e do compilador (sccache), e push novo cancela o run anterior da mesma branch.
+name: Windows
+
+on:
+  push:
+    branches: [ci/windows]
+  workflow_dispatch:
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # A mesma versão do Homebrew no macOS (tools/install-qt-windows.ps1; o aqtinstall ainda não lê
+  # o repositório novo do Qt 6.11+, e o Take usa a API de callback do QAudioSink, do 6.11).
+  QT_VERSION: '6.12.0'
+  # A mesma versão do OBS usada no macOS (tools/fetch-libobs.sh).
+  OBS_VERSION: '33.0.1'
+  VCPKG_PACKAGES: 'openssl:x64-windows zlib:x64-windows'
+  SCCACHE_GHA_ENABLED: 'true'
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ambiente do MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Cache do Qt
+        id: qt-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/Qt
+          key: qt-${{ env.QT_VERSION }}-msvc2022_64-${{ hashFiles('tools/install-qt-windows.ps1') }}
+
+      - name: Qt
+        shell: pwsh
+        run: tools/install-qt-windows.ps1 -Version $env:QT_VERSION -OutDir "${{ runner.temp }}/Qt"
+
+      - name: Guardar o cache do Qt
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/Qt
+          key: ${{ steps.qt-cache.outputs.cache-primary-key }}
+
+      # restore/save separados: o cache fica guardado mesmo quando um passo seguinte falha.
+      - name: Cache do vcpkg (OpenSSL e zlib)
+        id: vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-cache
+          key: vcpkg-${{ runner.os }}-${{ env.VCPKG_PACKAGES }}-v1
+
+      - name: OpenSSL e zlib
+        shell: pwsh
+        run: |
+          $cache = "${{ runner.temp }}/vcpkg-cache"
+          New-Item -ItemType Directory -Force $cache | Out-Null
+          $env:VCPKG_BINARY_SOURCES = "clear;files,$cache,readwrite"
+          & "$env:VCPKG_INSTALLATION_ROOT/vcpkg" install $env:VCPKG_PACKAGES.Split(' ')
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "TAKE_VCPKG_PREFIX=$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows" | Out-File $env:GITHUB_ENV -Append
+
+      - name: Guardar o cache do vcpkg
+        if: steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-cache
+          key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
+
+      - name: Cache da libobs (zip do OBS e cabeçalhos)
+        id: obs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            external/obs-windows
+            external/obs-studio-src
+          key: obs-windows-${{ env.OBS_VERSION }}-${{ hashFiles('tools/fetch-libobs-windows.ps1') }}
+
+      - name: libobs (binários oficiais do OBS e cabeçalhos)
+        shell: pwsh
+        run: tools/fetch-libobs-windows.ps1 -Version $env:OBS_VERSION
+
+      - name: Guardar o cache da libobs
+        if: steps.obs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            external/obs-windows
+            external/obs-studio-src
+          key: ${{ steps.obs-cache.outputs.cache-primary-key }}
+
+      - name: sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      # Um build só, com a libobs e com os testes: os testes linkam só no takeui (o mesmo com ou
+      # sem a libobs), e os testes com a libobs de verdade são só do macOS (tests/CMakeLists.txt).
+      # A pasta build/tests vem dos primeiros runs: mudar o caminho perde o cache do sccache.
+      - name: Configurar
+        shell: pwsh
+        run: >
+          cmake -S . -B build/tests -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR;$env:TAKE_VCPKG_PREFIX"
+          -DOPENSSL_ROOT_DIR="$env:TAKE_VCPKG_PREFIX"
+          -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+          -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF
+
+      # A ferramenta de empacotar plugins roda durante o build: o Qt e o OpenSSL no PATH.
+      - name: Compilar
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
+          cmake --build build/tests -- -k 0
+
+      - name: Testes
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
+          # Dois por vez e uma segunda chance: o runner tem 4 núcleos lentos, e os testes com
+          # prazo (rede local, processos de plugin) estouram quando muitos rodam juntos.
+          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2 --repeat until-pass:2
+          if ($LASTEXITCODE) {
+            # De novo, só os que falharam, gravando o resultado do QtTest num arquivo (a saída
+            # deles no pipe do ctest se perde no Windows).
+            $failed = Get-Content build/tests/Testing/Temporary/LastTestsFailed.log | ForEach-Object { ($_ -split ':', 2)[1] }
+            foreach ($name in $failed) {
+              $exe = Get-ChildItem -Recurse -Filter "$name.exe" build/tests | Select-Object -First 1
+              $out = Join-Path $env:RUNNER_TEMP "$name.txt"
+              $env:QT_QPA_PLATFORM = 'offscreen'; $env:TAKE_NO_DEVICES = '1'
+              Push-Location $exe.DirectoryName
+              & $exe.FullName -o "$out,txt" | Out-Null
+              Write-Host "===== $name (código $LASTEXITCODE)"
+              Pop-Location
+              # Só as falhas (com as linhas de local e valores) e o resumo; os logs QINFO ficam de fora.
+              if (Test-Path $out) {
+                Select-String -Path $out -Pattern '^(FAIL!|XPASS|QFATAL|Totals)' -Context 0,4 | Select-Object -First 40 | Out-Host
+              }
+            }
+            exit 1
+          }
+
+      - name: Montar Take-Windows-x64.zip
+        shell: pwsh
+        run: tools/package-windows.ps1 -BuildDir build/tests -QtDir $env:QT_ROOT_DIR -VcpkgPrefix $env:TAKE_VCPKG_PREFIX -OutDir dist
+
+      - name: Teste de fumaça do pacote
+        shell: pwsh
+        run: tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip -WorkDir smoke -QtDir $env:QT_ROOT_DIR
+
+      - name: Capturas do teste de fumaça
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Take-Windows-smoke
+          path: |
+            smoke/*.png
+            smoke/*.log
+          if-no-files-found: ignore
+
+      - name: Guardar o pacote
+        uses: actions/upload-artifact@v4
+        with:
+          name: Take-Windows-x64
+          path: dist/Take-Windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0

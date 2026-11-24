@@ -2180,7 +2180,10 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
 Detalhes em [BUILD.md](BUILD.md). O empacotamento não muda as camadas: só build, scripts em
 `tools/` e workflows em `.github/workflows/`.
 
-- **macOS (Apple Silicon):** `.github/workflows/build-macos.yml` gera `Take-macOS-arm64.dmg`
+- **GitHub Actions:** `.github/workflows/build.yml` tem um job por sistema (`linux` e `windows`
+  sempre; `macos` só no "Run workflow", em tag e em commit com `[mac]`) e também é chamado pelo
+  `.github/workflows/release.yml` (tag `v*`), que publica a release com os três pacotes.
+- **macOS (Apple Silicon):** o job `macos` gera `Take-macOS-arm64.dmg`
   com o preset `macos-release` (Release, libobs e fonte de navegador do OBS.app oficial, Qt
   6.12.0 do instalador oficial, OpenSSL 3.5 estática de `tools/build-openssl-macos.sh`).
   `tools/package-macos.sh` faz macdeployqt, tira os rpaths absolutos, assina ad-hoc e cria o
@@ -2204,16 +2207,21 @@ pacote e como a libobs desenha nas janelas do Qt.
 - `ObsPlatform.h`: pastas da libobs no pacote, módulo gráfico, arquivos de um plugin e as
   configurações de captura de tela e de resolução da câmera. Uma implementação por sistema
   (`ObsPlatformMac.cpp`, `ObsPlatformLinux.cpp`, `ObsPlatformWindows.cpp`), escolhida no
-  `CMakeLists.txt`.
-- `PlatformDevices.h`: câmeras e telas. `MacDevices.cpp` (AVFoundation) e `LinuxDevices.cpp`,
-  que lê as listas dos próprios plugins (`v4l2_input` "device_id", `xshm_input_v2` "screen").
+  `CMakeLists.txt`. No Windows, a pasta de dados que a libobs não acha sozinha (`data/libobs`).
+- `PlatformDevices.h`: câmeras e telas. `MacDevices.cpp` (AVFoundation e CoreGraphics);
+  `LinuxDevices.cpp` e `WindowsDevices.cpp` leem as listas dos próprios plugins por
+  `obs_get_source_properties`, sem criar fonte (`v4l2_input` "device_id", `xshm_input_v2`
+  "screen"; `video_device_id` do win-dshow, `monitor_id` do win-capture).
+- `ObsGpuQueries.h`: consultas de tempo da GPU do medidor (`ObsGpuProfiler`).
+  `ObsGpuQueriesGl.cpp` no OpenGL (macOS e Linux); `ObsGpuQueriesNone.cpp` no Direct3D 11 do
+  Windows, onde o medidor não mede.
 - `ObsWindowSystem`: o que a libobs precisa do sistema de janelas. No Linux ela desenha por EGL no
   X11 e recebe a conexão do Qt com o servidor X (`obs_set_nix_platform_display`) antes de iniciar;
   sem pedido do usuário em `QT_QPA_PLATFORM`, o Take abre no xcb (no Wayland, pelo XWayland).
 
 ### Linux (x86_64)
 
-- **Workflow:** `.github/workflows/build-linux.yml` (Ubuntu 22.04, GCC 12, Qt 6.12.0 pelo
+- **Workflow:** job `linux` do `build.yml` (Ubuntu 22.04, GCC 12, Qt 6.12.0 pelo
   aqtinstall) compila com a libobs, roda o ctest, compila também sem a libobs, monta
   `Take-Linux-x86_64.AppImage` e faz o teste de fumaça.
 - **libobs:** `tools/fetch-libobs-linux.sh` compila do código a mesma versão do macOS (lida do
@@ -2238,6 +2246,19 @@ pacote e como a libobs desenha nas janelas do Qt.
   `THIRD-PARTY-NOTICES.txt` montado no build (o AppImage leva os textos de
   `resources/licenses` em `usr/share/doc/take`).
 
+### Windows (x64)
+
+- **Workflow:** job `windows` do `build.yml` (MSVC, Qt 6.12.0 do repositório oficial por
+  `tools/install-qt-windows.ps1`, OpenSSL e zlib do vcpkg, sccache): um build só, com a libobs e
+  os testes, `Take-Windows-x64.zip` (`tools/package-windows.ps1`) e teste de fumaça do zip
+  (`tools/smoke-windows.ps1`, motor simulado e libobs, com captura).
+- **libobs:** binários oficiais do OBS Studio na mesma versão do macOS
+  (`tools/fetch-libobs-windows.ps1`, que gera a import library `obs.lib`). `cmake/Libobs.cmake`
+  tem o ramo Windows (`take_find_libobs_windows`) e copia a libobs para junto do `Take.exe` por
+  `cmake/bundle-obs-windows.cmake`. Os avisos de terceiros vão ao lado do `Take.exe`.
+- **Ainda não no Windows:** fonte de navegador, lista de resoluções da câmera e os testes com a
+  libobs de verdade (`tst_obs*`).
+
 ## Licença
 
 A libobs é GPL v2. Como o Take vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.
@@ -2258,8 +2279,10 @@ Terceiros que o Take.app leva com a fonte de navegador (`TAKE_WITH_BROWSER`):
 
 ### Avisos de terceiros no pacote
 
-O build monta `Contents/Resources/THIRD-PARTY-NOTICES.txt` no Take.app (só macOS por enquanto;
-`cmake/ThirdPartyNotices.cmake` chama `cmake/make-third-party-notices.sh`). Nada é baixado:
+O build monta `Contents/Resources/THIRD-PARTY-NOTICES.txt` no Take.app (no Windows, ao lado do
+`Take.exe`, com uma seção a mais sobre o runtime do Visual C++ acrescentada por
+`tools/package-windows.ps1`; `cmake/ThirdPartyNotices.cmake` chama
+`cmake/make-third-party-notices.sh`). Nada é baixado:
 
 - **Textos fixos versionados** em `resources/licenses/`, copiados dos arquivos que já estavam na
   máquina: GPL v2 (`COPYING` do obs-studio), GPL v3, LGPL v3 e LGPL v2.1 (do FFmpeg do

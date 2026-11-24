@@ -4,19 +4,42 @@ Como o Take vira um instalador. O dia a dia de desenvolvimento (presets `macos` 
 está no `CLAUDE.md`; aqui fica o que vai para quem baixa o app.
 
 Nomes fixos dos arquivos (o site aponta para eles nas releases do repositório público
-`take-app/take-app.github.io`, pelo link
-`https://github.com/take-app/take-app.github.io/releases/latest/download/<nome>`):
+`airo-app/airo-app.github.io`, pelo link
+`https://github.com/airo-app/airo-app.github.io/releases/latest/download/<nome>`):
 
 | Sistema | Arquivo |
 |---|---|
 | macOS (Apple Silicon) | `Take-macOS-arm64.dmg` |
+| Windows (x64) | `Take-Windows-x64.zip` (pasta com `Take.exe`) |
 | Linux (x86_64) | `Take-Linux-x86_64.AppImage` |
+
+## GitHub Actions
+
+Dois workflows, e um job por sistema:
+
+- `.github/workflows/build.yml`: push na `main`, pull request e "Run workflow"
+  (`workflow_dispatch`). Os jobs `linux` e `windows` rodam sempre; o `macos` (minuto 10x mais
+  caro) só no "Run workflow", em tag e em commit com `[mac]` na mensagem. Cada job compila, roda
+  os testes, monta o pacote, faz o teste de fumaça e guarda o pacote como artifact
+  (`Take-macOS-arm64`, `Take-Windows-x64`, `Take-Linux-x86_64`), com as capturas e os logs do
+  teste de fumaça ao lado (`Take-<sistema>-smoke`). Push novo cancela o run anterior da mesma
+  ref (`concurrency`); Qt, libobs, OpenSSL/vcpkg e o cache do compilador ficam em cache.
+- `.github/workflows/release.yml`: tag `v*` (`git tag v0.1.0 && git push origin v0.1.0`). Chama o
+  `build.yml` (`workflow_call`, os três sistemas) e cria a release da tag no repositório privado
+  com os três arquivos. Se existir o secret `PUBLIC_RELEASES_TOKEN` (token com permissão de
+  escrita só em `airo-app/airo-app.github.io`, criado à mão por quem administra a organização),
+  cria a mesma release no repositório público, que é de onde o site baixa; sem ele, o job
+  termina com um aviso e a cópia para o público é feita à mão:
+
+  ```bash
+  gh release download v0.1.0 --repo airo-app/airo --dir dist
+  gh release create v0.1.0 dist/* --repo airo-app/airo-app.github.io --title "Take 0.1.0" --notes "..."
+  ```
 
 ## macOS (Apple Silicon)
 
-Workflow: `.github/workflows/build-macos.yml` (runner `macos-26`, arm64). Roda em push na
-branch `ci/macos` e por `workflow_dispatch`. O DMG sai como artifact `Take-macOS-arm64`; as
-capturas e os logs do smoke test, como artifact `smoke-macos`.
+Job `macos` do `.github/workflows/build.yml` (runner `macos-26`, arm64). O DMG sai como artifact
+`Take-macOS-arm64`; as capturas e os logs do smoke test, como artifact `Take-macOS-smoke`.
 
 ### O que o pacote leva
 
@@ -80,7 +103,8 @@ test.
 
 ### Custos e caches
 
-- `concurrency` com `cancel-in-progress`: um push novo cancela o run anterior da mesma branch.
+- O job só roda quando pedido (veja "GitHub Actions" acima); `concurrency` com
+  `cancel-in-progress`: um push novo cancela o run anterior da mesma ref.
 - Caches: Qt (`install-qt-action`, `cache: true`), DMG do OBS e cabeçalhos da libobs, OpenSSL
   compilada, e o `ccache` (guardado mesmo quando um passo depois do build falha).
 
@@ -94,8 +118,8 @@ O app é assinado só ad-hoc, sem Developer ID e sem notarização: `spctl -a -v
 ## Linux (x86_64, AppImage)
 
 O pacote é `Take-Linux-x86_64.AppImage`, montado no Ubuntu 22.04: roda no 22.04, no 24.04 e nos
-derivados (Mint, Pop!_OS, Zorin), sem instalar nada. O CI está em
-`.github/workflows/build-linux.yml` (push na branch `ci/linux` ou "Run workflow").
+derivados (Mint, Pop!_OS, Zorin), sem instalar nada. O CI é o job `linux` do
+`.github/workflows/build.yml`.
 
 ### Na máquina (Ubuntu 22.04 ou mais novo)
 
@@ -158,3 +182,74 @@ o Avahi (anúncio na rede local) entra se `libavahi-client-dev` estiver instalad
 - Câmeras V4L2 sem a lista de resoluções: ficam na resolução que o aparelho escolhe.
 - Sem MIDI e sem chaveiro do sistema: tokens e chaves guardados só valem enquanto o Take está
   aberto (`MemorySecretStore`).
+
+## Windows x64 (MSVC)
+
+O pacote é montado pelo job `windows` do `.github/workflows/build.yml`. O job:
+
+1. instala o Qt do repositório oficial (`tools/install-qt-windows.ps1`, `msvc2022_64`, a mesma
+   versão do Homebrew no macOS), o OpenSSL e o zlib (vcpkg) e a libobs
+   (`tools/fetch-libobs-windows.ps1`), todos com cache, e o sccache;
+2. compila uma vez só, com a libobs e com os testes (`TAKE_WITH_LIBOBS=ON`,
+   `TAKE_WITH_BROWSER=OFF`, `TAKE_BUILD_TESTS=ON`), e roda o `ctest` (dois por vez, com uma
+   segunda chance; os testes que só valem no macOS pulam com o motivo no próprio teste);
+3. monta `Take-Windows-x64.zip` (`tools/package-windows.ps1`);
+4. abre o pacote descompactado (`tools/smoke-windows.ps1`, com `QT_QPA_PLATFORM=offscreen` e
+   `TAKE_SCREENSHOT`): uma vez com o motor simulado e uma com a libobs, que precisa dizer no log
+   que iniciou. As capturas e os logs vão no artifact `Take-Windows-smoke`; o zip, no artifact
+   `Take-Windows-x64`.
+
+### Na própria máquina
+
+Precisa do Visual Studio 2022 (C++), do CMake, do Ninja, do Git (o `sh` dele monta os avisos de
+terceiros), do Qt 6.8 ou mais novo para MSVC com os módulos Pdf, Multimedia, WebSockets,
+HttpServer, NetworkAuth, RemoteObjects e ShaderTools, e do vcpkg. No "x64 Native Tools Command
+Prompt", com o PowerShell 7:
+
+```powershell
+vcpkg install openssl:x64-windows zlib:x64-windows
+pwsh tools/fetch-libobs-windows.ps1            # external/obs-windows e external/obs-studio-src
+cmake -S . -B build/windows-obs -G Ninja -DCMAKE_BUILD_TYPE=Release `
+    -DCMAKE_PREFIX_PATH="C:/Qt/6.10.3/msvc2022_64;C:/vcpkg/installed/x64-windows" `
+    -DOPENSSL_ROOT_DIR=C:/vcpkg/installed/x64-windows `
+    -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF -DTAKE_BUILD_TESTS=OFF
+cmake --build build/windows-obs --target take
+pwsh tools/package-windows.ps1 -BuildDir build/windows-obs -QtDir C:/Qt/6.10.3/msvc2022_64 `
+    -VcpkgPrefix C:/vcpkg/installed/x64-windows
+```
+
+Os testes: o mesmo configure com `-DTAKE_BUILD_TESTS=ON`, depois `ctest`, com `bin/` do Qt e do
+vcpkg no `PATH`. O teste de fumaça: `pwsh tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip
+-WorkDir smoke -QtDir <kit do Qt>` (o plugin `offscreen` vem do kit; o pacote só leva o `windows`).
+
+### A libobs no Windows
+
+- Binários oficiais do OBS Studio na mesma versão do macOS (33.0.1), do zip
+  `OBS-Studio-<versão>-Windows-x64.zip` das releases do obsproject/obs-studio, e cabeçalhos da
+  mesma tag. O zip não traz a import library: `fetch-libobs-windows.ps1` gera `obs.lib` das
+  exportações do `obs.dll` (`dumpbin /exports` → `.def` → `lib /def /machine:x64`).
+- Layout do pacote, relativo ao `Take.exe` (o mesmo do zip do OBS, sem o `bin/64bit`): as DLLs
+  (obs.dll, libobs-d3d11, FFmpeg, x264, SRT, RIST, curl...) e os auxiliares `obs-ffmpeg-mux.exe`
+  e `obs-*-test.exe` na pasta do exe; `core/<plugin>/<plugin>.dll` e `core/<plugin>/data`;
+  `data/libobs/` com os efeitos (o Take aponta a libobs para lá com `obs_add_data_path`). O Qt do
+  zip do OBS fica de fora: o Take leva o dele e nenhum plugin da lista usa Qt.
+- Plugins carregados: `TAKE_OBS_PLUGINS` em `cmake/Libobs.cmake` (ramo `WIN32`).
+- Runtime do Visual C++: as DLLs vão ao lado do exe (o pacote abre sem instalar o vc_redist).
+- Sem placa de vídeo (o runner do CI), o Direct3D 11 roda no WARP, o renderizador de software
+  do Windows: a libobs inicia e desenha a prévia, mas o NVENC não carrega (`obs-nvenc` falha sem
+  placa NVIDIA, como esperado) e o desempenho não diz nada sobre uma máquina de verdade. O
+  `graphics-hook` da captura de jogo não vem no pacote (o Take não usa captura de jogo).
+
+### O que ainda falta no Windows
+
+- Fonte de navegador (obs-browser + CEF em `core/obs-browser`): fora do pacote por enquanto
+  (`TAKE_WITH_BROWSER=OFF`); o input Navegador vira um quadro de aviso.
+- Resoluções da câmera: o DirectShow só diz os formatos de uma câmera aberta, então o formulário
+  oferece todas as resoluções conhecidas; uma que o aparelho recusar fica preta.
+- Testes com a libobs de verdade (`tst_obs*`): são `.app` do macOS; no Windows o pacote é
+  conferido pelo teste de fumaça.
+- Avisos do compilador: o build do Windows ainda não usa `TAKE_WARNINGS_AS_ERRORS`.
+- Instalador (Inno Setup): só o zip portátil por enquanto.
+- O teste de fumaça só confere que o app abre e que a libobs inicia; câmera, captura de tela,
+  áudio WASAPI e saídas (gravação, transmissão, NDI) ainda precisam de um teste numa máquina
+  Windows de verdade.

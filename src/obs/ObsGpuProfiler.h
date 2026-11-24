@@ -48,7 +48,7 @@ private:
 
     OBSSourceAutoRelease m_start;
     OBSSourceAutoRelease m_end;
-    // Consultas GL_TIME_ELAPSED, só na thread de vídeo (e no destrutor).
+    // Consultas de tempo da GPU (ObsGpuQueries), só na thread de vídeo (e no destrutor).
     std::array<unsigned, Pending> m_queries{};
     std::array<bool, Pending> m_used{};
     int m_slot = -1;
