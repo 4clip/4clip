@@ -98,6 +98,7 @@ private:
     bool asksNewPermissions(const plugin::packages::PluginPackage &package) const;
     void cancelAll();
     void forgetAwaitingFile();
+    static void removeDownloaded(const QString &filePath);
     void downloadFailed(const QString &pluginId, const QString &reason);
     bool fail(const QString &message);
 

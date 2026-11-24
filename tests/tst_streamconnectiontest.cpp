@@ -80,8 +80,9 @@ class TestStreamConnectionTest : public QObject
 
 private:
 #ifdef Q_OS_WIN
-    // No Windows a porta local fechada só é recusada depois das novas tentativas do TCP (~2 s).
-    static constexpr int ShortTimeoutMs = 4000;
+    // No Windows a porta local fechada só é recusada depois das novas tentativas do TCP (~2 s, mais
+    // no runner do CI com outros testes rodando juntos).
+    static constexpr int ShortTimeoutMs = 10000;
 #else
     static constexpr int ShortTimeoutMs = 1000;
 #endif
@@ -184,7 +185,7 @@ private slots:
         const QString id = customDestination(server.url());
         tester->test(id);
         QTRY_COMPARE_WITH_TIMEOUT(state(id), QStringLiteral("failed"), WaitMs);
-        QCOMPARE(message(id), QStringLiteral("O servidor não respondeu em 1 s."));
+        QCOMPARE(message(id), QStringLiteral("O servidor não respondeu em %1 s.").arg(ShortTimeoutMs / 1000));
     }
 
     void invalidAddressFailsAtOnce()

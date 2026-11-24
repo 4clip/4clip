@@ -6,6 +6,7 @@
 #include "TakePlugin.h"
 
 #include <QObject>
+#include <QList>
 #include <QPointer>
 #include <QTimer>
 
@@ -43,6 +44,8 @@ public:
     // Só ação já registrada pelo processo e com ele pronto. A resposta não é esperada.
     bool runAction(const QString &actionId, InputId input) override;
     void retranslate() override;
+    // Desinstalar: os processos ainda no prazo de saída (deactivate) terminam agora.
+    void endLeavingProcesses();
 
 private:
     void startSession();
@@ -58,6 +61,7 @@ private:
     ExternalPluginStatus *m_status = nullptr;
     plugin::PluginHost *m_host = nullptr;
     QPointer<PluginSession> m_session;
+    QList<QPointer<PluginSession>> m_leaving; // desativadas, saindo no prazo
     QTimer m_restartTimer;
 };
 

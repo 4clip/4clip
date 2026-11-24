@@ -24,7 +24,7 @@ private:
     void sendRaw(const QByteArray &bytes) const
     {
         QLocalSocket socket;
-        socket.connectToServer(name, QIODevice::WriteOnly);
+        socket.connectToServer(name, QIODevice::ReadWrite); // como LinkRelay::send (Windows)
         QVERIFY(socket.waitForConnected(WaitMs));
         socket.write(bytes);
         // No Windows o pipe pode aceitar tudo já no write (LinkRelay::send faz o mesmo).

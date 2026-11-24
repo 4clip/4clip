@@ -46,6 +46,12 @@ void ExternalPluginSet::remove(const QString &pluginId)
     m_registry->remove(pluginId);
 }
 
+void ExternalPluginSet::endProcesses(const QString &pluginId)
+{
+    if (const QPointer<ExternalPlugin> plugin = m_plugins.value(pluginId))
+        plugin->endLeavingProcesses();
+}
+
 ExternalPluginStatus *ExternalPluginSet::status(const QString &pluginId) const
 {
     const QPointer<ExternalPlugin> plugin = m_plugins.value(pluginId);

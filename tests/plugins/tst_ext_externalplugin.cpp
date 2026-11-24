@@ -269,8 +269,8 @@ private slots:
         QCOMPARE(plugin.status()->restarts(), 0);
     }
 
-    // Trocar de versão ou desinstalar destrói o plugin logo depois de desligar: a sessão que está
-    // saindo continua viva (prazo de saída inteiro) e some sozinha quando o processo termina.
+    // Trocar de versão destrói o plugin logo depois de desligar: a sessão que está saindo
+    // continua viva (prazo de saída inteiro) e some sozinha quando o processo termina.
     void destroyingAfterDeactivateKeepsTheExitGrace()
     {
         auto plugin = std::make_unique<ExternalPlugin>(exemploSpec(), fastOptions());
@@ -282,6 +282,22 @@ private slots:
         plugin.reset();
         QVERIFY(timer.elapsed() < NonBlockingMs);
         QCOMPARE(qApp->findChildren<take::PluginSession *>().size(), 1);
+        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<take::PluginSession *>().isEmpty(), WaitMs);
+    }
+
+    // Desinstalar apaga os arquivos logo depois de desligar: o processo termina antes, sem o
+    // prazo de saída (no Windows o executável de um processo vivo não pode ser apagado).
+    void endingLeavingProcessesWaitsForTheExit()
+    {
+        ExternalPlugin plugin(exemploSpec(), fastOptions());
+        plugin.activate(*m_host);
+        waitRunning(plugin, *m_host, 1);
+        plugin.deactivate();
+        const QList<take::PluginSession *> leaving = qApp->findChildren<take::PluginSession *>();
+        QCOMPARE(leaving.size(), 1);
+        QSignalSpy ended(leaving.first(), &take::PluginSession::ended);
+        plugin.endLeavingProcesses();
+        QCOMPARE(ended.count(), 1); // já saiu, sem voltar ao laço de eventos
         QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<take::PluginSession *>().isEmpty(), WaitMs);
     }
 

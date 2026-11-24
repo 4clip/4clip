@@ -314,7 +314,7 @@ OBSSourceAutoRelease ObsSourceFactory::camera(const Input &input, const QString 
 {
     const QString type = firstAvailable(ObsCameraTypes::Preferred);
     OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_string(settings, "device", utf8(device).constData());
+    obs_data_set_string(settings, ObsPlatformNames::CameraDeviceSetting, utf8(device).constData());
     // Sem buffer: cada quadro da câmera vai para a tela assim que chega (obs_source_set_async_unbuffered
     // no plugin). Já é o padrão das três versões do plugin; fica escrito para nunca virar buffer.
     obs_data_set_bool(settings, "buffering", false);

@@ -131,7 +131,8 @@ private slots:
         m_store.reset();
         m_network.reset();
         f.reset();
-        QVERIFY(leftoverDownloads().isEmpty());
+        const QStringList leftover = leftoverDownloads();
+        QVERIFY2(leftover.isEmpty(), qPrintable(leftover.join(QLatin1Char(' '))));
     }
 
     void storeIsNotConfiguredByDefault()

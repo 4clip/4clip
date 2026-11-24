@@ -154,6 +154,7 @@ bool ExternalPluginsController::uninstall(const QString &pluginId)
         return fail(tr("Tire do ar os inputs de %1 antes de desinstalar.").arg(plugin->manifest.name));
     if (m_set->contains(pluginId)) { // senão o id é de um plugin do Take: ele fica como está
         m_registry->deactivate(pluginId); // instalado de novo, começa desligado
+        m_set->endProcesses(pluginId);    // no Windows, o executável aberto não pode ser apagado
         m_set->remove(pluginId);
     }
     m_pendingVersions.remove(pluginId);

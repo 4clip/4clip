@@ -58,6 +58,14 @@ void PluginProcess::kill()
         m_process->kill();
 }
 
+void PluginProcess::terminate()
+{
+    if (!isRunning())
+        return;
+    m_process->kill();
+    m_process->waitForFinished(ShutdownWaitMs);
+}
+
 bool PluginProcess::isRunning() const
 {
     return m_process->state() != QProcess::NotRunning;

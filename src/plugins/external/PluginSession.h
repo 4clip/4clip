@@ -43,6 +43,8 @@ public:
     void start();
     // Pede ao plugin para sair (deactivateRequested) e mata depois de stopGraceMs. Assíncrono.
     void stop();
+    // Sem prazo: mata o processo e espera ele sair (desinstalar apaga os arquivos logo depois).
+    void stopNow();
     // O host deixou de valer (plugin desativado): nenhuma chamada do processo chega mais a ele.
     void detachHost();
     // nullptr até o token ser conferido.

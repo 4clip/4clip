@@ -38,7 +38,7 @@ QList<DeviceInfo> listItems(const char *sourceType, const char *property)
 
 QList<DeviceInfo> cameras()
 {
-    return listItems(ObsPlatformNames::CameraTypes.front(), "video_device_id");
+    return listItems(ObsPlatformNames::CameraTypes.front(), ObsPlatformNames::CameraDeviceSetting);
 }
 
 QString defaultCameraId()
