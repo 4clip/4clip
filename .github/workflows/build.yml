@@ -1,7 +1,7 @@
 # Build dos três sistemas: compila, roda os testes, monta o pacote e faz o teste de fumaça.
 # Passos e decisões em docs/BUILD.md.
 #
-# Minutos do Actions são limitados (repositório privado: Windows conta 2x e macOS 10x):
+# Para não gastar runners à toa:
 # - linux e windows rodam em todo push na main e em pull request;
 # - macos só no "Run workflow", em tag (pelo release.yml) e em commit com [mac] na mensagem;
 # - push novo cancela o run anterior da mesma ref; Qt, libobs, OpenSSL/vcpkg e o cache do
@@ -276,8 +276,14 @@ jobs:
           $env:PATH = "$env:AIRO_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
           # Dois por vez e uma segunda chance: o runner tem 4 núcleos lentos, e os testes com
           # prazo (rede local, processos de plugin) estouram quando muitos rodam juntos.
-          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2 --repeat until-pass:2
-          if ($LASTEXITCODE) {
+          $log = Join-Path $env:RUNNER_TEMP 'ctest.txt'
+          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2 --repeat until-pass:2 | Tee-Object -FilePath $log
+          $ctestCode = $LASTEXITCODE
+          # Teste salvo pela segunda chance vira aviso no job, para a instabilidade não sumir.
+          Select-String -Path $log -Pattern 'Test\s+#\d+: (\S+) .*\*\*\*(Failed|Exception|Timeout)' |
+            ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object -Unique |
+            ForEach-Object { Write-Host "::warning title=Teste instável::$_ falhou e foi repetido pelo ctest" }
+          if ($ctestCode) {
             # De novo, só os que falharam, gravando o resultado do QtTest num arquivo (a saída
             # deles no pipe do ctest se perde no Windows). Até 5 vezes cada: a falha pode ser
             # intermitente, e o código de saída diz se o processo caiu (código negativo).

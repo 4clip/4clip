@@ -94,7 +94,8 @@ bool ObsReplayBuffer::createOutput(int seconds, const OutputEncoding &encoding, 
     obs_data_set_bool(settings, "allow_spaces", true);
     m_output = obs_output_create("replay_buffer", "Airo · replay", settings, nullptr);
     if (!m_output) {
-        *error = tr("A saída de replay (replay_buffer) não está disponível.");
+        qCWarning(lcOutput) << "Replay: obs_output_create(replay_buffer) falhou";
+        *error = tr("A saída de replay não está disponível.");
         return false;
     }
     connectSignals();

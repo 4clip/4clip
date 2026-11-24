@@ -60,7 +60,8 @@ bool ObsRecorder::start(const RecordingTarget &target, QString *error)
     if (!m_output) {
         m_output = obs_output_create("ffmpeg_muxer", "Airo · gravação", nullptr, nullptr);
         if (!m_output) {
-            *error = Text::tr("A saída de gravação (ffmpeg_muxer) não está disponível.");
+            qCWarning(lcOutput) << "Gravação: obs_output_create(ffmpeg_muxer) falhou";
+            *error = Text::tr("A saída de gravação não está disponível.");
             return false;
         }
         connectSignals();

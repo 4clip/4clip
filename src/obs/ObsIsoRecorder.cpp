@@ -139,7 +139,8 @@ bool ObsIsoRecorder::openOutput(Track &track, const IsoTarget &target, QString *
     obs_data_set_string(settings, "muxer_settings", Fragmented);
     track.output = obs_output_create("ffmpeg_muxer", "Airo · ISO", settings, nullptr);
     if (!track.output) {
-        *error = tr("a saída de gravação (ffmpeg_muxer) não está disponível");
+        qCWarning(lcOutput) << "MultiCorder: obs_output_create(ffmpeg_muxer) falhou";
+        *error = tr("a saída de gravação não está disponível");
         return false;
     }
     signal_handler_connect(obs_output_get_signal_handler(track.output), "stop", onStopped, &track);

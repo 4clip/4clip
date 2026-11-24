@@ -6085,27 +6085,27 @@
 <context>
     <name>ObsRecorder</name>
     <message>
-        <location filename="../src/obs/ObsRecorder.cpp" line="63"/>
-        <source>A saída de gravação (ffmpeg_muxer) não está disponível.</source>
-        <translation>The recording output (ffmpeg_muxer) is not available.</translation>
+        <location filename="../src/obs/ObsRecorder.cpp" line="64"/>
+        <source>A saída de gravação não está disponível.</source>
+        <translation>The recording output is not available.</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRecorder.cpp" line="76"/>
+        <location filename="../src/obs/ObsRecorder.cpp" line="77"/>
         <source>A gravação não iniciou: %1</source>
         <translation>Recording did not start: %1</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRecorder.cpp" line="77"/>
+        <location filename="../src/obs/ObsRecorder.cpp" line="78"/>
         <source>motivo desconhecido</source>
         <translation>unknown reason</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRecorder.cpp" line="139"/>
+        <location filename="../src/obs/ObsRecorder.cpp" line="140"/>
         <source>A gravação parou com erro (código %1).</source>
         <translation>Recording stopped with an error (code %1).</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRecorder.cpp" line="161"/>
+        <location filename="../src/obs/ObsRecorder.cpp" line="162"/>
         <source>Nenhum encoder de vídeo ou áudio disponível para gravar neste formato.</source>
         <translation>No video or audio encoder is available to record in this format.</translation>
     </message>
@@ -6127,9 +6127,9 @@
         <translation>The graphics card did not accept the %1 format (code %2).</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRuntime.cpp" line="148"/>
-        <source>Não foi possível preparar o áudio; confira a taxa de amostragem em Configurações › Áudio.</source>
-        <translation>Could not prepare the audio; check the sample rate in Settings › Audio.</translation>
+        <location filename="../src/obs/ObsRuntime.cpp" line="149"/>
+        <source>Não foi possível preparar o áudio. Escolha outra taxa de amostragem em Configurações › Áudio e abra o Airo de novo.</source>
+        <translation>Could not prepare the audio. Choose another sample rate in Settings › Audio, then quit and reopen Airo.</translation>
     </message>
     <message>
         <source>Não foi possível iniciar o áudio da libobs.</source>
@@ -15961,22 +15961,22 @@
         <translation>no video encoder available in this format</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="142"/>
-        <source>a saída de gravação (ffmpeg_muxer) não está disponível</source>
-        <translation>the recording output (ffmpeg_muxer) is not available</translation>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="143"/>
+        <source>a saída de gravação não está disponível</source>
+        <translation>the recording output is not available</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="150"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="151"/>
         <source>a saída não iniciou</source>
         <translation>the output did not start</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="179"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="180"/>
         <source>o input foi apagado</source>
         <translation>the input was deleted</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="248"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="249"/>
         <source>parou com erro (código %1)</source>
         <translation>stopped with an error (code %1)</translation>
     </message>
@@ -16021,27 +16021,27 @@
         <translation>No video or audio encoder is available for replay.</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="97"/>
-        <source>A saída de replay (replay_buffer) não está disponível.</source>
-        <translation>The replay output (replay_buffer) is not available.</translation>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="98"/>
+        <source>A saída de replay não está disponível.</source>
+        <translation>The replay output is not available.</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="160"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="161"/>
         <source>o replay parou antes de terminar o arquivo</source>
         <translation>replay stopped before finishing the file</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="168"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="169"/>
         <source>o replay está desligado</source>
         <translation>replay is off</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="172"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="173"/>
         <source>o replay anterior ainda está sendo salvo</source>
         <translation>the previous replay is still being saved</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="240"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="241"/>
         <source>O replay parou de guardar os últimos segundos. Desligue e ligue de novo em Configurações › Gravação.</source>
         <translation>Replay stopped keeping the last seconds. Turn it off and on again in Settings › Recording.</translation>
     </message>
@@ -16810,9 +16810,9 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="152"/>
-        <source>O motor de vídeo não iniciou (%1). O Airo abriu no modo simulado, sem câmeras nem transmissão; feche e abra o Airo de novo.</source>
-        <translation>The video engine did not start (%1). Airo opened in simulated mode, without cameras or streaming; close and open Airo again.</translation>
+        <location filename="../src/main.cpp" line="153"/>
+        <source>O Airo abriu no modo simulado, sem câmeras nem transmissão. %1</source>
+        <translation>Airo opened in simulated mode, without cameras or streaming. %1</translation>
     </message>
     <message>
         <source>A libobs não iniciou (%1). O Airo abriu com o motor simulado.</source>

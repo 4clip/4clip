@@ -149,15 +149,24 @@ std::unique_ptr<airo::Engine> createEngine(QString *error)
             return obs;
         // O smoke test (tools/smoke-macos.sh) procura esta linha no log.
         qCWarning(lcEngine).noquote() << "A libobs não iniciou:" << obsError;
-        *error = QCoreApplication::translate(
-                     "main", "O motor de vídeo não iniciou (%1). O Airo abriu no modo simulado, sem câmeras nem "
-                             "transmissão; feche e abra o Airo de novo.")
+        // O motivo é uma frase completa e diz o que fazer quando há algo a fazer.
+        *error = QCoreApplication::translate("main", "O Airo abriu no modo simulado, sem câmeras nem transmissão. %1")
                      .arg(obsError);
     }
 #else
     Q_UNUSED(error)
 #endif
     return createSimulatedEngine();
+}
+
+// O App (e o idioma dele) só existe depois do motor, mas a mensagem de erro do motor sai
+// traduzida na hora: um idioma provisório vale só enquanto o motor inicia.
+std::unique_ptr<airo::Engine> createEngineInSavedLanguage(QString *error)
+{
+    const std::unique_ptr<QSettings> settings(airo::AppController::createSettings());
+    airo::LanguageController language(QStringLiteral(":/i18n"), settings.get());
+    language.applySaved();
+    return createEngine(error);
 }
 
 // Os plugins que vêm com o Airo; os instalados (.airoplugin) entram depois deles e antes de
@@ -194,7 +203,7 @@ int main(int argc, char *argv[])
     airo::IncomingLinks links(&app);
 
     QString engineError;
-    const std::unique_ptr<airo::Engine> engine = createEngine(&engineError);
+    const std::unique_ptr<airo::Engine> engine = createEngineInSavedLanguage(&engineError);
     airo::AppController controller(engine.get());
     airo::AppController::setInstance(&controller);
     // Idioma guardado (ou o do sistema) antes de criar qualquer texto da interface.

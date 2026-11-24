@@ -140,6 +140,12 @@ esmaece); "Áudio da página" ou "Receber o áudio do stream" desligados não co
 Só o que está no ar toca: a libobs recomeça o vídeo ao entrar no ar, então os controles de
 mídia sob o preview só mostram tempo (os slides trocam de página no preview normalmente).
 
+Mensagens de erro do motor: o detalhe técnico (função da libobs, código, id interno como
+`ffmpeg_muxer`) vai ao log com `qCWarning(lcEngine)`; o texto para o operador (`tr()`) fala na
+língua dele, sem "libobs", e só sugere uma ação quando ela resolve. Se a libobs não inicia, o
+`main.cpp` abre o Airo no motor simulado e mostra o motivo; o idioma guardado é aplicado antes
+de criar o motor (`createEngineInSavedLanguage`), para o motivo já sair traduzido.
+
 ### Fontes que seguram algo exclusivo (`ObsSourceRelease`)
 
 A libobs destrói fontes numa thread própria (`obs_source_destroy_defer`). Ao refazer ou remover
@@ -2271,6 +2277,10 @@ pacote e como a libobs desenha nas janelas do Qt.
   `tools/install-qt-windows.ps1`, OpenSSL e zlib do vcpkg, sccache): um build só, com a libobs e
   os testes, `Airo-Windows-x64.zip` (`tools/package-windows.ps1`) e teste de fumaça do zip
   (`tools/smoke-windows.ps1`, motor simulado e libobs, com captura).
+- **Log em UTF-8:** o `resources/Airo.manifest` (`activeCodePage` UTF-8, entra no executável
+  pelo `CMakeLists.txt`) faz a libobs e o Qt gravarem acentos certos no log. O log começa com
+  "Airo <versão>: sessão iniciada", e o `smoke-windows.ps1` falha se essa linha não vier em
+  UTF-8. Detalhes em "Logs em UTF-8" no [BUILD.md](BUILD.md#logs-em-utf-8).
 - **libobs:** binários oficiais do OBS Studio na mesma versão do macOS
   (`tools/fetch-libobs-windows.ps1`, que gera a import library `obs.lib`). `cmake/Libobs.cmake`
   tem o ramo Windows (`airo_find_libobs_windows`) e copia a libobs para junto do `Airo.exe` por

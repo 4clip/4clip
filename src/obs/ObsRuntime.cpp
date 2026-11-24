@@ -145,8 +145,10 @@ bool ObsRuntime::resetAudio(QString *error)
     audio.speakers = SPEAKERS_STEREO;
     if (!obs_reset_audio(&audio)) {
         qCWarning(lcEngine) << "obs_reset_audio falhou com" << m_sampleRate << "Hz";
-        *error = QCoreApplication::translate(
-            "ObsRuntime", "Não foi possível preparar o áudio; confira a taxa de amostragem em Configurações › Áudio.");
+        // A taxa só vale ao iniciar: depois de trocá-la, o operador precisa abrir o Airo de novo.
+        *error = QCoreApplication::translate("ObsRuntime",
+                                             "Não foi possível preparar o áudio. Escolha outra taxa de amostragem em "
+                                             "Configurações › Áudio e abra o Airo de novo.");
         return false;
     }
     return true;
