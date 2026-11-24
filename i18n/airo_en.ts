@@ -6113,7 +6113,7 @@
 <context>
     <name>ObsRuntime</name>
     <message>
-        <location filename="../src/obs/ObsRuntime.cpp" line="85"/>
+        <location filename="../src/obs/ObsRuntime.cpp" line="86"/>
         <source>Não foi possível preparar o vídeo.</source>
         <translation>Could not prepare the video.</translation>
     </message>
@@ -6122,12 +6122,12 @@
         <translation type="vanished">Could not start libobs.</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRuntime.cpp" line="122"/>
+        <location filename="../src/obs/ObsRuntime.cpp" line="123"/>
         <source>A placa de vídeo não aceitou o formato %1 (código %2).</source>
         <translation>The graphics card did not accept the %1 format (code %2).</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRuntime.cpp" line="146"/>
+        <location filename="../src/obs/ObsRuntime.cpp" line="148"/>
         <source>Não foi possível preparar o áudio; confira a taxa de amostragem em Configurações › Áudio.</source>
         <translation>Could not prepare the audio; check the sample rate in Settings › Audio.</translation>
     </message>
@@ -15897,7 +15897,7 @@
 <context>
     <name>airo::ObsAudioIsoSet</name>
     <message>
-        <location filename="../src/obs/ObsAudioIsoSet.cpp" line="44"/>
+        <location filename="../src/obs/ObsAudioIsoSet.cpp" line="46"/>
         <source>o áudio ainda não está pronto; desligue e ligue o MultiCorder de novo</source>
         <translation>the audio is not ready yet; turn the MultiCorder off and on again</translation>
     </message>
@@ -15906,7 +15906,7 @@
         <translation type="vanished">libobs audio is not ready</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsAudioIsoSet.cpp" line="62"/>
+        <location filename="../src/obs/ObsAudioIsoSet.cpp" line="64"/>
         <source>o input não tem som para gravar</source>
         <translation>the input has no sound to record</translation>
     </message>
@@ -15942,7 +15942,7 @@
         <translation>the input does not exist in the engine</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="116"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="117"/>
         <source>o vídeo ainda não está pronto; desligue e ligue o MultiCorder de novo</source>
         <translation>the video is not ready yet; turn the MultiCorder off and on again</translation>
     </message>
@@ -15951,32 +15951,32 @@
         <translation type="vanished">libobs video is not ready</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="123"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="124"/>
         <source>não foi possível criar o vídeo do input</source>
         <translation>could not create the input video</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="128"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="129"/>
         <source>nenhum encoder de vídeo disponível neste formato</source>
         <translation>no video encoder available in this format</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="141"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="142"/>
         <source>a saída de gravação (ffmpeg_muxer) não está disponível</source>
         <translation>the recording output (ffmpeg_muxer) is not available</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="149"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="150"/>
         <source>a saída não iniciou</source>
         <translation>the output did not start</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="178"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="179"/>
         <source>o input foi apagado</source>
         <translation>the input was deleted</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsIsoRecorder.cpp" line="247"/>
+        <location filename="../src/obs/ObsIsoRecorder.cpp" line="248"/>
         <source>parou com erro (código %1)</source>
         <translation>stopped with an error (code %1)</translation>
     </message>
@@ -15997,7 +15997,7 @@
 <context>
     <name>airo::ObsReplayBuffer</name>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="43"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="44"/>
         <source>o arquivo não ficou pronto a tempo; tente salvar o replay de novo</source>
         <translation>the file was not ready in time; try saving the replay again</translation>
     </message>
@@ -16006,42 +16006,42 @@
         <translation type="vanished">libobs did not finish the file in time</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="65"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="67"/>
         <source>O replay não iniciou: %1</source>
         <translation>Replay did not start: %1</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="65"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="67"/>
         <source>motivo desconhecido</source>
         <translation>unknown reason</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="84"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="86"/>
         <source>Nenhum encoder de vídeo ou áudio disponível para o replay.</source>
         <translation>No video or audio encoder is available for replay.</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="95"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="97"/>
         <source>A saída de replay (replay_buffer) não está disponível.</source>
         <translation>The replay output (replay_buffer) is not available.</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="158"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="160"/>
         <source>o replay parou antes de terminar o arquivo</source>
         <translation>replay stopped before finishing the file</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="166"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="168"/>
         <source>o replay está desligado</source>
         <translation>replay is off</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="170"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="172"/>
         <source>o replay anterior ainda está sendo salvo</source>
         <translation>the previous replay is still being saved</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsReplayBuffer.cpp" line="238"/>
+        <location filename="../src/obs/ObsReplayBuffer.cpp" line="240"/>
         <source>O replay parou de guardar os últimos segundos. Desligue e ligue de novo em Configurações › Gravação.</source>
         <translation>Replay stopped keeping the last seconds. Turn it off and on again in Settings › Recording.</translation>
     </message>
@@ -16113,32 +16113,32 @@
 <context>
     <name>airo::ObsWsBatch</name>
     <message>
-        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="31"/>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="34"/>
         <source>O lote precisa de requestId e requests.</source>
         <translation>The batch needs requestId and requests.</translation>
     </message>
     <message>
-        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="34"/>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="37"/>
         <source>Tipo errado em requests, haltOnFailure ou executionType.</source>
         <translation>Wrong type in requests, haltOnFailure or executionType.</translation>
     </message>
     <message>
-        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="37"/>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="40"/>
         <source>executionType inválido: %1</source>
         <translation>Invalid executionType: %1</translation>
     </message>
     <message>
-        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="39"/>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="42"/>
         <source>Pedidos demais num lote (máximo %1).</source>
         <translation>Too many requests in one batch (maximum %1).</translation>
     </message>
     <message>
-        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="79"/>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="82"/>
         <source>Falta o requestType.</source>
         <translation>The requestType is missing.</translation>
     </message>
     <message>
-        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="82"/>
+        <location filename="../src/api/obsws/ObsWsBatch.cpp" line="85"/>
         <source>O Airo não executa lotes SerialFrame.</source>
         <translation>Airo does not run SerialFrame batches.</translation>
     </message>
@@ -16810,7 +16810,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="142"/>
+        <location filename="../src/main.cpp" line="152"/>
         <source>O motor de vídeo não iniciou (%1). O Airo abriu no modo simulado, sem câmeras nem transmissão; feche e abra o Airo de novo.</source>
         <translation>The video engine did not start (%1). Airo opened in simulated mode, without cameras or streaming; close and open Airo again.</translation>
     </message>
