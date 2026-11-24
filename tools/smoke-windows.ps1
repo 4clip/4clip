@@ -31,6 +31,9 @@ function Invoke-Take([string]$Name, [hashtable]$Environment, [switch]$Soft) {
     $png = Join-Path $WorkDir "$Name.png"
     $log = Join-Path $WorkDir "$Name.log"
     $env:QT_QPA_PLATFORM = 'offscreen'
+    # O offscreen do Windows procura fontes em lib/fonts ao lado do exe: sem isso, a captura sai
+    # com quadradinhos no lugar do texto.
+    $env:QT_QPA_FONTDIR = Join-Path $env:WINDIR 'Fonts'
     $env:TAKE_NO_DEVICES = '1'
     $env:TAKE_SCREENSHOT = $png
     $env:TAKE_SCREENSHOT_DELAY_MS = '4000'

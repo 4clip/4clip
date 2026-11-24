@@ -9,14 +9,17 @@ sistemas e a distribuição. A arquitetura do que muda por sistema está em
 O pacote é montado pelo GitHub Actions (`.github/workflows/build-windows.yml`, branch
 `ci/windows` ou "Run workflow"). O run:
 
-1. instala o Qt (aqtinstall, `win64_msvc2022_64`), o OpenSSL e o zlib (vcpkg) e a libobs
-   (`tools/fetch-libobs-windows.ps1`), todos com cache;
-2. compila sem a libobs e roda o `ctest`;
-3. compila o `Take.exe` com a libobs (`TAKE_WITH_LIBOBS=ON`, `TAKE_WITH_BROWSER=OFF`);
-4. monta `Take-Windows-x64.zip` (`tools/package-windows.ps1`);
-5. abre o pacote descompactado (`tools/smoke-windows.ps1`): uma vez com o motor simulado e uma
-   com a libobs, que precisa dizer no log que iniciou. As capturas e os logs vão no artifact
-   `Take-Windows-smoke`; o zip, no artifact `Take-Windows-x64`.
+1. instala o Qt do repositório oficial (`tools/install-qt-windows.ps1`, `msvc2022_64`, a mesma
+   versão do Homebrew no macOS), o OpenSSL e o zlib (vcpkg) e a libobs
+   (`tools/fetch-libobs-windows.ps1`), todos com cache, e o sccache;
+2. compila uma vez só, com a libobs e com os testes (`TAKE_WITH_LIBOBS=ON`,
+   `TAKE_WITH_BROWSER=OFF`, `TAKE_BUILD_TESTS=ON`), e roda o `ctest` (dois por vez, com uma
+   segunda chance; os testes que só valem no macOS pulam com o motivo no próprio teste);
+3. monta `Take-Windows-x64.zip` (`tools/package-windows.ps1`);
+4. abre o pacote descompactado (`tools/smoke-windows.ps1`, com `QT_QPA_PLATFORM=offscreen` e
+   `TAKE_SCREENSHOT`): uma vez com o motor simulado e uma com a libobs, que precisa dizer no log
+   que iniciou. As capturas e os logs vão no artifact `Take-Windows-smoke`; o zip, no artifact
+   `Take-Windows-x64`.
 
 ### Na própria máquina
 
@@ -37,8 +40,9 @@ pwsh tools/package-windows.ps1 -BuildDir build/windows-obs -QtDir C:/Qt/6.10.3/m
     -VcpkgPrefix C:/vcpkg/installed/x64-windows
 ```
 
-Os testes rodam num build sem a libobs (`-DTAKE_WITH_LIBOBS=OFF -DTAKE_BUILD_TESTS=ON`, depois
-`ctest`), com `bin/` do Qt e do vcpkg no `PATH`.
+Os testes: o mesmo configure com `-DTAKE_BUILD_TESTS=ON`, depois `ctest`, com `bin/` do Qt e do
+vcpkg no `PATH`. O teste de fumaça: `pwsh tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip
+-WorkDir smoke -QtDir <kit do Qt>` (o plugin `offscreen` vem do kit; o pacote só leva o `windows`).
 
 ### A libobs no Windows
 
@@ -54,7 +58,9 @@ Os testes rodam num build sem a libobs (`-DTAKE_WITH_LIBOBS=OFF -DTAKE_BUILD_TES
 - Plugins carregados: `TAKE_OBS_PLUGINS` em `cmake/Libobs.cmake` (ramo `WIN32`).
 - Runtime do Visual C++: as DLLs vão ao lado do exe (o pacote abre sem instalar o vc_redist).
 - Sem placa de vídeo (o runner do CI), o Direct3D 11 roda no WARP, o renderizador de software
-  do Windows.
+  do Windows: a libobs inicia e desenha a prévia, mas o NVENC não carrega (`obs-nvenc` falha sem
+  placa NVIDIA, como esperado) e o desempenho não diz nada sobre uma máquina de verdade. O
+  `graphics-hook` da captura de jogo não vem no pacote (o Take não usa captura de jogo).
 
 ### O que ainda falta no Windows
 
@@ -66,5 +72,6 @@ Os testes rodam num build sem a libobs (`-DTAKE_WITH_LIBOBS=OFF -DTAKE_BUILD_TES
   conferido pelo teste de fumaça.
 - Avisos do compilador: o build do Windows ainda não usa `TAKE_WARNINGS_AS_ERRORS`.
 - Instalador (Inno Setup): só o zip portátil por enquanto.
-- Qt: o CI usa o 6.10 (o aqtinstall ainda não lê o repositório do Qt 6.11+); o macOS usa o do
-  Homebrew.
+- O teste de fumaça só confere que o app abre e que a libobs inicia; câmera, captura de tela,
+  áudio WASAPI e saídas (gravação, transmissão, NDI) ainda precisam de um teste numa máquina
+  Windows de verdade.
