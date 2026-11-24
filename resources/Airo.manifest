@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Manifesto do Airo.exe, embutido pelo CMake (o .manifest é fonte do alvo airo; o linker do MSVC
+     junta com o que ele mesmo gera). activeCodePage UTF-8 (Windows 10 1903+): a página de código
+     ANSI do processo vira UTF-8, então o que o Qt escreve no stderr (toLocal8Bit) e os caminhos
+     passados às APIs "A" saem em UTF-8, com acentos. Em Windows mais antigo a chave é ignorada. -->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+    </windowsSettings>
+  </application>
+</assembly>

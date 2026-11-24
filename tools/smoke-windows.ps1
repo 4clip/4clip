@@ -4,6 +4,9 @@
 #   1. motor simulado (AIRO_ENGINE=simulated): a interface abre só com o que está no zip;
 #   2. motor padrão: com a libobs, o log tem de dizer que ela iniciou ("libobs ... iniciada");
 #      sem tela primeiro e, se não der, com a janela nativa do Windows.
+# Nas duas, o log tem de sair em UTF-8 com acentos certos ("sessão iniciada", que o main.cpp
+# escreve ao abrir): sem o manifesto com activeCodePage UTF-8, o Qt escreve o stderr na página de
+# código ANSI (o "ã" vira um byte só, inválido em UTF-8) e o teste falha.
 # Sem placa de vídeo (runner do CI), o Direct3D 11 usa o WARP, o renderizador de software do Windows.
 #   -Zip      o pacote                -WorkDir  pasta de trabalho (apagada antes)
 #   -QtDir    kit do Qt: o plugin de plataforma "offscreen" vem dele (o pacote só leva o "windows")
@@ -25,6 +28,23 @@ $Exe = Join-Path $WorkDir 'Airo/Airo.exe'
 if (-not (Test-Path $Exe)) { throw "Airo.exe não está em Airo/ dentro do zip" }
 # Só na cópia descompactada para o teste: o Airo do usuário abre sempre com a janela do Windows.
 Copy-Item (Join-Path $QtDir 'plugins/platforms/qoffscreen.dll') (Join-Path $WorkDir 'Airo/platforms')
+
+# Lê o log como UTF-8 estrito (um byte inválido lança erro) e confere a linha acentuada do início.
+# O acento vai como código ([char]0xE3, "ã") para não depender da codificação deste arquivo.
+function Assert-Utf8Log([string]$Name, [string]$Log) {
+    $strict = [System.Text.UTF8Encoding]::new($false, $true)
+    try {
+        $text = $strict.GetString([System.IO.File]::ReadAllBytes($Log))
+    } catch {
+        throw "$Name`: o log não está em UTF-8 (acentos na página de código ANSI; veja o manifesto do Airo.exe)"
+    }
+    $expected = "sess$([char]0x00E3)o iniciada"
+    if (-not $text.Contains($expected)) {
+        throw "$Name`: o log não tem a linha `"$expected`" em UTF-8"
+    }
+    Write-Host "$Name`: log em UTF-8, com acentos."
+    return $text
+}
 
 # Devolve o log; com -Soft, devolve $null em vez de falhar (para tentar de novo de outro jeito).
 function Invoke-Airo([string]$Name, [hashtable]$Environment, [switch]$Soft) {
@@ -62,7 +82,7 @@ function Invoke-Airo([string]$Name, [hashtable]$Environment, [switch]$Soft) {
         throw $problem
     }
     Write-Host "$Name`: ok, captura em $png"
-    return Get-Content -Raw $log
+    return Assert-Utf8Log $Name $log
 }
 
 Invoke-Airo 'simulado' @{ AIRO_ENGINE = 'simulated' } | Out-Null

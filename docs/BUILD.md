@@ -196,7 +196,8 @@ O pacote é montado pelo job `windows` do `.github/workflows/build.yml`. O job:
 3. monta `Airo-Windows-x64.zip` (`tools/package-windows.ps1`);
 4. abre o pacote descompactado (`tools/smoke-windows.ps1`, com `QT_QPA_PLATFORM=offscreen` e
    `AIRO_SCREENSHOT`): uma vez com o motor simulado e uma com a libobs, que precisa dizer no log
-   que iniciou. As capturas e os logs vão no artifact `Airo-Windows-smoke`; o zip, no artifact
+   que iniciou. Nas duas, o log tem de estar em UTF-8 com a linha acentuada do início
+   (`sessão iniciada`; veja "Logs em UTF-8" abaixo). As capturas e os logs vão no artifact `Airo-Windows-smoke`; o zip, no artifact
    `Airo-Windows-x64`.
 
 ### Na própria máquina
@@ -239,6 +240,22 @@ vcpkg no `PATH`. O teste de fumaça: `pwsh tools/smoke-windows.ps1 -Zip dist/Air
   do Windows: a libobs inicia e desenha a prévia, mas o NVENC não carrega (`obs-nvenc` falha sem
   placa NVIDIA, como esperado) e o desempenho não diz nada sobre uma máquina de verdade. O
   `graphics-hook` da captura de jogo não vem no pacote (o Airo não usa captura de jogo).
+
+### Logs em UTF-8
+
+O Qt escreve o stderr (com `QT_FORCE_STDERR_LOGGING=1`) convertendo o texto para a página de
+código ANSI do processo (`toLocal8Bit`), que num Windows em português é a 1252: lido como UTF-8, o
+log saía com os acentos quebrados. O `Airo.exe` leva um manifesto (`resources/Airo.manifest`) com
+`<activeCodePage>UTF-8</activeCodePage>`: a partir do Windows 10 1903, a página ANSI do processo
+vira UTF-8, e o stderr, os logs e os caminhos passados às APIs "A" (inclusive pela libobs) saem em
+UTF-8. Em Windows mais antigo a chave é ignorada e o log volta à página ANSI.
+
+O manifesto entra no `CMakeLists.txt` como fonte do alvo `airo` (só no `WIN32`): com o MSVC, o
+CMake junta um `.manifest` listado entre as fontes ao que o linker gera e o embute no exe (não
+vai pelo `Airo.rc`, que daria recurso de manifesto duplicado). Para conferir num build:
+`mt -inputresource:Airo.exe;#1 -out:con` mostra o manifesto embutido. O `main.cpp` escreve
+`Airo <versão>: sessão iniciada` ao abrir, e o `smoke-windows.ps1` lê o log como UTF-8 estrito e
+procura essa linha: sem o manifesto, o "ã" sai como um byte só e o teste falha.
 
 ### O que ainda falta no Windows
 

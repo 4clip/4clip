@@ -1479,6 +1479,9 @@ if(APPLE)
 elseif(WIN32)
     configure_file(resources/Airo.rc.in "${CMAKE_CURRENT_BINARY_DIR}/Airo.rc" @ONLY)
     target_sources(airo PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/Airo.rc")
+    # Manifesto com activeCodePage UTF-8: logs e stderr com acentos certos (docs/BUILD.md).
+    # Com o MSVC, um .manifest entre as fontes é embutido no executável pelo próprio CMake.
+    target_sources(airo PRIVATE resources/Airo.manifest)
 endif()
 # Avisos de terceiros (licenças e oferta do código-fonte) em Contents/Resources.
 include(cmake/ThirdPartyNotices.cmake)

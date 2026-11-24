@@ -4,6 +4,7 @@
 #include "ExternalPluginsController.h"
 #include "IncomingLinks.h"
 #include "LanguageController.h"
+#include "Logging.h"
 #include "MeuHinarioPlugin.h"
 #include "PackageQmlGuard.h"
 #include "PlacarPlugin.h"
@@ -57,6 +58,13 @@ void describeApplication()
     // Liga a janela ao atalho io.airo.studio.desktop (ícone no Wayland).
     QGuiApplication::setDesktopFileName(QStringLiteral("io.airo.studio"));
 #endif
+}
+
+// Linha de início do log. Tem acento de propósito: o smoke test do Windows confere por ela que o
+// log sai em UTF-8 (manifesto com activeCodePage, resources/Airo.manifest).
+void logStart()
+{
+    qCInfo(lcApp).noquote() << QStringLiteral("Airo %1: sessão iniciada").arg(QCoreApplication::applicationVersion());
 }
 
 void loadInterface(QQmlApplicationEngine &qml)
@@ -177,6 +185,7 @@ int main(int argc, char *argv[])
     // o link e este processo termina aqui, antes de criar motor ou janela.
     if (airo::IncomingLinks::handedOver(app.arguments()))
         return EXIT_SUCCESS;
+    logStart();
     // Antes de tudo: o link que abriu o Airo pode chegar enquanto o motor inicia.
     airo::IncomingLinks links(&app);
 
