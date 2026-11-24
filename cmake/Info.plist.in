@@ -46,7 +46,7 @@
 
     <!-- Sem estas frases o macOS não entrega imagem de câmera nem som de microfone ao app. -->
     <key>NSCameraUsageDescription</key>
-    <string>O Airo usa as câmeras conectadas como inputs do culto.</string>
+    <string>O Airo usa as câmeras conectadas como inputs do evento.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>O Airo usa microfones e interfaces de áudio no mixer e na transmissão.</string>
 

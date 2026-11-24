@@ -116,8 +116,12 @@ jobs:
       - name: Montar ${{ env.APPIMAGE_NAME }}
         run: tools/package-linux.sh build/linux "dist/$APPIMAGE_NAME" external/obs-linux
 
+      # Sem o prefixo do build: o pacote não pode depender de external/obs-linux (caminho gravado
+      # na libobs), como na máquina do usuário. O cache da libobs já foi guardado antes.
       - name: Teste de fumaça do AppImage
-        run: tools/smoke-linux.sh "dist/$APPIMAGE_NAME" smoke
+        run: |
+          mv external/obs-linux external/obs-linux.hidden
+          tools/smoke-linux.sh "dist/$APPIMAGE_NAME" smoke
 
       - name: Capturas do teste de fumaça
         if: always()

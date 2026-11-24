@@ -14,11 +14,18 @@ const QString LibrariesDir = QStringLiteral("../lib");
 const QString PluginsDir = QStringLiteral("../lib/obs-modules/core");
 const QString DataDir = QStringLiteral("../share/obs");
 
-// Pasta a que as do layout são relativas: a do executável no AppImage. Num build de
-// desenvolvimento a libobs não fica ao lado do executável, e sim no prefixo em que
-// tools/fetch-libobs-linux.sh a instalou (AIRO_OBS_DEV_ROOT, a bin/ dele, do cmake/Libobs.cmake).
+// Pasta do AppImage montado, posta pelo runtime do AppImage no ambiente do processo.
+const char *const AppImageDirVariable = "APPDIR";
+
+// Pasta a que as do layout são relativas: a usr/bin do AppImage. Num build de desenvolvimento a
+// libobs não fica ao lado do executável, e sim no prefixo em que tools/fetch-libobs-linux.sh a
+// instalou (AIRO_OBS_DEV_ROOT, a bin/ dele, do cmake/Libobs.cmake). O AppImage vem antes do
+// prefixo: o caminho dele fica gravado no binário e pode existir na máquina que gerou o pacote.
 QDir baseDir()
 {
+    const QString appImageDir = qEnvironmentVariable(AppImageDirVariable);
+    if (!appImageDir.isEmpty())
+        return QDir(appImageDir + QStringLiteral("/usr/bin"));
     const QDir app(QCoreApplication::applicationDirPath());
 #ifdef AIRO_OBS_DEV_ROOT
     if (!app.exists(PluginsDir))
@@ -47,9 +54,17 @@ ObsRuntime::Paths installedPaths()
     };
 }
 
-// A libobs acha os próprios dados em ../share/obs/libobs a partir do executável (AppImage) ou no
-// prefixo em que foi instalada (build de desenvolvimento).
-void addDataPaths(const ObsRuntime::Paths &) {}
+// Sem isto a libobs procura os próprios dados (efeitos) no prefixo gravado no build dela, que não
+// existe na máquina do usuário. obs_add_data_path está marcada como obsoleta, mas é a forma de
+// apontar outra pasta (como no Windows).
+void addDataPaths(const ObsRuntime::Paths &paths)
+{
+    const QByteArray libobsData = (paths.data + QStringLiteral("/libobs/")).toUtf8();
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    obs_add_data_path(libobsData.constData());
+#pragma GCC diagnostic pop
+}
 
 QByteArray graphicsModule(const ObsRuntime::Paths &paths)
 {
