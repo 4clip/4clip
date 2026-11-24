@@ -2186,8 +2186,9 @@ Detalhes em [BUILD.md](BUILD.md). O empacotamento não muda as camadas: só buil
 - **macOS (Apple Silicon):** o job `macos` gera `Airo-macOS-arm64.dmg`
   com o preset `macos-release` (Release, libobs e fonte de navegador do OBS.app oficial, Qt
   6.12.0 do instalador oficial, OpenSSL 3.5 estática de `tools/build-openssl-macos.sh`).
-  `tools/package-macos.sh` faz macdeployqt, tira os rpaths absolutos, assina ad-hoc e cria o
-  DMG; `tools/smoke-macos.sh` abre o app de dentro do DMG (motor simulado e libobs) e confere
+  `tools/package-macos.sh` faz macdeployqt, tira estilos e módulos QML do Qt que o Airo não
+  carrega e a fatia x86_64 dos binários universais, tira os rpaths absolutos, assina ad-hoc e
+  cria o DMG (LZMA); `tools/smoke-macos.sh` abre o app de dentro do DMG (motor simulado e libobs) e confere
   que só bibliotecas do sistema ou do pacote foram carregadas.
 - **Mínimo de sistema:** macOS 14.4, o mínimo do Qt 6.12 (`LSMinimumSystemVersion` no
   `cmake/Info.plist.in`).

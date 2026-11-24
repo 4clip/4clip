@@ -76,11 +76,21 @@ mínimo de sistema é o que o Homebrew compilou.
    módulos QML do Qt usados) e com o `obs-browser` como executável extra (ele liga com
    QtWidgets, que o Airo não usa); copia também a plataforma `offscreen` (para abrir o pacote
    sem tela nas checagens);
-3. tira do executável os rpaths absolutos (o Qt e o OBS.app da máquina do build);
-4. assina tudo ad-hoc (`codesign --force --deep --preserve-metadata=entitlements -s -`; os
+3. tira o que o macdeployqt leva e o Airo não carrega: os estilos do Qt Quick Controls além do
+   Basic (o `main.cpp` fixa o Basic) e os módulos QML sem nenhum import (Particles,
+   LocalStorage com o QtSql e os drivers SQL, Pdf, VectorImage, XmlListModel, DesignSupport,
+   ajudantes do Qt Design Studio); falha se algum binário que fica ligar com o que saiu. As
+   listas ficam no topo do script;
+4. deixa só a arquitetura do executável (`lipo -thin`) nos binários universais do OBS.app
+   (FFmpeg, x264, mbedTLS) e do Qt;
+5. tira do executável os rpaths absolutos (o Qt e o OBS.app da máquina do build);
+6. assina tudo ad-hoc (`codesign --force --deep --preserve-metadata=entitlements -s -`; os
    auxiliares do CEF mantêm os entitlements do OBS) e confere com `codesign --verify --deep
    --strict`;
-5. `hdiutil` cria o DMG (UDZO) com `Airo.app` e um atalho para `/Applications`.
+7. `hdiutil` cria o DMG comprimido com LZMA (ULMO, macOS 10.15 ou mais novo) com `Airo.app` e
+   um atalho para `/Applications`.
+
+Os binários do OBS.app, do Qt e do CEF já vêm sem símbolos: `strip -x` não diminui nada.
 
 `tools/smoke-macos.sh` monta o DMG, confere a assinatura e abre o `Airo.app` de dentro dele com
 `QT_QPA_PLATFORM=offscreen`, `AIRO_NO_DEVICES=1` e `AIRO_SCREENSHOT`, duas vezes: com
