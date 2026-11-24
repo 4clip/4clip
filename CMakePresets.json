@@ -33,6 +33,24 @@
       }
     },
     {
+      "name": "macos-release",
+      "displayName": "macOS para distribuir (Release, libobs; Qt pelo Qt6_DIR ou CMAKE_PREFIX_PATH do ambiente)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "TAKE_WITH_LIBOBS": "ON",
+        "CMAKE_OSX_ARCHITECTURES": "arm64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "14.4",
+        "OPENSSL_ROOT_DIR": "${sourceDir}/external/openssl",
+        "OPENSSL_USE_STATIC_LIBS": "ON"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
       "name": "windows",
       "displayName": "Windows (Qt Online Installer, MSVC)",
       "inherits": "base",
@@ -65,6 +83,10 @@
       "configurePreset": "macos-obs"
     },
     {
+      "name": "macos-release",
+      "configurePreset": "macos-release"
+    },
+    {
       "name": "windows",
       "configurePreset": "windows"
     },
@@ -77,6 +99,13 @@
     {
       "name": "macos",
       "configurePreset": "macos",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "macos-release",
+      "configurePreset": "macos-release",
       "output": {
         "outputOnFailure": true
       }

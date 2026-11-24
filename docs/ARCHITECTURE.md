@@ -2175,6 +2175,24 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   usa a primeira câmera e o primeiro título da grade (`InputModel::firstOfKind`), tenha o
   operador ou o Take os adicionado, e adiciona um de exemplo se o operador apagou o dele.
 
+## Build e distribuição
+
+Detalhes em [BUILD.md](BUILD.md). O empacotamento não muda as camadas: só build, scripts em
+`tools/` e workflows em `.github/workflows/`.
+
+- **macOS (Apple Silicon):** `.github/workflows/build-macos.yml` gera `Take-macOS-arm64.dmg`
+  com o preset `macos-release` (Release, libobs e fonte de navegador do OBS.app oficial, Qt
+  6.12.0 do instalador oficial, OpenSSL 3.5 estática de `tools/build-openssl-macos.sh`).
+  `tools/package-macos.sh` faz macdeployqt, tira os rpaths absolutos, assina ad-hoc e cria o
+  DMG; `tools/smoke-macos.sh` abre o app de dentro do DMG (motor simulado e libobs) e confere
+  que só bibliotecas do sistema ou do pacote foram carregadas.
+- **Mínimo de sistema:** macOS 14.4, o mínimo do Qt 6.12 (`LSMinimumSystemVersion` no
+  `cmake/Info.plist.in`).
+- **Avisos de terceiros:** `take_find_qt_sbom_dir` acha os SBOMs do Qt também em `<prefixo>/sbom`
+  (layout do instalador oficial), além do `share/qt/sbom` do Homebrew.
+- **Gatekeeper:** o app não é notarizado; o texto da primeira abertura para o site fica em
+  [INSTALAR-MACOS.md](INSTALAR-MACOS.md).
+
 ## Licença
 
 A libobs é GPL v2. Como o Take vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.

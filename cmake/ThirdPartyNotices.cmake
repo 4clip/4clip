@@ -15,10 +15,12 @@ function(take_third_party_notices_name_for target)
         TAKE_THIRD_PARTY_NOTICES_NAME="${TAKE_THIRD_PARTY_NOTICES_NAME}")
 endfunction()
 
-# Pasta share/qt/sbom do Qt em uso (Homebrew junta a de todos os módulos em opt/qt).
+# Pasta share/qt/sbom do Qt em uso (Homebrew junta a de todos os módulos em opt/qt). O Qt do
+# instalador oficial (e do install-qt-action no CI) deixa os SBOMs em <prefixo>/sbom.
 function(take_find_qt_sbom_dir out)
     get_filename_component(qt_prefix "${Qt6_DIR}/../../.." ABSOLUTE)
-    foreach(candidate "${qt_prefix}/share/qt/sbom" "${QT6_INSTALL_PREFIX}/share/qt/sbom")
+    foreach(candidate "${qt_prefix}/share/qt/sbom" "${QT6_INSTALL_PREFIX}/share/qt/sbom"
+                      "${qt_prefix}/sbom" "${QT6_INSTALL_PREFIX}/sbom")
         if(EXISTS "${candidate}/qtbase-${Qt6_VERSION}.spdx")
             set(${out} "${candidate}" PARENT_SCOPE)
             return()

@@ -52,10 +52,13 @@ EOF
     cat "$licenses/source-offer.txt"
 }
 
-# SBOM de um repositório do Qt (o nome traz a versão: qtbase-6.12.0.spdx), ou vazio.
+# SBOM de um repositório do Qt (o nome traz a versão: qtbase-6.12.0.spdx), ou vazio. O Qt do
+# instalador oficial traz também o SBOM do código-fonte (qtbase-6.12.0.source.spdx), sem os
+# módulos nem os terceiros: esse fica de fora.
 qt_sbom_file() {
     [ -n "$qt_sbom" ] || return 0
     for sbom in "$qt_sbom/$1"-*.spdx; do
+        case "$sbom" in *.source.spdx) continue ;; esac
         if [ -f "$sbom" ]; then
             echo "$sbom"
             return 0
