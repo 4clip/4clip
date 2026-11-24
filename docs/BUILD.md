@@ -1,6 +1,6 @@
 # Build e distribuição
 
-Como o Take vira um instalador. O dia a dia de desenvolvimento (presets `macos` e `macos-obs`)
+Como o Airo vira um instalador. O dia a dia de desenvolvimento (presets `macos` e `macos-obs`)
 está no `CLAUDE.md`; aqui fica o que vai para quem baixa o app.
 
 Nomes fixos dos arquivos (o site aponta para eles nas releases do repositório público
@@ -9,9 +9,9 @@ Nomes fixos dos arquivos (o site aponta para eles nas releases do repositório p
 
 | Sistema | Arquivo |
 |---|---|
-| macOS (Apple Silicon) | `Take-macOS-arm64.dmg` |
-| Windows (x64) | `Take-Windows-x64.zip` (pasta com `Take.exe`) |
-| Linux (x86_64) | `Take-Linux-x86_64.AppImage` |
+| macOS (Apple Silicon) | `Airo-macOS-arm64.dmg` |
+| Windows (x64) | `Airo-Windows-x64.zip` (pasta `Airo/` com `Airo.exe`) |
+| Linux (x86_64) | `Airo-Linux-x86_64.AppImage` |
 
 ## GitHub Actions
 
@@ -21,8 +21,8 @@ Dois workflows, e um job por sistema:
   (`workflow_dispatch`). Os jobs `linux` e `windows` rodam sempre; o `macos` (minuto 10x mais
   caro) só no "Run workflow", em tag e em commit com `[mac]` na mensagem. Cada job compila, roda
   os testes, monta o pacote, faz o teste de fumaça e guarda o pacote como artifact
-  (`Take-macOS-arm64`, `Take-Windows-x64`, `Take-Linux-x86_64`), com as capturas e os logs do
-  teste de fumaça ao lado (`Take-<sistema>-smoke`). Push novo cancela o run anterior da mesma
+  (`Airo-macOS-arm64`, `Airo-Windows-x64`, `Airo-Linux-x86_64`), com as capturas e os logs do
+  teste de fumaça ao lado (`Airo-<sistema>-smoke`). Push novo cancela o run anterior da mesma
   ref (`concurrency`); Qt, libobs, OpenSSL/vcpkg e o cache do compilador ficam em cache.
 - `.github/workflows/release.yml`: tag `v*` (`git tag v0.1.0 && git push origin v0.1.0`). Chama o
   `build.yml` (`workflow_call`, os três sistemas) e cria a release da tag no repositório privado
@@ -33,17 +33,17 @@ Dois workflows, e um job por sistema:
 
   ```bash
   gh release download v0.1.0 --repo airo-app/airo --dir dist
-  gh release create v0.1.0 dist/* --repo airo-app/airo-app.github.io --title "Take 0.1.0" --notes "..."
+  gh release create v0.1.0 dist/* --repo airo-app/airo-app.github.io --title "Airo 0.1.0" --notes "..."
   ```
 
 ## macOS (Apple Silicon)
 
 Job `macos` do `.github/workflows/build.yml` (runner `macos-26`, arm64). O DMG sai como artifact
-`Take-macOS-arm64`; as capturas e os logs do smoke test, como artifact `Take-macOS-smoke`.
+`Airo-macOS-arm64`; as capturas e os logs do smoke test, como artifact `Airo-macOS-smoke`.
 
 ### O que o pacote leva
 
-- Build **Release** com `TAKE_WITH_LIBOBS=ON` e a fonte de navegador (`TAKE_WITH_BROWSER`, padrão
+- Build **Release** com `AIRO_WITH_LIBOBS=ON` e a fonte de navegador (`AIRO_WITH_BROWSER`, padrão
   ON): libobs, plugins e o Chromium Embedded Framework vêm do OBS.app oficial
   (`tools/fetch-libobs.sh`, OBS 33.0.1), como no build de desenvolvimento.
 - **Qt 6.12.0** do instalador oficial (no CI, `jurplel/install-qt-action`). É a última versão com
@@ -60,9 +60,9 @@ Job `macos` do `.github/workflows/build.yml` (runner `macos-26`, arm64). O DMG s
 tools/fetch-libobs.sh                 # OBS.app e cabeçalhos da libobs em external/
 tools/build-openssl-macos.sh          # OpenSSL estática em external/openssl
 cmake --preset macos-release -DCMAKE_PREFIX_PATH=<Qt>/6.12.0/macos
-cmake --build --preset macos-release --target take
-tools/package-macos.sh build/macos-release/Take.app dist/Take-macOS-arm64.dmg
-tools/smoke-macos.sh dist/Take-macOS-arm64.dmg smoke
+cmake --build --preset macos-release --target airo
+tools/package-macos.sh build/macos-release/Airo.app dist/Airo-macOS-arm64.dmg
+tools/smoke-macos.sh dist/Airo-macOS-arm64.dmg smoke
 ```
 
 O preset `macos-release` não tem caminho do Qt: ele vem do ambiente (`CMAKE_PREFIX_PATH`, ou o
@@ -71,20 +71,20 @@ mínimo de sistema é o que o Homebrew compilou.
 
 `tools/package-macos.sh`:
 
-1. copia o `Take.app` do build para uma pasta de trabalho;
+1. copia o `Airo.app` do build para uma pasta de trabalho;
 2. `macdeployqt` com `-qmldir` de `qml/` e de cada `plugins/*/qml` (o qmlimportscanner acha os
    módulos QML do Qt usados) e com o `obs-browser` como executável extra (ele liga com
-   QtWidgets, que o Take não usa); copia também a plataforma `offscreen` (para abrir o pacote
+   QtWidgets, que o Airo não usa); copia também a plataforma `offscreen` (para abrir o pacote
    sem tela nas checagens);
 3. tira do executável os rpaths absolutos (o Qt e o OBS.app da máquina do build);
 4. assina tudo ad-hoc (`codesign --force --deep --preserve-metadata=entitlements -s -`; os
    auxiliares do CEF mantêm os entitlements do OBS) e confere com `codesign --verify --deep
    --strict`;
-5. `hdiutil` cria o DMG (UDZO) com `Take.app` e um atalho para `/Applications`.
+5. `hdiutil` cria o DMG (UDZO) com `Airo.app` e um atalho para `/Applications`.
 
-`tools/smoke-macos.sh` monta o DMG, confere a assinatura e abre o `Take.app` de dentro dele com
-`QT_QPA_PLATFORM=offscreen`, `TAKE_NO_DEVICES=1` e `TAKE_SCREENSHOT`, duas vezes: com
-`TAKE_ENGINE=simulated` e com o motor padrão (a libobs precisa iniciar). Em cada uma, o
+`tools/smoke-macos.sh` monta o DMG, confere a assinatura e abre o `Airo.app` de dentro dele com
+`QT_QPA_PLATFORM=offscreen`, `AIRO_NO_DEVICES=1` e `AIRO_SCREENSHOT`, duas vezes: com
+`AIRO_ENGINE=simulated` e com o motor padrão (a libobs precisa iniciar). Em cada uma, o
 processo precisa sair com 0, gerar a captura e carregar só bibliotecas do sistema ou do DMG
 (`DYLD_PRINT_LIBRARIES`).
 
@@ -117,7 +117,7 @@ O app é assinado só ad-hoc, sem Developer ID e sem notarização: `spctl -a -v
 
 ## Linux (x86_64, AppImage)
 
-O pacote é `Take-Linux-x86_64.AppImage`, montado no Ubuntu 22.04: roda no 22.04, no 24.04 e nos
+O pacote é `Airo-Linux-x86_64.AppImage`, montado no Ubuntu 22.04: roda no 22.04, no 24.04 e nos
 derivados (Mint, Pop!_OS, Zorin), sem instalar nada. O CI é o job `linux` do
 `.github/workflows/build.yml`.
 
@@ -135,18 +135,18 @@ aqt install-qt linux desktop 6.12.0 linux_gcc_64 -O ~/Qt \
     -m qtpdf qthttpserver qtwebsockets qtnetworkauth qtmultimedia qtremoteobjects \
        qtimageformats qtshadertools qttasktree
 
-# 3. Take com a libobs e os testes.
+# 3. Airo com a libobs e os testes.
 cmake -S . -B build/linux -G Ninja -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_PREFIX_PATH=$HOME/Qt/6.12.0/gcc_64 -DTAKE_WITH_LIBOBS=ON
+    -DCMAKE_PREFIX_PATH=$HOME/Qt/6.12.0/gcc_64 -DAIRO_WITH_LIBOBS=ON
 cmake --build build/linux
 ctest --test-dir build/linux --output-on-failure
 
 # 4. AppImage e teste de fumaça (o segundo passo precisa de xvfb e libgl1-mesa-dri).
-QT_ROOT_DIR=$HOME/Qt/6.12.0/gcc_64 tools/package-linux.sh build/linux dist/Take-Linux-x86_64.AppImage external/obs-linux
-tools/smoke-linux.sh dist/Take-Linux-x86_64.AppImage smoke
+QT_ROOT_DIR=$HOME/Qt/6.12.0/gcc_64 tools/package-linux.sh build/linux dist/Airo-Linux-x86_64.AppImage external/obs-linux
+tools/smoke-linux.sh dist/Airo-Linux-x86_64.AppImage smoke
 ```
 
-Sem a libobs (só o motor simulado), pule o passo 1 e configure com `-DTAKE_WITH_LIBOBS=OFF`;
+Sem a libobs (só o motor simulado), pule o passo 1 e configure com `-DAIRO_WITH_LIBOBS=OFF`;
 o Avahi (anúncio na rede local) entra se `libavahi-client-dev` estiver instalado.
 
 ### Como a libobs entra
@@ -157,30 +157,30 @@ o Avahi (anúncio na rede local) entra se `libavahi-client-dev` estiver instalad
   obs-browser e sem o obs-websocket (os submódulos que o tarball da tag não traz viram pastas que
   só se desligam). A versão padrão é a do `tools/fetch-libobs.sh` do macOS. No fim, o RUNPATH de
   tudo fica relativo (`$ORIGIN`), o que vale no prefixo e no AppImage.
-- `cmake/Libobs.cmake` (`take_find_libobs_linux`) usa `libobs.so` e `include/obs` do prefixo
-  (`TAKE_OBS_PREFIX`, padrão `external/obs-linux`). No build de desenvolvimento o ObsRuntime acha
-  plugins e dados no prefixo (`TAKE_OBS_DEV_ROOT`) e o `obs-ffmpeg-mux` vai para o lado do
+- `cmake/Libobs.cmake` (`airo_find_libobs_linux`) usa `libobs.so` e `include/obs` do prefixo
+  (`AIRO_OBS_PREFIX`, padrão `external/obs-linux`). No build de desenvolvimento o ObsRuntime acha
+  plugins e dados no prefixo (`AIRO_OBS_DEV_ROOT`) e o `obs-ffmpeg-mux` vai para o lado do
   executável.
 - No AppImage, `tools/package-linux.sh` copia o prefixo para `usr/` no mesmo layout e o
-  linuxdeploy traz as bibliotecas de que o Take, os plugins e o `obs-ffmpeg-mux` dependem.
+  linuxdeploy traz as bibliotecas de que o Airo, os plugins e o `obs-ffmpeg-mux` dependem.
 
 ### No CI
 
 - Qt pelo `jurplel/install-qt-action` (cache), libobs em `actions/cache` (chave: versão do OBS e o
-  próprio script; trocar o script refaz a libobs), ccache para o Take.
+  próprio script; trocar o script refaz a libobs), ccache para o Airo.
 - `ctest` roda no build com a libobs. Os testes com a libobs de verdade (`tst_obs*`) são `.app` do
   macOS e ficam de fora no Linux; o teste de fumaça cobre a libobs do pacote.
 - O teste de fumaça (`tools/smoke-linux.sh`) abre o AppImage duas vezes: motor simulado em
   offscreen e motor libobs num X virtual com o OpenGL por software do Mesa (llvmpipe). As
-  capturas e os logs ficam no artifact `Take-Linux-smoke`; o pacote, em `Take-Linux-x86_64`.
+  capturas e os logs ficam no artifact `Airo-Linux-smoke`; o pacote, em `Airo-Linux-x86_64`.
 
 ### Limitações conhecidas no Linux
 
 - Sem a fonte de navegador (obs-browser e CEF).
-- Captura de tela só no X11 (`xshm_input`); no Wayland o Take abre pelo XWayland e captura só o que
+- Captura de tela só no X11 (`xshm_input`); no Wayland o Airo abre pelo XWayland e captura só o que
   o XWayland vê.
 - Câmeras V4L2 sem a lista de resoluções: ficam na resolução que o aparelho escolhe.
-- Sem MIDI e sem chaveiro do sistema: tokens e chaves guardados só valem enquanto o Take está
+- Sem MIDI e sem chaveiro do sistema: tokens e chaves guardados só valem enquanto o Airo está
   aberto (`MemorySecretStore`).
 
 ## Windows x64 (MSVC)
@@ -190,14 +190,14 @@ O pacote é montado pelo job `windows` do `.github/workflows/build.yml`. O job:
 1. instala o Qt do repositório oficial (`tools/install-qt-windows.ps1`, `msvc2022_64`, a mesma
    versão do Homebrew no macOS), o OpenSSL e o zlib (vcpkg) e a libobs
    (`tools/fetch-libobs-windows.ps1`), todos com cache, e o sccache;
-2. compila uma vez só, com a libobs e com os testes (`TAKE_WITH_LIBOBS=ON`,
-   `TAKE_WITH_BROWSER=OFF`, `TAKE_BUILD_TESTS=ON`), e roda o `ctest` (dois por vez, com uma
+2. compila uma vez só, com a libobs e com os testes (`AIRO_WITH_LIBOBS=ON`,
+   `AIRO_WITH_BROWSER=OFF`, `AIRO_BUILD_TESTS=ON`), e roda o `ctest` (dois por vez, com uma
    segunda chance; os testes que só valem no macOS pulam com o motivo no próprio teste);
-3. monta `Take-Windows-x64.zip` (`tools/package-windows.ps1`);
+3. monta `Airo-Windows-x64.zip` (`tools/package-windows.ps1`);
 4. abre o pacote descompactado (`tools/smoke-windows.ps1`, com `QT_QPA_PLATFORM=offscreen` e
-   `TAKE_SCREENSHOT`): uma vez com o motor simulado e uma com a libobs, que precisa dizer no log
-   que iniciou. As capturas e os logs vão no artifact `Take-Windows-smoke`; o zip, no artifact
-   `Take-Windows-x64`.
+   `AIRO_SCREENSHOT`): uma vez com o motor simulado e uma com a libobs, que precisa dizer no log
+   que iniciou. As capturas e os logs vão no artifact `Airo-Windows-smoke`; o zip, no artifact
+   `Airo-Windows-x64`.
 
 ### Na própria máquina
 
@@ -212,14 +212,14 @@ pwsh tools/fetch-libobs-windows.ps1            # external/obs-windows e external
 cmake -S . -B build/windows-obs -G Ninja -DCMAKE_BUILD_TYPE=Release `
     -DCMAKE_PREFIX_PATH="C:/Qt/6.10.3/msvc2022_64;C:/vcpkg/installed/x64-windows" `
     -DOPENSSL_ROOT_DIR=C:/vcpkg/installed/x64-windows `
-    -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF -DTAKE_BUILD_TESTS=OFF
-cmake --build build/windows-obs --target take
+    -DAIRO_WITH_LIBOBS=ON -DAIRO_WITH_BROWSER=OFF -DAIRO_BUILD_TESTS=OFF
+cmake --build build/windows-obs --target airo
 pwsh tools/package-windows.ps1 -BuildDir build/windows-obs -QtDir C:/Qt/6.10.3/msvc2022_64 `
     -VcpkgPrefix C:/vcpkg/installed/x64-windows
 ```
 
-Os testes: o mesmo configure com `-DTAKE_BUILD_TESTS=ON`, depois `ctest`, com `bin/` do Qt e do
-vcpkg no `PATH`. O teste de fumaça: `pwsh tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip
+Os testes: o mesmo configure com `-DAIRO_BUILD_TESTS=ON`, depois `ctest`, com `bin/` do Qt e do
+vcpkg no `PATH`. O teste de fumaça: `pwsh tools/smoke-windows.ps1 -Zip dist/Airo-Windows-x64.zip
 -WorkDir smoke -QtDir <kit do Qt>` (o plugin `offscreen` vem do kit; o pacote só leva o `windows`).
 
 ### A libobs no Windows
@@ -228,27 +228,27 @@ vcpkg no `PATH`. O teste de fumaça: `pwsh tools/smoke-windows.ps1 -Zip dist/Tak
   `OBS-Studio-<versão>-Windows-x64.zip` das releases do obsproject/obs-studio, e cabeçalhos da
   mesma tag. O zip não traz a import library: `fetch-libobs-windows.ps1` gera `obs.lib` das
   exportações do `obs.dll` (`dumpbin /exports` → `.def` → `lib /def /machine:x64`).
-- Layout do pacote, relativo ao `Take.exe` (o mesmo do zip do OBS, sem o `bin/64bit`): as DLLs
+- Layout do pacote, relativo ao `Airo.exe` (o mesmo do zip do OBS, sem o `bin/64bit`): as DLLs
   (obs.dll, libobs-d3d11, FFmpeg, x264, SRT, RIST, curl...) e os auxiliares `obs-ffmpeg-mux.exe`
   e `obs-*-test.exe` na pasta do exe; `core/<plugin>/<plugin>.dll` e `core/<plugin>/data`;
-  `data/libobs/` com os efeitos (o Take aponta a libobs para lá com `obs_add_data_path`). O Qt do
-  zip do OBS fica de fora: o Take leva o dele e nenhum plugin da lista usa Qt.
-- Plugins carregados: `TAKE_OBS_PLUGINS` em `cmake/Libobs.cmake` (ramo `WIN32`).
+  `data/libobs/` com os efeitos (o Airo aponta a libobs para lá com `obs_add_data_path`). O Qt do
+  zip do OBS fica de fora: o Airo leva o dele e nenhum plugin da lista usa Qt.
+- Plugins carregados: `AIRO_OBS_PLUGINS` em `cmake/Libobs.cmake` (ramo `WIN32`).
 - Runtime do Visual C++: as DLLs vão ao lado do exe (o pacote abre sem instalar o vc_redist).
 - Sem placa de vídeo (o runner do CI), o Direct3D 11 roda no WARP, o renderizador de software
   do Windows: a libobs inicia e desenha a prévia, mas o NVENC não carrega (`obs-nvenc` falha sem
   placa NVIDIA, como esperado) e o desempenho não diz nada sobre uma máquina de verdade. O
-  `graphics-hook` da captura de jogo não vem no pacote (o Take não usa captura de jogo).
+  `graphics-hook` da captura de jogo não vem no pacote (o Airo não usa captura de jogo).
 
 ### O que ainda falta no Windows
 
 - Fonte de navegador (obs-browser + CEF em `core/obs-browser`): fora do pacote por enquanto
-  (`TAKE_WITH_BROWSER=OFF`); o input Navegador vira um quadro de aviso.
+  (`AIRO_WITH_BROWSER=OFF`); o input Navegador vira um quadro de aviso.
 - Resoluções da câmera: o DirectShow só diz os formatos de uma câmera aberta, então o formulário
   oferece todas as resoluções conhecidas; uma que o aparelho recusar fica preta.
 - Testes com a libobs de verdade (`tst_obs*`): são `.app` do macOS; no Windows o pacote é
   conferido pelo teste de fumaça.
-- Avisos do compilador: o build do Windows ainda não usa `TAKE_WARNINGS_AS_ERRORS`.
+- Avisos do compilador: o build do Windows ainda não usa `AIRO_WARNINGS_AS_ERRORS`.
 - Instalador (Inno Setup): só o zip portátil por enquanto.
 - O teste de fumaça só confere que o app abre e que a libobs inicia; câmera, captura de tela,
   áudio WASAPI e saídas (gravação, transmissão, NDI) ainda precisam de um teste numa máquina

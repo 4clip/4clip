@@ -1,6 +1,6 @@
-# Loja de plugins do Take — desenho
+# Loja de plugins do Airo — desenho
 
-Estado: direção aprovada em 18/11/2026. O lado do Take (cliente e tela) foi implementado em
+Estado: direção aprovada em 18/11/2026. O lado do Airo (cliente e tela) foi implementado em
 18/11/2026; o servidor da loja ainda não existe. Depende dos plugins instaláveis
 ([SISTEMA-DE-PLUGINS.md](SISTEMA-DE-PLUGINS.md#plugins-instaláveis-processo-separado)).
 Protótipo visual: [prototipo-loja.html](prototipo-loja.html).
@@ -9,9 +9,9 @@ Protótipo visual: [prototipo-loja.html](prototipo-loja.html).
 
 Um lugar só para:
 
-- **quem opera o Take** encontrar, instalar e atualizar plugins (no site e dentro do Take);
+- **quem opera o Airo** encontrar, instalar e atualizar plugins (no site e dentro do Airo);
 - **desenvolvedores** publicarem os seus, com revisão antes de chegar às igrejas;
-- **o Take** saber o que é compatível, baixar com segurança e avisar de versões recolhidas.
+- **o Airo** saber o que é compatível, baixar com segurança e avisar de versões recolhidas.
 
 O Meu Hinário é o primeiro plugin. O desenho já conta com vários.
 
@@ -19,12 +19,12 @@ O Meu Hinário é o primeiro plugin. O desenho já conta com vários.
 
 | Tema | Decisão |
 |---|---|
-| Stack | **Monólito Laravel + Inertia (Vue 3) com SSR**, como o Meu Hinário. Endpoints JSON no mesmo app quando o Take precisar (`/api/v1/...`). |
+| Stack | **Monólito Laravel + Inertia (Vue 3) com SSR**, como o Meu Hinário. Endpoints JSON no mesmo app quando o Airo precisar (`/api/v1/...`). |
 | Arquivos | Pacotes, ícones e capturas em armazenamento de objetos (S3/R2) atrás de CDN. Download nunca passa pelo PHP. |
 | Cobrança | **Só plugins gratuitos no começo.** O modelo de dados deixa espaço para preço e licença por conta depois. |
 | Quem publica | **Desenvolvedores convidados no começo** (o Meu Hinário e mais dois ou três). Cadastro aberto com revisão manual depois. |
-| Confiança | Toda versão publicada é **revisada e assinada pela loja** (ed25519). O Take só instala da loja o que tem essa assinatura. |
-| Domínio | A decidir: o Take embute a URL do catálogo e a chave pública da loja, então o domínio precisa existir antes da etapa 8 do sistema de plugins. Abaixo: `[DOMINIO]`. |
+| Confiança | Toda versão publicada é **revisada e assinada pela loja** (ed25519). O Airo só instala da loja o que tem essa assinatura. |
+| Domínio | A decidir: o Airo embute a URL do catálogo e a chave pública da loja, então o domínio precisa existir antes da etapa 8 do sistema de plugins. Abaixo: `[DOMINIO]`. |
 
 ## Quem usa e o que faz
 
@@ -32,11 +32,11 @@ O Meu Hinário é o primeiro plugin. O desenho já conta com vários.
 
 - **Vitrine** (`/`): destaques, categorias (Letras e Bíblia, Placar e esporte, Avisos,
   Integrações, Utilidades), busca.
-- **Página do plugin** (`/plugins/{slug}`): o que faz em uma frase, capturas **dentro do Take**,
-  como usar, permissões em linguagem simples, compatibilidade (versão do Take, macOS/Windows),
+- **Página do plugin** (`/plugins/{slug}`): o que faz em uma frase, capturas **dentro do Airo**,
+  como usar, permissões em linguagem simples, compatibilidade (versão do Airo, macOS/Windows),
   histórico de versões, desenvolvedor.
-- **Instalar:** botão "Abrir no Take" (`take://plugin/<id>`) que abre a instalação no app;
-  para quem ainda não tem o Take, o botão leva ao download do Take.
+- **Instalar:** botão "Abrir no Airo" (`airo://plugin/<id>`) que abre a instalação no app;
+  para quem ainda não tem o Airo, o botão leva ao download do Airo.
 - Conta só para avaliar ou (no futuro) para plugins pagos. Instalar não exige conta.
 
 ### Desenvolvedor
@@ -44,9 +44,9 @@ O Meu Hinário é o primeiro plugin. O desenho já conta com vários.
 1. **Convite → conta de desenvolvedor**: nome público, site, contato, aceite dos termos e
    **prefixo de ids** reservado (`br.com.meuhinario`). Ids de outro prefixo são recusados.
 2. **Novo plugin**: nome, slug, categoria, descrição, ícone, capturas.
-3. **Enviar versão**: sobe o `.takeplugin`. Uma fila valida e mostra o resultado na hora:
+3. **Enviar versão**: sobe o `.airoplugin`. Uma fila valida e mostra o resultado na hora:
    - `plugin.json` válido; id dentro do prefixo; versão maior que a última publicada;
-   - faixa de `ApiVersion` aceita pelo Take atual;
+   - faixa de `ApiVersion` aceita pelo Airo atual;
    - executável para cada plataforma declarada; no macOS, assinatura e notarização conferidas;
    - QML importa só os módulos permitidos;
    - tamanho, antivírus, hash.
@@ -54,18 +54,18 @@ O Meu Hinário é o primeiro plugin. O desenho já conta com vários.
    comentário: aprovada, ou "precisa de ajuste" com o motivo.
 5. **Publicação**: a loja assina o pacote, publica no canal escolhido (`estável` ou `beta`) e,
    opcionalmente, em lançamento gradual (10% → 50% → 100%).
-6. **Painel**: instalações por versão e plataforma, falhas reportadas pelo Take (só com
+6. **Painel**: instalações por versão e plataforma, falhas reportadas pelo Airo (só com
    consentimento do operador), avaliações.
 
 ### Administração
 
-Fila de revisão, convites, recolher versão (o Take avisa quem tem e oferece a anterior),
+Fila de revisão, convites, recolher versão (o Airo avisa quem tem e oferece a anterior),
 suspender desenvolvedor, rotação da chave de assinatura.
 
-## Contrato com o Take
+## Contrato com o Airo
 
 ```
-GET /api/v1/catalog?take=1.4.0&platform=macos-arm64&channel=stable
+GET /api/v1/catalog?airo=1.4.0&platform=macos-arm64&channel=stable
 → { generatedAt, plugins: [{ id, name, summary, icon, category, publisher,
      latest: { version, apiMin, apiMax, size, sha256, url, signature, releasedAt },
      recalled: ["1.2.0"] }] }
@@ -75,17 +75,17 @@ POST /api/v1/installs                  { id, version, platform } anônimo, para 
 POST /api/v1/crash-reports             só com consentimento; sem dados do evento nem do preset
 ```
 
-- O catálogo é **estático por combinação** (versão do Take, plataforma, canal) e fica em cache
+- O catálogo é **estático por combinação** (versão do Airo, plataforma, canal) e fica em cache
   na CDN; o Laravel só regenera ao publicar ou recolher.
-- O Take confere `sha256` do arquivo e `signature` (sobre o hash) com a chave pública embutida.
-  Duas chaves públicas válidas ao mesmo tempo permitem rotação sem quebrar Takes antigos.
+- O Airo confere `sha256` do arquivo e `signature` (sobre o hash) com a chave pública embutida.
+  Duas chaves públicas válidas ao mesmo tempo permitem rotação sem quebrar Airos antigos.
 - A chave privada nunca fica no banco nem no disco do servidor web: serviço de chaves (KMS) ou,
   no mínimo, um segredo isolado usado só pelo job de assinatura.
 
-### Integração no Take (implementada)
+### Integração no Airo (implementada)
 
-- `take_plugin_store` (`src/plugins/store`): `GET /api/v1/catalog` e `GET /api/v1/plugins/{id}`
-  com `take`, `platform` e `channel` na query e `Accept-Language` com o idioma do Take. Itens
+- `airo_plugin_store` (`src/plugins/store`): `GET /api/v1/catalog` e `GET /api/v1/plugins/{id}`
+  com `airo`, `platform` e `channel` na query e `Accept-Language` com o idioma do Airo. Itens
   inválidos do catálogo são descartados e o resto continua valendo; `publisher` pode vir como
   texto ou objeto `{name, site, verified}`.
 - Endereço da loja em Configurações › Plugins › Loja (`plugins/storeUrl`; vazio = "Loja não
@@ -97,16 +97,16 @@ POST /api/v1/crash-reports             só com consentimento; sem dados do event
   os downloads em andamento.
 - Atualização com as mesmas permissões (ou menos) instala sozinha e entra quando o plugin sair do
   ar ("Atualização pronta"; a loja não oferece baixar de novo). Se o pacote novo pede permissão
-  que a versão instalada não tinha, o Take mostra o pacote (o mesmo diálogo de "Instalar de
+  que a versão instalada não tinha, o Airo mostra o pacote (o mesmo diálogo de "Instalar de
   arquivo…") e só instala com a confirmação do operador.
 - A página do plugin mostra as capturas (`screenshots`). Os filtros por categoria da vitrine do
   protótipo ficam para uma etapa seguinte (o catálogo já traz `category`, mostrado no cartão).
-- A tela Loja do Take segue o tema do Take: conferir nos dois temas (escuro e claro).
+- A tela Loja do Airo segue o tema do Airo: conferir nos dois temas (escuro e claro).
 - Sem loja no ar, a tela mostra "Loja indisponível" com o motivo e a instalação de arquivo
   continua funcionando.
-- O Take não manda estatística nem relatório de falhas (ainda).
+- O Airo não manda estatística nem relatório de falhas (ainda).
 
-Formato dos detalhes (`GET /api/v1/plugins/{id}`), definido pelo Take:
+Formato dos detalhes (`GET /api/v1/plugins/{id}`), definido pelo Airo:
 
 ```json
 {
@@ -120,7 +120,7 @@ Formato dos detalhes (`GET /api/v1/plugins/{id}`), definido pelo Take:
   "howTo": [{ "title": "Adicione o input", "text": "Adicionar input › Plugins › Hinário." }],
   "permissions": [{ "permission": "network:meuhinario.com.br",
                     "reason": "Para buscar hinos e baixar seus hinários e configurações." }],
-  "compatibility": { "takeMin": "1.0.0", "platforms": ["macos-arm64", "windows-x64"],
+  "compatibility": { "airoMin": "1.0.0", "platforms": ["macos-arm64", "windows-x64"],
                      "requirements": ["Conta Meu Hinário gratuita"] },
   "screenshots": [{ "url": "/media/meuhinario/telao.png", "caption": "Telão: 4 linhas" }],
   "versions": [{ "version": "1.0.0", "releasedAt": "2026-11-18T00:00:00Z",
@@ -133,7 +133,7 @@ Formato dos detalhes (`GET /api/v1/plugins/{id}`), definido pelo Take:
 
 Obrigatórios: `id` e `name`. `latest` fica ausente quando não há pacote para a plataforma (a
 página aparece sem Instalar). Textos simples, sem HTML. O texto de cada permissão em linguagem
-simples é do Take; a loja manda só a justificativa (`reason`). A assinatura e o hash do
+simples é do Airo; a loja manda só a justificativa (`reason`). A assinatura e o hash do
 conteúdo seguem [SISTEMA-DE-PLUGINS.md](SISTEMA-DE-PLUGINS.md#implementação-dos-plugins-instaláveis-18112026).
 
 ## Modelo de dados (início)
@@ -155,24 +155,24 @@ Preço, licenças e repasse entram depois em tabelas próprias, sem mudar estas.
 ## Direção visual
 
 A preocupação é real: páginas feitas no automático saem todas iguais. A loja segue a mesma
-identidade do site do Take (`site/index.html`) e estas regras:
+identidade do site do Airo (`site/index.html`) e estas regras:
 
 **Identidade**
 
-- Base escura do Take (`#0B0C0F`, superfícies `#14161B`/`#1A1D23`), títulos em **Archivo**
+- Base escura do Airo (`#0B0C0F`, superfícies `#14161B`/`#1A1D23`), títulos em **Archivo**
   larga e pesada (`font-stretch` 112–125%, tracking negativo), corpo em Inter, **JetBrains Mono**
   para ids, versões, hashes e tamanhos.
 - **A linguagem é a de uma mesa de corte**: o verde de preview e o vermelho de ao vivo têm
   significado, não são decoração. Verde = instalado/compatível; vermelho = ao vivo/recolhido;
   âmbar = atualização. Cartões de plugin parecem **inputs do switcher** (quadro 16:9 com a
   captura real, número, tally na borda).
-- Capturas **reais do plugin dentro do Take**, nunca ilustração genérica.
+- Capturas **reais do plugin dentro do Airo**, nunca ilustração genérica.
 
 **Composição**
 
 - Grade editorial assimétrica (12 colunas, blocos de largura desigual), fios finos de 1 px,
   números grandes como elemento gráfico, muito respiro.
-- A vitrine abre com um **multiview** dos plugins em destaque (como o multiview do Take), não
+- A vitrine abre com um **multiview** dos plugins em destaque (como o multiview do Airo), não
   com um herói centralizado de dois botões.
 - Texto curto e concreto, escrito para voluntário de igreja: "Mostra a letra do hino no
   telão e na câmera, juntos." em vez de frase de efeito.
@@ -197,15 +197,15 @@ CUT), entrada do título como no site. Tudo desligado com `prefers-reduced-motio
 3. Componentes (cartão de plugin, selo de compatibilidade, linha de versão, bloco de
    permissão) saem do protótipo e são reaproveitados; nada de estilo solto por página.
 4. Conferência visual de cada página contra o protótipo, em desktop e celular (o site só tem
-   tema escuro; a tela Loja dentro do Take tem os dois temas do Take).
+   tema escuro; a tela Loja dentro do Airo tem os dois temas do Airo).
 
 ## Etapas
 
 1. **Protótipo** da vitrine, página do plugin e painel do desenvolvedor (aprovação).
 2. **Base**: projeto Laravel + Inertia + SSR, contas, convites, publishers, plugins, tokens
    de design, componentes do protótipo.
-3. **Envio e validação** do `.takeplugin` em fila, armazenamento no S3/R2.
+3. **Envio e validação** do `.airoplugin` em fila, armazenamento no S3/R2.
 4. **Revisão, assinatura e publicação**; catálogo estático na CDN.
-5. **Vitrine e página do plugin** públicas; `take://` para abrir no Take.
-6. **Integração no Take**: tela Loja em Configurações › Plugins (etapa 8 do sistema de plugins).
+5. **Vitrine e página do plugin** públicas; `airo://` para abrir no Airo.
+6. **Integração no Airo**: tela Loja em Configurações › Plugins (etapa 8 do sistema de plugins).
 7. **Painel do desenvolvedor**: estatísticas, recolher versão, canal beta, lançamento gradual.

@@ -10,7 +10,7 @@ da Bíblia do Meu Hinário (`~/Projects/meuhinario`, mesmo autor), **sem conta**
 Quem ativa o plugin (Configurações › Plugins) baixa uma ou mais versões da Bíblia uma vez e passa
 a ter o tipo de input **Bíblia**: o operador digita a referência como o pregador fala ("Sl 23.1-3",
 "Jo 3:16") ou busca por palavra, escolhe a faixa e apresenta, versículo por versículo, com a
-referência na tela. Depois de baixada, a versão funciona sem internet. O Take continua sem saber o
+referência na tela. Depois de baixada, a versão funciona sem internet. O Airo continua sem saber o
 que é um versículo: tudo mora no plugin.
 
 ## Decisões
@@ -20,7 +20,7 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 | # | Decisão | Motivo |
 |---|---|---|
 | D1 | Plugin **separado** do Meu Hinário: id `br.com.meuhinario.biblia`, nome `Bíblia`, vendor `Meu Hinário`, tipo `bible`, ações `biblia.*` | Pedido do usuário; um plugin não lê dados de outro |
-| D2 | Compilado junto com o Take (não `.takeplugin`), registrado em `src/main.cpp` logo depois do Meu Hinário; começa **desligado** | Consultas, parâmetros, `publishState` e prévia do rascunho ainda não atravessam a ponte dos instalados |
+| D2 | Compilado junto com o Airo (não `.airoplugin`), registrado em `src/main.cpp` logo depois do Meu Hinário; começa **desligado** | Consultas, parâmetros, `publishState` e prévia do rascunho ainda não atravessam a ponte dos instalados |
 | D3 | Só `GET /api/v1/bible/versions` e `GET /api/v1/bible/versions/{id}/package`; livros, capítulos, faixas e busca são locais, no pacote baixado | Funciona sem internet no evento; uma requisição por versão |
 | D4 | O pacote é guardado com os bytes exatos e só é aceito se `sha256(corpo) == X-Content-SHA256` (sem o cabeçalho: recusa); ao abrir, o sha256 guardado é conferido de novo | Arquivo mexido ou truncado vira "não baixada", nunca texto errado no ar |
 | D5 | "Atualização disponível" = `checksum` da lista diferente do guardado; o pacote vai com `If-None-Match` (304 = em dia; sem ETag no servidor, o sha decide) | Funciona com ou sem o ETag do servidor |
@@ -46,7 +46,7 @@ Decisões da interface (item `biblia-interface`):
 
 | # | Decisão | Motivo |
 |---|---|---|
-| I1 | Rodapé da fila, só no formulário: "A fila também aparece na janela Bíblia, para quem estiver operando." (o mockup diz "painel principal e app do celular"); na própria janela não aparece | A fila não aparece no painel principal do Take e o app Take Remoto (`mobile/`) ainda não tem tela de Bíblia; ela só está no `state.bible.queue` da API |
+| I1 | Rodapé da fila, só no formulário: "A fila também aparece na janela Bíblia, para quem estiver operando." (o mockup diz "painel principal e app do celular"); na própria janela não aparece | A fila não aparece no painel principal do Airo e o app Airo Remoto (`mobile/`) ainda não tem tela de Bíblia; ela só está no `state.bible.queue` da API |
 | I2 | Selo do versículo: "NO PREVIEW" no formulário (como o mockup), "ATUAL" na aba (o versículo da leitura) e "ESCOLHIDO" na janela, onde "Apresentar agora" começa (`ReadingHub::present` respeita o `verse`) | O plugin não sabe se o input está no program; nunca escreve "no ar". Na janela a seleção não é a leitura |
 | I3 | Ordenar a fila na janela com ↑/↓ (sem arrastar); "Abrir" abre a leitura mantendo mostrado/oculto | Alvos de 36 px e teclado; arrastar fica para depois |
 | I4 | Itens acrescentados no formulário aparecem depois da fila do preset, com "Entra na fila ao adicionar o input" e o botão de tirar; o rótulo vai junto no `queueAdd` (`label`, ignorado pelo plugin) | Mostrar o que vai acontecer sem mudar a fila antes da hora |
@@ -58,7 +58,7 @@ Decisões da interface (item `biblia-interface`):
 | I10 | Busca por palavra sem resultado: "Nenhum resultado na versão selecionada" | Evita "0 resultados" |
 | I11 | A janela Bíblia **não** lembra posição e tamanho (a do Hinário lembra, com `WindowPlacement` do Meu Hinário) | Precisa de C++ próprio no plugin; fica como pendência |
 
-## O que o plugin registra no Take
+## O que o plugin registra no Airo
 
 - Tipo de input `bible` ("Bíblia", categoria Plugins, dica "Versículos por referência, em várias
   versões"), com formulário (`qml/BibleForm.qml`), aba (`qml/BibleTab.qml`), prévia do rascunho
@@ -105,7 +105,7 @@ plugins/biblia/
   app/      biblia_plugin: BibliaPlugin, ReadingHub (+ ReadingBindings, ReadingView,
             ReadingOutput, ReadingMaps), BibleCommands, BibleEvents, BibleState,
             BibleDraftPreview, VersionsPanel, BiblePicker, VerseFinder, QueueDraft e os modelos
-  qml/      módulo TakeBiblia: BibleForm, BibleTab (+ BibleTabMissing), BibleWindow,
+  qml/      módulo AiroBiblia: BibleForm, BibleTab (+ BibleTabMissing), BibleWindow,
             BibleSettings, ReferenceSearch, PassagePicker, VerseList, DisplayOptions,
             ReadingQueue (+ QueueRow), VersionDownloadsCard, ChoiceRow
   tests/    tst_bb_* do app/ e data/bible-mini.json (pacote sintético, texto de mentira)
@@ -130,7 +130,7 @@ dos seletores (`BiblePicker`, `VerseFinder`); nenhuma regra de leitura mora nele
 - Funções com nome na API (`BibleNext`, `BibleOpen`, `BibleSearch`) e busca pela API; tela de
   Bíblia no app do celular (`mobile/` não foi mexido; ele já pode usar `PluginAction` e ler
   `state.bible`).
-- Plugin como `.takeplugin` instalado.
+- Plugin como `.airoplugin` instalado.
 - Configurações de apresentação da conta do Meu Hinário; nota livre por item da fila; faixas
   entre capítulos; setas e informações na prévia do "Adicionar input"; licença e atribuição.
 - Busca na internet; sincronização automática das versões (só manual, por "Atualizar lista").

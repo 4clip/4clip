@@ -1,4 +1,4 @@
-# Arquitetura do Take
+# Arquitetura do Airo
 
 ## Camadas
 
@@ -58,8 +58,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │     SystemColorScheme)
    ├─ MidiController               controladores MIDI: pads → atalhos, aparelhos detectados
    │    (MidiInput, MidiPressDetector)
-   ├─ PresetsController            salvar, abrir, recentes, modelos (.take)
-   ├─ PresetLinkController         links take://open?preset=<nome>: qual preset abrir (OpenLink)
+   ├─ PresetsController            salvar, abrir, recentes, modelos (.airo)
+   ├─ PresetLinkController         links airo://open?preset=<nome>: qual preset abrir (OpenLink)
    ├─ MissingMediaController       "Localizar…" de arquivos movidos (preset fechado ou aberto)
    │    (OnAirSourceUpdates)       recria a fonte de input no ar só quando ele sai do ar
    ├─ MediaPackController          empacotar mídias ao salvar (MediaPackJob, cópia em thread)
@@ -111,7 +111,7 @@ Regras principais:
 
 - **O QML nunca fala com o motor** e nunca decide estado. As regras ficam nos controladores, que têm testes com o `FakeEngine`.
 - **O motor só executa e informa.** Trocar o simulado pela libobs não muda comportamento nem interface.
-- **Projeto entra por um lugar só:** `AppController::openProject(const Project&)`, chamado pelo `PresetsController` (arquivo `.take` lido pelo `ProjectSerializer`, ou um modelo de `ProjectTemplates`). O caminho inverso é `AppController::currentProject()`, que monta o Project a partir dos modelos e do switcher para salvar.
+- **Projeto entra por um lugar só:** `AppController::openProject(const Project&)`, chamado pelo `PresetsController` (arquivo `.airo` lido pelo `ProjectSerializer`, ou um modelo de `ProjectTemplates`). O caminho inverso é `AppController::currentProject()`, que monta o Project a partir dos modelos e do switcher para salvar.
 - **Ids estáveis** (`InputId`) em todo lugar; o número mostrado na grade é só a posição.
 
 ## Motor: sinais e threads
@@ -125,7 +125,7 @@ Qt: o que vem de threads da libobs (fim de transição, estado das saídas, loud
 | `statsUpdated`            | 1×/s                       | fps, tempo de render, CPU                          |
 | `outputStatsUpdated`      | 1×/s                       | bytes, quadros perdidos e destinos travados (`ObsStreamer`) |
 | `mediaStatusChanged`      | 4×/s (timer de 250 ms)     | posição/duração/estado da mídia atual (`ObsMediaMonitor`); "sem mídia" quando ela some |
-| `programLoudness`         | ~5×/s                      | áudio cru do Master do Take (`ObsMasterBus`, depois do limiter) medido pelo `LoudnessMeter` (`ObsLoudness`) |
+| `programLoudness`         | ~5×/s                      | áudio cru do Master do Airo (`ObsMasterBus`, depois do limiter) medido pelo `LoudnessMeter` (`ObsLoudness`) |
 | `sequencePositionChanged` | a cada troca de item       | `ObsSequencePlayer`                                |
 | `inputAudioLevels`        | ~20×/s (timer de 50 ms), só com pedido | um `obs_volmeter` por fonte com som do input (`ObsInputMeters`), depois do ganho e dos filtros; silêncio 250 ms depois do último áudio |
 
@@ -148,7 +148,7 @@ o `loadProject` ao encerrar o tour), `ObsInputScenes` solta as fontes na thread 
 as que seguram algo exclusivo serem destruídas (`ObsSourceRelease::watch` e
 `waitUntilReleased`) antes de abrir as novas:
 
-- **Streams** (com o `take_signal_probe`): um listener novo na mesma porta falharia enquanto o
+- **Streams** (com o `airo_signal_probe`): um listener novo na mesma porta falharia enquanto o
   antigo a segura.
 - **Câmeras** (`ObsCameraTypes`: a lista única dos tipos, usada também pela fábrica para
   escolher o tipo que cria; `macos-avcapture`, `macos-avcapture-fast` e `av_capture_input`
@@ -170,18 +170,18 @@ desconectada, que pode segurar a interface por mais tempo). Teste: `tst_obssourc
 
 ## Saídas externas e multiview
 
-`OutputSettings` fica no preset (`outputs` no `.take`): as quatro saídas (fonte, destino,
+`OutputSettings` fica no preset (`outputs` no `.airo`): as quatro saídas (fonte, destino,
 ligada) e o multiview (layout, quadros por layout, relógio, tally, nomes, medidores).
 
 - `OutputRouting` (core) decide onde cada saída ligada vai parar: um monitor recebe uma tela
   cheia só (a saída de número menor fica com ele; a outra mostra "Monitor já usado"), monitor
   escolhido e desligado não abre nada ("Monitor desconectado") e volta sozinho ao ser ligado,
-  "segundo monitor (automático)" pega o primeiro monitor livre que não é o do Take e, sem
+  "segundo monitor (automático)" pega o primeiro monitor livre que não é o do Airo e, sem
   ele, abre numa janela. Monitores escolhidos pelo nome têm prioridade sobre o automático.
 - `ScreenList` (display) é a porta para os monitores: `QtScreenList` no app (id estável =
-  nome + número de série), uma lista fixa nos testes. O monitor "do Take" (`ScreenInfo::primary`)
+  nome + número de série), uma lista fixa nos testes. O monitor "do Airo" (`ScreenInfo::primary`)
   é o da janela principal, não o principal do sistema, para o automático nunca cobrir o operador.
-- Monitores e janelas são do Take: `OutputWindow.qml` (uma por saída, via `Instantiator` no
+- Monitores e janelas são do Airo: `OutputWindow.qml` (uma por saída, via `Instantiator` no
   `Main.qml`) abre onde `App.externalOutputs.outputs` manda, com `VideoSurface` para program,
   preview, input ou os quadros do multiview (`MultiviewGrid`). Esc ou fechar desliga a saída.
 - NDI, placa SDI/HDMI e câmera virtual são do motor: `Engine::supportsEngineOutput`,
@@ -192,8 +192,8 @@ ligada) e o multiview (layout, quadros por layout, relógio, tally, nomes, medid
   O `SimulatedEngine` simula NDI e câmera virtual; o `ObsEngine` envia NDI (ver "Saída NDI no
   ObsEngine" abaixo), mas ainda não SDI nem câmera virtual (etapa 4: plugin DeckLink, extensão de
   câmera virtual do macOS), e a tela mostra esses dois como indisponíveis.
-- NDI: o `EngineOutputRequest::name` é só o nome do sender (`"Take 3"`); o NDI acrescenta o
-  computador. A tabela mostra a estimativa `ESTUDIO (Take 3)` (`EngineOutputSync::displayName`).
+- NDI: o `EngineOutputRequest::name` é só o nome do sender (`"Airo 3"`); o NDI acrescenta o
+  computador. A tabela mostra a estimativa `ESTUDIO (Airo 3)` (`EngineOutputSync::displayName`).
   O nome é pelo número da saída, para o receptor não perder a fonte quando ela muda.
 - Por que um destino do motor está indisponível: `EngineOutputSync::unavailableReason` devolve
   uma chave (`""`, `"ndiMissing"`, `"ndiIncomplete"`, `"engine"`) que vai em `reason` nas escolhas
@@ -203,10 +203,10 @@ ligada) e o multiview (layout, quadros por layout, relógio, tally, nomes, medid
 
 ## NDI: runtime carregado em execução (`src/ndi`)
 
-O Take nunca linka a libndi nem a leva dentro do Take.app: o SDK do NDI tem licença própria e
-proprietária, e o Take pretende ser GPL v2 (ver "Licença"). O `NdiRuntime` carrega, uma vez ao
+O Airo nunca linka a libndi nem a leva dentro do Airo.app: o SDK do NDI tem licença própria e
+proprietária, e o Airo pretende ser GPL v2 (ver "Licença"). O `NdiRuntime` carrega, uma vez ao
 criar o `ObsEngine` (`ObsEngineNdi.cpp`), a biblioteca que o usuário instalou (`QLibrary`), como
-fazem o vMix e o DistroAV. Instalar o NDI com o Take aberto pede reabrir (sem "procurar de novo").
+fazem o vMix e o DistroAV. Instalar o NDI com o Airo aberto pede reabrir (sem "procurar de novo").
 
 - `NdiLibraryPaths::standard()` (função pura do ambiente) dá a ordem no macOS:
   `$NDI_RUNTIME_DIR_V6`, `$NDI_RUNTIME_DIR_V5`, `/usr/local/lib`, o SDK em
@@ -219,30 +219,30 @@ fazem o vMix e o DistroAV. Instalar o NDI com o Take aberto pede reabrir (sem "p
   fim. Uma biblioteca que abriu nunca é descarregada (só a que falhou na resolução).
 - Estado em `RuntimeState` (`src/engine/RuntimeState.h`, incluído pelo `Engine.h`, sem NDI no
   nome): `NotInThisEngine`, `Missing`, `Incomplete`, `Ready`, por `Engine::ndiRuntime()`. O
-  `SimulatedEngine` diz `Ready` (com `TAKE_SIMULATED_NDI=missing|incomplete` finge o NDI ausente ou
+  `SimulatedEngine` diz `Ready` (com `AIRO_SIMULATED_NDI=missing|incomplete` finge o NDI ausente ou
   antigo, para conferir as telas sem o NDI; nenhuma biblioteca é aberta); o `FakeEngine` é
   configurável (e, sem `Ready`, não suporta NDI).
 - `src/ndi/NdiAbi.h` tem declarações **próprias** do C API (nomes, assinaturas e layouts, com
-  `static_assert` de tamanho), sem copiar os headers do SDK. Com `-DTAKE_NDI_SDK_DIR="/Library/NDI
+  `static_assert` de tamanho), sem copiar os headers do SDK. Com `-DAIRO_NDI_SDK_DIR="/Library/NDI
   SDK for Apple"` o `NdiAbiCheck.cpp` confere tudo contra os headers oficiais (só compila, não vai
   para o app). Não existe opção de build com/sem NDI: a detecção é sempre em execução.
 - `cmake/Info.plist.in` declara `_ndi._tcp` em `NSBonjourServices` (sem isso o macOS 15+ bloqueia o
-  anúncio e a descoberta do NDI). O Take é assinado ad-hoc, sem hardened runtime: carregar a dylib
+  anúncio e a descoberta do NDI). O Airo é assinado ad-hoc, sem hardened runtime: carregar a dylib
   de outro Team ID funciona. Com hardened runtime (notarização) vai precisar do entitlement
   `com.apple.security.cs.disable-library-validation`.
-- NDI® é marca registrada da Vizrt NDI AB: a linha está no "Sobre o Take". Como o runtime não vai
+- NDI® é marca registrada da Vizrt NDI AB: a linha está no "Sobre o Airo". Como o runtime não vai
   no pacote, não há licença dele nos avisos de terceiros.
 - Testes: `tests/fakendi/FakeNdiRuntime.cpp` vira duas bibliotecas de mentira (completa e
-  "antiga", sem `NDIlib_send_send_audio_v3`), inspecionadas pelas funções `take_fake_ndi_*`
+  "antiga", sem `NDIlib_send_send_audio_v3`), inspecionadas pelas funções `airo_fake_ndi_*`
   (`FakeNdiControl.h`, registros em `FakeNdiRecords.h`: último quadro, último bloco de áudio, nome
   do sender, envio de vídeo "parado" para encher a fila; fontes "na rede", receivers, quadros
   sintéticos entregues e devolvidos e o último tally); `tst_ndiruntime` cobre a ordem de busca e
   os estados, `tst_ndisendworker` a fila e a thread de envio, `tst_obsndi` (libobs) a saída inteira,
   `tst_ndireceive` a busca e a recepção sem a libobs e `tst_obsndiinput` (libobs) o input NDI.
-  `tst_obsndireal` é o teste de verdade, manual (`TAKE_NDI_REAL=1`; sem isso pula): com a libndi
+  `tst_obsndireal` é o teste de verdade, manual (`AIRO_NDI_REAL=1`; sem isso pula): com a libndi
   instalada, um receptor do próprio teste acha e recebe a saída do program (1080p UYVY, imagem e
   som do Master) e um sender de teste (barras e tom) entra num input NDI. O NDI do macOS anuncia
-  `MÁQUINA.LOCAL (Take N)`; a interface estima `MÁQUINA (Take N)` e compara só o primeiro rótulo.
+  `MÁQUINA.LOCAL (Airo N)`; a interface estima `MÁQUINA (Airo N)` e compara só o primeiro rótulo.
 - Saída (send) e input (find/recv) são obrigatórios na tabela do `NdiLibrary`: um runtime sem
   algum deles fica `Incomplete` e nenhum dos dois é oferecido.
 
@@ -261,10 +261,10 @@ O motor recebe (abaixo); a tela está em "Input NDI no Adicionar input".
   `FakeEngine` só registra as chamadas (`ndiDiscoveryCalls`).
 - `src/ndi`: `NdiFinder` (RAII da busca, mostra as fontes deste computador), `NdiDiscovery` (cria
   o finder ao ligar, lê a cada segundo na thread do Qt, avisa só quando muda) e `NdiReceiver` (RAII
-  da recepção, UYVY ou BGRA, progressivo, nome "Take"; `capture` entrega a um `NdiFrameSink` e
+  da recepção, UYVY ou BGRA, progressivo, nome "Airo"; `capture` entrega a um `NdiFrameSink` e
   sempre devolve o quadro ao NDI; `setTally`). O receiver guarda uma **cópia** da tabela de
   funções: a libobs destrói a fonte numa thread própria.
-- `src/obs`: `ObsNdiSource` registra o tipo `take_ndi_source` (input, vídeo assíncrono e som,
+- `src/obs`: `ObsNdiSource` registra o tipo `airo_ndi_source` (input, vídeo assíncrono e som,
   `type_data` = tabela do runtime) ao criar o `NdiRuntime`, antes da `ObsSourceFactory` listar os
   tipos. Cada fonte tem um `ObsNdiCapture`: thread própria chamando `capture(33 ms)` (cerca de um
   quadro: é também o máximo que a destruição espera, e recriar vários inputs NDI na troca de
@@ -276,7 +276,7 @@ O motor recebe (abaixo); a tela está em "Input NDI no Adicionar input".
   por `obs_source_output_audio`, com a hora da chegada; fonte sem buffer. Ao destruir: para a
   thread, junta e só então solta o receiver.
 - `ObsSourceFactory::networkLayers`: fundo preto + a fonte no enquadramento do input, com o
-  `take_signal_probe` (sinal Connecting/Live/Lost pelo mesmo caminho do Stream: `ObsStreamSignals`
+  `airo_signal_probe` (sinal Connecting/Live/Lost pelo mesmo caminho do Stream: `ObsStreamSignals`
   e `InputSignalWatch` não olham o tipo). Sem fonte escolhida ou sem o tipo registrado (runtime
   ausente, preset de outro computador): placeholder com o motivo. "Receber o áudio" desligado
   também cala a fonte no `ObsInputScenes` (como o Stream).
@@ -308,8 +308,8 @@ O motor recebe (abaixo); a tela está em "Input NDI no Adicionar input".
   (que o passa ao `EngineOutputSync`): os dois usam o mesmo, e o `core/` não lê o sistema.
 - `NdiSourceModel`: papéis `name`, `machine`, `sourceName`, `address`, `ownOutput`; fonte que
   sumiu sai, nova entra no fim, endereço novo avisa só esse papel (nunca reset). `ownOutput`
-  marca `<este computador> (Take N)` (`core/NdiSourceName` com o nome do `NdiMachineName`, a
-  mesma estimativa do nome que a tela de Saídas mostra): escolher continua permitido, a linha só avisa "Saída deste Take".
+  marca `<este computador> (Airo N)` (`core/NdiSourceName` com o nome do `NdiMachineName`, a
+  mesma estimativa do nome que a tela de Saídas mostra): escolher continua permitido, a linha só avisa "Saída deste Airo".
 - QML: `NdiForm` (sinal e "Reconectar" nas propriedades pelo `StreamSignalStatus`, lista,
   `NdiBandwidthChoice`, "Receber o áudio da fonte", "Enviar tally para a câmera" e o campo
   "Procurar também nestes IPs" desligado até a procura aceitar IPs extras), `NdiSourceList`
@@ -330,12 +330,12 @@ ExternalOutputController ─► EngineOutputSync ─► ObsEngine::startEngineOu
                                                    ▼
                                             ObsNdiOutputs (4 slots)
                                                    ▼ um por slot
-   ObsNdiVideoFeed ──► ObsNdiOutput ◄── ObsNdiAudioFeed (Master do Take)
+   ObsNdiVideoFeed ──► ObsNdiOutput ◄── ObsNdiAudioFeed (Master do Airo)
    (ObsRawVideoOutput)    │ NdiSendWorker (thread própria) ─► NdiSender ─► libndi
 ```
 
-- `src/ndi` (no `takeui`, sem libobs): `NdiSender` (RAII de um sender), `NdiFrames.h` (quadro e
-  bloco do lado do Take), `NdiBufferSlots` (estado dos buffers de uma fila) e `NdiSendWorker`. O
+- `src/ndi` (no `airoui`, sem libobs): `NdiSender` (RAII de um sender), `NdiFrames.h` (quadro e
+  bloco do lado do Airo), `NdiBufferSlots` (estado dos buffers de uma fila) e `NdiSendWorker`. O
   worker tem a thread que chama o NDI; os callbacks da libobs só copiam para um de 3 quadros ou 32
   blocos de áudio pré-alocados e voltam. Sem buffer livre, descarta e conta (`droppedVideo`,
   `droppedAudio`), nunca espera. Envio síncrono (`send_video_v2`, `send_audio_v3`); o NDI não
@@ -347,7 +347,7 @@ ExternalOutputController ─► EngineOutputSync ─► ObsEngine::startEngineOu
   para UYVY (BT.709 limitado a partir de 720 linhas, BT.601 abaixo), opaco; preview e input =
   `obs_view` próprio com a cena no canal 0 e `obs_view_add2` em BGRA (sem conversão), saindo como
   BGRX (preview, opaco) ou BGRA com alfa (input: título, navegador e PNG sem fundo servem de key).
-- Quadros crus por `ObsRawVideoOutput`: uma saída privada só de vídeo (`take_raw_video`). Nesta
+- Quadros crus por `ObsRawVideoOutput`: uma saída privada só de vídeo (`airo_raw_video`). Nesta
   libobs um `video_output_connect` solto não liga o mix (sem `raw_active` nada sai da GPU); a saída
   faz como a gravação (`obs_output_begin_data_capture`). Soltá-la (`obs_output_destroy`) espera o
   fim da captura: depois disso nenhum quadro chega.
@@ -406,7 +406,7 @@ tira o item. Testes: `tst_rundowncueitems`, `tst_projectserializer`, `tst_plugin
 
 ## Playlist do rodapé
 
-A `Playlist` fica no `Project` (`playlist` no `.take`): itens `{input, durationMs}` (1 s a 1 h,
+A `Playlist` fica no `Project` (`playlist` no `.airo`): itens `{input, durationMs}` (1 s a 1 h,
 10 s por padrão), a transição entre eles (nome de um botão de transição, `Cut` ou vazio para o
 Quick Play) e "Repetir". O `PlaylistController` toca: o tempo de cada item conta desde o começo
 da transição dele; item cujo input já está no program só conta o tempo; se o operador está no
@@ -419,7 +419,7 @@ enquanto toca (o mockup Main só tem o botão).
 
 ## Abas inteligentes
 
-Com o interruptor de Configurações › Abas ligado (`smartTabs` no `.take`), o `SmartTabModel`
+Com o interruptor de Configurações › Abas ligado (`smartTabs` no `.airo`), o `SmartTabModel`
 mostra uma aba por categoria de `SmartTabs` que tem algum input, depois das abas do operador:
 Câmeras (câmera, tela, NDI, Stream), Mídia (vídeo, imagem, lista) e Igreja (slides, título,
 navegador e plugins). A chave `smart:<categoria>` filtra a grade pelo tipo (`InputFilterModel`)
@@ -454,11 +454,11 @@ para medir banda. A taxa real aparece na saúde da transmissão assim que ela co
 Configurações › Geral guarda no QSettings do computador o que não é do projeto:
 
 - Idioma: `LanguageController` (só os idiomas que têm tradução embutida). Texto traduzido fora
-  de uma classe com `Q_OBJECT` (funções livres em `namespace take::X`, structs simples) usa um
+  de uma classe com `Q_OBJECT` (funções livres em `namespace airo::X`, structs simples) usa um
   `struct Text { Q_DECLARE_TR_FUNCTIONS(X) };` local e chama `Text::tr(...)`: o contexto fica
   igual no lupdate e ao rodar. Nunca um `tr()` livre que chama `QCoreApplication::translate`,
-  porque o lupdate grava `take::X` e o programa procura `X` (o inglês não aparece).
-  `tst_translationcontexts` carrega o `i18n/take_en.ts` de verdade e confere; também varre
+  porque o lupdate grava `airo::X` e o programa procura `X` (o inglês não aparece).
+  `tst_translationcontexts` carrega o `i18n/airo_en.ts` de verdade e confere; também varre
   `src/` e `plugins/` atrás de `tr()` livre. O `lrelease` roda com `-nounfinished`: a sugestão
   que o lupdate copia de texto igual em outra tela fica no .ts para revisar, mas não vai ao ar.
 - Tema: Escuro, Claro ou Do sistema, em `ThemePreference` (dentro do `AppPreferencesController`,
@@ -482,14 +482,14 @@ Configurações › Geral guarda no QSettings do computador o que não é do pro
   janela principal (botão fechar e Cmd+Q) só pergunta (`ConfirmDialog`) e chama `allowClose()`,
   e a pergunta aberta fecha sozinha se nada mais está no ar.
 - Impedir repouso: `SleepInhibitor` (src/platform). No macOS, `MacSleepInhibitor` cria uma
-  asserção `kIOPMAssertionTypePreventUserIdleDisplaySleep` ("Take aberto: evita o repouso") enquanto o Take estiver
+  asserção `kIOPMAssertionTypePreventUserIdleDisplaySleep` ("Airo aberto: evita o repouso") enquanto o Airo estiver
   aberto e a opção ligada; a de tela porque o operador e o telão precisam da imagem (ela também
   impede o repouso do sistema). Nas outras plataformas, `NullSleepInhibitor`.
 - Verificar atualizações: desligado até existir servidor de atualização.
 
 ## Configurações de áudio e vídeo
 
-`AudioSettings` fica no preset (`audioSettings` no `.take`) e chega ao motor por
+`AudioSettings` fica no preset (`audioSettings` no `.airo`) e chega ao motor por
 `loadProject` e `Engine::setAudioSettings`: na libobs, o `ObsAudioMixer` aplica saída de
 monitoramento, atraso (sync offset) e mono forçado às fontes dos canais do mixer. O nível de
 referência só muda os medidores do mixer.
@@ -520,7 +520,7 @@ referência só muda os medidores do mixer.
   Master (o padrão de transmissão e gravação; o loudness mede só ela); 1–5 são os buses
   A–E. O mockup mostra A–G; a tela mostra A–E e explica o porquê.
 - **Preset**: `AudioSettings::buses` (nome, ativo, saída física) e os fones (`headphonesDevice`,
-  `headphonesMix`); `AudioChannel::mixes` (bits M, A–E; `"mixes": ["M","A"]` no `.take`). Preset
+  `headphonesMix`); `AudioChannel::mixes` (bits M, A–E; `"mixes": ["M","A"]` no `.airo`). Preset
   antigo sem `mixes`: o canal vai ao Master e os `busA`/`busB` marcados continuam marcados; sem
   `buses`, todos desligados (o som não muda). `audioMix` (inteiro 0–5) em cada
   `streaming.destinations[]` e em `recording`; ausente (preset antigo) ou inválido: Master.
@@ -547,7 +547,7 @@ referência só muda os medidores do mixer.
     um bloco consome um quadro a mais ou a menos, esticado por interpolação linear, em vez de
     cortar áudio (anel cheio) ou tocar silêncio (anel vazio). Anel vazio (o motor parou): silêncio
     até juntar o alvo de novo.
-  - Com `TAKE_NO_DEVICES`, `SilentAudioSink` (aceita e não toca); nos testes, uma falsa. Nunca
+  - Com `AIRO_NO_DEVICES`, `SilentAudioSink` (aceita e não toca); nos testes, uma falsa. Nunca
     toca nos alto-falantes de quem roda testes e capturas.
   - É independente do monitoramento da libobs (um dispositivo só, global, e só dos canais).
     Monitoramento e fones no mesmo dispositivo tocariam os canais duas vezes com atrasos
@@ -590,7 +590,7 @@ referência só muda os medidores do mixer.
   - Fonte que para fora do ar (Navegador com "Pausar fora do ar") deixa o solo mudo fora do ar.
 - **Limiter do Master** (`AudioSettings::limiter` e `limiterCeilingDb`, -6 a 0 dBFS em passos de
   0,5; preset antigo: desligado, -1 dBFS). A libobs só aplica filtros em fontes, não na soma de
-  uma mixagem; então o Take tem o próprio **Master do Take** (`ObsMasterBus`):
+  uma mixagem; então o Airo tem o próprio **Master do Airo** (`ObsMasterBus`):
   - Raw callback na mixagem 0 com `allow_clipping` (a soma sem o corte em ±1) → `MasterBusFeed`
     (fila SPSC pré-alocada entre a thread de áudio da libobs e a do audio_t) → `PeakLimiter`
     (`src/core`, pico estéreo ligado, antecipação de 2 ms, liberação de 100 ms) → um `audio_t`
@@ -618,7 +618,7 @@ referência só muda os medidores do mixer.
   volume e o mudo do Master valem também nos buses (não há volume por mixagem).
 - **Taxa de amostragem** (`SampleRateController`, QSettings `audio/sampleRate`, 44,1 ou 48 kHz):
   `obs_reset_audio` não pode rodar com fontes de áudio vivas, então a taxa só vale ao iniciar
-  (`ObsEngine::Options::audioSampleRate` → `ObsRuntime`); a tela avisa "Vale ao reabrir o Take".
+  (`ObsEngine::Options::audioSampleRate` → `ObsRuntime`); a tela avisa "Vale ao reabrir o Airo".
 - **Transmissão e gravação**: cada destino (`StreamDestination::audioMix`) e a gravação
   (`RecordingSettings::audioMix`, que vale para o program, os ISOs do MultiCorder e o replay)
   escolhem o Master ou um bus. Um bus desligado vira Master na hora de começar
@@ -626,8 +626,8 @@ referência só muda os medidores do mixer.
   `StreamingController` e no `RecordingController`; por isso o `AppController` cria as
   configurações de áudio antes das saídas; testes sem áudio passam `keepChosenMix`;
   `audioMixEffective` avisa a tela). Na libobs, `obs_audio_encoder_create(…, mixer)` fixa a
-  mixagem na criação: `ObsEncoders::createAudio` recebe a mixagem e o audio_t do Master do Take
-  (obrigatório; `ObsEncoders::mixAudio` é a regra única: Master lê o Master do Take, com o
+  mixagem na criação: `ObsEncoders::createAudio` recebe a mixagem e o audio_t do Master do Airo
+  (obrigatório; `ObsEncoders::mixAudio` é a regra única: Master lê o Master do Airo, com o
   limiter; os buses, a libobs, sem limiter) e
   `ObsProgramEncoders` guarda o AAC por (taxa, mixagem); o encoder de vídeo
   não depende dela. Um bus leva só os canais do mixer enviados a ele (vídeos, páginas, vinhetas
@@ -655,24 +655,24 @@ cenas, então program, preview, overlays e displays seguem no ar; mídias recome
 travada (`locked`, pelo `OnAirWatch`) com gravação, transmissão, telão ou saída externa ligada.
 
 O espaço e a faixa de cor (`VideoColor`: Rec. 709 ou Rec. 601; limitada ou completa) vão no
-mesmo `VideoFormat` (`format.colorSpace`/`colorRange` no `.take`; preset antigo sem eles fica com
-Rec. 709 limitada, o que o Take sempre usou), então seguem o mesmo caminho e a mesma trava:
+mesmo `VideoFormat` (`format.colorSpace`/`colorRange` no `.airo`; preset antigo sem eles fica com
+Rec. 709 limitada, o que o Airo sempre usou), então seguem o mesmo caminho e a mesma trava:
 `VideoSettingsController::setColorSpace`/`setColorRange` → `Engine::setVideoFormat` → confirmação
 por `videoFormatChanged`. Na libobs, `ObsRuntime::resetVideo` passa a cor ao `obs_video_info`
 (`ObsVideoColor`), e tudo que converte o vídeo para um encoder (gravação, transmissão,
-MultiCorder, replay) segue. O telão, o preview e o program do Take são `obs_display` em RGB: a
+MultiCorder, replay) segue. O telão, o preview e o program do Airo são `obs_display` em RGB: a
 faixa não muda o que eles mostram (a tela diz isso). Só a cor mudando (`VideoFormats::sameFrame`)
 refaz o vídeo mas não as fontes (`tst_obsvideo` confere a mesma fonte); o replay ligado, porém,
 recomeça e perde o trecho guardado, como na troca de formato (aviso na tela com `App.replay.active`). Rec. 2100 (HDR) aparece apagado na lista: o program é NV12 (8 bits) e HDR pediria
 P010 e encoders HEVC de 10 bits.
 
-O processamento (`VideoProcessing`, `videoProcessing` no `.take`; preset antigo sem ele usa os
+O processamento (`VideoProcessing`, `videoProcessing` no `.airo`; preset antigo sem ele usa os
 padrões) segue o mesmo caminho: `Engine::setVideoProcessing(processing, inputs)` e confirmação
 por `videoProcessingChanged`. Na libobs, a qualidade de redimensionamento (bicúbico, bilinear,
 Lanczos) é o filtro dos itens das cenas (`obs_sceneitem_set_scale_filter`, por `ObsScaleFilter`
 em todos os itens de `ObsInputScenes`), onde a imagem é de fato redimensionada: a fonte
 enquadrada no canvas e o zoom da aba Posição. O `scale_type` do `obs_video_info` não serve: só
-vale com saída de tamanho diferente da base, e o Take usa as duas iguais. Trocar o filtro não
+vale com saída de tamanho diferente da base, e o Airo usa as duas iguais. Trocar o filtro não
 refaz vídeo nem fontes. A decodificação por hardware é o `hw_decode` das `ffmpeg_source` de vídeo
 e de lista (`ObsSourceFactory`, `ObsSequencePlayer`), lido só ao criar a fonte: trocar refaz só
 os inputs de Vídeo e Lista (`VideoProcessing::needsNewSource`), que recomeçam. Com uma saída da
@@ -718,7 +718,7 @@ Configurações › Vídeo, cartões TESTE DE DESEMPENHO e IMPACTO NO COMPUTADOR
   taxa mais próxima do formato do projeto; sem a mesma altura (1440p, 576p, vertical), a de número
   de pixels mais próximo, com o custo na proporção dos pixels. GPU = tempo de GPU da amostra
   (`gpuMs`; `frameCostMs` em resultados antigos) × escala de pixels × fps do projeto; CPU = CPU da
-  amostra × escala × fps do projeto / fps da amostra — é a CPU que o teste acrescentou ao Take
+  amostra × escala × fps do projeto / fps da amostra — é a CPU que o teste acrescentou ao Airo
   aberto, por isso o cartão diz "CPU extra estimada"; as duas × (1 + 0,03 por input além dos 6 da
   cena de teste + 0,05 por câmera + 0,15 por destino de transmissão + 0,35 por ISO com imagem; o
   WAV de um input só de áudio não pesa), limitadas a
@@ -770,11 +770,11 @@ no diálogo Salvar preset (`PresetContents.qml`, "O que o preset guarda"), em `P
 No arquivo, `"parts": ["streaming", "shortcuts", "outputs"]` lista as que ele guarda e só essas
 chaves são gravadas. Ao abrir, parte de fora fica com o padrão (mesmo que o arquivo traga a chave,
 editado à mão); preset sem `"parts"` guarda todas e abre como sempre abriu. `"parts"` é um campo a
-mais, não uma versão nova (`ProjectSerializer::CurrentVersion` continua 1): um Take anterior ignora
+mais, não uma versão nova (`ProjectSerializer::CurrentVersion` continua 1): um Airo anterior ignora
 o campo e abre a parte que falta com o padrão, o mesmo resultado, então o preset regravado continua
 abrindo nele.
 O `PresetsController` guarda as partes do preset aberto (`parts`, só leitura no QML; vindas do
-`.take` ao abrir; modelo novo: todas) e as aplica em todo salvamento dele, o automático incluso,
+`.airo` ao abrir; modelo novo: todas) e as aplica em todo salvamento dele, o automático incluso,
 porque o `AppController::currentProject()` não as conhece. O diálogo passa as partes escolhidas no
 `saveAs` (ou no `MediaPackController::saveAs`), e elas só passam a valer se o arquivo foi gravado:
 salvamento que falha, recusado pelo treino ou cópia cancelada não muda nada. `reopen` (tour) não
@@ -816,9 +816,9 @@ continuam com "evento".
   título comum, editado à mão. Nenhum dos dois entra num overlay sozinho; o casamento grava junto com a
   transmissão; o podcast põe o program na saída de câmera virtual (procurada pelo destino),
   desligada. "Master + bus A" só pré-roteia: o bus A continua desligado até o operador ligá-lo.
-- Por que C++ e não `.take` embutido: o `.take` congelaria o idioma, envelheceria calado quando o
+- Por que C++ e não `.airo` embutido: o `.airo` congelaria o idioma, envelheceria calado quando o
   formato muda e teria mídias relativas a uma pasta `:/` que não existe. Modelos do usuário
-  ("Salvar como modelo", `.take` numa pasta própria) ficam para uma etapa seguinte.
+  ("Salvar como modelo", `.airo` numa pasta própria) ficam para uma etapa seguinte.
 
 ## Presets: mídias
 
@@ -826,13 +826,13 @@ continuam com "evento".
   Slides; `file` de cada item de `settings.items` da Lista). Arquivos faltando (`MissingMedia`),
   "Localizar…", caminhos relativos e empacotar passam todos por ele: um tipo novo que guarde
   arquivo entra ali e ganha tudo isso.
-- **Caminhos no `.take`:** absolutos ou relativos à pasta do `.take` (`/` em qualquer sistema).
+- **Caminhos no `.airo`:** absolutos ou relativos à pasta do `.airo` (`/` em qualquer sistema).
   `PresetFiles::save` grava relativo só o que está numa pasta de mídias empacotadas logo dentro
-  da pasta do `.take` (`<qualquer nome> - mídias/`, `MediaPackPlan::isPackedMedia`: a deste preset,
-  a de outro salvo ao lado ou a de um `.take` renomeado); todo o resto fica absoluto, mesmo numa
-  subpasta comum (copiar só o `.take` para outra pasta do mesmo computador continua valendo). `PresetFiles::load` resolve os relativos contra a
-  pasta do `.take`, então o resto do Take só vê caminhos absolutos. Preset antigo (só absolutos)
-  abre igual; a versão do formato não mudou (`take: 1`).
+  da pasta do `.airo` (`<qualquer nome> - mídias/`, `MediaPackPlan::isPackedMedia`: a deste preset,
+  a de outro salvo ao lado ou a de um `.airo` renomeado); todo o resto fica absoluto, mesmo numa
+  subpasta comum (copiar só o `.airo` para outra pasta do mesmo computador continua valendo). `PresetFiles::load` resolve os relativos contra a
+  pasta do `.airo`, então o resto do Airo só vê caminhos absolutos. Preset antigo (só absolutos)
+  abre igual; a versão do formato não mudou (`airo: 1`).
 - **Localizar…** (`MissingMediaController`, `App.missingMedia`): valida o arquivo escolhido
   (`MediaRelocation::compare`: existe; mesmo tipo de mídia — imagem, vídeo/áudio ou a mesma
   extensão, como PDF; outro nome vale com aviso), troca o caminho em todos os inputs que o usam e
@@ -840,25 +840,25 @@ continuam com "evento".
   abaixo da pasta raiz que mudou, ou o mesmo nome na pasta nova — este só para nomes que o
   projeto não usa em pastas diferentes, para não trocar um "abertura.mp4" pelo outro). Com outro
   nome, o detalhe da grade ("Imagem · logo.png") passa a mostrar o nome novo. Num preset da tela de presets a
-  troca é **gravada no `.take` na hora** (`PresetFiles::relocate`: edita o JSON direto com
+  troca é **gravada no `.airo` na hora** (`PresetFiles::relocate`: edita o JSON direto com
   `QSaveFile`, sem passar pelo `Project`, para não perder inputs de plugin ausente nem campos de
   versões mais novas); se esse preset é o aberto, os inputs abertos mudam junto. No projeto
   aberto (painel de propriedades; o cartão mostra "ARQUIVO FALTANDO" pelo papel `missingFiles`
-  do `InputModel`), o input é trocado no modelo e a fonte recriada no motor; o `.take` muda no
+  do `InputModel`), o input é trocado no modelo e a fonte recriada no motor; o `.airo` muda no
   próximo salvamento. Um input visível agora (program, entrando numa transição, overlay ou camada
   de um deles) não é recriado na hora (`OnAirSourceUpdates`): a Lista que toca não volta ao
   começo; a fonte nova entra quando ele sai do ar, e a tela avisa.
 - **Empacotar mídias** (`MediaPackController`, `App.mediaPack`): `MediaPackPlan` lista as mídias
-  existentes e o destino em `<pasta do .take>/<nome do .take> - mídias/` (nome fixo, não
+  existentes e o destino em `<pasta do .airo>/<nome do .airo> - mídias/` (nome fixo, não
   traduzido; nomes iguais de pastas diferentes ganham " (2)"; o que já está na pasta fica como
   está; um arquivo diferente que já existe lá — de outro preset, posto à mão, de um original que
   mudou — nunca é sobrescrito: a cópia ganha o próximo sufixo livre). O espaço livre (`QStorageInfo`, injetável nos testes) é conferido antes. `MediaPackJob`
   roda o `MediaCopier` numa `QThread`: cada arquivo vai para `.part` e só é renomeado inteiro
   (troca atômica), com a data do original; cópia com mesmo tamanho e data (folga de 2 s, do FAT32
   dos pendrives) não é refeita. Cancelar ou erro no meio
-  não grava o `.take`; no fim, `PresetsController::saveAsPacked` grava com os caminhos
+  não grava o `.airo`; no fim, `PresetsController::saveAsPacked` grava com os caminhos
   empacotados (relativos). O mapa original → empacotado vale só para os próximos salvamentos
-  nesse mesmo `.take` (o automático incluso), que nunca copiam nada; um "Salvar como" comum para
+  nesse mesmo `.airo` (o automático incluso), que nunca copiam nada; um "Salvar como" comum para
   outro arquivo grava os originais, e abrir outro preset esquece o mapa. O projeto
   aberto continua usando os originais (nada é recriado no motor no meio do evento).
 
@@ -866,7 +866,7 @@ continuam com "evento".
 
 Opções no preset, junto da gravação (`MultiCorderSettings` dentro de `RecordingSettings`, chaves
 `isoInputs`, `isoQuality`, `isoWithRecording`, `replayEnabled`, `replaySeconds` no mapa
-`recording` do `.take`; preset antigo sem elas usa os padrões, ids que não abriram saem da lista,
+`recording` do `.airo`; preset antigo sem elas usa os padrões, ids que não abriram saem da lista,
 duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação (`RecordingIsoCard`,
 `RecordingReplayCard`, `RecordingDiskCard`).
 
@@ -914,14 +914,14 @@ duração fora de 10–120 s é ajustada). Tela: Configurações › Gravação 
   transições, overlays nem FTB) → `obs_view_add2(view, &ovi)` com o `obs_video_info` do program →
   encoder de vídeo (`ObsEncoders::createVideo`, o mesmo id e configuração do `ObsRecorder`) com
   `obs_encoder_set_video` no vídeo do view → `ffmpeg_muxer` (MP4/MOV fragmentado). O som é o AAC
-  da mixagem da gravação (no Master, o Master do Take com o limiter), o mesmo da gravação. Parar:
+  da mixagem da gravação (no Master, o Master do Airo com o limiter), o mesmo da gravação. Parar:
   `obs_output_stop` em todas; quando a última avisa "stop", solta saída e encoder, faz
   `obs_view_set_source(view, 0, nullptr)`, `obs_view_remove` (a libobs libera o vídeo na thread
   de render) e `obs_view_destroy`. O view segura a cena: `dropInput` (input apagado) e `abort`
   (outro preset) fecham com `obs_output_force_stop` antes de a cena sair. `ObsReplayBuffer` usa
   `replay_buffer` com `max_time_sec` e `max_size_mb` (2× a estimativa pela taxa real + 64 MB);
   salvar troca `directory`/`format`/
-  `extension` da saída (o nome escolhido pelo Take, com % escapado) e chama o proc `save`; o sinal
+  `extension` da saída (o nome escolhido pelo Airo, com % escapado) e chama o proc `save`; o sinal
   `saved` leva ao `get_last_replay`, e o caminho chega na thread do Qt. Sem `saved` em 20 s, falha.
   Encoders do program: `ObsProgramEncoders` é o dono único do encoder de vídeo (por codec e taxa) e
   do AAC; gravação e replay com a mesma qualidade usam o mesmo encoder (como o OBS), e outra
@@ -975,7 +975,7 @@ A gravação continua no disco local; o envio vem depois, de um arquivo fechado 
   (InternalError, SlowDown, ServiceUnavailable, RequestTimeout); RequestTimeTooSkewed faz o
   `S3Client` assinar com a hora do servidor (cabeçalho Date) e tentar de novo.
 - Google Drive: `GoogleApp` (`GoogleEndpoints`, injetáveis; `GoogleAppCredentials`: client ID da
-  opção de build `TAKE_GOOGLE_CLIENT_ID`/`TAKE_GOOGLE_CLIENT_SECRET` ou das variáveis de ambiente de
+  opção de build `AIRO_GOOGLE_CLIENT_ID`/`AIRO_GOOGLE_CLIENT_SECRET` ou das variáveis de ambiente de
   mesmo nome, que vencem; sem ele o Drive fica indisponível com o motivo), `DriveAuth` (OAuth 2.0 de
   app desktop com Qt NetworkAuth: `QOAuth2AuthorizationCodeFlow` com PKCE S256, retorno em
   `QOAuthHttpServerReplyHandler` em 127.0.0.1 numa porta livre, escopo `drive.file`, navegador
@@ -1019,7 +1019,7 @@ A gravação continua no disco local; o envio vem depois, de um arquivo fechado 
   Testes: `tst_sigv4`, `tst_s3config`, `tst_s3upload` e `tst_cloudupload` (S3 falso em 127.0.0.1,
   `tests/FakeS3Server.h`), `tst_cloudsettings`, `tst_driveupload` (Google falso em 127.0.0.1, OAuth e Drive,
   `tests/FakeGoogleServer.h`), `tst_uploadqueue`, `tst_bandwidthlimiter`.
-- Ligação com o resto do Take: o motor avisa `Engine::recordingFileClosed(path)` para cada parte
+- Ligação com o resto do Airo: o motor avisa `Engine::recordingFileClosed(path)` para cada parte
   que a gravação dividida fecha e para o último arquivo ao parar (também quando para com erro, se o
   arquivo ficou no disco com conteúdo, como o MultiCorder faz com as faixas ISO). No `ObsRecorder`
   vem do sinal `file_changed` da `ffmpeg_muxer` (calldata `next_file`: o anterior é o que fechou) e
@@ -1043,7 +1043,7 @@ A gravação continua no disco local; o envio vem depois, de um arquivo fechado 
   vai para `App.notice` (enviado ou desistiu); `uploaded(job)`/`uploadFailed(job)` levam aos
   webhooks `recording.uploaded` (arquivo, tipo, preset, tamanho, provedor e balde/chave do S3 ou
   pasta/id/link do Drive) e `recording.upload_failed` (com o erro), por `CloudWebhookEvents`. A fila fica em `AppData/cloud/uploads.json` (com
-  `TAKE_SETTINGS`, numa pasta ao lado do .ini) e continua ao abrir. Teste: `tst_cloudfeed`.
+  `AIRO_SETTINGS`, numa pasta ao lado do .ini) e continua ao abrir. Teste: `tst_cloudfeed`.
 - Tela: três cartões em Configurações › Gravação (`qml/RecordingPage.qml`), sem regra no QML.
   `RecordingCloudCard` liga o envio, escolhe o destino (`CloudS3Form` com `CloudSecretField`;
   `CloudDriveForm` com `CloudGoogleAccountRow`, a linha "Contas conectadas", e
@@ -1080,7 +1080,7 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
   corte entre 0 e 100 % (ou até `MaxCutPointMs`). Mapa tolerante (`toMap`/`fromMap`): campo
   faltando fica com o padrão. Os enums só crescem no fim (os nomes vão para o preset).
 - `TransitionButtons` (`TransitionButtons.h`): os 4 botões do painel (`Project::transitions`,
-  chave `"transitions"` do .take). Preset antigo, lista curta ou tipo desconhecido = os de
+  chave `"transitions"` do .airo). Preset antigo, lista curta ou tipo desconhecido = os de
   fábrica daquela posição (Fade 500, Merge 1000, Wipe 800 da esquerda, Stinger 1200 sem vídeo).
   Nome exibido = o nome do tipo do vMix (não traduzido), numerado quando repetido ("Stinger 1",
   "Stinger 2"). `TransitionButtonList::indexNamed` aceita o nome do botão e também o nome só do
@@ -1148,7 +1148,7 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
 ### Na libobs (`src/obs`)
 
 - `ObsTransitionSet` dá a fonte da libobs de cada spec, já configurada: Cut `cut_transition`,
-  Fade `fade_transition`, Merge `take_merge_transition`, Wipe `wipe_transition` (luma wipe) e
+  Fade `fade_transition`, Merge `airo_merge_transition`, Wipe `wipe_transition` (luma wipe) e
   Stinger `obs_stinger_transition` (uma por vídeo e ponto de corte, `ObsStinger`, guardadas pelo `ObsStingerCache`). Tipo que a
   libobs não tem vira Fade. Uma transição não tem mixagens próprias (a libobs ignora
   `obs_source_set_audio_mixers` em fonte sem `OBS_SOURCE_AUDIO`): o som sai nas mixagens das
@@ -1158,7 +1158,7 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
 - `ObsProgramBus` (canal 0) troca a transição ativa por `activate`: a nova começa mostrando o que
   já está no ar (`obs_transition_set`) e só então entra no canal, sem piscar. Canal 6: a trilha do
   stinger.
-- **Merge** (`ObsMergeTransition`): transição própria do Take (`obs_register_source`, tipo
+- **Merge** (`ObsMergeTransition`): transição própria do Airo (`obs_register_source`, tipo
   transição), dissolução aditiva num shader curto (sem `.effect` para empacotar): a nova imagem
   chega inteira na metade e a antiga só sai depois, então o meio é a soma das duas. Por quê: o
   Merge do vMix funde elementos parecidos das duas imagens (pede saber das camadas) e nada do
@@ -1171,7 +1171,7 @@ quem integra: [API.md](API.md) (funções e obs-websocket) e [WEBHOOKS.md](WEBHO
   update na hora de rodar faria o primeiro quadro sair na direção anterior.
 - **Stinger** (`ObsStinger`): `path` e ponto de corte sempre em ms (`tp_type` 0), e o stinger
   **nunca** recebe `obs_source_update` depois de criado. Cada update recria o `ffmpeg_source`
-  interno na thread de vídeo da libobs (e libera o antigo lá), enquanto o Take lê esse filho na
+  interno na thread de vídeo da libobs (e libera o antigo lá), enquanto o Airo lê esse filho na
   thread do Qt (duração aberta, mixagens): com update, ele poderia ler uma fonte já liberada.
   Por isso o `ObsStingerCache` (dentro do `ObsTransitionSet`) guarda um stinger por vídeo **e**
   ponto de corte (até 10: os 8 da pré-carga e 2 vagas para o uso fora dela). A
@@ -1247,12 +1247,12 @@ Uso para o operador: [ATALHOS.md](ATALHOS.md).
   ("midi:note:1:60:APC mini mk2", `MidiMessage::toTrigger`), no mesmo campo `keys`: gravação,
   conflito, escopo e a prioridade do preset valem igual para os dois, sem caminho paralelo. Os
   padrões estão em `Shortcut::defaults()`.
-- Link `take://open?preset=<nome>` ([API.md](API.md), "Abrir o Take por link"): o esquema é
+- Link `airo://open?preset=<nome>` ([API.md](API.md), "Abrir o Airo por link"): o esquema é
   registrado no `Info.plist` (`CFBundleURLTypes`) e o macOS entrega o link como `QFileOpenEvent`.
   `IncomingLinks` (app, criado no `main.cpp` antes do motor) junta os caminhos de chegada;
   o `OpenUrlEventFilter` dele guarda os links até a
   interface existir e os passa ao `PresetLinkController`. `OpenLink` (core) valida a URL, que vem
-  de fora: só `take://open`, tamanho limitado, nome sem caracteres de controle e usado apenas para
+  de fora: só `airo://open`, tamanho limitado, nome sem caracteres de controle e usado apenas para
   comparar com os nomes dos presets recentes (nunca como caminho). O controlador decide: preset
   conhecido abre pelo mesmo `PresetsController::openPreset` da tela de presets; o que já está
   aberto não é recarregado; nome ausente ou desconhecido pede a tela de presets; com algo no ar
@@ -1260,10 +1260,10 @@ Uso para o operador: [ATALHOS.md](ATALHOS.md).
   frente e abre/fecha a tela de presets pelos sinais.
   Windows e Linux: o sistema inicia outro processo com o link como argumento. `LinkRelay` (app)
   acha o link nos argumentos e o entrega por socket local (`QLocalServer`, só deste usuário, uma
-  linha por conexão, tamanho limitado) ao Take que já escuta; o segundo processo sai antes de
+  linha por conexão, tamanho limitado) ao Airo que já escuta; o segundo processo sai antes de
   criar motor ou janela. Sem ninguém escutando, o próprio processo abre o link. O registro do
   esquema fica em `UrlSchemeRegistration` (platform): no Windows grava em
-  `HKCU\Software\Classes\take` ao iniciar; no Linux é o `MimeType` do `.desktop`. O código do
+  `HKCU\Software\Classes\airo` ao iniciar; no Linux é o `MimeType` do `.desktop`. O código do
   Windows foi escrito sem máquina Windows para compilar e testar: a escrita das chaves tem teste
   (num `QSettings` de arquivo), a abertura pelo navegador no Windows ainda precisa ser conferida.
 - `ShortcutKeyFilter` (app): filtro de eventos instalado na aplicação no `main.cpp`. Vê a tecla
@@ -1279,12 +1279,12 @@ Uso para o operador: [ATALHOS.md](ATALHOS.md).
 - `MidiInput` (platform): porta de entrada MIDI. `MacMidiInput` usa o CoreMIDI (cliente, porta
   MIDI 1.0 ligada a todas as fontes; a cada `kMIDIMsgSetupChanged` refaz as ligações, então um
   aparelho que volta funciona sem o operador fazer nada) e repassa os bytes da thread do CoreMIDI
-  para a principal. `NullMidiInput` nas outras plataformas, nos testes e com `TAKE_NO_DEVICES`.
+  para a principal. `NullMidiInput` nas outras plataformas, nos testes e com `AIRO_NO_DEVICES`.
   O aparelho é identificado pelo nome (`kMIDIPropertyName` do device), que sobrevive a reconexões.
 - `MidiPressDetector` (core): quais bytes contam como "apertou o pad" — nota ligada com velocidade
   > 0 e CC que passa da metade (< 64 → ≥ 64), para fader ou knob não disparar a cada passo.
 - `MidiController` (`App.midi`): liga a porta ao `ShortcutController::handleMidi` (executa ou
-  grava, igual a uma tecla; vale com o Take em segundo plano, mas não com diálogo aberto) e
+  grava, igual a uma tecla; vale com o Airo em segundo plano, mas não com diálogo aberto) e
   lista os aparelhos para a seção "Controladores detectados" (conectados e os desligados que
   ainda têm atalhos). Stream Deck e X-keys (HID) ficam para a etapa 5, desligados na tela.
 
@@ -1357,21 +1357,21 @@ UDP. O NDI é outro tipo do trilho (ver "Input NDI no Adicionar input").
   `StreamUrl::listenerPort`) numa porta UDP que outro programa já tem ficaria "Conectando" para
   sempre (o FFmpeg tenta abrir e falha calado). `ListenerPortProbe::check(host, porta)` tenta
   abrir a porta (no endereço de "Escutar em", ou em todas as interfaces; sem compartilhar)
-  **antes** de o Take abri-la e diz Free, InUse ou AddressMissing (o endereço não é deste
+  **antes** de o Airo abri-la e diz Free, InUse ou AddressMissing (o endereço não é deste
   computador: preset de outra máquina, Wi-Fi que trocou de IP; `inUse(porta)` é o atalho para
   todas as interfaces; "localhost" vale 127.0.0.1 e outro nome dá Free, porque só o libsrt o
   resolve e a conferência não consulta DNS). `ListenerPortProbe::signalOf` é a única tradução do
-  estado para o sinal, nos dois motores: com a fonte do Take
+  estado para o sinal, nos dois motores: com a fonte do Airo
   aberta a porta também está ocupada, então a checagem nunca roda com ela. A fonte nasce parada,
   com o endereço guardado (`ObsStreamSource::waitsForPort`), e `ObsStreamSignals` confere a cada
   `ListenerPortProbe::RetryMs` (2 s): livre, liga a fonte (`startIfListenable`, com porta e
-  endereço guardados em `take_listen_port`/`take_listen_host`) e segue como Connecting; ainda
+  endereço guardados em `airo_listen_port`/`airo_listen_host`) e segue como Connecting; ainda
   ocupada, PortInUse; endereço ausente, AddressMissing (só ao criar ou refazer a fonte: uma rede
   que some com a fonte já aberta só faz o sinal cair). A primeira espera fica em Connecting: a fonte anterior do
   próprio input ("Reconectar", troca de porta) pode levar um instante para soltar a porta, e isso
-  não é outro programa. Dois inputs do Take nunca escutam na mesma porta (`portTakenBy`) e a
+  não é outro programa. Dois inputs do Airo nunca escutam na mesma porta (`portTakenBy`) e a
   prévia de um listener cuja porta é de um input usa a fonte dele (`DraftPreview`), então o
-  próprio Take não causa falso positivo. A porta sugerida para um listener novo ou uma cópia
+  próprio Airo não causa falso positivo. A porta sugerida para um listener novo ou uma cópia
   (`InputsController::freeListenerPort`) pula também a que outro programa já ocupa, e a prévia
   do "Adicionar input" explica o selo PORTA EM USO.
 - libobs: `ObsStreamSource` cria uma `ffmpeg_source` com `is_local_file=false`, `input`,
@@ -1379,7 +1379,7 @@ UDP. O NDI é outro tipo do trilho (ver "Input NDI no Adicionar input").
   preferência de VideoProcessing; trocar refaz os Stream), `close_when_inactive=false`,
   `restart_on_activate=false`, `clear_on_media_end=true` e `log_changes=false`, com fundo preto.
   Endereço que não abre (preset editado à mão) vira placeholder. O sinal é medido por um filtro
-  privado (`ObsSignalProbe`, `take_signal_probe`) que conta quadros de vídeo e blocos de som
+  privado (`ObsSignalProbe`, `airo_signal_probe`) que conta quadros de vídeo e blocos de som
   (sinal = imagem ou som); `ObsStreamSignals` lê os contadores junto com as mídias (250 ms) e o
   `SignalTracker` (domínio) decide: nada ainda = Connecting, quadro ou som novo = Live, 3 s sem
   nada depois de ter tido = Lost. A prévia do rascunho não recomeça o stream (abriria a porta de
@@ -1489,7 +1489,7 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
   recria a câmera); sem nada escolhido, fonte que não abre (`InputDraft::validateSource`, a mesma
   regra do Adicionar, sem a do nome), tipo sem prévia (plugin que não a oferece) ou motor sem
   `supportsDraftPreview`, solta a fonte na hora e não cria outra; `clear` e o destrutor soltam.
-- Plugins (Hinário): o plugin desenha o quadro do rascunho (`TakePlugin::showDraft`, só tipo com
+- Plugins (Hinário): o plugin desenha o quadro do rascunho (`AiroPlugin::showDraft`, só tipo com
   `InputType::draftPreview`; quadro por `PluginHost::setDraftFrame`, agora ou depois, e de novo
   quando muda) e o controlador o manda ao motor como imagem (`DraftPreview::frameSource`). O
   pedido passa pela interface `PluginDrafts` (`setPluginDrafts`), implementada por
@@ -1606,8 +1606,8 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   nada chega ao Master. O medidor da libobs mede antes do mudo: o medidor por input
   (`ObsInputMeters`) mede o input mudo e a interface esmaece, como nos canais. O obs-browser
   não desenha (CEF `WasHidden`) enquanto a fonte não está "showing", e o preview, as miniaturas
-  e os displays de input do Take não passam pelo canal de saída, que é o que marca isso na
-  libobs. O `ObsShownInputs` marca (`obs_source_inc_showing` na cena do input) só o que o Take
+  e os displays de input do Airo não passam pelo canal de saída, que é o que marca isso na
+  libobs. O `ObsShownInputs` marca (`obs_source_inc_showing` na cena do input) só o que o Airo
   mostra de fato: o preview, as miniaturas pedidas pela grade (`setThumbnailKeys`) e os
   displays de um input; o program e os overlays a libobs marca sozinha, a prévia do rascunho o
   `ObsDraftPreview`. Assim uma página que ninguém vê não ocupa um Renderer do Chromium. Com
@@ -1619,18 +1619,18 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   margem); endereço que não abre ou obs-browser fora do pacote viram placeholder.
 - Custo das páginas (medido em 20/11/2026, Apple M5 com 10 núcleos, build Debug com libobs, Qt
   offscreen, página 1920×1080 a 30 fps com uma contagem regressiva em `requestAnimationFrame`,
-  médias de 15 amostras de `ps` depois de 12 s; %CPU de `ps`, 100% = um núcleo). "Take" é o
-  Take.app com o preset aberto e as páginas nos cartões da grade; os outros modos são do
+  médias de 15 amostras de `ps` depois de 12 s; %CPU de `ps`, 100% = um núcleo). "Airo" é o
+  Airo.app com o preset aberto e as páginas nos cartões da grade; os outros modos são do
   `bench_obsbrowserload` (`tests/`, fora do ctest: `cmake --build <build> --target
   bench_obsbrowserload`), o mesmo `ObsEngine` sem a interface. Auxiliares = os `Helper` do CEF
   (GPU, rede, armazenamento e um Renderer por página aberta).
 
   | Páginas | Situação | Principal | Auxiliares | Total |
   |---|---|---|---|---|
-  | 0 | Take, sem páginas | 8,5% · 241 MB | — | 8,5% · 241 MB |
-  | 1 | Take, na grade | 14,0% · 363 MB | 19,0% · 486 MB (5) | 33,0% · 849 MB |
-  | 4 | Take, na grade | 17,0% · 421 MB | 52,9% · 936 MB (8) | 69,9% · 1357 MB |
-  | 8 | Take, na grade | 23,0% · 500 MB | 79,3% · 1569 MB (12) | 102,3% · 2069 MB |
+  | 0 | Airo, sem páginas | 8,5% · 241 MB | — | 8,5% · 241 MB |
+  | 1 | Airo, na grade | 14,0% · 363 MB | 19,0% · 486 MB (5) | 33,0% · 849 MB |
+  | 4 | Airo, na grade | 17,0% · 421 MB | 52,9% · 936 MB (8) | 69,9% · 1357 MB |
+  | 8 | Airo, na grade | 23,0% · 500 MB | 79,3% · 1569 MB (12) | 102,3% · 2069 MB |
   | 0 | motor, sem páginas | 2,2% · 139 MB | — | 2,2% · 139 MB |
   | 1 | motor, na grade | 7,8% · 249 MB | 18,2% · 489 MB (5) | 26,0% · 738 MB |
   | 4 | motor, na grade | 12,3% · 305 MB | 47,3% · 935 MB (8) | 59,5% · 1240 MB |
@@ -1644,7 +1644,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   | 1 | motor, no program | 6,7% · 247 MB | 18,0% · 488 MB (5) | 24,7% · 735 MB |
 
   Leitura: a primeira página paga uma vez o CEF (o principal carrega o Chromium e abrem os
-  auxiliares fixos de GPU, rede e armazenamento): ~25% de um núcleo e ~600 MB a mais que o Take
+  auxiliares fixos de GPU, rede e armazenamento): ~25% de um núcleo e ~600 MB a mais que o Airo
   sem páginas. Cada página animada à vista a mais (grade, preview, program, display) custa ~10%
   de um núcleo (quase tudo no Renderer dela) e ~170 MB. Fora da grade (outra aba, nenhum
   cartão nem monitor) ela não desenha (CEF `WasHidden`) e quase não gasta CPU, mas o Renderer
@@ -1672,7 +1672,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 - Ferramentas (F12): desligado. O obs-browser do OBS.app não oferece DevTools numa fonte de
   navegador (OSR); ele passa ao CEF os argumentos de `obs_set_cmdline_args`, então a depuração
   remota (`--remote-debugging-port`) seria possível, mas só ao iniciar o CEF e aberta até fechar
-  o Take, para qualquer programa do computador, com controle total das páginas (inclusive
+  o Airo, para qualquer programa do computador, com controle total das páginas (inclusive
   `file://`). Não dá para abrir só enquanto o operador pede; por isso não foi ligada.
 - Página de plugin: `ObsInputScenes::setWebPage` guarda a página por input (como os quadros,
   em `PluginOutputs`, com o plugin dono) e a põe por cima da imagem do plugin, que fica vazia
@@ -1709,24 +1709,24 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   devolve o foco ao diálogo (um segundo Esc o fecha). "Ferramentas (F12)" fica desligado (ver
   acima).
 - API: inputs `browser` levam `url` no `state`; função `BrowserReload&input=…` (permissão Inputs).
-- Pacote: `take_bundle_obs_browser` (cmake/Libobs.cmake, script `cmake/bundle-obs-browser.sh`)
+- Pacote: `airo_bundle_obs_browser` (cmake/Libobs.cmake, script `cmake/bundle-obs-browser.sh`)
   copia o `obs-browser.plugin`, o `Chromium Embedded Framework.framework` só com as traduções do
   Chromium em pt-BR, en e es (~260 MB em vez de ~310; reassinado ad-hoc quando muda, porque mexer
   nos recursos quebra o selo do OBS), o `obs-frontend-api.dylib` (as chamadas de frontend viram
-  nada sem o OBS) e os quatro auxiliares do CEF com o nome do executável (`Take Helper.app`,
-  `Take Helper (GPU|Renderer|Plugin).app`: é onde o CEF os procura), com Info.plist ajustado e
-  assinatura ad-hoc com os entitlements originais (JIT do V8). O Take.app fica com ~405 MB.
+  nada sem o OBS) e os quatro auxiliares do CEF com o nome do executável (`Airo Helper.app`,
+  `Airo Helper (GPU|Renderer|Plugin).app`: é onde o CEF os procura), com Info.plist ajustado e
+  assinatura ad-hoc com os entitlements originais (JIT do V8). O Airo.app fica com ~405 MB.
   O CEF só é recopiado e reassinado quando o do OBS.app muda (carimbos em
-  `<build>/obs-browser-stamps`, fora do .app). O `obs-browser` não está em `TAKE_OBS_PLUGINS`
+  `<build>/obs-browser-stamps`, fora do .app). O `obs-browser` não está em `AIRO_OBS_PLUGINS`
   (os pacotes de teste sem CEF não o levam); o `ObsRuntime` o carrega por
-  `TAKE_OBS_BROWSER_PLUGIN`. `TAKE_WITH_BROWSER=OFF` deixa tudo isso de fora (e tira do .app o
+  `AIRO_OBS_BROWSER_PLUGIN`. `AIRO_WITH_BROWSER=OFF` deixa tudo isso de fora (e tira do .app o
   que um build anterior deixou): o input Navegador vira placeholder e os plugins voltam aos
   quadros. Um Qt só no processo: o obs-browser liga com `@rpath/QtCore` 6.x
-  (feito no 6.11.1) e usa o Qt 6.12 do Take (conferido com `DYLD_PRINT_LIBRARIES`).
+  (feito no 6.11.1) e usa o Qt 6.12 do Airo (conferido com `DYLD_PRINT_LIBRARIES`).
 - Runtime: o `ObsRuntime` passa só o caminho do executável como argumentos do CEF
   (`obs_set_cmdline_args`), prepara o NSApp com os protocolos do Chromium (`CefAppSupport`) e
   pula plugin ausente do pacote. No macOS o CEF roda na thread principal, bombeado pelo laço de
-  eventos do Qt, e só inicia na primeira fonte de navegador. Fechar o Take com páginas abertas:
+  eventos do Qt, e só inicia na primeira fonte de navegador. Fechar o Airo com páginas abertas:
   o `ObsEngine` solta as cenas e o `obs_shutdown` encerra o CEF.
 - Testes: `tst_browserinput` (domínio, endereço, rascunho, preset, controlador, prévia, API),
   `tst_pluginwebpages` (regras do host para a página de plugin), `tst_obsbrowseraudio` (libobs e
@@ -1749,7 +1749,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 
 ## Como o modelo do vMix vira libobs (etapa 2)
 
-| Take / vMix            | libobs                                                        |
+| Airo / vMix            | libobs                                                        |
 |------------------------|---------------------------------------------------------------|
 | Input                  | duas `obs_scene` privadas: a externa (vai ao ar) tem o item do conteúdo e as camadas; a de conteúdo tem as fontes do próprio input |
 | Aba Imagem             | filtros `color_filter_v2` / `chroma_key_filter_v2` na cena de conteúdo (`ObsImageFilters`) |
@@ -1768,11 +1768,11 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 | Chave de transmissão   | Keychain do macOS (`KeychainSecretStore`), pelo id do destino |
 | Tela cheia (telão)     | janela Qt no monitor escolhido renderizando o canal de saída  |
 | Multiview              | janela Qt com um `obs_display` por quadro (program, preview, inputs) |
-| Saída NDI              | program: mix principal em UYVY; preview/input: `obs_view` próprio + `obs_view_add2` em BGRA; quadros crus por uma saída privada só de vídeo (`ObsRawVideoOutput`, `take_raw_video`) + `audio_output_connect` no Master → `NdiSendWorker` → libndi carregada em execução |
+| Saída NDI              | program: mix principal em UYVY; preview/input: `obs_view` próprio + `obs_view_add2` em BGRA; quadros crus por uma saída privada só de vídeo (`ObsRawVideoOutput`, `airo_raw_video`) + `audio_output_connect` no Master → `NdiSendWorker` → libndi carregada em execução |
 | SDI / câm. virtual     | etapa 4: `obs_output` do plugin DeckLink e `virtualcam_output`, um por saída externa |
-| Input Stream (SRT, RTMP, HLS) | `ffmpeg_source` de rede (`ObsStreamSource`) com o filtro `take_signal_probe` contando quadros (sinal) |
-| Input NDI              | fonte própria `take_ndi_source` (vídeo assíncrono + som, `ObsNdiSource`/`ObsNdiCapture` com `NdiReceiver`) com o `take_signal_probe`; busca por `NdiDiscovery` |
-| Input Navegador, página de plugin | `browser_source` do obs-browser (`ObsBrowserSource`), "showing" só quando o Take mostra o input (`ObsShownInputs`); a do plugin por cima da imagem dele |
+| Input Stream (SRT, RTMP, HLS) | `ffmpeg_source` de rede (`ObsStreamSource`) com o filtro `airo_signal_probe` contando quadros (sinal) |
+| Input NDI              | fonte própria `airo_ndi_source` (vídeo assíncrono + som, `ObsNdiSource`/`ObsNdiCapture` com `NdiReceiver`) com o `airo_signal_probe`; busca por `NdiDiscovery` |
+| Input Navegador, página de plugin | `browser_source` do obs-browser (`ObsBrowserSource`), "showing" só quando o Airo mostra o input (`ObsShownInputs`); a do plugin por cima da imagem dele |
 | Preview no app         | `obs_display` desenhando dentro de um item QML (janela nativa) |
 | Conta-gotas (quadro cru) | cena privada temporária com os itens da cena conteúdo (mesmas fontes, sem os filtros dela), `gs_texrender` + `gs_stagesurface` lidos na hora (`ObsInputFrame`) |
 | Prévia do "Adicionar input" | cena própria fora das cenas dos inputs (`ObsDraftPreview`, um `ObsInputScenes` só dela, mesma `ObsSourceFactory`), nunca num canal de saída; fontes mudas e sem monitoramento |
@@ -1783,9 +1783,9 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 1. **Interface** (feito): janela principal, motor simulado, saída em tela cheia.
 2. **Motor libobs** (feito, falta conferir com dispositivos): `ObsEngine`, cenas por input, transições reais (Fade, Merge, Wipe com direção, Stinger com ponto de corte e trilha; ver "Transições"), overlays nos canais 1–4, FTB com fade, preview e program em janelas nativas, miniaturas reais na grade (render fora da tela), gravação em MP4 fragmentado, câmera padrão do sistema, microfone padrão no mixer com medidor, volume, mudo e Master. Falta conferir na tela: imagem da câmera, áudio do microfone e um arquivo gravado.
 3. **Adicionar input e propriedades** (em andamento): feito: diálogo "Adicionar input" (casca A), formulários de Câmera, Captura de tela, Imagem, Vídeo/áudio, Lista/Playlist, Slides PDF, Título (texto), Navegador (página da web ou overlay HTML pelo obs-browser; ver "Input Navegador e páginas de plugin") Stream (SRT caller/listener, RTMP, HLS, RTSP, RIST, UDP; ver "Input Stream" acima) e NDI (fontes da rede, banda, áudio e tally; ver "Input NDI no Adicionar input"), prévia ao vivo no diálogo (seção "Prévia ao vivo do Adicionar input" acima), painel de propriedades ao vivo (nome, abas, configurações, duplicar, remover). Lista e Slides usam uma sequência de mídia (SequenceCursor + ObsSequencePlayer; páginas do PDF por SlideDeck com cache), com posição e setas ‹ › no cartão. Controles do vídeo na prévia do diálogo (tocar/pausar, voltar ao início, tempo; ver a seção da prévia) e "Repetir" do Vídeo ligado e desligado no ar pela barra de mídia e pelas propriedades, na mesma fonte (`Engine::setMediaLooping`, regra em `core/VideoLoop`: o painel aberto antes do ↻ não desfaz a repetição ao salvar; na Lista a repetição continua só pelas propriedades, refazendo a fonte). Prévia dos plugins no diálogo pelo próprio plugin (o Hinário desenha o quadro; ver a seção da prévia). Falta: no Hinário, a página `panel.html` na prévia do mockup AddHymnal, trecho (entrada/saída) do vídeo do mockup AddVideo, no NDI os IPs extras da procura e a coluna de formato, PowerPoint direto (hoje: exportar PDF); no Navegador, as ferramentas do Chromium (a depuração remota do CEF não dá para abrir só sob pedido; ver "Input Navegador"), com a interação feita (prévia e modo Interagir); no Stream, do mockup AddNetwork: "Testar conexão", "Escutar em" para `udp://@`/`rist://@` (o SRT listener já escuta numa interface só). Painel de propriedades com as abas Imagem (cor, chroma key), Posição (enquadramento Ajustar/Preencher/Esticar/Tamanho original de Câmera, Tela, Vídeo e Stream, zoom, pan, rotação, recorte, posições prontas; resolução da câmera no formulário dela), Áudio (ganho, atraso, noise gate, equalizador de 3 bandas, compressor e solo nos fones; envio por input aos buses na etapa 4), Camadas (até 10 inputs por cima, sem ciclos) e Gatilhos (overlay, gravação e webhook ao entrar/sair do ar).
-4. **Configurações e transmissão** (em andamento): feito: presets `.take` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome; transmissão sem as chaves, atalhos do preset e saídas/multiview como partes opcionais, ver "Presets: o que o preset guarda"), tela de presets (novo, modelos por tipo de evento, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Saída NDI na libobs (ver "Saída NDI no ObsEngine"). Falta: login na conta do YouTube (evento agendado), SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe); na saída NDI, escolher o bus (A–E) por saída, "program sem fundo", número de receptores na coluna SITUAÇÃO e o custo dela no "Impacto no computador", verificar atualizações. Tema claro e "Do sistema": feitos (ver Configurações › Geral acima). Vídeo: espaço e faixa de cor do program e escala da transmissão em outra resolução com o filtro do preset (ver "Configurações de áudio e vídeo"); baixa latência sempre ligada (câmeras sem buffer); escolher a GPU fica desligado (Mac com uma só).
-5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` vem do plugin Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Para o app Take Remoto (`mobile/`): QR do pareamento (gerador próprio em `src/core/QrCode`), anúncio mDNS `_take._tcp` (Bonjour no macOS; Windows 10+ por `DnsServiceRegister` e Linux por Avahi escritos, **ainda não compilados nem testados**), nome do preset e do computador no hello/state (evento `project`), snapshot JPEG pelo HTTP (das miniaturas) e funções do hinário (`HymnNext`, `HymnStanza`…, busca `HymnSearch` no cache local, fila com `HymnQueueAdd`/`HymnQueueRemove`/`HymnQueueMove` e `PluginAction`, com o `hymnal` no state). Falta: compilar e conferir o anúncio mDNS no Windows e no Linux (inclusive o nome com ponto no Windows e o link com a libavahi-common).
-6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor), a fonte web local (`WebPage` do `PluginHost`, pelo mesmo `browser_source` do input Navegador; ver "Input Navegador e páginas de plugin"), os plugins externos em processo separado com pacote `.takeplugin` e loja (ver "Plugins") e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário, letra desenhada pelo `panel.html` do Meu Hinário quando o motor tem o obs-browser) e o plugin Bíblia (versões baixadas do Meu Hinário sem conta e conferidas por sha256, usadas sem internet; busca por referência e por palavra, leitura e fila do evento compartilhadas pelos inputs Bíblia, visual por input, aba, janela Bíblia, Configurações › Plugins › Bíblia, `bible.changed` e `state.bible`; ver [BIBLIA.md](plugins/BIBLIA.md)). Também o plugin Placar, ativo na primeira vez (times, pontos, períodos e relógio por esporte, um jogo por preset mostrado por todos os inputs Placar, barra no topo ou tela cheia, relógio correndo dentro da página, cartão com +1 e relógio, aba, janela Placar, Desfazer, recuperação do jogo depois de queda, ações `placar.*` pela API, `scoreboard.changed` e `state.scoreboard`, e o modelo "Evento esportivo" com o placar quando o plugin está ativo; ver [PLACAR.md](plugins/PLACAR.md)). Os plugins externos levam pela ponte também a página web (só na porta que o Take reservou para o processo), o QML do pacote (`qml/`, importações conferidas) e o controlador como réplica dinâmica; `NextItem`/`PreviousItem` da API seguem as setas (ação próxima/anterior do plugin). Falta: a prévia do rascunho no "Adicionar input" para os plugins externos, módulo `TakeUi.Plugin` sem `App` para o QML do pacote, modelos de lista no controlador, consultas/parâmetros/`publishState` pela ponte; tela de Bíblia e de placar no app do celular. Hinário, Bíblia e Placar não são tipos de input do Take; vêm por plugin.
+4. **Configurações e transmissão** (em andamento): feito: presets `.airo` (JSON versionado por `ProjectSerializer`, tipos de input pelo nome; transmissão sem as chaves, atalhos do preset e saídas/multiview como partes opcionais, ver "Presets: o que o preset guarda"), tela de presets (novo, modelos por tipo de evento, abrir arquivo, recentes, abrir ao iniciar, arquivos faltando com "Localizar…"), "Salvar preset" e Cmd+S com "Empacotar mídias junto", salvamento automático a cada 5 min (ver "Presets: mídias" acima). Configurações (casca B) com Geral (idioma, pasta de mídia, abrir ao iniciar, confirmar ao fechar, impedir repouso) e Transmissão: até 3 destinos RTMP/RTMPS ao mesmo tempo (YouTube, Facebook, personalizado), cada um com qualidade, encoder e áudio próprios (`ObsStreamer`, uma saída e encoders por destino), reconexão automática e gravar junto. As chaves ficam no Keychain (`SecretStore`), nunca no preset. Gravação: qualidade (H.264 alta/econômica, HEVC, ProRes 422 Proxy), MP4/MOV, pasta, nome com {preset}/{data}/{hora}, divisão por tamanho ou tempo (partes nomeadas pela libobs), espaço em disco e gravações recentes (`RecordingController` monta o `RecordingTarget`; `ObsRecorder` escolhe o encoder pelo codec, de preferência VideoToolbox). MultiCorder (ISO) e replay (ver "MultiCorder e replay" abaixo). Saída NDI na libobs (ver "Saída NDI no ObsEngine"). Falta: login na conta do YouTube (evento agendado), SDI/câmera virtual na libobs (a tela de Saídas externas e multiview já existe); na saída NDI, escolher o bus (A–E) por saída, "program sem fundo", número de receptores na coluna SITUAÇÃO e o custo dela no "Impacto no computador", verificar atualizações. Tema claro e "Do sistema": feitos (ver Configurações › Geral acima). Vídeo: espaço e faixa de cor do program e escala da transmissão em outra resolução com o filtro do preset (ver "Configurações de áudio e vídeo"); baixa latência sempre ligada (câmeras sem buffer); escolher a GPU fica desligado (Mac com uma só).
+5. **API** (em andamento): feito o núcleo em `src/api` (ver "API" abaixo e [API.md](API.md)): WebSocket (porta 4600) com hello e token, funções no estilo do vMix, state e eventos; HTTP (4601) com `/api/v1/function` e `/api/v1/state`; token principal no Keychain; clientes conectados com desconectar; tela Configurações › API e WebSocket (`ApiSettingsPage.qml`; os itens que faltam aparecem desligados). Webhooks (ver "Webhooks" abaixo e [WEBHOOKS.md](WEBHOOKS.md)): feito o núcleo em `src/webhooks` (catálogo de eventos, envelope assinado com HMAC-SHA256, fila com tentativas 10/30/90 s, pausa automática após 3 falhas, histórico de 50 entregas por 7 dias, teste e reenvio, ação de gatilho "Enviar webhook"); telas Configurações › Webhooks e Novo/Editar webhook. Eventos de plugins (`hymn.changed` do Meu Hinário) chegam aos webhooks e à API pelo `PluginEventBridge`; `bible.changed` vem do plugin Bíblia. Permissões por token (tokens extras por aparelho, Leitura/Inputs/Transmissão/Áudio, revogar) e pareamento do app mobile por código de 6 dígitos (ver "API" abaixo). Funções de áudio (volume, mudo, envio aos buses, Master, buses A–E) e o `audio` no state. Servidor obs-websocket v5 (porta 4455, `src/api/obsws`, ver "API" abaixo) com o cartão em Configurações › API e WebSocket. Para o app Airo Remoto (`mobile/`): QR do pareamento (gerador próprio em `src/core/QrCode`), anúncio mDNS `_airo._tcp` (Bonjour no macOS; Windows 10+ por `DnsServiceRegister` e Linux por Avahi escritos, **ainda não compilados nem testados**), nome do preset e do computador no hello/state (evento `project`), snapshot JPEG pelo HTTP (das miniaturas) e funções do hinário (`HymnNext`, `HymnStanza`…, busca `HymnSearch` no cache local, fila com `HymnQueueAdd`/`HymnQueueRemove`/`HymnQueueMove` e `PluginAction`, com o `hymnal` no state). Falta: compilar e conferir o anúncio mDNS no Windows e no Linux (inclusive o nome com ponto no Windows e o link com a libavahi-common).
+6. **Plugins** (em andamento): feito o núcleo (contrato, registro, Configurações › Plugins, ações em atalhos e gatilhos, quadro de plugin no motor), a fonte web local (`WebPage` do `PluginHost`, pelo mesmo `browser_source` do input Navegador; ver "Input Navegador e páginas de plugin"), os plugins externos em processo separado com pacote `.airoplugin` e loja (ver "Plugins") e o plugin do Meu Hinário (conta por código, cache offline, busca, apresentação compartilhada entre inputs, cartão, aba, janela Hinário, letra desenhada pelo `panel.html` do Meu Hinário quando o motor tem o obs-browser) e o plugin Bíblia (versões baixadas do Meu Hinário sem conta e conferidas por sha256, usadas sem internet; busca por referência e por palavra, leitura e fila do evento compartilhadas pelos inputs Bíblia, visual por input, aba, janela Bíblia, Configurações › Plugins › Bíblia, `bible.changed` e `state.bible`; ver [BIBLIA.md](plugins/BIBLIA.md)). Também o plugin Placar, ativo na primeira vez (times, pontos, períodos e relógio por esporte, um jogo por preset mostrado por todos os inputs Placar, barra no topo ou tela cheia, relógio correndo dentro da página, cartão com +1 e relógio, aba, janela Placar, Desfazer, recuperação do jogo depois de queda, ações `placar.*` pela API, `scoreboard.changed` e `state.scoreboard`, e o modelo "Evento esportivo" com o placar quando o plugin está ativo; ver [PLACAR.md](plugins/PLACAR.md)). Os plugins externos levam pela ponte também a página web (só na porta que o Airo reservou para o processo), o QML do pacote (`qml/`, importações conferidas) e o controlador como réplica dinâmica; `NextItem`/`PreviousItem` da API seguem as setas (ação próxima/anterior do plugin). Falta: a prévia do rascunho no "Adicionar input" para os plugins externos, módulo `AiroUi.Plugin` sem `App` para o QML do pacote, modelos de lista no controlador, consultas/parâmetros/`publishState` pela ponte; tela de Bíblia e de placar no app do celular. Hinário, Bíblia e Placar não são tipos de input do Airo; vêm por plugin.
 
 ## API
 
@@ -1801,7 +1801,7 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   preset chega do `AppController` (`setProject`, ligado a `projectChanged`) e o endereço do
   `ApiController` (`setEndpoint`). Estados de plugins (`PluginRegistry::apiStates`, hoje o
   `hymnal`) entram no `state` com a chave do plugin e saem como evento de mesmo nome quando mudam;
-  chaves do Take (`isReservedKey`) são recusadas já no `PluginContext`. Evento
+  chaves do Airo (`isReservedKey`) são recusadas já no `PluginContext`. Evento
   novo = uma linha na tabela de `ApiState`. Grupos de funções e de dados com controlador próprio
   ficam em arquivos à parte (`ApiAudioFunctions`/`ApiAudioState`,
   `ApiTransitionFunctions`/`ApiTransitionState`), ligados só quando o `ApiTargets` traz o
@@ -1831,13 +1831,13 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   das funções do hinário (`HymnNext` → `meuhinario.next`, `HymnStanza` → `meuhinario.stanza`…;
   função nova = uma linha). Permissão Inputs; plugin desativado → `not_available`
   (`ApiResult::notAvailable`). As ações com parâmetros chegam ao plugin por
-  `TakePlugin::runActionWith`. As `Hymn*` sem `input` usam o `input` do `state.hymnal`
+  `AiroPlugin::runActionWith`. As `Hymn*` sem `input` usam o `input` do `state.hymnal`
   (a apresentação que o app mostra). `HymnQueueRemove`/`HymnQueueMove` conferem as posições
   contra o `state.hymnal.queue` antes (`ApiQueuePositions`, para o erro dizer o motivo).
   `HymnSearch` é uma consulta (`addQueriesTo`, permissão Leitura): pede ao plugin por
-  `PluginRegistry::query` → `TakePlugin::query` e devolve os campos dele na resposta
+  `PluginRegistry::query` → `AiroPlugin::query` e devolve os campos dele na resposta
   (`ApiResult::fields`, ao lado de `ok`: no "result" do WebSocket e no JSON do HTTP).
-- `ApiPairingLink` + `ApiEndpoint`: o link do QR (`take://pair?host&port&code&name&http`), sem o
+- `ApiPairingLink` + `ApiEndpoint`: o link do QR (`airo://pair?host&port&code&name&http`), sem o
   nome se não couber num QR versão 10 e vazio com host de loopback (sem rede). `ApiPairing::link` só existe com código válido e o
   WebSocket aberto; o `ApiController::updateEndpoint` avisa pareamento, state e anúncio quando IP,
   portas abertas ou servidores mudam. O QR é desenhado pelo `QrCodeView` (src/display, preto sobre
@@ -1845,7 +1845,7 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   versões 1–10, máscara pela penalidade da norma; `QrCodewords` faz cabeçalho, Reed-Solomon e
   intercalação, `QrPenalty` as 4 regras). Teste de ida e volta pelo `CIDetector` do macOS
   (`tst_qrdecode`, Objective-C++).
-- `ApiAnnouncement`: o anúncio mDNS `_take._tcp` na porta do WebSocket enquanto ele está aberto,
+- `ApiAnnouncement`: o anúncio mDNS `_airo._tcp` na porta do WebSocket enquanto ele está aberto,
   TXT `name`, `protocol`, `version`, `http` (só com o HTTP); muda → anuncia de novo; desliga ou
   fecha → retira. Nome da instância cortado em 63 bytes UTF-8; recusa na hora ou anúncio que cai
   depois (`ServiceAnnouncer::setLostHandler`) → nova tentativa a cada 5 s. Pela porta `ServiceAnnouncer` (src/platform): `MacServiceAnnouncer` (dns_sd.h,
@@ -1857,8 +1857,8 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   `AvahiThreadedPoll`; a thread principal mexe com a trava do laço; colisão de nome →
   `avahi_alternative_service_name`; cliente com `AVAHI_CLIENT_NO_FAIL` espera o daemon subir, e
   um cliente que caiu é refeito no próximo anúncio). No Windows o nome da instância vai inteiro
-  (`instância._take._tcp.local`), com `.` e `\` escapados (`N\. Sra\.`). No Linux o CMake procura
-  `avahi-client` e `avahi-common` pelo pkg-config (opção `TAKE_WITH_AVAHI`, ligada); sem eles,
+  (`instância._airo._tcp.local`), com `.` e `\` escapados (`N\. Sra\.`). No Linux o CMake procura
+  `avahi-client` e `avahi-common` pelo pkg-config (opção `AIRO_WITH_AVAHI`, ligada); sem eles,
   `NullServiceAnnouncer`. **Os dois de
   Windows e Linux foram escritos no macOS e não foram compilados nem testados** (só a sintaxe
   conferida contra cabeçalhos de mentira); o build do macOS não muda. O nome do computador vem
@@ -1911,14 +1911,14 @@ Para quem integra: [WEBHOOKS.md](WEBHOOKS.md). Por dentro (`src/webhooks/`):
 
 - `Webhook` (domínio): destino, método, eventos, tentativas, intervalo, tempo limite, pausa
   automática, cabeçalhos extras; `toMap`/`fromMap` e `problem()` (URL só http/https e sem
-  usuário:senha, eventos do catálogo, cabeçalhos sem CR/LF e sem Content-Type/User-Agent/X-Take-*).
+  usuário:senha, eventos do catálogo, cabeçalhos sem CR/LF e sem Content-Type/User-Agent/X-Airo-*).
 - `WebhookStore`: a lista no QSettings do computador ("webhooks/list", sem segredos);
   `WebhookSecrets`: segredo HMAC (`whsec_`, 32 bytes de `QRandomGenerator::system`) e valores dos
   cabeçalhos no `SecretStore` (`webhooks/<id>/secret`, `webhooks/<id>/header/<n>`). Os segredos
   são lidos ao carregar e ficam em memória: o envio (thread da interface) não espera o Keychain.
-- `WebhookEvents`: eventos do próprio Take (nome técnico, grupo, rótulo, quando, exemplo).
+- `WebhookEvents`: eventos do próprio Airo (nome técnico, grupo, rótulo, quando, exemplo).
   Evento novo = uma linha na tabela + quem o emite. `WebhookCatalog` é o catálogo da tela: os do
-  Take mais os declarados pelos plugins ativos; `hymn.changed`/`bible.changed` aparecem
+  Airo mais os declarados pelos plugins ativos; `hymn.changed`/`bible.changed` aparecem
   desligados ("Nenhum plugin ativo publica") enquanto nenhum plugin ativo os declara, e um
   evento assinado de plugin desativado continua no webhook, marcado como indisponível.
 - `WebhookEventSource`: um sinal com todos os eventos. `SwitcherWebhookEvents` traduz os eventos
@@ -1937,7 +1937,7 @@ Para quem integra: [WEBHOOKS.md](WEBHOOKS.md). Por dentro (`src/webhooks/`):
   tentativas agendadas), tentativas pela
   `WebhookScheduler` (relógio e agenda injetáveis; nos testes, falsos). `WebhookTester` faz o
   "Enviar teste" fora da fila.
-- `WebhookDeliveryLog`: `DeliveryHistory` (JSON em AppDataLocation/webhooks/; com TAKE_SETTINGS,
+- `WebhookDeliveryLog`: `DeliveryHistory` (JSON em AppDataLocation/webhooks/; com AIRO_SETTINGS,
   numa pasta ao lado do .ini) + `WebhookDeliveryModel`.
 - `WebhookController` (`App.webhooks`): `WebhookModel`, entregas do escolhido, catálogo,
   cadastro com validação, teste, reenvio (só de entrega terminada), segredo, pausa automática;
@@ -1952,8 +1952,8 @@ Para quem integra: [WEBHOOKS.md](WEBHOOKS.md). Por dentro (`src/webhooks/`):
 
 Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.md). Em resumo:
 
-- `src/plugins/api/` é o contrato (`TakePlugin`, `PluginHost`, tipos simples). O alvo CMake
-  `take_plugin_api` só expõe isso; plugins em `plugins/` linkam só nele, nunca no resto do Take.
+- `src/plugins/api/` é o contrato (`AiroPlugin`, `PluginHost`, tipos simples). O alvo CMake
+  `airo_plugin_api` só expõe isso; plugins em `plugins/` linkam só nele, nunca no resto do Airo.
 - `src/plugins/host/` tem o `PluginRegistry` (App.plugins: ativar em Configurações › Plugins,
   tipos para o "Adicionar input", ações, janelas) e o `PluginContext` (o host de cada plugin,
   com escopo de inputs, segredos `plugin/<id>/` e pasta própria). O que o QML lê dos tipos de
@@ -1963,9 +1963,9 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   mudança, tire uma parte para um colaborador, como `PluginDraftRequests` e `PluginEventRules`
   (candidatos: `watchInputs`/`ownerOf*`, ou ligar `draftFrame`/`draftTarget` dentro do
   `PluginDraftRequests`).
-- Pasta própria dos plugins do Take: `AppPaths::dataFolder("plugins")` (src/app/AppPaths, que
-  também dá as pastas dos webhooks e da nuvem). Com `TAKE_SETTINGS=arquivo.ini`, ela fica ao lado
-  do .ini (cache e conta do Meu Hinário, quadros, quadros da prévia): quem roda com TAKE_SETTINGS
+- Pasta própria dos plugins do Airo: `AppPaths::dataFolder("plugins")` (src/app/AppPaths, que
+  também dá as pastas dos webhooks e da nuvem). Com `AIRO_SETTINGS=arquivo.ini`, ela fica ao lado
+  do .ini (cache e conta do Meu Hinário, quadros, quadros da prévia): quem roda com AIRO_SETTINGS
   não vê o cache nem o login da pasta normal. Os plugins instalados
   (`ExternalPluginsController::defaultRoot`) continuam na pasta de sempre.
 - Input de plugin é `InputKind::Plugin` com `settings` {plugin, type, state}. O plugin guarda
@@ -1981,14 +1981,14 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   mora em `ItemStep` (src/controllers), usada pelo `ShortcutRunner` e pela API
   (`NextItem`/`PreviousItem`, com ou sem `input`).
 - Ações com parâmetros (só pela API: `Action::parameters` não vazio as tira de atalhos e
-  gatilhos) chegam por `TakePlugin::runActionWith`; consultas que só devolvem dados (busca do
-  Meu Hinário) por `TakePlugin::query(id, parâmetros)` → mapa ou nullopt (padrão: nullopt),
+  gatilhos) chegam por `AiroPlugin::runActionWith`; consultas que só devolvem dados (busca do
+  Meu Hinário) por `AiroPlugin::query(id, parâmetros)` → mapa ou nullopt (padrão: nullopt),
   via `PluginRegistry::query` (o primeiro plugin ativo que responde); estado público por
   `PluginHost::publishState(chave, mapa)` (o `PluginContext` guarda, o `PluginRegistry::apiStates`
   junta e avisa `apiStatesChanged`; vai para o `state` da API). Os três foram acrescentados sem
   mudar `ApiVersion`: o padrão recusa.
 - Eventos de plugin: declarados em `Manifest::events` e publicados com
-  `PluginHost::publishEvent` (o `PluginContext` recusa nome não declarado, nome do Take
+  `PluginHost::publishEvent` (o `PluginContext` recusa nome não declarado, nome do Airo
   (`Services::isReservedEvent`) e dado que não vira JSON; formato do nome em `core/EventName`,
   o mesmo dos webhooks; o `PluginRegistry` só aceita de plugin ativo e dono do nome, regras em
   `PluginEventRules`). O `PluginEventBridge` (src/app) leva os declarados ao catálogo dos
@@ -1997,44 +1997,44 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
 - O primeiro plugin, Meu Hinário, está em `plugins/meuhinario/` ([MEU-HINARIO.md](plugins/MEU-HINARIO.md)).
 - O plugin Bíblia está em `plugins/biblia/` ([BIBLIA.md](plugins/BIBLIA.md)): `domain/`
   (`biblia_domain`), `library/` (`biblia_library`), `app/` e `qml/` (`biblia_plugin`, módulo QML
-  `TakeBiblia`, ligado ao `take` com `biblia_pluginplugin`). Só depende de `take_plugin_api` e de
+  `AiroBiblia`, ligado ao `airo` com `biblia_pluginplugin`). Só depende de `airo_plugin_api` e de
   `plugins/common`; começa desligado.
 - O plugin Placar está em `plugins/placar/` ([PLACAR.md](plugins/PLACAR.md); resumo em "Placar
   (plugin)" abaixo). É o único que começa **ativo** (`PluginRegistry::Source::firstRun` =
   `FirstRun::Active`; a escolha guardada do operador vence).
-- Biblioteca comum dos plugins que vêm com o Take: `plugins/common/` (namespace
-  `take::plugincommon`), em dois alvos estáticos. `takeplugin_render` (só QtCore/QtGui): estilo do
+- Biblioteca comum dos plugins que vêm com o Airo: `plugins/common/` (namespace
+  `airo::plugincommon`), em dois alvos estáticos. `airoplugin_render` (só QtCore/QtGui): estilo do
   painel (`PanelStyle`: `Appearance`, `PresentationSetting`), `Slide`, desenho em QPainter
   (`SlideRenderer` e auxiliares), mensagem `state` do `panel.html` (`PanelMessage`) e
-  `SearchText::normalize` da busca local. `takeplugin_common` (liga o render, `take_plugin_api`,
+  `SearchText::normalize` da busca local. `airoplugin_common` (liga o render, `airo_plugin_api`,
   QtNetwork e QtWebSockets): transporte HTTP (`ApiTransport`, `NetworkTransport`, com cabeçalhos
   da resposta e o produto no User-Agent), `JsonFile` atômico, saída da tela do input
   (`FrameFiles` grava os PNG, `FrameWriter` desenha letras e grava com ele, `PanelServer`,
   `SlideOutput`), o input em que uma ação age (`targetInput`: o pedido, o do plugin no ar ou o
   primeiro da grade; Placar e Bíblia) e o `panel.html` como recurso
-  `:/plugincommon/panel.html`; log em `take.plugin.common`. `takeplugin_testsupport` (INTERFACE)
+  `:/plugincommon/panel.html`; log em `airo.plugin.common`. `airoplugin_testsupport` (INTERFACE)
   traz `FakeTransport` e `FakeHost` aos testes dos plugins. O Meu Hinário usa esses tipos por
   declarações `using` (`PanelAliases.h`, `TransportAliases.h`, `OutputAliases.h`). Testes
   `tst_pc_*`.
-- **Plugins instalados** (pacote `.takeplugin`, processo separado): bibliotecas próprias, sem QML
-  nem dependência do takeui: `src/plugins/packages` (zip seguro, manifesto, hash, assinatura
+- **Plugins instalados** (pacote `.airoplugin`, processo separado): bibliotecas próprias, sem QML
+  nem dependência do airoui: `src/plugins/packages` (zip seguro, manifesto, hash, assinatura
   ed25519, instalação lado a lado), `src/plugins/external` + `src/plugins/remote` (`ExternalPlugin`,
-  um `TakePlugin` que roda o executável e fala por Qt Remote Objects), `src/plugins/sdk` (lado do
+  um `AiroPlugin` que roda o executável e fala por Qt Remote Objects), `src/plugins/sdk` (lado do
   plugin) e `src/plugins/store` (cliente da loja). Pela ponte (`HostBridge` + `BridgeRules`)
   passam também a página web (`setInputWebPage`, só `http://127.0.0.1` na porta que a
-  `PluginSession` reservou com `LocalServerPort` e passou em `TAKE_PLUGIN_PORT`), o QML do pacote
-  (`PackageQml`: só `<pacote>/qml/`, importações QtQuick/Controls/Layouts/TakeUi, sem `qmldir`) e
+  `PluginSession` reservou com `LocalServerPort` e passou em `AIRO_PLUGIN_PORT`), o QML do pacote
+  (`PackageQml`: só `<pacote>/qml/`, importações QtQuick/Controls/Layouts/AiroUi, sem `qmldir`) e
   o controlador do plugin, que chega como réplica dinâmica por uma segunda conexão do canal
-  (`PluginChannel` com o papel "controllers", `ControllerLink` no Take, `ControllerHost` no SDK).
+  (`PluginChannel` com o papel "controllers", `ControllerLink` no Airo, `ControllerHost` no SDK).
   O cartão do plugin instalado mostra a página de configuração do pacote (`PluginSettingsLoader`).
-  A ponte com o Take fica em `src/plugins/ui` (dentro do takeui):
+  A ponte com o Airo fica em `src/plugins/ui` (dentro do airoui):
   - `ExternalPluginsController` (App.externalPlugins): carrega os instalados no `PluginRegistry`
     (origem `External`, problema vindo de fora) **antes** do `activateSaved()` (main.cpp), instala de
     arquivo com prévia (`PackagePreview`: permissões em linguagem simples por `PluginPermissions`,
     assinatura), desinstala, troca de versão só com o plugin fora do program e dos overlays
     (versão pendente, "Atualização pronta"; `applyPendingVersions` ligado ao switcher e aos
     overlays) e volta à versão anterior. "Instalar" recebe o digest da prévia e recusa se o
-    arquivo mudou desde então. Um pacote com o id de um plugin do Take nunca mexe nele no
+    arquivo mudou desde então. Um pacote com o id de um plugin do Airo nunca mexe nele no
     registro (só no disco). Os cartões usam `ExternalPluginModel` (`model`), que só avisa os
     papéis que mudaram: o cartão de um plugin que reinicia não é recriado. Opção de
     desenvolvedor `plugins/allowUnsigned`: sem ela, pacote sem assinatura não instala nem roda.
@@ -2047,7 +2047,7 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
     catálogo do início do download). Atualização que pede permissão nova não instala sozinha:
     `confirmationNeeded(arquivo)` abre o `PluginInstallDialog`.
   - Pasta dos pacotes: `AppDataLocation/plugin-packages/<id>/<versão>/` (dados do plugin continuam
-    em `AppDataLocation/plugins/<id>`). `TAKE_PLUGIN_PACKAGES_DIR=<pasta>` aponta outra (capturas e
+    em `AppDataLocation/plugins/<id>`). `AIRO_PLUGIN_PACKAGES_DIR=<pasta>` aponta outra (capturas e
     testes). Testes: `tst_externalplugins`, `tst_pluginstore` (loja falsa em 127.0.0.1) e os
     `tst_pkg_*`, `tst_ext_*`, `tst_store_*` das bibliotecas.
 
@@ -2055,10 +2055,10 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
 
 Desenho e estado em [plugins/PLACAR.md](plugins/PLACAR.md). Em resumo:
 
-- Plugin que vem com o Take, compilado junto, em `plugins/placar/`: `domain/` (`placar_domain`,
+- Plugin que vem com o Airo, compilado junto, em `plugins/placar/`: `domain/` (`placar_domain`,
   só QtCore/QtGui: esportes e regras, partida, relógio, Desfazer, serialização e desenho em
-  `QImage`), `app/` e `qml/` (`placar_plugin`, módulo QML `TakePlacar`, ligado ao `take` com
-  `placar_pluginplugin`) e `resources/scoreboard.html`. Só depende de `take_plugin_api` e de
+  `QImage`), `app/` e `qml/` (`placar_plugin`, módulo QML `AiroPlacar`, ligado ao `airo` com
+  `placar_pluginplugin`) e `resources/scoreboard.html`. Só depende de `airo_plugin_api` e de
   `plugins/common` (`PanelServer` com o caminho `/sb/`, `FrameFiles`, `targetInput`).
 - Tipo de input "Placar" (`scoreboard`): **um jogo por preset**, mostrado por todos os inputs
   Placar (cada um com o seu visual: barra no topo ou tela cheia). O jogo é repetido no estado de
@@ -2085,7 +2085,7 @@ Desenho e estado em [plugins/PLACAR.md](plugins/PLACAR.md). Em resumo:
 Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.html` (nove passos).
 
 - **`OnboardingController`** (`App.onboarding`): preferências deste computador (QSettings, como
-  `App.preferences`): "Mostrar ao abrir o Take" (`showOnStartup`, ligado de início),
+  `App.preferences`): "Mostrar ao abrir o Airo" (`showOnStartup`, ligado de início),
   boas-vindas já vistas e `tourCompleted` (o link "Fazer o tour" da tela de presets fica em
   destaque até lá). `welcomeAtStartup()` decide se as boas-vindas aparecem ao
   abrir (sempre na primeira vez; depois, com a caixa marcada); elas vêm antes da tela de
@@ -2128,13 +2128,13 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   passo do preview (`TourSteps::implied`).
 - **Modo treino** (`TrainingSession` + `TrainingMode`, `App.training`): o tour só começa com
   nada no ar (`OnAirWatch`). Ele salva o preset aberto (se tem arquivo e o salvamento
-  automático está ligado: fechar o Take no meio do tour não perde nada), guarda o projeto e o
+  automático está ligado: fechar o Airo no meio do tour não perde nada), guarda o projeto e o
   caminho dele, liga o
   `TrainingMode` e abre `makeTrainingProject()` ("Treino · primeiro evento") só na memória por
   `PresetsController::reopen` (sem arquivo, sem salvamento automático, fora dos recentes, sem
   `opened`). Ao sair, devolve o projeto como estava (alterações não salvas inclusas) com o
   caminho dele; sem caminho, a tela de presets aparece. Trocar de preset no meio do tour
-  (abrir um, começar de um modelo, link take://) encerra o treino nele: o
+  (abrir um, começar de um modelo, link airo://) encerra o treino nele: o
   `PresetsController::aboutToReplace` chega ao `TourController::abandon` antes de o projeto
   novo entrar, e o `preset.loaded` dele sai normalmente. O nome do preset de treino acompanha
   a troca de idioma (`TrainingSession::retranslate`). Ao sair, o projeto devolvido só abre as
@@ -2173,7 +2173,7 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   (câmera e título de exemplo, câmera no preview e no program, título no Overlay 1), para o
   passo aparecer como no meio do tour. O mesmo `TourRehearsal` atende o "Fazer por mim"; ele
   usa a primeira câmera e o primeiro título da grade (`InputModel::firstOfKind`), tenha o
-  operador ou o Take os adicionado, e adiciona um de exemplo se o operador apagou o dele.
+  operador ou o Airo os adicionado, e adiciona um de exemplo se o operador apagou o dele.
 
 ## Build e distribuição
 
@@ -2183,7 +2183,7 @@ Detalhes em [BUILD.md](BUILD.md). O empacotamento não muda as camadas: só buil
 - **GitHub Actions:** `.github/workflows/build.yml` tem um job por sistema (`linux` e `windows`
   sempre; `macos` só no "Run workflow", em tag e em commit com `[mac]`) e também é chamado pelo
   `.github/workflows/release.yml` (tag `v*`), que publica a release com os três pacotes.
-- **macOS (Apple Silicon):** o job `macos` gera `Take-macOS-arm64.dmg`
+- **macOS (Apple Silicon):** o job `macos` gera `Airo-macOS-arm64.dmg`
   com o preset `macos-release` (Release, libobs e fonte de navegador do OBS.app oficial, Qt
   6.12.0 do instalador oficial, OpenSSL 3.5 estática de `tools/build-openssl-macos.sh`).
   `tools/package-macos.sh` faz macdeployqt, tira os rpaths absolutos, assina ad-hoc e cria o
@@ -2191,10 +2191,28 @@ Detalhes em [BUILD.md](BUILD.md). O empacotamento não muda as camadas: só buil
   que só bibliotecas do sistema ou do pacote foram carregadas.
 - **Mínimo de sistema:** macOS 14.4, o mínimo do Qt 6.12 (`LSMinimumSystemVersion` no
   `cmake/Info.plist.in`).
-- **Avisos de terceiros:** `take_find_qt_sbom_dir` acha os SBOMs do Qt também em `<prefixo>/sbom`
+- **Avisos de terceiros:** `airo_find_qt_sbom_dir` acha os SBOMs do Qt também em `<prefixo>/sbom`
   (layout do instalador oficial), além do `share/qt/sbom` do Homebrew.
 - **Gatekeeper:** o app não é notarizado; o texto da primeira abertura para o site fica em
   [INSTALAR-MACOS.md](INSTALAR-MACOS.md).
+
+### Identidade do app
+
+O nome é **Airo** (namespace C++ `airo`). O que viaja ou fica gravado com esse nome:
+
+- Bundle id e nome do `.desktop`: `io.airo.studio` (`resources/linux/io.airo.studio.desktop`);
+  executável `Airo.app`/`Airo.exe`, e `airo` (minúsculo) no Linux.
+- Módulos QML: `AiroUi` (o app) e `AiroMeuHinario`, `AiroBiblia`, `AiroPlacar` (plugins), com
+  `Q_IMPORT_QML_PLUGIN(Airo…Plugin)` no `main.cpp`.
+- Tradução: `i18n/airo_en.ts`, carregada como `airo_en.qm` (`LanguageController::FilePrefix`).
+- QSettings com organização e app "Airo"; Keychain com o serviço "Airo".
+- Arquivos: presets `.airo` (chave raiz `"airo"`), pacotes de plugin `.airoplugin`, ids de plugin
+  `io.airo.<plugin>` (os do Meu Hinário ficam `br.com.meuhinario*`).
+- Rede: links `airo://`, anúncio mDNS `_airo._tcp`, cabeçalhos de webhook `X-Airo-*`, categorias
+  de log `airo.*`.
+- Downloads: `Airo-macOS-arm64.dmg`, `Airo-Windows-x64.zip`, `Airo-Linux-x86_64.AppImage`
+  (ver [BUILD.md](BUILD.md)). Site em `https://airo-app.github.io`; o domínio `airo.io` ainda não
+  está em uso.
 
 ### O que muda por sistema na libobs (`src/obs`)
 
@@ -2217,57 +2235,57 @@ pacote e como a libobs desenha nas janelas do Qt.
   Windows, onde o medidor não mede.
 - `ObsWindowSystem`: o que a libobs precisa do sistema de janelas. No Linux ela desenha por EGL no
   X11 e recebe a conexão do Qt com o servidor X (`obs_set_nix_platform_display`) antes de iniciar;
-  sem pedido do usuário em `QT_QPA_PLATFORM`, o Take abre no xcb (no Wayland, pelo XWayland).
+  sem pedido do usuário em `QT_QPA_PLATFORM`, o Airo abre no xcb (no Wayland, pelo XWayland).
 
 ### Linux (x86_64)
 
 - **Workflow:** job `linux` do `build.yml` (Ubuntu 22.04, GCC 12, Qt 6.12.0 pelo
   aqtinstall) compila com a libobs, roda o ctest, compila também sem a libobs, monta
-  `Take-Linux-x86_64.AppImage` e faz o teste de fumaça.
+  `Airo-Linux-x86_64.AppImage` e faz o teste de fumaça.
 - **libobs:** `tools/fetch-libobs-linux.sh` compila do código a mesma versão do macOS (lida do
   `tools/fetch-libobs.sh`), sem a interface do OBS, sem navegador, sem obs-websocket, num prefixo
-  (`external/obs-linux`, `TAKE_OBS_PREFIX`). O 22.04 não tem o FFmpeg 8 nem o mbedTLS 3 que ela
+  (`external/obs-linux`, `AIRO_OBS_PREFIX`). O 22.04 não tem o FFmpeg 8 nem o mbedTLS 3 que ela
   pede: os dois são compilados no mesmo prefixo (FFmpeg sem `--enable-gpl`). Downloads com soma
-  SHA-256 conferida. `cmake/Libobs.cmake` tem o ramo Linux (`take_find_libobs_linux`); num build
-  de desenvolvimento o ObsRuntime acha plugins e dados no prefixo (`TAKE_OBS_DEV_ROOT`).
+  SHA-256 conferida. `cmake/Libobs.cmake` tem o ramo Linux (`airo_find_libobs_linux`); num build
+  de desenvolvimento o ObsRuntime acha plugins e dados no prefixo (`AIRO_OBS_DEV_ROOT`).
 - **Plugins no Linux:** `linux-v4l2` (câmeras), `linux-capture` (tela no X11),
   `linux-pulseaudio` (entrada de áudio; o PipeWire atende pelo mesmo protocolo), `obs-nvenc` e
   VA-API (no `obs-ffmpeg`) como H.264 de hardware, além dos comuns aos sistemas.
-- **Pacote:** `tools/package-linux.sh` instala o Take num AppDir, copia o prefixo da libobs no
+- **Pacote:** `tools/package-linux.sh` instala o Airo num AppDir, copia o prefixo da libobs no
   mesmo layout em `usr/` (`lib/`, `lib/obs-modules/core/`, `share/obs/`, `bin/obs-ffmpeg-mux`)
   e roda o linuxdeploy com o linuxdeploy-plugin-qt (`QML_SOURCES_PATHS` = `qml` e `plugins`).
   A libobs acha os dados dela em `../share/obs` a partir do executável.
 - **Teste de fumaça:** `tools/smoke-linux.sh` abre o AppImage (`--appimage-extract-and-run`) com
   o motor simulado (offscreen) e com a libobs num X virtual (`xvfb-run`, Mesa llvmpipe), e guarda
-  as capturas (`TAKE_SCREENSHOT`) como artifact.
+  as capturas (`AIRO_SCREENSHOT`) como artifact.
 - **Ainda não no Linux:** fonte de navegador (obs-browser/CEF), captura de tela no Wayland puro
   (PipeWire), lista de resoluções da câmera (a câmera fica na automática), MIDI, segredos no
   chaveiro do sistema, os testes com a libobs de verdade (`tst_obs*`, hoje só no macOS) e o
   `THIRD-PARTY-NOTICES.txt` montado no build (o AppImage leva os textos de
-  `resources/licenses` em `usr/share/doc/take`).
+  `resources/licenses` em `usr/share/doc/airo`).
 
 ### Windows (x64)
 
 - **Workflow:** job `windows` do `build.yml` (MSVC, Qt 6.12.0 do repositório oficial por
   `tools/install-qt-windows.ps1`, OpenSSL e zlib do vcpkg, sccache): um build só, com a libobs e
-  os testes, `Take-Windows-x64.zip` (`tools/package-windows.ps1`) e teste de fumaça do zip
+  os testes, `Airo-Windows-x64.zip` (`tools/package-windows.ps1`) e teste de fumaça do zip
   (`tools/smoke-windows.ps1`, motor simulado e libobs, com captura).
 - **libobs:** binários oficiais do OBS Studio na mesma versão do macOS
   (`tools/fetch-libobs-windows.ps1`, que gera a import library `obs.lib`). `cmake/Libobs.cmake`
-  tem o ramo Windows (`take_find_libobs_windows`) e copia a libobs para junto do `Take.exe` por
-  `cmake/bundle-obs-windows.cmake`. Os avisos de terceiros vão ao lado do `Take.exe`.
+  tem o ramo Windows (`airo_find_libobs_windows`) e copia a libobs para junto do `Airo.exe` por
+  `cmake/bundle-obs-windows.cmake`. Os avisos de terceiros vão ao lado do `Airo.exe`.
 - **Ainda não no Windows:** fonte de navegador, lista de resoluções da câmera e os testes com a
   libobs de verdade (`tst_obs*`).
 
 ## Licença
 
-A libobs é GPL v2. Como o Take vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.
+A libobs é GPL v2. Como o Airo vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.
 
 > **Em revisão:** o pacote atual inclui componentes só GPL v3 (o FFmpeg do OBS e Qt HttpServer e
 > Qt NetworkAuth, estes também no build sem libobs); ver "Avisos de terceiros no pacote" abaixo.
 > A licença final do aplicativo depende do dono do projeto.
 
-Terceiros que o Take.app leva com a fonte de navegador (`TAKE_WITH_BROWSER`):
+Terceiros que o Airo.app leva com a fonte de navegador (`AIRO_WITH_BROWSER`):
 
 - **obs-browser** (`obs-browser.plugin`, GPL v2), binário do OBS 33.0.1. Distribuir o binário
   obriga a oferecer o código-fonte da mesma versão, que hoje não está em `external/` (o
@@ -2279,8 +2297,8 @@ Terceiros que o Take.app leva com a fonte de navegador (`TAKE_WITH_BROWSER`):
 
 ### Avisos de terceiros no pacote
 
-O build monta `Contents/Resources/THIRD-PARTY-NOTICES.txt` no Take.app (no Windows, ao lado do
-`Take.exe`, com uma seção a mais sobre o runtime do Visual C++ acrescentada por
+O build monta `Contents/Resources/THIRD-PARTY-NOTICES.txt` no Airo.app (no Windows, ao lado do
+`Airo.exe`, com uma seção a mais sobre o runtime do Visual C++ acrescentada por
 `tools/package-windows.ps1`; `cmake/ThirdPartyNotices.cmake` chama
 `cmake/make-third-party-notices.sh`). Nada é baixado:
 
@@ -2293,20 +2311,20 @@ O build monta `Contents/Resources/THIRD-PARTY-NOTICES.txt` no Take.app (no Windo
   bibliotecas que o FFmpeg do OBS liga (linha de configuração gravada no `libavcodec`) e os
   licença de cada módulo do Qt e os terceiros dentro dele (pacotes `*_Attribution_*` dos SBOMs
   em `share/qt/sbom`, `cmake/qt-sbom-attributions.awk`). Os módulos vêm de
-  `TAKE_QT_NOTICE_MODULES` no `CMakeLists.txt`, ao lado dos `find_package` do Qt: módulo novo
+  `AIRO_QT_NOTICE_MODULES` no `CMakeLists.txt`, ao lado dos `find_package` do Qt: módulo novo
   entra nessa lista. Sem o SBOM de um repositório, ou sem a linha de configuração do FFmpeg, o
   arquivo sai com um marcador `[PENDENTE: ...]` em vez de derrubar o build ou supor a licença.
 
 Seções: oferta do código-fonte, Qt, OpenSSL, Meu Hinário (`panel.html`), libobs e as
-bibliotecas que vão com ela (só com `TAKE_WITH_LIBOBS`), obs-browser, Chromium Embedded
-Framework e Chromium (só com `TAKE_WITH_LIBOBS` e `TAKE_WITH_BROWSER`) e os textos das
+bibliotecas que vão com ela (só com `AIRO_WITH_LIBOBS`), obs-browser, Chromium Embedded
+Framework e Chromium (só com `AIRO_WITH_LIBOBS` e `AIRO_WITH_BROWSER`) e os textos das
 licenças. Mudar as opções refaz o arquivo (carimbo `third-party-notices.options` no build).
 O ctest `bundle_has_third_party_notices` (`tests/check-third-party-notices.cmake`) confere o
 arquivo no pacote e as seções e textos esperados para as opções do build, lidas das propriedades
-`TAKE_NOTICES_*` que `take_add_third_party_notices` deixa no alvo `take`;
+`AIRO_NOTICES_*` que `airo_add_third_party_notices` deixa no alvo `airo`;
 `third_party_notices_script` roda o script nos casos que o build não cobre (Qt sem o SBOM de um
 repositório, libobs sem navegador, FFmpeg sem configuração); `tst_thirdpartynotices`, a busca do
-arquivo pelo app. O nome do arquivo só existe no CMake (`TAKE_THIRD_PARTY_NOTICES_NAME`), que o
+arquivo pelo app. O nome do arquivo só existe no CMake (`AIRO_THIRD_PARTY_NOTICES_NAME`), que o
 passa ao código na compilação. No Sobre, "Licenças de terceiros" abre o arquivo no app padrão do
 sistema (singleton QML `ThirdPartyNotices`, `src/app`); sem o arquivo, o botão fica desligado.
 

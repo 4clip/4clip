@@ -1,6 +1,6 @@
 # Atalhos de teclado e controladores MIDI
 
-Os atalhos de teclado valem com a janela do Take (principal ou telão) em primeiro plano. Não disparam:
+Os atalhos de teclado valem com a janela do Airo (principal ou telão) em primeiro plano. Não disparam:
 
 - enquanto você digita num campo de texto (a não ser que tenham ⌘ ou ⌃);
 - com um diálogo aberto (Configurações, propriedades, presets…);
@@ -50,7 +50,7 @@ acrescenta "Salvar replay" em **Configurações › Atalhos** (ou usa **Restaura
 ## Gerais e “só neste preset”
 
 - **Gerais** ficam guardados neste computador e valem em qualquer preset.
-- **Só neste preset** vão no arquivo `.take` e só valem com ele aberto. Atalho que aponta para um
+- **Só neste preset** vão no arquivo `.airo` e só valem com ele aberto. Atalho que aponta para um
   input específico é sempre do preset.
 - Com as mesmas teclas nos dois, o do preset vale. A tela avisa o conflito.
 
@@ -72,10 +72,10 @@ mesmas funções das teclas. Para ligar um pad:
   (nota 60) em C3.
 - Notas disparam ao apertar (soltar não faz nada). Botões que mandam CC disparam quando o valor
   passa da metade; um fader ou knob ligado a um atalho dispara uma vez a cada subida pela metade.
-- Os pads valem mesmo com o Take em segundo plano, mas não com um diálogo aberto (a gravação de
+- Os pads valem mesmo com o Airo em segundo plano, mas não com um diálogo aberto (a gravação de
   um pad novo continua valendo).
 - Conflito, "Gerais" e "Só neste preset" funcionam como nas teclas.
 - Desconectou o aparelho? Os atalhos dele continuam salvos e o aparelho aparece como
-  **Desconectado** na lista. Ao conectar de novo, o Take reconecta sozinho e os pads voltam a valer.
+  **Desconectado** na lista. Ao conectar de novo, o Airo reconecta sozinho e os pads voltam a valer.
 - Por enquanto só no macOS. Stream Deck e X-keys entram numa próxima etapa (etapa 5), ligados às
   mesmas funções.

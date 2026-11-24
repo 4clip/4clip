@@ -1,6 +1,6 @@
 # Envio das gravações para a nuvem
 
-O Take grava sempre no disco do computador. Com o envio ligado, cada arquivo de gravação sobe
+O Airo grava sempre no disco do computador. Com o envio ligado, cada arquivo de gravação sobe
 sozinho para a nuvem depois que fecha, e a cópia no computador continua (a não ser que você peça
 para apagá-la depois de N dias). Tudo fica em **Configurações › Gravação › Enviar para a nuvem**.
 
@@ -8,7 +8,7 @@ Destinos aceitos:
 
 - **S3 e compatíveis**: Amazon S3, Backblaze B2, Cloudflare R2, Wasabi, MinIO e outros serviços
   que falam o protocolo S3.
-- **Google Drive**: a conta do Google da igreja, numa pasta criada pelo Take.
+- **Google Drive**: a conta do Google da igreja, numa pasta criada pelo Airo.
 
 As opções valem para **este computador** (não vão para o preset). O preset só pode escolher
 outro destino ou pedir para não enviar (campo "Destino deste preset").
@@ -22,10 +22,10 @@ outro destino ou pedir para não enviar (campo "Destino deste preset").
 - **Quando sobe:** com a gravação dividida por tempo ou tamanho, cada parte entra na fila assim
   que fecha; o resto entra ao parar a gravação. ISOs entram quando o MultiCorder para; replays,
   quando são salvos.
-- **Um arquivo por vez,** na ordem de chegada. A fila fica salva no computador: se o Take fechar
+- **Um arquivo por vez,** na ordem de chegada. A fila fica salva no computador: se o Airo fechar
   (ou o computador desligar) no meio de um envio, ele continua de onde parou ao abrir de novo.
-- **Retomada:** o arquivo sobe em pedaços de 8 MiB. No S3 é um envio multipart (o Take guarda o
-  número do envio e as partes já confirmadas); no Drive é um envio retomável (o Take guarda o
+- **Retomada:** o arquivo sobe em pedaços de 8 MiB. No S3 é um envio multipart (o Airo guarda o
+  número do envio e as partes já confirmadas); no Drive é um envio retomável (o Airo guarda o
   endereço da sessão). Se a internet cair, o envio tenta de novo depois de 30 s, 2 min, 10 min,
   30 min e 1 h. Depois de 6 falhas seguidas (sem nada avançar entre elas), o arquivo aparece como
   **Falhou**, com o motivo e o botão **Tentar de novo**. Se o envio avança entre uma queda e outra,
@@ -33,7 +33,7 @@ outro destino ou pedir para não enviar (campo "Destino deste preset").
 - **Recomeço do zero:** se a sessão de envio sumiu no serviço, ou se a conferência do fim não
   bate, o arquivo sobe de novo inteiro. Isso acontece no máximo duas vezes (a segunda espera
   30 s); depois, o arquivo fica como **Falhou**.
-- **Conferência no fim:** cada pedaço vai com a sua soma de verificação. No S3, o Take confere o
+- **Conferência no fim:** cada pedaço vai com a sua soma de verificação. No S3, o Airo confere o
   tamanho e o ETag do arquivo pronto; no Drive, o tamanho e o MD5. Só depois disso o arquivo fica
   como **Enviado**.
 
@@ -45,18 +45,18 @@ outro destino ou pedir para não enviar (campo "Destino deste preset").
 - Se desligar essa opção, use um **limite de banda** (em Mbps). Deixe folga: se a sua internet
   sobe 20 Mbps e a transmissão usa 6, um limite de 5 a 8 Mbps é seguro. Vazio = sem limite. O
   limite vale a cada instante (o envio sai em blocos pequenos no ritmo escolhido), não só na média.
-- **Pausar envio** (na fila) para tudo até você retomar ou até fechar o Take.
+- **Pausar envio** (na fila) para tudo até você retomar ou até fechar o Airo.
 
 ### Apagar a cópia do computador
 
-Desligado por padrão: o Take nunca apaga gravações sozinho. Ligando "Apagar a cópia do
+Desligado por padrão: o Airo nunca apaga gravações sozinho. Ligando "Apagar a cópia do
 computador depois de enviada", ele apaga só os arquivos que a nuvem **confirmou por inteiro**, N
 dias depois da confirmação (30 por padrão). Arquivos que falharam ou ainda não subiram nunca são
-apagados. A conferência roda ao abrir o Take e depois de hora em hora.
+apagados. A conferência roda ao abrir o Airo e depois de hora em hora.
 
 ### Avisos
 
-- Na tela, um aviso curto quando um arquivo termina de subir ou quando o Take desiste dele.
+- Na tela, um aviso curto quando um arquivo termina de subir ou quando o Airo desiste dele.
 - Webhooks `recording.uploaded` (com o balde e a chave no S3, ou a pasta e o link no Drive) e
   `recording.upload_failed` (com o erro). Veja [WEBHOOKS.md](WEBHOOKS.md).
 
@@ -71,7 +71,7 @@ Campos da tela:
 
 | Campo | O que pôr |
 |---|---|
-| Endereço do servidor | Vazio para a Amazon (o Take usa a região). Nos outros serviços, o endereço S3 que eles mostram (tabela abaixo). Sem `https://` na frente, o Take usa https. `http://` só vale para um servidor na rede local (ex.: MinIO). |
+| Endereço do servidor | Vazio para a Amazon (o Airo usa a região). Nos outros serviços, o endereço S3 que eles mostram (tabela abaixo). Sem `https://` na frente, o Airo usa https. `http://` só vale para um servidor na rede local (ex.: MinIO). |
 | Balde (bucket) | O nome do balde, criado antes no painel do serviço. |
 | Região | A região do balde. Vazio = `us-east-1`. |
 | Pasta no balde (prefixo) | Onde os arquivos ficam dentro do balde. `{preset}` vira o nome do preset (sem preset, `Sem preset`, igual em qualquer idioma) e `{data}` a data da gravação (aaaa-mm-dd). Padrão: `{preset}/{data}`. |
@@ -93,7 +93,7 @@ Endereços e regiões de cada serviço:
 
 1. No console da AWS, abra o **S3** e crie um balde (ex.: `gravacoes-igreja`) na região mais
    perto (São Paulo é `sa-east-1`). Deixe "Bloquear todo o acesso público" ligado.
-2. Em **IAM › Usuários**, crie um usuário só para o Take (sem acesso ao console) e dê a ele a
+2. Em **IAM › Usuários**, crie um usuário só para o Airo (sem acesso ao console) e dê a ele a
    política mínima abaixo, trocando `gravacoes-igreja` pelo nome do seu balde:
 
    ```json
@@ -124,9 +124,9 @@ Endereços e regiões de cada serviço:
    Para que serve cada uma: `PutObject` cria o envio, manda as partes e conclui;
    `ListMultipartUploadParts` retoma um envio interrompido; `AbortMultipartUpload` desiste de um
    envio removido da fila; `GetObject` permite o HEAD que confere o arquivo pronto; `ListBucket`
-   é o "Testar conexão". O Take não apaga nada na nuvem.
+   é o "Testar conexão". O Airo não apaga nada na nuvem.
 3. Em **Credenciais de segurança** do usuário, crie uma **chave de acesso** ("Aplicação
-   executada fora da AWS"). Copie a chave e o segredo para o Take (o segredo só aparece uma vez).
+   executada fora da AWS"). Copie a chave e o segredo para o Airo (o segredo só aparece uma vez).
 4. Recomendado: no balde, crie uma **regra de ciclo de vida** que exclui "uploads multipartes
    incompletos" depois de 7 dias. Envios abandonados no meio deixam partes que a AWS cobra.
 
@@ -135,7 +135,7 @@ Endereços e regiões de cada serviço:
 1. Crie um balde **privado**. Na página dele, anote o **Endpoint** (ex.:
    `s3.us-east-005.backblazeb2.com`).
 2. Em **Application Keys**, crie uma chave com acesso **Read and Write** só a esse balde.
-3. No Take: endereço `https://` + o endpoint, região = o trecho do meio do endpoint
+3. No Airo: endereço `https://` + o endpoint, região = o trecho do meio do endpoint
    (`us-east-005`), chave de acesso = **keyID**, segredo = **applicationKey**.
 
 ### Cloudflare R2
@@ -143,15 +143,15 @@ Endereços e regiões de cada serviço:
 1. Em **R2**, crie o balde. Anote o **ID da conta** (aparece na página do R2).
 2. Em **Gerenciar tokens de API do R2**, crie um token com permissão **Object Read & Write**
    limitado a esse balde. Copie o **Access Key ID** e o **Secret Access Key**.
-3. No Take: endereço `https://<ID da conta>.r2.cloudflarestorage.com`, região `auto`.
+3. No Airo: endereço `https://<ID da conta>.r2.cloudflarestorage.com`, região `auto`.
 
 ### Wasabi
 
 1. Crie o balde na região desejada e anote o endereço do serviço dessa região (ex.:
    `s3.us-east-1.wasabisys.com`).
-2. Crie um usuário só para o Take com uma política de acesso ao balde (a mesma da AWS acima
+2. Crie um usuário só para o Airo com uma política de acesso ao balde (a mesma da AWS acima
    funciona) e gere a chave de acesso dele.
-3. No Take: endereço `https://s3.<região>.wasabisys.com`, região do balde.
+3. No Airo: endereço `https://s3.<região>.wasabisys.com`, região do balde.
 4. Atenção: o Wasabi cobra um tempo mínimo de armazenamento por arquivo; apagar antes disso
    não economiza. Confira as regras do seu plano.
 
@@ -159,33 +159,33 @@ Endereços e regiões de cada serviço:
 
 1. Crie o balde (`mc mb meuminio/gravacoes`) e um usuário com uma política de leitura e escrita
    nesse balde (a da AWS acima funciona), e gere a chave de acesso dele.
-2. No Take: endereço `http://<IP>:9000` (ou `https://` com certificado válido), região
+2. No Airo: endereço `http://<IP>:9000` (ou `https://` com certificado válido), região
    `us-east-1` (ou a do `MINIO_REGION`), endereço do balde **No caminho** se o automático falhar.
 3. Com `http://` a gravação viaja sem criptografia: use só na rede local da igreja.
 
 ## Google Drive
 
-O Take envia para uma pasta do Drive da conta conectada. Ele usa o acesso **drive.file**: só
+O Airo envia para uma pasta do Drive da conta conectada. Ele usa o acesso **drive.file**: só
 enxerga e mexe nos arquivos e pastas que ele mesmo criou, nunca no resto do Drive. Por isso a
-pasta de destino é criada pelo próprio Take (botão **Criar pasta**).
+pasta de destino é criada pelo próprio Airo (botão **Criar pasta**).
 
 Para o operador:
 
 1. Em **Destino**, escolha **Google Drive** e clique em **Conectar conta do Google**. O navegador
-   abre na tela de permissão do Google; confirme. A resposta volta para o Take sozinha (por um
+   abre na tela de permissão do Google; confirme. A resposta volta para o Airo sozinha (por um
    endereço local `127.0.0.1`, aberto só durante a conexão).
-2. Crie a pasta (ex.: "Gravações da igreja") ou escolha uma que o Take já criou.
+2. Crie a pasta (ex.: "Gravações da igreja") ou escolha uma que o Airo já criou.
 3. **Desconectar** apaga o acesso deste computador e pede ao Google para revogá-lo.
 
 O acesso de renovação (refresh token) fica no Keychain deste Mac. Se o Google deixar de aceitar
 o acesso (senha trocada, acesso revogado), os envios falham pedindo para conectar de novo.
 
-### Client ID do Google (para quem compila o Take)
+### Client ID do Google (para quem compila o Airo)
 
 Sem um client ID, a opção do Drive aparece desligada com o motivo "Falta configurar o client ID
-do Google nesta versão do Take". Para criar um:
+do Google nesta versão do Airo". Para criar um:
 
-1. Em <https://console.cloud.google.com>, crie um projeto (ex.: "Take").
+1. Em <https://console.cloud.google.com>, crie um projeto (ex.: "Airo").
 2. Em **APIs e serviços › Biblioteca**, procure **Google Drive API** e clique em **Ativar**.
 3. Configure a **tela de consentimento OAuth** (Google Auth Platform):
    - Tipo de usuário **Externo** (ou **Interno**, se a igreja tiver Google Workspace e só contas
@@ -198,31 +198,31 @@ do Google nesta versão do Take". Para criar um:
 4. Em **Credenciais › Criar credenciais › ID do cliente OAuth**, escolha o tipo **App para
    computador** ("Desktop app"). Copie o **ID do cliente** e a **chave secreta do cliente**. Num
    app para computador a chave secreta não protege nada (vai junto do programa); o Google ainda
-   pede que ela seja enviada na troca do código, por isso o Take aceita as duas.
-5. Passe os valores ao Take de um destes jeitos:
+   pede que ela seja enviada na troca do código, por isso o Airo aceita as duas.
+5. Passe os valores ao Airo de um destes jeitos:
    - **No build** (fica dentro do app):
 
      ```bash
-     cmake --preset macos -DTAKE_GOOGLE_CLIENT_ID="123-abc.apps.googleusercontent.com" \
-                          -DTAKE_GOOGLE_CLIENT_SECRET="GOCSPX-..."
+     cmake --preset macos -DAIRO_GOOGLE_CLIENT_ID="123-abc.apps.googleusercontent.com" \
+                          -DAIRO_GOOGLE_CLIENT_SECRET="GOCSPX-..."
      cmake --build --preset macos
      ```
 
    - **No ambiente** (vence o valor do build; útil para testar):
 
      ```bash
-     TAKE_GOOGLE_CLIENT_ID="123-abc.apps.googleusercontent.com" \
-     TAKE_GOOGLE_CLIENT_SECRET="GOCSPX-..." open build/macos/Take.app
+     AIRO_GOOGLE_CLIENT_ID="123-abc.apps.googleusercontent.com" \
+     AIRO_GOOGLE_CLIENT_SECRET="GOCSPX-..." open build/macos/Airo.app
      ```
 
 ## Onde ficam as coisas
 
 | O quê | Onde |
 |---|---|
-| Opções do envio (destino, regras, campos do S3, pasta do Drive) | Configurações do Take neste computador (`cloud/…`) |
+| Opções do envio (destino, regras, campos do S3, pasta do Drive) | Configurações do Airo neste computador (`cloud/…`) |
 | Segredo do S3 | Keychain (`cloud/s3/secret`) |
 | Acesso da conta do Google | Keychain (`cloud/google/refresh`) |
-| Fila de envio (com o estado de retomada, sem segredos) | `~/Library/Application Support/Take/Take/cloud/uploads.json` |
-| Destino do preset | No arquivo `.take`, só quando escolhido |
+| Fila de envio (com o estado de retomada, sem segredos) | `~/Library/Application Support/Airo/Airo/cloud/uploads.json` |
+| Destino do preset | No arquivo `.airo`, só quando escolhido |
 
 Detalhes de implementação: [ARCHITECTURE.md](ARCHITECTURE.md#envio-para-a-nuvem).

@@ -1,12 +1,12 @@
 ---
-name: take-feature
-description: Roteiro para implementar uma funcionalidade nova no Take (switcher Qt/QML/libobs) passando por todas as camadas na ordem certa — domínio, motor, modelo, controlador, App, QML, testes e docs. Use sempre que for adicionar ou mudar comportamento do switcher, um tipo de input, uma saída, uma integração (API, webhook) ou uma tela.
+name: airo-feature
+description: Roteiro para implementar uma funcionalidade nova no Airo (switcher Qt/QML/libobs) passando por todas as camadas na ordem certa — domínio, motor, modelo, controlador, App, QML, testes e docs. Use sempre que for adicionar ou mudar comportamento do switcher, um tipo de input, uma saída, uma integração (API, webhook) ou uma tela.
 ---
 
-# Implementar uma funcionalidade no Take
+# Implementar uma funcionalidade no Airo
 
 Leia `CLAUDE.md` (regras e camadas) e `docs/ARCHITECTURE.md` antes de começar. Todo o código
-segue a skill `take-clean-code` (tamanhos e princípios); a de telas, `take-qml-screen`.
+segue a skill `airo-clean-code` (tamanhos e princípios); a de telas, `airo-qml-screen`.
 
 ## 1. Entender e localizar
 
@@ -31,20 +31,20 @@ segue a skill `take-clean-code` (tamanhos e princípios); a de telas, `take-qml-
    vindos do QML e ignora comandos inválidos sem travar. Log com `qCDebug(lc...)`.
 5. **App**: exponha o controlador como propriedade `CONSTANT` do `AppController`, com
    `Q_MOC_INCLUDE` do cabeçalho, e ligue-o ao motor no construtor.
-6. **QML**: siga a skill `take-qml-screen`.
+6. **QML**: siga a skill `airo-qml-screen`.
 7. Arquivos novos entram em `SOURCES`/`QML_FILES` do `CMakeLists.txt` (ordem alfabética por pasta).
 
 ## 3. Testar
 
 - Teste em `tests/tst_<controlador>.cpp` usando `FakeEngine`; registre em `tests/CMakeLists.txt`
-  com `take_add_test(...)`.
+  com `airo_add_test(...)`.
 - Cubra: caminho feliz, entrada inválida ignorada, comando durante estado ocupado (ex.: transição),
   sinais emitidos exatamente quando o valor muda.
 - `cmake --build --preset macos && ctest --test-dir build/macos --output-on-failure`.
 
 ## 4. Fechar
 
-- Rode `tools/size-report.sh` e o checklist da skill `take-clean-code`.
+- Rode `tools/size-report.sh` e o checklist da skill `airo-clean-code`.
 - Rode a checagem de pronto do `CLAUDE.md`.
 - Atualize `docs/ARCHITECTURE.md` se criou camada, controlador ou comando de motor novo.
 - Diga ao usuário o que foi feito, o que foi testado e o que ficou para a próxima etapa.

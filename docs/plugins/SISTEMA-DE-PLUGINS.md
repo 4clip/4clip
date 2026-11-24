@@ -1,4 +1,4 @@
-# Sistema de plugins do Take — desenho
+# Sistema de plugins do Airo — desenho
 
 Estado: desenho aprovado em 17/11/2026; contrato e plugins compilados junto implementados em
 18/11/2026. Plugins instaláveis (processo separado, pacote assinado) e cliente da loja
@@ -9,10 +9,10 @@ roteiro em [ARCHITECTURE.md](../ARCHITECTURE.md).
 ## Objetivo
 
 Deixar que funcionalidades que não são do núcleo do switcher (hinário, Bíblia, placar,
-integrações de terceiros) entrem no Take sem que o núcleo saiba delas. Um plugin pode:
+integrações de terceiros) entrem no Airo sem que o núcleo saiba delas. Um plugin pode:
 
 - registrar **tipos de input** que aparecem no "Adicionar input", na grade e no preset;
-- registrar **ações** que atalhos de teclado, gatilhos e (na etapa 5) a API podem disparar;
+- registrar **ações** que atalhos de teclado, gatilhos e a API podem disparar;
 - oferecer **controles no cartão do input** (‹ ›, apresentar/parar), como Slides e Lista;
 - oferecer **abas no painel de propriedades**, uma **página em Configurações** e, se precisar,
   uma **janela própria** (ex.: a busca do hinário);
@@ -26,18 +26,18 @@ ler dados de outros plugins ou decidir o que vai ao ar. O switcher continua send
 | Formato | Vantagens | Problemas |
 |---|---|---|
 | Qt plugin C++ dinâmico (`QPluginLoader`, `.dylib`) | Poder total, sem latência | Preso à mesma versão do Qt e do compilador; assinatura e notarização no macOS; um crash derruba o switcher no ar; licença GPL contamina o plugin |
-| Só QML (pasta com `.qml` + JS) | Simples de distribuir | Sem SQLite, sem Keychain, sem servidor local; lógica em JS fora dos testes do Take; continua no mesmo processo |
-| Processo separado (WebSocket/HTTP local) | Isolamento real; qualquer linguagem; licença livre; o crash do plugin não derruba o Take | Precisa da API da etapa 5; UI dentro do Take tem que ser declarativa ou web |
+| Só QML (pasta com `.qml` + JS) | Simples de distribuir | Sem SQLite, sem Keychain, sem servidor local; lógica em JS fora dos testes do Airo; continua no mesmo processo |
+| Processo separado (WebSocket/HTTP local) | Isolamento real; qualquer linguagem; licença livre; o crash do plugin não derruba o Airo | Depende da API local; UI dentro do Airo tem que ser declarativa ou web |
 | Contrato C++ estático, compilado junto (primeira etapa, já feita) | Rápido de fazer; testável com o `FakeEngine`; sem ABI frágil | Não aceita plugins de terceiros sem recompilar; isolamento só por disciplina |
-| **Processo separado com SDK Qt + Qt Remote Objects, QML no pacote (decisão de 18/11/2026)** | O mesmo contrato `TakePlugin`; crash do plugin não derruba o switcher; instala depois, pela loja; interface com os componentes do Take | Mais uma peça (o SDK); QML de terceiros roda no processo do Take e precisa de revisão |
+| **Processo separado com SDK Qt + Qt Remote Objects, QML no pacote (decisão de 18/11/2026)** | O mesmo contrato `AiroPlugin`; crash do plugin não derruba o switcher; instala depois, pela loja; interface com os componentes do Airo | Mais uma peça (o SDK); QML de terceiros roda no processo do Airo e precisa de revisão |
 
-**Decisão:** o contrato pequeno (`TakePlugin` + `PluginHost`) já existe e é **transportável**:
+**Decisão:** o contrato pequeno (`AiroPlugin` + `PluginHost`) já existe e é **transportável**:
 tudo o que passa entre plugin e host é dado simples (`QVariantMap`, ids, strings), sem
 ponteiros para objetos do núcleo. A primeira etapa trouxe o Meu Hinário compilado junto. O
-destino é **todo plugin, inclusive o Meu Hinário, instalado depois** como pacote `.takeplugin`,
+destino é **todo plugin, inclusive o Meu Hinário, instalado depois** como pacote `.airoplugin`,
 rodando em **processo separado** e distribuído pela loja ([LOJA.md](LOJA.md)); ver
 "Plugins instaláveis". Plugin `.dylib` fica fora de vez: um crash derrubaria o switcher no ar e
-o plugin ficaria preso à versão do Qt e do compilador do Take.
+o plugin ficaria preso à versão do Qt e do compilador do Airo.
 
 ## Camadas
 
@@ -49,21 +49,21 @@ App (src/app)                cria o PluginRegistry, entrega o PluginHost aos plu
 src/plugins/host/            PluginRegistry, PluginHost, PluginInputTypes, PluginActions
    │                         (controladores: regras de ativação, validação de ids, roteamento
    │                          de ações) — com testes
-src/plugins/api/             SÓ cabeçalhos do contrato: TakePlugin, PluginHost (interface),
+src/plugins/api/             SÓ cabeçalhos do contrato: AiroPlugin, PluginHost (interface),
    │                         PluginManifest, PluginInputType, PluginAction, PluginSourceSpec
-plugins/common/              biblioteca comum dos plugins do Take (take::plugincommon):
-   │                         takeplugin_render (desenho, Slide, PanelMessage, busca) e
-   │                         takeplugin_common (HTTP, JsonFile, PanelServer, panel.html)
-plugins/meuhinario/          o plugin: alvo CMake próprio que liga só em take_plugin_api,
+plugins/common/              biblioteca comum dos plugins do Airo (airo::plugincommon):
+   │                         airoplugin_render (desenho, Slide, PanelMessage, busca) e
+   │                         airoplugin_common (HTTP, JsonFile, PanelServer, panel.html)
+plugins/meuhinario/          o plugin: alvo CMake próprio que liga só em airo_plugin_api,
                              plugins/common e Qt
 Engine                       ganha só capacidades genéricas (ex.: "fonte web local");
                              código libobs continua só em ObsEngine/src/obs
 core/                        InputKind::Plugin + identificação do tipo de plugin no Input
 ```
 
-A regra de dependência é reforçada pelo CMake: o alvo de um plugin liga em `take_plugin_api`
+A regra de dependência é reforçada pelo CMake: o alvo de um plugin liga em `airo_plugin_api`
 (cabeçalhos + tipos de dados), na biblioteca comum `plugins/common` (que também só liga em
-`take_plugin_api` e Qt) e em Qt, **nunca** em `take_core`, `take_controllers` ou no motor.
+`airo_plugin_api` e Qt) e em Qt, **nunca** em `airoui` (núcleo e controladores) ou no motor.
 Um `#include "controllers/..."` dentro de `plugins/` não compila.
 
 ## Contrato (versão 1)
@@ -71,7 +71,7 @@ Um `#include "controllers/..."` dentro de `plugins/` não compila.
 Esboço; os nomes finais saem da implementação, mas a forma é esta.
 
 ```cpp
-namespace take::plugin {
+namespace airo::plugin {
 
 constexpr int ApiVersion = 2;
 
@@ -83,15 +83,15 @@ struct PluginManifest {
     QStringList permissions; // "network:meuhinario.com.br", "secrets", "localServer", "storage"
 };
 
-class TakePlugin {
+class AiroPlugin {
 public:
-    virtual ~TakePlugin() = default;
+    virtual ~AiroPlugin() = default;
     virtual PluginManifest manifest() const = 0;
     virtual void activate(PluginHost &host) = 0;  // registra tipos, ações, páginas
     virtual void deactivate() = 0;                 // solta tudo; o host remove os registros
 };
 
-class PluginHost {  // o que o Take oferece; implementado em src/plugins/host
+class PluginHost {  // o que o Airo oferece; implementado em src/plugins/host
 public:
     virtual void registerInputType(const PluginInputType &type) = 0;
     virtual void registerAction(const PluginAction &action) = 0;
@@ -100,9 +100,9 @@ public:
 
     // Serviços com escopo do plugin (nada global):
     virtual PluginSecrets &secrets() = 0;       // SecretStore com prefixo "plugin/<id>/"
-    virtual QString storagePath() const = 0;    // Application Support/Take/plugins/<id>/
+    virtual QString storagePath() const = 0;    // Application Support/Airo/plugins/<id>/
     virtual QNetworkAccessManager &network() = 0; // só hosts permitidos no manifesto
-    virtual const QLoggingCategory &log() const = 0; // "take.plugin.<id>"
+    virtual const QLoggingCategory &log() const = 0; // "airo.plugin.<id>"
 
     // Conversa com os inputs do próprio plugin:
     virtual void setInputSource(InputId input, const PluginSourceSpec &spec) = 0;
@@ -150,7 +150,7 @@ controlador repassa ao `Engine` como uma configuração comum de input:
 A fonte web local é a **mesma capacidade** de que o input Navegador precisa: ela entra no motor
 uma vez só e serve aos dois. O host só aceita `url` em `http://127.0.0.1:<porta>/`, de um
 plugin com a permissão `localServer`. Para os plugins internos a porta não é conferida (rodam no
-processo do Take: código de confiança, que já pode abrir qualquer porta local); para os de
+processo do Airo: código de confiança, que já pode abrir qualquer porta local); para os de
 processo separado o host aceita só a porta que ele mesmo reservou para o processo (ver "Página
 web dos plugins instalados").
 
@@ -166,7 +166,7 @@ lembrada por input, com o plugin dono, e volta quando a cena é refeita; se outr
 mesmo id para outro plugin (ou outro tipo), a lembrança é esquecida (`PluginOutputs`). Desativar
 o plugin tira as páginas dos inputs dele, que voltam ao último quadro: o Meu Hinário manda o
 quadro PNG também quando mostra a página, justamente para isso. Os plugins instalados (processo
-separado) mandam página pela ponte desde 21/11/2026, só na porta que o Take reservou para eles
+separado) mandam página pela ponte desde 21/11/2026, só na porta que o Airo reservou para eles
 (ver "Página web dos plugins instalados"). Testes: `tst_pluginwebpages` (regras do host),
 `tst_ext_hostbridge` (regras da ponte) e `tst_obsbrowser` (página de um servidor em 127.0.0.1 e
 o `panel.html` do Meu Hinário no lugar do quadro, com a libobs). `Image`, `Text` e `Empty` como
@@ -184,15 +184,15 @@ plugin, e só se ele oferece. Acrescentado sem mudar `ApiVersion`:
 - `InputType::draftControlsQml` (padrão vazio): QML do plugin carregado sob a prévia
   (`PluginDraftControls.qml`, com `form` e `controller`), ex.: as setas de estrofe do Hinário.
   Só mexe no rascunho (`settings.state`); nada vai ao ar. Também não atravessa a ponte.
-- `InputType::rundownCuesQuery` (padrão vazio): id de uma consulta (`TakePlugin::query`) com o
+- `InputType::rundownCuesQuery` (padrão vazio): id de uma consulta (`AiroPlugin::query`) com o
   que um input do tipo põe na Programação (ex.: os hinos da fila do Hinário). Recebe
   `{"input": id}` e responde `{"cues": [{key, label, action, params}]}`; `action` é uma ação do
   próprio plugin com parâmetros. O host (`PluginRundownCues`) descarta oferta sem `key`, sem
   `label` ou com ação não registrada, e roda a ação com `runActionWith(action, input, params)`
   **só ao levar o item ao ar**, antes do corte; `false` = o item não vai ao ar e a Programação
   avisa. Ação de um plugin no input de outro é recusada. Não atravessa a ponte.
-- `TakePlugin::showDraft(Draft{id, typeId, state}) -> bool` (padrão `false`) e
-  `TakePlugin::clearDraft()`: `state` é o que o formulário montou (`settings.state`), como o input
+- `AiroPlugin::showDraft(Draft{id, typeId, state}) -> bool` (padrão `false`) e
+  `AiroPlugin::clearDraft()`: `state` é o que o formulário montou (`settings.state`), como o input
   receberia ao ser adicionado. O plugin desenha o que esse input mostraria e **não muda o
   switcher nem o próprio estado**: nenhum input, apresentação, fila ou o que está no ar. Caches de
   leitura do plugin podem ser preenchidos (o Meu Hinário guarda o hino buscado na rede, como na
@@ -206,7 +206,7 @@ plugin, e só se ele oferece. Acrescentado sem mudar `ApiVersion`:
   porque nada foi escolhido, seja porque o dado não veio (sem internet). Quadro de rascunho
   antigo ou de outro plugin é ignorado.
 
-No Take: `PluginDraftRequests` (`src/plugins/host`, dentro do `PluginRegistry`, exposto ao
+No Airo: `PluginDraftRequests` (`src/plugins/host`, dentro do `PluginRegistry`, exposto ao
 `DraftPreviewController` pela interface `PluginDrafts`) guarda o pedido atual com id novo a cada
 rascunho e o plugin dono; desativar ou retirar o plugin encerra o pedido (`clearDraft` antes de
 `deactivate`) e a prévia volta ao aviso de plugin sem prévia. O controlador
@@ -240,15 +240,15 @@ ar"** (o input de plugin no program ou, se não houver, no preview).
   chamar o plugin, como já se faz com `InputId`.
 - **Parâmetros (só API):** uma ação pode declarar `Action::parameters` (ex.: `{"value"}`); ela
   não aparece em atalhos e gatilhos (que não têm como mandá-los) e chega ao plugin por
-  `TakePlugin::runActionWith(id, input, {"value": "2"})`, valores sempre texto. O padrão de
+  `AiroPlugin::runActionWith(id, input, {"value": "2"})`, valores sempre texto. O padrão de
   `runActionWith` roda `runAction` sem parâmetros e recusa com eles (plugins antigos e os
   instalados seguem iguais). Na API: `PluginAction&action=<id>&<parâmetros>` (ver
   [API.md](../API.md#ações-de-plugins-pluginaction)); só os parâmetros declarados chegam.
-- **Liberada para a API:** `Action::remote` (padrão `false`) diz se a API do Take, de outro
+- **Liberada para a API:** `Action::remote` (padrão `false`) diz se a API do Airo, de outro
   aparelho, pode disparar a ação. O plugin marca só o que faz sentido de longe (o Meu Hinário
   libera tudo menos `openWindow`). Os plugins instalados ainda não mandam esse campo pela ponte,
   então as ações deles ficam fora da API.
-- **Consultas (só API):** `TakePlugin::query(id, params) -> std::optional<QVariantMap>` responde
+- **Consultas (só API):** `AiroPlugin::query(id, params) -> std::optional<QVariantMap>` responde
   a uma pergunta sem mudar nada (ex.: `meuhinario.search`, a função `HymnSearch`). Valores dos
   parâmetros sempre texto; o padrão devolve `nullopt` ("não conheço"), então foi acrescentado sem
   mudar `ApiVersion`. `PluginRegistry::query` pergunta aos plugins ativos e fica com a primeira
@@ -261,7 +261,7 @@ ar"** (o input de plugin no program ou, se não houver, no preview).
 
 `PluginHost::publishState(chave, mapa) -> bool`: o que o plugin quer mostrar no `state` da API,
 sob a própria chave (ex.: `hymnal`), e como evento de mesmo nome quando muda. Chave com letras e
-números começando por minúscula, nunca um campo do Take (`program`, `project`…:
+números começando por minúscula, nunca um campo do Airo (`program`, `project`…:
 `Services::isReservedStateKey`, ligado a `ApiState::isReservedKey`); `mapa` só com valores de JSON;
 vazio tira a chave. Desativar o plugin tira o estado dele. Acrescentado sem mudar `ApiVersion`
 (o padrão recusa); os plugins instalados (processo separado) ainda não publicam estado.
@@ -294,7 +294,7 @@ struct Event {
 
 - **Só o declarado:** o host recusa (devolve `false` e registra no log) nome fora de
   `Manifest::events`, nome inválido (`EventName::isValid`, regra única com os webhooks), nome
-  do próprio Take (`stream.started`, `trigger.fired`, `test`: `Services::isReservedEvent`, ligado
+  do próprio Airo (`stream.started`, `trigger.fired`, `test`: `Services::isReservedEvent`, ligado
   pelo `AppController` a `WebhookEvents::isReserved`) e `data` que não vira JSON
   sem perda (texto, número finito, booleano, nulo, listas e mapas deles; nada de data, cor,
   tamanho…). Declarações inválidas ou repetidas são descartadas ao ativar.
@@ -303,7 +303,7 @@ struct Event {
 - **Para onde vai:** o `PluginEventBridge` (src/app) leva os declarados ao catálogo dos webhooks
   (grupo da tela) e cada publicado aos webhooks que o assinam e aos clientes da API, com o
   **nome declarado** (o ponto separa dos eventos do switcher na API). O catálogo dos webhooks
-  ainda ignora um nome do Take, como segunda barreira.
+  ainda ignora um nome do Airo, como segunda barreira.
 - **Quando publicar:** só quando o que o evento descreve mudou de fato (nunca a cada redesenho)
   e não ao abrir um preset: o estado que já estava não é novidade.
 - Webhook que assina evento de plugin desativado continua salvo e aparece como indisponível
@@ -317,7 +317,7 @@ struct Event {
 
 - **QML do plugin** é carregado de recursos do próprio plugin (`qrc:/plugins/<id>/…`) e
   recebe só o objeto de controle que o plugin expõe (ex.: `HymnalPanel`). Ele segue as mesmas
-  regras do Take: `Theme`, `TButton`, `qsTr()`, `required property`, qmllint sem avisos.
+  regras do Airo: `Theme`, `TButton`, `qsTr()`, `required property`, qmllint sem avisos.
 - **Configurações › Plugins:** lista os plugins com versão, ligar/desligar e o botão da
   página de configuração do plugin. Desligar com inputs do plugin no ar pede confirmação.
 - **Janela própria** (`registerWindow`): abre por botão no painel de propriedades, por atalho
@@ -355,7 +355,7 @@ Na fase de plugins compilados juntos, o isolamento é de **escopo**, não de pro
 Plugins de terceiros só entram **por processo separado** (abaixo), nunca compilados juntos.
 No processo separado o host continua conferindo as permissões de tudo o que passa por ele
 (segredos, servidor local, eventos, inputs). O que o processo faz por conta própria (rede,
-disco) o Take **não consegue impedir**: isso é declarado no manifesto, mostrado na instalação e
+disco) o Airo **não consegue impedir**: isso é declarado no manifesto, mostrado na instalação e
 conferido na revisão da loja.
 
 ## Versionamento
@@ -364,7 +364,7 @@ conferido na revisão da loja.
   mudança incompatível aumenta. Está em 2: o canal dos plugins instalados (`PluginBridge.rep`)
   mudou (página web, QML do pacote, controlador), e um plugin feito com o SDK da versão 1 não
   conecta. Manifesto com `apiMax` 1 é recusado na instalação ("não funciona nesta versão do
-  Take"); já instalado, fica "Feito para outra versão do Take (API 1)" no cartão, em vez de cair
+  Airo"); já instalado, fica "Feito para outra versão do Airo (API 1)" no cartão, em vez de cair
   e reiniciar sem motivo. A ponte (`BridgeRules::acceptsApi`) só aceita a versão atual.
 - O preset guarda `plugin`, `type` e `pluginVersion` por input. O plugin é dono da migração
   do seu `state`: recebe a versão antiga e devolve o estado novo. O `ProjectSerializer` não
@@ -374,40 +374,40 @@ conferido na revisão da loja.
 ## Plugins instaláveis (processo separado)
 
 Mesmo contrato, outro transporte. O código do plugin quase não muda: o `MeuHinarioPlugin`
-continua implementando `TakePlugin`; o que muda é quem fornece o `PluginHost`.
+continua implementando `AiroPlugin`; o que muda é quem fornece o `PluginHost`.
 
 ```
-Take (processo do switcher)                    Plugin (processo próprio)
+Airo (processo do switcher)                    Plugin (processo próprio)
 PluginRegistry ── ExternalPlugin ◄── Qt Remote Objects (socket local) ──► SDK: RemotePluginHost
-   (igual a um plugin interno)           réplicas dos controladores ◄──── TakePlugin do autor
+   (igual a um plugin interno)           réplicas dos controladores ◄──── AiroPlugin do autor
 QML do pacote ── só fala com as réplicas                                  controladores (QObject)
 ```
 
-- **SDK** (`take-plugin-sdk`, biblioteca Qt): `RemotePluginHost` implementa `PluginHost`
-  mandando cada chamada ao Take; `runPlugin(argc, argv, plugin)` é o `main` do executável.
-  O alvo `take_plugin_api` atual vira a parte pública do SDK.
-- **No Take:** `ExternalPlugin` implementa `TakePlugin` para o `PluginRegistry`, inicia e
+- **SDK** (`airo-plugin-sdk`, biblioteca Qt): `RemotePluginHost` implementa `PluginHost`
+  mandando cada chamada ao Airo; `runPlugin(argc, argv, plugin)` é o `main` do executável.
+  O alvo `airo_plugin_api` atual vira a parte pública do SDK.
+- **No Airo:** `ExternalPlugin` implementa `AiroPlugin` para o `PluginRegistry`, inicia e
   vigia o processo (`QProcess`), entrega um token de uma vez e o nome do socket local. O
-  restante do Take não distingue plugin interno de externo.
+  restante do Airo não distingue plugin interno de externo.
 - **Transporte: Qt Remote Objects** (já no Qt 6.12 do projeto). Os controladores que o plugin
-  registra (`registerController`) ficam no processo do plugin e chegam ao QML do Take como
+  registra (`registerController`) ficam no processo do plugin e chegam ao QML do Airo como
   **réplicas dinâmicas**: propriedades, sinais, métodos e modelos de lista
   (`QAbstractItemModelReplica`). Chamadas do host ao plugin (`runAction`, `inputsChanged`…)
   são métodos de um objeto remoto.
 - **Quadro:** continua por arquivo PNG (`setInputFrame`), que já atravessa processos. A fonte web
-  local (`setInputWebPage`) também atravessa, só com a porta que o Take reservou para o processo
+  local (`setInputWebPage`) também atravessa, só com a porta que o Airo reservou para o processo
   (ver "Página web dos plugins instalados").
-- **Interface:** o QML vem **dentro do pacote** e é carregado pelo Take (fora de `qrc:`). Pode
-  importar só `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts` e `TakeUi` (Theme, TButton…); o
-  controlador chega como réplica na propriedade `controller` (não há módulo `Take.Plugin`). A
-  lista é conferida pelo Take a cada início do processo (`PackageQml`) e na revisão da loja (ver
+- **Interface:** o QML vem **dentro do pacote** e é carregado pelo Airo (fora de `qrc:`). Pode
+  importar só `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts` e `AiroUi` (Theme, TButton…); o
+  controlador chega como réplica na propriedade `controller` (não há módulo `Airo.Plugin`). A
+  lista é conferida pelo Airo a cada início do processo (`PackageQml`) e na revisão da loja (ver
   "QML do pacote e controladores"). Plugins simples poderão dispensar QML: formulário
-  **declarativo** no manifesto, desenhado pelo Take (ainda não feito).
+  **declarativo** no manifesto, desenhado pelo Airo (ainda não feito).
 - **Queda:** se o processo cair, o input fica no último quadro, o cartão mostra "Plugin
-  reiniciando", e o Take reinicia o processo (até 3 vezes por minuto; depois avisa e para).
+  reiniciando", e o Airo reinicia o processo (até 3 vezes por minuto; depois avisa e para).
   Nada muda no ar.
 
-### Pacote `.takeplugin`
+### Pacote `.airoplugin`
 
 Zip assinado:
 
@@ -424,41 +424,41 @@ SIGNATURE                 assinatura ed25519 da loja sobre o hash do conteúdo
 
 ### Instalação e atualização
 
-- Instala em `Application Support/Take/plugin-packages/<id>/<versão>/` (AppDataLocation; os dados
+- Instala em `Application Support/Airo/plugin-packages/<id>/<versão>/` (AppDataLocation; os dados
   do plugin ficam à parte, em `plugins/<id>`); versões ficam lado a lado e
   `plugin-packages/<id>/install.json` aponta a ativa (voltar atrás é trocar o ponteiro).
-  `TAKE_PLUGIN_PACKAGES_DIR=<pasta>` troca a raiz (capturas e testes).
+  `AIRO_PLUGIN_PACKAGES_DIR=<pasta>` troca a raiz (capturas e testes).
 - Configuração (QSettings): `plugins/allowUnsigned` (opção de desenvolvedor "Permitir plugins sem
   assinatura"), `plugins/trustedKeys` (chaves extras, `"<keyId>:<chave pública base64>"`) e
   `plugins/storeUrl` (endereço da loja; vazio = loja não configurada).
 - **Pela loja** (Configurações › Plugins › Loja): baixa, confere sha256 e a assinatura com a
-  chave pública da loja embutida no Take, mostra as permissões e instala.
+  chave pública da loja embutida no Airo, mostra as permissões e instala.
 - **De arquivo** (desenvolvimento): aceita pacote sem assinatura da loja, com aviso claro.
-- **Atualização nunca com o plugin no ar:** o Take baixa e aplica quando nenhum input do
+- **Atualização nunca com o plugin no ar:** o Airo baixa e aplica quando nenhum input do
   plugin estiver no program; o operador vê "Atualização pronta".
 - **Preset com plugin não instalado:** o cartão "Plugin X não instalado" ganha o botão Instalar.
-- **Recolhida pela loja** (versão com defeito): o Take avisa e oferece a versão anterior.
+- **Recolhida pela loja** (versão com defeito): o Airo avisa e oferece a versão anterior.
 
 ### Implementação dos plugins instaláveis (18/11/2026)
 
-Pastas e alvos (nenhum deles liga no `takeui`; o `takeui` liga neles):
+Pastas e alvos (nenhum deles liga no `airoui`; o `airoui` liga neles):
 
 | Pasta | Alvo | O que faz |
 |---|---|---|
-| `src/plugins/packages` | `take_plugin_packages` | zip, `plugin.json`, hash do conteúdo, assinatura ed25519 (OpenSSL), instalação |
-| `src/plugins/remote` | `take_plugin_remote`, `…_bridge_source`, `…_bridge_replica` | `PluginBridge.rep` (Qt Remote Objects) e codificação dos tipos do contrato |
-| `src/plugins/external` | `take_plugin_external` | `ExternalPlugin` (um `TakePlugin` para o registro), canal, processo, reinício, regras do host |
-| `src/plugins/sdk` | `take_plugin_sdk` | `RemotePluginHost` e `runPlugin()` para quem escreve plugin ([SDK.md](SDK.md)) |
-| `src/plugins/store` | `take_plugin_store` | cliente da loja: catálogo, detalhes, download conferido |
-| `src/plugins/ui` | (no `takeui`) | `ExternalPluginsController` (`App.externalPlugins`) e `PluginStoreController` (`App.pluginStore`) |
-| `plugins/exemplo-externo` | `take-plugin-exemplo` | plugin de exemplo `app.take.exemplo` e o pacote `exemplo-externo.takeplugin` |
-| `tools/pluginpack` | `take-plugin-pack` | monta, assina e gera chaves de pacotes |
+| `src/plugins/packages` | `airo_plugin_packages` | zip, `plugin.json`, hash do conteúdo, assinatura ed25519 (OpenSSL), instalação |
+| `src/plugins/remote` | `airo_plugin_remote`, `…_bridge_source`, `…_bridge_replica` | `PluginBridge.rep` (Qt Remote Objects) e codificação dos tipos do contrato |
+| `src/plugins/external` | `airo_plugin_external` | `ExternalPlugin` (um `AiroPlugin` para o registro), canal, processo, reinício, regras do host |
+| `src/plugins/sdk` | `airo_plugin_sdk` | `RemotePluginHost` e `runPlugin()` para quem escreve plugin ([SDK.md](SDK.md)) |
+| `src/plugins/store` | `airo_plugin_store` | cliente da loja: catálogo, detalhes, download conferido |
+| `src/plugins/ui` | (no `airoui`) | `ExternalPluginsController` (`App.externalPlugins`) e `PluginStoreController` (`App.pluginStore`) |
+| `plugins/exemplo-externo` | `airo-plugin-exemplo` | plugin de exemplo `io.airo.exemplo` e o pacote `exemplo-externo.airoplugin` |
+| `tools/pluginpack` | `airo-plugin-pack` | monta, assina e gera chaves de pacotes |
 
-**Canal.** Para cada plugin ativo o Take abre um `QLocalServer` com nome aleatório (só o
+**Canal.** Para cada plugin ativo o Airo abre um `QLocalServer` com nome aleatório (só o
 usuário), inicia o executável sem shell, com ambiente mínimo (`PATH`, `HOME`, `TMPDIR`, `LANG`,
-`TAKE_PLUGIN_ID`, `TAKE_PLUGIN_STORAGE`) e com a pasta da versão como diretório de trabalho, e
+`AIRO_PLUGIN_ID`, `AIRO_PLUGIN_STORAGE`) e com a pasta da versão como diretório de trabalho, e
 manda pela **entrada padrão** duas linhas: o nome do servidor e um token de 32 bytes em hex. O
-canal de escrita fecha em seguida. O Take aceita uma conexão só, fecha o servidor, lê a
+canal de escrita fecha em seguida. O Airo aceita uma conexão só, fecha o servidor, lê a
 primeira linha (até 128 bytes, 5 s) e compara o token em tempo constante; só então o socket
 passa ao Qt Remote Objects (`addHostSideConnection`). O plugin chama `hello(apiVersion)`;
 antes disso tudo é ignorado. Do início do processo ao `hello` há o mesmo prazo (5 s): quem não
@@ -469,12 +469,12 @@ declarados no `plugin.json`; `setInputFrame` só com arquivo existente dentro da
 do plugin; segredos só com a permissão `secrets`; página web só com `localServer` e a porta
 reservada; QML só da pasta `qml/` do pacote, com importações permitidas; inputs só do próprio
 plugin; registro repetido depois de reiniciar substitui. As outras permissões
-(`network:<host>`, `storage`) são declaradas e mostradas ao operador, mas o Take **não** impede o
+(`network:<host>`, `storage`) são declaradas e mostradas ao operador, mas o Airo **não** impede o
 processo de usar rede ou disco por conta própria.
 
 **Página web dos plugins instalados (21/11/2026).** Com `localServer` no `plugin.json`, a
 `PluginSession` reserva uma porta livre em 127.0.0.1 (`LocalServerPort`: o sistema escolhe, o
-Take fecha e entrega) e a passa ao processo em `TAKE_PLUGIN_PORT` (`sdk::localServerPort()`); a
+Airo fecha e entrega) e a passa ao processo em `AIRO_PLUGIN_PORT` (`sdk::localServerPort()`); a
 porta não é segredo, o token continua só na entrada padrão. `setInputWebPage` atravessa o
 `PluginBridge` como mapa `{url, width, height, transparent}` e o `HostBridge` só aceita
 (`BridgeRules::webPage`) input do próprio plugin, `url` vazia (volta ao quadro) ou
@@ -482,9 +482,9 @@ porta não é segredo, o token continua só na entrada padrão. `setInputWebPage
 `PluginContext` aplica as regras de sempre (motor com páginas, tamanho 16–3840).
 `showsWebPages` vai como propriedade do canal. **Decisão:** restringir à porta reservada, e não a
 uma lista declarada no `plugin.json`: uma lista seria escolhida pelo próprio plugin (e poderia
-nomear a porta da API do Take, a do obs-websocket ou o servidor de outro plugin, que a fonte de
-navegador do Take abriria no ar), enquanto a porta reservada é uma só, sorteada pelo Take, por
-execução. Limite conhecido: entre o Take fechar a porta e o plugin abri-la, outro programa pode
+nomear a porta da API do Airo, a do obs-websocket ou o servidor de outro plugin, que a fonte de
+navegador do Airo abriria no ar), enquanto a porta reservada é uma só, sorteada pelo Airo, por
+execução. Limite conhecido: entre o Airo fechar a porta e o plugin abri-la, outro programa pode
 ocupá-la; aí o plugin não abre o servidor e a página não carrega (o quadro continua). Conferir
 quem escuta a porta (dono do socket) exigiria código por sistema e fica de fora.
 
@@ -492,13 +492,13 @@ quem escuta a porta (dono do socket) exigiria código por sistema e fica de fora
 `InputType::formQml` e `tabQml` atravessam como caminho relativo ao pacote (`qml/Aba.qml`). O
 `HostBridge` resolve com `PackageQml`: só `.qml` existente dentro de `<pacote>/qml/` (caminho
 canônico, sem `..`, `:`, `\` nem absoluto) e só se **todos** os `.qml`/`.js` da pasta importam
-apenas `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts`, `TakeUi` ou caminhos relativos seguros,
-sem nenhum `qmldir` (um `qmldir` com `plugin` carregaria biblioteca nativa dentro do Take) e sem
+apenas `QtQuick`, `QtQuick.Controls`, `QtQuick.Layouts`, `AiroUi` ou caminhos relativos seguros,
+sem nenhum `qmldir` (um `qmldir` com `plugin` carregaria biblioteca nativa dentro do Airo) e sem
 links simbólicos; no máximo 200 arquivos de 512 KiB. Recusado, o registro fica sem a tela e o
 motivo vai para o log do plugin. O controlador fica no processo do plugin: o SDK
 (`ControllerHost`) abre uma **segunda conexão** no mesmo `QLocalServer`, com a linha
 `<token> controllers`, e publica o objeto como fonte dinâmica do Qt Remote Objects (nome fixo
-`controller`); o Take (`ControllerLink`, nó cliente nessa conexão) pega a réplica dinâmica e, já
+`controller`); o Airo (`ControllerLink`, nó cliente nessa conexão) pega a réplica dinâmica e, já
 inicializada, entrega ao `PluginContext` (`registerController`), que avisa o registro: as telas
 do plugin recarregam com o `controller`. O `PluginChannel` aceita cada papel uma vez, um aperto de
 mão por vez, e fecha o servidor quando os dois foram atendidos (sem controlador, o servidor fica
@@ -510,22 +510,22 @@ plugin instalado (`PluginSettingsLoader`); janela, formulário e aba usam o mesm
 internos (`PluginWindows`, `PluginInputForm`). O `.rep` mudou: plugin feito com o SDK anterior
 precisa ser recompilado.
 
-**Segurança do QML do pacote.** O QML roda no processo e no motor QML do Take. A lista de
+**Segurança do QML do pacote.** O QML roda no processo e no motor QML do Airo. A lista de
 importações (lida instrução por instrução, sem comentários: tab, `;` e quebra de linha não
 escondem um import) e a proibição de `qmldir` e de qualquer link (de arquivo ou de pasta)
 impedem código nativo e módulos com acesso a rede, disco ou web. O processo do plugin pode
 escrever no próprio pacote a qualquer hora, então `PackageQml` confere a pasta inteira a cada
-pedido (nada fica guardado) e o motor QML do Take tem o `PackageQmlGuard`
+pedido (nada fica guardado) e o motor QML do Airo tem o `PackageQmlGuard`
 (`QQmlAbstractUrlInterceptor`, instalado no `main.cpp`): todo `.qml`/`.js` da pasta dos pacotes
 é conferido de novo na hora de carregar, e o `qmldir` de um pacote nunca é lido (sem ele, a
 linha "plugin" não carrega biblioteca nenhuma). Isso não isola o JavaScript: `XMLHttpRequest`, `Qt.openUrlExternally` e um `Loader` com
-`source` remoto continuam disponíveis, e **`import TakeUi` dá acesso ao singleton `App`** (o
-switcher inteiro). Fechar isso pede um módulo só com os componentes visuais (`TakeUi.Plugin`:
+`source` remoto continuam disponíveis, e **`import AiroUi` dá acesso ao singleton `App`** (o
+switcher inteiro). Fechar isso pede um módulo só com os componentes visuais (`AiroUi.Plugin`:
 Theme, TButton, TSwitch, SettingsCard…, sem `App`) e um `QQmlEngine` próprio que recuse URLs
-fora do pacote e de `qrc:/qt/qml/TakeUi`; até lá a
+fora do pacote e de `qrc:/qt/qml/AiroUi`; até lá a
 regra é a revisão da loja, e pacote sem assinatura só roda com a opção de desenvolvedor.
 
-**Ações** chegam ao plugin como sinal (`runActionRequested`) e o Take responde `true` sem esperar:
+**Ações** chegam ao plugin como sinal (`runActionRequested`) e o Airo responde `true` sem esperar:
 a thread da interface nunca espera o plugin. `inputsOnAir` vai como propriedade, atualizada em
 `inputsChanged()` e antes de cada ação.
 
@@ -536,7 +536,7 @@ servia sai do input (a porta dele morreu), e o plugin reiniciado manda a página
 `deactivateRequested` e mata o processo depois de um prazo curto, por `QTimer`. A sessão que está
 saindo passa a ser filha da aplicação: trocar de versão ou desinstalar destrói o plugin logo
 depois, mas o processo tem o prazo inteiro e a sessão se apaga quando ele termina. A única
-espera do host é no destrutor ao sair do Take (até 1 s).
+espera do host é no destrutor ao sair do Airo (até 1 s).
 
 **Hash do conteúdo e `SIGNATURE`.** O hash é o sha256 de um texto com, para cada arquivo do
 pacote menos `SIGNATURE` e `.DS_Store`, ordenado pelos bytes UTF-8 do caminho, as linhas
@@ -548,7 +548,7 @@ assinatura" ligada; da loja, a assinatura é sempre obrigatória. A chave públi
 não existe: a lista embutida está vazia (`TrustedPluginKeys`, `TODO(loja)`) e chaves extras
 entram por `plugins/trustedKeys`.
 
-**Ao abrir o Take** (`InstalledPlugins`): para a versão ativa de cada plugin, recalcula o hash
+**Ao abrir o Airo** (`InstalledPlugins`): para a versão ativa de cada plugin, recalcula o hash
 dos arquivos e compara com o `install.json` ("Os arquivos do plugin foram alterados depois da
 instalação." impede de rodar) e confere de novo a assinatura dos assinados.
 
@@ -556,12 +556,12 @@ instalação." impede de rodar) e confere de novo a assinatura dos assinados.
 os vê), symlinks, criptografia, zip64, mais de 2000 entradas, entrada acima de 128 MiB, total
 acima de 512 MiB e CRC ou tamanho que não conferem.
 
-**Ainda não feito:** módulo `TakeUi.Plugin` sem `App` e interceptador de URLs para o QML do
+**Ainda não feito:** módulo `AiroUi.Plugin` sem `App` e interceptador de URLs para o QML do
 pacote (ver "Segurança do QML do pacote"); traduções `.qm` do QML do pacote; modelos de lista
 (`QAbstractItemModelReplica`) no controlador; consultas, ações com parâmetros, `Action::remote`,
 `publishState` e `inputsLive` pela ponte; conferir as importações já na instalação (hoje só ao iniciar o
-processo); o Meu Hinário como plugin externo; o botão Instalar no cartão "Plugin X não instalado"; o link `take://plugin/<id>`;
-estatística de instalações e relatório de falhas (o Take não chama `POST /installs` nem
+processo); o Meu Hinário como plugin externo; o botão Instalar no cartão "Plugin X não instalado"; o link `airo://plugin/<id>`;
+estatística de instalações e relatório de falhas (o Airo não chama `POST /installs` nem
 `/crash-reports`); apagar dados e segredos ao desinstalar (hoje ficam); distribuição do
 executável do plugin com o Qt embutido e assinatura/notarização do sistema.
 
@@ -600,6 +600,6 @@ executável do plugin com o Qt embutido e assinatura/notarização do sistema.
 6. **SDK e `ExternalPlugin`:** Qt Remote Objects, réplicas no QML, reinício do processo;
    o Meu Hinário vira o primeiro plugin externo e sai do `main.cpp` e do CMake do app (fica
    uma opção de build só para os testes).
-7. **Pacote `.takeplugin` e "Instalar de arquivo"** em Configurações › Plugins.
-8. **Loja:** assinatura, catálogo, tela Loja no Take e atualização fora do ar
+7. **Pacote `.airoplugin` e "Instalar de arquivo"** em Configurações › Plugins.
+8. **Loja:** assinatura, catálogo, tela Loja no Airo e atualização fora do ar
    ([LOJA.md](LOJA.md)).

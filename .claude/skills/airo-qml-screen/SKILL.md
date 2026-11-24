@@ -1,9 +1,9 @@
 ---
-name: take-qml-screen
-description: Como escrever ou alterar telas e componentes QML do Take fiéis ao mockup (design/mockup) e ao tema escuro — Theme, TButton, TFader, required properties, qsTr, acessibilidade e o que nunca colocar no QML. Use ao criar diálogos (adicionar input, configurações, presets), painéis ou qualquer componente visual.
+name: airo-qml-screen
+description: Como escrever ou alterar telas e componentes QML do Airo fiéis ao mockup (design/mockup) e ao tema escuro — Theme, TButton, TFader, required properties, qsTr, acessibilidade e o que nunca colocar no QML. Use ao criar diálogos (adicionar input, configurações, presets), painéis ou qualquer componente visual.
 ---
 
-# Telas QML do Take
+# Telas QML do Airo
 
 ## Antes de escrever
 
@@ -20,7 +20,7 @@ description: Como escrever ou alterar telas e componentes QML do Take fiéis ao 
 - **Sem estado de negócio no QML.** Leia de `App.<controlador>` e chame `Q_INVOKABLE`. Nada de
   `property int programId` local ou lógica "se isso então vai ao ar".
 - **Delegates com `required property`** nomeadas como os papéis do modelo; nada de `model.x`.
-- **Textos com `qsTr()`** e `.arg()` para valores; plural com `%n`. Marca "Take" e dados do
+- **Textos com `qsTr()`** e `.arg()` para valores; plural com `%n`. Marca "Airo" e dados do
   usuário ficam fora de `qsTr`.
 - **Idioma ao vivo:** não guarde texto traduzido em propriedade fixa; o operador troca o idioma
   em Ajustes e a tela muda sem reiniciar. Rode `tools/check-i18n.sh` ao terminar.
@@ -50,6 +50,6 @@ description: Como escrever ou alterar telas e componentes QML do Take fiéis ao 
 ## Registrar e conferir
 
 1. Arquivo novo em `QML_FILES` do `CMakeLists.txt`.
-2. Compile e rode: `cmake --build --preset macos && open build/macos/Take.app`.
+2. Compile e rode: `cmake --build --preset macos && open build/macos/Airo.app`.
 3. Compare lado a lado com o mockup e ajuste espaçamentos e estados (hover, foco, desabilitado,
    program/preview).

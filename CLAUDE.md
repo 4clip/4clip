@@ -1,4 +1,4 @@
-# Take — regras do projeto
+# Airo — regras do projeto
 
 Switcher de vídeo ao vivo para igrejas, com fluxo do vMix e motor libobs. C++20, Qt 6.8+, QML.
 O projeto é novo e vai crescer muito (libobs, presets, API, app mobile, plugins como o do Meu Hinário).
@@ -29,14 +29,14 @@ qml/  ──►  App (src/app)  ──►  controllers/  ──►  Engine (inte
 
 ## Código limpo e tamanhos
 
-Siga a skill `take-clean-code` em todo código novo ou alterado: métodos pequenos (ideal até 20
+Siga a skill `airo-clean-code` em todo código novo ou alterado: métodos pequenos (ideal até 20
 linhas), classes pequenas (ideal até 200), uma responsabilidade por classe, dependências pelo
 construtor e por interfaces, sem parâmetros `bool` que mudam comportamento. Os limites são
 referência, não lei: passar deles exige motivo. `tools/size-report.sh` aponta o que passou.
 
 ## C++
 
-- Namespace `take`. Classes em PascalCase, um par `.h/.cpp` por classe, membros `m_`, constantes
+- Namespace `airo`. Classes em PascalCase, um par `.h/.cpp` por classe, membros `m_`, constantes
   `PascalCase` (`OverlayChannelCount`), sem números mágicos soltos.
 - Ids são `InputId` (nunca índice de linha); `NoInput` para vazio. Valide ids recebidos do QML.
 - Strings: `QStringLiteral` / `QLatin1String`; texto visível com `tr()`. O build usa
@@ -53,12 +53,12 @@ referência, não lei: passar deles exige motivo. `tools/size-report.sh` aponta 
   e entra em `QML_FILES` no `CMakeLists.txt`.
 - Delegates usam `required property` com os nomes dos papéis do modelo.
 - Todo texto visível em `qsTr()`, com `.arg()` para valores (nunca concatenação). Nomes de marca
-  ("Take") e dados do usuário não passam por `qsTr`. O idioma muda ao vivo: texto traduzido no
+  ("Airo") e dados do usuário não passam por `qsTr`. O idioma muda ao vivo: texto traduzido no
   C++ e lido pelo QML precisa de NOTIFY ligado a `LanguageController::changed` (nunca CONSTANT);
   prefira traduzir no QML quando der.
 - Arquivos com delegates ou `component` internos que usam ids de fora: `pragma ComponentBehavior: Bound`.
 - `qmllint` sem avisos (`cmake --build --preset macos --target all_qmllint`).
-- Tipos C++ em `Q_PROPERTY` sempre com o namespace (`take::InputModel *`), senão o qmllint não os acha.
+- Tipos C++ em `Q_PROPERTY` sempre com o namespace (`airo::InputModel *`), senão o qmllint não os acha.
 - Acessibilidade: botão só com ícone tem `Accessible.name`. Alvos clicáveis principais ≥ 36 px.
 - Funcionalidade ainda não implementada fica `enabled: false` com comentário da etapa, nunca um
   botão que não faz nada.
@@ -75,7 +75,7 @@ referência, não lei: passar deles exige motivo. `tools/size-report.sh` aponta 
 cmake --preset macos
 cmake --build --preset macos
 ctest --test-dir build/macos --output-on-failure
-open build/macos/Take.app
+open build/macos/Airo.app
 ```
 
 ## Definição de pronto

@@ -3,15 +3,15 @@
 Estado: desenho aprovado em 17/11/2026; primeira implementação em 18/11/2026; pendências
 fechadas em 23/11/2026 (ver "Implementação atual" no fim). Depende do
 [sistema de plugins](SISTEMA-DE-PLUGINS.md). Projeto do Meu Hinário (Laravel):
-`~/Projects/meuhinario`, do mesmo autor; pode receber mudanças para atender o Take.
+`~/Projects/meuhinario`, do mesmo autor; pode receber mudanças para atender o Airo.
 
 ## Ideia
 
-Quem ativa o plugin e entra na sua conta do Meu Hinário passa a ter, no Take, um tipo de input
+Quem ativa o plugin e entra na sua conta do Meu Hinário passa a ter, no Airo, um tipo de input
 **Hinário**. Nele o operador busca um hino, navega pelos hinários e **apresenta**: o input passa
 a mostrar a letra, tela por tela, com o mesmo visual configurado no Meu Hinário. Avançar,
 voltar, apresentar e parar ficam **no próprio input** (cartão, atalhos, gatilhos), como em
-Slides e Lista. O Take continua sem saber o que é um hino: tudo isso mora no plugin.
+Slides e Lista. O Airo continua sem saber o que é um hino: tudo isso mora no plugin.
 
 ## Decisões tomadas com o usuário
 
@@ -26,15 +26,15 @@ Slides e Lista. O Take continua sem saber o que é um hino: tudo isso mora no pl
    configuração cada input usa (uma num evento, outra em outro).
 6. **Telão e transmissão com configurações diferentes ao mesmo tempo**, sincronizados.
 7. **Desenho pelo `panel.html` do Meu Hinário** numa fonte web local (obs-browser), em vez de
-   reimplementar o estilo no Take.
-8. **Plugin compilado junto com o Take** pelo contrato `TakePlugin`; login por **código no
+   reimplementar o estilo no Airo.
+8. **Plugin compilado junto com o Airo** pelo contrato `AiroPlugin`; login por **código no
    navegador** (device flow); cache local em SQLite.
 
 ## Conceitos
 
 | Conceito | O que é | Onde vive |
 |---|---|---|
-| Conta | Usuário do Meu Hinário + token | token no Keychain (`PluginSecrets`) |
+| Conta | Usuário do Meu Hinário + token | token no cofre do sistema (`readSecret`/`writeSecret` do host) |
 | Biblioteca local | Hinários, hinos e configurações de apresentação em cache, com imagens de fundo | `plugins/br.com.meuhinario/library.sqlite` |
 | **Apresentação** | O que está sendo cantado: fila de hinos do evento, hino atual, tela atual, letra visível ou oculta | `state` no preset (por id), compartilhada entre inputs |
 | **Input Hinário** | Uma "janela" para uma apresentação, com **uma configuração de apresentação** | `Input` com `kind = Plugin`, `type = "hymnal"` |
@@ -44,18 +44,18 @@ Separar **apresentação** de **input** é o que permite o cenário do item 6: d
 ("Hinário · Telão" com *Projeção completa* e "Hinário · Câmera" com *Letras sobre câmera*)
 apontam para a mesma apresentação. Avançar em qualquer um avança os dois. O telão recebe o
 primeiro por uma saída externa (`OutputSource::ofInput`, já existe); a transmissão leva o
-segundo como overlay por cima da câmera. Nenhum conceito novo de roteamento no Take.
+segundo como overlay por cima da câmera. Nenhum conceito novo de roteamento no Airo.
 
 Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (dois palcos).
 
-## O que o plugin registra no Take
+## O que o plugin registra no Airo
 
 - **Tipo de input** `hymnal` ("Hinário", categoria "Texto e apresentação" no trilho do
   "Adicionar input").
 - **Controles do cartão:** ‹ (tela anterior), › (próxima), ▶/■ (apresentar/parar) e a linha de
   estado "Hino 15 · 2/6" ou "Parado". Parado: a letra some e o fundo da configuração continua
   (lower third fica transparente).
-- **Ações** (atalhos, gatilhos e, na etapa 5, API/celular):
+- **Ações** (atalhos, gatilhos, API e celular):
 
   | Id | Ação |
   |---|---|
@@ -75,10 +75,10 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   deste computador (sem internet), no hinário pedido (nome, título ou id, `HymnalFilter`) ou, sem
   ele, no do hino atual e depois no primeiro do repertório que tem o número; a posição da fila é
   a do `state.hymnal.queue` da apresentação (`PresentationHub::removeFromQueueIn`/`moveInQueueIn`).
-  Na API do Take viram `HymnStanza`, `HymnOpen`, `HymnQueueAdd`, `HymnQueueRemove`,
+  Na API do Airo viram `HymnStanza`, `HymnOpen`, `HymnQueueAdd`, `HymnQueueRemove`,
   `HymnQueueMove` (ver [API.md](../API.md#hinário-meu-hinário)).
 - **Consulta `meuhinario.search`** (só API, função `HymnSearch`; não é ação, não muda nada): o
-  plugin responde por `TakePlugin::query` com `{"results": [{"hymnal", "number", "title"}]}`.
+  plugin responde por `AiroPlugin::query` com `{"results": [{"hymnal", "number", "title"}]}`.
   Parâmetros (texto): `query`, `hymnal` (opcional, como acima), `limit` (padrão 20, máximo 50).
   `HymnTitleSearch` procura no mesmo cache do `HymnOpen` (`LibraryStore::allHymns`), sem
   diferenciar maiúsculas nem acentos (`HymnSearch::normalize`, que delega a
@@ -108,7 +108,7 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   (`HymnCommands`) agem na apresentação do input pedido ou, sem input, na principal.
 - **Página em Configurações › Plugins › Meu Hinário:** conta (entrar/sair), sincronização
   (última, agora), hinários offline e espaço usado.
-- **Pacote só quando mudou:** o Take manda `If-None-Match: "<checksum guardado>"` no
+- **Pacote só quando mudou:** o Airo manda `If-None-Match: "<checksum guardado>"` no
   `GET /api/v1/hymnals/{id}/package`; o servidor responde `ETag: "<checksum do corpo>"` (forte)
   e `304` sem corpo quando casa, e o cache fica como está.
 - **Sair da conta:** `DELETE /api/v1/tokens/current` com o token atual; aqui o token, o cache e
@@ -134,7 +134,7 @@ Os mockups precisam ser **atualizados** antes da implementação da interface:
   (fonte, tamanho, fundo, linhas): no lugar, um seletor **Configuração de apresentação**
   com as da conta e a prévia dela. Entra **Apresentação**: "a mesma dos outros inputs Hinário"
   (padrão) ou "nova". O "Preview ao vivo" vem do plugin (`HymnDraftPreview`, por
-  `TakePlugin::showDraft`): com primeiro hino, a primeira tela dele na configuração escolhida;
+  `AiroPlugin::showDraft`): com primeiro hino, a primeira tela dele na configuração escolhida;
   sem, a tela atual da apresentação principal (ou nada, numa apresentação nova). Só lê as
   apresentações: a fila e o que está no ar não mudam até "Adicionar input". O único efeito é o do
   `HymnSource`: um primeiro hino fora do cache é buscado na rede (uma vez por rascunho) e fica no
@@ -149,15 +149,16 @@ Os mockups precisam ser **atualizados** antes da implementação da interface:
   visível (`Presentation::startHymnAt`; estrofe inválida: a primeira tela) e `firstVerse` some do
   state. Trocar de primeiro hino volta para a primeira tela. Sem primeiro hino, a prévia mostra a
   apresentação real e as setas ficam desabilitadas: o rascunho não anda a apresentação. Desvio do
-  mockup: a posição fica numa linha acima das setas, não no cabeçalho da prévia (que é do Take).
+  mockup: a posição fica numa linha acima das setas, não no cabeçalho da prévia (que é do Airo).
 - **Sem conta:** o formulário mostra só "Entrar no Meu Hinário" (código no navegador) e
   explica que as configurações de apresentação vêm da conta.
 - **Cartão na grade:** igual ao de Slides, com ‹ › e ▶/■; miniatura real da letra.
-- **Celular** (etapa 5, API): a tela MobileHymnal vira um controle das ações acima.
+- **Celular** (API): a aba Hinário do app Airo Remoto controla as ações acima (fila, busca,
+  próxima/anterior).
 
 ### Janela "Hinário"
 
-É a mesa de trabalho do operador, **fora do ar**. Não é uma tela do Take nem um diálogo
+É a mesa de trabalho do operador, **fora do ar**. Não é uma tela do Airo nem um diálogo
 modal: é uma janela solta, que fica aberta ao lado da janela principal enquanto o operador
 corta, troca câmeras e usa atalhos.
 Decidido com o usuário: **não modal** (`Window` do QML sem `modality`, nunca `Dialog`), como as
@@ -170,7 +171,7 @@ janelas de ferramenta do vMix; com ela aberta o switcher inteiro continua respon
 - **Uma por apresentação:** abrir de novo só traz a mesma janela para a frente.
 - **Lembra posição e tamanho** neste computador (`<pasta do plugin>/window.json`, não no
   preset). Só volta ao lugar guardado se o centro dele cai na **tela da janela principal** do
-  Take e o tamanho respeita o mínimo; senão abre centrada nela (`WindowPlacement`, em C++).
+  Airo e o tamanho respeita o mínimo; senão abre centrada nela (`WindowPlacement`, em C++).
   Assim ela nunca abre no monitor que virou o telão. Quem opera com dois monitores de operação
   perde o "lembrar no outro monitor" até o host dizer ao plugin quais telas são saídas
   (decisão conservadora da revisão do lote).
@@ -182,7 +183,7 @@ janelas de ferramenta do vMix; com ela aberta o switcher inteiro continua respon
 No [protótipo](prototipo-meu-hinario.html), o passo 5 mostra a janela sobre a tela Ao vivo;
 os quatro jeitos de abrir funcionam lá.
 
-Textos genéricos do Take não falam de "culto": use "evento". Única exceção, pedida pelo usuário:
+Textos genéricos do Airo não falam de "culto": use "evento". Única exceção, pedida pelo usuário:
 o nome do modelo "Culto" na tela de presets (a descrição dele segue com "evento"). O vocabulário
 dentro do plugin segue o do Meu Hinário.
 
@@ -205,7 +206,7 @@ seus recursos, para funcionar sem internet.
   cache nesse caminho.
 - `revision` só cresce; uma conexão nova recebe o estado atual na hora (sem piscar).
 - Mudanças no `panel.html` do Meu Hinário passam pelo `scripts/sync-panel.mjs`; acrescentar
-  ali a cópia para o plugin do Take (ou um pacote versionado) e registrar a versão no plugin.
+  ali a cópia para o plugin do Airo (ou um pacote versionado) e registrar a versão no plugin.
 
 **Divisão em telas:** a regra é a de `createSlides(lyric, linesPerSlide)` em
 `resources/js/lib/presentation.ts` (refrão marcado por `*` na letra, `lines_per_slide` da
@@ -217,13 +218,13 @@ mesma estrofe mesmo com quebras diferentes.
 
 ## Conta, sincronização e falta de internet
 
-- **Login por código** (device flow): o Take mostra um código e abre
+- **Login por código** (device flow): o Airo mostra um código e abre
   `meuhinario.com.br/dispositivo`; quem tem login social também consegue. O token tem só as
   habilidades de leitura (`catalogue:read`) e validade longa com renovação.
 - **Biblioteca local** (`library.sqlite`): hinários marcados como offline vêm inteiros; hinos
   abertos, os da fila e os favoritos ficam sempre no cache. Configurações de apresentação e
   imagens de fundo sempre sincronizam.
-- **Quando sincroniza:** ao entrar, ao abrir o Take, a cada 15 min com internet e pelo botão
+- **Quando sincroniza:** ao entrar, ao abrir o Airo, a cada 15 min com internet e pelo botão
   "Sincronizar agora". **Nunca durante uma apresentação em andamento** se isso mudar o
   texto no ar: hino editado no app atualiza na próxima vez que for apresentado.
   - O relógio é o `SyncSchedule` (criado no `activate`, chama `AccountService::sync`, que não
@@ -245,8 +246,8 @@ mesma estrofe mesmo com quebras diferentes.
 ## Mudanças necessárias no Meu Hinário
 
 1. **Device flow:** `POST /api/v1/device-codes` (gera código) e
-   `POST /api/v1/device-codes/{code}/token` (o Take consulta até aprovar), mais a página web
-   autenticada de aprovação. Dispositivo com nome "Take · <computador>", revogável na conta.
+   `POST /api/v1/device-codes/{code}/token` (o Airo consulta até aprovar), mais a página web
+   autenticada de aprovação. Dispositivo com nome "Airo · <computador>", revogável na conta.
 2. **Pacote por hinário:** `GET /api/v1/hymnals/{id}/package` com todos os hinos visíveis ao
    usuário, `updated_at` e checksum, no molde de `/bible/versions/{v}/package`.
 3. **Mudanças desde um cursor** (opcional na primeira versão): `GET /api/v1/hymns?since=` para
@@ -254,32 +255,30 @@ mesma estrofe mesmo com quebras diferentes.
    `docs/sincronizacao-web-desktop.md`.
 4. `GET /api/v1/presentation-settings` **já** traz `id`, `updated_at`, `appearance` e
    `lines_per_slide`; `.../{id}/image` já serve o fundo. Sem mudança.
-5. Nada no Laravel sabe do Take além do nome do dispositivo: o Take é só mais um cliente da API.
+5. Nada no Laravel sabe do Airo além do nome do dispositivo: o Airo é só mais um cliente da API.
 
 ## Onde fica o código
 
 ```
 plugins/meuhinario/
-  MeuHinarioPlugin            TakePlugin: registra tipo, ações, páginas
-  account/   AccountService, DeviceLogin           (rede + PluginSecrets)
-  library/   LibraryStore (SQLite), LibrarySync, HymnSearch
-  domain/    Slides (port de createSlides), Presentation (fila, posição, visível),
-             PresentationSettings                  — lógica pura, com testes
-  presenting/ PresentationHub (apresentações ↔ inputs), PanelServer (HTTP/WS local),
-             PanelMessage (monta a mensagem `state`)
-  qml/       HymnalTab, HymnalWindow, AddHymnalForm, MeuHinarioSettings
-  resources/ panel.html (cópia versionada), fontes
+  app/       MeuHinarioPlugin (AiroPlugin: registra tipo, ações, páginas), AccountService
+             (conta + readSecret/writeSecret do host), PresentationHub (apresentações ↔ inputs),
+             HymnCommands, HymnTitleSearch, HymnBrowser, SyncSchedule
+  library/   MeuHinarioClient, DeviceLogin, LibraryStore (SQLite), LibrarySync, HymnSearch
+  domain/    Slides (port de createSlides), Presentation, HymnQueue (fila), StanzaPosition,
+             HymnFrame                             — lógica pura, com testes
+  qml/       HymnalTab, HymnalWindow, HymnalForm, LoginCard, MeuHinarioSettings
 ```
 
 O desenho da tela (`SlideRenderer`, `PanelMessage`, `Appearance`, `PresentationSetting`, `Slide`),
 o transporte HTTP (`ApiTransport`, `NetworkTransport`), o `JsonFile`, a saída do input
 (`FrameWriter`, `PanelServer`, `SlideOutput`) e o `panel.html` moram em `plugins/common`
-(`take::plugincommon`), divididos com o plugin Bíblia. O Meu Hinário os usa pelos mesmos nomes,
+(`airo::plugincommon`), divididos com o plugin Bíblia. O Meu Hinário os usa pelos mesmos nomes,
 com declarações `using` em `domain/PanelAliases.h`, `library/TransportAliases.h` e
 `app/OutputAliases.h`; o `MeuHinarioPlugin` passa a raiz `https://meuhinario.com.br` (ou
-`TAKE_MEUHINARIO_URL`) e o produto `MeuHinarioPlugin` do User-Agent ao `NetworkTransport`.
+`AIRO_MEUHINARIO_URL`) e o produto `MeuHinarioPlugin` do User-Agent ao `NetworkTransport`.
 
-Regras do switcher continuam nos controladores do Take; o plugin não sabe o que está no ar
+Regras do switcher continuam nos controladores do Airo; o plugin não sabe o que está no ar
 além do que o host conta para resolver "o input Hinário no ar". Nenhum código libobs no plugin.
 
 ## Testes
@@ -301,7 +300,7 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
 
 ## Etapas
 
-1. **Pré-requisitos no Take:** fonte web local no motor e etapas 2–4 do
+1. **Pré-requisitos no Airo:** fonte web local no motor e etapas 2–4 do
    [sistema de plugins](SISTEMA-DE-PLUGINS.md#etapas).
 2. **Meu Hinário (Laravel):** device flow e pacote por hinário, com testes Pest.
 3. **Conta e biblioteca:** login por código, `library.sqlite`, sincronização e busca local.
@@ -311,7 +310,7 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
    e QML do plugin.
 6. **Telão + câmera:** dois inputs na mesma apresentação, conferido com saída externa e
    overlay ao mesmo tempo.
-7. **Depois:** controle pelo celular (API da etapa 5). Hinos da fila como itens da
+7. **Depois:** controle pelo celular pela API: **feito** (aba Hinário do app). Hinos da fila como itens da
    Programação: **feito** (ver "Implementação atual"). Bíblia: virou plugin próprio (abaixo).
 
 ## Em aberto
@@ -321,7 +320,7 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
   dos direitos e o ano em `resources/licenses/MIT-MeuHinario.txt` (marcador `[PREENCHER: ...]`).
 - Selo "Meu Hinário" na barra superior: sem mockup e sem ponto de extensão de barra para
   plugins; abrem a janela o ⌥H, a lupa do cartão e o botão da aba.
-- `?since=` no pacote: o servidor já aceita (branch `take-pendencias`), mas o Take continua
+- `?since=` no pacote: o servidor já aceita (branch `take-pendencias`), mas o Airo continua
   pedindo o pacote inteiro com `If-None-Match`; os pacotes já são condicionais e os hinos
   avulsos são poucos.
 
@@ -348,15 +347,15 @@ O que existe e o que mudou em relação ao desenho acima:
   `/storage/…` só a registrada, cor do refrão, `fontSize`, `appearance`) pelo WebSocket
   `/panel/<token>/ws`, com `session` por execução e `revision` crescente; uma conexão nova
   recebe o estado atual na hora. A cópia está em `plugins/common/resources/panel.html` (do commit
-  `bac1e41` do Meu Hinário, licença MIT, mesmo autor), no alvo `takeplugin_common` por
+  `bac1e41` do Meu Hinário, licença MIT, mesmo autor), no alvo `airoplugin_common` por
   `qt_add_resources` (recurso `:/plugincommon/panel.html`); a fonte
   "classic" (VAGRundschrift) não vem junto, então `font=classic` cai para Arial. Sem a fonte de
-  navegador (motor simulado, `TAKE_WITH_BROWSER=OFF`) ou se o host recusar a página, fica o
+  navegador (motor simulado, `AIRO_WITH_BROWSER=OFF`) ou se o host recusar a página, fica o
   desenho em QPainter (`SlideRenderer`, imitando o `panel.html`) com um PNG por tela
   (`FrameWriter`) via `PluginHost::setInputFrame`. O PNG sai também com a página: o host o
   guarda por baixo dela e volta a ele se o plugin for desativado. Testes: `tst_pc_panelmessage`,
   `tst_mh_panel` (servidor, página, WebSocket, input removido fecha a conexão) e o
-  `tst_obsbrowser` do Take (o `panel.html` pintando o fundo pedido na libobs).
+  `tst_obsbrowser` do Airo (o `panel.html` pintando o fundo pedido na libobs).
 - **Cache:** arquivos JSON (`library/LibraryStore`), não SQLite. Token no Keychain
   (`plugin/br.com.meuhinario/token`), nunca no disco.
 - **Catálogo sem conta:** a busca e os hinos públicos funcionam sem login; a conta traz os
@@ -398,5 +397,5 @@ O que existe e o que mudou em relação ao desenho acima:
   `ctest`, mais `tests/tst_pluginregistry` para o núcleo.
 - **Não conferido:** login real no navegador contra o servidor de produção (precisa da
   migration em produção), o quadro no motor libobs (testado no motor simulado e no
-  `FakeEngine`), e o hinário real (hinos da conta) pelo `panel.html` no Take.app: o caminho foi
+  `FakeEngine`), e o hinário real (hinos da conta) pelo `panel.html` no Airo.app: o caminho foi
   testado com um estado escrito à mão.

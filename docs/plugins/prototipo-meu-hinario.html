@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Protótipo — Plugin Meu Hinário no Take</title>
+<title>Protótipo — Plugin Meu Hinário no Airo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -228,7 +228,7 @@ const STEPS = [
   ['live','4 · Ao vivo'],['window','5 · Janela Hinário (sobre o Ao vivo)'],['shortcuts','6 · Atalhos e gatilhos'],
 ];
 function tour(){
-  return `<div class="tour"><span class="t">Take · Plugin Meu Hinário</span>
+  return `<div class="tour"><span class="t">Airo · Plugin Meu Hinário</span>
   ${STEPS.map(([k,l]) => `<button class="${(k==='window' ? S.screen==='live'&&S.winOpen : S.screen===k&&!(k==='live'&&S.winOpen))?'on':''}" data-go="${k}">${l}</button>`).join('')}
   <span class="sp"></span>
   <button class="proto ${S.offline?'on':''}" data-act="offline" aria-pressed="${S.offline}">${ic(S.offline?'cloudOff':'cloud',14)} Simular sem internet</button>
@@ -269,7 +269,7 @@ function pluginsScreen(){
         <div style="flex:1">
           <div class="row" style="gap:8px"><span style="font-size:16px;font-weight:600">Meu Hinário</span>${status}</div>
           <div class="muted">Hinos do Meu Hinário como input, com as configurações de apresentação da sua conta.</div>
-          <div class="dim mono" style="margin-top:2px">br.com.meuhinario · versão 1.0.0 · API 1 · vem com o Take</div>
+          <div class="dim mono" style="margin-top:2px">br.com.meuhinario · versão 1.0.0 · API 1 · vem com o Airo</div>
         </div>
         <span class="muted" style="font-size:12px">${p.active ? 'Ativado' : 'Ativar'}</span>
         <button class="tog" aria-pressed="${p.active}" aria-label="Ativar plugin Meu Hinário" data-act="toggle-plugin"></button>
@@ -287,7 +287,7 @@ function pluginsScreen(){
           : `<span class="muted">Entre na sua conta do Meu Hinário (gratuita) para usar as configurações de apresentação.</span><span style="flex:1"></span><button class="btn pri" data-act="login">Entrar no Meu Hinário</button>`}
       </div>` : ''}
     </div>
-    <div class="note">Na primeira versão o plugin vem junto com o Take: “instalar” é ativar aqui. Plugins de outros desenvolvedores chegarão depois, rodando em processo separado.</div>
+    <div class="note">Na primeira versão o plugin vem junto com o Airo: “instalar” é ativar aqui. Plugins de outros desenvolvedores chegarão depois, rodando em processo separado.</div>
     <div class="card row" style="opacity:.6"><span class="muted">${ic('plus')}</span><div style="flex:1"><div class="hl">Mais plugins</div><div class="dim">Em breve (etapa de plugins externos).</div></div><button class="btn" disabled>Procurar plugins</button></div>
   `, S.plugin.active ? 'Desativar o plugin mantém os inputs Hinário no preset, com o aviso “plugin desativado”.' : '');
 }
@@ -297,7 +297,7 @@ function loginModal(){
   return `<div class="modalbg"><div class="modal">
     <div class="titlebar"><h1>Entrar no Meu Hinário</h1><button class="x" aria-label="Fechar" data-act="login-cancel">${ic('x')}</button></div>
     <div style="padding:24px 28px" class="col">
-      <div class="muted">Funciona com e-mail e senha ou com login do Google. Você confirma no navegador; o Take nunca vê sua senha.</div>
+      <div class="muted">Funciona com e-mail e senha ou com login do Google. Você confirma no navegador; o Airo nunca vê sua senha.</div>
       <div class="row" style="gap:20px;align-items:stretch">
         <div class="card col" style="flex:1;gap:8px">
           <div class="lbl">1 · Abra no navegador</div>
@@ -310,7 +310,7 @@ function loginModal(){
           <button class="btn sm" style="align-self:flex-start">Copiar código</button>
         </div>
       </div>
-      <div class="row muted"><span class="spin"></span>Aguardando você aprovar “Take · MacBook da mídia”… o código vale 10 minutos.</div>
+      <div class="row muted"><span class="spin"></span>Aguardando você aprovar “Airo · MacBook da mídia”… o código vale 10 minutos.</div>
     </div>
     <div class="footer"><span class="tip">Você pode revogar este computador a qualquer momento na sua conta.</span>
       <button class="btn" data-act="login-cancel">Cancelar</button>
@@ -330,7 +330,7 @@ function accountScreen(){
       <div><h2 style="margin:0;font-size:18px">Meu Hinário</h2><div class="muted">Conta, hinários disponíveis sem internet e configurações de apresentação.</div></div></div>
     <div class="card row">
       <div style="width:40px;height:40px;border-radius:20px;background:#2A3550;display:grid;place-items:center;font-weight:700">SN</div>
-      <div style="flex:1"><div class="hl">[Seu nome]</div><div class="dim mono">[seu-email] · este computador: Take · MacBook da mídia</div></div>
+      <div style="flex:1"><div class="hl">[Seu nome]</div><div class="dim mono">[seu-email] · este computador: Airo · MacBook da mídia</div></div>
       <button class="btn">${ic('ext')} Gerenciar conta</button><button class="btn">Sair</button>
     </div>
     <div class="card col">
@@ -362,7 +362,7 @@ function accountScreen(){
 function addScreen(){
   const a = S.add;
   if (!S.plugin.active || S.plugin.login !== 'approved')
-    return `<div class="win"><div class="titlebar"><h1>Adicionar input</h1></div><div style="padding:24px" class="col"><div class="note">No Take real, “Hinário” só aparece no trilho com o plugin ativo. Sem conta, o formulário mostra apenas “Entrar no Meu Hinário”.</div><button class="btn pri" data-go="plugins" style="align-self:flex-start">Ativar e entrar (passo 1)</button></div></div>`;
+    return `<div class="win"><div class="titlebar"><h1>Adicionar input</h1></div><div style="padding:24px" class="col"><div class="note">No Airo real, “Hinário” só aparece no trilho com o plugin ativo. Sem conta, o formulário mostra apenas “Entrar no Meu Hinário”.</div><button class="btn pri" data-go="plugins" style="align-self:flex-start">Ativar e entrar (passo 1)</button></div></div>`;
   const rail = [
     ['CÂMERAS E CAPTURA',[['cam','Câmera'],['screen','Captura de tela'],['cloud','NDI / SRT / Stream']]],
     ['MÍDIA',[['play','Vídeo e áudio'],['img','Imagem e cor'],['list','Lista / Playlist']]],
@@ -392,7 +392,7 @@ function addScreen(){
             <div class="scr" style="width:100%">${c.style==='lower-third'?camera('',.5):''}${lyric(c.id,.5,{over:c.style==='lower-third'})}</div>
             <span class="hl" style="font-size:12.5px">${c.name}</span><span class="dim">${c.style==='lower-third'?'Sobre a câmera (overlay)':'Tela cheia (telão)'} · ${c.lps} linhas</span></button>`).join('')}
         </div>
-        <div class="dim">Vem da sua conta. Para mudar cor, fonte ou fundo, edite no Meu Hinário; o Take atualiza na próxima sincronização.</div>
+        <div class="dim">Vem da sua conta. Para mudar cor, fonte ou fundo, edite no Meu Hinário; o Airo atualiza na próxima sincronização.</div>
       </div>
       <div class="col" style="gap:8px">
         <div class="lbl">Apresentação</div>
@@ -433,7 +433,7 @@ function liveScreen(){
   const programScreen = (scale) => inputScreen(pg, scale) + (ov ? lyric(ov.setting ?? 2, scale, {over:true}) : '');
   return `<div class="win" style="padding:8px;background:#0B0C0F;border:none;display:flex;flex-direction:column;gap:8px;min-height:780px;overflow:visible">
     <div class="row card" style="padding:8px 14px;background:#14161B;border-color:#23262E;border-radius:10px">
-      <b style="font-size:15px">Take</b><span style="width:1px;height:22px;background:#2A2E37"></span>
+      <b style="font-size:15px">Airo</b><span style="width:1px;height:22px;background:#2A2E37"></span>
       <span class="hl">Domingo · manhã</span><span class="dim">1080p30 · salvo há 2 min</span><span style="flex:1"></span>
       <button class="pill ${S.offline?'y':'g'}" data-act="open-win" aria-label="Abrir janela Hinário">${ic('book',13)} Meu Hinário ${S.offline?'· offline':'· conectado'}</button>
       <span class="pill" style="background:#2A1717;border-color:#5A2A2A;color:#FFB4AB"><span class="dot" style="background:#F04438"></span>AO VIVO 00:41:12</span>
@@ -498,7 +498,7 @@ function propertiesPanel(){
   return `<div class="card" style="width:380px;background:#14161B;border-color:#23262E;padding:0;display:flex;flex-direction:column;max-height:470px">
     <div class="row" style="padding:12px 14px 8px"><span class="hl">${inp.id} · ${esc(inp.name)}</span><span class="dim">Hinário</span></div>
     <div class="tabs">${tabs.map(([k,l]) => `<button class="${S.propTab===k?'on':''}" data-act="ptab" data-k="${k}">${l}</button>`).join('')}</div>
-    ${S.propTab!=='hymn' ? `<div style="padding:14px" class="dim">Aba comum do Take (igual para qualquer input).${S.propTab==='trg'?' Ações do Meu Hinário aparecem aqui, ex.: “Ao entrar no ar → Meu Hinário › Apresentar”.':''}</div>` : `
+    ${S.propTab!=='hymn' ? `<div style="padding:14px" class="dim">Aba comum do Airo (igual para qualquer input).${S.propTab==='trg'?' Ações do Meu Hinário aparecem aqui, ex.: “Ao entrar no ar → Meu Hinário › Apresentar”.':''}</div>` : `
     <div style="padding:12px 14px;overflow:auto" class="col">
       <label class="col" style="gap:5px"><span class="lbl">Configuração de apresentação</span>
         <select class="field" data-input="prop-setting">${SETTINGS.map(s => `<option value="${s.id}" ${s.id===inp.setting?'selected':''}>${s.name}</option>`).join('')}</select></label>
@@ -570,9 +570,9 @@ function shortcutsScreen(){
     <div><h2 style="margin:0 0 4px;font-size:18px">Atalhos e controladores</h2><div class="muted">Plugins acrescentam ações à lista. Ação de plugin desativado fica guardada e só não faz nada.</div></div>
     <div class="card">
       <div class="row lbl" style="padding-bottom:8px"><span style="width:150px">Teclas</span><span style="flex:1">Função</span><span style="width:200px">Alvo</span><span style="width:110px">Origem</span></div>
-      ${row('<kbd>Espaço</kbd>','CUT','—','<span class="pill">Take</span>')}
-      ${row('<kbd>→</kbd>','Próximo item / próxima tela','O que está no ar','<span class="pill">Take</span>')}
-      ${row('<kbd>←</kbd>','Item anterior / tela anterior','O que está no ar','<span class="pill">Take</span>')}
+      ${row('<kbd>Espaço</kbd>','CUT','—','<span class="pill">Airo</span>')}
+      ${row('<kbd>→</kbd>','Próximo item / próxima tela','O que está no ar','<span class="pill">Airo</span>')}
+      ${row('<kbd>←</kbd>','Item anterior / tela anterior','O que está no ar','<span class="pill">Airo</span>')}
       ${row('<kbd>H</kbd>','Meu Hinário › Apresentar / parar','Hinário no ar (ou no preview)','<span class="pill b">Meu Hinário</span>')}
       ${row('<kbd>⇧</kbd> <kbd>→</kbd>','Meu Hinário › Próximo hino da fila','Hinário no ar (ou no preview)','<span class="pill b">Meu Hinário</span>')}
       ${row('<kbd>⇧</kbd> <kbd>←</kbd>','Meu Hinário › Hino anterior da fila','Hinário no ar (ou no preview)','<span class="pill b">Meu Hinário</span>')}
@@ -653,7 +653,7 @@ document.addEventListener('input', e => {
   if (k === 'prop-setting') inputById(S.selected).setting = +e.target.value;
   render();
 });
-// No Take, → e ← vêm do ShortcutController; aqui só para experimentar na tela Ao vivo.
+// No Airo, → e ← vêm do ShortcutController; aqui só para experimentar na tela Ao vivo.
 document.addEventListener('keydown', e => {
   if (S.screen !== 'live' || (e.target.matches && e.target.matches('input,select,textarea'))) return;
   if (e.altKey && e.code === 'KeyH') { S.winOpen = !S.winOpen; e.preventDefault(); return render(); }

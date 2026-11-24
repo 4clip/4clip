@@ -1,11 +1,11 @@
 ---
-name: take-clean-code
-description: Limites de tamanho (métodos, classes, arquivos, QML) e práticas de código limpo e orientação a objetos do Take — responsabilidade única, dependência de abstrações, nomes, parâmetros, aninhamento, comentários. Use ao escrever, revisar ou refatorar qualquer código C++ ou QML do projeto, e antes de dar uma tarefa por pronta.
+name: airo-clean-code
+description: Limites de tamanho (métodos, classes, arquivos, QML) e práticas de código limpo e orientação a objetos do Airo — responsabilidade única, dependência de abstrações, nomes, parâmetros, aninhamento, comentários. Use ao escrever, revisar ou refatorar qualquer código C++ ou QML do projeto, e antes de dar uma tarefa por pronta.
 ---
 
-# Código limpo no Take
+# Código limpo no Airo
 
-O Take vai crescer por anos (libobs, presets, API, mobile, plugins como o do Meu Hinário). Código pequeno, com
+O Airo vai crescer por anos (libobs, presets, API, mobile, plugins como o do Meu Hinário). Código pequeno, com
 uma responsabilidade por peça, é o que deixa essa evolução barata. Os limites abaixo são
 **referências, não leis**: tente sempre ficar dentro; quando passar, que seja uma decisão
 consciente e explicada, não descuido.

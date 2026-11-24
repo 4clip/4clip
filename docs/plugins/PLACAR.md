@@ -12,7 +12,7 @@ O placar é um **input comum** que se liga num overlay (como no vMix), com as re
 (períodos, acréscimos, sets, pênaltis), Desfazer e recuperação depois de queda. O operador marca
 ponto pelo cartão, pela aba, pela janela Placar, por atalho, gatilho ou pela API. O relógio corre
 **dentro da página** da fonte de navegador (como as páginas de placar do OBS), sem mandar nada ao
-motor a cada segundo. O Take continua sem saber o que é um gol: tudo mora no plugin.
+motor a cada segundo. O Airo continua sem saber o que é um gol: tudo mora no plugin.
 
 ## Decisões
 
@@ -20,7 +20,7 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 
 | # | Decisão | Motivo |
 |---|---|---|
-| 1 | Plugin **compilado junto** (`plugins/placar`, id `app.take.placar`), não pacote `.takeplugin` | O que ele usa ainda não atravessa a ponte dos instalados: `Action::remote`, `publishState`, prévia do rascunho e listas no controlador. Só liga em `take_plugin_api` e `plugins/common`: pronto para virar pacote. |
+| 1 | Plugin **compilado junto** (`plugins/placar`, id `io.airo.placar`), não pacote `.airoplugin` | O que ele usa ainda não atravessa a ponte dos instalados: `Action::remote`, `publishState`, prévia do rascunho e listas no controlador. Só liga em `airo_plugin_api` e `plugins/common`: pronto para virar pacote. |
 | 2 | **Ativo na primeira vez** (`PluginRegistry::FirstRun::Active`; os outros começam desligados) | Não usa rede, segredo nem conta; sem isso o modelo esportivo quase nunca teria o placar. O operador desliga em Configurações › Plugins, e a escolha guardada vence. |
 | 3 | **Um jogo por preset**: todos os inputs Placar mostram o mesmo jogo (`match: "main"`) | Barra no overlay e tela cheia no intervalo sempre com os mesmos números. Duas quadras ao mesmo tempo fica para depois (o estado já tem `match`). |
 | 4 | Modelo "Evento esportivo" com **vaga de plugin** | O core não conhece o plugin: declara a vaga como texto e o App preenche se o plugin estiver ativo. Sem overlay ligado; presets antigos não são migrados. |
@@ -39,11 +39,11 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 | 17 | Escolher de novo o mesmo esporte, tempo ou contagem não muda nada | Não pede confirmação, não zera o jogo, não grava Desfazer nem publica evento. |
 | 18 | "Manter o do preset" grava o jogo do preset no `recovery.json` | O aviso de placar mais novo não volta a cada abertura do preset. |
 | 19 | No regressivo, o aviso diz "Descontar o tempo parado (−3:05)" | O relógio desce: "Somar (+…)" dizia o contrário. |
-| 20 | `scoreboard.changed` entra nos eventos esperados do Take (`WebhookEvents`, grupo Inputs) | Com o Placar desligado ele aparece desligado com o motivo, como `hymn.changed` e `bible.changed`, e a documentação dos webhooks passa a valer. |
+| 20 | `scoreboard.changed` entra nos eventos esperados do Airo (`WebhookEvents`, grupo Inputs) | Com o Placar desligado ele aparece desligado com o motivo, como `hymn.changed` e `bible.changed`, e a documentação dos webhooks passa a valer. |
 
 ## Modelo do jogo (`domain/`, `placar_domain`)
 
-Só QtCore/QtGui, sem nada do Take; namespace `take::placar`.
+Só QtCore/QtGui, sem nada do Airo; namespace `airo::placar`.
 
 - `GameSetup` (o que o formulário escolhe): esporte, minutos de cada período regular (1–90),
   contagem (progressiva/regressiva), melhor de 3 ou 5 (vôlei), quantos períodos (só "Outro", 1–4).
@@ -141,7 +141,7 @@ O core declara a vaga e não sabe do plugin:
   substituto (input do modelo) vira o input do plugin quando `isActive(plugin)`, mantendo id, nome,
   abas e posição na grade; plugin inativo, função vazia ou substituto que não existe: nada muda.
 - `ProjectTemplates::pluginSlots(key)` → `SportsTemplate::pluginSlots()`: input 4, plugin
-  `app.take.placar`, tipo `scoreboard`, estado vazio (o plugin cria o jogo com os padrões:
+  `io.airo.placar`, tipo `scoreboard`, estado vazio (o plugin cria o jogo com os padrões:
   futebol, "Casa" × "Visitante").
 - `PresetsController::Hooks::pluginActive` (vazio = nenhum plugin) é usado no `newFromTemplate`;
   o `AppController` liga ao `PluginRegistry::isActive`. O substituto continua o título "Placar"
@@ -158,7 +158,7 @@ plugins/placar/
                  InputBinding, ScoreboardOutput, ScoreboardState, ScoreboardEvents, ClockTicker,
                  ClockSource, ResumeFlow, RecoveryStore, ResumeNotice, OnAirWatch, ScoreboardDraftPreview,
                  ScoreboardController (o `controller` do QML), ControllerMaps, PlacarTexts, PeriodTexts
-  qml/           módulo TakePlacar: ScoreboardForm, ScoreboardTab, ScoreboardWindow e as peças
+  qml/           módulo AiroPlacar: ScoreboardForm, ScoreboardTab, ScoreboardWindow e as peças
   resources/     scoreboard.html (HTML, CSS e JS no mesmo arquivo, sem rede)
   tests/         tst_sb_plugin, _hub, _commands, _output, _pageserver, _events, _recovery, _draft,
                  _template (os ids do plugin que o modelo "Evento esportivo" cita em texto)
@@ -169,7 +169,7 @@ Contexto de tradução de todo o plugin: `"Placar"`. Registrado em `src/main.cpp
 
 ## Testes
 
-Domínio e plugin: os `tst_sb_*` acima. No Take: `tst_templatepluginslots` (vaga com plugin ativo
+Domínio e plugin: os `tst_sb_*` acima. No Airo: `tst_templatepluginslots` (vaga com plugin ativo
 troca o input 4 mantendo id, nome e abas; inativo não muda nada; salvo e reaberto continua igual),
 `tst_projecttemplates` (as vagas apontam para inputs que existem), `tst_presetscontroller`
 (`newFromTemplate("sports")` com e sem o Placar ativo) e `tst_pluginregistry` (`FirstRun::Active`).
@@ -181,7 +181,7 @@ troca o input 4 mantendo id, nome e abas; inativo não muda nada; salvo e reaber
 - Faltas acumuladas, tempo técnico, posse de bola, cartões, artilheiros, substituições, décimos de
   segundo no basquete, cronômetro de 24 s.
 - Animação de gol e som (o operador usa um input de vídeo e um gatilho).
-- Tela de placar no app Take Remoto e funções `Score*` dedicadas na API.
+- Tela de placar no app Airo Remoto e funções `Score*` dedicadas na API.
 - Dois jogos simultâneos no mesmo preset.
 - Plugin instalável pela loja (categoria "Placar e esporte").
 - Trocar automaticamente o título "Placar" dos presets antigos.
