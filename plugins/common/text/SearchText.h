@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 // Texto de busca local dos plugins (títulos, letras, livros da Bíblia).
 namespace SearchText {
@@ -12,4 +12,4 @@ QString normalize(const QString &text);
 
 } // namespace SearchText
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

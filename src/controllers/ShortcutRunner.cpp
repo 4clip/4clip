@@ -10,7 +10,7 @@
 #include "ReplayController.h"
 #include "SwitcherController.h"
 
-namespace take {
+namespace airo {
 
 ShortcutRunner::ShortcutRunner(Parts parts, QObject *parent)
     : QObject(parent)
@@ -143,4 +143,4 @@ bool ShortcutRunner::toggleOutput(bool active, const QString &output)
     return true;
 }
 
-} // namespace take
+} // namespace airo

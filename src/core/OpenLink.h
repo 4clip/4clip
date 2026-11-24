@@ -4,9 +4,9 @@
 
 class QUrl;
 
-namespace take {
+namespace airo {
 
-// Link `take://open?preset=<nome>`: abre o Take (ou traz a janela para frente) com um preset.
+// Link `airo://open?preset=<nome>`: abre o Airo (ou traz a janela para frente) com um preset.
 // O link vem de fora (um site, outro programa): nada dele é confiado. O nome só serve para
 // comparar com os nomes dos presets conhecidos; nunca vira caminho de arquivo.
 struct OpenLink
@@ -14,7 +14,7 @@ struct OpenLink
     static constexpr int MaxUrlLength = 2048;
     static constexpr int MaxPresetNameLength = 120;
 
-    bool recognized = false; // é um take://open bem formado
+    bool recognized = false; // é um airo://open bem formado
     QString preset;          // nome pedido, já limpo; vazio se faltou ou não serve
 
     // Qualquer outra coisa (outro esquema, outro comando, URL grande demais) não é reconhecida.
@@ -24,4 +24,4 @@ struct OpenLink
     static QString cleanPresetName(const QString &name);
 };
 
-} // namespace take
+} // namespace airo

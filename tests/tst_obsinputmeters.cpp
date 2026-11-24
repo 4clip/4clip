@@ -7,11 +7,11 @@
 
 #include <memory>
 
-using namespace take;
-using take::test::CapturedRings;
-using take::test::CaptureSink;
+using namespace airo;
+using airo::test::CapturedRings;
+using airo::test::CaptureSink;
 
-// Medidores por input com a libobs de verdade (só no build com TAKE_WITH_LIBOBS): um vídeo com
+// Medidores por input com a libobs de verdade (só no build com AIRO_WITH_LIBOBS): um vídeo com
 // som no program é medido depois do ganho da aba Áudio, continua medindo no mudo, volta a medir
 // com a fonte refeita e cai para silêncio pausado; um título não tem som. Saídas de áudio falsas
 // (nunca toca som). Pula se a libobs não iniciar.
@@ -40,7 +40,7 @@ private:
         input.id = VideoInput;
         input.name = QStringLiteral("Vídeo");
         input.kind = InputKind::Video;
-        input.settings.insert(QStringLiteral("file"), QStringLiteral(TAKE_TEST_FIXTURES "/azul-com-som.mp4"));
+        input.settings.insert(QStringLiteral("file"), QStringLiteral(AIRO_TEST_FIXTURES "/azul-com-som.mp4"));
         input.settings.insert(QStringLiteral("loop"), true);
         return input;
     }

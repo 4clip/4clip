@@ -11,9 +11,9 @@
 
 #include <memory>
 
-using namespace take;
+using namespace airo;
 
-// Snapshot JPEG da API com a libobs de verdade (build com TAKE_WITH_LIBOBS; .app com a libobs
+// Snapshot JPEG da API com a libobs de verdade (build com AIRO_WITH_LIBOBS; .app com a libobs
 // dentro, como o tst_obsdraftpreview): uma imagem vermelha no program vira um JPEG vermelho,
 // pelo mesmo caminho das miniaturas da grade. Sem a libobs iniciando nesta máquina, pula.
 class TestObsSnapshot : public QObject

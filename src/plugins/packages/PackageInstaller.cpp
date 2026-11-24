@@ -11,7 +11,7 @@
 
 #include <algorithm>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 namespace {
 
@@ -137,4 +137,4 @@ std::optional<InstallRecord> PackageInstaller::recordOf(const QString &id) const
     return pluginDir.isEmpty() ? std::nullopt : InstallRecord::load(pluginDir);
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

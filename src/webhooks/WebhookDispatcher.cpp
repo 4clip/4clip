@@ -11,7 +11,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -106,7 +106,7 @@ void WebhookDispatcher::send(WebhookDelivery delivery, const Webhook &hook)
         return;
     }
     ++delivery.attempts;
-    const WebhookRequests::Built built = WebhookRequests::build(hook, secret, delivery, m_parts.takeVersion);
+    const WebhookRequests::Built built = WebhookRequests::build(hook, secret, delivery, m_parts.airoVersion);
     delivery.method = hook.methodName();
     delivery.url = built.shownUrl;
     delivery.headers = built.shownHeaders;
@@ -176,4 +176,4 @@ void WebhookDispatcher::drop(WebhookDelivery delivery, const QString &reason)
     emit updated(delivery);
 }
 
-} // namespace take
+} // namespace airo

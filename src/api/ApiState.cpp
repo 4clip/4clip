@@ -21,7 +21,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -369,4 +369,4 @@ QString ApiState::tally(int inputId) const
     return QStringLiteral("off");
 }
 
-} // namespace take
+} // namespace airo

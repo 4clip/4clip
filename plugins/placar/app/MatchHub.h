@@ -14,11 +14,11 @@
 #include <functional>
 #include <memory>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::placar {
+namespace airo::placar {
 
 // O jogo do preset e os inputs Placar que o mostram. Um jogo só, compartilhado por todos os
 // inputs Placar (a barra no overlay e a tela cheia do intervalo andam juntas, cada uma com o seu
@@ -108,4 +108,4 @@ private:
     qint64 m_shownSecond = -1;
 };
 
-} // namespace take::placar
+} // namespace airo::placar

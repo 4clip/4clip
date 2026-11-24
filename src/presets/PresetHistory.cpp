@@ -2,7 +2,7 @@
 
 #include <QSettings>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -60,4 +60,4 @@ void PresetHistory::setAutosave(bool on)
     m_settings->setValue(AutosaveKey, on);
 }
 
-} // namespace take
+} // namespace airo

@@ -12,7 +12,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 ObsVideoReset::ObsVideoReset(Parts parts)
     : m_parts(std::move(parts))
@@ -62,4 +62,4 @@ void ObsVideoReset::restore(const VideoFormat &current)
         qCCritical(lcEngine).noquote() << "Vídeo da libobs não voltou ao formato anterior:" << error;
 }
 
-} // namespace take
+} // namespace airo

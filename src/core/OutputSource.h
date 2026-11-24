@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // O que uma saída externa mostra. Valores novos no fim (ficam gravados no preset pela chave).
 struct OutputSource
@@ -27,4 +27,4 @@ struct OutputSource
     static OutputSource fromKey(const QString &key, bool *ok = nullptr);
 };
 
-} // namespace take
+} // namespace airo

@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -23,7 +23,7 @@ constexpr double DecibelsPerDecade = 20.0;
 
 QString ObsWsAudioRequests::inputKind()
 {
-    return QStringLiteral("take_audio_channel");
+    return QStringLiteral("airo_audio_channel");
 }
 
 ObsWsAudioRequests::ObsWsAudioRequests(AudioModel *audio)
@@ -68,7 +68,7 @@ QJsonObject ObsWsAudioRequests::inputFields(const AudioModel *audio, int row)
     return entry ? QJsonObject{{InputNameKey, entry->name}, {InputUuidKey, entry->uuid}} : QJsonObject();
 }
 
-// Com inputKind de outro tipo, nenhuma: o Take só tem canais de áudio.
+// Com inputKind de outro tipo, nenhuma: o Airo só tem canais de áudio.
 ObsWsResult ObsWsAudioRequests::list(const ObsWsRequestData &data) const
 {
     QJsonArray inputs;
@@ -147,4 +147,4 @@ bool ObsWsAudioRequests::isMuted(int row) const
     return m_audio->data(m_audio->index(row), AudioModel::MutedRole).toBool();
 }
 
-} // namespace take
+} // namespace airo

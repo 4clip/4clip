@@ -9,7 +9,7 @@
 #include <cmath>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -245,4 +245,4 @@ void ObsAudioMixer::applyAll()
         apply(*strip);
 }
 
-} // namespace take
+} // namespace airo

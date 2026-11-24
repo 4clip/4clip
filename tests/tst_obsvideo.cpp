@@ -14,9 +14,9 @@
 
 #include <obs.h>
 
-using namespace take;
+using namespace airo;
 
-// Lote Vídeo com a libobs de verdade (só no build com TAKE_WITH_LIBOBS; .app com a libobs
+// Lote Vídeo com a libobs de verdade (só no build com AIRO_WITH_LIBOBS; .app com a libobs
 // dentro, como o tst_obsperformance): o espaço e a faixa de cor do preset chegam ao
 // obs_video_info, e o encoder da transmissão em outra resolução escala na GPU com o filtro do
 // preset. Sem a libobs iniciando nesta máquina, o teste é pulado.
@@ -28,7 +28,7 @@ private:
     static constexpr InputId PictureInput = 1;
     static constexpr int StreamStopMs = 10000;
     static inline const char *const PictureName = "Imagem do teste de cor";
-    static inline const char *const StreamVideoEncoder = "Take · transmissão (vídeo)";
+    static inline const char *const StreamVideoEncoder = "Airo · transmissão (vídeo)";
 
     QTemporaryDir dir;
     std::unique_ptr<ObsEngine> engine;
@@ -95,7 +95,7 @@ private:
     // Encoder da gravação ligado ao vídeo do program, sem iniciar (a escala só vale antes).
     static OBSEncoderAutoRelease idleEncoder()
     {
-        return ObsEncoders::createVideo(OutputEncoding{}, "Take · teste de escala", obs_get_video());
+        return ObsEncoders::createVideo(OutputEncoding{}, "Airo · teste de escala", obs_get_video());
     }
 
 private slots:

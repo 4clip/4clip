@@ -8,9 +8,9 @@
 #include <QList>
 #include <QVariantMap>
 
-namespace take::biblia {
+namespace airo::biblia {
 
-// O estado público da Bíblia no "state" da API do Take (PluginHost::publishState, chave
+// O estado público da Bíblia no "state" da API do Airo (PluginHost::publishState, chave
 // "bible"): {input, version, versionName, reference, book, chapter, start, end, verse, visible,
 // screen, screens, queue: [{reference, current}]}. `input` é o primeiro input Bíblia da grade
 // (as ações sem input agem no Bíblia no ar, senão nele); `screen` começa em 1 e vale 0 sem tela;
@@ -30,4 +30,4 @@ struct Source
 QVariantMap of(const Source &source, const PassageText &text);
 
 } // namespace BibleState
-} // namespace take::biblia
+} // namespace airo::biblia

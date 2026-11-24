@@ -6,7 +6,7 @@
 
 #include <QVariantMap>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // O que está sendo cantado: hino atual, posição, letra visível ou oculta e fila do evento.
 //
@@ -83,4 +83,4 @@ private:
     HymnQueue m_queue;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

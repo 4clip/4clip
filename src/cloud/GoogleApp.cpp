@@ -2,18 +2,18 @@
 
 #include <QtGlobal>
 
-namespace take {
+namespace airo {
 
 namespace {
 
-#ifdef TAKE_GOOGLE_CLIENT_ID
-const QString BuildClientId = QStringLiteral(TAKE_GOOGLE_CLIENT_ID);
+#ifdef AIRO_GOOGLE_CLIENT_ID
+const QString BuildClientId = QStringLiteral(AIRO_GOOGLE_CLIENT_ID);
 #else
 const QString BuildClientId;
 #endif
 
-#ifdef TAKE_GOOGLE_CLIENT_SECRET
-const QString BuildClientSecret = QStringLiteral(TAKE_GOOGLE_CLIENT_SECRET);
+#ifdef AIRO_GOOGLE_CLIENT_SECRET
+const QString BuildClientSecret = QStringLiteral(AIRO_GOOGLE_CLIENT_SECRET);
 #else
 const QString BuildClientSecret;
 #endif
@@ -42,13 +42,13 @@ CloudMessage GoogleAppCredentials::problem() const
     if (isConfigured())
         return {};
     return CloudMessage::of("GoogleAppCredentials",
-        QT_TRANSLATE_NOOP("GoogleAppCredentials", "Falta configurar o client ID do Google nesta versão do Take."));
+        QT_TRANSLATE_NOOP("GoogleAppCredentials", "Falta configurar o client ID do Google nesta versão do Airo."));
 }
 
 GoogleAppCredentials GoogleAppCredentials::fromBuild()
 {
-    return {fromEnvironmentOr("TAKE_GOOGLE_CLIENT_ID", BuildClientId),
-        fromEnvironmentOr("TAKE_GOOGLE_CLIENT_SECRET", BuildClientSecret)};
+    return {fromEnvironmentOr("AIRO_GOOGLE_CLIENT_ID", BuildClientId),
+        fromEnvironmentOr("AIRO_GOOGLE_CLIENT_SECRET", BuildClientSecret)};
 }
 
-} // namespace take
+} // namespace airo

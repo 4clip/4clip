@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Como a referência aparece na tela, no estado e nos webhooks: o formato do Meu Hinário, com
 // dois-pontos e meia-risca ("Salmos 23:1–3"). Não passa por tradução: nomes de livros vêm do
@@ -18,4 +18,4 @@ QString compact(const QString &abbreviation, int chapter, int start, int end);
 
 } // namespace ReferenceFormat
 
-} // namespace take::biblia
+} // namespace airo::biblia

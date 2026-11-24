@@ -6,8 +6,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // "Solo nos fones" (aba Áudio das propriedades): a saída dos fones toca só um input, um por vez,
 // e o solo segue os fones e o input.

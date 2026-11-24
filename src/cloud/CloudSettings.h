@@ -10,7 +10,7 @@
 
 class QSettings;
 
-namespace take {
+namespace airo {
 
 class SecretStore;
 
@@ -71,4 +71,4 @@ private:
     SecretStore *m_secrets = nullptr;
 };
 
-} // namespace take
+} // namespace airo

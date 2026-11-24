@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace take::plugin::sdk {
+namespace airo::plugin::sdk {
 
 ControllerHost::ControllerHost(ChannelInvite invite)
     : m_invite(std::move(invite))
@@ -40,4 +40,4 @@ bool ControllerHost::open()
     return true;
 }
 
-} // namespace take::plugin::sdk
+} // namespace airo::plugin::sdk

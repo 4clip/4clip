@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <optional>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -200,4 +200,4 @@ void ObsStingerCache::forgetAbandonedOpenings()
     }
 }
 
-} // namespace take
+} // namespace airo

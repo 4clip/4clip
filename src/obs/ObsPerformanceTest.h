@@ -13,7 +13,7 @@
 #include <functional>
 #include <memory>
 
-namespace take {
+namespace airo {
 
 class ObsBenchScene;
 
@@ -83,4 +83,4 @@ private:
     bool m_measuring = false;
 };
 
-} // namespace take
+} // namespace airo

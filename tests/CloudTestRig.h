@@ -18,7 +18,7 @@
 #include <memory>
 #include <utility>
 
-namespace take::test {
+namespace airo::test {
 
 // Relógio do envio sem esperar de verdade: espera zero roda no laço de eventos; as outras
 // ficam guardadas até advance(). `earlyMs` faz cada espera disparar antes da hora, como o
@@ -106,7 +106,7 @@ struct CloudRig
         controller = std::make_unique<CloudUploadController>(CloudUploadController::Dependencies {setup.get(), &clock, queueFile()});
     }
 
-    // Fechar o Take: a fila primeiro, depois as opções.
+    // Fechar o Airo: a fila primeiro, depois as opções.
     void closeApp()
     {
         controller.reset();
@@ -148,4 +148,4 @@ struct CloudRig
     UploadJob onlyJob() const { return jobs().value(0); }
 };
 
-} // namespace take::test
+} // namespace airo::test

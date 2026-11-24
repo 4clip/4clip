@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Os pontos de um time com os botões (aba e janela Placar): faixa da cor do time, lado, sigla,
 // nome (opcional), o número grande, sets (vôlei) ou pênaltis e −1 / +1 (+2 e +3 no basquete).

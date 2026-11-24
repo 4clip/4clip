@@ -6,7 +6,7 @@
 #include <QHash>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // O que cada input de plugin mostra no motor: o último quadro (setInputFrame) e a página
 // (setInputWebPage), lembrados para reaplicar quando a cena é refeita (outro preset, outro
@@ -37,4 +37,4 @@ private:
     QHash<InputId, QString> m_owners;
 };
 
-} // namespace take
+} // namespace airo

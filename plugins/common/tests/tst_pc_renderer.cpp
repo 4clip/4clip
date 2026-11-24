@@ -4,7 +4,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take::plugincommon;
+using namespace airo::plugincommon;
 
 namespace {
 

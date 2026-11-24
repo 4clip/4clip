@@ -11,7 +11,7 @@
 #include <GL/glext.h>
 #endif
 
-namespace take::ObsGpuQueries {
+namespace airo::ObsGpuQueries {
 
 unsigned create()
 {
@@ -47,4 +47,4 @@ quint64 elapsedNs(unsigned query)
     return ns;
 }
 
-} // namespace take::ObsGpuQueries
+} // namespace airo::ObsGpuQueries

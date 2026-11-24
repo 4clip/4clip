@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 StreamingController::StreamingController(SecretStore *secrets, EffectiveMix effectiveMix, QObject *parent)
     : QObject(parent)
@@ -176,4 +176,4 @@ QString StreamingController::secretKey(const QString &id)
     return QStringLiteral("stream-key/%1").arg(id);
 }
 
-} // namespace take
+} // namespace airo

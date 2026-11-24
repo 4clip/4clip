@@ -15,7 +15,7 @@
 // Mixagens da libobs tocando em "dispositivos" de teste (ObsEngine::Options::audioSinks): em vez
 // de tocar, cada porta guarda o anel que a placa leria. Nada sai nos alto-falantes de quem roda
 // o teste.
-namespace take::test {
+namespace airo::test {
 
 struct CapturedRings
 {
@@ -85,4 +85,4 @@ inline QHash<QString, Listened> listen(const CapturedRings &rings, int ms)
     return heard;
 }
 
-} // namespace take::test
+} // namespace airo::test

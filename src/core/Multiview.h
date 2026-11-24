@@ -9,7 +9,7 @@
 
 #include <array>
 
-namespace take {
+namespace airo {
 
 // Posição de um quadro na grade do multiview (em células, começando em 0).
 struct MultiviewCellRect
@@ -58,4 +58,4 @@ struct MultiviewSettings
     static MultiviewSettings fromMap(const QVariantMap &map);
 };
 
-} // namespace take
+} // namespace airo

@@ -5,7 +5,7 @@
 #include "BridgeRules.h"
 #include "ExternalLogging.h"
 
-namespace take {
+namespace airo {
 
 HostBridge::HostBridge(const ExternalPluginSpec &spec, plugin::PluginHost *host, QObject *parent)
     : PluginBridgeSimpleSource(parent)
@@ -207,4 +207,4 @@ void HostBridge::refuse(const char *what, const QString &detail) const
                                  << QLatin1String(what) << detail;
 }
 
-} // namespace take
+} // namespace airo

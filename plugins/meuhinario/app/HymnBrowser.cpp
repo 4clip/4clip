@@ -5,7 +5,7 @@
 
 #include <QCoreApplication>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 namespace {
 
@@ -144,4 +144,4 @@ QVariantMap HymnBrowser::describe(const Hymn &hymn)
             {QStringLiteral("stanzas"), stanzasOf(hymn)}};
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

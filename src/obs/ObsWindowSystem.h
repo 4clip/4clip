@@ -5,11 +5,11 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 
 // O que a libobs precisa saber do sistema de janelas para desenhar nas janelas do Qt. No macOS
 // basta a NSView; no Linux a libobs desenha por EGL no X11 e precisa da mesma conexão com o
-// servidor X que o Qt usa. Wayland puro ainda não: lá o Take abre pelo XWayland.
+// servidor X que o Qt usa. Wayland puro ainda não: lá o Airo abre pelo XWayland.
 namespace ObsWindowSystem {
 
 // Antes do QGuiApplication: escolhe a plataforma do Qt em que a libobs sabe desenhar (Linux: xcb,
@@ -24,4 +24,4 @@ void attach();
 gs_init_data displayData(WId nativeView, QSize pixelSize);
 
 } // namespace ObsWindowSystem
-} // namespace take
+} // namespace airo

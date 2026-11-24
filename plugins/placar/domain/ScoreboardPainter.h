@@ -6,7 +6,7 @@
 #include <QImage>
 #include <QSize>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Desenha o placar em QImage: barra (ARGB transparente) ou tela cheia (opaca). Usado no quadro
 // PNG (sem obs-browser), na prévia do "Adicionar input" e no quadro que fica se o plugin for
@@ -17,4 +17,4 @@ public:
     static QImage render(const ScoreboardView &view, const ScoreboardLook &look, QSize size);
 };
 
-} // namespace take::placar
+} // namespace airo::placar

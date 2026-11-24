@@ -1,6 +1,6 @@
 #include "InputLayer.h"
 
-namespace take {
+namespace airo {
 
 QVariantList InputLayer::toList(const QList<InputLayer> &layers)
 {
@@ -25,4 +25,4 @@ QList<InputLayer> InputLayer::fromList(const QVariantList &list)
     return layers;
 }
 
-} // namespace take
+} // namespace airo

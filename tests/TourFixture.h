@@ -22,7 +22,7 @@
 
 #include <memory>
 
-namespace take::test {
+namespace airo::test {
 
 // Tour do primeiro evento montado com os controladores reais sobre o FakeEngine, com o projeto
 // de demonstração aberto. Os testes do tour herdam dele: setUpTour() no init(), tearDownTour()
@@ -89,7 +89,7 @@ protected:
 
     QString savedPreset()
     {
-        const QString file = dir->filePath(QStringLiteral("domingo.take"));
+        const QString file = dir->filePath(QStringLiteral("domingo.airo"));
         if (!presets->saveAs(file, QStringLiteral("Domingo"), {}))
             return {};
         return file;
@@ -197,4 +197,4 @@ protected:
     }
 };
 
-} // namespace take::test
+} // namespace airo::test

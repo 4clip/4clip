@@ -5,7 +5,7 @@
 #include "InputModel.h"
 #include "Logging.h"
 
-namespace take {
+namespace airo {
 
 ColorPickerController::ColorPickerController(Engine *engine, const InputModel *inputs, QObject *parent)
     : QObject(parent)
@@ -71,4 +71,4 @@ void ColorPickerController::setFrame(const QImage &image)
         emit frameChanged();
 }
 
-} // namespace take
+} // namespace airo

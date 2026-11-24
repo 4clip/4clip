@@ -7,7 +7,7 @@
 
 #include <array>
 
-namespace take {
+namespace airo {
 
 WebhookSecrets::WebhookSecrets(SecretStore *store)
     : m_store(store)
@@ -84,4 +84,4 @@ QString WebhookSecrets::headerKey(const QString &webhookId, int index)
     return QStringLiteral("webhooks/%1/header/%2").arg(webhookId).arg(index);
 }
 
-} // namespace take
+} // namespace airo

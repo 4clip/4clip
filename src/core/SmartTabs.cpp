@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 namespace SmartTabs {
 
 namespace {
@@ -108,4 +108,4 @@ QList<Category> visible(const QList<Input> &inputs)
 }
 
 } // namespace SmartTabs
-} // namespace take
+} // namespace airo

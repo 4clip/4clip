@@ -8,7 +8,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 // Gravação: nome do arquivo, formato, qualidade, divisão e pasta.
 class TestRecordingController : public QObject
@@ -58,12 +58,12 @@ private slots:
                      .replace(QStringLiteral("{hora}"), QStringLiteral("18-02-35")) + QStringLiteral(".mp4"));
     }
 
-    void patternOfOnlyForbiddenCharactersBecomesTake()
+    void patternOfOnlyForbiddenCharactersBecomesAiro()
     {
         RecordingSettings settings;
         settings.namePattern = QStringLiteral("///");
-        QCOMPARE(settings.patternFor(QString()), QStringLiteral("Take"));
-        QCOMPARE(settings.fileName(QString(), when), QStringLiteral("Take.mp4"));
+        QCOMPARE(settings.patternFor(QString()), QStringLiteral("Airo"));
+        QCOMPARE(settings.fileName(QString(), when), QStringLiteral("Airo.mp4"));
     }
 
     void emptyPatternFallsBackToDefault()
@@ -134,7 +134,7 @@ private slots:
         QFile blocker(dir.filePath(QStringLiteral("arquivo")));
         QVERIFY(blocker.open(QIODevice::WriteOnly));
         blocker.close();
-        const QString folder = blocker.fileName() + QStringLiteral("/Take");
+        const QString folder = blocker.fileName() + QStringLiteral("/Airo");
         controller->update({{QStringLiteral("folder"), folder}});
         QString error;
         QVERIFY(controller->target(&error).path.isEmpty());
@@ -246,7 +246,7 @@ private slots:
         if (QFileInfo(locked).isWritable()) // root (contêiner do Linux) escreve mesmo sem permissão
             QSKIP("A pasta sem permissão de escrita continua gravável para este usuário (root).");
         RecordingController *controller = make();
-        controller->update({{QStringLiteral("folder"), locked + QStringLiteral("/Volume/Take")}});
+        controller->update({{QStringLiteral("folder"), locked + QStringLiteral("/Volume/Airo")}});
 
         QVERIFY(!controller->folderAvailable());
         QCOMPARE(controller->disk().value(QStringLiteral("available")).toBool(), false);

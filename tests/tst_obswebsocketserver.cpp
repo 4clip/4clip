@@ -8,9 +8,9 @@
 
 #include <utility>
 
-using namespace take;
-using take::test::ApiTestRig;
-using take::test::ObsWsTestRig;
+using namespace airo;
+using airo::test::ApiTestRig;
+using airo::test::ObsWsTestRig;
 
 namespace {
 
@@ -317,32 +317,32 @@ private slots:
         QVERIFY(!rig->server->isListening());
     }
 
-    // O WebSocket do Take e o obs-websocket com o mesmo contador: os ids da lista de clientes
+    // O WebSocket do Airo e o obs-websocket com o mesmo contador: os ids da lista de clientes
     // nunca se repetem entre os dois.
     void sharedIdsAreUniqueAcrossServers()
     {
         ApiClientIds ids;
-        WebSocketApiServer take({rig->api.protocol.get(), rig->api.state, rig->api.tokens, nullptr, &ids});
+        WebSocketApiServer airo({rig->api.protocol.get(), rig->api.state, rig->api.tokens, nullptr, &ids});
         ObsWebSocketServer obs({rig->api.functions.get(), rig->api.state, rig->api.tokens, rig->targets(), nullptr, nullptr, &ids});
-        QCOMPARE(take.listen(0).ok(), true);
+        QCOMPARE(airo.listen(0).ok(), true);
         QCOMPARE(obs.listen(0).ok(), true);
         delete std::exchange(rig->server, &obs);
         rig->identifiedClient();
         auto *native = new QWebSocket(QString(), QWebSocketProtocol::VersionLatest, &rig->api);
         QSignalSpy connected(native, &QWebSocket::connected);
-        native->open(QUrl(QStringLiteral("ws://127.0.0.1:%1").arg(take.port())));
+        native->open(QUrl(QStringLiteral("ws://127.0.0.1:%1").arg(airo.port())));
         QVERIFY(connected.wait(ObsWsTestRig::WaitMs));
         const QJsonObject hello = ApiTestRig::exchange(native, ApiTestRig::hello(rig->api.token->value(), QStringLiteral("Deck")));
         QVERIFY(hello.value(QStringLiteral("ok")).toBool());
         rig->identifiedClient();
         QCOMPARE(obs.clients().size(), 2);
-        QCOMPARE(take.clients().size(), 1);
+        QCOMPARE(airo.clients().size(), 1);
         QSet<int> seen;
-        for (const ApiClientInfo &client : obs.clients() + take.clients())
+        for (const ApiClientInfo &client : obs.clients() + airo.clients())
             seen.insert(client.id);
         QCOMPARE(seen.size(), 3);
         obs.close();
-        take.close();
+        airo.close();
         rig->server = nullptr;
     }
 };

@@ -14,16 +14,16 @@
 
 #include <limits>
 
-using namespace take;
-using take::test::EventPlugin;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::EventPlugin;
+using airo::test::FakeEngine;
 
 namespace {
 
 const QString FirstId = QStringLiteral("test.first");
 const QString SecondId = QStringLiteral("test.second");
 const QString Score = QStringLiteral("score.changed");
-const QString Reserved = QStringLiteral("stream.started"); // nome do Take
+const QString Reserved = QStringLiteral("stream.started"); // nome do Airo
 
 } // namespace
 
@@ -95,7 +95,7 @@ private slots:
     {
         QVERIFY(registry->events().isEmpty());
         registry->activate(FirstId);
-        QCOMPARE(declaredNames(), QStringList {Score}); // "Nome Ruim", o repetido e o do Take saem
+        QCOMPARE(declaredNames(), QStringList {Score}); // "Nome Ruim", o repetido e o do Airo saem
         QCOMPARE(registry->events().constFirst().pluginId, FirstId);
     }
 
@@ -123,7 +123,7 @@ private slots:
         QVERIFY(spy.isEmpty());
     }
 
-    // O host recusa um nome do Take declarado pelo plugin: publishEvent devolve false.
+    // O host recusa um nome do Airo declarado pelo plugin: publishEvent devolve false.
     void reservedNameIsRefused()
     {
         registry->activate(FirstId);

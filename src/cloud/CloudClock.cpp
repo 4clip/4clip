@@ -6,7 +6,7 @@
 #include <chrono>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 QtCloudClock::QtCloudClock()
 {
@@ -18,4 +18,4 @@ void QtCloudClock::schedule(qint64 delayMs, QObject *context, std::function<void
     QTimer::singleShot(std::chrono::milliseconds(std::max<qint64>(0, delayMs)), context, std::move(task));
 }
 
-} // namespace take
+} // namespace airo

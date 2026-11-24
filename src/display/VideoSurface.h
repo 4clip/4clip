@@ -12,7 +12,7 @@
 
 class QWindow;
 
-namespace take {
+namespace airo {
 
 class DisplayHost;
 
@@ -36,8 +36,8 @@ class VideoSurface : public QQuickItem
     QML_ELEMENT
     Q_MOC_INCLUDE("DisplayHost.h")
 
-    Q_PROPERTY(take::DisplayHost *host READ host WRITE setHost NOTIFY hostChanged)
-    Q_PROPERTY(take::VideoTarget::Value target READ target WRITE setTarget NOTIFY targetChanged)
+    Q_PROPERTY(airo::DisplayHost *host READ host WRITE setHost NOTIFY hostChanged)
+    Q_PROPERTY(airo::VideoTarget::Value target READ target WRITE setTarget NOTIFY targetChanged)
     Q_PROPERTY(int inputId READ inputId WRITE setInputId NOTIFY inputIdChanged)
     // true quando a janela nativa está visível e o motor desenhando nela.
     Q_PROPERTY(bool active READ active NOTIFY activeChanged)
@@ -95,4 +95,4 @@ private:
     bool m_suspended = false;
 };
 
-} // namespace take
+} // namespace airo

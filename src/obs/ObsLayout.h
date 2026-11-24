@@ -4,7 +4,7 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 namespace ObsLayout {
 
 // Margem das camadas que cabem na tela: 8% de cada lado, como a área segura de TV.
@@ -16,4 +16,4 @@ void fitInto(obs_sceneitem_t *item, const VideoFormat &format, float margin, obs
 void pinTopRight(obs_sceneitem_t *item, const VideoFormat &format);
 
 } // namespace ObsLayout
-} // namespace take
+} // namespace airo

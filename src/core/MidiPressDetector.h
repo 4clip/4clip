@@ -6,7 +6,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Decide quais bytes MIDI são "apertou o pad": nota ligada com velocidade > 0 e CC que passa
 // da metade (de < 64 para ≥ 64). Soltar a nota, CC voltando e as outras mensagens (pitch bend,
@@ -24,4 +24,4 @@ private:
     QHash<QString, bool> m_controlHigh;
 };
 
-} // namespace take
+} // namespace airo

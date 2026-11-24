@@ -5,7 +5,7 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 namespace PlatformDevices {
 
 namespace {
@@ -70,4 +70,4 @@ QList<DeviceInfo> forKind(InputKind::Value kind)
 }
 
 } // namespace PlatformDevices
-} // namespace take
+} // namespace airo

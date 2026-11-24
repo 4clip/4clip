@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -77,13 +77,13 @@ void ObsSequencePlayer::onMediaEnded(void *data, calldata_t *)
 
 void ObsSequencePlayer::addSources(obs_scene_t *scene, const VideoFormat &format)
 {
-    m_image = obs_source_create_private("image_source", "Take · item (imagem)", nullptr);
+    m_image = obs_source_create_private("image_source", "Airo · item (imagem)", nullptr);
 
     OBSDataAutoRelease videoSettings = obs_data_create();
     obs_data_set_bool(videoSettings, "is_local_file", true);
     obs_data_set_bool(videoSettings, "looping", false);
     obs_data_set_bool(videoSettings, "hw_decode", m_options.hardwareDecoding);
-    m_video = obs_source_create_private("ffmpeg_source", "Take · item (vídeo)", videoSettings);
+    m_video = obs_source_create_private("ffmpeg_source", "Airo · item (vídeo)", videoSettings);
     if (m_video)
         signal_handler_connect(obs_source_get_signal_handler(m_video), MediaEndedSignal, onMediaEnded, this);
 
@@ -149,4 +149,4 @@ void ObsSequencePlayer::advanceAutomatically()
         qCDebug(lcEngine) << "Fim da lista";
 }
 
-} // namespace take
+} // namespace airo

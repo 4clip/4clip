@@ -6,7 +6,7 @@
 #include <SystemConfiguration/SystemConfiguration.h>
 #endif
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -34,4 +34,4 @@ QString computerName()
     return QSysInfo::machineHostName();
 }
 
-} // namespace take
+} // namespace airo

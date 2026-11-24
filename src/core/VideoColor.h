@@ -5,7 +5,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Espaço e faixa de cor do program (Configurações › Vídeo e saída). Vão no formato do preset
 // porque mudam o vídeo inteiro da libobs (obs_reset_video), como a resolução: a mesma trava e a
@@ -39,4 +39,4 @@ struct VideoColor
     static std::optional<Range> rangeFromName(const QString &name);
 };
 
-} // namespace take
+} // namespace airo

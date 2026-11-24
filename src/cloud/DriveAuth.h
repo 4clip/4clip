@@ -12,13 +12,13 @@
 class QNetworkAccessManager;
 class QOAuthHttpServerReplyHandler;
 
-namespace take {
+namespace airo {
 
 class CloudClock;
 class SecretStore;
 
 // Conta do Google do envio para o Drive: OAuth 2.0 de app desktop com PKCE (S256) e retorno
-// para 127.0.0.1 numa porta livre (Qt NetworkAuth). Escopo mínimo drive.file: o Take só vê o
+// para 127.0.0.1 numa porta livre (Qt NetworkAuth). Escopo mínimo drive.file: o Airo só vê o
 // que ele mesmo criou. O refresh token fica no SecretStore; o access token só na memória,
 // renovado quando vence (ou quando o Drive o recusa).
 class DriveAuth : public QObject, public AccessTokenSource
@@ -110,4 +110,4 @@ private:
     QList<Done> m_waiting;
 };
 
-} // namespace take
+} // namespace airo

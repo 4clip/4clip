@@ -6,7 +6,7 @@
 
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 // Destino S3 (e compatíveis) com envio multipart retomável: CreateMultipartUpload,
 // UploadPart com Content-MD5 e SHA-256, ListParts para retomar (ou as partes guardadas, se a
@@ -65,4 +65,4 @@ private:
     Options m_options;
 };
 
-} // namespace take
+} // namespace airo

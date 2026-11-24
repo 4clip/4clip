@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Painel de propriedades de um input Hinário (ao vivo): configuração de apresentação, hino
 // atual, apresentar/parar, troca de hino pela fila e as telas do hino (clique pula).

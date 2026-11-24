@@ -5,12 +5,12 @@
 #include <functional>
 #include <memory>
 
-namespace take {
+namespace airo {
 
 class AudioRing;
 
 // Porta de saída de áudio: toca num dispositivo do computador o que chega num AudioRing
-// (estéreo, float). App: QtAudioSink (Qt Multimedia); capturas (TAKE_NO_DEVICES): SilentAudioSink;
+// (estéreo, float). App: QtAudioSink (Qt Multimedia); capturas (AIRO_NO_DEVICES): SilentAudioSink;
 // testes: uma falsa. Nunca toca som nos alto-falantes de quem roda testes e capturas.
 // Chamada só na thread do Qt; quem lê o anel é a thread da placa.
 class AudioSinkPort
@@ -37,7 +37,7 @@ public:
     bool isOpen() const override { return false; }
 };
 
-// Aceita qualquer saída e não toca nada: capturas e checagens (TAKE_NO_DEVICES), em que a
+// Aceita qualquer saída e não toca nada: capturas e checagens (AIRO_NO_DEVICES), em que a
 // tela deve mostrar a saída como se tocasse, sem som e sem aviso de saída calada.
 class SilentAudioSink final : public AudioSinkPort
 {
@@ -50,7 +50,7 @@ private:
     bool m_open = false;
 };
 
-// As do sistema: Qt Multimedia; SilentAudioSink com TAKE_NO_DEVICES.
+// As do sistema: Qt Multimedia; SilentAudioSink com AIRO_NO_DEVICES.
 AudioSinkFactory systemAudioSinks();
 
-} // namespace take
+} // namespace airo

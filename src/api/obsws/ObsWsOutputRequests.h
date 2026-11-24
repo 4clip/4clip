@@ -4,13 +4,13 @@
 
 #include <QCoreApplication>
 
-namespace take {
+namespace airo {
 
 class ApiFunctions;
 class OutputController;
 
 // Transmissão e gravação do program. Ligar e desligar vão pelas funções da API
-// (StartStreaming...), com as mesmas recusas; o status só traz o que o Take sabe de verdade
+// (StartStreaming...), com as mesmas recusas; o status só traz o que o Airo sabe de verdade
 // (nada de bytes ou reconexão inventados).
 class ObsWsOutputRequests
 {
@@ -37,7 +37,7 @@ private:
     ObsWsResult toggle(const Output &output, const ObsWsCall &call);
     ObsWsResult status(const Output &output) const;
     bool isActive(const Output &output) const;
-    // StopRecord: o arquivo, quando o Take sabe qual é.
+    // StopRecord: o arquivo, quando o Airo sabe qual é.
     QJsonObject recordingPath() const;
 
     ApiFunctions *m_functions = nullptr;
@@ -46,4 +46,4 @@ private:
     Output m_record;
 };
 
-} // namespace take
+} // namespace airo

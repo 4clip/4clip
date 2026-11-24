@@ -4,7 +4,7 @@
 
 class QKeyEvent;
 
-namespace take {
+namespace airo {
 
 class ShortcutController;
 
@@ -34,4 +34,4 @@ private:
     ShortcutController *m_shortcuts = nullptr;
 };
 
-} // namespace take
+} // namespace airo

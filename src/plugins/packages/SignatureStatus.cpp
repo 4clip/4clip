@@ -4,7 +4,7 @@
 #include "PackageText.h"
 #include "SignatureVerifier.h"
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 SignatureStatus SignatureStatus::check(const std::optional<QByteArray> &signatureFile, const QByteArray &digest,
                                        const SignatureVerifier &verifier)
@@ -19,7 +19,7 @@ SignatureStatus SignatureStatus::check(const std::optional<QByteArray> &signatur
         return {State::Signed, parsed->keyId, {}};
     case SignatureVerifier::Result::UnknownKey:
         return {State::Invalid, parsed->keyId,
-                PackageText::tr("O pacote foi assinado com uma chave que o Take não conhece.")};
+                PackageText::tr("O pacote foi assinado com uma chave que o Airo não conhece.")};
     case SignatureVerifier::Result::BadSignature:
         break;
     }
@@ -27,4 +27,4 @@ SignatureStatus SignatureStatus::check(const std::optional<QByteArray> &signatur
             PackageText::tr("A assinatura não confere: o pacote foi alterado depois de assinado.")};
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

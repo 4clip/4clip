@@ -6,19 +6,19 @@
 #include <QJsonObject>
 #include <QPointer>
 
-namespace take {
+namespace airo {
 
 class AudioModel;
 
-// Entradas de áudio do OBS = canais do mixer do Take (AudioModel). Volume e mudo vão pelo
-// modelo, como o fader e o botão M. O OBS aceita volumes que o Take não tem (até +26 dB, ou
+// Entradas de áudio do OBS = canais do mixer do Airo (AudioModel). Volume e mudo vão pelo
+// modelo, como o fader e o botão M. O OBS aceita volumes que o Airo não tem (até +26 dB, ou
 // mudo por volume 0): ficam limitados a AudioModel::MinDb..MaxDb.
 class ObsWsAudioRequests
 {
     Q_DECLARE_TR_FUNCTIONS(ObsWsAudioRequests)
 
 public:
-    // O inputKind de todas as entradas: "take_audio_channel".
+    // O inputKind de todas as entradas: "airo_audio_channel".
     static QString inputKind();
     // As faixas do OBS para SetInputVolume.
     static constexpr double MaxVolumeMul = 20.0;
@@ -51,4 +51,4 @@ private:
     QPointer<AudioModel> m_audio;
 };
 
-} // namespace take
+} // namespace airo

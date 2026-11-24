@@ -1,8 +1,8 @@
 #pragma once
 
-namespace take {
+namespace airo {
 
-// Merge do Take na libobs: uma transição própria (OBS_SOURCE_TYPE_TRANSITION) que faz uma
+// Merge do Airo na libobs: uma transição própria (OBS_SOURCE_TYPE_TRANSITION) que faz uma
 // dissolução aditiva. As duas imagens somam: a antiga só começa a sumir na segunda metade e a
 // nova já chega inteira na metade, então o meio fica mais claro que as duas. É o que distingue o
 // Merge do Fade (que cruza as duas e escurece o meio quando são diferentes).
@@ -14,10 +14,10 @@ namespace take {
 namespace ObsMergeTransition {
 
 // Id do tipo na libobs.
-inline constexpr const char *Id = "take_merge_transition";
+inline constexpr const char *Id = "airo_merge_transition";
 
 // Registra o tipo se ainda não existe (a libobs esquece os tipos a cada obs_startup).
 void registerType();
 
 } // namespace ObsMergeTransition
-} // namespace take
+} // namespace airo

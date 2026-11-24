@@ -8,7 +8,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 bool ComputerImpact::State::operator==(const State &other) const
 {
@@ -80,4 +80,4 @@ ProjectLoad ComputerImpact::projectLoad() const
     return load;
 }
 
-} // namespace take
+} // namespace airo

@@ -4,8 +4,8 @@
 #include <QImageReader>
 #include <QTest>
 
-using namespace take;
-using namespace take::test;
+using namespace airo;
+using namespace airo::test;
 
 namespace {
 

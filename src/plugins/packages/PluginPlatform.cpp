@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace take::plugin::packages::PluginPlatform {
+namespace airo::plugin::packages::PluginPlatform {
 
 QString current()
 {
@@ -21,4 +21,4 @@ QString current()
 #endif
 }
 
-} // namespace take::plugin::packages::PluginPlatform
+} // namespace airo::plugin::packages::PluginPlatform

@@ -1,6 +1,6 @@
 #include "OutputSource.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -49,4 +49,4 @@ OutputSource OutputSource::fromKey(const QString &key, bool *ok)
     return none();
 }
 
-} // namespace take
+} // namespace airo

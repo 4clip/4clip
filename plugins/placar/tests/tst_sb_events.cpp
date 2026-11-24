@@ -6,9 +6,9 @@
 
 #include <QTest>
 
-using namespace take;
-using namespace take::placar;
-using namespace take::placar::test;
+using namespace airo;
+using namespace airo::placar;
+using namespace airo::placar::test;
 
 namespace {
 

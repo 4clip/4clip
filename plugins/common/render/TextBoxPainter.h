@@ -8,7 +8,7 @@
 
 class QPainter;
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 class WrappedText;
 
@@ -39,4 +39,4 @@ private:
     TextBoxStyle m_style;
 };
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

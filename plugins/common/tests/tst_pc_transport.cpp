@@ -8,7 +8,7 @@
 
 #include <optional>
 
-using namespace take::plugincommon;
+using namespace airo::plugincommon;
 
 namespace {
 
@@ -111,7 +111,7 @@ private slots:
         request.path = QStringLiteral("/api/v1/bible/versions");
         QVERIFY(fetch(optionsFor(server), request).has_value());
 
-        QCOMPARE(headerLine(server.request, "User-Agent"), QByteArray("Take/9.9 TestePlugin"));
+        QCOMPARE(headerLine(server.request, "User-Agent"), QByteArray("Airo/9.9 TestePlugin"));
     }
 
     void buildsUrlFromBaseAndPath()

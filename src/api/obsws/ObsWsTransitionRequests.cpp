@@ -8,7 +8,7 @@
 #include <array>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -17,11 +17,11 @@ const QString UuidKey = QStringLiteral("transitionUuid");
 const QString DurationKey = QStringLiteral("transitionDuration");
 constexpr int CurrentButton = 0;
 
-// Os ids das transições do OBS que fazem o mesmo; o Merge não existe no OBS e ganha um do Take.
+// Os ids das transições do OBS que fazem o mesmo; o Merge não existe no OBS e ganha um do Airo.
 const std::array<std::pair<TransitionKind, QLatin1String>, 5> ObsKinds{{
     {TransitionKind::Cut, QLatin1String("cut_transition")},
     {TransitionKind::Fade, QLatin1String("fade_transition")},
-    {TransitionKind::Merge, QLatin1String("take_merge_transition")},
+    {TransitionKind::Merge, QLatin1String("airo_merge_transition")},
     {TransitionKind::Wipe, QLatin1String("wipe_transition")},
     {TransitionKind::Stinger, QLatin1String("obs_stinger_transition")},
 }};
@@ -164,4 +164,4 @@ QJsonObject ObsWsTransitionRequests::describe(int index) const
     };
 }
 
-} // namespace take
+} // namespace airo

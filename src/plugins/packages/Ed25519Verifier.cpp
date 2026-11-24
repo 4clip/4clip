@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 Ed25519Verifier::Ed25519Verifier(TrustedKeys keys)
     : m_keys(std::move(keys))
@@ -37,4 +37,4 @@ bool Ed25519Verifier::verifyWith(const QByteArray &publicKey, const QByteArray &
         == 1;
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

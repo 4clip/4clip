@@ -9,14 +9,14 @@
 
 class QSettings;
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class PluginActions;
 class ShortcutRunner;
 
 // Atalhos (Configurações › Atalhos e controladores): os gerais ficam neste computador (QSettings); os
-// "só neste preset" ficam no .take. A entrada de um atalho é uma tecla (do filtro global,
+// "só neste preset" ficam no .airo. A entrada de um atalho é uma tecla (do filtro global,
 // ShortcutKeyFilter) ou um pad MIDI (do MidiController, como gatilho "midi:…"): os dois passam
 // pelo mesmo caminho de gravação, conflito e prioridade do preset.
 class ShortcutController : public QObject
@@ -120,4 +120,4 @@ private:
     bool m_suspended = false;
 };
 
-} // namespace take
+} // namespace airo

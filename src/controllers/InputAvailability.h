@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace take {
+namespace airo {
 
 class Engine;
 
@@ -19,4 +19,4 @@ namespace InputAvailability {
 QString problem(InputKind::Value kind, const Engine *engine);
 
 } // namespace InputAvailability
-} // namespace take
+} // namespace airo

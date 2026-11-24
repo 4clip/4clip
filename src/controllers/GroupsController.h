@@ -7,7 +7,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class GroupModel;
 class InputModel;
@@ -60,4 +60,4 @@ private:
     InputModel *m_inputs = nullptr;
 };
 
-} // namespace take
+} // namespace airo

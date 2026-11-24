@@ -5,10 +5,10 @@
 #include <QString>
 #include <QUrl>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 // Servidor do Meu Hinário, que atende os plugins Meu Hinário e Bíblia. `environmentVariable`
-// (ex.: "TAKE_MEUHINARIO_URL") troca a raiz nos testes e no desenvolvimento.
+// (ex.: "AIRO_MEUHINARIO_URL") troca a raiz nos testes e no desenvolvimento.
 inline NetworkTransport::Options meuHinarioServer(const char *environmentVariable, const QString &product)
 {
     const QString base = qEnvironmentVariable(environmentVariable);
@@ -18,4 +18,4 @@ inline NetworkTransport::Options meuHinarioServer(const char *environmentVariabl
     return options;
 }
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

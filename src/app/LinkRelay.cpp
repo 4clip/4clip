@@ -8,7 +8,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -25,15 +25,15 @@ LinkRelay::LinkRelay(QString serverName, QObject *parent)
     , m_serverName(std::move(serverName))
     , m_server(new QLocalServer(this))
 {
-    // Só este usuário entrega links a este Take.
+    // Só este usuário entrega links a este Airo.
     m_server->setSocketOptions(QLocalServer::UserAccessOption);
     connect(m_server, &QLocalServer::newConnection, this, &LinkRelay::accept);
 }
 
 QString LinkRelay::defaultServerName()
 {
-    const QString base = QStringLiteral("app.take.studio.links");
-    const QByteArray settings = qgetenv("TAKE_SETTINGS");
+    const QString base = QStringLiteral("io.airo.studio.links");
+    const QByteArray settings = qgetenv("AIRO_SETTINGS");
     if (settings.isEmpty())
         return base;
     const QByteArray hash = QCryptographicHash::hash(settings, QCryptographicHash::Sha1).toHex();
@@ -44,7 +44,7 @@ QUrl LinkRelay::linkIn(const QStringList &arguments)
 {
     for (const QString &argument : arguments.mid(1)) {
         const QUrl link(argument);
-        if (argument.size() <= MaxMessageBytes && isTakeLink(link))
+        if (argument.size() <= MaxMessageBytes && isAiroLink(link))
             return link;
     }
     return {};
@@ -53,7 +53,7 @@ QUrl LinkRelay::linkIn(const QStringList &arguments)
 bool LinkRelay::send(const QString &serverName, const QUrl &link)
 {
     const QByteArray message = link.toEncoded() + MessageEnd;
-    if (!isTakeLink(link) || message.size() > MaxMessageBytes)
+    if (!isAiroLink(link) || message.size() > MaxMessageBytes)
         return false;
     QLocalSocket socket;
     socket.connectToServer(serverName, PipeMode);
@@ -73,11 +73,11 @@ bool LinkRelay::listen()
     // toma o nome de quem já escutava.
     if (someoneListens(m_serverName))
         return false;
-    // Sobra de um Take que fechou sem limpar: o nome está preso a ninguém.
+    // Sobra de um Airo que fechou sem limpar: o nome está preso a ninguém.
     QLocalServer::removeServer(m_serverName);
     const bool listening = m_server->listen(m_serverName);
     if (!listening)
-        qCWarning(lcApp) << "Links take:// não serão recebidos de outro processo:" << m_server->errorString();
+        qCWarning(lcApp) << "Links airo:// não serão recebidos de outro processo:" << m_server->errorString();
     return listening;
 }
 
@@ -100,15 +100,15 @@ void LinkRelay::read(QLocalSocket *socket)
     const QByteArray line = socket->readLine(MaxMessageBytes + 1).trimmed();
     socket->disconnectFromServer();
     const QUrl link = QUrl::fromEncoded(line, QUrl::StrictMode);
-    if (isTakeLink(link))
+    if (isAiroLink(link))
         emit received(link);
     else
-        qCWarning(lcApp) << "Mensagem ignorada no canal de links: não é um link take:";
+        qCWarning(lcApp) << "Mensagem ignorada no canal de links: não é um link airo:";
 }
 
-bool LinkRelay::isTakeLink(const QUrl &link)
+bool LinkRelay::isAiroLink(const QUrl &link)
 {
-    return link.isValid() && link.scheme().compare(QLatin1String("take"), Qt::CaseInsensitive) == 0;
+    return link.isValid() && link.scheme().compare(QLatin1String("airo"), Qt::CaseInsensitive) == 0;
 }
 
 bool LinkRelay::someoneListens(const QString &serverName)
@@ -118,4 +118,4 @@ bool LinkRelay::someoneListens(const QString &serverName)
     return probe.waitForConnected(SendTimeoutMs);
 }
 
-} // namespace take
+} // namespace airo

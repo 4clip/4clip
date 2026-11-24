@@ -3,7 +3,7 @@
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
 
-namespace take::S3Xml {
+namespace airo::S3Xml {
 
 namespace {
 
@@ -90,4 +90,4 @@ QByteArray completeRequest(const QList<S3Part> &parts)
     return body;
 }
 
-} // namespace take::S3Xml
+} // namespace airo::S3Xml

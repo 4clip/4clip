@@ -7,7 +7,7 @@
 #include <QDateTime>
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 // Leva um arquivo da fila até o provedor: abre ou retoma a sessão, lê cada pedaço fora da
 // thread da interface, envia (o limite de banda vale no fio, no cliente do provedor) e, no fim,
@@ -57,4 +57,4 @@ private:
     quint64 m_generation = 0;
 };
 
-} // namespace take
+} // namespace airo

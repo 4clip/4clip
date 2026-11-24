@@ -5,7 +5,7 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 
 // A fonte da libobs de um input Stream: uma ffmpeg_source de rede (is_local_file=false) com o
 // endereço, as opções e a espera de reconexão do StreamPlayback, e o contador de sinal
@@ -29,4 +29,4 @@ ListenerPortProbe::State startIfListenable(obs_source_t *source);
 void stopIfManual(obs_source_t *source);
 
 } // namespace ObsStreamSource
-} // namespace take
+} // namespace airo

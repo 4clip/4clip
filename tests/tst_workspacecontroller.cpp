@@ -4,7 +4,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 // Divisões da janela principal: automático, limites do arraste e o preset.
 class TestWorkspaceController : public QObject
@@ -132,9 +132,9 @@ private slots:
     {
         Project back;
         QString error;
-        QVERIFY(ProjectSerializer::fromJson(R"({"take": 1})", &back, &error));
+        QVERIFY(ProjectSerializer::fromJson(R"({"airo": 1})", &back, &error));
         QVERIFY(back.layout.topFraction < 0);
-        QVERIFY(ProjectSerializer::fromJson(R"({"take": 1, "layout": {"topFraction": 7}})", &back, &error));
+        QVERIFY(ProjectSerializer::fromJson(R"({"airo": 1, "layout": {"topFraction": 7}})", &back, &error));
         QCOMPARE(back.layout.topFraction, WorkspaceLayout::MaxTopFraction);
     }
 };

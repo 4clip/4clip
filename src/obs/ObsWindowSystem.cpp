@@ -9,7 +9,7 @@
 #include <obs-nix-platform.h>
 #endif
 
-namespace take::ObsWindowSystem {
+namespace airo::ObsWindowSystem {
 
 void chooseQtPlatform()
 {
@@ -50,4 +50,4 @@ gs_init_data displayData(WId nativeView, QSize pixelSize)
     return data;
 }
 
-} // namespace take::ObsWindowSystem
+} // namespace airo::ObsWindowSystem

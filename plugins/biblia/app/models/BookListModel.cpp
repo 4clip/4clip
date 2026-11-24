@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 BookListModel::BookListModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -53,4 +53,4 @@ void BookListModel::setBooks(const QList<Book> &books)
         emit countChanged();
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

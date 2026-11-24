@@ -3,9 +3,9 @@
 #include <QString>
 #include <QtGlobal>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
-// Limites de leitura de um zip. Os padrões valem para pacotes .takeplugin; os testes passam
+// Limites de leitura de um zip. Os padrões valem para pacotes .airoplugin; os testes passam
 // limites menores para exercitar cada recusa sem criar arquivos enormes.
 struct ZipLimits
 {
@@ -32,4 +32,4 @@ struct ZipEntry
     bool isDirectory() const { return name.endsWith(QLatin1Char('/')); }
 };
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

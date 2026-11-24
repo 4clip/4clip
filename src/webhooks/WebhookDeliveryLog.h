@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class WebhookDeliveryModel;
 
@@ -36,4 +36,4 @@ private:
     WebhookDeliveryModel *m_model = nullptr;
 };
 
-} // namespace take
+} // namespace airo

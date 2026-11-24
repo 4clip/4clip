@@ -10,7 +10,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -184,17 +184,17 @@ std::unique_ptr<ObsPerformanceTest::Stage> ObsPerformanceTest::makeStage(const V
 // segue medindo só o render.
 bool ObsPerformanceTest::attachEncoder(Stage &stage, const VideoFormat &format)
 {
-    stage.video = ObsEncoders::createVideo(m_request.encoding, "Take · teste vídeo", stage.scene->video());
-    // Fora do Master do Take de propósito: o teste mede o encoder, não o limiter.
+    stage.video = ObsEncoders::createVideo(m_request.encoding, "Airo · teste vídeo", stage.scene->video());
+    // Fora do Master do Airo de propósito: o teste mede o encoder, não o limiter.
     stage.audio = ObsEncoders::createAudio(m_request.encoding.audioKbps, m_request.encoding.audioMix,
-                                           "Take · teste áudio", nullptr);
+                                           "Airo · teste áudio", nullptr);
     if (!stage.video || !stage.audio)
         return false;
     OBSDataAutoRelease settings = obs_data_create();
     // MOV aceita H.264, HEVC e ProRes (o MP4 não aceita ProRes: o muxer pararia no cabeçalho).
     const QString path = m_files->filePath(QStringLiteral("teste-%1.mov").arg(format.label()));
     obs_data_set_string(settings, "path", path.toUtf8().constData());
-    stage.output = obs_output_create("ffmpeg_muxer", "Take · teste de desempenho", settings, nullptr);
+    stage.output = obs_output_create("ffmpeg_muxer", "Airo · teste de desempenho", settings, nullptr);
     if (!stage.output)
         return false;
     obs_output_set_video_encoder(stage.output, stage.video);
@@ -233,4 +233,4 @@ void ObsPerformanceTest::fail(const QString &reason)
     finish(false);
 }
 
-} // namespace take
+} // namespace airo

@@ -5,7 +5,7 @@
 
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 class ApiState;
 class CloudUploadController;
@@ -15,7 +15,7 @@ class InputSignalWatch;
 class SwitcherController;
 class SwitcherWebhookEvents;
 
-// Todos os eventos de webhook que o Take detecta, num sinal só. Cada área tem a sua peça
+// Todos os eventos de webhook que o Airo detecta, num sinal só. Cada área tem a sua peça
 // (switcher pelo ApiState, saídas, projeto e sistema, nuvem); evento novo entra na peça da área e
 // no catálogo (WebhookEvents).
 class WebhookEventSource : public QObject
@@ -52,4 +52,4 @@ private:
     CloudWebhookEvents *m_cloud = nullptr;
 };
 
-} // namespace take
+} // namespace airo

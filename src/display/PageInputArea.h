@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class BrowserInteractionController;
 
@@ -28,9 +28,9 @@ class PageInputArea : public QQuickItem
     QML_ELEMENT
     Q_MOC_INCLUDE("BrowserInteractionController.h")
 
-    Q_PROPERTY(take::BrowserInteractionController *controller READ controller WRITE setController NOTIFY
+    Q_PROPERTY(airo::BrowserInteractionController *controller READ controller WRITE setController NOTIFY
                    controllerChanged)
-    Q_PROPERTY(take::VideoTarget::Value surface READ surface WRITE setSurface NOTIFY surfaceChanged)
+    Q_PROPERTY(airo::VideoTarget::Value surface READ surface WRITE setSurface NOTIFY surfaceChanged)
     // Largura / altura do quadro desenhado (a miniatura é sempre 16:9; o vídeo nativo segue o
     // formato do projeto).
     Q_PROPERTY(double frameAspect READ frameAspect WRITE setFrameAspect NOTIFY frameAspectChanged)
@@ -76,4 +76,4 @@ private:
     double m_frameAspect = 16.0 / 9.0;
 };
 
-} // namespace take
+} // namespace airo

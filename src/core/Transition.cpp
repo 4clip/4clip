@@ -4,7 +4,7 @@
 #include <array>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -198,4 +198,4 @@ std::optional<TransitionSpec> optionalFromMap(const QVariantMap &map)
 }
 
 } // namespace Transitions
-} // namespace take
+} // namespace airo

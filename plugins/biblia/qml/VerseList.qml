@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Versículos de um capítulo ou de uma passagem (mockup AddBible): número e texto, a faixa
 // escolhida realçada e o versículo atual com o selo `badge` ("NO PREVIEW" no formulário, "ATUAL"

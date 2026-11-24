@@ -8,9 +8,9 @@
 #include <QFile>
 #include <QTest>
 
-using namespace take;
-using namespace take::placar;
-using take::plugincommon::test::FakeHost;
+using namespace airo;
+using namespace airo::placar;
+using airo::plugincommon::test::FakeHost;
 
 namespace {
 
@@ -43,7 +43,7 @@ private slots:
     {
         const PlacarPlugin plugin;
         const plugin::Manifest manifest = plugin.manifest();
-        QCOMPARE(manifest.id, QStringLiteral("app.take.placar"));
+        QCOMPARE(manifest.id, QStringLiteral("io.airo.placar"));
         QCOMPARE(manifest.name, QStringLiteral("Placar"));
         QCOMPARE(manifest.apiVersion, plugin::ApiVersion);
         QVERIFY(manifest.permissions.contains(QStringLiteral("localServer")));

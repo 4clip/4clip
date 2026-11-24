@@ -7,7 +7,7 @@
 #include <QList>
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 struct DriveFolder
 {
@@ -17,8 +17,8 @@ struct DriveFolder
     bool operator==(const DriveFolder &) const = default;
 };
 
-// Pastas do Google Drive para o operador escolher o destino. Com o escopo drive.file o Take só
-// vê as pastas que ele mesmo criou, então a tela oferece criar uma ("Take", por exemplo).
+// Pastas do Google Drive para o operador escolher o destino. Com o escopo drive.file o Airo só
+// vê as pastas que ele mesmo criou, então a tela oferece criar uma ("Airo", por exemplo).
 class DriveFolders : public QObject
 {
     Q_OBJECT
@@ -32,7 +32,7 @@ public:
     DriveFolders(QNetworkAccessManager *network, AccessTokenSource *tokens, const GoogleEndpoints &endpoints,
         QObject *parent = nullptr);
 
-    // Pastas visíveis ao Take, fora da lixeira, em ordem de nome (até PageSize).
+    // Pastas visíveis ao Airo, fora da lixeira, em ordem de nome (até PageSize).
     void list(Listed done);
     // Cria uma pasta na raiz do Drive.
     void create(const QString &name, Created done);
@@ -44,4 +44,4 @@ private:
     QUrl m_api;
 };
 
-} // namespace take
+} // namespace airo

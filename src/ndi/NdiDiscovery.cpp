@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 NdiDiscovery::NdiDiscovery(const ndi::NdiApi &api, Changed changed)
     : m_api(api)
@@ -50,4 +50,4 @@ void NdiDiscovery::poll()
     m_changed(m_last);
 }
 
-} // namespace take
+} // namespace airo

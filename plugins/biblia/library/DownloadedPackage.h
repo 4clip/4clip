@@ -5,7 +5,7 @@
 #include <QByteArray>
 #include <QString>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Pacote de uma versão recebido do servidor e já conferido (sha256 do corpo igual ao
 // X-Content-SHA256, formato válido, id certo). `bytes` são exatamente os recebidos: é o que se
@@ -18,4 +18,4 @@ struct DownloadedPackage
     QString etag;   // valor do ETag sem aspas (vazio se o servidor não mandou)
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

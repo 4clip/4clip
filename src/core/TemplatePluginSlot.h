@@ -9,7 +9,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 // Um input do modelo de preset que um plugin pode ocupar no lugar do substituto feito pelo
 // core (o título "Placar" do modelo esportivo vira o input Placar do plugin). O core só guarda
@@ -18,7 +18,7 @@ namespace take {
 struct TemplatePluginSlot
 {
     InputId placeholder = NoInput; // o input do modelo que sai (mantém id, nome, abas e posição)
-    QString plugin;                // id do manifesto, ex.: "app.take.placar"
+    QString plugin;                // id do manifesto, ex.: "io.airo.placar"
     QString type;                  // tipo de input do plugin, ex.: "scoreboard"
     QString detail;                // linha secundária do cartão, como a do "Adicionar input"
     QVariantMap state;             // vazio: o plugin usa os padrões dele
@@ -35,4 +35,4 @@ using IsActive = std::function<bool(const QString &pluginId)>;
 void apply(Project &project, const QList<TemplatePluginSlot> &pluginSlots, const IsActive &isActive);
 
 } // namespace TemplatePluginSlots
-} // namespace take
+} // namespace airo

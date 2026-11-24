@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace take {
+namespace airo {
 
 class SecretStore;
 
@@ -50,4 +50,4 @@ private:
     bool m_unreadable = false;
 };
 
-} // namespace take
+} // namespace airo

@@ -7,7 +7,7 @@
 
 #include <QFileInfo>
 
-namespace take {
+namespace airo {
 
 CloudUploadController::CloudUploadController(const Dependencies &dependencies, QObject *parent)
     : QObject(parent)
@@ -135,4 +135,4 @@ void CloudUploadController::onFailed(const UploadJob &job)
     emit uploadFailed(job);
 }
 
-} // namespace take
+} // namespace airo

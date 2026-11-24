@@ -2,7 +2,7 @@
 
 #include "Logging.h"
 
-namespace take {
+namespace airo {
 
 void TrainingMode::setActive(bool on)
 {
@@ -26,4 +26,4 @@ bool TrainingMode::refuses()
     return true;
 }
 
-} // namespace take
+} // namespace airo

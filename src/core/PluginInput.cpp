@@ -1,6 +1,6 @@
 #include "PluginInput.h"
 
-namespace take {
+namespace airo {
 namespace PluginInput {
 
 namespace {
@@ -47,4 +47,4 @@ QVariantMap settingsFor(const QString &pluginId, const QString &typeId, const QV
 }
 
 } // namespace PluginInput
-} // namespace take
+} // namespace airo

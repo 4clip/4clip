@@ -8,7 +8,7 @@
 #include <QPainter>
 #include <QStringList>
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -139,4 +139,4 @@ QImage FullScreenPainter::render(const ScoreboardView &view, QSize size)
     return image;
 }
 
-} // namespace take::placar
+} // namespace airo::placar

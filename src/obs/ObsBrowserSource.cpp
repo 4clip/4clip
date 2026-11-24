@@ -5,7 +5,7 @@
 
 #include <QStringList>
 
-namespace take::ObsBrowserSource {
+namespace airo::ObsBrowserSource {
 
 namespace {
 
@@ -91,4 +91,4 @@ QString css(const BrowserSource &page)
     return parts.join(QLatin1Char('\n'));
 }
 
-} // namespace take::ObsBrowserSource
+} // namespace airo::ObsBrowserSource

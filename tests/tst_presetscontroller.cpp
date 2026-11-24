@@ -17,7 +17,7 @@
 
 #include <memory>
 
-using namespace take;
+using namespace airo;
 
 // Presets: salvar, abrir, recentes, abrir ao iniciar. O "App" aqui são três funções.
 class TestPresetsController : public QObject
@@ -32,7 +32,7 @@ private:
     QList<Project> opened;
     QStringList activePlugins; // o que o "registro de plugins" do App diria
 
-    QString path(const QString &name) const { return dir->filePath(name + QStringLiteral(".take")); }
+    QString path(const QString &name) const { return dir->filePath(name + QStringLiteral(".airo")); }
 
     static QByteArray contents(const QString &file)
     {
@@ -227,19 +227,19 @@ private slots:
     // Vaga de plugin do modelo esportivo: com o Placar ativo, o input 4 é o do plugin.
     void newFromTemplateFillsThePluginSlotWhenActive()
     {
-        activePlugins = {QStringLiteral("app.take.placar")};
+        activePlugins = {QStringLiteral("io.airo.placar")};
         presets->newFromTemplate(QStringLiteral("sports"));
         const Input *scoreboard = inputOf(opened.last(), 4);
         QVERIFY(scoreboard);
         QCOMPARE(scoreboard->kind, InputKind::Plugin);
-        QVERIFY(PluginInput::isPlugin(*scoreboard, QStringLiteral("app.take.placar")));
+        QVERIFY(PluginInput::isPlugin(*scoreboard, QStringLiteral("io.airo.placar")));
         QCOMPARE(PluginInput::typeOf(*scoreboard), QStringLiteral("scoreboard"));
         QCOMPARE(scoreboard->name, QStringLiteral("Placar"));
     }
 
     void newFromTemplateKeepsThePlaceholderWhenInactive()
     {
-        activePlugins = {QStringLiteral("app.take.meuhinario")};
+        activePlugins = {QStringLiteral("io.airo.meuhinario")};
         presets->newFromTemplate(QStringLiteral("sports"));
         const Input *scoreboard = inputOf(opened.last(), 4);
         QVERIFY(scoreboard);
@@ -250,7 +250,7 @@ private slots:
     void suggestedPathCleansTheName()
     {
         const QString suggested = presets->suggestedPath(dir->path(), QStringLiteral("Culto: 10/11"));
-        QVERIFY(suggested.endsWith(QStringLiteral("Culto 10 11.take")));
+        QVERIFY(suggested.endsWith(QStringLiteral("Culto 10 11.airo")));
     }
 
     // --- Configurações › Geral: "Abrir último preset ao iniciar" ---
@@ -374,7 +374,7 @@ private slots:
         const QString file = path(QStringLiteral("antigo"));
         QFile writer(file);
         QVERIFY(writer.open(QIODevice::WriteOnly));
-        writer.write(R"({"take": 1, "name": "Antigo",
+        writer.write(R"({"airo": 1, "name": "Antigo",
             "streaming": {"destinations": [{"id": "d1", "service": "youtube"}]}})");
         writer.close();
         QVERIFY(presets->saveAs(path(QStringLiteral("vazio")), QStringLiteral("Vazio"), {}, {}));
@@ -392,7 +392,7 @@ private slots:
         const QString file = path(QStringLiteral("domingo"));
         QVERIFY(presets->saveAs(file, QStringLiteral("Domingo"), {}));
         QSignalSpy failed(presets.get(), &PresetsController::failed);
-        const QString nowhere = dir->filePath(QStringLiteral("domingo.take/dentro/Outro.take"));
+        const QString nowhere = dir->filePath(QStringLiteral("domingo.airo/dentro/Outro.airo"));
         QVERIFY(!presets->saveAs(nowhere, QStringLiteral("Outro"), {}, {QStringLiteral("outputs")}));
         QCOMPARE(failed.count(), 1);
         QCOMPARE(presets->parts(), PresetParts{}.names());

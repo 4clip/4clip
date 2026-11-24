@@ -1,6 +1,6 @@
 #include "SyncSchedule.h"
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 SyncSchedule::SyncSchedule(std::chrono::milliseconds interval, std::function<void()> tick, QObject *parent)
     : QObject(parent)
@@ -14,4 +14,4 @@ SyncSchedule::SyncSchedule(std::chrono::milliseconds interval, std::function<voi
     m_timer.start();
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

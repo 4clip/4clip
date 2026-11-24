@@ -6,7 +6,7 @@
 #include <QImageReader>
 #include <QPainter>
 
-namespace take {
+namespace airo {
 namespace SimulatedDraftFrame {
 
 namespace {
@@ -164,4 +164,4 @@ QImage render(const Input &draft, QSize size)
 }
 
 } // namespace SimulatedDraftFrame
-} // namespace take
+} // namespace airo

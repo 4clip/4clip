@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // "EXIBIÇÃO" do mockup AddBible: modelo, lugar da referência e as três chaves. Lê `style` (o
 // DisplayStyle do plugin em mapa: model, reference, split, oneVerse, showVersion) e devolve uma

@@ -13,7 +13,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class InputSecrets;
@@ -132,4 +132,4 @@ private:
     QString m_lastError;
 };
 
-} // namespace take
+} // namespace airo

@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 double StreamSettings::totalMegabits() const
 {
@@ -65,4 +65,4 @@ StreamSettings StreamSettings::fromMap(const QVariantMap &map)
     return settings;
 }
 
-} // namespace take
+} // namespace airo

@@ -16,7 +16,7 @@
 #include <QSaveFile>
 #include <QStandardPaths>
 
-namespace take {
+namespace airo {
 namespace PresetFiles {
 
 namespace {
@@ -43,8 +43,8 @@ QString folderOf(const QString &path)
     return QFileInfo(path).absolutePath();
 }
 
-// Como o caminho vai para o .take: relativo só para as mídias empacotadas (pasta
-// "… - mídias" ao lado do .take), que viajam junto com ele; o resto, absoluto, para o .take
+// Como o caminho vai para o .airo: relativo só para as mídias empacotadas (pasta
+// "… - mídias" ao lado do .airo), que viajam junto com ele; o resto, absoluto, para o .airo
 // continuar valendo se for copiado sozinho para outra pasta deste computador.
 QString storedPath(const QString &file, const QString &folder)
 {
@@ -137,8 +137,8 @@ bool relocate(const QString &path, const QList<Relocation> &relocations, QString
     if (!readAll(path, &bytes, error))
         return false;
     QJsonObject root = QJsonDocument::fromJson(bytes).object();
-    if (!root.contains(QStringLiteral("take"))) {
-        *error = Text::tr("Este arquivo não é um preset do Take.");
+    if (!root.contains(QStringLiteral("airo"))) {
+        *error = Text::tr("Este arquivo não é um preset do Airo.");
         return false;
     }
     if (!relocateInputs(root, folderOf(path), relocations))
@@ -166,7 +166,7 @@ std::optional<PresetSummary> summarize(const QString &path)
 
 QString defaultFolder()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + QStringLiteral("/Take");
+    return QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + QStringLiteral("/Airo");
 }
 
 QString suggestedPath(const QString &folder, const QString &name)
@@ -175,4 +175,4 @@ QString suggestedPath(const QString &folder, const QString &name)
 }
 
 } // namespace PresetFiles
-} // namespace take
+} // namespace airo

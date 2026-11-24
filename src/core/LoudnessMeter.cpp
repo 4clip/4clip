@@ -5,7 +5,7 @@
 #include <limits>
 #include <numbers>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -123,4 +123,4 @@ double LoudnessMeter::loudnessOfLast(std::size_t blocks) const
     return power > 0 ? LoudnessOffset + 10.0 * std::log10(power) : -std::numeric_limits<double>::infinity();
 }
 
-} // namespace take
+} // namespace airo

@@ -8,7 +8,7 @@
 #include "SwitcherController.h"
 
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -247,4 +247,4 @@ QString RundownController::newBlockName() const
     return tr("Bloco %1").arg(m_rundown.blocks.size() + 1);
 }
 
-} // namespace take
+} // namespace airo

@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -96,4 +96,4 @@ MultiCorderSettings MultiCorderSettings::fromMap(const QVariantMap &map)
     return settings;
 }
 
-} // namespace take
+} // namespace airo

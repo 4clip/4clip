@@ -5,7 +5,7 @@
 
 #include <QVersionNumber>
 
-namespace take {
+namespace airo {
 
 using namespace plugin::packages;
 
@@ -15,9 +15,9 @@ QString PackagePreview::refusal(const PluginPackage &package, const Context &con
         return package.errorString();
     const PackageManifest &manifest = package.manifest();
     if (context.builtinWithSameId)
-        return tr("O Take já tem um plugin com o id %1.").arg(manifest.id);
+        return tr("O Airo já tem um plugin com o id %1.").arg(manifest.id);
     if (!manifest.supportsApi(plugin::ApiVersion))
-        return tr("%1 %2 não funciona nesta versão do Take.").arg(manifest.name, manifest.version);
+        return tr("%1 %2 não funciona nesta versão do Airo.").arg(manifest.name, manifest.version);
     if (context.installedVersion == manifest.version)
         return tr("A versão %1 de %2 já está instalada.").arg(manifest.version, manifest.name);
     return signatureRefusal(package, context);
@@ -83,4 +83,4 @@ QString PackagePreview::signatureName(const SignatureStatus &status)
     return QStringLiteral("unsigned");
 }
 
-} // namespace take
+} // namespace airo

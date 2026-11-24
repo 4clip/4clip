@@ -6,7 +6,7 @@
 #include <QStringList>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 // Vagas de plugin dos modelos de preset: o substituto do core vira o input do plugin só com o
 // plugin ativo, mantendo id, nome, abas e a posição na grade.
@@ -15,7 +15,7 @@ class TestTemplatePluginSlots : public QObject
     Q_OBJECT
 
 private:
-    static inline const QString Placar = QStringLiteral("app.take.placar");
+    static inline const QString Placar = QStringLiteral("io.airo.placar");
     static constexpr InputId ScoreboardInput = 4;
 
     static TemplatePluginSlots::IsActive activeOnly(const QStringList &plugins)
@@ -79,7 +79,7 @@ private slots:
     void inactivePluginChangesNothing()
     {
         const Project original = ProjectTemplates::create(QStringLiteral("sports"));
-        for (const auto &isActive : {activeOnly({}), activeOnly({QStringLiteral("app.take.meuhinario")}),
+        for (const auto &isActive : {activeOnly({}), activeOnly({QStringLiteral("io.airo.meuhinario")}),
                                      TemplatePluginSlots::IsActive()}) {
             const Project project = sportsWith(isActive);
             const Input &scoreboard = project.inputs.at(indexOf(project, ScoreboardInput));

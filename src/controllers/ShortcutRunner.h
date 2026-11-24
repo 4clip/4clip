@@ -4,7 +4,7 @@
 
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class MediaController;
@@ -61,4 +61,4 @@ private:
     Parts m_parts;
 };
 
-} // namespace take
+} // namespace airo

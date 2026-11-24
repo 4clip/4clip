@@ -11,7 +11,7 @@
 #include <memory>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 class ObsProgramEncoders;
 
@@ -103,4 +103,4 @@ private:
     ObsAudioIsoSet m_audioFiles;                  // os WAV dos inputs só de áudio
 };
 
-} // namespace take
+} // namespace airo

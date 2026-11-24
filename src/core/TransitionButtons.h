@@ -8,7 +8,7 @@
 #include <array>
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Os botões de transição do painel, como no vMix (Transition 1–4). Gravados no preset.
 inline constexpr int TransitionButtonCount = 4;
@@ -38,4 +38,4 @@ QVariantList toList(const TransitionButtons &buttons);
 TransitionButtons fromList(const QVariantList &list);
 
 } // namespace TransitionButtonList
-} // namespace take
+} // namespace airo

@@ -11,11 +11,11 @@
 
 class QNetworkAccessManager;
 
-namespace take::store {
+namespace airo::store {
 
 class StoreReply;
 
-// Baixa um .takeplugin para um arquivo temporário conferindo, enquanto chega, o tamanho
+// Baixa um .airoplugin para um arquivo temporário conferindo, enquanto chega, o tamanho
 // declarado pela loja (nunca mais que isso) e o sha256. Só entrega o arquivo se os dois
 // conferem; em qualquer falha o arquivo é apagado. A assinatura é conferida na instalação.
 class PackageDownload : public QObject
@@ -53,4 +53,4 @@ private:
     StoreReply *m_reply = nullptr;
 };
 
-} // namespace take::store
+} // namespace airo::store

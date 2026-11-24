@@ -13,8 +13,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // MultiCorder (ISO), casos de borda das regras: inputs com o mesmo nome, input marcado que
 // muda ou some, outro preset aberto, falha do motor no REC, avisos da lista e o contrato do

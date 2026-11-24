@@ -3,7 +3,7 @@
 
 #include <QMetaObject>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -21,4 +21,4 @@ void ObsEngine::requestInputFrame(InputId input)
         this, [this, input, frame] { emit inputFrameReady(input, frame); }, Qt::QueuedConnection);
 }
 
-} // namespace take
+} // namespace airo

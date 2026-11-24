@@ -2,7 +2,7 @@
 
 #include "Match.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -35,4 +35,4 @@ ScoreboardView ScoreboardView::of(const Match &match, qint64 nowMs)
     return view;
 }
 
-} // namespace take::placar
+} // namespace airo::placar

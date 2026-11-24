@@ -12,11 +12,11 @@
 #include <QObject>
 #include <QVariantMap>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::biblia {
+namespace airo::biblia {
 
 class BibleStore;
 class LoadedVersions;
@@ -31,9 +31,9 @@ class ReadingHub : public QObject
     Q_OBJECT
     // Muda a cada alteração: o QML relê inputView/current quando ela muda.
     Q_PROPERTY(int revision READ revision NOTIFY changed)
-    Q_PROPERTY(take::biblia::PassageQueueModel *queue READ queue CONSTANT)
+    Q_PROPERTY(airo::biblia::PassageQueueModel *queue READ queue CONSTANT)
     // Versículos da passagem da leitura, todos na faixa, com o atual marcado (aba do input).
-    Q_PROPERTY(take::biblia::VerseListModel *verses READ verses CONSTANT)
+    Q_PROPERTY(airo::biblia::VerseListModel *verses READ verses CONSTANT)
     // Há input Bíblia no preset (sem ele, apresentar e pôr na fila são recusados).
     Q_PROPERTY(bool hasInputs READ hasInputs NOTIFY changed)
     // {reference, abbreviation, visible, screen, screens, available} da passagem atual, nas telas
@@ -112,4 +112,4 @@ private:
     bool m_windowOpen = false;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

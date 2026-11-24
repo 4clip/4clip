@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 SwitcherController::SwitcherController(Engine *engine, const InputModel *inputs, TransitionsController *transitions,
                                        QObject *parent)
@@ -343,4 +343,4 @@ void SwitcherController::refreshQuickPlayTransition()
     emit quickPlayTransitionChanged();
 }
 
-} // namespace take
+} // namespace airo

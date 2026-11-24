@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take::PluginEventRules {
+namespace airo::PluginEventRules {
 
 namespace {
 
@@ -76,4 +76,4 @@ std::optional<QJsonObject> toJson(const QVariantMap &data)
     return QJsonObject::fromVariantMap(data);
 }
 
-} // namespace take::PluginEventRules
+} // namespace airo::PluginEventRules

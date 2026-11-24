@@ -3,7 +3,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Uma fonte NDI achada na rede (Engine::ndiSourcesChanged). Fica fora do Engine.h para quem só
 // procura fontes (src/ndi, NdiFinder) não depender do motor inteiro; o Engine.h inclui este
@@ -18,4 +18,4 @@ struct NdiSourceInfo
 
 using NdiSourceList = QList<NdiSourceInfo>;
 
-} // namespace take
+} // namespace airo

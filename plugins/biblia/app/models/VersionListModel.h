@@ -5,7 +5,7 @@
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Versões da Bíblia do servidor e as baixadas (VersionsPanel): nome, sigla, revisão, "parcial",
 // estado do download, tamanho em disco e o erro do último download.
@@ -62,4 +62,4 @@ private:
     QList<Row> m_rows;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

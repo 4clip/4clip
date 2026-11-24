@@ -1,6 +1,6 @@
 #pragma once
 
-namespace take {
+namespace airo {
 
 class AudioModel;
 class AudioRouting;
@@ -49,4 +49,4 @@ struct ApiTargets
     BrowserController *browser = nullptr;
 };
 
-} // namespace take
+} // namespace airo

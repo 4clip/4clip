@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class UploadQueue;
 
@@ -62,4 +62,4 @@ private:
     QList<UploadJob> m_jobs; // cópia do que a lista mostra, para saber o que mudou
 };
 
-} // namespace take
+} // namespace airo

@@ -1,6 +1,6 @@
 #include "SearchText.h"
 
-namespace take::plugincommon::SearchText {
+namespace airo::plugincommon::SearchText {
 
 QString normalize(const QString &text)
 {
@@ -15,4 +15,4 @@ QString normalize(const QString &text)
     return plain.simplified();
 }
 
-} // namespace take::plugincommon::SearchText
+} // namespace airo::plugincommon::SearchText

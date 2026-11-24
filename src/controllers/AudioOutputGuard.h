@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QTimer>
 
-namespace take {
+namespace airo {
 
 class Engine;
 
@@ -58,4 +58,4 @@ private:
     QTimer m_timer;
 };
 
-} // namespace take
+} // namespace airo

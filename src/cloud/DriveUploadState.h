@@ -4,7 +4,7 @@
 #include <QString>
 #include <QUrl>
 
-namespace take {
+namespace airo {
 
 // Estado de retomada de um envio resumable do Drive, guardado na fila como JSON: a URL da
 // sessão (vale cerca de uma semana no Google; não dá acesso à conta, só a este envio), o
@@ -22,4 +22,4 @@ struct DriveUploadState
     static DriveUploadState fromJson(const QJsonObject &json);
 };
 
-} // namespace take
+} // namespace airo

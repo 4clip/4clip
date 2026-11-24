@@ -6,12 +6,12 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 class PresentationHub;
 
 // As ações do Meu Hinário que pedem parâmetros (Actions::Stanza, Open, QueueAdd, QueueRemove,
-// QueueMove), vindas da API do Take por TakePlugin::runActionWith. Só traduzem os parâmetros
+// QueueMove), vindas da API do Airo por AiroPlugin::runActionWith. Só traduzem os parâmetros
 // (texto) para o que o hub e o cache já fazem: ir à estrofe N, apresentar um hino, pôr na fila,
 // tirar da fila (o hino atual não sai), mudar a ordem da fila.
 //
@@ -44,4 +44,4 @@ private:
     const LibraryStore *m_store = nullptr;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

@@ -9,7 +9,7 @@
 
 #include <algorithm>
 
-namespace take::ObsSourceRelease {
+namespace airo::ObsSourceRelease {
 
 namespace {
 
@@ -66,4 +66,4 @@ void waitUntilReleased(const std::vector<OBSWeakSourceAutoRelease> &watched)
         qCWarning(lcEngine) << "Fonte antiga (stream ou câmera) ainda presa ao abrir a nova";
 }
 
-} // namespace take::ObsSourceRelease
+} // namespace airo::ObsSourceRelease

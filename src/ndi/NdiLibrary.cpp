@@ -5,7 +5,7 @@
 #include <functional>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -97,4 +97,4 @@ void NdiLibrary::resolveAll()
     }
 }
 
-} // namespace take
+} // namespace airo

@@ -1,6 +1,6 @@
 #include "PresetParts.h"
 
-namespace take {
+namespace airo {
 
 QStringList PresetParts::names() const
 {
@@ -23,4 +23,4 @@ PresetParts PresetParts::fromNames(const QStringList &names)
     return parts;
 }
 
-} // namespace take
+} // namespace airo

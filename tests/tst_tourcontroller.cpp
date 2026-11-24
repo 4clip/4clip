@@ -3,8 +3,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::TourFixture;
+using namespace airo;
+using airo::test::TourFixture;
 
 // Tour do primeiro evento: cada passo de ação avança com a ação certa (e só com ela), voltar não
 // desfaz, ação feita antes pula o passo, e o modo treino entra e sai devolvendo o preset de antes.
@@ -251,7 +251,7 @@ private slots:
         QCOMPARE(stored.name, QStringLiteral("Domingo"));
     }
 
-    // Com salvamento automático (o padrão), o preset de antes é salvo ao começar: fechar o Take
+    // Com salvamento automático (o padrão), o preset de antes é salvo ao começar: fechar o Airo
     // no meio do tour não perde a alteração feita antes dele.
     void startSavesThePreviousPresetFirst()
     {

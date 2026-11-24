@@ -3,8 +3,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::TourFixture;
+using namespace airo;
+using airo::test::TourFixture;
 
 // Tour do primeiro evento sem deixar o operador preso: o diálogo "Adicionar input" abre no tipo
 // do passo (e, no do título, sem mandar o título ao preview), e "Fazer por mim" faz a ação do

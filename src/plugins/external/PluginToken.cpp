@@ -6,7 +6,7 @@
 
 #include <array>
 
-namespace take::PluginToken {
+namespace airo::PluginToken {
 
 QByteArray generate()
 {
@@ -26,4 +26,4 @@ bool matches(const QByteArray &expected, const QByteArray &received)
     return difference == 0;
 }
 
-} // namespace take::PluginToken
+} // namespace airo::PluginToken

@@ -5,7 +5,7 @@
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Números da barra superior (FPS, tempo de render, CPU, GPU), vindos do motor.
 class PerformanceStats : public QObject
@@ -37,4 +37,4 @@ private:
     double m_gpu = 0.0;
 };
 
-} // namespace take
+} // namespace airo

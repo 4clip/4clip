@@ -8,7 +8,7 @@
 
 #include <memory>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -98,4 +98,4 @@ void WebhookSender::send(const WebhookRequest &request, Done done)
     });
 }
 
-} // namespace take
+} // namespace airo

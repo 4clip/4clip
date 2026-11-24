@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -71,4 +71,4 @@ QVariantMap BrowserSource::engineSettings(QVariantMap settings)
     return settings;
 }
 
-} // namespace take
+} // namespace airo

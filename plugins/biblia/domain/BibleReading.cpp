@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 namespace {
 
@@ -130,4 +130,4 @@ void BibleReading::moveTo(const BibleScreen &screen)
     m_part = screen.part;
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

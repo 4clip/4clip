@@ -3,7 +3,7 @@
 #include <QObject>
 #include <QTimer>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Batida do relógio do jogo: um QTimer de 250 ms que só roda com o relógio correndo (parado, não
 // acorda o processo). Quem recebe `ticked` decide se o segundo mostrado virou (MatchHub::tick).
@@ -27,4 +27,4 @@ private:
     QTimer m_timer;
 };
 
-} // namespace take::placar
+} // namespace airo::placar

@@ -6,7 +6,7 @@
 #include <QString>
 
 // Respostas de exemplo no formato da API do Meu Hinário, para os testes.
-namespace take::meuhinario::samples {
+namespace airo::meuhinario::samples {
 
 inline QJsonObject hymnJson(int id, int number, int hymnalId, const QString &name,
     const QString &updatedAt = QStringLiteral("2026-01-10T12:00:00.000000Z"))
@@ -76,4 +76,4 @@ inline QByteArray pngBytes()
     return QByteArray("\x89PNG\r\n\x1a\n", 8) + QByteArray(16, 'x');
 }
 
-} // namespace take::meuhinario::samples
+} // namespace airo::meuhinario::samples

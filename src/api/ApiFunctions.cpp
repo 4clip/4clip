@@ -16,7 +16,7 @@
 #include "ReplayController.h"
 #include "SwitcherController.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -161,7 +161,7 @@ void ApiFunctions::addMediaFunctions()
 }
 
 // Nomes do vMix para o MultiCorder; o vMix não tem "salvar replay" num passo só (marca entrada
-// e saída e exporta), então SaveReplay é do Take.
+// e saída e exporta), então SaveReplay é do Airo.
 void ApiFunctions::addCaptureFunctions()
 {
     if (MultiCorderController *multiCorder = m_targets.multiCorder) {
@@ -376,4 +376,4 @@ ApiResult ApiFunctions::busy()
     return ApiResult::failure(tr("Aguarde: uma transição está em andamento."));
 }
 
-} // namespace take
+} // namespace airo

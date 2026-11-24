@@ -2,7 +2,7 @@
 
 #include "StreamingController.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -120,4 +120,4 @@ QString StreamConnectionTest::message(const RtmpProbe::Result &result) const
     return {};
 }
 
-} // namespace take
+} // namespace airo

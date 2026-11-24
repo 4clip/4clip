@@ -6,9 +6,9 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeCloudClock;
-using take::test::FakeGoogleServer;
+using namespace airo;
+using airo::test::FakeCloudClock;
+using airo::test::FakeGoogleServer;
 
 namespace {
 
@@ -30,7 +30,7 @@ struct DriveRig
     std::unique_ptr<CloudSettingsController> setup;
     std::unique_ptr<CloudUploadController> controller;
     QList<QUrl> browserOpened;
-    QString folderId = server.addFolder(QStringLiteral("Take"));
+    QString folderId = server.addFolder(QStringLiteral("Airo"));
 
     QString queueFile() const { return dir.filePath(QStringLiteral("fila.json")); }
 
@@ -71,7 +71,7 @@ struct DriveRig
         CloudSettings cloud;
         cloud.enabled = true;
         cloud.destinationId = QStringLiteral("drive");
-        cloud.drive = {folderId, QStringLiteral("Take")};
+        cloud.drive = {folderId, QStringLiteral("Airo")};
         setup->setSettings(cloud);
     }
 
@@ -94,7 +94,7 @@ struct DriveRig
 
 // Google Drive contra um Google falso em 127.0.0.1: OAuth com PKCE de ponta a ponta, refresh
 // token só no cofre, renovação do access token, envio resumable com queda e retomada, sessão
-// expirada, md5 conferido, pastas, desconectar e o Take sem client ID.
+// expirada, md5 conferido, pastas, desconectar e o Airo sem client ID.
 class TestDriveUpload : public QObject
 {
     Q_OBJECT
@@ -182,7 +182,7 @@ private slots:
         const UploadJob job = rig->onlyJob();
         QCOMPARE(uploaded.size(), 1);
         QCOMPARE(job.location.provider, QStringLiteral("drive"));
-        QCOMPARE(job.location.container, QStringLiteral("Take"));
+        QCOMPARE(job.location.container, QStringLiteral("Airo"));
         QVERIFY(job.location.link.startsWith(u"https://drive.example/file/d/arquivo-"));
         QVERIFY(rig->server.sessions.isEmpty());
     }
@@ -280,7 +280,7 @@ private slots:
 
         QVERIFY(failed.wait(NetworkWaitMs));
         QCOMPARE(rig->onlyJob().state, UploadJob::State::Failed);
-        QCOMPARE(rig->onlyJob().error.text(), QStringLiteral("O Google não aceita mais o acesso do Take. Conecte a conta de novo."));
+        QCOMPARE(rig->onlyJob().error.text(), QStringLiteral("O Google não aceita mais o acesso do Airo. Conecte a conta de novo."));
         QCOMPARE(rig->server.requestsTo(QStringLiteral("/upload/")).size(), 0);
         QVERIFY(!rig->account()->connected());
         QVERIFY(rig->secrets.read(DriveAuth::refreshTokenKey()).isEmpty());
@@ -362,7 +362,7 @@ private slots:
     {
         rig->createController(GoogleAppCredentials {});
         QVERIFY(!rig->account()->available());
-        QCOMPARE(rig->account()->unavailableReason(), QStringLiteral("Falta configurar o client ID do Google nesta versão do Take."));
+        QCOMPARE(rig->account()->unavailableReason(), QStringLiteral("Falta configurar o client ID do Google nesta versão do Airo."));
 
         QSignalSpy failed(rig->account(), &GoogleAccountController::failed);
         rig->account()->connectAccount();
@@ -379,11 +379,11 @@ private slots:
 
     void theEnvironmentClientIdWinsOverTheBuild()
     {
-        qputenv("TAKE_GOOGLE_CLIENT_ID", "do-ambiente.apps.googleusercontent.com");
-        qputenv("TAKE_GOOGLE_CLIENT_SECRET", "segredo-do-ambiente");
+        qputenv("AIRO_GOOGLE_CLIENT_ID", "do-ambiente.apps.googleusercontent.com");
+        qputenv("AIRO_GOOGLE_CLIENT_SECRET", "segredo-do-ambiente");
         const GoogleAppCredentials app = GoogleAppCredentials::fromBuild();
-        qunsetenv("TAKE_GOOGLE_CLIENT_ID");
-        qunsetenv("TAKE_GOOGLE_CLIENT_SECRET");
+        qunsetenv("AIRO_GOOGLE_CLIENT_ID");
+        qunsetenv("AIRO_GOOGLE_CLIENT_SECRET");
         QCOMPARE(app.clientId, QStringLiteral("do-ambiente.apps.googleusercontent.com"));
         QCOMPARE(app.clientSecret, QStringLiteral("segredo-do-ambiente"));
         QVERIFY(app.problem().isEmpty());
@@ -394,7 +394,7 @@ private slots:
         rig->enableDrive();
         rig->createController();
         QCOMPARE(rig->setup->settings().drive.folderId, rig->folderId);
-        QCOMPARE(rig->setup->settings().drive.folderName, QStringLiteral("Take"));
+        QCOMPARE(rig->setup->settings().drive.folderName, QStringLiteral("Airo"));
         QCOMPARE(rig->setup->settings().destinationId, QStringLiteral("drive"));
     }
 };

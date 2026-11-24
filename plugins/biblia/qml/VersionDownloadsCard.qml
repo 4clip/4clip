@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Versões da Bíblia do Meu Hinário (sem conta) e as baixadas: nome, sigla, revisão, selo
 // "parcial", estado e o botão do momento. Atualizar uma versão baixada fica desligado enquanto
@@ -19,7 +19,7 @@ ColumnLayout {
     Text {
         Layout.fillWidth: true
         visible: root.versions.versions.count === 0 && root.versions.catalogOffline
-        text: qsTr("Sem internet: a lista de versões aparece quando o Take se conectar.")
+        text: qsTr("Sem internet: a lista de versões aparece quando o Airo se conectar.")
         color: Theme.warningText
         font.family: Theme.sans
         font.pixelSize: 12

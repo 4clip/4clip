@@ -6,7 +6,7 @@
 
 #include <unordered_set>
 
-namespace take {
+namespace airo {
 
 std::vector<ObsStreamSignals::Change> ObsStreamSignals::poll(const std::vector<std::pair<int, obs_source_t *>> &sources,
                                                              qint64 nowMs)
@@ -47,4 +47,4 @@ bool ObsStreamSignals::blockedByPort(Watched &watched, qint64 nowMs)
     return false;
 }
 
-} // namespace take
+} // namespace airo

@@ -8,7 +8,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -58,7 +58,7 @@ bool ObsRecorder::start(const RecordingTarget &target, QString *error)
         return false;
 
     if (!m_output) {
-        m_output = obs_output_create("ffmpeg_muxer", "Take · gravação", nullptr, nullptr);
+        m_output = obs_output_create("ffmpeg_muxer", "Airo · gravação", nullptr, nullptr);
         if (!m_output) {
             *error = Text::tr("A saída de gravação (ffmpeg_muxer) não está disponível.");
             return false;
@@ -164,4 +164,4 @@ bool ObsRecorder::prepareEncoders(const RecordingTarget &target, QString *error)
     return true;
 }
 
-} // namespace take
+} // namespace airo

@@ -10,11 +10,11 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
-constexpr const char *CancelledProperty = "takeCancelled";
+constexpr const char *CancelledProperty = "airoCancelled";
 constexpr int Unauthorized = 401;
 
 QNetworkRequest networkRequest(const DriveCall &call, const QString &token)
@@ -159,4 +159,4 @@ void DriveClient::answerLater(Done done, DriveResponse response)
         Qt::QueuedConnection);
 }
 
-} // namespace take
+} // namespace airo

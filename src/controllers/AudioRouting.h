@@ -8,7 +8,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class AudioModel;
 class AudioSettingsController;
@@ -61,4 +61,4 @@ private:
     QVariantList m_usage;
 };
 
-} // namespace take
+} // namespace airo

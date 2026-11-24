@@ -4,7 +4,7 @@
 
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 // Enquadramento (Ajustar, Preencher, Esticar, Tamanho original) e resolução da câmera guardados
 // nas settings do input: padrões de preset antigo, ids desconhecidos e o que recria a fonte.

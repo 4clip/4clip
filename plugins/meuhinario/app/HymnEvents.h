@@ -6,13 +6,13 @@
 #include <QHash>
 #include <QString>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
-// O evento hymn.changed (webhooks e API do Take): a declaração dele no manifesto e a
+// O evento hymn.changed (webhooks e API do Airo): a declaração dele no manifesto e a
 // publicação quando uma apresentação troca de hino ou de estrofe. Andar telas dentro da mesma
 // estrofe, parar, mostrar de novo ou redesenhar não é troca. O que já estava ao abrir o preset
 // também não: remember() anota a posição sem publicar.
@@ -53,4 +53,4 @@ private:
     QHash<QString, Mark> m_marks;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

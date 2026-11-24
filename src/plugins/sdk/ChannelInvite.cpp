@@ -4,7 +4,7 @@
 
 #include <QFile>
 
-namespace take::plugin::sdk {
+namespace airo::plugin::sdk {
 
 std::optional<ChannelInvite> ChannelInvite::read(FILE *input)
 {
@@ -18,4 +18,4 @@ std::optional<ChannelInvite> ChannelInvite::read(FILE *input)
     return ChannelInvite{QString::fromUtf8(serverName), token};
 }
 
-} // namespace take::plugin::sdk
+} // namespace airo::plugin::sdk

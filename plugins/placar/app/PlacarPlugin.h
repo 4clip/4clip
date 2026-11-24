@@ -1,26 +1,26 @@
 #pragma once
 
-#include "TakePlugin.h"
+#include "AiroPlugin.h"
 
 #include <QObject>
 #include <QPointer>
 
 #include <memory>
 
-namespace take::placar {
+namespace airo::placar {
 
 class MatchHub;
 class OnAirWatch;
 class ScoreboardController;
 class ScoreboardDraftPreview;
 
-// Plugin Placar (vem com o Take, ativo na primeira vez): input com times, pontos, períodos e
+// Plugin Placar (vem com o Airo, ativo na primeira vez): input com times, pontos, períodos e
 // cronômetro, para jogos e campeonatos. Todos os inputs Placar do preset mostram o mesmo jogo
 // (MatchHub). Desenho em docs/plugins/PLACAR.md.
-class PlacarPlugin final : public plugin::TakePlugin
+class PlacarPlugin final : public plugin::AiroPlugin
 {
 public:
-    static inline const QString Id = QStringLiteral("app.take.placar");
+    static inline const QString Id = QStringLiteral("io.airo.placar");
     static inline const QString ScoreboardType = QStringLiteral("scoreboard");
 
     PlacarPlugin();
@@ -50,4 +50,4 @@ private:
     QPointer<ScoreboardController> m_controller;
 };
 
-} // namespace take::placar
+} // namespace airo::placar

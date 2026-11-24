@@ -1,6 +1,6 @@
 #include "RundownProblem.h"
 
-namespace take {
+namespace airo {
 
 bool RundownProblem::show(const QString &label, const QString &inputName)
 {
@@ -28,4 +28,4 @@ QString RundownProblem::text() const
         .arg(m_refused->label, m_refused->inputName);
 }
 
-} // namespace take
+} // namespace airo

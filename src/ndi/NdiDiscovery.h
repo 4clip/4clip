@@ -8,7 +8,7 @@
 #include <functional>
 #include <memory>
 
-namespace take {
+namespace airo {
 
 class NdiFinder;
 
@@ -43,4 +43,4 @@ private:
     QTimer m_timer;
 };
 
-} // namespace take
+} // namespace airo

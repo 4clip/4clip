@@ -2,7 +2,7 @@
 
 #include <QFileInfo>
 
-namespace take {
+namespace airo {
 
 ObsVideoDurations::Probe ObsVideoDurations::probe(const QString &path)
 {
@@ -61,7 +61,7 @@ ObsVideoDurations::Entry &ObsVideoDurations::entry(const QString &path, const St
     obs_data_set_bool(settings, "is_local_file", true);
     obs_data_set_string(settings, "local_file", path.toUtf8().constData());
     obs_data_set_bool(settings, "looping", false);
-    found.media = obs_source_create_private("ffmpeg_source", "Take · duração do stinger", settings);
+    found.media = obs_source_create_private("ffmpeg_source", "Airo · duração do stinger", settings);
     found.opening.start();
     if (!found.media)
         found.state = ObsStinger::State::Failed;
@@ -83,4 +83,4 @@ void ObsVideoDurations::poll(Entry &entry)
     entry.media = nullptr;
 }
 
-} // namespace take
+} // namespace airo

@@ -4,7 +4,7 @@
 
 #include <QFileInfo>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -123,4 +123,4 @@ void ObsEngine::finishTransition()
     emit transitionFinished();
 }
 
-} // namespace take
+} // namespace airo

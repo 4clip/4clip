@@ -1,6 +1,6 @@
 #include "PackageManifest.h"
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 Manifest PackageManifest::toPluginManifest() const
 {
@@ -16,4 +16,4 @@ Manifest PackageManifest::toPluginManifest() const
     return manifest;
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

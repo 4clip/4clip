@@ -5,10 +5,10 @@
 
 #include <memory>
 
-namespace take {
+namespace airo {
 
 // Procura fontes NDI na rede (RAII de NDIlib_find_create_v2 / NDIlib_find_destroy). Mostra também
-// as fontes deste computador (as saídas NDI do próprio Take aparecem: quem decide o que fazer
+// as fontes deste computador (as saídas NDI do próprio Airo aparecem: quem decide o que fazer
 // com elas é a interface). Sem grupos e sem IPs extras nesta etapa.
 class NdiFinder
 {
@@ -30,4 +30,4 @@ private:
     ndi::FindInstance m_instance = nullptr;
 };
 
-} // namespace take
+} // namespace airo

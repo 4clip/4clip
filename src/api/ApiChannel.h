@@ -9,7 +9,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class ApiClientModel;
 
@@ -93,4 +93,4 @@ private:
     QString m_host;
 };
 
-} // namespace take
+} // namespace airo

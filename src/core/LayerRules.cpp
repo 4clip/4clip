@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 namespace LayerRules {
 
 namespace {
@@ -94,4 +94,4 @@ QString validate(const Input &input, const QList<Input> &all)
 }
 
 } // namespace LayerRules
-} // namespace take
+} // namespace airo

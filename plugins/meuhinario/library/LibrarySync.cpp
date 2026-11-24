@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 LibrarySync::LibrarySync(MeuHinarioClient *client, LibraryStore *store, QObject *parent)
     : QObject(parent)
@@ -195,4 +195,4 @@ void LibrarySync::refreshHymn(const Hymn &hymn)
     });
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

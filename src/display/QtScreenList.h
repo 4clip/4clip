@@ -7,11 +7,11 @@
 class QScreen;
 class QWindow;
 
-namespace take {
+namespace airo {
 
 // Os monitores que o Qt conhece (QGuiApplication::screens), avisando quando mudam.
 //
-// `primary` é o monitor da janela principal do Take (onde está o operador), não o monitor
+// `primary` é o monitor da janela principal do Airo (onde está o operador), não o monitor
 // principal do sistema: com o projetor marcado como principal no macOS, a saída automática
 // não pode abrir em tela cheia por cima do operador. A janela principal é a primeira janela
 // com moldura que recebe o foco (as saídas em tela cheia não têm moldura); até lá, vale o
@@ -33,4 +33,4 @@ private:
     QPointer<QWindow> m_mainWindow;
 };
 
-} // namespace take
+} // namespace airo

@@ -2,7 +2,7 @@
 
 #include "InputKind.h"
 
-namespace take {
+namespace airo {
 
 struct Input;
 
@@ -28,4 +28,4 @@ private:
     static bool isCameraFeed(InputKind::Value kind);
 };
 
-} // namespace take
+} // namespace airo

@@ -3,7 +3,7 @@
 #include "SignatureVerifier.h"
 #include "TrustedKeys.h"
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 // Confere assinaturas ed25519 com as chaves confiáveis (OpenSSL, EVP_PKEY_ED25519).
 class Ed25519Verifier : public SignatureVerifier
@@ -19,4 +19,4 @@ private:
     TrustedKeys m_keys;
 };
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

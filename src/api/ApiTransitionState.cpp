@@ -4,7 +4,7 @@
 
 #include <QJsonArray>
 
-namespace take {
+namespace airo {
 
 QJsonObject ApiTransitionState::data(const TransitionsController *transitions)
 {
@@ -24,4 +24,4 @@ QJsonObject ApiTransitionState::data(const TransitionsController *transitions)
     return {{QStringLiteral("transitions"), list}};
 }
 
-} // namespace take
+} // namespace airo

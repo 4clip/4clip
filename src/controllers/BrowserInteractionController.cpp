@@ -5,7 +5,7 @@
 #include "InputModel.h"
 #include "Logging.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -190,4 +190,4 @@ void BrowserInteractionController::refreshDraft()
     emit draftInteractiveChanged();
 }
 
-} // namespace take
+} // namespace airo

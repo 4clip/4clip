@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 // Cofre de segredos (chaves de transmissão, tokens). Segredos nunca vão para o preset:
 // ficam no cofre do sistema e só abrem neste computador.
@@ -35,4 +35,4 @@ public:
     virtual void remove(const QString &key) = 0;
 };
 
-} // namespace take
+} // namespace airo

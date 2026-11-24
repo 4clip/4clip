@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Versão, livro, capítulo e faixa (mockup AddBible), sobre o BiblePicker. O último item da versão,
 // "Baixar outra versão…", abre aqui mesmo a lista de versões do Meu Hinário. As regras (trocar de

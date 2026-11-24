@@ -10,11 +10,11 @@
 #include <QSize>
 #include <QString>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::placar {
+namespace airo::placar {
 
 // Para onde vai o placar de cada input (como o SlideOutput do Meu Hinário):
 // 1. com motor que desenha páginas web (obs-browser), a scoreboard.html servida pelo
@@ -48,4 +48,4 @@ private:
     QSet<InputId> m_pages; // inputs cuja página o host já aceitou
 };
 
-} // namespace take::placar
+} // namespace airo::placar

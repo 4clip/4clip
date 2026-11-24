@@ -8,7 +8,7 @@
 
 #include <QLocale>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 namespace {
 
@@ -121,4 +121,4 @@ QString VersionsPanel::sizeText(qint64 bytes) const
     return tr("%1 MB").arg(QLocale().toString(double(bytes) / BytesPerMegabyte, 'f', 1));
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

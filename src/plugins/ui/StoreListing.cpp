@@ -5,7 +5,7 @@
 
 #include <QVariantMap>
 
-namespace take::StoreListing {
+namespace airo::StoreListing {
 
 using plugin::packages::PackageNames::compareVersions;
 
@@ -70,4 +70,4 @@ QVariantList merge(const store::StoreCatalog &catalog, const Sources &sources)
     return result;
 }
 
-} // namespace take::StoreListing
+} // namespace airo::StoreListing

@@ -1,6 +1,6 @@
 #include "AudioTimeline.h"
 
-namespace take {
+namespace airo {
 
 AudioTimeline::AudioTimeline(int sampleRate, quint64 startNs, quint64 toleranceFrames)
     : m_sampleRate(quint64(sampleRate > 0 ? sampleRate : 0))
@@ -33,4 +33,4 @@ quint64 AudioTimeline::silenceBefore(quint64 nowNs, quint64 framesWritten) const
     return missing > m_toleranceFrames ? missing : 0;
 }
 
-} // namespace take
+} // namespace airo

@@ -13,7 +13,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -326,4 +326,4 @@ void ExternalOutputController::setTrainingMode(TrainingMode *training)
     m_training = training;
 }
 
-} // namespace take
+} // namespace airo

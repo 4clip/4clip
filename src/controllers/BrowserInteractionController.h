@@ -12,7 +12,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class DraftPreviewController;
 class InputModel;
@@ -87,4 +87,4 @@ private:
     bool m_draftInteractive = false;
 };
 
-} // namespace take
+} // namespace airo

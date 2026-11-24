@@ -4,7 +4,7 @@
 #include <QUrl>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Arquivo de avisos de terceiros que o build põe no pacote (cmake/ThirdPartyNotices.cmake):
 // licenças, avisos de copyright e a oferta do código-fonte da GPL. QML `ThirdPartyNotices`
@@ -24,7 +24,7 @@ public:
     // Procura ao lado do executável: Contents/Resources no .app do macOS.
     ThirdPartyNotices(const QString &applicationDir, QObject *parent);
 
-    // TAKE_THIRD_PARTY_NOTICES_NAME do CMake, passado na compilação.
+    // AIRO_THIRD_PARTY_NOTICES_NAME do CMake, passado na compilação.
     static QString fileName();
     // Caminho do arquivo para o executável em `applicationDir`, ou vazio se ele não existe.
     static QString locate(const QString &applicationDir);
@@ -36,4 +36,4 @@ private:
     QUrl m_url;
 };
 
-} // namespace take
+} // namespace airo

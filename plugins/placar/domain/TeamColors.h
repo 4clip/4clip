@@ -6,7 +6,7 @@
 #include <QList>
 #include <QString>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Uma das cores fixas dos times. O rótulo ("Vermelho") é traduzido no app pela chave.
 struct TeamColor
@@ -27,4 +27,4 @@ QColor textOn(const QColor &background); // preto ou branco, o que tiver mais co
 
 } // namespace TeamColors
 
-} // namespace take::placar
+} // namespace airo::placar

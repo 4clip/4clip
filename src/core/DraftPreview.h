@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Regras da prévia do diálogo "Adicionar input": o que dá para mostrar de um rascunho e o
 // que o motor recebe. Domínio puro (o DraftPreviewController aplica o debounce e fala com o motor).
@@ -54,4 +54,4 @@ Input frameSource(const QString &imageFile);
 bool sameSource(const Input &a, const Input &b);
 
 } // namespace DraftPreview
-} // namespace take
+} // namespace airo

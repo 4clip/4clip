@@ -3,7 +3,7 @@
 #include "DisplayStyle.h"
 #include "PanelStyle.h"
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // O visual do panel.html (e do quadro em QPainter) para cada modelo do "EXIBIÇÃO", sem mexer no
 // panel.html: Tela cheia = estilo full sem appearance (fundo padrão); Lower third = lower-third
@@ -18,4 +18,4 @@ plugincommon::PresentationSetting settingFor(const DisplayStyle &style);
 
 } // namespace PanelLook
 
-} // namespace take::biblia
+} // namespace airo::biblia

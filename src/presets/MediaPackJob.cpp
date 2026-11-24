@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 MediaPackJob::MediaPackJob(MediaPackPlan plan, QObject *parent)
     : QObject(parent)
@@ -40,4 +40,4 @@ void MediaPackJob::run()
         &m_error);
 }
 
-} // namespace take
+} // namespace airo

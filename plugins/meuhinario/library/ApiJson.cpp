@@ -4,7 +4,7 @@
 
 #include <QRegularExpression>
 
-namespace take::meuhinario::ApiJson {
+namespace airo::meuhinario::ApiJson {
 
 using namespace JsonValues;
 
@@ -147,4 +147,4 @@ QString dateToJson(const QDateTime &date)
     return date.isValid() ? date.toUTC().toString(Qt::ISODateWithMs) : QString();
 }
 
-} // namespace take::meuhinario::ApiJson
+} // namespace airo::meuhinario::ApiJson

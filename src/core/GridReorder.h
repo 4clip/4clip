@@ -4,7 +4,7 @@
 
 #include <QList>
 
-namespace take {
+namespace airo {
 
 // Um passo de reordenação: levar o input para `position` da grade completa (aba Todos).
 struct GridMove
@@ -45,4 +45,4 @@ private:
     QList<InputId> m_visible;
 };
 
-} // namespace take
+} // namespace airo

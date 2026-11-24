@@ -2,7 +2,7 @@
 
 #include "OutputSettings.h"
 
-namespace take {
+namespace airo {
 
 // O botão Tela cheia do rodapé, como o Fullscreen do vMix: age na primeira saída que leva o
 // program a um monitor ou janela. Nunca liga NDI, SDI ou câmera virtual. Sem nenhuma saída
@@ -21,4 +21,4 @@ private:
     static int firstFree(const ExternalOutputs &outputs);
 };
 
-} // namespace take
+} // namespace airo

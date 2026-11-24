@@ -4,7 +4,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace take {
+namespace airo {
 
 // Páginas de um PDF como imagens, para os inputs de Slides.
 // A renderização é feita uma vez por arquivo (e de novo se ele mudar) e fica em cache
@@ -20,4 +20,4 @@ int pageCount(const QString &pdfFile);
 QStringList renderPages(const QString &pdfFile, QSize size, QString *error);
 
 } // namespace SlideDeck
-} // namespace take
+} // namespace airo

@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // O que o projeto aberto pesa, além da imagem do program.
 struct ProjectLoad
@@ -29,7 +29,7 @@ struct ProjectLoad
 //      encoder cresce com largura × altura): 1440p sai da de 1080p × 1,78.
 //   2. GPU base = tempo de GPU da amostra (FormatMeasurement::gpuCostMs) × escala de pixels ×
 //      fps do projeto, em % de um segundo; CPU base = CPU da amostra × escala × fps do projeto /
-//      fps da amostra. A CPU é a que o teste acrescentou ao Take aberto, não o uso total do
+//      fps da amostra. A CPU é a que o teste acrescentou ao Airo aberto, não o uso total do
 //      processo: o cartão diz "CPU extra".
 //   3. Peso do projeto (multiplica as duas): 1 + 0,03 por input além dos 6 da cena de teste
 //      + 0,05 por câmera ou stream + 0,15 por destino de transmissão + 0,35 por ISO do MultiCorder.
@@ -62,4 +62,4 @@ struct ImpactEstimate
     static double pixelScale(const FormatMeasurement &sample, const VideoFormat &format);
 };
 
-} // namespace take
+} // namespace airo

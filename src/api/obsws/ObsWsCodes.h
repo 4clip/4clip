@@ -2,17 +2,17 @@
 
 #include <QLatin1StringView>
 
-namespace take::ObsWs {
+namespace airo::ObsWs {
 
 // Números do protocolo obs-websocket 5.x, com os valores da especificação oficial (só os que o
-// Take usa). Clientes como o Companion, o Touch Portal e o Streamer.bot comparam com eles.
+// Airo usa). Clientes como o Companion, o Touch Portal e o Streamer.bot comparam com eles.
 
 inline constexpr int RpcVersion = 1;
 inline constexpr int DefaultPort = 4455;
-// A versão do protocolo que o Take imita.
+// A versão do protocolo que o Airo imita.
 inline constexpr QLatin1StringView ObsWebSocketVersion("5.5.0");
 // O que GetVersion diz em obsVersion: o nível de compatibilidade que os clientes conferem, não um
-// OBS de verdade (a versão do Take vai em takeVersion).
+// OBS de verdade (a versão do Airo vai em airoVersion).
 inline constexpr QLatin1StringView ObsCompatVersion("30.2.0");
 
 enum class OpCode {
@@ -90,4 +90,4 @@ enum class BatchExecution {
     Parallel = 2,
 };
 
-} // namespace take::ObsWs
+} // namespace airo::ObsWs

@@ -2,7 +2,7 @@
 
 #include <QCoreApplication>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 QString errorText(ApiError error)
 {
@@ -23,4 +23,4 @@ QString errorText(ApiError error)
     return {};
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

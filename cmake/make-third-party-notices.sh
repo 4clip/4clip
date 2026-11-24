@@ -1,13 +1,13 @@
 #!/bin/sh
-# Monta o THIRD-PARTY-NOTICES.txt do Take.app (Contents/Resources) com o que está nesta máquina,
-# sem baixar nada. Chamado por take_add_third_party_notices (cmake/ThirdPartyNotices.cmake).
+# Monta o THIRD-PARTY-NOTICES.txt do Airo.app (Contents/Resources) com o que está nesta máquina,
+# sem baixar nada. Chamado por airo_add_third_party_notices (cmake/ThirdPartyNotices.cmake).
 #   $1  arquivo de saída                     $2  resources/licenses (textos fixos versionados)
-#   $3  versão do Take                       $4  ON quando o pacote leva a libobs
+#   $3  versão do Airo                       $4  ON quando o pacote leva a libobs
 #   $5  ON quando leva a fonte de navegador  $6  OBS de origem (vazio sem libobs): o OBS.app no
-#       macOS; no Windows, a pasta do zip do OBS (TAKE_OBS_WINDOWS, com take-obs-version.txt)
+#       macOS; no Windows, a pasta do zip do OBS (AIRO_OBS_WINDOWS, com airo-obs-version.txt)
 #   $7  pasta dos SBOMs do Qt (share/qt/sbom; vazia se não achou)
 #   $8… um argumento por repositório do Qt que vai no pacote, "repo:Módulo Módulo…"
-#       (TAKE_QT_NOTICE_MODULES no CMakeLists.txt, ao lado dos find_package do Qt)
+#       (AIRO_QT_NOTICE_MODULES no CMakeLists.txt, ao lado dos find_package do Qt)
 #
 # Os títulos "== ... ==" são conferidos por tests/check-third-party-notices.cmake: mudar um aqui
 # pede mudar lá também. O que é de cada versão sai dos próprios binários e SBOMs: a licença do
@@ -40,13 +40,13 @@ plist_version() {
     plutil -extract CFBundleShortVersionString raw "$1" 2>/dev/null || echo "?"
 }
 
-# Versão do OBS de origem: Info.plist do OBS.app, ou o take-obs-version.txt que
+# Versão do OBS de origem: Info.plist do OBS.app, ou o airo-obs-version.txt que
 # tools/fetch-libobs-windows.ps1 grava na pasta do zip do Windows.
 obs_version() {
     if [ -f "$obs_app/Contents/Info.plist" ]; then
         plist_version "$obs_app/Contents/Info.plist"
     else
-        cat "$obs_app/take-obs-version.txt" 2>/dev/null || echo "?"
+        cat "$obs_app/airo-obs-version.txt" 2>/dev/null || echo "?"
     fi
 }
 
@@ -67,10 +67,10 @@ printable_strings() {
 
 header() {
     cat <<EOF
-Take $version — avisos de terceiros
+Airo $version — avisos de terceiros
 ====================================
 
-O Take é distribuído sob a GNU General Public License. Este arquivo lista os componentes
+O Airo é distribuído sob a GNU General Public License. Este arquivo lista os componentes
 de terceiros que acompanham este pacote, com a licença e os avisos de copyright de cada um.
 Os textos completos das licenças estão no fim do arquivo.
 EOF
@@ -109,7 +109,7 @@ qt_modules() {
     done
 }
 
-# Terceiros dentro do Qt, tirados do SBOM de cada repositório do Qt que o Take usa.
+# Terceiros dentro do Qt, tirados do SBOM de cada repositório do Qt que o Airo usa.
 qt_attributions() {
     for entry in "$@"; do
         repo=${entry%%:*}
@@ -141,7 +141,7 @@ openssl() {
     section "OpenSSL"
     cat <<EOF
 OpenSSL 3 (The OpenSSL Project Authors), usado sob a Apache License 2.0 nos pacotes de
-plugins do Take (assinatura ed25519).
+plugins do Airo (assinatura ed25519).
 EOF
 }
 

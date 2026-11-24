@@ -8,7 +8,7 @@
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "TAKE_BUILD_TESTS": "ON"
+        "AIRO_BUILD_TESTS": "ON"
       }
     },
     {
@@ -29,7 +29,7 @@
       "displayName": "macOS com libobs (rode tools/fetch-libobs.sh antes)",
       "inherits": "macos",
       "cacheVariables": {
-        "TAKE_WITH_LIBOBS": "ON"
+        "AIRO_WITH_LIBOBS": "ON"
       }
     },
     {
@@ -38,7 +38,7 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "TAKE_WITH_LIBOBS": "ON",
+        "AIRO_WITH_LIBOBS": "ON",
         "CMAKE_OSX_ARCHITECTURES": "arm64",
         "CMAKE_OSX_DEPLOYMENT_TARGET": "14.4",
         "OPENSSL_ROOT_DIR": "${sourceDir}/external/openssl",
@@ -69,7 +69,7 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "TAKE_WARNINGS_AS_ERRORS": "ON"
+        "AIRO_WARNINGS_AS_ERRORS": "ON"
       }
     }
   ],

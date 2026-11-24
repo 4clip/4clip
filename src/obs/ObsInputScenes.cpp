@@ -20,7 +20,7 @@
 #include <utility>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -536,4 +536,4 @@ void ObsInputScenes::removeAllItems(obs_scene_t *scene)
     }
 }
 
-} // namespace take
+} // namespace airo

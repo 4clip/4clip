@@ -3,7 +3,7 @@
 #include <array>
 #include <cstring>
 
-namespace take {
+namespace airo {
 namespace ObsAudioFilters {
 
 namespace {
@@ -20,9 +20,9 @@ struct FilterKind
 // o compressor vem por último para segurar o nível já equalizado.
 enum ChainPosition : std::size_t { NoiseGate, Equalizer, Compressor, ChainLength };
 constexpr std::array<FilterKind, ChainLength> Chain = {{
-    {"noise_gate_filter", "Take · noise gate"},
-    {"basic_eq_filter", "Take · equalizador"},
-    {"compressor_filter", "Take · compressor"},
+    {"noise_gate_filter", "Airo · noise gate"},
+    {"basic_eq_filter", "Airo · equalizador"},
+    {"compressor_filter", "Airo · compressor"},
 }};
 
 // Valores fixos desta etapa, os mesmos que a aba mostra ao operador.
@@ -125,4 +125,4 @@ void apply(const std::vector<obs_source_t *> &sources, const InputAudio &audio)
 }
 
 } // namespace ObsAudioFilters
-} // namespace take
+} // namespace airo

@@ -6,13 +6,13 @@
 #include <QPair>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 struct Webhook;
 struct WebhookDelivery;
 
 // Monta o pedido HTTP de uma entrega: método, URL, corpo e os cabeçalhos
-// Content-Type, User-Agent ("Take/<versão>"), X-Take-Event, X-Take-Delivery, X-Take-Signature
+// Content-Type, User-Agent ("Airo/<versão>"), X-Airo-Event, X-Airo-Delivery, X-Airo-Signature
 // e os extras do operador.
 namespace WebhookRequests {
 
@@ -26,7 +26,7 @@ struct Built
     QString shownUrl;
 };
 
-Built build(const Webhook &hook, const QString &secret, const WebhookDelivery &delivery, const QString &takeVersion);
+Built build(const Webhook &hook, const QString &secret, const WebhookDelivery &delivery, const QString &airoVersion);
 
 } // namespace WebhookRequests
-} // namespace take
+} // namespace airo

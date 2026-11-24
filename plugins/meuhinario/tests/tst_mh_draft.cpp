@@ -16,10 +16,10 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using namespace take::meuhinario;
-using take::plugincommon::FakeTransport;
-using take::plugincommon::test::FakeHost;
+using namespace airo;
+using namespace airo::meuhinario;
+using airo::plugincommon::FakeTransport;
+using airo::plugincommon::test::FakeHost;
 
 namespace {
 
@@ -356,7 +356,7 @@ private slots:
     // O plugin oferece a prévia só para o Hinário e só ativo.
     void pluginOffersThePreviewForTheHymnalType()
     {
-        qputenv("TAKE_MEUHINARIO_URL", "http://127.0.0.1:9"); // nenhum pedido sai da máquina
+        qputenv("AIRO_MEUHINARIO_URL", "http://127.0.0.1:9"); // nenhum pedido sai da máquina
         FakeHost host;
         MeuHinarioPlugin plugin;
         QVERIFY(!plugin.showDraft(draft(1, {})));

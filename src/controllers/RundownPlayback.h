@@ -5,7 +5,7 @@
 #include <QObject>
 #include <QPointer>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class RundownCues;
@@ -49,7 +49,7 @@ public:
 
 signals:
     void changed();
-    void cueRefused(take::RundownItemId id);
+    void cueRefused(airo::RundownItemId id);
 
 private:
     bool runCue(RundownItemId id);
@@ -71,4 +71,4 @@ private:
     RundownItemId m_advancedFrom = NoRundownItem; // um avanço por fim de mídia
 };
 
-} // namespace take
+} // namespace airo

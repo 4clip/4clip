@@ -3,8 +3,8 @@
 
 #include <QTest>
 
-using namespace take;
-using namespace take::placar;
+using namespace airo;
+using namespace airo::placar;
 
 // O core repete em texto o id do plugin e o tipo do input (o modelo "Evento esportivo" não
 // depende do plugin). Este teste liga as duas cópias: se o tipo mudar de nome no plugin, o

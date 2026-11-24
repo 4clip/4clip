@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <limits>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -320,4 +320,4 @@ RundownModel::Block RundownModel::blockRange(int row) const
     return range;
 }
 
-} // namespace take
+} // namespace airo

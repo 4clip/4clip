@@ -4,7 +4,7 @@
 #include <cmath>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -43,4 +43,4 @@ void BandwidthLimiter::refill()
     m_lastMs = now;
 }
 
-} // namespace take
+} // namespace airo

@@ -1,7 +1,7 @@
-# take_plugin_packages: pacotes .takeplugin (zip seguro, manifesto, hash do conteúdo, assinatura
+# airo_plugin_packages: pacotes .airoplugin (zip seguro, manifesto, hash do conteúdo, assinatura
 # ed25519 da loja, instalação lado a lado). Sem QObject nem rede: só Qt Core, OpenSSL e zlib.
-# Ver docs/plugins/SISTEMA-DE-PLUGINS.md, "Pacote .takeplugin".
-add_library(take_plugin_packages STATIC
+# Ver docs/plugins/SISTEMA-DE-PLUGINS.md, "Pacote .airoplugin".
+add_library(airo_plugin_packages STATIC
     Ed25519Signer.cpp Ed25519Signer.h
     Ed25519Verifier.cpp Ed25519Verifier.h
     InstallRecord.cpp InstallRecord.h
@@ -30,11 +30,11 @@ add_library(take_plugin_packages STATIC
     ZipReader.cpp ZipReader.h
     ZipWriter.cpp ZipWriter.h
 )
-target_include_directories(take_plugin_packages PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(take_plugin_packages
-    PUBLIC take_plugin_api Qt6::Core
+target_include_directories(airo_plugin_packages PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(airo_plugin_packages
+    PUBLIC airo_plugin_api Qt6::Core
     PRIVATE OpenSSL::Crypto ZLIB::ZLIB)
-take_set_compiler_options(take_plugin_packages)
+airo_set_compiler_options(airo_plugin_packages)
 
-# Ferramenta de linha de comando que monta (e assina) pacotes: take-plugin-pack.
+# Ferramenta de linha de comando que monta (e assina) pacotes: airo-plugin-pack.
 add_subdirectory(${PROJECT_SOURCE_DIR}/tools/pluginpack ${CMAKE_BINARY_DIR}/tools/pluginpack)

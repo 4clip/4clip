@@ -9,7 +9,7 @@
 #include <initializer_list>
 #include <limits>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -243,4 +243,4 @@ void QrCode::setFunction(int x, int y, bool dark)
     m_function[at(x, y)] = true;
 }
 
-} // namespace take
+} // namespace airo

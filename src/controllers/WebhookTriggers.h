@@ -5,7 +5,7 @@
 
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Webhooks como os gatilhos os veem (ação "Enviar webhook"). Implementado pelo
 // WebhookController; o TriggerController não conhece rede nem webhook nenhum.
@@ -21,4 +21,4 @@ public:
     virtual bool sendTrigger(const QString &webhookId, InputId input, Trigger::When when) = 0;
 };
 
-} // namespace take
+} // namespace airo

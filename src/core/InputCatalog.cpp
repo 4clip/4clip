@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 namespace InputCatalog {
 
 namespace {
@@ -55,4 +55,4 @@ bool isAvailable(InputKind::Value kind)
 }
 
 } // namespace InputCatalog
-} // namespace take
+} // namespace airo

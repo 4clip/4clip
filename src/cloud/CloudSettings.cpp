@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -134,4 +134,4 @@ bool CloudSettingsStore::saveS3Secret(const QString &secret)
     return m_secrets->write(s3SecretKey(), secret);
 }
 
-} // namespace take
+} // namespace airo

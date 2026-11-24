@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 namespace {
 
@@ -47,4 +47,4 @@ QString QueueDraft::initialVersion(const QVariantList &installed, const QString 
     return installed.isEmpty() ? QString() : installed.constFirst().toMap().value(IdKey).toString();
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

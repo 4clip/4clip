@@ -8,7 +8,7 @@
 
 #include <memory>
 
-namespace take {
+namespace airo {
 
 // Anúncio DNS-SD pelo Bonjour do macOS (dns_sd.h, DNSServiceRegister). A resposta do daemon
 // (mDNSResponder) chega pelo socket do registro, lido no laço do Qt por um QSocketNotifier: nada
@@ -38,4 +38,4 @@ private:
     QString m_registeredName;
 };
 
-} // namespace take
+} // namespace airo

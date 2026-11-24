@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <optional>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -145,4 +145,4 @@ void ObsNdiCapture::receiveAudio(const ndi::AudioFrameV3 &audio)
     obs_source_output_audio(m_source, &block);
 }
 
-} // namespace take
+} // namespace airo

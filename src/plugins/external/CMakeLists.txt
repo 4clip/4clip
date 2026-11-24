@@ -1,7 +1,7 @@
-# Plugins em processo separado, lado do Take: ExternalPlugin (um TakePlugin para o
+# Plugins em processo separado, lado do Airo: ExternalPlugin (um AiroPlugin para o
 # PluginRegistry), o processo, o canal com token, o Qt Remote Objects e a política de reinício.
-# Não depende do resto do Take: só do contrato (take_plugin_api) e do canal (src/plugins/remote).
-qt_add_library(take_plugin_external STATIC
+# Não depende do resto do Airo: só do contrato (airo_plugin_api) e do canal (src/plugins/remote).
+qt_add_library(airo_plugin_external STATIC
     BridgeRules.cpp
     BridgeRules.h
     ControllerLink.cpp
@@ -34,7 +34,7 @@ qt_add_library(take_plugin_external STATIC
     RestartPolicy.cpp
     RestartPolicy.h
 )
-target_include_directories(take_plugin_external PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(take_plugin_external
-    PUBLIC take_plugin_api take_plugin_bridge_source Qt6::Core Qt6::Network Qt6::Qml Qt6::RemoteObjects)
-take_set_compiler_options(take_plugin_external)
+target_include_directories(airo_plugin_external PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(airo_plugin_external
+    PUBLIC airo_plugin_api airo_plugin_bridge_source Qt6::Core Qt6::Network Qt6::Qml Qt6::RemoteObjects)
+airo_set_compiler_options(airo_plugin_external)

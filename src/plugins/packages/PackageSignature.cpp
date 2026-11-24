@@ -3,7 +3,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 namespace {
 
@@ -35,4 +35,4 @@ QByteArray PackageSignature::toJson() const
     return QJsonDocument(root).toJson(QJsonDocument::Indented);
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

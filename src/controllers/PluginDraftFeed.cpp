@@ -4,7 +4,7 @@
 
 #include <QPointer>
 
-namespace take {
+namespace airo {
 
 PluginDraftFeed::PluginDraftFeed(QObject *parent)
     : QObject(parent)
@@ -62,4 +62,4 @@ void PluginDraftFeed::cancel()
         m_drafts->clearDraft();
 }
 
-} // namespace take
+} // namespace airo

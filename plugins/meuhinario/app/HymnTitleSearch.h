@@ -7,9 +7,9 @@
 
 #include <optional>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
-// A consulta Actions::Search (função HymnSearch da API do Take): procura no cache deste
+// A consulta Actions::Search (função HymnSearch da API do Airo): procura no cache deste
 // computador, o mesmo que HymnOpen usa (hinários offline e hinos já abertos ou na fila), sem
 // internet. Sem diferenciar maiúsculas nem acentos, por trecho do título e pelo número.
 // Ordem: número igual ao pedido, título que começa com o texto, título que contém o texto,
@@ -54,4 +54,4 @@ private:
     std::optional<quint64> m_revision; // a revisão do store que o índice reflete
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

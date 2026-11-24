@@ -8,7 +8,7 @@
 #include <QPair>
 #include <QStringList>
 
-namespace take::test {
+namespace airo::test {
 
 // Motor de teste: não anima nada sozinho. Guarda os comandos recebidos e deixa o
 // teste decidir quando a transição avança ou termina.
@@ -363,4 +363,4 @@ public:
     bool acceptOutputs = true;
 };
 
-} // namespace take::test
+} // namespace airo::test

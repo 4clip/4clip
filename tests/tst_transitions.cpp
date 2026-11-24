@@ -9,7 +9,7 @@
 #include <QJsonObject>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 namespace {
 
@@ -101,7 +101,7 @@ private slots:
 
     void oldPresetGetsDefaultButtons()
     {
-        const QByteArray json = R"({"take": 1, "name": "Antigo", "inputs": [
+        const QByteArray json = R"({"airo": 1, "name": "Antigo", "inputs": [
             {"id": 1, "name": "Câmera", "kind": "Camera"}]})";
         Project project;
         QString error;

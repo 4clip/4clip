@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Painel de propriedades de um input Bíblia (ao vivo): passagem atual, apresentar/parar, versículo
 // anterior/próximo, os versículos da passagem (clique pula e mostra), a exibição deste input e o

@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 namespace PageInput {
 
 namespace {
@@ -62,4 +62,4 @@ int domKeyCode(int qtKey)
 }
 
 } // namespace PageInput
-} // namespace take
+} // namespace airo

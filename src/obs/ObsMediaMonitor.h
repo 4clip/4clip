@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Posição e estado das mídias (vídeo, lista) e os comandos de tocar/pausar/ir para um ponto.
 class ObsMediaMonitor
@@ -34,4 +34,4 @@ private:
     QSet<InputId> m_withMedia; // na última leitura
 };
 
-} // namespace take
+} // namespace airo

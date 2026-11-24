@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -156,7 +156,7 @@ bool RecordingController::openFolder()
 
 QString RecordingController::defaultFolder()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::MoviesLocation) + QStringLiteral("/Take");
+    return QStandardPaths::writableLocation(QStandardPaths::MoviesLocation) + QStringLiteral("/Airo");
 }
 
 RecordingTarget RecordingController::target(QString *error) const
@@ -238,4 +238,4 @@ QString RecordingController::freePath(const QString &folder, const QString &file
     return path;
 }
 
-} // namespace take
+} // namespace airo

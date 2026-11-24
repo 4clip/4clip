@@ -11,7 +11,7 @@
 
 #include <array>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 
@@ -53,4 +53,4 @@ private:
     Channels m_channels{NoInput, NoInput, NoInput, NoInput};
 };
 
-} // namespace take
+} // namespace airo

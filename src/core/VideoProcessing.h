@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Configurações › Vídeo e saída › Processamento: como o motor redimensiona e abre os vídeos.
 // Fica no preset (o mesmo projeto se comporta igual em outro computador).
@@ -42,4 +42,4 @@ struct VideoProcessing
     static std::optional<ScaleQuality> scaleQualityFromName(const QString &name);
 };
 
-} // namespace take
+} // namespace airo

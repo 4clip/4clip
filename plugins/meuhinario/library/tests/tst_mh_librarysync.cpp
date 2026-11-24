@@ -9,8 +9,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take::meuhinario;
-using take::plugincommon::FakeTransport;
+using namespace airo::meuhinario;
+using airo::plugincommon::FakeTransport;
 
 namespace {
 

@@ -14,7 +14,7 @@
 #include "ShortcutKeyFilter.h"
 #include "SimulatedEngine.h"
 
-#ifdef TAKE_WITH_LIBOBS
+#ifdef AIRO_WITH_LIBOBS
 #include "ObsEngine.h"
 #include "ObsWindowSystem.h"
 #endif
@@ -32,30 +32,30 @@
 
 #include <memory>
 
-// A interface e os tipos C++ vivem no módulo QML estático TakeUi.
-Q_IMPORT_QML_PLUGIN(TakeUiPlugin)
-// Plugins que vêm com o Take (QML deles em módulos próprios).
-Q_IMPORT_QML_PLUGIN(TakeMeuHinarioPlugin)
-Q_IMPORT_QML_PLUGIN(TakeBibliaPlugin)
-Q_IMPORT_QML_PLUGIN(TakePlacarPlugin)
+// A interface e os tipos C++ vivem no módulo QML estático AiroUi.
+Q_IMPORT_QML_PLUGIN(AiroUiPlugin)
+// Plugins que vêm com o Airo (QML deles em módulos próprios).
+Q_IMPORT_QML_PLUGIN(AiroMeuHinarioPlugin)
+Q_IMPORT_QML_PLUGIN(AiroBibliaPlugin)
+Q_IMPORT_QML_PLUGIN(AiroPlacarPlugin)
 
 namespace {
 
 void describeApplication()
 {
-    QGuiApplication::setApplicationName(QStringLiteral("Take"));
-    QGuiApplication::setApplicationDisplayName(QStringLiteral("Take"));
-    QGuiApplication::setOrganizationName(QStringLiteral("Take"));
-    QGuiApplication::setApplicationVersion(QStringLiteral(TAKE_VERSION));
+    QGuiApplication::setApplicationName(QStringLiteral("Airo"));
+    QGuiApplication::setApplicationDisplayName(QStringLiteral("Airo"));
+    QGuiApplication::setOrganizationName(QStringLiteral("Airo"));
+    QGuiApplication::setApplicationVersion(QStringLiteral(AIRO_VERSION));
 
-    // Estilo "Basic": todos os controles são desenhados com o tema do Take.
+    // Estilo "Basic": todos os controles são desenhados com o tema do Airo.
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
 #ifndef Q_OS_MACOS
-    // Ícone da janela e da barra de tarefas. No macOS o ícone vem do bundle (Take.icns).
-    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/branding/take-icon.png")));
-    // Liga a janela ao atalho app.take.studio.desktop (ícone no Wayland).
-    QGuiApplication::setDesktopFileName(QStringLiteral("app.take.studio"));
+    // Ícone da janela e da barra de tarefas. No macOS o ícone vem do bundle (Airo.icns).
+    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/branding/airo-icon.png")));
+    // Liga a janela ao atalho io.airo.studio.desktop (ícone no Wayland).
+    QGuiApplication::setDesktopFileName(QStringLiteral("io.airo.studio"));
 #endif
 }
 
@@ -64,11 +64,11 @@ void loadInterface(QQmlApplicationEngine &qml)
     QObject::connect(
         &qml, &QQmlApplicationEngine::objectCreationFailed, QCoreApplication::instance(),
         [] { QCoreApplication::exit(EXIT_FAILURE); }, Qt::QueuedConnection);
-    qml.loadFromModule("TakeUi", "Main");
+    qml.loadFromModule("AiroUi", "Main");
 }
 
 // Ferramenta de desenvolvimento: rola as áreas roláveis visíveis (páginas das Configurações) até
-// `offset` px, para capturar o fim de uma página maior que a janela (TAKE_SCREENSHOT_SCROLL).
+// `offset` px, para capturar o fim de uma página maior que a janela (AIRO_SCREENSHOT_SCROLL).
 void scrollFlickables(QQuickItem *item, qreal offset)
 {
     for (QQuickItem *child : item->childItems()) {
@@ -79,13 +79,13 @@ void scrollFlickables(QQuickItem *item, qreal offset)
     }
 }
 
-// Ferramenta de desenvolvimento: com TAKE_SCREENSHOT=arquivo.png, salva a janela principal
+// Ferramenta de desenvolvimento: com AIRO_SCREENSHOT=arquivo.png, salva a janela principal
 // e fecha. Serve para comparar com o mockup e para checagens visuais automáticas.
-// TAKE_SCREENSHOT_DELAY_MS espera mais antes de capturar (estados que levam alguns segundos,
+// AIRO_SCREENSHOT_DELAY_MS espera mais antes de capturar (estados que levam alguns segundos,
 // como a porta em uso, conferida de novo depois de ListenerPortProbe::RetryMs).
 void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
 {
-    const QString path = qEnvironmentVariable("TAKE_SCREENSHOT");
+    const QString path = qEnvironmentVariable("AIRO_SCREENSHOT");
     if (path.isEmpty() || qml.rootObjects().isEmpty())
         return;
 
@@ -94,10 +94,10 @@ void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
         return;
 
     constexpr int SettleMs = 1500; // tempo para layouts, fontes e primeiras medições
-    const int delayMs = qMax(SettleMs, qEnvironmentVariableIntValue("TAKE_SCREENSHOT_DELAY_MS"));
+    const int delayMs = qMax(SettleMs, qEnvironmentVariableIntValue("AIRO_SCREENSHOT_DELAY_MS"));
     QTimer::singleShot(delayMs, window, [window, path] {
-        if (qEnvironmentVariableIsSet("TAKE_SCREENSHOT_SCROLL"))
-            scrollFlickables(window->contentItem(), qEnvironmentVariableIntValue("TAKE_SCREENSHOT_SCROLL"));
+        if (qEnvironmentVariableIsSet("AIRO_SCREENSHOT_SCROLL"))
+            scrollFlickables(window->contentItem(), qEnvironmentVariableIntValue("AIRO_SCREENSHOT_SCROLL"));
         bool saved = window->grabWindow().save(path);
         // Outras janelas abertas (ex.: a janela de um plugin) vão para <arquivo>-2.png, -3.png...
         int extra = 1;
@@ -112,34 +112,34 @@ void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
     });
 }
 
-// O motor simulado. TAKE_SIMULATED_NDI=missing|incomplete finge o NDI ausente ou antigo, para
+// O motor simulado. AIRO_SIMULATED_NDI=missing|incomplete finge o NDI ausente ou antigo, para
 // capturar e conferir a tela de Saídas e o Adicionar input sem o NDI (nenhuma biblioteca é
 // carregada: o simulado nunca abre a libndi).
-std::unique_ptr<take::Engine> createSimulatedEngine()
+std::unique_ptr<airo::Engine> createSimulatedEngine()
 {
-    auto engine = std::make_unique<take::SimulatedEngine>();
-    const QString ndi = qEnvironmentVariable("TAKE_SIMULATED_NDI");
+    auto engine = std::make_unique<airo::SimulatedEngine>();
+    const QString ndi = qEnvironmentVariable("AIRO_SIMULATED_NDI");
     if (ndi == QLatin1String("missing"))
-        engine->setNdiRuntime(take::RuntimeState::Missing);
+        engine->setNdiRuntime(airo::RuntimeState::Missing);
     else if (ndi == QLatin1String("incomplete"))
-        engine->setNdiRuntime(take::RuntimeState::Incomplete);
+        engine->setNdiRuntime(airo::RuntimeState::Incomplete);
     return engine;
 }
 
-// libobs quando o build tem TAKE_WITH_LIBOBS e ela inicia; senão, o motor simulado.
-// TAKE_ENGINE=simulated força o simulado (útil para trabalhar só na interface).
-std::unique_ptr<take::Engine> createEngine(QString *error)
+// libobs quando o build tem AIRO_WITH_LIBOBS e ela inicia; senão, o motor simulado.
+// AIRO_ENGINE=simulated força o simulado (útil para trabalhar só na interface).
+std::unique_ptr<airo::Engine> createEngine(QString *error)
 {
-#ifdef TAKE_WITH_LIBOBS
-    if (qEnvironmentVariable("TAKE_ENGINE") != QLatin1String("simulated")) {
+#ifdef AIRO_WITH_LIBOBS
+    if (qEnvironmentVariable("AIRO_ENGINE") != QLatin1String("simulated")) {
         // A taxa de amostragem escolhida em Configurações › Áudio vale ao iniciar.
-        const std::unique_ptr<QSettings> settings(take::AppController::createSettings());
-        take::ObsEngine::Options options;
-        options.audioSampleRate = take::SampleRateController::saved(*settings);
+        const std::unique_ptr<QSettings> settings(airo::AppController::createSettings());
+        airo::ObsEngine::Options options;
+        options.audioSampleRate = airo::SampleRateController::saved(*settings);
         QString obsError;
-        if (auto obs = take::ObsEngine::create(&obsError, options))
+        if (auto obs = airo::ObsEngine::create(&obsError, options))
             return obs;
-        *error = QCoreApplication::translate("main", "A libobs não iniciou (%1). O Take abriu com o motor simulado.")
+        *error = QCoreApplication::translate("main", "A libobs não iniciou (%1). O Airo abriu com o motor simulado.")
                      .arg(obsError);
     }
 #else
@@ -148,15 +148,15 @@ std::unique_ptr<take::Engine> createEngine(QString *error)
     return createSimulatedEngine();
 }
 
-// Os plugins que vêm com o Take; os instalados (.takeplugin) entram depois deles e antes de
+// Os plugins que vêm com o Airo; os instalados (.airoplugin) entram depois deles e antes de
 // ativar os guardados.
-void loadPlugins(take::AppController &controller)
+void loadPlugins(airo::AppController &controller)
 {
-    controller.plugins()->add(std::make_unique<take::meuhinario::MeuHinarioPlugin>());
-    controller.plugins()->add(std::make_unique<take::biblia::BibliaPlugin>());
+    controller.plugins()->add(std::make_unique<airo::meuhinario::MeuHinarioPlugin>());
+    controller.plugins()->add(std::make_unique<airo::biblia::BibliaPlugin>());
     // O Placar começa ativo (FirstRun::Active): o modelo "Evento esportivo" conta com ele.
-    controller.plugins()->add(std::make_unique<take::placar::PlacarPlugin>(),
-                              {take::PluginRegistry::Origin::Builtin, {}, take::PluginRegistry::FirstRun::Active});
+    controller.plugins()->add(std::make_unique<airo::placar::PlacarPlugin>(),
+                              {airo::PluginRegistry::Origin::Builtin, {}, airo::PluginRegistry::FirstRun::Active});
     controller.externalPlugins()->loadInstalled();
     controller.plugins()->activateSaved();
 }
@@ -165,25 +165,25 @@ void loadPlugins(take::AppController &controller)
 
 int main(int argc, char *argv[])
 {
-#ifdef TAKE_WITH_LIBOBS
-    take::ObsWindowSystem::chooseQtPlatform(); // antes do QGuiApplication
+#ifdef AIRO_WITH_LIBOBS
+    airo::ObsWindowSystem::chooseQtPlatform(); // antes do QGuiApplication
 #endif
     QGuiApplication app(argc, argv);
-#ifdef TAKE_WITH_LIBOBS
-    take::ObsWindowSystem::attach(); // antes de a libobs iniciar (createEngine)
+#ifdef AIRO_WITH_LIBOBS
+    airo::ObsWindowSystem::attach(); // antes de a libobs iniciar (createEngine)
 #endif
     describeApplication();
-    // Windows e Linux: o link take:// chega como argumento. Com um Take já aberto, ele recebe
+    // Windows e Linux: o link airo:// chega como argumento. Com um Airo já aberto, ele recebe
     // o link e este processo termina aqui, antes de criar motor ou janela.
-    if (take::IncomingLinks::handedOver(app.arguments()))
+    if (airo::IncomingLinks::handedOver(app.arguments()))
         return EXIT_SUCCESS;
-    // Antes de tudo: o link que abriu o Take pode chegar enquanto o motor inicia.
-    take::IncomingLinks links(&app);
+    // Antes de tudo: o link que abriu o Airo pode chegar enquanto o motor inicia.
+    airo::IncomingLinks links(&app);
 
     QString engineError;
-    const std::unique_ptr<take::Engine> engine = createEngine(&engineError);
-    take::AppController controller(engine.get());
-    take::AppController::setInstance(&controller);
+    const std::unique_ptr<airo::Engine> engine = createEngine(&engineError);
+    airo::AppController controller(engine.get());
+    airo::AppController::setInstance(&controller);
     // Idioma guardado (ou o do sistema) antes de criar qualquer texto da interface.
     controller.language()->applySaved();
     if (!engineError.isEmpty())
@@ -195,15 +195,15 @@ int main(int argc, char *argv[])
     // O preset marcado para abrir ao iniciar; sem ele, o projeto de exemplo por trás da
     // tela de presets (o QML mostra a tela quando nenhum preset foi aberto).
     if (!controller.presets()->openAtStartup())
-        controller.openProject(take::makeDemoProject());
+        controller.openProject(airo::makeDemoProject());
 
-    // Atalhos de teclado valem em todas as janelas do Take (principal e telão).
-    take::ShortcutKeyFilter shortcutKeys(controller.shortcuts());
+    // Atalhos de teclado valem em todas as janelas do Airo (principal e telão).
+    airo::ShortcutKeyFilter shortcutKeys(controller.shortcuts());
     app.installEventFilter(&shortcutKeys);
 
     // O QML dos pacotes de plugin é conferido de novo a cada arquivo carregado (o processo do
     // plugin pode mexer na pasta dele). Declarado antes do motor QML, que o usa até o fim.
-    take::PackageQmlGuard packageQml(take::ExternalPluginsController::defaultRoot());
+    airo::PackageQmlGuard packageQml(airo::ExternalPluginsController::defaultRoot());
     // Declarado depois do controlador para ser destruído antes dele.
     QQmlApplicationEngine qml;
     qml.addUrlInterceptor(&packageQml);

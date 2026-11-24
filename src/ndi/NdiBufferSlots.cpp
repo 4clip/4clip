@@ -1,6 +1,6 @@
 #include "NdiBufferSlots.h"
 
-namespace take {
+namespace airo {
 
 NdiBufferSlots::NdiBufferSlots(int count)
     : m_states(std::size_t(count), State::Free)
@@ -70,4 +70,4 @@ void NdiBufferSlots::dropReady()
     }
 }
 
-} // namespace take
+} // namespace airo

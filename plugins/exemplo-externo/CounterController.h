@@ -4,7 +4,7 @@
 
 namespace exemplo {
 
-// O controlador do exemplo: fica no processo do plugin e chega ao Take como réplica
+// O controlador do exemplo: fica no processo do plugin e chega ao Airo como réplica
 // (PluginHost::registerController). O QML do pacote (qml/) lê `count` e chama reset().
 class CounterController : public QObject
 {

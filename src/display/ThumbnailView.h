@@ -8,7 +8,7 @@
 #include <QQuickItem>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class ThumbnailHost;
 
@@ -22,8 +22,8 @@ class ThumbnailView : public QQuickItem
     QML_ELEMENT
     Q_MOC_INCLUDE("ThumbnailHost.h")
 
-    Q_PROPERTY(take::ThumbnailHost *host READ host WRITE setHost NOTIFY hostChanged)
-    Q_PROPERTY(take::VideoTarget::Value target READ target WRITE setTarget NOTIFY targetChanged)
+    Q_PROPERTY(airo::ThumbnailHost *host READ host WRITE setHost NOTIFY hostChanged)
+    Q_PROPERTY(airo::VideoTarget::Value target READ target WRITE setTarget NOTIFY targetChanged)
     Q_PROPERTY(int inputId READ inputId WRITE setInputId NOTIFY inputIdChanged)
     Q_PROPERTY(bool hasImage READ hasImage NOTIFY hasImageChanged)
 
@@ -68,4 +68,4 @@ private:
     bool m_textureDirty = false;
 };
 
-} // namespace take
+} // namespace airo

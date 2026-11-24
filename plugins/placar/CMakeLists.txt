@@ -1,21 +1,21 @@
-# Plugin Placar (vem com o Take, ativo na primeira vez). Ver o desenho em docs/plugins/PLACAR.md
+# Plugin Placar (vem com o Airo, ativo na primeira vez). Ver o desenho em docs/plugins/PLACAR.md
 # (etapa sb-modelo).
 #   domain/     regras dos esportes, partida, relógio, desfazer, serialização e desenho (testes próprios)
-#   app/        o TakePlugin (PlacarPlugin), o jogo do preset (MatchHub) e o `controller` do QML
-#   qml/        formulário "Adicionar input", aba do painel e janela Placar (módulo TakePlacar)
+#   app/        o AiroPlugin (PlacarPlugin), o jogo do preset (MatchHub) e o `controller` do QML
+#   qml/        formulário "Adicionar input", aba do painel e janela Placar (módulo AiroPlacar)
 #   resources/  scoreboard.html, a página da fonte de navegador (servida pelo PanelServer comum)
 #   tests/      testes do app/ com o FakeHost comum
 # Registrado em src/main.cpp depois da Bíblia, com FirstRun::Active.
-# Só depende do contrato de plugins (take_plugin_api) e de plugins/common, nunca do resto do Take.
+# Só depende do contrato de plugins (airo_plugin_api) e de plugins/common, nunca do resto do Airo.
 add_subdirectory(domain)
 
 qt_add_library(placar_plugin STATIC)
 
 qt_add_qml_module(placar_plugin
-    URI TakePlacar
+    URI AiroPlacar
     VERSION 1.0
-    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/TakePlacar
-    DEPENDENCIES TakeUi
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/AiroPlacar
+    DEPENDENCIES AiroUi
     QML_FILES
         qml/ClockPanel.qml
         qml/ColorSwatches.qml
@@ -83,10 +83,10 @@ qt_add_resources(placar_plugin placar_page
 )
 
 target_include_directories(placar_plugin PUBLIC app)
-target_link_libraries(placar_plugin PUBLIC take_plugin_api placar_domain takeplugin_common Qt6::Quick
+target_link_libraries(placar_plugin PUBLIC airo_plugin_api placar_domain airoplugin_common Qt6::Quick
     Qt6::Network Qt6::WebSockets)
-take_set_compiler_options(placar_plugin)
+airo_set_compiler_options(placar_plugin)
 
-if(TAKE_BUILD_TESTS)
+if(AIRO_BUILD_TESTS)
     add_subdirectory(tests)
 endif()

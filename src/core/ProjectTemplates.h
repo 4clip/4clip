@@ -7,7 +7,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace take {
+namespace airo {
 
 // Ponto de partida de um preset novo (tela inicial de presets). Nome, descrição e o
 // conteúdo criado saem no idioma atual da interface.
@@ -41,4 +41,4 @@ Project create(const QString &key);
 QList<TemplatePluginSlot> pluginSlots(const QString &key);
 
 } // namespace ProjectTemplates
-} // namespace take
+} // namespace airo

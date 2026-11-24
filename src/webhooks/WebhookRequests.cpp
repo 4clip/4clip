@@ -4,7 +4,7 @@
 #include "WebhookDelivery.h"
 #include "WebhookEnvelope.h"
 
-namespace take::WebhookRequests {
+namespace airo::WebhookRequests {
 
 namespace {
 
@@ -25,7 +25,7 @@ QString shownUrl(const QUrl &url)
 
 } // namespace
 
-Built build(const Webhook &hook, const QString &secret, const WebhookDelivery &delivery, const QString &takeVersion)
+Built build(const Webhook &hook, const QString &secret, const WebhookDelivery &delivery, const QString &airoVersion)
 {
     Built built;
     built.request.method = hook.methodName().toLatin1();
@@ -33,16 +33,16 @@ Built build(const Webhook &hook, const QString &secret, const WebhookDelivery &d
     built.shownUrl = shownUrl(built.request.url);
     built.request.body = delivery.body;
     built.request.timeoutMs = hook.timeoutSeconds * MillisecondsPerSecond;
-    const QString userAgent = takeVersion.isEmpty() ? QStringLiteral("Take") : QStringLiteral("Take/") + takeVersion;
+    const QString userAgent = airoVersion.isEmpty() ? QStringLiteral("Airo") : QStringLiteral("Airo/") + airoVersion;
     const QString signature = WebhookEnvelope::signature(delivery.body, secret);
     add(built, QStringLiteral("Content-Type"), QStringLiteral("application/json"), QStringLiteral("application/json"));
     add(built, QStringLiteral("User-Agent"), userAgent, userAgent);
-    add(built, QStringLiteral("X-Take-Event"), delivery.event, delivery.event);
-    add(built, QStringLiteral("X-Take-Delivery"), delivery.deliveryId, delivery.deliveryId);
-    add(built, QStringLiteral("X-Take-Signature"), signature, QStringLiteral("sha256=") + Mask);
+    add(built, QStringLiteral("X-Airo-Event"), delivery.event, delivery.event);
+    add(built, QStringLiteral("X-Airo-Delivery"), delivery.deliveryId, delivery.deliveryId);
+    add(built, QStringLiteral("X-Airo-Signature"), signature, QStringLiteral("sha256=") + Mask);
     for (const WebhookHeader &header : hook.headers)
         add(built, header.name, header.value, Mask);
     return built;
 }
 
-} // namespace take::WebhookRequests
+} // namespace airo::WebhookRequests

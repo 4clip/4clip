@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -68,4 +68,4 @@ InputAudioLevel SimulatedInputMeters::next(InputId input)
     return level;
 }
 
-} // namespace take
+} // namespace airo

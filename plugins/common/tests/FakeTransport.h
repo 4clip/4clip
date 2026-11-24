@@ -12,7 +12,7 @@
 
 #include <utility>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 // Transporte de teste: respostas enfileiradas por rota ("GET /api/v1/hymnals"), entregues de
 // forma assíncrona como na rede de verdade. Rota sem resposta enfileirada responde como
@@ -73,4 +73,4 @@ private:
     QHash<QString, QQueue<ApiResponse>> m_replies;
 };
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

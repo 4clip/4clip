@@ -12,7 +12,7 @@
 #include <cmath>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -121,4 +121,4 @@ void MediaPackController::onFinished(MediaCopier::Result result, const QString &
     emit finished(saved);
 }
 
-} // namespace take
+} // namespace airo

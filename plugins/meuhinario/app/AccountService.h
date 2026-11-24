@@ -8,13 +8,13 @@
 #include <QObject>
 #include <QVariantList>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
-// Conta do Meu Hinário no Take: login por código, token no cofre do sistema, sincronização e
+// Conta do Meu Hinário no Airo: login por código, token no cofre do sistema, sincronização e
 // o que a página de configurações mostra (hinários offline, configurações de apresentação).
 class AccountService : public QObject
 {
@@ -85,4 +85,4 @@ private:
     bool m_sessionExpired = false;   // 401 sem o operador pedir: sai da conta, o cache fica
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

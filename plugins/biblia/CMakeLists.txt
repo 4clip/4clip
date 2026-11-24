@@ -1,11 +1,11 @@
-# Plugin Bíblia (vem com o Take). Desenho, decisões e estado em docs/plugins/BIBLIA.md.
+# Plugin Bíblia (vem com o Airo). Desenho, decisões e estado em docs/plugins/BIBLIA.md.
 #   domain/   lógica pura: pacote, passagens, referências, telas, leitura e busca (testes próprios)
 #   library/  lista de versões e pacote do Meu Hinário (sem conta), disco, carga e downloads
-#   app/      o TakePlugin (BibliaPlugin) e os objetos que o QML usa (módulo TakeBiblia)
-#   qml/      formulário, aba, janela e página de configurações (módulo TakeBiblia)
+#   app/      o AiroPlugin (BibliaPlugin) e os objetos que o QML usa (módulo AiroBiblia)
+#   qml/      formulário, aba, janela e página de configurações (módulo AiroBiblia)
 #   tests/    testes do app/ com o FakeHost comum; data/bible-mini.json é o pacote sintético
 # Registrado em src/main.cpp logo depois do Meu Hinário.
-# Só depende do contrato de plugins (take_plugin_api) e de plugins/common, nunca do resto do Take.
+# Só depende do contrato de plugins (airo_plugin_api) e de plugins/common, nunca do resto do Airo.
 
 # Teste do plugin: executável QtTest com o pacote sintético em :/bibletest/bible-mini.json e o
 # cabeçalho BibleSamples.h (plugins/biblia/tests).
@@ -21,8 +21,8 @@ function(biblia_add_test name)
         FILES "${biblia_tests_dir}/data/bible-mini.json"
     )
     set_target_properties(${name} PROPERTIES AUTOMOC ON MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
-    if(COMMAND take_set_compiler_options)
-        take_set_compiler_options(${name})
+    if(COMMAND airo_set_compiler_options)
+        airo_set_compiler_options(${name})
     endif()
     add_test(NAME ${name} COMMAND ${name})
     set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -34,10 +34,10 @@ add_subdirectory(library)
 qt_add_library(biblia_plugin STATIC)
 
 qt_add_qml_module(biblia_plugin
-    URI TakeBiblia
+    URI AiroBiblia
     VERSION 1.0
-    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/TakeBiblia
-    DEPENDENCIES TakeUi
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/AiroBiblia
+    DEPENDENCIES AiroUi
     QML_FILES
         qml/BibleForm.qml
         qml/BibleSettings.qml
@@ -105,9 +105,9 @@ qt_add_qml_module(biblia_plugin
 )
 
 target_include_directories(biblia_plugin PUBLIC app app/models)
-target_link_libraries(biblia_plugin PUBLIC take_plugin_api biblia_library takeplugin_common Qt6::Quick)
-take_set_compiler_options(biblia_plugin)
+target_link_libraries(biblia_plugin PUBLIC airo_plugin_api biblia_library airoplugin_common Qt6::Quick)
+airo_set_compiler_options(biblia_plugin)
 
-if(TAKE_BUILD_TESTS)
+if(AIRO_BUILD_TESTS)
     add_subdirectory(tests)
 endif()

@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Regular: tempo, quarto, set, período. Break: intervalo. Extra: prorrogação. Shootout: pênaltis.
 enum class PeriodKind { Regular, Break, Extra, Shootout, End };
@@ -42,4 +42,4 @@ struct SportRules
     static GameSetup defaultsFor(Sport sport);
 };
 
-} // namespace take::placar
+} // namespace airo::placar

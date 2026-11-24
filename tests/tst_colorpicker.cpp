@@ -7,8 +7,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Conta-gotas do chroma key: pedido do quadro cru ao motor, respostas velhas ignoradas, cor
 // média em volta do clique e a conta do quadro com faixas pretas.

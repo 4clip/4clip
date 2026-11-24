@@ -5,7 +5,7 @@
 #include <QColor>
 #include <QSize>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 // Geometria e cores da caixa da letra já em pixels do quadro, como o CSS de #lyric no
 // panel.html do Meu Hinário (estilo padrão, lower third e o bloco `appearance`).
@@ -32,4 +32,4 @@ struct TextBoxStyle
     static TextBoxStyle from(const PresentationSetting &setting, const QSize &frame);
 };
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

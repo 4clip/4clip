@@ -16,8 +16,8 @@
 #include <QTest>
 #include <QWheelEvent>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 using PageEvent = FakeEngine::PageEvent;
 
 // "Permitir interação" do input Navegador: a opção no preset (sem recriar a página), a posição

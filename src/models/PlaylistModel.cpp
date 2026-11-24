@@ -3,7 +3,7 @@
 #include "InputModel.h"
 #include "RundownTime.h"
 
-namespace take {
+namespace airo {
 
 PlaylistModel::PlaylistModel(const InputModel *inputs, QObject *parent)
     : QAbstractListModel(parent)
@@ -126,4 +126,4 @@ void PlaylistModel::refreshInputs()
     emit dataChanged(index(0), index(int(m_entries.size()) - 1), {NumberRole, NameRole});
 }
 
-} // namespace take
+} // namespace airo

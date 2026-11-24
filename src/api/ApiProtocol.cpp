@@ -6,7 +6,7 @@
 #include <QJsonDocument>
 #include <QJsonParseError>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -88,7 +88,7 @@ QJsonObject ApiProtocol::helloReply(const QJsonValue &id, ApiPermissions granted
 {
     QJsonObject reply{{TypeKey, HelloType},
                       {QStringLiteral("ok"), true},
-                      {QStringLiteral("server"), QStringLiteral("Take")},
+                      {QStringLiteral("server"), QStringLiteral("Airo")},
                       {QStringLiteral("protocol"), 1},
                       {PermissionsKey, QJsonArray::fromStringList(apiPermissionKeys(granted))}};
     for (auto it = identity.constBegin(); it != identity.constEnd(); ++it)
@@ -159,4 +159,4 @@ QJsonObject ApiProtocol::pong(const QJsonObject &message, ApiPermissions)
     return withId({{TypeKey, QStringLiteral("pong")}}, message.value(IdKey));
 }
 
-} // namespace take
+} // namespace airo

@@ -9,8 +9,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 class TestOutputController : public QObject
 {
@@ -188,7 +188,7 @@ private slots:
         QFile blocker(recordingDir.filePath(QStringLiteral("arquivo")));
         QVERIFY(blocker.open(QIODevice::WriteOnly));
         blocker.close();
-        recording->update({{QStringLiteral("folder"), blocker.fileName() + QStringLiteral("/Take")}});
+        recording->update({{QStringLiteral("folder"), blocker.fileName() + QStringLiteral("/Airo")}});
         QSignalSpy failed(output, &OutputController::failed);
 
         output->toggleRecording();

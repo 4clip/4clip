@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -113,4 +113,4 @@ void MultiviewModel::setLevels(int row, double leftDb, double rightDb)
     emit dataChanged(index(row), index(row), {LevelLeftRole, LevelRightRole});
 }
 
-} // namespace take
+} // namespace airo

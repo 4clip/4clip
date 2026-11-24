@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class ApiState;
 
@@ -77,4 +77,4 @@ private:
     QHash<QString, Route> m_routes;
 };
 
-} // namespace take
+} // namespace airo

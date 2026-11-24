@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <numeric>
 
-using namespace take;
+using namespace airo;
 
 class TestSequenceCursor : public QObject
 {

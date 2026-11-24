@@ -6,7 +6,7 @@
 
 #include <QFileInfo>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -90,7 +90,7 @@ bool ObsReplayBuffer::createOutput(int seconds, const OutputEncoding &encoding, 
     obs_data_set_int(settings, "max_time_sec", seconds);
     obs_data_set_int(settings, "max_size_mb", qRound(megabytes) * SizeMarginFactor + SizeMarginMegabytes);
     obs_data_set_bool(settings, "allow_spaces", true);
-    m_output = obs_output_create("replay_buffer", "Take · replay", settings, nullptr);
+    m_output = obs_output_create("replay_buffer", "Airo · replay", settings, nullptr);
     if (!m_output) {
         *error = tr("A saída de replay (replay_buffer) não está disponível.");
         return false;
@@ -159,7 +159,7 @@ void ObsReplayBuffer::abandonSave()
 }
 
 // A libobs monta o nome na hora de gravar (pasta + "format" + extensão): o caminho escolhido
-// pelo Take entra como texto fixo.
+// pelo Airo entra como texto fixo.
 void ObsReplayBuffer::save(const QString &path)
 {
     if (!active()) {
@@ -259,4 +259,4 @@ void ObsReplayBuffer::reportSaved()
     m_callbacks.saved(saved);
 }
 
-} // namespace take
+} // namespace airo

@@ -7,12 +7,12 @@
 #include <cstdint>
 #include <cstring>
 
-namespace take {
+namespace airo {
 
 namespace {
 
-constexpr const char *TypeId = "take_raw_video";
-constexpr const char *OwnerKey = "owner"; // a saída do Take dona desta, nas configurações
+constexpr const char *TypeId = "airo_raw_video";
+constexpr const char *OwnerKey = "owner"; // a saída do Airo dona desta, nas configurações
 constexpr uint32_t NoFlags = 0;
 
 // O que a libobs guarda como `data` da saída.
@@ -31,7 +31,7 @@ std::unique_ptr<ObsRawVideoOutput> ObsRawVideoOutput::start(video_t *video, cons
     std::unique_ptr<ObsRawVideoOutput> raw(new ObsRawVideoOutput(receiver, param));
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_int(settings, OwnerKey, static_cast<long long>(reinterpret_cast<std::intptr_t>(raw.get())));
-    raw->m_output = obs_output_create(TypeId, "Take · vídeo cru", settings, nullptr);
+    raw->m_output = obs_output_create(TypeId, "Airo · vídeo cru", settings, nullptr);
     if (raw->m_output && video) {
         obs_output_set_media(raw->m_output, video, obs_get_audio());
         if (conversion)
@@ -74,7 +74,7 @@ void ObsRawVideoOutput::registerType()
     obs_output_info info{};
     info.id = TypeId;
     info.flags = OBS_OUTPUT_VIDEO;
-    info.get_name = [](void *) { return "Take · vídeo cru"; };
+    info.get_name = [](void *) { return "Airo · vídeo cru"; };
     info.create = &ObsRawVideoOutput::create;
     info.destroy = [](void *data) { delete static_cast<Sink *>(data); };
     info.start = &ObsRawVideoOutput::begin;
@@ -110,4 +110,4 @@ void ObsRawVideoOutput::deliver(void *data, video_data *frame)
         owner->m_receiver(owner->m_param, frame);
 }
 
-} // namespace take
+} // namespace airo

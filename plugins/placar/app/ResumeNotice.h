@@ -5,7 +5,7 @@
 
 #include <QVariantMap>
 
-namespace take::placar {
+namespace airo::placar {
 
 // O que oferecer ao operador quando um preset com placar abre (docs/plugins/PLACAR.md, seção
 // 6.3). O relógio sempre volta parado (MatchMap); o aviso só pergunta o que fazer:
@@ -44,4 +44,4 @@ QVariantMap toMap(const ResumeOffer &offer);
 
 } // namespace ResumeNotice
 
-} // namespace take::placar
+} // namespace airo::placar

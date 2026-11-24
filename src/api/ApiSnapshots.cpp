@@ -11,7 +11,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -173,4 +173,4 @@ qint64 ApiSnapshots::now() const
     return m_parts.clock ? m_parts.clock() : monotonicMs();
 }
 
-} // namespace take
+} // namespace airo

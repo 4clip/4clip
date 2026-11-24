@@ -1,10 +1,10 @@
 #pragma once
 
-namespace take {
+namespace airo {
 
 // O Chromium Embedded Framework (obs-browser) exige que o NSApp responda a
 // isHandlingSendEvent / setHandlingSendEvent: (protocolos CrAppProtocol, CrAppControlProtocol
-// e CefAppProtocol). O OBS faz isso com a própria subclasse de NSApplication; no Take o NSApp é
+// e CefAppProtocol). O OBS faz isso com a própria subclasse de NSApplication; no Airo o NSApp é
 // do Qt, então os métodos e os protocolos entram na classe dele em tempo de execução, sem tocar
 // no Qt. Precisa rodar depois de criado o QGuiApplication e antes da primeira fonte de navegador.
 class CefAppSupport
@@ -14,4 +14,4 @@ public:
     static void install();
 };
 
-} // namespace take
+} // namespace airo

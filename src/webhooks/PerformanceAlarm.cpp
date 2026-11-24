@@ -1,6 +1,6 @@
 #include "PerformanceAlarm.h"
 
-namespace take {
+namespace airo {
 
 bool PerformanceAlarm::add(const PerformanceSample &sample)
 {
@@ -31,4 +31,4 @@ bool PerformanceAlarm::isBad(const PerformanceSample &sample) const
     return sample.cpuPercent >= CpuLimitPercent || lagging;
 }
 
-} // namespace take
+} // namespace airo

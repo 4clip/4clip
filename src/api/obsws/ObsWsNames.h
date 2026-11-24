@@ -5,12 +5,12 @@
 #include <QString>
 #include <QStringList>
 
-namespace take {
+namespace airo {
 
 class AudioModel;
 class InputModel;
 
-// Como o obs-websocket vê as coisas do Take: cada input é uma cena e cada canal do mixer uma
+// Como o obs-websocket vê as coisas do Airo: cada input é uma cena e cada canal do mixer uma
 // entrada (input) de áudio. O OBS identifica por nome (único) ou uuid, então aqui cada linha
 // ganha os dois. Nome repetido ganha " (N)" a partir da segunda vez, com N = número da linha
 // (o número do input na grade, ou do canal no mixer); se outra linha já se chama assim, N sobe
@@ -41,7 +41,7 @@ public:
     // nullptr se a linha não existe.
     const Entry *at(int row) const;
 
-    // UUID v5 de `key` num espaço fixo do Take, sem chaves.
+    // UUID v5 de `key` num espaço fixo do Airo, sem chaves.
     static QString uuid(const QString &key);
 
 private:
@@ -51,4 +51,4 @@ private:
     QList<Entry> m_entries;
 };
 
-} // namespace take
+} // namespace airo

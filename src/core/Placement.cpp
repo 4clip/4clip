@@ -1,6 +1,6 @@
 #include "Placement.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -89,4 +89,4 @@ Placement byKey(const QString &key)
 
 } // namespace PlacementPresets
 
-} // namespace take
+} // namespace airo

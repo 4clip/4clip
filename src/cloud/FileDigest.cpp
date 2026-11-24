@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 FileDigest::FileDigest(QObject *parent)
     : QObject(parent)
@@ -74,4 +74,4 @@ FileDigest::Result FileDigest::md5Now(const QString &filePath)
     return result;
 }
 
-} // namespace take
+} // namespace airo

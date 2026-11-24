@@ -6,7 +6,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Valores novos sempre no fim: os enums abaixo são gravados em presets (pelo nome) e
 // reordenar quebraria a compatibilidade de quem os guarda como número (API, atalhos).
@@ -19,7 +19,7 @@ enum class TransitionKind {
 };
 
 // De onde a imagem nova entra no Wipe. Left = entra pela esquerda (varre da esquerda para a
-// direita), como o Wipe padrão do Take.
+// direita), como o Wipe padrão do Airo.
 enum class WipeDirection {
     Left,
     Right,
@@ -107,4 +107,4 @@ QVariantMap optionalToMap(const std::optional<TransitionSpec> &spec);
 std::optional<TransitionSpec> optionalFromMap(const QVariantMap &map);
 
 } // namespace Transitions
-} // namespace take
+} // namespace airo

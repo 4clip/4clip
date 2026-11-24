@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(Take
+project(Airo
     VERSION 0.1.0
     DESCRIPTION "Switcher de vídeo ao vivo para igrejas"
     LANGUAGES CXX)
@@ -10,13 +10,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-option(TAKE_BUILD_TESTS "Compilar os testes automatizados" ON)
-option(TAKE_WARNINGS_AS_ERRORS "Tratar avisos do compilador como erro (use no CI)" OFF)
-option(TAKE_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fetch-libobs.sh)" OFF)
+option(AIRO_BUILD_TESTS "Compilar os testes automatizados" ON)
+option(AIRO_WARNINGS_AS_ERRORS "Tratar avisos do compilador como erro (use no CI)" OFF)
+option(AIRO_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fetch-libobs.sh)" OFF)
 # Fonte de navegador (input Navegador e páginas de plugin) com o obs-browser e o Chromium
-# Embedded Framework do OBS.app: uns 260 MB a mais no pacote. Só vale com TAKE_WITH_LIBOBS.
+# Embedded Framework do OBS.app: uns 260 MB a mais no pacote. Só vale com AIRO_WITH_LIBOBS.
 # Desligar numa pasta de build que já tinha o navegador tira os arquivos do .app no próximo link.
-option(TAKE_WITH_BROWSER "Levar a fonte de navegador (obs-browser + CEF, ~260 MB) no Take.app" ON)
+option(AIRO_WITH_BROWSER "Levar a fonte de navegador (obs-browser + CEF, ~260 MB) no Airo.app" ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
 # API (etapa 5): WebSocket e HTTP na rede local.
@@ -29,7 +29,7 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Multimedia)
 # os terceiros dentro dele saem do SBOM do repositório no THIRD-PARTY-NOTICES.txt
 # (cmake/ThirdPartyNotices.cmake). Ao acrescentar um find_package(Qt6 ...) aqui ou mais abaixo
 # (RemoteObjects), acrescente o módulo nesta lista. Svg: o plugin de imagem SVG do Qt Quick.
-set(TAKE_QT_NOTICE_MODULES
+set(AIRO_QT_NOTICE_MODULES
     "qtbase:Core Gui Network Concurrent"
     "qtdeclarative:Qml Quick QuickControls2"
     "qtsvg:Svg"
@@ -39,27 +39,27 @@ set(TAKE_QT_NOTICE_MODULES
     "qthttpserver:HttpServer"
     "qtnetworkauth:NetworkAuth"
     "qtremoteobjects:RemoteObjects")
-# Identidade do Take como app desktop no Google (Drive). Vazio: o Drive aparece desligado, a não
+# Identidade do Airo como app desktop no Google (Drive). Vazio: o Drive aparece desligado, a não
 # ser que as variáveis de ambiente de mesmo nome existam ao rodar.
-set(TAKE_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
-set(TAKE_GOOGLE_CLIENT_SECRET "" CACHE STRING "Client secret do app desktop do Google (opcional)")
+set(AIRO_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
+set(AIRO_GOOGLE_CLIENT_SECRET "" CACHE STRING "Client secret do app desktop do Google (opcional)")
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
-include(cmake/TakeCompilerOptions.cmake)
+include(cmake/AiroCompilerOptions.cmake)
 
 # ---------------------------------------------------------------------------
-# takeui: biblioteca estática com todo o C++ (domínio, motor, modelos,
+# airoui: biblioteca estática com todo o C++ (domínio, motor, modelos,
 # controladores) e a interface QML. O app e os testes linkam nela.
 # ---------------------------------------------------------------------------
-qt_add_library(takeui STATIC)
+qt_add_library(airoui STATIC)
 
 set_source_files_properties(qml/Theme.qml qml/ModalState.qml qml/TourTargets.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(takeui
-    URI TakeUi
+qt_add_qml_module(airoui
+    URI AiroUi
     VERSION 1.0
     # A pasta precisa terminar no nome do módulo para o qmllint funcionar.
-    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/TakeUi
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/AiroUi
     QML_FILES
         qml/Main.qml
         qml/Theme.qml
@@ -864,7 +864,7 @@ qt_add_qml_module(takeui
         src/controllers/WebhookTriggers.h
         src/plugins/api/PluginTypes.h
         src/plugins/api/PluginHost.h
-        src/plugins/api/TakePlugin.h
+        src/plugins/api/AiroPlugin.h
         src/plugins/host/PluginContext.cpp
         src/plugins/host/PluginContext.h
         src/plugins/host/PluginDraftRequests.cpp
@@ -1114,7 +1114,7 @@ qt_add_qml_module(takeui
 
 # O registrador de tipos QML inclui os cabeçalhos pelo nome do arquivo,
 # então cada pasta precisa estar no include path (PUBLIC: os testes também usam).
-target_include_directories(takeui PUBLIC
+target_include_directories(airoui PUBLIC
     src/core
     src/core/templates
     src/engine
@@ -1135,7 +1135,7 @@ target_include_directories(takeui PUBLIC
     src/plugins/ui
 )
 
-target_link_libraries(takeui PUBLIC
+target_link_libraries(airoui PUBLIC
     Qt6::Quick
     Qt6::QuickControls2
     Qt6::Pdf
@@ -1146,32 +1146,32 @@ target_link_libraries(takeui PUBLIC
     Qt6::HttpServer
     Qt6::Multimedia
     # Plugins instaláveis (pacotes, processo separado, loja): bibliotecas próprias, sem QML.
-    take_plugin_packages
-    take_plugin_external
-    take_plugin_store
+    airo_plugin_packages
+    airo_plugin_external
+    airo_plugin_store
 )
 
 if(APPLE)
-    target_sources(takeui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
+    target_sources(airoui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
                                   src/platform/MacMidiInput.cpp src/platform/MacMidiInput.h
                                   src/platform/MacSleepInhibitor.cpp src/platform/MacSleepInhibitor.h
                                   src/platform/MacServiceAnnouncer.cpp src/platform/MacServiceAnnouncer.h)
     # SystemConfiguration: nome amigável do computador (ComputerName). O dns_sd.h do Bonjour
     # vem na libSystem.
-    target_link_libraries(takeui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit"
+    target_link_libraries(airoui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit"
                                         "-framework CoreMIDI" "-framework SystemConfiguration")
 endif()
 
 # Anúncio mDNS fora do macOS (ServiceAnnouncer). Ainda não compilados nem testados: o
 # desenvolvimento é no macOS. Windows 10+: mDNS do próprio sistema (windns.h, dnsapi).
 if(WIN32)
-    target_sources(takeui PRIVATE src/platform/WindowsServiceAnnouncer.cpp src/platform/WindowsServiceAnnouncer.h)
-    target_link_libraries(takeui PUBLIC dnsapi)
+    target_sources(airoui PRIVATE src/platform/WindowsServiceAnnouncer.cpp src/platform/WindowsServiceAnnouncer.h)
+    target_link_libraries(airoui PUBLIC dnsapi)
 endif()
-# Linux: Avahi (avahi-client pelo pkg-config); sem ele, o Take não se anuncia (o app acha pelo QR).
+# Linux: Avahi (avahi-client pelo pkg-config); sem ele, o Airo não se anuncia (o app acha pelo QR).
 if(UNIX AND NOT APPLE)
-    option(TAKE_WITH_AVAHI "Anunciar o Take na rede local pelo Avahi (precisa de avahi-client)" ON)
-    if(TAKE_WITH_AVAHI)
+    option(AIRO_WITH_AVAHI "Anunciar o Airo na rede local pelo Avahi (precisa de avahi-client)" ON)
+    if(AIRO_WITH_AVAHI)
         find_package(PkgConfig QUIET)
         if(PkgConfig_FOUND)
             # avahi-common traz avahi_threaded_poll_*, avahi_strerror e avahi_string_list_*: o
@@ -1179,57 +1179,57 @@ if(UNIX AND NOT APPLE)
             pkg_check_modules(AVAHI_CLIENT QUIET IMPORTED_TARGET avahi-client avahi-common)
         endif()
     endif()
-    if(TAKE_WITH_AVAHI AND AVAHI_CLIENT_FOUND)
-        target_sources(takeui PRIVATE src/platform/AvahiServiceAnnouncer.cpp src/platform/AvahiServiceAnnouncer.h)
-        target_link_libraries(takeui PUBLIC PkgConfig::AVAHI_CLIENT)
-        target_compile_definitions(takeui PRIVATE TAKE_HAS_AVAHI)
+    if(AIRO_WITH_AVAHI AND AVAHI_CLIENT_FOUND)
+        target_sources(airoui PRIVATE src/platform/AvahiServiceAnnouncer.cpp src/platform/AvahiServiceAnnouncer.h)
+        target_link_libraries(airoui PUBLIC PkgConfig::AVAHI_CLIENT)
+        target_compile_definitions(airoui PRIVATE AIRO_HAS_AVAHI)
     else()
-        message(STATUS "Sem avahi-client: o Take não se anuncia por mDNS no Linux (o app acha pelo QR)")
+        message(STATUS "Sem avahi-client: o Airo não se anuncia por mDNS no Linux (o app acha pelo QR)")
     endif()
 endif()
 
-take_set_compiler_options(takeui)
+airo_set_compiler_options(airoui)
 
 # Conferência opcional do src/ndi/NdiAbi.h (declarações próprias do C API do NDI) contra os
 # headers do SDK, só em tempo de compilação. Sem o SDK (o normal) nada muda: o runtime do NDI é
-# sempre carregado em execução. No macOS: -DTAKE_NDI_SDK_DIR="/Library/NDI SDK for Apple".
-set(TAKE_NDI_SDK_DIR "" CACHE PATH "Pasta do SDK do NDI (só para conferir o NdiAbi.h; opcional)")
-if(TAKE_NDI_SDK_DIR AND EXISTS "${TAKE_NDI_SDK_DIR}/include/Processing.NDI.Lib.h")
-    add_library(take_ndi_abi_check OBJECT src/ndi/NdiAbiCheck.cpp)
-    target_include_directories(take_ndi_abi_check PRIVATE src/ndi "${TAKE_NDI_SDK_DIR}/include")
-    take_set_compiler_options(take_ndi_abi_check)
-    add_dependencies(takeui take_ndi_abi_check) # falha o build se o layout divergir
+# sempre carregado em execução. No macOS: -DAIRO_NDI_SDK_DIR="/Library/NDI SDK for Apple".
+set(AIRO_NDI_SDK_DIR "" CACHE PATH "Pasta do SDK do NDI (só para conferir o NdiAbi.h; opcional)")
+if(AIRO_NDI_SDK_DIR AND EXISTS "${AIRO_NDI_SDK_DIR}/include/Processing.NDI.Lib.h")
+    add_library(airo_ndi_abi_check OBJECT src/ndi/NdiAbiCheck.cpp)
+    target_include_directories(airo_ndi_abi_check PRIVATE src/ndi "${AIRO_NDI_SDK_DIR}/include")
+    airo_set_compiler_options(airo_ndi_abi_check)
+    add_dependencies(airoui airo_ndi_abi_check) # falha o build se o layout divergir
 endif()
 
 # Só o GoogleApp.cpp recebe a identidade do Google (mudar o client ID não recompila o resto).
-set(take_google_definitions "")
-if(TAKE_GOOGLE_CLIENT_ID)
-    list(APPEND take_google_definitions "TAKE_GOOGLE_CLIENT_ID=\"${TAKE_GOOGLE_CLIENT_ID}\"")
+set(airo_google_definitions "")
+if(AIRO_GOOGLE_CLIENT_ID)
+    list(APPEND airo_google_definitions "AIRO_GOOGLE_CLIENT_ID=\"${AIRO_GOOGLE_CLIENT_ID}\"")
 endif()
-if(TAKE_GOOGLE_CLIENT_SECRET)
-    list(APPEND take_google_definitions "TAKE_GOOGLE_CLIENT_SECRET=\"${TAKE_GOOGLE_CLIENT_SECRET}\"")
+if(AIRO_GOOGLE_CLIENT_SECRET)
+    list(APPEND airo_google_definitions "AIRO_GOOGLE_CLIENT_SECRET=\"${AIRO_GOOGLE_CLIENT_SECRET}\"")
 endif()
-set_source_files_properties(src/cloud/GoogleApp.cpp PROPERTIES COMPILE_DEFINITIONS "${take_google_definitions}")
+set_source_files_properties(src/cloud/GoogleApp.cpp PROPERTIES COMPILE_DEFINITIONS "${airo_google_definitions}")
 
 # ---------------------------------------------------------------------------
-# Plugins. take_plugin_api: só os cabeçalhos do contrato (src/plugins/api) e o InputId.
-# Os plugins que vêm com o Take ficam em plugins/ e linkam só nele.
+# Plugins. airo_plugin_api: só os cabeçalhos do contrato (src/plugins/api) e o InputId.
+# Os plugins que vêm com o Airo ficam em plugins/ e linkam só nele.
 # ---------------------------------------------------------------------------
-add_library(take_plugin_api INTERFACE)
-target_include_directories(take_plugin_api INTERFACE src/plugins/api src/core)
-target_link_libraries(take_plugin_api INTERFACE Qt6::Core)
+add_library(airo_plugin_api INTERFACE)
+target_include_directories(airo_plugin_api INTERFACE src/plugins/api src/core)
+target_link_libraries(airo_plugin_api INTERFACE Qt6::Core)
 find_package(Qt6 6.8 REQUIRED COMPONENTS Network)
-if(TAKE_BUILD_TESTS)
+if(AIRO_BUILD_TESTS)
     enable_testing() # antes dos plugins: os testes deles também entram no ctest
 endif()
 add_subdirectory(plugins/common) # biblioteca comum dos plugins (desenho, rede, servidor local)
 add_subdirectory(plugins/meuhinario)
 add_subdirectory(plugins/biblia)
-add_subdirectory(plugins/placar) # Placar: domínio, plugin (TakePlacar) e página do placar
+add_subdirectory(plugins/placar) # Placar: domínio, plugin (AiroPlacar) e página do placar
 
 # Plugins instaláveis (docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis"): pacote
-# .takeplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
-# Módulo também listado em TAKE_QT_NOTICE_MODULES (avisos de terceiros).
+# .airoplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
+# Módulo também listado em AIRO_QT_NOTICE_MODULES (avisos de terceiros).
 find_package(Qt6 6.8 REQUIRED COMPONENTS RemoteObjects)
 if(APPLE AND NOT OPENSSL_ROOT_DIR AND EXISTS /opt/homebrew/opt/openssl@3)
     set(OPENSSL_ROOT_DIR /opt/homebrew/opt/openssl@3)
@@ -1244,34 +1244,34 @@ add_subdirectory(src/plugins/store)
 add_subdirectory(plugins/exemplo-externo)
 
 # ---------------------------------------------------------------------------
-# takeobs: motor real sobre a libobs (opcional). Os testes não dependem dele.
+# airoobs: motor real sobre a libobs (opcional). Os testes não dependem dele.
 # ---------------------------------------------------------------------------
-if(TAKE_WITH_LIBOBS)
+if(AIRO_WITH_LIBOBS)
     if(APPLE)
         enable_language(OBJCXX)
         set(CMAKE_OBJCXX_STANDARD 20)
         set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
     endif()
     include(cmake/Libobs.cmake)
-    take_find_libobs()
+    airo_find_libobs()
 
     # O que muda por sistema (src/obs/ObsPlatform.h, PlatformDevices.h): uma implementação cada.
     if(WIN32)
-        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp
+        set(AIRO_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp
                                       src/obs/ObsGpuQueriesNone.cpp)
-        set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
+        set(AIRO_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
     elseif(APPLE)
-        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp
+        set(AIRO_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp
                                       src/obs/ObsGpuQueriesGl.cpp)
-        set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupport.mm)
+        set(AIRO_OBS_PLATFORM_EXTRA src/obs/CefAppSupport.mm)
     else()
-        set(TAKE_OBS_PLATFORM_SOURCES src/obs/ObsPlatformLinux.cpp src/obs/LinuxDevices.cpp
+        set(AIRO_OBS_PLATFORM_SOURCES src/obs/ObsPlatformLinux.cpp src/obs/LinuxDevices.cpp
                                       src/obs/ObsGpuQueriesGl.cpp)
-        set(TAKE_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
+        set(AIRO_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
     endif()
 
-    set(TAKE_OBS_SOURCES
-        ${TAKE_OBS_PLATFORM_SOURCES}
+    set(AIRO_OBS_SOURCES
+        ${AIRO_OBS_PLATFORM_SOURCES}
         src/obs/ObsAudioFilters.cpp
         src/obs/ObsAudioIsoFile.cpp
         src/obs/ObsAudioIsoSet.cpp
@@ -1343,9 +1343,9 @@ if(TAKE_WITH_LIBOBS)
         src/obs/ObsTransitionSet.cpp
         src/obs/ObsWindowSystem.cpp
     )
-    add_library(takeobs STATIC
-        ${TAKE_OBS_SOURCES}
-        ${TAKE_OBS_PLATFORM_EXTRA}
+    add_library(airoobs STATIC
+        ${AIRO_OBS_SOURCES}
+        ${AIRO_OBS_PLATFORM_EXTRA}
         src/obs/CefAppSupport.h
         src/obs/PlatformDevices.h
         src/obs/ObsPlatform.h
@@ -1416,101 +1416,105 @@ if(TAKE_WITH_LIBOBS)
     )
     # No macOS os cabeçalhos da libobs usam o tipo `id` do Objective-C.
     if(APPLE)
-        set_source_files_properties(${TAKE_OBS_SOURCES} PROPERTIES LANGUAGE OBJCXX)
+        set_source_files_properties(${AIRO_OBS_SOURCES} PROPERTIES LANGUAGE OBJCXX)
     endif()
-    target_include_directories(takeobs PUBLIC src/obs)
-    target_link_libraries(takeobs PUBLIC takeui OBS::libobs)
+    target_include_directories(airoobs PUBLIC src/obs)
+    target_link_libraries(airoobs PUBLIC airoui OBS::libobs)
     if(APPLE)
-        target_link_libraries(takeobs PRIVATE "-framework AVFoundation" "-framework AppKit" "-framework CoreGraphics" "-framework Foundation")
+        target_link_libraries(airoobs PRIVATE "-framework AVFoundation" "-framework AppKit" "-framework CoreGraphics" "-framework Foundation")
     elseif(UNIX)
         # Consultas de tempo da placa (ObsGpuQueriesGl.cpp) no contexto OpenGL da libobs.
         find_package(OpenGL REQUIRED COMPONENTS OpenGL)
-        target_link_libraries(takeobs PRIVATE OpenGL::OpenGL)
+        target_link_libraries(airoobs PRIVATE OpenGL::OpenGL)
     endif()
-    set(take_obs_loaded_plugins ${TAKE_OBS_PLUGINS})
-    if(TAKE_WITH_BROWSER)
-        list(APPEND take_obs_loaded_plugins ${TAKE_OBS_BROWSER_PLUGIN})
+    set(airo_obs_loaded_plugins ${AIRO_OBS_PLUGINS})
+    if(AIRO_WITH_BROWSER)
+        list(APPEND airo_obs_loaded_plugins ${AIRO_OBS_BROWSER_PLUGIN})
     endif()
-    list(JOIN take_obs_loaded_plugins "," take_obs_plugin_list)
-    target_compile_definitions(takeobs PRIVATE TAKE_OBS_PLUGINS="${take_obs_plugin_list}")
-    take_set_compiler_options(takeobs)
+    list(JOIN airo_obs_loaded_plugins "," airo_obs_plugin_list)
+    target_compile_definitions(airoobs PRIVATE AIRO_OBS_PLUGINS="${airo_obs_plugin_list}")
+    airo_set_compiler_options(airoobs)
 endif()
 
 # ---------------------------------------------------------------------------
 # Aplicativo
 # ---------------------------------------------------------------------------
-qt_add_executable(take src/main.cpp)
+qt_add_executable(airo src/main.cpp)
 
-target_link_libraries(take PRIVATE takeui takeuiplugin meuhinario_plugin meuhinario_pluginplugin
+target_link_libraries(airo PRIVATE airoui airouiplugin meuhinario_plugin meuhinario_pluginplugin
     biblia_plugin biblia_pluginplugin placar_plugin placar_pluginplugin)
-if(TAKE_WITH_LIBOBS)
-    target_link_libraries(take PRIVATE takeobs)
-    target_compile_definitions(take PRIVATE TAKE_WITH_LIBOBS)
-    take_bundle_libobs(take)
+if(AIRO_WITH_LIBOBS)
+    target_link_libraries(airo PRIVATE airoobs)
+    target_compile_definitions(airo PRIVATE AIRO_WITH_LIBOBS)
+    airo_bundle_libobs(airo)
 endif()
-target_compile_definitions(take PRIVATE TAKE_VERSION="${PROJECT_VERSION}")
-take_set_compiler_options(take)
+target_compile_definitions(airo PRIVATE AIRO_VERSION="${PROJECT_VERSION}")
+airo_set_compiler_options(airo)
 
-set_target_properties(take PROPERTIES
-    OUTPUT_NAME Take
+set_target_properties(airo PROPERTIES
+    OUTPUT_NAME Airo
     MACOSX_BUNDLE TRUE
-    MACOSX_BUNDLE_GUI_IDENTIFIER app.take.studio
+    MACOSX_BUNDLE_GUI_IDENTIFIER io.airo.studio
     MACOSX_BUNDLE_INFO_PLIST "${PROJECT_SOURCE_DIR}/cmake/Info.plist.in"
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
     WIN32_EXECUTABLE TRUE
 )
-if(TAKE_WITH_LIBOBS)
+# Linux: executável em minúsculas, como manda a convenção do sistema (/usr/bin/airo).
+if(UNIX AND NOT APPLE)
+    set_target_properties(airo PROPERTIES OUTPUT_NAME airo)
+endif()
+if(AIRO_WITH_LIBOBS)
     # Depois das propriedades: o script usa o identificador do pacote nos auxiliares do CEF.
-    take_bundle_obs_browser(take)
+    airo_bundle_obs_browser(airo)
 endif()
 
 # Ícones do app, gerados por tools/make-icon.sh a partir dos SVGs de design/logo.
 # macOS: .icns no bundle (Dock, Finder). Windows: .ico no executável, pelo arquivo .rc.
 # Windows e Linux: main.cpp usa o PNG embutido como ícone da janela.
 if(APPLE)
-    set(TAKE_APP_ICON "${PROJECT_SOURCE_DIR}/resources/Take.icns")
-    target_sources(take PRIVATE "${TAKE_APP_ICON}")
-    set_source_files_properties("${TAKE_APP_ICON}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    set(AIRO_APP_ICON "${PROJECT_SOURCE_DIR}/resources/Airo.icns")
+    target_sources(airo PRIVATE "${AIRO_APP_ICON}")
+    set_source_files_properties("${AIRO_APP_ICON}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
 elseif(WIN32)
-    target_sources(take PRIVATE resources/Take.rc)
+    target_sources(airo PRIVATE resources/Airo.rc)
 endif()
 # Avisos de terceiros (licenças e oferta do código-fonte) em Contents/Resources.
 include(cmake/ThirdPartyNotices.cmake)
-take_add_third_party_notices(take)
-take_third_party_notices_name_for(takeui)
+airo_add_third_party_notices(airo)
+airo_third_party_notices_name_for(airoui)
 
-qt_add_resources(take "branding"
+qt_add_resources(airo "branding"
     PREFIX "/branding"
     BASE resources
-    FILES resources/take-icon.png
+    FILES resources/airo-icon.png
 )
 
 # Traduções: o texto-fonte é pt_BR. Para outra língua, acrescente o .ts aqui
 # e rode `cmake --build --preset macos --target update_translations`.
 # -nounfinished: só tradução revisada vai para o .qm. O lupdate sugere sozinho (unfinished) o
 # inglês de textos iguais em outras telas; sem isso, a sugestão iria ao ar sem revisão.
-set(TAKE_LRELEASE_OPTIONS -nounfinished)
-# O motor libobs (takeobs) só existe com TAKE_WITH_LIBOBS, mas os textos dele (falhas de saída,
+set(AIRO_LRELEASE_OPTIONS -nounfinished)
+# O motor libobs (airoobs) só existe com AIRO_WITH_LIBOBS, mas os textos dele (falhas de saída,
 # placeholders) vão para o operador: entram pelos arquivos, em qualquer build, para o
 # update_translations do build sem libobs não os dar como sumidos.
-file(GLOB TAKE_OBS_TR_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/obs/*.cpp)
-qt_add_translations(take
-    TS_FILES i18n/take_en.ts
-    SOURCE_TARGETS take takeui meuhinario_library meuhinario_plugin biblia_plugin placar_plugin take_plugin_packages take_plugin_external take_plugin_store
-                   take-plugin-pack
-    SOURCES ${TAKE_OBS_TR_SOURCES}
-    LRELEASE_OPTIONS ${TAKE_LRELEASE_OPTIONS}
+file(GLOB AIRO_OBS_TR_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/obs/*.cpp)
+qt_add_translations(airo
+    TS_FILES i18n/airo_en.ts
+    SOURCE_TARGETS airo airoui meuhinario_library meuhinario_plugin biblia_plugin placar_plugin airo_plugin_packages airo_plugin_external airo_plugin_store
+                   airo-plugin-pack
+    SOURCES ${AIRO_OBS_TR_SOURCES}
+    LRELEASE_OPTIONS ${AIRO_LRELEASE_OPTIONS}
 )
 
 include(GNUInstallDirs)
-install(TARGETS take
+install(TARGETS airo
     BUNDLE DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 # Linux: atalho no menu de aplicativos e ícones no tema hicolor.
 if(UNIX AND NOT APPLE)
-    install(FILES resources/linux/app.take.studio.desktop
+    install(FILES resources/linux/io.airo.studio.desktop
         DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
     install(DIRECTORY resources/linux/icons/
         DESTINATION ${CMAKE_INSTALL_DATADIR}/icons)
@@ -1519,7 +1523,7 @@ endif()
 # ---------------------------------------------------------------------------
 # Testes
 # ---------------------------------------------------------------------------
-if(TAKE_BUILD_TESTS)
+if(AIRO_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()

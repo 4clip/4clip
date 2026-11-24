@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 namespace {
 
@@ -69,4 +69,4 @@ bool WindowPlacement::fits(const QRect &rect, const QRect &screenArea)
     return screenArea.contains(rect.center());
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

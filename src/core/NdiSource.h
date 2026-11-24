@@ -3,7 +3,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Configuração de um input NDI (InputKind::Network), guardada em Input::settings:
 //   "ndiName" (nome completo da fonte na rede, "MÁQUINA (fonte)"; vazio = nenhuma escolhida),
@@ -30,4 +30,4 @@ struct NdiSource
     bool operator==(const NdiSource &) const = default;
 };
 
-} // namespace take
+} // namespace airo

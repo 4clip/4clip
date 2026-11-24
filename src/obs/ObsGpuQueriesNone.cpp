@@ -1,6 +1,6 @@
 #include "ObsGpuQueries.h"
 
-namespace take::ObsGpuQueries {
+namespace airo::ObsGpuQueries {
 
 // Sem consultas de tempo da GPU neste módulo gráfico: o teste de desempenho mostra o tempo de
 // GPU como indisponível (ObsGpuProfiler::averageMs negativo) e mede o resto normalmente.
@@ -20,4 +20,4 @@ quint64 elapsedNs(unsigned)
     return 0;
 }
 
-} // namespace take::ObsGpuQueries
+} // namespace airo::ObsGpuQueries

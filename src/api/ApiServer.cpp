@@ -4,7 +4,7 @@
 
 #include <QTcpServer>
 
-namespace take {
+namespace airo {
 
 ListenOutcome listenOnAnyAddress(QTcpServer *server, int port)
 {
@@ -16,4 +16,4 @@ ListenOutcome listenOnAnyAddress(QTcpServer *server, int port)
     return {ListenOutcome::Kind::Failed, server->errorString()};
 }
 
-} // namespace take
+} // namespace airo

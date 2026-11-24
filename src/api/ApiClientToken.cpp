@@ -1,6 +1,6 @@
 #include "ApiClientToken.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -47,4 +47,4 @@ bool ApiGrant::isPrincipal() const
     return tokenId == ApiPrincipalTokenId;
 }
 
-} // namespace take
+} // namespace airo

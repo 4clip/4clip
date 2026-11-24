@@ -4,15 +4,15 @@
 
 class PluginBridgeReplica;
 
-namespace take::plugin::sdk {
+namespace airo::plugin::sdk {
 
 class ControllerHost;
 
-// O PluginHost dentro do processo do plugin: cada chamada vai ao Take pelo PluginBridge.
+// O PluginHost dentro do processo do plugin: cada chamada vai ao Airo pelo PluginBridge.
 // readSecret, writeSecret, publishEvent e setInputWebPage esperam a resposta (no processo do
-// plugin, com tempo limite); inputs, inputsOnAir, storagePath e showsWebPages leem o que o Take
+// plugin, com tempo limite); inputs, inputsOnAir, storagePath e showsWebPages leem o que o Airo
 // mandou por último. Páginas e janelas são QML do pacote, por caminho relativo à pasta dele
-// ("qml/Configuracoes.qml"); o controlador vai pelo ControllerHost (réplica no Take).
+// ("qml/Configuracoes.qml"); o controlador vai pelo ControllerHost (réplica no Airo).
 class RemotePluginHost final : public PluginHost
 {
 public:
@@ -44,4 +44,4 @@ private:
     ControllerHost *m_controllers = nullptr;
 };
 
-} // namespace take::plugin::sdk
+} // namespace airo::plugin::sdk

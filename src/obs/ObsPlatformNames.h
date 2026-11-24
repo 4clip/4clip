@@ -2,7 +2,7 @@
 
 #include <array>
 
-namespace take {
+namespace airo {
 
 // Nomes de tipos da libobs que mudam de um sistema para outro, num lugar só: o único #if de
 // sistema dos nomes de fonte e de encoder (Windows, Linux e, no #else, macOS). Sistema novo: um
@@ -34,7 +34,7 @@ inline constexpr const char *CameraDeviceSetting = "video_device_id";
 // Entrada de áudio (PulseAudio, também atendida pelo PipeWire). device_id = QAudioDevice::id do Qt
 // (nome da fonte no PulseAudio).
 inline constexpr const char *AudioInput = "pulse_input_capture";
-// Tela inteira no X11 (plugin linux-capture). No Wayland o Take abre pelo XWayland.
+// Tela inteira no X11 (plugin linux-capture). No Wayland o Airo abre pelo XWayland.
 inline constexpr const char *ScreenCapture = "xshm_input_v2";
 // Câmeras (Video4Linux2).
 inline constexpr std::array<const char *, 1> CameraTypes = {"v4l2_input"};
@@ -69,4 +69,4 @@ inline constexpr const char *CameraDeviceSetting = "device";
 inline constexpr const char *SoftwareH264 = "obs_x264";
 
 } // namespace ObsPlatformNames
-} // namespace take
+} // namespace airo

@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 WebhookDeliveryModel::WebhookDeliveryModel(std::function<QDateTime()> now, QObject *parent)
     : QAbstractListModel(parent)
@@ -135,4 +135,4 @@ QString WebhookDeliveryModel::kindName(WebhookDelivery::Kind kind)
     return QStringLiteral("event");
 }
 
-} // namespace take
+} // namespace airo

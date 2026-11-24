@@ -2,7 +2,7 @@
 
 #include "SearchText.h"
 
-namespace take::biblia {
+namespace airo::biblia {
 
 VerseSearch::VerseSearch(const BiblePackage &package)
 {
@@ -36,4 +36,4 @@ SearchPage VerseSearch::find(const QString &text, int limit) const
     return page;
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

@@ -2,7 +2,7 @@
 
 #include "Input.h"
 
-namespace take {
+namespace airo {
 
 // Som dos inputs que recebem pela rede: o Stream ("Receber o áudio do stream") e o NDI ("Receber
 // o áudio da fonte") podem chegar só com a imagem. Domínio puro: o motor cala a fonte.
@@ -13,4 +13,4 @@ namespace NetworkAudio {
 bool received(const Input &input);
 
 } // namespace NetworkAudio
-} // namespace take
+} // namespace airo

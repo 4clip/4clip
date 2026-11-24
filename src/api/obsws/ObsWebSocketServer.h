@@ -18,7 +18,7 @@
 
 class QWebSocket;
 
-namespace take {
+namespace airo {
 
 class ApiFunctions;
 class ApiState;
@@ -28,7 +28,7 @@ class ObsWsEvents;
 class PerformanceStats;
 
 // Servidor obs-websocket 5 (JSON, sem TLS: rede local): Companion, Touch Portal, Streamer.bot e
-// outros que falam com o OBS controlam o Take. Cenas são os inputs; entradas de áudio, os canais
+// outros que falam com o OBS controlam o Airo. Cenas são os inputs; entradas de áudio, os canais
 // do mixer (ObsWsRequests). Ao conectar, o servidor manda o Hello com o desafio; o cliente tem
 // IdentifyTimeoutMs para mandar o Identify com a senha certa (o token principal ou um token de
 // aparelho, ObsWsAuth). Depois, pedidos e lotes rodam com as permissões do token na hora, e os
@@ -85,7 +85,7 @@ public:
     void setPingInterval(int ms) { m_pingTimer.setInterval(ms); }
 
 signals:
-    void clientConnected(const take::ApiClientInfo &client);
+    void clientConnected(const airo::ApiClientInfo &client);
     void clientDisconnected(int id);
 
 private:
@@ -138,4 +138,4 @@ private:
     int m_identifyTimeoutMs = IdentifyTimeoutMs;
 };
 
-} // namespace take
+} // namespace airo

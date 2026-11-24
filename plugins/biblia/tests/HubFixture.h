@@ -12,7 +12,7 @@
 
 // Montagem comum dos testes do app/ da Bíblia: FakeHost com inputs "bible", o pacote mini
 // instalado na pasta do host (sem rede), as versões em memória e o ReadingHub.
-namespace take::biblia::test {
+namespace airo::biblia::test {
 
 inline const QString Mini = QStringLiteral("mini");
 
@@ -98,4 +98,4 @@ struct HubFixture
     }
 };
 
-} // namespace take::biblia::test
+} // namespace airo::biblia::test

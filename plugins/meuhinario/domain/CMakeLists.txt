@@ -1,5 +1,5 @@
 # Domínio do plugin Meu Hinário: lógica pura (telas, apresentação). O desenho da letra vem de
-# plugins/common (takeplugin_render). Só QtCore/QtGui; nada aqui depende do Take.
+# plugins/common (airoplugin_render). Só QtCore/QtGui; nada aqui depende do Airo.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui)
 
 add_library(meuhinario_domain STATIC
@@ -12,12 +12,12 @@ add_library(meuhinario_domain STATIC
     StanzaPosition.h StanzaPosition.cpp
 )
 target_include_directories(meuhinario_domain PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(meuhinario_domain PUBLIC takeplugin_render Qt6::Core Qt6::Gui)
+target_link_libraries(meuhinario_domain PUBLIC airoplugin_render Qt6::Core Qt6::Gui)
 target_compile_features(meuhinario_domain PUBLIC cxx_std_20)
-if(COMMAND take_set_compiler_options)
-    take_set_compiler_options(meuhinario_domain)
+if(COMMAND airo_set_compiler_options)
+    airo_set_compiler_options(meuhinario_domain)
 endif()
 
-if(TAKE_BUILD_TESTS OR MEUHINARIO_STANDALONE)
+if(AIRO_BUILD_TESTS OR MEUHINARIO_STANDALONE)
     add_subdirectory(tests)
 endif()

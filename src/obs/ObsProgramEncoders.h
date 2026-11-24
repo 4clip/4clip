@@ -4,10 +4,10 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 
 // Dono dos encoders do program (vídeo de obs_get_video() e AAC da mixagem pedida; o do Master lê
-// o Master do Take, com o limiter). Gravação, replay e o som do MultiCorder pegam daqui o mesmo
+// o Master do Airo, com o limiter). Gravação, replay e o som do MultiCorder pegam daqui o mesmo
 // encoder enquanto a codificação for igual, como o OBS faz com a gravação e o replay: codificar o
 // mesmo program duas vezes gasta o motor de mídia do Mac à toa. A libobs aceita um encoder em
 // várias saídas; o que ela não aceita é trocar o vídeo de um encoder já usado, por isso
@@ -19,7 +19,7 @@ public:
     ObsProgramEncoders(const ObsProgramEncoders &) = delete;
     ObsProgramEncoders &operator=(const ObsProgramEncoders &) = delete;
 
-    // O audio_t do Master do Take (ObsMasterBus), lido pelos AAC do Master; nullptr: o da libobs.
+    // O audio_t do Master do Airo (ObsMasterBus), lido pelos AAC do Master; nullptr: o da libobs.
     // Chamado uma vez ao iniciar o motor, antes de qualquer saída; o AAC guardado (parado) é
     // esquecido, porque a libobs não troca o audio_t de um encoder em uso.
     void setMasterAudio(audio_t *master);
@@ -44,4 +44,4 @@ private:
     audio_t *m_master = nullptr; // do ObsMasterBus, que vive mais que estes encoders
 };
 
-} // namespace take
+} // namespace airo

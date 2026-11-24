@@ -5,7 +5,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 // Quando reiniciar um plugin que caiu: até MaxRestarts reinícios dentro de WindowMs. A queda
 // seguinte dentro da janela desiste, até o operador reativar o plugin (reset).
@@ -35,4 +35,4 @@ private:
     QList<qint64> m_crashes;
 };
 
-} // namespace take
+} // namespace airo

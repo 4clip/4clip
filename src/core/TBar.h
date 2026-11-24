@@ -1,6 +1,6 @@
 #pragma once
 
-namespace take {
+namespace airo {
 
 // T-bar (transição manual), como numa mesa de corte: a barra fica onde a última transição
 // manual terminou, e a próxima vai no sentido contrário (sem pular de volta). "Alça" é a
@@ -27,4 +27,4 @@ private:
     bool m_atBottom = false;
 };
 
-} // namespace take
+} // namespace airo

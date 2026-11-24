@@ -6,7 +6,7 @@
 #include <QFile>
 #include <QFileInfo>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -47,4 +47,4 @@ int LocalCleanup::run(const Rule &rule, const QDateTime &now)
     return removed;
 }
 
-} // namespace take
+} // namespace airo

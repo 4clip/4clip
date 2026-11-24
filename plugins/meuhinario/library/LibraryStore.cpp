@@ -13,7 +13,7 @@
 
 #include <algorithm>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 namespace {
 
@@ -317,4 +317,4 @@ QString LibraryStore::imagesDir() const
     return QDir(m_root).filePath(ImagesDir);
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

@@ -10,7 +10,7 @@
 #include <atomic>
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class ObsProgramEncoders;
 
@@ -82,4 +82,4 @@ private:
     QTimer m_saveTimeout;
 };
 
-} // namespace take
+} // namespace airo

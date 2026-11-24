@@ -8,7 +8,7 @@
 #include <QNetworkRequest>
 #include <QPointer>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 NetworkTransport::NetworkTransport(const Options &options, QObject *parent)
     : QObject(parent)
@@ -17,7 +17,7 @@ NetworkTransport::NetworkTransport(const Options &options, QObject *parent)
 {
     const QString version = m_options.appVersion.isEmpty() ? QCoreApplication::applicationVersion()
                                                            : m_options.appVersion;
-    m_userAgent = QStringLiteral("Take/%1 %2").arg(version, m_options.product).trimmed().toUtf8();
+    m_userAgent = QStringLiteral("Airo/%1 %2").arg(version, m_options.product).trimmed().toUtf8();
     m_network->setTransferTimeout(m_options.timeoutMs);
 }
 
@@ -78,4 +78,4 @@ ApiResponse NetworkTransport::responseOf(QNetworkReply *reply)
     return response;
 }
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

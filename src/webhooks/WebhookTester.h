@@ -4,7 +4,7 @@
 
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 class WebhookSender;
 struct Webhook;
@@ -16,19 +16,19 @@ class WebhookTester : public QObject
     Q_OBJECT
 
 public:
-    WebhookTester(WebhookSender *sender, QString takeVersion, QObject *parent = nullptr);
+    WebhookTester(WebhookSender *sender, QString airoVersion, QObject *parent = nullptr);
 
     // `delivery` já vem com key, deliveryId, evento e corpo.
     void send(const Webhook &hook, const QString &secret, WebhookDelivery delivery);
 
 signals:
-    void started(const take::WebhookDelivery &delivery);
+    void started(const airo::WebhookDelivery &delivery);
     // `message`: o resultado para o operador ("Recebido: 200 em 142 ms").
-    void finished(const take::WebhookDelivery &delivery, const QString &message);
+    void finished(const airo::WebhookDelivery &delivery, const QString &message);
 
 private:
     WebhookSender *m_sender = nullptr;
-    QString m_takeVersion;
+    QString m_airoVersion;
 };
 
-} // namespace take
+} // namespace airo

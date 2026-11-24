@@ -12,7 +12,7 @@
 
 #include <optional>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 class BibleClient;
 class BibleStore;
@@ -60,4 +60,4 @@ private:
     bool m_refreshing = false;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

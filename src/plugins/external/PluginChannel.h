@@ -8,7 +8,7 @@
 class QLocalServer;
 class QLocalSocket;
 
-namespace take {
+namespace airo {
 
 // Porta de entrada de um processo de plugin: um QLocalServer só dele (nome aleatório, só o
 // usuário atual). Cada conexão manda o token na primeira linha antes de chegar ao Qt Remote
@@ -54,4 +54,4 @@ private:
     bool m_controllersTaken = false;
 };
 
-} // namespace take
+} // namespace airo

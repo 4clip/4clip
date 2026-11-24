@@ -1,6 +1,6 @@
 #include "SportRules.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -120,4 +120,4 @@ GameSetup SportRules::defaultsFor(Sport sport)
     return GameSetup {};
 }
 
-} // namespace take::placar
+} // namespace airo::placar

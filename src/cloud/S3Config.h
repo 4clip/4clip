@@ -7,7 +7,7 @@
 #include <QUrl>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Destino S3 e compatíveis (AWS S3, Backblaze B2, Cloudflare R2, Wasabi, MinIO).
 // O segredo nunca vai para o QSettings: fica no SecretStore e só entra aqui na memória.
@@ -43,4 +43,4 @@ struct S3Config
     static S3Config fromMap(const QVariantMap &map);
 };
 
-} // namespace take
+} // namespace airo

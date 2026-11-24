@@ -9,7 +9,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class Engine;
 class InputModel;
@@ -53,4 +53,4 @@ private:
     QHash<InputId, int> m_failed; // a última falha avisada, até o sinal chegar
 };
 
-} // namespace take
+} // namespace airo

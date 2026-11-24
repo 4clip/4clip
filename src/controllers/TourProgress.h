@@ -8,7 +8,7 @@
 #include <QPointer>
 #include <QSet>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class OverlayController;
@@ -58,4 +58,4 @@ private:
     bool m_tracking = false;
 };
 
-} // namespace take
+} // namespace airo

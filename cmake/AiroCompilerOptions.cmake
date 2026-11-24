@@ -1,11 +1,11 @@
-# Opções de compilação comuns a todos os alvos do Take.
-function(take_set_compiler_options target)
+# Opções de compilação comuns a todos os alvos do Airo.
+function(airo_set_compiler_options target)
     if(MSVC)
         # /utf-8: acentos em literais. /permissive-: C++ padrão estrito.
         target_compile_options(${target} PRIVATE /W4 /utf-8 /permissive-)
         # windows.h sem as macros min/max (quebram std::min e std::numeric_limits::max).
         target_compile_definitions(${target} PRIVATE NOMINMAX)
-        if(TAKE_WARNINGS_AS_ERRORS)
+        if(AIRO_WARNINGS_AS_ERRORS)
             target_compile_options(${target} PRIVATE /WX)
         endif()
     else()
@@ -13,7 +13,7 @@ function(take_set_compiler_options target)
             -Wall -Wextra -Wpedantic
             -Wshadow -Wnon-virtual-dtor -Woverloaded-virtual
         )
-        if(TAKE_WARNINGS_AS_ERRORS)
+        if(AIRO_WARNINGS_AS_ERRORS)
             target_compile_options(${target} PRIVATE -Werror)
         endif()
     endif()

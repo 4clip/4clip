@@ -8,7 +8,7 @@
 #include "SwitcherController.h"
 #include "WebhookTriggers.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -126,4 +126,4 @@ void TriggerController::setRecording(bool on)
     m_output->toggleRecording();
 }
 
-} // namespace take
+} // namespace airo

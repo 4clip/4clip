@@ -5,7 +5,7 @@
 #include "Engine.h"
 #include "Logging.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -126,4 +126,4 @@ int AudioRouting::routedChannels(int mix) const
     return count;
 }
 
-} // namespace take
+} // namespace airo

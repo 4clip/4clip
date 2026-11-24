@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Ciclo de vida do contexto da libobs: inicia, configura vídeo/áudio, carrega a
 // lista permitida de plugins e encerra. Só pode existir um por processo.
@@ -13,7 +13,7 @@ class ObsRuntime
 public:
     struct Paths
     {
-        QString libraries;    // a libobs e o módulo gráfico (Contents/Frameworks; a pasta do Take.exe)
+        QString libraries;    // a libobs e o módulo gráfico (Contents/Frameworks; a pasta do Airo.exe)
         QString plugins;      // os plugins da libobs (Contents/PlugIns; core/)
         QString data;         // dados da libobs fora dela (vazio no macOS; data/ no Windows)
         QString moduleConfig; // configurações gravadas pelos plugins
@@ -48,4 +48,4 @@ private:
     int m_sampleRate = DefaultAudioSampleRate;
 };
 
-} // namespace take
+} // namespace airo

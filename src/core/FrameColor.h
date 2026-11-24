@@ -4,7 +4,7 @@
 #include <QImage>
 #include <QPointF>
 
-namespace take {
+namespace airo {
 
 // Cor de um ponto de um quadro de vídeo, para o conta-gotas do chroma key. A média de um
 // quadradinho em volta do ponto, não um pixel só: o ruído da câmera e a compressão fariam o
@@ -21,4 +21,4 @@ QColor sample(const QImage &frame, QPointF point, int radius = SampleRadius);
 QString hex(const QColor &color);
 
 } // namespace FrameColor
-} // namespace take
+} // namespace airo

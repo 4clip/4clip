@@ -7,7 +7,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class Engine;
 class EngineOutputSync;
@@ -28,7 +28,7 @@ class ExternalOutputController : public QObject
     QML_UNCREATABLE("Criado pelo App")
     Q_MOC_INCLUDE("ExternalOutputModel.h")
 
-    Q_PROPERTY(take::ExternalOutputModel *outputs READ outputs CONSTANT)
+    Q_PROPERTY(airo::ExternalOutputModel *outputs READ outputs CONSTANT)
     // {id, kind, number, name}: ver OutputSourceChoices.
     Q_PROPERTY(QVariantList sources READ sources NOTIFY sourcesChanged)
     // {id, kind, number, name, primary, connected, available, reason}. `reason` diz por que um
@@ -101,4 +101,4 @@ private:
     bool m_refreshing = false;
 };
 
-} // namespace take
+} // namespace airo

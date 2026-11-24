@@ -3,7 +3,7 @@
 #include <QJsonObject>
 #include <QTest>
 
-using namespace take::plugincommon;
+using namespace airo::plugincommon;
 
 // A mensagem `state` do panel.html: os mesmos campos e regras do desenho em QPainter
 // (lower third transparente, cor do refrão, referência, fundo só quando a configuração usa).

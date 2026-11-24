@@ -4,7 +4,7 @@
 
 #include <QPainter>
 
-namespace take {
+namespace airo {
 
 FrameView::FrameView(QQuickItem *parent)
     : QQuickPaintedItem(parent)
@@ -56,4 +56,4 @@ QRectF FrameView::imageRect() const
     return letterbox(QSizeF(m_picker->frame().size()), size());
 }
 
-} // namespace take
+} // namespace airo

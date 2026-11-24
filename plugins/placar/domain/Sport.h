@@ -5,7 +5,7 @@
 
 #include <optional>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Esporte do jogo; as regras de cada um ficam em SportRules.
 enum class Sport { Football, Futsal, Volleyball, Basketball, Other };
@@ -24,4 +24,4 @@ std::optional<ClockDirection> directionOf(const QString &text);
 
 } // namespace SportKeys
 
-} // namespace take::placar
+} // namespace airo::placar

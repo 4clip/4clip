@@ -7,7 +7,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace take {
+namespace airo {
 
 // Peças comuns dos modelos de preset (src/core/templates): inputs, canais de áudio e roteiro
 // com os textos de detalhe já traduzidos. Mídias saem sem arquivo, para o operador escolher.
@@ -57,4 +57,4 @@ Rundown rundown(const QList<RundownBlockPlan> &blocks);
 void sendProgramTo(OutputSettings &outputs, OutputDestination::Kind destination);
 
 } // namespace TemplateParts
-} // namespace take
+} // namespace airo

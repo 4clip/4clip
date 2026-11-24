@@ -6,7 +6,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 class TestThirdPartyNotices : public QObject
 {
@@ -22,12 +22,12 @@ private:
     }
 
 private slots:
-    // Take.app/Contents/MacOS/Take acha Take.app/Contents/Resources/THIRD-PARTY-NOTICES.txt.
+    // Airo.app/Contents/MacOS/Airo acha Airo.app/Contents/Resources/THIRD-PARTY-NOTICES.txt.
     void findsTheFileInTheBundleResources()
     {
         QTemporaryDir root;
-        const QString macos = root.filePath(QStringLiteral("Take.app/Contents/MacOS"));
-        const QString file = root.filePath(QStringLiteral("Take.app/Contents/Resources/THIRD-PARTY-NOTICES.txt"));
+        const QString macos = root.filePath(QStringLiteral("Airo.app/Contents/MacOS"));
+        const QString file = root.filePath(QStringLiteral("Airo.app/Contents/Resources/THIRD-PARTY-NOTICES.txt"));
         touch(file);
         QVERIFY(QDir().mkpath(macos));
 

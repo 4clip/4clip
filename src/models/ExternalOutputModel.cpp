@@ -1,6 +1,6 @@
 #include "ExternalOutputModel.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -129,4 +129,4 @@ QString ExternalOutputModel::statusKey(ExternalOutputRow::Status status)
     return QStringLiteral("off");
 }
 
-} // namespace take
+} // namespace airo

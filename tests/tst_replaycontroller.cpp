@@ -8,8 +8,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Replay: segue a opção do preset (liga, desliga, religa com outra duração) e salva o trecho
 // guardado na pasta das gravações.

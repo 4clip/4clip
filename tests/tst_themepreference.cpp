@@ -8,8 +8,8 @@
 
 #include <memory>
 
-using namespace take;
-using take::test::StubColorScheme;
+using namespace airo;
+using airo::test::StubColorScheme;
 
 // Configurações › Geral › Tema: escolha, persistência por computador e "Do sistema".
 class TestThemePreference : public QObject
@@ -20,7 +20,7 @@ class TestThemePreference : public QObject
     std::unique_ptr<QSettings> settings;
     StubColorScheme system;
 
-    QString settingsPath() const { return dir->filePath(QStringLiteral("take.ini")); }
+    QString settingsPath() const { return dir->filePath(QStringLiteral("airo.ini")); }
     std::unique_ptr<QSettings> openSettings() const
     {
         return std::make_unique<QSettings>(settingsPath(), QSettings::IniFormat);

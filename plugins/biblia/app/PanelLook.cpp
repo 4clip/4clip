@@ -1,6 +1,6 @@
 #include "PanelLook.h"
 
-namespace take::biblia::PanelLook {
+namespace airo::biblia::PanelLook {
 
 namespace {
 
@@ -40,4 +40,4 @@ PresentationSetting settingFor(const DisplayStyle &style)
     return setting;
 }
 
-} // namespace take::biblia::PanelLook
+} // namespace airo::biblia::PanelLook

@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 struct VerseHit
 {
@@ -50,4 +50,4 @@ private:
     QList<Entry> m_entries;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

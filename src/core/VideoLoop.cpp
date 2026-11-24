@@ -2,7 +2,7 @@
 
 #include "Input.h"
 
-namespace take::VideoLoop {
+namespace airo::VideoLoop {
 
 namespace {
 QString openedKey()
@@ -55,4 +55,4 @@ void keepCurrent(Input &input, const Input &current, const QVariantMap &draft)
         input.settings.remove(key());
 }
 
-} // namespace take::VideoLoop
+} // namespace airo::VideoLoop

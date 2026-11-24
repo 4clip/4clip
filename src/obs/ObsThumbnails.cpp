@@ -6,7 +6,7 @@
 
 #include <set>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -135,4 +135,4 @@ void ObsThumbnails::render(Slot &slot, int key, obs_source_t *source) const
     slot.staged = true;
 }
 
-} // namespace take
+} // namespace airo

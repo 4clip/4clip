@@ -7,7 +7,7 @@
 #include "SwitcherController.h"
 #include "TourCameras.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -146,4 +146,4 @@ InputId TourRehearsal::addSample(InputKind::Value kind, const QVariantMap &fille
     return added;
 }
 
-} // namespace take
+} // namespace airo

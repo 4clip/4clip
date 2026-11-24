@@ -11,7 +11,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -56,4 +56,4 @@ bool UploadQueueStore::save(const QList<UploadJob> &jobs) const
     return ok;
 }
 
-} // namespace take
+} // namespace airo

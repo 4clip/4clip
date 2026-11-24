@@ -2,7 +2,7 @@
 
 #include <QList>
 
-namespace take {
+namespace airo {
 
 // Navegação de uma sequência (Lista/Playlist, Slides): posição atual, próximo e anterior,
 // repetir no fim e ordem aleatória. Lógica pura, usada pelos motores.
@@ -29,4 +29,4 @@ private:
     bool m_loop = false;
 };
 
-} // namespace take
+} // namespace airo

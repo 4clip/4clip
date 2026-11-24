@@ -9,13 +9,13 @@
 
 #include <optional>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::biblia {
+namespace airo::biblia {
 
-// O evento bible.changed (webhooks e API do Take): a declaração no manifesto e a publicação,
+// O evento bible.changed (webhooks e API do Airo): a declaração no manifesto e a publicação,
 // uma vez, quando a leitura muda de passagem ou de versículo. Andar para a outra parte do mesmo
 // versículo, ocultar, mostrar de novo ou redesenhar não é mudança. O que já estava ao abrir o
 // preset também não: remember() anota a posição sem publicar. Com a versão ainda carregando, a
@@ -55,4 +55,4 @@ private:
     std::optional<Mark> m_mark;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

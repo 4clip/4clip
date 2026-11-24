@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Uma entrega de webhook no histórico (Configurações › Webhooks › Entregas recentes).
 // Guarda o que foi enviado e o que voltou, sem nenhum segredo: a assinatura e os valores
@@ -32,7 +32,7 @@ struct WebhookDelivery
 
     QString key; // único no histórico (um reenvio tem o mesmo deliveryId e outra key)
     QString webhookId;
-    QString deliveryId; // "dlv_…": vai no corpo e no X-Take-Delivery
+    QString deliveryId; // "dlv_…": vai no corpo e no X-Airo-Delivery
     QString event;
     Kind kind = Kind::Event;
     QDateTime createdAt;
@@ -51,7 +51,7 @@ struct WebhookDelivery
     bool isFinal() const { return state == State::Delivered || state == State::Failed || state == State::Dropped; }
     bool succeeded() const { return state == State::Delivered; }
     // Reenviar: só depois de terminar (na fila ou esperando nova tentativa ela ainda vai sair,
-    // com o mesmo X-Take-Delivery) e com o corpo guardado.
+    // com o mesmo X-Airo-Delivery) e com o corpo guardado.
     bool canResend() const { return isFinal() && !body.isEmpty(); }
 
     QJsonObject toJson() const;
@@ -61,4 +61,4 @@ struct WebhookDelivery
     static QString stateName(State state); // "pending", "retrying", "delivered", "failed", "dropped"
 };
 
-} // namespace take
+} // namespace airo

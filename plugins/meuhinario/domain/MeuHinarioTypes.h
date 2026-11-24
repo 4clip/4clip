@@ -9,8 +9,8 @@
 
 // Tipos de dados do Meu Hinário como o plugin os usa. Espelham a API
 // (`/api/v1/hymnals`, `/api/v1/hymns`, `/api/v1/presentation-settings`); a conversão de/para
-// JSON fica em library/ (ApiJson). Nada aqui depende do Take.
-namespace take::meuhinario {
+// JSON fica em library/ (ApiJson). Nada aqui depende do Airo.
+namespace airo::meuhinario {
 
 struct Hymnal
 {
@@ -40,8 +40,8 @@ struct Hymn
 };
 
 // Appearance e PresentationSetting moram em plugins/common (PanelStyle.h): o desenho da tela é
-// o mesmo nos plugins do Take que usam o panel.html.
+// o mesmo nos plugins do Airo que usam o panel.html.
 using plugincommon::Appearance;
 using plugincommon::PresentationSetting;
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

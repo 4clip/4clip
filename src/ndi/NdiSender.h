@@ -7,10 +7,10 @@
 
 #include <memory>
 
-namespace take {
+namespace airo {
 
 // Uma fonte NDI na rede (RAII de NDIlib_send_create / NDIlib_send_destroy). O nome passado é só
-// o do sender ("Take 3"); o NDI acrescenta o nome do computador ("ESTUDIO (Take 3)"). O NDI não
+// o do sender ("Airo 3"); o NDI acrescenta o nome do computador ("ESTUDIO (Airo 3)"). O NDI não
 // cronometra nada (clock_video e clock_audio desligados): quem marca o ritmo é a libobs, e o
 // envio acontece na thread do NdiSendWorker.
 class NdiSender
@@ -29,7 +29,7 @@ public:
     // Receptores ligados agora (sem esperar).
     int receivers() const;
     QString name() const { return QString::fromUtf8(m_name); }
-    // O nome completo que o NDI anuncia ("ESTUDIO (Take 3)"); vazio se o runtime não diz.
+    // O nome completo que o NDI anuncia ("ESTUDIO (Airo 3)"); vazio se o runtime não diz.
     QString networkName() const;
 
 private:
@@ -40,4 +40,4 @@ private:
     ndi::SendInstance m_instance = nullptr;
 };
 
-} // namespace take
+} // namespace airo

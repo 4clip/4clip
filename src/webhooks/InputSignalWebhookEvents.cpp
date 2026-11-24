@@ -7,7 +7,7 @@
 #include "StreamUrl.h"
 #include "WebhookPayloads.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -54,4 +54,4 @@ QJsonObject InputSignalWebhookEvents::failedData(int inputId, int signal) const
     return data;
 }
 
-} // namespace take
+} // namespace airo

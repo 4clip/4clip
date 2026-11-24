@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -161,4 +161,4 @@ CloudDestination::Done UploadRunner::guarded(std::function<void(const CloudResul
     };
 }
 
-} // namespace take
+} // namespace airo

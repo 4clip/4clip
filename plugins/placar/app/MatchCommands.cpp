@@ -9,7 +9,7 @@
 #include <optional>
 #include <utility>
 
-namespace take::placar::MatchCommands {
+namespace airo::placar::MatchCommands {
 
 namespace {
 
@@ -148,4 +148,4 @@ Change runWith(MatchEditor &editor, const QString &actionId, const QVariantMap &
     return run(editor, actionId);
 }
 
-} // namespace take::placar::MatchCommands
+} // namespace airo::placar::MatchCommands

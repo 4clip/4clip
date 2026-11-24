@@ -2,7 +2,7 @@
 
 #include <QStringList>
 
-namespace take::plugin::packages::ZipEntryName {
+namespace airo::plugin::packages::ZipEntryName {
 
 namespace {
 
@@ -45,4 +45,4 @@ QString collisionKey(const QString &name)
     return key;
 }
 
-} // namespace take::plugin::packages::ZipEntryName
+} // namespace airo::plugin::packages::ZipEntryName

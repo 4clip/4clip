@@ -12,7 +12,7 @@
 
 #include <QDir>
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -32,10 +32,10 @@ MatchHub::Parts hubParts(plugin::PluginHost &host)
     return parts;
 }
 
-// Arquivos de qml/ no módulo TakePlacar (QML_FILES do plugins/placar/CMakeLists.txt).
+// Arquivos de qml/ no módulo AiroPlacar (QML_FILES do plugins/placar/CMakeLists.txt).
 QUrl qml(const char *file)
 {
-    return QUrl(QStringLiteral("qrc:/qt/qml/TakePlacar/qml/%1").arg(QLatin1String(file)));
+    return QUrl(QStringLiteral("qrc:/qt/qml/AiroPlacar/qml/%1").arg(QLatin1String(file)));
 }
 
 } // namespace
@@ -49,7 +49,7 @@ plugin::Manifest PlacarPlugin::manifest() const
     manifest.id = Id;
     manifest.name = translated(QT_TRANSLATE_NOOP("Placar", "Placar")); // não é marca: traduzido
     manifest.version = QStringLiteral("1.0.0");
-    manifest.vendor = QStringLiteral("Take");
+    manifest.vendor = QStringLiteral("Airo");
     manifest.description = translated(QT_TRANSLATE_NOOP("Placar",
         "Placar com times, pontos, períodos e cronômetro, para jogos e campeonatos."));
     manifest.permissions = {QStringLiteral("storage"), QStringLiteral("localServer")};
@@ -141,7 +141,7 @@ void PlacarPlugin::registerAll()
     m_host->registerWindow(qml("ScoreboardWindow.qml"));
 }
 
-// As ações do jogo vêm da tabela do MatchCommands (as com parâmetro só pela API do Take: não
+// As ações do jogo vêm da tabela do MatchCommands (as com parâmetro só pela API do Airo: não
 // aparecem em atalhos e gatilhos); a da janela, só na frente do computador (remote = false).
 void PlacarPlugin::registerActions()
 {
@@ -154,4 +154,4 @@ void PlacarPlugin::registerActions()
                             QStringLiteral("open"), {}, false});
 }
 
-} // namespace take::placar
+} // namespace airo::placar

@@ -5,7 +5,7 @@
 #include "ObsWsNames.h"
 #include "SwitcherController.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -103,4 +103,4 @@ ObsWsResult ObsWsSceneRequests::switchTo(const QString &function, const ObsWsReq
     return ObsWsRequests::fromApi(m_functions->execute(function, params, call.granted));
 }
 
-} // namespace take
+} // namespace airo

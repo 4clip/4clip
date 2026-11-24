@@ -5,7 +5,7 @@
 #include <QImage>
 #include <QSize>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Tela cheia, opaca (fundo escuro sólido), para o intervalo e o fim de jogo: período no topo,
 // nome completo dos times com a cor em bloco, pontos grandes e o relógio embaixo. Vôlei mostra
@@ -17,4 +17,4 @@ public:
     static QImage render(const ScoreboardView &view, QSize size);
 };
 
-} // namespace take::placar
+} // namespace airo::placar

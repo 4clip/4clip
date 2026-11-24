@@ -4,7 +4,7 @@
 
 #include <QList>
 
-namespace take {
+namespace airo {
 
 // Itens marcados na programação (para agrupar, desagrupar e apagar), como numa lista do
 // sistema: clique escolhe um, Cmd/Ctrl-clique liga e desliga, Shift-clique estende do último
@@ -30,4 +30,4 @@ private:
     RundownItemId m_anchor = NoRundownItem;
 };
 
-} // namespace take
+} // namespace airo

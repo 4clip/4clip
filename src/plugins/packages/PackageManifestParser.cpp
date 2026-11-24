@@ -7,7 +7,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 namespace {
 
@@ -171,4 +171,4 @@ bool PackageManifestParser::fail(const QString &message)
     return false;
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

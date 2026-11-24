@@ -14,7 +14,7 @@ public:
     explicit CounterFrame(QString folder);
 
     // Grava o quadro do número e devolve o arquivo (vazio se não gravou). Alterna entre dois
-    // nomes para o Take perceber que o quadro mudou.
+    // nomes para o Airo perceber que o quadro mudou.
     QString write(int count) const;
 
 private:

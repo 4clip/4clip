@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Tokens extras da API na tabela "Permissões por token" (o principal tem a linha própria).
 class ApiTokenModel : public QAbstractListModel
@@ -54,4 +54,4 @@ private:
     QList<Row> m_rows;
 };
 
-} // namespace take
+} // namespace airo

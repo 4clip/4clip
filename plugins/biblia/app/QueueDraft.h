@@ -6,7 +6,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Regras do rascunho do "Adicionar input › Bíblia" (BibleForm.qml), que grava em settings.state:
 //  - a fila a acrescentar (`queueAdd`): passagens sem o versículo da prévia, sem repetir (a mesma
@@ -30,4 +30,4 @@ public:
     Q_INVOKABLE QString initialVersion(const QVariantList &installed, const QString &chosen) const;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

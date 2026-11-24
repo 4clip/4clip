@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // O relógio do jogo (aba e janela Placar): tempo grande, "+3" dos acréscimos, Iniciar/Pausar,
 // −1 min, −1 s, +1 s, +1 min, "Ajustar para" (m:ss; Enter aplica) e os acréscimos − +3 + (só

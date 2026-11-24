@@ -2,7 +2,7 @@
 
 #include <QtTest>
 
-using take::PluginLog;
+using airo::PluginLog;
 
 class TestPluginLog : public QObject
 {

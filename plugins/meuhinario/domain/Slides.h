@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // Slide mora em plugins/common (Slide.h): a mesma tela vale para outros plugins.
 using plugincommon::Slide;
@@ -29,4 +29,4 @@ int clampIndex(int index, int count);
 
 } // namespace Slides
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

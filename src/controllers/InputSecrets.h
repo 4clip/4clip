@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 class SecretStore;
 
@@ -36,4 +36,4 @@ private:
     SecretStore *m_store = nullptr;
 };
 
-} // namespace take
+} // namespace airo

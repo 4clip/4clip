@@ -11,8 +11,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Prévia ao vivo do "Adicionar input": debounce, um rascunho por vez, validação e limpeza.
 class TestDraftPreview : public QObject

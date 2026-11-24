@@ -4,7 +4,7 @@
 #include "MidiInput.h"
 #include "ShortcutController.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -86,4 +86,4 @@ QHash<QString, int> MidiController::shortcutsPerDevice() const
     return usage;
 }
 
-} // namespace take
+} // namespace airo

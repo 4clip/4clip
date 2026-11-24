@@ -15,9 +15,9 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
-// Texto que o próprio Take desenha no quadro (estrofe, versículo, título).
+// Texto que o próprio Airo desenha no quadro (estrofe, versículo, título).
 struct SlideContent
 {
     QString title;
@@ -66,4 +66,4 @@ struct Input
     std::optional<TransitionSpec> transition;
 };
 
-} // namespace take
+} // namespace airo

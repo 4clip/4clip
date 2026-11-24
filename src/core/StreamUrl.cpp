@@ -11,7 +11,7 @@
 #include <array>
 #include <utility>
 
-namespace take::StreamUrl {
+namespace airo::StreamUrl {
 
 namespace {
 
@@ -234,4 +234,4 @@ QString hostOf(const QString &url)
     return QUrl(url).host();
 }
 
-} // namespace take::StreamUrl
+} // namespace airo::StreamUrl

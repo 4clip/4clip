@@ -9,7 +9,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Lista de inputs do projeto, na ordem da grade.
 class InputModel : public QAbstractListModel
@@ -109,4 +109,4 @@ private:
     void checkFiles(const Input &input);
 };
 
-} // namespace take
+} // namespace airo

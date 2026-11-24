@@ -11,7 +11,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class OnAirSourceUpdates;
@@ -23,17 +23,17 @@ class SwitcherController;
 // aberto. Valida o arquivo escolhido, troca o caminho em todos os inputs que o usam e procura
 // os outros faltando a partir do lugar novo (MediaRelocation).
 //
-// Num preset fechado a troca é gravada no .take na hora (gravação segura, mesmo formato):
+// Num preset fechado a troca é gravada no .airo na hora (gravação segura, mesmo formato):
 // a tela diz isso, e o preset já abre certo em qualquer computador. Se o preset for o aberto
 // agora, os inputs abertos também mudam, senão o salvamento automático desfaria a troca.
-// No projeto aberto, a fonte de cada input trocado é recriada no motor; o .take muda no
+// No projeto aberto, a fonte de cada input trocado é recriada no motor; o .airo muda no
 // próximo salvamento. Um input no ar não é recriado na hora (OnAirSourceUpdates): a Lista
 // que toca não volta ao começo; a fonte nova entra quando ele sai do ar.
 //
 // Resultado de locate*: {status, file, others}. status: "found", "otherName" (achado, com
 // outro nome: vale, e a tela avisa), "otherType" (outro tipo de mídia: recusado), "missing"
 // (o escolhido não existe), "notUsed" (nenhum input usa mais o arquivo que faltava: a tela
-// estava velha) ou "failed" (não gravou o .take; o motivo vai em `failed`).
+// estava velha) ou "failed" (não gravou o .airo; o motivo vai em `failed`).
 // others: quantos outros arquivos faltando foram achados junto. waiting: quantos inputs
 // trocados estão no ar e mudam quando saírem dele.
 class MissingMediaController : public QObject
@@ -59,7 +59,7 @@ public:
     Q_INVOKABLE QVariantMap locateInProject(const QString &missingFile, const QUrl &chosen);
     // [{file, fileName, folder}] dos arquivos do input aberto que não existem.
     Q_INVOKABLE QVariantList missingOf(int inputId) const;
-    // Onde o seletor de arquivo começa: a pasta de mídia, se existe; senão a pasta do .take.
+    // Onde o seletor de arquivo começa: a pasta de mídia, se existe; senão a pasta do .airo.
     Q_INVOKABLE QUrl startFolder(const QString &presetPath) const;
 
 signals:
@@ -79,4 +79,4 @@ private:
     std::function<QString()> m_mediaFolder;
 };
 
-} // namespace take
+} // namespace airo

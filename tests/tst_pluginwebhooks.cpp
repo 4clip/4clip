@@ -23,11 +23,11 @@
 
 #include <memory>
 
-using namespace take;
-using take::test::EventPlugin;
-using take::test::FakeEngine;
-using take::test::FakeWebhookScheduler;
-using take::test::LocalHttpServer;
+using namespace airo;
+using airo::test::EventPlugin;
+using airo::test::FakeEngine;
+using airo::test::FakeWebhookScheduler;
+using airo::test::LocalHttpServer;
 
 namespace {
 
@@ -186,10 +186,10 @@ private slots:
         QVERIFY(!church().value(Hymn).toMap().value(QStringLiteral("available")).toBool());
     }
 
-    void pluginCannotTakeANameOfTheTake()
+    void pluginCannotTakeANameOfTheAiro()
     {
         registry->activate(HymnalId);
-        QCOMPARE(groupEvents(webhooks->catalog(), QStringLiteral("stream")).size(), 3); // só os do Take
+        QCOMPARE(groupEvents(webhooks->catalog(), QStringLiteral("stream")).size(), 3); // só os do Airo
         const QString id = webhooks->add(draft({QStringLiteral("stream.started")}));
         QVERIFY(!id.isEmpty());
         QSignalSpy api(state, &ApiState::eventOccurred);
@@ -210,7 +210,7 @@ private slots:
 
         QTRY_COMPARE_WITH_TIMEOUT(server->requests.size(), 1, NetworkWaitMs);
         const LocalHttpServer::Request request = server->requests.constFirst();
-        QCOMPARE(request.headers.value("x-take-event"), QByteArray("hymn.changed"));
+        QCOMPARE(request.headers.value("x-airo-event"), QByteArray("hymn.changed"));
         const QJsonObject body = QJsonDocument::fromJson(request.body).object();
         QCOMPARE(body.value(QStringLiteral("event")).toString(), Hymn);
         QCOMPARE(body.value(QStringLiteral("data")).toObject().value(QStringLiteral("number")).toInt(), 15);

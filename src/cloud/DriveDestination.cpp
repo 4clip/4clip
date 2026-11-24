@@ -11,7 +11,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -303,4 +303,4 @@ void DriveDestination::later(Done done, CloudResult result)
     QMetaObject::invokeMethod(this, [done = std::move(done), result = std::move(result)] { done(result); }, Qt::QueuedConnection);
 }
 
-} // namespace take
+} // namespace airo

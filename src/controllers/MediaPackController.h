@@ -13,13 +13,13 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class MediaPackJob;
 
 // "Empacotar mídias junto" do diálogo Salvar preset: conta o que vai ser copiado, confere o
 // espaço livre antes, copia fora da thread da interface (MediaPackJob) com progresso e
-// cancelar, e só no fim grava o .take, com as mídias em caminhos relativos a ele
+// cancelar, e só no fim grava o .airo, com as mídias em caminhos relativos a ele
 // (PresetsController::saveAsPacked). O salvamento automático nunca passa por aqui.
 class MediaPackController : public QObject
 {
@@ -63,7 +63,7 @@ signals:
     void busyChanged();
     void progressChanged();
     void failed(const QString &message);
-    // A cópia acabou: saved = o .take foi gravado (false ao cancelar ou falhar).
+    // A cópia acabou: saved = o .airo foi gravado (false ao cancelar ou falhar).
     void finished(bool saved);
 
 private:
@@ -79,4 +79,4 @@ private:
     double m_progress = 0.0;
 };
 
-} // namespace take
+} // namespace airo

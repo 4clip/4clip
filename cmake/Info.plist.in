@@ -7,15 +7,15 @@
     <key>CFBundleExecutable</key>
     <string>${MACOSX_BUNDLE_EXECUTABLE_NAME}</string>
     <key>CFBundleIconFile</key>
-    <string>Take</string>
+    <string>Airo</string>
     <key>CFBundleIdentifier</key>
     <string>${MACOSX_BUNDLE_GUI_IDENTIFIER}</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Take</string>
+    <string>Airo</string>
     <key>CFBundleDisplayName</key>
-    <string>Take</string>
+    <string>Airo</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -27,7 +27,7 @@
     <string>14.4</string>
     <key>NSHighResolutionCapable</key>
     <true/>
-    <!-- Links take://open?preset=<nome> abrem o Take (docs/API.md, "Abrir o Take por link"). -->
+    <!-- Links airo://open?preset=<nome> abrem o Airo (docs/API.md, "Abrir o Airo por link"). -->
     <key>CFBundleURLTypes</key>
     <array>
         <dict>
@@ -37,7 +37,7 @@
             <string>Viewer</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>take</string>
+                <string>airo</string>
             </array>
         </dict>
     </array>
@@ -46,18 +46,18 @@
 
     <!-- Sem estas frases o macOS não entrega imagem de câmera nem som de microfone ao app. -->
     <key>NSCameraUsageDescription</key>
-    <string>O Take usa as câmeras conectadas como inputs do culto.</string>
+    <string>O Airo usa as câmeras conectadas como inputs do culto.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>O Take usa microfones e interfaces de áudio no mixer e na transmissão.</string>
+    <string>O Airo usa microfones e interfaces de áudio no mixer e na transmissão.</string>
 
-    <!-- Privacidade da rede local (macOS 15+): sem elas, o anúncio Bonjour (_take._tcp) fica
-         esperando e o app Take Remoto não acha o computador; sem o _ndi._tcp, o macOS bloqueia
-         o anúncio e a descoberta do NDI (o receptor não vê o Take e o input não acha fontes). -->
+    <!-- Privacidade da rede local (macOS 15+): sem elas, o anúncio Bonjour (_airo._tcp) fica
+         esperando e o app Airo Remoto não acha o computador; sem o _ndi._tcp, o macOS bloqueia
+         o anúncio e a descoberta do NDI (o receptor não vê o Airo e o input não acha fontes). -->
     <key>NSLocalNetworkUsageDescription</key>
-    <string>O Take aparece na rede local para o app Take Remoto, os controles da igreja e os receptores NDI.</string>
+    <string>O Airo aparece na rede local para o app Airo Remoto, os controles da igreja e os receptores NDI.</string>
     <key>NSBonjourServices</key>
     <array>
-        <string>_take._tcp</string>
+        <string>_airo._tcp</string>
         <string>_ndi._tcp</string>
     </array>
 </dict>

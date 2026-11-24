@@ -8,7 +8,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace take::plugin::packages;
+using namespace airo::plugin::packages;
 using namespace pkgtest;
 
 // plugin.json: o que é aceito, o que é recusado e a conversão para plugin::Manifest. Também a
@@ -38,7 +38,7 @@ private:
                                                {QStringLiteral("when"), QStringLiteral("Quando conta.")},
                                                {QStringLiteral("example"), QJsonObject {{QStringLiteral("count"), 3}}}}});
         object.insert(QStringLiteral("actions"),
-                      QJsonArray {QJsonObject {{QStringLiteral("id"), QStringLiteral("app.take.teste.contar")},
+                      QJsonArray {QJsonObject {{QStringLiteral("id"), QStringLiteral("io.airo.teste.contar")},
                                                {QStringLiteral("label"), QStringLiteral("Teste › Contar")},
                                                {QStringLiteral("icon"), QStringLiteral("next")}}});
         object.insert(QStringLiteral("inputTypes"),
@@ -55,7 +55,7 @@ private slots:
         const auto result = PackageManifestParser::parse(toJson(fullManifest()));
         QVERIFY2(result.manifest, qPrintable(result.error));
         const PackageManifest &manifest = *result.manifest;
-        QCOMPARE(manifest.id, QStringLiteral("app.take.teste"));
+        QCOMPARE(manifest.id, QStringLiteral("io.airo.teste"));
         QCOMPARE(manifest.version, QStringLiteral("2.10.3"));
         QCOMPARE(manifest.permissions, (QStringList {QStringLiteral("secrets"), QStringLiteral("storage")}));
         QCOMPARE(manifest.events.size(), 1);
@@ -70,17 +70,17 @@ private slots:
     void convertsToPluginManifest()
     {
         PackageManifest manifest = *PackageManifestParser::parse(toJson(fullManifest())).manifest;
-        take::plugin::Manifest converted = manifest.toPluginManifest();
+        airo::plugin::Manifest converted = manifest.toPluginManifest();
         QCOMPARE(converted.id, manifest.id);
-        QCOMPARE(converted.apiVersion, take::plugin::ApiVersion);
+        QCOMPARE(converted.apiVersion, airo::plugin::ApiVersion);
         QCOMPARE(converted.permissions, manifest.permissions);
         QCOMPARE(converted.events.first().name, QStringLiteral("exemplo.contou"));
-        manifest.apiMin = take::plugin::ApiVersion + 1;
-        manifest.apiMax = take::plugin::ApiVersion + 3;
-        QCOMPARE(manifest.toPluginManifest().apiVersion, take::plugin::ApiVersion + 3);
+        manifest.apiMin = airo::plugin::ApiVersion + 1;
+        manifest.apiMax = airo::plugin::ApiVersion + 3;
+        QCOMPARE(manifest.toPluginManifest().apiVersion, airo::plugin::ApiVersion + 3);
     }
 
-    // Feito com o SDK da versão 1 (antes do canal novo): válido, mas não roda neste Take. A
+    // Feito com o SDK da versão 1 (antes do canal novo): válido, mas não roda neste Airo. A
     // instalação recusa (PackagePreview) e, já instalado, o registro mostra o motivo.
     void apiOneManifestIsNotSupported()
     {
@@ -89,9 +89,9 @@ private slots:
         object.insert(QStringLiteral("apiMax"), 1);
         const auto result = PackageManifestParser::parse(toJson(object));
         QVERIFY2(result.manifest, qPrintable(result.error));
-        QVERIFY(!result.manifest->supportsApi(take::plugin::ApiVersion));
+        QVERIFY(!result.manifest->supportsApi(airo::plugin::ApiVersion));
         QCOMPARE(result.manifest->toPluginManifest().apiVersion, 1);
-        QVERIFY(take::plugin::ApiVersion != 1);
+        QVERIFY(airo::plugin::ApiVersion != 1);
     }
 
     void rejectsInvalid_data()
@@ -100,10 +100,10 @@ private slots:
         QTest::newRow("não é json") << QByteArrayLiteral("{ quebrado");
         QTest::newRow("raiz lista") << QByteArrayLiteral("[]");
         const QList<QPair<const char *, QPair<QString, QJsonValue>>> cases = {
-            {"id maiúsculo", {QStringLiteral("id"), QStringLiteral("App.Take.Teste")}},
+            {"id maiúsculo", {QStringLiteral("id"), QStringLiteral("App.Airo.Teste")}},
             {"id sem ponto", {QStringLiteral("id"), QStringLiteral("teste")}},
             {"id com ..", {QStringLiteral("id"), QStringLiteral("app..teste")}},
-            {"id com barra", {QStringLiteral("id"), QStringLiteral("app.take/../x")}},
+            {"id com barra", {QStringLiteral("id"), QStringLiteral("app.airo/../x")}},
             {"id longo", {QStringLiteral("id"), QStringLiteral("a.") + QString(99, QLatin1Char('b'))}},
             {"sem id", {QStringLiteral("id"), QJsonValue::Undefined}},
             {"sem nome", {QStringLiteral("name"), QStringLiteral("  ")}},
@@ -112,7 +112,7 @@ private slots:
             {"versão beta", {QStringLiteral("version"), QStringLiteral("1.0.0-beta")}},
             {"versão com barra", {QStringLiteral("version"), QStringLiteral("1.0.0/..")}},
             {"apiMin zero", {QStringLiteral("apiMin"), 0}},
-            {"apiMin maior", {QStringLiteral("apiMin"), take::plugin::ApiVersion + 1}},
+            {"apiMin maior", {QStringLiteral("apiMin"), airo::plugin::ApiVersion + 1}},
             {"apiMin texto", {QStringLiteral("apiMin"), QStringLiteral("1")}},
             {"sem apiMax", {QStringLiteral("apiMax"), QJsonValue::Undefined}},
             {"permissões objeto", {QStringLiteral("permissions"), QJsonObject {}}},
@@ -165,13 +165,13 @@ private slots:
         const Ed25519Verifier verifier = verifierFor({});
         ZipWriter writer;
         writer.addFile(executablePath(), "x");
-        const QString noManifest = dir.filePath(QStringLiteral("a.takeplugin"));
+        const QString noManifest = dir.filePath(QStringLiteral("a.airoplugin"));
         writeFile(noManifest, writer.toByteArray());
         QVERIFY(!PluginPackage::open(noManifest, verifier).isValid());
 
         ZipWriter onlyManifest;
         onlyManifest.addFile(QStringLiteral("plugin.json"), toJson(manifestObject()));
-        const QString noExecutable = dir.filePath(QStringLiteral("b.takeplugin"));
+        const QString noExecutable = dir.filePath(QStringLiteral("b.airoplugin"));
         writeFile(noExecutable, onlyManifest.toByteArray());
         const PluginPackage package = PluginPackage::open(noExecutable, verifier);
         QVERIFY(!package.isValid());
@@ -181,7 +181,7 @@ private slots:
     void packageNeedsCurrentPlatform()
     {
         QTemporaryDir dir;
-        const QString path = dir.filePath(QStringLiteral("p.takeplugin"));
+        const QString path = dir.filePath(QStringLiteral("p.airoplugin"));
         writeFile(path, buildPackage({}));
         const Ed25519Verifier verifier = verifierFor({});
         QVERIFY(PluginPackage::open(path, verifier).isValid());
@@ -198,7 +198,7 @@ private slots:
         ZipWriter writer;
         writer.addFile(QStringLiteral("plugin.json"), toJson(with(QStringLiteral("id"), QStringLiteral("x"))));
         writer.addFile(executablePath(), "x");
-        const QString path = dir.filePath(QStringLiteral("p.takeplugin"));
+        const QString path = dir.filePath(QStringLiteral("p.airoplugin"));
         writeFile(path, writer.toByteArray());
         const PluginPackage package = PluginPackage::open(path, verifierFor({}));
         QVERIFY(!package.isValid());

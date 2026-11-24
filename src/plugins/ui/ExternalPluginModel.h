@@ -6,7 +6,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Os plugins instalados de pacote para o QML (cartões de Configurações › Plugins), a partir das
 // linhas de ExternalPluginsController::plugins(). sync() compara com o que já está aqui e só
@@ -65,4 +65,4 @@ private:
     QList<QVariantMap> m_rows;
 };
 
-} // namespace take
+} // namespace airo

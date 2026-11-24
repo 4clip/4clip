@@ -5,9 +5,9 @@
 
 #include <optional>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
-// Um arquivo JSON do cache. Escreve de forma atômica (QSaveFile): se o Take fechar no meio,
+// Um arquivo JSON do cache. Escreve de forma atômica (QSaveFile): se o Airo fechar no meio,
 // fica a versão anterior inteira, nunca um arquivo pela metade.
 class JsonFile
 {
@@ -25,4 +25,4 @@ private:
     QString m_path;
 };
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

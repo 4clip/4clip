@@ -4,7 +4,7 @@
 #include "InputCatalog.h"
 #include "NdiInputAvailability.h"
 
-namespace take::InputAvailability {
+namespace airo::InputAvailability {
 
 QString problem(InputKind::Value kind, const Engine *engine)
 {
@@ -15,4 +15,4 @@ QString problem(InputKind::Value kind, const Engine *engine)
     return NdiInputAvailability::problem(engine ? engine->ndiRuntime() : RuntimeState::NotInThisEngine);
 }
 
-} // namespace take::InputAvailability
+} // namespace airo::InputAvailability

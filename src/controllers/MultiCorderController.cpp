@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -294,4 +294,4 @@ void MultiCorderController::setTrainingMode(TrainingMode *training)
     m_training = training;
 }
 
-} // namespace take
+} // namespace airo

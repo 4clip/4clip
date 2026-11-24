@@ -2,7 +2,7 @@
 
 #include <QHash>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -95,4 +95,4 @@ int OutputRouting::primaryScreen(const QList<ScreenInfo> &screens)
     return screens.isEmpty() ? -1 : 0;
 }
 
-} // namespace take
+} // namespace airo

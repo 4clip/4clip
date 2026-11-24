@@ -13,7 +13,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 using Status = store::PluginStoreClient::Status;
 
@@ -36,7 +36,7 @@ PluginStoreController::PluginStoreController(const Dependencies &dependencies, Q
     , m_client(new store::PluginStoreClient(dependencies.network, this))
 {
     Q_ASSERT(m_settings && m_installed && dependencies.network);
-    m_query.takeVersion = dependencies.takeVersion;
+    m_query.airoVersion = dependencies.airoVersion;
     m_query.platform = dependencies.platform;
     m_query.language = languageTag(dependencies.language);
     m_client->setQuery(m_query);
@@ -118,7 +118,7 @@ bool PluginStoreController::install(const QString &pluginId)
     if (!entry)
         return fail(tr("O plugin %1 não está no catálogo da loja.").arg(pluginId));
     if (!StoreListing::isCompatible(entry->latest) || entry->recalled.contains(entry->latest.version))
-        return fail(tr("%1 %2 não pode ser instalado nesta versão do Take.").arg(entry->name, entry->latest.version));
+        return fail(tr("%1 %2 não pode ser instalado nesta versão do Airo.").arg(entry->name, entry->latest.version));
     if (m_downloads.contains(pluginId))
         return false;
     qCInfo(lcPlugins) << "Baixando da loja:" << pluginId << entry->latest.version;
@@ -184,7 +184,7 @@ void PluginStoreController::setProgress(const QString &pluginId, qint64 received
 }
 
 // O arquivo baixado passa a ser nosso: some depois de instalar ou recusar (ou, se espera a
-// confirmação das permissões, quando outro chega no lugar dele ou o Take fecha).
+// confirmação das permissões, quando outro chega no lugar dele ou o Airo fecha).
 void PluginStoreController::finishDownload(const QString &pluginId, const QString &filePath)
 {
     m_downloads.remove(pluginId);
@@ -264,4 +264,4 @@ bool PluginStoreController::fail(const QString &message)
     return false;
 }
 
-} // namespace take
+} // namespace airo

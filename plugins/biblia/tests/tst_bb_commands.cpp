@@ -5,9 +5,9 @@
 
 #include <QTest>
 
-using namespace take;
-using namespace take::biblia;
-using namespace take::biblia::test;
+using namespace airo;
+using namespace airo::biblia;
+using namespace airo::biblia::test;
 
 namespace {
 
@@ -21,7 +21,7 @@ QVariantMap reference(const QString &text, const QString &version = {})
 
 } // namespace
 
-// Ações com parâmetros da API do Take (BibleCommands): referência digitada, versão por id ou
+// Ações com parâmetros da API do Airo (BibleCommands): referência digitada, versão por id ou
 // sigla, fila e versículo.
 class CommandsTest : public QObject
 {

@@ -3,11 +3,11 @@
 #include <algorithm>
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 ObsProgramBus::ObsProgramBus(const ObsSourceFactory &factory, const VideoFormat &format, ObsTransitionSet &transitions)
     : m_transitions(transitions)
-    , m_black(factory.solidColor(QStringLiteral("Take · preto"), Qt::black, format))
+    , m_black(factory.solidColor(QStringLiteral("Airo · preto"), Qt::black, format))
 {
     activate(m_transitions.fade());
 }
@@ -125,4 +125,4 @@ void ObsProgramBus::playTrack(const ObsStinger *stinger)
     obs_set_output_source(StingerTrackChannel, track);
 }
 
-} // namespace take
+} // namespace airo

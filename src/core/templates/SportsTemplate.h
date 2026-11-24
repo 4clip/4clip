@@ -2,7 +2,7 @@
 
 #include "ProjectTemplates.h"
 
-namespace take {
+namespace airo {
 
 // Modelo "Evento esportivo": três câmeras, placar, replay ligado e 1080p60. O placar sai como
 // título (o substituto) e vira o input do plugin Placar quando ele está ativo (pluginSlots).
@@ -13,4 +13,4 @@ Project create();
 QList<TemplatePluginSlot> pluginSlots();
 
 } // namespace SportsTemplate
-} // namespace take
+} // namespace airo

@@ -7,7 +7,7 @@
 #include "PackagesLogging.h"
 #include "ZipReader.h"
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 PluginPackage::PluginPackage(const ZipLimits &limits)
     : m_reader(std::make_unique<ZipReader>(limits))
@@ -96,4 +96,4 @@ bool PluginPackage::fail(const QString &message)
     return false;
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

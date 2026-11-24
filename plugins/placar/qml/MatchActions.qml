@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // "Desfazer" e "Zerar jogo…" (aba e janela Placar). Zerar pede confirmação aqui; pelo atalho não
 // pede, e o Desfazer (20 passos) volta tudo.

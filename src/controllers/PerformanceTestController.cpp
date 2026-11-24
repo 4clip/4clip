@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -159,4 +159,4 @@ void PerformanceTestController::endRun()
     emit runningChanged();
 }
 
-} // namespace take
+} // namespace airo

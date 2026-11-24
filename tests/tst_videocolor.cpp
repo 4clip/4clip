@@ -18,8 +18,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 namespace {
 

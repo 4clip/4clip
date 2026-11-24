@@ -6,7 +6,7 @@
 
 #include <QRandomGenerator>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -156,4 +156,4 @@ QString ApiPairing::newCode()
     return QStringLiteral("%1").arg(value, CodeDigits, 10, QLatin1Char('0'));
 }
 
-} // namespace take
+} // namespace airo

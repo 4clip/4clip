@@ -4,7 +4,7 @@
 
 #include <QtGlobal>
 
-namespace take {
+namespace airo {
 
 // Estado do sinal de um stream a partir de leituras periódicas de um contador de quadros (vídeo
 // ou áudio) que chegaram da rede. Sem quadro nenhum ainda: Connecting; quadro novo: Live; nenhum
@@ -27,4 +27,4 @@ private:
     InputSignal::Value m_state = InputSignal::Connecting;
 };
 
-} // namespace take
+} // namespace airo

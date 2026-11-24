@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 RundownCueOffers::RundownCueOffers(Rundown &rundown, const InputModel *inputs)
     : m_rundown(rundown)
@@ -51,4 +51,4 @@ QList<RundownCue> RundownCueOffers::offersFor(InputId input) const
     return m_cues->offers(input);
 }
 
-} // namespace take
+} // namespace airo

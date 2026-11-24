@@ -13,7 +13,7 @@
 #include <utility>
 #include <vector>
 
-using namespace take;
+using namespace airo;
 
 // Regressão do crash ao encerrar o tour: na troca de projeto, a câmera antiga parava na thread de
 // destruição da libobs enquanto a nova do mesmo aparelho abria, e o CoreMediaIO derrubava o app.

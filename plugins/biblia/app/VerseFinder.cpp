@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 namespace {
 
@@ -98,4 +98,4 @@ void VerseFinder::versionArrived(const QString &id)
         search();
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

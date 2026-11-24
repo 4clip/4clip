@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // O texto, traduzido, que o operador vê para cada erro de download da Bíblia (BibleError).
 namespace ErrorTexts {
@@ -14,4 +14,4 @@ QString of(BibleError error);
 
 } // namespace ErrorTexts
 
-} // namespace take::biblia
+} // namespace airo::biblia

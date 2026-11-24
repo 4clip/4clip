@@ -16,8 +16,8 @@
 
 #include <memory>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 namespace {
 
@@ -38,7 +38,7 @@ QString fileOf(const Input &input)
 
 } // namespace
 
-// Localizar…: num preset da tela de presets (grava o .take na hora) e no projeto aberto.
+// Localizar…: num preset da tela de presets (grava o .airo na hora) e no projeto aberto.
 class TestMissingMediaController : public QObject
 {
     Q_OBJECT
@@ -65,7 +65,7 @@ private:
         return path;
     }
     QString gone(const QString &relative) const { return dir->filePath(relative); }
-    QString preset() const { return dir->filePath(QStringLiteral("Culto.take")); }
+    QString preset() const { return dir->filePath(QStringLiteral("Culto.airo")); }
 
     void savePreset(const QList<Input> &presetInputs)
     {
@@ -119,7 +119,7 @@ private slots:
         dir.reset();
     }
 
-    void locateInPresetRewritesTheTakeAndFindsOthers()
+    void locateInPresetRewritesTheAiroAndFindsOthers()
     {
         savePreset({fileInput(1, InputKind::Video, gone(QStringLiteral("Antes/a.mp4"))),
                     fileInput(2, InputKind::Image, gone(QStringLiteral("Antes/logo.png"))),
@@ -181,7 +181,7 @@ private slots:
     {
         const QString video = touch(QStringLiteral("Novo/a.mp4"));
         QSignalSpy failed(locator.get(), &MissingMediaController::failed);
-        const QVariantMap result = locator->locateInPreset(gone(QStringLiteral("nao-existe.take")),
+        const QVariantMap result = locator->locateInPreset(gone(QStringLiteral("nao-existe.airo")),
                                                            QStringLiteral("/x/a.mp4"), QUrl::fromLocalFile(video));
         QCOMPARE(result.value(QStringLiteral("status")).toString(), QStringLiteral("failed"));
         QCOMPARE(failed.size(), 1);

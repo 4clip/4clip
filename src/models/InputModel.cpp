@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -306,4 +306,4 @@ bool InputModel::setSetting(InputId id, const QString &key, const QVariant &valu
     return true;
 }
 
-} // namespace take
+} // namespace airo

@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 PluginDraftRequests::PluginDraftRequests(Lookup lookup)
     : m_lookup(std::move(lookup))
@@ -86,4 +86,4 @@ void PluginDraftRequests::reset()
     m_listener = {};
 }
 
-} // namespace take
+} // namespace airo

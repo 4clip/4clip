@@ -6,7 +6,7 @@
 #include <QJsonParseError>
 #include <QRegularExpression>
 
-namespace take::store::json {
+namespace airo::store::json {
 
 namespace {
 
@@ -97,4 +97,4 @@ std::optional<StoreRelease> release(const QJsonValue &value)
     return r;
 }
 
-} // namespace take::store::json
+} // namespace airo::store::json

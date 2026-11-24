@@ -12,7 +12,7 @@
 #include <memory>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Transmissão do program para vários destinos RTMP ao mesmo tempo. Cada destino tem
 // saída e encoders próprios (qualidades diferentes). Reconexão automática da libobs.
@@ -23,7 +23,7 @@ public:
     // por falha. Atenção: pode vir de uma thread da libobs.
     using StateCallback = std::function<void(bool active, const QString &error)>;
 
-    // `masterAudio`: o audio_t do Master do Take (ObsMasterBus) para destinos no Master
+    // `masterAudio`: o audio_t do Master do Airo (ObsMasterBus) para destinos no Master
     // (ObsEncoders::mixAudio).
     ObsStreamer(StateCallback onState, audio_t *masterAudio);
     ~ObsStreamer();
@@ -61,4 +61,4 @@ private:
     QElapsedTimer m_sinceLastSample;
 };
 
-} // namespace take
+} // namespace airo

@@ -33,7 +33,7 @@
 
 #include <memory>
 
-namespace take::test {
+namespace airo::test {
 
 // A API inteira por loopback (funções, tokens, pareamento, WebSocket e HTTP na porta 0), com o
 // projeto de demonstração (program = 1, preview = 4) e um relógio que o teste controla.
@@ -74,7 +74,7 @@ public:
     QNetworkAccessManager *network = new QNetworkAccessManager(this);
 
     ApiTestRig()
-        : settings(std::make_unique<QSettings>(dir.filePath(QStringLiteral("take.ini")), QSettings::IniFormat))
+        : settings(std::make_unique<QSettings>(dir.filePath(QStringLiteral("airo.ini")), QSettings::IniFormat))
         , token(std::make_unique<ApiToken>(&secrets))
     {
         const Project demo = makeDemoProject();
@@ -220,4 +220,4 @@ public:
     }
 };
 
-} // namespace take::test
+} // namespace airo::test

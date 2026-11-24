@@ -7,7 +7,7 @@
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class PerformanceTestController;
@@ -88,4 +88,4 @@ private:
     State m_state;
 };
 
-} // namespace take
+} // namespace airo

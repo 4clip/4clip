@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -70,4 +70,4 @@ ApiResult ApiTransitionFunctions::setDuration(int index, const ApiParams &params
     return ApiResult::success();
 }
 
-} // namespace take
+} // namespace airo

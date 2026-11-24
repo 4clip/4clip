@@ -11,8 +11,8 @@
 #include <QTest>
 #include <QTranslator>
 
-using namespace take;
-using take::test::ApiTestRig;
+using namespace airo;
+using airo::test::ApiTestRig;
 
 namespace {
 
@@ -56,8 +56,8 @@ private:
         return probe.serverPort();
     }
 
-    // Liga o WebSocket do Take e conecta um cliente com o token principal.
-    QWebSocket *connectTake(const QString &name)
+    // Liga o WebSocket do Airo e conecta um cliente com o token principal.
+    QWebSocket *connectAiro(const QString &name)
     {
         api->setWebSocketPort(freePort());
         api->setWebSocketEnabled(true);
@@ -208,7 +208,7 @@ private slots:
     void obsClientsAppearWithTheirProtocolAndCanBeDisconnected()
     {
         enableObs();
-        connectTake(QStringLiteral("Take Remoto"));
+        connectAiro(QStringLiteral("Airo Remoto"));
         QTRY_COMPARE(api->clients()->count(), 1);
         QWebSocket *obs = connectObs(api->token());
         QTRY_COMPARE(api->clients()->count(), 2);
@@ -216,7 +216,7 @@ private slots:
         QCOMPARE(api->webSocketStatus(), QStringLiteral("Ligado · 1 conectado"));
         const QModelIndex row = api->clients()->index(1);
         QCOMPARE(row.data(ApiClientModel::ProtocolRole).toString(), ApiClientInfo::ObsWebSocketProtocol);
-        QCOMPARE(api->clients()->index(0).data(ApiClientModel::ProtocolRole).toString(), ApiClientInfo::TakeProtocol);
+        QCOMPARE(api->clients()->index(0).data(ApiClientModel::ProtocolRole).toString(), ApiClientInfo::AiroProtocol);
         QVERIFY(row.data(ApiClientModel::ClientIdRole) != api->clients()->index(0).data(ApiClientModel::ClientIdRole));
 
         QSignalSpy gone(obs, &QWebSocket::disconnected);

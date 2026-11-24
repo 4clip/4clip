@@ -4,7 +4,7 @@
 #include "Match.h"
 #include "MatchHistory.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 // O que uma operação mudou no jogo (None: nada). Decide o que o hub faz depois: todas gravam o
 // estado e redesenham; Points, Period, TeamData, Reset e Undo também publicam scoreboard.changed.
@@ -56,4 +56,4 @@ private:
     MatchHistory m_history;
 };
 
-} // namespace take::placar
+} // namespace airo::placar

@@ -7,7 +7,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -83,4 +83,4 @@ void QtScreenList::watch(QScreen *screen)
     connect(screen, &QScreen::refreshRateChanged, this, &ScreenList::changed);
 }
 
-} // namespace take
+} // namespace airo

@@ -1,6 +1,6 @@
 #include "UploadGate.h"
 
-namespace take {
+namespace airo {
 
 UploadGate::UploadGate(QObject *parent)
     : QObject(parent)
@@ -46,4 +46,4 @@ void UploadGate::setPaused(bool paused)
     change([&] { m_paused = paused; });
 }
 
-} // namespace take
+} // namespace airo

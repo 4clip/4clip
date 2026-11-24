@@ -1,6 +1,6 @@
 #include "AudioDeviceWatch.h"
 
-namespace take {
+namespace airo {
 
 QList<AudioDeviceWatch::Change> AudioDeviceWatch::update(const QStringList &used, const QStringList &present)
 {
@@ -21,4 +21,4 @@ QList<AudioDeviceWatch::Change> AudioDeviceWatch::update(const QStringList &used
     return changes;
 }
 
-} // namespace take
+} // namespace airo

@@ -14,7 +14,7 @@
 #include <functional>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -509,4 +509,4 @@ void ObsEngine::publishThumbnails()
         emit thumbnailReady(key, image);
 }
 
-} // namespace take
+} // namespace airo

@@ -7,9 +7,9 @@
 
 #include <QCoreApplication>
 
-namespace take::plugin::sdk {
+namespace airo::plugin::sdk {
 
-PluginRunner::PluginRunner(TakePlugin &plugin, QObject *parent)
+PluginRunner::PluginRunner(AiroPlugin &plugin, QObject *parent)
     : QObject(parent)
     , m_plugin(plugin)
 {
@@ -21,14 +21,14 @@ PluginRunner::~PluginRunner()
         m_plugin.deactivate();
 }
 
-bool PluginRunner::connectToTake(const ChannelInvite &invite)
+bool PluginRunner::connectToAiro(const ChannelInvite &invite)
 {
     if (!openSocket(invite))
         return false;
     m_node.addClientSideConnection(&m_socket);
     m_bridge.reset(m_node.acquire<PluginBridgeReplica>());
     if (!m_bridge->waitForSource(ConnectTimeoutMs) || !greet()) {
-        qCCritical(lcPluginSdk) << "O Take não aceitou o plugin.";
+        qCCritical(lcPluginSdk) << "O Airo não aceitou o plugin.";
         return false;
     }
     m_controllers = std::make_unique<ControllerHost>(invite);
@@ -43,7 +43,7 @@ bool PluginRunner::openSocket(const ChannelInvite &invite)
 {
     m_socket.connectToServer(invite.serverName);
     if (!m_socket.waitForConnected(ConnectTimeoutMs)) {
-        qCCritical(lcPluginSdk) << "Canal do Take não respondeu:" << m_socket.errorString();
+        qCCritical(lcPluginSdk) << "Canal do Airo não respondeu:" << m_socket.errorString();
         return false;
     }
     m_socket.write(invite.token + '\n');
@@ -80,4 +80,4 @@ void PluginRunner::leave(int exitCode)
     QCoreApplication::exit(exitCode);
 }
 
-} // namespace take::plugin::sdk
+} // namespace airo::plugin::sdk

@@ -3,7 +3,7 @@
 #include "Engine.h"
 #include "Logging.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -163,4 +163,4 @@ void AudioOutputGuard::updateTimer()
         m_timer.start();
 }
 
-} // namespace take
+} // namespace airo

@@ -4,7 +4,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Parte de um envio multipart: número (1…10000), ETag (com aspas, como o S3 manda) e tamanho.
 struct S3Part
@@ -42,4 +42,4 @@ QByteArray completeRequest(const QList<S3Part> &parts);
 
 } // namespace S3Xml
 
-} // namespace take
+} // namespace airo

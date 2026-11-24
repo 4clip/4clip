@@ -9,7 +9,7 @@
 #include <functional>
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class WebhookScheduler;
 class WebhookSender;
@@ -32,7 +32,7 @@ public:
         WebhookScheduler *scheduler = nullptr;
         std::function<std::optional<Webhook>(const QString &webhookId)> find;
         std::function<QString(const QString &webhookId)> secret;
-        QString takeVersion;
+        QString airoVersion;
     };
 
     explicit WebhookDispatcher(Parts parts, QObject *parent = nullptr);
@@ -46,9 +46,9 @@ public:
 
 signals:
     // Toda mudança de uma entrega (fila, envio, tentativa, resultado).
-    void updated(const take::WebhookDelivery &delivery);
+    void updated(const airo::WebhookDelivery &delivery);
     // Terminou de vez: entregue ou todas as tentativas falharam (descartadas não contam).
-    void finished(const take::WebhookDelivery &delivery);
+    void finished(const airo::WebhookDelivery &delivery);
 
 private:
     struct Lane
@@ -71,4 +71,4 @@ private:
     QHash<QString, Lane> m_lanes;
 };
 
-} // namespace take
+} // namespace airo

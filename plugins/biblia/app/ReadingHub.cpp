@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 ReadingHub::ReadingHub(plugin::PluginHost *host, LoadedVersions *versions, const BibleStore *store,
     const QString &framesDir, QObject *parent)
@@ -249,4 +249,4 @@ void ReadingHub::publishState()
     m_host->publishState(BibleState::Key, BibleState::of(source, m_view.text()));
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

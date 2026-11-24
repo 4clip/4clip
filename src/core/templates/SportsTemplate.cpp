@@ -3,7 +3,7 @@
 #include "TemplateParts.h"
 #include "TemplateText.h"
 
-namespace take {
+namespace airo {
 namespace SportsTemplate {
 
 using namespace TemplateParts;
@@ -15,7 +15,7 @@ const QString Graphics = QStringLiteral("graphics");
 constexpr double SportsFps = 60.0;
 constexpr InputId ScoreboardInput = 4;
 // O plugin Placar (plugins/placar), só como texto: o core não depende dele.
-const QString PlacarPluginId = QStringLiteral("app.take.placar");
+const QString PlacarPluginId = QStringLiteral("io.airo.placar");
 const QString ScoreboardType = QStringLiteral("scoreboard");
 
 QList<Input> inputs()
@@ -73,4 +73,4 @@ QList<TemplatePluginSlot> pluginSlots()
 }
 
 } // namespace SportsTemplate
-} // namespace take
+} // namespace airo

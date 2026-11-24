@@ -5,7 +5,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace take {
+namespace airo {
 
 // Quais saídas de áudio usadas pelas configurações (monitoramento, buses, fones) estão faltando
 // no computador. Não há aviso do sistema quando uma interface USB sai ou volta: quem usa confere
@@ -29,4 +29,4 @@ private:
     QSet<QString> m_missing;
 };
 
-} // namespace take
+} // namespace airo

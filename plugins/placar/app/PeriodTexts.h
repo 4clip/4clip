@@ -5,7 +5,7 @@
 
 #include <QString>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Nome do período no idioma atual (contexto de tradução "Placar"): o longo para a tela cheia, o
 // cartão, a aba e a API ("2º tempo", "3º quarto", "Pênaltis") e o curto da barra ("2T", "Q3",
@@ -17,4 +17,4 @@ QString shortLabel(Sport sport, const Period &period);
 
 } // namespace PeriodTexts
 
-} // namespace take::placar
+} // namespace airo::placar

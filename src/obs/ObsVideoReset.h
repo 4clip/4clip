@@ -6,13 +6,13 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class ObsProgramEncoders;
 class ObsReplayBuffer;
 class ObsRuntime;
 
-// Troca o formato do vídeo da libobs (obs_reset_video) com as travas do Take. Gravação,
+// Troca o formato do vídeo da libobs (obs_reset_video) com as travas do Airo. Gravação,
 // transmissão e MultiCorder ligados recusam (o arquivo ou a transmissão seriam cortados). Só o
 // replay ligado não recusa: ele para, o vídeo troca e ele volta (perde os segundos guardados),
 // porque a libobs não refaz o vídeo com um encoder ativo.
@@ -42,4 +42,4 @@ private:
     Parts m_parts;
 };
 
-} // namespace take
+} // namespace airo

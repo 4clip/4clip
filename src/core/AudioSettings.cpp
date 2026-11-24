@@ -4,7 +4,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -164,4 +164,4 @@ AudioSettings AudioSettings::fromMap(const QVariantMap &map)
     return settings.clamped();
 }
 
-} // namespace take
+} // namespace airo

@@ -24,8 +24,8 @@
 #include <QTest>
 #include <QWebSocket>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 namespace {
 
@@ -203,12 +203,12 @@ private slots:
         QVERIFY(connected.wait());
         const QJsonObject hello{{QStringLiteral("type"), QStringLiteral("hello")},
                                 {QStringLiteral("token"), api->token()},
-                                {QStringLiteral("client"), QStringLiteral("Take Remoto")}};
+                                {QStringLiteral("client"), QStringLiteral("Airo Remoto")}};
         client.sendTextMessage(QString::fromUtf8(QJsonDocument(hello).toJson()));
         QTRY_COMPARE(api->clients()->count(), 1);
         QCOMPARE(api->webSocketStatus(), QStringLiteral("Ligado · 1 conectado"));
         const QModelIndex row = api->clients()->index(0);
-        QCOMPARE(row.data(ApiClientModel::NameRole).toString(), QStringLiteral("Take Remoto"));
+        QCOMPARE(row.data(ApiClientModel::NameRole).toString(), QStringLiteral("Airo Remoto"));
         QCOMPARE(row.data(ApiClientModel::AddressRole).toString(), QStringLiteral("127.0.0.1"));
 
         api->disconnectClient(row.data(ApiClientModel::ClientIdRole).toInt());

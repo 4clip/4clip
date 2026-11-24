@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 namespace {
 
@@ -426,4 +426,4 @@ QVariantList PresentationHub::slidesView(InputId input) const
     return result;
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace AudioMixes {
 
@@ -77,4 +77,4 @@ int percentFromDb(double db)
 
 } // namespace AudioVolume
 
-} // namespace take
+} // namespace airo

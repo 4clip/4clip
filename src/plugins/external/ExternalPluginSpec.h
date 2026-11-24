@@ -5,10 +5,10 @@
 #include <QString>
 #include <QStringList>
 
-namespace take {
+namespace airo {
 
-// O que o Take sabe de um plugin instalado antes de iniciar o processo dele. Quem instala
-// (pacote .takeplugin) converte o manifesto nisto; o processo só pode registrar o que está aqui.
+// O que o Airo sabe de um plugin instalado antes de iniciar o processo dele. Quem instala
+// (pacote .airoplugin) converte o manifesto nisto; o processo só pode registrar o que está aqui.
 struct ExternalPluginSpec
 {
     plugin::Manifest manifest;
@@ -18,4 +18,4 @@ struct ExternalPluginSpec
     QString workingDirectory;       // pasta da versão instalada
 };
 
-} // namespace take
+} // namespace airo

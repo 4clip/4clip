@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -87,4 +87,4 @@ bool StreamSource::receiveAudioChanged(const QVariantMap &before, const QVariant
     return fromSettings(before).receiveAudio != fromSettings(after).receiveAudio;
 }
 
-} // namespace take
+} // namespace airo

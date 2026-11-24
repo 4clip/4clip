@@ -9,7 +9,7 @@
 
 #include <memory>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 class BibleStore;
 
@@ -45,4 +45,4 @@ private:
     const BibleStore *m_store = nullptr;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

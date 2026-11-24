@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Desenha um QR code (QrCode) no QML: preto sobre branco nos dois temas (leitores de QR não
 // leem o invertido), com a zona de silêncio de 4 módulos e módulos de tamanho inteiro, centrado
@@ -42,4 +42,4 @@ private:
     std::optional<QrCode> m_code;
 };
 
-} // namespace take
+} // namespace airo

@@ -32,7 +32,7 @@ jobs:
       QT_VERSION: '6.12.0'
       # A mesma versão do OBS usada no macOS (tools/fetch-libobs.sh).
       OBS_VERSION: '33.0.1'
-      APPIMAGE_NAME: Take-Linux-x86_64.AppImage
+      APPIMAGE_NAME: Airo-Linux-x86_64.AppImage
       LC_ALL: C.UTF-8
       # GCC 12: C++20 mais completo que o 11 padrão, e a libstdc++ dele é a que o 22.04 já traz.
       CC: gcc-12
@@ -93,10 +93,10 @@ jobs:
           -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
           -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-          -DTAKE_WARNINGS_AS_ERRORS=ON
-          -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=ON
+          -DAIRO_WARNINGS_AS_ERRORS=ON
+          -DAIRO_BUILD_TESTS=ON -DAIRO_WITH_LIBOBS=ON
 
-      - name: Compilar (Take e testes)
+      - name: Compilar (Airo e testes)
         id: build
         run: |
           ccache --zero-stats
@@ -123,7 +123,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Take-Linux-smoke
+          name: Airo-Linux-smoke
           path: |
             smoke/*.png
             smoke/*.log
@@ -132,7 +132,7 @@ jobs:
       - name: Guardar o pacote
         uses: actions/upload-artifact@v4
         with:
-          name: Take-Linux-x86_64
+          name: Airo-Linux-x86_64
           path: dist/${{ env.APPIMAGE_NAME }}
           if-no-files-found: error
           compression-level: 0
@@ -141,8 +141,8 @@ jobs:
       # muda só o main.cpp e o link, o resto já está compilado.
       - name: Compilar sem libobs
         run: |
-          cmake build/linux -DTAKE_WITH_LIBOBS=OFF
-          cmake --build build/linux --target take
+          cmake build/linux -DAIRO_WITH_LIBOBS=OFF
+          cmake --build build/linux --target airo
 
   windows:
     name: Windows x64 (zip)
@@ -150,7 +150,7 @@ jobs:
     timeout-minutes: 150
     env:
       # Qt do repositório oficial (tools/install-qt-windows.ps1; o aqtinstall ainda não lê o
-      # repositório novo do Qt 6.11+, e o Take usa a API de callback do QAudioSink, do 6.11).
+      # repositório novo do Qt 6.11+, e o Airo usa a API de callback do QAudioSink, do 6.11).
       QT_VERSION: '6.12.0'
       # A mesma versão do OBS usada no macOS (tools/fetch-libobs.sh).
       OBS_VERSION: '33.0.1'
@@ -198,7 +198,7 @@ jobs:
           $env:VCPKG_BINARY_SOURCES = "clear;files,$cache,readwrite"
           & "$env:VCPKG_INSTALLATION_ROOT/vcpkg" install $env:VCPKG_PACKAGES.Split(' ')
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          "TAKE_VCPKG_PREFIX=$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows" | Out-File $env:GITHUB_ENV -Append
+          "AIRO_VCPKG_PREFIX=$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows" | Out-File $env:GITHUB_ENV -Append
 
       - name: Guardar o cache do vcpkg
         if: steps.vcpkg-cache.outputs.cache-hit != 'true'
@@ -232,7 +232,7 @@ jobs:
       - name: sccache
         uses: mozilla-actions/sccache-action@v0.0.9
 
-      # Um build só, com a libobs e com os testes: os testes linkam só no takeui (o mesmo com ou
+      # Um build só, com a libobs e com os testes: os testes linkam só no airoui (o mesmo com ou
       # sem a libobs), e os testes com a libobs de verdade são só do macOS (tests/CMakeLists.txt).
       # A pasta build/tests vem dos primeiros runs: mudar o caminho perde o cache do sccache.
       - name: Configurar
@@ -240,22 +240,22 @@ jobs:
         run: >
           cmake -S . -B build/tests -G Ninja
           -DCMAKE_BUILD_TYPE=Release
-          -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR;$env:TAKE_VCPKG_PREFIX"
-          -DOPENSSL_ROOT_DIR="$env:TAKE_VCPKG_PREFIX"
+          -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR;$env:AIRO_VCPKG_PREFIX"
+          -DOPENSSL_ROOT_DIR="$env:AIRO_VCPKG_PREFIX"
           -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
-          -DTAKE_BUILD_TESTS=ON -DTAKE_WITH_LIBOBS=ON -DTAKE_WITH_BROWSER=OFF
+          -DAIRO_BUILD_TESTS=ON -DAIRO_WITH_LIBOBS=ON -DAIRO_WITH_BROWSER=OFF
 
       # A ferramenta de empacotar plugins roda durante o build: o Qt e o OpenSSL no PATH.
       - name: Compilar
         shell: pwsh
         run: |
-          $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
+          $env:PATH = "$env:AIRO_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
           cmake --build build/tests -- -k 0
 
       - name: Testes
         shell: pwsh
         run: |
-          $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
+          $env:PATH = "$env:AIRO_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
           # Dois por vez e uma segunda chance: o runner tem 4 núcleos lentos, e os testes com
           # prazo (rede local, processos de plugin) estouram quando muitos rodam juntos.
           ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2 --repeat until-pass:2
@@ -264,7 +264,7 @@ jobs:
             # deles no pipe do ctest se perde no Windows). Até 5 vezes cada: a falha pode ser
             # intermitente, e o código de saída diz se o processo caiu (código negativo).
             $failed = Get-Content build/tests/Testing/Temporary/LastTestsFailed.log | ForEach-Object { ($_ -split ':', 2)[1] }
-            $env:QT_QPA_PLATFORM = 'offscreen'; $env:TAKE_NO_DEVICES = '1'
+            $env:QT_QPA_PLATFORM = 'offscreen'; $env:AIRO_NO_DEVICES = '1'
             foreach ($name in $failed) {
               $exe = Get-ChildItem -Recurse -Filter "$name.exe" build/tests | Select-Object -First 1
               Push-Location $exe.DirectoryName
@@ -284,19 +284,19 @@ jobs:
             exit 1
           }
 
-      - name: Montar Take-Windows-x64.zip
+      - name: Montar Airo-Windows-x64.zip
         shell: pwsh
-        run: tools/package-windows.ps1 -BuildDir build/tests -QtDir $env:QT_ROOT_DIR -VcpkgPrefix $env:TAKE_VCPKG_PREFIX -OutDir dist
+        run: tools/package-windows.ps1 -BuildDir build/tests -QtDir $env:QT_ROOT_DIR -VcpkgPrefix $env:AIRO_VCPKG_PREFIX -OutDir dist
 
       - name: Teste de fumaça do pacote
         shell: pwsh
-        run: tools/smoke-windows.ps1 -Zip dist/Take-Windows-x64.zip -WorkDir smoke -QtDir $env:QT_ROOT_DIR
+        run: tools/smoke-windows.ps1 -Zip dist/Airo-Windows-x64.zip -WorkDir smoke -QtDir $env:QT_ROOT_DIR
 
       - name: Capturas do teste de fumaça
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Take-Windows-smoke
+          name: Airo-Windows-smoke
           path: |
             smoke/*.png
             smoke/*.log
@@ -305,8 +305,8 @@ jobs:
       - name: Guardar o pacote
         uses: actions/upload-artifact@v4
         with:
-          name: Take-Windows-x64
-          path: dist/Take-Windows-x64.zip
+          name: Airo-Windows-x64
+          path: dist/Airo-Windows-x64.zip
           if-no-files-found: error
           compression-level: 0
 
@@ -321,7 +321,7 @@ jobs:
     env:
       QT_VERSION: 6.12.0
       OBS_VERSION: 33.0.1
-      DMG_NAME: Take-macOS-arm64.dmg
+      DMG_NAME: Airo-macOS-arm64.dmg
       LC_ALL: en_US.UTF-8
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
@@ -396,11 +396,11 @@ jobs:
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DCMAKE_OBJCXX_COMPILER_LAUNCHER=ccache
 
-      - name: Compilar (Take.app e os testes do macOS)
+      - name: Compilar (Airo.app e os testes do macOS)
         id: build
         run: |
           ccache --zero-stats
-          cmake --build --preset macos-release --target take \
+          cmake --build --preset macos-release --target airo \
             tst_switchercontroller tst_overlaycontroller tst_outputcontroller tst_inputscontroller \
             tst_thirdpartynotices tst_languagecontroller
           ccache --show-stats
@@ -417,15 +417,15 @@ jobs:
         run: ctest --preset macos-release -R "$MAC_TESTS" --timeout 300
 
       - name: Empacotar (macdeployqt, assinatura ad-hoc, DMG)
-        run: tools/package-macos.sh build/macos-release/Take.app "dist/$DMG_NAME"
+        run: tools/package-macos.sh build/macos-release/Airo.app "dist/$DMG_NAME"
 
-      - name: Smoke test (abrir o Take.app do DMG)
+      - name: Smoke test (abrir o Airo.app do DMG)
         run: tools/smoke-macos.sh "dist/$DMG_NAME" smoke
 
       - name: Enviar o DMG
         uses: actions/upload-artifact@v7
         with:
-          name: Take-macOS-arm64
+          name: Airo-macOS-arm64
           path: dist/${{ env.DMG_NAME }}
           compression-level: 0
           retention-days: 30
@@ -435,7 +435,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: Take-macOS-smoke
+          name: Airo-macOS-smoke
           path: smoke/
           retention-days: 30
           if-no-files-found: ignore

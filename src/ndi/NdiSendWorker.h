@@ -11,7 +11,7 @@
 #include <thread>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 class NdiSender;
 
@@ -89,4 +89,4 @@ private:
     std::atomic<std::uint64_t> m_droppedAudio{0};
 };
 
-} // namespace take
+} // namespace airo

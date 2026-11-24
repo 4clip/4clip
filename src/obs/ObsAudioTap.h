@@ -6,13 +6,13 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 
 class AudioRing;
 
 // Captura uma mixagem de um audio_t num AudioRing (audio_output_connect, como o raw audio
 // callback da libobs): PCM float planar estéreo, já convertido pela libobs para a taxa pedida.
-// `source` é o audio_t do Master do Take (ObsMasterBus, mixagem 0, depois do limiter) ou nullptr
+// `source` é o audio_t do Master do Airo (ObsMasterBus, mixagem 0, depois do limiter) ou nullptr
 // para o da libobs (0 = Master sem limiter, 1–5 = buses A–E). O callback roda na thread de áudio da libobs: só copia para o anel (sem
 // trava, sem alocar; se o anel estiver cheio, descarta).
 class ObsAudioTap final : public AudioTap
@@ -32,4 +32,4 @@ private:
     AudioRing &m_ring;
 };
 
-} // namespace take
+} // namespace airo

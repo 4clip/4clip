@@ -1,8 +1,8 @@
-// Canal entre o Take (fonte, src/plugins/external) e um plugin em processo separado (réplica,
+// Canal entre o Airo (fonte, src/plugins/external) e um plugin em processo separado (réplica,
 // src/plugins/sdk). Ver docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis".
 // Tudo é dado simples: mapas e listas do BridgeCodec, ids de input como int.
-// O plugin se apresenta com hello(); o Take ignora qualquer outra chamada antes de aceitá-lo.
-// Mudar este arquivo muda a assinatura do canal: o SDK e o Take precisam sair do mesmo .rep
+// O plugin se apresenta com hello(); o Airo ignora qualquer outra chamada antes de aceitá-lo.
+// Mudar este arquivo muda a assinatura do canal: o SDK e o Airo precisam sair do mesmo .rep
 // (um plugin feito com outro SDK não conecta; ver docs/plugins/SDK.md, "Versões do canal").
 
 class PluginBridge

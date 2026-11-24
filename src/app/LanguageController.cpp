@@ -12,12 +12,12 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
 const QString SettingsKey = QStringLiteral("interface/language");
-const QString FilePrefix = QStringLiteral("take_");
+const QString FilePrefix = QStringLiteral("airo_");
 
 QString sourceLanguage()
 {
@@ -161,4 +161,4 @@ QString LanguageController::nativeName(const QString &code)
                                            : language;
 }
 
-} // namespace take
+} // namespace airo

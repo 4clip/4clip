@@ -2,7 +2,7 @@
 
 #include <QJsonObject>
 
-namespace take {
+namespace airo {
 
 class TransitionsController;
 
@@ -16,4 +16,4 @@ QJsonObject data(const TransitionsController *transitions);
 
 } // namespace ApiTransitionState
 
-} // namespace take
+} // namespace airo

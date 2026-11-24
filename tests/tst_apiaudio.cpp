@@ -19,8 +19,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Funções de áudio da API (nomes do vMix), permissão Áudio, áudio no state e o evento "audio".
 // Mixer do projeto de exemplo: 1 Master, 2 Mic Púlpito, 3 Mic Coral, 4 Mesa banda.

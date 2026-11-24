@@ -5,7 +5,7 @@
 #include "ObsIsoRecorder.h"
 #include "ObsNdiOutputs.h"
 
-namespace take {
+namespace airo {
 
 ObsSourcesRebuild::ObsSourcesRebuild(const Holders &holders, InputId input)
     : m_holders(holders)
@@ -29,4 +29,4 @@ ObsSourcesRebuild::~ObsSourcesRebuild()
         m_holders.solo->resumeSolo();
 }
 
-} // namespace take
+} // namespace airo

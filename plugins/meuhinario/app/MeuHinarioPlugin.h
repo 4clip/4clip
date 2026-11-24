@@ -1,7 +1,7 @@
 #pragma once
 
 #include "SyncSchedule.h"
-#include "TakePlugin.h"
+#include "AiroPlugin.h"
 
 #include <QObject>
 #include <QPointer>
@@ -9,11 +9,11 @@
 #include <chrono>
 #include <memory>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 class NetworkTransport;
 }
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 class AccountService;
 class HymnBrowser;
@@ -64,7 +64,7 @@ private:
 
 // Plugin do Meu Hinário: input Hinário com as letras e as configurações de apresentação da
 // conta. Ver docs/plugins/MEU-HINARIO.md.
-class MeuHinarioPlugin final : public plugin::TakePlugin
+class MeuHinarioPlugin final : public plugin::AiroPlugin
 {
 public:
     static inline const QString Id = QStringLiteral("br.com.meuhinario");
@@ -110,9 +110,9 @@ private:
     QPointer<HymnDraftPreview> m_draft;
     QPointer<HymnDraftStanzas> m_stanzas; // estrofes do rascunho, lidas pelo QML do diálogo
     QPointer<WindowPlacement> m_placement;
-    std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Take)
+    std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Airo)
     std::unique_ptr<HymnTitleSearch> m_search; // consulta Actions::Search, com o índice em memória
-    std::unique_ptr<HymnRundownCues> m_cues; // hinos da fila na Programação do Take
+    std::unique_ptr<HymnRundownCues> m_cues; // hinos da fila na Programação do Airo
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

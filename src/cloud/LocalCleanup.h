@@ -2,7 +2,7 @@
 
 #include <QDateTime>
 
-namespace take {
+namespace airo {
 
 class UploadQueue;
 
@@ -27,4 +27,4 @@ private:
     UploadQueue *m_queue = nullptr;
 };
 
-} // namespace take
+} // namespace airo

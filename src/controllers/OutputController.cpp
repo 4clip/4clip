@@ -5,7 +5,7 @@
 #include "StreamingController.h"
 #include "TrainingMode.h"
 
-namespace take {
+namespace airo {
 
 OutputController::OutputController(Engine *engine, StreamingController *streaming, RecordingController *recording,
                                    QObject *parent)
@@ -140,4 +140,4 @@ void OutputController::setTrainingMode(TrainingMode *training)
     m_training = training;
 }
 
-} // namespace take
+} // namespace airo

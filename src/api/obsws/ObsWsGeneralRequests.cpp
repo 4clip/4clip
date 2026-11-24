@@ -5,7 +5,7 @@
 #include <QJsonArray>
 #include <QSysInfo>
 
-namespace take {
+namespace airo {
 
 ObsWsGeneralRequests::ObsWsGeneralRequests(const ObsWsRequests *table, PerformanceStats *stats)
     : m_table(table)
@@ -38,7 +38,7 @@ ObsWsResult ObsWsGeneralRequests::version() const
         {QStringLiteral("supportedImageFormats"), QJsonArray()},
         {QStringLiteral("platform"), QSysInfo::productType()},
         {QStringLiteral("platformDescription"), QSysInfo::prettyProductName()},
-        {QStringLiteral("takeVersion"), QCoreApplication::applicationVersion()},
+        {QStringLiteral("airoVersion"), QCoreApplication::applicationVersion()},
     });
 }
 
@@ -56,4 +56,4 @@ ObsWsResult ObsWsGeneralRequests::stats(const ObsWsCall &call) const
     return ObsWsResult::success(data);
 }
 
-} // namespace take
+} // namespace airo

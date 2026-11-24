@@ -12,7 +12,7 @@
 
 #include <QCoreApplication>
 
-namespace take {
+namespace airo {
 
 // Liga os servidores que estavam ligados. Anúncio Bonjour só no macOS (nas outras plataformas,
 // a porta nula); snapshots pelas miniaturas da grade.
@@ -26,11 +26,11 @@ void AppController::createApi()
                                m_stats};
     parts.announcer = makeSystemServiceAnnouncer();
     parts.computerName = computerName();
-    parts.takeVersion = QCoreApplication::applicationVersion();
+    parts.airoVersion = QCoreApplication::applicationVersion();
     parts.thumbnails = m_thumbnails;
     m_api = new ApiController(std::move(parts), this);
     connect(this, &AppController::projectOpened, m_api, [this] { m_api->state()->projectOpened(m_projectName); });
     connect(this, &AppController::projectChanged, m_api, [this] { m_api->state()->setProject(m_projectName); });
 }
 
-} // namespace take
+} // namespace airo

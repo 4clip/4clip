@@ -18,7 +18,7 @@
 
 class QSettings;
 
-namespace take {
+namespace airo {
 
 class ApiClientModel;
 class ApiPairing;
@@ -66,17 +66,17 @@ class ApiController : public QObject
     Q_PROPERTY(QString httpAddress READ httpAddress NOTIFY addressChanged) // http://IP:porta/api/v1
 
     // Servidor obs-websocket 5 (apps feitos para o OBS): ws://IP:porta, a senha é um token.
-    Q_PROPERTY(take::ApiChannel *obsWebSocket READ obsWebSocket CONSTANT)
+    Q_PROPERTY(airo::ApiChannel *obsWebSocket READ obsWebSocket CONSTANT)
 
     // IP deste computador na rede local (primeiro IPv4 que não é loopback).
     Q_PROPERTY(QString address READ address NOTIFY addressChanged)
     // "stk_Q7vL••••••••"; vazio enquanto não há token. O token inteiro só por token().
     Q_PROPERTY(QString maskedToken READ maskedToken NOTIFY tokenChanged)
-    Q_PROPERTY(take::ApiClientModel *clients READ clients CONSTANT)
+    Q_PROPERTY(airo::ApiClientModel *clients READ clients CONSTANT)
     // Permissões por token: os tokens extras (tabela, criar, renomear, revogar).
-    Q_PROPERTY(take::ApiTokenRegistry *tokens READ tokens CONSTANT)
+    Q_PROPERTY(airo::ApiTokenRegistry *tokens READ tokens CONSTANT)
     // Parear app mobile: código de 6 dígitos.
-    Q_PROPERTY(take::ApiPairing *pairing READ pairing CONSTANT)
+    Q_PROPERTY(airo::ApiPairing *pairing READ pairing CONSTANT)
 
     Q_PROPERTY(int defaultWebSocketPort READ defaultWebSocketPort CONSTANT)
     Q_PROPERTY(int defaultHttpPort READ defaultHttpPort CONSTANT)
@@ -91,11 +91,11 @@ public:
         ApiTargets targets;
         AudioModel *audio = nullptr;       // opcional: entradas de áudio do obs-websocket
         PerformanceStats *stats = nullptr; // opcional: GetStats do obs-websocket
-        // Opcionais: anúncio mDNS (_take._tcp) com o WebSocket ligado, e o nome deste computador
+        // Opcionais: anúncio mDNS (_airo._tcp) com o WebSocket ligado, e o nome deste computador
         // (anúncio, QR do pareamento, hello e state). Sem anunciador, nada é anunciado.
         std::unique_ptr<ServiceAnnouncer> announcer = {};
         QString computerName = {};
-        QString takeVersion = {};
+        QString airoVersion = {};
         ThumbnailHost *thumbnails = nullptr; // opcional: sem ele, GET /api/v1/snapshot dá 404
     };
 
@@ -191,4 +191,4 @@ private:
     ApiChannel *m_obsWebSocketChannel = nullptr;
 };
 
-} // namespace take
+} // namespace airo

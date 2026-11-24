@@ -4,7 +4,7 @@
 #include <QSet>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -60,4 +60,4 @@ QVariantList MediaItem::toSettings(const QList<MediaItem> &items)
     return result;
 }
 
-} // namespace take
+} // namespace airo

@@ -6,7 +6,7 @@
 #include <chrono>
 #include <functional>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // Sincronização automática: chama tick a cada intervalo, enquanto existir. Não sabe o que é
 // sincronizar; quem cria passa AccountService::sync, que já ignora a chamada sem conta e com
@@ -25,4 +25,4 @@ private:
     std::function<void()> m_tick;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

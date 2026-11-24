@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 class PluginPackage;
 
@@ -26,4 +26,4 @@ private:
     QString m_root;
 };
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

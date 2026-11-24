@@ -6,7 +6,7 @@
 
 #include <QCoreApplication>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 namespace {
 
@@ -110,4 +110,4 @@ QList<PassageQueueModel::Row> PassageQueueModel::rowsOf(const BibleReading &read
     return rows;
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

@@ -4,11 +4,11 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 void QtWebhookScheduler::schedule(int delayMs, QObject *context, std::function<void()> task)
 {
     QTimer::singleShot(delayMs, context, std::move(task));
 }
 
-} // namespace take
+} // namespace airo

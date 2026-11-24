@@ -7,7 +7,7 @@
 #include <QCoreApplication>
 #include <QUuid>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -73,4 +73,4 @@ void InputSecrets::fill(QList<Input> &inputs) const
     }
 }
 
-} // namespace take
+} // namespace airo

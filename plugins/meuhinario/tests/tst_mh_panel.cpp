@@ -13,9 +13,9 @@
 #include <QTest>
 #include <QWebSocket>
 
-using namespace take;
-using namespace take::meuhinario;
-using take::plugincommon::test::FakeHost;
+using namespace airo;
+using namespace airo::meuhinario;
+using airo::plugincommon::test::FakeHost;
 
 namespace {
 

@@ -5,11 +5,11 @@
 #include <QCoreApplication>
 #include <QPointer>
 
-namespace take {
+namespace airo {
 
 class PerformanceStats;
 
-// Pedidos gerais: GetVersion, GetStats, GetStudioModeEnabled (o Take sempre tem preview e
+// Pedidos gerais: GetVersion, GetStats, GetStudioModeEnabled (o Airo sempre tem preview e
 // program: é "studio mode" o tempo todo) e Sleep (que só vale num lote: o ObsWsBatch o executa;
 // fora dele, 206 como no OBS).
 class ObsWsGeneralRequests
@@ -23,11 +23,11 @@ public:
 
 private:
     ObsWsResult version() const;
-    // Só o que o Take mede de verdade; campo que ele não tem fica de fora.
+    // Só o que o Airo mede de verdade; campo que ele não tem fica de fora.
     ObsWsResult stats(const ObsWsCall &call) const;
 
     const ObsWsRequests *m_table = nullptr;
     QPointer<PerformanceStats> m_stats;
 };
 
-} // namespace take
+} // namespace airo

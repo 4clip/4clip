@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 OpenUrlEventFilter::OpenUrlEventFilter(QObject *parent)
     : QObject(parent)
@@ -27,7 +27,7 @@ bool OpenUrlEventFilter::eventFilter(QObject *watched, QEvent *event)
     if (event->type() != QEvent::FileOpen)
         return false;
     const QUrl url = static_cast<QFileOpenEvent *>(event)->url();
-    if (url.scheme().compare(QLatin1String("take"), Qt::CaseInsensitive) != 0)
+    if (url.scheme().compare(QLatin1String("airo"), Qt::CaseInsensitive) != 0)
         return false; // arquivos abertos pelo Finder não são daqui
     deliver(url);
     return true;
@@ -43,4 +43,4 @@ void OpenUrlEventFilter::deliver(const QUrl &url)
         m_pending.append(url);
 }
 
-} // namespace take
+} // namespace airo

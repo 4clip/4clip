@@ -6,7 +6,7 @@
 #include <cstring>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -211,4 +211,4 @@ void NdiSendWorker::sendAudio(int slot)
     m_sender->sendAudio(audio);
 }
 
-} // namespace take
+} // namespace airo

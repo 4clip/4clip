@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 namespace TransitionButtonList {
 
 namespace {
@@ -86,4 +86,4 @@ TransitionButtons fromList(const QVariantList &list)
 }
 
 } // namespace TransitionButtonList
-} // namespace take
+} // namespace airo

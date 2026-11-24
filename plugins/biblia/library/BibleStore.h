@@ -11,7 +11,7 @@
 
 #include <optional>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Uma versão baixada neste computador.
 struct InstalledVersion
@@ -73,4 +73,4 @@ private:
     quint64 m_revision = 0;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

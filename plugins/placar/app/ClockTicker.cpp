@@ -1,6 +1,6 @@
 #include "ClockTicker.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 ClockTicker::ClockTicker(QObject *parent)
     : QObject(parent)
@@ -21,4 +21,4 @@ void ClockTicker::stop()
     m_timer.stop();
 }
 
-} // namespace take::placar
+} // namespace airo::placar

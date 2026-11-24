@@ -2,8 +2,8 @@
 
 #include <QTest>
 
-using namespace take;
-using namespace take::test;
+using namespace airo;
+using namespace airo::test;
 
 // O que o app mostra no topo: nome do preset aberto e do computador, e as portas, no hello e no
 // state (WebSocket e HTTP); o evento "project" só quando o nome do preset muda.

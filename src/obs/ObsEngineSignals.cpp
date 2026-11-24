@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -35,4 +35,4 @@ void ObsEngine::publishSignals()
     }
 }
 
-} // namespace take
+} // namespace airo

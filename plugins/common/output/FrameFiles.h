@@ -4,7 +4,7 @@
 #include <QImage>
 #include <QString>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 // Os quadros PNG dos inputs de um plugin numa pasta: cada imagem vai a um arquivo novo (a libobs
 // só relê a imagem quando o nome do arquivo muda) e o quadro anterior do mesmo input é apagado.
@@ -29,4 +29,4 @@ private:
     int m_counter = 0;
 };
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

@@ -9,11 +9,11 @@
 #include <optional>
 
 // O que o host confere nos eventos de plugin (Manifest::events, PluginHost::publishEvent).
-namespace take::PluginEventRules {
+namespace airo::PluginEventRules {
 
 inline constexpr int MaxNameLength = EventName::MaxLength;
 
-// Nome do próprio Take ("stream.started", "trigger.fired"…): nenhum plugin pode declarar.
+// Nome do próprio Airo ("stream.started", "trigger.fired"…): nenhum plugin pode declarar.
 // Vem de quem compõe o app (WebhookEvents::isReserved); vazio, nenhum é reservado.
 using ReservedName = std::function<bool(const QString &name)>;
 
@@ -27,4 +27,4 @@ QList<plugin::Event> validEvents(const QList<plugin::Event> &events, const Reser
 // `data` pronto para o webhook e a API; nullopt se algum valor não vira JSON.
 std::optional<QJsonObject> toJson(const QVariantMap &data);
 
-} // namespace take::PluginEventRules
+} // namespace airo::PluginEventRules

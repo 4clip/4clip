@@ -7,10 +7,10 @@
 
 #include <memory>
 
-namespace take {
+namespace airo {
 
 // Porta de entrada MIDI: lista os aparelhos conectados e entrega os bytes que eles mandam.
-// macOS: MacMidiInput (CoreMIDI); outras plataformas, testes e capturas (TAKE_NO_DEVICES):
+// macOS: MacMidiInput (CoreMIDI); outras plataformas, testes e capturas (AIRO_NO_DEVICES):
 // NullMidiInput ou um falso. Os sinais saem sempre na thread do objeto (a principal).
 class MidiInput : public QObject
 {
@@ -27,7 +27,7 @@ public:
 
 signals:
     void devicesChanged();
-    void eventReceived(const take::MidiEvent &event);
+    void eventReceived(const airo::MidiEvent &event);
 };
 
 // Não encontra nada: plataformas sem implementação, testes e capturas.
@@ -42,7 +42,7 @@ public:
     void rescan() override {}
 };
 
-// A do sistema: CoreMIDI no macOS; a nula nas outras plataformas ou com TAKE_NO_DEVICES.
+// A do sistema: CoreMIDI no macOS; a nula nas outras plataformas ou com AIRO_NO_DEVICES.
 std::unique_ptr<MidiInput> makeSystemMidiInput();
 
-} // namespace take
+} // namespace airo

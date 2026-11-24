@@ -6,7 +6,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Uma tela da leitura: um versículo (ou parte dele) ou, com "um versículo por tela" desligado,
 // alguns versículos inteiros juntos.
@@ -43,4 +43,4 @@ QStringList splitText(const QString &text, int budget);
 
 } // namespace BibleSlides
 
-} // namespace take::biblia
+} // namespace airo::biblia

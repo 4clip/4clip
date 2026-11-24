@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantList>
 
-namespace take {
+namespace airo {
 
 // As redes deste computador para o input Stream que escuta: os endereços para quem envia e as
 // opções de "Escutar em". As funções puras recebem os candidatos (testáveis); `current` lê o
@@ -40,4 +40,4 @@ QVariantList listenChoices(const QList<Candidate> &candidates, const QString &li
 QVariantList forListenHost(const QList<Candidate> &candidates, const QString &listenHost);
 
 } // namespace LocalNetworks
-} // namespace take
+} // namespace airo

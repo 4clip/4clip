@@ -1,6 +1,6 @@
 # Domínio do plugin Bíblia: lógica pura (pacote, passagens, referências, telas, leitura e busca).
-# Só QtCore; de plugins/common usa só a normalização da busca (takeplugin_render). Nada aqui
-# depende do Take nem da rede.
+# Só QtCore; de plugins/common usa só a normalização da busca (airoplugin_render). Nada aqui
+# depende do Airo nem da rede.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core)
 
 add_library(biblia_domain STATIC
@@ -20,12 +20,12 @@ add_library(biblia_domain STATIC
     VerseSearch.h VerseSearch.cpp
 )
 target_include_directories(biblia_domain PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(biblia_domain PUBLIC takeplugin_render Qt6::Core)
+target_link_libraries(biblia_domain PUBLIC airoplugin_render Qt6::Core)
 target_compile_features(biblia_domain PUBLIC cxx_std_20)
-if(COMMAND take_set_compiler_options)
-    take_set_compiler_options(biblia_domain)
+if(COMMAND airo_set_compiler_options)
+    airo_set_compiler_options(biblia_domain)
 endif()
 
-if(TAKE_BUILD_TESTS)
+if(AIRO_BUILD_TESTS)
     add_subdirectory(tests)
 endif()

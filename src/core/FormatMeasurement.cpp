@@ -1,6 +1,6 @@
 #include "FormatMeasurement.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -54,4 +54,4 @@ QString FormatMeasurement::formatName(const VideoFormat &format)
     return format.label();
 }
 
-} // namespace take
+} // namespace airo

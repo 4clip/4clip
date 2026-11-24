@@ -5,8 +5,8 @@
 #include <QQuickWindow>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Janela nativa de vídeo: o display do motor precisa sair antes da janela nativa sumir,
 // senão a thread gráfica da libobs desenha numa NSView liberada e o app cai.

@@ -3,7 +3,7 @@
 #include <cmath>
 #include <limits>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -53,4 +53,4 @@ double ProgramLoudness::displayValue(double lufs)
     return std::round(lufs * DisplaySteps) / DisplaySteps;
 }
 
-} // namespace take
+} // namespace airo

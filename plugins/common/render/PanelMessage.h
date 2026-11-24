@@ -7,7 +7,7 @@
 #include <QJsonObject>
 #include <QString>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 // A mensagem `state` do panel.html do Meu Hinário (o contrato da prévia web, do desktop e da
 // saída do vMix): o que a tela mostra agora. `session` e `revision` ficam com quem envia
@@ -21,4 +21,4 @@ QJsonObject state(const PresentationSetting &setting, const Slide &slide, const 
                   const QString &backgroundPath);
 
 } // namespace PanelMessage
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

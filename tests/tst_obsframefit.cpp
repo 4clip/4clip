@@ -7,9 +7,9 @@
 
 #include <memory>
 
-using namespace take;
+using namespace airo;
 
-// Enquadramento da fonte de vídeo com a libobs de verdade (só no build com TAKE_WITH_LIBOBS):
+// Enquadramento da fonte de vídeo com a libobs de verdade (só no build com AIRO_WITH_LIBOBS):
 // o item da fonte na cena conteúdo do input. A câmera não roda aqui; o Vídeo usa a mesma camada
 // (LayerFit::Frame). Sem a libobs iniciando nesta máquina, o teste é pulado.
 class TestObsFrameFit : public QObject
@@ -52,7 +52,7 @@ private slots:
             QSKIP(qPrintable(QStringLiteral("libobs não iniciou: %1").arg(error)));
         factory = std::make_unique<ObsSourceFactory>();
         scenes = std::make_unique<ObsInputScenes>();
-        scenes->add(videoInput(QStringLiteral(TAKE_TEST_FIXTURES "/azul-com-som.mp4")), *factory, format);
+        scenes->add(videoInput(QStringLiteral(AIRO_TEST_FIXTURES "/azul-com-som.mp4")), *factory, format);
         scenes->add(videoInput(QString()), *factory, format);
         QVERIFY(videoItem());
     }
@@ -120,7 +120,7 @@ private slots:
     // O modo vem das settings quando a fonte é refeita (update, troca de formato do projeto).
     void rebuiltSourceKeepsTheMode()
     {
-        Input input = videoInput(QStringLiteral(TAKE_TEST_FIXTURES "/azul-com-som.mp4"));
+        Input input = videoInput(QStringLiteral(AIRO_TEST_FIXTURES "/azul-com-som.mp4"));
         input.settings.insert(QStringLiteral("frameFit"), QStringLiteral("fill"));
         scenes->update(input, *factory, format);
         QCOMPARE(obs_sceneitem_get_bounds_type(videoItem()), OBS_BOUNDS_SCALE_OUTER);

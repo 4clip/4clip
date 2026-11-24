@@ -8,7 +8,7 @@
 
 class QSettings;
 
-namespace take {
+namespace airo {
 
 class SecretStore;
 
@@ -41,4 +41,4 @@ private:
     QHash<QString, QStringList> m_headerValues;
 };
 
-} // namespace take
+} // namespace airo

@@ -10,7 +10,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Gravação do program (Configurações › Gravação). Fica no preset.
 struct RecordingSettings
@@ -56,7 +56,7 @@ struct RecordingSettings
         bool isIso() const { return kind == Kind::Iso || kind == Kind::IsoAudio; }
     };
 
-    QString folder; // vazio: Filmes/Take
+    QString folder; // vazio: Filmes/Airo
     Container container = Container::Mp4;
     Quality quality = Quality::High;
     // Variáveis: {preset}, {data} (2026-11-16), {hora} (18-02-35).
@@ -84,7 +84,7 @@ struct RecordingSettings
     QString fileName(const QString &presetName, const QDateTime &when) const;
     QString fileName(const FileNaming &naming, const QDateTime &when) const;
     // Padrão com {preset}, {input} e {contador} já trocados e caracteres proibidos removidos;
-    // {data} e {hora} ficam para o motor nomear as partes. Nunca vazio ("Take").
+    // {data} e {hora} ficam para o motor nomear as partes. Nunca vazio ("Airo").
     QString patternFor(const QString &presetName) const;
     QString patternFor(const FileNaming &naming) const;
     // O padrão tem {contador} (o nome livre se acha pelo contador, não por " (2)").
@@ -113,4 +113,4 @@ struct RecordingSettings
     static RecordingSettings fromMap(const QVariantMap &map);
 };
 
-} // namespace take
+} // namespace airo

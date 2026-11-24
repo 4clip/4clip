@@ -9,9 +9,9 @@
 
 #include <memory>
 
-using namespace take;
+using namespace airo;
 
-// Quadro cru do conta-gotas com a libobs de verdade (build com TAKE_WITH_LIBOBS; .app com a
+// Quadro cru do conta-gotas com a libobs de verdade (build com AIRO_WITH_LIBOBS; .app com a
 // libobs dentro, como o tst_obssnapshot): uma imagem verde com o chroma ligado some do program,
 // mas o quadro cru continua verde, porque sai sem os filtros da aba Imagem. Sem a libobs
 // iniciando nesta máquina, pula.

@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Ponte entre o formulário do QML (um QVariantMap) e o Input do domínio.
 //
@@ -35,4 +35,4 @@ QString validateSource(const Input &input);
 QString defaultName(InputKind::Value kind, int sequence);
 
 } // namespace InputDraft
-} // namespace take
+} // namespace airo

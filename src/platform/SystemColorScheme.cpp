@@ -3,7 +3,7 @@
 #include <QGuiApplication>
 #include <QStyleHints>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -37,4 +37,4 @@ std::unique_ptr<SystemColorScheme> makeSystemColorScheme()
     return std::make_unique<StyleHintsColorScheme>();
 }
 
-} // namespace take
+} // namespace airo

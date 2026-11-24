@@ -4,9 +4,9 @@
 
 class QTcpServer;
 
-namespace take {
+namespace airo {
 
-// Resultado de abrir a porta de um servidor da API. Porta ocupada é comum (outro Take, o vMix,
+// Resultado de abrir a porta de um servidor da API. Porta ocupada é comum (outro Airo, o vMix,
 // outro programa) e aparece no status, sem derrubar o app.
 struct ListenOutcome
 {
@@ -35,4 +35,4 @@ public:
 // Ouve em todas as interfaces (a rede local da igreja). Porta 0: o sistema escolhe (testes).
 ListenOutcome listenOnAnyAddress(QTcpServer *server, int port);
 
-} // namespace take
+} // namespace airo

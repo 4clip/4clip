@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Confere as posições da fila do hinário que HymnQueueRemove e HymnQueueMove recebem (index,
 // from, to; 0 = o primeiro), para o erro dizer o motivo antes de pedir ao plugin.
@@ -31,4 +31,4 @@ private:
     std::optional<QJsonArray> m_queue;
 };
 
-} // namespace take
+} // namespace airo

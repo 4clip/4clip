@@ -4,7 +4,7 @@
 
 #include <QtEndian>
 
-namespace take {
+namespace airo {
 
 MacServiceAnnouncer::~MacServiceAnnouncer()
 {
@@ -68,4 +68,4 @@ void DNSSD_API MacServiceAnnouncer::registered(DNSServiceRef, DNSServiceFlags, D
     qCInfo(lcApi).noquote() << "Anunciado na rede como" << self->m_registeredName;
 }
 
-} // namespace take
+} // namespace airo

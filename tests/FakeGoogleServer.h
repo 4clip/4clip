@@ -17,7 +17,7 @@
 #include <algorithm>
 #include <memory>
 
-namespace take::test {
+namespace airo::test {
 
 // Google falso em 127.0.0.1 (porta livre): OAuth (consentimento simulado, troca do code com o
 // PKCE conferido, renovação, revogação) e o Drive (envio resumable com 308/Range, metadados com
@@ -368,4 +368,4 @@ private:
     QString m_redirect;
 };
 
-} // namespace take::test
+} // namespace airo::test

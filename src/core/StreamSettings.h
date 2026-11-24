@@ -5,7 +5,7 @@
 #include <QList>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Configuração de transmissão do preset: destinos e comportamento.
 struct StreamSettings
@@ -31,4 +31,4 @@ struct StreamSettings
     static StreamSettings fromMap(const QVariantMap &map);
 };
 
-} // namespace take
+} // namespace airo

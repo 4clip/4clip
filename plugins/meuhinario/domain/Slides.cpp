@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 namespace {
 
@@ -91,4 +91,4 @@ int Slides::clampIndex(int index, int count)
     return count > 0 ? std::clamp(index, 0, count - 1) : -1;
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

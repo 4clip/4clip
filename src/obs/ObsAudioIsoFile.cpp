@@ -4,7 +4,7 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 
 ObsAudioIsoFile::ObsAudioIsoFile(InputId input, int sampleRate, quint64 startNs)
     : m_input(input)
@@ -77,4 +77,4 @@ void ObsAudioIsoFile::logDropped()
     m_dropped = dropped;
 }
 
-} // namespace take
+} // namespace airo

@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -76,4 +76,4 @@ void ResumeFlow::setOffer(const ResumeOffer &offer)
         emit noticeChanged();
 }
 
-} // namespace take::placar
+} // namespace airo::placar

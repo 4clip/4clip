@@ -10,7 +10,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class OutputController;
@@ -106,4 +106,4 @@ private:
     int m_seconds = 0;
 };
 
-} // namespace take
+} // namespace airo

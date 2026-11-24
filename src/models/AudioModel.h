@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Canais do mixer: configuração (do projeto) + níveis medidos em tempo real (do motor).
 class AudioModel : public QAbstractListModel
@@ -76,4 +76,4 @@ private:
     QList<Strip> m_strips;
 };
 
-} // namespace take
+} // namespace airo

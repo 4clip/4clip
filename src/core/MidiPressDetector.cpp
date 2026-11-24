@@ -1,6 +1,6 @@
 #include "MidiPressDetector.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -44,4 +44,4 @@ std::optional<MidiMessage> MidiPressDetector::controlPress(MidiMessage message, 
     return message;
 }
 
-} // namespace take
+} // namespace airo

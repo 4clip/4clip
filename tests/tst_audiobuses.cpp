@@ -13,8 +13,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Buses A–E: domínio (letras, volume do vMix, rotas de saída, preset antigo), roteamento dos
 // canais chegando ao motor só com buses ativos, saídas físicas e fones (some e volta) e a taxa
@@ -155,7 +155,7 @@ private slots:
     void oldPresetKeepsMasterAndMarkedBuses()
     {
         const QJsonObject old{
-            {QStringLiteral("take"), 1},
+            {QStringLiteral("airo"), 1},
             {QStringLiteral("name"), QStringLiteral("Antigo")},
             {QStringLiteral("audio"),
              QJsonArray{QJsonObject{{QStringLiteral("name"), QStringLiteral("Mic")}, {QStringLiteral("busA"), false}},
@@ -489,7 +489,7 @@ private slots:
     void sampleRateIsSavedPerComputer()
     {
         QTemporaryDir dir;
-        QSettings ini(dir.filePath(QStringLiteral("take.ini")), QSettings::IniFormat);
+        QSettings ini(dir.filePath(QStringLiteral("airo.ini")), QSettings::IniFormat);
         QCOMPARE(SampleRateController::saved(ini), DefaultAudioSampleRate);
 
         SampleRateController rate(&ini, DefaultAudioSampleRate);
@@ -498,7 +498,7 @@ private slots:
         rate.choose(44100);
         QCOMPARE(rate.chosen(), 44100);
         QVERIFY(rate.restartNeeded()); // o motor continua a 48 kHz até reabrir
-        rate.choose(32000);            // o Take não oferece
+        rate.choose(32000);            // o Airo não oferece
         rate.choose(44100);            // a mesma
         QCOMPARE(changed.count(), 1);
         QCOMPARE(SampleRateController::saved(ini), 44100);

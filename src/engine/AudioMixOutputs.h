@@ -10,7 +10,7 @@
 #include <memory>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 class AudioRing;
 
@@ -96,4 +96,4 @@ private:
     std::vector<std::unique_ptr<Output>> m_outputs;
 };
 
-} // namespace take
+} // namespace airo

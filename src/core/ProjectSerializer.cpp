@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 namespace ProjectSerializer {
 
 namespace {
@@ -32,7 +32,7 @@ std::optional<InputKind::Value> kindFromName(const QString &name)
 }
 
 // A cor vai no mesmo objeto (colorSpace, colorRange); preset antigo sem ela fica com Rec. 709
-// limitada, o que o Take sempre usou.
+// limitada, o que o Airo sempre usou.
 QJsonObject formatToJson(const VideoFormat &format)
 {
     QJsonObject json{{QStringLiteral("width"), format.width},
@@ -196,7 +196,7 @@ void readInputs(const QJsonArray &array, Project *project, QStringList *warnings
         if (const auto input = inputFromJson(json)) {
             project->inputs.append(*input);
         } else if (warnings) {
-            warnings->append(Text::tr("O input \"%1\" é de um tipo que este Take não conhece e ficou de fora.")
+            warnings->append(Text::tr("O input \"%1\" é de um tipo que este Airo não conhece e ficou de fora.")
                                  .arg(json.value(QStringLiteral("name")).toString()));
         }
     }
@@ -244,7 +244,7 @@ QByteArray toJson(const Project &project)
         inputs.append(inputToJson(input));
 
     QJsonObject root{
-        {QStringLiteral("take"), CurrentVersion},
+        {QStringLiteral("airo"), CurrentVersion},
         {QStringLiteral("name"), project.name},
         {QStringLiteral("description"), project.description},
         {QStringLiteral("format"), formatToJson(project.format)},
@@ -272,12 +272,12 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     QJsonParseError parse;
     const QJsonDocument document = QJsonDocument::fromJson(json, &parse);
     const QJsonObject root = document.object();
-    if (parse.error != QJsonParseError::NoError || !root.contains(QStringLiteral("take"))) {
-        *error = Text::tr("Este arquivo não é um preset do Take.");
+    if (parse.error != QJsonParseError::NoError || !root.contains(QStringLiteral("airo"))) {
+        *error = Text::tr("Este arquivo não é um preset do Airo.");
         return false;
     }
-    if (root.value(QStringLiteral("take")).toInt() > CurrentVersion) {
-        *error = Text::tr("Este preset foi salvo numa versão mais nova do Take. Atualize o Take para abri-lo.");
+    if (root.value(QStringLiteral("airo")).toInt() > CurrentVersion) {
+        *error = Text::tr("Este preset foi salvo numa versão mais nova do Airo. Atualize o Airo para abri-lo.");
         return false;
     }
 
@@ -309,4 +309,4 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
 }
 
 } // namespace ProjectSerializer
-} // namespace take
+} // namespace airo

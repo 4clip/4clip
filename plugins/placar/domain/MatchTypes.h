@@ -6,7 +6,7 @@
 #include <array>
 #include <optional>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Os dois lados do jogo. Casa fica à esquerda na barra, no cartão e na janela.
 enum class Side { Home, Away };
@@ -52,4 +52,4 @@ struct SetScore
 
 using Teams = std::array<Team, SideCount>;
 
-} // namespace take::placar
+} // namespace airo::placar

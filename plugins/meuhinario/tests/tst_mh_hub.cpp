@@ -11,9 +11,9 @@
 #include <QImage>
 #include <QTest>
 
-using namespace take;
-using namespace take::meuhinario;
-using take::plugincommon::test::FakeHost;
+using namespace airo;
+using namespace airo::meuhinario;
+using airo::plugincommon::test::FakeHost;
 
 namespace {
 
@@ -228,7 +228,7 @@ private slots:
         m_hub->runAction(Actions::Next, 1);
         const QList<plugin::InputRef> saved = m_host->refs;
 
-        init(); // outro Take abrindo o mesmo preset
+        init(); // outro Airo abrindo o mesmo preset
         m_host->refs = saved;
         m_hub->syncInputs();
         QCOMPARE(m_hub->current().value(QStringLiteral("id")).toInt(), 42);
@@ -342,7 +342,7 @@ private slots:
         m_hub->runAction(Actions::Next, 1);
         const QList<plugin::InputRef> saved = m_host->refs;
 
-        init(); // outro Take abrindo o mesmo preset
+        init(); // outro Airo abrindo o mesmo preset
         m_host->refs = saved;
         m_hub->syncInputs();
         m_host->addInput(2, stateWith(2)); // um input novo também não é troca

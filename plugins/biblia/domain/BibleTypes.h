@@ -5,10 +5,10 @@
 
 // Tipos de valor da Bíblia, no formato do pacote do Meu Hinário (GET /api/v1/bible/versions e
 // .../package). Sem QObject e sem rede: usados pelo domínio, pela biblioteca e pelos testes.
-namespace take::biblia {
+namespace airo::biblia {
 
 // Uma versão da Bíblia como aparece na lista do servidor. Licença e atribuição ficam de fora de
-// propósito (pedido do usuário: não aparecem no Take).
+// propósito (pedido do usuário: não aparecem no Airo).
 struct VersionInfo
 {
     QString id; // "porbrbsl": só [a-z0-9-]
@@ -51,4 +51,4 @@ struct Book
     bool operator==(const Book &) const = default;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -228,4 +228,4 @@ void AudioSettingsController::sendOutputs()
         m_engine->setAudioOutputs(routes);
 }
 
-} // namespace take
+} // namespace airo

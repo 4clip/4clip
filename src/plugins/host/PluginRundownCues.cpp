@@ -3,7 +3,7 @@
 #include "Logging.h"
 #include "PluginRegistry.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -55,4 +55,4 @@ bool PluginRundownCues::run(InputId input, const RundownCue &cue)
     return ran;
 }
 
-} // namespace take
+} // namespace airo

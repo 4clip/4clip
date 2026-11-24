@@ -1,8 +1,8 @@
 #!/bin/sh
 # Copia a fonte de navegador do OBS (obs-browser + Chromium Embedded Framework) para um .app.
-# O que ele põe no .app é tirado por take_remove_obs_browser (cmake/Libobs.cmake).
+# O que ele põe no .app é tirado por airo_remove_obs_browser (cmake/Libobs.cmake).
 #   $1  OBS.app de origem       $2  Contents/ do .app de destino
-#   $3  nome do executável      $4  identificador base (app.take.studio)
+#   $3  nome do executável      $4  identificador base (io.airo.studio)
 #   $5  pasta dos carimbos, fora do .app (arquivo solto em Contents/Frameworks atrapalharia a
 #       assinatura do pacote para distribuição)
 #
@@ -25,7 +25,7 @@ mkdir -p "$to_frameworks" "$contents/PlugIns" "$stamps"
 # O passo roda a cada link: o CEF (uns 260 MB) só é copiado e reassinado quando o do OBS.app
 # muda (carimbo), quando falta ou quando a cópia foi mexida. A assinatura ad-hoc reescreve o
 # binário e cria o _CodeSignature, então comparar com o rsync a cada link recopiaria tudo. Das
-# traduções do Chromium (uns 50 MB, mais de 50 idiomas) ficam só as dos idiomas do Take (pt-BR,
+# traduções do Chromium (uns 50 MB, mais de 50 idiomas) ficam só as dos idiomas do Airo (pt-BR,
 # en, es): o CEF usa a da libobs ("pt-BR") e cai para o inglês. Mexer nos recursos quebra o selo
 # da assinatura do OBS, por isso a reassinatura.
 cef_name="Chromium Embedded Framework"
@@ -68,7 +68,7 @@ copy_helper() {
     plutil -replace CFBundleDisplayName -string "$name" "$plist"
     plutil -replace CFBundleIdentifier -string "$identifier.helper$id_suffix" "$plist"
 
-    entitlements=$(mktemp -t take-helper)
+    entitlements=$(mktemp -t airo-helper)
     codesign -d --entitlements - --xml "$source" > "$entitlements" 2>/dev/null
     codesign --force --deep --sign - --entitlements "$entitlements" "$target" 2>/dev/null
     rm -f "$entitlements"

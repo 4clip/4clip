@@ -10,7 +10,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Busca por palavra ("Por palavra" do mockup AddBible) na versão escolhida, sem internet
 // (VerseSearch do pacote em memória). Espera DelayMs depois da última tecla antes de buscar;
@@ -23,7 +23,7 @@ class VerseFinder : public QObject
     Q_PROPERTY(QObject *library READ library WRITE setLibrary NOTIFY libraryChanged)
     Q_PROPERTY(QString versionId READ versionId WRITE setVersionId NOTIFY versionIdChanged)
     Q_PROPERTY(QString query READ query WRITE setQuery NOTIFY queryChanged)
-    Q_PROPERTY(take::biblia::VerseSearchModel *results READ results CONSTANT)
+    Q_PROPERTY(airo::biblia::VerseSearchModel *results READ results CONSTANT)
     Q_PROPERTY(int count READ count NOTIFY resultsChanged)
     Q_PROPERTY(bool hasMore READ hasMore NOTIFY resultsChanged)
 
@@ -63,4 +63,4 @@ private:
     bool m_hasMore = false;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

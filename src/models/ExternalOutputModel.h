@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Uma linha da tabela de saídas, já resolvida pelo ExternalOutputController.
 struct ExternalOutputRow
@@ -92,4 +92,4 @@ private:
     QList<ExternalOutputRow> m_rows;
 };
 
-} // namespace take
+} // namespace airo

@@ -8,11 +8,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Fontes NDI da aba NDI do "Adicionar input": procurar só com a tela aberta, uma vez só; sem
-// runtime, nada; a lista muda por diferença (sem reset) e marca a saída deste Take.
+// runtime, nada; a lista muda por diferença (sem reset) e marca a saída deste Airo.
 class TestNdiDiscoveryController : public QObject
 {
     Q_OBJECT
@@ -212,15 +212,15 @@ private slots:
     void rolesSplitMachineAndSourceAndMarkOwnOutput()
     {
         discovery->watch();
-        emit engine->ndiSourcesChanged({source(QStringLiteral("estudio (Take 3)")),
-                                        source(QStringLiteral("SALA-2 (Take 1)")),
+        emit engine->ndiSourcesChanged({source(QStringLiteral("estudio (Airo 3)")),
+                                        source(QStringLiteral("SALA-2 (Airo 1)")),
                                         source(QStringLiteral("ESTUDIO (Letras)"))});
 
         const auto role = [this](int row, int dataRole) { return model()->data(model()->index(row), dataRole); };
         QCOMPARE(role(0, NdiSourceModel::MachineRole).toString(), QStringLiteral("estudio"));
-        QCOMPARE(role(0, NdiSourceModel::SourceNameRole).toString(), QStringLiteral("Take 3"));
-        QVERIFY(role(0, NdiSourceModel::OwnOutputRole).toBool());  // saída deste Take
-        QVERIFY(!role(1, NdiSourceModel::OwnOutputRole).toBool()); // Take de outro computador
+        QCOMPARE(role(0, NdiSourceModel::SourceNameRole).toString(), QStringLiteral("Airo 3"));
+        QVERIFY(role(0, NdiSourceModel::OwnOutputRole).toBool());  // saída deste Airo
+        QVERIFY(!role(1, NdiSourceModel::OwnOutputRole).toBool()); // Airo de outro computador
         QVERIFY(!role(2, NdiSourceModel::OwnOutputRole).toBool()); // outro programa aqui
     }
 
@@ -244,15 +244,15 @@ private slots:
         QCOMPARE(NdiSourceName::source(name), source);
     }
 
-    void takeOutputNeedsThisMachineAndTheTakeSender()
+    void airoOutputNeedsThisMachineAndTheAiroSender()
     {
-        QVERIFY(NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 12)"), Here()));
+        QVERIFY(NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO (Airo 12)"), Here()));
         // Como o NDI 6 do macOS anuncia (conferido com o NDI Tools 6.4).
-        QVERIFY(NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO.LOCAL (Take 4)"), Here()));
-        QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO2.LOCAL (Take 4)"), Here()));
-        QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take)"), Here()));
-        QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 1 extra)"), Here()));
-        QVERIFY(!NdiSourceName::isTakeOutput(QStringLiteral("ESTUDIO (Take 1)"), QString()));
+        QVERIFY(NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO.LOCAL (Airo 4)"), Here()));
+        QVERIFY(!NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO2.LOCAL (Airo 4)"), Here()));
+        QVERIFY(!NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO (Airo)"), Here()));
+        QVERIFY(!NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO (Airo 1 extra)"), Here()));
+        QVERIFY(!NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO (Airo 1)"), QString()));
     }
 
     void destroyingWhileActiveTurnsDiscoveryOff()
@@ -263,7 +263,7 @@ private slots:
         QCOMPARE(engine->ndiDiscoveryCalls, (QList<bool>{true, false}));
     }
 
-    // O simulado sem o NDI (capturas com TAKE_SIMULATED_NDI) não oferece a saída nem procura.
+    // O simulado sem o NDI (capturas com AIRO_SIMULATED_NDI) não oferece a saída nem procura.
     void simulatedEngineWithoutNdiNeitherSendsNorSearches()
     {
         SimulatedEngine simulated;

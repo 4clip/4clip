@@ -21,8 +21,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Funções da API (estilo vMix), referência a inputs, state() e eventos, sem rede.
 // Projeto de demonstração: program = input 1, preview = input 4.

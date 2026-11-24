@@ -1,6 +1,6 @@
 #include "DriveUploadState.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -27,4 +27,4 @@ DriveUploadState DriveUploadState::fromJson(const QJsonObject &json)
     return state;
 }
 
-} // namespace take
+} // namespace airo

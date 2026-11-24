@@ -3,7 +3,7 @@
 #include "ApiInputs.h"
 #include "InputModel.h"
 
-namespace take::WebhookPayloads {
+namespace airo::WebhookPayloads {
 
 namespace {
 
@@ -38,4 +38,4 @@ QJsonObject fromApiInput(const QJsonObject &apiInput)
     return result;
 }
 
-} // namespace take::WebhookPayloads
+} // namespace airo::WebhookPayloads

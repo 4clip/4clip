@@ -21,8 +21,8 @@
 
 #include <memory>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Eventos de webhook a partir das mudanças reais do switcher, das saídas, dos presets e do
 // desempenho (FakeEngine). Projeto de demonstração: program = 1, preview = 4, overlay 2 = 9.
@@ -246,7 +246,7 @@ private slots:
 
     void openingAPresetIsOnlyPresetLoaded()
     {
-        const QString path = dir.filePath(QStringLiteral("evento.take"));
+        const QString path = dir.filePath(QStringLiteral("evento.airo"));
         Project other = current;
         other.program = 2;
         other.inputs.removeLast();

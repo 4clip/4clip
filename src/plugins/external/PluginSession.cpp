@@ -11,7 +11,7 @@
 #include <QLocalSocket>
 #include <QRemoteObjectHost>
 
-namespace take {
+namespace airo {
 
 PluginSession::PluginSession(const ExternalPluginSpec &spec, plugin::PluginHost *host, Timing timing,
                              QObject *parent)
@@ -126,4 +126,4 @@ void PluginSession::finish(End end)
     emit ended(end);
 }
 
-} // namespace take
+} // namespace airo

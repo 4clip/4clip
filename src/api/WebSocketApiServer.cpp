@@ -12,12 +12,12 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 WebSocketApiServer::WebSocketApiServer(Parts parts, QObject *parent)
     : QObject(parent)
     , m_parts(parts)
-    , m_server(QStringLiteral("Take"), QWebSocketServer::NonSecureMode)
+    , m_server(QStringLiteral("Airo"), QWebSocketServer::NonSecureMode)
     , m_ids(parts.ids ? parts.ids : &m_ownIds)
 {
     Q_ASSERT(parts.protocol && parts.state && parts.tokens);
@@ -118,7 +118,7 @@ void WebSocketApiServer::acceptWebSocket()
 void WebSocketApiServer::track(QWebSocket *socket)
 {
     const int id = m_ids->next();
-    m_connections.insert(id, {socket, {id, {}, ApiSocketTools::peerAddress(socket), {}, {}, {}, ApiClientInfo::TakeProtocol}});
+    m_connections.insert(id, {socket, {id, {}, ApiSocketTools::peerAddress(socket), {}, {}, {}, ApiClientInfo::AiroProtocol}});
     connect(socket, &QWebSocket::textMessageReceived, this, [this, id](const QString &text) { receive(id, text); });
     connect(socket, &QWebSocket::binaryMessageReceived, this, [this, socket] {
         send(socket, ApiProtocol::error({}, QStringLiteral("binary_not_supported"),
@@ -226,13 +226,13 @@ QJsonObject WebSocketApiServer::pairingError(const QJsonValue &id, ApiPairing::O
 {
     switch (outcome) {
     case ApiPairing::Outcome::Expired:
-        return ApiProtocol::error(id, QStringLiteral("code_expired"), tr("O código de pareamento venceu. Gere outro no Take."));
+        return ApiProtocol::error(id, QStringLiteral("code_expired"), tr("O código de pareamento venceu. Gere outro no Airo."));
     case ApiPairing::Outcome::TooManyAttempts:
         return ApiProtocol::error(id, QStringLiteral("too_many_attempts"),
                                   tr("Tentativas de pareamento demais. Espere um minuto."));
     case ApiPairing::Outcome::Failed:
         return ApiProtocol::error(id, QStringLiteral("pairing_failed"),
-                                  tr("O Take não conseguiu guardar o token no cofre do sistema."));
+                                  tr("O Airo não conseguiu guardar o token no cofre do sistema."));
     case ApiPairing::Outcome::Paired:
     case ApiPairing::Outcome::InvalidCode: break;
     }
@@ -317,4 +317,4 @@ void WebSocketApiServer::closeConnection(int id, int code, const QString &reason
         emit clientDisconnected(id);
 }
 
-} // namespace take
+} // namespace airo

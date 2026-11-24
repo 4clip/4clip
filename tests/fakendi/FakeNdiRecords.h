@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-namespace take::test {
+namespace airo::test {
 
 struct FakeNdiVideo
 {
@@ -58,4 +58,4 @@ struct FakeNdiReceive
     bool tallyPreview = false;
 };
 
-} // namespace take::test
+} // namespace airo::test

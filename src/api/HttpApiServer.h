@@ -16,7 +16,7 @@ class QHttpServerRequest;
 class QHttpServerResponse;
 class QTcpServer;
 
-namespace take {
+namespace airo {
 
 class ApiSnapshots;
 class ApiState;
@@ -74,4 +74,4 @@ private:
     QPointer<QTcpServer> m_tcp;
 };
 
-} // namespace take
+} // namespace airo

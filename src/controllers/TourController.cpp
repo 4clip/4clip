@@ -6,7 +6,7 @@
 #include "TourRehearsal.h"
 #include "TrainingSession.h"
 
-namespace take {
+namespace airo {
 
 TourController::TourController(Parts parts, QObject *parent)
     : QObject(parent)
@@ -222,4 +222,4 @@ void TourController::updateCanDoForMe()
     emit canDoForMeChanged();
 }
 
-} // namespace take
+} // namespace airo

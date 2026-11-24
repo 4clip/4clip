@@ -8,7 +8,7 @@
 #include <util/platform.h>
 
 
-namespace take {
+namespace airo {
 
 // Medidas do teste de desempenho na libobs, para um formato de cada vez:
 //   - GPU: tempo de GPU da cena de teste por quadro (ObsGpuProfiler: consultas de tempo da GPU
@@ -75,4 +75,4 @@ private:
     Average m_tickMs;
 };
 
-} // namespace take
+} // namespace airo

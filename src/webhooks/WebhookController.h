@@ -18,7 +18,7 @@
 
 class QSettings;
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class SecretStore;
@@ -47,16 +47,16 @@ class WebhookController : public QObject, public WebhookTriggers
     Q_MOC_INCLUDE("WebhookModel.h")
     Q_MOC_INCLUDE("WebhookDeliveryModel.h")
 
-    Q_PROPERTY(take::WebhookModel *hooks READ hooks CONSTANT)
+    Q_PROPERTY(airo::WebhookModel *hooks READ hooks CONSTANT)
     // Entregas recentes do webhook escolhido.
-    Q_PROPERTY(take::WebhookDeliveryModel *deliveries READ deliveries CONSTANT)
+    Q_PROPERTY(airo::WebhookDeliveryModel *deliveries READ deliveries CONSTANT)
     Q_PROPERTY(QString selectedId READ selectedId WRITE setSelectedId NOTIFY selectedIdChanged)
     // O escolhido sem segredos: {id, name, method, url, events, retries, backoff, timeoutSeconds,
     // autoPause, active, autoPaused, headers [{name}]}; vazio se nenhum.
     Q_PROPERTY(QVariantMap selected READ selected NOTIFY selectedChanged)
     // Grupos de eventos traduzidos, com os dos plugins ativos (WebhookCatalog::groups).
     Q_PROPERTY(QVariantList catalog READ catalog NOTIFY catalogChanged)
-    // Eventos que podem sair agora (do Take e dos plugins ativos). A lista marca os outros.
+    // Eventos que podem sair agora (do Airo e dos plugins ativos). A lista marca os outros.
     Q_PROPERTY(QStringList availableEvents READ availableEvents NOTIFY catalogChanged)
     Q_PROPERTY(int maxDeliveries READ maxDeliveries CONSTANT)
     Q_PROPERTY(int retentionDays READ retentionDays CONSTANT)
@@ -78,7 +78,7 @@ public:
         WebhookScheduler *scheduler = nullptr;
         QString historyFile; // vazio = histórico só na memória
         std::function<QString()> projectName;
-        QString takeVersion;
+        QString airoVersion;
     };
 
     explicit WebhookController(Parts parts, QObject *parent = nullptr);
@@ -131,7 +131,7 @@ public:
     void publish(const QString &event, const QJsonObject &data);
     // Eventos declarados pelos plugins ativos (o catálogo muda junto).
     void setExternalEvents(const QList<ExternalWebhookEvent> &events);
-    // Evento publicado por um plugin: só sai se estiver entre os declarados (nunca um do Take).
+    // Evento publicado por um plugin: só sai se estiver entre os declarados (nunca um do Airo).
     void publishExternal(const QString &event, const QJsonObject &data);
     bool isExternalEvent(const QString &event) const { return m_catalog.isExternal(event); }
     // O idioma mudou: catálogo e horários são texto traduzido.
@@ -170,7 +170,7 @@ private:
     QPointer<TrainingMode> m_training;
     WebhookScheduler *m_scheduler = nullptr;
     std::function<QString()> m_projectName;
-    QString m_takeVersion;
+    QString m_airoVersion;
     WebhookModel *m_hooks = nullptr;
     WebhookDeliveryLog *m_log = nullptr;
     WebhookSender *m_sender = nullptr;
@@ -180,4 +180,4 @@ private:
     QString m_selectedId;
 };
 
-} // namespace take
+} // namespace airo

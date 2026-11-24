@@ -4,7 +4,7 @@
 
 #include <QHash>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // Os dados dos hinos (número, título, hinário) para montar a fila do state da API sem reler o
 // disco a cada tela: o LibraryStore lê todos os pacotes offline a cada pedido, e o state é
@@ -26,4 +26,4 @@ private:
     bool m_loaded = false;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

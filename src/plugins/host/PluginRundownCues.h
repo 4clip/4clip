@@ -4,13 +4,13 @@
 
 #include <QPointer>
 
-namespace take {
+namespace airo {
 
 class PluginRegistry;
 
 // Pedidos de plugin na Programação (hinos da fila do Meu Hinário), pelo registro de plugins:
 // a consulta InputType::rundownCuesQuery do plugin dono do input dá as ofertas e a ação de
-// cada oferta roda com TakePlugin::runActionWith antes de o item ir ao ar. Oferta sem chave,
+// cada oferta roda com AiroPlugin::runActionWith antes de o item ir ao ar. Oferta sem chave,
 // sem rótulo ou com ação que nenhum plugin ativo registrou fica de fora.
 class PluginRundownCues final : public RundownCues
 {
@@ -24,4 +24,4 @@ private:
     QPointer<PluginRegistry> m_registry;
 };
 
-} // namespace take
+} // namespace airo

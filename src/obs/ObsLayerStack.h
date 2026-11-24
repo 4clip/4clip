@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 namespace ObsLayerStack {
 
 // Cena de outro input (sem transferir posse), ou nullptr se ele não existe.
@@ -19,4 +19,4 @@ void apply(obs_scene_t *outer, obs_sceneitem_t *content, const QList<InputLayer>
            const SceneLookup &lookup, const VideoFormat &format);
 
 } // namespace ObsLayerStack
-} // namespace take
+} // namespace airo

@@ -3,8 +3,8 @@
 
 #include <QTest>
 
-using namespace take::biblia;
-using take::plugincommon::FakeTransport;
+using namespace airo::biblia;
+using airo::plugincommon::FakeTransport;
 using samples::Capture;
 
 namespace {

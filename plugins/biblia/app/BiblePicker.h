@@ -14,7 +14,7 @@
 
 #include <memory>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Seleção de uma passagem (versão, livro, capítulo, faixa e o versículo atual), como o bloco
 // "Versão / Livro / Capítulo / Do vers. / Até o" do mockup AddBible. Cada formulário, aba ou
@@ -36,8 +36,8 @@ class BiblePicker : public QObject
     Q_PROPERTY(int start READ start WRITE setStart NOTIFY changed)
     Q_PROPERTY(int end READ end WRITE setEnd NOTIFY changed)
     Q_PROPERTY(int current READ current WRITE setCurrent NOTIFY changed)
-    Q_PROPERTY(take::biblia::BookListModel *books READ books CONSTANT)
-    Q_PROPERTY(take::biblia::VerseListModel *verses READ verses CONSTANT)
+    Q_PROPERTY(airo::biblia::BookListModel *books READ books CONSTANT)
+    Q_PROPERTY(airo::biblia::VerseListModel *verses READ verses CONSTANT)
     Q_PROPERTY(QVariantList chapters READ chapters NOTIFY changed) // números dos capítulos do livro
     Q_PROPERTY(int chapterCount READ chapterCount NOTIFY changed)
     Q_PROPERTY(int verseCount READ verseCount NOTIFY changed) // registros com texto no capítulo
@@ -132,4 +132,4 @@ private:
     Snapshot m_notified;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

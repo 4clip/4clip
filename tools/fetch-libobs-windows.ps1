@@ -1,4 +1,4 @@
-# Baixa o necessário para compilar o Take com a libobs no Windows x64 (TAKE_WITH_LIBOBS=ON), no
+# Baixa o necessário para compilar o Airo com a libobs no Windows x64 (AIRO_WITH_LIBOBS=ON), no
 # mesmo padrão do tools/fetch-libobs.sh do macOS:
 #   external/obs-windows/          binários oficiais do OBS Studio (bin/64bit, obs-plugins, data)
 #   external/obs-windows/lib/obs.lib  import library gerada do obs.dll (dumpbin + lib)
@@ -38,7 +38,7 @@ if ($DllVersion -and -not $DllVersion.StartsWith($Version)) {
     throw "obs.dll é $DllVersion, cabeçalhos são $Version. Use a mesma versão."
 }
 # Lida por cmake/make-third-party-notices.sh (versão do OBS nos avisos de terceiros).
-Set-Content -NoNewline -Encoding ascii (Join-Path $ObsDir 'take-obs-version.txt') $Version
+Set-Content -NoNewline -Encoding ascii (Join-Path $ObsDir 'airo-obs-version.txt') $Version
 
 $Headers = Join-Path $External 'obs-studio-src'
 if (-not (Test-Path (Join-Path $Headers 'libobs/obs.h'))) {

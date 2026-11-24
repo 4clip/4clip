@@ -9,13 +9,13 @@
 #include <memory>
 #include <thread>
 
-namespace take {
+namespace airo {
 
-// O que roda dentro de uma fonte `take_ndi_source` (ObsNdiSource): um NdiReceiver e a thread que
+// O que roda dentro de uma fonte `airo_ndi_source` (ObsNdiSource): um NdiReceiver e a thread que
 // chama capture() e entrega cada quadro à libobs (vídeo assíncrono e som). Vídeo UYVY (709 a
 // partir de 720 linhas, 601 abaixo, faixa limitada) ou BGRA/BGRX (faixa cheia); som planar em
 // float, mono ou estéreo (com mais canais, só os dois primeiros), só com "Receber o áudio da
-// fonte". Os quadros levam a hora da chegada (a fonte é sem buffer, como as câmeras do Take).
+// fonte". Os quadros levam a hora da chegada (a fonte é sem buffer, como as câmeras do Airo).
 //
 // Fonte que para de mandar vídeo (câmera desligada, rede caiu) não fica congelada no último
 // quadro: depois de StaleVideoMs sem vídeo, a imagem é limpa e aparece o fundo preto do input
@@ -63,4 +63,4 @@ private:
     std::thread m_thread; // por último: começa com o resto pronto
 };
 
-} // namespace take
+} // namespace airo

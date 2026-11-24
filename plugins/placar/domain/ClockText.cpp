@@ -2,7 +2,7 @@
 
 #include <QRegularExpression>
 
-namespace take::placar::ClockText {
+namespace airo::placar::ClockText {
 
 namespace {
 
@@ -41,4 +41,4 @@ std::optional<qint64> parse(const QString &text)
     return (*first * SecondsPerMinute + *seconds) * SecondMs;
 }
 
-} // namespace take::placar::ClockText
+} // namespace airo::placar::ClockText

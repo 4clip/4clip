@@ -5,7 +5,7 @@
 
 #include <QVariantMap>
 
-namespace take::OutputSourceChoices {
+namespace airo::OutputSourceChoices {
 
 namespace {
 
@@ -37,4 +37,4 @@ bool affectsChoices(const QList<int> &roles)
     return roles.isEmpty() || roles.contains(InputModel::NameRole) || roles.contains(InputModel::NumberRole);
 }
 
-} // namespace take::OutputSourceChoices
+} // namespace airo::OutputSourceChoices

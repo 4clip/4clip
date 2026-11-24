@@ -8,10 +8,10 @@
 
 class QWindow;
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // Posição e tamanho da janela Hinário neste computador, em <storagePath>/window.json (nunca no
-// preset). A janela abre na tela da janela principal do Take: o retângulo salvo só volta se o
+// preset). A janela abre na tela da janela principal do Airo: o retângulo salvo só volta se o
 // centro dele cai nessa tela e se respeita o tamanho mínimo; senão, a janela abre centrada nela.
 // Assim um monitor que virou a saída do telão (ou foi desligado) nunca recebe a janela.
 class WindowPlacement : public QObject
@@ -39,4 +39,4 @@ private:
     JsonFile m_file;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

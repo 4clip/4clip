@@ -5,7 +5,7 @@
 
 #include <QRegularExpression>
 
-namespace take::biblia::ReferenceParser {
+namespace airo::biblia::ReferenceParser {
 
 namespace {
 
@@ -98,4 +98,4 @@ std::optional<ParsedReference> parse(const QString &text, const QList<Book> &boo
     return reference;
 }
 
-} // namespace take::biblia::ReferenceParser
+} // namespace airo::biblia::ReferenceParser

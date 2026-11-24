@@ -4,7 +4,7 @@
 
 #include <QCoreApplication>
 
-namespace take {
+namespace airo {
 
 Project makeTrainingProject()
 {
@@ -27,4 +27,4 @@ QString trainingProjectDescription()
     return QCoreApplication::translate("TrainingProject", "Tour do primeiro evento: nada vai ao ar");
 }
 
-} // namespace take
+} // namespace airo

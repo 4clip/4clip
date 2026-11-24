@@ -8,9 +8,9 @@
 #include <functional>
 #include <memory>
 
-namespace take {
+namespace airo {
 
-// Um serviço anunciado na rede local por DNS-SD (mDNS/Bonjour): tipo ("_take._tcp"), nome da
+// Um serviço anunciado na rede local por DNS-SD (mDNS/Bonjour): tipo ("_airo._tcp"), nome da
 // instância (o que aparece para quem procura), porta e as entradas TXT, na ordem.
 struct ServiceAnnouncement
 {
@@ -28,7 +28,7 @@ struct ServiceAnnouncement
 
 // Porta para anunciar um serviço na rede local. macOS: MacServiceAnnouncer (dns_sd.h, o Bonjour
 // do sistema). Windows 10+: WindowsServiceAnnouncer (windns.h). Linux com avahi-client no build:
-// AvahiServiceAnnouncer; sem ele, a NullServiceAnnouncer (o app acha o Take pelo QR ou pelo
+// AvahiServiceAnnouncer; sem ele, a NullServiceAnnouncer (o app acha o Airo pelo QR ou pelo
 // endereço digitado). Os de Windows e Linux ainda não foram compilados nem testados. Testes usam
 // a nula ou um falso.
 class ServiceAnnouncer
@@ -72,4 +72,4 @@ public:
 // o avahi-client); a nula nas outras.
 std::unique_ptr<ServiceAnnouncer> makeSystemServiceAnnouncer();
 
-} // namespace take
+} // namespace airo

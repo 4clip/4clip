@@ -4,7 +4,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 int PerformanceResultModel::rowCount(const QModelIndex &parent) const
 {
@@ -44,4 +44,4 @@ void PerformanceResultModel::setSamples(const QList<FormatMeasurement> &samples)
     endResetModel();
 }
 
-} // namespace take
+} // namespace airo

@@ -11,7 +11,7 @@
 
 #include <optional>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // As duas chamadas que o plugin Bíblia faz ao Meu Hinário, sem conta: a lista de versões
 // (GET /api/v1/bible/versions) e o pacote de uma versão (GET /api/v1/bible/versions/{id}/package).
@@ -43,4 +43,4 @@ private:
     plugincommon::ApiTransport *m_transport = nullptr;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

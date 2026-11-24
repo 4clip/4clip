@@ -7,7 +7,7 @@
 #include "ObsEngineParts.h"
 #include "ObsPageInput.h"
 
-namespace take {
+namespace airo {
 
 void ObsEngine::setInputWebPage(InputId input, const BrowserSource &page)
 {
@@ -93,4 +93,4 @@ void ObsEngine::browserFocus(const DisplayTarget &page, bool focused)
         ObsPageInput::focus(source, focused);
 }
 
-} // namespace take
+} // namespace airo

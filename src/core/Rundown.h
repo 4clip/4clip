@@ -6,7 +6,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Ids de item e de bloco da programação: estáveis enquanto o preset existe (nunca a posição).
 using RundownItemId = int;
@@ -78,4 +78,4 @@ struct Rundown
     static Rundown fromMap(const QVariantMap &map);
 };
 
-} // namespace take
+} // namespace airo

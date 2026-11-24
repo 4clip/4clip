@@ -4,7 +4,7 @@
 
 #include <QRandomGenerator>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -135,4 +135,4 @@ void RtmpProbe::finish(Outcome outcome)
     emit finished(result);
 }
 
-} // namespace take
+} // namespace airo

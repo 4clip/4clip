@@ -3,7 +3,7 @@
 #include "PlacarTexts.h"
 #include "PluginHost.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 ScoreboardEvents::ScoreboardEvents(plugin::PluginHost *host)
     : m_host(host)
@@ -61,4 +61,4 @@ void ScoreboardEvents::publish(Change change, const ScoreboardView &view)
         m_host->publishEvent(Changed, payload(view, key));
 }
 
-} // namespace take::placar
+} // namespace airo::placar

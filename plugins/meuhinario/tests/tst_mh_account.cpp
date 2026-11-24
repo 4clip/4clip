@@ -14,9 +14,9 @@
 
 #include <memory>
 
-using namespace take::meuhinario;
-using take::plugincommon::FakeTransport;
-using take::plugincommon::test::FakeHost;
+using namespace airo::meuhinario;
+using airo::plugincommon::FakeTransport;
+using airo::plugincommon::test::FakeHost;
 
 namespace {
 
@@ -183,7 +183,7 @@ private slots:
     // 127.0.0.1:1 recusa na hora) e o hino no ar continua com a letra.
     void pluginSyncsOnItsSchedule()
     {
-        qputenv("TAKE_MEUHINARIO_URL", "http://127.0.0.1:1");
+        qputenv("AIRO_MEUHINARIO_URL", "http://127.0.0.1:1");
         FakeHost host;
         host.writeSecret(TokenKey, OldToken);
         LibraryStore(host.storagePath() + QStringLiteral("/library")).upsertHymn(castleHymn());

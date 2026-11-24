@@ -7,7 +7,7 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 
 // Saída final da libobs, por canais:
 //   canal 0      transição ativa (program e transições)
@@ -54,4 +54,4 @@ private:
     OBSSourceAutoRelease m_black;
 };
 
-} // namespace take
+} // namespace airo

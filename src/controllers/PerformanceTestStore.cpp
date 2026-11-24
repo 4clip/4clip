@@ -2,7 +2,7 @@
 
 #include <QVariantList>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -41,7 +41,7 @@ void PerformanceTestStore::save(const Result &result)
         samples.append(sample.toMap());
     m_settings->setValue(TestedAtKey, result.testedAt);
     m_settings->setValue(SamplesKey, samples);
-    m_settings->sync(); // o teste é raro e longo: não perder o resultado se o Take cair depois
+    m_settings->sync(); // o teste é raro e longo: não perder o resultado se o Airo cair depois
 }
 
-} // namespace take
+} // namespace airo

@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 InputMeterFeed::InputMeterFeed(Engine *engine, const InputModel *inputs, QObject *parent)
     : QObject(parent)
@@ -98,4 +98,4 @@ QList<InputId> InputMeterFeed::wanted() const
     return inputs;
 }
 
-} // namespace take
+} // namespace airo

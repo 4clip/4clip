@@ -10,12 +10,12 @@
 #include <functional>
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Um RequestBatch (op 8) em andamento: {requestId, haltOnFailure, executionType, requests[]}.
 // Cada pedido passa pela mesma tabela e permissão de um pedido avulso, com as permissões do token
 // na hora dele. SerialRealtime e Parallel rodam em série (o resultado é o mesmo: os pedidos do
-// Take são instantâneos); SerialFrame não é suportado (cada pedido responde 206). Sleep
+// Airo são instantâneos); SerialFrame não é suportado (cada pedido responde 206). Sleep
 // {sleepMillis} só no SerialRealtime, sem travar o laço de eventos. O lote para se a conexão cair
 // ou for fechada pelo servidor (call() devolve nullopt) e então não responde nada.
 class ObsWsBatch : public QObject
@@ -69,4 +69,4 @@ private:
     bool m_halted = false;
 };
 
-} // namespace take
+} // namespace airo

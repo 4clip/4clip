@@ -5,7 +5,7 @@
 
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // O que o motor precisa para abrir um input Stream, já montado a partir do Input: endereço com
 // os parâmetros do SRT, formato, opções do FFmpeg (a senha vai aqui, nunca no endereço, porque o
@@ -40,4 +40,4 @@ struct StreamPlayback
     static QString passphraseOption(const QString &passphrase);
 };
 
-} // namespace take
+} // namespace airo

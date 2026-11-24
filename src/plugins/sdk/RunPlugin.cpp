@@ -8,22 +8,22 @@
 
 #include <memory>
 
-namespace take::plugin::sdk {
+namespace airo::plugin::sdk {
 
-int runPlugin(int argc, char **argv, TakePlugin &plugin)
+int runPlugin(int argc, char **argv, AiroPlugin &plugin)
 {
     std::unique_ptr<QCoreApplication> ownApp;
     if (!QCoreApplication::instance())
         ownApp = std::make_unique<QCoreApplication>(argc, argv);
     const std::optional<ChannelInvite> invite = ChannelInvite::read();
     if (!invite) {
-        qCCritical(lcPluginSdk) << "Sem convite do Take na entrada padrão: o plugin só roda iniciado pelo Take.";
+        qCCritical(lcPluginSdk) << "Sem convite do Airo na entrada padrão: o plugin só roda iniciado pelo Airo.";
         return ExitNoInvite;
     }
     PluginRunner runner(plugin);
-    if (!runner.connectToTake(*invite))
+    if (!runner.connectToAiro(*invite))
         return ExitRefused;
     return QCoreApplication::exec();
 }
 
-} // namespace take::plugin::sdk
+} // namespace airo::plugin::sdk

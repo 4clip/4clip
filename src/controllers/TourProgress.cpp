@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -107,4 +107,4 @@ bool TourProgress::isKind(InputId input, InputKind::Value kind) const
     return found && found->kind == kind;
 }
 
-} // namespace take
+} // namespace airo

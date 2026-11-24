@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QSet>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class OverlayController;
@@ -48,4 +48,4 @@ private:
     QSet<InputId> m_pending;
 };
 
-} // namespace take
+} // namespace airo

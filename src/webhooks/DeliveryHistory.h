@@ -6,7 +6,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Histórico das entregas: as últimas 50 de cada webhook, por 7 dias, num arquivo JSON
 // ({"version":1,"deliveries":[…]}). Sem arquivo (caminho vazio) fica só na memória.
@@ -43,4 +43,4 @@ private:
     QHash<QString, QList<WebhookDelivery>> m_byWebhook;
 };
 
-} // namespace take
+} // namespace airo

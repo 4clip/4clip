@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Cronômetro do período, sem tempo próprio: quem chama passa `nowMs` (monotônico, um
 // QElapsedTimer no app; número fixo nos testes). Conta o tempo decorrido no período, sempre a
@@ -25,4 +25,4 @@ private:
     bool m_running = false;
 };
 
-} // namespace take::placar
+} // namespace airo::placar

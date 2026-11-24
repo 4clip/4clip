@@ -9,9 +9,9 @@
 #include <QFile>
 #include <QTest>
 
-using namespace take;
-using namespace take::biblia;
-using namespace take::biblia::test;
+using namespace airo;
+using namespace airo::biblia;
+using namespace airo::biblia::test;
 
 namespace {
 
@@ -33,7 +33,7 @@ bool isResource(const QUrl &url)
 } // namespace
 
 // O contrato entre o QML do plugin (qml/) e o C++: os arquivos que o plugin registra existem no
-// módulo TakeBiblia, o formulário grava o settings.state que o plugin lê, e a sequência que o
+// módulo AiroBiblia, o formulário grava o settings.state que o plugin lê, e a sequência que o
 // QML usa para abrir um resultado da busca escolhe só aquele versículo.
 class InterfaceTest : public QObject
 {
@@ -42,7 +42,7 @@ class InterfaceTest : public QObject
 private slots:
     void registeredQmlFilesAreInTheModule()
     {
-        qputenv("TAKE_BIBLIA_URL", "http://127.0.0.1:1"); // a lista de versões falha na hora, sem rede
+        qputenv("AIRO_BIBLIA_URL", "http://127.0.0.1:1"); // a lista de versões falha na hora, sem rede
         plugincommon::test::FakeHost host;
         BibliaPlugin plugin;
         plugin.activate(host);

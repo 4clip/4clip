@@ -8,7 +8,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace take::plugin::packages;
+using namespace airo::plugin::packages;
 using namespace pkgtest;
 
 // Plugins instalados: leitura da versão ativa e as conferências ao carregar (arquivos
@@ -42,7 +42,7 @@ private slots:
         PackageSpec spec;
         spec.key = m_key;
         spec.extraFiles.insert(QStringLiteral("qml/Pagina.qml"), "Item {}");
-        const QString path = m_packages.filePath(QStringLiteral("p.takeplugin"));
+        const QString path = m_packages.filePath(QStringLiteral("p.airoplugin"));
         writeFile(path, buildPackage(spec));
         const InstallResult result = PackageInstaller(m_root.path()).install(PluginPackage::open(path, m_verifier));
         QVERIFY2(result.succeeded(), qPrintable(result.error));
@@ -51,7 +51,7 @@ private slots:
 
     void cleanup()
     {
-        QDir(m_root.filePath(QStringLiteral("app.take.teste"))).removeRecursively();
+        QDir(m_root.filePath(QStringLiteral("io.airo.teste"))).removeRecursively();
     }
 
     void loadsInstalledPlugin()
@@ -60,7 +60,7 @@ private slots:
         QDir(m_root.path()).mkdir(QStringLiteral("Nome Invalido"));
         const InstalledPlugin plugin = loadOnly();
         QVERIFY2(plugin.problem.isEmpty(), qPrintable(plugin.problem));
-        QCOMPARE(plugin.id, QStringLiteral("app.take.teste"));
+        QCOMPARE(plugin.id, QStringLiteral("io.airo.teste"));
         QCOMPARE(plugin.version, QStringLiteral("1.0.0"));
         QCOMPARE(plugin.manifest.name, QStringLiteral("Teste"));
         QVERIFY(plugin.isSigned);
@@ -132,14 +132,14 @@ private slots:
 
     void detectsMissingRecord()
     {
-        QFile::remove(m_root.filePath(QStringLiteral("app.take.teste/install.json")));
+        QFile::remove(m_root.filePath(QStringLiteral("io.airo.teste/install.json")));
         QCOMPARE(loadOnly().problem, QStringLiteral("A instalação do plugin está incompleta."));
     }
 
     void loadsOneById()
     {
         const InstalledPlugins installed(m_root.path(), m_verifier);
-        QVERIFY(installed.load(QStringLiteral("app.take.teste")).problem.isEmpty());
+        QVERIFY(installed.load(QStringLiteral("io.airo.teste")).problem.isEmpty());
         QVERIFY(!installed.load(QStringLiteral("../fora")).problem.isEmpty());
         QVERIFY(!installed.load(QStringLiteral("nao.instalado")).problem.isEmpty());
     }

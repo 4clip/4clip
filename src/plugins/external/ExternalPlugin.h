@@ -3,14 +3,14 @@
 #include "ExternalPluginSpec.h"
 #include "PluginSession.h"
 #include "RestartPolicy.h"
-#include "TakePlugin.h"
+#include "AiroPlugin.h"
 
 #include <QObject>
 #include <QList>
 #include <QPointer>
 #include <QTimer>
 
-namespace take {
+namespace airo {
 
 class ExternalPluginStatus;
 
@@ -22,11 +22,11 @@ struct ExternalPluginOptions
     RestartPolicy::Clock clock = RestartPolicy::steadyClock();
 };
 
-// Um plugin instalado que roda em processo separado. Para o PluginRegistry é um TakePlugin
+// Um plugin instalado que roda em processo separado. Para o PluginRegistry é um AiroPlugin
 // como outro qualquer: activate() inicia o processo, deactivate() pede para ele sair.
-// Tudo é assíncrono: o Take nunca espera o plugin na thread da interface. Se o processo cai,
+// Tudo é assíncrono: o Airo nunca espera o plugin na thread da interface. Se o processo cai,
 // os inputs dele mantêm o último quadro com "Plugin reiniciando" e ele volta (RestartPolicy).
-class ExternalPlugin : public QObject, public plugin::TakePlugin
+class ExternalPlugin : public QObject, public plugin::AiroPlugin
 {
     Q_OBJECT
 
@@ -65,4 +65,4 @@ private:
     QTimer m_restartTimer;
 };
 
-} // namespace take
+} // namespace airo

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace take {
+namespace airo {
 
 class QrCode;
 
@@ -14,4 +14,4 @@ namespace QrPenalty {
 int of(const QrCode &code);
 
 } // namespace QrPenalty
-} // namespace take
+} // namespace airo

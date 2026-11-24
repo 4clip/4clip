@@ -4,7 +4,7 @@
 #include "MediaController.h"
 #include "PluginActions.h"
 
-namespace take::ItemStep {
+namespace airo::ItemStep {
 
 namespace {
 
@@ -41,4 +41,4 @@ void onAir(const Targets &targets, InputId program, int delta)
     stepMedia(targets.media, program, delta);
 }
 
-} // namespace take::ItemStep
+} // namespace airo::ItemStep

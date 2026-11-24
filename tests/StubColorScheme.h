@@ -4,7 +4,7 @@
 
 #include <optional>
 
-namespace take::test {
+namespace airo::test {
 
 // Esquema do sistema que o teste muda à mão (o "Do sistema" sem depender do macOS).
 class StubColorScheme final : public SystemColorScheme
@@ -32,4 +32,4 @@ private:
     bool m_light = false;
 };
 
-} // namespace take::test
+} // namespace airo::test

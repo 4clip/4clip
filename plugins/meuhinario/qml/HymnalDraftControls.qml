@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Sob a prévia do "Adicionar input › Hinário" (mockup AddHymnal): em que estrofe o primeiro hino
 // começa e as setas para trocá-la. Só mudam state.firstVerse do rascunho; nada vai ao ar. A
-// posição fica numa linha acima das setas (o cabeçalho da prévia é do Take).
+// posição fica numa linha acima das setas (o cabeçalho da prévia é do Airo).
 ColumnLayout {
     id: root
 

@@ -9,14 +9,14 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 
 class NdiSendWorker;
 class ObsNdiAudioFeed;
 class ObsNdiVideoFeed;
 
 // Uma saída NDI ligada: o sender (pelo NdiSendWorker), o vídeo da fonte escolhida e o Master do
-// Take no áudio. Trocar a fonte (show) mantém o sender, então o receptor não perde a fonte na
+// Airo no áudio. Trocar a fonte (show) mantém o sender, então o receptor não perde a fonte na
 // rede. suspend/resume soltam e refazem só o vídeo (formato novo), também sem tocar no sender.
 //
 // Formato do vídeo por fonte: program em UYVY (opaco, o formato nativo do NDI), preview em BGRX
@@ -45,7 +45,7 @@ public:
     const DisplayTarget &source() const { return m_source; }
     void suspend();
     bool resume(obs_source_t *scene, QString *error);
-    // O nome pedido ("Take 3") e o que o NDI anuncia ("ESTUDIO (Take 3)"; o pedido se o runtime
+    // O nome pedido ("Airo 3") e o que o NDI anuncia ("ESTUDIO (Airo 3)"; o pedido se o runtime
     // não diz).
     QString name() const { return m_name; }
     QString networkName() const;
@@ -62,4 +62,4 @@ private:
     QString m_name;
 };
 
-} // namespace take
+} // namespace airo

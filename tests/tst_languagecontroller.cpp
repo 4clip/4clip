@@ -5,7 +5,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 class TestLanguageController : public QObject
 {
@@ -17,7 +17,7 @@ private:
 
     std::unique_ptr<QSettings> settings() const
     {
-        return std::make_unique<QSettings>(config.filePath(QStringLiteral("take.ini")), QSettings::IniFormat);
+        return std::make_unique<QSettings>(config.filePath(QStringLiteral("airo.ini")), QSettings::IniFormat);
     }
 
 private slots:
@@ -81,14 +81,14 @@ private slots:
         QVERIFY(language.setLanguage(QStringLiteral("en")));
 
         QCOMPARE(language.effective(), QStringLiteral("en"));
-        QCOMPARE(QCoreApplication::translate("take::LanguageController", "Igual ao sistema: %1"),
+        QCOMPARE(QCoreApplication::translate("airo::LanguageController", "Igual ao sistema: %1"),
                  QStringLiteral("Same as system: %1"));
         const QString systemOption = language.available().at(0).toMap().value(QStringLiteral("name")).toString();
         QVERIFY2(systemOption.startsWith(QStringLiteral("Same as system")), qPrintable(systemOption));
 
         // Voltar ao português remove a tradução.
         QVERIFY(language.setLanguage(QStringLiteral("pt_BR")));
-        QCOMPARE(QCoreApplication::translate("take::LanguageController", "Igual ao sistema: %1"),
+        QCOMPARE(QCoreApplication::translate("airo::LanguageController", "Igual ao sistema: %1"),
                  QStringLiteral("Igual ao sistema: %1"));
     }
 

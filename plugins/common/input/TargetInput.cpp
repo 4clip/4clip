@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 InputId targetInput(InputId requested, const QList<InputId> &onAir, const QList<InputId> &own)
 {
@@ -12,4 +12,4 @@ InputId targetInput(InputId requested, const QList<InputId> &onAir, const QList<
     return live != onAir.cend() ? *live : own.value(0, NoInput);
 }
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

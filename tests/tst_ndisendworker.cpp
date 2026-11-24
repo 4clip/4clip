@@ -11,15 +11,15 @@
 #include <memory>
 #include <vector>
 
-using namespace take;
-using take::test::FakeNdiAudio;
-using take::test::FakeNdiControl;
-using take::test::FakeNdiVideo;
+using namespace airo;
+using airo::test::FakeNdiAudio;
+using airo::test::FakeNdiControl;
+using airo::test::FakeNdiVideo;
 
 namespace {
 
-const QString FakeNdi = QStringLiteral(TAKE_FAKE_NDI);
-const QString SenderName = QStringLiteral("Take 3");
+const QString FakeNdi = QStringLiteral(AIRO_FAKE_NDI);
+const QString SenderName = QStringLiteral("Airo 3");
 
 constexpr int Width = 64;
 constexpr int Height = 36;

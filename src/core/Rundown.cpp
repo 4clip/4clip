@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -143,4 +143,4 @@ Rundown Rundown::fromMap(const QVariantMap &map)
     return rundown;
 }
 
-} // namespace take
+} // namespace airo

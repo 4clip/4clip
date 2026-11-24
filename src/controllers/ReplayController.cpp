@@ -6,7 +6,7 @@
 
 #include <QFileInfo>
 
-namespace take {
+namespace airo {
 
 ReplayController::ReplayController(Engine *engine, RecordingController *recording, QObject *parent)
     : QObject(parent)
@@ -137,4 +137,4 @@ void ReplayController::reportSaveFailed(const QString &reason)
     emit failed(tr("O replay não foi salvo: %1").arg(reason));
 }
 
-} // namespace take
+} // namespace airo

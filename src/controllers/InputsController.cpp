@@ -23,7 +23,7 @@
 #include "SwitcherController.h"
 #include "VideoLoop.h"
 
-namespace take {
+namespace airo {
 
 InputsController::InputsController(Engine *engine, InputModel *inputs, SwitcherController *switcher,
                                    OverlayController *overlays, QObject *parent)
@@ -408,4 +408,4 @@ void InputsController::setLastError(const QString &error)
     emit lastErrorChanged();
 }
 
-} // namespace take
+} // namespace airo

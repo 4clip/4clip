@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 FileChunkReader::FileChunkReader(QObject *parent)
     : QObject(parent)
@@ -65,4 +65,4 @@ FileChunkReader::Result FileChunkReader::readNow(const QString &filePath, qint64
     return result;
 }
 
-} // namespace take
+} // namespace airo

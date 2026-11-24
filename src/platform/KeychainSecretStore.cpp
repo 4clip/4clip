@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -108,4 +108,4 @@ void KeychainSecretStore::remove(const QString &key)
     SecItemDelete(dict.get());
 }
 
-} // namespace take
+} // namespace airo

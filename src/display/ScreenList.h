@@ -5,7 +5,7 @@
 #include <QList>
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 // Monitores ligados ao computador. Interface para os controladores serem testados sem
 // monitores de verdade (QtScreenList no app, uma lista fixa nos testes).
@@ -25,4 +25,4 @@ signals:
     void changed();
 };
 
-} // namespace take
+} // namespace airo

@@ -1,6 +1,6 @@
 #include "InputSignal.h"
 
-namespace take {
+namespace airo {
 namespace InputSignal {
 
 QString key(Value signal)
@@ -26,4 +26,4 @@ QString reason(Value signal)
 }
 
 } // namespace InputSignal
-} // namespace take
+} // namespace airo

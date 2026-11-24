@@ -5,7 +5,7 @@
 #include "PanelAliases.h"
 #include "Slides.h"
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // O que um input Hinário desenha: a configuração, a tela atual na granularidade dela e se a letra
 // aparece. A regra fica num lugar só: o quadro no ar (PresentationHub::redraw) e a prévia do
@@ -21,4 +21,4 @@ struct HymnFrame
     bool operator==(const HymnFrame &) const = default;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

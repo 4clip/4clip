@@ -4,7 +4,7 @@
 #include "PluginHost.h"
 #include "ReadingHub.h"
 
-namespace take::biblia {
+namespace airo::biblia {
 
 namespace {
 
@@ -80,4 +80,4 @@ void BibleDraftPreview::send(const std::optional<ReadingFrame> &frame)
         frame ? m_frames.write(DraftFrameKey, frame->setting, frame->slide, frame->options) : QString());
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

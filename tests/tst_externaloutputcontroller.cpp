@@ -7,8 +7,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 namespace {
 
@@ -152,9 +152,9 @@ private slots:
         QCOMPARE(slot, 2);
         QCOMPARE(request.kind, EngineOutputKind::Ndi);
         QCOMPARE(request.source.kind, DisplayTarget::Kind::Program);
-        QCOMPARE(request.name, QStringLiteral("Take 3")); // o NDI acrescenta o computador
+        QCOMPARE(request.name, QStringLiteral("Airo 3")); // o NDI acrescenta o computador
         QCOMPARE(status(2), QStringLiteral("live"));
-        QCOMPARE(role(2, ExternalOutputModel::NetworkNameRole).toString(), QStringLiteral("ESTUDIO (Take 3)"));
+        QCOMPARE(role(2, ExternalOutputModel::NetworkNameRole).toString(), QStringLiteral("ESTUDIO (Airo 3)"));
         QCOMPARE(role(2, ExternalOutputModel::ReasonKeyRole).toString(), QString());
     }
 

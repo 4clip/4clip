@@ -6,11 +6,11 @@
 #include <QSet>
 #include <QUuid>
 
-namespace take {
+namespace airo {
 
 namespace {
 
-// Espaço de nomes fixo dos UUIDs v5 do Take no obs-websocket (não mude: os clientes guardam).
+// Espaço de nomes fixo dos UUIDs v5 do Airo no obs-websocket (não mude: os clientes guardam).
 const QUuid NamespaceUuid(QStringLiteral("{6f1c0e3a-5b8e-4f4c-9a52-7d2a1b3c4e5f}"));
 
 } // namespace
@@ -88,4 +88,4 @@ QString ObsWsNames::uuid(const QString &key)
     return QUuid::createUuidV5(NamespaceUuid, key).toString(QUuid::WithoutBraces);
 }
 
-} // namespace take
+} // namespace airo

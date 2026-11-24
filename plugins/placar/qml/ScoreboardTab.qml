@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Aba "Placar" do painel de propriedades (mockup ScoreboardTab): aviso de retomada, pontos,
 // relógio, período (com "Ir para", Desfazer e Zerar), times, esporte e tempo, o visual deste

@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 ObsNdiOutputs::ObsNdiOutputs(Context context)
     : m_context(std::move(context))
@@ -141,4 +141,4 @@ QList<InputId> ObsNdiOutputs::inputTargets() const
     return inputs;
 }
 
-} // namespace take
+} // namespace airo

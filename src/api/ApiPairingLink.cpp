@@ -5,7 +5,7 @@
 #include <QHostAddress>
 #include <QUrl>
 
-namespace take::ApiPairingLink {
+namespace airo::ApiPairingLink {
 
 namespace {
 
@@ -17,7 +17,7 @@ QString encoded(const QString &value)
 // `name` vazio: sem o parâmetro.
 QString linkWith(const ApiEndpoint &endpoint, const QString &code, const QString &name)
 {
-    QString link = QStringLiteral("take://pair?host=%1&port=%2&code=%3")
+    QString link = QStringLiteral("airo://pair?host=%1&port=%2&code=%3")
                        .arg(encoded(endpoint.host))
                        .arg(endpoint.webSocketPort)
                        .arg(code);
@@ -45,4 +45,4 @@ QString build(const ApiEndpoint &endpoint, const QString &code)
     return fitsInQr(full) ? full : linkWith(endpoint, code, {});
 }
 
-} // namespace take::ApiPairingLink
+} // namespace airo::ApiPairingLink

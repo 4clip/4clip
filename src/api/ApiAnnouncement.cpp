@@ -1,6 +1,6 @@
 #include "ApiAnnouncement.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -21,9 +21,9 @@ QByteArray utf8Prefix(const QString &text, int maxBytes)
 
 } // namespace
 
-ApiAnnouncement::ApiAnnouncement(std::unique_ptr<ServiceAnnouncer> announcer, QString takeVersion)
+ApiAnnouncement::ApiAnnouncement(std::unique_ptr<ServiceAnnouncer> announcer, QString airoVersion)
     : m_announcer(std::move(announcer))
-    , m_takeVersion(std::move(takeVersion))
+    , m_airoVersion(std::move(airoVersion))
 {
     m_retry.setSingleShot(true);
     m_retry.setInterval(RetryMs);
@@ -74,17 +74,17 @@ std::optional<ServiceAnnouncement> ApiAnnouncement::announcementFor(const ApiEnd
 {
     if (endpoint.webSocketPort <= 0)
         return std::nullopt;
-    const QString name = endpoint.name.isEmpty() ? QStringLiteral("Take") : endpoint.name;
+    const QString name = endpoint.name.isEmpty() ? QStringLiteral("Airo") : endpoint.name;
     ServiceAnnouncement announcement;
     announcement.type = ServiceType;
     announcement.name = QString::fromUtf8(utf8Prefix(name, MaxInstanceNameBytes));
     announcement.port = endpoint.webSocketPort;
     announcement.txt = {{"name", utf8Prefix(name, MaxTxtNameBytes)},
                         {"protocol", QByteArray::number(ProtocolVersion)},
-                        {"version", m_takeVersion.toUtf8()}};
+                        {"version", m_airoVersion.toUtf8()}};
     if (endpoint.httpPort > 0)
         announcement.txt.append({"http", QByteArray::number(endpoint.httpPort)});
     return announcement;
 }
 
-} // namespace take
+} // namespace airo

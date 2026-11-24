@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Aviso da aba Bíblia quando a versão da leitura não está neste computador (preset de outro
 // computador, versão removida): "Baixar agora", desligado sem internet (a lista de versões é a
@@ -48,7 +48,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             visible: card.versions.catalogOffline
-            text: qsTr("Sem internet: dá para baixar quando o Take se conectar.")
+            text: qsTr("Sem internet: dá para baixar quando o Airo se conectar.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12

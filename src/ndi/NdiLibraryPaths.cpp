@@ -2,7 +2,7 @@
 
 #include <QDir>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -60,4 +60,4 @@ QStringList NdiLibraryPaths::fixedPlaces()
 #endif
 }
 
-} // namespace take
+} // namespace airo

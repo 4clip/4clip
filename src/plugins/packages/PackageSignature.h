@@ -5,7 +5,7 @@
 
 #include <optional>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 // Conteúdo do arquivo SIGNATURE de um pacote:
 //     { "algorithm": "ed25519", "keyId": "loja-2026", "signature": "<base64>" }
@@ -24,4 +24,4 @@ struct PackageSignature
     QByteArray toJson() const;
 };
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

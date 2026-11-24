@@ -4,7 +4,7 @@
 #include "MapValues.h"
 #include "PlacarTexts.h"
 
-namespace take::placar::ResumeNotice {
+namespace airo::placar::ResumeNotice {
 
 namespace {
 
@@ -104,4 +104,4 @@ QVariantMap toMap(const ResumeOffer &offer)
     return {};
 }
 
-} // namespace take::placar::ResumeNotice
+} // namespace airo::placar::ResumeNotice

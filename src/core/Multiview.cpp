@@ -2,7 +2,7 @@
 
 #include <QVariantList>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -142,4 +142,4 @@ MultiviewSettings MultiviewSettings::fromMap(const QVariantMap &map)
     return settings;
 }
 
-} // namespace take
+} // namespace airo

@@ -9,7 +9,7 @@
 
 template <typename T> class QFutureWatcher;
 
-namespace take {
+namespace airo {
 
 // Lê um pedaço do arquivo e calcula MD5 e SHA-256 numa thread do QThreadPool: o disco e o
 // resumo de vários MiB nunca seguram a thread da interface (nem a do vídeo).
@@ -40,4 +40,4 @@ private:
     QPointer<QFutureWatcher<Result>> m_watcher;
 };
 
-} // namespace take
+} // namespace airo

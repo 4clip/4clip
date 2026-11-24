@@ -7,7 +7,7 @@
 
 #include <QList>
 
-namespace take {
+namespace airo {
 
 OnAirSourceUpdates::OnAirSourceUpdates(Parts parts, QObject *parent)
     : QObject(parent)
@@ -72,4 +72,4 @@ void OnAirSourceUpdates::flush()
     }
 }
 
-} // namespace take
+} // namespace airo

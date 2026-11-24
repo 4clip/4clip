@@ -2,7 +2,7 @@
 
 #include "DriveAuth.h"
 
-namespace take {
+namespace airo {
 
 GoogleAccountController::GoogleAccountController(DriveAuth *auth, DriveFolders *folders, QObject *parent)
     : QObject(parent)
@@ -109,4 +109,4 @@ void GoogleAccountController::setLoadingFolders(bool loading)
     emit loadingFoldersChanged();
 }
 
-} // namespace take
+} // namespace airo

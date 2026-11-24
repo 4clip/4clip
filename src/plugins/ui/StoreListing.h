@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 // O catálogo da loja mesclado com o que está instalado, para a vitrine da tela de plugins.
 namespace StoreListing {
@@ -18,7 +18,7 @@ enum class State {
     Pending,      // a última versão já foi baixada e entra quando o plugin sair do ar
     Update,       // instalado, e a loja tem uma versão mais nova compatível
     Recalled,     // a versão instalada foi recolhida pela loja
-    Incompatible, // a última versão não funciona nesta versão do Take
+    Incompatible, // a última versão não funciona nesta versão do Airo
 };
 
 // `pendingVersion`: versão já instalada esperando o plugin sair do ar (vazio: nenhuma).
@@ -41,4 +41,4 @@ QVariantList merge(const store::StoreCatalog &catalog, const Sources &sources);
 
 } // namespace StoreListing
 
-} // namespace take
+} // namespace airo

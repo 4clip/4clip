@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariant>
 
-namespace take {
+namespace airo {
 
 // Edição de uma transição campo a campo, com o mesmo vocabulário em todas as telas
 // (botões do painel em Configurações › Transições e a transição própria de um input).
@@ -23,4 +23,4 @@ TransitionSpec apply(const TransitionSpec &spec, const QString &field, const QVa
 QString localPath(const QString &pathOrUrl);
 
 } // namespace TransitionEdit
-} // namespace take
+} // namespace airo

@@ -4,7 +4,7 @@
 
 #include <QList>
 
-namespace take::placar {
+namespace airo::placar {
 
 // O que o Desfazer faz com o relógio. Keep: pontos, times, acréscimos (o relógio que está
 // correndo não volta). Restore: período, zerar, ajuste do relógio (volta o relógio, parado).
@@ -34,4 +34,4 @@ private:
     QList<Step> m_steps;
 };
 
-} // namespace take::placar
+} // namespace airo::placar

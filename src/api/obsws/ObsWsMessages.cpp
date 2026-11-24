@@ -4,7 +4,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -89,9 +89,9 @@ ObsWsIdentify ObsWsMessages::identify(const QJsonObject &data)
     if (!isInteger(rpcVersion))
         return refuse(ObsWs::CloseCode::InvalidDataFieldType, tr("rpcVersion precisa ser um inteiro."));
     if (rpcVersion.toInt() != ObsWs::RpcVersion)
-        return refuse(ObsWs::CloseCode::UnsupportedRpcVersion, tr("O Take só fala o rpcVersion %1.").arg(ObsWs::RpcVersion));
+        return refuse(ObsWs::CloseCode::UnsupportedRpcVersion, tr("O Airo só fala o rpcVersion %1.").arg(ObsWs::RpcVersion));
     if (authentication.isUndefined() || authentication.isNull())
-        return refuse(ObsWs::CloseCode::AuthenticationFailed, tr("O Take exige senha (authentication)."));
+        return refuse(ObsWs::CloseCode::AuthenticationFailed, tr("O Airo exige senha (authentication)."));
     if (!authentication.isString())
         return refuse(ObsWs::CloseCode::InvalidDataFieldType, tr("authentication precisa ser texto."));
     ObsWsIdentify result = reidentify(data);
@@ -149,4 +149,4 @@ bool ObsWsMessages::isClientOpCode(int op)
     }
 }
 
-} // namespace take
+} // namespace airo

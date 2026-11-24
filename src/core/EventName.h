@@ -5,7 +5,7 @@
 // Formato dos nomes de evento que saem para webhooks e para a API com ponto ("hymn.changed",
 // "stream.started"). Uma regra só para o catálogo dos webhooks (WebhookEvents) e para os eventos
 // que os plugins declaram (PluginEventRules).
-namespace take::EventName {
+namespace airo::EventName {
 
 inline constexpr int MaxLength = 64;
 
@@ -13,4 +13,4 @@ inline constexpr int MaxLength = 64;
 // separa dos eventos do switcher na API ("program", "inputs"…).
 bool isValid(const QString &name);
 
-} // namespace take::EventName
+} // namespace airo::EventName

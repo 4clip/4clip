@@ -4,7 +4,7 @@
 
 #include <QSettings>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -87,4 +87,4 @@ void ThemePreference::refreshLight()
     emit lightChanged();
 }
 
-} // namespace take
+} // namespace airo

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // O período do jogo (aba e janela Placar): rótulo atual com ‹ e ›; na aba também o "Ir para"
 // com todos os períodos, prorrogação e pênaltis inclusos (só entram por aqui). O que cada botão

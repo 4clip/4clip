@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 std::unique_ptr<ObsNdiOutput> ObsNdiOutput::create(const Context &context, const QString &name, QString *error)
 {
@@ -95,4 +95,4 @@ QString ObsNdiOutput::networkName() const
     return network.isEmpty() ? m_name : network;
 }
 
-} // namespace take
+} // namespace airo

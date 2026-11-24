@@ -1,6 +1,6 @@
 #include "TransitionFallback.h"
 
-namespace take {
+namespace airo {
 
 PlayableTransition PlayableTransition::of(const TransitionSpec &configured, const FileExists &exists)
 {
@@ -14,4 +14,4 @@ PlayableTransition PlayableTransition::of(const TransitionSpec &configured, cons
     return {configured, Fallback::None};
 }
 
-} // namespace take
+} // namespace airo

@@ -4,8 +4,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::CloudRig;
+using namespace airo;
+using airo::test::CloudRig;
 
 namespace {
 

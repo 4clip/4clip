@@ -12,7 +12,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -145,4 +145,4 @@ int MissingMediaController::applyToOpenProject(const QList<Relocation> &relocati
     return waiting;
 }
 
-} // namespace take
+} // namespace airo

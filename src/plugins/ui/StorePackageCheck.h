@@ -5,7 +5,7 @@
 
 #include <QCoreApplication>
 
-namespace take {
+namespace airo {
 
 // Um pacote baixado da loja só instala se for o anunciado (id e versão), estiver assinado pela
 // loja (SIGNATURE com chave confiável) e a assinatura do catálogo conferir com o mesmo hash.
@@ -25,4 +25,4 @@ private:
                                         const plugin::packages::SignatureVerifier &verifier);
 };
 
-} // namespace take
+} // namespace airo

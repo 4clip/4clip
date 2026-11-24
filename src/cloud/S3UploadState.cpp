@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -79,4 +79,4 @@ S3UploadState S3UploadState::fromJson(const QJsonObject &json)
     return state;
 }
 
-} // namespace take
+} // namespace airo

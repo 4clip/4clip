@@ -5,7 +5,7 @@
 #include <QUrl>
 
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -152,13 +152,13 @@ bool Webhook::isValidHeaderName(const QString &name)
     return true;
 }
 
-// O Take escreve estes; deixar o operador trocar quebraria a assinatura ou o corpo.
+// O Airo escreve estes; deixar o operador trocar quebraria a assinatura ou o corpo.
 bool Webhook::isReservedHeader(const QString &name)
 {
     static const QStringList reserved {QStringLiteral("content-type"), QStringLiteral("content-length"),
         QStringLiteral("host"), QStringLiteral("user-agent")};
     const QString lower = name.trimmed().toLower();
-    return reserved.contains(lower) || lower.startsWith(QLatin1String("x-take-"));
+    return reserved.contains(lower) || lower.startsWith(QLatin1String("x-airo-"));
 }
 
 QVariantMap Webhook::toMap() const
@@ -200,4 +200,4 @@ Webhook Webhook::fromMap(const QVariantMap &map)
     return hook;
 }
 
-} // namespace take
+} // namespace airo

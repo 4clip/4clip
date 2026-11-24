@@ -1,6 +1,6 @@
 #include "InputReferences.h"
 
-namespace take {
+namespace airo {
 namespace InputReferences {
 
 bool forget(Input &input, InputId removed)
@@ -15,4 +15,4 @@ bool forget(Input &input, InputId removed)
 }
 
 } // namespace InputReferences
-} // namespace take
+} // namespace airo

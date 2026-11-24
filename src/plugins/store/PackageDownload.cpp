@@ -7,7 +7,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 
-namespace take::store {
+namespace airo::store {
 
 namespace {
 
@@ -19,7 +19,7 @@ constexpr int HttpOk = 200;
 PackageDownload::PackageDownload(StoreRelease release, const QString &directory, QObject *parent)
     : QObject(parent),
       m_release(std::move(release)),
-      m_file(std::make_unique<QTemporaryFile>(QDir(directory).filePath(QStringLiteral("take-plugin-XXXXXX.takeplugin"))))
+      m_file(std::make_unique<QTemporaryFile>(QDir(directory).filePath(QStringLiteral("airo-plugin-XXXXXX.airoplugin"))))
 {}
 
 PackageDownload::~PackageDownload() = default;
@@ -110,4 +110,4 @@ QString PackageDownload::verify() const
     return {};
 }
 
-} // namespace take::store
+} // namespace airo::store

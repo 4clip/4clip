@@ -10,7 +10,7 @@ class QTcpSocket;
 namespace exemplo {
 
 // O servidor local do exemplo (permissão "localServer"): uma página HTML transparente com o
-// número da contagem, em http://127.0.0.1:<porta que o Take reservou>/<segredo>/. O segredo muda
+// número da contagem, em http://127.0.0.1:<porta que o Airo reservou>/<segredo>/. O segredo muda
 // a cada execução; a página busca o número em <segredo>/count a cada meio segundo. Só GET, uma
 // resposta por conexão.
 class CounterPage : public QObject

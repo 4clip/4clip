@@ -7,7 +7,7 @@
 #include <memory>
 
 // Donos RAII das estruturas da OpenSSL usadas pelo ed25519 (uso interno dos pacotes).
-namespace take::plugin::packages::OpenSsl {
+namespace airo::plugin::packages::OpenSsl {
 
 struct KeyDeleter
 {
@@ -27,4 +27,4 @@ inline const unsigned char *bytes(const QByteArray &data)
     return reinterpret_cast<const unsigned char *>(data.constData());
 }
 
-} // namespace take::plugin::packages::OpenSsl
+} // namespace airo::plugin::packages::OpenSsl

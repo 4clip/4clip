@@ -15,7 +15,7 @@
 #include <utility>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Os stingers abertos (ObsStinger), um por vídeo e ponto de corte, guardados para a próxima vez,
 // e a pré-carga deles (Engine::preloadStingers).
@@ -82,4 +82,4 @@ private:
     std::optional<StingerSettings> m_inUse; // o da transição em curso ou à espera
 };
 
-} // namespace take
+} // namespace airo

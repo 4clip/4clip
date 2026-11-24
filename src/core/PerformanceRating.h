@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Veredito do teste de desempenho para um formato, pela carga medida.
 //
@@ -43,4 +43,4 @@ QString key(Headroom headroom);
 
 } // namespace PerformanceRating
 
-} // namespace take
+} // namespace airo

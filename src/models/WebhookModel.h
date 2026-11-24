@@ -11,7 +11,7 @@
 #include <functional>
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Lista de Configurações › Webhooks: cada webhook e a última entrega dele.
 class WebhookModel : public QAbstractListModel
@@ -81,4 +81,4 @@ private:
     QList<Row> m_rows;
 };
 
-} // namespace take
+} // namespace airo

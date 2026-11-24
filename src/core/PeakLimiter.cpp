@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -151,4 +151,4 @@ double PeakLimiter::gainReductionDb() const
     return 20.0 * std::log10(std::max(m_gain, 1e-6));
 }
 
-} // namespace take
+} // namespace airo

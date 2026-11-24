@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 AudioRing::AudioRing(int capacityFrames)
     : m_samples(std::size_t(std::max(capacityFrames, 1)) * Channels, 0.0f)
@@ -68,4 +68,4 @@ int AudioRing::available() const
     return int(m_written.load(std::memory_order_acquire) - m_read.load(std::memory_order_acquire));
 }
 
-} // namespace take
+} // namespace airo

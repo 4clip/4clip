@@ -2,7 +2,7 @@
 
 #include "MapValues.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -121,4 +121,4 @@ void MatchMap::restoreProgress(Match &match, const QVariantMap &map)
     match.setClock(savedClock(map).ms, 0);
 }
 
-} // namespace take::placar
+} // namespace airo::placar

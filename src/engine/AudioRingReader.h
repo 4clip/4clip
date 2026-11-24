@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace take {
+namespace airo {
 
 class AudioRing;
 
@@ -45,4 +45,4 @@ private:
     quint64 m_adjustments = 0;
 };
 
-} // namespace take
+} // namespace airo

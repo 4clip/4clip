@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace take::NdiMachineName {
+namespace airo::NdiMachineName {
 
 // Como o NDI costuma chamar este computador: o nome de rede sem o domínio, em maiúsculas
 // ("ESTUDIO"). É uma estimativa (o NDI pode usar outro nome). Lido do sistema aqui, na raiz de
@@ -10,4 +10,4 @@ namespace take::NdiMachineName {
 // procura de fontes NDI), para os dois usarem o mesmo e os testes passarem um fixo.
 QString thisComputer();
 
-} // namespace take::NdiMachineName
+} // namespace airo::NdiMachineName

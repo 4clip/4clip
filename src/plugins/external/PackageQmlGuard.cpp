@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -62,7 +62,7 @@ QUrl PackageQmlGuard::intercept(const QUrl &url, DataType type)
     return {};
 }
 
-// Sem diferença de maiúsculas: o disco do Mac não diferencia, e o caminho vem do Take.
+// Sem diferença de maiúsculas: o disco do Mac não diferencia, e o caminho vem do Airo.
 bool PackageQmlGuard::isInsidePackages(const QString &path) const
 {
     return realPath(path).startsWith(realPath(m_root) + QLatin1Char('/'), Qt::CaseInsensitive);
@@ -77,4 +77,4 @@ QString PackageQmlGuard::packageFolderOf(const QString &path) const
     return at < 0 ? QString() : clean.left(at);
 }
 
-} // namespace take
+} // namespace airo

@@ -12,7 +12,7 @@ status=0
 
 echo "1) Textos do QML sem qsTr():"
 # Propriedades que mostram texto ao operador. Literais permitidos sem tradução:
-# a marca e símbolos (T, Take, +, ×, ▾, —).
+# a marca e símbolos (T, Airo, +, ×, ▾, —).
 missing=$(perl -CSD -Mutf8 -ne '
     # Texto exibido: tem letra e (espaço, maiúscula inicial ou letra acentuada). Assim chaves
     # internas ("name", "slideTitle") e formatos ("f") não contam.
@@ -23,7 +23,7 @@ missing=$(perl -CSD -Mutf8 -ne '
             next if $wrapped;
             next unless $literal =~ /\p{L}/;
             next unless $literal =~ /\s|^\p{Lu}|[^\x00-\x7F]/;
-            next if $literal =~ /^\s*(T|Take)\s*$/;
+            next if $literal =~ /^\s*(T|Airo)\s*$/;
             print "   $ARGV:$.: \"$literal\"\n";
         }
     }

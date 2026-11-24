@@ -5,11 +5,11 @@
 #include <QStringList>
 #include <QUrl>
 
-// Tipos de dados que a loja de plugins devolve (docs/plugins/LOJA.md, "Contrato com o Take").
+// Tipos de dados que a loja de plugins devolve (docs/plugins/LOJA.md, "Contrato com o Airo").
 // Só dados: quem decide o que fazer com eles é o controlador da loja.
-namespace take::store {
+namespace airo::store {
 
-// Maior pacote que o Take aceita baixar, mesmo que a loja declare mais.
+// Maior pacote que o Airo aceita baixar, mesmo que a loja declare mais.
 inline constexpr qint64 MaxPackageSize = qint64(256) * 1024 * 1024;
 
 // Um pacote publicado para a plataforma e o canal pedidos. `url` pode ser relativa ao
@@ -20,7 +20,7 @@ struct StoreRelease
     QString version;  // "1.0.0"
     int apiMin = 0;   // faixa de plugin::ApiVersion aceita
     int apiMax = 0;
-    qint64 size = 0;  // bytes do .takeplugin
+    qint64 size = 0;  // bytes do .airoplugin
     QString sha256;   // hex minúsculo do arquivo inteiro
     QUrl url;
     QString signature;
@@ -34,13 +34,13 @@ struct StorePublisher
     bool verified = false; // "Verificado pela loja"
 };
 
-// O que o Take diz à loja em toda consulta: o catálogo é estático por combinação.
+// O que o Airo diz à loja em toda consulta: o catálogo é estático por combinação.
 struct StoreQuery
 {
-    QString takeVersion;                         // "1.4.0"
+    QString airoVersion;                         // "1.4.0"
     QString platform;                            // "macos-arm64" (PluginPlatform::current())
     QString channel = QStringLiteral("stable");  // "stable" | "beta"
     QString language;                            // "pt-BR": textos da loja nesse idioma, se houver
 };
 
-} // namespace take::store
+} // namespace airo::store

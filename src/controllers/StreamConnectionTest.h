@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class StreamingController;
 
@@ -62,4 +62,4 @@ private:
     QHash<QString, Entry> m_entries;
 };
 
-} // namespace take
+} // namespace airo

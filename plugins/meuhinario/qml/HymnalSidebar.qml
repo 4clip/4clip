@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Coluna "Hinários" da janela Hinário: Todos, Favoritos e os hinários da conta (o escolhido filtra
 // a busca) e, embaixo, a última sincronização.

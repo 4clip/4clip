@@ -10,7 +10,7 @@
 #include <functional>
 #include <map>
 
-namespace take {
+namespace airo {
 
 // Renderiza miniaturas fora da tela: cada chave vira uma textura pequena que é copiada
 // para a memória e entregue como QImage. A leitura usa o quadro do ciclo anterior,
@@ -52,4 +52,4 @@ private:
     std::map<int, Slot> m_slots;
 };
 
-} // namespace take
+} // namespace airo

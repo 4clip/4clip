@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -47,7 +47,7 @@ QString escapedInstance(QString name)
     return name;
 }
 
-// Nome completo da instância ("Take do Pedro._take._tcp.local"), o host (".local") e o TXT. Sem
+// Nome completo da instância ("Airo do Pedro._airo._tcp.local"), o host (".local") e o TXT. Sem
 // endereços: o Windows responde com os do próprio host. nullptr se o Windows recusou.
 PDNS_SERVICE_INSTANCE instanceOf(const ServiceAnnouncement &announcement)
 {
@@ -219,4 +219,4 @@ void WindowsServiceAnnouncer::finished(quint64 generation, bool registered, cons
     notifyLost();
 }
 
-} // namespace take
+} // namespace airo

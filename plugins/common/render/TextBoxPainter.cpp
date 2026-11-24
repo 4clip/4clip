@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 namespace {
 
@@ -105,4 +105,4 @@ void TextBoxPainter::paintShadow(QPainter &painter, const WrappedText &wrapped, 
     painter.drawImage(QPointF(0, 0), blurred(layer, ShadowBlur * scale));
 }
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

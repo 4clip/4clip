@@ -2,7 +2,7 @@
 
 #include "Input.h"
 
-namespace take {
+namespace airo {
 
 void NewInputAudio::applyTo(Input &input) const
 {
@@ -15,4 +15,4 @@ bool NewInputAudio::isCameraFeed(InputKind::Value kind)
     return kind == InputKind::Camera || kind == InputKind::Network;
 }
 
-} // namespace take
+} // namespace airo

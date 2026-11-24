@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Monta o Take-macOS-arm64.dmg a partir do Take.app do build (preset macos-release).
+# Monta o Airo-macOS-arm64.dmg a partir do Airo.app do build (preset macos-release).
 #   1. copia o .app para uma pasta de trabalho (o do build fica como está);
 #   2. macdeployqt: frameworks, plugins e módulos QML do Qt dentro do .app;
 #   3. tira do executável os caminhos de busca absolutos da máquina que compilou (o Qt do build
 #      e o OBS.app de external/): o .app só usa o que leva dentro;
 #   4. assinatura ad-hoc de tudo (o app não é notarizado; docs/INSTALAR-MACOS.md);
-#   5. DMG com o Take.app e um atalho para /Applications.
-# Uso: tools/package-macos.sh <Take.app do build> <saída .dmg>
+#   5. DMG com o Airo.app e um atalho para /Applications.
+# Uso: tools/package-macos.sh <Airo.app do build> <saída .dmg>
 # O macdeployqt vem de $MACDEPLOYQT, de $QT_ROOT_DIR/bin (install-qt-action) ou do PATH.
 set -euo pipefail
 
-SOURCE_APP=${1:?uso: package-macos.sh <Take.app> <saída.dmg>}
-DMG=${2:?uso: package-macos.sh <Take.app> <saída.dmg>}
+SOURCE_APP=${1:?uso: package-macos.sh <Airo.app> <saída.dmg>}
+DMG=${2:?uso: package-macos.sh <Airo.app> <saída.dmg>}
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VOLUME_NAME=Take
+VOLUME_NAME=Airo
 HDIUTIL_ATTEMPTS=4 # o hdiutil do runner às vezes falha com "Resource busy"
 
 find_macdeployqt() {
@@ -26,8 +26,8 @@ find_macdeployqt() {
     fi
 }
 
-# Pastas com o QML que o Take carrega: o qmlimportscanner lê os imports delas para saber quais
-# módulos QML do Qt copiar (o QML do Take é compilado no executável).
+# Pastas com o QML que o Airo carrega: o qmlimportscanner lê os imports delas para saber quais
+# módulos QML do Qt copiar (o QML do Airo é compilado no executável).
 qml_dir_args() {
     echo "-qmldir=$ROOT/qml"
     for dir in "$ROOT"/plugins/*/qml; do
@@ -35,7 +35,7 @@ qml_dir_args() {
     done
 }
 
-# A fonte de navegador (obs-browser) liga com QtWidgets, que o Take não usa: o macdeployqt só
+# A fonte de navegador (obs-browser) liga com QtWidgets, que o Airo não usa: o macdeployqt só
 # copia o que os executáveis indicados pedem, então ela entra como executável extra.
 extra_executable_args() {
     local app=$1
@@ -55,7 +55,7 @@ deploy_qt() {
     # O driver do Mimer SQL também liga com uma biblioteca de fora (/usr/local/lib/libmimerapi).
     rm -f "$app/Contents/PlugIns/sqldrivers/libqsqlmimer.dylib"
     # Plataforma offscreen: o macdeployqt só leva a cocoa; a offscreen permite abrir o pacote sem
-    # tela (smoke test do CI e capturas com TAKE_SCREENSHOT).
+    # tela (smoke test do CI e capturas com AIRO_SCREENSHOT).
     local plugins
     plugins="$("$(dirname "$(find_macdeployqt)")/qtpaths" --query QT_INSTALL_PLUGINS)"
     if [[ -f "$plugins/platforms/libqoffscreen.dylib" ]]; then
@@ -104,7 +104,7 @@ main() {
     WORK="$(mktemp -d)"
     trap 'rm -rf "$WORK"' EXIT
     stage="$WORK/$VOLUME_NAME"
-    app="$stage/Take.app"
+    app="$stage/Airo.app"
     mkdir -p "$stage"
     ditto "$SOURCE_APP" "$app"
 

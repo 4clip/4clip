@@ -1,6 +1,6 @@
 #include "KnownHymns.h"
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 KnownHymns::KnownHymns(const LibraryStore *store)
     : m_store(store)
@@ -31,4 +31,4 @@ void KnownHymns::forget()
     m_loaded = false;
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

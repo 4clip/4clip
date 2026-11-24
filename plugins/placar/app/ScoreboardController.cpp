@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace take::placar {
+namespace airo::placar {
 
 ScoreboardController::ScoreboardController(MatchHub *hub, OnAirWatch *onAir, QObject *parent)
     : QObject(parent)
@@ -341,4 +341,4 @@ void ScoreboardController::retranslate()
     emit onAirChanged();
 }
 
-} // namespace take::placar
+} // namespace airo::placar

@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 namespace TemplatePluginSlots {
 
 namespace {
@@ -37,4 +37,4 @@ void apply(Project &project, const QList<TemplatePluginSlot> &pluginSlots, const
 }
 
 } // namespace TemplatePluginSlots
-} // namespace take
+} // namespace airo

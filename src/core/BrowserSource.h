@@ -6,7 +6,7 @@
 
 #include <array>
 
-namespace take {
+namespace airo {
 
 // Configuração de um input Navegador (página da web ou overlay HTML), guardada em
 // Input::settings: "url", "width", "height", "fps", "zoom" (%), "transparent", "css",
@@ -31,8 +31,8 @@ struct BrowserSource
     bool pageAudio = false;  // som da página no program (desligado evita surpresas)
     bool reloadOnAir = false; // recarrega ao entrar no ar (reinicia contadores e animações)
     bool stopOffAir = false;  // "Pausar fora do ar": a página fecha fora do preview e do program
-    // "Permitir interação": o operador clica, rola e digita na página pelo Take. Não muda a fonte
-    // do motor (ver engineSettings), só se o Take repassa mouse e teclado.
+    // "Permitir interação": o operador clica, rola e digita na página pelo Airo. Não muda a fonte
+    // do motor (ver engineSettings), só se o Airo repassa mouse e teclado.
     bool interact = false;
 
     // Lido do preset: tamanho, quadros e zoom fora dos limites (preset editado à mão) voltam ao
@@ -40,7 +40,7 @@ struct BrowserSource
     static BrowserSource fromSettings(const QVariantMap &settings);
     QVariantMap toSettings() const;
     // As configurações de um input que a fonte do motor usa: sem "interact", que só decide se o
-    // Take repassa mouse e teclado. Ligar ou desligar a interação não recria a página no ar.
+    // Airo repassa mouse e teclado. Ligar ou desligar a interação não recria a página no ar.
     static QVariantMap engineSettings(QVariantMap settings);
     // Sem endereço: um input de plugin sem página volta ao quadro desenhado por ele.
     bool isEmpty() const { return url.trimmed().isEmpty(); }
@@ -48,4 +48,4 @@ struct BrowserSource
     bool operator==(const BrowserSource &) const = default;
 };
 
-} // namespace take
+} // namespace airo

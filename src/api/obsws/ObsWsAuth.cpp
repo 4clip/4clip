@@ -3,7 +3,7 @@
 #include <QCryptographicHash>
 #include <QRandomGenerator>
 
-namespace take {
+namespace airo {
 
 QString ObsWsAuth::randomText()
 {
@@ -27,4 +27,4 @@ QByteArray ObsWsAuth::expected(const QString &password, const QString &salt, con
     return response(secret(password, salt), challenge);
 }
 
-} // namespace take
+} // namespace airo

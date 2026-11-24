@@ -6,7 +6,7 @@
 
 #include <optional>
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -56,4 +56,4 @@ void RecoveryStore::dropOldest()
     m_entries.erase(oldest);
 }
 
-} // namespace take::placar
+} // namespace airo::placar

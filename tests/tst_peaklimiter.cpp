@@ -8,7 +8,7 @@
 #include <numbers>
 #include <vector>
 
-using namespace take;
+using namespace airo;
 
 namespace {
 
@@ -51,7 +51,7 @@ float peak(const std::vector<float> &samples, std::size_t from = 0)
 
 } // namespace
 
-// Limiter de pico do Master do Take (PeakLimiter): o teto vale, o estéreo fica ligado e a linha
+// Limiter de pico do Master do Airo (PeakLimiter): o teto vale, o estéreo fica ligado e a linha
 // de atraso nunca some (ligar e desligar sem estalo).
 class TestPeakLimiter : public QObject
 {

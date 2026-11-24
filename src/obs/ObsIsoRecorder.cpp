@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -30,7 +30,7 @@ ObsIsoRecorder::ObsIsoRecorder(ObsProgramEncoders &encoders, Callbacks callbacks
 {
 }
 
-// Fechando o Take no meio: corta as saídas (sem esperar o "stop") e solta tudo na ordem.
+// Fechando o Airo no meio: corta as saídas (sem esperar o "stop") e solta tudo na ordem.
 ObsIsoRecorder::~ObsIsoRecorder()
 {
     for (const std::unique_ptr<Track> &track : m_tracks)
@@ -123,7 +123,7 @@ bool ObsIsoRecorder::attachVideo(Track &track, const OutputEncoding &encoding, o
         *error = tr("não foi possível criar o vídeo do input");
         return false;
     }
-    track.video = ObsEncoders::createVideo(encoding, "Take · ISO vídeo", video);
+    track.video = ObsEncoders::createVideo(encoding, "Airo · ISO vídeo", video);
     if (!track.video) {
         *error = tr("nenhum encoder de vídeo disponível neste formato");
         return false;
@@ -136,7 +136,7 @@ bool ObsIsoRecorder::openOutput(Track &track, const IsoTarget &target, QString *
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_string(settings, "path", target.path.toUtf8().constData());
     obs_data_set_string(settings, "muxer_settings", Fragmented);
-    track.output = obs_output_create("ffmpeg_muxer", "Take · ISO", settings, nullptr);
+    track.output = obs_output_create("ffmpeg_muxer", "Airo · ISO", settings, nullptr);
     if (!track.output) {
         *error = tr("a saída de gravação (ffmpeg_muxer) não está disponível");
         return false;
@@ -267,4 +267,4 @@ void ObsIsoRecorder::finish()
     m_callbacks.state(false);
 }
 
-} // namespace take
+} // namespace airo

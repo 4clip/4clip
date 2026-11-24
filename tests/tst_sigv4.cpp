@@ -3,7 +3,7 @@
 #include <QTest>
 #include <QTimeZone>
 
-using namespace take;
+using namespace airo;
 
 namespace {
 

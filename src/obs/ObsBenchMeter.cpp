@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -114,4 +114,4 @@ double ObsBenchMeter::renderFps()
     return double(ovi.fps_num) / double(ovi.fps_den);
 }
 
-} // namespace take
+} // namespace airo

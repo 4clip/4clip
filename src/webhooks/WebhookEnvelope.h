@@ -5,18 +5,18 @@
 #include <QJsonObject>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // O corpo de toda entrega de webhook e a assinatura dele (formato em docs/WEBHOOKS.md):
 // {"id":"dlv_…","event":"…","timestamp":"2026-11-15T10:42:18-03:00","project":"…",
-//  "take_version":"…","data":{…}}
+//  "airo_version":"…","data":{…}}
 struct WebhookEnvelope
 {
     QString deliveryId;
     QString event;
     QDateTime timestamp;
     QString project;
-    QString takeVersion;
+    QString airoVersion;
     QJsonObject data;
 
     // JSON com 2 espaços de recuo, chaves de fora nesta ordem. É exatamente o que vai na
@@ -31,4 +31,4 @@ struct WebhookEnvelope
     static QString signature(const QByteArray &body, const QString &secret);
 };
 
-} // namespace take
+} // namespace airo

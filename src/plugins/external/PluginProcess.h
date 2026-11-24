@@ -7,12 +7,12 @@
 
 class QProcess;
 
-namespace take {
+namespace airo {
 
 // O processo de um plugin: ambiente mínimo, sem shell, pasta da versão instalada como diretório
 // de trabalho. O endereço do canal e o token vão só pela entrada padrão (nunca por argumento ou
 // variável de ambiente, que outros processos do usuário conseguem ler); a porta do servidor
-// local, que não é segredo, vai no ambiente (TAKE_PLUGIN_PORT). Só terminate() e o destrutor
+// local, que não é segredo, vai no ambiente (AIRO_PLUGIN_PORT). Só terminate() e o destrutor
 // bloqueiam, e por pouco tempo.
 class PluginProcess : public QObject
 {
@@ -31,7 +31,7 @@ public:
     };
 
     explicit PluginProcess(QObject *parent = nullptr);
-    // Ao sair do Take: mata o processo e espera pouco (como terminate()).
+    // Ao sair do Airo: mata o processo e espera pouco (como terminate()).
     ~PluginProcess() override;
 
     void start(const Launch &launch);
@@ -56,4 +56,4 @@ private:
     QByteArray m_invite;
 };
 
-} // namespace take
+} // namespace airo

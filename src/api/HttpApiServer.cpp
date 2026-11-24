@@ -14,7 +14,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -249,4 +249,4 @@ QHttpServerResponse HttpApiServer::methodNotAllowed()
     return response;
 }
 
-} // namespace take
+} // namespace airo

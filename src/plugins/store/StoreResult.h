@@ -5,7 +5,7 @@
 #include <optional>
 #include <utility>
 
-namespace take::store {
+namespace airo::store {
 
 // Resultado de uma leitura da loja: o valor ou o motivo legível (já traduzido) da falha.
 template<typename T>
@@ -29,4 +29,4 @@ private:
     QString m_error;
 };
 
-} // namespace take::store
+} // namespace airo::store

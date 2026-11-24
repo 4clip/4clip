@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class AudioSettingsController;
 class Engine;
@@ -62,4 +62,4 @@ private:
     std::optional<AudioOutputRoute> m_route; // a dos fones agora (soloRoute)
 };
 
-} // namespace take
+} // namespace airo

@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 // Token bucket com relógio injetável: folga de um segundo, espera proporcional ao que falta,
 // média no limite, 0 sem limite.

@@ -1,6 +1,6 @@
 #include "ExternalPluginStatus.h"
 
-namespace take {
+namespace airo {
 
 ExternalPluginStatus::ExternalPluginStatus(QObject *parent)
     : QObject(parent)
@@ -69,4 +69,4 @@ void ExternalPluginStatus::retranslate()
         emit stateChanged();
 }
 
-} // namespace take
+} // namespace airo

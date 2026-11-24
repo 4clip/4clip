@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 AudioMixOutputs::AudioMixOutputs(AudioSinkFactory sinks, TapFactory taps, int sampleRate, InputTapFactory inputTaps)
     : m_sinks(std::move(sinks))
@@ -151,4 +151,4 @@ void AudioMixOutputs::open(Output &output) const
         qCWarning(lcEngine) << "Mixagem" << AudioMixes::letter(output.route.mix) << "sem saída em" << output.route.device;
 }
 
-} // namespace take
+} // namespace airo

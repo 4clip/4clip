@@ -5,7 +5,7 @@
 
 #include <optional>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 class SignatureVerifier;
 
@@ -27,4 +27,4 @@ struct SignatureStatus
                                  const SignatureVerifier &verifier);
 };
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

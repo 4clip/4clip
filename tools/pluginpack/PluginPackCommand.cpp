@@ -8,7 +8,7 @@
 
 #include <cstdlib>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 namespace {
 
@@ -98,4 +98,4 @@ int PluginPackCommand::fail(const QString &message)
     return EXIT_FAILURE;
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

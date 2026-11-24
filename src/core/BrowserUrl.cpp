@@ -4,7 +4,7 @@
 #include <QFileInfo>
 #include <QRegularExpression>
 
-namespace take::BrowserUrl {
+namespace airo::BrowserUrl {
 
 namespace {
 
@@ -95,4 +95,4 @@ QString localFile(const QString &typed)
     return url.isLocalFile() ? url.toLocalFile() : QString();
 }
 
-} // namespace take::BrowserUrl
+} // namespace airo::BrowserUrl

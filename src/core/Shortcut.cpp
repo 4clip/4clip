@@ -5,7 +5,7 @@
 #include <array>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -166,4 +166,4 @@ QList<Shortcut> Shortcut::defaults()
     return list;
 }
 
-} // namespace take
+} // namespace airo

@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <array>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -147,4 +147,4 @@ std::optional<UploadJob> UploadJob::fromJson(const QJsonObject &json)
     return job;
 }
 
-} // namespace take
+} // namespace airo

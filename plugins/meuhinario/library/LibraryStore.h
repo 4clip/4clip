@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // Biblioteca local do Meu Hinário em disco, em JSON legível, dentro de `rootDir`:
 //
@@ -88,4 +88,4 @@ private:
     quint64 m_revision = 0;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

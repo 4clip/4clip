@@ -1,6 +1,6 @@
 #include "PassageRules.h"
 
-namespace take::biblia::PassageRules {
+namespace airo::biblia::PassageRules {
 
 namespace {
 
@@ -64,4 +64,4 @@ std::optional<std::pair<int, int>> wholeChapter(const QList<Verse> &chapter)
     return snap(chapter, chapter.first().number, chapter.last().end);
 }
 
-} // namespace take::biblia::PassageRules
+} // namespace airo::biblia::PassageRules

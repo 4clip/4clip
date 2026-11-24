@@ -2,7 +2,7 @@
 
 #include "OpenSslHandles.h"
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 namespace {
 
@@ -63,4 +63,4 @@ QByteArray Ed25519Signer::sign(const QByteArray &message) const
     return signature;
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

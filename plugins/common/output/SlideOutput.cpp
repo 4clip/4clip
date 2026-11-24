@@ -3,7 +3,7 @@
 #include "PanelMessage.h"
 #include "PluginHost.h"
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 SlideOutput::SlideOutput(plugin::PluginHost *host, const QString &framesDir)
     : m_host(host)
@@ -44,4 +44,4 @@ void SlideOutput::showPage(InputId input, const PresentationSetting &setting, co
     m_server.publish(input, PanelMessage::state(setting, slide, options, background));
 }
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

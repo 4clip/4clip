@@ -6,8 +6,8 @@
 #include <QJsonObject>
 #include <QTest>
 
-using namespace take::biblia;
-using namespace take::plugincommon;
+using namespace airo::biblia;
+using namespace airo::plugincommon;
 
 namespace {
 

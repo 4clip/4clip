@@ -4,7 +4,7 @@
 #include "ReferenceFormat.h"
 #include "ScreenText.h"
 
-namespace take::biblia {
+namespace airo::biblia {
 
 ReadingView::ReadingView(PassageText text)
     : m_text(text)
@@ -41,4 +41,4 @@ QString ReadingView::screenReference(const BibleScreen &screen, const BibleReadi
     return ReferenceFormat::full(m_text.bookName(passage), passage.chapter, screen.firstVerse, screen.lastVerse);
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

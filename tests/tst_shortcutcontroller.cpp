@@ -26,8 +26,8 @@
 #include <QTest>
 #include <QWindow>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Atalhos: padrões, preset por cima dos gerais, conflitos, gravação de teclas e o que cada
 // função faz no switcher.

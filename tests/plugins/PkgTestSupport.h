@@ -1,6 +1,6 @@
 #pragma once
 
-// Apoio aos testes dos pacotes .takeplugin (tst_pkg_*): manifesto de exemplo, montagem de
+// Apoio aos testes dos pacotes .airoplugin (tst_pkg_*): manifesto de exemplo, montagem de
 // pacotes com ou sem assinatura e remendos em bytes de zip para simular pacotes hostis.
 
 #include "Ed25519Signer.h"
@@ -22,7 +22,7 @@
 
 namespace pkgtest {
 
-using namespace take::plugin::packages;
+using namespace airo::plugin::packages;
 
 // Nome de executável na plataforma atual: no Windows só um .exe roda (QFileInfo::isExecutable).
 inline QString executableName(const QString &base)
@@ -49,13 +49,13 @@ inline QString otherPlatform()
 inline QJsonObject manifestObject(const QString &version = QStringLiteral("1.0.0"))
 {
     return QJsonObject {
-        {QStringLiteral("id"), QStringLiteral("app.take.teste")},
+        {QStringLiteral("id"), QStringLiteral("io.airo.teste")},
         {QStringLiteral("name"), QStringLiteral("Teste")},
         {QStringLiteral("version"), version},
-        {QStringLiteral("vendor"), QStringLiteral("Take")},
+        {QStringLiteral("vendor"), QStringLiteral("Airo")},
         {QStringLiteral("description"), QStringLiteral("Plugin de teste")},
-        {QStringLiteral("apiMin"), take::plugin::ApiVersion},
-        {QStringLiteral("apiMax"), take::plugin::ApiVersion},
+        {QStringLiteral("apiMin"), airo::plugin::ApiVersion},
+        {QStringLiteral("apiMax"), airo::plugin::ApiVersion},
         {QStringLiteral("platforms"), QJsonObject {{PluginPlatform::current(), executablePath()}}},
     };
 }

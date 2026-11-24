@@ -3,7 +3,7 @@
 #include <QByteArray>
 #include <QList>
 
-namespace take {
+namespace airo {
 
 // Os bytes que vão dentro de um QR code em modo byte com correção de erro M (ISO/IEC 18004):
 // cabeçalho, dados, terminador e enchimento, divididos em blocos, cada bloco com os códigos de
@@ -24,4 +24,4 @@ QByteArray encode(const QByteArray &data, int version);
 QByteArray reedSolomon(const QByteArray &data, int ecBytes);
 
 } // namespace QrCodewords
-} // namespace take
+} // namespace airo

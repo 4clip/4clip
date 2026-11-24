@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Mouse e teclado do operador levados à página de um input Navegador ("Permitir interação",
 // mockup AddBrowser). Tipos simples, sem nada do motor: o BrowserInteractionController decide
@@ -68,4 +68,4 @@ bool isPageButton(Qt::MouseButton button);
 int domKeyCode(int qtKey);
 
 } // namespace PageInput
-} // namespace take
+} // namespace airo

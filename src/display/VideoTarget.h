@@ -5,7 +5,7 @@
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 namespace VideoTarget {
 Q_NAMESPACE
 QML_ELEMENT
@@ -22,4 +22,4 @@ Q_ENUM_NS(Value)
 DisplayTarget toDisplayTarget(Value target, InputId input);
 
 } // namespace VideoTarget
-} // namespace take
+} // namespace airo

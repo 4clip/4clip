@@ -4,7 +4,7 @@
 #include "GoogleAccountController.h"
 #include "Logging.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -171,4 +171,4 @@ void CloudSettingsController::setTesting(bool testing)
     emit testingChanged();
 }
 
-} // namespace take
+} // namespace airo

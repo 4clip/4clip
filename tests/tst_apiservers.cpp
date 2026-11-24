@@ -4,10 +4,10 @@
 #include <QJsonDocument>
 #include <QTest>
 
-using namespace take;
-using take::test::ApiTestRig;
-using take::test::RawWebSocket;
-using take::test::closeCodeOf;
+using namespace airo;
+using airo::test::ApiTestRig;
+using airo::test::RawWebSocket;
+using airo::test::closeCodeOf;
 
 // Os servidores de verdade, por loopback: WebSocket (hello, token, funções, eventos, erros) e
 // HTTP (token por cabeçalho ou URL, state, funções). Porta 0: o sistema escolhe uma livre.

@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace take::LocalNetworks {
+namespace airo::LocalNetworks {
 
 namespace {
 
@@ -115,4 +115,4 @@ QVariantList forListenHost(const QList<Candidate> &candidates, const QString &li
     return chosen;
 }
 
-} // namespace take::LocalNetworks
+} // namespace airo::LocalNetworks

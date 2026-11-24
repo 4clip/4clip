@@ -17,7 +17,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -41,7 +41,7 @@ WebhookController::WebhookController(Parts parts, QObject *parent)
     , m_inputs(parts.inputs)
     , m_scheduler(parts.scheduler)
     , m_projectName(std::move(parts.projectName))
-    , m_takeVersion(std::move(parts.takeVersion))
+    , m_airoVersion(std::move(parts.airoVersion))
 {
     Q_ASSERT(m_inputs && m_scheduler && m_projectName);
     const auto now = [scheduler = m_scheduler] { return scheduler->now(); };
@@ -50,7 +50,7 @@ WebhookController::WebhookController(Parts parts, QObject *parent)
     m_sender = new WebhookSender(this);
     m_dispatcher
         = new WebhookDispatcher({m_sender, m_scheduler, [this](const QString &id) { return m_hooks->find(id); },
-                                    [this](const QString &id) { return secret(id); }, m_takeVersion},
+                                    [this](const QString &id) { return secret(id); }, m_airoVersion},
             this);
     // Um envio em andamento termina depois de o webhook ser apagado: o resultado é descartado.
     connect(m_dispatcher, &WebhookDispatcher::updated, this, [this](const WebhookDelivery &delivery) {
@@ -58,7 +58,7 @@ WebhookController::WebhookController(Parts parts, QObject *parent)
             m_log->record(delivery);
     });
     connect(m_dispatcher, &WebhookDispatcher::finished, this, &WebhookController::onFinished);
-    m_tester = new WebhookTester(m_sender, m_takeVersion, this);
+    m_tester = new WebhookTester(m_sender, m_airoVersion, this);
     connect(m_tester, &WebhookTester::started, this, [this](const WebhookDelivery &delivery) {
         if (contains(delivery.webhookId))
             m_log->record(delivery);
@@ -302,7 +302,7 @@ QString WebhookController::generateSecret() const
 QString WebhookController::examplePayload(const QString &event) const
 {
     WebhookEnvelope envelope {QStringLiteral("dlv_9f31a2c4e7b0"), event, m_scheduler->now(), m_projectName(),
-        m_takeVersion, m_catalog.example(event)};
+        m_airoVersion, m_catalog.example(event)};
     return QString::fromUtf8(envelope.body());
 }
 
@@ -367,7 +367,7 @@ WebhookDelivery WebhookController::newDelivery(
     delivery.createdAt = m_scheduler->now();
     const QJsonObject payload = event == WebhookEvents::TestEvent ? WebhookEvents::example(event) : data;
     delivery.body
-        = WebhookEnvelope {delivery.deliveryId, event, delivery.createdAt, m_projectName(), m_takeVersion, payload}
+        = WebhookEnvelope {delivery.deliveryId, event, delivery.createdAt, m_projectName(), m_airoVersion, payload}
               .body();
     return delivery;
 }
@@ -461,4 +461,4 @@ void WebhookController::setTrainingMode(TrainingMode *training)
     m_training = training;
 }
 
-} // namespace take
+} // namespace airo

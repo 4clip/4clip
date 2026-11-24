@@ -6,7 +6,7 @@
 
 class QSettings;
 
-namespace take {
+namespace airo {
 
 class SystemColorScheme;
 
@@ -18,7 +18,7 @@ class ThemePreference : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
 
-    Q_PROPERTY(take::ThemePreference::Mode mode READ mode WRITE setMode NOTIFY modeChanged)
+    Q_PROPERTY(airo::ThemePreference::Mode mode READ mode WRITE setMode NOTIFY modeChanged)
     Q_PROPERTY(bool light READ light NOTIFY lightChanged)
 
 public:
@@ -46,4 +46,4 @@ private:
     bool m_light = false;
 };
 
-} // namespace take
+} // namespace airo

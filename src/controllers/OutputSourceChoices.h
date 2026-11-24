@@ -3,7 +3,7 @@
 #include <QList>
 #include <QVariantList>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 
@@ -20,4 +20,4 @@ QVariantList build(const InputModel &inputs, Multiview multiview);
 bool affectsChoices(const QList<int> &roles);
 
 } // namespace OutputSourceChoices
-} // namespace take
+} // namespace airo

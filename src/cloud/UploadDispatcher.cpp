@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 UploadDispatcher::UploadDispatcher(const Dependencies &dependencies, QObject *parent)
     : QObject(parent)
@@ -196,4 +196,4 @@ void UploadDispatcher::kickLater()
     QMetaObject::invokeMethod(this, &UploadDispatcher::kick, Qt::QueuedConnection);
 }
 
-} // namespace take
+} // namespace airo

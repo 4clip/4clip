@@ -10,7 +10,7 @@
 #include <functional>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 // O arquivo que vai para a nuvem e o que o nome remoto precisa ({preset}/{data}).
 struct UploadSource
@@ -101,4 +101,4 @@ public:
     virtual void cancel() = 0;
 };
 
-} // namespace take
+} // namespace airo

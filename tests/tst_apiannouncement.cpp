@@ -23,8 +23,8 @@
 #include <QUrl>
 #include <QUrlQuery>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 namespace {
 
@@ -82,7 +82,7 @@ QByteArray txtValue(const ServiceAnnouncement &announcement, const QByteArray &k
 
 } // namespace
 
-// Anúncio mDNS (_take._tcp) e o endereço que o app recebe: QR do pareamento, hello e state.
+// Anúncio mDNS (_airo._tcp) e o endereço que o app recebe: QR do pareamento, hello e state.
 class TestApiAnnouncement : public QObject
 {
     Q_OBJECT
@@ -127,7 +127,7 @@ private slots:
         ApiController::Parts parts{settings, &secrets, {inputs, switcher, overlays, output, media}};
         parts.announcer = std::make_unique<FakeAnnouncer>(&log);
         parts.computerName = QStringLiteral("MacBook da mídia");
-        parts.takeVersion = QStringLiteral("1.2.3");
+        parts.airoVersion = QStringLiteral("1.2.3");
         api = new ApiController(std::move(parts), this);
     }
 
@@ -145,7 +145,7 @@ private slots:
         QVERIFY(!log.announcing);
     }
 
-    void webSocketOnAnnouncesTakeWithTxt()
+    void webSocketOnAnnouncesAiroWithTxt()
     {
         const int port = freePort();
         api->setWebSocketPort(port);
@@ -153,7 +153,7 @@ private slots:
         QVERIFY(api->webSocketRunning());
         QCOMPARE(log.announced.size(), 1);
         const ServiceAnnouncement &announced = log.announced.constLast();
-        QCOMPARE(announced.type, QStringLiteral("_take._tcp"));
+        QCOMPARE(announced.type, QStringLiteral("_airo._tcp"));
         QCOMPARE(announced.name, QStringLiteral("MacBook da mídia"));
         QCOMPARE(announced.port, port);
         QCOMPARE(txtValue(announced, "name"), QStringLiteral("MacBook da mídia").toUtf8());
@@ -196,7 +196,7 @@ private slots:
         QVERIFY(api->state()->identity().value(QStringLiteral("wsPort")).isNull());
     }
 
-    void closingTheTakeLeavesTheNetwork()
+    void closingTheAiroLeavesTheNetwork()
     {
         api->setWebSocketPort(freePort());
         api->setWebSocketEnabled(true);
@@ -220,7 +220,7 @@ private slots:
         if (QHostAddress(api->address()).isLoopback())
             QSKIP("Computador sem rede: o link do QR fica vazio de propósito.");
         const QUrl link(pairing->link());
-        QCOMPARE(link.scheme(), QStringLiteral("take"));
+        QCOMPARE(link.scheme(), QStringLiteral("airo"));
         QCOMPARE(link.host(), QStringLiteral("pair"));
         const QUrlQuery query(link);
         QCOMPARE(query.queryItemValue(QStringLiteral("host")), api->address());
@@ -260,10 +260,10 @@ private slots:
     {
         AnnouncerLog own;
         ApiAnnouncement announcement(std::make_unique<FakeAnnouncer>(&own), QStringLiteral("2.0"));
-        QVERIFY(!announcement.announcementFor({QStringLiteral("10.0.0.2"), 0, 4601, QStringLiteral("Take")}));
+        QVERIFY(!announcement.announcementFor({QStringLiteral("10.0.0.2"), 0, 4601, QStringLiteral("Airo")}));
         const std::optional<ServiceAnnouncement> unnamed = announcement.announcementFor({QStringLiteral("10.0.0.2"), 4600, 0, {}});
         QVERIFY(unnamed);
-        QCOMPARE(unnamed->name, QStringLiteral("Take"));
+        QCOMPARE(unnamed->name, QStringLiteral("Airo"));
         announcement.update({QStringLiteral("10.0.0.2"), 4600, 0, QStringLiteral("Sala")});
         announcement.update({QStringLiteral("10.0.0.3"), 4600, 0, QStringLiteral("Sala")}); // o IP não vai no anúncio
         QCOMPARE(own.announced.size(), 1);

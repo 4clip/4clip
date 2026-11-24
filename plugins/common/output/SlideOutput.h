@@ -6,11 +6,11 @@
 
 #include <QSet>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 // Para onde vai a tela de um input Hinário. Com motor que desenha páginas web (obs-browser),
 // o panel.html do Meu Hinário servido pelo PanelServer, com o estado por WebSocket (o input
@@ -35,4 +35,4 @@ private:
     QSet<InputId> m_pages; // inputs cuja página o host já aceitou
 };
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

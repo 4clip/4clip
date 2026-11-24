@@ -1,21 +1,21 @@
-# Plugin Meu Hinário (vem com o Take). Ver docs/plugins/MEU-HINARIO.md.
+# Plugin Meu Hinário (vem com o Airo). Ver docs/plugins/MEU-HINARIO.md.
 #   domain/   lógica pura: telas, apresentação, desenho da letra (testes próprios)
 #   library/  API do Meu Hinário, login por código, cache em disco, sincronização
-#   app/      o TakePlugin e os objetos que o QML usa
-#   qml/      formulário, aba, janela Hinário e página de configurações (módulo TakeMeuHinario)
+#   app/      o AiroPlugin e os objetos que o QML usa
+#   qml/      formulário, aba, janela Hinário e página de configurações (módulo AiroMeuHinario)
 # O desenho da letra, o transporte HTTP, o servidor local e o panel.html vêm da biblioteca comum
-# dos plugins (plugins/common: takeplugin_render e takeplugin_common).
-# Só depende do contrato de plugins (take_plugin_api) e de plugins/common, nunca do resto do Take.
+# dos plugins (plugins/common: airoplugin_render e airoplugin_common).
+# Só depende do contrato de plugins (airo_plugin_api) e de plugins/common, nunca do resto do Airo.
 add_subdirectory(domain)
 add_subdirectory(library)
 
 qt_add_library(meuhinario_plugin STATIC)
 
 qt_add_qml_module(meuhinario_plugin
-    URI TakeMeuHinario
+    URI AiroMeuHinario
     VERSION 1.0
-    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/TakeMeuHinario
-    DEPENDENCIES TakeUi
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/AiroMeuHinario
+    DEPENDENCIES AiroUi
     QML_FILES
         qml/HymnalDraftControls.qml
         qml/HymnalForm.qml
@@ -66,10 +66,10 @@ qt_add_qml_module(meuhinario_plugin
 
 target_include_directories(meuhinario_plugin PUBLIC app)
 find_package(Qt6 REQUIRED COMPONENTS Network WebSockets)
-target_link_libraries(meuhinario_plugin PUBLIC take_plugin_api takeplugin_common meuhinario_domain meuhinario_library
+target_link_libraries(meuhinario_plugin PUBLIC airo_plugin_api airoplugin_common meuhinario_domain meuhinario_library
                                                Qt6::Quick Qt6::Network Qt6::WebSockets)
-take_set_compiler_options(meuhinario_plugin)
+airo_set_compiler_options(meuhinario_plugin)
 
-if(TAKE_BUILD_TESTS)
+if(AIRO_BUILD_TESTS)
     add_subdirectory(tests)
 endif()

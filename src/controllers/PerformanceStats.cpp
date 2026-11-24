@@ -1,6 +1,6 @@
 #include "PerformanceStats.h"
 
-namespace take {
+namespace airo {
 
 PerformanceStats::PerformanceStats(Engine *engine, QObject *parent)
     : QObject(parent)
@@ -15,4 +15,4 @@ PerformanceStats::PerformanceStats(Engine *engine, QObject *parent)
     });
 }
 
-} // namespace take
+} // namespace airo

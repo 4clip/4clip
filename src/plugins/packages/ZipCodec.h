@@ -4,7 +4,7 @@
 
 #include <optional>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 // Compressão "deflate" crua (sem cabeçalho zlib), como dentro de um zip, e o CRC-32 do zip.
 // Funções livres sobre a zlib: não guardam estado.
@@ -18,4 +18,4 @@ quint32 crc32(const QByteArray &data);
 
 } // namespace ZipCodec
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

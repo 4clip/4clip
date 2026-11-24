@@ -11,7 +11,7 @@
 
 
 
-namespace take::store {
+namespace airo::store {
 
 // Uma resposta da loja em andamento. Segue redirecionamentos só para endereços permitidos
 // (StoreEndpoints::isAllowed, e nunca de https para http) e guarda o motivo legível de uma
@@ -46,4 +46,4 @@ private:
     bool m_finished = false;
 };
 
-} // namespace take::store
+} // namespace airo::store

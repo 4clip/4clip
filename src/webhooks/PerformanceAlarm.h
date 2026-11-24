@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace take {
+namespace airo {
 
 // Uma amostra de desempenho (1×/s, do motor).
 struct PerformanceSample
@@ -39,4 +39,4 @@ private:
     qint64 m_lastLagged = -1;
 };
 
-} // namespace take
+} // namespace airo

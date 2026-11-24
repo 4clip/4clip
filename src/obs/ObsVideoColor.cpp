@@ -1,6 +1,6 @@
 #include "ObsVideoColor.h"
 
-namespace take {
+namespace airo {
 namespace ObsVideoColor {
 
 video_colorspace colorspace(VideoColor::Space space)
@@ -22,4 +22,4 @@ video_range_type range(VideoColor::Range range)
 }
 
 } // namespace ObsVideoColor
-} // namespace take
+} // namespace airo

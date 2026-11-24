@@ -10,7 +10,7 @@
 
 class QNetworkAccessManager;
 
-namespace take {
+namespace airo {
 
 struct WebhookRequest
 {
@@ -52,4 +52,4 @@ private:
     QNetworkAccessManager *m_network = nullptr;
 };
 
-} // namespace take
+} // namespace airo

@@ -11,7 +11,7 @@
 // cache em disco (toJson), para que um arquivo do cache e uma resposta da API se leiam igual.
 // Entrada inválida nunca derruba: campo ausente ou fora de faixa vira o padrão, e item sem id
 // (id <= 0) é descartado pelas funções de lista.
-namespace take::meuhinario::ApiJson {
+namespace airo::meuhinario::ApiJson {
 
 Hymnal hymnalFromJson(const QJsonObject &object);
 QJsonObject toJson(const Hymnal &hymnal);
@@ -64,4 +64,4 @@ QJsonArray toJsonArray(const QList<T> &items)
     return array;
 }
 
-} // namespace take::meuhinario::ApiJson
+} // namespace airo::meuhinario::ApiJson

@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Estado de N buffers pré-alocados de uma fila (os quadros de vídeo ou os blocos de áudio do
 // NdiSendWorker): livre → enchendo → pronto → enviando → livre. Os prontos saem na ordem em que
@@ -39,4 +39,4 @@ private:
     std::uint64_t m_next = 0;
 };
 
-} // namespace take
+} // namespace airo

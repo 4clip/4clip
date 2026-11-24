@@ -3,7 +3,7 @@
 <!-- Tradução mínima usada só pelos testes do LanguageController. -->
 <TS version="2.1" language="en" sourcelanguage="pt_BR">
 <context>
-    <name>take::LanguageController</name>
+    <name>airo::LanguageController</name>
     <message>
         <source>Igual ao sistema: %1</source>
         <translation>Same as system: %1</translation>

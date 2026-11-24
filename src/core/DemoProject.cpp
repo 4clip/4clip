@@ -3,7 +3,7 @@
 #include <initializer_list>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -92,4 +92,4 @@ Project makeDemoProject()
     return project;
 }
 
-} // namespace take
+} // namespace airo

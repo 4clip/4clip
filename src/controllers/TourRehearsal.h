@@ -7,7 +7,7 @@
 #include <QObject>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class InputsController;
@@ -19,7 +19,7 @@ class TourCameras;
 // câmera no preview e no program, título no Overlay 1). Atende o "Fazer por mim" do cartão (uma
 // ação) e o desenvolvimento (--open=tour:<passo>, capturas: as ações antes de um passo). Usa os
 // mesmos controladores que a tela; o TourProgress vê as ações como veria as do operador. A câmera
-// e o título usados são os primeiros da grade, tenha o operador ou o Take os adicionado. Sem
+// e o título usados são os primeiros da grade, tenha o operador ou o Airo os adicionado. Sem
 // câmera ligada (TourCameras), a captura de tela faz o papel da câmera, como no diálogo.
 class TourRehearsal : public QObject
 {
@@ -64,4 +64,4 @@ private:
     Parts m_parts;
 };
 
-} // namespace take
+} // namespace airo

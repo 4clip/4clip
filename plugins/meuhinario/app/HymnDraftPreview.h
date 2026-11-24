@@ -10,16 +10,16 @@
 
 #include <optional>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 class HymnDraftStanzas;
 class PresentationHub;
 
-// Prévia do "Adicionar input" de um input Hinário (TakePlugin::showDraft): o quadro que ele
+// Prévia do "Adicionar input" de um input Hinário (AiroPlugin::showDraft): o quadro que ele
 // mostraria ao ser adicionado, com a configuração escolhida. Com primeiro hino, a primeira tela
 // dele (como o hub faz ao adicionar); sem, a tela atual da apresentação
 // escolhida (a principal, ou nada numa apresentação nova). A primeira tela é a da estrofe
@@ -69,4 +69,4 @@ private:
     std::optional<HymnFrame> m_drawn; // o último quadro enviado (nullopt: nada a mostrar)
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

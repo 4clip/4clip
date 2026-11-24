@@ -4,7 +4,7 @@
 
 #include <functional>
 
-namespace take::placar {
+namespace airo::placar {
 
 // De onde o plugin tira as horas: o tempo monotônico do relógio do jogo (QElapsedTimer, não
 // anda para trás se o operador mexer na hora do sistema) e a hora do sistema (época em ms), só
@@ -17,4 +17,4 @@ struct ClockSource
     static ClockSource system();
 };
 
-} // namespace take::placar
+} // namespace airo::placar

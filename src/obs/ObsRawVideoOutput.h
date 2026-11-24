@@ -6,10 +6,10 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 
 // Quadros crus de um vídeo da libobs (o mix principal ou o de um obs_view) entregues a um
-// callback, por uma saída privada só de vídeo ("take_raw_video"). Nesta libobs um
+// callback, por uma saída privada só de vídeo ("airo_raw_video"). Nesta libobs um
 // video_output_connect solto não liga o mix: sem raw_active ele não copia nada da GPU. A saída
 // faz o mesmo que a gravação (obs_output_begin_data_capture → raw_active), como o DistroAV.
 //
@@ -42,4 +42,4 @@ private:
     OBSOutputAutoRelease m_output;
 };
 
-} // namespace take
+} // namespace airo

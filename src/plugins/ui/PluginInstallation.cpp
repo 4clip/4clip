@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 using namespace plugin::packages;
 
@@ -27,4 +27,4 @@ InstalledPlugin PluginInstallation::installed(const QString &id) const
     return InstalledPlugins(m_root, m_verifier).load(id);
 }
 
-} // namespace take
+} // namespace airo

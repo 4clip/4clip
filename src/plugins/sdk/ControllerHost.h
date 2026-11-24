@@ -6,11 +6,11 @@
 #include <QPointer>
 #include <QRemoteObjectHost>
 
-namespace take::plugin::sdk {
+namespace airo::plugin::sdk {
 
 // O canal dos controladores no processo do plugin (BridgeProtocol.h, passo 5): na primeira
 // publicação abre a segunda conexão com "<token> controllers" e publica o controlador como
-// fonte dinâmica do Qt Remote Objects. No Take ele vira réplica, que o QML do pacote recebe como
+// fonte dinâmica do Qt Remote Objects. No Airo ele vira réplica, que o QML do pacote recebe como
 // `controller`: propriedades com NOTIFY, sinais e métodos (Q_INVOKABLE/slots) atravessam. Use
 // tipos simples (números, texto, QVariantList/QVariantMap); modelos de lista ainda não atravessam.
 class ControllerHost
@@ -32,4 +32,4 @@ private:
     QPointer<QObject> m_published;
 };
 
-} // namespace take::plugin::sdk
+} // namespace airo::plugin::sdk

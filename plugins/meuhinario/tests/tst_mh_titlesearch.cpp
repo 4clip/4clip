@@ -6,7 +6,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take::meuhinario;
+using namespace airo::meuhinario;
 
 namespace {
 

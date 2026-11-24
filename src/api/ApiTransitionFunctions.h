@@ -7,7 +7,7 @@
 #include <functional>
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class TransitionsController;
 
@@ -43,4 +43,4 @@ private:
     RunNamed m_run;
 };
 
-} // namespace take
+} // namespace airo

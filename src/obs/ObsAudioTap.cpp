@@ -4,7 +4,7 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 
 ObsAudioTap::ObsAudioTap(audio_t *source, int mix, AudioRing &ring, int sampleRate)
     : m_source(source ? source : obs_get_audio())
@@ -32,4 +32,4 @@ void ObsAudioTap::receive(void *param, std::size_t, audio_data *data)
                       int(data->frames));
 }
 
-} // namespace take
+} // namespace airo

@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Medida de um formato no teste de desempenho (Configurações › Vídeo): quanto o computador gasta
 // para fazer um quadro de uma cena de teste carregada naquele formato, e quanto processador.
@@ -50,4 +50,4 @@ struct FormatMeasurement
     static QString formatName(const VideoFormat &format);
 };
 
-} // namespace take
+} // namespace airo

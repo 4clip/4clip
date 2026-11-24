@@ -2,7 +2,7 @@
 
 #include "ProjectTemplates.h"
 
-namespace take {
+namespace airo {
 
 // Modelos básicos: preset vazio, evento com 2 câmeras e transmissão simples.
 namespace BasicTemplates {
@@ -17,4 +17,4 @@ ProjectTemplate simpleStreamInfo();
 Project simpleStream();
 
 } // namespace BasicTemplates
-} // namespace take
+} // namespace airo

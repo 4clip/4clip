@@ -1,6 +1,6 @@
 #include "BibleSlides.h"
 
-namespace take::biblia::BibleSlides {
+namespace airo::biblia::BibleSlides {
 
 namespace {
 
@@ -118,4 +118,4 @@ QList<BibleScreen> create(const QList<Verse> &verses, bool split, bool oneVerse)
     return screens;
 }
 
-} // namespace take::biblia::BibleSlides
+} // namespace airo::biblia::BibleSlides

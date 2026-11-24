@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 // Regras para o nome de uma entrada de zip que vai virar arquivo no disco. Recusa tudo o que
 // poderia escrever fora da pasta de destino (zip-slip) ou colidir com outra entrada.
@@ -15,4 +15,4 @@ QString collisionKey(const QString &name);
 
 } // namespace ZipEntryName
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

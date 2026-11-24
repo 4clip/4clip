@@ -1,14 +1,14 @@
 find_package(Qt6 6.8 REQUIRED COMPONENTS Test Network WebSockets)
 
-# Testes do app/ do Placar (o TakePlugin, o jogo do preset e a saída), com o FakeHost comum
-# (takeplugin_testsupport) e HubFixture.h (relógio passado à mão). Sem rede além de 127.0.0.1.
+# Testes do app/ do Placar (o AiroPlugin, o jogo do preset e a saída), com o FakeHost comum
+# (airoplugin_testsupport) e HubFixture.h (relógio passado à mão). Sem rede além de 127.0.0.1.
 function(placar_add_test name)
     qt_add_executable(${name} ${name}.cpp)
-    target_link_libraries(${name} PRIVATE placar_plugin takeplugin_testsupport Qt6::Test ${ARGN})
+    target_link_libraries(${name} PRIVATE placar_plugin airoplugin_testsupport Qt6::Test ${ARGN})
     target_include_directories(${name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     set_target_properties(${name} PROPERTIES AUTOMOC ON MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
-    if(COMMAND take_set_compiler_options)
-        take_set_compiler_options(${name})
+    if(COMMAND airo_set_compiler_options)
+        airo_set_compiler_options(${name})
     endif()
     add_test(NAME ${name} COMMAND ${name})
     set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -33,4 +33,4 @@ placar_add_test(tst_sb_draft)
 placar_add_test(tst_sb_recovery)
 # O modelo "Evento esportivo" do core cita o plugin e o tipo do Placar em texto: confere as cópias
 # (só o teste liga o core; o código do core continua sem depender do plugin).
-placar_add_test(tst_sb_template takeui)
+placar_add_test(tst_sb_template airoui)

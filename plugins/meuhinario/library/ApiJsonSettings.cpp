@@ -3,7 +3,7 @@
 
 #include "JsonValues.h"
 
-namespace take::meuhinario::ApiJson {
+namespace airo::meuhinario::ApiJson {
 
 using namespace JsonValues;
 
@@ -177,4 +177,4 @@ QJsonObject toJson(const PresentationSetting &setting)
     };
 }
 
-} // namespace take::meuhinario::ApiJson
+} // namespace airo::meuhinario::ApiJson

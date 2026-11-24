@@ -3,7 +3,7 @@
 #include <QDateTime>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Horários das entregas como a tela de Webhooks mostra (texto traduzido, no idioma atual).
 namespace WebhookTimes {
@@ -14,4 +14,4 @@ QString shortWhen(const QDateTime &when, const QDateTime &now);
 QString deliveryWhen(const QDateTime &when, const QDateTime &now);
 
 } // namespace WebhookTimes
-} // namespace take
+} // namespace airo

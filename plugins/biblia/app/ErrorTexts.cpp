@@ -2,7 +2,7 @@
 
 #include <QCoreApplication>
 
-namespace take::biblia::ErrorTexts {
+namespace airo::biblia::ErrorTexts {
 
 namespace {
 
@@ -20,7 +20,7 @@ QString of(BibleError error)
     case BibleError::None:
         return {};
     case BibleError::Network:
-        return translated(QT_TRANSLATE_NOOP("Biblia", "Sem internet. Tente de novo quando o Take se conectar."));
+        return translated(QT_TRANSLATE_NOOP("Biblia", "Sem internet. Tente de novo quando o Airo se conectar."));
     case BibleError::NotFound:
         return translated(QT_TRANSLATE_NOOP("Biblia", "Esta versão não está mais disponível no Meu Hinário."));
     case BibleError::Throttled:
@@ -40,4 +40,4 @@ QString of(BibleError error)
     return {};
 }
 
-} // namespace take::biblia::ErrorTexts
+} // namespace airo::biblia::ErrorTexts

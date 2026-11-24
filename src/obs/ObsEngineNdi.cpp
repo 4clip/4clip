@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 // Nunca falha o motor: sem runtime, a saída NDI só fica indisponível com o motivo.
 void ObsEngine::createNdiRuntime(const QStringList &libraries)
@@ -22,7 +22,7 @@ void ObsEngine::createNdiRuntime(const QStringList &libraries)
         *api, [this](const NdiSourceList &sources) { emit ndiSourcesChanged(sources); });
 }
 
-// Toda saída NDI leva o Master do Take, qualquer que seja a fonte do vídeo. A cena do preview é
+// Toda saída NDI leva o Master do Airo, qualquer que seja a fonte do vídeo. A cena do preview é
 // a do input em preview agora (nullptr sem preview: quadro preto).
 void ObsEngine::createNdiOutputs()
 {
@@ -94,4 +94,4 @@ void ObsEngine::reportEngineOutput(int slot, bool active, const QString &error)
         Qt::QueuedConnection);
 }
 
-} // namespace take
+} // namespace airo

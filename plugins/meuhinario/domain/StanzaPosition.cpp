@@ -2,7 +2,7 @@
 
 #include "Slides.h"
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 StanzaPosition StanzaPosition::of(const Hymn &hymn, int verse)
 {
@@ -48,4 +48,4 @@ int StanzaPosition::verseOfChorus(const Hymn &hymn)
     return -1;
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

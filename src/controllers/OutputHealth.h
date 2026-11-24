@@ -7,7 +7,7 @@
 #include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class OutputController;
 
@@ -21,7 +21,7 @@ class OutputHealth : public QObject
     QML_UNCREATABLE("Criado pelo App")
 
     Q_PROPERTY(bool live READ live NOTIFY liveChanged)
-    Q_PROPERTY(take::OutputHealth::Level level READ level NOTIFY levelChanged)
+    Q_PROPERTY(airo::OutputHealth::Level level READ level NOTIFY levelChanged)
     Q_PROPERTY(QString bitrateText READ bitrateText NOTIFY statsChanged)
     Q_PROPERTY(qint64 droppedFrames READ droppedFrames NOTIFY statsChanged)
     Q_PROPERTY(double droppedPercent READ droppedPercent NOTIFY statsChanged)
@@ -72,4 +72,4 @@ private:
     QTimer m_clockTimer;
 };
 
-} // namespace take
+} // namespace airo

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 namespace {
 
@@ -86,4 +86,4 @@ QList<int> VersionListModel::changedRoles(const Row &before, const Row &after)
     return roles;
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

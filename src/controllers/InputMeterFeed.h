@@ -7,7 +7,7 @@
 #include <QObject>
 #include <QPointer>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 
@@ -44,4 +44,4 @@ private:
     QHash<InputId, InputAudioLevel> m_levels;
 };
 
-} // namespace take
+} // namespace airo

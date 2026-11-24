@@ -2,7 +2,7 @@
 
 #include "PluginInput.h"
 
-namespace take {
+namespace airo {
 
 void PluginOutputs::setFrame(InputId input, const QString &owner, const QString &imageFile)
 {
@@ -46,4 +46,4 @@ void PluginOutputs::claim(InputId input, const QString &owner)
         m_owners.insert(input, owner);
 }
 
-} // namespace take
+} // namespace airo

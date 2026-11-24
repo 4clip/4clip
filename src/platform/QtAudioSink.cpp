@@ -10,7 +10,7 @@
 #include <QMediaDevices>
 #include <QSpan>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -94,9 +94,9 @@ bool QtAudioSink::isOpen() const
 AudioSinkFactory systemAudioSinks()
 {
     // Capturas e checagens nunca tocam som (o mesmo interruptor do motor e do MIDI).
-    if (qEnvironmentVariableIsSet("TAKE_NO_DEVICES"))
+    if (qEnvironmentVariableIsSet("AIRO_NO_DEVICES"))
         return [] { return std::make_unique<SilentAudioSink>(); };
     return [] { return std::make_unique<QtAudioSink>(); };
 }
 
-} // namespace take
+} // namespace airo

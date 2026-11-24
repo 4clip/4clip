@@ -12,7 +12,7 @@
 #import <CoreGraphics/CoreGraphics.h>
 #endif
 
-namespace take {
+namespace airo {
 namespace PlatformDevices {
 
 #if defined(__APPLE__)
@@ -114,4 +114,4 @@ QList<DeviceInfo> forKind(InputKind::Value kind)
 }
 
 } // namespace PlatformDevices
-} // namespace take
+} // namespace airo

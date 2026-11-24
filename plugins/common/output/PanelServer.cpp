@@ -12,7 +12,7 @@
 
 #include <utility>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 namespace {
 
@@ -49,7 +49,7 @@ PanelServer::PanelServer(QObject *parent)
 PanelServer::PanelServer(Options options, QObject *parent)
     : QObject(parent)
     , m_options(std::move(options))
-    , m_sockets(QStringLiteral("Take"), QWebSocketServer::NonSecureMode)
+    , m_sockets(QStringLiteral("Airo"), QWebSocketServer::NonSecureMode)
     , m_session(randomToken())
 {
     connect(&m_http, &QTcpServer::newConnection, this, &PanelServer::acceptConnections);
@@ -206,4 +206,4 @@ void PanelServer::send(QWebSocket *client, const QJsonObject &state) const
     client->sendTextMessage(QString::fromUtf8(QJsonDocument(state).toJson(QJsonDocument::Compact)));
 }
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

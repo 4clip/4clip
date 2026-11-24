@@ -10,9 +10,9 @@
 
 #include <obs.h>
 
-using namespace take;
+using namespace airo;
 
-// Teste de desempenho com a libobs de verdade (só no build com TAKE_WITH_LIBOBS; o teste é um
+// Teste de desempenho com a libobs de verdade (só no build com AIRO_WITH_LIBOBS; o teste é um
 // .app com a libobs dentro): um formato curto mede (GPU, encoder ligado, também em ProRes), cancelar e trocar o formato do projeto
 // interrompem, e no fim nenhum encoder fica ligado. Sem a libobs iniciando, o teste é pulado.
 class TestObsPerformance : public QObject

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 double TBar::positionFor(double handle) const
 {
@@ -25,4 +25,4 @@ TBar::Release TBar::release(double position)
     return Release::Hold;
 }
 
-} // namespace take
+} // namespace airo

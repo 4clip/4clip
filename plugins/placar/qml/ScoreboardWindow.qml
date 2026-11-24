@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Janela Placar (mockup ScoreboardControl): operação rápida durante o jogo, não modal. Os dois
 // times com botões grandes, o período com ‹ ›, o relógio no centro, Desfazer e Zerar no rodapé e

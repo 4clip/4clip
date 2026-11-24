@@ -13,7 +13,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Medidores por input: um obs_volmeter em cada fonte com som do input (nunca na cena, que não
 // dispara os callbacks de áudio e levaria as camadas de outros inputs). O nível medido já vem
@@ -68,4 +68,4 @@ private:
     std::unordered_map<InputId, Taps> m_taps;
 };
 
-} // namespace take
+} // namespace airo

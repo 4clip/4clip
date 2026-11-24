@@ -1,6 +1,6 @@
 #include "ReferenceFormat.h"
 
-namespace take::biblia::ReferenceFormat {
+namespace airo::biblia::ReferenceFormat {
 
 namespace {
 
@@ -33,4 +33,4 @@ QString compact(const QString &abbreviation, int chapter, int start, int end)
     return full(abbreviation, chapter, start, end);
 }
 
-} // namespace take::biblia::ReferenceFormat
+} // namespace airo::biblia::ReferenceFormat

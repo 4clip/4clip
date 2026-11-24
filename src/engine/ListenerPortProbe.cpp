@@ -3,7 +3,7 @@
 #include <QHostAddress>
 #include <QUdpSocket>
 
-namespace take::ListenerPortProbe {
+namespace airo::ListenerPortProbe {
 
 namespace {
 
@@ -53,4 +53,4 @@ InputSignal::Value signalOf(State state)
     return InputSignal::None;
 }
 
-} // namespace take::ListenerPortProbe
+} // namespace airo::ListenerPortProbe

@@ -10,7 +10,7 @@
 class QLocalSocket;
 class QRemoteObjectHost;
 
-namespace take {
+namespace airo {
 
 class ControllerLink;
 class HostBridge;
@@ -56,7 +56,7 @@ public:
 signals:
     void ready();
     void output(const QByteArray &chunk);
-    void ended(take::PluginSession::End end);
+    void ended(airo::PluginSession::End end);
 
 private:
     void connectBridge(QLocalSocket *socket);
@@ -79,4 +79,4 @@ private:
     bool m_finished = false;
 };
 
-} // namespace take
+} // namespace airo

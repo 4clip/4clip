@@ -6,7 +6,7 @@
 #include <cstdlib>
 #include <functional>
 
-namespace take::QrPenalty {
+namespace airo::QrPenalty {
 
 namespace {
 
@@ -99,4 +99,4 @@ int of(const QrCode &code)
         + finderLikeIn(code.size(), columns) + balance(code);
 }
 
-} // namespace take::QrPenalty
+} // namespace airo::QrPenalty

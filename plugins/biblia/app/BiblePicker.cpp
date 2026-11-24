@@ -10,7 +10,7 @@
 #include <optional>
 #include <utility>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 namespace {
 
@@ -289,4 +289,4 @@ void BiblePicker::notify()
     emit changed();
 }
 
-} // namespace take::biblia
+} // namespace airo::biblia

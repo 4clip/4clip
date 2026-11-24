@@ -6,7 +6,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Loudness do program em LUFS (EBU R128), para o operador de som acertar o volume da
 // transmissão (referência das plataformas: cerca de -14 LUFS). Mostra a curta (3 s), que é
@@ -21,7 +21,7 @@ class ProgramLoudness : public QObject
     Q_PROPERTY(bool hasSignal READ hasSignal NOTIFY changed)
     Q_PROPERTY(double shortTerm READ shortTerm NOTIFY changed)
     Q_PROPERTY(double momentary READ momentary NOTIFY changed)
-    Q_PROPERTY(take::ProgramLoudness::Range range READ range NOTIFY changed)
+    Q_PROPERTY(airo::ProgramLoudness::Range range READ range NOTIFY changed)
     Q_PROPERTY(double target READ target CONSTANT)
     Q_PROPERTY(double lowBelow READ lowBelow CONSTANT)
     Q_PROPERTY(double highAbove READ highAbove CONSTANT)
@@ -61,4 +61,4 @@ private:
     double m_momentary;
 };
 
-} // namespace take
+} // namespace airo

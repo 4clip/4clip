@@ -1,6 +1,6 @@
 #include "MatchTypes.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 QString sideKey(Side side)
 {
@@ -16,4 +16,4 @@ std::optional<Side> sideOf(const QString &key)
     return std::nullopt;
 }
 
-} // namespace take::placar
+} // namespace airo::placar

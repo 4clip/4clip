@@ -10,7 +10,7 @@
 #include <QCoreApplication>
 #include <QFileInfo>
 
-namespace take {
+namespace airo {
 namespace InputDraft {
 
 namespace {
@@ -210,4 +210,4 @@ QString defaultName(InputKind::Value kind, int sequence)
 }
 
 } // namespace InputDraft
-} // namespace take
+} // namespace airo

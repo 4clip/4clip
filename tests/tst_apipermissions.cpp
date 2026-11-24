@@ -3,8 +3,8 @@
 #include <QJsonArray>
 #include <QTest>
 
-using namespace take;
-using take::test::ApiTestRig;
+using namespace airo;
+using airo::test::ApiTestRig;
 
 // Permissões por token: cada função exige a sua (tabela do ApiFunctions), o state exige Leitura,
 // e o WebSocket e o HTTP conferem antes de executar, com as permissões do token na hora.

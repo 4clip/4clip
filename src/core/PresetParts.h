@@ -3,10 +3,10 @@
 #include <QString>
 #include <QStringList>
 
-namespace take {
+namespace airo {
 
 // Partes opcionais do preset ("O que o preset guarda", no diálogo Salvar preset). Inputs,
-// abas e mixer vão sempre. Parte desligada não é gravada no .take e, ao abrir, fica com o
+// abas e mixer vão sempre. Parte desligada não é gravada no .airo e, ao abrir, fica com o
 // padrão (como um preset antigo sem o campo).
 //   - streaming: destinos, qualidade, encoder e áudio da transmissão (as chaves nunca: ficam
 //     no cofre do sistema);
@@ -24,10 +24,10 @@ struct PresetParts
 
     bool operator==(const PresetParts &) const = default;
 
-    // Nomes das partes ligadas, na ordem acima (vão em "parts" no .take e para o QML).
+    // Nomes das partes ligadas, na ordem acima (vão em "parts" no .airo e para o QML).
     QStringList names() const;
     // Só as partes citadas ficam ligadas; nomes desconhecidos são ignorados.
     static PresetParts fromNames(const QStringList &names);
 };
 
-} // namespace take
+} // namespace airo

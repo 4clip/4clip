@@ -6,7 +6,7 @@
 
 // Sinal de um input que recebe pela rede (Stream). Exposto ao QML como `InputSignal.Live`...
 // Estado de execução, medido pelo motor: nunca vai para o preset.
-namespace take {
+namespace airo {
 namespace InputSignal {
 Q_NAMESPACE
 QML_ELEMENT
@@ -33,4 +33,4 @@ QString key(Value signal);
 QString reason(Value signal);
 
 } // namespace InputSignal
-} // namespace take
+} // namespace airo

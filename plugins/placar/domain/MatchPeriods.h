@@ -2,7 +2,7 @@
 
 #include "SportRules.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 // Para onde vão "Próximo período" e "Período anterior" na lista de períodos de um esporte.
 // Na sequência regular (com os intervalos), prorrogação e pênaltis ficam de fora: só se entra
@@ -16,4 +16,4 @@ int endIndex(const QList<Period> &periods);
 
 } // namespace MatchPeriods
 
-} // namespace take::placar
+} // namespace airo::placar

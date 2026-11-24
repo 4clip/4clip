@@ -1,5 +1,5 @@
-# Copia a libobs do zip do OBS Studio para Windows para junto de um executável do Take
-# (take_bundle_libobs no Windows). Layout, relativo à pasta do .exe:
+# Copia a libobs do zip do OBS Studio para Windows para junto de um executável do Airo
+# (airo_bundle_libobs no Windows). Layout, relativo à pasta do .exe:
 #   *.dll, obs-*.exe      obs.dll, módulo gráfico (libobs-d3d11), FFmpeg... e os auxiliares
 #   data/libobs/          efeitos da libobs (ObsPlatformWindows.cpp passa a pasta à libobs)
 #   core/<plugin>/        <plugin>.dll e data/ de cada plugin permitido

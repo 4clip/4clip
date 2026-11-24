@@ -2,7 +2,7 @@
 
 #include <QRegularExpression>
 
-namespace take {
+namespace airo {
 namespace NdiSourceName {
 
 namespace {
@@ -34,14 +34,14 @@ QString source(const QString &name)
     return name.mid(start, name.size() - start - 1);
 }
 
-bool isTakeOutput(const QString &name, const QString &localMachine)
+bool isAiroOutput(const QString &name, const QString &localMachine)
 {
-    static const QRegularExpression takeSender(QStringLiteral("^Take \\d+$"));
+    static const QRegularExpression airoSender(QStringLiteral("^Airo \\d+$"));
     // O NDI do macOS anuncia "MÁQUINA.LOCAL (fonte)": conta só o primeiro rótulo.
     const QString host = machine(name).section(QLatin1Char('.'), 0, 0);
     return !localMachine.isEmpty() && host.compare(localMachine, Qt::CaseInsensitive) == 0
-           && takeSender.match(source(name)).hasMatch();
+           && airoSender.match(source(name)).hasMatch();
 }
 
 } // namespace NdiSourceName
-} // namespace take
+} // namespace airo

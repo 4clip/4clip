@@ -5,7 +5,7 @@
 #include <array>
 #include <utility>
 
-namespace take::FrameFits {
+namespace airo::FrameFits {
 
 namespace {
 
@@ -65,4 +65,4 @@ QVariantMap sourceSettings(const QVariantMap &settings)
     return result;
 }
 
-} // namespace take::FrameFits
+} // namespace airo::FrameFits

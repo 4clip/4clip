@@ -1,6 +1,6 @@
-# Cliente da loja de plugins (docs/plugins/LOJA.md, "Contrato com o Take"): catálogo, detalhes
+# Cliente da loja de plugins (docs/plugins/LOJA.md, "Contrato com o Airo"): catálogo, detalhes
 # e download conferido do pacote. Sem QML; o controlador da tela usa esta biblioteca.
-qt_add_library(take_plugin_store STATIC
+qt_add_library(airo_plugin_store STATIC
     PackageDownload.cpp
     PackageDownload.h
     PluginStoreClient.cpp
@@ -22,6 +22,6 @@ qt_add_library(take_plugin_store STATIC
     StoreResult.h
     StoreTypes.h
 )
-target_include_directories(take_plugin_store PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(take_plugin_store PUBLIC Qt6::Core Qt6::Network)
-take_set_compiler_options(take_plugin_store)
+target_include_directories(airo_plugin_store PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(airo_plugin_store PUBLIC Qt6::Core Qt6::Network)
+airo_set_compiler_options(airo_plugin_store)

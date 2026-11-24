@@ -11,7 +11,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 namespace {
 

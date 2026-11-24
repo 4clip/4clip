@@ -7,9 +7,9 @@
 
 #include <QTest>
 
-using namespace take;
-using namespace take::placar;
-using namespace take::placar::test;
+using namespace airo;
+using namespace airo::placar;
+using namespace airo::placar::test;
 
 // O jogo do preset: o formulário cria o jogo no primeiro input, ele é repetido em todos os inputs
 // Placar, o de maior revisão vence ao abrir, e cada mudança chega ao cartão e ao state da API.

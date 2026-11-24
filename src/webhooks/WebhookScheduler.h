@@ -5,7 +5,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 // Relógio e agenda dos webhooks (tentativas 10/30/90 s, horário das entregas). Interface para
 // os testes avançarem o tempo sem esperar segundos reais.
@@ -27,4 +27,4 @@ public:
     void schedule(int delayMs, QObject *context, std::function<void()> task) override;
 };
 
-} // namespace take
+} // namespace airo

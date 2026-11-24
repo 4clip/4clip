@@ -4,7 +4,7 @@
 
 #include <cmath>
 
-using namespace take;
+using namespace airo;
 
 // Posições prontas das abas Posição e Camadas.
 class TestPlacement : public QObject

@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take::WebhookEvents {
+namespace airo::WebhookEvents {
 
 namespace {
 
@@ -47,22 +47,22 @@ const QList<WebhookEventInfo> Events {
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando a transmissão termina, pelo operador ou por erro."),
         R"({"duration_s":5412})"),
     event("stream.reconnecting", "stream", QT_TRANSLATE_NOOP("WebhookEvents", "Transmissão reconectando"),
-        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a internet cai e o Take tenta reconectar."),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando a internet cai e o Airo tenta reconectar."),
         R"({"stalled_destinations":1,"attempt":1})"),
     event("recording.started", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Gravação iniciada"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando a gravação local começa."),
-        R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","format":"mp4"})"),
+        R"({"file":"/Users/midia/Movies/Airo/2026-11-15 Evento de domingo.mp4","format":"mp4"})"),
     event("recording.stopped", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Gravação parada"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando a gravação termina e o arquivo é fechado."),
-        R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","duration_s":5520,"size_mb":3980})"),
+        R"({"file":"/Users/midia/Movies/Airo/2026-11-15 Evento de domingo.mp4","duration_s":5520,"size_mb":3980})"),
     event("recording.uploaded", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Gravação enviada para a nuvem"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um arquivo gravado termina de subir para a nuvem e é conferido."),
-        R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","kind":"program",)"
+        R"({"file":"/Users/midia/Movies/Airo/2026-11-15 Evento de domingo.mp4","kind":"program",)"
         R"("preset":"Evento de domingo","size_bytes":3980000000,"size_mb":3980,"provider":"drive",)"
         R"("folder":"Gravações","file_id":"1AbCdEf","link":"https://drive.google.com/file/d/1AbCdEf/view"})"),
     event("recording.upload_failed", "recording", QT_TRANSLATE_NOOP("WebhookEvents", "Falha no envio para a nuvem"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando o envio de um arquivo gravado desiste depois das tentativas automáticas."),
-        R"({"file":"/Users/midia/Movies/Take/2026-11-15 Evento de domingo.mp4","kind":"program",)"
+        R"({"file":"/Users/midia/Movies/Airo/2026-11-15 Evento de domingo.mp4","kind":"program",)"
         R"("preset":"Evento de domingo","size_bytes":3980000000,"size_mb":3980,"provider":"s3",)"
         R"("error":"O S3 respondeu 403."})"),
     event("input.program", "input", QT_TRANSLATE_NOOP("WebhookEvents", "Input entrou no ar"),
@@ -96,11 +96,11 @@ const QList<WebhookEventInfo> Events {
         R"({"overlay":1,"input":{"id":10,"number":8,"name":"Lower third pregador","type":"title"}})"),
     event("preset.loaded", "project", QT_TRANSLATE_NOOP("WebhookEvents", "Preset aberto"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um preset é carregado."),
-        R"({"preset":"Evento de domingo","path":"/Users/midia/Documents/Take/Evento de domingo.take","inputs":14})"),
+        R"({"preset":"Evento de domingo","path":"/Users/midia/Documents/Airo/Evento de domingo.airo","inputs":14})"),
     event("preset.saved", "project", QT_TRANSLATE_NOOP("WebhookEvents", "Preset salvo"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando o preset é salvo, manual ou automaticamente."),
-        R"({"preset":"Evento de domingo","path":"/Users/midia/Documents/Take/Evento de domingo.take","autosave":true})"),
-    event("app.started", "system", QT_TRANSLATE_NOOP("WebhookEvents", "Take aberto"),
+        R"({"preset":"Evento de domingo","path":"/Users/midia/Documents/Airo/Evento de domingo.airo","autosave":true})"),
+    event("app.started", "system", QT_TRANSLATE_NOOP("WebhookEvents", "Airo aberto"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando o programa termina de iniciar."),
         R"({"version":"0.1.0","machine":"PC-MIDIA"})"),
     event("performance.warning", "system", QT_TRANSLATE_NOOP("WebhookEvents", "Alerta de desempenho"),
@@ -204,7 +204,7 @@ QVariantMap describe(const WebhookEventInfo &info)
 QJsonObject example(const QString &name)
 {
     if (name == TestEvent)
-        return parse(R"({"message":"Teste enviado pelo Take","webhook":"Painel da igreja"})");
+        return parse(R"({"message":"Teste enviado pelo Airo","webhook":"Painel da igreja"})");
     if (name == TriggerEvent)
         return parse(R"({"input":{"id":4,"number":1,"name":"Câmera Púlpito","type":"camera"},"when":"onAir"})");
     const WebhookEventInfo *info = find(name);
@@ -215,4 +215,4 @@ QJsonObject example(const QString &name)
     return awaitedInfo != Awaited.cend() ? parse(awaitedInfo->example) : QJsonObject();
 }
 
-} // namespace take::WebhookEvents
+} // namespace airo::WebhookEvents

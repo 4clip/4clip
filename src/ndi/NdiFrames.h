@@ -1,6 +1,6 @@
 #pragma once
 
-// Quadros do lado do Take, entre a libobs (ObsNdiVideoFeed, ObsNdiAudioFeed) e o NdiSendWorker.
+// Quadros do lado do Airo, entre a libobs (ObsNdiVideoFeed, ObsNdiAudioFeed) e o NdiSendWorker.
 // Sem libobs e sem Qt: o worker e os testes dele não dependem do motor.
 
 #include "NdiAbi.h"
@@ -8,9 +8,9 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace take {
+namespace airo {
 
-inline constexpr int NdiAudioChannels = 2; // o Master do Take é estéreo
+inline constexpr int NdiAudioChannels = 2; // o Master do Airo é estéreo
 inline constexpr std::int64_t NdiTimecodeUnitNs = 100; // o timecode do NDI conta de 100 em 100 ns
 
 // O vídeo que uma saída NDI manda: tamanho, formato de pixel na rede e quadros por segundo.
@@ -56,4 +56,4 @@ inline std::int64_t ndiTimecode(std::int64_t timestampNs)
     return timestampNs / NdiTimecodeUnitNs;
 }
 
-} // namespace take
+} // namespace airo

@@ -11,7 +11,7 @@
 #include <functional>
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class ApiToken;
 class ApiTokenModel;
@@ -28,7 +28,7 @@ class ApiTokenRegistry : public QObject
     QML_UNCREATABLE("Criado pelo App")
     Q_MOC_INCLUDE("ApiTokenModel.h")
 
-    Q_PROPERTY(take::ApiTokenModel *model READ model CONSTANT)
+    Q_PROPERTY(airo::ApiTokenModel *model READ model CONSTANT)
     // Chaves das colunas, na ordem da tabela ("read", "inputs", "broadcast", "audio").
     Q_PROPERTY(QStringList permissionKeys READ permissionKeys CONSTANT)
     Q_PROPERTY(int maxNameLength READ maxNameLength CONSTANT)
@@ -112,4 +112,4 @@ private:
     ApiTokenModel *m_model = nullptr;
 };
 
-} // namespace take
+} // namespace airo

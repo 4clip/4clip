@@ -6,7 +6,7 @@
 #include <QRemoteObjectDynamicReplica>
 #include <QRemoteObjectNode>
 
-namespace take {
+namespace airo {
 
 ControllerLink::ControllerLink(QObject *parent)
     : QObject(parent)
@@ -53,4 +53,4 @@ void ControllerLink::acquireWhenConnected()
     connect(m_replica, &QRemoteObjectReplica::initialized, this, [this] { emit ready(m_replica); });
 }
 
-} // namespace take
+} // namespace airo

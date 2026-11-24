@@ -1,6 +1,6 @@
 #pragma once
 
-namespace take {
+namespace airo {
 
 // Biblioteca externa de que um recurso do motor depende (hoje: o runtime do NDI). Sem nada de
 // NDI no nome para servir a outros runtimes depois. Fica fora do Engine.h para quem só carrega
@@ -12,4 +12,4 @@ enum class RuntimeState {
     Ready,
 };
 
-} // namespace take
+} // namespace airo

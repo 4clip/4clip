@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace take::placar;
+using namespace airo::placar;
 
 namespace {
 

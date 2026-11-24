@@ -6,7 +6,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class Engine;
 class OutputController;
@@ -57,4 +57,4 @@ private:
     int m_reconnects = 0;
 };
 
-} // namespace take
+} // namespace airo

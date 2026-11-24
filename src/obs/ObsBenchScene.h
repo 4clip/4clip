@@ -10,7 +10,7 @@
 #include <memory>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Cena de teste do teste de desempenho, num canvas privado da libobs com vídeo próprio no formato
 // testado (obs_canvas_create_private: um mix a mais no laço de render, fora do program; nada do
@@ -62,4 +62,4 @@ private:
     int m_lastSwitch = -1;
 };
 
-} // namespace take
+} // namespace airo

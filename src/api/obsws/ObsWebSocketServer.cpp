@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -25,7 +25,7 @@ ObsWebSocketServer::ObsWebSocketServer(Parts parts, QObject *parent)
     , m_parts(parts)
     , m_requests({parts.functions, parts.targets, parts.audio, parts.stats})
     , m_events(new ObsWsEvents(parts.state, parts.targets, parts.audio, this))
-    , m_server(QStringLiteral("Take"), QWebSocketServer::NonSecureMode)
+    , m_server(QStringLiteral("Airo"), QWebSocketServer::NonSecureMode)
     , m_ids(parts.ids ? parts.ids : &m_ownIds)
 {
     Q_ASSERT(parts.functions && parts.state && parts.tokens);
@@ -127,7 +127,7 @@ void ObsWebSocketServer::track(QWebSocket *socket)
     Session &session = m_sessions.insert(id, {socket, info, ObsWsAuth::randomText()}).value();
     connect(socket, &QWebSocket::textMessageReceived, this, [this, id](const QString &text) { receive(id, text); });
     connect(socket, &QWebSocket::binaryMessageReceived, this, [this, id] {
-        closeSession(id, ObsWs::CloseCode::MessageDecodeError, tr("O Take só aceita JSON em mensagens de texto."));
+        closeSession(id, ObsWs::CloseCode::MessageDecodeError, tr("O Airo só aceita JSON em mensagens de texto."));
     });
     connect(socket, &QWebSocket::pong, this, [this, id] {
         const auto found = m_sessions.find(id);
@@ -377,4 +377,4 @@ void ObsWebSocketServer::closeSession(int id, ObsWs::CloseCode code, const QStri
         emit clientDisconnected(id);
 }
 
-} // namespace take
+} // namespace airo

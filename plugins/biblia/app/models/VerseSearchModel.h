@@ -5,7 +5,7 @@
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Resultados da busca por palavra (VerseFinder): referência, texto e onde está.
 class VerseSearchModel : public QAbstractListModel
@@ -55,4 +55,4 @@ private:
     QList<Row> m_rows;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

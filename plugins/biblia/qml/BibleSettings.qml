@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Configurações › Plugins › Bíblia: as versões do Meu Hinário (baixar, atualizar, remover), o
 // espaço usado neste computador e a lista de versões (atualizada ou a última, sem internet).

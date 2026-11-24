@@ -10,7 +10,7 @@
 #include <array>
 #include <utility>
 
-namespace take::placar::PlacarTexts {
+namespace airo::placar::PlacarTexts {
 
 namespace {
 
@@ -203,4 +203,4 @@ QString status(const ScoreboardView &view)
     return text;
 }
 
-} // namespace take::placar::PlacarTexts
+} // namespace airo::placar::PlacarTexts

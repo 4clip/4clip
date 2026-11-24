@@ -8,7 +8,7 @@
 #include <QRandomGenerator>
 #include <QSettings>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -101,4 +101,4 @@ void WebhookStore::saveHeaderValues(const Webhook &hook)
     m_headerValues.insert(hook.id, values);
 }
 
-} // namespace take
+} // namespace airo

@@ -8,7 +8,7 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 
 class NdiSendWorker;
 class ObsRawVideoOutput;
@@ -55,4 +55,4 @@ private:
     int m_height = 0;
 };
 
-} // namespace take
+} // namespace airo

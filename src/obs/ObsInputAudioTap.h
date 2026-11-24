@@ -4,7 +4,7 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 
 class AudioRing;
 
@@ -31,4 +31,4 @@ private:
     AudioRing &m_ring;
 };
 
-} // namespace take
+} // namespace airo

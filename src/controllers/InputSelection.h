@@ -10,7 +10,7 @@
 
 class QAbstractItemModel;
 
-namespace take {
+namespace airo {
 
 class InputModel;
 
@@ -25,7 +25,7 @@ class InputSelection : public QObject
     Q_OBJECT
     QML_ELEMENT
 
-    Q_PROPERTY(take::InputModel *inputs READ inputs WRITE setInputs NOTIFY inputsChanged)
+    Q_PROPERTY(airo::InputModel *inputs READ inputs WRITE setInputs NOTIFY inputsChanged)
     Q_PROPERTY(QAbstractItemModel *visible READ visible WRITE setVisible NOTIFY visibleChanged)
     Q_PROPERTY(QList<int> ids READ ids NOTIFY changed)
     Q_PROPERTY(int count READ count NOTIFY changed)
@@ -72,4 +72,4 @@ private:
     InputId m_anchor = NoInput;
 };
 
-} // namespace take
+} // namespace airo

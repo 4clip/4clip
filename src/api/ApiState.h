@@ -8,7 +8,7 @@
 #include <QList>
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 // O que a API mostra do switcher (pedido "state") e os eventos empurrados aos clientes.
 // Cada evento só sai quando o seu conteúdo muda de fato; o formato está em docs/API.md.
@@ -29,7 +29,7 @@ public:
     // Nomes dos eventos: project, program, preview, overlays, ftb, recording, streaming,
     // multiCorder, replay, inputs, audio, transitions (mais um por estado de plugin, "hymnal").
     static QStringList eventNames();
-    // Campo do state ou evento do próprio Take: nenhum plugin publica estado com esse nome.
+    // Campo do state ou evento do próprio Airo: nenhum plugin publica estado com esse nome.
     static bool isReservedKey(const QString &key);
 
     // O preset foi renomeado: evento "project" se o nome mudou.
@@ -94,4 +94,4 @@ private:
     ApiEndpoint m_endpoint;
 };
 
-} // namespace take
+} // namespace airo

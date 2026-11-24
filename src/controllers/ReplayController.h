@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class RecordingController;
 class TrainingMode;
@@ -88,4 +88,4 @@ private:
     int m_megabytes = 0;
 };
 
-} // namespace take
+} // namespace airo

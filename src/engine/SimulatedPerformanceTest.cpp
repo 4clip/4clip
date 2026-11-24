@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -85,4 +85,4 @@ void SimulatedPerformanceTest::finish(bool completed)
     emit m_engine->performanceTestFinished(completed);
 }
 
-} // namespace take
+} // namespace airo

@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -160,4 +160,4 @@ void MediaController::announceAll()
         emit changed(input.id);
 }
 
-} // namespace take
+} // namespace airo

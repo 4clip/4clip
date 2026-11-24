@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -83,4 +83,4 @@ void MasterBusFeed::silence(std::uint64_t *timestampNs, float *left, float *righ
     m_underruns.fetch_add(1, std::memory_order_relaxed);
 }
 
-} // namespace take
+} // namespace airo

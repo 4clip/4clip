@@ -3,7 +3,7 @@
 #include <array>
 #include <utility>
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -65,4 +65,4 @@ std::optional<ScoreboardLook::Corner> ScoreboardLook::cornerOf(const QString &te
     return std::nullopt;
 }
 
-} // namespace take::placar
+} // namespace airo::placar

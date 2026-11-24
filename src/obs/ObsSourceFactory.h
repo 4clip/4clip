@@ -13,7 +13,7 @@
 #include <span>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Como uma camada ocupa o quadro do input.
 enum class LayerFit {
@@ -78,4 +78,4 @@ private:
     bool m_hardwareDecoding = true;
 };
 
-} // namespace take
+} // namespace airo

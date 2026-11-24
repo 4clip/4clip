@@ -25,8 +25,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Input Navegador: configuração no preset (BrowserSource), endereço (BrowserUrl), rascunho,
 // adicionar e editar pelo InputsController, "Recarregar página" (BrowserController e prévia do
@@ -153,7 +153,7 @@ private slots:
         // Colchetes na query (frameworks de overlay, APIs) não são o [PORTA] dos atalhos.
         QTest::newRow("colchetes na query") << "https://placar.example/overlay?campos[time]=casa" << "";
         QTest::newRow("colchetes em localhost") << "http://localhost:3000/?filter[name]=a" << "";
-        // Esquemas que o CEF abriria e o Take não aceita.
+        // Esquemas que o CEF abriria e o Airo não aceita.
         QTest::newRow("javascript") << "javascript:alert(1)" << "http://";
         QTest::newRow("data") << "data:text/html,<h1>oi</h1>" << "http://";
         QTest::newRow("about") << "about:blank" << "http://";

@@ -4,7 +4,7 @@
 
 #include <QVariantMap>
 
-namespace take::placar {
+namespace airo::placar {
 
 // O que o formulário (e a aba) escolhe para o jogo; vai no preset. Valores fora dos limites
 // voltam ao padrão do esporte (SportRules::defaultsFor) em normalized() e fromMap().
@@ -42,4 +42,4 @@ struct GameSetup
     bool operator==(const GameSetup &) const = default;
 };
 
-} // namespace take::placar
+} // namespace airo::placar

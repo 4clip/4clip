@@ -5,7 +5,7 @@
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Divisões da janela principal (monitores × grade, monitores × mixer): o operador arrasta, o
 // valor fica no preset; dois cliques na divisão voltam ao automático. O QML só desenha.
@@ -61,4 +61,4 @@ private:
     double m_lastMixerClickMs = -1.0;
 };
 
-} // namespace take
+} // namespace airo

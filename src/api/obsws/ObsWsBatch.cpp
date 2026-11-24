@@ -4,7 +4,7 @@
 
 #include <QTimer>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -79,7 +79,7 @@ std::optional<ObsWsResult> ObsWsBatch::run(const QJsonObject &request, const Obs
         return ObsWsResult::failure(ObsWs::RequestStatus::MissingRequestType, tr("Falta o requestType."));
     if (m_execution == ObsWs::BatchExecution::SerialFrame)
         return ObsWsResult::failure(ObsWs::RequestStatus::UnsupportedRequestBatchExecutionType,
-                                    tr("O Take não executa lotes SerialFrame."));
+                                    tr("O Airo não executa lotes SerialFrame."));
     if (type.toString() == SleepType && m_execution == ObsWs::BatchExecution::SerialRealtime)
         return sleep(request, call);
     return m_parts.requests->run(type.toString(), request.value(QStringLiteral("requestData")), call);
@@ -113,4 +113,4 @@ void ObsWsBatch::finish()
     deleteLater();
 }
 
-} // namespace take
+} // namespace airo

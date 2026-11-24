@@ -12,7 +12,7 @@
 #include <functional>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Toca uma sequência de mídia dentro da cena de um input (Lista/Playlist ou Slides).
 // A cena ganha uma fonte de imagem e uma de vídeo; o player troca o arquivo e mostra a
@@ -74,4 +74,4 @@ private:
     QTimer m_imageTimer;
 };
 
-} // namespace take
+} // namespace airo

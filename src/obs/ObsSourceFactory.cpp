@@ -19,7 +19,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -350,4 +350,4 @@ OBSSourceAutoRelease ObsSourceFactory::text(const QString &name, const QString &
                                      settings);
 }
 
-} // namespace take
+} // namespace airo

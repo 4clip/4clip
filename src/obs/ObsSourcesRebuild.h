@@ -2,7 +2,7 @@
 
 #include "InputId.h"
 
-namespace take {
+namespace airo {
 
 class AudioMixOutputs;
 class ObsInputScenes;
@@ -41,4 +41,4 @@ private:
     InputId m_input;
 };
 
-} // namespace take
+} // namespace airo

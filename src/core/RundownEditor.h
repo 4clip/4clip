@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 // Regras de edição da programação, sobre um Rundown de outro dono. Todo método devolve se
 // algo mudou e deixa a programação válida (normalize):
@@ -56,4 +56,4 @@ private:
     Rundown &m_rundown;
 };
 
-} // namespace take
+} // namespace airo

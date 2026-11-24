@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-namespace take::BridgeRules {
+namespace airo::BridgeRules {
 
 namespace {
 
@@ -113,4 +113,4 @@ std::optional<plugin::WebPage> webPage(const QVariantMap &map, const ExternalPlu
     return page;
 }
 
-} // namespace take::BridgeRules
+} // namespace airo::BridgeRules

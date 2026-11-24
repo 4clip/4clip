@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -30,7 +30,7 @@ PresetLinkController::Outcome PresetLinkController::open(const QUrl &url)
 {
     const OpenLink link = OpenLink::parse(url);
     if (!link.recognized) {
-        qCWarning(lcApp) << "Link ignorado: não é take://open";
+        qCWarning(lcApp) << "Link ignorado: não é airo://open";
         return Outcome::Ignored;
     }
     emit activationRequested();
@@ -59,7 +59,7 @@ PresetLinkController::Outcome PresetLinkController::openNamed(const QString &nam
     if (path == m_presets->currentPath())
         return Outcome::AlreadyOpen;
     if (m_onAir()) {
-        emit refused(tr("O Take está no ar: o link não trocou o preset para “%1”. Para trocar, abra-o pela "
+        emit refused(tr("O Airo está no ar: o link não trocou o preset para “%1”. Para trocar, abra-o pela "
                         "tela de presets.")
                          .arg(name));
         return Outcome::KeptOnAir;
@@ -78,4 +78,4 @@ PresetLinkController::Outcome PresetLinkController::showPresets()
     return Outcome::ShowPresets;
 }
 
-} // namespace take
+} // namespace airo

@@ -4,7 +4,7 @@
 
 #include <vector>
 
-namespace take {
+namespace airo {
 namespace ObsLayerStack {
 
 namespace {
@@ -59,4 +59,4 @@ void apply(obs_scene_t *outer, obs_sceneitem_t *content, const QList<InputLayer>
 }
 
 } // namespace ObsLayerStack
-} // namespace take
+} // namespace airo

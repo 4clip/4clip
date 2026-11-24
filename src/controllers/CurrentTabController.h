@@ -4,7 +4,7 @@
 #include <QPointer>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 class GroupsController;
 class SmartTabModel;
@@ -36,4 +36,4 @@ private:
     QString m_key;
 };
 
-} // namespace take
+} // namespace airo

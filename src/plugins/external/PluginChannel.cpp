@@ -8,7 +8,7 @@
 #include <QLocalSocket>
 #include <QRandomGenerator>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -18,7 +18,7 @@ constexpr int MaxPendingConnections = 2;
 QString randomServerName()
 {
     const quint64 value = QRandomGenerator::system()->generate64();
-    return QStringLiteral("take-plugin-%1").arg(value, ServerNameRandomBits / 4, 16, QLatin1Char('0'));
+    return QStringLiteral("airo-plugin-%1").arg(value, ServerNameRandomBits / 4, 16, QLatin1Char('0'));
 }
 
 void drop(QLocalSocket *socket)
@@ -147,4 +147,4 @@ void PluginChannel::reject(const QString &reason)
     emit rejected(reason);
 }
 
-} // namespace take
+} // namespace airo

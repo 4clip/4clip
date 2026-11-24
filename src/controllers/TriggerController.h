@@ -4,7 +4,7 @@
 
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 class OutputController;
@@ -52,4 +52,4 @@ private:
     InputId m_lastProgram = NoInput;
 };
 
-} // namespace take
+} // namespace airo

@@ -7,7 +7,7 @@
 
 #include <cstring>
 
-namespace take::ObsNdiSource {
+namespace airo::ObsNdiSource {
 
 namespace {
 
@@ -44,7 +44,7 @@ OBSDataAutoRelease dataFrom(const NdiSource &settings)
 
 const char *displayName(void *)
 {
-    return "Take · NDI";
+    return "Airo · NDI";
 }
 
 void *createCapture(obs_data_t *data, obs_source_t *source)
@@ -116,4 +116,4 @@ void setTally(obs_source_t *source, const ndi::Tally &tally)
         capture->setTally(tally);
 }
 
-} // namespace take::ObsNdiSource
+} // namespace airo::ObsNdiSource

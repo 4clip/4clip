@@ -7,9 +7,9 @@
 #include <QString>
 #include <QStringList>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
-// plugin.json de um pacote .takeplugin, já validado (PackageManifestParser). Os textos (nome
+// plugin.json de um pacote .airoplugin, já validado (PackageManifestParser). Os textos (nome
 // das ações, dos eventos...) vêm como o autor escreveu: o processo do plugin os registra de
 // novo, traduzidos, quando é ativado.
 struct PackageManifest
@@ -34,4 +34,4 @@ struct PackageManifest
     Manifest toPluginManifest() const;
 };
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

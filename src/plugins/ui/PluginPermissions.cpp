@@ -3,7 +3,7 @@
 #include <QCoreApplication>
 #include <QVariantMap>
 
-namespace take::PluginPermissions {
+namespace airo::PluginPermissions {
 
 namespace {
 
@@ -29,7 +29,7 @@ QString describe(const QString &permission)
     if (permission.startsWith(NetworkPrefix))
         return describeNetwork(permission);
     if (permission == QLatin1String("secrets"))
-        return text(QT_TRANSLATE_NOOP("PluginPermissions", "Guarda senhas e chaves no cofre do Take"));
+        return text(QT_TRANSLATE_NOOP("PluginPermissions", "Guarda senhas e chaves no cofre do Airo"));
     if (permission == QLatin1String("storage"))
         return text(QT_TRANSLATE_NOOP("PluginPermissions", "Guarda arquivos numa pasta própria"));
     if (permission == QLatin1String("localServer"))
@@ -46,4 +46,4 @@ QVariantList describeAll(const QStringList &permissions)
     return result;
 }
 
-} // namespace take::PluginPermissions
+} // namespace airo::PluginPermissions

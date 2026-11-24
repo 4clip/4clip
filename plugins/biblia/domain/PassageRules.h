@@ -7,7 +7,7 @@
 #include <optional>
 #include <utility>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Regras de faixa de versículos dentro de um capítulo (a lista de registros do pacote).
 namespace PassageRules {
@@ -29,4 +29,4 @@ std::optional<std::pair<int, int>> wholeChapter(const QList<Verse> &chapter);
 
 } // namespace PassageRules
 
-} // namespace take::biblia
+} // namespace airo::biblia

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Escolha da configuração de apresentação (vem da conta do Meu Hinário).
 ColumnLayout {

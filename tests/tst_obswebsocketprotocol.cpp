@@ -7,9 +7,9 @@
 #include <QElapsedTimer>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 using namespace Qt::StringLiterals;
-using take::test::ObsWsTestRig;
+using airo::test::ObsWsTestRig;
 
 namespace {
 
@@ -258,7 +258,7 @@ private slots:
         QCOMPARE(run(QStringLiteral("Sleep")).code, Status::UnsupportedRequestBatchExecutionType);
     }
 
-    void statsOnlyBringWhatTheTakeMeasures()
+    void statsOnlyBringWhatTheAiroMeasures()
     {
         const ObsWsResult result = requests->run(QStringLiteral("GetStats"), {}, {allApiPermissions(), 7, 3});
         QCOMPARE(result.data.value(QStringLiteral("webSocketSessionIncomingMessages")).toInt(), 7);

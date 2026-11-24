@@ -1,6 +1,6 @@
 #include "ProgramScreenOutput.h"
 
-namespace take {
+namespace airo {
 
 int ProgramScreenOutput::find(const ExternalOutputs &outputs)
 {
@@ -45,4 +45,4 @@ int ProgramScreenOutput::firstFree(const ExternalOutputs &outputs)
     return anyFree;
 }
 
-} // namespace take
+} // namespace airo

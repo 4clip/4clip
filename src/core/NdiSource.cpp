@@ -2,7 +2,7 @@
 
 #include <QCoreApplication>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -49,4 +49,4 @@ QString NdiSource::problem() const
     return {};
 }
 
-} // namespace take
+} // namespace airo

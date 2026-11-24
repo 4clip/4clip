@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 QrCodeView::QrCodeView(QQuickItem *parent)
     : QQuickPaintedItem(parent)
@@ -55,4 +55,4 @@ QImage QrCodeView::render(const QrCode &code, int modulePixels)
     return image;
 }
 
-} // namespace take
+} // namespace airo

@@ -1,6 +1,6 @@
 #include "DriveConfig.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -26,4 +26,4 @@ DriveConfig DriveConfig::fromMap(const QVariantMap &map)
     return {map.value(FolderIdKey).toString(), map.value(FolderNameKey).toString()};
 }
 
-} // namespace take
+} // namespace airo

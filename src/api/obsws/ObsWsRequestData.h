@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 class ObsWsNames;
 
@@ -48,4 +48,4 @@ private:
     QJsonObject m_data;
 };
 
-} // namespace take
+} // namespace airo

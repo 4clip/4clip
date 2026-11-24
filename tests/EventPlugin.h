@@ -1,11 +1,11 @@
 #pragma once
 
-#include "TakePlugin.h"
+#include "AiroPlugin.h"
 
-namespace take::test {
+namespace airo::test {
 
 // Plugin de teste que só declara eventos (Manifest::events) e guarda o host para publicar.
-class EventPlugin final : public plugin::TakePlugin
+class EventPlugin final : public plugin::AiroPlugin
 {
 public:
     EventPlugin(QString id, QList<plugin::Event> events)
@@ -47,4 +47,4 @@ private:
     plugin::PluginHost *m_host = nullptr;
 };
 
-} // namespace take::test
+} // namespace airo::test

@@ -3,7 +3,7 @@
 #include <chrono>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 RestartPolicy::RestartPolicy(Clock clock)
     : m_clock(std::move(clock))
@@ -42,4 +42,4 @@ void RestartPolicy::forgetOldCrashes(qint64 now)
         m_crashes.removeFirst();
 }
 
-} // namespace take
+} // namespace airo

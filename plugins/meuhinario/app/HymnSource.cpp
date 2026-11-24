@@ -1,6 +1,6 @@
 #include "HymnSource.h"
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 HymnSource::HymnSource(MeuHinarioClient *client, LibraryStore *store, QObject *parent)
     : QObject(parent)
@@ -25,4 +25,4 @@ void HymnSource::fetch(int hymnId, const QObject *context, std::function<void(st
     });
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
 namespace {
 
@@ -11,7 +11,7 @@ S3Config complete(const QString &endpoint)
     S3Config config;
     config.endpoint = endpoint;
     config.bucket = QStringLiteral("gravacoes");
-    config.accessKey = QStringLiteral("AKIDTAKE");
+    config.accessKey = QStringLiteral("AKIDAIRO");
     config.secretKey = QStringLiteral("segredo");
     return config;
 }

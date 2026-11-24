@@ -6,7 +6,7 @@
 #include <QFileInfo>
 #include <QSet>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -127,4 +127,4 @@ QHash<QString, QString> MediaPackPlan::targets() const
     return map;
 }
 
-} // namespace take
+} // namespace airo

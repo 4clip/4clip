@@ -8,7 +8,7 @@
 #include <QFile>
 #include <QFileInfo>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 namespace {
 
@@ -77,4 +77,4 @@ QString PackageExtractor::targetFor(const QString &path) const
     return target;
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

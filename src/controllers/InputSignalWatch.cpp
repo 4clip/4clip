@@ -5,7 +5,7 @@
 #include "InputSignal.h"
 #include "Logging.h"
 
-namespace take {
+namespace airo {
 
 InputSignalWatch::InputSignalWatch(Engine *engine, InputModel *inputs, Clock clock, QObject *parent)
     : QObject(parent)
@@ -62,4 +62,4 @@ void InputSignalWatch::forgetMissing()
     m_failed.removeIf(missing);
 }
 
-} // namespace take
+} // namespace airo

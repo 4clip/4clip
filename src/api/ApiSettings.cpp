@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -77,4 +77,4 @@ void ApiSettings::separatePorts()
     }
 }
 
-} // namespace take
+} // namespace airo

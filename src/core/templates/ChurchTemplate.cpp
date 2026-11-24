@@ -3,7 +3,7 @@
 #include "TemplateParts.h"
 #include "TemplateText.h"
 
-namespace take {
+namespace airo {
 namespace ChurchTemplate {
 
 using namespace TemplateParts;
@@ -75,4 +75,4 @@ Project create()
 }
 
 } // namespace ChurchTemplate
-} // namespace take
+} // namespace airo

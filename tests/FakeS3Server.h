@@ -20,7 +20,7 @@
 #include <memory>
 #include <utility>
 
-namespace take::test {
+namespace airo::test {
 
 // Servidor S3 falso em 127.0.0.1 (porta livre), só com o que o envio multipart usa. Confere a
 // assinatura SigV4 de cada pedido (com o próprio segredo), o SHA-256 e o Content-MD5 do corpo,
@@ -48,7 +48,7 @@ public:
         QMap<int, QByteArray> parts;
     };
 
-    QString accessKey = QStringLiteral("AKIDTAKETESTE");
+    QString accessKey = QStringLiteral("AKIDAIROTESTE");
     QString secret = QStringLiteral("segredo/de+teste");
     QString region = QStringLiteral("us-east-1");
     QString bucket = QStringLiteral("gravacoes");
@@ -351,4 +351,4 @@ private:
     QHash<QString, QByteArray> m_contentTypes;
 };
 
-} // namespace take::test
+} // namespace airo::test

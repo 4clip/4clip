@@ -4,13 +4,13 @@
 #include <QDir>
 #include <QFileInfo>
 
-// Vem do CMake (take_third_party_notices_name_for, cmake/ThirdPartyNotices.cmake): o nome do
+// Vem do CMake (airo_third_party_notices_name_for, cmake/ThirdPartyNotices.cmake): o nome do
 // arquivo tem uma fonte só, a mesma que põe o arquivo no pacote.
-#ifndef TAKE_THIRD_PARTY_NOTICES_NAME
-#error "TAKE_THIRD_PARTY_NOTICES_NAME não definido: chame take_third_party_notices_name_for no CMake"
+#ifndef AIRO_THIRD_PARTY_NOTICES_NAME
+#error "AIRO_THIRD_PARTY_NOTICES_NAME não definido: chame airo_third_party_notices_name_for no CMake"
 #endif
 
-namespace take {
+namespace airo {
 
 ThirdPartyNotices::ThirdPartyNotices(QObject *parent)
     : ThirdPartyNotices(QCoreApplication::applicationDirPath(), parent)
@@ -27,7 +27,7 @@ ThirdPartyNotices::ThirdPartyNotices(const QString &applicationDir, QObject *par
 
 QString ThirdPartyNotices::fileName()
 {
-    return QStringLiteral(TAKE_THIRD_PARTY_NOTICES_NAME);
+    return QStringLiteral(AIRO_THIRD_PARTY_NOTICES_NAME);
 }
 
 QString ThirdPartyNotices::locate(const QString &applicationDir)
@@ -43,4 +43,4 @@ QString ThirdPartyNotices::locate(const QString &applicationDir)
     return {};
 }
 
-} // namespace take
+} // namespace airo

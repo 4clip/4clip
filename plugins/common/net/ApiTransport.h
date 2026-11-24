@@ -13,7 +13,7 @@
 // NetworkTransport fala com o servidor de verdade; nos testes, FakeTransport responde de uma
 // fila. Quem interpreta status e corpo é o cliente de cada plugin (ex. MeuHinarioClient), não o
 // transporte.
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 enum class HttpMethod { Get, Post, Delete };
 
@@ -57,4 +57,4 @@ public:
 // "GET /api/v1/hymnals": identificação do pedido para logs e para o FakeTransport.
 QString routeOf(const ApiRequest &request);
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

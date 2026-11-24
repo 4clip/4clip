@@ -4,7 +4,7 @@
 #include "PluginHost.h"
 #include "PresentationHub.h"
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 namespace {
 
@@ -132,4 +132,4 @@ void HymnDraftPreview::send(const std::optional<HymnFrame> &frame)
                                            : QString());
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

@@ -8,7 +8,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class Engine;
 class InputModel;
@@ -30,11 +30,11 @@ public:
         std::function<void()> registrationChanged; // tipos, ações ou páginas mudaram
         // Evento de plugin já conferido aqui (declarado, JSON): o registro decide se sai.
         std::function<bool(const QString &pluginId, const QString &event, const QJsonObject &data)> publish;
-        // Nomes de evento do próprio Take, que nenhum plugin declara (PluginEventRules::ReservedName).
+        // Nomes de evento do próprio Airo, que nenhum plugin declara (PluginEventRules::ReservedName).
         std::function<bool(const QString &name)> isReservedEvent;
         // O estado público de um plugin (publishState) mudou.
         std::function<void()> stateChanged;
-        // Chaves do state da API que são do próprio Take ("program", "inputs"…).
+        // Chaves do state da API que são do próprio Airo ("program", "inputs"…).
         std::function<bool(const QString &key)> isReservedStateKey;
         // Quadro da prévia do "Adicionar input" (setDraftFrame): o registro confere o pedido.
         std::function<void(const QString &pluginId, int draft, const QString &imageFile)> draftFrame;
@@ -98,4 +98,4 @@ private:
     QList<InputId> m_webPageInputs; // inputs com página: voltam ao quadro ao desativar
 };
 
-} // namespace take
+} // namespace airo

@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 struct HymnFilter
 {
@@ -46,4 +46,4 @@ private:
     QList<Entry> m_entries; // já na ordem de repertório
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

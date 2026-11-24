@@ -3,7 +3,7 @@
 #include "MapValues.h"
 #include "SportRules.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 GameSetup::Fields GameSetup::fieldsFor(Sport sport)
 {
@@ -49,4 +49,4 @@ GameSetup GameSetup::fromMap(const QVariantMap &map)
     return setup;
 }
 
-} // namespace take::placar
+} // namespace airo::placar

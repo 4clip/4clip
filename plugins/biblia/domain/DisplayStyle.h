@@ -2,7 +2,7 @@
 
 #include <QVariantMap>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // Como um input Bíblia mostra a leitura (o bloco "EXIBIÇÃO" do mockup AddBible). Cada input tem
 // o seu: o telão em tela cheia e a câmera em lower third andam juntos, cada um com o seu visual.
@@ -27,4 +27,4 @@ struct DisplayStyle
     bool operator==(const DisplayStyle &) const = default;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

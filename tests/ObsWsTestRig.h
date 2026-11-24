@@ -10,7 +10,7 @@
 #include <QSignalSpy>
 #include <QWebSocket>
 
-namespace take::test {
+namespace airo::test {
 
 // A API de teste (ApiTestRig) mais o mixer do projeto de demonstração e o servidor obs-websocket
 // na porta 0. Um por teste.
@@ -115,4 +115,4 @@ public:
     }
 };
 
-} // namespace take::test
+} // namespace airo::test

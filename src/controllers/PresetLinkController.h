@@ -7,11 +7,11 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class PresetsController;
 
-// Links `take://open?preset=<nome>` (botão "Entrar ao vivo" do painel da igreja): decide o que
+// Links `airo://open?preset=<nome>` (botão "Entrar ao vivo" do painel da igreja): decide o que
 // o link abre. Sempre traz a janela para frente; abre o preset com esse nome dentre os recentes
 // se ele não for o que já está aberto; nome ausente, desconhecido ou malformado mostra a tela de
 // presets. Com algo no ar o preset não é trocado por link: quem troca é o operador.
@@ -23,7 +23,7 @@ class PresetLinkController : public QObject
 
 public:
     enum class Outcome {
-        Ignored,     // não é um take://open
+        Ignored,     // não é um airo://open
         Opened,      // o preset pedido foi aberto
         AlreadyOpen, // o preset pedido já era o aberto
         ShowPresets, // sem preset para abrir: a tela de presets aparece
@@ -59,4 +59,4 @@ private:
     std::function<bool()> m_onAir;
 };
 
-} // namespace take
+} // namespace airo

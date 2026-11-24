@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Regras das camadas (aba Camadas), que dependem dos outros inputs do projeto.
 namespace LayerRules {
@@ -15,4 +15,4 @@ namespace LayerRules {
 QString validate(const Input &input, const QList<Input> &all);
 
 } // namespace LayerRules
-} // namespace take
+} // namespace airo

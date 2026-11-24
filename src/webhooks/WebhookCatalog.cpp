@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -109,7 +109,7 @@ QVariantList WebhookCatalog::groups(const QStringList &subscribed) const
     return list;
 }
 
-// Do Take, dos plugins ativos, os esperados que nenhum plugin declara e (em Igreja) os órfãos.
+// Do Airo, dos plugins ativos, os esperados que nenhum plugin declara e (em Igreja) os órfãos.
 QVariantList WebhookCatalog::eventsOf(const QString &groupKey, const QStringList &subscribed) const
 {
     QVariantList events;
@@ -150,4 +150,4 @@ const ExternalWebhookEvent *WebhookCatalog::external(const QString &name) const
     return found != m_external.cend() ? &*found : nullptr;
 }
 
-} // namespace take
+} // namespace airo

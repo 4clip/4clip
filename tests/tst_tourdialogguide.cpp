@@ -3,7 +3,7 @@
 
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 using TourDialogGuide::Hint;
 
 namespace {

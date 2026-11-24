@@ -2,10 +2,10 @@
 
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Como a janela principal está dividida, guardado no preset. Proporções (0 a 1), para valer
-// em qualquer tamanho de tela; Auto (< 0) = o Take decide pelo espaço disponível.
+// em qualquer tamanho de tela; Auto (< 0) = o Airo decide pelo espaço disponível.
 struct WorkspaceLayout
 {
     static constexpr double Auto = -1.0;
@@ -37,4 +37,4 @@ struct WorkspaceLayout
     static WorkspaceLayout fromMap(const QVariantMap &map);
 };
 
-} // namespace take
+} // namespace airo

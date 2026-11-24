@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Ações e passos dos plugins, como os controladores do switcher (atalhos, gatilhos) os veem.
 // Implementado pelo PluginRegistry; os controladores não conhecem plugin nenhum.
@@ -31,4 +31,4 @@ public:
     virtual bool step(InputId input, int delta) = 0;
 };
 
-} // namespace take
+} // namespace airo

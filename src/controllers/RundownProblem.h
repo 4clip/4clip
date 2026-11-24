@@ -5,14 +5,14 @@
 
 #include <optional>
 
-namespace take {
+namespace airo {
 
 // Aviso da Programação quando um item não foi ao ar porque o plugin recusou o pedido. Guarda o
 // item recusado (rótulo e input) e traduz na leitura: com o aviso aberto, trocar o idioma troca
 // o texto (quem expõe avisa o QML no retranslate).
 class RundownProblem
 {
-    Q_DECLARE_TR_FUNCTIONS(take::RundownProblem)
+    Q_DECLARE_TR_FUNCTIONS(airo::RundownProblem)
 
 public:
     // false: o mesmo aviso já estava (não avisa de novo).
@@ -34,4 +34,4 @@ private:
     std::optional<Refused> m_refused;
 };
 
-} // namespace take
+} // namespace airo

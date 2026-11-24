@@ -5,10 +5,10 @@
 #include <cstdint>
 #include <vector>
 
-namespace take {
+namespace airo {
 
 // Ponte entre duas threads de áudio no mesmo relógio: a da libobs (push, a soma da mixagem 0 em
-// blocos de BlockFrames) e a do audio_t do Master do Take (pull, um bloco por ciclo). Fila de um
+// blocos de BlockFrames) e a do audio_t do Master do Airo (pull, um bloco por ciclo). Fila de um
 // produtor e um consumidor, pré-alocada, sem trava e sem alocar depois do construtor.
 //
 // O encoder de áudio da libobs conta amostras para o tempo de cada pacote (o timestamp só vale
@@ -66,4 +66,4 @@ private:
     std::uint64_t m_debt = 0;
 };
 
-} // namespace take
+} // namespace airo

@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <array>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -51,4 +51,4 @@ void ObsInputAudioTap::write(const float *left, const float *right, int frames, 
     }
 }
 
-} // namespace take
+} // namespace airo

@@ -18,11 +18,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace take;
-using take::test::CloudRig;
-using take::test::FakeEngine;
-using take::test::FakeWebhookScheduler;
-using take::test::LocalHttpServer;
+using namespace airo;
+using airo::test::CloudRig;
+using airo::test::FakeEngine;
+using airo::test::FakeWebhookScheduler;
+using airo::test::LocalHttpServer;
 
 namespace {
 
@@ -47,7 +47,7 @@ RecordingTarget target(const QString &path)
 
 } // namespace
 
-// O envio para a nuvem ligado ao resto do Take (FakeEngine e os controladores de verdade): parte
+// O envio para a nuvem ligado ao resto do Airo (FakeEngine e os controladores de verdade): parte
 // fechada da gravação entra na fila, o último arquivo ao parar, ISO e replay pelas opções,
 // transmissão no ar pausa e retoma, destino escolhido pelo preset, avisos (notice e webhooks
 // recording.uploaded / recording.upload_failed) e a lista da tela.
@@ -321,7 +321,7 @@ private slots:
         RecordingSettings settings;
         QVERIFY(!settings.toMap().contains(QStringLiteral("cloudDestination"))); // preset igual ao antigo
         QVERIFY(RecordingSettings::fromMap({}).cloudDestination.isEmpty());
-        // Id desconhecido (vindo da tela ou de um .take editado à mão) volta ao do computador.
+        // Id desconhecido (vindo da tela ou de um .airo editado à mão) volta ao do computador.
         QVERIFY(RecordingSettings::fromMap({{QStringLiteral("cloudDestination"), QStringLiteral("ftp")}})
                     .cloudDestination.isEmpty());
         settings.cloudDestination = QStringLiteral("drive");
@@ -461,7 +461,7 @@ private slots:
         engine->closeRecordingPart(rig->makeFile(QStringLiteral("parte.mp4"), 100));
         delete feed;
         feed = nullptr;
-        rig->createController(); // fechou e abriu o Take
+        rig->createController(); // fechou e abriu o Airo
         QCOMPARE(rig->controller->uploads()->count(), 1);
         createFeed(); // a transmissão continua no ar: espera
         QTest::qWait(100);

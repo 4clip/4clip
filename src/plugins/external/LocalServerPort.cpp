@@ -3,7 +3,7 @@
 #include <QHostAddress>
 #include <QTcpServer>
 
-namespace take::LocalServerPort {
+namespace airo::LocalServerPort {
 
 int reserve()
 {
@@ -13,4 +13,4 @@ int reserve()
     return int(server.serverPort());
 }
 
-} // namespace take::LocalServerPort
+} // namespace airo::LocalServerPort

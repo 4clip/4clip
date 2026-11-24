@@ -2,7 +2,7 @@
 
 #include <array>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -153,4 +153,4 @@ void ExternalPluginModel::update(int row, const QVariantMap &next)
     emit dataChanged(index(row), index(row), changed);
 }
 
-} // namespace take
+} // namespace airo

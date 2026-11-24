@@ -1,6 +1,6 @@
 #include "BridgeCodec.h"
 
-namespace take::plugin::bridge {
+namespace airo::plugin::bridge {
 
 namespace {
 
@@ -122,4 +122,4 @@ WebPage webPageFromMap(const QVariantMap &map)
     return page;
 }
 
-} // namespace take::plugin::bridge
+} // namespace airo::plugin::bridge

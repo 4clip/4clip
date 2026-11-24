@@ -10,7 +10,7 @@
 
 #include <atomic>
 
-namespace take {
+namespace airo {
 
 // Roda o MediaCopier numa thread própria: copiar gigabytes não trava a interface nem o vídeo.
 // `progressed` chega na thread de quem criou o job; `finished` vem uma vez, no fim.
@@ -28,7 +28,7 @@ public:
 
 signals:
     void progressed(qint64 copiedBytes, qint64 totalBytes);
-    void finished(take::MediaCopier::Result result, const QString &error);
+    void finished(airo::MediaCopier::Result result, const QString &error);
 
 private:
     void run();
@@ -40,4 +40,4 @@ private:
     QString m_error;
 };
 
-} // namespace take
+} // namespace airo

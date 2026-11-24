@@ -6,7 +6,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace take {
+namespace airo {
 
 // Um token extra da API, de um aparelho ou programa (App mobile, Meu Hinário, Stream Deck), com
 // as permissões dele. Só os metadados: o segredo fica no cofre do sistema (ApiTokenStorage),
@@ -40,4 +40,4 @@ struct ApiGrant
 // Id do token principal nas conexões e na tabela.
 inline const QString ApiPrincipalTokenId = QStringLiteral("principal");
 
-} // namespace take
+} // namespace airo

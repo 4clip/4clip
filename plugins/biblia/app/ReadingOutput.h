@@ -9,11 +9,11 @@
 #include <QSet>
 #include <QString>
 
-namespace take::plugin {
+namespace airo::plugin {
 class PluginHost;
 }
 
-namespace take::biblia {
+namespace airo::biblia {
 
 class LoadedVersions;
 
@@ -45,4 +45,4 @@ private:
     QSet<QString> m_failed;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

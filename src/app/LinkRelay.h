@@ -8,13 +8,13 @@
 class QLocalServer;
 class QLocalSocket;
 
-namespace take {
+namespace airo {
 
-// Um link `take://` por processo: no Windows e no Linux o sistema abre o link iniciando outro
-// Take com o link como argumento. Esse segundo processo entrega o link ao Take que já está
+// Um link `airo://` por processo: no Windows e no Linux o sistema abre o link iniciando outro
+// Airo com o link como argumento. Esse segundo processo entrega o link ao Airo que já está
 // aberto (send) e sai; o primeiro escuta (listen) e avisa por `received`. O canal é um socket
 // local deste usuário; o que chega por ele é tratado como vindo de fora (tamanho limitado, só
-// `take:`) e ainda passa pela validação do PresetLinkController.
+// `airo:`) e ainda passa pela validação do PresetLinkController.
 class LinkRelay : public QObject
 {
     Q_OBJECT
@@ -25,14 +25,14 @@ public:
 
     explicit LinkRelay(QString serverName, QObject *parent = nullptr);
 
-    // Nome do canal desta instalação. Um Take com TAKE_SETTINGS próprio tem canal próprio.
+    // Nome do canal desta instalação. Um Airo com AIRO_SETTINGS próprio tem canal próprio.
     static QString defaultServerName();
-    // O primeiro argumento que é um link `take:`; inválido se não há.
+    // O primeiro argumento que é um link `airo:`; inválido se não há.
     static QUrl linkIn(const QStringList &arguments);
-    // true se um Take aberto recebeu o link. Link inválido ou ninguém escutando: false.
+    // true se um Airo aberto recebeu o link. Link inválido ou ninguém escutando: false.
     static bool send(const QString &serverName, const QUrl &link);
 
-    // false se outro Take já escuta neste canal (ele continua recebendo os links).
+    // false se outro Airo já escuta neste canal (ele continua recebendo os links).
     bool listen();
 
 signals:
@@ -41,11 +41,11 @@ signals:
 private:
     void accept();
     void read(QLocalSocket *socket);
-    static bool isTakeLink(const QUrl &link);
+    static bool isAiroLink(const QUrl &link);
     static bool someoneListens(const QString &serverName);
 
     QString m_serverName;
     QLocalServer *m_server = nullptr;
 };
 
-} // namespace take
+} // namespace airo

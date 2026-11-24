@@ -2,12 +2,12 @@
 
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 // Regra de quando o envio pode rodar: envio ligado e, com "enviar só quando a transmissão
 // parar" (padrão), nenhuma transmissão no ar. Com a opção desligada envia durante a
 // transmissão, dentro do limite de banda. Abre sozinho quando a transmissão para. O operador
-// também pode pausar tudo (até retomar ou fechar o Take).
+// também pode pausar tudo (até retomar ou fechar o Airo).
 class UploadGate : public QObject
 {
     Q_OBJECT
@@ -46,4 +46,4 @@ private:
     bool m_paused = false;
 };
 
-} // namespace take
+} // namespace airo

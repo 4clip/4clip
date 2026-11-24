@@ -5,7 +5,7 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 namespace ObsPlacement {
 
 // Posiciona um item de cena que mostra um quadro inteiro do canvas (o conteúdo de um
@@ -13,4 +13,4 @@ namespace ObsPlacement {
 void apply(obs_sceneitem_t *item, const Placement &placement, const VideoFormat &format);
 
 } // namespace ObsPlacement
-} // namespace take
+} // namespace airo

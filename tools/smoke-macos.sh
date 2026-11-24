@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Smoke test do pacote do macOS: monta o DMG, confere a assinatura e abre o Take.app de dentro
+# Smoke test do pacote do macOS: monta o DMG, confere a assinatura e abre o Airo.app de dentro
 # dele duas vezes, sem tela (QT_QPA_PLATFORM=offscreen) e sem câmeras/microfones
-# (TAKE_NO_DEVICES), salvando uma captura da janela (TAKE_SCREENSHOT):
-#   simulated  motor simulado (TAKE_ENGINE=simulated): Qt, QML e plugins do pacote;
+# (AIRO_NO_DEVICES), salvando uma captura da janela (AIRO_SCREENSHOT):
+#   simulated  motor simulado (AIRO_ENGINE=simulated): Qt, QML e plugins do pacote;
 #   libobs     motor padrão: a libobs e os plugins dela também precisam carregar do pacote.
 # Em cada abertura o processo precisa sair com 0, gerar a imagem e carregar só bibliotecas do
 # sistema ou do próprio DMG (DYLD_PRINT_LIBRARIES): nada do Qt ou do OBS da máquina do build.
-# Uso: tools/smoke-macos.sh <Take-macOS-arm64.dmg> <pasta de saída>
+# Uso: tools/smoke-macos.sh <Airo-macOS-arm64.dmg> <pasta de saída>
 set -euo pipefail
 
 DMG=${1:?uso: smoke-macos.sh <dmg> <pasta de saída>}
@@ -28,17 +28,17 @@ fail() {
 
 mount_dmg() {
     MOUNT=$(hdiutil attach -nobrowse -readonly -noautoopen "$DMG" | awk -F'\t' '/\/Volumes\//{print $NF}' | tail -1)
-    [[ -d "$MOUNT/Take.app" ]] || fail "Take.app não está no DMG"
+    [[ -d "$MOUNT/Airo.app" ]] || fail "Airo.app não está no DMG"
     [[ -L "$MOUNT/Applications" ]] || fail "atalho para /Applications não está no DMG"
     echo "DMG montado em $MOUNT"
 }
 
 check_signature() {
-    codesign --verify --deep --strict --verbose=2 "$MOUNT/Take.app" || fail "assinatura inválida"
-    codesign -dv "$MOUNT/Take.app" 2>&1 | sed 's/^/  /'
+    codesign --verify --deep --strict --verbose=2 "$MOUNT/Airo.app" || fail "assinatura inválida"
+    codesign -dv "$MOUNT/Airo.app" 2>&1 | sed 's/^/  /'
 }
 
-# Roda o Take com um limite de tempo; devolve o código de saída dele (124 se passou do limite).
+# Roda o Airo com um limite de tempo; devolve o código de saída dele (124 se passou do limite).
 run_with_timeout() {
     local log=$1
     shift
@@ -77,23 +77,23 @@ run_case() {
     local rc=0
     run_with_timeout "$log" env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH -u QML_IMPORT_PATH \
         -u DYLD_LIBRARY_PATH -u DYLD_FRAMEWORK_PATH \
-        HOME="$home" CFFIXED_USER_HOME="$home" TAKE_SETTINGS="$home/take.ini" \
-        QT_QPA_PLATFORM=offscreen TAKE_NO_DEVICES=1 TAKE_ENGINE="$engine" \
-        TAKE_SCREENSHOT="$shot" TAKE_SCREENSHOT_DELAY_MS=4000 DYLD_PRINT_LIBRARIES=1 \
-        "$MOUNT/Take.app/Contents/MacOS/Take" || rc=$?
+        HOME="$home" CFFIXED_USER_HOME="$home" AIRO_SETTINGS="$home/airo.ini" \
+        QT_QPA_PLATFORM=offscreen AIRO_NO_DEVICES=1 AIRO_ENGINE="$engine" \
+        AIRO_SCREENSHOT="$shot" AIRO_SCREENSHOT_DELAY_MS=4000 DYLD_PRINT_LIBRARIES=1 \
+        "$MOUNT/Airo.app/Contents/MacOS/Airo" || rc=$?
     grep -v '^dyld\[' "$log" | tail -40 | sed 's/^/  /'
-    [[ $rc -eq 0 ]] || fail "$name: o Take saiu com $rc (124 = passou de ${RUN_TIMEOUT_S}s)"
+    [[ $rc -eq 0 ]] || fail "$name: o Airo saiu com $rc (124 = passou de ${RUN_TIMEOUT_S}s)"
     [[ -s "$shot" ]] || fail "$name: a captura $shot não foi gerada"
     check_loaded_libraries "$log"
     echo "OK $name: saiu com 0, captura em $shot"
 }
 
-# Com o motor padrão, a libobs precisa ter iniciado (sem ela o Take cai no simulado e avisa).
+# Com o motor padrão, a libobs precisa ter iniciado (sem ela o Airo cai no simulado e avisa).
 check_libobs_started() {
     local log="$OUT/smoke-libobs.log"
-    grep -q 'A libobs não iniciou' "$log" && fail "libobs: o Take caiu no motor simulado"
+    grep -q 'A libobs não iniciou' "$log" && fail "libobs: o Airo caiu no motor simulado"
     grep -qE 'libobs [0-9.]+ iniciada' "$log" || fail "libobs: o log não mostra a libobs iniciada"
-    grep -q "$MOUNT/Take.app/Contents/Frameworks/libobs.framework/Versions/A/libobs" "$log" || fail "libobs: libobs.framework não foi carregada"
+    grep -q "$MOUNT/Airo.app/Contents/Frameworks/libobs.framework/Versions/A/libobs" "$log" || fail "libobs: libobs.framework não foi carregada"
     echo "OK libobs: $(grep -oE 'libobs [0-9.]+ iniciada.*' "$log" | head -1)"
 }
 

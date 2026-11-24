@@ -2,7 +2,7 @@
 
 #include <QVariantList>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -102,4 +102,4 @@ OutputSettings OutputSettings::fromMap(const QVariantMap &map)
     return settings;
 }
 
-} // namespace take
+} // namespace airo

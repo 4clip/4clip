@@ -4,7 +4,7 @@
 #include "PluginRegistry.h"
 #include "WebhookController.h"
 
-namespace take {
+namespace airo {
 
 PluginEventBridge::PluginEventBridge(
     PluginRegistry *plugins, WebhookController *webhooks, ApiState *api, QObject *parent)
@@ -32,7 +32,7 @@ void PluginEventBridge::refreshCatalog()
     m_webhooks->setExternalEvents(events);
 }
 
-// Só os aceitos no catálogo. O host já recusa nomes do Take (Services::isReservedEvent); aqui
+// Só os aceitos no catálogo. O host já recusa nomes do Airo (Services::isReservedEvent); aqui
 // é a segunda barreira, para um registro montado sem ela.
 void PluginEventBridge::forward(const QString &event, const QJsonObject &data)
 {
@@ -43,4 +43,4 @@ void PluginEventBridge::forward(const QString &event, const QJsonObject &data)
         m_api->publishExternal(event, data);
 }
 
-} // namespace take
+} // namespace airo

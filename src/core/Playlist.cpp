@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -92,4 +92,4 @@ Playlist Playlist::fromMap(const QVariantMap &map)
     return playlist;
 }
 
-} // namespace take
+} // namespace airo

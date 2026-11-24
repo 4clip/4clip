@@ -6,7 +6,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 // Porta de entrada das superfícies de vídeo para o motor. O QML só repassa este
 // objeto (App.displays) para os VideoSurface; quem conversa com o motor é o C++.
@@ -38,4 +38,4 @@ private:
     Windows m_windows = Windows::Native;
 };
 
-} // namespace take
+} // namespace airo

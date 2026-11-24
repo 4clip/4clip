@@ -8,10 +8,10 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 
 // O que muda na libobs de um sistema para outro, além dos nomes de ObsPlatformNames.h: onde ficam
-// os arquivos dela no pacote do Take e as configurações das fontes de captura. Uma implementação
+// os arquivos dela no pacote do Airo e as configurações das fontes de captura. Uma implementação
 // por sistema (ObsPlatformMac.cpp, ObsPlatformWindows.cpp), escolhida no CMakeLists.txt.
 namespace ObsPlatform {
 
@@ -21,7 +21,7 @@ struct ModuleFiles
     QByteArray data;   // a pasta de dados dele (locale, efeitos)
 };
 
-// Pastas da libobs no pacote instalado (Take.app no macOS; a pasta do Take.exe no Windows).
+// Pastas da libobs no pacote instalado (Airo.app no macOS; a pasta do Airo.exe no Windows).
 ObsRuntime::Paths installedPaths();
 // Antes de obs_startup: pastas de dados que a libobs não acha sozinha (no Windows, data/libobs).
 void addDataPaths(const ObsRuntime::Paths &paths);
@@ -36,4 +36,4 @@ void setScreenCapture(obs_data_t *settings, const QString &display, bool showCur
 void setCameraResolution(obs_data_t *settings, QSize size);
 
 } // namespace ObsPlatform
-} // namespace take
+} // namespace airo

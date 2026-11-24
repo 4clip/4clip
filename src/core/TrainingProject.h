@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Preset de treino do tour do primeiro evento: vazio (o operador adiciona a câmera e o título
 // no tour), só com o Master, nada ligado (replay, saídas). Fica só na memória.
@@ -14,4 +14,4 @@ Project makeTrainingProject();
 QString trainingProjectName();
 QString trainingProjectDescription();
 
-} // namespace take
+} // namespace airo

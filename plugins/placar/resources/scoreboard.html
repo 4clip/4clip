@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Placar do Take na fonte de navegador (obs-browser), servido pelo plugin em /sb/<token>.
+<!-- Placar do Airo na fonte de navegador (obs-browser), servido pelo plugin em /sb/<token>.
      Mesmo desenho do quadro PNG (BarPainter, FullScreenPainter): barra no topo transparente ou
      tela cheia opaca. O estado chega por WebSocket em /sb/<token>/ws só quando o jogo muda
      (ScoreboardMessage); o relógio corre aqui dentro, uma atualização por segundo, sem animação
@@ -236,7 +236,7 @@
     timer = setTimeout(tick, rest + 5);
   }
 
-  // Quanto passou desde que clock.ms foi medido (clock.at, hora do sistema; o Take roda no mesmo
+  // Quanto passou desde que clock.ms foi medido (clock.at, hora do sistema; o Airo roda no mesmo
   // computador). A página que recarrega ou reconecta recebe o último estado de novo, que pode ter
   // sido medido há muito tempo: sem isso, o relógio voltaria ao tempo daquele envio.
   function sinceMeasured(clock) {

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take::PerformanceRating {
+namespace airo::PerformanceRating {
 
 namespace {
 
@@ -58,4 +58,4 @@ QString key(Headroom headroom)
     return QStringLiteral("notRecommended");
 }
 
-} // namespace take::PerformanceRating
+} // namespace airo::PerformanceRating

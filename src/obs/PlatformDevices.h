@@ -6,7 +6,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace take {
+namespace airo {
 
 // Câmeras e telas do sistema nos formatos que os plugins da libobs esperam. Uma implementação por
 // sistema, escolhida no CMakeLists.txt: MacDevices.cpp (AVFoundation e CoreGraphics) e
@@ -30,4 +30,4 @@ QList<DeviceInfo> displays();
 QList<DeviceInfo> forKind(InputKind::Value kind);
 
 } // namespace PlatformDevices
-} // namespace take
+} // namespace airo

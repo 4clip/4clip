@@ -6,7 +6,7 @@
 
 #include <QNetworkReply>
 
-namespace take::store {
+namespace airo::store {
 
 namespace {
 
@@ -74,4 +74,4 @@ void StoreReply::finish()
     emit finished();
 }
 
-} // namespace take::store
+} // namespace airo::store

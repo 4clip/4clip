@@ -1,10 +1,10 @@
 #include "ObsDeviceGate.h"
 
-namespace take::ObsDeviceGate {
+namespace airo::ObsDeviceGate {
 
 bool devicesDisabled()
 {
-    static const bool disabled = qEnvironmentVariableIsSet("TAKE_NO_DEVICES");
+    static const bool disabled = qEnvironmentVariableIsSet("AIRO_NO_DEVICES");
     return disabled;
 }
 
@@ -28,4 +28,4 @@ Project filter(Project project)
     return project;
 }
 
-} // namespace take::ObsDeviceGate
+} // namespace airo::ObsDeviceGate

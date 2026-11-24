@@ -12,7 +12,7 @@
 // Montagem comum dos testes do app/ do Placar: FakeHost com inputs "scoreboard", o MatchHub com
 // um relógio de mentira (`now` monotônico e `wall` da época, mudados à mão) e atalhos para o
 // estado dos inputs. Não copie nem mova: o relógio aponta para os campos.
-namespace take::placar::test {
+namespace airo::placar::test {
 
 inline constexpr qint64 SampleWallMs = 1764531671000; // 30/11/2025 19:41 UTC
 
@@ -111,4 +111,4 @@ inline QVariantMap savedGame(int homePoints, qint64 revision, bool running = fal
     return match.toMap(60 * 1000, SampleWallMs); // correndo: relógio em 1:00; parado: 0:00
 }
 
-} // namespace take::placar::test
+} // namespace airo::placar::test

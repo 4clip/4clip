@@ -10,7 +10,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -167,4 +167,4 @@ QString PackageQml::scanFile(const QString &path)
     return {};
 }
 
-} // namespace take
+} // namespace airo

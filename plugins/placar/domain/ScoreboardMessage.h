@@ -5,7 +5,7 @@
 
 #include <QJsonObject>
 
-namespace take::placar {
+namespace airo::placar {
 
 // Estado do placar para a página scoreboard.html (fonte de navegador), mandado só quando algo
 // muda. O relógio corre dentro da página: `clock.ms` vale no instante `clock.at` (hora do sistema,
@@ -26,4 +26,4 @@ QJsonObject state(const ScoreboardView &view, const ScoreboardLook &look);
 
 } // namespace ScoreboardMessage
 
-} // namespace take::placar
+} // namespace airo::placar

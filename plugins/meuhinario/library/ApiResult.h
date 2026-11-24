@@ -5,7 +5,7 @@
 #include <functional>
 
 // Resultado tipado de uma chamada ao MeuHinarioClient.
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 enum class ApiError {
     None,
@@ -33,4 +33,4 @@ struct ApiResult
 template<typename T>
 using ApiCallback = std::function<void(const ApiResult<T> &)>;
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

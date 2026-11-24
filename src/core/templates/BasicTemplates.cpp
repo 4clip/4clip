@@ -3,7 +3,7 @@
 #include "TemplateParts.h"
 #include "TemplateText.h"
 
-namespace take {
+namespace airo {
 namespace BasicTemplates {
 
 using namespace TemplateParts;
@@ -67,4 +67,4 @@ Project simpleStream()
 }
 
 } // namespace BasicTemplates
-} // namespace take
+} // namespace airo

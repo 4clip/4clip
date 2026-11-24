@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -74,4 +74,4 @@ void DriveFolders::create(const QString &name, Created done)
     });
 }
 
-} // namespace take
+} // namespace airo

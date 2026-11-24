@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // O que um input Hinário guarda no preset (PluginHost::setInputState):
 //   setting       id da configuração de apresentação da conta (0 = a padrão)
@@ -27,4 +27,4 @@ struct InputBinding
     QVariantMap toState(const Presentation &current) const;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

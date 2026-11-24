@@ -3,7 +3,7 @@
 #include <QHash>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 class SecretStore;
 
@@ -40,4 +40,4 @@ private:
     mutable QHash<QString, QString> m_secrets; // por webhookId, como estava no cofre
 };
 
-} // namespace take
+} // namespace airo

@@ -6,7 +6,7 @@
 #include "OutputController.h"
 #include "RecordingController.h"
 
-namespace take {
+namespace airo {
 
 CloudUploadFeed::CloudUploadFeed(const Parts &parts, QObject *parent)
     : QObject(parent)
@@ -44,4 +44,4 @@ void CloudUploadFeed::followStreaming()
         m_cloud->setStreaming(m_output->streaming());
 }
 
-} // namespace take
+} // namespace airo

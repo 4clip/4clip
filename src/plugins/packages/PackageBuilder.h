@@ -9,11 +9,11 @@
 
 #include <optional>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
-// Monta um .takeplugin a partir dos arquivos do plugin: confere o plugin.json, marca os
+// Monta um .airoplugin a partir dos arquivos do plugin: confere o plugin.json, marca os
 // executáveis do manifesto como executáveis no zip, calcula o hash do conteúdo e, se houver
-// chave, grava o SIGNATURE. Usado pela ferramenta take-plugin-pack e pelos testes.
+// chave, grava o SIGNATURE. Usado pela ferramenta airo-plugin-pack e pelos testes.
 class PackageBuilder
 {
 public:
@@ -41,4 +41,4 @@ private:
     QString m_keyId;
 };
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

@@ -5,7 +5,7 @@
 #include <QJsonObject>
 #include <QMetaEnum>
 
-namespace take::ApiInputs {
+namespace airo::ApiInputs {
 
 namespace {
 
@@ -70,4 +70,4 @@ QString kindKey(InputKind::Value kind)
     return key;
 }
 
-} // namespace take::ApiInputs
+} // namespace airo::ApiInputs

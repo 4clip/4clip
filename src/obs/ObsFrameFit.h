@@ -5,7 +5,7 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 
 // Enquadramento (FrameFits) no item da fonte de vídeo dentro da cena conteúdo do input. Cada
 // modo desfaz o que os outros ligam (recorte nas bordas, alinhamento, escala), então trocar de
@@ -17,4 +17,4 @@ namespace ObsFrameFit {
 void apply(obs_sceneitem_t *item, FrameFit fit, const VideoFormat &format);
 
 } // namespace ObsFrameFit
-} // namespace take
+} // namespace airo

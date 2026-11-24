@@ -5,9 +5,9 @@
 #include <QList>
 #include <QString>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
-// O hinário que a API do Take pede no parâmetro `hymnal`: o id, o nome ou o título (sem
+// O hinário que a API do Airo pede no parâmetro `hymnal`: o id, o nome ou o título (sem
 // diferenciar maiúsculas). Vazio aceita todos. Usado por HymnCommands (abrir e pôr na fila pelo
 // número) e por HymnTitleSearch, para os dois entenderem o mesmo `hymnal`.
 class HymnalFilter
@@ -23,4 +23,4 @@ private:
     QList<int> m_ids;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

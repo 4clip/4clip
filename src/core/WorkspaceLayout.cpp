@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -48,4 +48,4 @@ WorkspaceLayout WorkspaceLayout::fromMap(const QVariantMap &map)
     return layout;
 }
 
-} // namespace take
+} // namespace airo

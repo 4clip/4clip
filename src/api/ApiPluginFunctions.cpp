@@ -7,7 +7,7 @@
 
 #include <QJsonArray>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -24,7 +24,7 @@ const QString FromKey = QStringLiteral("from");
 const QString ToKey = QStringLiteral("to");
 const QString QueryKey = QStringLiteral("query");
 const QString LimitKey = QStringLiteral("limit");
-const QString SearchQuery = QStringLiteral("meuhinario.search"); // TakePlugin::query do Meu Hinário
+const QString SearchQuery = QStringLiteral("meuhinario.search"); // AiroPlugin::query do Meu Hinário
 
 QVariantMap forwardedOf(const QStringList &keys, const ApiParams &params)
 {
@@ -156,7 +156,7 @@ QString ApiPluginFunctions::queuePositionsError(const HymnFunction &function, co
     return ApiQueuePositions(queue).errorIn(params, function.parameters);
 }
 
-// Só leitura: procura no cache do Meu Hinário deste computador (TakePlugin::query).
+// Só leitura: procura no cache do Meu Hinário deste computador (AiroPlugin::query).
 ApiResult ApiPluginFunctions::hymnSearch(const ApiParams &params)
 {
     if (params.value(QueryKey).trimmed().isEmpty())
@@ -215,4 +215,4 @@ InputId ApiPluginFunctions::publishedHymnalInput() const
     return published > 0 ? published : NoInput;
 }
 
-} // namespace take
+} // namespace airo

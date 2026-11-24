@@ -20,7 +20,7 @@
 @protocol CefAppProtocol <CrAppControlProtocol>
 @end
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -57,4 +57,4 @@ void CefAppSupport::install()
     qCDebug(lcEngine) << "NSApp preparado para o CEF:" << class_getName(appClass);
 }
 
-} // namespace take
+} // namespace airo

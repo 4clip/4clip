@@ -13,7 +13,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 // Gravação do program (Configurações › Gravação): formato, qualidade, pasta, nome do
 // arquivo e divisão. Na hora de gravar, monta o RecordingTarget (pasta criada, nome livre).
@@ -82,7 +82,7 @@ public:
     // Inputs só de áudio agora (gravam WAV no MultiCorder): mudam as estimativas de disco. Dado
     // derivado dos inputs, que o MultiCorderController mantém; não vai ao preset.
     void setAudioOnlyInputs(const QSet<InputId> &inputs);
-    // A pasta e o disco podem ter mudado fora do Take (gravação nova, disco cheio).
+    // A pasta e o disco podem ter mudado fora do Airo (gravação nova, disco cheio).
     Q_INVOKABLE void refresh() { emit changed(); }
     // Abre a pasta das gravações no Finder (criando-a, se faltar). false se não deu.
     Q_INVOKABLE bool openFolder();
@@ -124,4 +124,4 @@ private:
     QSet<InputId> m_audioOnly;
 };
 
-} // namespace take
+} // namespace airo

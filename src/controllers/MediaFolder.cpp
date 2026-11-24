@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -70,4 +70,4 @@ int MediaFolder::freeGigabytes() const
     return static_cast<int>(static_cast<double>(storage.bytesAvailable()) / BytesPerGigabyte);
 }
 
-} // namespace take
+} // namespace airo

@@ -1,3 +1,3 @@
 #include "PackagesLogging.h"
 
-Q_LOGGING_CATEGORY(lcPluginPackages, "take.plugins.packages", QtInfoMsg)
+Q_LOGGING_CATEGORY(lcPluginPackages, "airo.plugins.packages", QtInfoMsg)

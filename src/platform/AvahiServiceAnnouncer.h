@@ -6,16 +6,16 @@
 
 #include <memory>
 
-namespace take {
+namespace airo {
 
 // Anúncio DNS-SD pelo Avahi no Linux (avahi-client, o daemon avahi-daemon pelo D-Bus). O laço do
 // Avahi roda numa thread própria (AvahiThreadedPoll); a thread principal só mexe nele com a trava
 // do laço, e as respostas (registrado, colisão de nome, daemon caiu) voltam para a thread
-// principal pelo laço do Qt. Nome já usado na rede: o Avahi sugere outro ("Take #2") e o anúncio
+// principal pelo laço do Qt. Nome já usado na rede: o Avahi sugere outro ("Airo #2") e o anúncio
 // segue com ele. Sem o daemon rodando, o cliente espera ele subir (AVAHI_CLIENT_NO_FAIL).
 //
 // ATENÇÃO: escrito sem compilar nem rodar (o desenvolvimento é no macOS). Antes de contar com ele
-// no Linux, compile com avahi-client, anuncie e confira com `avahi-browse -r _take._tcp`.
+// no Linux, compile com avahi-client, anuncie e confira com `avahi-browse -r _airo._tcp`.
 class AvahiServiceAnnouncer final : public ServiceAnnouncer
 {
 public:
@@ -45,4 +45,4 @@ private:
     QString m_registeredName;
 };
 
-} // namespace take
+} // namespace airo

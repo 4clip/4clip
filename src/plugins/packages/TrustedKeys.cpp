@@ -2,7 +2,7 @@
 
 #include <QStringList>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 bool TrustedKeys::add(const QString &keyId, const QByteArray &publicKeyBase64)
 {
@@ -31,4 +31,4 @@ QStringList TrustedKeys::keyIds() const
     return ids;
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

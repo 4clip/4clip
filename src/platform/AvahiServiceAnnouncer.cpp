@@ -15,7 +15,7 @@
 #include <optional>
 #include <string>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -116,7 +116,7 @@ struct AvahiServiceAnnouncer::Shared
         return error == AVAHI_OK;
     }
 
-    // Nome já usado na rede: o Avahi sugere o próximo ("Take #2") e o anúncio segue com ele.
+    // Nome já usado na rede: o Avahi sugere o próximo ("Airo #2") e o anúncio segue com ele.
     bool rename(AvahiClient *owner)
     {
         char *alternative = avahi_alternative_service_name(name.c_str());
@@ -138,7 +138,7 @@ struct AvahiServiceAnnouncer::Shared
     }
 
     // O daemon subiu (RUNNING), está trocando o nome do host (COLLISION, REGISTERING: os
-    // anúncios saem e voltam no RUNNING) ou caiu (FAILURE: o Take tenta de novo pelo
+    // anúncios saem e voltam no RUNNING) ou caiu (FAILURE: o Airo tenta de novo pelo
     // ServiceAnnouncer::LostHandler, com um cliente novo).
     static void clientChanged(AvahiClient *changed, AvahiClientState state, void *userdata)
     {
@@ -250,4 +250,4 @@ void AvahiServiceAnnouncer::finished(quint64 generation, const QString &register
     notifyLost();
 }
 
-} // namespace take
+} // namespace airo

@@ -4,7 +4,7 @@
 #include "PlacarTexts.h"
 #include "TeamColors.h"
 
-namespace take::placar::ControllerMaps {
+namespace airo::placar::ControllerMaps {
 
 namespace {
 
@@ -115,4 +115,4 @@ QVariantMap draftInfo(const std::optional<ScoreboardView> &game)
             {QStringLiteral("away"), identity(Side::Away)}};
 }
 
-} // namespace take::placar::ControllerMaps
+} // namespace airo::placar::ControllerMaps

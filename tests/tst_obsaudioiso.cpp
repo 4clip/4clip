@@ -13,9 +13,9 @@
 
 #include <obs.h>
 
-using namespace take;
+using namespace airo;
 
-// MultiCorder de input só de áudio com a libobs de verdade (só no build com TAKE_WITH_LIBOBS): o
+// MultiCorder de input só de áudio com a libobs de verdade (só no build com AIRO_WITH_LIBOBS): o
 // som da fonte de mídia vai para um WAV PCM 24 bits estéreo, no tempo dos outros ISOs, e
 // continua quando o input é editado. Sem a libobs iniciando nesta máquina, o teste é pulado.
 class TestObsAudioIso : public QObject
@@ -69,7 +69,7 @@ private:
         sound.id = SoundId;
         sound.name = QStringLiteral("Som");
         sound.kind = InputKind::Video;
-        sound.settings.insert(QStringLiteral("file"), QStringLiteral(TAKE_TEST_FIXTURES "/azul-com-som.mp4"));
+        sound.settings.insert(QStringLiteral("file"), QStringLiteral(AIRO_TEST_FIXTURES "/azul-com-som.mp4"));
         sound.settings.insert(QStringLiteral("loop"), true);
         return sound;
     }
@@ -139,7 +139,7 @@ private slots:
     {
         QStandardPaths::setTestModeEnabled(true);
         QVERIFY(dir.isValid());
-        dir.setAutoRemove(!qEnvironmentVariableIsSet("TAKE_KEEP_TEST_FILES"));
+        dir.setAutoRemove(!qEnvironmentVariableIsSet("AIRO_KEEP_TEST_FILES"));
         qInfo() << "Arquivos em" << dir.path();
         QString error;
         engine = ObsEngine::create(&error);

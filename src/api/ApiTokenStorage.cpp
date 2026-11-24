@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -84,4 +84,4 @@ QString ApiTokenStorage::group(const QString &id)
     return TokensGroup + QLatin1Char('/') + id;
 }
 
-} // namespace take
+} // namespace airo

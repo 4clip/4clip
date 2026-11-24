@@ -9,7 +9,7 @@
 #include <functional>
 #include <mutex>
 
-namespace take {
+namespace airo {
 
 class ObsProgramEncoders;
 
@@ -66,4 +66,4 @@ private:
     QString m_currentFile;
 };
 
-} // namespace take
+} // namespace airo

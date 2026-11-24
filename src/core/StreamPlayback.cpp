@@ -6,7 +6,7 @@
 #include <QStringList>
 #include <QUrlQuery>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -87,4 +87,4 @@ QString StreamPlayback::passphraseOption(const QString &passphrase)
     return QStringLiteral("passphrase=") + escaped;
 }
 
-} // namespace take
+} // namespace airo

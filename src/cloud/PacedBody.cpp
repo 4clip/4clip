@@ -7,7 +7,7 @@
 #include <cstring>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 PacedBody::PacedBody(QByteArray data, BandwidthLimiter *limiter, CloudClock *clock, QObject *parent)
     : QIODevice(parent)
@@ -58,4 +58,4 @@ void PacedBody::releaseNextBlock()
     });
 }
 
-} // namespace take
+} // namespace airo

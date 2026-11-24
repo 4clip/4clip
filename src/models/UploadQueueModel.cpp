@@ -2,7 +2,7 @@
 
 #include "UploadQueue.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -126,4 +126,4 @@ void UploadQueueModel::onRemoved(qsizetype row)
     emit countChanged();
 }
 
-} // namespace take
+} // namespace airo

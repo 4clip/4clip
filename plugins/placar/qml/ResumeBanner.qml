@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Aviso de retomada (controller.resumeNotice), na aba e na janela Placar: o placar mais novo
 // salvo neste computador ou o relógio que corria quando o jogo foi salvo. Os textos vêm do C++;

@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class InputModel;
 
@@ -59,4 +59,4 @@ private:
     QPointer<InputModel> m_inputs;
 };
 
-} // namespace take
+} // namespace airo

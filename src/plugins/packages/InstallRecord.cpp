@@ -9,7 +9,7 @@
 #include <QJsonObject>
 #include <QSaveFile>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
 namespace {
 
@@ -75,4 +75,4 @@ bool InstallRecord::save(const QString &pluginDirectory) const
     return file.commit();
 }
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

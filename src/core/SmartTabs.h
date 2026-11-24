@@ -7,9 +7,9 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
-// Abas inteligentes (TabsManage: "Agrupar automaticamente por tipo"): abas que o Take monta
+// Abas inteligentes (TabsManage: "Agrupar automaticamente por tipo"): abas que o Airo monta
 // sozinho pelo tipo de input e que aparecem depois das abas do operador. Não ficam nos
 // inputs (Input::groups): a chave delas, "smart:<categoria>", só filtra a grade.
 // Tipo de input novo: escolha a categoria dele em categoryOf().
@@ -40,4 +40,4 @@ QList<Category> visible(const QList<Input> &inputs);
 int countIn(Category category, const QList<Input> &inputs);
 
 } // namespace SmartTabs
-} // namespace take
+} // namespace airo

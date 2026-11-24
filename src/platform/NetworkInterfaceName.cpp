@@ -4,7 +4,7 @@
 #include <SystemConfiguration/SystemConfiguration.h>
 #endif
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -39,4 +39,4 @@ QString networkInterfaceName(const QNetworkInterface &interface)
     return interface.humanReadableName();
 }
 
-} // namespace take
+} // namespace airo

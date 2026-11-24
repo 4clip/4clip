@@ -8,9 +8,9 @@ class QLocalSocket;
 class QRemoteObjectDynamicReplica;
 class QRemoteObjectNode;
 
-namespace take {
+namespace airo {
 
-// O lado do Take do canal de controladores de um plugin (segunda conexão, BridgeProtocol.h):
+// O lado do Airo do canal de controladores de um plugin (segunda conexão, BridgeProtocol.h):
 // um nó cliente do Qt Remote Objects. O controlador que o processo publica chega como réplica
 // dinâmica (propriedades, sinais e métodos; o QML do pacote usa como `controller`). O socket e
 // o pedido do HostBridge chegam em qualquer ordem; a réplica sai uma vez, já inicializada.
@@ -40,4 +40,4 @@ private:
     QRemoteObjectDynamicReplica *m_replica = nullptr;
 };
 
-} // namespace take
+} // namespace airo

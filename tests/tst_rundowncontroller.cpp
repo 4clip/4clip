@@ -13,8 +13,8 @@
 
 #include <memory>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 // Programação: edição (adicionar, mover, agrupar), horários, seleção, no ar/próximo e avançar sozinho.
 class TestRundownController : public QObject

@@ -7,11 +7,11 @@
 
 #include <optional>
 
-namespace take::plugin::packages {
+namespace airo::plugin::packages {
 
-// Chaves públicas ed25519 em que o Take confia (as da loja). Mais de uma ao mesmo tempo para a
+// Chaves públicas ed25519 em que o Airo confia (as da loja). Mais de uma ao mesmo tempo para a
 // troca de chave: pacotes assinados pela antiga continuam valendo até ela sair da lista. A lista
-// vem de fora: o Take embute a da loja e lê chaves extras da configuração.
+// vem de fora: o Airo embute a da loja e lê chaves extras da configuração.
 class TrustedKeys
 {
 public:
@@ -33,4 +33,4 @@ private:
     QList<Key> m_keys;
 };
 
-} // namespace take::plugin::packages
+} // namespace airo::plugin::packages

@@ -6,9 +6,9 @@
 
 #include <QTest>
 
-using namespace take;
-using namespace take::biblia;
-using namespace take::biblia::test;
+using namespace airo;
+using namespace airo::biblia;
+using namespace airo::biblia::test;
 
 namespace {
 

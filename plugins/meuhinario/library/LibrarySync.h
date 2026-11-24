@@ -10,7 +10,7 @@
 #include <functional>
 #include <memory>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 class LibraryStore;
 class MeuHinarioClient;
@@ -76,4 +76,4 @@ private:
     bool m_running = false;
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

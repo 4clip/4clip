@@ -13,7 +13,7 @@ class QJSEngine;
 class QSettings;
 class QQmlEngine;
 
-namespace take {
+namespace airo {
 
 class ApiController;
 class AppPreferencesController;
@@ -119,7 +119,7 @@ class WorkspaceController;
 //   App.webhooks  webhooks: cadastro, entregas recentes, teste (Configurações › Webhooks)
 //   App.onboarding / App.tour / App.training  boas-vindas, tour do primeiro evento e o modo
 //                 treino dele (saídas e webhooks desligados)
-//   App.presetLink links take://open?preset=<nome> (abrir o Take com um preset)
+//   App.presetLink links airo://open?preset=<nome> (abrir o Airo com um preset)
 //   App.presets / App.missingMedia / App.mediaPack  presets, Localizar… e empacotar mídias
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
@@ -192,68 +192,68 @@ class AppController : public QObject
     Q_PROPERTY(QString projectDescription READ projectDescription NOTIFY projectChanged)
     Q_PROPERTY(QString formatLabel READ formatLabel NOTIFY formatLabelChanged)
     Q_PROPERTY(QString engineName READ engineName NOTIFY languageChanged)
-    Q_PROPERTY(take::LanguageController *language READ language CONSTANT)
-    Q_PROPERTY(take::AppPreferencesController *preferences READ preferences CONSTANT)
+    Q_PROPERTY(airo::LanguageController *language READ language CONSTANT)
+    Q_PROPERTY(airo::AppPreferencesController *preferences READ preferences CONSTANT)
 
-    Q_PROPERTY(take::InputModel *inputs READ inputs CONSTANT)
-    Q_PROPERTY(take::InputFilterModel *visibleInputs READ visibleInputs CONSTANT)
-    Q_PROPERTY(take::GroupModel *groups READ groups CONSTANT)
-    Q_PROPERTY(take::AudioModel *audio READ audio CONSTANT)
+    Q_PROPERTY(airo::InputModel *inputs READ inputs CONSTANT)
+    Q_PROPERTY(airo::InputFilterModel *visibleInputs READ visibleInputs CONSTANT)
+    Q_PROPERTY(airo::GroupModel *groups READ groups CONSTANT)
+    Q_PROPERTY(airo::AudioModel *audio READ audio CONSTANT)
 
-    Q_PROPERTY(take::InputsController *inputLibrary READ inputLibrary CONSTANT)
-    Q_PROPERTY(take::GroupsController *groupLibrary READ groupLibrary CONSTANT)
-    Q_PROPERTY(take::SwitcherController *switcher READ switcher CONSTANT)
-    Q_PROPERTY(take::TransitionsController *transitions READ transitions CONSTANT)
-    Q_PROPERTY(take::OverlayController *overlays READ overlays CONSTANT)
-    Q_PROPERTY(take::OutputController *output READ output CONSTANT)
-    Q_PROPERTY(take::MultiCorderController *multiCorder READ multiCorder CONSTANT)
-    Q_PROPERTY(take::ReplayController *replay READ replay CONSTANT)
-    Q_PROPERTY(take::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
-    Q_PROPERTY(take::NdiDiscoveryController *ndiSources READ ndiSources CONSTANT)
-    Q_PROPERTY(take::BrowserController *browser READ browser CONSTANT)
-    Q_PROPERTY(take::BrowserInteractionController *browserInteraction READ browserInteraction CONSTANT)
-    Q_PROPERTY(take::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
-    Q_PROPERTY(take::CloudUploadController *cloudUpload READ cloudUpload CONSTANT)
-    Q_PROPERTY(take::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
-    Q_PROPERTY(take::MultiviewController *multiview READ multiview CONSTANT)
-    Q_PROPERTY(take::StreamingController *streaming READ streaming CONSTANT)
-    Q_PROPERTY(take::RecordingController *recording READ recording CONSTANT)
-    Q_PROPERTY(take::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
-    Q_PROPERTY(take::AudioRouting *audioRouting READ audioRouting CONSTANT)
+    Q_PROPERTY(airo::InputsController *inputLibrary READ inputLibrary CONSTANT)
+    Q_PROPERTY(airo::GroupsController *groupLibrary READ groupLibrary CONSTANT)
+    Q_PROPERTY(airo::SwitcherController *switcher READ switcher CONSTANT)
+    Q_PROPERTY(airo::TransitionsController *transitions READ transitions CONSTANT)
+    Q_PROPERTY(airo::OverlayController *overlays READ overlays CONSTANT)
+    Q_PROPERTY(airo::OutputController *output READ output CONSTANT)
+    Q_PROPERTY(airo::MultiCorderController *multiCorder READ multiCorder CONSTANT)
+    Q_PROPERTY(airo::ReplayController *replay READ replay CONSTANT)
+    Q_PROPERTY(airo::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
+    Q_PROPERTY(airo::NdiDiscoveryController *ndiSources READ ndiSources CONSTANT)
+    Q_PROPERTY(airo::BrowserController *browser READ browser CONSTANT)
+    Q_PROPERTY(airo::BrowserInteractionController *browserInteraction READ browserInteraction CONSTANT)
+    Q_PROPERTY(airo::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
+    Q_PROPERTY(airo::CloudUploadController *cloudUpload READ cloudUpload CONSTANT)
+    Q_PROPERTY(airo::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
+    Q_PROPERTY(airo::MultiviewController *multiview READ multiview CONSTANT)
+    Q_PROPERTY(airo::StreamingController *streaming READ streaming CONSTANT)
+    Q_PROPERTY(airo::RecordingController *recording READ recording CONSTANT)
+    Q_PROPERTY(airo::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
+    Q_PROPERTY(airo::AudioRouting *audioRouting READ audioRouting CONSTANT)
     // Quais destinos de transmissão e a gravação usam cada bus (Configurações › Áudio).
-    Q_PROPERTY(take::BusOutputUse *busOutputUse READ busOutputUse CONSTANT)
-    Q_PROPERTY(take::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
-    Q_PROPERTY(take::SampleRateController *sampleRate READ sampleRate CONSTANT)
-    Q_PROPERTY(take::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
-    Q_PROPERTY(take::PerformanceStats *stats READ stats CONSTANT)
+    Q_PROPERTY(airo::BusOutputUse *busOutputUse READ busOutputUse CONSTANT)
+    Q_PROPERTY(airo::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
+    Q_PROPERTY(airo::SampleRateController *sampleRate READ sampleRate CONSTANT)
+    Q_PROPERTY(airo::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
+    Q_PROPERTY(airo::PerformanceStats *stats READ stats CONSTANT)
     // Configurações › Vídeo: teste de desempenho e impacto no computador.
-    Q_PROPERTY(take::PerformanceTestController *performanceTest READ performanceTest CONSTANT)
-    Q_PROPERTY(take::ComputerImpact *computerImpact READ computerImpact CONSTANT)
-    Q_PROPERTY(take::OutputHealth *health READ health CONSTANT)
-    Q_PROPERTY(take::ProgramLoudness *loudness READ loudness CONSTANT)
-    Q_PROPERTY(take::MediaController *media READ media CONSTANT)
-    Q_PROPERTY(take::RundownController *rundown READ rundown CONSTANT)
-    Q_PROPERTY(take::PlaylistController *playlist READ playlist CONSTANT)
-    Q_PROPERTY(take::SmartTabModel *smartTabs READ smartTabs CONSTANT)
-    Q_PROPERTY(take::ColorPickerController *colorPicker READ colorPicker CONSTANT)
-    Q_PROPERTY(take::StreamConnectionTest *streamTest READ streamTest CONSTANT)
-    Q_PROPERTY(take::WorkspaceController *workspace READ workspace CONSTANT)
-    Q_PROPERTY(take::ShortcutController *shortcuts READ shortcuts CONSTANT)
-    Q_PROPERTY(take::MidiController *midi READ midi CONSTANT)
-    Q_PROPERTY(take::PresetsController *presets READ presets CONSTANT)
-    Q_PROPERTY(take::PresetLinkController *presetLink READ presetLink CONSTANT)
-    Q_PROPERTY(take::MissingMediaController *missingMedia READ missingMedia CONSTANT)
-    Q_PROPERTY(take::MediaPackController *mediaPack READ mediaPack CONSTANT)
-    Q_PROPERTY(take::PluginRegistry *plugins READ plugins CONSTANT)
-    Q_PROPERTY(take::ExternalPluginsController *externalPlugins READ externalPlugins CONSTANT)
-    Q_PROPERTY(take::PluginStoreController *pluginStore READ pluginStore CONSTANT)
-    Q_PROPERTY(take::DisplayHost *displays READ displays CONSTANT)
-    Q_PROPERTY(take::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
-    Q_PROPERTY(take::ApiController *api READ api CONSTANT)
-    Q_PROPERTY(take::WebhookController *webhooks READ webhooks CONSTANT)
-    Q_PROPERTY(take::OnboardingController *onboarding READ onboarding CONSTANT)
-    Q_PROPERTY(take::TourController *tour READ tour CONSTANT)
-    Q_PROPERTY(take::TrainingMode *training READ training CONSTANT)
+    Q_PROPERTY(airo::PerformanceTestController *performanceTest READ performanceTest CONSTANT)
+    Q_PROPERTY(airo::ComputerImpact *computerImpact READ computerImpact CONSTANT)
+    Q_PROPERTY(airo::OutputHealth *health READ health CONSTANT)
+    Q_PROPERTY(airo::ProgramLoudness *loudness READ loudness CONSTANT)
+    Q_PROPERTY(airo::MediaController *media READ media CONSTANT)
+    Q_PROPERTY(airo::RundownController *rundown READ rundown CONSTANT)
+    Q_PROPERTY(airo::PlaylistController *playlist READ playlist CONSTANT)
+    Q_PROPERTY(airo::SmartTabModel *smartTabs READ smartTabs CONSTANT)
+    Q_PROPERTY(airo::ColorPickerController *colorPicker READ colorPicker CONSTANT)
+    Q_PROPERTY(airo::StreamConnectionTest *streamTest READ streamTest CONSTANT)
+    Q_PROPERTY(airo::WorkspaceController *workspace READ workspace CONSTANT)
+    Q_PROPERTY(airo::ShortcutController *shortcuts READ shortcuts CONSTANT)
+    Q_PROPERTY(airo::MidiController *midi READ midi CONSTANT)
+    Q_PROPERTY(airo::PresetsController *presets READ presets CONSTANT)
+    Q_PROPERTY(airo::PresetLinkController *presetLink READ presetLink CONSTANT)
+    Q_PROPERTY(airo::MissingMediaController *missingMedia READ missingMedia CONSTANT)
+    Q_PROPERTY(airo::MediaPackController *mediaPack READ mediaPack CONSTANT)
+    Q_PROPERTY(airo::PluginRegistry *plugins READ plugins CONSTANT)
+    Q_PROPERTY(airo::ExternalPluginsController *externalPlugins READ externalPlugins CONSTANT)
+    Q_PROPERTY(airo::PluginStoreController *pluginStore READ pluginStore CONSTANT)
+    Q_PROPERTY(airo::DisplayHost *displays READ displays CONSTANT)
+    Q_PROPERTY(airo::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
+    Q_PROPERTY(airo::ApiController *api READ api CONSTANT)
+    Q_PROPERTY(airo::WebhookController *webhooks READ webhooks CONSTANT)
+    Q_PROPERTY(airo::OnboardingController *onboarding READ onboarding CONSTANT)
+    Q_PROPERTY(airo::TourController *tour READ tour CONSTANT)
+    Q_PROPERTY(airo::TrainingMode *training READ training CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -276,7 +276,7 @@ public:
     static AppController *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
     static void setInstance(AppController *instance);
 
-    // As preferências deste computador (QSettings; com TAKE_SETTINGS=arquivo.ini, nele). O main
+    // As preferências deste computador (QSettings; com AIRO_SETTINGS=arquivo.ini, nele). O main
     // lê a taxa de amostragem antes de existir o AppController.
     static QSettings *createSettings(QObject *parent = nullptr);
 
@@ -481,4 +481,4 @@ private:
     QString m_notice;
 };
 
-} // namespace take
+} // namespace airo

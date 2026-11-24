@@ -5,7 +5,7 @@
 #include <QList>
 #include <QVariantList>
 
-namespace take {
+namespace airo {
 
 // Ação automática quando o input entra ou sai do program (aba Gatilhos).
 struct Trigger
@@ -40,4 +40,4 @@ struct Trigger
     static QList<Trigger> fromList(const QVariantList &list);
 };
 
-} // namespace take
+} // namespace airo

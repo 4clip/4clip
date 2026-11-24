@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 namespace {
 
@@ -90,4 +90,4 @@ TextBoxStyle TextBoxStyle::from(const PresentationSetting &setting, const QSize 
     return style;
 }
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

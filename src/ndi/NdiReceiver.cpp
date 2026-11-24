@@ -2,12 +2,12 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
-// Como o Take aparece para quem envia (lista de receptores do NDI Studio Monitor, por exemplo).
-constexpr const char *ReceiverName = "Take";
+// Como o Airo aparece para quem envia (lista de receptores do NDI Studio Monitor, por exemplo).
+constexpr const char *ReceiverName = "Airo";
 
 } // namespace
 
@@ -68,4 +68,4 @@ void NdiReceiver::setTally(const ndi::Tally &tally)
     static_cast<void>(m_api.recvSetTally(m_instance, &tally));
 }
 
-} // namespace take
+} // namespace airo

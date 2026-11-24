@@ -17,7 +17,7 @@
 
 class QSettings;
 
-namespace take {
+namespace airo {
 
 class ExternalPluginSet;
 class InputModel;
@@ -39,7 +39,7 @@ class ExternalPluginsController : public QObject
     // state: "stopped" | "starting" | "running" | "restarting" | "failed"
     Q_PROPERTY(QVariantList plugins READ plugins NOTIFY changed)
     // Os mesmos, como modelo para os cartões (só os papéis que mudam são avisados).
-    Q_PROPERTY(take::ExternalPluginModel *model READ model CONSTANT)
+    Q_PROPERTY(airo::ExternalPluginModel *model READ model CONSTANT)
     // "Permitir plugins sem assinatura" (opção de desenvolvedor).
     Q_PROPERTY(bool allowUnsigned READ allowUnsigned WRITE setAllowUnsigned NOTIFY allowUnsignedChanged)
 
@@ -57,10 +57,10 @@ public:
     explicit ExternalPluginsController(Dependencies dependencies, QObject *parent = nullptr);
 
     // AppDataLocation/plugin-packages, separada dos dados dos plugins (AppDataLocation/plugins/<id>).
-    // TAKE_PLUGIN_PACKAGES_DIR=<pasta> aponta outra (capturas e testes).
+    // AIRO_PLUGIN_PACKAGES_DIR=<pasta> aponta outra (capturas e testes).
     static QString defaultRoot();
 
-    // Ao abrir o Take, antes de PluginRegistry::activateSaved().
+    // Ao abrir o Airo, antes de PluginRegistry::activateSaved().
     void loadInstalled();
     // Instala um pacote já aberto (de arquivo ou da loja). Erro traduzido; vazio se deu certo.
     QString install(const plugin::packages::PluginPackage &package, plugin::packages::UnsignedPolicy policy);
@@ -122,4 +122,4 @@ private:
     QHash<QString, QString> m_pendingVersions; // id → versão que entra quando sair do ar
 };
 
-} // namespace take
+} // namespace airo

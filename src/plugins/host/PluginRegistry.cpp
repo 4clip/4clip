@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -45,12 +45,12 @@ PluginRegistry::~PluginRegistry()
     }
 }
 
-void PluginRegistry::add(std::unique_ptr<plugin::TakePlugin> plugin)
+void PluginRegistry::add(std::unique_ptr<plugin::AiroPlugin> plugin)
 {
     add(std::move(plugin), Source{});
 }
 
-void PluginRegistry::add(std::unique_ptr<plugin::TakePlugin> plugin, const Source &source)
+void PluginRegistry::add(std::unique_ptr<plugin::AiroPlugin> plugin, const Source &source)
 {
     Entry entry;
     entry.manifest = plugin->manifest();
@@ -59,7 +59,7 @@ void PluginRegistry::add(std::unique_ptr<plugin::TakePlugin> plugin, const Sourc
     entry.firstRun = source.firstRun;
     entry.sourceProblem = source.problem;
     if (entry.manifest.apiVersion != plugin::ApiVersion)
-        entry.apiProblem = tr("Feito para outra versão do Take (API %1).").arg(entry.manifest.apiVersion);
+        entry.apiProblem = tr("Feito para outra versão do Airo (API %1).").arg(entry.manifest.apiVersion);
     if (contains(entry.manifest.id))
         qCWarning(lcApp) << "Plugin com id repetido (fica o primeiro):" << entry.manifest.id;
     m_entries.push_back(std::move(entry));
@@ -411,4 +411,4 @@ QVariantMap PluginRegistry::describe(const Entry &entry)
             {QStringLiteral("external"), entry.origin == Origin::External}};
 }
 
-} // namespace take
+} // namespace airo

@@ -7,7 +7,7 @@
 #include <QHash>
 #include <QObject>
 
-namespace take {
+namespace airo {
 
 // Sinal dos inputs Stream no motor simulado, para a tela e os testes manuais sem rede:
 //   caller e endereços comuns: Connecting e, logo depois, Live;
@@ -48,4 +48,4 @@ private:
     QHash<int, InputSignal::Value> m_reported; // o último avisado
 };
 
-} // namespace take
+} // namespace airo

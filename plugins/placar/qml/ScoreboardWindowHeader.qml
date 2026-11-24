@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Cabeçalho da janela Placar: título, esporte e times, "No ar agora" (vermelho quando algum input
 // Placar está no program ou num overlay; o preview não conta) e o botão de fechar. Nomes longos

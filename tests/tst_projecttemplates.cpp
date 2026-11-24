@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-using namespace take;
+using namespace airo;
 
 // Modelos de preset: a lista por tipo de evento e a consistência de todo modelo do registro
 // (ids, abas, overlays, roteiro, saídas desligadas, um só canal no aparelho padrão).
@@ -307,7 +307,7 @@ private slots:
         }
         const QList<TemplatePluginSlot> sports = ProjectTemplates::pluginSlots(QStringLiteral("sports"));
         QCOMPARE(sports.size(), 1);
-        QCOMPARE(sports.first().plugin, QStringLiteral("app.take.placar"));
+        QCOMPARE(sports.first().plugin, QStringLiteral("io.airo.placar"));
         QCOMPARE(sports.first().type, QStringLiteral("scoreboard"));
         QVERIFY(ProjectTemplates::pluginSlots(QStringLiteral("church")).isEmpty());
         QVERIFY(ProjectTemplates::pluginSlots(QStringLiteral("nope")).isEmpty());

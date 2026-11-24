@@ -21,9 +21,9 @@ permissions:
 env:
   PUBLIC_REPO: airo-app/airo-app.github.io
   PACKAGES: >-
-    Take-macOS-arm64.dmg
-    Take-Windows-x64.zip
-    Take-Linux-x86_64.AppImage
+    Airo-macOS-arm64.dmg
+    Airo-Windows-x64.zip
+    Airo-Linux-x86_64.AppImage
 
 jobs:
   build:
@@ -40,7 +40,7 @@ jobs:
       - name: Baixar os pacotes do build
         uses: actions/download-artifact@v4
         with:
-          pattern: Take-*
+          pattern: Airo-*
           path: dist
           merge-multiple: true
 
@@ -60,7 +60,7 @@ jobs:
           read -ra names <<< "$PACKAGES"
           files=("${names[@]/#/dist/}")
           gh release create "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
-            --title "Take ${TAG#v}" --generate-notes --verify-tag
+            --title "Airo ${TAG#v}" --generate-notes --verify-tag
 
       - name: Release no repositório público
         env:
@@ -74,5 +74,5 @@ jobs:
           read -ra names <<< "$PACKAGES"
           files=("${names[@]/#/dist/}")
           GH_TOKEN="$PUBLIC_TOKEN" gh release create "$TAG" "${files[@]}" --repo "$PUBLIC_REPO" \
-            --title "Take ${TAG#v}" \
-            --notes "Downloads do Take ${TAG#v} para macOS (Apple Silicon), Windows x64 e Linux x86_64."
+            --title "Airo ${TAG#v}" \
+            --notes "Downloads do Airo ${TAG#v} para macOS (Apple Silicon), Windows x64 e Linux x86_64."

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
 // Um item da fila "LEITURAS DE HOJE": posição, referência, detalhe e os botões do item
 // (conteúdo padrão, à direita). `current` realça a leitura que está sendo lida.

@@ -13,8 +13,8 @@
 #include <QTemporaryFile>
 #include <QTest>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 class TestInputsController : public QObject
 {
@@ -71,7 +71,7 @@ private slots:
         delete engine;
     }
 
-    // A automática vem sempre primeiro; depois só as que a câmera aceita, na ordem do Take.
+    // A automática vem sempre primeiro; depois só as que a câmera aceita, na ordem do Airo.
     void cameraResolutionsAlwaysStartWithAuto()
     {
         engine->fakeResolutions = {QStringLiteral("1280x720"), QStringLiteral("1920x1080")};
@@ -279,7 +279,7 @@ private slots:
     // Vídeo com arquivo de verdade (a validação pede que exista), repetição desligada.
     int addVideo(QTemporaryFile &file)
     {
-        file.setFileTemplate(QDir::tempPath() + QStringLiteral("/take-XXXXXX.mp4"));
+        file.setFileTemplate(QDir::tempPath() + QStringLiteral("/airo-XXXXXX.mp4"));
         if (!file.open())
             return NoInput;
         return library->add({{QStringLiteral("kind"), int(InputKind::Video)},

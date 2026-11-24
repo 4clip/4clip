@@ -11,7 +11,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -124,4 +124,4 @@ qint64 OutputWebhookEvents::secondsSince(const QDateTime &start) const
     return start.isValid() ? start.secsTo(m_now()) : 0;
 }
 
-} // namespace take
+} // namespace airo

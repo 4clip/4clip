@@ -9,7 +9,7 @@
 
 #include <utility>
 
-using namespace take;
+using namespace airo;
 
 class TestInputModels : public QObject
 {

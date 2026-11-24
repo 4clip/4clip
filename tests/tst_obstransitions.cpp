@@ -19,7 +19,7 @@
 #include <memory>
 #include <vector>
 
-using namespace take;
+using namespace airo;
 
 namespace {
 
@@ -68,7 +68,7 @@ bool isGreen(QColor color)
 
 } // namespace
 
-// Transições com a libobs de verdade (só no build com TAKE_WITH_LIBOBS; .app com a libobs
+// Transições com a libobs de verdade (só no build com AIRO_WITH_LIBOBS; .app com a libobs
 // dentro, como o tst_obscaptures): direção do Wipe e Merge pela T-bar; Stinger com um vídeo com
 // alfa feito pelo ffmpeg no teste (o program troca no ponto de corte, a duração vem do vídeo e o
 // som vai só ao Master); stinger sem arquivo cai para Fade com o sinal. Pula se a libobs não
@@ -406,7 +406,7 @@ private slots:
         QVERIFY(run.finishedMs >= 0);
         QVERIFY(waitForProgram([](const QImage &image) { return isBlue(center(image)); }));
 
-        // Da segunda vez o Take já sabe que o arquivo não abre: cai para Fade na hora, sem
+        // Da segunda vez o Airo já sabe que o arquivo não abre: cai para Fade na hora, sem
         // deixar o switcher ocupado esperando o vídeo de novo.
         resetToRed();
         const StingerRun again = runAutomatic(stinger(broken, CutPointUnit::Percent, 50));

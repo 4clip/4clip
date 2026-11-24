@@ -4,7 +4,7 @@
 
 #include <QHash>
 
-namespace take {
+namespace airo {
 
 // Cofre em memória: some ao fechar o app. Para testes e sistemas sem cofre implementado.
 class MemorySecretStore final : public SecretStore
@@ -22,4 +22,4 @@ private:
     QHash<QString, QString> m_values;
 };
 
-} // namespace take
+} // namespace airo

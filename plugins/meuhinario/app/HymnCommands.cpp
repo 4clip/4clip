@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 namespace {
 
@@ -128,4 +128,4 @@ int HymnCommands::findHymn(const QString &number, const QString &hymnal) const
     return found.isEmpty() ? 0 : found.constFirst().id;
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

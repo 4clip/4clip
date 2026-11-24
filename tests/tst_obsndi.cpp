@@ -16,13 +16,13 @@
 #include <algorithm>
 #include <memory>
 
-using namespace take;
-using take::test::FakeNdiControl;
-using take::test::FakeNdiVideo;
+using namespace airo;
+using airo::test::FakeNdiControl;
+using airo::test::FakeNdiVideo;
 
 namespace {
 
-const QString FakeNdi = QStringLiteral(TAKE_FAKE_NDI);
+const QString FakeNdi = QStringLiteral(AIRO_FAKE_NDI);
 constexpr int FrameTimeoutMs = 8000;
 constexpr int StateTimeoutMs = 2000;
 constexpr int Opaque = 255;
@@ -53,7 +53,7 @@ EngineOutputRequest ndiRequest(DisplayTarget::Kind kind, InputId input, int slot
     EngineOutputRequest request;
     request.kind = EngineOutputKind::Ndi;
     request.source = {kind, input};
-    request.name = QStringLiteral("Take %1").arg(slot + 1);
+    request.name = QStringLiteral("Airo %1").arg(slot + 1);
     return request;
 }
 
@@ -96,7 +96,7 @@ Input cameraInput()
 
 } // namespace
 
-// Saída NDI com a libobs de verdade (build com TAKE_WITH_LIBOBS; .app com a libobs dentro, como
+// Saída NDI com a libobs de verdade (build com AIRO_WITH_LIBOBS; .app com a libobs dentro, como
 // o tst_obscaptures) e o runtime falso do NDI, que guarda o que recebeu. Sem a libobs iniciando
 // nesta máquina, pula.
 class TestObsNdi : public QObject
@@ -177,7 +177,7 @@ private slots:
     void programGoesAsUyvyAndStopDestroysTheSender()
     {
         QVERIFY(startAndConfirm(0, ndiRequest(DisplayTarget::Kind::Program, NoInput, 0)));
-        QCOMPARE(fake.lastSenderName(), QStringLiteral("Take 1"));
+        QCOMPARE(fake.lastSenderName(), QStringLiteral("Airo 1"));
         QVERIFY(videoArrives(ndi::FourCcUyvy, 1920, 1080));
         QCOMPARE(fake.lastVideo().lineStrideBytes, 1920 * 2);
 

@@ -1,6 +1,6 @@
 #include "ImageAdjust.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -56,4 +56,4 @@ ImageAdjust ImageAdjust::fromMap(const QVariantMap &map)
     return adjust;
 }
 
-} // namespace take
+} // namespace airo

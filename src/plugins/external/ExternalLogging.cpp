@@ -1,3 +1,3 @@
 #include "ExternalLogging.h"
 
-Q_LOGGING_CATEGORY(lcPluginsExternal, "take.plugins.external", QtInfoMsg)
+Q_LOGGING_CATEGORY(lcPluginsExternal, "airo.plugins.external", QtInfoMsg)

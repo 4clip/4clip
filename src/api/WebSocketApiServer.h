@@ -17,7 +17,7 @@
 
 class QWebSocket;
 
-namespace take {
+namespace airo {
 
 class ApiState;
 class ApiTokenRegistry;
@@ -73,7 +73,7 @@ public:
     void setPingInterval(int ms);
 
 signals:
-    void clientConnected(const take::ApiClientInfo &client);
+    void clientConnected(const airo::ApiClientInfo &client);
     void clientDisconnected(int id);
 
 private:
@@ -116,4 +116,4 @@ private:
     int m_helloTimeoutMs = HelloTimeoutMs;
 };
 
-} // namespace take
+} // namespace airo

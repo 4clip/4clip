@@ -4,9 +4,9 @@
 
 #include <QObject>
 
-namespace take::plugin {
+namespace airo::plugin {
 
-// O que o Take oferece a um plugin. Cada plugin recebe o seu (escopo próprio de segredos,
+// O que o Airo oferece a um plugin. Cada plugin recebe o seu (escopo próprio de segredos,
 // pasta e inputs). O plugin nunca fala com o motor nem com os controladores do switcher.
 class PluginHost
 {
@@ -17,7 +17,7 @@ public:
     virtual void registerAction(const Action &action) = 0;
     // Página em Configurações › Plugins (recebe `controller`).
     virtual void registerSettingsPage(const QUrl &qml) = 0;
-    // Janela própria do plugin (QML com raiz Window, recebe `controller`), criada pelo Take ao
+    // Janela própria do plugin (QML com raiz Window, recebe `controller`), criada pelo Airo ao
     // ativar. Ela mesma decide quando aparece (ex.: `visible: controller.hub.windowOpen`).
     virtual void registerWindow(const QUrl &qml) = 0;
     // Objeto que o QML do plugin usa (formulário, aba, página, janela). O plugin é o dono.
@@ -48,7 +48,7 @@ public:
         return false;
     }
     // Quadro da prévia do "Adicionar input" do rascunho `draft` (Draft::id de
-    // TakePlugin::showDraft): imagem 16:9, como em setInputFrame (nome novo a cada quadro). Vazio:
+    // AiroPlugin::showDraft): imagem 16:9, como em setInputFrame (nome novo a cada quadro). Vazio:
     // nada a mostrar (nada escolhido, dado que não veio da rede). Pode vir de novo
     // enquanto o rascunho vale, quando o que ele mostraria muda; de rascunho antigo é ignorado.
     // Nunca vai ao ar nem entra no preset. Acrescentado sem mudar ApiVersion: o padrão ignora.
@@ -77,7 +77,7 @@ public:
         return false;
     }
     // Estado público do plugin no "state" da API, sob `key` (ex.: "hymnal"; letras e números,
-    // começando por minúscula; nunca um campo do Take, como "program"). Sai também como evento
+    // começando por minúscula; nunca um campo do Airo, como "program"). Sai também como evento
     // `key` quando muda. `state` só com valores de JSON; vazio tira a chave. Chame a cada mudança
     // do que ele descreve. false: recusado. Acrescentado sem mudar ApiVersion: o padrão recusa.
     virtual bool publishState(const QString &key, const QVariantMap &state)
@@ -88,4 +88,4 @@ public:
     }
 };
 
-} // namespace take::plugin
+} // namespace airo::plugin

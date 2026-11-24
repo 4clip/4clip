@@ -6,18 +6,18 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 
 // A fonte de navegador da libobs (browser_source do obs-browser, com o Chromium Embedded
 // Framework) de um input Navegador ou da página de um input de plugin. Só existe nos pacotes
-// que levam o obs-browser (take_bundle_obs_browser); sem ele, `available` é false.
+// que levam o obs-browser (airo_bundle_obs_browser); sem ele, `available` é false.
 namespace ObsBrowserSource {
 
 bool available();
 
 // O som sempre passa pela libobs ("reroute_audio"): sem isso o CEF tocaria direto na saída
 // do sistema. Com "Áudio da página" desligado, a fonte fica muda. A página só desenha enquanto
-// a fonte está "showing": no program, ou no que o Take mostra fora dele (ObsShownInputs).
+// a fonte está "showing": no program, ou no que o Airo mostra fora dele (ObsShownInputs).
 OBSSourceAutoRelease create(const BrowserSource &page, const QString &name);
 void update(obs_source_t *source, const BrowserSource &page);
 
@@ -30,4 +30,4 @@ void reload(obs_source_t *source);
 QString css(const BrowserSource &page);
 
 } // namespace ObsBrowserSource
-} // namespace take
+} // namespace airo

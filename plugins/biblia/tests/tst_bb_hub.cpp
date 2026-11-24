@@ -10,9 +10,9 @@
 
 #include <algorithm>
 
-using namespace take;
-using namespace take::biblia;
-using namespace take::biblia::test;
+using namespace airo;
+using namespace airo::biblia;
+using namespace airo::biblia::test;
 
 namespace {
 
@@ -38,7 +38,7 @@ class HubTest : public QObject
 private slots:
     void pluginRegistersTypeActionsAndEvent()
     {
-        qputenv("TAKE_BIBLIA_URL", "http://127.0.0.1:1"); // a lista de versões falha na hora, sem rede
+        qputenv("AIRO_BIBLIA_URL", "http://127.0.0.1:1"); // a lista de versões falha na hora, sem rede
         plugincommon::test::FakeHost host;
         BibliaPlugin plugin;
         const plugin::Manifest manifest = plugin.manifest();

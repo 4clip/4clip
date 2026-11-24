@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // Tipos de input oferecidos no diálogo "Adicionar input", na ordem do trilho do mockup,
 // com a categoria e, quando ainda não dá para usar, o motivo para o operador.
@@ -23,4 +23,4 @@ InputKindInfo info(InputKind::Value kind);
 bool isAvailable(InputKind::Value kind);
 
 } // namespace InputCatalog
-} // namespace take
+} // namespace airo

@@ -13,7 +13,7 @@
 class QNetworkAccessManager;
 class QNetworkReply;
 
-namespace take {
+namespace airo {
 
 class BandwidthLimiter;
 class CloudClock;
@@ -92,4 +92,4 @@ private:
     qint64 m_skewMs = 0; // hora do servidor menos a deste computador
 };
 
-} // namespace take
+} // namespace airo

@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // A fila de envio num arquivo JSON ({"version":1,"jobs":[…]}), para sobreviver ao fechar o
 // app. Sem caminho, fica só na memória. Nunca guarda segredos.
@@ -24,4 +24,4 @@ private:
     QString m_filePath;
 };
 
-} // namespace take
+} // namespace airo

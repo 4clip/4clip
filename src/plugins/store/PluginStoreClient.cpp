@@ -10,7 +10,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 
-namespace take::store {
+namespace airo::store {
 
 namespace {
 
@@ -171,4 +171,4 @@ void PluginStoreClient::setStatus(Status status, const QString &reason)
     emit statusChanged();
 }
 
-} // namespace take::store
+} // namespace airo::store

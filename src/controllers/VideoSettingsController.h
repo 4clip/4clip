@@ -8,7 +8,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace take {
+namespace airo {
 
 class Engine;
 class InputModel;
@@ -42,7 +42,7 @@ public:
     {
         Engine *engine = nullptr;
         const InputModel *inputs = nullptr; // as fontes que o motor refaz
-        const OnAirWatch *onAir = nullptr;  // o mesmo do AppPreferencesController (fechar o Take)
+        const OnAirWatch *onAir = nullptr;  // o mesmo do AppPreferencesController (fechar o Airo)
     };
 
     explicit VideoSettingsController(const Services &services, QObject *parent = nullptr);
@@ -90,4 +90,4 @@ private:
     VideoProcessing m_processing;
 };
 
-} // namespace take
+} // namespace airo

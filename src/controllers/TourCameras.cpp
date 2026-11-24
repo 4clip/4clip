@@ -2,7 +2,7 @@
 
 #include "Logging.h"
 
-namespace take {
+namespace airo {
 
 TourCameras::TourCameras(Probe probe, QObject *parent)
     : QObject(parent)
@@ -21,4 +21,4 @@ void TourCameras::refresh()
     emit changed();
 }
 
-} // namespace take
+} // namespace airo

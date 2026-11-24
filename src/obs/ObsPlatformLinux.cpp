@@ -4,7 +4,7 @@
 #include <QDir>
 #include <QStandardPaths>
 
-namespace take::ObsPlatform {
+namespace airo::ObsPlatform {
 
 namespace {
 
@@ -16,13 +16,13 @@ const QString DataDir = QStringLiteral("../share/obs");
 
 // Pasta a que as do layout são relativas: a do executável no AppImage. Num build de
 // desenvolvimento a libobs não fica ao lado do executável, e sim no prefixo em que
-// tools/fetch-libobs-linux.sh a instalou (TAKE_OBS_DEV_ROOT, a bin/ dele, do cmake/Libobs.cmake).
+// tools/fetch-libobs-linux.sh a instalou (AIRO_OBS_DEV_ROOT, a bin/ dele, do cmake/Libobs.cmake).
 QDir baseDir()
 {
     const QDir app(QCoreApplication::applicationDirPath());
-#ifdef TAKE_OBS_DEV_ROOT
+#ifdef AIRO_OBS_DEV_ROOT
     if (!app.exists(PluginsDir))
-        return QDir(QStringLiteral(TAKE_OBS_DEV_ROOT));
+        return QDir(QStringLiteral(AIRO_OBS_DEV_ROOT));
 #endif
     return app;
 }
@@ -75,4 +75,4 @@ void setCameraResolution(obs_data_t *settings, QSize size)
     obs_data_set_int(settings, "framerate", AnyFramerate);
 }
 
-} // namespace take::ObsPlatform
+} // namespace airo::ObsPlatform

@@ -2,7 +2,7 @@
 
 #include <QObject>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // O que o QML do plugin Bíblia recebe como `controller`: as versões em memória (para o
 // BiblePicker e o VerseFinder), o painel de versões (downloads) e a leitura do preset.
@@ -32,4 +32,4 @@ private:
     Parts m_parts;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

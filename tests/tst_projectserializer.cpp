@@ -8,9 +8,9 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace take;
+using namespace airo;
 
-// Arquivo .take: ida e volta sem perder nada, versões, tipos desconhecidos e mídias faltando.
+// Arquivo .airo: ida e volta sem perder nada, versões, tipos desconhecidos e mídias faltando.
 class TestProjectSerializer : public QObject
 {
     Q_OBJECT
@@ -121,14 +121,14 @@ private slots:
     void kindIsWrittenByName()
     {
         const QJsonObject root = QJsonDocument::fromJson(ProjectSerializer::toJson(makeDemoProject())).object();
-        QCOMPARE(root.value(QStringLiteral("take")).toInt(), ProjectSerializer::CurrentVersion);
+        QCOMPARE(root.value(QStringLiteral("airo")).toInt(), ProjectSerializer::CurrentVersion);
         const QJsonObject first = root.value(QStringLiteral("inputs")).toArray().first().toObject();
         QCOMPARE(first.value(QStringLiteral("kind")).toString(), QStringLiteral("Camera"));
     }
 
     void unknownKindIsSkippedWithWarning()
     {
-        const QByteArray json = R"({"take": 1, "name": "X", "inputs": [
+        const QByteArray json = R"({"airo": 1, "name": "X", "inputs": [
             {"id": 1, "name": "Hino", "kind": "PluginHymn"},
             {"id": 2, "name": "Câmera", "kind": "Camera"}]})";
         Project project;
@@ -145,7 +145,7 @@ private slots:
     {
         Project project;
         QString error;
-        QVERIFY(!ProjectSerializer::fromJson(R"({"take": 99})", &project, &error));
+        QVERIFY(!ProjectSerializer::fromJson(R"({"airo": 99})", &project, &error));
         QVERIFY(!error.isEmpty());
     }
 
@@ -161,7 +161,7 @@ private slots:
     {
         Project project;
         QString error;
-        QVERIFY(ProjectSerializer::fromJson(R"({"take": 1})", &project, &error));
+        QVERIFY(ProjectSerializer::fromJson(R"({"airo": 1})", &project, &error));
         QCOMPARE(project.format.label(), VideoFormat().label());
         QCOMPARE(project.program, NoInput);
         QCOMPARE(project.overlays[0], NoInput);
@@ -259,8 +259,8 @@ private slots:
         Project project = projectWithParts();
         project.parts.shortcuts = false;
         const QJsonObject root = rootOf(project);
-        // Campo a mais, não versão nova: um Take anterior abre o arquivo (e ignora "parts").
-        QCOMPARE(root.value(QStringLiteral("take")).toInt(), 1);
+        // Campo a mais, não versão nova: um Airo anterior abre o arquivo (e ignora "parts").
+        QCOMPARE(root.value(QStringLiteral("airo")).toInt(), 1);
         QCOMPARE(root.value(QStringLiteral("parts")).toVariant().toStringList(),
                  QStringList({QStringLiteral("streaming"), QStringLiteral("outputs")}));
     }
@@ -287,7 +287,7 @@ private slots:
 
     void excludedPartIgnoresAKeyEditedByHand()
     {
-        const QByteArray json = R"({"take": 1, "parts": ["shortcuts"],
+        const QByteArray json = R"({"airo": 1, "parts": ["shortcuts"],
             "streaming": {"destinations": [{"id": "d", "service": "facebook"}]}})";
         Project project;
         QString error;
@@ -302,7 +302,7 @@ private slots:
     {
         // "\/" em vez de "/": o moc lê "//" dentro de string crua de várias linhas como comentário
         // e deixa de achar a classe (vtable ausente no link).
-        const QByteArray json = R"({"take": 1, "name": "Antigo",
+        const QByteArray json = R"({"airo": 1, "name": "Antigo",
             "streaming": {"destinations": [{"id": "d1", "service": "custom", "server": "rtmp:\/\/igreja.org\/live",
                                             "quality": "economy"}], "reconnect": false},
             "shortcuts": [{"id": "a1", "keys": "Ctrl+2", "action": "cut"}],
@@ -325,7 +325,7 @@ private slots:
     {
         Project project;
         QString error;
-        QVERIFY(ProjectSerializer::fromJson(R"({"take": 1})", &project, &error));
+        QVERIFY(ProjectSerializer::fromJson(R"({"airo": 1})", &project, &error));
         QCOMPARE(project.parts, PresetParts{});
         QVERIFY(project.streaming == StreamSettings{});
         QVERIFY(project.shortcuts.isEmpty());

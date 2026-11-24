@@ -1,6 +1,6 @@
 #include "HymnFrame.h"
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 HymnFrame HymnFrame::of(const Presentation &show, const PresentationSetting &setting)
 {
@@ -11,4 +11,4 @@ HymnFrame HymnFrame::of(const Presentation &show, const PresentationSetting &set
     return frame;
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

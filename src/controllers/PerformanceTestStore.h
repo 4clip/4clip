@@ -7,10 +7,10 @@
 #include <QPointer>
 #include <QSettings>
 
-namespace take {
+namespace airo {
 
 // Último teste de desempenho deste computador (não do preset: o mesmo preset roda em outro
-// computador), no QSettings do Take: "performanceTest/testedAt" e "performanceTest/samples".
+// computador), no QSettings do Airo: "performanceTest/testedAt" e "performanceTest/samples".
 class PerformanceTestStore
 {
 public:
@@ -30,4 +30,4 @@ private:
     QPointer<QSettings> m_settings;
 };
 
-} // namespace take
+} // namespace airo

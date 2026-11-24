@@ -4,7 +4,7 @@
 #include <QString>
 #include <QVariantList>
 
-namespace take {
+namespace airo {
 
 // Um item de uma sequência de mídia (lista/playlist ou página de slides).
 struct MediaItem
@@ -25,4 +25,4 @@ struct MediaItem
     static QVariantList toSettings(const QList<MediaItem> &items);
 };
 
-} // namespace take
+} // namespace airo

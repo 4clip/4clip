@@ -2,9 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import TakeUi
+import AiroUi
 
-// Entrar no Meu Hinário pelo navegador, com um código (o Take nunca vê a senha).
+// Entrar no Meu Hinário pelo navegador, com um código (o Airo nunca vê a senha).
 Rectangle {
     id: card
 

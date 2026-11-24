@@ -21,7 +21,7 @@
 #include <QCoreApplication>
 #include <QDir>
 
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 namespace {
 
@@ -33,7 +33,7 @@ QString translated(const char *text)
 
 QUrl qml(const char *file)
 {
-    return QUrl(QStringLiteral("qrc:/qt/qml/TakeMeuHinario/qml/%1").arg(QLatin1String(file)));
+    return QUrl(QStringLiteral("qrc:/qt/qml/AiroMeuHinario/qml/%1").arg(QLatin1String(file)));
 }
 
 } // namespace
@@ -87,7 +87,7 @@ void MeuHinarioPlugin::createParts(plugin::PluginHost &host, QObject *root)
 {
     const QDir storage(host.storagePath());
     m_transport = new NetworkTransport(
-        plugincommon::meuHinarioServer("TAKE_MEUHINARIO_URL", QStringLiteral("MeuHinarioPlugin")), root);
+        plugincommon::meuHinarioServer("AIRO_MEUHINARIO_URL", QStringLiteral("MeuHinarioPlugin")), root);
     m_client = new MeuHinarioClient(m_transport, root);
     m_store = std::make_unique<LibraryStore>(storage.filePath(QStringLiteral("library")));
     m_account = new AccountService(&host, m_client, m_store.get(), root);
@@ -212,7 +212,7 @@ void MeuHinarioPlugin::registerActions()
     registerApiActions();
 }
 
-// Só pela API do Take (pedem parâmetros): não aparecem em atalhos e gatilhos.
+// Só pela API do Airo (pedem parâmetros): não aparecem em atalhos e gatilhos.
 void MeuHinarioPlugin::registerApiActions()
 {
     const QString prefix = translated(QT_TRANSLATE_NOOP("MeuHinario", "Meu Hinário › %1"));
@@ -230,7 +230,7 @@ void MeuHinarioPlugin::registerApiActions()
     registerRundownActions();
 }
 
-// Só a Programação do Take (HymnRundownCues): fica fora da API (remote = false).
+// Só a Programação do Airo (HymnRundownCues): fica fora da API (remote = false).
 void MeuHinarioPlugin::registerRundownActions()
 {
     const QString prefix = translated(QT_TRANSLATE_NOOP("MeuHinario", "Meu Hinário › %1"));
@@ -238,4 +238,4 @@ void MeuHinarioPlugin::registerRundownActions()
                             QStringLiteral("play"), {Actions::HymnParam}, false});
 }
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

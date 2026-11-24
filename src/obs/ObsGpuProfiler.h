@@ -5,7 +5,7 @@
 #include <array>
 #include <mutex>
 
-namespace take {
+namespace airo {
 
 // Tempo de GPU por quadro do que um canvas desenha, medido sem parar nada. Duas fontes
 // marcadoras (privadas, invisíveis) vão nos canais antes e depois da cena; a thread de vídeo
@@ -58,4 +58,4 @@ private:
     int m_count = 0;
 };
 
-} // namespace take
+} // namespace airo

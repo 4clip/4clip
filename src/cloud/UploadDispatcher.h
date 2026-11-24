@@ -8,7 +8,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class CloudClock;
 class CloudDestination;
@@ -75,4 +75,4 @@ private:
     QDateTime m_wakeUpAt;
 };
 
-} // namespace take
+} // namespace airo

@@ -2,7 +2,7 @@
 
 #include "ObsEncoders.h"
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -22,8 +22,8 @@ OBSEncoder ObsProgramEncoders::video(const OutputEncoding &encoding)
     if (m_video && m_videoEncoding == key)
         return OBSEncoder(m_video.Get());
     if (!idle(m_video))
-        return OBSEncoder(ObsEncoders::createVideo(encoding, "Take · vídeo", obs_get_video()).Get());
-    m_video = ObsEncoders::createVideo(encoding, "Take · vídeo", obs_get_video());
+        return OBSEncoder(ObsEncoders::createVideo(encoding, "Airo · vídeo", obs_get_video()).Get());
+    m_video = ObsEncoders::createVideo(encoding, "Airo · vídeo", obs_get_video());
     m_videoEncoding = key;
     return OBSEncoder(m_video.Get());
 }
@@ -33,8 +33,8 @@ OBSEncoder ObsProgramEncoders::audio(int kbps, int mix)
     if (m_audio && m_audioKbps == kbps && m_audioMix == mix)
         return OBSEncoder(m_audio.Get());
     if (!idle(m_audio))
-        return OBSEncoder(ObsEncoders::createAudio(kbps, mix, "Take · áudio", m_master).Get());
-    m_audio = ObsEncoders::createAudio(kbps, mix, "Take · áudio", m_master);
+        return OBSEncoder(ObsEncoders::createAudio(kbps, mix, "Airo · áudio", m_master).Get());
+    m_audio = ObsEncoders::createAudio(kbps, mix, "Airo · áudio", m_master);
     m_audioKbps = kbps;
     m_audioMix = mix;
     return OBSEncoder(m_audio.Get());
@@ -52,4 +52,4 @@ void ObsProgramEncoders::forgetVideo()
     m_video = nullptr;
 }
 
-} // namespace take
+} // namespace airo

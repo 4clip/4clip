@@ -5,7 +5,7 @@
 
 #include <QSettings>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -34,8 +34,8 @@ void SampleRateController::choose(int hz)
     m_chosen = hz;
     if (m_settings)
         m_settings->setValue(SampleRateKey, hz);
-    qCInfo(lcApp) << "Taxa de amostragem escolhida:" << hz << "(vale ao reabrir o Take)";
+    qCInfo(lcApp) << "Taxa de amostragem escolhida:" << hz << "(vale ao reabrir o Airo)";
     emit chosenChanged();
 }
 
-} // namespace take
+} // namespace airo

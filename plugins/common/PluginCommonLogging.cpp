@@ -1,5 +1,5 @@
 #include "PluginCommonLogging.h"
 
-namespace take::plugincommon {
-Q_LOGGING_CATEGORY(lcPluginCommon, "take.plugin.common")
-} // namespace take::plugincommon
+namespace airo::plugincommon {
+Q_LOGGING_CATEGORY(lcPluginCommon, "airo.plugin.common")
+} // namespace airo::plugincommon

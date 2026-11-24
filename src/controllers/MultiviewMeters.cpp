@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace take {
+namespace airo {
 
 MultiviewMeters::MultiviewMeters(const Parts &parts, QObject *parent)
     : QObject(parent)
@@ -114,4 +114,4 @@ InputAudioLevel MultiviewMeters::masterLevel() const
     return level;
 }
 
-} // namespace take
+} // namespace airo

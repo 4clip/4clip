@@ -2,8 +2,8 @@
 
 #include <QString>
 
-// Ids das ações do plugin Bíblia (contrato público: vão em atalhos, gatilhos e na API do Take).
-namespace take::biblia::Actions {
+// Ids das ações do plugin Bíblia (contrato público: vão em atalhos, gatilhos e na API do Airo).
+namespace airo::biblia::Actions {
 
 // Andam uma tela (um versículo, ou a parte seguinte de um versículo dividido); param no fim.
 inline const QString Next = QStringLiteral("biblia.next");
@@ -18,7 +18,7 @@ inline const QString PreviousPassage = QStringLiteral("biblia.previousPassage");
 // Só na frente do computador (não vai para a API).
 inline const QString OpenWindow = QStringLiteral("biblia.openWindow");
 
-// Com parâmetros (só pela API do Take; atalhos e gatilhos não mandam parâmetros):
+// Com parâmetros (só pela API do Airo; atalhos e gatilhos não mandam parâmetros):
 // abre e mostra a passagem `reference` ("Sl 23.1-3") na versão `version` (id ou sigla; opcional).
 inline const QString Open = QStringLiteral("biblia.open");
 // Põe a passagem `reference` (e `version`) no fim da fila.
@@ -38,4 +38,4 @@ inline const QString FromParam = QStringLiteral("from");
 inline const QString ToParam = QStringLiteral("to");
 inline const QString ValueParam = QStringLiteral("value");
 
-} // namespace take::biblia::Actions
+} // namespace airo::biblia::Actions

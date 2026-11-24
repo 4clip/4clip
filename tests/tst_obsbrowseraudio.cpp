@@ -16,10 +16,10 @@
 #include <atomic>
 #include <memory>
 
-using namespace take;
-using take::test::CapturedRings;
-using take::test::CaptureSink;
-using take::test::Listened;
+using namespace airo;
+using airo::test::CapturedRings;
+using airo::test::CaptureSink;
+using airo::test::Listened;
 
 namespace {
 
@@ -200,7 +200,7 @@ private slots:
         if (!engine)
             QSKIP(qPrintable(QStringLiteral("libobs não iniciou: %1").arg(error)));
         if (!engine->supportsWebPages())
-            QSKIP("obs-browser fora do pacote (TAKE_WITH_BROWSER=OFF)");
+            QSKIP("obs-browser fora do pacote (AIRO_WITH_BROWSER=OFF)");
         Project project;
         project.name = QStringLiteral("Áudio da página");
         project.inputs = {toneInput(true), otherInput()};

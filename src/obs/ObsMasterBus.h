@@ -10,10 +10,10 @@
 
 #include <obs.h>
 
-namespace take {
+namespace airo {
 
-// O Master do Take: um audio_t próprio (audio_output_open) com a soma da mixagem 0 da libobs
-// passada pelo limiter de pico. A libobs não tem filtro na soma de uma mixagem; então o Take
+// O Master do Airo: um audio_t próprio (audio_output_open) com a soma da mixagem 0 da libobs
+// passada pelo limiter de pico. A libobs não tem filtro na soma de uma mixagem; então o Airo
 // pega a mixagem 0 sem o corte em ±1 (raw callback com allow_clipping), leva pela MasterBusFeed
 // até a thread deste audio_t, aplica o PeakLimiter e entrega com os timestamps originais aos
 // encoders do Master (transmissão, gravação, replay, MultiCorder), ao loudness e aos fones no
@@ -55,4 +55,4 @@ private:
     std::uint64_t m_reportedDropped = 0;
 };
 
-} // namespace take
+} // namespace airo

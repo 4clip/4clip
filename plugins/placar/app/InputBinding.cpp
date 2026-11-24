@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace take::placar {
+namespace airo::placar {
 
 namespace {
 
@@ -128,4 +128,4 @@ std::optional<DraftGame> InputBindings::firstDraft() const
     return std::nullopt;
 }
 
-} // namespace take::placar
+} // namespace airo::placar

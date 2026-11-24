@@ -2,7 +2,7 @@
 
 #include <QtTest>
 
-using take::RestartPolicy;
+using airo::RestartPolicy;
 
 class TestRestartPolicy : public QObject
 {

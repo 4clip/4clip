@@ -2,7 +2,7 @@
 
 #include "InputModel.h"
 
-namespace take {
+namespace airo {
 
 OverlayController::OverlayController(Engine *engine, const InputModel *inputs, QObject *parent)
     : QObject(parent)
@@ -58,4 +58,4 @@ QVariantList OverlayController::channelsForQml() const
     return result;
 }
 
-} // namespace take
+} // namespace airo

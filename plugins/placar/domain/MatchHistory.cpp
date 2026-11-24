@@ -1,6 +1,6 @@
 #include "MatchHistory.h"
 
-namespace take::placar {
+namespace airo::placar {
 
 void MatchHistory::record(const Match &before, UndoClock clock, qint64 nowMs)
 {
@@ -24,4 +24,4 @@ bool MatchHistory::undo(Match &match)
     return true;
 }
 
-} // namespace take::placar
+} // namespace airo::placar

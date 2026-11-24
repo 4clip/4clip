@@ -8,7 +8,7 @@
 class QPainter;
 class QRectF;
 
-namespace take::plugincommon {
+namespace airo::plugincommon {
 
 // Fundo da tela em tela cheia: cor da configuração ou imagem de fundo (cover/contain e posição
 // vertical), como o #stage do panel.html. Guarda a última imagem lida do disco.
@@ -27,4 +27,4 @@ private:
     QImage m_image;
 };
 
-} // namespace take::plugincommon
+} // namespace airo::plugincommon

@@ -3,7 +3,7 @@
 #include <QCoreApplication>
 #include <QStandardPaths>
 
-namespace take::ObsPlatform {
+namespace airo::ObsPlatform {
 
 namespace {
 
@@ -12,7 +12,7 @@ constexpr int DshowCustomResolution = 1;
 
 } // namespace
 
-// Layout do zip do OBS ao lado do Take.exe (cmake/bundle-obs-windows.cmake): as DLLs na pasta do
+// Layout do zip do OBS ao lado do Airo.exe (cmake/bundle-obs-windows.cmake): as DLLs na pasta do
 // exe, os plugins em core/<plugin>/ e os efeitos da libobs em data/libobs/.
 ObsRuntime::Paths installedPaths()
 {
@@ -60,4 +60,4 @@ void setCameraResolution(obs_data_t *settings, QSize size)
     obs_data_set_string(settings, "resolution", resolution.toUtf8().constData());
 }
 
-} // namespace take::ObsPlatform
+} // namespace airo::ObsPlatform

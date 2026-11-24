@@ -11,7 +11,7 @@
 
 #include <array>
 
-namespace take {
+namespace airo {
 namespace ProjectTemplates {
 
 namespace {
@@ -90,4 +90,4 @@ QList<TemplatePluginSlot> pluginSlots(const QString &key)
 }
 
 } // namespace ProjectTemplates
-} // namespace take
+} // namespace airo

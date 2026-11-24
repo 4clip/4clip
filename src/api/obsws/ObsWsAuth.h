@@ -3,11 +3,11 @@
 #include <QByteArray>
 #include <QString>
 
-namespace take {
+namespace airo {
 
 // A autenticação do obs-websocket 5: o servidor manda salt e challenge no Hello e o cliente
 // responde com base64(sha256(base64(sha256(senha + salt)) + challenge)). A senha nunca passa
-// pela rede. No Take a senha é o token principal ou um token de aparelho.
+// pela rede. No Airo a senha é o token principal ou um token de aparelho.
 class ObsWsAuth
 {
 public:
@@ -23,4 +23,4 @@ public:
     static QByteArray expected(const QString &password, const QString &salt, const QString &challenge);
 };
 
-} // namespace take
+} // namespace airo

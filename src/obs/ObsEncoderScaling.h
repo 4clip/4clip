@@ -2,7 +2,7 @@
 
 #include <obs.hpp>
 
-namespace take {
+namespace airo {
 
 // Transmissão em outra resolução que a do program (720p de um projeto 1080p): o encoder
 // redimensiona na GPU com o filtro do preset (Configurações › Vídeo e saída › Processamento),
@@ -15,4 +15,4 @@ namespace ObsEncoderScaling {
 void apply(obs_encoder_t *encoder, int width, int height, obs_scale_type filter);
 
 } // namespace ObsEncoderScaling
-} // namespace take
+} // namespace airo

@@ -7,7 +7,7 @@
 #include <QList>
 #include <QVariantMap>
 
-namespace take::biblia {
+namespace airo::biblia {
 
 // O que um input Bíblia guarda no preset (PluginHost::setInputState):
 //   v             versão do formato (1)
@@ -34,4 +34,4 @@ struct BibleBinding
     QVariantMap toState(const BibleReading &current) const;
 };
 
-} // namespace take::biblia
+} // namespace airo::biblia

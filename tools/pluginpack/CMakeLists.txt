@@ -1,10 +1,10 @@
-# take-plugin-pack: monta um .takeplugin a partir da pasta do plugin, com assinatura opcional.
-#   take-plugin-pack <pasta> <saida.takeplugin> [--sign <chave-privada> --key-id <id>]
-#   take-plugin-pack --genkey <prefixo>
-add_executable(take-plugin-pack
+# airo-plugin-pack: monta um .airoplugin a partir da pasta do plugin, com assinatura opcional.
+#   airo-plugin-pack <pasta> <saida.airoplugin> [--sign <chave-privada> --key-id <id>]
+#   airo-plugin-pack --genkey <prefixo>
+add_executable(airo-plugin-pack
     main.cpp
     PluginPackCommand.cpp PluginPackCommand.h
 )
-target_link_libraries(take-plugin-pack PRIVATE take_plugin_packages Qt6::Core)
-set_target_properties(take-plugin-pack PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
-take_set_compiler_options(take-plugin-pack)
+target_link_libraries(airo-plugin-pack PRIVATE airo_plugin_packages Qt6::Core)
+set_target_properties(airo-plugin-pack PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+airo_set_compiler_options(airo-plugin-pack)

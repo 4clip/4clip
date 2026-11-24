@@ -1,15 +1,15 @@
-// Runtime do NDI de mentira para os testes: exporta as mesmas funções NDIlib_* que o Take
+// Runtime do NDI de mentira para os testes: exporta as mesmas funções NDIlib_* que o Airo
 // resolve (NdiLibrary), com as declarações do NdiAbi.h, e guarda o que foi chamado num estado
-// global. O teste inspeciona e configura pelas funções take_fake_ndi_* (FakeNdiControl.h). Nunca
+// global. O teste inspeciona e configura pelas funções airo_fake_ndi_* (FakeNdiControl.h). Nunca
 // fica num caminho que o app procura. Sem Qt: é uma biblioteca C++ simples.
 //
-// Com TAKE_FAKE_NDI_WITHOUT_AUDIO_V3, falta NDIlib_send_send_audio_v3: um runtime "antigo", que
-// o Take precisa recusar como incompleto.
+// Com AIRO_FAKE_NDI_WITHOUT_AUDIO_V3, falta NDIlib_send_send_audio_v3: um runtime "antigo", que
+// o Airo precisa recusar como incompleto.
 //
-// take_fake_ndi_hold_video(true) faz o envio de vídeo esperar até ser solto: é como o teste
+// airo_fake_ndi_hold_video(true) faz o envio de vídeo esperar até ser solto: é como o teste
 // "para" a thread de envio do NdiSendWorker para encher a fila.
 //
-// Input: a busca (find) devolve as fontes de take_fake_ndi_set_sources; um receiver de uma fonte
+// Input: a busca (find) devolve as fontes de airo_fake_ndi_set_sources; um receiver de uma fonte
 // que está nessa lista recebe, alternando, quadros sintéticos de vídeo (UYVY 64x36 cinza) e de
 // som (1024 amostras estéreo em float planar, um seno), um a cada FakeFramePacingMs; fonte fora da
 // lista não manda nada (o capture espera o tempo pedido e volta sem quadro). Cada quadro entregue
@@ -30,29 +30,29 @@
 #include <vector>
 
 #if defined(_WIN32)
-#define TAKE_FAKE_NDI_EXPORT extern "C" __declspec(dllexport)
+#define AIRO_FAKE_NDI_EXPORT extern "C" __declspec(dllexport)
 #else
-#define TAKE_FAKE_NDI_EXPORT extern "C" __attribute__((visibility("default")))
+#define AIRO_FAKE_NDI_EXPORT extern "C" __attribute__((visibility("default")))
 #endif
 
-using namespace take::ndi;
-using take::test::FakeNdiAudio;
-using take::test::FakeNdiReceive;
-using take::test::FakeNdiVideo;
+using namespace airo::ndi;
+using airo::test::FakeNdiAudio;
+using airo::test::FakeNdiReceive;
+using airo::test::FakeNdiVideo;
 
-struct take::ndi::SendInstanceTag
+struct airo::ndi::SendInstanceTag
 {
     std::string name;
     Source source;
 };
 
-struct take::ndi::FindInstanceTag
+struct airo::ndi::FindInstanceTag
 {
     std::vector<std::pair<std::string, std::string>> found; // nome, endereço (cópia da última leitura)
     std::vector<Source> sources;                             // aponta para `found`
 };
 
-struct take::ndi::RecvInstanceTag
+struct airo::ndi::RecvInstanceTag
 {
     std::string source;
     int delivered = 0; // quadros entregues por este receiver (alterna vídeo e som)
@@ -103,29 +103,29 @@ void bump(int FakeState::*counter)
 
 } // namespace
 
-TAKE_FAKE_NDI_EXPORT bool NDIlib_initialize()
+AIRO_FAKE_NDI_EXPORT bool NDIlib_initialize()
 {
     bump(&FakeState::initializeCalls);
     return true;
 }
 
-TAKE_FAKE_NDI_EXPORT void NDIlib_destroy()
+AIRO_FAKE_NDI_EXPORT void NDIlib_destroy()
 {
     bump(&FakeState::destroyCalls);
 }
 
-TAKE_FAKE_NDI_EXPORT const char *NDIlib_version()
+AIRO_FAKE_NDI_EXPORT const char *NDIlib_version()
 {
-    return "Fake NDI 6.0 (testes do Take)";
+    return "Fake NDI 6.0 (testes do Airo)";
 }
 
-TAKE_FAKE_NDI_EXPORT bool NDIlib_is_supported_CPU()
+AIRO_FAKE_NDI_EXPORT bool NDIlib_is_supported_CPU()
 {
     std::lock_guard lock(state().mutex);
     return state().cpuSupported;
 }
 
-TAKE_FAKE_NDI_EXPORT SendInstance NDIlib_send_create(const SendCreate *create)
+AIRO_FAKE_NDI_EXPORT SendInstance NDIlib_send_create(const SendCreate *create)
 {
     auto *sender = new SendInstanceTag{create && create->name ? create->name : "", {}};
     sender->source = {sender->name.c_str(), nullptr};
@@ -135,7 +135,7 @@ TAKE_FAKE_NDI_EXPORT SendInstance NDIlib_send_create(const SendCreate *create)
     return sender;
 }
 
-TAKE_FAKE_NDI_EXPORT void NDIlib_send_destroy(SendInstance sender)
+AIRO_FAKE_NDI_EXPORT void NDIlib_send_destroy(SendInstance sender)
 {
     bump(&FakeState::sendersDestroyed);
     delete sender;
@@ -214,7 +214,7 @@ FakeNdiVideo recordOf(const VideoFrameV2 &frame, int count)
 
 } // namespace
 
-TAKE_FAKE_NDI_EXPORT void NDIlib_send_send_video_v2(SendInstance, const VideoFrameV2 *frame)
+AIRO_FAKE_NDI_EXPORT void NDIlib_send_send_video_v2(SendInstance, const VideoFrameV2 *frame)
 {
     std::unique_lock lock(state().mutex);
     FakeState &fake = state();
@@ -226,8 +226,8 @@ TAKE_FAKE_NDI_EXPORT void NDIlib_send_send_video_v2(SendInstance, const VideoFra
         fake.lastVideo = recordOf(*frame, fake.videoFrames);
 }
 
-#ifndef TAKE_FAKE_NDI_WITHOUT_AUDIO_V3
-TAKE_FAKE_NDI_EXPORT void NDIlib_send_send_audio_v3(SendInstance, const AudioFrameV3 *frame)
+#ifndef AIRO_FAKE_NDI_WITHOUT_AUDIO_V3
+AIRO_FAKE_NDI_EXPORT void NDIlib_send_send_audio_v3(SendInstance, const AudioFrameV3 *frame)
 {
     std::lock_guard lock(state().mutex);
     ++state().audioFrames;
@@ -236,32 +236,32 @@ TAKE_FAKE_NDI_EXPORT void NDIlib_send_send_audio_v3(SendInstance, const AudioFra
 }
 #endif
 
-TAKE_FAKE_NDI_EXPORT int NDIlib_send_get_no_connections(SendInstance, std::uint32_t)
+AIRO_FAKE_NDI_EXPORT int NDIlib_send_get_no_connections(SendInstance, std::uint32_t)
 {
     return 0;
 }
 
-TAKE_FAKE_NDI_EXPORT const Source *NDIlib_send_get_source_name(SendInstance sender)
+AIRO_FAKE_NDI_EXPORT const Source *NDIlib_send_get_source_name(SendInstance sender)
 {
     return sender ? &sender->source : nullptr;
 }
 
 // Busca de fontes.
 
-TAKE_FAKE_NDI_EXPORT FindInstance NDIlib_find_create_v2(const FindCreate *)
+AIRO_FAKE_NDI_EXPORT FindInstance NDIlib_find_create_v2(const FindCreate *)
 {
     bump(&FakeState::findersCreated);
     return new FindInstanceTag;
 }
 
-TAKE_FAKE_NDI_EXPORT void NDIlib_find_destroy(FindInstance finder)
+AIRO_FAKE_NDI_EXPORT void NDIlib_find_destroy(FindInstance finder)
 {
     bump(&FakeState::findersDestroyed);
     delete finder;
 }
 
 // A lista vale até a próxima leitura ou o find_destroy, como no NDI.
-TAKE_FAKE_NDI_EXPORT const Source *NDIlib_find_get_current_sources(FindInstance finder, std::uint32_t *count)
+AIRO_FAKE_NDI_EXPORT const Source *NDIlib_find_get_current_sources(FindInstance finder, std::uint32_t *count)
 {
     {
         std::lock_guard lock(state().mutex);
@@ -333,7 +333,7 @@ void fillAudio(AudioFrameV3 *frame)
 
 } // namespace
 
-TAKE_FAKE_NDI_EXPORT RecvInstance NDIlib_recv_create_v3(const RecvCreateV3 *create)
+AIRO_FAKE_NDI_EXPORT RecvInstance NDIlib_recv_create_v3(const RecvCreateV3 *create)
 {
     auto *receiver = new RecvInstanceTag;
     receiver->source = create && create->source.name ? create->source.name : "";
@@ -347,7 +347,7 @@ TAKE_FAKE_NDI_EXPORT RecvInstance NDIlib_recv_create_v3(const RecvCreateV3 *crea
     return receiver;
 }
 
-TAKE_FAKE_NDI_EXPORT void NDIlib_recv_destroy(RecvInstance receiver)
+AIRO_FAKE_NDI_EXPORT void NDIlib_recv_destroy(RecvInstance receiver)
 {
     {
         std::lock_guard lock(state().mutex);
@@ -356,7 +356,7 @@ TAKE_FAKE_NDI_EXPORT void NDIlib_recv_destroy(RecvInstance receiver)
     delete receiver;
 }
 
-TAKE_FAKE_NDI_EXPORT FrameType NDIlib_recv_capture_v3(RecvInstance receiver, VideoFrameV2 *video, AudioFrameV3 *audio,
+AIRO_FAKE_NDI_EXPORT FrameType NDIlib_recv_capture_v3(RecvInstance receiver, VideoFrameV2 *video, AudioFrameV3 *audio,
                                                       MetadataFrame *, std::uint32_t timeoutMs)
 {
     if (!receiver || !onTheNetwork(receiver->source)) {
@@ -379,7 +379,7 @@ TAKE_FAKE_NDI_EXPORT FrameType NDIlib_recv_capture_v3(RecvInstance receiver, Vid
     return FrameNone;
 }
 
-TAKE_FAKE_NDI_EXPORT void NDIlib_recv_free_video_v2(RecvInstance, const VideoFrameV2 *frame)
+AIRO_FAKE_NDI_EXPORT void NDIlib_recv_free_video_v2(RecvInstance, const VideoFrameV2 *frame)
 {
     if (frame)
         delete[] frame->data;
@@ -387,7 +387,7 @@ TAKE_FAKE_NDI_EXPORT void NDIlib_recv_free_video_v2(RecvInstance, const VideoFra
     ++state().receive.videoFreed;
 }
 
-TAKE_FAKE_NDI_EXPORT void NDIlib_recv_free_audio_v3(RecvInstance, const AudioFrameV3 *frame)
+AIRO_FAKE_NDI_EXPORT void NDIlib_recv_free_audio_v3(RecvInstance, const AudioFrameV3 *frame)
 {
     if (frame)
         delete[] reinterpret_cast<float *>(frame->data);
@@ -395,13 +395,13 @@ TAKE_FAKE_NDI_EXPORT void NDIlib_recv_free_audio_v3(RecvInstance, const AudioFra
     ++state().receive.audioFreed;
 }
 
-TAKE_FAKE_NDI_EXPORT void NDIlib_recv_free_metadata(RecvInstance, const MetadataFrame *)
+AIRO_FAKE_NDI_EXPORT void NDIlib_recv_free_metadata(RecvInstance, const MetadataFrame *)
 {
     std::lock_guard lock(state().mutex);
     ++state().receive.metadataFreed;
 }
 
-TAKE_FAKE_NDI_EXPORT bool NDIlib_recv_set_tally(RecvInstance, const Tally *tally)
+AIRO_FAKE_NDI_EXPORT bool NDIlib_recv_set_tally(RecvInstance, const Tally *tally)
 {
     std::lock_guard lock(state().mutex);
     FakeNdiReceive &receive = state().receive;
@@ -415,7 +415,7 @@ TAKE_FAKE_NDI_EXPORT bool NDIlib_recv_set_tally(RecvInstance, const Tally *tally
 
 // Inspeção e configuração pelo teste.
 
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_reset()
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_reset()
 {
     std::lock_guard lock(state().mutex);
     FakeState &fake = state();
@@ -435,7 +435,7 @@ TAKE_FAKE_NDI_EXPORT void take_fake_ndi_reset()
 }
 
 // As fontes "na rede": `names[i]` com `addresses[i]` (nulo ou vazio = sem endereço).
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_set_sources(const char *const *names, const char *const *addresses, int count)
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_set_sources(const char *const *names, const char *const *addresses, int count)
 {
     std::lock_guard lock(state().mutex);
     auto &sources = state().sources;
@@ -446,17 +446,17 @@ TAKE_FAKE_NDI_EXPORT void take_fake_ndi_set_sources(const char *const *names, co
     }
 }
 
-TAKE_FAKE_NDI_EXPORT int take_fake_ndi_finders_created()
+AIRO_FAKE_NDI_EXPORT int airo_fake_ndi_finders_created()
 {
     return valueOf(&FakeState::findersCreated);
 }
 
-TAKE_FAKE_NDI_EXPORT int take_fake_ndi_finders_destroyed()
+AIRO_FAKE_NDI_EXPORT int airo_fake_ndi_finders_destroyed()
 {
     return valueOf(&FakeState::findersDestroyed);
 }
 
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_receive(FakeNdiReceive *out)
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_receive(FakeNdiReceive *out)
 {
     std::lock_guard lock(state().mutex);
     if (out)
@@ -464,7 +464,7 @@ TAKE_FAKE_NDI_EXPORT void take_fake_ndi_receive(FakeNdiReceive *out)
 }
 
 // Copia a fonte do último receiver criado para `buffer` (terminado em zero, cortado em `size`).
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_last_receiver_source(char *buffer, int size)
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_last_receiver_source(char *buffer, int size)
 {
     std::lock_guard lock(state().mutex);
     if (!buffer || size <= 0)
@@ -475,39 +475,39 @@ TAKE_FAKE_NDI_EXPORT void take_fake_ndi_last_receiver_source(char *buffer, int s
     buffer[length] = '\0';
 }
 
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_set_cpu_supported(bool supported)
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_set_cpu_supported(bool supported)
 {
     std::lock_guard lock(state().mutex);
     state().cpuSupported = supported;
 }
 
-TAKE_FAKE_NDI_EXPORT int take_fake_ndi_initialize_calls()
+AIRO_FAKE_NDI_EXPORT int airo_fake_ndi_initialize_calls()
 {
     return valueOf(&FakeState::initializeCalls);
 }
 
-TAKE_FAKE_NDI_EXPORT int take_fake_ndi_destroy_calls()
+AIRO_FAKE_NDI_EXPORT int airo_fake_ndi_destroy_calls()
 {
     return valueOf(&FakeState::destroyCalls);
 }
 
-TAKE_FAKE_NDI_EXPORT int take_fake_ndi_senders_created()
+AIRO_FAKE_NDI_EXPORT int airo_fake_ndi_senders_created()
 {
     return valueOf(&FakeState::sendersCreated);
 }
 
-TAKE_FAKE_NDI_EXPORT int take_fake_ndi_senders_destroyed()
+AIRO_FAKE_NDI_EXPORT int airo_fake_ndi_senders_destroyed()
 {
     return valueOf(&FakeState::sendersDestroyed);
 }
 
-TAKE_FAKE_NDI_EXPORT int take_fake_ndi_held_video()
+AIRO_FAKE_NDI_EXPORT int airo_fake_ndi_held_video()
 {
     return valueOf(&FakeState::heldVideo);
 }
 
 // Copia o nome do último sender criado para `buffer` (terminado em zero, cortado em `size`).
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_last_sender_name(char *buffer, int size)
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_last_sender_name(char *buffer, int size)
 {
     std::lock_guard lock(state().mutex);
     if (!buffer || size <= 0)
@@ -518,21 +518,21 @@ TAKE_FAKE_NDI_EXPORT void take_fake_ndi_last_sender_name(char *buffer, int size)
     buffer[length] = '\0';
 }
 
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_last_video(FakeNdiVideo *out)
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_last_video(FakeNdiVideo *out)
 {
     std::lock_guard lock(state().mutex);
     if (out)
         *out = state().lastVideo;
 }
 
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_last_audio(FakeNdiAudio *out)
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_last_audio(FakeNdiAudio *out)
 {
     std::lock_guard lock(state().mutex);
     if (out)
         *out = state().lastAudio;
 }
 
-TAKE_FAKE_NDI_EXPORT void take_fake_ndi_hold_video(bool hold)
+AIRO_FAKE_NDI_EXPORT void airo_fake_ndi_hold_video(bool hold)
 {
     std::lock_guard lock(state().mutex);
     state().holdVideo = hold;

@@ -12,7 +12,7 @@
 #include <functional>
 #include <utility>
 
-namespace take {
+namespace airo {
 
 class Engine;
 
@@ -76,7 +76,7 @@ public:
     // Vazio se aplicou; senão, o motivo da recusa.
     QString setBusActive(int mix, bool active);
     Q_INVOKABLE void restoreDefaults();
-    // As saídas de áudio podem ter mudado fora do Take (interface USB conectada).
+    // As saídas de áudio podem ter mudado fora do Airo (interface USB conectada).
     Q_INVOKABLE void refreshDevices();
 
 signals:
@@ -103,4 +103,4 @@ private:
     AudioOutputGuard m_guard;
 };
 
-} // namespace take
+} // namespace airo

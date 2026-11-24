@@ -5,7 +5,7 @@
 
 #include <cmath>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -60,4 +60,4 @@ QJsonObject CloudWebhookEvents::failedData(const UploadJob &job)
     return data;
 }
 
-} // namespace take
+} // namespace airo

@@ -4,7 +4,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 // A mixagem que vale de fato para uma saída (transmissão, gravação) que escolheu `chosen`: um bus
 // desligado vira o Master. Os controladores de saída recebem isto pelo construtor (obrigatório),
@@ -18,4 +18,4 @@ inline int keepChosenMix(int chosen)
     return AudioMixes::isValid(chosen) ? chosen : AudioMixes::Master;
 }
 
-} // namespace take
+} // namespace airo

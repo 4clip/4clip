@@ -9,7 +9,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 // Entregas recentes do webhook escolhido em Configurações › Webhooks (a mais nova primeiro).
 class WebhookDeliveryModel : public QAbstractListModel
@@ -67,4 +67,4 @@ private:
     QList<WebhookDelivery> m_deliveries;
 };
 
-} // namespace take
+} // namespace airo

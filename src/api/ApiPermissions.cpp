@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace take {
+namespace airo {
 
 namespace {
 
@@ -78,4 +78,4 @@ ApiPermissions apiPermissionsFromKeys(const QStringList &keys)
     return permissions;
 }
 
-} // namespace take
+} // namespace airo

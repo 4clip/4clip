@@ -5,7 +5,7 @@
 
 #include <QJsonArray>
 
-namespace take {
+namespace airo {
 
 namespace ApiAudioState {
 
@@ -55,4 +55,4 @@ QJsonObject data(const ApiAudioTargets &targets)
 
 } // namespace ApiAudioState
 
-} // namespace take
+} // namespace airo

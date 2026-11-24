@@ -30,8 +30,8 @@
 
 #include <memory>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 namespace {
 
@@ -124,7 +124,7 @@ private:
     ExternalOutputController *externals = nullptr;
     OnAirWatch *onAir = nullptr;
     FakeSleepInhibitor sleep;
-    take::test::StubColorScheme colorScheme;
+    airo::test::StubColorScheme colorScheme;
     std::unique_ptr<AppPreferencesController> prefs;
 
     QString fallbackFolder() const { return dir->filePath(QStringLiteral("Filmes")); }
@@ -276,7 +276,7 @@ private slots:
                  QUrl::fromLocalFile(fallbackFolder()));
     }
 
-    // Disco externo que sai com o Take aberto: o seletor já abre na do sistema, sem esperar a
+    // Disco externo que sai com o Airo aberto: o seletor já abre na do sistema, sem esperar a
     // página Geral abrir de novo (refreshMediaFolder).
     void fileDialogsNoticeAVanishedFolderRightAway()
     {
@@ -332,10 +332,10 @@ private slots:
 
     // --- Impedir repouso ---
 
-    void sleepIsPreventedWhileTheTakeIsOpen()
+    void sleepIsPreventedWhileTheAiroIsOpen()
     {
         QVERIFY(sleep.active());
-        QCOMPARE(sleep.reasons, QStringList{QStringLiteral("Take aberto: evita o repouso")});
+        QCOMPARE(sleep.reasons, QStringList{QStringLiteral("Airo aberto: evita o repouso")});
     }
 
     void turningSleepOffAndOnIsLive()
@@ -402,7 +402,7 @@ private slots:
         QVERIFY(!prefs->closeNeedsConfirmation());
     }
 
-    // Depois do "Fechar o Take" do diálogo, o fechamento seguinte passa direto.
+    // Depois do "Fechar o Airo" do diálogo, o fechamento seguinte passa direto.
     void confirmedCloseIsNotAskedAgain()
     {
         output->toggleRecording();
@@ -441,7 +441,7 @@ private slots:
     // A asserção de verdade, só deste processo: criada, vista no IOKit e solta.
     void macAssertionIsCreatedAndReleased()
     {
-        const QString reason = QStringLiteral("Take ao vivo (teste)");
+        const QString reason = QStringLiteral("Airo ao vivo (teste)");
         {
             MacSleepInhibitor inhibitor;
             QVERIFY(inhibitor.inhibit(reason));

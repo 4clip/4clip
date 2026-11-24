@@ -11,7 +11,7 @@
 
 #include <functional>
 
-namespace take {
+namespace airo {
 
 class ApiTokenRegistry;
 
@@ -42,7 +42,7 @@ class ApiPairing : public QObject
     Q_PROPERTY(int validMinutes READ validMinutes CONSTANT)
     // Chaves das permissões que o aparelho pareado recebe (modelo "App mobile", fixo).
     Q_PROPERTY(QStringList permissions READ permissionKeys CONSTANT)
-    // O link do QR (take://pair?...): só com código válido e o WebSocket ligado; vazio senão.
+    // O link do QR (airo://pair?...): só com código válido e o WebSocket ligado; vazio senão.
     Q_PROPERTY(QString link READ link NOTIFY linkChanged)
 
 public:
@@ -85,7 +85,7 @@ public:
     static int validMinutes() { return ValiditySeconds / 60; }
     static QStringList permissionKeys();
     QString link() const { return m_link; }
-    // Onde o app encontra o Take (o ApiController avisa quando IP, portas ou servidores mudam).
+    // Onde o app encontra o Airo (o ApiController avisa quando IP, portas ou servidores mudam).
     void setEndpoint(const ApiEndpoint &endpoint);
 
     // Código novo; o anterior deixa de valer e a janela de tentativas erradas zera.
@@ -122,4 +122,4 @@ private:
     QString m_link;
 };
 
-} // namespace take
+} // namespace airo

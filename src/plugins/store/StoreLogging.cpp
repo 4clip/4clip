@@ -1,3 +1,3 @@
 #include "StoreLogging.h"
 
-Q_LOGGING_CATEGORY(lcPluginStore, "take.plugins.store")
+Q_LOGGING_CATEGORY(lcPluginStore, "airo.plugins.store")

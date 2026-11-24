@@ -4,12 +4,12 @@
 
 #include <QtGlobal>
 
-namespace take {
+namespace airo {
 
 namespace {
 
 constexpr double NsPerMs = 1'000'000.0;
-const char *const MarkerId = "take_gpu_marker";
+const char *const MarkerId = "airo_gpu_marker";
 const char *const OwnerKey = "owner";
 const char *const EdgeKey = "start";
 
@@ -29,7 +29,7 @@ ObsGpuProfiler::ObsGpuProfiler()
         OBSDataAutoRelease settings = obs_data_create();
         obs_data_set_int(settings, OwnerKey, static_cast<long long>(reinterpret_cast<intptr_t>(this)));
         obs_data_set_bool(settings, EdgeKey, opens);
-        (opens ? m_start : m_end) = obs_source_create_private(MarkerId, "Take · medidor de GPU", settings);
+        (opens ? m_start : m_end) = obs_source_create_private(MarkerId, "Airo · medidor de GPU", settings);
     }
 }
 
@@ -67,7 +67,7 @@ void ObsGpuProfiler::registerMarker()
         info.id = MarkerId;
         info.type = OBS_SOURCE_TYPE_INPUT;
         info.output_flags = OBS_SOURCE_VIDEO | OBS_SOURCE_CUSTOM_DRAW;
-        info.get_name = [](void *) { return "Take · medidor de GPU"; };
+        info.get_name = [](void *) { return "Airo · medidor de GPU"; };
         info.create = &ObsGpuProfiler::createMarker;
         info.destroy = [](void *data) { delete static_cast<Marker *>(data); };
         info.video_render = &ObsGpuProfiler::renderMarker;
@@ -137,4 +137,4 @@ void ObsGpuProfiler::collect(unsigned query)
     ++m_count;
 }
 
-} // namespace take
+} // namespace airo

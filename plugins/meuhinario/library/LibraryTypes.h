@@ -9,7 +9,7 @@
 
 // Tipos que só a camada de rede e cache usa: respostas da API que não são domínio
 // (conta, login por código, pacote de hinário, página de busca, imagem de fundo).
-namespace take::meuhinario {
+namespace airo::meuhinario {
 
 // Usuário da conta. Nunca carrega o token: ele mora no Keychain, não no cache.
 struct Account
@@ -90,4 +90,4 @@ struct NoContent
 {
 };
 
-} // namespace take::meuhinario
+} // namespace airo::meuhinario

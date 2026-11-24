@@ -23,14 +23,14 @@
 #include <QTest>
 #include <QUdpSocket>
 
-using namespace take;
-using take::test::FakeEngine;
+using namespace airo;
+using airo::test::FakeEngine;
 
 namespace {
 
 constexpr int RecoverTimeoutMs = ListenerPortProbe::RetryMs * 3;
 
-// Outro programa escutando numa porta UDP (como o OBS Studio ou outro Take com um SRT listener).
+// Outro programa escutando numa porta UDP (como o OBS Studio ou outro Airo com um SRT listener).
 std::unique_ptr<QUdpSocket> occupyPort()
 {
     auto socket = std::make_unique<QUdpSocket>();
