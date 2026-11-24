@@ -261,20 +261,25 @@ jobs:
           ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2 --repeat until-pass:2
           if ($LASTEXITCODE) {
             # De novo, só os que falharam, gravando o resultado do QtTest num arquivo (a saída
-            # deles no pipe do ctest se perde no Windows).
+            # deles no pipe do ctest se perde no Windows). Até 5 vezes cada: a falha pode ser
+            # intermitente, e o código de saída diz se o processo caiu (código negativo).
             $failed = Get-Content build/tests/Testing/Temporary/LastTestsFailed.log | ForEach-Object { ($_ -split ':', 2)[1] }
+            $env:QT_QPA_PLATFORM = 'offscreen'; $env:TAKE_NO_DEVICES = '1'
             foreach ($name in $failed) {
               $exe = Get-ChildItem -Recurse -Filter "$name.exe" build/tests | Select-Object -First 1
-              $out = Join-Path $env:RUNNER_TEMP "$name.txt"
-              $env:QT_QPA_PLATFORM = 'offscreen'; $env:TAKE_NO_DEVICES = '1'
               Push-Location $exe.DirectoryName
-              & $exe.FullName -o "$out,txt" | Out-Null
-              Write-Host "===== $name (código $LASTEXITCODE)"
-              Pop-Location
-              # Só as falhas (com as linhas de local e valores) e o resumo; os logs QINFO ficam de fora.
-              if (Test-Path $out) {
-                Select-String -Path $out -Pattern '^(FAIL!|XPASS|QFATAL|Totals)' -Context 0,4 | Select-Object -First 40 | Out-Host
+              foreach ($attempt in 1..5) {
+                $out = Join-Path $env:RUNNER_TEMP "$name-$attempt.txt"
+                & $exe.FullName -o "$out,txt" | Out-Null
+                $code = $LASTEXITCODE
+                Write-Host "===== $name, tentativa $attempt (código $code)"
+                # Só as falhas (com as linhas de local e valores), o fim do arquivo e o resumo.
+                if ($code -and (Test-Path $out)) {
+                  Select-String -Path $out -Pattern '^(FAIL!|XPASS|QFATAL|QWARN|Totals)' -Context 0,4 | Select-Object -First 40 | Out-Host
+                  Get-Content $out -Tail 8 | Out-Host
+                }
               }
+              Pop-Location
             }
             exit 1
           }
