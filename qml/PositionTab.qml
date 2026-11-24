@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Aba do painel de propriedades. Posição: enquadramento (vídeo), zoom, pan, rotação e recorte.

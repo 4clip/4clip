@@ -18,8 +18,6 @@ public:
     // Vazio enquanto nenhum servidor foi ligado, ou se o cofre não deixou ler.
     QString value() const { return m_value; }
     bool isEmpty() const { return m_value.isEmpty(); }
-    // O cofre recusou a leitura (acesso negado, bloqueado): o token pode existir lá.
-    bool isUnreadable() const { return m_unreadable; }
     // O token atual. Se ainda não tem, lê de novo do cofre (pode ter sido liberado) e só gera
     // um se lá não existe: uma falha de leitura nunca sobrescreve o token salvo, senão todos
     // os aparelhos configurados perderiam o acesso. Vazio se o cofre continua recusando.

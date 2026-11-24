@@ -19,8 +19,7 @@ inline constexpr int sideIndex(Side side)
     return side == Side::Home ? 0 : 1;
 }
 
-// Chave usada no estado, nas ações e na API: "home" / "away".
-QString sideKey(Side side);
+// Lado pela chave usada no estado, nas ações e na API: "home" / "away".
 std::optional<Side> sideOf(const QString &key);
 
 struct Team

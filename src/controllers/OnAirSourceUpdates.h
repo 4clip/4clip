@@ -35,7 +35,6 @@ public:
 
     // false: fica para quando o input sair do ar; true: recriada agora (ou nada a recriar).
     bool update(InputId input);
-    bool isPending(InputId input) const { return m_pending.contains(input); }
 
 private:
     QSet<InputId> visibleNow() const;

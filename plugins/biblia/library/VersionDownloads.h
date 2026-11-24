@@ -37,7 +37,6 @@ public:
     State state(const QString &id) const;
     BibleError lastError(const QString &id) const { return m_errors.value(id, BibleError::None); }
     bool catalogOffline() const { return m_catalogOffline; }
-    bool isRefreshing() const { return m_refreshing; }
 
     void refreshCatalog();
     // Um download por vez por id; os outros pedidos do mesmo id enquanto baixa são ignorados.

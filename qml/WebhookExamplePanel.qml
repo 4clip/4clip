@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Coluna "Exemplo de payload" do diálogo Novo webhook: o envelope do evento focado como sairia

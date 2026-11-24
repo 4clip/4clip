@@ -170,11 +170,6 @@ std::optional<WipeDirection> directionFromName(const QString &name)
     return valueIn(DirectionNames, name);
 }
 
-QStringList directionNames()
-{
-    return namesIn(DirectionNames);
-}
-
 QString cutPointUnitName(CutPointUnit unit)
 {
     return nameIn(UnitNames, unit);

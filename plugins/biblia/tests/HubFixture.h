@@ -87,15 +87,6 @@ struct HubFixture
             host.addInput(id);
         hub->syncInputs();
     }
-
-    QVariantMap readingSavedIn(InputId input) const
-    {
-        for (const plugin::InputRef &ref : host.refs) {
-            if (ref.id == input)
-                return ref.state.value(QStringLiteral("reading")).toMap();
-        }
-        return {};
-    }
 };
 
 } // namespace airo::biblia::test

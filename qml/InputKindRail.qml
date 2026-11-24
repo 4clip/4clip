@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls.Basic
-import QtQuick.Layouts
 
 // Trilho de tipos do diálogo "Adicionar input", agrupado por categoria como no mockup.
 // Tipos ainda indisponíveis aparecem esmaecidos, mas podem ser abertos para ver o motivo.

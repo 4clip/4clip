@@ -23,7 +23,6 @@ public:
     // Um dispositivo que deixou de ser usado sai da conta sem aviso.
     QList<Change> update(const QStringList &used, const QStringList &present);
     bool isMissing(const QString &device) const { return m_missing.contains(device); }
-    bool anyMissing() const { return !m_missing.isEmpty(); }
 
 private:
     QSet<QString> m_missing;

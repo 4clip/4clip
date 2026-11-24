@@ -96,7 +96,6 @@ QStringList kindNames();
 // "left", "right", "up", "down".
 QString directionName(WipeDirection direction);
 std::optional<WipeDirection> directionFromName(const QString &name);
-QStringList directionNames();
 
 // "ms", "percent".
 QString cutPointUnitName(CutPointUnit unit);

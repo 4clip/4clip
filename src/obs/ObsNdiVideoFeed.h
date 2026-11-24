@@ -36,7 +36,6 @@ public:
     // Só com um view ligado: aponta para outra cena (nullptr solta a atual).
     void setScene(obs_source_t *scene);
     obs_source_t *scene() const { return m_scene; }
-    bool showsScene() const { return m_view != nullptr; }
     // Desliga os quadros e solta o view (e a cena que ele segurava).
     void disconnect();
     bool connected() const { return m_raw != nullptr; }

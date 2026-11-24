@@ -77,8 +77,6 @@ public:
     Request parse(const QString &target, const QString &input, const QString &width) const;
     // O JPEG mais recente do alvo; renova o interesse nele.
     Snapshot take(int key, int width);
-    // Chaves pedidas ao motor agora (para testes).
-    QList<int> requestedKeys() const { return m_published; }
     // Quantos JPEGs foram codificados desde a criação (para testes).
     int encodedCount() const { return m_encoded; }
     // Esquece os alvos que ninguém pediu nos últimos InterestMs (o timer chama; público para testes).

@@ -27,9 +27,8 @@ class TransitionsController : public QObject
     // audioName, needsVideo (Stinger sem vídeo: roda como Fade), videoMissing (o vídeo escolhido
     // não existe) e audioMissing (a trilha escolhida não existe).
     Q_PROPERTY(QVariantList buttons READ buttonsForQml NOTIFY buttonsChanged)
-    // Tipos ("Cut", "Fade"...: nomes do vMix, não traduzidos) e direções ("left"...) aceitos.
+    // Tipos aceitos ("Cut", "Fade"...: nomes do vMix, não traduzidos).
     Q_PROPERTY(QStringList kinds READ kinds CONSTANT)
-    Q_PROPERTY(QStringList wipeDirections READ wipeDirections CONSTANT)
     Q_PROPERTY(int minDurationMs READ minDurationMs CONSTANT)
     Q_PROPERTY(int maxDurationMs READ maxDurationMs CONSTANT)
 
@@ -79,7 +78,6 @@ public:
 
     QVariantList buttonsForQml() const;
     static QStringList kinds() { return Transitions::kindNames(); }
-    static QStringList wipeDirections() { return Transitions::directionNames(); }
     static int minDurationMs() { return TransitionSpec::MinDurationMs; }
     static int maxDurationMs() { return TransitionSpec::MaxDurationMs; }
 
