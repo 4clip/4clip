@@ -50,7 +50,7 @@ private:
     {
         fromAnotherThread([name = name, bytes] {
             QLocalSocket socket;
-            socket.connectToServer(name, QIODevice::WriteOnly);
+            socket.connectToServer(name, QIODevice::ReadWrite); // como LinkRelay::send
             if (!socket.waitForConnected(WaitMs))
                 return false;
             socket.write(bytes);

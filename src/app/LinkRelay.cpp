@@ -14,6 +14,9 @@ namespace {
 
 constexpr char MessageEnd = '\n';
 constexpr int SettingsHashLength = 12;
+// Leitura e escrita mesmo só mandando: no Windows, o QLocalSocket só de escrita tenta ler o pipe
+// aberto sem permissão de leitura, acha que ele fechou e desconecta antes de mandar.
+constexpr QIODevice::OpenMode PipeMode = QIODevice::ReadWrite;
 
 } // namespace
 
@@ -53,7 +56,7 @@ bool LinkRelay::send(const QString &serverName, const QUrl &link)
     if (!isTakeLink(link) || message.size() > MaxMessageBytes)
         return false;
     QLocalSocket socket;
-    socket.connectToServer(serverName, QIODevice::WriteOnly);
+    socket.connectToServer(serverName, PipeMode);
     if (!socket.waitForConnected(SendTimeoutMs))
         return false;
     socket.write(message);
@@ -111,7 +114,7 @@ bool LinkRelay::isTakeLink(const QUrl &link)
 bool LinkRelay::someoneListens(const QString &serverName)
 {
     QLocalSocket probe;
-    probe.connectToServer(serverName, QIODevice::WriteOnly);
+    probe.connectToServer(serverName, PipeMode);
     return probe.waitForConnected(SendTimeoutMs);
 }
 
