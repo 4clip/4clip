@@ -69,7 +69,7 @@ Popup {
     FileDialog {
         id: filePicker
         title: qsTr("Abrir preset")
-        nameFilters: [qsTr("Preset do Take (*.take)")]
+        nameFilters: [qsTr("Preset do Airo (*.airo)")]
         onAccepted: home.openPath(App.presets.localPath(selectedFile))
     }
 

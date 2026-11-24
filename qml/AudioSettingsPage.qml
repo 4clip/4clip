@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Configurações › Áudio (design/mockup/SettingsAudio): saídas (monitoramento, fones, taxa),
 // padrões do Master, buses auxiliares A–E e roteamento dos canais do mixer. Vale na hora.

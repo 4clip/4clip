@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Um arquivo da fila de envio: nome, tipo, tamanho, destino, progresso e o estado (esperando,
 // enviando, pausado, enviado, falhou). Falhou tem "Tentar de novo"; enviado ao Drive, "Abrir".

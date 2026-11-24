@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Endereço público da transmissão (opcional): onde as pessoas assistem. O Take transmite por
+// Endereço público da transmissão (opcional): onde as pessoas assistem. O Airo transmite por
 // RTMP e não descobre isso sozinho; o endereço vai em `watch_url` do webhook stream.started.
 // Só http/https: outro texto fica no campo com o aviso e não é guardado.
 FormField {

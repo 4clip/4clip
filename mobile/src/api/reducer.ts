@@ -3,13 +3,13 @@ import type {
   AudioChannel,
   HymnChanged,
   HymnalState,
-  TakeAudio,
-  TakeInput,
-  TakeState,
+  AiroAudio,
+  AiroInput,
+  AiroState,
   Transition,
 } from './protocol';
 
-export const emptyTakeState: TakeState = {
+export const emptyAiroState: AiroState = {
   program: null,
   preview: null,
   overlays: [null, null, null, null],
@@ -31,13 +31,13 @@ function record(value: unknown): UnknownRecord {
   return value !== null && typeof value === 'object' ? (value as UnknownRecord) : {};
 }
 
-function fourOverlays(value: unknown): TakeState['overlays'] {
+function fourOverlays(value: unknown): AiroState['overlays'] {
   const overlays = Array.isArray(value) ? value.slice(0, 4) : [];
   while (overlays.length < 4) overlays.push(null);
-  return overlays as TakeState['overlays'];
+  return overlays as AiroState['overlays'];
 }
 
-function audioState(value: unknown): TakeAudio {
+function audioState(value: unknown): AiroAudio {
   const audio = record(value);
   return {
     channels: Array.isArray(audio.channels) ? (audio.channels as AudioChannel[]) : [],
@@ -45,7 +45,7 @@ function audioState(value: unknown): TakeAudio {
   };
 }
 
-function applyTallies(inputs: TakeInput[], program: TakeInput | null, preview: TakeInput | null, overlays: TakeState['overlays']): TakeInput[] {
+function applyTallies(inputs: AiroInput[], program: AiroInput | null, preview: AiroInput | null, overlays: AiroState['overlays']): AiroInput[] {
   const onProgram = new Set([program?.id, ...overlays.map((input) => input?.id)].filter((id): id is number => typeof id === 'number'));
   return inputs.map((input) => ({
     ...input,
@@ -53,11 +53,11 @@ function applyTallies(inputs: TakeInput[], program: TakeInput | null, preview: T
   }));
 }
 
-function applyFullState(state: TakeState, raw: unknown): TakeState {
+function applyFullState(state: AiroState, raw: unknown): AiroState {
   const next = record(raw);
-  const inputs = Array.isArray(next.inputs) ? (next.inputs as TakeInput[]) : [];
-  const program = (next.program as TakeInput | null | undefined) ?? null;
-  const preview = (next.preview as TakeInput | null | undefined) ?? null;
+  const inputs = Array.isArray(next.inputs) ? (next.inputs as AiroInput[]) : [];
+  const program = (next.program as AiroInput | null | undefined) ?? null;
+  const preview = (next.preview as AiroInput | null | undefined) ?? null;
   const overlays = fourOverlays(next.overlays);
   return {
     ...state,
@@ -102,7 +102,7 @@ function hymnFrom(data: UnknownRecord): HymnChanged | null {
   };
 }
 
-export function reduceTakeState(state: TakeState, message: unknown): TakeState {
+export function reduceAiroState(state: AiroState, message: unknown): AiroState {
   const incoming = record(message);
   if (incoming.type === 'state') return applyFullState(state, incoming.state);
   if (incoming.type !== 'event') return state;
@@ -111,10 +111,10 @@ export function reduceTakeState(state: TakeState, message: unknown): TakeState {
   let next = state;
   switch (incoming.event) {
     case 'program':
-      next = { ...state, program: (data.input as TakeInput | null | undefined) ?? null };
+      next = { ...state, program: (data.input as AiroInput | null | undefined) ?? null };
       break;
     case 'preview':
-      next = { ...state, preview: (data.input as TakeInput | null | undefined) ?? null };
+      next = { ...state, preview: (data.input as AiroInput | null | undefined) ?? null };
       break;
     case 'overlays':
       next = { ...state, overlays: fourOverlays(data.overlays) };
@@ -135,7 +135,7 @@ export function reduceTakeState(state: TakeState, message: unknown): TakeState {
       next = { ...state, replay: Boolean(data.active) };
       break;
     case 'inputs':
-      next = { ...state, inputs: Array.isArray(data.inputs) ? (data.inputs as TakeInput[]) : [] };
+      next = { ...state, inputs: Array.isArray(data.inputs) ? (data.inputs as AiroInput[]) : [] };
       break;
     case 'audio':
       next = { ...state, audio: audioState(data) };

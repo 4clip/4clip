@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 
-// Caixa de marcar do Take: `boxSize` desenhado (22 px na tabela "Permissões por token", 16 px
+// Caixa de marcar do Airo: `boxSize` desenhado (22 px na tabela "Permissões por token", 16 px
 // no rodapé das boas-vindas) num alvo de 36 px. Não guarda estado: `on` vem de quem usa e o
 // clique só avisa (`changeRequested`); quem usa grava no controlador.
 AbstractButton {

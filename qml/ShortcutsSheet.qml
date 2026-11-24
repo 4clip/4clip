@@ -36,7 +36,7 @@ Popup {
         DialogHeader {
             Layout.fillWidth: true
             title: qsTr("Atalhos de teclado")
-            subtitle: qsTr("Valem com a janela do Take em primeiro plano, fora de campos de texto.")
+            subtitle: qsTr("Valem com a janela do Airo em primeiro plano, fora de campos de texto.")
             onCloseRequested: sheet.close()
         }
 

@@ -26,7 +26,7 @@ RowLayout {
         switch (status) {
         case "off": return qsTr("Desligada")
         case "fullscreen": return qsTr("%1 · %2×%3 · %4 Hz").arg(screenName).arg(screenWidth).arg(screenHeight).arg(refreshRate)
-        case "window": return qsTr("Numa janela no monitor do Take")
+        case "window": return qsTr("Numa janela no monitor do Airo")
         case "noSecondScreen": return qsTr("Sem segundo monitor: abriu numa janela")
         case "starting": return qsTr("Iniciando…")
         case "live": return liveText()

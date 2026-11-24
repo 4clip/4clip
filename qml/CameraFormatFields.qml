@@ -23,7 +23,7 @@ FormSection {
     }))
 
     title: qsTr("Formato do vídeo")
-    info: qsTr("Deixe em “Automática”: o Take usa o que a câmera está enviando. Trocar reabre a câmera, que fica preta por um instante.")
+    info: qsTr("Deixe em “Automática”: o Airo usa o que a câmera está enviando. Trocar reabre a câmera, que fica preta por um instante.")
 
     GridLayout {
         Layout.fillWidth: true

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // "Testar conexão": confere o destino escolhido (credenciais, balde ou pasta) sem enviar nada
 // de gravação. A resposta chega por App.cloudSettings.connectionTested; aqui só fica a última,

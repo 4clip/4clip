@@ -18,7 +18,7 @@ Item {
 
         BrandMark { markHeight: 17 }
         Text {
-            text: "Take"
+            text: "Airo"
             color: Theme.text
             font.family: Theme.sans
             font.pixelSize: 18

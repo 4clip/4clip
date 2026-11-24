@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Servidor WebSocket (mockup ApiWebsocket): liga e desliga, endereço para conectar com
 // "Copiar", porta e o token de acesso principal.

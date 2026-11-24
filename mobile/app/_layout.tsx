@@ -14,16 +14,16 @@ import {
 import { JetBrainsMono_500Medium } from '@expo-google-fonts/jetbrains-mono';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { ToastBanner } from '../src/components/ToastBanner';
-import { useTakeStore } from '../src/store/useTakeStore';
+import { useAiroStore } from '../src/store/useAiroStore';
 import { colors } from '../src/theme/tokens';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function RootLayout() {
   const router = useRouter();
-  const status = useTakeStore((store) => store.status);
-  const errorCode = useTakeStore((store) => store.errorCode);
-  const connectByLink = useTakeStore((store) => store.connectByLink);
+  const status = useAiroStore((store) => store.status);
+  const errorCode = useAiroStore((store) => store.errorCode);
+  const connectByLink = useAiroStore((store) => store.connectByLink);
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -33,10 +33,10 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    void useTakeStore.getState().initialize();
+    void useAiroStore.getState().initialize();
     const initialUrl = async () => {
       const url = await import('expo-linking').then((linking) => linking.getInitialURL());
-      if (url?.startsWith('take://pair')) {
+      if (url?.startsWith('airo://pair')) {
         await connectByLink(url);
         router.navigate('/(tabs)/connection');
       }
@@ -44,20 +44,20 @@ export default function RootLayout() {
     void initialUrl();
     const linkSubscription = import('expo-linking').then((linking) =>
       linking.addEventListener('url', ({ url }) => {
-        if (url.startsWith('take://pair')) {
+        if (url.startsWith('airo://pair')) {
           void connectByLink(url);
           router.navigate('/(tabs)/connection');
         }
       }),
     );
     const appSubscription = AppState.addEventListener('change', (nextState) => {
-      if (nextState === 'active') void useTakeStore.getState().resumeFromBackground();
-      else useTakeStore.getState().pauseForBackground();
+      if (nextState === 'active') void useAiroStore.getState().resumeFromBackground();
+      else useAiroStore.getState().pauseForBackground();
     });
     return () => {
       void linkSubscription.then((subscription) => subscription.remove());
       appSubscription.remove();
-      useTakeStore.getState().stopDiscovery();
+      useAiroStore.getState().stopDiscovery();
     };
   }, [connectByLink, router]);
 
@@ -71,9 +71,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (status === 'connected' || status === 'reconnecting') {
-      void activateKeepAwakeAsync('take-remoto-conectado');
+      void activateKeepAwakeAsync('airo-remoto-conectado');
     } else {
-      deactivateKeepAwake('take-remoto-conectado');
+      deactivateKeepAwake('airo-remoto-conectado');
     }
   }, [status]);
 

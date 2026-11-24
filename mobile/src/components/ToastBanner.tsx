@@ -1,12 +1,12 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useTakeStore } from '../store/useTakeStore';
+import { useAiroStore } from '../store/useAiroStore';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { Icon } from './Icon';
 import { t } from '../i18n';
 
 export function ToastBanner() {
-  const toast = useTakeStore((store) => store.toast);
-  const dismiss = useTakeStore((store) => store.dismissToast);
+  const toast = useAiroStore((store) => store.toast);
+  const dismiss = useAiroStore((store) => store.dismissToast);
   if (!toast) return null;
   return (
     <View pointerEvents="box-none" style={styles.container}>

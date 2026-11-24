@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Tabela das entregas recentes (mockup Webhooks): evento, horário, código, duração e Reenviar.
 // Clicar no evento mostra o payload ao lado. `current` é a linha escolhida (WebhookDeliveryLine).

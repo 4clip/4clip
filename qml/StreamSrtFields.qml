@@ -30,7 +30,7 @@ ColumnLayout {
     FormSection {
         Layout.fillWidth: true
         title: qsTr("Quem inicia a conexão")
-        info: qsTr("Listener é o mais comum para receber de outra igreja ou de um celular: o Take espera numa porta. Caller: o Take conecta num endereço e porta que você informa.")
+        info: qsTr("Listener é o mais comum para receber de outra igreja ou de um celular: o Airo espera numa porta. Caller: o Airo conecta num endereço e porta que você informa.")
 
         RowLayout {
             Layout.fillWidth: true
@@ -38,8 +38,8 @@ ColumnLayout {
 
             Repeater {
                 model: [
-                    { id: "listener", name: qsTr("Listener"), hint: qsTr("O outro lado chama o Take") },
-                    { id: "caller", name: qsTr("Caller"), hint: qsTr("O Take chama o outro lado") }
+                    { id: "listener", name: qsTr("Listener"), hint: qsTr("O outro lado chama o Airo") },
+                    { id: "caller", name: qsTr("Caller"), hint: qsTr("O Airo chama o outro lado") }
                 ]
 
                 delegate: TChoiceButton {

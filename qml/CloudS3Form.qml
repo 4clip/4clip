@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Destino S3 e compatíveis (AWS, Backblaze B2, Cloudflare R2, Wasabi, MinIO): servidor, balde,
 // região, prefixo, chave de acesso e segredo. Cada campo vale ao terminar a edição; o segredo

@@ -7,7 +7,7 @@ export interface SocketCloseEvent {
   reason?: string;
 }
 
-export interface TakeSocket {
+export interface AiroSocket {
   readyState: number;
   send(data: string): void;
   close(code?: number, reason?: string): void;

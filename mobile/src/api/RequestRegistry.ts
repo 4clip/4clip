@@ -1,4 +1,4 @@
-import type { CallResult, TakeState } from './protocol';
+import type { CallResult, AiroState } from './protocol';
 
 export type RequestKind = 'function' | 'state';
 
@@ -35,7 +35,7 @@ export class RequestRegistry {
     return new Promise<T>((resolve, reject) => {
       const timer = this.timers.setTimeout(() => {
         this.pending.delete(id);
-        reject(new Error(kind === 'state' ? 'O Take não respondeu ao estado.' : 'O Take não respondeu a tempo.'));
+        reject(new Error(kind === 'state' ? 'O Airo não respondeu ao estado.' : 'O Airo não respondeu a tempo.'));
       }, this.timeoutMs);
       this.pending.set(id, { kind, resolve: (value) => resolve(value as T), reject, timer });
       send(id);
@@ -46,7 +46,7 @@ export class RequestRegistry {
     return this.resolve(id, 'function', result);
   }
 
-  resolveState(id: string, state: TakeState): boolean {
+  resolveState(id: string, state: AiroState): boolean {
     return this.resolve(id, 'state', state);
   }
 

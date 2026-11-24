@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Limite de banda do envio em Mbps (o C++ guarda em kbps; 0 = sem limite). Vazio tira o limite.
 FormField {

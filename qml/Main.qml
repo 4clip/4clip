@@ -11,7 +11,7 @@ ApplicationWindow {
     minimumWidth: 1280
     minimumHeight: 780
     visible: true
-    title: qsTr("Take — %1").arg(App.projectName)
+    title: qsTr("Airo — %1").arg(App.projectName)
     color: Theme.window
     font.family: Theme.sans
 
@@ -144,7 +144,7 @@ ApplicationWindow {
 
     // Saídas externas em monitores e janelas (telão, multiview): uma janela por saída.
     // O Instantiator não dá transientParent às janelas que cria: sem ele, uma saída aberta
-    // conta como janela principal e fechar a janela do Take não fecha o app (o telão fica
+    // conta como janela principal e fechar a janela do Airo não fecha o app (o telão fica
     // no ar sem controle).
     Instantiator {
         model: App.externalOutputs.outputs
@@ -168,17 +168,17 @@ ApplicationWindow {
 
     ConfirmDialog {
         id: confirmClose
-        title: qsTr("Fechar o Take?")
-        message: qsTr("Há gravação, transmissão ou saída externa no ar. Fechar o Take encerra tudo agora.")
+        title: qsTr("Fechar o Airo?")
+        message: qsTr("Há gravação, transmissão ou saída externa no ar. Fechar o Airo encerra tudo agora.")
         cancelText: qsTr("Continuar no ar")
-        confirmText: qsTr("Fechar o Take")
+        confirmText: qsTr("Fechar o Airo")
         onConfirmed: {
             App.preferences.allowClose()
             window.close()
         }
     }
     // A gravação parou (atalho, API, disco cheio) ou a saída foi desligada com a pergunta aberta:
-    // ela não vale mais. O Take continua aberto; fechar de novo fecha direto.
+    // ela não vale mais. O Airo continua aberto; fechar de novo fecha direto.
     Connections {
         target: App.preferences
         function onCloseNeedsConfirmationChanged() {
@@ -228,12 +228,12 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
-    //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Take)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
+    //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Airo)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     //   --open=playlist (painel da Playlist do rodapé; aberto pelo próprio FooterPlaylist)
     //   --open=transicoes:<1-4> (Configurações › Transições com esse botão em edição)
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
     //   --open=plugin-store[:<id>] (Configurações › Plugins na aba Loja, ou na página do plugin)
-    //   --open=plugin-install:<arquivo .takeplugin> (o diálogo de instalar com a prévia do pacote)
+    //   --open=plugin-install:<arquivo .airoplugin> (o diálogo de instalar com a prévia do pacote)
     //   --open=webhook-edit:<id> (o mesmo, com o diálogo Editar do webhook)
     //   --open=api-token:<nome> (cria um token extra da API)   --open=api-pairing (gera um código de pareamento)
     //   --open=save-preset:pack (Salvar preset com "Empacotar mídias junto" ligado)

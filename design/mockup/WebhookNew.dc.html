@@ -67,7 +67,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
           <div style="display: flex; flex-direction: column; gap: 2px">
             <span style="font-weight: 600">Segredo de assinatura (HMAC-SHA256)</span>
-            <span style="font-size: 11.5px; color: #9BA1AC">Cada envio leva o cabeçalho <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #C9CDD4">X-Take-Signature</span>. Seu servidor usa este segredo para conferir que a mensagem veio mesmo do Take.</span>
+            <span style="font-size: 11.5px; color: #9BA1AC">Cada envio leva o cabeçalho <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #C9CDD4">X-Airo-Signature</span>. Seu servidor usa este segredo para conferir que a mensagem veio mesmo do Airo.</span>
           </div>
           <div style="display: flex; gap: 8px; align-items: center">
             <label style="flex: 1 1 auto; min-width: 0; display: flex">
@@ -232,7 +232,7 @@ class Component extends DCLogic {
       event,
       timestamp: '2026-11-15T10:42:18-03:00',
       project: 'Culto de domingo',
-      take_version: '1.4.2',
+      airo_version: '1.4.2',
       data
     }, null, 2);
 
@@ -240,7 +240,7 @@ class Component extends DCLogic {
       ['Transmissão', [
         ['stream.started', 'Transmissão iniciada', 'Quando você aperta "Iniciar transmissão" e a conexão é confirmada.', { destinations: ['YouTube', 'Facebook'], resolution: '1920x1080', fps: 30, bitrate_kbps: 6000 }],
         ['stream.stopped', 'Transmissão encerrada', 'Quando a transmissão termina, pelo operador ou por erro.', { duration_s: 5412, reason: 'operator' }],
-        ['stream.reconnecting', 'Transmissão reconectando', 'Quando a internet cai e o Take tenta reconectar.', { destination: 'YouTube', attempt: 1, max_attempts: 10 }]
+        ['stream.reconnecting', 'Transmissão reconectando', 'Quando a internet cai e o Airo tenta reconectar.', { destination: 'YouTube', attempt: 1, max_attempts: 10 }]
       ]],
       ['Gravação', [
         ['recording.started', 'Gravação iniciada', 'Quando a gravação local começa.', { file: 'D:/Gravações/2026-11-15 Culto de domingo.mkv', format: 'mkv' }],
@@ -261,11 +261,11 @@ class Component extends DCLogic {
         ['bible.changed', 'Versículo mudou', 'Quando a Bíblia mostra outra passagem.', { version: 'ARA', reference: 'João 3:16', text: '[Texto do versículo]' }]
       ]],
       ['Projeto', [
-        ['preset.loaded', 'Preset aberto', 'Quando um preset é carregado.', { preset: 'Culto de domingo', path: 'Documentos/Take/Presets/Culto de domingo.take', inputs: 14 }],
+        ['preset.loaded', 'Preset aberto', 'Quando um preset é carregado.', { preset: 'Culto de domingo', path: 'Documentos/Airo/Presets/Culto de domingo.airo', inputs: 14 }],
         ['preset.saved', 'Preset salvo', 'Quando o preset é salvo, manual ou automaticamente.', { preset: 'Culto de domingo', autosave: true }]
       ]],
       ['Sistema', [
-        ['app.started', 'Take aberto', 'Quando o programa termina de iniciar.', { version: '1.4.2', machine: 'PC-MIDIA' }],
+        ['app.started', 'Airo aberto', 'Quando o programa termina de iniciar.', { version: '1.4.2', machine: 'PC-MIDIA' }],
         ['performance.warning', 'Alerta de desempenho', 'Quando quadros começam a ser perdidos ou a CPU passa de 90%.', { cpu_percent: 93, gpu_percent: 71, dropped_frames: 48, render_ms: 31.2 }]
       ]]
     ];

@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Uma linha da tabela de roteamento: um canal do mixer e uma célula por mixagem. A faixa do
 // Master não tem linha (ela é a soma). Células de bus desligado ficam apagadas e sem clique.
@@ -58,7 +58,7 @@ Rectangle {
                 Layout.preferredWidth: 72
                 Layout.preferredHeight: 36
 
-                // Mockup: 40×32; 36 de altura para o alvo mínimo do Take.
+                // Mockup: 40×32; 36 de altura para o alvo mínimo do Airo.
                 TButton {
                     anchors.centerIn: parent
                     width: 40

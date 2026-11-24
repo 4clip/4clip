@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // Configurações › Geral (mockup SettingsGeneral, seção "Aplicativo"): preferências deste
-// computador. Valem para o Take inteiro e não vão no preset; o formato de vídeo fica em
+// computador. Valem para o Airo inteiro e não vão no preset; o formato de vídeo fica em
 // Vídeo e saída, que é do projeto.
 ColumnLayout {
     id: page
@@ -16,7 +16,7 @@ ColumnLayout {
     readonly property string startupStatus: startup.missingName.length > 0
         ? qsTr("“%1” não existe mais e nada abre ao iniciar").arg(startup.missingName)
         : !hasStartupPreset ? qsTr("Salve um preset para escolher qual abre ao iniciar")
-        : startup.on ? qsTr("Abre “%1” automaticamente ao abrir o Take").arg(startup.name)
+        : startup.on ? qsTr("Abre “%1” automaticamente ao abrir o Airo").arg(startup.name)
         : qsTr("Ligue para abrir “%1” ao iniciar").arg(startup.name)
 
     spacing: 16
@@ -39,7 +39,7 @@ ColumnLayout {
     SettingsPageHeader {
         Layout.fillWidth: true
         title: qsTr("Geral")
-        description: qsTr("Idioma, tema e pasta de mídia valem para o Take inteiro neste computador, em qualquer preset.")
+        description: qsTr("Idioma, tema e pasta de mídia valem para o Airo inteiro neste computador, em qualquer preset.")
     }
 
     SettingsCard {
@@ -137,11 +137,11 @@ ColumnLayout {
                 Layout.preferredWidth: 1
                 Layout.fillHeight: true
                 title: qsTr("Impedir repouso do computador")
-                status: qsTr("Enquanto o Take estiver aberto, a tela e o computador não dormem sozinhos")
+                status: qsTr("Enquanto o Airo estiver aberto, a tela e o computador não dormem sozinhos")
                 checked: page.prefs.preventSleep
                 onToggled: on => page.prefs.preventSleep = on
             }
-            // TODO(etapa 4): ainda não existe servidor de atualizações do Take.
+            // TODO(etapa 4): ainda não existe servidor de atualizações do Airo.
             TSwitchRow {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1

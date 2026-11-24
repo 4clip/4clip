@@ -62,11 +62,11 @@ AbstractButton {
                 font.pixelSize: 12
                 elide: Text.ElideRight
             }
-            // Escolher continua permitido (útil vindo de outro Take); no mesmo Take, a imagem
+            // Escolher continua permitido (útil vindo de outro Airo); no mesmo Airo, a imagem
             // volta em eco, e o aviso diz isso de relance.
             Text {
                 visible: row.ownOutput
-                text: qsTr("Saída deste Take")
+                text: qsTr("Saída deste Airo")
                 color: Theme.warningText
                 font.family: Theme.sans
                 font.pixelSize: 11

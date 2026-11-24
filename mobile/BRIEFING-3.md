@@ -1,4 +1,4 @@
-# Take Remoto — briefing da terceira etapa (acabamento para o primeiro aparelho)
+# Airo Remoto — briefing da terceira etapa (acabamento para o primeiro aparelho)
 
 Continua as etapas anteriores: `mobile/BRIEFING.md` e `mobile/BRIEFING-2.md` **continuam valendo
 inteiros** (stack, camadas, proibições, comandos com `node -r "$NONATIVE"`, textos sem
@@ -6,18 +6,18 @@ inteiros** (stack, camadas, proibições, comandos com `node -r "$NONATIVE"`, te
 três e o código atual de `mobile/` antes de começar. Não altere os briefings.
 
 Objetivo: o primeiro dev client gerado no EAS tem que funcionar de primeira num iPhone e num
-Android na rede da igreja. Nada aqui depende de recurso novo do Take.
+Android na rede da igreja. Nada aqui depende de recurso novo do Airo.
 
 ## 1. Configuração nativa (app.json / plugins) — o mais importante
 
 Sem isso o app nem conecta num aparelho de verdade:
 
-- **Android, tráfego sem TLS**: o Take usa `ws://` e `http://` na rede local, e o Android 9+
+- **Android, tráfego sem TLS**: o Airo usa `ws://` e `http://` na rede local, e o Android 9+
   bloqueia tráfego sem TLS por padrão. Use `expo-build-properties` com
   `android.usesCleartextTraffic: true` (instale com `npx expo install`).
 - **iOS, ATS**: `NSAppTransportSecurity` → `NSAllowsLocalNetworking: true` (conexões a IPs e
   nomes `.local`). Mantenha `NSLocalNetworkUsageDescription` e `NSBonjourServices`.
-- Identificadores: `ios.bundleIdentifier` e `android.package` = `app.take.remoto`.
+- Identificadores: `ios.bundleIdentifier` e `android.package` = `io.airo.remoto`.
 - Android: permissões de câmera (o plugin do expo-camera já cuida) e as de rede/multicast que o
   `react-native-zeroconf` exige (`ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`); confira a
   documentação da versão instalada e se ela precisa de plugin de config.
@@ -40,17 +40,17 @@ Sem isso o app nem conecta num aparelho de verdade:
 - Ligue no `app.json` (`icon`, `android.adaptiveIcon`, plugin `expo-splash-screen` com a cor de
   fundo do tema).
 
-## 3. Takes salvos
+## 3. Airos salvos
 
-- Na aba Conexão, cada Take conhecido ganha ações **Esquecer** (apaga da lista e o token do
+- Na aba Conexão, cada Airo conhecido ganha ações **Esquecer** (apaga da lista e o token do
   secure-store, com confirmação) e **Renomear** (só o apelido local).
-- Testes do armazenamento (`takeStorage`) com secure-store falso.
+- Testes do armazenamento (`airoStorage`) com secure-store falso.
 
 ## 4. Porta HTTP e endereço
 
-- `TakeTarget` ganha `httpPort` (padrão 4601). O `HttpSnapshotSource` usa essa porta em vez do
+- `AiroTarget` ganha `httpPort` (padrão 4601). O `HttpSnapshotSource` usa essa porta em vez do
   4601 fixo. No modo Manual, um campo opcional "Porta HTTP" recolhido em "Avançado".
-- Guarde `httpPort` junto do Take conhecido.
+- Guarde `httpPort` junto do Airo conhecido.
 
 ## 5. Mensagens e estados
 
@@ -65,7 +65,7 @@ Sem isso o app nem conecta num aparelho de verdade:
 
 - Mantenha `pt-BR` como padrão. Prepare `src/i18n/index.ts` que escolhe o idioma pelo aparelho
   (`expo-localization`) e crie `en.ts` com as mesmas chaves (tipagem que impede chave faltando).
-  Textos de marca ("Take", "Take Remoto") não se traduzem.
+  Textos de marca ("Airo", "Airo Remoto") não se traduzem.
 
 ## Entrega
 

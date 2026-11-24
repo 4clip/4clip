@@ -82,13 +82,13 @@ Rectangle {
         anchors.rightMargin: 10
         spacing: 10
 
-        // Marca: abre "Sobre o Take".
+        // Marca: abre "Sobre o Airo".
         AbstractButton {
             id: brand
             Layout.preferredHeight: 36
             Layout.leftMargin: -6
             implicitWidth: brandRow.implicitWidth + 16
-            Accessible.name: qsTr("Sobre o Take")
+            Accessible.name: qsTr("Sobre o Airo")
             onClicked: root.aboutRequested()
 
             background: Rectangle {
@@ -106,7 +106,7 @@ Rectangle {
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Take"
+                        text: "Airo"
                         color: Theme.text
                         font.family: Theme.sans
                         font.pixelSize: 15

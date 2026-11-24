@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Configurações › Webhooks (design/mockup/Webhooks): webhooks cadastrados, entregas recentes do
 // escolhido e o diálogo Novo/Editar (WebhookDialog). Vale para este computador, não para o preset.
@@ -27,7 +27,7 @@ ColumnLayout {
         SettingsPageHeader {
             Layout.fillWidth: true
             title: qsTr("Webhooks")
-            description: qsTr("O Take avisa outros sistemas quando algo acontece (transmissão começou, câmera entrou no ar, preset aberto) enviando um POST com JSON para o endereço que você cadastrar.")
+            description: qsTr("O Airo avisa outros sistemas quando algo acontece (transmissão começou, câmera entrou no ar, preset aberto) enviando um POST com JSON para o endereço que você cadastrar.")
         }
         TButton {
             Layout.alignment: Qt.AlignTop
@@ -55,7 +55,7 @@ ColumnLayout {
             anchors.centerIn: parent
             width: parent.width - 48
             horizontalAlignment: Text.AlignHCenter
-            text: qsTr("Nenhum webhook cadastrado. Use “Novo webhook” para avisar um painel, um bot ou outro sistema da igreja quando algo acontecer no Take.")
+            text: qsTr("Nenhum webhook cadastrado. Use “Novo webhook” para avisar um painel, um bot ou outro sistema da igreja quando algo acontecer no Airo.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 13

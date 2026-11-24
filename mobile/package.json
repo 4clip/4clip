@@ -1,5 +1,5 @@
 {
-  "name": "take-remoto",
+  "name": "airo-remoto",
   "version": "1.0.0",
   "private": true,
   "main": "expo-router/entry",
@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test": "jest",
     "icons": "node scripts/icons.mjs",
-    "fake-take": "node tools/fake-take/server.mjs"
+    "fake-airo": "node tools/fake-airo/server.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",

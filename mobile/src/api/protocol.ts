@@ -17,7 +17,7 @@ export type InputKind =
 
 export type Tally = 'program' | 'preview' | 'off';
 
-export interface TakeInput {
+export interface AiroInput {
   id: number;
   number: number;
   name: string;
@@ -41,7 +41,7 @@ export interface AudioBus {
   active: boolean;
 }
 
-export interface TakeAudio {
+export interface AiroAudio {
   channels: AudioChannel[];
   buses: AudioBus[];
 }
@@ -53,17 +53,17 @@ export interface Transition {
   durationMs: number;
 }
 
-export interface TakeState {
-  program: TakeInput | null;
-  preview: TakeInput | null;
-  overlays: [TakeInput | null, TakeInput | null, TakeInput | null, TakeInput | null];
+export interface AiroState {
+  program: AiroInput | null;
+  preview: AiroInput | null;
+  overlays: [AiroInput | null, AiroInput | null, AiroInput | null, AiroInput | null];
   ftb: boolean;
   recording: boolean;
   streaming: boolean;
   multiCorder: boolean;
   replay: boolean;
-  inputs: TakeInput[];
-  audio: TakeAudio;
+  inputs: AiroInput[];
+  audio: AiroAudio;
   transitions: Transition[];
   hymn: HymnChanged | null;
   hymnal: HymnalState | null;
@@ -108,33 +108,33 @@ export interface HymnChanged {
   lines: string;
 }
 
-export interface TakeHello {
+export interface AiroHello {
   type: 'hello';
   token: string;
   client: string;
 }
 
-export interface TakePair {
+export interface AiroPair {
   type: 'pair';
   id: string;
   code: string;
   client: string;
 }
 
-export interface TakeFunction {
+export interface AiroFunction {
   type: 'function';
   id: string;
   name: string;
   params?: Record<string, string | number | boolean>;
 }
 
-export interface TakeEvent {
+export interface AiroEvent {
   type: 'event';
   event: string;
   data: Record<string, unknown>;
 }
 
-export interface TakeResult {
+export interface AiroResult {
   type: 'result';
   id: string;
   ok: boolean;
@@ -157,20 +157,20 @@ export interface HymnSearchResult {
   title: string;
 }
 
-export interface TakeStateResponse {
+export interface AiroStateResponse {
   type: 'state';
   id?: string;
-  state: Omit<TakeState, 'hymn'>;
+  state: Omit<AiroState, 'hymn'>;
 }
 
-export interface TakeError {
+export interface AiroError {
   type: 'error';
   id?: string;
   code: string;
   error?: string;
 }
 
-export interface TakeHelloResponse {
+export interface AiroHelloResponse {
   type: 'hello';
   ok: boolean;
   server?: string;
@@ -184,19 +184,19 @@ export interface TakeHelloResponse {
   error?: string;
 }
 
-export interface TakePong {
+export interface AiroPong {
   type: 'pong';
   id: string;
 }
 
-export type TakeServerMessage =
-  | TakeHelloResponse
+export type AiroServerMessage =
+  | AiroHelloResponse
   | ({ type: 'paired'; id: string; token: string; permissions: Permission[] })
-  | TakeResult
-  | TakeStateResponse
-  | TakeEvent
-  | TakeError
-  | TakePong;
+  | AiroResult
+  | AiroStateResponse
+  | AiroEvent
+  | AiroError
+  | AiroPong;
 
 export type ConnectionStatus =
   | 'disconnected'
@@ -205,7 +205,7 @@ export type ConnectionStatus =
   | 'connected'
   | 'reconnecting';
 
-export interface TakeTarget {
+export interface AiroTarget {
   host: string;
   port: number;
   httpPort: number | null;
@@ -214,6 +214,6 @@ export interface TakeTarget {
   pairingCode?: string;
 }
 
-export function inputRef(input: Pick<TakeInput, 'id'>): string {
+export function inputRef(input: Pick<AiroInput, 'id'>): string {
   return `id:${input.id}`;
 }

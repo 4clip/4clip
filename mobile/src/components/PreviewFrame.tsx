@@ -1,5 +1,5 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
-import type { TakeInput } from '../api/protocol';
+import type { AiroInput } from '../api/protocol';
 import type { SnapshotSource } from '../api/SnapshotSource';
 import { t } from '../i18n';
 import { Icon, type IconName } from './Icon';
@@ -20,7 +20,7 @@ export class EmptySnapshotSource implements SnapshotSource {
 }
 
 interface PreviewFrameProps {
-  input: TakeInput | null;
+  input: AiroInput | null;
   mode: 'preview' | 'program';
   overlays?: number[];
   ftb?: boolean;

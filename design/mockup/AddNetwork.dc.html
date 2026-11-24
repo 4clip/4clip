@@ -424,7 +424,7 @@ class Component extends DCLogic {
       { id: 'geral', name: 'GERAL-CAM', desc: 'Câmera 2 · fundo da nave', ip: '192.168.0.22', fmt: '1080p 29,97', res: '1920×1080 · 29,97' },
       { id: 'midia', name: 'NOTEBOOK-MIDIA', desc: 'Holyrics · saída de letras', ip: '192.168.0.40', fmt: '1080p 30', res: '1920×1080 · 30' },
       { id: 'celular', name: 'CELULAR-PASTOR', desc: 'NDI HX Camera · iPhone', ip: '192.168.0.57', fmt: 'HX 720p 30', res: '1280×720 · 30' },
-      { id: 'sala2', name: 'TAKE-SALA2', desc: 'Program da sala infantil', ip: '192.168.0.63', fmt: '1080p 30', res: '1920×1080 · 30' }
+      { id: 'sala2', name: 'AIRO-SALA2', desc: 'Program da sala infantil', ip: '192.168.0.63', fmt: '1080p 30', res: '1920×1080 · 30' }
     ];
     const ndi = srcData.map((d) => {
       const on = s.src === d.id;
@@ -499,8 +499,8 @@ class Component extends DCLogic {
         { label: 'Enviar tally para a câmera', hint: 'A luz vermelha da câmera acende quando ela está no ar', ...this.sw('tally') }
       ],
       srtModes: this.choice('srtMode', [
-        ['listener', 'Listener · o outro lado me chama', 'O Take espera a conexão. Mais comum para receber de outra igreja'],
-        ['caller', 'Caller · eu chamo o outro lado', 'O Take conecta num endereço e porta que você informa']
+        ['listener', 'Listener · o outro lado me chama', 'O Airo espera a conexão. Mais comum para receber de outra igreja'],
+        ['caller', 'Caller · eu chamo o outro lado', 'O Airo conecta num endereço e porta que você informa']
       ]),
       isListener,
       isCaller: !isListener,
@@ -520,7 +520,7 @@ class Component extends DCLogic {
       bufLabel: String(s.buf).replace('.', ',') + ' s',
       setBuf: (e) => this.setState({ buf: parseFloat(e.target.value) }),
       urlOpts: [
-        { label: 'Reconectar automaticamente', hint: 'Se o sinal cair, o Take tenta voltar sozinho', ...this.sw('reconnect') },
+        { label: 'Reconectar automaticamente', hint: 'Se o sinal cair, o Airo tenta voltar sozinho', ...this.sw('reconnect') },
         { label: 'Receber o áudio do stream', hint: 'Desligue para usar só a imagem', ...this.sw('urlAudio') }
       ],
       reconnect: !!s.t.reconnect,

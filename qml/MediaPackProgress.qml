@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Rodapé do Salvar preset enquanto as mídias são copiadas: progresso e cancelar. O .take só
+// Rodapé do Salvar preset enquanto as mídias são copiadas: progresso e cancelar. O .airo só
 // é gravado no fim; cancelar deixa o preset como estava.
 RowLayout {
     id: progressRow

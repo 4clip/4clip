@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // "Apagar a cópia local": desligado por padrão. Só apaga arquivos com o envio confirmado pela
 // nuvem, depois de N dias (a regra fica no LocalCleanup, em C++).

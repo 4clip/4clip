@@ -7,7 +7,7 @@ import QtQuick
 Instantiator {
     id: windows
 
-    // Janela principal: as janelas dos plugins ficam presas a ela (fechar o Take fecha todas).
+    // Janela principal: as janelas dos plugins ficam presas a ela (fechar o Airo fecha todas).
     property var hostWindow
     model: App.plugins.windows
 

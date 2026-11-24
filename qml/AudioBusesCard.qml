@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Configurações › Áudio › Buses auxiliares. O mockup mostra A–G; a libobs mistura até 6 saídas
 // (MAX_AUDIO_MIXES): o Master e 5 buses, então a tabela tem A–E e diz isso na tela.

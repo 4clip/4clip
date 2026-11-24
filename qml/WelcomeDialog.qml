@@ -12,7 +12,7 @@ Popup {
     id: dialog
 
     property int slide: 0
-    // Aberta ao iniciar o Take: ao fechar sem tour, a tela de presets aparece como sempre.
+    // Aberta ao iniciar o Airo: ao fechar sem tour, a tela de presets aparece como sempre.
     property bool atStartup: false
     property bool tourRequested: false
     readonly property WelcomeSlideTexts texts: WelcomeSlideTexts {}
@@ -86,7 +86,7 @@ Popup {
         spacing: 0
         focus: true
         Accessible.role: Accessible.Dialog
-        Accessible.name: qsTr("Boas-vindas ao Take")
+        Accessible.name: qsTr("Boas-vindas ao Airo")
         Keys.onLeftPressed: dialog.go(dialog.slide - 1)
         Keys.onRightPressed: dialog.go(dialog.slide + 1)
 

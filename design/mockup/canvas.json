@@ -1,4 +1,4 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-11-16T12:00:00Z"},"title":"Take · Mockup","launch":{"view":"canvas"},"pages":[],
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-11-16T12:00:00Z"},"title":"Airo · Mockup","launch":{"view":"canvas"},"pages":[],
 "boards":{
 "Main.dc.html":{"x":0,"y":0,"w":1600,"h":1040,"title":"Tela principal","expand":"fill","is_interactive":true},
 "Properties.dc.html":{"x":1680,"y":0,"w":460,"h":1040,"title":"Painel de propriedades","is_interactive":true},

@@ -14,8 +14,8 @@ ColumnLayout {
     PluginStoreFact {
         Layout.fillWidth: true
         title: qsTr("Compatibilidade")
-        // Sem takeMin a loja não disse: a linha some em vez de inventar uma versão.
-        lines: (facts.details.takeMin ? [qsTr("Take %1 ou mais novo").arg(facts.details.takeMin)] : [])
+        // Sem airoMin a loja não disse: a linha some em vez de inventar uma versão.
+        lines: (facts.details.airoMin ? [qsTr("Airo %1 ou mais novo").arg(facts.details.airoMin)] : [])
                .concat([(facts.details.platforms ?? []).join(" · ")], facts.details.requirements ?? [])
     }
     PluginStoreFact {
@@ -28,7 +28,7 @@ ColumnLayout {
     PluginStoreFact {
         Layout.fillWidth: true
         title: qsTr("Pacote")
-        lines: [qsTr("Assinado pela loja. O Take confere antes de instalar.")]
+        lines: [qsTr("Assinado pela loja. O Airo confere antes de instalar.")]
     }
 
     Text {

@@ -7,7 +7,7 @@ import QtQuick.Layouts
 // "Todos" é a ausência de filtro; as demais vêm de App.groups e, depois delas, as abas
 // inteligentes de App.smartTabs (por tipo de input: não recebem cartões nem se editam).
 // Soltar cartões da grade numa aba põe esses inputs nela (em "Todos" não faz nada).
-// O arraste leva os ids nas chaves: "take/inputs" e um "take/input/<id>" por cartão.
+// O arraste leva os ids nas chaves: "airo/inputs" e um "airo/input/<id>" por cartão.
 RowLayout {
     id: root
 
@@ -16,8 +16,8 @@ RowLayout {
 
     spacing: 6
 
-    readonly property string dragKey: "take/inputs"
-    readonly property string inputKeyPrefix: "take/input/"
+    readonly property string dragKey: "airo/inputs"
+    readonly property string inputKeyPrefix: "airo/input/"
 
     function droppedIds(keys: list<string>): list<int> {
         return keys.filter(k => k.startsWith(root.inputKeyPrefix))

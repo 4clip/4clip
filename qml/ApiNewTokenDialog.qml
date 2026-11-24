@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // "+ Novo token" (Permissões por token): pede o nome do aparelho, cria o token e mostra o
 // token inteiro uma única vez, com Copiar. Depois de fechar, só aparece mascarado.

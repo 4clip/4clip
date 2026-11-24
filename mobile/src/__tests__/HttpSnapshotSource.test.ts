@@ -15,17 +15,17 @@ describe('HttpSnapshotSource', () => {
       .toBe('http://192.168.0.10:4700/api/v1/snapshot?target=program&w=160');
     expect(buildSnapshotUrl('::1', 4601, { inputId: 7 }, 320))
       .toBe('http://[::1]:4601/api/v1/snapshot?input=id:7&w=320');
-    expect(buildSnapshotUrl('take.local', 4700, 'preview', 481))
-      .toBe('http://take.local:4700/api/v1/snapshot?target=preview&w=640');
-    expect(() => buildSnapshotUrl('take.local', null, 'preview')).toThrow();
+    expect(buildSnapshotUrl('airo.local', 4700, 'preview', 481))
+      .toBe('http://airo.local:4700/api/v1/snapshot?target=preview&w=640');
+    expect(() => buildSnapshotUrl('airo.local', null, 'preview')).toThrow();
   });
 
   it('envia Bearer e habilita somente para JPEG HTTP 200', async () => {
     const fetcher = jest.fn().mockResolvedValue(response(200, 'image/jpeg; charset=binary'));
     const source = new HttpSnapshotSource({ fetcher });
-    await expect(source.connect({ host: 'take.local', httpPort: 4700, token: 'stk_secret' })).resolves.toBe(true);
+    await expect(source.connect({ host: 'airo.local', httpPort: 4700, token: 'stk_secret' })).resolves.toBe(true);
     expect(fetcher).toHaveBeenCalledWith(
-      'http://take.local:4700/api/v1/snapshot?target=program&w=160',
+      'http://airo.local:4700/api/v1/snapshot?target=program&w=160',
       { headers: { Authorization: 'Bearer stk_secret' } },
     );
   });
@@ -36,23 +36,23 @@ describe('HttpSnapshotSource', () => {
       .mockResolvedValueOnce(response(503, null, { 'retry-after': '1' }))
       .mockResolvedValue(response(200));
     const source = new HttpSnapshotSource({ fetcher, now: () => now });
-    await expect(source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(true);
+    await expect(source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(true);
     expect(await source.getSnapshot('program')).toBeNull();
     expect(fetcher).toHaveBeenCalledTimes(1);
     now += 1_000;
     await source.getSnapshot('program');
     expect(fetcher).toHaveBeenCalledTimes(2);
-    expect(fetcher.mock.calls[1][0]).toBe('http://take.local:4601/api/v1/snapshot?target=program&w=480');
+    expect(fetcher.mock.calls[1][0]).toBe('http://airo.local:4601/api/v1/snapshot?target=program&w=480');
   });
 
   it('desliga até reconectar quando o motor não gera imagens', async () => {
     const fetcher = jest.fn().mockResolvedValue(response(503, null, { 'retry-after': '30' }, { code: 'not_available' }));
     const source = new HttpSnapshotSource({ fetcher });
-    await expect(source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
+    await expect(source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
     expect(await source.getSnapshot('program')).toBeNull();
     expect(fetcher).toHaveBeenCalledTimes(1);
     source.disconnect();
-    await expect(source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
+    await expect(source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
@@ -62,7 +62,7 @@ describe('HttpSnapshotSource', () => {
       .mockResolvedValueOnce(response(404, 'application/json'))
       .mockResolvedValue(response(200));
     const source = new HttpSnapshotSource({ fetcher });
-    await source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' });
+    await source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' });
     await source.getSnapshot({ inputId: 99 });
     await source.getSnapshot({ inputId: 99 });
     await source.getSnapshot('preview');
@@ -75,7 +75,7 @@ describe('HttpSnapshotSource', () => {
     const fetcher = jest.fn().mockResolvedValueOnce(response(200)).mockResolvedValue(response(status, 'application/json'));
     const source = new HttpSnapshotSource({ fetcher });
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-    await source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' });
+    await source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' });
     await source.getSnapshot('program');
     await source.getSnapshot('preview');
     expect(fetcher).toHaveBeenCalledTimes(2);
@@ -86,25 +86,25 @@ describe('HttpSnapshotSource', () => {
   it.each([response(404), response(200, 'image/png')])('mantém a prévia desligada se a detecção falhar', async (result) => {
     const fetcher = jest.fn().mockResolvedValue(result);
     const source = new HttpSnapshotSource({ fetcher });
-    await expect(source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
-    await expect(source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
+    await expect(source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
+    await expect(source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
     expect(fetcher).toHaveBeenCalledTimes(1);
     source.disconnect();
-    await source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' });
+    await source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' });
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
   it('não faz pedido quando a API HTTP está desligada', async () => {
     const fetcher = jest.fn();
     const source = new HttpSnapshotSource({ fetcher });
-    await expect(source.connect({ host: 'take.local', httpPort: null, token: 'stk_secret' })).resolves.toBe(false);
+    await expect(source.connect({ host: 'airo.local', httpPort: null, token: 'stk_secret' })).resolves.toBe(false);
     expect(fetcher).not.toHaveBeenCalled();
   });
 
   it('mantém a prévia desligada quando a detecção lança erro', async () => {
     const fetcher = jest.fn().mockRejectedValue(new Error('sem endpoint'));
     const source = new HttpSnapshotSource({ fetcher });
-    await expect(source.connect({ host: 'take.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
+    await expect(source.connect({ host: 'airo.local', httpPort: 4601, token: 'stk_secret' })).resolves.toBe(false);
     expect(await source.getSnapshot('program')).toBeNull();
     expect(fetcher).toHaveBeenCalledTimes(1);
   });

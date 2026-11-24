@@ -8,7 +8,7 @@ Item {
     required property PresetsHome presetsScreen
     required property SettingsDialog settingsDialog
 
-    // Ao abrir o Take (sem --open): as boas-vindas vêm antes da tela de presets.
+    // Ao abrir o Airo (sem --open): as boas-vindas vêm antes da tela de presets.
     function showAtStartup() {
         connections.showAtStartup()
     }

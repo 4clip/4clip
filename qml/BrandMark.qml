@@ -1,35 +1,38 @@
 import QtQuick
 
-// Marca do Take: "T" arredondado com o ponto de tally. Desenhada com retângulos para ficar
-// nítida em qualquer tamanho e seguir o Theme. Mesmo desenho de design/logo/take-mark.svg.
+// Marca do Airo: um "a" (anel e haste) com o ponto de tally. Desenhada com retângulos para ficar
+// nítida em qualquer tamanho e seguir o Theme. Mesmo desenho de design/logo/airo-mark.svg.
 Item {
     id: mark
 
     property real markHeight: 18
 
-    // Medidas do desenho original (take-mark.svg): caixa de 74 × 63, traço de 18.
-    readonly property real designWidth: 74
-    readonly property real designHeight: 63
+    // Medidas do desenho original (airo-mark.svg): caixa de 85 × 64, traço de 18.
+    readonly property real designWidth: 85
+    readonly property real designHeight: 64
     readonly property real designStroke: 18
-    readonly property real designBarWidth: 66
-    readonly property real designStemX: 24
-    readonly property real designDotX: 56
-    readonly property real designDotY: 45
+    readonly property real designRingSize: 62
+    readonly property real designStemX: 44
+    readonly property real designStemHeight: 62
+    readonly property real designDotX: 67
+    readonly property real designDotY: 46
     readonly property real unit: markHeight / designHeight
 
     implicitWidth: designWidth * unit
     implicitHeight: markHeight
 
     Rectangle {
-        width: mark.designBarWidth * mark.unit
-        height: mark.designStroke * mark.unit
-        radius: height / 2
-        color: Theme.text
+        width: mark.designRingSize * mark.unit
+        height: width
+        radius: width / 2
+        color: "transparent"
+        border.width: mark.designStroke * mark.unit
+        border.color: Theme.text
     }
     Rectangle {
         x: mark.designStemX * mark.unit
         width: mark.designStroke * mark.unit
-        height: mark.markHeight
+        height: mark.designStemHeight * mark.unit
         radius: width / 2
         color: Theme.text
     }

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // Aba "RTMP, HLS ou outro endereço" do input Stream: o operador cola o link inteiro. Um srt://
-// colado aqui vale também: o C++ escolhe o modo (com servidor, o Take chama) e, ao terminar de
+// colado aqui vale também: o C++ escolhe o modo (com servidor, o Airo chama) e, ao terminar de
 // digitar, o formulário passa para a aba SRT (srtEntered).
 FormSection {
     id: root

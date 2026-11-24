@@ -53,7 +53,7 @@ Window {
         visibility = fullscreen ? Window.FullScreen : Window.Windowed
     }
 
-    title: qsTr("Take · Saída %1").arg(number)
+    title: qsTr("Airo · Saída %1").arg(number)
     color: Theme.video
     width: 960
     height: 540

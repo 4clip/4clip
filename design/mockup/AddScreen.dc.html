@@ -64,10 +64,10 @@ a.rail:hover{color:#FFFFFF}
         <div role="alert" style="display: flex; gap: 12px; padding: 14px; border-radius: 9px; background: #221E10; border: 1px solid #5A4A12">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"></path></svg>
           <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px">
-            <strong style="color: #FACC15; font-size: 13.5px">O macOS ainda não deixou o Take gravar a tela</strong>
-            <span style="color: #E6E8EC; line-height: 1.45">Abra os Ajustes do Sistema e ligue o Take em:</span>
+            <strong style="color: #FACC15; font-size: 13.5px">O macOS ainda não deixou o Airo gravar a tela</strong>
+            <span style="color: #E6E8EC; line-height: 1.45">Abra os Ajustes do Sistema e ligue o Airo em:</span>
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #C9CDD4">Privacidade e Segurança › Gravação de Tela e Áudio do Sistema</span>
-            <span style="font-size: 12px; color: #9BA1AC">Sem isso, a captura mostra só o papel de parede. Talvez o macOS peça para reabrir o Take.</span>
+            <span style="font-size: 12px; color: #9BA1AC">Sem isso, a captura mostra só o papel de parede. Talvez o macOS peça para reabrir o Airo.</span>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
               <button style="height: 36px; padding: 0 14px; border-radius: 8px; border: 0; background: #3B6FE0; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
@@ -180,7 +180,7 @@ a.rail:hover{color:#FFFFFF}
               <select style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font: inherit; min-width: 0">
                 <option>{{audioFirst}}</option>
                 <option>Todo o áudio do computador</option>
-                <option>Todo, menos o próprio Take</option>
+                <option>Todo, menos o próprio Airo</option>
               </select>
             </label>
           </sc-if>
@@ -390,10 +390,10 @@ class Component extends DCLogic {
       opts: [
         { label: 'Capturar o cursor do mouse', hint: 'Mostra a setinha no vídeo. Deixe desligado para slides e letras', ...this.sw('cursor') },
         { label: 'Capturar o áudio do sistema', hint: 'Som que sai do computador, como um vídeo tocando no navegador', ...this.sw('sysAudio') },
-        { label: 'Esconder as janelas do Take', hint: 'Evita o efeito “espelho infinito” ao capturar esta tela', ...this.sw('hideStudio') }
+        { label: 'Esconder as janelas do Airo', hint: 'Evita o efeito “espelho infinito” ao capturar esta tela', ...this.sw('hideStudio') }
       ],
       sysAudio: sysOn,
-      audioFirst: isWin ? 'Só o áudio deste programa' : 'Todo, menos o próprio Take',
+      audioFirst: isWin ? 'Só o áudio deste programa' : 'Todo, menos o próprio Airo',
       pv,
       cursor: !!s.t.cursor,
       pvDot: perm ? '#22C55E' : '#EAB308',

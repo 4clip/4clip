@@ -44,8 +44,8 @@ FormSection {
             }
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Cada envio leva o cabeçalho %1. Seu servidor usa este segredo para conferir que a mensagem veio mesmo do Take.")
-                      .arg("<font face=\"%1\" color=\"%2\">X-Take-Signature</font>".arg(Theme.mono).arg(Theme.textButton))
+                text: qsTr("Cada envio leva o cabeçalho %1. Seu servidor usa este segredo para conferir que a mensagem veio mesmo do Airo.")
+                      .arg("<font face=\"%1\" color=\"%2\">X-Airo-Signature</font>".arg(Theme.mono).arg(Theme.textButton))
                 textFormat: Text.StyledText
                 color: Theme.textSecondary
                 font.family: Theme.sans

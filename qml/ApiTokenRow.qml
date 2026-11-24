@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Uma linha da tabela "Permissões por token" (mockup ApiWebsocket): nome (duplo clique ou o
 // lápis renomeia), token mascarado, uma caixa por permissão e Revogar. O principal usa a mesma

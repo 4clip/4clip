@@ -18,7 +18,7 @@ RowLayout {
         Layout.fillWidth: true
         mono: true
         text: App.pluginStore.url
-        placeholderText: qsTr("https://… (pergunte a quem cuida do Take na sua igreja)")
+        placeholderText: qsTr("https://… (pergunte a quem cuida do Airo na sua igreja)")
         Accessible.name: qsTr("Endereço da loja")
         onEditingFinished: {
             if (text !== App.pluginStore.url) {

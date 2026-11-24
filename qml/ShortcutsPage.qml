@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // Configurações › Atalhos e controladores (design/mockup/Shortcuts): teclas ligadas às funções
-// do switcher. Os gerais valem em qualquer preset; os "só neste preset" vão no .take.
+// do switcher. Os gerais valem em qualquer preset; os "só neste preset" vão no .airo.
 ColumnLayout {
     id: page
 
@@ -37,7 +37,7 @@ ColumnLayout {
         }
         Text {
             width: parent.width
-            text: qsTr("Ligue teclas e pads MIDI às funções do Take. As teclas funcionam com a janela do Take em primeiro plano, fora de campos de texto; os pads, mesmo com o Take em segundo plano. Aperte ? na tela principal para ver a lista.")
+            text: qsTr("Ligue teclas e pads MIDI às funções do Airo. As teclas funcionam com a janela do Airo em primeiro plano, fora de campos de texto; os pads, mesmo com o Airo em segundo plano. Aperte ? na tela principal para ver a lista.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 13

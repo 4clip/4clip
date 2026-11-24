@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Permissões por token (mockup ApiWebsocket): o token principal (pode tudo) e um token por
 // aparelho, cada um com as colunas Leitura, Inputs, Transmissão e Áudio. "+ Novo token" cria e

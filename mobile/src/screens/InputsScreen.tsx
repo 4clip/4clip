@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import * as Haptics from 'expo-haptics';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { InputKind, TakeInput } from '../api/protocol';
+import type { InputKind, AiroInput } from '../api/protocol';
 import { inputRef } from '../api/protocol';
-import { useTakeStore } from '../store/useTakeStore';
+import { useAiroStore } from '../store/useAiroStore';
 import { t } from '../i18n';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { PreviewFrame } from '../components/PreviewFrame';
@@ -23,11 +23,11 @@ function groupOf(kind: InputKind): Exclude<Filter, 'all'> {
 }
 
 export function InputsScreen() {
-  const state = useTakeStore((store) => store.state);
-  const status = useTakeStore((store) => store.status);
-  const target = useTakeStore((store) => store.target);
-  const hasPermission = useTakeStore((store) => store.hasPermission);
-  const call = useTakeStore((store) => store.call);
+  const state = useAiroStore((store) => store.state);
+  const status = useAiroStore((store) => store.status);
+  const target = useAiroStore((store) => store.target);
+  const hasPermission = useAiroStore((store) => store.hasPermission);
+  const call = useAiroStore((store) => store.call);
   const [filter, setFilter] = useState<Filter>('all');
   const canControl = status === 'connected' && hasPermission('inputs');
   const snapshots = useSnapshotPolling(status, target, state);
@@ -46,8 +46,8 @@ export function InputsScreen() {
     if (haptic) tactile();
     void call(name, params).catch(() => undefined);
   };
-  const selectPreview = (input: TakeInput) => fire('PreviewInput', { input: inputRef(input) });
-  const cutDirect = (input: TakeInput) => {
+  const selectPreview = (input: AiroInput) => fire('PreviewInput', { input: inputRef(input) });
+  const cutDirect = (input: AiroInput) => {
     tactile();
     fire('CutDirect', { input: inputRef(input) });
   };

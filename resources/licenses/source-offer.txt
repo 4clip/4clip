@@ -1,9 +1,9 @@
-O Take é distribuído sob a GNU General Public License e leva componentes licenciados
+O Airo é distribuído sob a GNU General Public License e leva componentes licenciados
 sob a GPL e a LGPL (listados abaixo, com a licença de cada um). Você pode usar, estudar,
 modificar e redistribuir esses componentes nos termos das licenças deles, cujos textos
 completos estão no fim deste arquivo.
 
-Por no mínimo três anos a partir da distribuição desta versão do Take, o código-fonte
+Por no mínimo três anos a partir da distribuição desta versão do Airo, o código-fonte
 correspondente completo dos componentes licenciados sob a GPL e a LGPL, na mesma versão
 que acompanha este pacote, é fornecido mediante pedido a qualquer pessoa, por um valor
 que não passa do custo de fazer a cópia e enviá-la.

@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "Take Remoto",
+    "name": "Airo Remoto",
     "slug": "take-remoto",
     "version": "1.0.0",
     "icon": "./assets/icon.png",
-    "scheme": "take",
+    "scheme": "airo",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
@@ -14,7 +14,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Permita o uso da câmera para ler o QR code de pareamento do Take.",
+          "cameraPermission": "Permita o uso da câmera para ler o QR code de pareamento do Airo.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -56,16 +56,15 @@
       "expo-system-ui"
     ],
     "ios": {
-      "bundleIdentifier": "app.take.remoto",
+      "bundleIdentifier": "io.airo.remoto",
       "supportsTablet": false,
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "O Take Remoto procura e controla computadores Take na mesma rede local.",
+        "NSLocalNetworkUsageDescription": "O Airo Remoto procura e controla computadores Airo na mesma rede local.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
         "NSBonjourServices": [
-          "_take._tcp",
-          "_take._tcp"
+          "_airo._tcp"
         ],
         "CFBundleLocalizations": [
           "pt-BR",
@@ -76,7 +75,7 @@
       }
     },
     "android": {
-      "package": "app.take.remoto",
+      "package": "io.airo.remoto",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0B0C0F"

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 
-// Botão padrão do Take. Cores por propriedade para cobrir os estados do switcher
+// Botão padrão do Airo. Cores por propriedade para cobrir os estados do switcher
 // (program, preview, ativo, perigo) sem duplicar o componente.
 Button {
     id: control

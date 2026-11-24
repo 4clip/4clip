@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Formulário do input de texto (Título e lower third): título e texto desenhados pelo Take.
+// Formulário do input de texto (Título e lower third): título e texto desenhados pelo Airo.
 FormSection {
     id: root
 

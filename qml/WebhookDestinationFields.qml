@@ -71,7 +71,7 @@ FormSection {
                 mono: true
                 font.pixelSize: 12
                 text: section.form.value("url", "")
-                placeholderText: qsTr("https://seu-servidor/webhooks/take")
+                placeholderText: qsTr("https://seu-servidor/webhooks/airo")
                 inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
                 Accessible.name: qsTr("URL de destino")
                 onTextEdited: section.form.set("url", text)

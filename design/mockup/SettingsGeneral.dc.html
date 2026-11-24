@@ -94,7 +94,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <main style="flex: 1 1 auto; min-width: 0; overflow-y: auto; box-sizing: border-box; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px">
       <div style="display: flex; flex-direction: column; gap: 4px">
         <h1 style="margin: 0; font-size: 18px; font-weight: 600">Geral e vídeo</h1>
-        <span style="font-size: 12px; color: #9BA1AC">Formato de vídeo e GPU valem para este projeto. Idioma, tema e pasta de mídia valem para o Take inteiro.</span>
+        <span style="font-size: 12px; color: #9BA1AC">Formato de vídeo e GPU valem para este projeto. Idioma, tema e pasta de mídia valem para o Airo inteiro.</span>
       </div>
 
       <div style="display: flex; gap: 16px; align-items: flex-start">
@@ -222,7 +222,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <div style="display: flex; align-items: flex-end; gap: 8px">
               <label style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px">
                 <span style="font-size: 11px; font-weight: 600; color: #9BA1AC">Pasta padrão de mídia</span>
-                <input type="text" value="~/Filmes/Take/Mídia" readonly style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">
+                <input type="text" value="~/Filmes/Airo/Mídia" readonly style="height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #333844; background: #0E1013; color: #E6E8EC; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">
               </label>
               <button style="height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Escolher pasta…</button>
               <button style="height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; font-weight: 600">Abrir no Finder</button>
@@ -391,9 +391,9 @@ class Component extends DCLogic {
         sw('lowlat', 'Modo de baixa latência', 'Reduz o atraso das câmeras em ~1 quadro; usa mais GPU')
       ],
       appToggles: [
-        sw('lastPreset', 'Abrir último preset ao iniciar', 'Abre "Culto de domingo" automaticamente ao abrir o Take'),
+        sw('lastPreset', 'Abrir último preset ao iniciar', 'Abre "Culto de domingo" automaticamente ao abrir o Airo'),
         sw('confirmClose', 'Confirmar antes de fechar', 'Pergunta antes de sair se estiver gravando ou ao vivo'),
-        sw('sleep', 'Impedir repouso do computador', 'Enquanto o Take estiver aberto'),
+        sw('sleep', 'Impedir repouso do computador', 'Enquanto o Airo estiver aberto'),
         sw('updates', 'Verificar atualizações', 'Nunca instala durante uma transmissão')
       ],
       bench,

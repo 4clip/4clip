@@ -5,7 +5,7 @@ import { Card } from '../../components/Card';
 import { SectionLabel } from '../../components/ScreenShell';
 import { TButton } from '../../components/TButton';
 import { t } from '../../i18n';
-import { TakeSearchError } from '../../store/useTakeStore';
+import { AiroSearchError } from '../../store/useAiroStore';
 import { colors, radius, spacing, typography } from '../../theme/tokens';
 
 type SearchHymns = (query: string, options?: { hymnal?: string; limit?: number }) => Promise<HymnSearchResult[]>;
@@ -36,7 +36,7 @@ export function HymnSearchSection({
         setSearched(true);
       }).catch((error: unknown) => {
         if (revision !== searchRevision.current) return;
-        setFailed(!(error instanceof TakeSearchError && error.code === 'not_available'));
+        setFailed(!(error instanceof AiroSearchError && error.code === 'not_available'));
       }).finally(() => {
         if (revision === searchRevision.current) setSearching(false);
       });

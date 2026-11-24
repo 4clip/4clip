@@ -3,11 +3,11 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import TakeUi
+import AiroUi
 
 // Fila de envio para a nuvem (App.cloudUpload.uploads), na ordem de chegada: enviando com
 // progresso, esperando, enviado e falhou com "Tentar de novo". Pausar vale até retomar ou
-// até fechar o Take.
+// até fechar o Airo.
 SettingsCard {
     id: card
 

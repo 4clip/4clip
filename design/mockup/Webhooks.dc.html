@@ -46,7 +46,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div style="display: flex; align-items: flex-start; gap: 16px">
         <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px">
           <h1 style="margin: 0; font-size: 18px; font-weight: 600">Webhooks</h1>
-          <span style="color: #9BA1AC; max-width: 640px; line-height: 1.5">O Take avisa outros sistemas quando algo acontece (transmissão começou, hino mudou, câmera entrou no ar) enviando um POST com JSON para o endereço que você cadastrar.</span>
+          <span style="color: #9BA1AC; max-width: 640px; line-height: 1.5">O Airo avisa outros sistemas quando algo acontece (transmissão começou, hino mudou, câmera entrou no ar) enviando um POST com JSON para o endereço que você cadastrar.</span>
         </div>
         <a href="WebhookNew.dc.html" style="flex: 0 0 auto; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 8px; background: #3B6FE0; color: #FFFFFF; font-weight: 600; text-decoration: none">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
@@ -208,7 +208,7 @@ class Component extends DCLogic {
         ]
       },
       {
-        id: 'telao', name: 'Telão do saguão', url: 'http://192.168.0.42:8080/take',
+        id: 'telao', name: 'Telão do saguão', url: 'http://192.168.0.42:8080/airo',
         events: ['bible.changed', 'hymn.changed', 'overlay.on'],
         deliveries: [
           D('bible.changed', 'Ontem 20:14', 500, '2,0 s', { version: 'ARA', reference: 'João 3:16', text: '[Texto do versículo]' }),
@@ -269,10 +269,10 @@ class Component extends DCLogic {
       event: dv.event,
       timestamp: '2026-11-15T' + (dv.time.length === 8 ? dv.time : '19:58:00') + '-03:00',
       project: proj,
-      take_version: '1.4.2',
+      airo_version: '1.4.2',
       data: dv.data
     }, null, 2);
-    const headers = 'POST ' + cur.url + '\nContent-Type: application/json\nX-Take-Event: ' + dv.event + '\nX-Take-Delivery: ' + dId + '\nX-Take-Signature: sha256=••••••••••••';
+    const headers = 'POST ' + cur.url + '\nContent-Type: application/json\nX-Airo-Event: ' + dv.event + '\nX-Airo-Delivery: ' + dId + '\nX-Airo-Signature: sha256=••••••••••••';
     const good = dv.code < 300;
 
     return {

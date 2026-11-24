@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Airo
+GenericName=Live video switcher
+GenericName[pt_BR]=Switcher de vídeo ao vivo
+Comment=Live video switcher for churches
+Comment[pt_BR]=Switcher de vídeo ao vivo para igrejas
+Exec=airo %u
+Icon=airo
+Terminal=false
+Categories=AudioVideo;Video;
+MimeType=x-scheme-handler/airo;
+StartupWMClass=airo

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// "Sobre o Take": marca, versão e motor em uso. Abre pelo nome do app na barra superior.
+// "Sobre o Airo": marca, versão e motor em uso. Abre pelo nome do app na barra superior.
 Popup {
     id: dialog
 
@@ -54,7 +54,7 @@ Popup {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: "Take"
+            text: "Airo"
             color: Theme.text
             font.family: Theme.sans
             font.pixelSize: 24

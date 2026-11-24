@@ -79,7 +79,7 @@ Popup {
         Text {
             Layout.fillWidth: true
             visible: dialog.valid && dialog.signature !== "invalid"
-            text: dialog.signature === "signed" ? qsTr("Assinado pela loja. O Take conferiu a assinatura.")
+            text: dialog.signature === "signed" ? qsTr("Assinado pela loja. O Airo conferiu a assinatura.")
                                                 : qsTr("Atenção: este pacote não tem a assinatura da loja. Ele não passou pela revisão e pode fazer qualquer coisa que um programa faz neste computador.")
             color: dialog.signature === "signed" ? Theme.textSecondary : Theme.warningText
             font.family: Theme.sans

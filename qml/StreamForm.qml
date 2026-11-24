@@ -118,7 +118,7 @@ ColumnLayout {
         TSwitchRow {
             Layout.fillWidth: true
             title: qsTr("Reconectar sozinho")
-            info: qsTr("Se o sinal cair, o Take tenta voltar sozinho. Desligado, o Take para de tentar e você usa “Reconectar” nas propriedades do input.")
+            info: qsTr("Se o sinal cair, o Airo tenta voltar sozinho. Desligado, o Airo para de tentar e você usa “Reconectar” nas propriedades do input.")
             checked: root.form.setting("reconnect", true)
             onToggled: on => root.form.setSetting("reconnect", on)
         }
