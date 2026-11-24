@@ -315,9 +315,6 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
 
 ## Em aberto
 
-- Licença do `panel.html`: a cópia já sai declarada como MIT no `THIRD-PARTY-NOTICES.txt` do
-  pacote (`docs/ARCHITECTURE.md`, "Avisos de terceiros no pacote"). Falta preencher o titular
-  dos direitos e o ano em `resources/licenses/MIT-MeuHinario.txt` (marcador `[PREENCHER: ...]`).
 - Selo "Meu Hinário" na barra superior: sem mockup e sem ponto de extensão de barra para
   plugins; abrem a janela o ⌥H, a lupa do cartão e o botão da aba.
 - `?since=` no pacote: o servidor já aceita (branch `take-pendencias`), mas o Airo continua

@@ -2330,9 +2330,10 @@ sistema (singleton QML `ThirdPartyNotices`, `src/app`); sem o arquivo, o botão 
 
 Pendências antes de distribuir (marcadas no próprio arquivo):
 
-- `[PREENCHER ANTES DE DISTRIBUIR: contato para pedidos do código-fonte]` na oferta do
-  código-fonte, e o titular dos direitos no MIT do `panel.html` (`[PREENCHER: ...]`): os dois
-  dependem do dono do projeto.
+- Pedidos do código-fonte vão pelas issues do repositório público
+  (`https://github.com/airo-app/airo-app.github.io/issues`), e o MIT do `panel.html` leva
+  "Os autores do Meu Hinário" como titular. Trocar por um contato ou titular formal é decisão do
+  dono do projeto.
 - `[PENDENTE: ...]` na seção do Chromium: a lista completa de avisos do Chromium ("credits")
   não vem no OBS.app; sai do código-fonte do CEF da mesma versão.
 - O código-fonte do obs-browser 33.0.1 continua fora de `external/` (submódulo vazio): a oferta

@@ -8,4 +8,4 @@ correspondente completo dos componentes licenciados sob a GPL e a LGPL, na mesma
 que acompanha este pacote, é fornecido mediante pedido a qualquer pessoa, por um valor
 que não passa do custo de fazer a cópia e enviá-la.
 
-Pedidos do código-fonte: [PREENCHER ANTES DE DISTRIBUIR: contato para pedidos do código-fonte]
+Pedidos do código-fonte: abra um pedido em https://github.com/airo-app/airo-app.github.io/issues
