@@ -42,7 +42,7 @@ jobs:
       CCACHE_MAXSIZE: 1500M
       CCACHE_COMPRESS: 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Dependências do apt (libobs, Qt xcb, Avahi, xvfb e Mesa)
         run: |
@@ -64,7 +64,7 @@ jobs:
       # restore/save separados: o cache fica guardado mesmo quando um passo seguinte falha.
       - name: Cache da libobs
         id: obs-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: external/obs-linux
           key: obs-linux-ubuntu22.04-${{ env.OBS_VERSION }}-${{ hashFiles('tools/fetch-libobs-linux.sh') }}
@@ -75,13 +75,13 @@ jobs:
 
       - name: Guardar o cache da libobs
         if: steps.obs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: external/obs-linux
           key: ${{ steps.obs-cache.outputs.cache-primary-key }}
 
       - name: Cache do ccache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .ccache
           key: ccache-linux-${{ github.sha }}
@@ -105,7 +105,7 @@ jobs:
 
       - name: Guardar o ccache
         if: always() && steps.build.outcome != 'skipped'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .ccache
           key: ccache-linux-${{ github.sha }}
@@ -125,7 +125,7 @@ jobs:
 
       - name: Capturas do teste de fumaça
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Airo-Linux-smoke
           path: |
@@ -134,7 +134,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Guardar o pacote
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Airo-Linux-x86_64
           path: dist/${{ env.APPIMAGE_NAME }}
@@ -161,16 +161,30 @@ jobs:
       VCPKG_PACKAGES: 'openssl:x64-windows zlib:x64-windows'
       SCCACHE_GHA_ENABLED: 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
+      # O mesmo que o ilammy/msvc-dev-cmd fazia (ele ainda roda em Node 20, já obsoleto): roda o
+      # vcvars64.bat do Visual Studio e passa aos passos seguintes as variáveis que ele mudou.
       - name: Ambiente do MSVC
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          if (-not $vs -or -not (Test-Path $vcvars)) { Write-Error "vcvars64.bat não encontrado"; exit 1 }
+          $before = @{}
+          Get-ChildItem env: | ForEach-Object { $before[$_.Name] = $_.Value }
+          $lines = cmd /c "`"$vcvars`" >nul && set"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($line in $lines) {
+            if ($line -match '^([^=]+)=(.*)$' -and $before[$Matches[1]] -cne $Matches[2]) {
+              "$($Matches[1])=$($Matches[2])" | Out-File $env:GITHUB_ENV -Append
+            }
+          }
 
       - name: Cache do Qt
         id: qt-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/Qt
           key: qt-${{ env.QT_VERSION }}-msvc2022_64-${{ hashFiles('tools/install-qt-windows.ps1') }}
@@ -181,7 +195,7 @@ jobs:
 
       - name: Guardar o cache do Qt
         if: steps.qt-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/Qt
           key: ${{ steps.qt-cache.outputs.cache-primary-key }}
@@ -189,7 +203,7 @@ jobs:
       # restore/save separados: o cache fica guardado mesmo quando um passo seguinte falha.
       - name: Cache do vcpkg (OpenSSL e zlib)
         id: vcpkg-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/vcpkg-cache
           key: vcpkg-${{ runner.os }}-${{ env.VCPKG_PACKAGES }}-v1
@@ -206,14 +220,14 @@ jobs:
 
       - name: Guardar o cache do vcpkg
         if: steps.vcpkg-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/vcpkg-cache
           key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
 
       - name: Cache da libobs (zip do OBS e cabeçalhos)
         id: obs-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             external/obs-windows
@@ -226,7 +240,7 @@ jobs:
 
       - name: Guardar o cache da libobs
         if: steps.obs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             external/obs-windows
@@ -234,7 +248,7 @@ jobs:
           key: ${{ steps.obs-cache.outputs.cache-primary-key }}
 
       - name: sccache
-        uses: mozilla-actions/sccache-action@v0.0.9
+        uses: mozilla-actions/sccache-action@v0.0.11
 
       # Um build só, com a libobs e com os testes: os testes linkam só no airoui (o mesmo com ou
       # sem a libobs), e os testes com a libobs de verdade são só do macOS (tests/CMakeLists.txt).
@@ -298,7 +312,7 @@ jobs:
 
       - name: Capturas do teste de fumaça
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Airo-Windows-smoke
           path: |
@@ -307,7 +321,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Guardar o pacote
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Airo-Windows-x64
           path: dist/Airo-Windows-x64.zip
