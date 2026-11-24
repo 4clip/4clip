@@ -128,6 +128,11 @@ jobs:
         run: |
           $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
           ctest --test-dir build/tests --output-on-failure --timeout 300 -j 4
+          if ($LASTEXITCODE) {
+            # De novo, um por vez e com toda a saída, só os que falharam.
+            ctest --test-dir build/tests --rerun-failed -V --timeout 300
+            exit 1
+          }
 
       - name: Montar Take-Windows-x64.zip
         shell: pwsh
