@@ -998,8 +998,8 @@ Os níveis medidos (`InputVolumeMeters`, de alto volume) não existem no Airo.
   pedidos do Airo são instantâneos, o resultado é o mesmo); 1 (`SerialFrame`) responde **206** em
   cada pedido; −1 ou outro valor fecha a conexão com 4005.
 - `haltOnFailure` para no primeiro pedido que falhar.
-- `Sleep` com `sleepMillis` de 0 a 50000, sem travar o Airo. Se a conexão cair no meio, o lote
-  para e não responde.
+- `Sleep` com `sleepMillis` de 0 a 50000, sem travar o Airo e nunca mais curto que o pedido. Se a
+  conexão cair no meio, o lote para e não responde.
 - Até **64** pedidos por lote; acima disso a conexão fecha com 4005.
 - Até **4** lotes em andamento por conexão (um `Sleep` longo prende o lote); um quinto fecha a
   conexão com 4005.
