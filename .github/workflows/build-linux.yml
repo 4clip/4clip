@@ -109,15 +109,6 @@ jobs:
       - name: Testes
         run: ctest --test-dir build/linux --output-on-failure --timeout 300 -j 4
 
-      # O mesmo código sem a libobs (motor simulado só): só o executável, o resto é igual.
-      - name: Compilar sem libobs
-        if: ${{ !cancelled() }}
-        run: |
-          cmake -S . -B build/linux-nolibobs -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-            -DTAKE_WARNINGS_AS_ERRORS=ON -DTAKE_BUILD_TESTS=OFF -DTAKE_WITH_LIBOBS=OFF
-          cmake --build build/linux-nolibobs --target take
-
       - name: Montar ${{ env.APPIMAGE_NAME }}
         run: tools/package-linux.sh build/linux "dist/$APPIMAGE_NAME" external/obs-linux
 
@@ -141,3 +132,10 @@ jobs:
           path: dist/${{ env.APPIMAGE_NAME }}
           if-no-files-found: error
           compression-level: 0
+
+      # O mesmo código sem a libobs (só o motor simulado), na mesma pasta de build depois do pacote:
+      # muda só o main.cpp e o link, o resto já está compilado.
+      - name: Compilar sem libobs
+        run: |
+          cmake build/linux -DTAKE_WITH_LIBOBS=OFF
+          cmake --build build/linux --target take
