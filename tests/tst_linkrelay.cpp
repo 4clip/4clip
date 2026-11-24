@@ -27,7 +27,8 @@ private:
         socket.connectToServer(name, QIODevice::WriteOnly);
         QVERIFY(socket.waitForConnected(WaitMs));
         socket.write(bytes);
-        QVERIFY(socket.waitForBytesWritten(WaitMs));
+        // No Windows o pipe pode aceitar tudo já no write (LinkRelay::send faz o mesmo).
+        QVERIFY(socket.bytesToWrite() == 0 || socket.waitForBytesWritten(WaitMs));
         socket.disconnectFromServer();
     }
 

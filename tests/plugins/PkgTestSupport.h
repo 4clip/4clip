@@ -24,9 +24,26 @@ namespace pkgtest {
 
 using namespace take::plugin::packages;
 
+// Nome de executável na plataforma atual: no Windows só um .exe roda (QFileInfo::isExecutable).
+inline QString executableName(const QString &base)
+{
+#ifdef Q_OS_WIN
+    return base + QStringLiteral(".exe");
+#else
+    return base;
+#endif
+}
+
 inline QString executablePath()
 {
-    return QStringLiteral("bin/%1/plugin").arg(PluginPlatform::current());
+    return QStringLiteral("bin/%1/%2").arg(PluginPlatform::current(), executableName(QStringLiteral("plugin")));
+}
+
+// Uma plataforma que não é a desta máquina (pacote sem versão para ela).
+inline QString otherPlatform()
+{
+    return PluginPlatform::current() == QLatin1String("windows-x64") ? QStringLiteral("linux-arm64")
+                                                                   : QStringLiteral("windows-x64");
 }
 
 inline QJsonObject manifestObject(const QString &version = QStringLiteral("1.0.0"))

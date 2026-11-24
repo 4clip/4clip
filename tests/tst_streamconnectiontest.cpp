@@ -79,8 +79,13 @@ class TestStreamConnectionTest : public QObject
     Q_OBJECT
 
 private:
+#ifdef Q_OS_WIN
+    // No Windows a porta local fechada só é recusada depois das novas tentativas do TCP (~2 s).
+    static constexpr int ShortTimeoutMs = 4000;
+#else
     static constexpr int ShortTimeoutMs = 1000;
-    static constexpr int WaitMs = 5000;
+#endif
+    static constexpr int WaitMs = ShortTimeoutMs + 4000;
 
     std::unique_ptr<MemorySecretStore> secrets;
     StreamingController *streaming = nullptr;

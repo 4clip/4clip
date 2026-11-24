@@ -6,6 +6,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -204,14 +205,19 @@ private slots:
 
     void relativePathsOnlyInsideTheFolder()
     {
-        QCOMPARE(MediaPaths::relativeTo(QStringLiteral("/p/Culto - mídias/a.mp4"), QStringLiteral("/p")),
+        // A raiz do sistema: "/" no macOS e no Linux, a unidade atual ("D:/") no Windows.
+        const QString root = QDir::cleanPath(QFileInfo(QStringLiteral("/")).absoluteFilePath());
+        const auto at = [&root](const QString &path) { return root + path; };
+        QCOMPARE(MediaPaths::relativeTo(at(QStringLiteral("p/Culto - mídias/a.mp4")), at(QStringLiteral("p"))),
                  QStringLiteral("Culto - mídias/a.mp4"));
-        QCOMPARE(MediaPaths::relativeTo(QStringLiteral("/outra/a.mp4"), QStringLiteral("/p")), QStringLiteral("/outra/a.mp4"));
-        QCOMPARE(MediaPaths::relativeTo(QStringLiteral("/pasta2/a.mp4"), QStringLiteral("/pasta")),
-                 QStringLiteral("/pasta2/a.mp4"));
-        QCOMPARE(MediaPaths::resolve(QStringLiteral("m/a.mp4"), QStringLiteral("/p")), QStringLiteral("/p/m/a.mp4"));
-        QCOMPARE(MediaPaths::resolve(QStringLiteral("/abs/a.mp4"), QStringLiteral("/p")), QStringLiteral("/abs/a.mp4"));
-        QCOMPARE(MediaPaths::resolve(QString(), QStringLiteral("/p")), QString());
+        QCOMPARE(MediaPaths::relativeTo(at(QStringLiteral("outra/a.mp4")), at(QStringLiteral("p"))),
+                 at(QStringLiteral("outra/a.mp4")));
+        QCOMPARE(MediaPaths::relativeTo(at(QStringLiteral("pasta2/a.mp4")), at(QStringLiteral("pasta"))),
+                 at(QStringLiteral("pasta2/a.mp4")));
+        QCOMPARE(MediaPaths::resolve(QStringLiteral("m/a.mp4"), at(QStringLiteral("p"))), at(QStringLiteral("p/m/a.mp4")));
+        QCOMPARE(MediaPaths::resolve(at(QStringLiteral("abs/a.mp4")), at(QStringLiteral("p"))),
+                 at(QStringLiteral("abs/a.mp4")));
+        QCOMPARE(MediaPaths::resolve(QString(), at(QStringLiteral("p"))), QString());
     }
 
     void presetStoresInsideMediaRelativeAndReadsItBack()

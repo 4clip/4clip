@@ -186,10 +186,10 @@ private slots:
         const Ed25519Verifier verifier = verifierFor({});
         QVERIFY(PluginPackage::open(path, verifier).isValid());
         PackageOpenOptions options;
-        options.platform = QStringLiteral("windows-x64");
+        options.platform = otherPlatform();
         const PluginPackage other = PluginPackage::open(path, verifier, options);
         QVERIFY(!other.isValid());
-        QVERIFY(other.errorString().contains(QStringLiteral("windows-x64")));
+        QVERIFY(other.errorString().contains(otherPlatform()));
     }
 
     void packageRejectsInvalidManifest()

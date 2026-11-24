@@ -42,7 +42,8 @@ inline QJsonObject exemploManifest(const QString &version)
     const QString platform = plugin::packages::PluginPlatform::current();
     manifest.insert(QStringLiteral("version"), version);
     manifest.insert(QStringLiteral("platforms"),
-                    QJsonObject{{platform, QStringLiteral("bin/%1/take-plugin-exemplo").arg(platform)}});
+                    QJsonObject{{platform, QStringLiteral("bin/%1/%2")
+                                                .arg(platform, pkgtest::executableName(QStringLiteral("take-plugin-exemplo")))}});
     return manifest;
 }
 

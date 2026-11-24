@@ -114,6 +114,9 @@ private slots:
 
     void detectsExecutableWithoutPermission()
     {
+#ifdef Q_OS_WIN
+        QSKIP("No Windows um .exe é executável pela extensão; não há permissão de execução para tirar");
+#endif
         QFile::setPermissions(versionFile(executablePath()), QFileDevice::ReadOwner | QFileDevice::WriteOwner);
         QCOMPARE(loadOnly().problem,
                  QStringLiteral("O executável do plugin não foi encontrado ou não pode ser executado."));
@@ -122,9 +125,9 @@ private slots:
     void detectsMissingPlatform()
     {
         const QList<InstalledPlugin> plugins =
-            InstalledPlugins(m_root.path(), m_verifier, QStringLiteral("windows-x64")).load();
+            InstalledPlugins(m_root.path(), m_verifier, otherPlatform()).load();
         QCOMPARE(plugins.size(), 1);
-        QVERIFY(plugins.first().problem.contains(QStringLiteral("windows-x64")));
+        QVERIFY(plugins.first().problem.contains(otherPlatform()));
     }
 
     void detectsMissingRecord()

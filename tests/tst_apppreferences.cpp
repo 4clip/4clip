@@ -258,8 +258,12 @@ private slots:
     {
         MediaFolder folder(QDir::homePath() + QStringLiteral("/Movies"));
         QCOMPARE(folder.label(), QStringLiteral("~/Movies"));
-        MediaFolder outside(dir->path());
-        QCOMPARE(outside.label(), QDir::cleanPath(dir->path()));
+        // A pasta temporária fica fora da pasta do usuário no macOS e dentro dela no Windows
+        // (AppData\Local\Temp): o rótulo encurta só no segundo caso.
+        MediaFolder temporary(dir->path());
+        const QString path = QDir::cleanPath(dir->path());
+        const QString home = QDir::cleanPath(QDir::homePath()) + QLatin1Char('/');
+        QCOMPARE(temporary.label(), path.startsWith(home) ? QStringLiteral("~/") + path.mid(home.size()) : path);
     }
 
     // Campo vazio: pasta de mídia; com arquivo, a pasta dele (se ainda existe).

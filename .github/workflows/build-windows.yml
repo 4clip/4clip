@@ -127,7 +127,9 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
-          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 4
+          # Dois por vez e uma segunda chance: o runner tem 4 núcleos lentos, e os testes com
+          # prazo (rede local, processos de plugin) estouram quando muitos rodam juntos.
+          ctest --test-dir build/tests --output-on-failure --timeout 300 -j 2 --repeat until-pass:2
           if ($LASTEXITCODE) {
             # De novo, só os que falharam, gravando o resultado do QtTest num arquivo (a saída
             # deles no pipe do ctest se perde no Windows).

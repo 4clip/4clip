@@ -4,6 +4,7 @@
 #include "RecordingController.h"
 #include "StreamingController.h"
 
+#include <QFile>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -182,7 +183,12 @@ private slots:
 
     void recordingInAnUnusableFolderIsRefused()
     {
-        recording->update({{QStringLiteral("folder"), QStringLiteral("/dev/null/Take")}});
+        // Pasta dentro de um arquivo comum: não dá para criar em nenhum sistema (o /dev/null do
+        // POSIX vira uma pasta qualquer no Windows).
+        QFile blocker(recordingDir.filePath(QStringLiteral("arquivo")));
+        QVERIFY(blocker.open(QIODevice::WriteOnly));
+        blocker.close();
+        recording->update({{QStringLiteral("folder"), blocker.fileName() + QStringLiteral("/Take")}});
         QSignalSpy failed(output, &OutputController::failed);
 
         output->toggleRecording();

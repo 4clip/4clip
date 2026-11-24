@@ -208,7 +208,12 @@ private slots:
 
 private:
     static constexpr int ScheduleTestMs = 20;
+#ifdef Q_OS_WIN
+    // No Windows o 127.0.0.1:1 só recusa depois das novas tentativas do TCP (~2 s por rodada).
+    static constexpr int ScheduleTimeoutMs = 15000;
+#else
     static constexpr int ScheduleTimeoutMs = 5000;
+#endif
 
     std::unique_ptr<FakeHost> m_host;
     std::unique_ptr<LibraryStore> m_store;

@@ -129,10 +129,15 @@ private slots:
     void unusableFolderExplainsWhy()
     {
         RecordingController *controller = make();
-        controller->update({{QStringLiteral("folder"), QStringLiteral("/dev/null/Take")}});
+        // Pasta dentro de um arquivo comum: não dá para criar em nenhum sistema.
+        QFile blocker(dir.filePath(QStringLiteral("arquivo")));
+        QVERIFY(blocker.open(QIODevice::WriteOnly));
+        blocker.close();
+        const QString folder = blocker.fileName() + QStringLiteral("/Take");
+        controller->update({{QStringLiteral("folder"), folder}});
         QString error;
         QVERIFY(controller->target(&error).path.isEmpty());
-        QVERIFY(error.contains(QStringLiteral("/dev/null/Take")));
+        QVERIFY(error.contains(folder));
     }
 
     void emptyFolderMeansDefault()
@@ -230,6 +235,9 @@ private slots:
     // Bug: com o disco externo desconectado, o cartão mostrava o espaço do disco interno.
     void missingDriveIsReportedAsUnavailable()
     {
+#ifdef Q_OS_WIN
+        QSKIP("No Windows uma pasta não fica sem escrita por QFile::setPermissions (só arquivos ficam somente leitura)");
+#endif
         QTemporaryDir own;
         const QString locked = own.filePath(QStringLiteral("trancada"));
         QVERIFY(QDir().mkpath(locked));

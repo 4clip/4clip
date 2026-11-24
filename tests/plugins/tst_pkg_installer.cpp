@@ -72,6 +72,9 @@ private slots:
 
     void setsOwnerOnlyPermissions()
     {
+#ifdef Q_OS_WIN
+        QSKIP("O Windows não tem as permissões de dono, grupo e outros do POSIX (QFile::setPermissions só liga o somente-leitura)");
+#endif
         PackageInstaller installer(m_root.path());
         const InstallResult result = installer.install(package(QStringLiteral("1.0.0")));
         QVERIFY(result.succeeded());

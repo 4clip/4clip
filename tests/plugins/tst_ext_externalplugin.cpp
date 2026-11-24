@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
+#include <QStandardPaths>
 #include <QtTest>
 
 #include <memory>
@@ -288,12 +289,18 @@ private slots:
     // o prazo derruba, a RestartPolicy tenta de novo e, depois das quedas, para.
     void silentExecutableTimesOut()
     {
+#ifdef Q_OS_WIN
+        // O cmd.exe sem argumentos espera comandos na entrada e nunca fala com o Take.
+        const QString script = QStandardPaths::findExecutable(QStringLiteral("cmd"));
+        QVERIFY(!script.isEmpty());
+#else
         const QString script = m_host->storage.filePath(QStringLiteral("mudo.sh"));
         QFile file(script);
         QVERIFY(file.open(QIODevice::WriteOnly));
         file.write("#!/bin/sh\nexec sleep 30\n");
         file.close();
         QVERIFY(file.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+#endif
         take::ExternalPluginSpec spec = exemploSpec();
         spec.executable = script;
         spec.workingDirectory = m_host->storage.path();

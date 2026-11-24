@@ -57,7 +57,9 @@ bool LinkRelay::send(const QString &serverName, const QUrl &link)
     if (!socket.waitForConnected(SendTimeoutMs))
         return false;
     socket.write(message);
-    const bool sent = socket.waitForBytesWritten(SendTimeoutMs);
+    // No Windows o pipe pode aceitar tudo já no write (nada fica pendente) e aí o
+    // waitForBytesWritten devolve false sem ter falhado.
+    const bool sent = socket.bytesToWrite() == 0 || socket.waitForBytesWritten(SendTimeoutMs);
     socket.disconnectFromServer();
     return sent;
 }
