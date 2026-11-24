@@ -129,8 +129,19 @@ jobs:
           $env:PATH = "$env:TAKE_VCPKG_PREFIX/bin;$env:QT_ROOT_DIR/bin;$env:PATH"
           ctest --test-dir build/tests --output-on-failure --timeout 300 -j 4
           if ($LASTEXITCODE) {
-            # De novo, um por vez e com toda a saída, só os que falharam.
-            ctest --test-dir build/tests --rerun-failed -V --timeout 300
+            # De novo, só os que falharam, gravando o resultado do QtTest num arquivo (a saída
+            # deles no pipe do ctest se perde no Windows).
+            $failed = Get-Content build/tests/Testing/Temporary/LastTestsFailed.log | ForEach-Object { ($_ -split ':', 2)[1] }
+            foreach ($name in $failed) {
+              $exe = Get-ChildItem -Recurse -Filter "$name.exe" build/tests | Select-Object -First 1
+              $out = Join-Path $env:RUNNER_TEMP "$name.txt"
+              $env:QT_QPA_PLATFORM = 'offscreen'; $env:TAKE_NO_DEVICES = '1'
+              Push-Location $exe.DirectoryName
+              & $exe.FullName -o "$out,txt" | Out-Null
+              Write-Host "===== $name (código $LASTEXITCODE)"
+              Pop-Location
+              if (Test-Path $out) { Get-Content $out | Select-String -NotMatch '^PASS ' | Select-Object -First 60 | Out-Host }
+            }
             exit 1
           }
 
