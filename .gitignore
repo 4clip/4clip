@@ -9,3 +9,6 @@ compile_commands.json
 external/
 # A biblioteca do host dos plugins em processo separado não é dependência externa.
 !src/plugins/external/
+
+# Pacotes gerados por tools/package-*.sh
+dist/
