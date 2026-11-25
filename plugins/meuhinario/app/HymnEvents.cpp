@@ -5,7 +5,7 @@
 
 #include <QCoreApplication>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -88,4 +88,4 @@ HymnEvents::Mark HymnEvents::markOf(const Presentation &show)
     return {show.hymn().id, show.verse()};
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

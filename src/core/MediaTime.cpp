@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo::MediaTime {
+namespace fourclip::MediaTime {
 
 namespace {
 constexpr int MsPerSecond = 1000;
@@ -26,4 +26,4 @@ QString format(int ms)
     return QStringLiteral("%1:%2").arg(minutes).arg(twoDigits(seconds));
 }
 
-} // namespace airo::MediaTime
+} // namespace fourclip::MediaTime

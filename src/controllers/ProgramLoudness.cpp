@@ -3,7 +3,7 @@
 #include <cmath>
 #include <limits>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -53,4 +53,4 @@ double ProgramLoudness::displayValue(double lufs)
     return std::round(lufs * DisplaySteps) / DisplaySteps;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -6,7 +6,7 @@
 #include <QFileInfo>
 #include <QSet>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -127,4 +127,4 @@ QHash<QString, QString> MediaPackPlan::targets() const
     return map;
 }
 
-} // namespace airo
+} // namespace fourclip

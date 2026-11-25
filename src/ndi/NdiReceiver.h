@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 // Quem recebe os quadros de um NdiReceiver::capture. Os quadros só valem durante a chamada: o
 // receiver os devolve ao NDI logo depois.
@@ -21,7 +21,7 @@ public:
 };
 
 // Recepção de uma fonte NDI (RAII de NDIlib_recv_create_v3 / NDIlib_recv_destroy). Vídeo em UYVY
-// (ou BGRA quando a fonte tem alfa), progressivo, com o nome "Airo" para quem envia. Não tem
+// (ou BGRA quando a fonte tem alfa), progressivo, com o nome "4clip" para quem envia. Não tem
 // thread: quem chama capture() (ObsNdiCapture) decide em qual, sempre a mesma.
 class NdiReceiver
 {
@@ -51,4 +51,4 @@ private:
     ndi::RecvInstance m_instance = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

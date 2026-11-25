@@ -16,9 +16,9 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
-// Texto que o próprio Airo desenha no quadro (estrofe, versículo, título).
+// Texto que o próprio 4clip desenha no quadro (estrofe, versículo, título).
 struct SlideContent
 {
     QString title;
@@ -69,4 +69,4 @@ struct Input
     std::optional<TransitionSpec> transition;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -13,7 +13,7 @@
 
 #include <algorithm>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -317,4 +317,4 @@ QString LibraryStore::imagesDir() const
     return QDir(m_root).filePath(ImagesDir);
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

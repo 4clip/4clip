@@ -4,7 +4,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 // Configurações › API e WebSocket. Valem para o computador (QSettings do app), não para o
 // preset: o Stream Deck e o app de celular apontam para esta máquina, qualquer que seja o evento.
@@ -32,7 +32,7 @@ struct ApiSettings
 
     static bool isValidPort(int port) { return port >= MinPort && port <= MaxPort; }
     // Válida e livre: dois servidores na mesma porta, o segundo nunca abriria, e por causa do
-    // próprio Airo.
+    // próprio 4clip.
     bool acceptsPort(int ApiSettings::*port, int value) const;
 
     // Chaves: webSocketEnabled, webSocketPort, httpEnabled, httpPort, obsWebSocketEnabled,
@@ -45,4 +45,4 @@ private:
     void separatePorts();
 };
 
-} // namespace airo
+} // namespace fourclip

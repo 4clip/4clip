@@ -10,7 +10,7 @@
 #include <atomic>
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class ObsProgramEncoders;
 
@@ -82,4 +82,4 @@ private:
     QTimer m_saveTimeout;
 };
 
-} // namespace airo
+} // namespace fourclip

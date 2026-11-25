@@ -5,7 +5,7 @@
 #include <QCoreApplication>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -22,4 +22,4 @@ private:
     static QString valueOf(const ActionParam &param, const QString &value, const InputModel &inputs);
 };
 
-} // namespace airo
+} // namespace fourclip

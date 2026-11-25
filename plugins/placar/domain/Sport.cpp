@@ -3,7 +3,7 @@
 #include <array>
 #include <utility>
 
-namespace airo::placar::SportKeys {
+namespace fourclip::placar::SportKeys {
 
 namespace {
 
@@ -57,4 +57,4 @@ std::optional<ClockDirection> directionOf(const QString &text)
     return std::nullopt;
 }
 
-} // namespace airo::placar::SportKeys
+} // namespace fourclip::placar::SportKeys

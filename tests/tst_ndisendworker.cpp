@@ -11,15 +11,15 @@
 #include <memory>
 #include <vector>
 
-using namespace airo;
-using airo::test::FakeNdiAudio;
-using airo::test::FakeNdiControl;
-using airo::test::FakeNdiVideo;
+using namespace fourclip;
+using fourclip::test::FakeNdiAudio;
+using fourclip::test::FakeNdiControl;
+using fourclip::test::FakeNdiVideo;
 
 namespace {
 
-const QString FakeNdi = QStringLiteral(AIRO_FAKE_NDI);
-const QString SenderName = QStringLiteral("Airo 3");
+const QString FakeNdi = QStringLiteral(FOURCLIP_FAKE_NDI);
+const QString SenderName = QStringLiteral("4clip 3");
 
 constexpr int Width = 64;
 constexpr int Height = 36;

@@ -3,7 +3,7 @@
 #include "ApiInputs.h"
 #include "InputModel.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -37,4 +37,4 @@ QString ActionSummary::valueOf(const ActionParam &param, const QString &value, c
     return value;
 }
 
-} // namespace airo
+} // namespace fourclip

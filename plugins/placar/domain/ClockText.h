@@ -4,7 +4,7 @@
 
 #include <optional>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // Texto do relógio: sempre m:ss, minutos sem zero à esquerda e sem limite ("0:07", "9:05",
 // "45:00", "102:13"). Segundos truncados: o relógio só vira quando o segundo fecha.
@@ -16,4 +16,4 @@ std::optional<qint64> parse(const QString &text);
 
 } // namespace ClockText
 
-} // namespace airo::placar
+} // namespace fourclip::placar

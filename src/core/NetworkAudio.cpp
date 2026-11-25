@@ -3,7 +3,7 @@
 #include "NdiSource.h"
 #include "StreamSource.h"
 
-namespace airo::NetworkAudio {
+namespace fourclip::NetworkAudio {
 
 bool received(const Input &input)
 {
@@ -14,4 +14,4 @@ bool received(const Input &input)
     }
 }
 
-} // namespace airo::NetworkAudio
+} // namespace fourclip::NetworkAudio

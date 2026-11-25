@@ -4,7 +4,7 @@
 #include <QDateTime>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // O que fica no disco entre uma abertura e outra: a última licença assinada e a maior hora já
 // vista (LicenseClock). Nada disso é segredo: a licença só vale com a assinatura do servidor.
@@ -26,4 +26,4 @@ public:
     virtual void clear() = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

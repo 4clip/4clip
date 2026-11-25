@@ -1,6 +1,6 @@
 #include "ApiClientToken.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -47,4 +47,4 @@ bool ApiGrant::isPrincipal() const
     return tokenId == ApiPrincipalTokenId;
 }
 
-} // namespace airo
+} // namespace fourclip

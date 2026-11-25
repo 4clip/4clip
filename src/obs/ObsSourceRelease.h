@@ -4,7 +4,7 @@
 
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Fontes que seguram algo exclusivo do sistema e precisam ser soltas de fato antes de outra
 // abrir o mesmo recurso. A libobs destrói fontes numa thread própria (obs_source_destroy_defer):
@@ -37,4 +37,4 @@ void waitUntilReleased(const std::vector<OBSWeakSourceAutoRelease> &watched);
 bool holdsExclusiveResource(const char *unversionedId, bool hasSignalProbe);
 
 } // namespace ObsSourceRelease
-} // namespace airo
+} // namespace fourclip

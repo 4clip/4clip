@@ -7,9 +7,9 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
-// Regra de abertura do Airo com a licença guardada, sem rede. Função pura: decide se o
+// Regra de abertura do 4clip com a licença guardada, sem rede. Função pura: decide se o
 // switcher abre e que aviso o operador vê. O bloqueio só é aplicado na abertura
 // (LicenseController); com o app aberto nada é cortado.
 struct LicenseVerdict
@@ -37,4 +37,4 @@ struct LicenseVerdict
                              const QDateTime &now);
 };
 
-} // namespace airo
+} // namespace fourclip

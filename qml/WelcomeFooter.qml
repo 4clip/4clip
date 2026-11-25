@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Rodapé das boas-vindas: pontos dos slides (clicáveis), "Mostrar ao abrir o Airo" e os botões
+// Rodapé das boas-vindas: pontos dos slides (clicáveis), "Mostrar ao abrir o 4clip" e os botões
 // Voltar / Avançar, ou no último slide "Explorar sozinho" e "Começar o tour".
 Item {
     id: footer
@@ -74,7 +74,7 @@ Item {
         Text {
             id: showLabel
             Layout.rightMargin: 8
-            text: qsTr("Mostrar ao abrir o Airo")
+            text: qsTr("Mostrar ao abrir o 4clip")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12

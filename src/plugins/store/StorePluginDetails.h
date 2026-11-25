@@ -8,10 +8,10 @@
 
 #include <optional>
 
-namespace airo::store {
+namespace fourclip::store {
 
 // Uma permissão do manifesto com a justificativa escrita pelo desenvolvedor e aprovada na
-// revisão. O texto em linguagem simples ("Internet: só meuhinario.com.br") é do Airo, que o
+// revisão. O texto em linguagem simples ("Internet: só meuhinario.com.br") é do 4clip, que o
 // traduz a partir de `permission`; a loja manda só o porquê.
 struct StorePermission
 {
@@ -42,13 +42,13 @@ struct StoreUsageStep
 
 struct StoreCompatibility
 {
-    QString airoMin;          // "1.0.0": versão mínima do Airo
+    QString fourclipMin;          // "1.0.0": versão mínima do 4clip
     QStringList platforms;    // ["macos-arm64", "windows-x64"]: as que têm executável
     QStringList requirements; // ["Conta Meu Hinário gratuita"], no idioma pedido
 };
 
-// GET /api/v1/plugins/{id}?airo=<versão do Airo>&platform=<plataforma>&channel=<canal>
-// (cabeçalho Accept-Language com o idioma do Airo; a loja responde no idioma que tiver)
+// GET /api/v1/plugins/{id}?fourclip=<versão do 4clip>&platform=<plataforma>&channel=<canal>
+// (cabeçalho Accept-Language com o idioma do 4clip; a loja responde no idioma que tiver)
 //
 // {
 //   "id": "br.com.meuhinario",
@@ -61,7 +61,7 @@ struct StoreCompatibility
 //   "howTo": [{ "title": "Adicione o input", "text": "Adicionar input › Plugins › Hinário." }],
 //   "permissions": [{ "permission": "network:meuhinario.com.br",
 //                     "reason": "Para buscar hinos e baixar seus hinários e configurações." }],
-//   "compatibility": { "airoMin": "1.0.0", "platforms": ["macos-arm64", "windows-x64"],
+//   "compatibility": { "fourclipMin": "1.0.0", "platforms": ["macos-arm64", "windows-x64"],
 //                      "requirements": ["Conta Meu Hinário gratuita"] },
 //   "screenshots": [{ "url": "/media/meuhinario/telao.png", "caption": "Telão: 4 linhas" }],
 //   "versions": [{ "version": "1.0.0", "releasedAt": "2026-11-18T00:00:00Z",
@@ -70,7 +70,7 @@ struct StoreCompatibility
 // }
 //
 // Obrigatórios: `id` (domínio reverso) e `name`. `latest` é o pacote para a plataforma e o
-// canal pedidos; ausente quando não há (plataforma sem executável): o Airo mostra a página
+// canal pedidos; ausente quando não há (plataforma sem executável): o 4clip mostra a página
 // mas não oferece instalar. `versions` vem da mais nova para a mais antiga. Itens de lista
 // incompletos (permissão sem `permission`, versão sem `version` válida) são descartados.
 // Textos são simples (sem HTML nem Markdown).
@@ -93,4 +93,4 @@ struct StorePluginDetails
     static StoreResult<StorePluginDetails> parse(const QByteArray &json);
 };
 
-} // namespace airo::store
+} // namespace fourclip::store

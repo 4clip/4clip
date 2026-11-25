@@ -8,7 +8,7 @@
 // PluginRegistry: o que o QML lê dos tipos de input dos plugins ativos ("Adicionar input",
 // formulários, cartão e aba de um input de plugin, janelas próprias).
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -111,4 +111,4 @@ QVariantMap PluginRegistry::newDraft(const QString &pluginId, const QString &typ
             {QStringLiteral("sourceLabel"), QStringLiteral("%1 · %2").arg(type->name, entry->manifest.name)}};
 }
 
-} // namespace airo
+} // namespace fourclip

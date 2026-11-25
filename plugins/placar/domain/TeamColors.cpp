@@ -3,7 +3,7 @@
 #include <array>
 #include <utility>
 
-namespace airo::placar::TeamColors {
+namespace fourclip::placar::TeamColors {
 
 namespace {
 
@@ -65,4 +65,4 @@ QColor textOn(const QColor &background)
     return luminance > LightLuminance ? QColor(Qt::black) : QColor(Qt::white);
 }
 
-} // namespace airo::placar::TeamColors
+} // namespace fourclip::placar::TeamColors

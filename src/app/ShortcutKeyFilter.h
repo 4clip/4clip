@@ -4,7 +4,7 @@
 
 class QKeyEvent;
 
-namespace airo {
+namespace fourclip {
 
 class ShortcutController;
 
@@ -34,4 +34,4 @@ private:
     ShortcutController *m_shortcuts = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

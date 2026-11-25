@@ -3,7 +3,7 @@
 #include <QUrl>
 #include <QUrlQuery>
 
-namespace airo::SrtAddress {
+namespace fourclip::SrtAddress {
 
 namespace {
 
@@ -101,4 +101,4 @@ QString withStreamId(const QString &url, const QString &streamId)
     return build(parsed.host(), parsed.port(), query.query(QUrl::FullyEncoded));
 }
 
-} // namespace airo::SrtAddress
+} // namespace fourclip::SrtAddress

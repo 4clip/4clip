@@ -12,7 +12,7 @@
 class QPainter;
 class QTextLayout;
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 // Texto quebrado por palavra numa largura fixa, com line-height 1.3 como no panel.html
 // (white-space: pre-wrap; overflow-wrap: anywhere).
@@ -52,4 +52,4 @@ private:
     qreal m_width = 0;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

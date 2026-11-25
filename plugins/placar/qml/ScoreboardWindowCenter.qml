@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Centro da janela Placar: o período com ‹ › e, embaixo, o relógio grande (ClockPanel) ou, num
 // período sem relógio (intervalo, sets do vôlei, pênaltis, fim de jogo), o nome do período, uma

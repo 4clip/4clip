@@ -1,4 +1,4 @@
-# Confere o THIRD-PARTY-NOTICES.txt dentro do Airo.app (cmake/ThirdPartyNotices.cmake).
+# Confere o THIRD-PARTY-NOTICES.txt dentro do 4clip.app (cmake/ThirdPartyNotices.cmake).
 #   cmake -DNOTICES=<arquivo> -DWITH_LIBOBS=ON|OFF -DWITH_BROWSER=ON|OFF -P check-third-party-notices.cmake
 # ALLOW_MISSING_QT_SBOM e ALLOW_MISSING_FFMPEG_CONFIG (check-third-party-notices-script.cmake)
 # aceitam os marcadores de pendência no lugar do que o build real sempre tem.

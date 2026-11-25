@@ -4,7 +4,7 @@
 #include <QObject>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 class ApiState;
 class PluginRegistry;
@@ -29,4 +29,4 @@ private:
     QPointer<ApiState> m_api;
 };
 
-} // namespace airo
+} // namespace fourclip

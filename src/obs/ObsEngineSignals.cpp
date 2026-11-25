@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -35,4 +35,4 @@ void ObsEngine::publishSignals()
     }
 }
 
-} // namespace airo
+} // namespace fourclip

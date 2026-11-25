@@ -1,10 +1,10 @@
-# Airo Remoto — briefing da segunda etapa
+# 4clip Remoto — briefing da segunda etapa
 
 Continua a primeira etapa (`mobile/BRIEFING.md`, que **continua valendo inteiro**: stack, camadas,
 proibições, textos sem "culto"/"templo", commits). Leia os dois antes de começar, e o código atual
 de `mobile/`.
 
-Esta etapa não depende de nada novo do Airo. Foco: deixar o código fácil de crescer e as telas
+Esta etapa não depende de nada novo do 4clip. Foco: deixar o código fácil de crescer e as telas
 fiéis aos mockups.
 
 ## Regras desta máquina (leia com atenção)
@@ -21,26 +21,26 @@ fiéis aos mockups.
   `--author`). Nenhuma menção a Codex, IA ou coautor no commit. Português, imperativo, pequenos.
 - Não altere `BRIEFING.md` nem este arquivo.
 
-## 1. Dividir o `AiroClient` (src/api)
+## 1. Dividir o `FourclipClient` (src/api)
 
-`AiroClient.ts` tem ~470 linhas e mistura responsabilidades. Divida, **sem mudar o comportamento
-público** (a API de `AiroClient` usada pelo store continua igual, e todos os testes atuais passam
+`FourclipClient.ts` tem ~470 linhas e mistura responsabilidades. Divida, **sem mudar o comportamento
+público** (a API de `FourclipClient` usada pelo store continua igual, e todos os testes atuais passam
 sem afrouxar nenhum):
 
 - `RequestRegistry`: ids, pendências com timeout, casar `result`/`state` pelo `id`, rejeitar tudo.
 - `Heartbeat`: ping a cada 5 s, mede o `pong`, avisa timeout (recebe relógio e timers injetáveis).
 - `ReconnectPolicy`: sequência de espera (0,5 → 1 → 2 → 5 s), espera longa do 4003, zera ao conectar.
 - `closeCodes.ts`: o que fazer com cada código de fechamento (tabela pura, testável).
-- `AiroClient` fica como orquestrador, de preferência abaixo de ~250 linhas. Funções de até ~20
+- `FourclipClient` fica como orquestrador, de preferência abaixo de ~250 linhas. Funções de até ~20
   linhas quando der. `requestState` e `requestStateInternal` duplicados viram um só.
 - Testes unitários novos para cada peça extraída.
 
-## 2. Testes do store (`src/store/useAiroStore.ts`)
+## 2. Testes do store (`src/store/useFourclipStore.ts`)
 
-O store não tem teste. Injete a fábrica do `AiroClient` (ou do socket), o armazenamento e a
+O store não tem teste. Injete a fábrica do `FourclipClient` (ou do socket), o armazenamento e a
 descoberta para poder testar sem módulos nativos, e cubra: conectar troca o cliente anterior;
 erro de `result` vira aviso curto; `forbidden` vira o texto de permissão; `connectByLink` com link
-inválido não conecta; Airo conectado entra na lista de conhecidos; `hasPermission`. Mocks de
+inválido não conecta; 4clip conectado entra na lista de conhecidos; `hasPermission`. Mocks de
 `expo-device`/`expo-secure-store` só nos testes.
 
 ## 3. Telas fiéis aos mockups
@@ -56,7 +56,7 @@ do `<script>`) e ajuste layout, ordem, rótulos, estados vazios e de erro. Em es
   nunca texto de código na tela. Explique ao usuário, em uma linha visível, que o controle pelo
   celular chega numa próxima versão. "FILA DO CULTO" vira "FILA DO EVENTO".
 - **Inputs**, **Áudio**, **Conexão**: confira item por item com o mockup e corrija diferenças.
-  O cronômetro do "AO VIVO" **não volta** (o Airo não informa o início da transmissão): fica só o
+  O cronômetro do "AO VIVO" **não volta** (o 4clip não informa o início da transmissão): fica só o
   selo "AO VIVO".
 - Arquivos de tela acima de ~250 linhas (`ConnectionScreen.tsx` tem ~390): quebre em componentes
   menores por seção (ex.: `connection/NetworkTab.tsx`, `QrTab.tsx`, `CodeTab.tsx`, `ManualTab.tsx`).
@@ -71,7 +71,7 @@ do `<script>`) e ajuste layout, ordem, rótulos, estados vazios e de erro. Em es
 
 ## 5. Preparar a prévia de vídeo (desligada)
 
-O Airo vai expor `GET http://<host>:4601/api/v1/snapshot?target=program|preview` ou
+O 4clip vai expor `GET http://<host>:4601/api/v1/snapshot?target=program|preview` ou
 `?input=id:N`, com `w` (largura, até 640), JPEG, `Cache-Control: no-store`, token em
 `Authorization: Bearer <token>`. O formato final ainda será confirmado.
 

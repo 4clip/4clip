@@ -1,21 +1,21 @@
-# Plugin Placar (vem com o Airo e começa desligado, como os outros). Ver o desenho em docs/plugins/PLACAR.md
+# Plugin Placar (vem com o 4clip e começa desligado, como os outros). Ver o desenho em docs/plugins/PLACAR.md
 # (etapa sb-modelo).
 #   domain/     regras dos esportes, partida, relógio, desfazer, serialização e desenho (testes próprios)
-#   app/        o AiroPlugin (PlacarPlugin), o jogo do preset (MatchHub) e o `controller` do QML
-#   qml/        formulário "Adicionar input", aba do painel e janela Placar (módulo AiroPlacar)
+#   app/        o FourclipPlugin (PlacarPlugin), o jogo do preset (MatchHub) e o `controller` do QML
+#   qml/        formulário "Adicionar input", aba do painel e janela Placar (módulo FourclipPlacar)
 #   resources/  scoreboard.html, a página da fonte de navegador (servida pelo PanelServer comum)
 #   tests/      testes do app/ com o FakeHost comum
 # Registrado em src/main.cpp depois da Bíblia.
-# Só depende do contrato de plugins (airo_plugin_api) e de plugins/common, nunca do resto do Airo.
+# Só depende do contrato de plugins (fourclip_plugin_api) e de plugins/common, nunca do resto do 4clip.
 add_subdirectory(domain)
 
 qt_add_library(placar_plugin STATIC)
 
 qt_add_qml_module(placar_plugin
-    URI AiroPlacar
+    URI FourclipPlacar
     VERSION 1.0
-    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/AiroPlacar
-    DEPENDENCIES AiroUi
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/FourclipPlacar
+    DEPENDENCIES FourclipUi
     QML_FILES
         qml/ClockPanel.qml
         qml/ColorSwatches.qml
@@ -83,10 +83,10 @@ qt_add_resources(placar_plugin placar_page
 )
 
 target_include_directories(placar_plugin PUBLIC app)
-target_link_libraries(placar_plugin PUBLIC airo_plugin_api placar_domain airoplugin_common Qt6::Quick
+target_link_libraries(placar_plugin PUBLIC fourclip_plugin_api placar_domain fourclipplugin_common Qt6::Quick
     Qt6::Network Qt6::WebSockets)
-airo_set_compiler_options(placar_plugin)
+fourclip_set_compiler_options(placar_plugin)
 
-if(AIRO_BUILD_TESTS)
+if(FOURCLIP_BUILD_TESTS)
     add_subdirectory(tests)
 endif()

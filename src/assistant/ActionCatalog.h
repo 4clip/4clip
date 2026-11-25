@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // As ações que o assistente pode pedir, cada uma ligada a uma função da API.
 //
@@ -58,4 +58,4 @@ private:
     QList<AssistantAction> m_actions;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Um destino de transmissão (YouTube, Facebook, servidor RTMP próprio).
 // A chave de transmissão NÃO fica aqui nem no preset: ela é segredo e vai para o cofre do
@@ -37,7 +37,7 @@ struct StreamDestination
     // o Master (AudioSettings::effectiveMix).
     int audioMix = AudioMixes::Master;
     // Endereço público onde o vídeo aparece (página do canal, player). Opcional; só http/https.
-    // O Airo transmite por RTMP e não descobre isso sozinho: vai em `watch_url` de stream.started.
+    // O 4clip transmite por RTMP e não descobre isso sozinho: vai em `watch_url` de stream.started.
     QString watchUrl;
 
     bool operator==(const StreamDestination &) const = default;
@@ -62,4 +62,4 @@ struct StreamDestination
     static StreamDestination fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

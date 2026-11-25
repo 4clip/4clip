@@ -5,7 +5,7 @@
 
 #include <QPainter>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 namespace {
 
@@ -54,4 +54,4 @@ void SlideRenderer::paintLyric(QPainter &painter, const PresentationSetting &set
               TextBoxPainter::Text { lyricText(slide, options), color, setting.fontSize });
 }
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

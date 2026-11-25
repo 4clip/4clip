@@ -4,7 +4,7 @@
 #include "MediaController.h"
 #include "PluginActions.h"
 
-namespace airo::ItemStep {
+namespace fourclip::ItemStep {
 
 namespace {
 
@@ -41,4 +41,4 @@ void onAir(const Targets &targets, InputId program, int delta)
     stepMedia(targets.media, program, delta);
 }
 
-} // namespace airo::ItemStep
+} // namespace fourclip::ItemStep

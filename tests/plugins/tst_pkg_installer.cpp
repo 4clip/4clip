@@ -8,7 +8,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace airo::plugin::packages;
+using namespace fourclip::plugin::packages;
 using namespace pkgtest;
 
 // Instalação: pasta por versão, versões lado a lado, voltar versão, desinstalar, política para
@@ -24,7 +24,7 @@ private:
     Ed25519Verifier m_verifier = verifierFor({m_key});
     int m_counter = 0;
 
-    QString pluginDir() const { return m_root.filePath(QStringLiteral("io.airo.teste")); }
+    QString pluginDir() const { return m_root.filePath(QStringLiteral("io.fourclip.teste")); }
 
     PluginPackage package(const QString &version) { return packageSignedBy(version, m_key); }
     PluginPackage unsignedPackage(const QString &version) { return packageSignedBy(version, std::nullopt); }
@@ -35,7 +35,7 @@ private:
         spec.manifest = manifestObject(version);
         spec.extraFiles.insert(QStringLiteral("qml/Pagina.qml"), "Item {}");
         spec.key = key;
-        const QString path = m_packages.filePath(QStringLiteral("p%1.airoplugin").arg(++m_counter));
+        const QString path = m_packages.filePath(QStringLiteral("p%1.fourclipplugin").arg(++m_counter));
         writeFile(path, buildPackage(spec));
         return PluginPackage::open(path, m_verifier);
     }
@@ -60,7 +60,7 @@ private slots:
                  QFileInfo(QDir(pluginDir()).filePath(QStringLiteral("1.0.0"))).canonicalFilePath());
         QVERIFY(QFile::exists(QDir(result.directory).filePath(QStringLiteral("plugin.json"))));
         QVERIFY(QFile::exists(QDir(result.directory).filePath(QStringLiteral("SIGNATURE"))));
-        QCOMPARE(installer.activeVersion(QStringLiteral("io.airo.teste")), QStringLiteral("1.0.0"));
+        QCOMPARE(installer.activeVersion(QStringLiteral("io.fourclip.teste")), QStringLiteral("1.0.0"));
         const auto record = InstallRecord::load(pluginDir());
         QVERIFY(record);
         QVERIFY(record->versions.value(QStringLiteral("1.0.0")).isSigned);
@@ -93,9 +93,9 @@ private slots:
         PackageInstaller installer(m_root.path());
         QVERIFY(installer.install(package(QStringLiteral("1.10.0"))).succeeded());
         QVERIFY(installer.install(package(QStringLiteral("1.9.0"))).succeeded());
-        QCOMPARE(installer.versions(QStringLiteral("io.airo.teste")),
+        QCOMPARE(installer.versions(QStringLiteral("io.fourclip.teste")),
                  (QStringList {QStringLiteral("1.9.0"), QStringLiteral("1.10.0")}));
-        QCOMPARE(installer.activeVersion(QStringLiteral("io.airo.teste")), QStringLiteral("1.9.0"));
+        QCOMPARE(installer.activeVersion(QStringLiteral("io.fourclip.teste")), QStringLiteral("1.9.0"));
         QVERIFY(QFileInfo(QDir(pluginDir()).filePath(QStringLiteral("1.10.0"))).isDir());
     }
 
@@ -106,8 +106,8 @@ private slots:
         InstallOptions options;
         options.activation = Activation::KeepCurrent;
         QVERIFY(installer.install(package(QStringLiteral("2.0.0")), options).succeeded());
-        QCOMPARE(installer.activeVersion(QStringLiteral("io.airo.teste")), QStringLiteral("1.0.0"));
-        QCOMPARE(installer.versions(QStringLiteral("io.airo.teste")).size(), 2);
+        QCOMPARE(installer.activeVersion(QStringLiteral("io.fourclip.teste")), QStringLiteral("1.0.0"));
+        QCOMPARE(installer.versions(QStringLiteral("io.fourclip.teste")).size(), 2);
     }
 
     void rollsBackToPreviousVersion()
@@ -115,13 +115,13 @@ private slots:
         PackageInstaller installer(m_root.path());
         installer.install(package(QStringLiteral("1.0.0")));
         installer.install(package(QStringLiteral("1.1.0")));
-        const InstallResult result = installer.activate(QStringLiteral("io.airo.teste"), QStringLiteral("1.0.0"));
+        const InstallResult result = installer.activate(QStringLiteral("io.fourclip.teste"), QStringLiteral("1.0.0"));
         QVERIFY2(result.succeeded(), qPrintable(result.error));
-        QCOMPARE(installer.activeVersion(QStringLiteral("io.airo.teste")), QStringLiteral("1.0.0"));
-        QVERIFY(!installer.activate(QStringLiteral("io.airo.teste"), QStringLiteral("3.0.0")).succeeded());
-        QVERIFY(!installer.activate(QStringLiteral("io.airo.teste"), QStringLiteral("../../x")).succeeded());
+        QCOMPARE(installer.activeVersion(QStringLiteral("io.fourclip.teste")), QStringLiteral("1.0.0"));
+        QVERIFY(!installer.activate(QStringLiteral("io.fourclip.teste"), QStringLiteral("3.0.0")).succeeded());
+        QVERIFY(!installer.activate(QStringLiteral("io.fourclip.teste"), QStringLiteral("../../x")).succeeded());
         QVERIFY(!installer.activate(QStringLiteral("outro.plugin"), QStringLiteral("1.0.0")).succeeded());
-        QCOMPARE(installer.activeVersion(QStringLiteral("io.airo.teste")), QStringLiteral("1.0.0"));
+        QCOMPARE(installer.activeVersion(QStringLiteral("io.fourclip.teste")), QStringLiteral("1.0.0"));
     }
 
     void sameVersionIsAnError()
@@ -139,10 +139,10 @@ private slots:
         PackageInstaller installer(m_root.path());
         installer.install(package(QStringLiteral("1.0.0")));
         installer.install(package(QStringLiteral("1.1.0")));
-        QVERIFY(installer.uninstall(QStringLiteral("io.airo.teste")).succeeded());
+        QVERIFY(installer.uninstall(QStringLiteral("io.fourclip.teste")).succeeded());
         QVERIFY(!QFileInfo::exists(pluginDir()));
-        QVERIFY(installer.versions(QStringLiteral("io.airo.teste")).isEmpty());
-        QVERIFY(!installer.uninstall(QStringLiteral("io.airo.teste")).succeeded());
+        QVERIFY(installer.versions(QStringLiteral("io.fourclip.teste")).isEmpty());
+        QVERIFY(!installer.uninstall(QStringLiteral("io.fourclip.teste")).succeeded());
     }
 
     void uninstallRefusesInvalidId()
@@ -181,7 +181,7 @@ private slots:
         const TestKey stranger = TestKey::generate(QStringLiteral("estranho"));
         PackageSpec spec;
         spec.key = stranger;
-        const QString path = m_packages.filePath(QStringLiteral("estranho.airoplugin"));
+        const QString path = m_packages.filePath(QStringLiteral("estranho.fourclipplugin"));
         writeFile(path, buildPackage(spec));
         PackageInstaller installer(m_root.path());
         InstallOptions options;
@@ -194,7 +194,7 @@ private slots:
 
     void refusesBrokenPackage()
     {
-        const QString path = m_packages.filePath(QStringLiteral("quebrado.airoplugin"));
+        const QString path = m_packages.filePath(QStringLiteral("quebrado.fourclipplugin"));
         writeFile(path, "não é zip");
         PackageInstaller installer(m_root.path());
         InstallOptions options;
@@ -207,7 +207,7 @@ private slots:
     {
         PackageSpec spec;
         spec.key = m_key;
-        const QString path = m_packages.filePath(QStringLiteral("muda.airoplugin"));
+        const QString path = m_packages.filePath(QStringLiteral("muda.fourclipplugin"));
         writeFile(path, buildPackage(spec));
         const PluginPackage opened = PluginPackage::open(path, m_verifier);
         QVERIFY(opened.isValid());

@@ -12,7 +12,7 @@
 #include <memory>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Canais do mixer na libobs: cada canal com dispositivo vira uma fonte de captura de
 // áudio com medidor. O Master não tem fonte: o volume e o mudo dele são aplicados em
@@ -82,4 +82,4 @@ private:
     std::atomic<bool> m_masterMuted{false}; // lido também na thread de áudio
 };
 
-} // namespace airo
+} // namespace fourclip

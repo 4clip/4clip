@@ -1,6 +1,6 @@
-# API do Airo
+# API do 4clip
 
-O Airo pode ser controlado pela rede local: app de celular, Stream Deck, Bitfocus Companion,
+O 4clip pode ser controlado pela rede local: app de celular, Stream Deck, Bitfocus Companion,
 planilhas, scripts e outros programas da igreja. São dois jeitos de falar com ele:
 
 | | WebSocket | HTTP |
@@ -16,10 +16,10 @@ Apps feitos para o OBS também conectam, pelo protocolo deles: veja [obs-websock
 
 ## Como ligar
 
-1. No Airo, abra **Configurações › API e WebSocket**.
+1. No 4clip, abra **Configurações › API e WebSocket**.
 2. Ligue o **Servidor WebSocket** e/ou a **API HTTP**. As portas podem ser trocadas (1024 a 65535).
 3. Copie o **endereço** e o **token de acesso**. O aparelho precisa estar na mesma rede que o
-   computador do Airo.
+   computador do 4clip.
 
 Se a porta já estiver em uso por outro programa, o status mostra "Porta 4600 em uso": troque a
 porta ou feche o outro programa. As configurações valem para o computador, não para o preset.
@@ -66,14 +66,14 @@ As funções de plugins (`PluginAction` e as do [hinário](#hinário-meu-hinári
 - Renomear muda o nome mostrado em "Conectados agora".
 - Os tokens extras valem para o computador (como o principal): o segredo de cada um fica no
   cofre do sistema e o nome e as permissões nas configurações do app, nunca no preset.
-- O Airo confere o token recebido contra todos os tokens, sempre todos e em tempo constante: o
+- O 4clip confere o token recebido contra todos os tokens, sempre todos e em tempo constante: o
   tempo de resposta não diz se um token existe.
 
 ## Parear o app mobile
 
-O app Airo Remoto ganha um token próprio sem ninguém digitar o token:
+O app 4clip Remoto ganha um token próprio sem ninguém digitar o token:
 
-1. No Airo, **Parear app mobile › Gerar código**. Aparece um QR code, o código de 6 dígitos (ex.:
+1. No 4clip, **Parear app mobile › Gerar código**. Aparece um QR code, o código de 6 dígitos (ex.:
    `482 913`), o endereço do WebSocket e a contagem regressiva. O servidor WebSocket precisa estar
    ligado.
 2. O app lê o QR (ou o operador digita o código e o endereço), conecta ao WebSocket e, **sem
@@ -106,10 +106,10 @@ O app Airo Remoto ganha um token próprio sem ninguém digitar o token:
 
 ### O QR code
 
-O QR leva um link `airo://` com tudo o que o app precisa para conectar:
+O QR leva um link `fourclip://` com tudo o que o app precisa para conectar:
 
 ```
-airo://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADdia&http=4601
+fourclip://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADdia&http=4601
 ```
 
 | Parâmetro | Sempre? | Valor |
@@ -117,7 +117,7 @@ airo://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADd
 | `host` | sim | IP do computador na rede local (o mesmo do endereço mostrado no cartão) |
 | `port` | sim | porta do WebSocket (o app usa 4600 se faltar) |
 | `code` | sim | o código atual, só os 6 dígitos |
-| `name` | quase sempre | nome do computador (o mesmo do [anúncio na rede](#achar-o-airo-na-rede-mdns)), em UTF-8 com codificação de URL (`%20` para espaço). Fica de fora só se o link não couber no QR (nome com mais de ~100 caracteres) |
+| `name` | quase sempre | nome do computador (o mesmo do [anúncio na rede](#achar-o-fourclip-na-rede-mdns)), em UTF-8 com codificação de URL (`%20` para espaço). Fica de fora só se o link não couber no QR (nome com mais de ~100 caracteres) |
 | `http` | só com a API HTTP ligada | porta da API HTTP (para os [snapshots](#snapshot-jpeg)) |
 
 - O QR só aparece com o WebSocket ligado e um código valendo; some quando o código vence, é
@@ -125,7 +125,7 @@ airo://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADd
   o cartão pede para ligar o computador à rede. Trocar a porta ou ligar/desligar o HTTP muda o QR na hora.
 - As portas são as que estão abertas de fato: um servidor ligado com a porta ocupada não entra.
 - QR em modo byte, correção de erro M (até 15% danificado ainda lê), versões 1 a 10, preto sobre
-  branco nos dois temas, com a margem branca de 4 módulos. Gerado pelo próprio Airo
+  branco nos dois temas, com a margem branca de 4 módulos. Gerado pelo próprio 4clip
   (`src/core/QrCode`), sem biblioteca de fora.
 
 | `code` do erro | Quando |
@@ -133,47 +133,47 @@ airo://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADd
 | `invalid_code` | nenhum código gerado, ou outro código |
 | `code_expired` | o código certo, depois dos 5 minutos |
 | `too_many_attempts` | 5 tentativas erradas no último minuto |
-| `pairing_failed` | o Airo não conseguiu guardar o token no cofre do sistema |
+| `pairing_failed` | o 4clip não conseguiu guardar o token no cofre do sistema |
 
-## Achar o Airo na rede (mDNS)
+## Achar o 4clip na rede (mDNS)
 
-Com o **Servidor WebSocket ligado**, o Airo se anuncia na rede local por mDNS/DNS-SD (Bonjour),
+Com o **Servidor WebSocket ligado**, o 4clip se anuncia na rede local por mDNS/DNS-SD (Bonjour),
 para o app achar o computador sem digitar IP:
 
 | | |
 |---|---|
-| Tipo do serviço | `_airo._tcp` |
+| Tipo do serviço | `_fourclip._tcp` |
 | Nome da instância | o nome do computador, cortado em 63 bytes de UTF-8 (limite do DNS-SD) sem partir um caractere (se outro aparelho já usa o nome, o sistema acrescenta " (2)") |
 | Porta (registro SRV) | a do WebSocket |
 | TXT `name` | nome do computador (UTF-8, até 250 bytes), o mesmo do `host` do `hello` |
 | TXT `protocol` | `1` (versão do protocolo da API, a mesma do `hello`) |
-| TXT `version` | versão do Airo (ex.: `0.1.0`) |
+| TXT `version` | versão do 4clip (ex.: `0.1.0`) |
 | TXT `http` | porta da API HTTP; só com o HTTP ligado |
 
 - Desligar o WebSocket tira o anúncio; trocar a porta, ligar ou desligar o HTTP anuncia de novo.
-  Fechar o Airo tira o anúncio.
-- Se o sistema recusa o anúncio, ou ele cai depois (o serviço de mDNS reiniciou), o Airo tenta
+  Fechar o 4clip tira o anúncio.
+- Se o sistema recusa o anúncio, ou ele cai depois (o serviço de mDNS reiniciou), o 4clip tenta
   de novo a cada 5 s enquanto o WebSocket estiver ligado.
-- Se o sistema aceita o anúncio mas não confirma o registro em 5 s, o Airo trata o anúncio como
+- Se o sistema aceita o anúncio mas não confirma o registro em 5 s, o 4clip trata o anúncio como
   **não confirmado** (`App.api.announcementUnconfirmed`, com aviso no log) e o cartão "Parear app
   mobile" em Configurações › API e WebSocket mostra um aviso. No macOS isso é a permissão
-  **Rede local** negada ao Airo: o `DNSServiceRegister` devolve sucesso, mas o mDNSResponder
-  nunca responde e o `_airo._tcp` não aparece na rede (o app não acha o Airo em "Na rede"). Para
-  resolver, ligue o Airo em Ajustes do Sistema › Privacidade e Segurança › Rede local. O QR e o
+  **Rede local** negada ao 4clip: o `DNSServiceRegister` devolve sucesso, mas o mDNSResponder
+  nunca responde e o `_fourclip._tcp` não aparece na rede (o app não acha o 4clip em "Na rede"). Para
+  resolver, ligue o 4clip em Ajustes do Sistema › Privacidade e Segurança › Rede local. O QR e o
   código de pareamento continuam funcionando, porque levam o IP. Se a confirmação chega depois
   (o operador demorou a responder ao pedido de permissão), o aviso some.
 - **Nome do computador:** no macOS, o nome de Ajustes › Geral › Sobre ("MacBook da mídia",
   o mesmo do Finder e do AirDrop); nas outras plataformas, o nome de rede da máquina.
 - **Plataformas:** macOS (Bonjour do sistema); Windows 10 ou mais novo (mDNS do próprio
   Windows, `DnsServiceRegister`, sem instalar o Bonjour); Linux com o `avahi-daemon` rodando, se
-  o Airo foi compilado com o `avahi-client` (sem ele, ou com `-DAIRO_WITH_AVAHI=OFF`, não há
-  anúncio). Onde não há anúncio, o app acha o Airo pelo QR ou pelo endereço digitado. **As versões
+  o 4clip foi compilado com o `avahi-client` (sem ele, ou com `-DFOURCLIP_WITH_AVAHI=OFF`, não há
+  anúncio). Onde não há anúncio, o app acha o 4clip pelo QR ou pelo endereço digitado. **As versões
   de Windows e Linux ainda não foram compiladas nem testadas.** No Linux, nome repetido na rede
   vira "Nome #2" (regra do Avahi) em vez de " (2)".
 
 ```bash
-dns-sd -B _airo._tcp            # lista os Airos da rede
-dns-sd -L "MacBook da mídia" _airo._tcp   # porta e TXT
+dns-sd -B _fourclip._tcp            # lista os 4clips da rede
+dns-sd -L "MacBook da mídia" _fourclip._tcp   # porta e TXT
 ```
 
 ## WebSocket
@@ -193,7 +193,7 @@ A primeira mensagem tem que ser um `hello` com um token válido (o principal ou 
 `client` é o nome que aparece em "Conectados agora". Resposta:
 
 ```json
-{"type": "hello", "ok": true, "server": "Airo", "protocol": 1, "permissions": ["read", "inputs", "broadcast", "audio"],
+{"type": "hello", "ok": true, "server": "4clip", "protocol": 1, "permissions": ["read", "inputs", "broadcast", "audio"],
  "project": "Evento de domingo", "host": "MacBook da mídia", "httpPort": 4601, "wsPort": 4600}
 ```
 
@@ -201,12 +201,12 @@ A primeira mensagem tem que ser um `hello` com um token válido (o principal ou 
 - `project`, `host`, `httpPort` e `wsPort` só vêm para tokens com a permissão `read` (a mesma
   regra do `state` e dos eventos); sem ela, o `hello` termina em `permissions`.
 - `project`: nome do preset aberto (`""` se nenhum). Muda com o evento [`project`](#4-eventos).
-- `host`: nome do computador, o mesmo do [anúncio na rede](#achar-o-airo-na-rede-mdns) e do QR.
+- `host`: nome do computador, o mesmo do [anúncio na rede](#achar-o-fourclip-na-rede-mdns) e do QR.
 - `httpPort`: porta da API HTTP, ou `null` com ela desligada (ou com a porta ocupada).
 - `wsPort`: porta do WebSocket (`null` só no `state` pelo HTTP com o WebSocket desligado).
 
 Sem `hello` a tempo, `hello` sem token, token errado ou qualquer outra mensagem antes do `hello`
-(exceto `pair`): o Airo fecha a conexão com o código **4001** e o motivo.
+(exceto `pair`): o 4clip fecha a conexão com o código **4001** e o motivo.
 
 ### 2. Executar uma função
 
@@ -310,13 +310,13 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   `video`, `image`, `list`, `slides`, `title`, `browser`, `plugin`.
 - `signal`: só nos inputs que recebem pela rede, `stream` e `network` (NDI), o sinal medido
   agora: `connecting` (ainda não chegou nada; no SRT listener, esperando quem envia; no NDI, a
-  fonte ainda não respondeu), `live` (recebendo) ou `lost` (chegava e parou; o Airo tenta
+  fonte ainda não respondeu), `live` (recebendo) ou `lost` (chegava e parou; o 4clip tenta
   reconectar se o input pede) ou `failed` (não tem como receber; o motivo vem em `reason`).
   Ao mudar, sai o evento `inputs`.
 - `reason`: só com `signal` `failed`, e hoje só nos inputs `stream` (motivos de porta). `port_in_use`: a porta em que o input espera o sinal (SRT
   listener, `udp://@`, `rist://@`) está em uso por outro programa. `address_missing`: o SRT
   listener escuta numa interface só ("Escutar em") e esse endereço não está em nenhuma rede deste
-  computador. Nos dois, o Airo confere de novo a cada 2 s e, quando der para escutar, volta
+  computador. Nos dois, o 4clip confere de novo a cada 2 s e, quando der para escutar, volta
   sozinho a `connecting`. Motivos novos podem
   aparecer: trate um `reason` desconhecido como falha genérica.
 - `url`: só nos inputs `browser` (Navegador), o endereço da página como o operador digitou
@@ -361,7 +361,7 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   Placar; `input` é o Placar no ar (program, overlays, preview), senão o primeiro da grade.
   `sport`: `football`, `futsal`, `volleyball`, `basketball` ou `other`. `period.index` conta a
   partir de 0 na lista do esporte (intervalos, prorrogação e pênaltis inclusos); `kind`:
-  `regular`, `break`, `extra`, `shootout` ou `end`; `label` e `short` no idioma do Airo. **O
+  `regular`, `break`, `extra`, `shootout` ou `end`; `label` e `short` no idioma do 4clip. **O
   relógio não é enviado a cada segundo:** `clock.ms` vale no instante `clock.at` (hora do sistema,
   em ms desde 1970); com `running`, some o tempo passado desde `at` (`direction` `down`: subtraia,
   parando em 0). `clock.visible` é falso nos períodos sem relógio (vôlei, intervalo, pênaltis,
@@ -370,7 +370,7 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
 
 ### 4. Eventos
 
-Depois do `hello`, o Airo empurra eventos sempre que algo muda de fato (só para tokens com a
+Depois do `hello`, o 4clip empurra eventos sempre que algo muda de fato (só para tokens com a
 permissão `read`):
 
 ```json
@@ -422,7 +422,7 @@ sem o número).
 O plugin **Placar** publica `scoreboard.changed` quando mudam os pontos, o período ou os times, ao
 zerar e ao desfazer (`change`: `points`, `period`, `teams`, `reset` ou `undo`); nunca pelo relógio,
 ao iniciar ou pausar, nem ao abrir o preset. `home`/`away` são as siglas e `period` o nome do
-período no idioma do Airo.
+período no idioma do 4clip.
 
 ```json
 {"type": "event", "event": "scoreboard.changed", "data": {"home": "SED", "away": "VNV", "homePoints": 2, "awayPoints": 1, "period": "2º tempo", "change": "points"}}
@@ -455,10 +455,10 @@ período no idioma do Airo.
   outra. Mande o `hello` logo ao conectar.
 - Antes do `hello`, mensagens de até **4 KB**; depois, até **64 KB**. Maiores fecham a conexão
   com o código 1009, já pelo cabeçalho do frame.
-- O Airo manda um ping do WebSocket a cada 15 s. Quem não responder até o ping seguinte é
+- O 4clip manda um ping do WebSocket a cada 15 s. Quem não responder até o ping seguinte é
   desconectado (bibliotecas WebSocket respondem sozinhas). Assim um aparelho que saiu da rede
   sem fechar não fica na lista.
-- Depois que o Airo fecha a conexão (Desconectar, token trocado, servidor desligado), nada mais
+- Depois que o 4clip fecha a conexão (Desconectar, token trocado, servidor desligado), nada mais
   que chegar por ela é executado, e ela para de receber eventos na hora.
 - Sem TLS (`ws://`): use só na rede local da igreja.
 
@@ -547,7 +547,7 @@ Só `GET`, com a permissão **Leitura** (`read`).
 | Status | Corpo | Quando |
 |---|---|---|
 | 200 | JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-store`), qualidade 70 | há um quadro recente |
-| 503 + `Retry-After: 1` | `{"ok": false, "error": "Ainda sem imagem deste alvo; tente de novo em instantes."}` | primeiro pedido desse alvo: o Airo passou a gerar a imagem; tente de novo em 1 s |
+| 503 + `Retry-After: 1` | `{"ok": false, "error": "Ainda sem imagem deste alvo; tente de novo em instantes."}` | primeiro pedido desse alvo: o 4clip passou a gerar a imagem; tente de novo em 1 s |
 | 503 + `Retry-After: 30` | `{"ok": false, "code": "not_available", "error": "Este motor de vídeo não gera imagens."}` | motor simulado (sem libobs) |
 | 400 | `{"ok": false, "error": "Alvo desconhecido: …"}` | `target` diferente de program/preview, sem `target` nem `input`, `w` que não é número positivo |
 | 404 | `{"ok": false, "error": "Input não encontrado: id:99"}` | o input não existe |
@@ -556,18 +556,18 @@ Só `GET`, com a permissão **Leitura** (`read`).
 
 **Feito para ser pedido várias vezes por segundo, sem pesar no vídeo:**
 
-- A imagem vem das miniaturas que o Airo já desenha para a grade (320×180 no motor libobs, 10
+- A imagem vem das miniaturas que o 4clip já desenha para a grade (320×180 no motor libobs, 10
   por segundo), não de uma captura nova a cada pedido. Larguras acima de 320 são ampliadas
   dessa miniatura.
-- O Airo guarda a imagem mais recente de cada alvo e responde dela na hora. O JPEG de cada
+- O 4clip guarda a imagem mais recente de cada alvo e responde dela na hora. O JPEG de cada
   degrau de largura é feito uma vez por quadro novo (por isso os degraus: larguras quaisquer
   não forçam uma codificação nova a cada pedido).
 - Program e preview ficam sendo desenhados enquanto alguém pede (a tela já os desenha). Um
   **input** só é desenhado quando a imagem guardada dele tem mais de **1 s**: o pedido recebe a
-  guardada na hora e o Airo desenha uma nova para o próximo pedido. Assim, miniaturas pedidas a
+  guardada na hora e o 4clip desenha uma nova para o próximo pedido. Assim, miniaturas pedidas a
   cada 2 s custam um desenho a cada 2 s, não 10 por segundo. A imagem de um input pode ter até o
   intervalo entre dois pedidos de atraso.
-- Só os alvos pedidos nos **últimos 5 s** são desenhados. Quando ninguém mais pede, o Airo para
+- Só os alvos pedidos nos **últimos 5 s** são desenhados. Quando ninguém mais pede, o 4clip para
   de desenhá-los (se a tela do operador também não mostra aquele input) e esquece a imagem: um
   pedido depois disso recebe 503 de novo, nunca uma imagem velha.
 - Ritmo pensado para o app: program e preview 2 a 5 vezes por segundo, miniaturas da grade a
@@ -701,7 +701,7 @@ pelo número (`015` é 15). Ordem: número igual ao pedido, título que começa 
 contém o texto, número que começa com os dígitos (`12` acha também o 120); empate fica na ordem
 do repertório (hinário, número). `hymnal` filtra como no `HymnOpen`. `limit` acima de 50 vale 50;
 `limit` que não é um número inteiro ≥ 1 falha (`O parâmetro limit tem que ser um número inteiro a
-partir de 1.`). Sem `query`, falha (`Esta função precisa do parâmetro query.`). O Airo guarda em
+partir de 1.`). Sem `query`, falha (`Esta função precisa do parâmetro query.`). O 4clip guarda em
 memória o índice dos títulos e só relê o disco quando o cache do Meu Hinário muda, então dá para
 buscar a cada tecla. A resposta traz `results`
 (lista vazia quando nada casa), ao lado de `ok`: no WebSocket, dentro do `result`; no HTTP, no
@@ -729,7 +729,7 @@ curl -H "Authorization: Bearer stk_..." "http://192.168.0.10:4601/api/v1/functio
 
 **Posições da fila** (`index`, `from`, `to`): número inteiro a partir de 0, na ordem do
 `state.hymnal.queue`. Sem `input` (ou com `input` vazio, ou com o mesmo input de
-`state.hymnal.input`), a função age na fila do `state.hymnal` e o Airo confere a posição antes,
+`state.hymnal.input`), a função age na fila do `state.hymnal` e o 4clip confere a posição antes,
 com o motivo no erro:
 
 | Caso | `error` |
@@ -739,7 +739,7 @@ com o motivo no erro:
 
 O hino aberto (`current: true`) não sai da fila: essa regra é do plugin, que recusa o pedido com
 `Não foi possível tirar da fila a posição 0: ela não existe ou é o hino aberto.` Com `input` de
-outra apresentação, o Airo só confere o formato, e o plugin recusa a posição que não existe com a
+outra apresentação, o 4clip só confere o formato, e o plugin recusa a posição que não existe com a
 mesma mensagem, ou, no `HymnQueueMove`, com `Não foi possível mover o hino da posição 2 para a 9:
 uma das duas não existe na fila.` Depois de tirar ou mover,
 o `state.hymnal.queue` muda e sai o evento `hymnal`.
@@ -810,7 +810,7 @@ parte seguinte de um versículo dividido; param no fim da passagem), `.first`, `
 primeira baixada), `.queueRemove` (`index`, na ordem do `state.bible.queue`; a leitura atual não
 sai), `.queueMove` (`from`, `to`) e `.verse` (`value`, o número do versículo dentro da passagem).
 Referência que não se entende, faixa entre capítulos ou versão não baixada: falha. Versão
-baixada mas ainda não carregada na memória (logo depois de abrir o Airo): a primeira chamada
+baixada mas ainda não carregada na memória (logo depois de abrir o 4clip): a primeira chamada
 falha e começa a carga; repita em seguida.
 `.openWindow` existe para atalhos e gatilhos, mas não pela API. A busca por palavra não está na
 API.
@@ -839,7 +839,7 @@ GET /api/v1/function?name=PluginAction&action=placar.setClock&value=32:10
 
 `StartMultiCorder` e `StopMultiCorder` têm os nomes das funções do vMix. O vMix não tem um
 "salvar replay" de um passo só (lá se marca entrada e saída e se exporta), então `SaveReplay` é
-do Airo.
+do 4clip.
 
 Durante uma transição automática, funções de transição e de troca de preview/program falham com
 "Aguarde: uma transição está em andamento." Tente de novo depois.
@@ -850,23 +850,23 @@ Um input com transição própria ("Transição ao entrar") usa ela em `QuickPla
 um Fade); `Transition`, `TransitionN` e `StingerN` sempre usam o botão pedido. O nome de um botão segue o
 tipo: se o botão "Merge" virar Stinger, `Transition&transition=Merge` passa a falhar. Um Stinger
 sem vídeo, ou com o vídeo apagado do disco, roda como Fade com a mesma duração (no segundo caso,
-o Airo mostra um aviso ao operador).
+o 4clip mostra um aviso ao operador).
 
-## Abrir o Airo por link
+## Abrir o 4clip por link
 
-Um link `airo://open?preset=<nome do preset>` abre o Airo pelo navegador ou por outro programa,
+Um link `fourclip://open?preset=<nome do preset>` abre o 4clip pelo navegador ou por outro programa,
 sem token e sem a API ligada. É o botão "Entrar ao vivo" de um painel web:
 
 ```html
-<a href="airo://open?preset=Culto%20de%20domingo">Entrar ao vivo</a>
+<a href="fourclip://open?preset=Culto%20de%20domingo">Entrar ao vivo</a>
 ```
 
 | Situação | O que acontece |
 |---|---|
-| Airo fechado | Abre e carrega o preset com esse nome. |
-| Airo aberto, outro preset | A janela vem para frente e o preset é trocado, como na tela de presets. |
-| Airo aberto, o mesmo preset | Só traz a janela para frente (nada é recarregado). |
-| Nome desconhecido, vazio, malformado ou sem `preset` | Abre ou traz o Airo para frente e mostra a tela de presets. |
+| 4clip fechado | Abre e carrega o preset com esse nome. |
+| 4clip aberto, outro preset | A janela vem para frente e o preset é trocado, como na tela de presets. |
+| 4clip aberto, o mesmo preset | Só traz a janela para frente (nada é recarregado). |
+| Nome desconhecido, vazio, malformado ou sem `preset` | Abre ou traz o 4clip para frente e mostra a tela de presets. |
 | Transmissão, gravação ou saída externa ligada | A janela vem para frente, o preset **não** é trocado e um aviso explica. |
 
 - O nome é o que aparece na tela de presets, procurado entre os **presets recentes** deste
@@ -875,29 +875,29 @@ sem token e sem a API ligada. É o botão "Entrar ao vivo" de um painel web:
 - Escreva o nome com codificação de URL (`%20` ou `+` para espaço; `%2B` para um `+`). Nomes com
   mais de 120 caracteres ou com caracteres de controle são tratados como ausentes.
 - O link só abre e escolhe o preset. Para transmitir, conecte na API e chame `StartStreaming`.
-- O navegador pede confirmação antes de abrir o Airo (na primeira vez ou sempre, conforme o
+- O navegador pede confirmação antes de abrir o 4clip (na primeira vez ou sempre, conforme o
   navegador).
 
-Como o sistema fica sabendo do esquema `airo://`:
+Como o sistema fica sabendo do esquema `fourclip://`:
 
 | Sistema | Registro |
 |---|---|
-| macOS | Vem no aplicativo (`CFBundleURLTypes`). Vale depois de abrir o Airo uma vez. |
-| Windows | O Airo registra para o usuário atual cada vez que inicia (`HKEY_CURRENT_USER\Software\Classes\airo`), sem pedir administrador. Vale o último Airo aberto. |
-| Linux | O atalho instalado (`io.airo.studio.desktop`) declara `x-scheme-handler/airo`. Se o Airo não foi instalado por pacote, rode `xdg-mime default io.airo.studio.desktop x-scheme-handler/airo`. |
+| macOS | Vem no aplicativo (`CFBundleURLTypes`). Vale depois de abrir o 4clip uma vez. |
+| Windows | O 4clip registra para o usuário atual cada vez que inicia (`HKEY_CURRENT_USER\Software\Classes\fourclip`), sem pedir administrador. Vale o último 4clip aberto. |
+| Linux | O atalho instalado (`io.fourclip.studio.desktop`) declara `x-scheme-handler/fourclip`. Se o 4clip não foi instalado por pacote, rode `xdg-mime default io.fourclip.studio.desktop x-scheme-handler/fourclip`. |
 
-No Windows e no Linux o sistema inicia outro Airo com o link; esse segundo processo entrega o
-link ao Airo que já está aberto e fecha em seguida, sem abrir outra janela. No Windows, o sistema
-pode piscar o Airo na barra de tarefas em vez de trazer a janela para frente.
+No Windows e no Linux o sistema inicia outro 4clip com o link; esse segundo processo entrega o
+link ao 4clip que já está aberto e fecha em seguida, sem abrir outra janela. No Windows, o sistema
+pode piscar o 4clip na barra de tarefas em vez de trazer a janela para frente.
 
 ## Webhooks
 
-O caminho inverso (o Airo chamando o seu sistema quando algo acontece, com corpo JSON assinado
+O caminho inverso (o 4clip chamando o seu sistema quando algo acontece, com corpo JSON assinado
 por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
 
 ## Ainda não disponível
 
-- Abrir pelo link um preset que não está nos recentes, e outros comandos (`airo://plugin/<id>`).
+- Abrir pelo link um preset que não está nos recentes, e outros comandos (`fourclip://plugin/<id>`).
 
 - Buscar hino na internet pela API (hoje: `HymnSearch` no que já está no computador).
 - Anúncio mDNS no Windows e no Linux conferido em máquina de verdade (escrito, ainda não
@@ -907,7 +907,7 @@ por HMAC-SHA256) está em [WEBHOOKS.md](WEBHOOKS.md).
 ## obs-websocket v5
 
 Apps e plugins feitos para o OBS (Touch Portal, plugins de Stream Deck, Streamer.bot, Bitfocus
-Companion no módulo do OBS, bots) controlam o Airo sem mudar nada: o Airo fala o protocolo
+Companion no módulo do OBS, bots) controlam o 4clip sem mudar nada: o 4clip fala o protocolo
 [obs-websocket 5](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md)
 (JSON, `rpcVersion` 1, sem TLS: rede local).
 
@@ -916,35 +916,35 @@ Companion no módulo do OBS, bots) controlam o Airo sem mudar nada: o Airo fala 
 1. Em **Configurações › API e WebSocket**, ligue **Aceitar clientes do protocolo obs-websocket v5**.
 2. No app, configure o servidor do OBS com o **endereço** do cartão (`ws://IP-do-computador:4455`;
    a porta pode ser trocada, de 1024 a 65535, desde que não seja a do WebSocket nem a do HTTP).
-3. Como **senha**, use o token principal ou um [token extra](#permissões-por-token). O Airo sempre
+3. Como **senha**, use o token principal ou um [token extra](#permissões-por-token). O 4clip sempre
    exige senha. Quem entra com um token tem as permissões dele, lidas a cada pedido.
 
 O cliente aparece em **Conectados agora** com o selo `obs-websocket` (o protocolo não manda o nome
 do app). Revogar o token, gerar outro token principal ou **Desconectar** derruba a conexão com o
 código 4011 (`SessionInvalidated`).
 
-### Como o Airo aparece para o app
+### Como o 4clip aparece para o app
 
-| No OBS | No Airo |
+| No OBS | No 4clip |
 |---|---|
 | Cena | Input da grade. O nome é o do input; do segundo nome repetido em diante, ganha ` (N)` com o número do input na grade (se outro input já tem esse nome, N sobe até achar um livre: os nomes nunca se repetem). O `sceneUuid` é fixo por input (não muda ao renomear). |
 | Cena do program / preview | O que está no ar / no preview. Sem nada, `sceneName` e `sceneUuid` vêm como texto vazio (`""`), não `null`: na especificação são String. O modo estúdio está sempre ligado. |
 | Ordem das cenas | Como no OBS, a lista vem de trás para frente: o último item é o primeiro input da grade. |
-| Entrada de áudio | Canal do mixer (`inputKind` `airo_audio_channel`). O `inputUuid` vem da posição do canal: reordenar os canais muda o uuid. |
-| Transição | Um dos 4 botões de transição, com o mesmo nome (`Fade`, `Stinger 2`...). O `transitionUuid` vem do nome: acompanha o botão se ele mudar de lugar e muda se ele mudar de tipo. `transitionKind`: `cut_transition`, `fade_transition`, `airo_merge_transition` (o Merge não existe no OBS), `wipe_transition`, `obs_stinger_transition`. |
+| Entrada de áudio | Canal do mixer (`inputKind` `fourclip_audio_channel`). O `inputUuid` vem da posição do canal: reordenar os canais muda o uuid. |
+| Transição | Um dos 4 botões de transição, com o mesmo nome (`Fade`, `Stinger 2`...). O `transitionUuid` vem do nome: acompanha o botão se ele mudar de lugar e muda se ele mudar de tipo. `transitionKind`: `cut_transition`, `fade_transition`, `fourclip_merge_transition` (o Merge não existe no OBS), `wipe_transition`, `obs_stinger_transition`. |
 | Transição atual | O botão 1: a que o Quick Play e o `TriggerStudioModeTransition` usam (um input com transição própria usa a dele). |
-| Transmissão / gravação | As saídas do Airo (as mesmas de **Transmitir** e **Gravar**). |
+| Transmissão / gravação | As saídas do 4clip (as mesmas de **Transmitir** e **Gravar**). |
 
 ### Pedidos suportados
 
 `requestType` diferencia maiúsculas, como no OBS. Pedido que não está aqui responde **204**
-(`UnknownRequestType`); o Airo nunca inventa uma resposta. A lista também sai em
+(`UnknownRequestType`); o 4clip nunca inventa uma resposta. A lista também sai em
 `GetVersion.availableRequests`.
 
-| Pedido | Permissão | O que faz no Airo |
+| Pedido | Permissão | O que faz no 4clip |
 |---|---|---|
 | `GetVersion` | Leitura | Versões e pedidos disponíveis (abaixo). |
-| `GetStats` | Leitura | Mensagens da sessão; com as medidas do Airo, também `cpuUsage`, `activeFps` e `averageFrameRenderTime`. Campos que o Airo não mede ficam de fora. |
+| `GetStats` | Leitura | Mensagens da sessão; com as medidas do 4clip, também `cpuUsage`, `activeFps` e `averageFrameRenderTime`. Campos que o 4clip não mede ficam de fora. |
 | `GetStudioModeEnabled` | Leitura | Sempre `true`. |
 | `Sleep` | Leitura | Só dentro de um lote `SerialRealtime` (fora dele: 206). |
 | `GetSceneList` | Leitura | Inputs, program e preview. |
@@ -952,33 +952,33 @@ código 4011 (`SessionInvalidated`).
 | `SetCurrentProgramScene` | Inputs | Corta direto para o input (`CutDirect`). |
 | `SetCurrentPreviewScene` | Inputs | Põe o input no preview (`PreviewInput`). |
 | `TriggerStudioModeTransition` | Inputs | Transição do preview para o program (`QuickPlay`). |
-| `GetTransitionKindList` | Leitura | Os `transitionKind` que o Airo tem. |
+| `GetTransitionKindList` | Leitura | Os `transitionKind` que o 4clip tem. |
 | `GetSceneTransitionList` | Leitura | Os 4 botões e a transição atual (`currentSceneTransitionName`/`Uuid`/`Kind`). |
-| `GetCurrentSceneTransition` | Leitura | O botão 1. `transitionDuration` é `null` quando fixa (Cut; Stinger, cuja duração vem do vídeo). `transitionSettings` no formato do preset do Airo (`wipeDirection` no Wipe; `video`, `cutPointUnit`, `cutPoint` e `audio` no Stinger) ou `null`. |
+| `GetCurrentSceneTransition` | Leitura | O botão 1. `transitionDuration` é `null` quando fixa (Cut; Stinger, cuja duração vem do vídeo). `transitionSettings` no formato do preset do 4clip (`wipeDirection` no Wipe; `video`, `cutPointUnit`, `cutPoint` e `audio` no Stinger) ou `null`. |
 | `SetCurrentSceneTransition` | Inputs | Por `transitionName` (ou `transitionUuid`): o botão pedido **troca de lugar** com o botão 1 e passa a ser o do Quick Play; nenhum botão se perde. O preset fica modificado. |
 | `SetCurrentSceneTransitionDuration` | Inputs | Duração do botão 1: `transitionDuration` de 50 a 20000 ms (faixa do OBS; fora: 402), ajustada a 100–10000. Num Cut ou Stinger: **604**. |
 | `StartStream` / `StopStream` / `ToggleStream` | Transmissão | Liga e desliga a transmissão. |
-| `StartRecord` / `StopRecord` / `ToggleRecord` | Transmissão | Liga e desliga a gravação (`StopRecord` traz `outputPath` quando o Airo sabe o arquivo). |
-| `GetStreamStatus` / `GetRecordStatus` | Leitura | `outputActive`, `outputDuration` (ms) e `outputTimecode`; na gravação, `outputPaused: false` (o Airo não pausa). Bytes e reconexão ficam de fora. |
-| `GetInputList` | Leitura | Os canais do mixer. Com `inputKind` diferente de `airo_audio_channel`, lista vazia. |
+| `StartRecord` / `StopRecord` / `ToggleRecord` | Transmissão | Liga e desliga a gravação (`StopRecord` traz `outputPath` quando o 4clip sabe o arquivo). |
+| `GetStreamStatus` / `GetRecordStatus` | Leitura | `outputActive`, `outputDuration` (ms) e `outputTimecode`; na gravação, `outputPaused: false` (o 4clip não pausa). Bytes e reconexão ficam de fora. |
+| `GetInputList` | Leitura | Os canais do mixer. Com `inputKind` diferente de `fourclip_audio_channel`, lista vazia. |
 | `GetInputMute` / `SetInputMute` / `ToggleInputMute` | Leitura / Áudio / Áudio | Mudo do canal. |
 | `GetInputVolume` / `SetInputVolume` | Leitura / Áudio | Volume em `inputVolumeMul` ou `inputVolumeDb` (exatamente um dos dois). |
 
 Cenas por `sceneName` ou `sceneUuid` (com os dois, vale o uuid); entradas por `inputName` ou
 `inputUuid`. Respostas de erro seguem o OBS: campo faltando **300**, tipo errado **401**, texto
 vazio **403**, não existe **600**, saída já ligada **500**, saída já desligada **501**, a ação
-falhou no Airo (transição em andamento, por exemplo) **702** com o motivo em `comment`.
+falhou no 4clip (transição em andamento, por exemplo) **702** com o motivo em `comment`.
 
-- **Sem permissão:** o protocolo não tem um status de "proibido"; o Airo responde **703**
+- **Sem permissão:** o protocolo não tem um status de "proibido"; o 4clip responde **703**
   (`CannotAct`) com `comment` "Este token não tem a permissão …".
 - **Volume:** `inputVolumeMul` de 0 a 20 ou `inputVolumeDb` de −100 a 26, como no OBS (fora disso:
-  402; os dois juntos: 404; nenhum: 300). Dentro da faixa do OBS mas fora da do mixer do Airo, o
+  402; os dois juntos: 404; nenhum: 300). Dentro da faixa do OBS mas fora da do mixer do 4clip, o
   valor é limitado ao mínimo ou ao máximo do canal; `inputVolumeMul` 0 vira o mínimo.
-- **`GetVersion`:** `obsVersion` é o nível de compatibilidade que o Airo imita (`30.2.0`), não um
-  OBS de verdade; `obsWebSocketVersion` `5.5.0`; `airoVersion` é a versão do Airo;
-  `supportedImageFormats` vem vazio (o Airo não manda capturas por aqui; use o
+- **`GetVersion`:** `obsVersion` é o nível de compatibilidade que o 4clip imita (`30.2.0`), não um
+  OBS de verdade; `obsWebSocketVersion` `5.5.0`; `fourclipVersion` é a versão do 4clip;
+  `supportedImageFormats` vem vazio (o 4clip não manda capturas por aqui; use o
   [snapshot JPEG](#snapshot-jpeg) da API HTTP). O nome do preset e do computador não existem
-  no protocolo do OBS: ficam só no `hello`/`state` da API do Airo.
+  no protocolo do OBS: ficam só no `hello`/`state` da API do 4clip.
 
 ### Eventos
 
@@ -998,15 +998,15 @@ a inscrição.
 | `CurrentSceneTransitionChanged` | Transitions (`1 << 4`) | O botão 1 virou outra transição (outro tipo, ou `SetCurrentSceneTransition`). |
 | `CurrentSceneTransitionDurationChanged` | Transitions (`1 << 4`) | A duração do botão 1 mudou (não sai quando ela é fixa). |
 
-Os níveis medidos (`InputVolumeMeters`, de alto volume) não existem no Airo.
+Os níveis medidos (`InputVolumeMeters`, de alto volume) não existem no 4clip.
 
 ### Lotes (`RequestBatch`, op 8)
 
 - `executionType` 0 (`SerialRealtime`, padrão) e 2 (`Parallel`) rodam em série, na ordem (os
-  pedidos do Airo são instantâneos, o resultado é o mesmo); 1 (`SerialFrame`) responde **206** em
+  pedidos do 4clip são instantâneos, o resultado é o mesmo); 1 (`SerialFrame`) responde **206** em
   cada pedido; −1 ou outro valor fecha a conexão com 4005.
 - `haltOnFailure` para no primeiro pedido que falhar.
-- `Sleep` com `sleepMillis` de 0 a 50000, sem travar o Airo e nunca mais curto que o pedido. Se a
+- `Sleep` com `sleepMillis` de 0 a 50000, sem travar o 4clip e nunca mais curto que o pedido. Se a
   conexão cair no meio, o lote para e não responde.
 - Até **64** pedidos por lote; acima disso a conexão fecha com 4005.
 - Até **4** lotes em andamento por conexão (um `Sleep` longo prende o lote); um quinto fecha a

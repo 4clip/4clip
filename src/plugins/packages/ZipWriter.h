@@ -6,10 +6,10 @@
 #include <QList>
 #include <QString>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 // Monta um zip na memória (pacotes de plugin são pequenos). Usado pela ferramenta
-// airo-plugin-pack e pelos testes. Não valida nomes: quem chama decide o que entra; o
+// fourclip-plugin-pack e pelos testes. Não valida nomes: quem chama decide o que entra; o
 // ZipReader é que recusa o que for perigoso.
 class ZipWriter
 {
@@ -46,4 +46,4 @@ private:
     QList<Item> m_items;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

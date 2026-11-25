@@ -2,7 +2,7 @@
 
 #include "ThumbnailView.h"
 
-namespace airo {
+namespace fourclip {
 
 ThumbnailHost::ThumbnailHost(Engine *engine, QObject *parent)
     : QObject(parent)
@@ -83,4 +83,4 @@ void ThumbnailHost::publishKeys()
     m_engine->setThumbnailKeys(keys);
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 TourCameras::TourCameras(Probe probe, QObject *parent)
     : QObject(parent)
@@ -21,4 +21,4 @@ void TourCameras::refresh()
     emit changed();
 }
 
-} // namespace airo
+} // namespace fourclip

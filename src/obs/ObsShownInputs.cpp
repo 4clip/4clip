@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -52,4 +52,4 @@ std::vector<OBSSource> ObsShownInputs::wanted(const Views &views, const ObsInput
     return sources;
 }
 
-} // namespace airo
+} // namespace fourclip

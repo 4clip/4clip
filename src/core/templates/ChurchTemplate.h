@@ -2,7 +2,7 @@
 
 #include "ProjectTemplates.h"
 
-namespace airo {
+namespace fourclip {
 
 // Modelo "Culto": câmeras do púlpito, geral e louvor, títulos, letras, versículo, avisos e roteiro
 // do evento. As letras e o versículo saem como lower thirds (os substitutos) e viram os inputs do
@@ -14,4 +14,4 @@ Project create();
 QList<TemplatePluginSlot> pluginSlots();
 
 } // namespace ChurchTemplate
-} // namespace airo
+} // namespace fourclip

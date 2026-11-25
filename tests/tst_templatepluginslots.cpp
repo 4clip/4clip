@@ -6,7 +6,7 @@
 #include <QStringList>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Vagas de plugin dos modelos de preset (hoje as do Culto): o substituto do core vira o input do
 // plugin só com o plugin ativo, mantendo id, nome, abas e a posição na grade.
@@ -18,7 +18,7 @@ private:
     static inline const QString Church = QStringLiteral("church");
     static inline const QString MeuHinario = QStringLiteral("br.com.meuhinario");
     static inline const QString Biblia = QStringLiteral("br.com.meuhinario.biblia");
-    static inline const QString Placar = QStringLiteral("io.airo.placar"); // só como "outro plugin"
+    static inline const QString Placar = QStringLiteral("io.fourclip.placar"); // só como "outro plugin"
     static inline const QString HymnalType = QStringLiteral("hymnal");
     static inline const QString BibleType = QStringLiteral("bible");
     static constexpr InputId LyricsInput = 9;

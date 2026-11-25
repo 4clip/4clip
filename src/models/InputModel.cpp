@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -308,4 +308,4 @@ bool InputModel::setSetting(InputId id, const QString &key, const QVariant &valu
     return true;
 }
 
-} // namespace airo
+} // namespace fourclip

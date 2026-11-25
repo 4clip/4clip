@@ -1,7 +1,7 @@
 #pragma once
 
 // Apoio aos testes dos plugins instalados (tst_externalplugins, tst_pluginstore): monta pacotes
-// .airoplugin com o executável real do plugin de exemplo e liga registro + controlador numa
+// .4clipplugin com o executável real do plugin de exemplo e liga registro + controlador numa
 // pasta temporária, com uma chave de teste confiável na configuração.
 
 #include "ExternalPluginsController.h"
@@ -28,23 +28,23 @@
 
 namespace plugintest {
 
-using namespace airo;
+using namespace fourclip;
 using pkgtest::TestKey;
 
-inline const QString ExemploId = QStringLiteral("io.airo.exemplo");
+inline const QString ExemploId = QStringLiteral("io.fourclip.exemplo");
 inline const QString ExemploType = QStringLiteral("contador");
-inline const QString CountAction = QStringLiteral("io.airo.exemplo.contar");
+inline const QString CountAction = QStringLiteral("io.fourclip.exemplo.contar");
 inline constexpr int WaitMs = 15000;
 
 // O plugin.json do exemplo (plugins/exemplo-externo) na versão pedida, só com esta plataforma.
 inline QJsonObject exemploManifest(const QString &version)
 {
-    QJsonObject manifest = QJsonDocument::fromJson(pkgtest::readFile(QStringLiteral(AIRO_EXEMPLO_MANIFEST))).object();
+    QJsonObject manifest = QJsonDocument::fromJson(pkgtest::readFile(QStringLiteral(FOURCLIP_EXEMPLO_MANIFEST))).object();
     const QString platform = plugin::packages::PluginPlatform::current();
     manifest.insert(QStringLiteral("version"), version);
     manifest.insert(QStringLiteral("platforms"),
                     QJsonObject{{platform, QStringLiteral("bin/%1/%2")
-                                                .arg(platform, pkgtest::executableName(QStringLiteral("airo-plugin-exemplo")))}});
+                                                .arg(platform, pkgtest::executableName(QStringLiteral("fourclip-plugin-exemplo")))}});
     return manifest;
 }
 
@@ -61,9 +61,9 @@ inline QByteArray exemploPackage(const QString &version, const std::optional<Tes
     plugin::packages::PackageBuilder builder;
     builder.addFile(QStringLiteral("plugin.json"), pkgtest::toJson(manifest));
     const QString executable = manifest.value(QStringLiteral("platforms")).toObject().constBegin().value().toString();
-    builder.addFile(executable, pkgtest::readFile(QStringLiteral(AIRO_EXEMPLO_EXE)));
-    // O QML do pacote (página de configuração e aba), como o build monta o exemplo-externo.airoplugin.
-    const QDir qml(QFileInfo(QStringLiteral(AIRO_EXEMPLO_MANIFEST)).absoluteDir().filePath(QStringLiteral("qml")));
+    builder.addFile(executable, pkgtest::readFile(QStringLiteral(FOURCLIP_EXEMPLO_EXE)));
+    // O QML do pacote (página de configuração e aba), como o build monta o exemplo-externo.fourclipplugin.
+    const QDir qml(QFileInfo(QStringLiteral(FOURCLIP_EXEMPLO_MANIFEST)).absoluteDir().filePath(QStringLiteral("qml")));
     for (const QString &name : qml.entryList({QStringLiteral("*.qml")}, QDir::Files, QDir::Name))
         builder.addFile(QStringLiteral("qml/%1").arg(name), pkgtest::readFile(qml.filePath(name)));
     if (key)
@@ -82,7 +82,7 @@ inline Input exemploInput(InputId id)
 }
 
 // Registro e controlador dos instalados sobre uma pasta temporária. Recriar (rebuild) simula
-// abrir o Airo de novo com os mesmos plugins instalados e a mesma configuração.
+// abrir o 4clip de novo com os mesmos plugins instalados e a mesma configuração.
 class Fixture
 {
 public:
@@ -98,7 +98,7 @@ public:
 
     Fixture()
     {
-        settings = std::make_unique<QSettings>(dir.filePath(QStringLiteral("airo.ini")), QSettings::IniFormat);
+        settings = std::make_unique<QSettings>(dir.filePath(QStringLiteral("fourclip.ini")), QSettings::IniFormat);
         settings->setValue(TrustedPluginKeys::SettingsKey,
                            QStringList{TrustedPluginKeys::entry(key.id, key.publicBase64())});
         inputs.setInputs({exemploInput(1)});

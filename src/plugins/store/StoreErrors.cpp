@@ -3,7 +3,7 @@
 #include <QCoreApplication>
 #include <QNetworkReply>
 
-namespace airo::store::errors {
+namespace fourclip::store::errors {
 
 namespace {
 
@@ -75,4 +75,4 @@ QString fromReply(const QNetworkReply &reply)
     return {};
 }
 
-} // namespace airo::store::errors
+} // namespace fourclip::store::errors

@@ -6,7 +6,7 @@
 #include "RundownCues.h"
 #include "SwitcherController.h"
 
-namespace airo {
+namespace fourclip {
 
 RundownPlayback::RundownPlayback(const Rundown &rundown, const InputModel *inputs, SwitcherController *switcher,
                                  QObject *parent)
@@ -174,4 +174,4 @@ void RundownPlayback::setMarks(RundownItemId onAir, RundownItemId preview)
     emit changed();
 }
 
-} // namespace airo
+} // namespace fourclip

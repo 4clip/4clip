@@ -6,7 +6,7 @@
 #include <array>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -100,7 +100,7 @@ std::optional<WebhookDelivery> WebhookDelivery::fromJson(const QJsonObject &json
     delivery.deliveryId = json.value(QStringLiteral("delivery")).toString();
     delivery.event = json.value(QStringLiteral("event")).toString();
     delivery.kind = valueOf(KindNames, json.value(QStringLiteral("kind")).toString(), Kind::Event);
-    // Uma entrega que estava na fila quando o Airo fechou não volta a ser enviada.
+    // Uma entrega que estava na fila quando o 4clip fechou não volta a ser enviada.
     delivery.state = valueOf(StateNames, json.value(QStringLiteral("state")).toString(), State::Failed);
     if (!delivery.isFinal())
         delivery.state = State::Dropped;
@@ -130,4 +130,4 @@ QString WebhookDelivery::stateName(State state)
     return nameOf(StateNames, state);
 }
 
-} // namespace airo
+} // namespace fourclip

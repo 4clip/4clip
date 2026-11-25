@@ -6,7 +6,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class LicenseKeys;
 
@@ -32,4 +32,4 @@ struct LicenseDocument
     static std::optional<LicenseDocument> verify(const QByteArray &token, const LicenseKeys &keys);
 };
 
-} // namespace airo
+} // namespace fourclip

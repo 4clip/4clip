@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // Uma mensagem recebida de um cliente: {op, d}.
 struct ObsWsMessage
@@ -43,7 +43,7 @@ class ObsWsMessages
     Q_DECLARE_TR_FUNCTIONS(ObsWsMessages)
 
 public:
-    // op 0, com o desafio de autenticação (o Airo sempre exige senha).
+    // op 0, com o desafio de autenticação (o 4clip sempre exige senha).
     static QJsonObject hello(const QString &challenge, const QString &salt);
     // op 2
     static QJsonObject identified();
@@ -59,7 +59,7 @@ public:
     // Texto que não é JSON → 4002; sem op ou d → 4003; tipo errado → 4004; op que um cliente não
     // manda → 4006.
     static ObsWsParsed parse(const QString &text);
-    // rpcVersion obrigatório (≠ 1 → 4010); authentication obrigatório (o Airo sempre exige
+    // rpcVersion obrigatório (≠ 1 → 4010); authentication obrigatório (o 4clip sempre exige
     // senha: ausente → 4009); eventSubscriptions opcional. Tipo errado → 4004.
     static ObsWsIdentify identify(const QJsonObject &data);
     static ObsWsIdentify reidentify(const QJsonObject &data);
@@ -74,4 +74,4 @@ private:
     static bool isInteger(const QJsonValue &value);
 };
 
-} // namespace airo
+} // namespace fourclip

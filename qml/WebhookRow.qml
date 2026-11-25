@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 import "WebhookFormat.js" as WebhookFormat
 
 // Linha da lista de webhooks: nome, método, URL e eventos; última entrega (código, duração,

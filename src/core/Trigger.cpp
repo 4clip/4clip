@@ -6,7 +6,7 @@
 #include <optional>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -90,4 +90,4 @@ QList<Trigger> Trigger::fromList(const QVariantList &list)
     return triggers;
 }
 
-} // namespace airo
+} // namespace fourclip

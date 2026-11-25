@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 QrCodeView::QrCodeView(QQuickItem *parent)
     : QQuickPaintedItem(parent)
@@ -55,4 +55,4 @@ QImage QrCodeView::render(const QrCode &code, int modulePixels)
     return image;
 }
 
-} // namespace airo
+} // namespace fourclip

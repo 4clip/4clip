@@ -9,7 +9,7 @@
 #include <QJsonObject>
 #include <QSaveFile>
 
-namespace airo {
+namespace fourclip {
 
 FileLicenseStorage::FileLicenseStorage(QString path) : m_path(std::move(path)) {}
 
@@ -42,4 +42,4 @@ void FileLicenseStorage::clear()
     QFile::remove(m_path);
 }
 
-} // namespace airo
+} // namespace fourclip

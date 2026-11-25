@@ -17,22 +17,22 @@ QString text(const char *source)
 
 } // namespace
 
-airo::plugin::Manifest ExemploPlugin::manifest() const
+fourclip::plugin::Manifest ExemploPlugin::manifest() const
 {
-    airo::plugin::Manifest manifest;
+    fourclip::plugin::Manifest manifest;
     manifest.id = PluginId;
     manifest.name = QStringLiteral("Exemplo externo");
     manifest.version = QStringLiteral("1.0.0");
-    manifest.vendor = QStringLiteral("Airo");
+    manifest.vendor = QStringLiteral("4clip");
     manifest.description = text("Contador de exemplo em processo separado.");
     return manifest;
 }
 
-void ExemploPlugin::activate(airo::plugin::PluginHost &host)
+void ExemploPlugin::activate(fourclip::plugin::PluginHost &host)
 {
     m_host = &host;
     m_paged.clear();
-    // "Zerar" na página de configuração (réplica no Airo) chega aqui como chamada a reset().
+    // "Zerar" na página de configuração (réplica no 4clip) chega aqui como chamada a reset().
     QObject::connect(&m_counter, &CounterController::countChanged, &m_counter, [this] {
         if (m_counter.count() == 0 && m_host)
             showOnInputs(CounterFrame(m_host->storagePath()).write(0));
@@ -52,7 +52,7 @@ void ExemploPlugin::inputsChanged()
     showPageOnNewInputs();
 }
 
-bool ExemploPlugin::runAction(const QString &actionId, airo::InputId)
+bool ExemploPlugin::runAction(const QString &actionId, fourclip::InputId)
 {
     if (actionId == CountAction)
         return count();
@@ -66,7 +66,7 @@ void ExemploPlugin::registerAll()
 {
     m_host->registerController(&m_counter);
     m_host->registerSettingsPage(QUrl(SettingsQml));
-    airo::plugin::InputType type;
+    fourclip::plugin::InputType type;
     type.typeId = CounterType;
     type.name = text("Contador de exemplo");
     type.category = QStringLiteral("Plugins");
@@ -79,10 +79,10 @@ void ExemploPlugin::registerAll()
     m_host->registerAction({CrashAction, text("Exemplo › Simular queda"), QStringLiteral("stop")});
 }
 
-// Só com o motor que desenha páginas e a porta que o Airo reservou (permissão "localServer").
+// Só com o motor que desenha páginas e a porta que o 4clip reservou (permissão "localServer").
 void ExemploPlugin::openPage()
 {
-    if (m_host->showsWebPages() && m_page.listen(airo::plugin::sdk::localServerPort()))
+    if (m_host->showsWebPages() && m_page.listen(fourclip::plugin::sdk::localServerPort()))
         showPageOnNewInputs();
 }
 
@@ -102,7 +102,7 @@ void ExemploPlugin::showOnInputs(const QString &frame)
 {
     m_page.setCount(m_counter.count());
     const QString status = text("Contagem: %1").arg(m_counter.count());
-    for (const airo::plugin::InputRef &input : m_host->inputs()) {
+    for (const fourclip::plugin::InputRef &input : m_host->inputs()) {
         if (input.typeId != CounterType)
             continue;
         if (!frame.isEmpty())
@@ -115,11 +115,11 @@ void ExemploPlugin::showOnInputs(const QString &frame)
 // A página vai uma vez por input (mandar de novo recarregaria a fonte); o número muda nela mesma.
 void ExemploPlugin::showPageOnNewInputs()
 {
-    airo::plugin::WebPage page; // 1920×1080 transparente: o número fica por cima do que estiver atrás
+    fourclip::plugin::WebPage page; // 1920×1080 transparente: o número fica por cima do que estiver atrás
     page.url = m_page.url();
     if (!m_host || page.url.isEmpty())
         return;
-    for (const airo::plugin::InputRef &input : m_host->inputs()) {
+    for (const fourclip::plugin::InputRef &input : m_host->inputs()) {
         if (input.typeId == CounterType && !m_paged.contains(input.id) && m_host->setInputWebPage(input.id, page))
             m_paged.insert(input.id);
     }

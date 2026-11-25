@@ -7,7 +7,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Grade de inputs: selecionar vários cartões e calcular a reordenação ao arrastar,
 // inclusive numa aba filtrada.

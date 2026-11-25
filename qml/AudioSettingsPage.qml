@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Configurações › Áudio (design/mockup/SettingsAudio): saídas (monitoramento, fones, taxa),
 // padrões do Master, buses auxiliares A–E e roteamento dos canais do mixer. Vale na hora.

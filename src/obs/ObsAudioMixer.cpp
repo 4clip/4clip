@@ -9,7 +9,7 @@
 #include <cmath>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -245,4 +245,4 @@ void ObsAudioMixer::applyAll()
         apply(*strip);
 }
 
-} // namespace airo
+} // namespace fourclip

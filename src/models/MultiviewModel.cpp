@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -113,4 +113,4 @@ void MultiviewModel::setLevels(int row, double leftDb, double rightDb)
     emit dataChanged(index(row), index(row), {LevelLeftRole, LevelRightRole});
 }
 
-} // namespace airo
+} // namespace fourclip

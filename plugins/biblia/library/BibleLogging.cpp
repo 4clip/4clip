@@ -1,5 +1,5 @@
 #include "BibleLogging.h"
 
-namespace airo::biblia {
-Q_LOGGING_CATEGORY(lcBiblia, "airo.plugin.biblia")
-} // namespace airo::biblia
+namespace fourclip::biblia {
+Q_LOGGING_CATEGORY(lcBiblia, "fourclip.plugin.biblia")
+} // namespace fourclip::biblia

@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -221,4 +221,4 @@ void RundownEditor::dropEmptyBlocks()
     m_rundown.blocks.removeIf([&used](const RundownBlock &block) { return !used.contains(block.id); });
 }
 
-} // namespace airo
+} // namespace fourclip

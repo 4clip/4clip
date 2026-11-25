@@ -2,7 +2,7 @@
 
 #include <QCoreApplication>
 
-namespace airo::biblia::ErrorTexts {
+namespace fourclip::biblia::ErrorTexts {
 
 namespace {
 
@@ -20,7 +20,7 @@ QString of(BibleError error)
     case BibleError::None:
         return {};
     case BibleError::Network:
-        return translated(QT_TRANSLATE_NOOP("Biblia", "Sem internet. Tente de novo quando o Airo se conectar."));
+        return translated(QT_TRANSLATE_NOOP("Biblia", "Sem internet. Tente de novo quando o 4clip se conectar."));
     case BibleError::NotFound:
         return translated(QT_TRANSLATE_NOOP("Biblia", "Esta versão não está mais disponível no Meu Hinário."));
     case BibleError::Throttled:
@@ -40,4 +40,4 @@ QString of(BibleError error)
     return {};
 }
 
-} // namespace airo::biblia::ErrorTexts
+} // namespace fourclip::biblia::ErrorTexts

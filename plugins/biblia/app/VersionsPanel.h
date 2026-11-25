@@ -7,11 +7,11 @@
 #include <QTimer>
 #include <QVariantList>
 
-namespace airo::plugin {
+namespace fourclip::plugin {
 class PluginHost;
 }
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class BibleStore;
 class ReadingHub;
@@ -27,7 +27,7 @@ class VersionDownloads;
 class VersionsPanel : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(airo::biblia::VersionListModel *versions READ versions CONSTANT)
+    Q_PROPERTY(fourclip::biblia::VersionListModel *versions READ versions CONSTANT)
     // As baixadas, para o seletor de versão: [{id, name, abbreviation}].
     Q_PROPERTY(QVariantList installed READ installed NOTIFY changed)
     Q_PROPERTY(int installedCount READ installedCount NOTIFY changed)
@@ -81,4 +81,4 @@ private:
     QString m_removeBlocked;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

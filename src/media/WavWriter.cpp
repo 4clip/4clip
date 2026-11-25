@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -165,4 +165,4 @@ quint64 WavWriter::framesThatFit(quint64 frames) const
     return std::min(frames, room);
 }
 
-} // namespace airo
+} // namespace fourclip

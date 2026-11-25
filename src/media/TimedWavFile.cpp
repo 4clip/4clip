@@ -1,6 +1,6 @@
 #include "TimedWavFile.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -72,4 +72,4 @@ bool TimedWavFile::writeHeaderEveryFewDrains()
     return m_writer.updateHeader();
 }
 
-} // namespace airo
+} // namespace fourclip

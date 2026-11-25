@@ -3,9 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
-// "Conectados agora" (mockup ApiWebsocket): aparelhos e programas ligados ao WebSocket do Airo
+// "Conectados agora" (mockup ApiWebsocket): aparelhos e programas ligados ao WebSocket do 4clip
 // ou ao obs-websocket, com o protocolo, IP, o token usado, há quanto tempo e "Desconectar".
 ApiCard {
     id: card
@@ -39,9 +39,9 @@ ApiCard {
         return address === "127.0.0.1" || address === "::1"
     }
 
-    // Nome do protocolo (marca, sem tradução): "obs-websocket" ou a API do próprio Airo.
+    // Nome do protocolo (marca, sem tradução): "obs-websocket" ou a API do próprio 4clip.
     function protocolLabel(protocol) {
-        return protocol === "obs-websocket" ? "obs-websocket" : "Airo"
+        return protocol === "obs-websocket" ? "obs-websocket" : "4clip"
     }
 
     Timer {

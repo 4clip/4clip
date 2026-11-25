@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 class SecretStore;
 
@@ -36,4 +36,4 @@ private:
     SecretStore *m_store = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

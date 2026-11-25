@@ -116,7 +116,7 @@ MenuBar {
             onTriggered: AppMenu.showShortcuts()
         }
         Action {
-            text: qsTr("Site do Airo")
+            text: qsTr("Site do 4clip")
             onTriggered: AppMenu.openWebsite()
         }
         Action {
@@ -126,7 +126,7 @@ MenuBar {
         }
         BarSeparator {}
         Action {
-            text: qsTr("Sobre o Airo")
+            text: qsTr("Sobre o 4clip")
             onTriggered: AppMenu.showAbout()
         }
     }

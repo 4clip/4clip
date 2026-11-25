@@ -10,7 +10,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -167,4 +167,4 @@ QString PackageQml::scanFile(const QString &path)
     return {};
 }
 
-} // namespace airo
+} // namespace fourclip

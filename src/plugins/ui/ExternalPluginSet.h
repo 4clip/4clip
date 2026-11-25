@@ -7,7 +7,7 @@
 #include <QObject>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 class ExternalPluginStatus;
 class PluginRegistry;
@@ -44,4 +44,4 @@ private:
     QHash<QString, QPointer<ExternalPlugin>> m_plugins;
 };
 
-} // namespace airo
+} // namespace fourclip

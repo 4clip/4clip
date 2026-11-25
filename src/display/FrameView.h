@@ -6,7 +6,7 @@
 #include <QRectF>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class ColorPickerController;
 
@@ -17,7 +17,7 @@ class FrameView : public QQuickPaintedItem
     Q_OBJECT
     QML_ELEMENT
     Q_MOC_INCLUDE("ColorPickerController.h")
-    Q_PROPERTY(airo::ColorPickerController *picker READ picker WRITE setPicker NOTIFY pickerChanged)
+    Q_PROPERTY(fourclip::ColorPickerController *picker READ picker WRITE setPicker NOTIFY pickerChanged)
 
 public:
     explicit FrameView(QQuickItem *parent = nullptr);
@@ -42,4 +42,4 @@ private:
     QMetaObject::Connection m_frameConnection;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class BibleReading;
 class PassageText;
@@ -57,4 +57,4 @@ private:
     QList<Row> m_rows;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

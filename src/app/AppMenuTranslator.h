@@ -3,11 +3,11 @@
 #include <QString>
 #include <QTranslator>
 
-namespace airo {
+namespace fourclip {
 
-// Troca o texto que o Qt põe no item de Preferências do menu "Airo" do macOS. Com o papel
+// Troca o texto que o Qt põe no item de Preferências do menu "4clip" do macOS. Com o papel
 // PreferencesRole o Qt ignora o texto do item e usa "Preferences..." (contextos QMenuBar e
-// MAC_APPLICATION_MENU), que a tradução dele vira "Preferências..."; o Airo chama de "Ajustes…".
+// MAC_APPLICATION_MENU), que a tradução dele vira "Preferências..."; o 4clip chama de "Ajustes…".
 // Fica à frente dos outros tradutores e só responde a essa frase.
 class AppMenuTranslator : public QTranslator
 {
@@ -22,4 +22,4 @@ private:
     QString m_preferencesText;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 WebhookDeliveryLog::WebhookDeliveryLog(const QString &filePath, std::function<QDateTime()> now, QObject *parent)
     : QObject(parent)
@@ -47,4 +47,4 @@ std::optional<WebhookDelivery> WebhookDeliveryLog::lastFinished(const QString &w
     return std::nullopt;
 }
 
-} // namespace airo
+} // namespace fourclip

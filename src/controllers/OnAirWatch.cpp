@@ -5,7 +5,7 @@
 #include "MultiCorderController.h"
 #include "OutputController.h"
 
-namespace airo {
+namespace fourclip {
 
 OnAirWatch::OnAirWatch(OutputController *output, ExternalOutputController *externalOutputs, QObject *parent)
     : QObject(parent)
@@ -68,4 +68,4 @@ bool OnAirWatch::anyExternalOutputActive() const
     return false;
 }
 
-} // namespace airo
+} // namespace fourclip

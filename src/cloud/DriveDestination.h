@@ -9,7 +9,7 @@
 
 #include <QObject>
 
-namespace airo {
+namespace fourclip {
 
 // Destino Google Drive com envio resumable: abre a sessão (POST uploadType=resumable), envia
 // pedaços múltiplos de 256 KiB (PUT com Content-Range; 308 + Range diz o que chegou), retoma
@@ -74,4 +74,4 @@ private:
     Done m_comparing; // esperando o MD5 local (cancel() responde por ele)
 };
 
-} // namespace airo
+} // namespace fourclip

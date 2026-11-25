@@ -2,7 +2,7 @@
 
 #include <graphics/vec2.h>
 
-namespace airo {
+namespace fourclip {
 namespace ObsLayout {
 
 void fitInto(obs_sceneitem_t *item, const VideoFormat &format, float margin, obs_bounds_type bounds)
@@ -48,4 +48,4 @@ void pinTopRight(obs_sceneitem_t *item, const VideoFormat &format)
 }
 
 } // namespace ObsLayout
-} // namespace airo
+} // namespace fourclip

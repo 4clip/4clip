@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -25,7 +25,7 @@ ObsAudioIsoSet::ObsAudioIsoSet(FailureReport failed, QObject *parent)
     connect(&m_timer, &QTimer::timeout, this, &ObsAudioIsoSet::drainAll);
 }
 
-// Fechando o Airo no meio: os arquivos fecham com o cabeçalho certo (o destrutor de cada um
+// Fechando o 4clip no meio: os arquivos fecham com o cabeçalho certo (o destrutor de cada um
 // solta a fonte antes do anel sumir).
 ObsAudioIsoSet::~ObsAudioIsoSet()
 {
@@ -126,4 +126,4 @@ void ObsAudioIsoSet::drainAll()
         m_failed(failures);
 }
 
-} // namespace airo
+} // namespace fourclip

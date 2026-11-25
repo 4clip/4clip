@@ -12,3 +12,4 @@ external/
 
 # Pacotes gerados por tools/package-*.sh
 dist/
+/external

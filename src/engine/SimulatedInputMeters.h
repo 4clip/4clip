@@ -5,7 +5,7 @@
 #include <QHash>
 #include <QList>
 
-namespace airo {
+namespace fourclip {
 
 // Medidores por input no motor simulado: um passeio aleatório, como os canais do mixer, para
 // os inputs pedidos que podem ter som (InputKind::hasAudio); os outros saem em silêncio, sem
@@ -35,4 +35,4 @@ private:
     QList<InputId> m_requested;
 };
 
-} // namespace airo
+} // namespace fourclip

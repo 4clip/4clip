@@ -6,7 +6,7 @@
 #include <QFile>
 #include <QFileInfo>
 
-namespace airo::plugin::packages::PackageDigest {
+namespace fourclip::plugin::packages::PackageDigest {
 
 namespace {
 
@@ -69,4 +69,4 @@ std::optional<QMap<QString, QByteArray>> hashDirectory(const QString &directory)
     return hashes;
 }
 
-} // namespace airo::plugin::packages::PackageDigest
+} // namespace fourclip::plugin::packages::PackageDigest

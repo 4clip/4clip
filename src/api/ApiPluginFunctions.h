@@ -10,7 +10,7 @@
 #include <functional>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class PluginRegistry;
@@ -20,7 +20,7 @@ class PluginRegistry;
 //                              (plugin::Action::remote), com os parâmetros que ela declara;
 //   HymnNext, HymnStanza&value=2, HymnOpen&number=15...   nomes legíveis para as ações do
 //                              plugin Meu Hinário (tabela em hymnFunctions());
-//   HymnSearch&query=graça     consulta do Meu Hinário (AiroPlugin::query), só leitura
+//   HymnSearch&query=graça     consulta do Meu Hinário (FourclipPlugin::query), só leitura
 //                              (permissão Leitura, addQueriesTo): devolve {ok, results}.
 // `input` (opcional) escolhe o input do plugin. Sem ele, PluginAction deixa o plugin escolher
 // (o input dele no ar) e as Hymn* usam o input do state.hymnal (o que o app está vendo).
@@ -88,4 +88,4 @@ private:
     const InputModel *m_inputs = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

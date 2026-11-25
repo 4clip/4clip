@@ -4,7 +4,7 @@
 #include <array>
 #include <vector>
 
-namespace airo::QrCodewords {
+namespace fourclip::QrCodewords {
 
 namespace {
 
@@ -190,4 +190,4 @@ QByteArray reedSolomon(const QByteArray &data, int ecBytes)
     return result;
 }
 
-} // namespace airo::QrCodewords
+} // namespace fourclip::QrCodewords

@@ -41,7 +41,7 @@ Rectangle {
         }
         Text {
             Layout.fillWidth: true
-            text: qsTr("Você ainda pode instalar um pacote .airoplugin em Instalados, no botão “Instalar de arquivo…”.")
+            text: qsTr("Você ainda pode instalar um pacote .4clipplugin em Instalados, no botão “Instalar de arquivo…”.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12

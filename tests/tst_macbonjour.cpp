@@ -10,14 +10,14 @@
 
 #include <functional>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
 constexpr int WaitMs = 8000;
-const char *const ServiceType = "_airo._tcp";
+const char *const ServiceType = "_fourclip._tcp";
 
-// O que o teste vê do lado de quem procura (o app Airo Remoto faz o mesmo pelo mDNS).
+// O que o teste vê do lado de quem procura (o app 4clip Remoto faz o mesmo pelo mDNS).
 struct Seen
 {
     QString name;
@@ -93,7 +93,7 @@ class TestMacBonjour : public QObject
 private slots:
     void initTestCase()
     {
-        m_seen.name = QStringLiteral("Airo teste %1").arg(QCoreApplication::applicationPid());
+        m_seen.name = QStringLiteral("4clip teste %1").arg(QCoreApplication::applicationPid());
         const DNSServiceErrorType error = DNSServiceBrowse(&m_browse, 0, kDNSServiceInterfaceIndexAny, ServiceType,
                                                            nullptr, &browsed, &m_seen);
         if (error != kDNSServiceErr_NoError)

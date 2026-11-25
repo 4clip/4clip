@@ -1,6 +1,6 @@
 #include "InputLayer.h"
 
-namespace airo {
+namespace fourclip {
 
 QVariantList InputLayer::toList(const QList<InputLayer> &layers)
 {
@@ -25,4 +25,4 @@ QList<InputLayer> InputLayer::fromList(const QVariantList &list)
     return layers;
 }
 
-} // namespace airo
+} // namespace fourclip

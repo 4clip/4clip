@@ -9,7 +9,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Um input do modelo de preset que um plugin pode ocupar no lugar do substituto feito pelo
 // core (a lower third "Letras" do Culto vira o input Hinário do Meu Hinário). O core só guarda
@@ -35,4 +35,4 @@ using IsActive = std::function<bool(const QString &pluginId)>;
 void apply(Project &project, const QList<TemplatePluginSlot> &pluginSlots, const IsActive &isActive);
 
 } // namespace TemplatePluginSlots
-} // namespace airo
+} // namespace fourclip

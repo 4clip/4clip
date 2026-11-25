@@ -5,9 +5,9 @@
 
 #include <optional>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
-// Um arquivo JSON do cache. Escreve de forma atômica (QSaveFile): se o Airo fechar no meio,
+// Um arquivo JSON do cache. Escreve de forma atômica (QSaveFile): se o 4clip fechar no meio,
 // fica a versão anterior inteira, nunca um arquivo pela metade.
 class JsonFile
 {
@@ -25,4 +25,4 @@ private:
     QString m_path;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

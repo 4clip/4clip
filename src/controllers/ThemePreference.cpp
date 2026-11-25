@@ -4,7 +4,7 @@
 
 #include <QSettings>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -87,4 +87,4 @@ void ThemePreference::refreshLight()
     emit lightChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

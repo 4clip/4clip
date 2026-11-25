@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -115,4 +115,4 @@ bool DeliveryHistory::prune(const QDateTime &now)
     return removed > 0;
 }
 
-} // namespace airo
+} // namespace fourclip

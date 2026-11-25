@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class RecordingController;
 class TrainingMode;
@@ -88,4 +88,4 @@ private:
     int m_megabytes = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

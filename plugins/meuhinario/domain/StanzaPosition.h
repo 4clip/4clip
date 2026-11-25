@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 // Em que estrofe do hino está uma posição da apresentação (Presentation::verse), contada como
 // o operador conta: 1ª, 2ª… estrofe; o refrão não conta (fica com o número da estrofe de antes).
@@ -27,4 +27,4 @@ struct StanzaPosition
     static int verseOfChorus(const Hymn &hymn);
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -7,9 +7,9 @@
 
 #include <QTest>
 
-using namespace airo;
-using namespace airo::placar;
-using namespace airo::placar::test;
+using namespace fourclip;
+using namespace fourclip::placar;
+using namespace fourclip::placar::test;
 
 namespace {
 
@@ -32,7 +32,7 @@ QVariantMap advanced(QVariantMap game, int homePoints, qint64 revision)
     return game;
 }
 
-// Grava `game` no recovery.json e recria o hub, como o Airo aberto de novo depois de uma queda
+// Grava `game` no recovery.json e recria o hub, como o 4clip aberto de novo depois de uma queda
 // (o arquivo é lido uma vez, quando o plugin ativa).
 void restartWithRecovery(HubFixture &f, const QVariantMap &game, qint64 savedAt)
 {
@@ -134,7 +134,7 @@ private slots:
         restartWithRecovery(f, advanced(preset, 4, 5), SampleWallMs);
         f.addInput(1, {{QStringLiteral("game"), preset}});
         QVERIFY(f.hub->resolveResume(MatchHub::ResumeChoice::Secondary));
-        f.restart(); // o Airo aberto de novo, sem mexer no placar
+        f.restart(); // o 4clip aberto de novo, sem mexer no placar
         f.hub->syncInputs();
         QVERIFY(!f.hub->hasResumeNotice());
         QCOMPARE(f.points(Side::Home), 1);

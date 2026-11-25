@@ -6,7 +6,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Prévia de rascunhos de input de plugin, como o DraftPreviewController a vê. Implementado no
 // host dos plugins (PluginDraftRequests); o controlador não conhece plugin nenhum.
@@ -33,4 +33,4 @@ public:
     virtual void clearDraft() = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

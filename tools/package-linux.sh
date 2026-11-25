@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Monta o Airo-Linux-x86_64.AppImage a partir de um build do Airo (cmake --build) com linuxdeploy e
-# linuxdeploy-plugin-qt. Com a libobs (AIRO_WITH_LIBOBS=ON), leva o prefixo de
+# Monta o 4clip-Linux-x86_64.AppImage a partir de um build do 4clip (cmake --build) com linuxdeploy e
+# linuxdeploy-plugin-qt. Com a libobs (FOURCLIP_WITH_LIBOBS=ON), leva o prefixo de
 # tools/fetch-libobs-linux.sh no mesmo layout em usr/: lib/ (libobs, módulo gráfico, FFmpeg,
 # mbedTLS), lib/obs-modules/core/ (plugins), share/obs/ (dados) e os auxiliares em bin/.
 #
 # Uso: tools/package-linux.sh <pasta do build> <AppImage de saída> [prefixo da libobs]
-# Variáveis: QT_ROOT_DIR (Qt usado no build; padrão: o do CMakeCache), AIRO_LINUXDEPLOY_DIR (onde
+# Variáveis: QT_ROOT_DIR (Qt usado no build; padrão: o do CMakeCache), FOURCLIP_LINUXDEPLOY_DIR (onde
 # ficam/baixam os linuxdeploy; padrão: external/linuxdeploy).
 set -euo pipefail
 
@@ -14,7 +14,7 @@ OUTPUT="$2"
 OBS_PREFIX="${3:-}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ARCH="$(uname -m)"
-TOOLS="${AIRO_LINUXDEPLOY_DIR:-$ROOT/external/linuxdeploy}"
+TOOLS="${FOURCLIP_LINUXDEPLOY_DIR:-$ROOT/external/linuxdeploy}"
 APPDIR="$BUILD/AppDir"
 
 log() { echo "== $*"; }
@@ -41,11 +41,11 @@ fetch_tools() {
     done
 }
 
-install_airo() {
-    log "Airo em $APPDIR"
+install_fourclip() {
+    log "4clip em $APPDIR"
     rm -rf "$APPDIR"
     cmake --install "$BUILD" --prefix "$APPDIR/usr" >/dev/null
-    local doc="$APPDIR/usr/share/doc/airo"
+    local doc="$APPDIR/usr/share/doc/fourclip"
     mkdir -p "$doc"
     cp "$ROOT"/resources/licenses/*.txt "$doc/"
 }
@@ -60,7 +60,7 @@ install_libobs() {
     cp -a "$OBS_PREFIX"/lib/*.so* "$usr/lib/"
     cp -a "$OBS_PREFIX/lib/obs-modules" "$usr/lib/"
     cp -a "$OBS_PREFIX/share/obs" "$usr/share/"
-    # obs-ffmpeg-mux (gravação) e obs-nvenc-test (se há NVENC): a libobs os procura ao lado do Airo.
+    # obs-ffmpeg-mux (gravação) e obs-nvenc-test (se há NVENC): a libobs os procura ao lado do 4clip.
     cp -a "$OBS_PREFIX"/bin/obs-* "$usr/bin/"
 }
 
@@ -85,14 +85,14 @@ run_linuxdeploy() {
             --deploy-deps-only "$APPDIR/usr/bin/obs-nvenc-test")
     fi
     "$TOOLS/linuxdeploy-$ARCH.AppImage" --appdir "$APPDIR" \
-        --executable "$APPDIR/usr/bin/airo" \
-        --desktop-file "$APPDIR/usr/share/applications/io.airo.studio.desktop" \
-        --icon-file "$ROOT/resources/linux/icons/hicolor/256x256/apps/airo.png" \
+        --executable "$APPDIR/usr/bin/fourclip" \
+        --desktop-file "$APPDIR/usr/share/applications/io.fourclip.studio.desktop" \
+        --icon-file "$ROOT/resources/linux/icons/hicolor/256x256/apps/fourclip.png" \
         "${deps[@]}" --plugin qt --output appimage
 }
 
 fetch_tools
-install_airo
+install_fourclip
 install_libobs
 mkdir -p "$(dirname "$OUTPUT")"
 OUTPUT="$(cd "$(dirname "$OUTPUT")" && pwd)/$(basename "$OUTPUT")"

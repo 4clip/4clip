@@ -5,7 +5,7 @@
 #include <array>
 #include <cstdint>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
@@ -49,7 +49,7 @@ Pulled pullBlock(MasterBusFeed &feed)
 
 } // namespace
 
-// Ponte entre a thread de áudio da libobs e a do Master do Airo: sempre um bloco por ciclo, em
+// Ponte entre a thread de áudio da libobs e a do Master do 4clip: sempre um bloco por ciclo, em
 // ordem, com os timestamps da libobs; silêncio e dívida quando a libobs atrasa.
 class TestMasterBusFeed : public QObject
 {

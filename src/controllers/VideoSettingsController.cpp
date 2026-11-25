@@ -6,7 +6,7 @@
 #include "OnAirWatch.h"
 #include "VideoFormats.h"
 
-namespace airo {
+namespace fourclip {
 
 VideoSettingsController::VideoSettingsController(const Services &services, QObject *parent)
     : QObject(parent)
@@ -164,4 +164,4 @@ void VideoSettingsController::request(const VideoProcessing &processing)
     m_engine->setVideoProcessing(processing, m_inputs->inputs());
 }
 
-} // namespace airo
+} // namespace fourclip

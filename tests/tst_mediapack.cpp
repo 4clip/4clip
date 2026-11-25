@@ -15,7 +15,7 @@
 
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
@@ -59,7 +59,7 @@ private:
         file.write(bytes);
         return path;
     }
-    QString preset() const { return dir->filePath(QStringLiteral("Presets/Evento.airo")); }
+    QString preset() const { return dir->filePath(QStringLiteral("Presets/Evento.4clip")); }
     QString packed(const QString &name) const { return dir->filePath(QStringLiteral("Presets/Evento - mídias/") + name); }
 
     static void setModified(const QString &path, const QDateTime &when)
@@ -281,7 +281,7 @@ private slots:
         QVERIFY(!QFileInfo::exists(packed(QStringLiteral("a.mp4"))));
     }
 
-    void packingWritesTheAiroAtTheEndWithRelativePaths()
+    void packingWritesTheFourclipAtTheEndWithRelativePaths()
     {
         const QString source = touch(QStringLiteral("fora/abertura.mp4"));
         current.inputs = {fileInput(1, source)};
@@ -316,14 +316,14 @@ private slots:
         const QString source = touch(QStringLiteral("fora/abertura.mp4"));
         current.inputs = {fileInput(1, source)};
         QVERIFY(packAndWait());
-        const QString other = dir->filePath(QStringLiteral("Documentos/Outro.airo"));
+        const QString other = dir->filePath(QStringLiteral("Documentos/Outro.4clip"));
         QVERIFY(presets->saveAs(other, QStringLiteral("Outro"), {}));
         QVERIFY(!read(other).contains("Evento - mídias"));
         Project loaded;
         QString error;
         QVERIFY(PresetFiles::load(other, &loaded, &error));
         QCOMPARE(fileOf(loaded.inputs.first()), source);
-        QVERIFY(presets->save()); // o automático, agora no Outro.airo
+        QVERIFY(presets->save()); // o automático, agora no Outro.4clip
         QVERIFY(!read(other).contains("Evento - mídias"));
     }
 
@@ -339,7 +339,7 @@ private slots:
         QVERIFY(!read(preset()).contains("Evento - mídias"));
     }
 
-    void cancellingKeepsTheAiroUntouched()
+    void cancellingKeepsTheFourclipUntouched()
     {
         current.inputs = {fileInput(1, touch(QStringLiteral("fora/grande.mp4"), QByteArray(MediaCopier::ChunkBytes * 8, 'g')))};
         QSignalSpy finished(pack.get(), &MediaPackController::finished);

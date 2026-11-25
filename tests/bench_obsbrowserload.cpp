@@ -5,7 +5,7 @@
 //
 //   bench_obsbrowserload <página.html> <N> <modo> <segundos>
 //
-// Modos (o que o Airo faria com as páginas):
+// Modos (o que o 4clip faria com as páginas):
 //   grade    miniaturas pedidas (cartões visíveis na grade): as páginas ficam "showing" e desenham
 //   fora     nenhuma miniatura nem preview (outra aba da grade): as páginas não ficam "showing"
 //   pausada  como "grade", com "Pausar quando fora do ar": o obs-browser fecha as páginas
@@ -22,7 +22,7 @@
 #include <cstdio>
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 

@@ -7,20 +7,20 @@
 
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 // O que trocar e com que auxiliar, em cada sistema (SystemUpdateInstaller.cpp).
 struct UpdateInstallPlan
 {
     UpdateInstaller::Block block = UpdateInstaller::Block::NotPackaged;
-    QString target;         // o Airo.app, a pasta do Airo.exe ou o arquivo .AppImage
+    QString target;         // o 4clip.app, a pasta do 4clip.exe ou o arquivo .AppImage
     QString scriptResource; // :/update/install-<sistema>.<sh|ps1>
     QString program;        // /bin/sh ou powershell.exe
     QStringList programArguments; // antes do script
 };
 
 // Instala por um script auxiliar (resources/update/): copia o script para a pasta de trabalho e o
-// inicia desligado do Airo com <pid> <pacote> <destino> <1|0: abrir depois> <log>.
+// inicia desligado do 4clip com <pid> <pacote> <destino> <1|0: abrir depois> <log>.
 class ScriptUpdateInstaller : public UpdateInstaller
 {
 public:
@@ -39,8 +39,8 @@ private:
     QString m_workFolder;
 };
 
-// O plano deste sistema e desta cópia do Airo.
+// O plano deste sistema e desta cópia do 4clip.
 UpdateInstallPlan systemUpdateInstallPlan();
 std::unique_ptr<UpdateInstaller> makeSystemUpdateInstaller(const QString &workFolder);
 
-} // namespace airo
+} // namespace fourclip

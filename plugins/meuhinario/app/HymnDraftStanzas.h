@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 // As estrofes do primeiro hino do rascunho do "Adicionar input", para o formulário (lista
 // "Hino 15 · ESTROFES") e as setas sob a prévia (HymnalDraftControls.qml). Quem escolhe a estrofe
@@ -50,4 +50,4 @@ private:
     int m_verse = 0;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -42,4 +42,4 @@ QList<Verse> BiblePackage::chapter(const QString &code, int number) const
     return m_chapters.value(code).value(number);
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

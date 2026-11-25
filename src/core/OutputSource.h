@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // O que uma saída externa mostra. Valores novos no fim (ficam gravados no preset pela chave).
 struct OutputSource
@@ -27,4 +27,4 @@ struct OutputSource
     static OutputSource fromKey(const QString &key, bool *ok = nullptr);
 };
 
-} // namespace airo
+} // namespace fourclip

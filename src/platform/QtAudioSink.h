@@ -8,7 +8,7 @@ class QAudioDevice;
 class QAudioFormat;
 class QAudioSink;
 
-namespace airo {
+namespace fourclip {
 
 class AudioRingReader;
 
@@ -34,4 +34,4 @@ private:
     std::unique_ptr<QAudioSink> m_sink;
 };
 
-} // namespace airo
+} // namespace fourclip

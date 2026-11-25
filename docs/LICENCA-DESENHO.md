@@ -1,6 +1,6 @@
-# Assinatura do Airo: desenho (rascunho para decisão)
+# Assinatura do 4clip: desenho (rascunho para decisão)
 
-Status: **decidido em 25/11/2026** e implementado: servidor em `airo-app/airo-web`, app em `src/licensing/` (ver ARCHITECTURE.md, "Assinatura"). As seções abaixo mostram a
+Status: **decidido em 25/11/2026** e implementado: servidor em `4clip/airo-web`, app em `src/licensing/` (ver ARCHITECTURE.md, "Assinatura"). As seções abaixo mostram a
 proposta original; onde a decisão mudou algo, vale esta lista.
 
 ## Decisões do dono
@@ -14,13 +14,13 @@ proposta original; onde a decisão mudou algo, vale esta lista.
 | Carência / offline | **7 dias** de carência após falha de pagamento; **30 dias** sem internet |
 | Vencida | **Só a tela de assinatura** abre ("Assinar/Renovar", "Já paguei, verificar", "Sair"); o switcher não abre |
 | Quando trava | **Só na próxima abertura**; nada muda com o app aberto, no ar ou não |
-| Servidor | **`airo-web`, um monolito Laravel 13** (repo novo `airo-app/airo-web`, privado): páginas de cadastro, conta e assinatura com **Inertia + Vue 3 + TypeScript + shadcn-vue** (o mesmo front do Meu Hinário), e a **API `/api/v1`** que o desktop usa (login por código, licença, computadores). Pest + Sanctum. Roda na **mesma VPS** do Meu Hinário (container e banco próprios, deploy pelo GitHub Actions). O site de divulgação continua no GitHub Pages e migra para o `airo-web` junto com o domínio |
-| Conta | Conta própria do Airo, separada do Meu Hinário. **Cadastro numa página do servidor: nome, e-mail, senha e os dados de cobrança** (CPF ou CNPJ, telefone e endereço, que o Asaas pede para cobrar e emitir boleto), com confirmação do e-mail e "esqueci a senha". No app, login por código no navegador (device flow) |
+| Servidor | **`airo-web`, um monolito Laravel 13** (repo novo `4clip/airo-web`, privado): páginas de cadastro, conta e assinatura com **Inertia + Vue 3 + TypeScript + shadcn-vue** (o mesmo front do Meu Hinário), e a **API `/api/v1`** que o desktop usa (login por código, licença, computadores). Pest + Sanctum. Roda na **mesma VPS** do Meu Hinário (container e banco próprios, deploy pelo GitHub Actions). O site de divulgação continua no GitHub Pages e migra para o `airo-web` junto com o domínio |
+| Conta | Conta própria do 4clip, separada do Meu Hinário. **Cadastro numa página do servidor: nome, e-mail, senha e os dados de cobrança** (CPF ou CNPJ, telefone e endereço, que o Asaas pede para cobrar e emitir boleto), com confirmação do e-mail e "esqueci a senha". No app, login por código no navegador (device flow) |
 | Domínio | **ainda não decidido**: a URL do servidor é configurável no app e no servidor; entra antes do deploy |
 
 Mudanças em relação à proposta: a seção 1 (servidor) passa a ser um serviço novo; na seção 6, o
 vencido não tem modo de demonstração nem marca d'água: abre só a tela de assinatura, e nada
-precisa mudar no motor; na seção 9, o login por código do app aponta para o servidor do Airo
+precisa mudar no motor; na seção 9, o login por código do app aponta para o servidor do 4clip
 (o `DeviceLogin` do plugin serve de modelo, não é compartilhado).
 
 ## Ponto de partida
@@ -30,22 +30,22 @@ precisa mudar no motor; na seção 9, o login por código do app aponta para o s
   até o fim do mês pago, "nada é cobrado sozinho" ao fim do teste.
 - **App:** já tem cofre de segredos (`SecretStore`: Keychain no macOS; memória nos outros),
   verificação Ed25519 pela OpenSSL (`src/plugins/packages/Ed25519Signer`, usada nos pacotes
-  `.airoplugin`), `OnAirWatch` (sabe se há transmissão/gravação no ar) e o login por código do
+  `.4clipplugin`), `OnAirWatch` (sabe se há transmissão/gravação no ar) e o login por código do
   Meu Hinário (`plugins/meuhinario/library/DeviceLogin`, `POST /api/v1/device-codes`).
 - **Servidor Meu Hinário** (Laravel 13, Sanctum, Pest em sqlite `:memory:` no `phpunit.xml`, sem
   `bootstrap/cache/config.php`, deploy pelo GitHub Actions): contas, login social, device flow e
   tokens com habilidades (`catalogue:read`...).
-- **Código aberto:** quem compila o Airo pode tirar a checagem. A licença protege o **binário
+- **Código aberto:** quem compila o 4clip pode tirar a checagem. A licença protege o **binário
   oficial** e os **serviços do servidor**; não há segredo no app. A chave embutida é pública.
 
 ## 1. Onde fica o servidor de licenças
 
-**Recomendação: módulo `Airo` dentro do Laravel do Meu Hinário.** Ele já tem contas, login por
+**Recomendação: módulo `4clip` dentro do Laravel do Meu Hinário.** Ele já tem contas, login por
 código, Sanctum, e-mail, fila, deploy e monitoramento. Um serviço novo duplicaria tudo isso e
-mais um servidor para manter. O módulo fica isolado (`app/Airo/...`, rotas `/api/v1/airo/...`,
-tabelas `airo_*`) para poder sair dali no futuro sem mexer no resto.
+mais um servidor para manter. O módulo fica isolado (`app/4clip/...`, rotas `/api/v1/fourclip/...`,
+tabelas `fourclip_*`) para poder sair dali no futuro sem mexer no resto.
 
-Consequência: a conta do Airo é a conta do Meu Hinário (o mesmo login do plugin). ❓
+Consequência: a conta do 4clip é a conta do Meu Hinário (o mesmo login do plugin). ❓
 
 ## 2. Provedor de cobrança
 
@@ -64,7 +64,7 @@ e R$ 1,99 no Pix; Stripe ≈ R$ 2,78 no cartão.
 
 **Recomendação: Asaas.** Feito para assinatura no Brasil, cartão + Pix (+ boleto, bom para
 tesouraria de igreja) na mesma assinatura, Pix Automático quando houver CNPJ elegível, fatura
-hospedada (o Airo e o servidor nunca tocam em dados de cartão), sandbox completo. Stripe é a
+hospedada (o 4clip e o servidor nunca tocam em dados de cartão), sandbox completo. Stripe é a
 alternativa se a prioridade for o melhor cartão e o portal do cliente pronto, aceitando Pix só
 avulso.
 
@@ -116,13 +116,13 @@ O servidor devolve um documento JSON compacto e a assinatura Ed25519 (base64url)
 - **Renovação da licença:** ao abrir, a cada 6 h com o app aberto e ao voltar a internet. Falha
   de rede nunca muda o estado; só uma resposta assinada muda.
 - **Chave privada:** gerada pelo dono, nunca por mim:
-  `openssl genpkey -algorithm ed25519 -out airo-license.pem` e
-  `openssl pkey -in airo-license.pem -pubout` (a pública vai para o código). A privada entra
-  como segredo do servidor (`AIRO_LICENSE_PRIVATE_KEY`), nunca no repositório.
+  `openssl genpkey -algorithm ed25519 -out fourclip-license.pem` e
+  `openssl pkey -in fourclip-license.pem -pubout` (a pública vai para o código). A privada entra
+  como segredo do servidor (`FOURCLIP_LICENSE_PRIVATE_KEY`), nunca no repositório.
 
 ## 5. Computador e relógio
 
-- **Vínculo:** hash SHA-256 de `QSysInfo::machineUniqueId()` + um sal fixo do Airo. Só o hash
+- **Vínculo:** hash SHA-256 de `QSysInfo::machineUniqueId()` + um sal fixo do 4clip. Só o hash
   sai do computador, mais o nome que o operador vê na lista (opcional). Limite de máquinas ❓.
   **Trocar de computador:** "Liberar este computador" no app ou na página da conta; o novo
   ativa sozinho. Limite de trocas (ex.: 3 por 30 dias) contra compartilhamento.
@@ -145,7 +145,7 @@ Regras fixas (não são decisão, são segurança do culto):
 
 O que fica limitado depois de vencer ❓ (recomendação: **modo demonstração com marca d'água**):
 o switcher inteiro funciona, mas program, telão, transmissão e gravação levam a marca
-"Airo · assinatura vencida". A igreja nunca fica sem culto por esquecimento; a marca d'água é o
+"4clip · assinatura vencida". A igreja nunca fica sem culto por esquecimento; a marca d'água é o
 incentivo. A marca é um comando novo do motor (`setWatermark`), decidido pelo controlador.
 
 ## 7. Telas (mockup novo em `design/mockup`)
@@ -158,14 +158,14 @@ incentivo. A marca é um comando novo do motor (`setWatermark`), decidido pelo c
 - **Tela de vencida** na abertura: "Renovar" (navegador), "Já paguei, verificar",
   "Continuar em demonstração".
 
-## 8. Servidor (módulo `Airo` no Laravel)
+## 8. Servidor (módulo `4clip` no Laravel)
 
-- Tabelas: `airo_subscriptions` (conta, status, plano, provedor, ids externos, `paid_until`,
-  `grace_until`, `trial_ends_at`), `airo_machines` (assinatura, hash, nome, ativada/liberada em),
-  `airo_trial_machines` (hash que já usou teste), `airo_webhook_events` (id do evento,
+- Tabelas: `fourclip_subscriptions` (conta, status, plano, provedor, ids externos, `paid_until`,
+  `grace_until`, `trial_ends_at`), `fourclip_machines` (assinatura, hash, nome, ativada/liberada em),
+  `fourclip_trial_machines` (hash que já usou teste), `fourclip_webhook_events` (id do evento,
   idempotência).
-- Rotas (Sanctum, habilidade `airo:license`): `POST /api/v1/airo/license` (hash, nome, versão →
-  licença assinada), `DELETE /api/v1/airo/machines/current`, `POST /api/v1/airo/checkout-link`;
+- Rotas (Sanctum, habilidade `fourclip:license`): `POST /api/v1/fourclip/license` (hash, nome, versão →
+  licença assinada), `DELETE /api/v1/fourclip/machines/current`, `POST /api/v1/fourclip/checkout-link`;
   `POST /webhooks/asaas` (token do cabeçalho conferido, eventos idempotentes).
 - Testes Pest em sqlite `:memory:` com o provedor falso; webhooks testados contra o sandbox.
 

@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -426,4 +426,4 @@ QVariantList PresentationHub::slidesView(InputId input) const
     return result;
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -6,10 +6,10 @@
 #include <QString>
 #include <QVariantList>
 
-namespace airo {
+namespace fourclip {
 
 // Um atalho: entrada (tecla ou pad MIDI) → função do switcher. Os gerais valem em qualquer preset (ficam
-// neste computador); os "só neste preset" ficam no .airo e podem apontar para um input.
+// neste computador); os "só neste preset" ficam no .4clip e podem apontar para um input.
 struct Shortcut
 {
     enum class Action {
@@ -66,4 +66,4 @@ struct Shortcut
     static QList<Shortcut> defaults();
 };
 
-} // namespace airo
+} // namespace fourclip

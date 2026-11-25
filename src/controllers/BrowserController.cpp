@@ -4,7 +4,7 @@
 #include "InputModel.h"
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 BrowserController::BrowserController(Engine *engine, const InputModel *inputs, QObject *parent)
     : QObject(parent)
@@ -24,4 +24,4 @@ bool BrowserController::reload(int inputId)
     return true;
 }
 
-} // namespace airo
+} // namespace fourclip

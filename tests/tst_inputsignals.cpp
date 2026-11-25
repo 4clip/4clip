@@ -22,8 +22,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Input Stream fora do domínio: o sinal medido pelo motor chega ao modelo, "caiu" e "voltou"
 // seguem a regra do InputSignalWatch, viram webhooks e aparecem no state da API; a senha do SRT
@@ -358,7 +358,7 @@ private slots:
         QVariantMap draft = library->draftFor(first); // editar o próprio input não conflita com ele
         draft.insert(QStringLiteral("name"), QStringLiteral("Sala 3"));
         QVERIFY(library->update(first, draft));
-        // Nem numa interface diferente ("Escutar em"): a porta é uma só para o Airo.
+        // Nem numa interface diferente ("Escutar em"): a porta é uma só para o 4clip.
         QVariantMap other = streamDraft(QStringLiteral("Wi-Fi"));
         StreamSource stream = StreamSource::listenerDefault();
         stream.url = QStringLiteral("srt://192.168.0.34:9000");

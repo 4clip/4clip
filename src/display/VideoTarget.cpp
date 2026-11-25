@@ -1,6 +1,6 @@
 #include "VideoTarget.h"
 
-namespace airo {
+namespace fourclip {
 namespace VideoTarget {
 
 DisplayTarget toDisplayTarget(Value target, InputId input)
@@ -15,4 +15,4 @@ DisplayTarget toDisplayTarget(Value target, InputId input)
 }
 
 } // namespace VideoTarget
-} // namespace airo
+} // namespace fourclip

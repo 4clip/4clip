@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Cabeçalho da tabela de roteamento: CANAL e uma coluna por mixagem (Master, A–E). Bus
 // desligado aparece apagado. Mesmas larguras do AudioRoutingRow.

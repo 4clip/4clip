@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class WebhookDeliveryModel;
 
@@ -36,4 +36,4 @@ private:
     WebhookDeliveryModel *m_model = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

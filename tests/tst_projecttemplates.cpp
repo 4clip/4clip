@@ -5,7 +5,7 @@
 #include <QStringList>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Modelos de preset: a lista por tipo de evento e a consistência de todo modelo do registro
 // (ids, abas, overlays, roteiro, saídas desligadas, um só canal no aparelho padrão).
@@ -236,7 +236,7 @@ private slots:
         }
     }
 
-    // O modelo "Evento esportivo" saiu (o Airo é para igrejas): a chave cai no preset vazio e
+    // O modelo "Evento esportivo" saiu (o 4clip é para igrejas): a chave cai no preset vazio e
     // nenhum modelo conta mais com o Placar.
     void sportsTemplateIsGone()
     {
@@ -248,7 +248,7 @@ private slots:
         QVERIFY(ProjectTemplates::pluginSlots(sports).isEmpty());
         for (const ProjectTemplate &model : ProjectTemplates::all()) {
             for (const TemplatePluginSlot &slot : ProjectTemplates::pluginSlots(model.key))
-                QVERIFY2(slot.plugin != QLatin1String("io.airo.placar"), qPrintable(model.key));
+                QVERIFY2(slot.plugin != QLatin1String("io.fourclip.placar"), qPrintable(model.key));
         }
     }
 

@@ -6,9 +6,9 @@
 
 #include <QTest>
 
-using namespace airo;
-using namespace airo::biblia;
-using namespace airo::biblia::test;
+using namespace fourclip;
+using namespace fourclip::biblia;
+using namespace fourclip::biblia::test;
 
 namespace {
 

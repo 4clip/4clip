@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -108,4 +108,4 @@ void KeychainSecretStore::remove(const QString &key)
     SecItemDelete(dict.get());
 }
 
-} // namespace airo
+} // namespace fourclip

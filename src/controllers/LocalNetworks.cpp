@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace airo::LocalNetworks {
+namespace fourclip::LocalNetworks {
 
 namespace {
 
@@ -115,4 +115,4 @@ QVariantList forListenHost(const QList<Candidate> &candidates, const QString &li
     return chosen;
 }
 
-} // namespace airo::LocalNetworks
+} // namespace fourclip::LocalNetworks

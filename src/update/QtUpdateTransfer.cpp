@@ -4,7 +4,7 @@
 #include <QNetworkReply>
 #include <QTimer>
 
-namespace airo {
+namespace fourclip {
 
 QtUpdateTransfer::QtUpdateTransfer(QNetworkReply *reply, std::unique_ptr<QFile> file, qint64 maxBytes,
                                    QObject *parent)
@@ -84,4 +84,4 @@ void QtUpdateTransfer::finish()
     QTimer::singleShot(0, this, &UpdateTransfer::finished);
 }
 
-} // namespace airo
+} // namespace fourclip

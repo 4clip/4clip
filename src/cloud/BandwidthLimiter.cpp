@@ -4,7 +4,7 @@
 #include <cmath>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -43,4 +43,4 @@ void BandwidthLimiter::refill()
     m_lastMs = now;
 }
 
-} // namespace airo
+} // namespace fourclip

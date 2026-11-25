@@ -16,7 +16,7 @@
 #include <QSaveFile>
 #include <QStandardPaths>
 
-namespace airo {
+namespace fourclip {
 namespace PresetFiles {
 
 namespace {
@@ -43,8 +43,8 @@ QString folderOf(const QString &path)
     return QFileInfo(path).absolutePath();
 }
 
-// Como o caminho vai para o .airo: relativo só para as mídias empacotadas (pasta
-// "… - mídias" ao lado do .airo), que viajam junto com ele; o resto, absoluto, para o .airo
+// Como o caminho vai para o .4clip: relativo só para as mídias empacotadas (pasta
+// "… - mídias" ao lado do .4clip), que viajam junto com ele; o resto, absoluto, para o .4clip
 // continuar valendo se for copiado sozinho para outra pasta deste computador.
 QString storedPath(const QString &file, const QString &folder)
 {
@@ -137,8 +137,8 @@ bool relocate(const QString &path, const QList<Relocation> &relocations, QString
     if (!readAll(path, &bytes, error))
         return false;
     QJsonObject root = QJsonDocument::fromJson(bytes).object();
-    if (!root.contains(QStringLiteral("airo"))) {
-        *error = Text::tr("Este arquivo não é um preset do Airo.");
+    if (!ProjectSerializer::formatVersion(root)) {
+        *error = Text::tr("Este arquivo não é um preset do 4clip.");
         return false;
     }
     if (!relocateInputs(root, folderOf(path), relocations))
@@ -164,9 +164,14 @@ std::optional<PresetSummary> summarize(const QString &path)
     return summary;
 }
 
+// Quem já tinha presets em Documentos/Airo (0.1.x, antes do 4clip) e ainda não tem a pasta nova
+// continua salvando onde estão os presets dele.
 QString defaultFolder()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + QStringLiteral("/Airo");
+    const QString documents = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+    const QString current = documents + QStringLiteral("/4clip");
+    const QString legacy = documents + QStringLiteral("/Airo");
+    return !QFileInfo::exists(current) && QFileInfo(legacy).isDir() ? legacy : current;
 }
 
 QString suggestedPath(const QString &folder, const QString &name)
@@ -175,4 +180,4 @@ QString suggestedPath(const QString &folder, const QString &name)
 }
 
 } // namespace PresetFiles
-} // namespace airo
+} // namespace fourclip

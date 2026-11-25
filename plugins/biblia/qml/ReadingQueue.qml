@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // "LEITURAS DE HOJE · fila do evento, na ordem" (mockup AddBible): a fila da leitura do preset
 // (hub.queue). Na janela Bíblia (`manageQueue`), cada item abre, sobe, desce e sai da fila (a

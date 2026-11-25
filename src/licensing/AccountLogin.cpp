@@ -3,7 +3,7 @@
 #include "LicenseServer.h"
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 AccountLogin::AccountLogin(LicenseServer *server, QObject *parent) : QObject(parent), m_server(server)
 {
@@ -100,4 +100,4 @@ void AccountLogin::setCode(const QString &userCode, const QString &url)
     emit codeChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

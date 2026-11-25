@@ -7,9 +7,9 @@
 
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
-// Boas-vindas: quando aparecem ao abrir o Airo e o que este computador lembra delas.
+// Boas-vindas: quando aparecem ao abrir o 4clip e o que este computador lembra delas.
 class TestOnboardingController : public QObject
 {
     Q_OBJECT

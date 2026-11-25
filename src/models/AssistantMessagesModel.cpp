@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 AssistantMessagesModel::AssistantMessagesModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -123,4 +123,4 @@ int AssistantMessagesModel::rowOf(int id) const
     return found == m_messages.cend() ? -1 : int(found - m_messages.cbegin());
 }
 
-} // namespace airo
+} // namespace fourclip

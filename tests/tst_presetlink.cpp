@@ -11,11 +11,11 @@
 
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 using Outcome = PresetLinkController::Outcome;
 
-// Links airo://open?preset=<nome>: o que o link abre, e o que ele não pode fazer.
+// Links fourclip://open?preset=<nome>: o que o link abre, e o que ele não pode fazer.
 class TestPresetLink : public QObject
 {
     Q_OBJECT
@@ -28,7 +28,7 @@ private:
     Project current;
     bool onAir = false;
 
-    QString path(const QString &file) const { return dir->filePath(file + QStringLiteral(".airo")); }
+    QString path(const QString &file) const { return dir->filePath(file + QStringLiteral(".4clip")); }
 
     QString savePreset(const QString &file, const QString &name)
     {
@@ -66,27 +66,27 @@ private slots:
         QTest::addColumn<bool>("recognized");
         QTest::addColumn<QString>("preset");
         const QString sunday = QStringLiteral("Culto de domingo");
-        QTest::newRow("espaço como %20") << url("airo://open?preset=Culto%20de%20domingo") << true << sunday;
-        QTest::newRow("espaço como +") << url("airo://open?preset=Culto+de+domingo") << true << sunday;
-        QTest::newRow("mais de verdade") << url("airo://open?preset=A%2BB") << true << QStringLiteral("A+B");
-        QTest::newRow("acentos") << url("airo://open?preset=Ora%C3%A7%C3%A3o") << true << QStringLiteral("Oração");
-        QTest::newRow("maiúsculas no esquema") << url("AIRO://OPEN?preset=x") << true << QStringLiteral("x");
-        QTest::newRow("espaços em volta") << url("airo://open?preset=%20x%20") << true << QStringLiteral("x");
-        QTest::newRow("sem parâmetro") << url("airo://open") << true << QString();
-        QTest::newRow("parâmetro vazio") << url("airo://open?preset=") << true << QString();
-        QTest::newRow("outro parâmetro") << url("airo://open?file=/etc/passwd") << true << QString();
-        QTest::newRow("quebra de linha") << url("airo://open?preset=a%0Ab") << true << QString();
-        QTest::newRow("caractere nulo") << url("airo://open?preset=a%00b") << true << QString();
-        QTest::newRow("UTF-8 inválido") << url("airo://open?preset=%FF%FE") << true << QString();
+        QTest::newRow("espaço como %20") << url("fourclip://open?preset=Culto%20de%20domingo") << true << sunday;
+        QTest::newRow("espaço como +") << url("fourclip://open?preset=Culto+de+domingo") << true << sunday;
+        QTest::newRow("mais de verdade") << url("fourclip://open?preset=A%2BB") << true << QStringLiteral("A+B");
+        QTest::newRow("acentos") << url("fourclip://open?preset=Ora%C3%A7%C3%A3o") << true << QStringLiteral("Oração");
+        QTest::newRow("maiúsculas no esquema") << url("FOURCLIP://OPEN?preset=x") << true << QStringLiteral("x");
+        QTest::newRow("espaços em volta") << url("fourclip://open?preset=%20x%20") << true << QStringLiteral("x");
+        QTest::newRow("sem parâmetro") << url("fourclip://open") << true << QString();
+        QTest::newRow("parâmetro vazio") << url("fourclip://open?preset=") << true << QString();
+        QTest::newRow("outro parâmetro") << url("fourclip://open?file=/etc/passwd") << true << QString();
+        QTest::newRow("quebra de linha") << url("fourclip://open?preset=a%0Ab") << true << QString();
+        QTest::newRow("caractere nulo") << url("fourclip://open?preset=a%00b") << true << QString();
+        QTest::newRow("UTF-8 inválido") << url("fourclip://open?preset=%FF%FE") << true << QString();
         QTest::newRow("nome longo demais")
-            << QUrl(QStringLiteral("airo://open?preset=") + QString(OpenLink::MaxPresetNameLength + 1, QLatin1Char('a')))
+            << QUrl(QStringLiteral("fourclip://open?preset=") + QString(OpenLink::MaxPresetNameLength + 1, QLatin1Char('a')))
             << true << QString();
         QTest::newRow("URL longa demais")
-            << QUrl(QStringLiteral("airo://open?preset=x&lixo=") + QString(OpenLink::MaxUrlLength, QLatin1Char('a')))
+            << QUrl(QStringLiteral("fourclip://open?preset=x&lixo=") + QString(OpenLink::MaxUrlLength, QLatin1Char('a')))
             << false << QString();
-        QTest::newRow("outro comando") << url("airo://plugin/meuhinario") << false << QString();
+        QTest::newRow("outro comando") << url("fourclip://plugin/meuhinario") << false << QString();
         QTest::newRow("outro esquema") << url("https://open?preset=x") << false << QString();
-        QTest::newRow("arquivo") << url("file:///tmp/a.airo") << false << QString();
+        QTest::newRow("arquivo") << url("file:///tmp/a.4clip") << false << QString();
         QTest::newRow("vazia") << QUrl() << false << QString();
     }
 
@@ -111,7 +111,7 @@ private slots:
         QSignalSpy presetsScreen(link.get(), &PresetLinkController::presetsRequested);
 
         // Sem diferenciar maiúsculas.
-        QCOMPARE(link->open(url("airo://open?preset=culto%20de%20DOMINGO")), Outcome::Opened);
+        QCOMPARE(link->open(url("fourclip://open?preset=culto%20de%20DOMINGO")), Outcome::Opened);
 
         QCOMPARE(presets->currentPath(), sunday);
         QCOMPARE(current.name, QStringLiteral("Culto de domingo"));
@@ -128,7 +128,7 @@ private slots:
         QSignalSpy activated(link.get(), &PresetLinkController::activationRequested);
         QSignalSpy reopened(presets.get(), &PresetsController::opened);
 
-        QCOMPARE(link->open(url("airo://open?preset=Culto%20de%20domingo")), Outcome::AlreadyOpen);
+        QCOMPARE(link->open(url("fourclip://open?preset=Culto%20de%20domingo")), Outcome::AlreadyOpen);
 
         // Não recarrega do disco: o que o operador mudou fica.
         QCOMPARE(reopened.count(), 0);
@@ -139,12 +139,12 @@ private slots:
     void unknownEmptyOrMalformedNameShowsThePresets_data()
     {
         QTest::addColumn<QUrl>("address");
-        QTest::newRow("nome desconhecido") << url("airo://open?preset=Casamento");
-        QTest::newRow("sem parâmetro") << url("airo://open");
-        QTest::newRow("vazio") << url("airo://open?preset=");
-        QTest::newRow("só espaços") << url("airo://open?preset=%20%20");
-        QTest::newRow("malformado") << url("airo://open?preset=Culto%0Ade%20domingo");
-        QTest::newRow("caminho no lugar do nome") << url("airo://open?preset=..%2F..%2Fdomingo.airo");
+        QTest::newRow("nome desconhecido") << url("fourclip://open?preset=Casamento");
+        QTest::newRow("sem parâmetro") << url("fourclip://open");
+        QTest::newRow("vazio") << url("fourclip://open?preset=");
+        QTest::newRow("só espaços") << url("fourclip://open?preset=%20%20");
+        QTest::newRow("malformado") << url("fourclip://open?preset=Culto%0Ade%20domingo");
+        QTest::newRow("caminho no lugar do nome") << url("fourclip://open?preset=..%2F..%2Fdomingo.4clip");
     }
 
     void unknownEmptyOrMalformedNameShowsThePresets()
@@ -168,7 +168,7 @@ private slots:
         QSignalSpy activated(link.get(), &PresetLinkController::activationRequested);
         QSignalSpy presetsScreen(link.get(), &PresetLinkController::presetsRequested);
 
-        QCOMPARE(link->open(url("airo://plugin/meuhinario")), Outcome::Ignored);
+        QCOMPARE(link->open(url("fourclip://plugin/meuhinario")), Outcome::Ignored);
         QCOMPARE(link->open(QUrl::fromLocalFile(path(QStringLiteral("domingo")))), Outcome::Ignored);
 
         QCOMPARE(activated.count(), 0);
@@ -183,14 +183,14 @@ private slots:
         QSignalSpy activated(link.get(), &PresetLinkController::activationRequested);
         QSignalSpy refused(link.get(), &PresetLinkController::refused);
 
-        QCOMPARE(link->open(url("airo://open?preset=Culto%20de%20domingo")), Outcome::KeptOnAir);
+        QCOMPARE(link->open(url("fourclip://open?preset=Culto%20de%20domingo")), Outcome::KeptOnAir);
 
         QCOMPARE(presets->currentPath(), open);
         QCOMPARE(activated.count(), 1);
         QCOMPARE(refused.count(), 1);
         QVERIFY(refused.first().first().toString().contains(QStringLiteral("Culto de domingo")));
         // O que já está aberto continua sendo só trazer a janela.
-        QCOMPARE(link->open(url("airo://open?preset=Culto%20de%20jovens")), Outcome::AlreadyOpen);
+        QCOMPARE(link->open(url("fourclip://open?preset=Culto%20de%20jovens")), Outcome::AlreadyOpen);
     }
 
     void presetFileThatNoLongerOpensShowsThePresets()
@@ -201,7 +201,7 @@ private slots:
         QVERIFY(QFile::remove(sunday));
         QSignalSpy presetsScreen(link.get(), &PresetLinkController::presetsRequested);
 
-        QCOMPARE(link->open(url("airo://open?preset=Culto%20de%20domingo")), Outcome::ShowPresets);
+        QCOMPARE(link->open(url("fourclip://open?preset=Culto%20de%20domingo")), Outcome::ShowPresets);
 
         QCOMPARE(presets->currentPath(), open);
         QCOMPARE(presetsScreen.count(), 1);

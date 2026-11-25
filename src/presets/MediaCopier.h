@@ -6,7 +6,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Cópia das mídias de um MediaPackPlan, síncrona (o MediaPackJob a roda fora da thread da
 // interface). Cada arquivo vai primeiro para "<destino>.part" e só é renomeado inteiro: um erro
@@ -25,4 +25,4 @@ using Progress = std::function<bool(qint64 copiedBytes, qint64 totalBytes)>;
 Result copy(const MediaPackPlan &plan, const Progress &progress, QString *error);
 
 } // namespace MediaCopier
-} // namespace airo
+} // namespace fourclip

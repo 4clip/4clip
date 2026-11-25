@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // As 12 cores fixas do time (controller.teamColors: dado do jogo, não do tema) e "Outra cor",
 // que abre um campo para o hex ("#1D4ED8"). `current`: a cor escolhida em hex.

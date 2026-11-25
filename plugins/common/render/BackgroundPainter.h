@@ -8,7 +8,7 @@
 class QPainter;
 class QRectF;
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 // Fundo da tela em tela cheia: cor da configuração ou imagem de fundo (cover/contain e posição
 // vertical), como o #stage do panel.html. Guarda a última imagem lida do disco.
@@ -27,4 +27,4 @@ private:
     QImage m_image;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

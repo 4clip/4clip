@@ -6,7 +6,7 @@
 #include "MacSleepInhibitor.h"
 #endif
 
-namespace airo {
+namespace fourclip {
 
 std::unique_ptr<SleepInhibitor> makeSystemSleepInhibitor()
 {
@@ -17,4 +17,4 @@ std::unique_ptr<SleepInhibitor> makeSystemSleepInhibitor()
 #endif
 }
 
-} // namespace airo
+} // namespace fourclip

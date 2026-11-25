@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -181,4 +181,4 @@ OBSSource ObsDisplays::inputSource(const Display &display) const
     return display.source;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -8,7 +8,7 @@
 #include "SwitcherController.h"
 
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -247,4 +247,4 @@ QString RundownController::newBlockName() const
     return tr("Bloco %1").arg(m_rundown.blocks.size() + 1);
 }
 
-} // namespace airo
+} // namespace fourclip

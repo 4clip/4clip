@@ -1,6 +1,6 @@
 #pragma once
 
-namespace airo {
+namespace fourclip {
 
 class AudioModel;
 class AudioRouting;
@@ -49,4 +49,4 @@ struct ApiTargets
     BrowserController *browser = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

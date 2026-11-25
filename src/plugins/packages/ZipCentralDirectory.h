@@ -9,7 +9,7 @@
 
 class QIODevice;
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 // Lê e valida o diretório central de um zip: acha o fim do diretório, confere cada cabeçalho
 // e recusa nomes perigosos, duplicados, symlinks, criptografia, zip64 e entradas acima dos
@@ -46,4 +46,4 @@ private:
     QString m_error;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

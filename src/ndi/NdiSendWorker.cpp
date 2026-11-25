@@ -6,7 +6,7 @@
 #include <cstring>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -211,4 +211,4 @@ void NdiSendWorker::sendAudio(int slot)
     m_sender->sendAudio(audio);
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 
 #include <QStringList>
 
-namespace airo::ObsBrowserSource {
+namespace fourclip::ObsBrowserSource {
 
 namespace {
 
@@ -91,4 +91,4 @@ QString css(const BrowserSource &page)
     return parts.join(QLatin1Char('\n'));
 }
 
-} // namespace airo::ObsBrowserSource
+} // namespace fourclip::ObsBrowserSource

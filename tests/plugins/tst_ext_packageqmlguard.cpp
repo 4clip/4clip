@@ -10,7 +10,7 @@
 
 #include <memory>
 
-using airo::PackageQmlGuard;
+using fourclip::PackageQmlGuard;
 
 namespace {
 
@@ -47,7 +47,7 @@ private:
 
 } // namespace
 
-// Guarda do motor QML do Airo para o QML dos pacotes de plugin: confere a pasta de novo a cada
+// Guarda do motor QML do 4clip para o QML dos pacotes de plugin: confere a pasta de novo a cada
 // arquivo carregado e nunca lê um qmldir de pacote.
 class TestPackageQmlGuard : public QObject
 {
@@ -56,7 +56,7 @@ class TestPackageQmlGuard : public QObject
 private:
     QTemporaryDir root;
 
-    QString package() const { return QDir(root.path()).filePath(QStringLiteral("io.airo.teste/1.0.0")); }
+    QString package() const { return QDir(root.path()).filePath(QStringLiteral("io.fourclip.teste/1.0.0")); }
     QString file(const QString &relative) const { return QDir(package()).filePath(relative); }
 
     void write(const QString &relative, const QByteArray &content) const
@@ -81,7 +81,7 @@ private slots:
     void outsideThePackagesNothingChanges()
     {
         PackageQmlGuard guard(root.path());
-        const QUrl qrc(QStringLiteral("qrc:/qt/qml/AiroUi/Main.qml"));
+        const QUrl qrc(QStringLiteral("qrc:/qt/qml/FourclipUi/Main.qml"));
         QCOMPARE(guard.intercept(qrc, QQmlAbstractUrlInterceptor::QmlFile), qrc);
         QTemporaryDir other;
         const QUrl qmldir = QUrl::fromLocalFile(QDir(other.path()).filePath(QStringLiteral("qmldir")));
@@ -122,7 +122,7 @@ private slots:
         QVERIFY(qmldirAsked);
     }
 
-    // Com o qmldir lido, a linha "plugin" tentaria carregar uma biblioteca no Airo; com a guarda, o
+    // Com o qmldir lido, a linha "plugin" tentaria carregar uma biblioteca no 4clip; com a guarda, o
     // Qt nem o lê e a pasta vale como import sem qmldir.
     void qmldirWithNativePluginIsSkipped()
     {

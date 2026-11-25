@@ -9,7 +9,7 @@
 #include <functional>
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
@@ -49,7 +49,7 @@ constexpr double BandY = 0.87;
 
 } // namespace
 
-// Lower third com a libobs de verdade (build com AIRO_WITH_LIBOBS; .app com a libobs dentro,
+// Lower third com a libobs de verdade (build com FOURCLIP_WITH_LIBOBS; .app com a libobs dentro,
 // como o tst_obssnapshot): o input "Título · lower third" desenha só a faixa embaixo, com o
 // resto do quadro transparente, e como overlay deixa a câmera aparecer acima da faixa. Antes,
 // todo Título saía em tela cheia com fundo opaco e cobria a câmera. Sem a libobs, pula.

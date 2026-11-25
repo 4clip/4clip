@@ -10,7 +10,7 @@
 class QLocalSocket;
 class QRemoteObjectHost;
 
-namespace airo {
+namespace fourclip {
 
 class ControllerLink;
 class HostBridge;
@@ -56,7 +56,7 @@ public:
 signals:
     void ready();
     void output(const QByteArray &chunk);
-    void ended(airo::PluginSession::End end);
+    void ended(fourclip::PluginSession::End end);
 
 private:
     void connectBridge(QLocalSocket *socket);
@@ -79,4 +79,4 @@ private:
     bool m_finished = false;
 };
 
-} // namespace airo
+} // namespace fourclip

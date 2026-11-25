@@ -7,7 +7,7 @@
 #import <CoreImage/CoreImage.h>
 #import <Foundation/Foundation.h>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
@@ -33,7 +33,7 @@ QString decode(const QImage &image)
 
 QString textOfLength(int length)
 {
-    QString text = QStringLiteral("airo://pair?host=192.168.0.10&port=4600&code=482913&name=");
+    QString text = QStringLiteral("fourclip://pair?host=192.168.0.10&port=4600&code=482913&name=");
     for (int index = 0; text.size() < length; ++index)
         text.append(QChar(u'a' + index % 26));
     return text.left(length);
@@ -41,7 +41,7 @@ QString textOfLength(int length)
 
 } // namespace
 
-// Ida e volta: o QR que o Airo gera é lido pelo CIDetector do macOS com o mesmo texto, em todas
+// Ida e volta: o QR que o 4clip gera é lido pelo CIDetector do macOS com o mesmo texto, em todas
 // as versões (1 a 10), com cada uma das 8 máscaras e com a que a penalidade escolhe.
 class TestQrDecode : public QObject
 {
@@ -85,23 +85,23 @@ private slots:
     void pairingLinkWithAccentsRoundTrips()
     {
         const QString link = QStringLiteral(
-            "airo://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADdia&http=4601");
+            "fourclip://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADdia&http=4601");
         QCOMPARE(decode(QrCodeView::render(*QrCode::encode(link.toUtf8()), 4)), link);
     }
 
-    // Para conferir uma captura da tela: AIRO_QR_DECODE_FILE=<png> imprime o texto lido e
-    // AIRO_QR_EXPECT (opcional) é o texto esperado. Sem a variável, pula.
+    // Para conferir uma captura da tela: FOURCLIP_QR_DECODE_FILE=<png> imprime o texto lido e
+    // FOURCLIP_QR_EXPECT (opcional) é o texto esperado. Sem a variável, pula.
     void decodesAScreenshot()
     {
-        const QString file = qEnvironmentVariable("AIRO_QR_DECODE_FILE");
+        const QString file = qEnvironmentVariable("FOURCLIP_QR_DECODE_FILE");
         if (file.isEmpty())
-            QSKIP("Sem AIRO_QR_DECODE_FILE.");
+            QSKIP("Sem FOURCLIP_QR_DECODE_FILE.");
         const QImage image(file);
         QVERIFY2(!image.isNull(), qPrintable(file));
         const QString text = decode(image);
         qInfo().noquote() << "QR lido:" << text;
         QVERIFY(!text.isEmpty());
-        const QString expected = qEnvironmentVariable("AIRO_QR_EXPECT");
+        const QString expected = qEnvironmentVariable("FOURCLIP_QR_EXPECT");
         if (!expected.isEmpty())
             QCOMPARE(text, expected);
     }

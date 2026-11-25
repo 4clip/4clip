@@ -8,8 +8,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Playlist do rodapé: edição (adicionar, tempo, mover, remover), tocar sozinha, transição,
 // espera pela transição do operador e inputs apagados.

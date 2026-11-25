@@ -4,5 +4,5 @@
 int main(int argc, char **argv)
 {
     exemplo::ExemploPlugin plugin;
-    return airo::plugin::sdk::runPlugin(argc, argv, plugin);
+    return fourclip::plugin::sdk::runPlugin(argc, argv, plugin);
 }

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -130,4 +130,4 @@ void BibleReading::moveTo(const BibleScreen &screen)
     m_part = screen.part;
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

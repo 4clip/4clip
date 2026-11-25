@@ -1,6 +1,6 @@
 import QtQuick
 
-import AiroUi
+import FourclipUi
 
 // Escolha de uma saída de áudio do computador (monitoramento, bus, fones). A primeira opção é
 // "nenhuma" (texto de quem usa); uma saída guardada que sumiu aparece marcada.

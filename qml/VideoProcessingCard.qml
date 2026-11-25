@@ -89,7 +89,7 @@ SettingsCard {
             onToggled: on => card.video.setHardwareDecoding(on)
         }
         // Sempre ligado, sem escolha: no Mac a libobs só tem o "buffering" do plugin de câmera, e o
-        // Airo já abre toda câmera sem ele (ObsSourceFactory::camera). Não há outro quadro a ganhar
+        // 4clip já abre toda câmera sem ele (ObsSourceFactory::camera). Não há outro quadro a ganhar
         // na libobs; quando houver (placas de captura com buffer próprio), vira escolha aqui.
         TSwitchRow {
             Layout.fillWidth: true

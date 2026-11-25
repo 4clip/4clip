@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-namespace airo {
+namespace fourclip {
 
 // CoreMIDI: um cliente e uma porta de entrada ligada a todas as fontes do sistema. Quando a
 // configuração muda (aparelho conectado ou desligado), refaz as ligações e avisa: um pad que
@@ -38,4 +38,4 @@ private:
     QStringList m_devices;
 };
 
-} // namespace airo
+} // namespace fourclip

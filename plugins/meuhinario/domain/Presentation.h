@@ -6,7 +6,7 @@
 
 #include <QVariantMap>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 // O que está sendo cantado: hino atual, posição, letra visível ou oculta e fila do evento.
 //
@@ -83,4 +83,4 @@ private:
     HymnQueue m_queue;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

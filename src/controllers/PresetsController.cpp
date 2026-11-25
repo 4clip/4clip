@@ -15,7 +15,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -199,7 +199,7 @@ void PresetsController::newFromTemplate(const QString &key)
     setCurrentPath({});
 }
 
-// As mídias empacotadas e as partes do preset continuam valendo: elas só se aplicam ao .airo, e o
+// As mídias empacotadas e as partes do preset continuam valendo: elas só se aplicam ao .4clip, e o
 // projeto de treino não tem arquivo (o que volta depois dele vem do App, que não sabe as partes).
 void PresetsController::reopen(const Project &project, const QString &path)
 {
@@ -315,7 +315,7 @@ Project PresetsController::snapshot() const
 bool PresetsController::write(const QString &path, const Project &project, SaveOrigin origin)
 {
     Project stored = project;
-    // As cópias empacotadas valem só para o .airo que foi empacotado.
+    // As cópias empacotadas valem só para o .4clip que foi empacotado.
     if (path == m_packedPath)
         MediaPaths::mapFiles(stored, [this](const QString &file) { return m_packed.value(file, file); });
     QString error;
@@ -350,4 +350,4 @@ void PresetsController::autosaveNow()
         write(m_currentPath, snapshot(), SaveOrigin::Autosave);
 }
 
-} // namespace airo
+} // namespace fourclip

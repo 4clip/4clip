@@ -2,7 +2,7 @@
 
 #include <QGuiApplication>
 
-namespace airo {
+namespace fourclip {
 
 DisplayHost::DisplayHost(Engine *engine, QObject *parent, Windows windows)
     : QObject(parent)
@@ -44,4 +44,4 @@ void DisplayHost::destroy(DisplayId display)
         m_engine->destroyDisplay(display);
 }
 
-} // namespace airo
+} // namespace fourclip

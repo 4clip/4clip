@@ -10,7 +10,7 @@
 
 #include <functional>
 
-namespace airo::test {
+namespace fourclip::test {
 
 // Cliente WebSocket "na mão" sobre QTcpSocket: faz o que um QWebSocket nunca faz (ignorar o
 // close e os pings, anunciar um frame gigante) para testar as defesas do servidor. Tudo pelo
@@ -135,4 +135,4 @@ inline int closeCodeOf(const RawWebSocket::Frame &frame)
     return (quint8(frame.payload.at(0)) << 8) | quint8(frame.payload.at(1));
 }
 
-} // namespace airo::test
+} // namespace fourclip::test

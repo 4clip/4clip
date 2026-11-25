@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 BusOutputUse::BusOutputUse(const Parts &parts, QObject *parent)
     : QObject(parent)
@@ -80,4 +80,4 @@ bool BusOutputUse::recordingOnAirUses(int mix) const
            || (m_replay && m_replay->active() && m_replay->audioMix() == mix);
 }
 
-} // namespace airo
+} // namespace fourclip

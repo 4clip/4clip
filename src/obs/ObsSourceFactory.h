@@ -14,7 +14,7 @@
 #include <span>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Como uma camada ocupa o quadro do input.
 enum class LayerFit {
@@ -84,4 +84,4 @@ private:
     bool m_hardwareDecoding = true;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -8,31 +8,31 @@
 #include <QSignalSpy>
 
 using namespace plugintest;
-using namespace airo::plugin::packages;
+using namespace fourclip::plugin::packages;
 
 namespace {
 
-// Plugin do próprio Airo com o mesmo id do exemplo.
-class Builtin final : public airo::plugin::AiroPlugin
+// Plugin do próprio 4clip com o mesmo id do exemplo.
+class Builtin final : public fourclip::plugin::FourclipPlugin
 {
 public:
-    airo::plugin::Manifest manifest() const override
+    fourclip::plugin::Manifest manifest() const override
     {
-        airo::plugin::Manifest manifest;
+        fourclip::plugin::Manifest manifest;
         manifest.id = ExemploId;
         manifest.name = QStringLiteral("Interno");
         return manifest;
     }
-    void activate(airo::plugin::PluginHost &) override {}
+    void activate(fourclip::plugin::PluginHost &) override {}
     void deactivate() override {}
-    bool runAction(const QString &, airo::InputId) override { return false; }
+    bool runAction(const QString &, fourclip::InputId) override { return false; }
 };
 
 } // namespace
 
 // Plugins instalados (App.externalPlugins): pacote do exemplo montado pelo build, instalar de
 // arquivo com e sem assinatura, processo do exemplo ativo no registro, desinstalar, versão nova
-// que espera o plugin sair do ar, voltar versão e reabrir o Airo com os instalados.
+// que espera o plugin sair do ar, voltar versão e reabrir o 4clip com os instalados.
 class TestExternalPlugins : public QObject
 {
     Q_OBJECT
@@ -42,7 +42,7 @@ private:
 
     QString signedPackage(const QString &version)
     {
-        return f->writePackage(QStringLiteral("exemplo-%1.airoplugin").arg(version), exemploPackage(version, f->key));
+        return f->writePackage(QStringLiteral("exemplo-%1.fourclipplugin").arg(version), exemploPackage(version, f->key));
     }
 
     void installSigned(const QString &version)
@@ -58,7 +58,7 @@ private slots:
     {
         const TrustedKeys keys;
         const Ed25519Verifier verifier(keys);
-        const PluginPackage package = PluginPackage::open(QStringLiteral(AIRO_EXEMPLO_PACKAGE), verifier);
+        const PluginPackage package = PluginPackage::open(QStringLiteral(FOURCLIP_EXEMPLO_PACKAGE), verifier);
         QVERIFY2(package.isValid(), qPrintable(package.errorString()));
         QCOMPARE(package.manifest().id, ExemploId);
         QVERIFY(!package.signature().isSigned());
@@ -134,7 +134,7 @@ private slots:
     void unsignedPackageIsRefusedWithoutTheDeveloperOption()
     {
         QSignalSpy failed(f->controller.get(), &ExternalPluginsController::failed);
-        const QUrl file = QUrl::fromLocalFile(QStringLiteral(AIRO_EXEMPLO_PACKAGE));
+        const QUrl file = QUrl::fromLocalFile(QStringLiteral(FOURCLIP_EXEMPLO_PACKAGE));
         const QVariantMap preview = f->controller->inspectFile(file);
         QVERIFY(!preview.value(QStringLiteral("canInstall")).toBool());
         QCOMPARE(preview.value(QStringLiteral("signature")).toString(), QStringLiteral("unsigned"));
@@ -147,7 +147,7 @@ private slots:
     void unsignedPackageRunsOnlyWithTheDeveloperOption()
     {
         f->controller->setAllowUnsigned(true);
-        QVERIFY(f->installFile(QUrl::fromLocalFile(QStringLiteral(AIRO_EXEMPLO_PACKAGE))));
+        QVERIFY(f->installFile(QUrl::fromLocalFile(QStringLiteral(FOURCLIP_EXEMPLO_PACKAGE))));
         QVERIFY(f->registry->isActive(ExemploId));
         QVERIFY(!f->described(ExemploId).value(QStringLiteral("signed")).toBool());
 
@@ -169,7 +169,7 @@ private slots:
     {
         const TestKey stranger = TestKey::generate(QStringLiteral("outra"));
         f->controller->setAllowUnsigned(true);
-        const QString path = f->writePackage(QStringLiteral("estranho.airoplugin"),
+        const QString path = f->writePackage(QStringLiteral("estranho.fourclipplugin"),
                                              exemploPackage(QStringLiteral("1.0.0"), stranger));
         const QVariantMap preview = f->controller->inspectFile(QUrl::fromLocalFile(path));
         QCOMPARE(preview.value(QStringLiteral("signature")).toString(), QStringLiteral("invalid"));
@@ -276,7 +276,7 @@ private slots:
         QVERIFY(f->registry->isActive(ExemploId));
     }
 
-    void installedPluginsComeBackWhenTheAiroOpens()
+    void installedPluginsComeBackWhenTheFourclipOpens()
     {
         installSigned(QStringLiteral("1.0.0"));
         f->rebuild();
@@ -303,8 +303,8 @@ private slots:
         QVERIFY(!f->described(ExemploId).value(QStringLiteral("problem")).toString().isEmpty());
     }
 
-    // Um pacote que ficou no disco com o id de um plugin do Airo (instalado antes de ele vir
-    // junto) não mexe no plugin do Airo: desinstalar ou voltar versão só cuida do disco.
+    // Um pacote que ficou no disco com o id de um plugin do 4clip (instalado antes de ele vir
+    // junto) não mexe no plugin do 4clip: desinstalar ou voltar versão só cuida do disco.
     void packageWithABuiltinIdLeavesTheBuiltinAlone()
     {
         installSigned(QStringLiteral("1.0.0"));
@@ -329,7 +329,7 @@ private slots:
     {
         const QUrl file = QUrl::fromLocalFile(signedPackage(QStringLiteral("1.0.0")));
         const QString digest = f->controller->inspectFile(file).value(QStringLiteral("digest")).toString();
-        f->writePackage(QStringLiteral("exemplo-1.0.0.airoplugin"), exemploPackage(QStringLiteral("1.1.0"), f->key));
+        f->writePackage(QStringLiteral("exemplo-1.0.0.fourclipplugin"), exemploPackage(QStringLiteral("1.1.0"), f->key));
         QVERIFY(!f->controller->installFile(file, digest));
         QVERIFY(f->controller->plugins().isEmpty());
     }

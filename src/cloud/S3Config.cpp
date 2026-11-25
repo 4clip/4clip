@@ -3,7 +3,7 @@
 #include <QCoreApplication>
 #include <QHostAddress>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -153,4 +153,4 @@ S3Config S3Config::fromMap(const QVariantMap &map)
     return config;
 }
 
-} // namespace airo
+} // namespace fourclip

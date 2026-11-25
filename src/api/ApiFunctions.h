@@ -14,7 +14,7 @@
 #include <memory>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class ApiAudioFunctions;
 class ApiPluginFunctions;
@@ -123,4 +123,4 @@ private:
     std::unique_ptr<ApiPluginFunctions> m_plugins; // PluginAction e hinário (ApiTargets::plugins)
 };
 
-} // namespace airo
+} // namespace fourclip

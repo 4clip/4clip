@@ -12,7 +12,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Quem usa cada bus (A–E) fora do mixer: os destinos de transmissão e a gravação que escolheram
 // a mixagem dele. Também guarda a regra de não desligar um bus que leva o som de uma saída no
@@ -64,4 +64,4 @@ private:
     QVariantList m_busUse;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <QVariantList>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -142,4 +142,4 @@ MultiviewSettings MultiviewSettings::fromMap(const QVariantMap &map)
     return settings;
 }
 
-} // namespace airo
+} // namespace fourclip

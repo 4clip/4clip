@@ -8,7 +8,7 @@
 #include <functional>
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 class NdiFinder;
 
@@ -43,4 +43,4 @@ private:
     QTimer m_timer;
 };
 
-} // namespace airo
+} // namespace fourclip

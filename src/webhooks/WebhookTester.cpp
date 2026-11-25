@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -25,10 +25,10 @@ void apply(WebhookDelivery &delivery, const WebhookResponse &response)
 
 } // namespace
 
-WebhookTester::WebhookTester(WebhookSender *sender, QString airoVersion, QObject *parent)
+WebhookTester::WebhookTester(WebhookSender *sender, QString fourclipVersion, QObject *parent)
     : QObject(parent)
     , m_sender(sender)
-    , m_airoVersion(std::move(airoVersion))
+    , m_fourclipVersion(std::move(fourclipVersion))
 {
     Q_ASSERT(sender);
 }
@@ -41,7 +41,7 @@ void WebhookTester::send(const Webhook &hook, const QString &secret, WebhookDeli
         emit finished(delivery, delivery.error);
         return;
     }
-    const WebhookRequests::Built built = WebhookRequests::build(hook, secret, delivery, m_airoVersion);
+    const WebhookRequests::Built built = WebhookRequests::build(hook, secret, delivery, m_fourclipVersion);
     delivery.attempts = 1;
     delivery.method = hook.methodName();
     delivery.url = built.shownUrl;
@@ -57,4 +57,4 @@ void WebhookTester::send(const Webhook &hook, const QString &secret, WebhookDeli
     });
 }
 
-} // namespace airo
+} // namespace fourclip

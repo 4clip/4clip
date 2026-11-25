@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // Referência digitada pelo operador, já com o livro resolvido para o código do pacote.
 struct ParsedReference
@@ -35,4 +35,4 @@ std::optional<ParsedReference> parse(const QString &text, const QList<Book> &boo
 
 } // namespace ReferenceParser
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -200,4 +200,4 @@ void ObsStingerCache::forgetAbandonedOpenings()
     }
 }
 
-} // namespace airo
+} // namespace fourclip

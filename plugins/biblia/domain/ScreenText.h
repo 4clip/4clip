@@ -5,7 +5,7 @@
 
 #include <QString>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // O que vai para a tela de um input: texto e referência, no formato do panel.html. O panel.html
 // só desenha a referência embaixo do texto; com a referência "No topo", ela vira a primeira
@@ -23,4 +23,4 @@ struct ScreenText
     bool operator==(const ScreenText &) const = default;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

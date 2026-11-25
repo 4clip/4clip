@@ -3,7 +3,7 @@
 #include <QDir>
 #include <QFileInfo>
 
-namespace airo {
+namespace fourclip {
 namespace MediaPaths {
 
 namespace {
@@ -172,4 +172,4 @@ QString resolve(const QString &file, const QString &folder)
 }
 
 } // namespace MediaPaths
-} // namespace airo
+} // namespace fourclip

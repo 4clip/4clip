@@ -3,7 +3,7 @@
 #include <QTest>
 #include <QTimeZone>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 

@@ -16,7 +16,7 @@
 #include <QCoreApplication>
 #include <QDir>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -26,10 +26,10 @@ QString translated(const char *text)
     return QCoreApplication::translate("Biblia", text);
 }
 
-// Arquivos de qml/ no módulo AiroBiblia (QML_FILES do plugins/biblia/CMakeLists.txt).
+// Arquivos de qml/ no módulo FourclipBiblia (QML_FILES do plugins/biblia/CMakeLists.txt).
 QUrl qml(const char *file)
 {
-    return QUrl(QStringLiteral("qrc:/qt/qml/AiroBiblia/qml/%1").arg(QLatin1String(file)));
+    return QUrl(QStringLiteral("qrc:/qt/qml/FourclipBiblia/qml/%1").arg(QLatin1String(file)));
 }
 
 } // namespace
@@ -67,7 +67,7 @@ void BibliaPlugin::createParts(plugin::PluginHost &host, QObject *root)
 {
     const QDir storage(host.storagePath());
     m_transport = new plugincommon::NetworkTransport(
-        plugincommon::meuHinarioServer("AIRO_BIBLIA_URL", QStringLiteral("BibliaPlugin")), root);
+        plugincommon::meuHinarioServer("FOURCLIP_BIBLIA_URL", QStringLiteral("BibliaPlugin")), root);
     m_client = new BibleClient(m_transport, root);
     m_store = std::make_unique<BibleStore>(storage.filePath(QStringLiteral("library")));
     m_versions = new LoadedVersions(m_store.get(), root);
@@ -167,7 +167,7 @@ void BibliaPlugin::registerActions()
     registerApiActions();
 }
 
-// Só pela API do Airo (pedem parâmetros): não aparecem em atalhos e gatilhos.
+// Só pela API do 4clip (pedem parâmetros): não aparecem em atalhos e gatilhos.
 void BibliaPlugin::registerApiActions()
 {
     const QString prefix = translated(QT_TRANSLATE_NOOP("Biblia", "Bíblia › %1"));
@@ -183,4 +183,4 @@ void BibliaPlugin::registerApiActions()
     add(Actions::Verse, translated(QT_TRANSLATE_NOOP("Biblia", "Ir para o versículo")), {Actions::ValueParam});
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

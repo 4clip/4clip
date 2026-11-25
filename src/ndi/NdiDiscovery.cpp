@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 NdiDiscovery::NdiDiscovery(const ndi::NdiApi &api, Changed changed)
     : m_api(api)
@@ -50,4 +50,4 @@ void NdiDiscovery::poll()
     m_changed(m_last);
 }
 
-} // namespace airo
+} // namespace fourclip

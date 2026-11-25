@@ -3,7 +3,7 @@
 #include <QSize>
 #include <QString>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 // Como desenhar uma tela: tamanho do quadro, referência opcional ("Hino 15") abaixo da letra
 // e letra oculta (só o fundo).
@@ -18,4 +18,4 @@ struct RenderOptions
     bool operator==(const RenderOptions &) const = default;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

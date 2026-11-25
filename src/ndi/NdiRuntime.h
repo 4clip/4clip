@@ -8,12 +8,12 @@
 
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 class NdiLibrary;
 
 // O runtime do NDI deste computador, carregado uma vez (ao criar o motor) e sem botão de
-// "procurar de novo": instalar o NDI com o Airo aberto pede reabrir. Tenta as candidatas na
+// "procurar de novo": instalar o NDI com o 4clip aberto pede reabrir. Tenta as candidatas na
 // ordem dada (NdiLibraryPaths::standard() no app; os testes passam a do runtime falso); a
 // primeira que existe, abre, tem os símbolos obrigatórios, aceita a CPU e inicia vence. Uma que
 // falha vai para o log e a próxima é tentada. Nunca derruba o app: sem runtime, state() diz por
@@ -41,4 +41,4 @@ private:
     RuntimeState m_state = RuntimeState::Missing;
 };
 
-} // namespace airo
+} // namespace fourclip

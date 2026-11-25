@@ -12,7 +12,7 @@
 #include <atomic>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -57,7 +57,7 @@ OBSEncoderAutoRelease videoEncoder(const StreamTarget &target, obs_scale_type sc
     obs_data_set_int(settings, "bitrate", target.videoKbps);
     obs_data_set_string(settings, "rate_control", "CBR");
     obs_data_set_int(settings, "keyint_sec", KeyframeSeconds);
-    OBSEncoderAutoRelease encoder = obs_video_encoder_create(id.toUtf8().constData(), "Airo · transmissão (vídeo)",
+    OBSEncoderAutoRelease encoder = obs_video_encoder_create(id.toUtf8().constData(), "4clip · transmissão (vídeo)",
                                                             settings, nullptr);
     if (encoder) {
         obs_encoder_set_video(encoder, obs_get_video()); // antes da escala: ela compara com o vídeo
@@ -71,7 +71,7 @@ OBSServiceAutoRelease rtmpService(const StreamTarget &target)
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_string(settings, "server", target.server.toUtf8().constData());
     obs_data_set_string(settings, "key", target.key.toUtf8().constData());
-    return obs_service_create("rtmp_custom", "Airo · destino", settings, nullptr);
+    return obs_service_create("rtmp_custom", "4clip · destino", settings, nullptr);
 }
 
 } // namespace
@@ -159,9 +159,9 @@ std::unique_ptr<ObsStreamer::Session> ObsStreamer::createSession(const StreamTar
     session->name = target.name;
     session->service = rtmpService(target);
     session->video = videoEncoder(target, m_scaleType);
-    session->audio = ObsEncoders::createAudio(target.audioKbps, target.audioMix, "Airo · transmissão (áudio)",
+    session->audio = ObsEncoders::createAudio(target.audioKbps, target.audioMix, "4clip · transmissão (áudio)",
                                               m_masterAudio);
-    session->output = obs_output_create("rtmp_output", "Airo · transmissão", nullptr, nullptr);
+    session->output = obs_output_create("rtmp_output", "4clip · transmissão", nullptr, nullptr);
     if (!session->service || !session->video || !session->audio || !session->output) {
         *error = Text::tr("saída RTMP ou encoder indisponível");
         return nullptr;
@@ -239,4 +239,4 @@ bool ObsStreamer::anyActive() const
                        [](const std::unique_ptr<Session> &session) { return session->onAir(); });
 }
 
-} // namespace airo
+} // namespace fourclip

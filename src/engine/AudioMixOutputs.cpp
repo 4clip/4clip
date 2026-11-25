@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 AudioMixOutputs::AudioMixOutputs(AudioSinkFactory sinks, TapFactory taps, int sampleRate, InputTapFactory inputTaps)
     : m_sinks(std::move(sinks))
@@ -151,4 +151,4 @@ void AudioMixOutputs::open(Output &output) const
         qCWarning(lcEngine) << "Mixagem" << AudioMixes::letter(output.route.mix) << "sem saída em" << output.route.device;
 }
 
-} // namespace airo
+} // namespace fourclip

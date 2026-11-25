@@ -14,7 +14,7 @@ import {
 import { JetBrainsMono_500Medium } from '@expo-google-fonts/jetbrains-mono';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { ToastBanner } from '../src/components/ToastBanner';
-import { useAiroStore } from '../src/store/useAiroStore';
+import { useFourclipStore } from '../src/store/useFourclipStore';
 import { colors } from '../src/theme/tokens';
 import { syncKeepAwake } from '../src/utils/keepAwake';
 
@@ -22,9 +22,9 @@ void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function RootLayout() {
   const router = useRouter();
-  const status = useAiroStore((store) => store.status);
-  const errorCode = useAiroStore((store) => store.errorCode);
-  const connectByLink = useAiroStore((store) => store.connectByLink);
+  const status = useFourclipStore((store) => store.status);
+  const errorCode = useFourclipStore((store) => store.errorCode);
+  const connectByLink = useFourclipStore((store) => store.connectByLink);
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -34,10 +34,10 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    void useAiroStore.getState().initialize();
+    void useFourclipStore.getState().initialize();
     const initialUrl = async () => {
       const url = await import('expo-linking').then((linking) => linking.getInitialURL());
-      if (url?.startsWith('airo://pair')) {
+      if (url?.startsWith('fourclip://pair')) {
         await connectByLink(url);
         router.navigate('/(tabs)/connection');
       }
@@ -45,20 +45,20 @@ export default function RootLayout() {
     void initialUrl();
     const linkSubscription = import('expo-linking').then((linking) =>
       linking.addEventListener('url', ({ url }) => {
-        if (url.startsWith('airo://pair')) {
+        if (url.startsWith('fourclip://pair')) {
           void connectByLink(url);
           router.navigate('/(tabs)/connection');
         }
       }),
     );
     const appSubscription = AppState.addEventListener('change', (nextState) => {
-      if (nextState === 'active') void useAiroStore.getState().resumeFromBackground();
-      else useAiroStore.getState().pauseForBackground();
+      if (nextState === 'active') void useFourclipStore.getState().resumeFromBackground();
+      else useFourclipStore.getState().pauseForBackground();
     });
     return () => {
       void linkSubscription.then((subscription) => subscription.remove());
       appSubscription.remove();
-      useAiroStore.getState().stopDiscovery();
+      useFourclipStore.getState().stopDiscovery();
     };
   }, [connectByLink, router]);
 

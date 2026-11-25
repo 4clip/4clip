@@ -8,7 +8,7 @@
 #include <cmath>
 #include <iterator>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -307,8 +307,8 @@ QJsonObject ActionCatalog::askChoiceTool()
     return toolOf(AskChoiceTool,
                   QStringLiteral("Pergunta ao operador com botões (de 2 a 8 opções). Use quando o pedido for ambíguo "
                                  "(dois inputs servem) ou faltar algo sem padrão razoável. Os valores devem vir do "
-                                 "estado do Airo."),
+                                 "estado do 4clip."),
                   schema);
 }
 
-} // namespace airo
+} // namespace fourclip

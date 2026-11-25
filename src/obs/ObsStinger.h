@@ -7,13 +7,13 @@
 
 #include <obs.hpp>
 
-namespace airo {
+namespace fourclip {
 
 // Um stinger da libobs (obs_stinger_transition do obs-transitions) para um vídeo com um ponto
 // de corte fixo, mais a trilha opcional, que é um arquivo à parte tocado junto.
 //
 // O stinger nunca recebe obs_source_update depois de criado. Cada update recria o ffmpeg_source
-// interno na thread de vídeo da libobs (o antigo é liberado lá), e o Airo lê esse filho na thread
+// interno na thread de vídeo da libobs (o antigo é liberado lá), e o 4clip lê esse filho na thread
 // do Qt (duração e mixagens): com update, o ponteiro poderia ser de uma fonte já liberada. Outro
 // ponto de corte é outro ObsStinger (ObsTransitionSet guarda um por vídeo e corte), e a duração
 // para o corte em % vem antes, de ObsVideoDurations.
@@ -62,4 +62,4 @@ private:
     QElapsedTimer m_opening;
 };
 
-} // namespace airo
+} // namespace fourclip

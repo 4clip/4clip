@@ -5,7 +5,7 @@
 
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -60,4 +60,4 @@ QJsonObject CloudWebhookEvents::failedData(const UploadJob &job)
     return data;
 }
 
-} // namespace airo
+} // namespace fourclip

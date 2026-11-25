@@ -11,7 +11,7 @@
 #include <array>
 #include <utility>
 
-namespace airo::StreamUrl {
+namespace fourclip::StreamUrl {
 
 namespace {
 
@@ -234,4 +234,4 @@ QString hostOf(const QString &url)
     return QUrl(url).host();
 }
 
-} // namespace airo::StreamUrl
+} // namespace fourclip::StreamUrl

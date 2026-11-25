@@ -2,7 +2,7 @@
 
 #include "ProjectTemplates.h"
 
-namespace airo {
+namespace fourclip {
 
 // Modelos básicos: preset vazio, evento com 2 câmeras e transmissão simples.
 namespace BasicTemplates {
@@ -17,4 +17,4 @@ ProjectTemplate simpleStreamInfo();
 Project simpleStream();
 
 } // namespace BasicTemplates
-} // namespace airo
+} // namespace fourclip

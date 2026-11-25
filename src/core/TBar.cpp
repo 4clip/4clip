@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 double TBar::positionFor(double handle) const
 {
@@ -25,4 +25,4 @@ TBar::Release TBar::release(double position)
     return Release::Hold;
 }
 
-} // namespace airo
+} // namespace fourclip

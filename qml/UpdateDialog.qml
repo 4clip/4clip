@@ -47,8 +47,8 @@ Popup {
             Layout.fillWidth: true
             title: dialog.updateState === UpdateController.State.Ready ? qsTr("Atualização pronta")
                  : dialog.updateState === UpdateController.State.Downloading ? qsTr("Baixando a atualização")
-                 : dialog.updateState === UpdateController.State.Available ? qsTr("Versão nova do Airo")
-                 : qsTr("Atualizações do Airo")
+                 : dialog.updateState === UpdateController.State.Available ? qsTr("Versão nova do 4clip")
+                 : qsTr("Atualizações do 4clip")
             subtitle: qsTr("Você tem a versão %1").arg(dialog.updates.currentVersion)
             onCloseRequested: dialog.close()
         }
@@ -76,7 +76,7 @@ Popup {
                 spacing: 10
 
                 Text {
-                    text: qsTr("Airo %1").arg(dialog.updates.availableVersion)
+                    text: qsTr("4clip %1").arg(dialog.updates.availableVersion)
                     color: Theme.text
                     font.family: Theme.sans
                     font.pixelSize: 18
@@ -123,7 +123,7 @@ Popup {
                 Layout.fillWidth: true
                 visible: dialog.updateState === UpdateController.State.Ready
                 tone: UpdateNote.Tone.Success
-                text: qsTr("Baixada e conferida (assinatura do Airo e SHA-256). Instala ao reiniciar ou quando você fechar o Airo.")
+                text: qsTr("Baixada e conferida (assinatura do 4clip e SHA-256). Instala ao reiniciar ou quando você fechar o 4clip.")
             }
             UpdateNote {
                 Layout.fillWidth: true

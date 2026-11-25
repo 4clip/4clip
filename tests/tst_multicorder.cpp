@@ -17,8 +17,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // MultiCorder (ISO): configurações no preset, nomes dos arquivos, estimativas de disco e as
 // regras do controlador (ligar, junto com REC, inputs marcados).

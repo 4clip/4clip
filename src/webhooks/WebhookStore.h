@@ -8,7 +8,7 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 class SecretStore;
 
@@ -41,4 +41,4 @@ private:
     QHash<QString, QStringList> m_headerValues;
 };
 
-} // namespace airo
+} // namespace fourclip

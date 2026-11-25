@@ -8,7 +8,7 @@
 
 #include <cstdlib>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 namespace {
 
@@ -98,4 +98,4 @@ int PluginPackCommand::fail(const QString &message)
     return EXIT_FAILURE;
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

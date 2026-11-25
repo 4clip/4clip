@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // O pedido de prévia de um rascunho de plugin, do lado do DraftPreviewController (filho dele):
 // pede ao plugin (PluginDrafts), cancela e devolve os quadros como sinais. O controlador decide
@@ -47,4 +47,4 @@ private:
     std::optional<Input> m_requested;
 };
 
-} // namespace airo
+} // namespace fourclip

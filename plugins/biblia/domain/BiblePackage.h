@@ -7,7 +7,7 @@
 #include <QMap>
 #include <QString>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // Uma versão inteira da Bíblia em memória, já validada pelo PackageReader. Classe de valor:
 // livros na ordem do pacote e versículos por (livro, capítulo).
@@ -36,4 +36,4 @@ private:
     int m_verseCount = 0;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

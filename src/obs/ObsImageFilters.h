@@ -4,7 +4,7 @@
 
 #include <obs.hpp>
 
-namespace airo {
+namespace fourclip {
 namespace ObsImageFilters {
 
 // Aplica a aba Imagem (correção de cor, chroma key) como filtros da libobs na fonte do
@@ -12,4 +12,4 @@ namespace ObsImageFilters {
 void apply(obs_source_t *content, const ImageAdjust &image);
 
 } // namespace ObsImageFilters
-} // namespace airo
+} // namespace fourclip

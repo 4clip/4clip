@@ -7,7 +7,7 @@
 #include <functional>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class TransitionsController;
 
@@ -43,4 +43,4 @@ private:
     RunNamed m_run;
 };
 
-} // namespace airo
+} // namespace fourclip

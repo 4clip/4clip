@@ -3,7 +3,7 @@
 #include <QJsonObject>
 #include <QObject>
 
-namespace airo {
+namespace fourclip {
 
 class CloudUploadController;
 struct UploadJob;
@@ -25,4 +25,4 @@ signals:
     void occurred(const QString &event, const QJsonObject &data);
 };
 
-} // namespace airo
+} // namespace fourclip

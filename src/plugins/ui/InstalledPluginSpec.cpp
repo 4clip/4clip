@@ -1,6 +1,6 @@
 #include "InstalledPluginSpec.h"
 
-namespace airo {
+namespace fourclip {
 
 ExternalPluginSpec specFor(const plugin::packages::InstalledPlugin &installed)
 {
@@ -21,4 +21,4 @@ ExternalPluginSpec specFor(const plugin::packages::InstalledPlugin &installed)
     return spec;
 }
 
-} // namespace airo
+} // namespace fourclip

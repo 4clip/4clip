@@ -6,7 +6,7 @@
 
 #include <QRandomGenerator>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -156,4 +156,4 @@ QString ApiPairing::newCode()
     return QStringLiteral("%1").arg(value, CodeDigits, 10, QLatin1Char('0'));
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Esporte e tempo de jogo no formulário (a aba usa SportCompactFields, em listas): esporte, duração
 // de cada período, contagem, melhor de 3/5 sets (vôlei) e quantos períodos (outro esporte).

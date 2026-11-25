@@ -14,7 +14,7 @@
 #include <QTcpServer>
 
 using namespace plugintest;
-using namespace airo::plugin::packages;
+using namespace fourclip::plugin::packages;
 
 namespace {
 
@@ -35,7 +35,7 @@ class TestPluginStore : public QObject
 private:
     QHttpServer m_server;
     QTcpServer *m_tcp = nullptr;
-    QByteArray m_package;           // o que /packages/exemplo.airoplugin entrega
+    QByteArray m_package;           // o que /packages/exemplo.fourclipplugin entrega
     QJsonObject m_release;          // "latest" do exemplo no catálogo
     QJsonArray m_recalled;
     QByteArray m_lastLanguage;      // Accept-Language do último pedido do catálogo
@@ -51,7 +51,7 @@ private:
         const QJsonObject plugin{{QStringLiteral("id"), ExemploId},
                                  {QStringLiteral("name"), QStringLiteral("Exemplo externo")},
                                  {QStringLiteral("summary"), QStringLiteral("Contador de exemplo.")},
-                                 {QStringLiteral("publisher"), QStringLiteral("Airo")},
+                                 {QStringLiteral("publisher"), QStringLiteral("4clip")},
                                  {QStringLiteral("latest"), m_release},
                                  {QStringLiteral("recalled"), m_recalled}};
         return {{QStringLiteral("generatedAt"), QStringLiteral("2026-11-18T12:00:00Z")},
@@ -72,7 +72,7 @@ private:
     void publish(const QString &version, const QByteArray &bytes, const std::optional<TestKey> &signer)
     {
         m_package = bytes;
-        const QString path = f->writePackage(QStringLiteral("publicado.airoplugin"), bytes);
+        const QString path = f->writePackage(QStringLiteral("publicado.fourclipplugin"), bytes);
         const PluginPackage package = PluginPackage::open(path, f->controller->installation().verifier());
         const QByteArray signature = signer ? signer->signer().sign(package.digest()) : QByteArrayLiteral("x");
         m_release = {{QStringLiteral("version"), version},
@@ -80,7 +80,7 @@ private:
                      {QStringLiteral("apiMax"), plugin::ApiVersion},
                      {QStringLiteral("size"), bytes.size()},
                      {QStringLiteral("sha256"), sha256Hex(bytes)},
-                     {QStringLiteral("url"), QStringLiteral("/packages/exemplo.airoplugin")},
+                     {QStringLiteral("url"), QStringLiteral("/packages/exemplo.fourclipplugin")},
                      {QStringLiteral("signature"), QString::fromLatin1(signature.toBase64())}};
     }
 
@@ -107,7 +107,7 @@ private slots:
         m_server.route(QStringLiteral("/api/v1/plugins/<arg>"), [this](const QString &) {
             return QHttpServerResponse(details());
         });
-        m_server.route(QStringLiteral("/packages/exemplo.airoplugin"), [this] {
+        m_server.route(QStringLiteral("/packages/exemplo.fourclipplugin"), [this] {
             return QHttpServerResponse(QByteArrayLiteral("application/octet-stream"), m_package);
         });
         m_tcp = new QTcpServer(this);
@@ -163,7 +163,7 @@ private slots:
         QCOMPARE(again.url(), base());
     }
 
-    // O idioma do Airo vai desde o primeiro pedido, sem esperar o operador trocar de idioma.
+    // O idioma do 4clip vai desde o primeiro pedido, sem esperar o operador trocar de idioma.
     void languageIsSentFromTheStart()
     {
         PluginStoreController english({f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
@@ -178,7 +178,7 @@ private slots:
         openStore();
         QCOMPARE(listedState(), QStringLiteral("available"));
         QVERIFY(f->installFile(QUrl::fromLocalFile(
-            f->writePackage(QStringLiteral("v1.airoplugin"), exemploPackage(QStringLiteral("1.0.0"), f->key)))));
+            f->writePackage(QStringLiteral("v1.fourclipplugin"), exemploPackage(QStringLiteral("1.0.0"), f->key)))));
         QCOMPARE(listedState(), QStringLiteral("installed"));
 
         publish(QStringLiteral("1.1.0"), exemploPackage(QStringLiteral("1.1.0"), f->key), f->key);
@@ -302,7 +302,7 @@ private slots:
     {
         openStore();
         QSignalSpy failed(m_store.get(), &PluginStoreController::failed);
-        QVERIFY(!m_store->install(QStringLiteral("io.airo.outro")));
+        QVERIFY(!m_store->install(QStringLiteral("io.fourclip.outro")));
         QCOMPARE(failed.count(), 1);
     }
 

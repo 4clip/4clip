@@ -8,7 +8,7 @@
 #include <QSysInfo>
 #include <QUrl>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -101,7 +101,7 @@ QString AccountService::diskUsage() const
 
 void AccountService::startLogin()
 {
-    m_login.start(tr("Airo · %1").arg(QSysInfo::machineHostName()));
+    m_login.start(tr("4clip · %1").arg(QSysInfo::machineHostName()));
 }
 
 void AccountService::cancelLogin()
@@ -187,7 +187,7 @@ void AccountService::onSyncFailed(const QString &reason)
     emit libraryChanged();
 }
 
-// Só o token: o que está no ar e o cache continuam (sem conta, o Airo usa o que está guardado).
+// Só o token: o que está no ar e o cache continuam (sem conta, o 4clip usa o que está guardado).
 void AccountService::forgetToken()
 {
     m_login.cancel();
@@ -219,4 +219,4 @@ void AccountService::onSessionExpired()
     emit syncChanged();
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

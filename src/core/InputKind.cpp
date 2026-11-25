@@ -2,7 +2,7 @@
 
 #include <QCoreApplication>
 
-namespace airo {
+namespace fourclip {
 namespace InputKind {
 
 QString displayName(Value kind)
@@ -44,4 +44,4 @@ bool receivesFromNetwork(Value kind)
 }
 
 } // namespace InputKind
-} // namespace airo
+} // namespace fourclip

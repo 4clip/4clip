@@ -13,10 +13,10 @@
 
 #include <obs.h>
 
-using namespace airo;
+using namespace fourclip;
 
-// Integração com a libobs de verdade (só no build com AIRO_WITH_LIBOBS; o teste é um .app com a
-// libobs dentro, como o Airo): MultiCorder grava um arquivo por input e o replay salva os últimos
+// Integração com a libobs de verdade (só no build com FOURCLIP_WITH_LIBOBS; o teste é um .app com a
+// libobs dentro, como o 4clip): MultiCorder grava um arquivo por input e o replay salva os últimos
 // segundos. Sem a libobs iniciando nesta máquina, o teste é pulado (não falha).
 class TestObsCaptures : public QObject
 {
@@ -81,8 +81,8 @@ private slots:
     {
         QStandardPaths::setTestModeEnabled(true);
         QVERIFY(dir.isValid());
-        // AIRO_KEEP_TEST_FILES=1 deixa os arquivos gravados para conferir (ex.: com ffprobe).
-        dir.setAutoRemove(!qEnvironmentVariableIsSet("AIRO_KEEP_TEST_FILES"));
+        // FOURCLIP_KEEP_TEST_FILES=1 deixa os arquivos gravados para conferir (ex.: com ffprobe).
+        dir.setAutoRemove(!qEnvironmentVariableIsSet("FOURCLIP_KEEP_TEST_FILES"));
         qInfo() << "Arquivos em" << dir.path();
         QString error;
         engine = ObsEngine::create(&error);

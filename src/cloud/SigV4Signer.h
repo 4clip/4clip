@@ -8,7 +8,7 @@
 #include <QString>
 #include <QUrl>
 
-namespace airo {
+namespace fourclip {
 
 using HttpHeaders = QList<QPair<QByteArray, QByteArray>>;
 
@@ -72,4 +72,4 @@ private:
     SigV4Credentials m_credentials;
 };
 
-} // namespace airo
+} // namespace fourclip

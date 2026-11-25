@@ -13,7 +13,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -326,4 +326,4 @@ void ExternalOutputController::setTrainingMode(TrainingMode *training)
     m_training = training;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -7,7 +7,7 @@
 #include <QList>
 #include <QVariantMap>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // O que está sendo lido, compartilhado por todos os inputs Bíblia do preset: passagem atual,
 // posição, texto visível ou oculto e a fila do evento.
@@ -63,4 +63,4 @@ private:
     ReadingQueue m_queue;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

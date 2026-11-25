@@ -8,7 +8,7 @@
 #include <QJsonDocument>
 #include <QSaveFile>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 JsonFile::JsonFile(QString path)
     : m_path(std::move(path))
@@ -52,4 +52,4 @@ bool JsonFile::remove() const
     return !exists() || QFile::remove(m_path);
 }
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

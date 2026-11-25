@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -143,4 +143,4 @@ Rundown Rundown::fromMap(const QVariantMap &map)
     return rundown;
 }
 
-} // namespace airo
+} // namespace fourclip

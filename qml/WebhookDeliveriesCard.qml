@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // "Entregas recentes" do webhook escolhido (mockup Webhooks): nome e URL, Editar, Enviar teste
 // e Excluir; o aviso de pausa automática; a tabela de entregas e o payload da escolhida.

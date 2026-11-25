@@ -3,7 +3,7 @@
 #include "ObsEngine.h"
 #include "ObsPerformanceTest.h"
 
-namespace airo {
+namespace fourclip {
 
 void ObsEngine::startPerformanceTest(const PerformanceTestRequest &request)
 {
@@ -20,4 +20,4 @@ void ObsEngine::cancelPerformanceTest()
         m_benchmark->cancel();
 }
 
-} // namespace airo
+} // namespace fourclip

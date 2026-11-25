@@ -11,12 +11,12 @@
 
 class QNetworkAccessManager;
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 class PluginPackage;
 }
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 namespace store {
 class PluginStoreClient;
@@ -51,7 +51,7 @@ public:
         QSettings *settings = nullptr;
         QNetworkAccessManager *network = nullptr;
         ExternalPluginsController *installed = nullptr;
-        QString airoVersion;
+        QString fourclipVersion;
         QString platform;          // PluginPlatform::current()
         QString downloadDirectory; // vazio: a pasta temporária do sistema
         QString language;          // idioma da interface ao abrir (Accept-Language desde o 1º pedido)
@@ -115,4 +115,4 @@ private:
     QString m_awaitingFile; // pacote baixado esperando a confirmação das permissões
 };
 
-} // namespace airo
+} // namespace fourclip

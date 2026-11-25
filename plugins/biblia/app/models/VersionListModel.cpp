@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -86,4 +86,4 @@ QList<int> VersionListModel::changedRoles(const Row &before, const Row &after)
     return roles;
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

@@ -2,7 +2,7 @@
 
 #include <QList>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 // Fila de hinos do evento (ids, na ordem em que serão cantados). Classe de valor; quem
 // protege o hino atual de sair da fila é a Presentation.
@@ -30,4 +30,4 @@ private:
     QList<int> m_ids;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

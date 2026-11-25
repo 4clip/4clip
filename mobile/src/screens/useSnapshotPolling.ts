@@ -2,14 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { HttpSnapshotSource } from '../api/HttpSnapshotSource';
-import type { AiroInput, AiroState, AiroTarget } from '../api/protocol';
-import { getToken } from '../storage/airoStorage';
+import type { FourclipInput, FourclipState, FourclipTarget } from '../api/protocol';
+import { getToken } from '../storage/fourclipStorage';
 import type { SnapshotSource, SnapshotTarget } from '../api/SnapshotSource';
 
 const LIVE_INTERVAL_MS = 333;
 const THUMBNAIL_INTERVAL_MS = 2_000;
 
-export function useSnapshotPolling(status: string, target: AiroTarget | null, state: AiroState): Record<string, string> {
+export function useSnapshotPolling(status: string, target: FourclipTarget | null, state: FourclipState): Record<string, string> {
   const [source] = useState<SnapshotSource>(() => new HttpSnapshotSource());
   const connectionKey = target ? `${target.host}:${target.port}:${target.httpPort}` : '';
   // Chaves estáveis: o estado muda a cada evento (até de áudio), e reiniciar todas as buscas de
@@ -69,6 +69,6 @@ export function useSnapshotPolling(status: string, target: AiroTarget | null, st
   return snapshots.connectionKey === connectionKey ? snapshots.values : {};
 }
 
-export function inputSnapshot(input: AiroInput, snapshots: Record<string, string>): string | undefined {
+export function inputSnapshot(input: FourclipInput, snapshots: Record<string, string>): string | undefined {
   return snapshots[`input:${input.id}`];
 }

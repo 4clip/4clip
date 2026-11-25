@@ -13,28 +13,28 @@
 
 #include <memory>
 
-using airo::ExternalPlugin;
-using airo::ExternalPluginStatus;
-using State = airo::ExternalPluginStatus::State;
+using fourclip::ExternalPlugin;
+using fourclip::ExternalPluginStatus;
+using State = fourclip::ExternalPluginStatus::State;
 
 namespace {
 
 constexpr int CounterInput = 5;
 constexpr int WaitMs = 15000;
 constexpr int NonBlockingMs = 200;
-const QString Count = QStringLiteral("io.airo.exemplo.contar");
-const QString Crash = QStringLiteral("io.airo.exemplo.cair");
+const QString Count = QStringLiteral("io.fourclip.exemplo.contar");
+const QString Crash = QStringLiteral("io.fourclip.exemplo.cair");
 
-airo::ExternalPluginSpec exemploSpec(const QStringList &actions = {Count, Crash}, const QStringList &permissions = {})
+fourclip::ExternalPluginSpec exemploSpec(const QStringList &actions = {Count, Crash}, const QStringList &permissions = {})
 {
-    airo::ExternalPluginSpec spec;
-    spec.manifest.id = QStringLiteral("io.airo.exemplo");
+    fourclip::ExternalPluginSpec spec;
+    spec.manifest.id = QStringLiteral("io.fourclip.exemplo");
     spec.manifest.permissions = permissions;
     spec.manifest.name = QStringLiteral("Exemplo externo");
     spec.manifest.version = QStringLiteral("1.0.0");
     spec.declaredActions = actions;
     spec.declaredInputTypes = {QStringLiteral("contador")};
-    spec.executable = QStringLiteral(AIRO_EXEMPLO_EXE);
+    spec.executable = QStringLiteral(FOURCLIP_EXEMPLO_EXE);
     spec.workingDirectory = QFileInfo(spec.executable).absolutePath();
     return spec;
 }
@@ -65,9 +65,9 @@ QByteArray fetch(const QUrl &url)
     return reply->readAll();
 }
 
-airo::ExternalPluginOptions fastOptions()
+fourclip::ExternalPluginOptions fastOptions()
 {
-    airo::ExternalPluginOptions options;
+    fourclip::ExternalPluginOptions options;
     options.restartDelayMs = 10;
     options.clock = [] { return qint64(0); }; // todas as quedas no mesmo minuto
     return options;
@@ -123,7 +123,7 @@ private slots:
         waitRunning(plugin, *m_host, 1);
         QElapsedTimer timer;
         timer.start();
-        QVERIFY(plugin.runAction(Count, airo::NoInput));
+        QVERIFY(plugin.runAction(Count, fourclip::NoInput));
         QVERIFY(timer.elapsed() < NonBlockingMs);
         QTRY_COMPARE_WITH_TIMEOUT(m_host->events.size(), 1, WaitMs);
         QCOMPARE(m_host->events.first().first, QStringLiteral("exemplo.contou"));
@@ -142,8 +142,8 @@ private slots:
         plugin.activate(*m_host);
         waitRunning(plugin, *m_host, 1);
         QCOMPARE(m_host->actionCount(Crash), 0);
-        QVERIFY(!plugin.runAction(Crash, airo::NoInput));
-        QVERIFY(!plugin.runAction(QStringLiteral("io.airo.exemplo.nada"), airo::NoInput));
+        QVERIFY(!plugin.runAction(Crash, fourclip::NoInput));
+        QVERIFY(!plugin.runAction(QStringLiteral("io.fourclip.exemplo.nada"), fourclip::NoInput));
         plugin.deactivate();
     }
 
@@ -152,11 +152,11 @@ private slots:
         ExternalPlugin plugin(exemploSpec(), fastOptions());
         plugin.activate(*m_host);
         waitRunning(plugin, *m_host, 1);
-        QVERIFY(plugin.runAction(Crash, airo::NoInput));
+        QVERIFY(plugin.runAction(Crash, fourclip::NoInput));
         QTRY_COMPARE_WITH_TIMEOUT(plugin.status()->restarts(), 1, WaitMs);
         QCOMPARE(m_host->statuses.value(CounterInput), QStringLiteral("Plugin reiniciando"));
         waitRunning(plugin, *m_host, 2);
-        QVERIFY(plugin.runAction(Count, airo::NoInput));
+        QVERIFY(plugin.runAction(Count, fourclip::NoInput));
         QTRY_COMPARE_WITH_TIMEOUT(m_host->events.size(), 1, WaitMs);
         plugin.deactivate();
     }
@@ -167,14 +167,14 @@ private slots:
         plugin.activate(*m_host);
         for (int crash = 1; crash <= 4; ++crash) {
             waitRunning(plugin, *m_host, crash);
-            QVERIFY(plugin.runAction(Crash, airo::NoInput));
+            QVERIFY(plugin.runAction(Crash, fourclip::NoInput));
             QTRY_VERIFY_WITH_TIMEOUT(plugin.status()->state() != State::Running, WaitMs);
         }
         QTRY_COMPARE_WITH_TIMEOUT(plugin.status()->state(), State::Failed, WaitMs);
         QCOMPARE(plugin.status()->restarts(), 3);
         QCOMPARE(plugin.status()->failureReason(),
                  QStringLiteral("O plugin caiu várias vezes seguidas e não será reiniciado."));
-        QVERIFY(!plugin.runAction(Count, airo::NoInput));
+        QVERIFY(!plugin.runAction(Count, fourclip::NoInput));
 
         plugin.deactivate(); // o operador reativa: tudo recomeça
         plugin.activate(*m_host);
@@ -196,7 +196,7 @@ private slots:
         QCOMPARE(m_host->types.first().nextAction, Count);
         QObject *controller = m_host->controller;
         QCOMPARE(controller->property("count").toInt(), 0);
-        QVERIFY(plugin.runAction(Count, airo::NoInput));
+        QVERIFY(plugin.runAction(Count, fourclip::NoInput));
         QTRY_COMPARE_WITH_TIMEOUT(controller->property("count").toInt(), 1, WaitMs);
         QVERIFY(QMetaObject::invokeMethod(controller, "reset"));
         QTRY_COMPARE_WITH_TIMEOUT(controller->property("count").toInt(), 0, WaitMs);
@@ -205,7 +205,7 @@ private slots:
     }
 
     // Com "localServer" e o motor que desenha páginas: o exemplo abre o servidor na porta que o
-    // Airo reservou e o input recebe a página, que responde de verdade.
+    // 4clip reservou e o input recebe a página, que responde de verdade.
     void webPageComesFromTheReservedPort()
     {
         m_host->showsWeb = true;
@@ -213,12 +213,12 @@ private slots:
         plugin.activate(*m_host);
         waitRunning(plugin, *m_host, 1);
         QTRY_VERIFY_WITH_TIMEOUT(m_host->webPages.contains(CounterInput), WaitMs);
-        const airo::plugin::WebPage page = m_host->webPages.value(CounterInput);
+        const fourclip::plugin::WebPage page = m_host->webPages.value(CounterInput);
         QCOMPARE(page.url.host(), QStringLiteral("127.0.0.1"));
         QVERIFY(page.url.port() > 0);
         QVERIFY(page.transparent);
         QVERIFY(fetch(page.url).contains("id=\"n\""));
-        QVERIFY(plugin.runAction(Count, airo::NoInput));
+        QVERIFY(plugin.runAction(Count, fourclip::NoInput));
         QTRY_COMPARE_WITH_TIMEOUT(fetch(page.url.resolved(QUrl(QStringLiteral("count")))), QByteArray("1"), WaitMs);
         plugin.deactivate();
     }
@@ -228,13 +228,13 @@ private slots:
     void crashReturnsTheInputToTheFrame()
     {
         m_host->showsWeb = true;
-        airo::ExternalPluginOptions options = fastOptions();
+        fourclip::ExternalPluginOptions options = fastOptions();
         options.restartDelayMs = 60000; // fica em "reiniciando" durante o teste
         ExternalPlugin plugin(exemploSpec({Count, Crash}, {QStringLiteral("localServer")}), options);
         plugin.activate(*m_host);
         waitRunning(plugin, *m_host, 1);
         QTRY_VERIFY_WITH_TIMEOUT(!m_host->webPages.value(CounterInput).url.isEmpty(), WaitMs);
-        QVERIFY(plugin.runAction(Crash, airo::NoInput));
+        QVERIFY(plugin.runAction(Crash, fourclip::NoInput));
         QTRY_COMPARE_WITH_TIMEOUT(plugin.status()->state(), State::Restarting, WaitMs);
         QVERIFY(m_host->webPages.contains(CounterInput));
         QVERIFY(m_host->webPages.value(CounterInput).url.isEmpty());
@@ -247,7 +247,7 @@ private slots:
         ExternalPlugin plugin(exemploSpec(), fastOptions());
         plugin.activate(*m_host);
         waitRunning(plugin, *m_host, 1);
-        QVERIFY(plugin.runAction(Count, airo::NoInput));
+        QVERIFY(plugin.runAction(Count, fourclip::NoInput));
         QTRY_VERIFY_WITH_TIMEOUT(m_host->frames.contains(CounterInput), WaitMs);
         QVERIFY(m_host->webPages.isEmpty());
         plugin.deactivate();
@@ -263,8 +263,8 @@ private slots:
         plugin.deactivate();
         QVERIFY(timer.elapsed() < NonBlockingMs);
         QCOMPARE(plugin.status()->state(), State::Stopped);
-        QVERIFY(plugin.findChildren<airo::PluginSession *>().isEmpty()); // passou para a aplicação
-        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<airo::PluginSession *>().isEmpty(), WaitMs);
+        QVERIFY(plugin.findChildren<fourclip::PluginSession *>().isEmpty()); // passou para a aplicação
+        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<fourclip::PluginSession *>().isEmpty(), WaitMs);
         QCOMPARE(plugin.status()->state(), State::Stopped);
         QCOMPARE(plugin.status()->restarts(), 0);
     }
@@ -281,8 +281,8 @@ private slots:
         timer.start();
         plugin.reset();
         QVERIFY(timer.elapsed() < NonBlockingMs);
-        QCOMPARE(qApp->findChildren<airo::PluginSession *>().size(), 1);
-        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<airo::PluginSession *>().isEmpty(), WaitMs);
+        QCOMPARE(qApp->findChildren<fourclip::PluginSession *>().size(), 1);
+        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<fourclip::PluginSession *>().isEmpty(), WaitMs);
     }
 
     // Desinstalar apaga os arquivos logo depois de desligar: o processo termina antes, sem o
@@ -293,12 +293,12 @@ private slots:
         plugin.activate(*m_host);
         waitRunning(plugin, *m_host, 1);
         plugin.deactivate();
-        const QList<airo::PluginSession *> leaving = qApp->findChildren<airo::PluginSession *>();
+        const QList<fourclip::PluginSession *> leaving = qApp->findChildren<fourclip::PluginSession *>();
         QCOMPARE(leaving.size(), 1);
-        QSignalSpy ended(leaving.first(), &airo::PluginSession::ended);
+        QSignalSpy ended(leaving.first(), &fourclip::PluginSession::ended);
         plugin.endLeavingProcesses();
         QCOMPARE(ended.count(), 1); // já saiu, sem voltar ao laço de eventos
-        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<airo::PluginSession *>().isEmpty(), WaitMs);
+        QTRY_VERIFY_WITH_TIMEOUT(qApp->findChildren<fourclip::PluginSession *>().isEmpty(), WaitMs);
     }
 
     // Um executável que nunca conecta (ou nunca chama hello) não fica "Iniciando" para sempre:
@@ -306,7 +306,7 @@ private slots:
     void silentExecutableTimesOut()
     {
 #ifdef Q_OS_WIN
-        // O cmd.exe sem argumentos espera comandos na entrada e nunca fala com o Airo.
+        // O cmd.exe sem argumentos espera comandos na entrada e nunca fala com o 4clip.
         const QString script = QStandardPaths::findExecutable(QStringLiteral("cmd"));
         QVERIFY(!script.isEmpty());
 #else
@@ -317,10 +317,10 @@ private slots:
         file.close();
         QVERIFY(file.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
 #endif
-        airo::ExternalPluginSpec spec = exemploSpec();
+        fourclip::ExternalPluginSpec spec = exemploSpec();
         spec.executable = script;
         spec.workingDirectory = m_host->storage.path();
-        airo::ExternalPluginOptions options = fastOptions();
+        fourclip::ExternalPluginOptions options = fastOptions();
         options.handshakeTimeoutMs = 200;
         ExternalPlugin plugin(spec, options);
         plugin.activate(*m_host);
@@ -330,7 +330,7 @@ private slots:
 
     void missingExecutableFails()
     {
-        airo::ExternalPluginSpec spec = exemploSpec();
+        fourclip::ExternalPluginSpec spec = exemploSpec();
         spec.executable = m_host->storage.filePath(QStringLiteral("nao-existe"));
         ExternalPlugin plugin(spec, fastOptions());
         plugin.activate(*m_host);

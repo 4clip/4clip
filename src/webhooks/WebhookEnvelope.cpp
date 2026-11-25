@@ -6,7 +6,7 @@
 #include <QMessageAuthenticationCode>
 #include <QRandomGenerator>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -75,7 +75,7 @@ QByteArray WebhookEnvelope::body() const
     out += field("event", scalar(event));
     out += field("timestamp", scalar(formatTimestamp(timestamp)));
     out += field("project", scalar(project));
-    out += field("airo_version", scalar(airoVersion));
+    out += field("fourclip_version", scalar(fourclipVersion));
     out += field("data", writeObject(data, 1), true);
     return out + "}\n";
 }
@@ -100,4 +100,4 @@ QString WebhookEnvelope::signature(const QByteArray &body, const QString &secret
     return QStringLiteral("sha256=") + QString::fromLatin1(mac.toHex());
 }
 
-} // namespace airo
+} // namespace fourclip

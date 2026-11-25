@@ -4,7 +4,7 @@
 
 #include <string>
 
-namespace airo {
+namespace fourclip {
 
 // Chaves no Gerenciador de Credenciais do Windows, como credencial genérica "<serviço>/<chave>".
 // Ficam só neste computador e só para o usuário do Windows que as gravou.
@@ -24,4 +24,4 @@ private:
     QString m_service;
 };
 
-} // namespace airo
+} // namespace fourclip

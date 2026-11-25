@@ -20,7 +20,7 @@
 @protocol CefAppProtocol <CrAppControlProtocol>
 @end
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -57,4 +57,4 @@ void CefAppSupport::install()
     qCDebug(lcEngine) << "NSApp preparado para o CEF:" << class_getName(appClass);
 }
 
-} // namespace airo
+} // namespace fourclip

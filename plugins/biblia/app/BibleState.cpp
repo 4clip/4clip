@@ -2,7 +2,7 @@
 
 #include "ReferenceFormat.h"
 
-namespace airo::biblia::BibleState {
+namespace fourclip::biblia::BibleState {
 
 namespace {
 
@@ -53,4 +53,4 @@ QVariantMap of(const Source &source, const PassageText &text)
             {QStringLiteral("queue"), queueOf(reading, text)}};
 }
 
-} // namespace airo::biblia::BibleState
+} // namespace fourclip::biblia::BibleState

@@ -2,7 +2,7 @@
 
 #include "SecretStore.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -45,4 +45,4 @@ QString AssistantKey::masked() const
     return prefix + QStringLiteral("…") + key.right(VisibleTail);
 }
 
-} // namespace airo
+} // namespace fourclip

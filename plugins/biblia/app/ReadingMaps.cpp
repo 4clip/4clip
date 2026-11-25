@@ -1,6 +1,6 @@
 #include "ReadingMaps.h"
 
-namespace airo::biblia::ReadingMaps {
+namespace fourclip::biblia::ReadingMaps {
 
 QVariantMap current(const ReadingView &view, const BibleReading &reading, const DisplayStyle &style)
 {
@@ -33,4 +33,4 @@ QVariantMap inputView(const ReadingView &view, const BibleReading &reading, cons
             {QStringLiteral("screens"), int(screens.size())}};
 }
 
-} // namespace airo::biblia::ReadingMaps
+} // namespace fourclip::biblia::ReadingMaps

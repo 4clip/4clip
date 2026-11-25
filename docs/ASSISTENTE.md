@@ -3,7 +3,7 @@
 Status: **beta, desligado por padrão** (Configurações › Assistente). Feito, com testes: cadastro
 de ações, controlador, cliente da API da Claude, chave própria no cofre e o chat na tela (botão ✦
 na lateral, janela flutuante, cartões de confirmação e de escolha). Falta: barra de comando
-(⌘K), montagem do preset pela conversa, serviço do Airo, voz e o conjunto de frases de avaliação. Este documento registra o que foi decidido com o dono do projeto e como a funcionalidade é
+(⌘K), montagem do preset pela conversa, serviço do 4clip, voz e o conjunto de frases de avaliação. Este documento registra o que foi decidido com o dono do projeto e como a funcionalidade é
 construída.
 
 Protótipo clicável: [design/prototipos/assistente.html](../design/prototipos/assistente.html)
@@ -12,7 +12,7 @@ Protótipo clicável: [design/prototipos/assistente.html](../design/prototipos/a
 
 ## O que é
 
-Um chat dentro do Airo. O operador escreve (ou fala) o que quer, e o assistente faz no app:
+Um chat dentro do 4clip. O operador escreve (ou fala) o que quer, e o assistente faz no app:
 
 - "põe a câmera geral no preview e prepara um fade"
 - "abre o hino 15 da Harpa Cristã e põe por cima da câmera", "agora o refrão"
@@ -27,8 +27,8 @@ ao vivo, não ser uma demonstração.**
 
 | Assunto | Decisão |
 |---|---|
-| Quem paga a IA | Por padrão, um **serviço do Airo**. Nas configurações, o usuário pode colocar a **própria chave de API**. |
-| Sem internet | O assistente **não funciona offline**. O painel avisa e o resto do Airo segue igual: nada do switcher depende da IA. |
+| Quem paga a IA | Por padrão, um **serviço do 4clip**. Nas configurações, o usuário pode colocar a **própria chave de API**. |
+| Sem internet | O assistente **não funciona offline**. O painel avisa e o resto do 4clip segue igual: nada do switcher depende da IA. |
 | Idiomas | **Português e inglês**, por enquanto. |
 | Alcance | A v1 começa com poucas ações; com o tempo, mais coisas passam a ser controladas pela IA (ver [Cadastro de ações](#cadastro-de-ações)). |
 | Conversa | Chat com **cartões clicáveis** (opções, listas, confirmação, resumo). O assistente pergunta quando há dúvida. |
@@ -38,7 +38,7 @@ ao vivo, não ser uma demonstração.**
 ## Princípio: uma camada fina sobre o que já existe
 
 O assistente **não mexe no estado do switcher**. Ele só traduz o texto em chamadas das funções
-que o Airo já tem, com nome, parâmetros validados e permissão: as mesmas da API
+que o 4clip já tem, com nome, parâmetros validados e permissão: as mesmas da API
 ([API.md](API.md), `ApiFunctions`), que rodam pelos mesmos controladores dos botões e atalhos.
 
 - A IA escolhe **qual função** e **com quais parâmetros**. Quem valida e executa é o C++.
@@ -107,8 +107,8 @@ transforma cada uma num item do modelo de mensagens:
 | Resumo do preset | `propor_preset` | o que será criado, com pendências |
 | Ação feita | gerado pelo controlador | "✓ PreviewInput · Câmera Geral" no histórico |
 
-- **As opções vêm dos dados do Airo**, com o id de cada coisa (aparelho, input, hinário). O
-  clique devolve o id à conversa. Opção que não existe no Airo é descartada antes de aparecer.
+- **As opções vêm dos dados do 4clip**, com o id de cada coisa (aparelho, input, hinário). O
+  clique devolve o id à conversa. Opção que não existe no 4clip é descartada antes de aparecer.
 - O operador pode responder escrevendo em vez de clicar.
 - Só perguntar quando há ambiguidade real ou falta algo sem padrão razoável. O resto segue o
   padrão e aparece no resumo, onde dá para mudar.
@@ -127,7 +127,7 @@ transforma cada uma num item do modelo de mensagens:
 
 O que a IA não sabe e como resolver:
 
-- **Aparelhos:** o Airo manda só os nomes dos aparelhos conectados (`InputsController::devices`).
+- **Aparelhos:** o 4clip manda só os nomes dos aparelhos conectados (`InputsController::devices`).
 - **Arquivos:** a IA não vê o disco. A lista é criada vazia, com pendência, ou recebe só os
   **nomes** dos arquivos de uma pasta que o operador escolher.
 - **Chave de transmissão:** nunca passa pela IA. Fica pendente e é colada direto no cofre.
@@ -173,7 +173,7 @@ Referência visual: o protótipo e o mockup.
 | nomes dos aparelhos e, se o operador escolher uma pasta, nomes de arquivos | conteúdo dos arquivos |
 | o nome digitado num lower third | URLs de inputs Navegador (filtrar do estado) |
 
-O painel diz isso numa linha. A política de privacidade do serviço do Airo precisa dizer o que
+O painel diz isso numa linha. A política de privacidade do serviço do 4clip precisa dizer o que
 fica guardado e por quanto tempo.
 
 ## Chave e serviço
@@ -182,7 +182,7 @@ fica guardado e por quanto tempo.
   Gerenciador de Credenciais no Windows e Secret Service (libsecret) no Linux. Linux compilado
   sem libsecret guarda em memória (aviso no log) e a chave se perde a cada abertura. Os cofres do
   Windows e do Linux compilam no CI, mas ainda não foram conferidos num computador de verdade.
-- **Serviço do Airo:** como o código é aberto, um intermediário gratuito sem controle seria
+- **Serviço do 4clip:** como o código é aberto, um intermediário gratuito sem controle seria
   abusado. Precisa de conta ou registro do aparelho, limite de uso por conta, política de
   privacidade e alguém pagando a conta da Anthropic.
 
@@ -204,7 +204,7 @@ Valores de novembro de 2026 (preço por milhão de tokens, entrada / saída):
   sem `tool_choice` forçado (recusado no Opus 5.5); `stop_reason: "refusal"` vira aviso; tempo
   limite de 45 s, e se estourar, "não respondeu" e nada roda.
 - Histórico só por acréscimo: o Opus 5.5 guarda o raciocínio preso à conversa que o gerou, e
-  recusa um histórico editado. Por isso o estado do Airo vai num bloco do turno em que foi lido
+  recusa um histórico editado. Por isso o estado do 4clip vai num bloco do turno em que foi lido
   (nunca reescrito), a resposta volta exatamente como chegou, e o pedido manda
   `block_binding: drop_block` para o caso de as ferramentas mudarem no meio (plugin ligado):
   a API descarta o raciocínio antigo em vez de falhar.
@@ -222,7 +222,7 @@ Segue o [ARCHITECTURE.md](ARCHITECTURE.md): regra no controlador, QML só mostra
 | `src/assistant` | `AiClient` (interface, feito) | manda a conversa, recebe texto e chamadas de ferramenta |
 | `src/assistant` | `ClaudeAiClient`, `ClaudeMessages` (feito) | API Messages por HTTPS: formato do pedido, resposta, erros, tempo limite |
 | `src/assistant` | `AssistantKey` (feito) | a chave própria no cofre do sistema |
-| | `ClaudeAiClient` | implementação real por HTTP, serviço do Airo ou chave própria |
+| | `ClaudeAiClient` | implementação real por HTTP, serviço do 4clip ou chave própria |
 | `src/assistant` | `AssistantCalls` (feito) | ferramentas de uma resposta: roda direto ou para no cartão, pelo nível de risco |
 | `src/controllers` | `AssistantController` (feito) | conversa e idas e voltas com a IA; executa por `ApiFunctions` via `AssistantCalls` |
 | `src/models` | `AssistantMessagesModel` (feito) | mensagens e cartões para o QML (papel `kind` por tipo) |
@@ -234,7 +234,7 @@ Segue o [ARCHITECTURE.md](ARCHITECTURE.md): regra no controlador, QML só mostra
 
 - `AssistantController` com `FakeEngine` e um **`FakeAiClient`** que devolve chamadas prontas,
   inclusive erradas: input que não existe, parâmetro inválido, ação de risco sem confirmação,
-  opção que não existe no Airo, resposta fora do formato, tempo esgotado.
+  opção que não existe no 4clip, resposta fora do formato, tempo esgotado.
 - `PresetPlanBuilder` com planos válidos e inválidos.
 - **Conjunto de frases de avaliação** (umas 100, em português e inglês), cada uma com a chamada
   ou o plano esperado, rodado contra a IA de verdade antes de cada versão. Se o acerto não passar
@@ -246,7 +246,7 @@ Segue o [ARCHITECTURE.md](ARCHITECTURE.md): regra no controlador, QML só mostra
 2. **`AssistantController` com `FakeAiClient`:** preview, overlays, Hinário e Bíblia, com
    confirmação e cartões.
 3. **Preset pela conversa:** `PresetPlan`, `PresetPlanBuilder` e o resumo com pendências.
-4. **Serviço do Airo, chave própria** e cofre no Windows e no Linux.
+4. **Serviço do 4clip, chave própria** e cofre no Windows e no Linux.
 5. **Chat flutuante e barra de comando** no QML, seguindo o mockup.
 6. **Voz** com apertar para falar.
 
@@ -264,7 +264,7 @@ padrão.
 
 ## Em aberto
 
-- Conta, limite de uso e custo do serviço do Airo.
+- Conta, limite de uso e custo do serviço do 4clip.
 - Qual modelo, depois de medir.
 - Qual transcrição de voz usar em cada sistema.
 - Funções de Título na API (`SetText` / `AddTitle`).

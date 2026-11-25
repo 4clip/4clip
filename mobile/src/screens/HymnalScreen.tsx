@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { HymnalState, HymnChanged } from '../api/protocol';
-import { useAiroStore } from '../store/useAiroStore';
+import { useFourclipStore } from '../store/useFourclipStore';
 import { t } from '../i18n';
 import { colors, spacing, typography } from '../theme/tokens';
 import { Card } from '../components/Card';
@@ -12,13 +12,13 @@ import { HymnSearchSection } from './hymnal/HymnSearchSection';
 import { StanzaPicker } from './hymnal/HymnalSections';
 
 export function HymnalScreen() {
-  const hymnState = useAiroStore((store) => store.state.hymnal);
-  const hymnEvent = useAiroStore((store) => store.state.hymn);
-  const status = useAiroStore((store) => store.status);
-  const hasPermission = useAiroStore((store) => store.permissions.includes('inputs'));
-  const canRead = useAiroStore((store) => store.permissions.includes('read'));
-  const call = useAiroStore((store) => store.call);
-  const searchHymns = useAiroStore((store) => store.searchHymns);
+  const hymnState = useFourclipStore((store) => store.state.hymnal);
+  const hymnEvent = useFourclipStore((store) => store.state.hymn);
+  const status = useFourclipStore((store) => store.status);
+  const hasPermission = useFourclipStore((store) => store.permissions.includes('inputs'));
+  const canRead = useFourclipStore((store) => store.permissions.includes('read'));
+  const call = useFourclipStore((store) => store.call);
+  const searchHymns = useFourclipStore((store) => store.searchHymns);
   const hymn = hymnState ?? fromHymnEvent(hymnEvent);
   const presentation = hymn?.presentation === 'main' ? t.hymnal.mainPresentation : hymn?.presentation ?? '';
   const hymnMeta = hymn ? [hymn.hymnal, presentation ? t.hymnal.presentation(presentation) : null, t.hymnal.progress(hymn.stanza, hymn.stanzas)].filter(Boolean).join(' · ') : '';

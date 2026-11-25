@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace airo::RundownTime {
+namespace fourclip::RundownTime {
 
 // "19:30" -> minutos desde a meia-noite; -1 se inválido.
 int parseClock(const QString &text);
@@ -13,4 +13,4 @@ QString formatClock(qint64 msSinceMidnight);
 // ms -> "4:30" ou "1:02:00".
 QString formatDuration(int ms);
 
-} // namespace airo::RundownTime
+} // namespace fourclip::RundownTime

@@ -14,13 +14,13 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 using namespace updatetest;
 
 namespace {
 
 // Só registra: a troca de verdade roda o auxiliar no fim do teste, com um processo já encerrado
-// no lugar do Airo (o auxiliar espera o Airo fechar).
+// no lugar do 4clip (o auxiliar espera o 4clip fechar).
 class RecordingInstaller : public UpdateInstaller
 {
 public:
@@ -81,7 +81,7 @@ private:
         for (qsizetype i = 0; i < m_package.size(); ++i)
             m_package[i] = char(i * 31 % 251);
         m_servedPackage = m_package;
-        m_feed = feedJson(QStringLiteral("0.2.0"), url(QStringLiteral("Airo-test.pkg")), m_package);
+        m_feed = feedJson(QStringLiteral("0.2.0"), url(QStringLiteral("4clip-test.pkg")), m_package);
         m_signature = signer.sign(m_feed);
     }
 
@@ -100,9 +100,9 @@ private:
 private slots:
     void initTestCase()
     {
-        m_server.route(QStringLiteral("/airo-update.json"), [this] { return QHttpServerResponse(m_feed); });
-        m_server.route(QStringLiteral("/airo-update.json.sig"), [this] { return QHttpServerResponse(m_signature); });
-        m_server.route(QStringLiteral("/Airo-test.pkg"), [this] {
+        m_server.route(QStringLiteral("/4clip-update.json"), [this] { return QHttpServerResponse(m_feed); });
+        m_server.route(QStringLiteral("/4clip-update.json.sig"), [this] { return QHttpServerResponse(m_signature); });
+        m_server.route(QStringLiteral("/4clip-test.pkg"), [this] {
             return QHttpServerResponse(QByteArrayLiteral("application/octet-stream"), m_servedPackage);
         });
         m_tcp = new QTcpServer(this);
@@ -116,7 +116,7 @@ private slots:
         m_installer.package.clear();
         m_settings = std::make_unique<QSettings>(m_dir.filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
         m_settings->clear();
-        m_updates = controller(QStringLiteral("airo-update.json"));
+        m_updates = controller(QStringLiteral("4clip-update.json"));
     }
 
     void cleanup() { m_updates.reset(); }
@@ -137,7 +137,7 @@ private slots:
         downloaded.close();
 #ifndef Q_OS_WIN
         // O auxiliar do AppImage é só sh, cp e mv: roda igual no macOS.
-        const QString target = m_dir.filePath(QStringLiteral("Airo.AppImage"));
+        const QString target = m_dir.filePath(QStringLiteral("4clip.AppImage"));
         QFile old(target);
         QVERIFY(old.open(QIODevice::WriteOnly));
         old.write("versão antiga");
@@ -151,7 +151,7 @@ private slots:
         QVERIFY(QFile::copy(plan.scriptResource, script));
         QStringList args = ScriptUpdateInstaller(plan, m_dir.path())
                                .arguments(script, m_installer.package, UpdateInstaller::AfterInstall::StayClosed);
-        args[1] = QString::number(finishedProcessId()); // o "Airo" que já fechou
+        args[1] = QString::number(finishedProcessId()); // o "4clip" que já fechou
         QCOMPARE(QProcess::execute(plan.program, args), 0);
         QFile installed(target);
         QVERIFY(installed.open(QIODevice::ReadOnly));
@@ -175,7 +175,7 @@ private slots:
 
     void feedSignedWithAnotherKeyIsRefused()
     {
-        publish(TestKey()); // chave que este Airo não conhece
+        publish(TestKey()); // chave que este 4clip não conhece
         m_updates->checkNow();
         QVERIFY(waitFor(UpdateController::State::Idle));
         QCOMPARE(m_updates->problem(), UpdateController::Problem::BadSignature);

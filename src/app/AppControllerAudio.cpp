@@ -14,7 +14,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Áudio: o operador mexe no modelo, o motor aplica; o motor mede, o modelo mostra. O
 // roteamento para os buses passa pelo AudioRouting (só buses ativos chegam ao motor).
@@ -37,4 +37,4 @@ void AppController::createAudio(Engine *engine)
     new MultiviewMeters({m_multiview, m_switcher, m_inputMeters, m_audio}, this);
 }
 
-} // namespace airo
+} // namespace fourclip

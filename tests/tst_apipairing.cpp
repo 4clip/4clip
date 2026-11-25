@@ -3,8 +3,8 @@
 #include <QJsonArray>
 #include <QTest>
 
-using namespace airo;
-using airo::test::ApiTestRig;
+using namespace fourclip;
+using fourclip::test::ApiTestRig;
 
 // Parear app mobile: código de 6 dígitos, 5 minutos, uso único, limite de tentativas (relógio do
 // teste), e o pair pelo WebSocket. Pela HTTP não há pareamento.
@@ -157,7 +157,7 @@ private slots:
         QCOMPARE(paired.value(QStringLiteral("permissions")).toArray().size(), 3);
         QVERIFY(rig->webSocket->clients().isEmpty()); // ainda falta o hello
 
-        const QJsonObject reply = rig->exchange(client, rig->hello(secret, QStringLiteral("Airo Remoto")));
+        const QJsonObject reply = rig->exchange(client, rig->hello(secret, QStringLiteral("4clip Remoto")));
         QVERIFY(reply.value(QStringLiteral("ok")).toBool());
         QCOMPARE(rig->webSocket->clients().first().tokenName, QStringLiteral("iPhone de Ana"));
         QVERIFY(!rig->pairing->active()); // uso único

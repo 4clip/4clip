@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace airo {
+namespace fourclip {
 
 // Relógio de um arquivo de áudio que precisa ficar no tempo dos outros (o WAV do MultiCorder ao
 // lado dos MP4): compara os quadros já gravados com os que o relógio do sistema diz que deveriam
@@ -29,4 +29,4 @@ private:
     quint64 m_toleranceFrames;
 };
 
-} // namespace airo
+} // namespace fourclip

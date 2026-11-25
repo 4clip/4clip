@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // "Esporte e tempo" na aba Placar (mockup ScoreboardTab), em listas para caber no painel:
 // esporte, duração de cada período, contagem, melhor de 3/5 sets (vôlei) e quantos períodos

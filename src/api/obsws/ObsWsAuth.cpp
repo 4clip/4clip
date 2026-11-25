@@ -3,7 +3,7 @@
 #include <QCryptographicHash>
 #include <QRandomGenerator>
 
-namespace airo {
+namespace fourclip {
 
 QString ObsWsAuth::randomText()
 {
@@ -27,4 +27,4 @@ QByteArray ObsWsAuth::expected(const QString &password, const QString &salt, con
     return response(secret(password, salt), challenge);
 }
 
-} // namespace airo
+} // namespace fourclip

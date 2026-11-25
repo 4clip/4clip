@@ -6,7 +6,7 @@
 
 #include <obs.hpp>
 
-namespace airo {
+namespace fourclip {
 namespace ObsLayout {
 
 // Margem das camadas que cabem na tela: 8% de cada lado, como a área segura de TV.
@@ -21,4 +21,4 @@ void fitIntoArea(obs_sceneitem_t *item, const VideoFormat &format, QRectF area, 
 void pinTopRight(obs_sceneitem_t *item, const VideoFormat &format);
 
 } // namespace ObsLayout
-} // namespace airo
+} // namespace fourclip

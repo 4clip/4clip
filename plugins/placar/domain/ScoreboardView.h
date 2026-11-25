@@ -6,7 +6,7 @@
 #include <QList>
 #include <QString>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 class Match;
 
@@ -41,4 +41,4 @@ struct ScoreboardView
     static ScoreboardView of(const Match &match, qint64 nowMs);
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

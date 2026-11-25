@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Veredito do teste de desempenho para um formato, pela carga medida.
 //
@@ -43,4 +43,4 @@ QString key(Headroom headroom);
 
 } // namespace PerformanceRating
 
-} // namespace airo
+} // namespace fourclip

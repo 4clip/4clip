@@ -6,7 +6,7 @@
 #include <QList>
 #include <QString>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 class SignatureVerifier;
 struct InstallRecord;
@@ -47,4 +47,4 @@ private:
     QString m_platform;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

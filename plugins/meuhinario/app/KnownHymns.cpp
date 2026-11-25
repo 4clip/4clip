@@ -1,6 +1,6 @@
 #include "KnownHymns.h"
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 KnownHymns::KnownHymns(const LibraryStore *store)
     : m_store(store)
@@ -31,4 +31,4 @@ void KnownHymns::forget()
     m_loaded = false;
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

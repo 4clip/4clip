@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace airo {
+namespace fourclip {
 
 // Uma amostra de desempenho (1×/s, do motor).
 struct PerformanceSample
@@ -39,4 +39,4 @@ private:
     qint64 m_lastLagged = -1;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -8,7 +8,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 inline constexpr int ExternalOutputCount = 4;
 
@@ -29,7 +29,7 @@ struct OutputDestination
 
     bool operator==(const OutputDestination &) const = default;
 
-    // Desenhada por uma janela do Airo num monitor (as demais são produzidas pelo motor).
+    // Desenhada por uma janela do 4clip num monitor (as demais são produzidas pelo motor).
     bool usesWindow() const { return kind == Kind::AutoScreen || kind == Kind::Screen || kind == Kind::Window; }
 
     // "auto", "screen:<id>", "window", "ndi", "sdi", "vcam".
@@ -66,4 +66,4 @@ struct OutputSettings
     static OutputSettings fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

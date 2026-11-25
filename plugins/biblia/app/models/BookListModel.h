@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // Livros da versão escolhida no seletor (BiblePicker), na ordem do pacote.
 class BookListModel : public QAbstractListModel
@@ -43,4 +43,4 @@ private:
     QList<Book> m_books;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 // Lê um zip de um arquivo, uma entrada por vez (o arquivo não é carregado inteiro). Tudo o que
 // vem do zip é tratado como hostil: o diretório central é validado ao abrir
@@ -36,4 +36,4 @@ private:
     QString m_error;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

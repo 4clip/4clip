@@ -18,17 +18,17 @@
 #include <cstdarg>
 #include <cstdio>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
-// Mensagens da libobs vão para a categoria airo.engine do Qt.
+// Mensagens da libobs vão para a categoria fourclip.engine do Qt.
 void forwardLog(int level, const char *format, va_list args, void *)
 {
     char message[4096];
     std::vsnprintf(message, sizeof(message), format, args);
     // A libobs e o FFmpeg escrevem o endereço inteiro de um stream que não abre (chave do RTMP,
-    // token do HLS): só servidor e porta chegam ao log do Airo.
+    // token do HLS): só servidor e porta chegam ao log do 4clip.
     const QString text = StreamUrl::redactAll(QString::fromUtf8(message));
 
     if (level <= LOG_WARNING)
@@ -51,7 +51,7 @@ void fpsFraction(double fps, uint32_t *numerator, uint32_t *denominator)
 
 QStringList allowedPlugins()
 {
-    return QString::fromLatin1(AIRO_OBS_PLUGINS).split(QLatin1Char(','), Qt::SkipEmptyParts);
+    return QString::fromLatin1(FOURCLIP_OBS_PLUGINS).split(QLatin1Char(','), Qt::SkipEmptyParts);
 }
 
 // O obs-browser passa estes argumentos ao CEF (CefMainArgs). Só o caminho do executável: as
@@ -111,7 +111,7 @@ bool ObsRuntime::resetVideo(const VideoFormat &format, QString *error)
     // NV12 é 8 bits: só espaços SDR (Rec. 709, Rec. 601). HDR pediria P010 e encoders de 10 bits.
     video.colorspace = ObsVideoColor::colorspace(format.color.space);
     video.range = ObsVideoColor::range(format.color.range);
-    // Só vale quando a saída tem tamanho diferente da base, e no Airo as duas são iguais. A
+    // Só vale quando a saída tem tamanho diferente da base, e no 4clip as duas são iguais. A
     // qualidade de redimensionamento do preset age nos itens das cenas (ObsScaleFilter) e, na
     // transmissão em outra resolução, no encoder (ObsEncoderScaling).
     video.scale_type = OBS_SCALE_BICUBIC;
@@ -145,10 +145,10 @@ bool ObsRuntime::resetAudio(QString *error)
     audio.speakers = SPEAKERS_STEREO;
     if (!obs_reset_audio(&audio)) {
         qCWarning(lcEngine) << "obs_reset_audio falhou com" << m_sampleRate << "Hz";
-        // A taxa só vale ao iniciar: depois de trocá-la, o operador precisa abrir o Airo de novo.
+        // A taxa só vale ao iniciar: depois de trocá-la, o operador precisa abrir o 4clip de novo.
         *error = QCoreApplication::translate("ObsRuntime",
                                              "Não foi possível preparar o áudio. Escolha outra taxa de amostragem em "
-                                             "Configurações › Áudio e abra o Airo de novo.");
+                                             "Configurações › Áudio e abra o 4clip de novo.");
         return false;
     }
     return true;
@@ -175,4 +175,4 @@ void ObsRuntime::loadPlugins()
     obs_post_load_modules();
 }
 
-} // namespace airo
+} // namespace fourclip

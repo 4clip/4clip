@@ -4,7 +4,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo::plugincommon;
+using namespace fourclip::plugincommon;
 
 namespace {
 

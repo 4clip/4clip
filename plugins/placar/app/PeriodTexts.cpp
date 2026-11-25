@@ -4,7 +4,7 @@
 
 #include <array>
 
-namespace airo::placar::PeriodTexts {
+namespace fourclip::placar::PeriodTexts {
 
 namespace {
 
@@ -101,4 +101,4 @@ QString shortLabel(Sport sport, const Period &period)
     return {};
 }
 
-} // namespace airo::placar::PeriodTexts
+} // namespace fourclip::placar::PeriodTexts

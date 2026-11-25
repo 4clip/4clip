@@ -4,9 +4,9 @@
 
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
-// Gerador de QR do Airo (modo byte, correção M, versões 1–10) sem ler a imagem: vetores da
+// Gerador de QR do 4clip (modo byte, correção M, versões 1–10) sem ler a imagem: vetores da
 // norma, capacidades e o link do pareamento. A leitura de verdade (CoreImage) está no
 // tst_qrdecode, só no macOS.
 class TestQrCode : public QObject
@@ -57,7 +57,7 @@ private slots:
     // Os três localizadores (7×7 com o centro 3×3) e o módulo escuro fixo, em qualquer versão.
     void drawsTheFixedPatterns()
     {
-        const std::optional<QrCode> code = QrCode::encode(QByteArrayLiteral("airo://pair?host=10.0.0.2&port=4600&code=123456"));
+        const std::optional<QrCode> code = QrCode::encode(QByteArrayLiteral("fourclip://pair?host=10.0.0.2&port=4600&code=123456"));
         QVERIFY(code);
         const int last = code->size() - 1;
         for (const auto &[x, y] : QList<std::pair<int, int>>{{0, 0}, {last - 6, 0}, {0, last - 6}}) {
@@ -81,16 +81,16 @@ private slots:
         QVERIFY(!QrCode::encodeWithMask(text, 8));
     }
 
-    // airo://pair?host=…&port=…&code=…&name=…&http=… (formato combinado com o app).
+    // fourclip://pair?host=…&port=…&code=…&name=…&http=… (formato combinado com o app).
     void pairingLinkFormat()
     {
         ApiEndpoint endpoint{QStringLiteral("192.168.0.10"), 4600, 4601, QStringLiteral("MacBook da mídia")};
         QCOMPARE(ApiPairingLink::build(endpoint, QStringLiteral("482913")),
-                 QStringLiteral("airo://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADdia&http=4601"));
+                 QStringLiteral("fourclip://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3%ADdia&http=4601"));
         endpoint.httpPort = 0;
         endpoint.name.clear();
         QCOMPARE(ApiPairingLink::build(endpoint, QStringLiteral("000001")),
-                 QStringLiteral("airo://pair?host=192.168.0.10&port=4600&code=000001"));
+                 QStringLiteral("fourclip://pair?host=192.168.0.10&port=4600&code=000001"));
     }
 
     void pairingLinkNeedsHostPortAndCode()
@@ -109,7 +109,7 @@ private slots:
     {
         const ApiEndpoint endpoint{QStringLiteral("192.168.100.200"), 4600, 4601, QString(120, QChar(0x00ED))};
         const QString link = ApiPairingLink::build(endpoint, QStringLiteral("482913"));
-        QCOMPARE(link, QStringLiteral("airo://pair?host=192.168.100.200&port=4600&code=482913&http=4601"));
+        QCOMPARE(link, QStringLiteral("fourclip://pair?host=192.168.100.200&port=4600&code=482913&http=4601"));
         QVERIFY(QrCode::encode(link.toUtf8()));
     }
 

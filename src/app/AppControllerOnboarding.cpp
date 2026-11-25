@@ -17,7 +17,7 @@
 #include "TrainingSession.h"
 #include "WebhookController.h"
 
-namespace airo {
+namespace fourclip {
 
 // Boas-vindas e tour do primeiro evento. O modo treino do tour chega a cada saída que poderia
 // levar algo ao público (gravar, transmitir, MultiCorder, replay, telão e saídas externas), aos
@@ -57,9 +57,9 @@ void AppController::createOnboarding()
     m_tour = new TourController({session, progress, cameras}, this);
     m_tour->setRehearsal(new TourRehearsal({m_inputLibrary, m_switcher, m_overlays, m_inputs, cameras}, this));
     connect(m_tour, &TourController::completed, m_onboarding, &OnboardingController::markTourCompleted);
-    // Trocar de preset no meio do tour (tela de presets, modelo, link airo://) encerra o treino
+    // Trocar de preset no meio do tour (tela de presets, modelo, link fourclip://) encerra o treino
     // antes de o projeto novo entrar: o preset.loaded dele chega aos webhooks.
     connect(m_presets, &PresetsController::aboutToReplace, m_tour, &TourController::abandon);
 }
 
-} // namespace airo
+} // namespace fourclip

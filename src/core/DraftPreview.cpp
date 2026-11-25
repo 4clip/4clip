@@ -8,7 +8,7 @@
 #include "StreamSource.h"
 #include "StreamUrl.h"
 
-namespace airo {
+namespace fourclip {
 namespace DraftPreview {
 
 namespace {
@@ -123,4 +123,4 @@ bool sameSource(const Input &a, const Input &b)
 }
 
 } // namespace DraftPreview
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 
 #include <memory>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 ClockSource ClockSource::system()
 {
@@ -14,4 +14,4 @@ ClockSource ClockSource::system()
     return ClockSource {[timer] { return timer->elapsed(); }, [] { return QDateTime::currentMSecsSinceEpoch(); }};
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

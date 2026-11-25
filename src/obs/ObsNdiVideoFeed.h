@@ -8,7 +8,7 @@
 
 #include <obs.h>
 
-namespace airo {
+namespace fourclip {
 
 class NdiSendWorker;
 class ObsRawVideoOutput;
@@ -54,4 +54,4 @@ private:
     int m_height = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

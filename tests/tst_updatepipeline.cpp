@@ -9,11 +9,11 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
-const QString Source = QStringLiteral(AIRO_SOURCE_DIR);
+const QString Source = QStringLiteral(FOURCLIP_SOURCE_DIR);
 
 // O OpenSSL 3 (pkeyutl -rawin), como no runner da release: $OPENSSL, o do Homebrew ou o do PATH.
 QString findOpenSsl()
@@ -39,7 +39,7 @@ QByteArray readFile(const QString &path)
 
 } // namespace
 
-// A pipeline da release (tools/make-update-feed.py e tools/sign-update-feed.sh) e o Airo falam a
+// A pipeline da release (tools/make-update-feed.py e tools/sign-update-feed.sh) e o 4clip falam a
 // mesma língua: o feed que ela monta e assina com uma chave de TESTE, gerada aqui, é aceito pelo
 // UpdateFeedSignature e lido pelo UpdateFeed; com a chave fora da lista embutida, ela se recusa.
 class TestUpdatePipeline : public QObject
@@ -78,7 +78,7 @@ private slots:
                                  QStringLiteral("-out"), path(QStringLiteral("test-key.pem"))}),
                  0);
         QDir().mkpath(path(QStringLiteral("dist")));
-        QFile package(path(QStringLiteral("dist/Airo-Linux-x86_64.AppImage")));
+        QFile package(path(QStringLiteral("dist/4clip-Linux-x86_64.AppImage")));
         QVERIFY(package.open(QIODevice::WriteOnly));
         package.write(QByteArray(5000, 'a'));
         package.close();
@@ -90,8 +90,8 @@ private slots:
                                 QStringLiteral("0.9.0"), QStringLiteral("--base-url"),
                                 QStringLiteral("https://example.org/v0.9.0"), QStringLiteral("--notes-file"),
                                 path(QStringLiteral("notes.md")), QStringLiteral("--out"),
-                                path(QStringLiteral("dist/airo-update.json")),
-                                path(QStringLiteral("dist/Airo-Linux-x86_64.AppImage"))}),
+                                path(QStringLiteral("dist/4clip-update.json")),
+                                path(QStringLiteral("dist/4clip-Linux-x86_64.AppImage"))}),
                  0);
     }
 
@@ -99,11 +99,11 @@ private slots:
     {
         // O arquivo de chaves de verdade: a de teste nunca está lá.
         QCOMPARE(run(QStringLiteral("/bin/bash"), {Source + QStringLiteral("/tools/sign-update-feed.sh"),
-                                                  path(QStringLiteral("dist/airo-update.json")),
+                                                  path(QStringLiteral("dist/4clip-update.json")),
                                                   path(QStringLiteral("test-key.pem")),
                                                   Source + QStringLiteral("/src/update/UpdateKeys.cpp")}),
                  1);
-        QVERIFY(!QFile::exists(path(QStringLiteral("dist/airo-update.json.sig"))));
+        QVERIFY(!QFile::exists(path(QStringLiteral("dist/4clip-update.json.sig"))));
     }
 
     void signedFeedIsAcceptedByTheApp()
@@ -118,12 +118,12 @@ private slots:
         keys.write("        \"" + publicKey.toBase64() + "\",\n");
         keys.close();
         QCOMPARE(run(QStringLiteral("/bin/bash"), {Source + QStringLiteral("/tools/sign-update-feed.sh"),
-                                                  path(QStringLiteral("dist/airo-update.json")),
+                                                  path(QStringLiteral("dist/4clip-update.json")),
                                                   path(QStringLiteral("test-key.pem")), keys.fileName()}),
                  0);
 
-        const QByteArray feed = readFile(path(QStringLiteral("dist/airo-update.json")));
-        const QByteArray signature = readFile(path(QStringLiteral("dist/airo-update.json.sig")));
+        const QByteArray feed = readFile(path(QStringLiteral("dist/4clip-update.json")));
+        const QByteArray signature = readFile(path(QStringLiteral("dist/4clip-update.json.sig")));
         const auto trusted = UpdateFeedSignature::trustedKeysFrom({publicKey.toBase64()});
         QCOMPARE(UpdateFeedSignature::verify(feed, signature, trusted), UpdateFeedSignature::Result::Valid);
 
@@ -132,7 +132,7 @@ private slots:
         QCOMPARE(parsed.release.version, QVersionNumber(0, 9, 0));
         QCOMPARE(parsed.release.notes, QStringLiteral("Corrige o áudio"));
         QCOMPARE(parsed.release.package.size, qint64(5000));
-        QCOMPARE(parsed.release.package.url, QUrl(QStringLiteral("https://example.org/v0.9.0/Airo-Linux-x86_64.AppImage")));
+        QCOMPARE(parsed.release.package.url, QUrl(QStringLiteral("https://example.org/v0.9.0/4clip-Linux-x86_64.AppImage")));
         QCOMPARE(UpdateFeed::parse(feed, QStringLiteral("windows-x64")).status, UpdateFeed::Status::NoPackage);
     }
 };

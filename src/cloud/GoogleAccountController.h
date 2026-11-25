@@ -7,7 +7,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class DriveAuth;
 
@@ -18,14 +18,14 @@ class GoogleAccountController : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
-    // Esta versão do Airo tem client ID do Google (sem ele, a opção aparece desligada).
+    // Esta versão do 4clip tem client ID do Google (sem ele, a opção aparece desligada).
     Q_PROPERTY(bool available READ available CONSTANT)
     // Por que não está disponível (traduzido; muda com o idioma).
     Q_PROPERTY(QString unavailableReason READ unavailableReason NOTIFY textsChanged)
     Q_PROPERTY(bool connected READ connected NOTIFY connectedChanged)
     // O navegador está aberto na tela de consentimento, esperando a resposta.
     Q_PROPERTY(bool connecting READ connecting NOTIFY connectingChanged)
-    // [{id, name}] das pastas que o Airo criou no Drive (escopo drive.file).
+    // [{id, name}] das pastas que o 4clip criou no Drive (escopo drive.file).
     Q_PROPERTY(QVariantList folders READ folders NOTIFY foldersChanged)
     Q_PROPERTY(bool loadingFolders READ loadingFolders NOTIFY loadingFoldersChanged)
 
@@ -67,4 +67,4 @@ private:
     bool m_loadingFolders = false;
 };
 
-} // namespace airo
+} // namespace fourclip

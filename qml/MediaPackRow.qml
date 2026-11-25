@@ -7,7 +7,7 @@ import QtQuick.Layouts
 ColumnLayout {
     id: root
 
-    // App.mediaPack.info(caminho do .airo): {files, missing, size, free, enoughSpace, folderName}
+    // App.mediaPack.info(caminho do .4clip): {files, missing, size, free, enoughSpace, folderName}
     property var pack: ({})
     property bool checked: false
     signal toggled(bool on)

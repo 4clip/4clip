@@ -3,7 +3,7 @@
 #include "Engine.h"
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -163,4 +163,4 @@ void AudioOutputGuard::updateTimer()
         m_timer.start();
 }
 
-} // namespace airo
+} // namespace fourclip

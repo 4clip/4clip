@@ -13,7 +13,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Domínio dos webhooks, sem rede: validação, mapa, envelope, assinatura, catálogo,
 // histórico e o alarme de desempenho.
@@ -129,7 +129,7 @@ private slots:
         QTest::newRow("Content-Type") << "headers"
                                       << header(QStringLiteral("content-type"), QStringLiteral("text/plain"))
                                       << int(Webhook::Problem::ReservedHeader);
-        QTest::newRow("X-Airo-*") << "headers" << header(QStringLiteral("X-Airo-Signature"), QStringLiteral("x"))
+        QTest::newRow("X-4clip-*") << "headers" << header(QStringLiteral("X-4clip-Signature"), QStringLiteral("x"))
                                   << int(Webhook::Problem::ReservedHeader);
         QTest::newRow("User-Agent") << "headers" << header(QStringLiteral("User-Agent"), QStringLiteral("x"))
                                     << int(Webhook::Problem::ReservedHeader);
@@ -147,7 +147,7 @@ private slots:
 
     void localNetworkAndHttpAreAccepted()
     {
-        QVERIFY(Webhook::isValidUrl(QStringLiteral("http://192.168.0.42:8080/airo")));
+        QVERIFY(Webhook::isValidUrl(QStringLiteral("http://192.168.0.42:8080/fourclip")));
         QVERIFY(Webhook::isValidUrl(QStringLiteral("https://exemplo.org/gravacoes?token=abc")));
     }
 
@@ -184,7 +184,7 @@ private slots:
             (QStringList {QStringLiteral("stream"), QStringLiteral("recording"), QStringLiteral("input"),
                 QStringLiteral("overlay"), QStringLiteral("church"), QStringLiteral("project"),
                 QStringLiteral("system")}));
-        QCOMPARE(events, 23); // 20 do Airo (com os do envio para a nuvem e os do sinal do stream) + hymn.changed, bible.changed e scoreboard.changed esperando um plugin
+        QCOMPARE(events, 23); // 20 do 4clip (com os do envio para a nuvem e os do sinal do stream) + hymn.changed, bible.changed e scoreboard.changed esperando um plugin
         QVERIFY(!WebhookEvents::isKnown(QStringLiteral("hymn.changed")));
         QVERIFY(!WebhookCatalog().isAvailable(QStringLiteral("hymn.changed")));
         QVERIFY(!WebhookCatalog().isAvailable(QStringLiteral("scoreboard.changed")));
@@ -213,15 +213,15 @@ private slots:
         QCOMPARE(json.value(QStringLiteral("data")).toObject().value(QStringLiteral("input")).toString(),
             QStringLiteral("Câmera \"Púlpito\""));
         QVERIFY(body.indexOf("\"id\"") < body.indexOf("\"event\""));
-        QVERIFY(body.indexOf("\"timestamp\"") < body.indexOf("\"airo_version\""));
-        QVERIFY(body.indexOf("\"airo_version\"") < body.indexOf("\"data\""));
+        QVERIFY(body.indexOf("\"timestamp\"") < body.indexOf("\"fourclip_version\""));
+        QVERIFY(body.indexOf("\"fourclip_version\"") < body.indexOf("\"data\""));
         QCOMPARE(QDateTime::fromString(json.value(QStringLiteral("timestamp")).toString(), Qt::ISODate), when);
         QVERIFY(json.value(QStringLiteral("timestamp"))
                 .toString()
                 .contains(QRegularExpression(QStringLiteral("([+-]\\d\\d:\\d\\d|Z)$"))));
     }
 
-    // RFC 4231, caso 2: valor calculado fora do Airo.
+    // RFC 4231, caso 2: valor calculado fora do 4clip.
     void signatureIsHmacSha256()
     {
         QCOMPARE(WebhookEnvelope::signature(QByteArrayLiteral("what do ya want for nothing?"), QStringLiteral("Jefe")),
@@ -315,7 +315,7 @@ private slots:
         const QString file = dir.filePath(QStringLiteral("webhooks/deliveries.json"));
         const QDateTime now(QDate(2026, 11, 15), QTime(10, 0));
         WebhookDelivery done = delivery(QStringLiteral("wh_a"), now.addSecs(-60));
-        done.headers = {{QStringLiteral("X-Airo-Event"), QStringLiteral("stream.started")}};
+        done.headers = {{QStringLiteral("X-4clip-Event"), QStringLiteral("stream.started")}};
         done.response = QStringLiteral("ok");
         WebhookDelivery waiting = delivery(QStringLiteral("wh_a"), now.addSecs(-30));
         waiting.state = WebhookDelivery::State::Retrying;
@@ -334,7 +334,7 @@ private slots:
         QCOMPARE(list.at(1).headers, done.headers);
         QCOMPARE(list.at(1).body, done.body);
         QCOMPARE(list.at(1).response, QStringLiteral("ok"));
-        // Entrega pela metade quando o Airo fechou: não volta a ser enviada.
+        // Entrega pela metade quando o 4clip fechou: não volta a ser enviada.
         QCOMPARE(list.at(0).state, WebhookDelivery::State::Dropped);
     }
 

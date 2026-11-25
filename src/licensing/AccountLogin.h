@@ -7,13 +7,13 @@
 
 #include <chrono>
 
-namespace airo {
+namespace fourclip {
 
 class LicenseServer;
 struct DeviceCodeReply;
 struct DevicePollReply;
 
-// Login da conta do Airo por código no navegador (device flow): pede um código ao servidor, o
+// Login da conta do 4clip por código no navegador (device flow): pede um código ao servidor, o
 // operador confirma em verificationUrl (já logado no site) e consultamos a cada `interval`
 // segundos até aprovar, negar ou expirar. Falha de rede durante a espera só tenta de novo.
 // Guardar o token é de quem ouve approved() (LicenseController).
@@ -70,4 +70,4 @@ private:
     int m_round = 0; // descarta respostas de um login cancelado ou recomeçado
 };
 
-} // namespace airo
+} // namespace fourclip

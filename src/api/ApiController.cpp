@@ -13,7 +13,7 @@
 #include <QNetworkInterface>
 #include <QSettings>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -39,11 +39,11 @@ ApiController::ApiController(Parts parts, QObject *parent)
           {&m_functions, m_state, m_tokens, parts.targets, parts.audio, parts.stats, &m_clientIds}, this))
     , m_address(findAddress())
     , m_computerName(parts.computerName)
-    , m_announcement(std::move(parts.announcer), parts.airoVersion, [this] { emit announcementChanged(); })
+    , m_announcement(std::move(parts.announcer), parts.fourclipVersion, [this] { emit announcementChanged(); })
 {
     m_webSocketChannel = makeChannel({m_webSocket, &ApiSettings::webSocketEnabled, &ApiSettings::webSocketPort,
                                       ApiSettings::DefaultWebSocketPort, QStringLiteral("ws://%1:%2"),
-                                      ApiClientInfo::AiroProtocol});
+                                      ApiClientInfo::FourclipProtocol});
     m_httpChannel = makeChannel({m_http, &ApiSettings::httpEnabled, &ApiSettings::httpPort,
                                  ApiSettings::DefaultHttpPort, QStringLiteral("http://%1:%2/api/v1"), {}});
     m_obsWebSocketChannel = makeChannel({m_obsWebSocket, &ApiSettings::obsWebSocketEnabled,
@@ -263,4 +263,4 @@ QString ApiController::findAddress()
     return QHostAddress(QHostAddress::LocalHost).toString();
 }
 
-} // namespace airo
+} // namespace fourclip

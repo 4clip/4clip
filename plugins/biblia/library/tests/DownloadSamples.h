@@ -11,7 +11,7 @@
 #include <optional>
 
 // Respostas de exemplo da API da Bíblia do Meu Hinário, para os testes da biblioteca.
-namespace airo::biblia::samples {
+namespace fourclip::biblia::samples {
 
 inline const QString VersionsRoute = QStringLiteral("GET /api/v1/bible/versions");
 
@@ -69,4 +69,4 @@ struct Capture
     bool wait() { return QTest::qWaitFor([this] { return result.has_value(); }); }
 };
 
-} // namespace airo::biblia::samples
+} // namespace fourclip::biblia::samples

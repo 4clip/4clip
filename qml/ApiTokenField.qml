@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Token de acesso principal: mascarado por padrão; o inteiro só sai do App.api ao mostrar ou
 // copiar (o ApiToken lê o Keychain ao abrir o app). Antes do primeiro servidor ligar não há

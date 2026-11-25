@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Resultado do último teste de desempenho, um formato por linha (cartão TESTE DE DESEMPENHO).
 class PerformanceResultModel : public QAbstractListModel
@@ -39,4 +39,4 @@ private:
     QList<FormatMeasurement> m_samples;
 };
 
-} // namespace airo
+} // namespace fourclip

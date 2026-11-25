@@ -4,7 +4,7 @@
 
 // Leitura tolerante de valores de um QVariantMap (estado do preset, que pode ter sido editado à
 // mão): número fora dos limites ou que não é número volta ao padrão, sem derrubar nada.
-namespace airo::placar::MapValues {
+namespace fourclip::placar::MapValues {
 
 inline int intIn(const QVariant &value, int min, int max, int fallback)
 {
@@ -20,4 +20,4 @@ inline qint64 nonNegative(const QVariant &value, qint64 fallback)
     return ok && number >= 0 ? number : fallback;
 }
 
-} // namespace airo::placar::MapValues
+} // namespace fourclip::placar::MapValues

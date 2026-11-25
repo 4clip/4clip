@@ -7,7 +7,7 @@
 
 #include <QImage>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 // Desenha uma tela da letra num QImage (ARGB32 premultiplied) como o panel.html do Meu Hinário:
 // tela cheia com fundo, ou lower third com fundo transparente e caixa escura embaixo. Funciona
@@ -25,4 +25,4 @@ private:
     BackgroundPainter m_background;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

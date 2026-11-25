@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
-// Configurações › Plugins › Instalados: os que vêm com o Airo, os instalados de pacote
+// Configurações › Plugins › Instalados: os que vêm com o 4clip, os instalados de pacote
 // (processo separado), "Instalar de arquivo…" e a opção de desenvolvedor.
 ColumnLayout {
     id: section
@@ -19,7 +19,7 @@ ColumnLayout {
 
         Text {
             Layout.fillWidth: true
-            text: qsTr("Pacotes .airoplugin vêm da loja ou de um arquivo. O Airo confere a assinatura antes de instalar.")
+            text: qsTr("Pacotes .4clipplugin vêm da loja ou de um arquivo. O 4clip confere a assinatura antes de instalar.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12
@@ -34,7 +34,7 @@ ColumnLayout {
     FileDialog {
         id: picker
         title: qsTr("Escolher pacote de plugin")
-        nameFilters: [qsTr("Pacotes de plugin (*.airoplugin)")]
+        nameFilters: [qsTr("Pacotes de plugin (*.4clipplugin)")]
         onAccepted: installDialog.show(selectedFile)
     }
 

@@ -1,6 +1,6 @@
 #include "MidiPressDetector.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -44,4 +44,4 @@ std::optional<MidiMessage> MidiPressDetector::controlPress(MidiMessage message, 
     return message;
 }
 
-} // namespace airo
+} // namespace fourclip

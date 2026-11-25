@@ -5,7 +5,7 @@
 #include <QList>
 #include <QVariantList>
 
-namespace airo {
+namespace fourclip {
 
 // Ação automática quando o input entra ou sai do program (aba Gatilhos).
 struct Trigger
@@ -40,4 +40,4 @@ struct Trigger
     static QList<Trigger> fromList(const QVariantList &list);
 };
 
-} // namespace airo
+} // namespace fourclip

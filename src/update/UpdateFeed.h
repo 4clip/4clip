@@ -5,11 +5,11 @@
 #include <QByteArray>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
-// Lê o airo-update.json que a release publica (docs/ATUALIZACOES.md):
+// Lê o 4clip-update.json que a release publica (docs/ATUALIZACOES.md):
 //     { "format": 1, "channel": "stable", "version": "0.1.3", "publishedAt": "2026-12-02T12:00:00Z",
-//       "notes": "…", "packages": { "macos-arm64": { "name": "Airo-macOS-arm64.dmg",
+//       "notes": "…", "packages": { "macos-arm64": { "name": "4clip-macOS-arm64.dmg",
 //       "url": "https://…", "size": 212000000, "sha256": "<hex>" }, … } }
 // Só depois de conferir a assinatura (UpdateFeedSignature): aqui só a forma e os limites.
 class UpdateFeed
@@ -38,4 +38,4 @@ public:
     static bool isAllowedUrl(const QUrl &url);
 };
 
-} // namespace airo
+} // namespace fourclip

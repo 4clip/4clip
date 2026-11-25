@@ -5,7 +5,7 @@
 
 #include <QSettings>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -34,8 +34,8 @@ void SampleRateController::choose(int hz)
     m_chosen = hz;
     if (m_settings)
         m_settings->setValue(SampleRateKey, hz);
-    qCInfo(lcApp) << "Taxa de amostragem escolhida:" << hz << "(vale ao reabrir o Airo)";
+    qCInfo(lcApp) << "Taxa de amostragem escolhida:" << hz << "(vale ao reabrir o 4clip)";
     emit chosenChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -12,7 +12,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -155,4 +155,4 @@ private:
     bool m_tbarLatched = false; // completou neste gesto; espera soltar a alça
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View, type ScrollViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useAiroStore } from '../store/useAiroStore';
+import { useFourclipStore } from '../store/useFourclipStore';
 import { t } from '../i18n';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { Icon } from './Icon';
@@ -17,10 +17,10 @@ interface ScreenShellProps {
 }
 
 export function ScreenShell({ title, children, contentContainerStyle, footerContent, footerStyle, scrollViewProps, scrollable = true }: ScreenShellProps) {
-  const status = useAiroStore((store) => store.status);
-  const target = useAiroStore((store) => store.target);
-  const state = useAiroStore((store) => store.state);
-  const latency = useAiroStore((store) => store.latencyMs);
+  const status = useFourclipStore((store) => store.status);
+  const target = useFourclipStore((store) => store.target);
+  const state = useFourclipStore((store) => store.state);
+  const latency = useFourclipStore((store) => store.latencyMs);
   const connected = status === 'connected';
   const statusText = status === 'connected' ? t.connection.connected
     : status === 'connecting' ? t.connection.connecting

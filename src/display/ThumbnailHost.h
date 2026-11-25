@@ -8,7 +8,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class ThumbnailView;
 
@@ -49,4 +49,4 @@ private:
     QHash<QObject *, QList<int>> m_requested;
 };
 
-} // namespace airo
+} // namespace fourclip

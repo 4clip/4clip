@@ -5,8 +5,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo::meuhinario;
-using airo::plugincommon::FakeTransport;
+using namespace fourclip::meuhinario;
+using fourclip::plugincommon::FakeTransport;
 using namespace std::chrono_literals;
 
 namespace {
@@ -64,7 +64,7 @@ private slots:
         QSignalSpy approved(&f.login, &DeviceLogin::approved);
         QSignalSpy code(&f.login, &DeviceLogin::codeChanged);
 
-        f.login.start(QStringLiteral("Airo · Mac"));
+        f.login.start(QStringLiteral("4clip · Mac"));
         QCOMPARE(f.login.state(), DeviceLogin::State::Requesting);
         QVERIFY(f.waitFor(DeviceLogin::State::WaitingApproval));
         QCOMPARE(f.login.userCode(), QStringLiteral("WXYZ-1234"));
@@ -86,7 +86,7 @@ private slots:
         f.transport.replyJson(CodeRoute, 201, codeJson(600, 2));
         f.transport.replyJson(TokenRoute, 400, pollError("slow_down"));
         f.transport.replyJson(TokenRoute, 200, grantJson());
-        f.login.start(QStringLiteral("Airo"));
+        f.login.start(QStringLiteral("4clip"));
         QVERIFY(f.waitFor(DeviceLogin::State::Approved));
         QCOMPARE(f.login.pollIntervalSeconds(), 2 + DeviceLogin::SlowDownStepSeconds);
     }
@@ -96,13 +96,13 @@ private slots:
         Fixture denied;
         denied.transport.replyJson(CodeRoute, 201, codeJson());
         denied.transport.replyJson(TokenRoute, 400, pollError("access_denied"));
-        denied.login.start(QStringLiteral("Airo"));
+        denied.login.start(QStringLiteral("4clip"));
         QVERIFY(denied.waitFor(DeviceLogin::State::Denied));
 
         Fixture expired;
         expired.transport.replyJson(CodeRoute, 201, codeJson());
         expired.transport.replyJson(TokenRoute, 400, pollError("expired_token"));
-        expired.login.start(QStringLiteral("Airo"));
+        expired.login.start(QStringLiteral("4clip"));
         QVERIFY(expired.waitFor(DeviceLogin::State::Expired));
     }
 
@@ -111,7 +111,7 @@ private slots:
         Fixture f;
         f.transport.replyJson(CodeRoute, 201, codeJson(100, 1));
         // Sem respostas para o token: o FakeTransport responde "sem internet" a cada consulta.
-        f.login.start(QStringLiteral("Airo"));
+        f.login.start(QStringLiteral("4clip"));
         QVERIFY(f.waitFor(DeviceLogin::State::Expired));
         QVERIFY(f.transport.routes().count(TokenRoute) >= 2);
     }
@@ -120,7 +120,7 @@ private slots:
     {
         Fixture f;
         f.transport.replyJson(CodeRoute, 422, {});
-        f.login.start(QStringLiteral("Airo"));
+        f.login.start(QStringLiteral("4clip"));
         QVERIFY(f.waitFor(DeviceLogin::State::Failed));
         QVERIFY(!f.login.errorText().isEmpty());
     }
@@ -131,7 +131,7 @@ private slots:
         f.transport.replyJson(CodeRoute, 201, codeJson());
         f.transport.replyJson(TokenRoute, 200, grantJson());
         QSignalSpy approved(&f.login, &DeviceLogin::approved);
-        f.login.start(QStringLiteral("Airo"));
+        f.login.start(QStringLiteral("4clip"));
         f.login.cancel();
         QCOMPARE(f.login.state(), DeviceLogin::State::Idle);
         QTest::qWait(30);

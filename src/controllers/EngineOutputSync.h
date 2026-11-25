@@ -10,7 +10,7 @@
 #include <array>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // Leva ao motor as saídas externas que ele produz (NDI, SDI, câmera virtual) e guarda o
 // estado que ele confirma. Só manda o que mudou: reaplicar a mesma lista não reinicia nada.
@@ -30,7 +30,7 @@ public:
     // fonte não existe nele: multiview, tela preta).
     static std::optional<EngineOutputRequest> requestFor(const ExternalOutput &output, int slot);
     // Como a saída aparece para os outros, já com o nome do computador que o NDI acrescenta
-    // ("ESTUDIO (Airo 3)"); vazio quando ela não faria pedido ao motor.
+    // ("ESTUDIO (4clip 3)"); vazio quando ela não faria pedido ao motor.
     QString displayName(const ExternalOutput &output, int slot) const;
     // Por que o motor não faz o destino `kind`: "" (faz, ou não é destino do motor),
     // "ndiMissing" (sem runtime do NDI), "ndiIncomplete" (runtime que não serve) ou "engine"
@@ -51,4 +51,4 @@ private:
     std::array<State, ExternalOutputCount> m_states{};
 };
 
-} // namespace airo
+} // namespace fourclip

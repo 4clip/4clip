@@ -3,7 +3,7 @@
 #include <QSortFilterProxyModel>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Inputs visíveis na grade: filtra pela aba atual (do operador ou inteligente, ver SmartTabs) e
 // pelo texto da busca (nome ou detalhe).
@@ -34,4 +34,4 @@ private:
     QString m_search;
 };
 
-} // namespace airo
+} // namespace fourclip

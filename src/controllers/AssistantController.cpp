@@ -7,7 +7,7 @@
 
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -162,4 +162,4 @@ void AssistantController::updateWaiting()
     emit waitingOperatorChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

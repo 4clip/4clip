@@ -7,7 +7,7 @@
 
 #include <QIODevice>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 using namespace ZipFormat;
 
@@ -16,7 +16,7 @@ namespace {
 // Teto do diretório central lido para a memória: 2000 entradas com nomes longos cabem folgado.
 constexpr qint64 MaxDirectoryBytes = 16 * ZipLimits::MiB;
 // O deflate nunca cresce mais que alguns bytes por bloco: um dado comprimido muito maior que o
-// descompactado declarado só serve para fazer o Airo ler (e guardar) bytes à toa.
+// descompactado declarado só serve para fazer o 4clip ler (e guardar) bytes à toa.
 constexpr qint64 MaxDeflateOverheadBytes = 1024;
 constexpr qint64 DeflateOverheadDivisor = 64;
 
@@ -143,7 +143,7 @@ bool ZipCentralDirectory::acceptHeader(const Header &header, ZipEntry &entry)
     if (header.flags & FlagEncrypted)
         return fail(PackageText::tr("Pacotes com arquivos criptografados não são aceitos."));
     if (header.method != MethodStored && header.method != MethodDeflated)
-        return fail(PackageText::tr("O pacote usa uma compressão que o Airo não conhece."));
+        return fail(PackageText::tr("O pacote usa uma compressão que o 4clip não conhece."));
     if (header.size == Zip64Marker32 || header.compressedSize == Zip64Marker32 || header.diskStart != 0)
         return fail(PackageText::tr("O formato zip64 não é aceito em pacotes."));
     entry.method = header.method == MethodStored ? ZipEntry::Method::Stored : ZipEntry::Method::Deflated;
@@ -191,4 +191,4 @@ bool ZipCentralDirectory::fail(const QString &message)
     return false;
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

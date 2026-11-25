@@ -12,8 +12,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 namespace {
 
@@ -23,7 +23,7 @@ const QString DrawnType = QStringLiteral("drawn");
 const QString PlainType = QStringLiteral("plain"); // tipo sem prévia (InputType::draftPreview false)
 
 // Plugin que desenha a prévia do tipo DrawnType: responde na hora (`answer`) ou depois (frame()).
-class DraftPlugin final : public plugin::AiroPlugin
+class DraftPlugin final : public plugin::FourclipPlugin
 {
 public:
     explicit DraftPlugin(QString id)
@@ -357,7 +357,7 @@ private slots:
         QVERIFY(source.muted);
     }
 
-    // Fechar o Airo com o diálogo aberto: o App solta o registro antes de apagar os filhos, o
+    // Fechar o 4clip com o diálogo aberto: o App solta o registro antes de apagar os filhos, o
     // plugin recebe clearDraft uma vez e o registro pode sair antes do controlador.
     void releasingTheRegistryEndsTheOpenRequestOnce()
     {

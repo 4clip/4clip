@@ -1,19 +1,19 @@
-# Airo Remoto — briefing da sexta etapa (busca e fila do hinário)
+# 4clip Remoto — briefing da sexta etapa (busca e fila do hinário)
 
 Continua as etapas anteriores: `BRIEFING.md` a `BRIEFING-5.md` **continuam valendo** (stack,
 camadas, proibições, textos sem "culto"/"templo", commits com o autor do `git config`, sem coautor
 e sem menção a IA). Não altere os briefings. Ferramentas rodam normalmente (`npx jest --ci`,
 `npx eslint .`, `npx tsc --noEmit`).
 
-O Airo ganhou três funções do Meu Hinário. Fonte da verdade: `docs/API.md` (tabela e texto do
+O 4clip ganhou três funções do Meu Hinário. Fonte da verdade: `docs/API.md` (tabela e texto do
 "Hinário (Meu Hinário)", incluindo `HymnSearch`) e `docs/plugins/MEU-HINARIO.md`. Leia antes.
 
 ## 1. Resultado de função com dados
 
-Hoje `AiroClient.call` devolve só `{ok, code, error}`. O `result` do `HymnSearch` traz `results`
+Hoje `FourclipClient.call` devolve só `{ok, code, error}`. O `result` do `HymnSearch` traz `results`
 ao lado de `ok`. Faça `call` devolver também os campos extras do `result` (tipado: o resultado
 genérico continua igual; uma função `searchHymns(query, {hymnal, limit})` no store/cliente devolve
-`{hymnal, number, title}[]`). Testes no `AiroClient`/`RequestRegistry`.
+`{hymnal, number, title}[]`). Testes no `FourclipClient`/`RequestRegistry`.
 
 ## 2. Busca de hino (aba Hinário)
 
@@ -35,9 +35,9 @@ genérico continua igual; uma função `searchHymns(query, {hymnal, limit})` no 
 - A fila na tela vem sempre do evento `hymnal` (não altere a lista localmente antes da resposta).
 - Acessibilidade: rótulos com o título do hino ("Subir Conversão na fila").
 
-## 4. Airo falso
+## 4. 4clip falso
 
-`tools/fake-airo`: `HymnSearch` (catálogo pequeno de exemplo, busca sem acento e sem maiúscula,
+`tools/fake-fourclip`: `HymnSearch` (catálogo pequeno de exemplo, busca sem acento e sem maiúscula,
 por trecho do título ou número, `limit`, mensagens de erro iguais às da API), `HymnQueueRemove` e
 `HymnQueueMove` com as recusas exatas da API e o evento `hymnal` depois de cada uma. Testes de
 ponta a ponta cobrindo busca, abrir, pôr na fila, tirar e mover.
@@ -45,5 +45,5 @@ ponta a ponta cobrindo busca, abrir, pôr na fila, tirar e mover.
 ## Entrega
 
 - `tsc`, eslint e jest passando, com o número de testes antes/depois.
-- `mobile/docs/PEDIDOS-AO-AIRO.md` e README atualizados.
+- `mobile/docs/PEDIDOS-AO-4CLIP.md` e README atualizados.
 - Resposta final: o que foi feito, o que ficou de fora e por quê, e a saída resumida das verificações.

@@ -2,7 +2,7 @@
 
 #include "InputDraft.h"
 
-namespace airo {
+namespace fourclip {
 namespace TourDialogGuide {
 
 namespace {
@@ -35,4 +35,4 @@ Guide forAddInput(TourSteps::Step step, const QVariantMap &draft, TourSteps::Cam
 }
 
 } // namespace TourDialogGuide
-} // namespace airo
+} // namespace fourclip

@@ -6,7 +6,7 @@
 
 #include <array>
 
-namespace airo::TrustedPluginKeys {
+namespace fourclip::TrustedPluginKeys {
 
 namespace {
 
@@ -16,7 +16,7 @@ struct EmbeddedKey
     const char *publicKeyBase64;
 };
 
-// Chaves da loja embutidas no Airo. Duas ao mesmo tempo durante a troca de chave.
+// Chaves da loja embutidas no 4clip. Duas ao mesmo tempo durante a troca de chave.
 // TODO(loja): acrescentar a chave pública da loja quando ela for publicada.
 constexpr std::array<EmbeddedKey, 0> EmbeddedKeys{};
 
@@ -47,4 +47,4 @@ QString entry(const QString &keyId, const QByteArray &publicKeyBase64)
     return keyId + QLatin1Char(':') + QString::fromLatin1(publicKeyBase64);
 }
 
-} // namespace airo::TrustedPluginKeys
+} // namespace fourclip::TrustedPluginKeys

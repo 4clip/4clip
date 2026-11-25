@@ -7,14 +7,14 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // A conversa com a IA, num formato que não depende do fornecedor. A implementação real
 // (ClaudeAiClient, API da Claude por HTTP) converte para o formato dela; os testes usam um
 // cliente falso.
 //
 // A conversa só cresce: um turno nunca muda depois de entrar (a API da Claude confere que o
-// histórico enviado é o mesmo que gerou o raciocínio guardado). O estado do Airo vai preso ao
+// histórico enviado é o mesmo que gerou o raciocínio guardado). O estado do 4clip vai preso ao
 // turno em que foi lido, e a resposta da IA volta exatamente como chegou (`raw`).
 
 // A IA pediu para rodar uma ferramenta.
@@ -46,7 +46,7 @@ struct AiTurn
     QString text;
     QList<AiToolCall> calls;
     QList<AiToolResult> results;
-    QJsonObject context; // User e ToolResults: o estado do Airo quando o turno entrou
+    QJsonObject context; // User e ToolResults: o estado do 4clip quando o turno entrou
     QJsonArray raw;      // Assistant: a resposta como o fornecedor mandou (reenviada sem mudança)
 
     static AiTurn user(const QString &text, const QJsonObject &context)
@@ -106,4 +106,4 @@ public:
     virtual void cancel() = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

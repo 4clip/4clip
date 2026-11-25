@@ -7,7 +7,7 @@
 #include <QJsonObject>
 #include <QSet>
 
-namespace airo::store {
+namespace fourclip::store {
 
 namespace {
 
@@ -63,4 +63,4 @@ const StoreCatalogEntry *StoreCatalog::find(const QString &id) const
     return nullptr;
 }
 
-} // namespace airo::store
+} // namespace fourclip::store

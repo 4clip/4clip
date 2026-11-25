@@ -8,7 +8,7 @@
 #include <array>
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Um monitor ligado ao computador.
 struct ScreenInfo
@@ -18,7 +18,7 @@ struct ScreenInfo
     int width = 0;
     int height = 0;
     int refreshHz = 0;
-    bool primary = false; // onde fica a janela principal do Airo (o monitor do operador)
+    bool primary = false; // onde fica a janela principal do 4clip (o monitor do operador)
 
     bool operator==(const ScreenInfo &) const = default;
 };
@@ -48,8 +48,8 @@ using OutputPlacements = std::array<OutputPlacement, ExternalOutputCount>;
 
 // Regras de destino das saídas externas: um monitor recebe uma tela cheia só (a saída de
 // número menor fica com ele), monitor desconectado não abre nada, "segundo monitor" escolhe
-// o primeiro monitor livre que não é o do Airo e, sem ele, abre em janela (para testar com
-// um monitor só). O multiview é composto pelo Airo numa janela; o motor não o produz.
+// o primeiro monitor livre que não é o do 4clip e, sem ele, abre em janela (para testar com
+// um monitor só). O multiview é composto pelo 4clip numa janela; o motor não o produz.
 class OutputRouting
 {
 public:
@@ -63,4 +63,4 @@ private:
     static int primaryScreen(const QList<ScreenInfo> &screens);
 };
 
-} // namespace airo
+} // namespace fourclip

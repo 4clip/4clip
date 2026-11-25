@@ -2,7 +2,7 @@
 
 #include <QCoreApplication>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -49,4 +49,4 @@ QString NdiSource::problem() const
     return {};
 }
 
-} // namespace airo
+} // namespace fourclip

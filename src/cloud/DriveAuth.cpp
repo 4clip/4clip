@@ -13,7 +13,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -119,7 +119,7 @@ bool DriveAuth::openLoopback()
         return false;
     }
     loopback->setCallbackHost(LoopbackHost);
-    loopback->setCallbackText(tr("Conta conectada. Pode fechar esta janela e voltar ao Airo."));
+    loopback->setCallbackText(tr("Conta conectada. Pode fechar esta janela e voltar ao 4clip."));
     m_loopback = loopback;
     m_flow.setReplyHandler(loopback);
     return true;
@@ -216,7 +216,7 @@ void DriveAuth::onServerError(const QString &error, const QString &description)
     setMode(Mode::Idle);
     forgetAccount();
     answerWaiting(tokenFailure(CloudResult::Status::Failed,
-        message(QT_TRANSLATE_NOOP("DriveAuth", "O Google não aceita mais o acesso do Airo. Conecte a conta de novo."))));
+        message(QT_TRANSLATE_NOOP("DriveAuth", "O Google não aceita mais o acesso do 4clip. Conecte a conta de novo."))));
 }
 
 void DriveAuth::disconnectAccount()
@@ -289,4 +289,4 @@ void DriveAuth::later(Done done, const AccessToken &token)
     QMetaObject::invokeMethod(this, [done = std::move(done), token] { done(token); }, Qt::QueuedConnection);
 }
 
-} // namespace airo
+} // namespace fourclip

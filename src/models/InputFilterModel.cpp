@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 InputFilterModel::InputFilterModel(QObject *parent)
     : QSortFilterProxyModel(parent)
@@ -66,4 +66,4 @@ bool InputFilterModel::matchesSearch(const QModelIndex &index) const
     return name.contains(m_search, Qt::CaseInsensitive) || detail.contains(m_search, Qt::CaseInsensitive);
 }
 
-} // namespace airo
+} // namespace fourclip

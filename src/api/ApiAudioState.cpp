@@ -5,7 +5,7 @@
 
 #include <QJsonArray>
 
-namespace airo {
+namespace fourclip {
 
 namespace ApiAudioState {
 
@@ -55,4 +55,4 @@ QJsonObject data(const ApiAudioTargets &targets)
 
 } // namespace ApiAudioState
 
-} // namespace airo
+} // namespace fourclip

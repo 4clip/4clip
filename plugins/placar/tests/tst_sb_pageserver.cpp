@@ -9,9 +9,9 @@
 #include <QTest>
 #include <QWebSocket>
 
-using namespace airo;
-using namespace airo::placar;
-using namespace airo::placar::test;
+using namespace fourclip;
+using namespace fourclip::placar;
+using namespace fourclip::placar::test;
 
 namespace {
 

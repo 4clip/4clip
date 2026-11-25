@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 ThumbnailView::ThumbnailView(QQuickItem *parent)
     : QQuickItem(parent)
@@ -131,4 +131,4 @@ QRectF ThumbnailView::letterboxedRect() const
     return {(width() - size.width()) / 2, (height() - size.height()) / 2, size.width(), size.height()};
 }
 
-} // namespace airo
+} // namespace fourclip

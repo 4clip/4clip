@@ -1,6 +1,6 @@
 #include "SlideLayout.h"
 
-namespace airo {
+namespace fourclip {
 namespace SlideLayouts {
 
 namespace {
@@ -27,4 +27,4 @@ SlideLayout guessFromDetail(const QString &detail)
 }
 
 } // namespace SlideLayouts
-} // namespace airo
+} // namespace fourclip

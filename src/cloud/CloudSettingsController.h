@@ -14,7 +14,7 @@
 class QNetworkAccessManager;
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 class CloudClock;
 class GoogleAccountController;
@@ -39,7 +39,7 @@ class CloudSettingsController : public QObject
     Q_PROPERTY(QVariantMap destinationProblems READ destinationProblems NOTIFY destinationProblemsChanged)
     // Testar conexão em andamento; a resposta chega por connectionTested.
     Q_PROPERTY(bool testing READ testing NOTIFY testingChanged)
-    Q_PROPERTY(airo::GoogleAccountController *google READ google CONSTANT)
+    Q_PROPERTY(fourclip::GoogleAccountController *google READ google CONSTANT)
 
 public:
     struct Dependencies
@@ -113,4 +113,4 @@ private:
     bool m_testing = false;
 };
 
-} // namespace airo
+} // namespace fourclip

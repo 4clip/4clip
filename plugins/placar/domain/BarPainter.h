@@ -7,7 +7,7 @@
 #include <QRect>
 #include <QSize>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // A barra no topo, transparente fora da caixa, para overlay: faixa de cor do time, sigla,
 // pontos, relógio, acréscimos e período numa linha (vôlei: duas linhas, sets e pontos do set).
@@ -27,4 +27,4 @@ public:
     static QImage render(const ScoreboardView &view, ScoreboardLook::Corner corner, QSize size);
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

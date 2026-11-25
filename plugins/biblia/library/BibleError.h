@@ -4,7 +4,7 @@
 
 // Resultado tipado das chamadas do plugin Bíblia. O texto para o operador fica no app/
 // (ErrorTexts), não aqui.
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 enum class BibleError {
     None,
@@ -30,4 +30,4 @@ struct BibleResult
 template<typename T>
 using BibleCallback = std::function<void(const BibleResult<T> &)>;
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

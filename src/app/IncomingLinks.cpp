@@ -4,7 +4,7 @@
 
 #include <QCoreApplication>
 
-namespace airo {
+namespace fourclip {
 
 IncomingLinks::IncomingLinks(QCoreApplication *application, QObject *parent)
     : QObject(parent)
@@ -23,4 +23,4 @@ bool IncomingLinks::handedOver(const QStringList &arguments)
     return LinkRelay::send(LinkRelay::defaultServerName(), LinkRelay::linkIn(arguments));
 }
 
-} // namespace airo
+} // namespace fourclip

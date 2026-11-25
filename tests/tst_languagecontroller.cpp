@@ -5,7 +5,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 class TestLanguageController : public QObject
 {
@@ -17,7 +17,7 @@ private:
 
     std::unique_ptr<QSettings> settings() const
     {
-        return std::make_unique<QSettings>(config.filePath(QStringLiteral("airo.ini")), QSettings::IniFormat);
+        return std::make_unique<QSettings>(config.filePath(QStringLiteral("fourclip.ini")), QSettings::IniFormat);
     }
 
 private slots:
@@ -81,19 +81,19 @@ private slots:
         QVERIFY(language.setLanguage(QStringLiteral("en")));
 
         QCOMPARE(language.effective(), QStringLiteral("en"));
-        QCOMPARE(QCoreApplication::translate("airo::LanguageController", "Igual ao sistema: %1"),
+        QCOMPARE(QCoreApplication::translate("fourclip::LanguageController", "Igual ao sistema: %1"),
                  QStringLiteral("Same as system: %1"));
         const QString systemOption = language.available().at(0).toMap().value(QStringLiteral("name")).toString();
         QVERIFY2(systemOption.startsWith(QStringLiteral("Same as system")), qPrintable(systemOption));
 
         // Voltar ao português remove a tradução.
         QVERIFY(language.setLanguage(QStringLiteral("pt_BR")));
-        QCOMPARE(QCoreApplication::translate("airo::LanguageController", "Igual ao sistema: %1"),
+        QCOMPARE(QCoreApplication::translate("fourclip::LanguageController", "Igual ao sistema: %1"),
                  QStringLiteral("Igual ao sistema: %1"));
     }
 
     // No macOS o Qt pede "Preferences..." (QMenuBar, depois MAC_APPLICATION_MENU) para o item de Ajustes do menu
-    // "Airo"; o Airo responde com o seu texto, à frente da tradução do qtbase, em qualquer idioma.
+    // "4clip"; o 4clip responde com o seu texto, à frente da tradução do qtbase, em qualquer idioma.
     void macPreferencesItemIsCalledAjustes()
     {
         auto store = settings();

@@ -13,12 +13,12 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
 const QString SettingsKey = QStringLiteral("interface/language");
-const QString FilePrefix = QStringLiteral("airo_");
+const QString FilePrefix = QStringLiteral("fourclip_");
 
 QString sourceLanguage()
 {
@@ -168,4 +168,4 @@ QString LanguageController::nativeName(const QString &code)
                                            : language;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -6,7 +6,7 @@
 #include <QSaveFile>
 #include <QtEndian>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 using namespace ZipFormat;
 
@@ -125,4 +125,4 @@ QByteArray ZipWriter::endOfCentral(quint32 directorySize, quint32 directoryOffse
     return out;
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

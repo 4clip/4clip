@@ -7,7 +7,7 @@
 #include "StreamUrl.h"
 #include "WebhookPayloads.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -54,4 +54,4 @@ QJsonObject InputSignalWebhookEvents::failedData(int inputId, int signal) const
     return data;
 }
 
-} // namespace airo
+} // namespace fourclip

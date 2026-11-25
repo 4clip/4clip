@@ -9,8 +9,8 @@
 
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Abas do painel de propriedades: rascunho de ida e volta e o que o controlador manda
 // ao motor quando só uma aba muda.

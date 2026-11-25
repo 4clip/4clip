@@ -6,7 +6,7 @@
 #include <QPointer>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 class UpdateNetwork;
 class UpdateTransfer;
@@ -32,12 +32,12 @@ public:
     QString filePath() const;
     qint64 received() const;
 
-    // Apaga o que sobrou de downloads antigos (ao abrir o Airo).
+    // Apaga o que sobrou de downloads antigos (ao abrir o 4clip).
     static void clearFolder(const QString &folder);
 
 signals:
     void progress(qint64 received, qint64 total);
-    void finished(airo::UpdateDownload::Outcome outcome);
+    void finished(fourclip::UpdateDownload::Outcome outcome);
 
 private:
     QString partPath() const;
@@ -51,4 +51,4 @@ private:
     QPointer<UpdateTransfer> m_transfer;
 };
 
-} // namespace airo
+} // namespace fourclip

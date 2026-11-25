@@ -3,7 +3,7 @@
 #include <QGuiApplication>
 #include <QStyleHints>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -37,4 +37,4 @@ std::unique_ptr<SystemColorScheme> makeSystemColorScheme()
     return std::make_unique<StyleHintsColorScheme>();
 }
 
-} // namespace airo
+} // namespace fourclip

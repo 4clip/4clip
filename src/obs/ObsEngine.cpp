@@ -14,7 +14,7 @@
 #include <functional>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -509,4 +509,4 @@ void ObsEngine::publishThumbnails()
         emit thumbnailReady(key, image);
 }
 
-} // namespace airo
+} // namespace fourclip

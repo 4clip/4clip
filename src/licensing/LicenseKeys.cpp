@@ -1,6 +1,6 @@
 #include "LicenseKeys.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -10,8 +10,8 @@ constexpr qsizetype PublicKeySize = 32;
 
 LicenseKeys LicenseKeys::builtIn()
 {
-#ifdef AIRO_LICENSE_PUBLIC_KEYS
-    return parse(QStringLiteral(AIRO_LICENSE_PUBLIC_KEYS));
+#ifdef FOURCLIP_LICENSE_PUBLIC_KEYS
+    return parse(QStringLiteral(FOURCLIP_LICENSE_PUBLIC_KEYS));
 #else
     return {};
 #endif
@@ -32,4 +32,4 @@ LicenseKeys LicenseKeys::parse(const QString &spec)
     return keys;
 }
 
-} // namespace airo
+} // namespace fourclip

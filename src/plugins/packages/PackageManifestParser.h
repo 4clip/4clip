@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 // Lê e valida o plugin.json. Confere só o próprio manifesto (formato, id, versão, faixa de
 // API, caminhos dos executáveis); se os executáveis existem no pacote é o PluginPackage quem vê.
@@ -38,4 +38,4 @@ private:
     QString m_error;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

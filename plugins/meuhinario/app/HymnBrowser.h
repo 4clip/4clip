@@ -7,7 +7,7 @@
 #include <QTimer>
 #include <QVariantList>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 // Busca da janela Hinário: hinos do cache (funciona sem internet) mais, com conta e internet,
 // os da busca do Meu Hinário. `hymnal`: 0 = todos, -1 = favoritos, > 0 = um hinário.
@@ -64,4 +64,4 @@ private:
     int m_round = 0;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

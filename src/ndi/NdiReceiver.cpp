@@ -2,12 +2,12 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
-// Como o Airo aparece para quem envia (lista de receptores do NDI Studio Monitor, por exemplo).
-constexpr const char *ReceiverName = "Airo";
+// Como o 4clip aparece para quem envia (lista de receptores do NDI Studio Monitor, por exemplo).
+constexpr const char *ReceiverName = "4clip";
 
 } // namespace
 
@@ -68,4 +68,4 @@ void NdiReceiver::setTally(const ndi::Tally &tally)
     static_cast<void>(m_api.recvSetTally(m_instance, &tally));
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -181,4 +181,4 @@ QColor GroupsController::nextColor() const
     return Palette.at(std::size_t(groups.size()) % Palette.size()).color;
 }
 
-} // namespace airo
+} // namespace fourclip

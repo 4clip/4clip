@@ -4,7 +4,7 @@
 #include <QPointer>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 class GroupsController;
 class SmartTabModel;
@@ -36,4 +36,4 @@ private:
     QString m_key;
 };
 
-} // namespace airo
+} // namespace fourclip

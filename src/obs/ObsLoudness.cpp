@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -62,4 +62,4 @@ void ObsLoudness::measure(const audio_data &data)
         m_onLoudness(m_meter.momentaryLufs(), m_meter.shortTermLufs());
 }
 
-} // namespace airo
+} // namespace fourclip

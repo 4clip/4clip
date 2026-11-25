@@ -11,7 +11,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -218,4 +218,4 @@ std::optional<AssistantCalls::Waiting> AssistantCalls::takeWaiting(int messageId
     return std::exchange(m_waiting, std::nullopt);
 }
 
-} // namespace airo
+} // namespace fourclip

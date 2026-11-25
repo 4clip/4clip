@@ -17,7 +17,7 @@ export type InputKind =
 
 export type Tally = 'program' | 'preview' | 'off';
 
-export interface AiroInput {
+export interface FourclipInput {
   id: number;
   number: number;
   name: string;
@@ -41,7 +41,7 @@ export interface AudioBus {
   active: boolean;
 }
 
-export interface AiroAudio {
+export interface FourclipAudio {
   channels: AudioChannel[];
   buses: AudioBus[];
 }
@@ -53,17 +53,17 @@ export interface Transition {
   durationMs: number;
 }
 
-export interface AiroState {
-  program: AiroInput | null;
-  preview: AiroInput | null;
-  overlays: [AiroInput | null, AiroInput | null, AiroInput | null, AiroInput | null];
+export interface FourclipState {
+  program: FourclipInput | null;
+  preview: FourclipInput | null;
+  overlays: [FourclipInput | null, FourclipInput | null, FourclipInput | null, FourclipInput | null];
   ftb: boolean;
   recording: boolean;
   streaming: boolean;
   multiCorder: boolean;
   replay: boolean;
-  inputs: AiroInput[];
-  audio: AiroAudio;
+  inputs: FourclipInput[];
+  audio: FourclipAudio;
   transitions: Transition[];
   hymn: HymnChanged | null;
   hymnal: HymnalState | null;
@@ -108,33 +108,33 @@ export interface HymnChanged {
   lines: string;
 }
 
-export interface AiroHello {
+export interface FourclipHello {
   type: 'hello';
   token: string;
   client: string;
 }
 
-export interface AiroPair {
+export interface FourclipPair {
   type: 'pair';
   id: string;
   code: string;
   client: string;
 }
 
-export interface AiroFunction {
+export interface FourclipFunction {
   type: 'function';
   id: string;
   name: string;
   params?: Record<string, string | number | boolean>;
 }
 
-export interface AiroEvent {
+export interface FourclipEvent {
   type: 'event';
   event: string;
   data: Record<string, unknown>;
 }
 
-export interface AiroResult {
+export interface FourclipResult {
   type: 'result';
   id: string;
   ok: boolean;
@@ -157,20 +157,20 @@ export interface HymnSearchResult {
   title: string;
 }
 
-export interface AiroStateResponse {
+export interface FourclipStateResponse {
   type: 'state';
   id?: string;
-  state: Omit<AiroState, 'hymn'>;
+  state: Omit<FourclipState, 'hymn'>;
 }
 
-export interface AiroError {
+export interface FourclipError {
   type: 'error';
   id?: string;
   code: string;
   error?: string;
 }
 
-export interface AiroHelloResponse {
+export interface FourclipHelloResponse {
   type: 'hello';
   ok: boolean;
   server?: string;
@@ -184,19 +184,19 @@ export interface AiroHelloResponse {
   error?: string;
 }
 
-export interface AiroPong {
+export interface FourclipPong {
   type: 'pong';
   id: string;
 }
 
-export type AiroServerMessage =
-  | AiroHelloResponse
+export type FourclipServerMessage =
+  | FourclipHelloResponse
   | ({ type: 'paired'; id: string; token: string; permissions: Permission[] })
-  | AiroResult
-  | AiroStateResponse
-  | AiroEvent
-  | AiroError
-  | AiroPong;
+  | FourclipResult
+  | FourclipStateResponse
+  | FourclipEvent
+  | FourclipError
+  | FourclipPong;
 
 export type ConnectionStatus =
   | 'disconnected'
@@ -205,7 +205,7 @@ export type ConnectionStatus =
   | 'connected'
   | 'reconnecting';
 
-export interface AiroTarget {
+export interface FourclipTarget {
   host: string;
   port: number;
   httpPort: number | null;
@@ -214,6 +214,6 @@ export interface AiroTarget {
   pairingCode?: string;
 }
 
-export function inputRef(input: Pick<AiroInput, 'id'>): string {
+export function inputRef(input: Pick<FourclipInput, 'id'>): string {
   return `id:${input.id}`;
 }

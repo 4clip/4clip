@@ -1,6 +1,6 @@
 #include "MatchPeriods.h"
 
-namespace airo::placar::MatchPeriods {
+namespace fourclip::placar::MatchPeriods {
 
 namespace {
 
@@ -44,4 +44,4 @@ int endIndex(const QList<Period> &periods)
     return periods.isEmpty() ? 0 : int(periods.size() - 1);
 }
 
-} // namespace airo::placar::MatchPeriods
+} // namespace fourclip::placar::MatchPeriods

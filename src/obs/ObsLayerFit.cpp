@@ -3,7 +3,7 @@
 #include "ObsFrameFit.h"
 #include "ObsLayout.h"
 
-namespace airo {
+namespace fourclip {
 namespace ObsLayerFit {
 
 void apply(obs_sceneitem_t *item, const ObsLayer &layer, const VideoFormat &format)
@@ -20,4 +20,4 @@ void apply(obs_sceneitem_t *item, const ObsLayer &layer, const VideoFormat &form
 }
 
 } // namespace ObsLayerFit
-} // namespace airo
+} // namespace fourclip

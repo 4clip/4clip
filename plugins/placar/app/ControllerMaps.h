@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // O jogo em mapas e listas simples para o QML (ScoreboardController): só dados, sem regra. Os
 // textos já vêm traduzidos (PlacarTexts, PeriodTexts).
@@ -35,4 +35,4 @@ QVariantMap draftInfo(const std::optional<ScoreboardView> &game);
 
 } // namespace ControllerMaps
 
-} // namespace airo::placar
+} // namespace fourclip::placar

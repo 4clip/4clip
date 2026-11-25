@@ -87,7 +87,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -95,11 +95,11 @@ AppController *s_instance = nullptr;
 
 } // namespace
 
-// AIRO_SETTINGS=arquivo.ini guarda as configurações (idioma, presets recentes) num arquivo
-// à parte: capturas e testes manuais sem mexer nas configurações de quem usa o Airo.
+// FOURCLIP_SETTINGS=arquivo.ini guarda as configurações (idioma, presets recentes) num arquivo
+// à parte: capturas e testes manuais sem mexer nas configurações de quem usa o 4clip.
 QSettings *AppController::createSettings(QObject *parent)
 {
-    const QString path = qEnvironmentVariable("AIRO_SETTINGS");
+    const QString path = qEnvironmentVariable("FOURCLIP_SETTINGS");
     return path.isEmpty() ? new QSettings(parent) : new QSettings(path, QSettings::IniFormat, parent);
 }
 
@@ -163,13 +163,13 @@ AppController::AppController(Engine *engine, QObject *parent)
 
     m_visibleInputs->setSourceModel(m_inputs);
     createExternalOutputs(engine);
-    // Depois das saídas externas: o formato fica travado com elas no ar, e fechar o Airo com
+    // Depois das saídas externas: o formato fica travado com elas no ar, e fechar o 4clip com
     // elas ligadas pergunta antes. Um só "algo no ar" para as duas regras.
     m_onAir = new OnAirWatch(m_output, m_externalOutputs, this);
     m_onAir->watchMultiCorder(m_multiCorder);
     m_videoSettings = new VideoSettingsController({engine, m_inputs, m_onAir}, this);
     connect(m_videoSettings, &VideoSettingsController::changed, this, &AppController::formatLabelChanged);
-    // Links airo://open: com algo no ar o preset não é trocado por link.
+    // Links fourclip://open: com algo no ar o preset não é trocado por link.
     m_presetLink = new PresetLinkController({m_presets, [this] { return m_onAir->onAir(); }}, this);
     connect(m_presetLink, &PresetLinkController::refused, this, &AppController::showNotice);
     // Stingers do preset abertos antes do primeiro uso (botões e transições dos inputs).
@@ -515,4 +515,4 @@ void AppController::setSearchText(const QString &text)
     emit searchTextChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

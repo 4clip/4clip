@@ -3,7 +3,7 @@
 #include <QProcessEnvironment>
 #include <QStringList>
 
-namespace airo {
+namespace fourclip {
 
 // Onde procurar o runtime do NDI, na ordem em que o primeiro bom vence (NdiRuntime). Função
 // pura do ambiente e da plataforma: só obedece às variáveis oficiais da NDI
@@ -22,4 +22,4 @@ private:
     static QStringList fixedPlaces();
 };
 
-} // namespace airo
+} // namespace fourclip

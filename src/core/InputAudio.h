@@ -2,7 +2,7 @@
 
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Aba Áudio das propriedades: vale para as fontes do input que têm som
 // (câmera com áudio, vídeo, lista). Inputs sem som ignoram.
@@ -30,4 +30,4 @@ struct InputAudio
     static InputAudio fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

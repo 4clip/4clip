@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Configurações › Sobre (design/mockup/Updates.dc.html, item 3): versão deste Airo e as
+// Configurações › Sobre (design/mockup/Updates.dc.html, item 3): versão deste 4clip e as
 // atualizações deste computador. O diálogo com as notas e as ações abre por cima das Configurações.
 ColumnLayout {
     id: page
@@ -17,7 +17,7 @@ ColumnLayout {
     SettingsPageHeader {
         Layout.fillWidth: true
         title: qsTr("Sobre")
-        description: qsTr("Versão do Airo e atualizações deste computador.")
+        description: qsTr("Versão do 4clip e atualizações deste computador.")
     }
 
     SettingsCard {
@@ -34,7 +34,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Airo %1 · %2").arg(page.updates.currentVersion).arg(App.engineName)
+                    text: qsTr("4clip %1 · %2").arg(page.updates.currentVersion).arg(App.engineName)
                     color: Theme.text
                     font.family: Theme.sans
                     font.pixelSize: 14
@@ -79,7 +79,7 @@ ColumnLayout {
 
         Text {
             Layout.fillWidth: true
-            text: qsTr("A procura só lê um arquivo público do site do Airo e envia a versão e o sistema. Nenhum dado do projeto ou da igreja sai do computador.")
+            text: qsTr("A procura só lê um arquivo público do site do 4clip e envia a versão e o sistema. Nenhum dado do projeto ou da igreja sai do computador.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12

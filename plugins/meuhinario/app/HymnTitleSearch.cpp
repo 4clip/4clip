@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -94,4 +94,4 @@ int HymnTitleSearch::rankOf(const Entry &entry, const QString &needle, int numbe
     return -1;
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

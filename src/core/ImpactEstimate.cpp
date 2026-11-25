@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -92,4 +92,4 @@ double ImpactEstimate::pixelScale(const FormatMeasurement &sample, const VideoFo
     return pixels(format) / pixels(sample.format);
 }
 
-} // namespace airo
+} // namespace fourclip

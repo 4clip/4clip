@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-namespace airo::test {
+namespace fourclip::test {
 
 struct FakeNdiVideo
 {
@@ -58,4 +58,4 @@ struct FakeNdiReceive
     bool tallyPreview = false;
 };
 
-} // namespace airo::test
+} // namespace fourclip::test

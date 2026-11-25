@@ -2,7 +2,7 @@
 
 #include "ProjectTemplates.h"
 
-namespace airo {
+namespace fourclip {
 
 // Modelo "Conferência ou palestra": palco, plateia, slides e lower third do palestrante.
 namespace ConferenceTemplate {
@@ -11,4 +11,4 @@ ProjectTemplate info();
 Project create();
 
 } // namespace ConferenceTemplate
-} // namespace airo
+} // namespace fourclip

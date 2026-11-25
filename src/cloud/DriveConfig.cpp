@@ -1,6 +1,6 @@
 #include "DriveConfig.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -26,4 +26,4 @@ DriveConfig DriveConfig::fromMap(const QVariantMap &map)
     return {map.value(FolderIdKey).toString(), map.value(FolderNameKey).toString()};
 }
 
-} // namespace airo
+} // namespace fourclip

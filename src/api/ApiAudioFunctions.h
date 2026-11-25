@@ -8,7 +8,7 @@
 #include <functional>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 // Funções de áudio da API, com os nomes do vMix: volume e mudo de um canal do mixer, envio do
 // canal aos buses, volume e mudo do Master e liga/desliga de cada bus. Todas exigem a permissão
@@ -52,4 +52,4 @@ private:
     ApiAudioTargets m_targets;
 };
 
-} // namespace airo
+} // namespace fourclip

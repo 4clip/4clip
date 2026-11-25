@@ -6,7 +6,7 @@
 #include <functional>
 #include <utility>
 
-namespace airo::TransitionEdit {
+namespace fourclip::TransitionEdit {
 
 namespace {
 
@@ -101,4 +101,4 @@ QString localPath(const QString &pathOrUrl)
     return url.isLocalFile() ? url.toLocalFile() : pathOrUrl.trimmed();
 }
 
-} // namespace airo::TransitionEdit
+} // namespace fourclip::TransitionEdit

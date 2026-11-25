@@ -3,7 +3,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // Um trecho da Bíblia: versão, livro, capítulo e faixa de versículos (start–end, inclusive).
 // É o que vai para a fila e para o estado do input; o texto vem do pacote baixado.
@@ -24,4 +24,4 @@ struct Passage
     bool operator==(const Passage &) const = default;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

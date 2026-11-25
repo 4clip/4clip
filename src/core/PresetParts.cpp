@@ -1,6 +1,6 @@
 #include "PresetParts.h"
 
-namespace airo {
+namespace fourclip {
 
 QStringList PresetParts::names() const
 {
@@ -23,4 +23,4 @@ PresetParts PresetParts::fromNames(const QStringList &names)
     return parts;
 }
 
-} // namespace airo
+} // namespace fourclip

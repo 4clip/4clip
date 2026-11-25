@@ -11,7 +11,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -56,4 +56,4 @@ bool UploadQueueStore::save(const QList<UploadJob> &jobs) const
     return ok;
 }
 
-} // namespace airo
+} // namespace fourclip

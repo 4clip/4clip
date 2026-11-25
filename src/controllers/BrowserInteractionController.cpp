@@ -5,7 +5,7 @@
 #include "InputModel.h"
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -190,4 +190,4 @@ void BrowserInteractionController::refreshDraft()
     emit draftInteractiveChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

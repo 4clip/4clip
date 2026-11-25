@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace airo {
+namespace fourclip {
 
 // Consultas de tempo da GPU do módulo gráfico da libobs, para o ObsGpuProfiler. Uma
 // implementação por módulo, escolhida no CMakeLists.txt: ObsGpuQueriesGl.cpp (OpenGL,
@@ -19,4 +19,4 @@ void end();
 quint64 elapsedNs(unsigned query);
 
 } // namespace ObsGpuQueries
-} // namespace airo
+} // namespace fourclip

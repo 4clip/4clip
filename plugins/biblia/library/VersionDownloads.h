@@ -12,7 +12,7 @@
 
 #include <optional>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class BibleClient;
 class BibleStore;
@@ -59,4 +59,4 @@ private:
     bool m_refreshing = false;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

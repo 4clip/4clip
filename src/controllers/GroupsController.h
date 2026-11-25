@@ -7,7 +7,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class GroupModel;
 class InputModel;
@@ -60,4 +60,4 @@ private:
     InputModel *m_inputs = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

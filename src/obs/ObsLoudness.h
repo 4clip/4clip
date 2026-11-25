@@ -7,9 +7,9 @@
 
 #include <obs.h>
 
-namespace airo {
+namespace fourclip {
 
-// Mede o loudness (EBU R128) da mixagem do program, a partir do áudio cru: o do Master do Airo
+// Mede o loudness (EBU R128) da mixagem do program, a partir do áudio cru: o do Master do 4clip
 // (ObsMasterBus, depois do limiter: o que sai de fato) ou, sem ele, a mixagem 0 da libobs.
 class ObsLoudness
 {
@@ -17,7 +17,7 @@ public:
     // Atenção: chamado na thread de áudio da libobs (LUFS momentânea e curta).
     using Callback = std::function<void(double momentaryLufs, double shortTermLufs)>;
 
-    // `source`: o audio_t medido (o Master do Airo; nulo: o Master cru da libobs).
+    // `source`: o audio_t medido (o Master do 4clip; nulo: o Master cru da libobs).
     ObsLoudness(Callback onLoudness, audio_t *source);
     ~ObsLoudness();
     ObsLoudness(const ObsLoudness &) = delete;
@@ -33,4 +33,4 @@ private:
     std::size_t m_reportedBlocks = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

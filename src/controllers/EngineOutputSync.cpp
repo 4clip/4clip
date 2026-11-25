@@ -2,7 +2,7 @@
 
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -29,16 +29,16 @@ std::optional<DisplayTarget> displayTarget(const OutputSource &source)
     return std::nullopt;
 }
 
-// Nome do sender pelo número da saída ("Airo 3"): estável quando a fonte muda, e sem o nome do
+// Nome do sender pelo número da saída ("4clip 3"): estável quando a fonte muda, e sem o nome do
 // computador, que o próprio NDI acrescenta.
 QString senderName(EngineOutputKind kind, int slot)
 {
     if (kind == EngineOutputKind::VirtualCamera)
-        return QStringLiteral("Airo");
-    return QStringLiteral("Airo %1").arg(slot + 1);
+        return QStringLiteral("4clip");
+    return QStringLiteral("4clip %1").arg(slot + 1);
 }
 
-// Como no vMix: o nome do computador e o do sender ("ESTUDIO (Airo 3)"). É uma estimativa: o
+// Como no vMix: o nome do computador e o do sender ("ESTUDIO (4clip 3)"). É uma estimativa: o
 // NDI usa o nome de rede da máquina, que pode diferir do machineHostName (NdiMachineName).
 QString displayNameOf(EngineOutputKind kind, int slot, const QString &localMachine)
 {
@@ -124,4 +124,4 @@ void EngineOutputSync::onEngineState(int slot, bool active)
     emit stateChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

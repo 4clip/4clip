@@ -4,7 +4,7 @@
 
 #include <graphics/vec2.h>
 
-namespace airo::ObsFrameFit {
+namespace fourclip::ObsFrameFit {
 
 namespace {
 
@@ -55,4 +55,4 @@ void apply(obs_sceneitem_t *item, FrameFit fit, const VideoFormat &format)
     obs_sceneitem_defer_update_end(item);
 }
 
-} // namespace airo::ObsFrameFit
+} // namespace fourclip::ObsFrameFit

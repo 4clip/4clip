@@ -4,7 +4,7 @@
 
 #include <QList>
 
-namespace airo {
+namespace fourclip {
 
 // Formatos de vídeo que o operador pode escolher para o preset (Configurações › Vídeo).
 namespace VideoFormats {
@@ -28,4 +28,4 @@ bool sameFrame(const VideoFormat &a, const VideoFormat &b);
 
 } // namespace VideoFormats
 
-} // namespace airo
+} // namespace fourclip

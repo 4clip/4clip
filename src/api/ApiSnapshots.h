@@ -11,12 +11,12 @@
 #include <array>
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class ThumbnailHost;
 
-// Quadros JPEG para GET /api/v1/snapshot (app Airo Remoto: program e preview 2–5 vezes por
+// Quadros JPEG para GET /api/v1/snapshot (app 4clip Remoto: program e preview 2–5 vezes por
 // segundo, miniaturas da grade a cada ~2 s). Não renderiza nada: usa as miniaturas que o motor
 // já faz para a grade (ThumbnailHost, 320×180 na libobs) e guarda a mais recente de cada alvo.
 // O HTTP responde do cache, na hora. Ao motor só vão os alvos que alguém pediu nos últimos
@@ -109,4 +109,4 @@ private:
     QTimer m_pruneTimer;
 };
 
-} // namespace airo
+} // namespace fourclip

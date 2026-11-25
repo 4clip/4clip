@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Configurações › Plugins: os instalados (que vêm com o Airo e os de outros desenvolvedores, em
+// Configurações › Plugins: os instalados (que vêm com o 4clip e os de outros desenvolvedores, em
 // processo separado) e a loja. Um plugin nunca decide o que vai ao ar.
 ColumnLayout {
     id: page

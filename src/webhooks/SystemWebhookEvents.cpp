@@ -10,7 +10,7 @@
 #include <cmath>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -37,7 +37,7 @@ SystemWebhookEvents::SystemWebhookEvents(Parts parts, QObject *parent)
     , m_stats(parts.stats)
     , m_inputs(parts.inputs)
     , m_projectName(std::move(parts.projectName))
-    , m_airoVersion(std::move(parts.airoVersion))
+    , m_fourclipVersion(std::move(parts.fourclipVersion))
     , m_benchmarking(std::move(parts.benchmarking))
 {
     Q_ASSERT(parts.engine && m_presets && m_stats && m_inputs && m_projectName);
@@ -50,7 +50,7 @@ SystemWebhookEvents::SystemWebhookEvents(Parts parts, QObject *parent)
 void SystemWebhookEvents::announceStartup()
 {
     emit occurred(QStringLiteral("app.started"),
-        {{QStringLiteral("version"), m_airoVersion}, {QStringLiteral("machine"), QSysInfo::machineHostName()}});
+        {{QStringLiteral("version"), m_fourclipVersion}, {QStringLiteral("machine"), QSysInfo::machineHostName()}});
 }
 
 void SystemWebhookEvents::onOpened(const QString &path)
@@ -87,4 +87,4 @@ void SystemWebhookEvents::onOutputStats(const OutputStats &stats)
     m_laggedFrames = stats.laggedFrames;
 }
 
-} // namespace airo
+} // namespace fourclip

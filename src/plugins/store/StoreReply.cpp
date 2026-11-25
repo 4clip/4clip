@@ -6,7 +6,7 @@
 
 #include <QNetworkReply>
 
-namespace airo::store {
+namespace fourclip::store {
 
 namespace {
 
@@ -74,4 +74,4 @@ void StoreReply::finish()
     emit finished();
 }
 
-} // namespace airo::store
+} // namespace fourclip::store

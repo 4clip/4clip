@@ -6,12 +6,12 @@
 #include "MacMidiInput.h"
 #endif
 
-namespace airo {
+namespace fourclip {
 
 std::unique_ptr<MidiInput> makeSystemMidiInput()
 {
     // Capturas e checagens não abrem aparelho nenhum (o mesmo interruptor do motor).
-    if (qEnvironmentVariableIsSet("AIRO_NO_DEVICES"))
+    if (qEnvironmentVariableIsSet("FOURCLIP_NO_DEVICES"))
         return std::make_unique<NullMidiInput>();
 #ifdef Q_OS_MACOS
     return std::make_unique<MacMidiInput>();
@@ -20,4 +20,4 @@ std::unique_ptr<MidiInput> makeSystemMidiInput()
 #endif
 }
 
-} // namespace airo
+} // namespace fourclip

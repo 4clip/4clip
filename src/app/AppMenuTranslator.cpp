@@ -3,7 +3,7 @@
 #include <cstring>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -35,4 +35,4 @@ QString AppMenuTranslator::translate(const char *context, const char *sourceText
     return {};
 }
 
-} // namespace airo
+} // namespace fourclip

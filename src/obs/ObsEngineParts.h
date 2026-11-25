@@ -36,7 +36,7 @@
 
 #include <util/platform.h>
 
-namespace airo {
+namespace fourclip {
 
 // Peças da libobs. A ordem dos membros importa: são destruídos de baixo para cima e o
 // runtime (obs_shutdown) precisa ser o último, depois de soltas todas as fontes.
@@ -60,7 +60,7 @@ struct ObsEngine::Parts
     } ndiSourcesDrain;
     // Busca de fontes NDI (Adicionar input): usa a api do runtime, sai antes dele.
     std::unique_ptr<NdiDiscovery> ndiDiscovery;
-    // Master do Airo (limiter): sai depois de tudo o que se liga ao audio_t dele (fones no
+    // Master do 4clip (limiter): sai depois de tudo o que se liga ao audio_t dele (fones no
     // Master, encoders, saídas, loudness) e antes do obs_shutdown do runtime.
     std::unique_ptr<ObsMasterBus> masterBus;
     std::unique_ptr<ObsSourceFactory> factory;
@@ -98,4 +98,4 @@ struct ObsEngine::Parts
     }
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 UploadDispatcher::UploadDispatcher(const Dependencies &dependencies, QObject *parent)
     : QObject(parent)
@@ -196,4 +196,4 @@ void UploadDispatcher::kickLater()
     QMetaObject::invokeMethod(this, &UploadDispatcher::kick, Qt::QueuedConnection);
 }
 
-} // namespace airo
+} // namespace fourclip

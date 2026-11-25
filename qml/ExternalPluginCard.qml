@@ -65,7 +65,7 @@ SettingsCard {
 
     Text {
         Layout.fillWidth: true
-        text: card.signed ? qsTr("Assinado pela loja. O Airo conferiu antes de instalar.")
+        text: card.signed ? qsTr("Assinado pela loja. O 4clip conferiu antes de instalar.")
                                     : qsTr("Sem assinatura da loja (desenvolvedor). Só roda com a opção de desenvolvedor ligada.")
         color: card.signed ? Theme.textSecondary : Theme.warningText
         font.family: Theme.sans

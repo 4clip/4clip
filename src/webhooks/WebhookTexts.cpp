@@ -4,7 +4,7 @@
 
 #include <QCoreApplication>
 
-namespace airo::WebhookTexts {
+namespace fourclip::WebhookTexts {
 
 namespace {
 
@@ -28,13 +28,13 @@ QString problem(Webhook::Problem problem)
     case Webhook::Problem::NoEvents:
         return translated(QT_TRANSLATE_NOOP("WebhookTexts", "Escolha ao menos um evento."));
     case Webhook::Problem::UnknownEvent:
-        return translated(QT_TRANSLATE_NOOP("WebhookTexts", "Há um evento que o Airo não conhece."));
+        return translated(QT_TRANSLATE_NOOP("WebhookTexts", "Há um evento que o 4clip não conhece."));
     case Webhook::Problem::InvalidHeader:
         return translated(QT_TRANSLATE_NOOP(
             "WebhookTexts", "Cabeçalho inválido: use só letras, números e - no nome, sem quebra de linha no valor."));
     case Webhook::Problem::ReservedHeader:
         return translated(QT_TRANSLATE_NOOP(
-            "WebhookTexts", "Content-Type, User-Agent e os cabeçalhos X-Airo-* são definidos pelo Airo."));
+            "WebhookTexts", "Content-Type, User-Agent e os cabeçalhos X-4clip-* são definidos pelo 4clip."));
     case Webhook::Problem::TooManyHeaders:
         return translated(QT_TRANSLATE_NOOP("WebhookTexts", "Use no máximo 10 cabeçalhos extras."));
     case Webhook::Problem::UnavailableEvent:
@@ -63,4 +63,4 @@ QString result(const WebhookDelivery &delivery, int timeoutSeconds)
     return translated(QT_TRANSLATE_NOOP("WebhookTexts", "Não foi possível conectar: %1")).arg(delivery.error);
 }
 
-} // namespace airo::WebhookTexts
+} // namespace fourclip::WebhookTexts

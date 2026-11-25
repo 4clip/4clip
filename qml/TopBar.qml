@@ -82,13 +82,13 @@ Rectangle {
         anchors.rightMargin: 10
         spacing: 10
 
-        // Marca: abre "Sobre o Airo".
+        // Marca: abre "Sobre o 4clip".
         AbstractButton {
             id: brand
             Layout.preferredHeight: 36
             Layout.leftMargin: -6
             implicitWidth: brandRow.implicitWidth + 16
-            Accessible.name: qsTr("Sobre o Airo")
+            Accessible.name: qsTr("Sobre o 4clip")
             onClicked: root.aboutRequested()
 
             background: Rectangle {
@@ -106,7 +106,7 @@ Rectangle {
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Airo"
+                        text: "4clip"
                         color: Theme.text
                         font.family: Theme.sans
                         font.pixelSize: 15

@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Ponte entre o formulário do QML (um QVariantMap) e o Input do domínio.
 //
@@ -36,4 +36,4 @@ QString validateSource(const Input &input);
 QString defaultName(InputKind::Value kind, int sequence);
 
 } // namespace InputDraft
-} // namespace airo
+} // namespace fourclip

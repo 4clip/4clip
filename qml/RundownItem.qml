@@ -138,7 +138,7 @@ Item {
         property bool showLine: true
         y: item.bandHeight
         height: item.height - item.bandHeight
-        keys: ["airo/rundown-item"]
+        keys: ["fourclip/rundown-item"]
         enabled: item.dragging
 
         Rectangle {

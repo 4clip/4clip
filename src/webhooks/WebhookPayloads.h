@@ -5,7 +5,7 @@
 #include <QJsonObject>
 #include <QJsonValue>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -20,4 +20,4 @@ InputId idOf(const QJsonValue &input);
 QJsonObject fromApiInput(const QJsonObject &apiInput);
 
 } // namespace WebhookPayloads
-} // namespace airo
+} // namespace fourclip

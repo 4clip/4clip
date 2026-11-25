@@ -4,7 +4,7 @@
 #include "ScoreboardMessage.h"
 #include "ScoreboardPainter.h"
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 namespace {
 
@@ -69,4 +69,4 @@ bool ScoreboardOutput::ensurePage(InputId input)
     return true;
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 WebhookEventSource::WebhookEventSource(Parts parts, QObject *parent)
     : QObject(parent)
@@ -42,4 +42,4 @@ void WebhookEventSource::announceStartup()
     m_system->announceStartup();
 }
 
-} // namespace airo
+} // namespace fourclip

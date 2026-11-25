@@ -2,10 +2,10 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Este computador para o servidor de licenças. Só sai o hash do identificador do sistema
-// (não dá para voltar ao identificador), o nome que o operador vê e a versão do Airo.
+// (não dá para voltar ao identificador), o nome que o operador vê e a versão do 4clip.
 struct MachineIdentity
 {
     QString fingerprint; // SHA-256 em hexadecimal
@@ -16,4 +16,4 @@ struct MachineIdentity
     static QString fingerprintOf(const QByteArray &systemId);
 };
 
-} // namespace airo
+} // namespace fourclip

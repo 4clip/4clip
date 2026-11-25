@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Configurações › Áudio › Dispositivos: onde a técnica ouve, a saída dos fones e a taxa de
 // amostragem (deste computador).
@@ -78,7 +78,7 @@ SettingsCard {
             Layout.alignment: Qt.AlignTop
             label: qsTr("Taxa de amostragem")
             info: qsTr("48 kHz é o padrão de vídeo. Use o mesmo da mesa de som. Vale para este computador.")
-            status: card.sampleRate.restartNeeded ? qsTr("Vale ao reabrir o Airo.") : ""
+            status: card.sampleRate.restartNeeded ? qsTr("Vale ao reabrir o 4clip.") : ""
             statusIsWarning: true
 
             RowLayout {

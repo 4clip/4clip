@@ -6,12 +6,12 @@
 #include <QJsonObject>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 using namespace updatetest;
 
 namespace {
 
-const QUrl PackageUrl(QStringLiteral("https://example.org/Airo-test.pkg"));
+const QUrl PackageUrl(QStringLiteral("https://example.org/4clip-test.pkg"));
 const QByteArray Package = QByteArrayLiteral("pacote");
 
 QByteArray withChange(const QString &key, const QJsonValue &value)
@@ -34,7 +34,7 @@ QByteArray withPackageChange(const QString &key, const QJsonValue &value)
 
 } // namespace
 
-// Leitura do airo-update.json e conferência da assinatura (Ed25519 sobre os bytes exatos).
+// Leitura do 4clip-update.json e conferência da assinatura (Ed25519 sobre os bytes exatos).
 class TestUpdateFeed : public QObject
 {
     Q_OBJECT
@@ -46,7 +46,7 @@ private slots:
         QCOMPARE(result.status, UpdateFeed::Status::Ok);
         QCOMPARE(result.release.version, QVersionNumber(0, 1, 3));
         QCOMPARE(result.release.notes, QStringLiteral("Novidade um\nCorreção dois"));
-        QCOMPARE(result.release.package.name, QStringLiteral("Airo-test.pkg"));
+        QCOMPARE(result.release.package.name, QStringLiteral("4clip-test.pkg"));
         QCOMPARE(result.release.package.size, Package.size());
         QCOMPARE(result.release.package.sha256, QCryptographicHash::hash(Package, QCryptographicHash::Sha256));
         QVERIFY(result.release.publishedAt.isValid());
@@ -67,7 +67,7 @@ private slots:
         QTest::newRow("sem versão") << withChange(QStringLiteral("version"), QString());
         QTest::newRow("notas enormes") << withChange(QStringLiteral("notes"), QString(UpdateFeed::MaxNotesLength + 1, QLatin1Char('a')));
         QTest::newRow("http fora da máquina") << withPackageChange(QStringLiteral("url"), QStringLiteral("http://example.org/a"));
-        QTest::newRow("nome com pasta") << withPackageChange(QStringLiteral("name"), QStringLiteral("../Airo.app"));
+        QTest::newRow("nome com pasta") << withPackageChange(QStringLiteral("name"), QStringLiteral("../4clip.app"));
         QTest::newRow("tamanho zero") << withPackageChange(QStringLiteral("size"), 0);
         QTest::newRow("sha256 curto") << withPackageChange(QStringLiteral("sha256"), QStringLiteral("abcd"));
     }

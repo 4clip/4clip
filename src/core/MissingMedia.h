@@ -6,7 +6,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace airo {
+namespace fourclip {
 
 // Arquivo usado por um input que não existe mais no disco (foi movido ou apagado).
 struct MissingFile
@@ -27,4 +27,4 @@ int countIn(const Input &input);
 QStringList missingIn(const TransitionButtons &buttons);
 
 } // namespace MissingMedia
-} // namespace airo
+} // namespace fourclip

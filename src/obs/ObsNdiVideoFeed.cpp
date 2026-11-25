@@ -7,7 +7,7 @@
 
 #include <QCoreApplication>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -145,4 +145,4 @@ void ObsNdiVideoFeed::receive(void *param, video_data *frame)
     feed->m_worker.pushVideo(picture);
 }
 
-} // namespace airo
+} // namespace fourclip

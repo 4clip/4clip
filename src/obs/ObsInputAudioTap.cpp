@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -51,4 +51,4 @@ void ObsInputAudioTap::write(const float *left, const float *right, int frames, 
     }
 }
 
-} // namespace airo
+} // namespace fourclip

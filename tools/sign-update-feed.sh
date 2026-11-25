@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Assina o airo-update.json com a chave privada Ed25519 de atualização (docs/ATUALIZACOES.md) e
-# grava <feed>.sig no formato que o Airo lê (UpdateFeedSignature):
+# Assina o 4clip-update.json com a chave privada Ed25519 de atualização (docs/ATUALIZACOES.md) e
+# grava <feed>.sig no formato que o 4clip lê (UpdateFeedSignature):
 #     { "algorithm": "ed25519", "keyId": "<16 hex>", "signature": "<base64>" }
-# Antes de assinar, confere que a chave pública correspondente está embutida no Airo (o arquivo de
+# Antes de assinar, confere que a chave pública correspondente está embutida no 4clip (o arquivo de
 # chaves, src/update/UpdateKeys.cpp): assinar com uma chave que o app não conhece faria todos os
-# Airo instalados recusarem a atualização. Depois, confere a assinatura com a pública.
-# Uso: tools/sign-update-feed.sh <airo-update.json> <chave privada .pem> <UpdateKeys.cpp>
+# 4clip instalados recusarem a atualização. Depois, confere a assinatura com a pública.
+# Uso: tools/sign-update-feed.sh <4clip-update.json> <chave privada .pem> <UpdateKeys.cpp>
 # Precisa do OpenSSL 3 (pkeyutl -rawin); $OPENSSL escolhe o executável.
 set -euo pipefail
 
@@ -29,7 +29,7 @@ KEY_ID=$(sha256_hex "$WORK/public.raw" | cut -c1-16)
 
 if ! grep -qF "\"$PUBLIC_B64\"" "$KEYS_FILE"; then
     echo "A chave pública $PUBLIC_B64 (id $KEY_ID) não está em $KEYS_FILE." >&2
-    echo "Embuta-a no Airo e publique essa versão antes de assinar com esta chave." >&2
+    echo "Embuta-a no 4clip e publique essa versão antes de assinar com esta chave." >&2
     exit 1
 fi
 

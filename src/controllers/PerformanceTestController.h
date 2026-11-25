@@ -12,7 +12,7 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 class OnAirWatch;
 class PerformanceResultModel;
@@ -37,7 +37,7 @@ class PerformanceTestController : public QObject
     Q_PROPERTY(int secondsLeft READ secondsLeft NOTIFY progressChanged)
     // Por que não dá para testar agora: "" (dá), "onAir" ou "replay".
     Q_PROPERTY(QString blocker READ blocker NOTIFY blockerChanged)
-    Q_PROPERTY(airo::PerformanceResultModel *results READ results CONSTANT)
+    Q_PROPERTY(fourclip::PerformanceResultModel *results READ results CONSTANT)
     Q_PROPERTY(bool hasResults READ hasResults NOTIFY resultsChanged)
     Q_PROPERTY(QDateTime testedAt READ testedAt NOTIFY resultsChanged)
 
@@ -105,4 +105,4 @@ private:
     int m_secondsLeft = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -4,7 +4,7 @@
 
 #include <obs-module.h>
 
-namespace airo::ObsMergeTransition {
+namespace fourclip::ObsMergeTransition {
 
 namespace {
 
@@ -72,12 +72,12 @@ void *create(obs_data_t *, obs_source_t *source)
 {
     char *errors = nullptr;
     obs_enter_graphics();
-    gs_effect_t *effect = gs_effect_create(MergeEffect, "airo_merge_transition.effect", &errors);
+    gs_effect_t *effect = gs_effect_create(MergeEffect, "fourclip_merge_transition.effect", &errors);
     obs_leave_graphics();
     if (!effect) {
         qCWarning(lcEngine) << "Merge: o efeito não compilou:" << (errors ? errors : "");
         bfree(errors);
-        return nullptr; // a libobs marca a fonte como inválida e o Airo usa o fade no lugar
+        return nullptr; // a libobs marca a fonte como inválida e o 4clip usa o fade no lugar
     }
     bfree(errors);
     auto *merge = new Merge{source, effect, gs_effect_get_param_by_name(effect, "tex_a"),
@@ -154,4 +154,4 @@ void registerType()
     obs_register_source(&info);
 }
 
-} // namespace airo::ObsMergeTransition
+} // namespace fourclip::ObsMergeTransition

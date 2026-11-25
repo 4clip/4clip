@@ -12,7 +12,7 @@
 #include <QDesktopServices>
 #include <QNetworkAccessManager>
 
-namespace airo {
+namespace fourclip {
 
 void AppController::createLicense()
 {
@@ -34,4 +34,4 @@ void AppController::createLicense()
     m_license->start();
 }
 
-} // namespace airo
+} // namespace fourclip

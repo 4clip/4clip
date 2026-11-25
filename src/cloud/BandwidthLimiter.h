@@ -4,7 +4,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Limite de banda do envio (token bucket). O balde enche `bytesPerSecond` por segundo, até
 // um segundo de folga. Um pedaço maior que a folga deixa o saldo negativo: quem pede espera
@@ -32,4 +32,4 @@ private:
     qint64 m_lastMs = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

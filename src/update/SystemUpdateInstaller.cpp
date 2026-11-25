@@ -6,7 +6,7 @@
 #include <QStorageInfo>
 #include <QTemporaryFile>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -16,7 +16,7 @@ using Block = UpdateInstaller::Block;
 // protegidas) sobre poder gravar ali.
 bool canWriteIn(const QString &folder)
 {
-    QTemporaryFile probe(QDir(folder).filePath(QStringLiteral(".airo-update-XXXXXX")));
+    QTemporaryFile probe(QDir(folder).filePath(QStringLiteral(".4clip-update-XXXXXX")));
     return probe.open();
 }
 
@@ -46,13 +46,13 @@ UpdateInstallPlan shellPlan(const QString &target, const QString &script)
 UpdateInstallPlan systemUpdateInstallPlan()
 {
 #if defined(Q_OS_MACOS)
-    // .../Airo.app/Contents/MacOS: o pacote é a pasta .app dois níveis acima.
+    // .../4clip.app/Contents/MacOS: o pacote é a pasta .app dois níveis acima.
     const QString bundle = QDir(QCoreApplication::applicationDirPath() + QStringLiteral("/../..")).canonicalPath();
     const bool isBundle = bundle.endsWith(QLatin1String(".app"));
     return shellPlan(isBundle ? bundle : QString(), QStringLiteral(":/update/install-macos.sh"));
 #elif defined(Q_OS_WIN)
     UpdateInstallPlan plan;
-    plan.target = QCoreApplication::applicationDirPath(); // a pasta Airo do zip
+    plan.target = QCoreApplication::applicationDirPath(); // a pasta 4clip do zip
     plan.block = blockFor(plan.target);
     plan.scriptResource = QStringLiteral(":/update/install-windows.ps1");
     plan.program = QStringLiteral("powershell.exe");
@@ -71,4 +71,4 @@ std::unique_ptr<UpdateInstaller> makeSystemUpdateInstaller(const QString &workFo
     return std::make_unique<ScriptUpdateInstaller>(systemUpdateInstallPlan(), workFolder);
 }
 
-} // namespace airo
+} // namespace fourclip

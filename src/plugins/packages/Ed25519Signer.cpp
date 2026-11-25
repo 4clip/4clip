@@ -2,7 +2,7 @@
 
 #include "OpenSslHandles.h"
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 namespace {
 
@@ -63,4 +63,4 @@ QByteArray Ed25519Signer::sign(const QByteArray &message) const
     return signature;
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

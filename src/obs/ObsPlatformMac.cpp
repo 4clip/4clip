@@ -7,9 +7,9 @@
 #include <QDir>
 #include <QStandardPaths>
 
-namespace airo::ObsPlatform {
+namespace fourclip::ObsPlatform {
 
-// Layout do OBS.app dentro do Airo.app: Contents/Frameworks e Contents/PlugIns. Os dados da
+// Layout do OBS.app dentro do 4clip.app: Contents/Frameworks e Contents/PlugIns. Os dados da
 // libobs vêm no libobs.framework, e os de cada plugin no próprio .plugin.
 ObsRuntime::Paths installedPaths()
 {
@@ -48,4 +48,4 @@ void setCameraResolution(obs_data_t *settings, QSize size)
     obs_data_set_string(settings, "preset", ObsCameraTypes::sessionPreset(size).toUtf8().constData());
 }
 
-} // namespace airo::ObsPlatform
+} // namespace fourclip::ObsPlatform

@@ -1,7 +1,7 @@
-# Monta o pacote portátil do Airo para Windows x64 a partir de um build Release (com ou sem a
-# libobs): <OutDir>/Airo/ com o Airo.exe e tudo de que ele precisa, e <OutDir>/Airo-Windows-x64.zip.
+# Monta o pacote portátil do 4clip para Windows x64 a partir de um build Release (com ou sem a
+# libobs): <OutDir>/4clip/ com o 4clip.exe e tudo de que ele precisa, e <OutDir>/4clip-Windows-x64.zip.
 # Precisa do ambiente do MSVC (VCToolsRedistDir, para as DLLs do runtime do Visual C++).
-#   -BuildDir     pasta do build (onde está o Airo.exe; airo_bundle_libobs já pôs a libobs ali)
+#   -BuildDir     pasta do build (onde está o 4clip.exe; fourclip_bundle_libobs já pôs a libobs ali)
 #   -QtDir        pasta do kit do Qt (a que tem bin/windeployqt.exe)
 #   -VcpkgPrefix  pasta com bin/ do OpenSSL e do zlib (vcpkg installed/x64-windows)
 #   -OutDir       onde montar (padrão: dist)
@@ -15,15 +15,15 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Root = Resolve-Path (Join-Path $PSScriptRoot '..')
-$Stage = Join-Path $OutDir 'Airo'
-$ZipName = 'Airo-Windows-x64.zip'
+$Stage = Join-Path $OutDir '4clip'
+$ZipName = '4clip-Windows-x64.zip'
 
-if (-not (Test-Path (Join-Path $BuildDir 'Airo.exe'))) { throw "Airo.exe não encontrado em $BuildDir" }
+if (-not (Test-Path (Join-Path $BuildDir '4clip.exe'))) { throw "4clip.exe não encontrado em $BuildDir" }
 if (Test-Path $Stage) { Remove-Item -Recurse -Force $Stage }
 New-Item -ItemType Directory -Force $Stage | Out-Null
 
 # O executável, os avisos de terceiros e a libobs (DLLs, auxiliares obs-*.exe, core/ e data/).
-Copy-Item (Join-Path $BuildDir 'Airo.exe') $Stage
+Copy-Item (Join-Path $BuildDir '4clip.exe') $Stage
 foreach ($pattern in @('*.dll', 'obs-*.exe', 'THIRD-PARTY-NOTICES.txt')) {
     Get-ChildItem -Path $BuildDir -Filter $pattern -File | Copy-Item -Destination $Stage
 }
@@ -35,7 +35,7 @@ foreach ($dir in @('core', 'data')) {
 # Qt: DLLs, plugins (plataforma, imagens, TLS, multimídia) e os módulos QML que a interface importa.
 $QmlDirs = @('qml', 'plugins') | ForEach-Object { '--qmldir'; (Join-Path $Root $_) }
 & (Join-Path $QtDir 'bin/windeployqt.exe') --release --no-compiler-runtime --no-system-d3d-compiler --skip-plugin-types qmltooling `
-    @QmlDirs (Join-Path $Stage 'Airo.exe')
+    @QmlDirs (Join-Path $Stage '4clip.exe')
 if ($LASTEXITCODE) { throw 'windeployqt falhou' }
 
 # OpenSSL (assinatura dos pacotes de plugin) e zlib.
@@ -65,7 +65,7 @@ $Zip = Join-Path $OutDir $ZipName
 if (Test-Path $Zip) { Remove-Item -Force $Zip }
 Push-Location $OutDir
 try {
-    & 7z a -tzip -mx=7 $ZipName 'Airo' | Out-Null
+    & 7z a -tzip -mx=7 $ZipName '4clip' | Out-Null
     if ($LASTEXITCODE) { throw '7z falhou' }
 } finally {
     Pop-Location

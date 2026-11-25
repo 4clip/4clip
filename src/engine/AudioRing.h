@@ -5,7 +5,7 @@
 #include <atomic>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Anel de áudio estéreo (float) entre duas threads: a do motor escreve (a thread de áudio da
 // libobs) e a da placa lê (Qt Multimedia). Um produtor e um consumidor, sem trava e sem alocar
@@ -45,4 +45,4 @@ private:
     std::atomic<quint64> m_dropped{0};
 };
 
-} // namespace airo
+} // namespace fourclip

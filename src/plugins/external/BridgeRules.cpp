@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-namespace airo::BridgeRules {
+namespace fourclip::BridgeRules {
 
 namespace {
 
@@ -113,4 +113,4 @@ std::optional<plugin::WebPage> webPage(const QVariantMap &map, const ExternalPlu
     return page;
 }
 
-} // namespace airo::BridgeRules
+} // namespace fourclip::BridgeRules

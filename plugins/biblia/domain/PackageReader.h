@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // Lê o pacote de uma versão (GET /api/v1/bible/versions/{id}/package) com as mesmas regras do
 // BibleLibrary::validatePackage do servidor: schema_version 1; só as chaves schema_version,
@@ -27,4 +27,4 @@ std::optional<BiblePackage> read(const QByteArray &json, QString *problem = null
 
 } // namespace PackageReader
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

@@ -3,13 +3,13 @@ import type {
   AudioChannel,
   HymnChanged,
   HymnalState,
-  AiroAudio,
-  AiroInput,
-  AiroState,
+  FourclipAudio,
+  FourclipInput,
+  FourclipState,
   Transition,
 } from './protocol';
 
-export const emptyAiroState: AiroState = {
+export const emptyFourclipState: FourclipState = {
   program: null,
   preview: null,
   overlays: [null, null, null, null],
@@ -31,13 +31,13 @@ function record(value: unknown): UnknownRecord {
   return value !== null && typeof value === 'object' ? (value as UnknownRecord) : {};
 }
 
-function fourOverlays(value: unknown): AiroState['overlays'] {
+function fourOverlays(value: unknown): FourclipState['overlays'] {
   const overlays = Array.isArray(value) ? value.slice(0, 4) : [];
   while (overlays.length < 4) overlays.push(null);
-  return overlays as AiroState['overlays'];
+  return overlays as FourclipState['overlays'];
 }
 
-function audioState(value: unknown): AiroAudio {
+function audioState(value: unknown): FourclipAudio {
   const audio = record(value);
   return {
     channels: Array.isArray(audio.channels) ? (audio.channels as AudioChannel[]) : [],
@@ -45,7 +45,7 @@ function audioState(value: unknown): AiroAudio {
   };
 }
 
-function applyTallies(inputs: AiroInput[], program: AiroInput | null, preview: AiroInput | null, overlays: AiroState['overlays']): AiroInput[] {
+function applyTallies(inputs: FourclipInput[], program: FourclipInput | null, preview: FourclipInput | null, overlays: FourclipState['overlays']): FourclipInput[] {
   const onProgram = new Set([program?.id, ...overlays.map((input) => input?.id)].filter((id): id is number => typeof id === 'number'));
   return inputs.map((input) => ({
     ...input,
@@ -53,11 +53,11 @@ function applyTallies(inputs: AiroInput[], program: AiroInput | null, preview: A
   }));
 }
 
-function applyFullState(state: AiroState, raw: unknown): AiroState {
+function applyFullState(state: FourclipState, raw: unknown): FourclipState {
   const next = record(raw);
-  const inputs = Array.isArray(next.inputs) ? (next.inputs as AiroInput[]) : [];
-  const program = (next.program as AiroInput | null | undefined) ?? null;
-  const preview = (next.preview as AiroInput | null | undefined) ?? null;
+  const inputs = Array.isArray(next.inputs) ? (next.inputs as FourclipInput[]) : [];
+  const program = (next.program as FourclipInput | null | undefined) ?? null;
+  const preview = (next.preview as FourclipInput | null | undefined) ?? null;
   const overlays = fourOverlays(next.overlays);
   return {
     ...state,
@@ -102,7 +102,7 @@ function hymnFrom(data: UnknownRecord): HymnChanged | null {
   };
 }
 
-export function reduceAiroState(state: AiroState, message: unknown): AiroState {
+export function reduceFourclipState(state: FourclipState, message: unknown): FourclipState {
   const incoming = record(message);
   if (incoming.type === 'state') return applyFullState(state, incoming.state);
   if (incoming.type !== 'event') return state;
@@ -111,10 +111,10 @@ export function reduceAiroState(state: AiroState, message: unknown): AiroState {
   let next = state;
   switch (incoming.event) {
     case 'program':
-      next = { ...state, program: (data.input as AiroInput | null | undefined) ?? null };
+      next = { ...state, program: (data.input as FourclipInput | null | undefined) ?? null };
       break;
     case 'preview':
-      next = { ...state, preview: (data.input as AiroInput | null | undefined) ?? null };
+      next = { ...state, preview: (data.input as FourclipInput | null | undefined) ?? null };
       break;
     case 'overlays':
       next = { ...state, overlays: fourOverlays(data.overlays) };
@@ -135,7 +135,7 @@ export function reduceAiroState(state: AiroState, message: unknown): AiroState {
       next = { ...state, replay: Boolean(data.active) };
       break;
     case 'inputs':
-      next = { ...state, inputs: Array.isArray(data.inputs) ? (data.inputs as AiroInput[]) : [] };
+      next = { ...state, inputs: Array.isArray(data.inputs) ? (data.inputs as FourclipInput[]) : [] };
       break;
     case 'audio':
       next = { ...state, audio: audioState(data) };

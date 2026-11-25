@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <numeric>
 
-namespace airo {
+namespace fourclip {
 
 void SequenceCursor::reset(int count, bool loop, bool shuffle, unsigned int seed)
 {
@@ -40,4 +40,4 @@ bool SequenceCursor::step(int delta)
     return true;
 }
 
-} // namespace airo
+} // namespace fourclip

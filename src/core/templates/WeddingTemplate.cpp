@@ -3,7 +3,7 @@
 #include "TemplateParts.h"
 #include "TemplateText.h"
 
-namespace airo {
+namespace fourclip {
 namespace WeddingTemplate {
 
 using namespace TemplateParts;
@@ -63,4 +63,4 @@ Project create()
 }
 
 } // namespace WeddingTemplate
-} // namespace airo
+} // namespace fourclip

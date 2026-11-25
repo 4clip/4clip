@@ -14,7 +14,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -248,7 +248,7 @@ QString ShortcutController::keysText(const QString &keys)
     return QKeySequence::fromString(keys, QKeySequence::PortableText).toString(QKeySequence::NativeText);
 }
 
-// Teclas que o Airo ou o sistema já usam fora dos atalhos editáveis.
+// Teclas que o 4clip ou o sistema já usam fora dos atalhos editáveis.
 QString ShortcutController::reservedBy(const QString &keys)
 {
     if (keys == QLatin1String("Ctrl+S"))
@@ -427,4 +427,4 @@ void ShortcutController::saveGlobal()
     m_settings->setValue(GlobalKey, Shortcut::toList(m_global));
 }
 
-} // namespace airo
+} // namespace fourclip

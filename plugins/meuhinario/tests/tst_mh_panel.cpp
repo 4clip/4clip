@@ -13,9 +13,9 @@
 #include <QTest>
 #include <QWebSocket>
 
-using namespace airo;
-using namespace airo::meuhinario;
-using airo::plugincommon::test::FakeHost;
+using namespace fourclip;
+using namespace fourclip::meuhinario;
+using fourclip::plugincommon::test::FakeHost;
 
 namespace {
 

@@ -9,7 +9,7 @@
 
 #include <utility>
 
-using namespace airo;
+using namespace fourclip;
 
 class TestInputModels : public QObject
 {

@@ -8,7 +8,7 @@
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class RundownCues;
@@ -29,7 +29,7 @@ class RundownController : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
     Q_MOC_INCLUDE("RundownModel.h")
-    Q_PROPERTY(airo::RundownModel *items READ items CONSTANT)
+    Q_PROPERTY(fourclip::RundownModel *items READ items CONSTANT)
     Q_PROPERTY(int count READ count NOTIFY changed)
     Q_PROPERTY(QString startTime READ startTime NOTIFY changed)
     Q_PROPERTY(int selectedCount READ selectedCount NOTIFY selectionChanged)
@@ -104,4 +104,4 @@ private:
     RundownProblem m_problem;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -6,7 +6,7 @@
 #include <QMouseEvent>
 #include <QWheelEvent>
 
-namespace airo {
+namespace fourclip {
 
 PageInputArea::PageInputArea(QQuickItem *parent)
     : QQuickItem(parent)
@@ -155,4 +155,4 @@ void PageInputArea::sendKey(QKeyEvent *event, bool released)
         m_controller->key(m_surface, {event->key(), native, event->text(), event->modifiers(), released});
 }
 
-} // namespace airo
+} // namespace fourclip

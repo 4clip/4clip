@@ -1,6 +1,6 @@
 #include "SecretEncoding.h"
 
-namespace airo::SecretEncoding {
+namespace fourclip::SecretEncoding {
 
 QString targetName(const QString &service, const QString &key)
 {
@@ -27,4 +27,4 @@ QString decode(const void *bytes, qsizetype size)
     return QString::fromUtf8(static_cast<const char *>(bytes), size);
 }
 
-} // namespace airo::SecretEncoding
+} // namespace fourclip::SecretEncoding

@@ -1,6 +1,6 @@
 #include "InputSignal.h"
 
-namespace airo {
+namespace fourclip {
 namespace InputSignal {
 
 QString key(Value signal)
@@ -26,4 +26,4 @@ QString reason(Value signal)
 }
 
 } // namespace InputSignal
-} // namespace airo
+} // namespace fourclip

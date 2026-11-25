@@ -11,7 +11,7 @@
 
 #include <optional>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // O jogo que o formulário "Adicionar input" escolheu (settings.state: `setup`, `home`, `away`).
 // Só vale para o primeiro Placar do preset; com jogo já existente o input só escolhe o visual.
@@ -68,4 +68,4 @@ private:
     QHash<InputId, InputBinding> m_bindings;
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

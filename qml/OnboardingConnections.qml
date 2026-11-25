@@ -12,7 +12,7 @@ Item {
 
     visible: false
 
-    // Ao abrir o Airo (sem --open): as boas-vindas vêm antes da tela de presets.
+    // Ao abrir o 4clip (sem --open): as boas-vindas vêm antes da tela de presets.
     function showAtStartup() {
         if (App.onboarding.welcomeAtStartup())
             onboarding.welcomeDialog.openAtStartup()

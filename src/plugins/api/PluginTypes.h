@@ -9,15 +9,15 @@
 #include <QUrl>
 #include <QVariantMap>
 
-// Contrato entre o Airo e os plugins. Ver docs/plugins/SISTEMA-DE-PLUGINS.md.
+// Contrato entre o 4clip e os plugins. Ver docs/plugins/SISTEMA-DE-PLUGINS.md.
 // Tudo aqui é dado simples (strings, mapas, ids): o mesmo contrato poderá ser levado por
 // WebSocket para plugins em processo separado.
-namespace airo::plugin {
+namespace fourclip::plugin {
 
 // Sobe quando um plugin feito antes deixa de funcionar. 2: o canal dos plugins instalados
 // (PluginBridge.rep) mudou com página web, QML do pacote e controlador; um plugin feito com o
 // SDK da versão 1 nem conecta, então o manifesto dele (apiMax 1) é recusado na instalação e,
-// se já estava instalado, aparece como "Feito para outra versão do Airo".
+// se já estava instalado, aparece como "Feito para outra versão do 4clip".
 inline constexpr int ApiVersion = 2;
 
 // Um evento que o plugin publica (PluginHost::publishEvent) e que chega aos webhooks e à API.
@@ -56,7 +56,7 @@ struct InputType
     QStringList cardActions;
     QString nextAction;     // usado pelas setas → / ← quando o input está no ar
     QString previousAction;
-    // O plugin desenha a prévia do "Adicionar input" (AiroPlugin::showDraft). false: a prévia
+    // O plugin desenha a prévia do "Adicionar input" (FourclipPlugin::showDraft). false: a prévia
     // do diálogo mostra um aviso no lugar ("a imagem aparece no cartão depois de adicionar").
     // Acrescentado sem mudar ApiVersion; os plugins instalados (processo separado) ainda não
     // levam prévia pela ponte.
@@ -65,9 +65,9 @@ struct InputType
     // de estrofe do Hinário. Vazio: nada. Acrescentado sem mudar ApiVersion; não atravessa a
     // ponte dos plugins instalados (como draftPreview), então fica vazio para eles.
     QUrl draftControlsQml;
-    // Consulta (AiroPlugin::query) com o que um input deste tipo põe na Programação (hinos da
+    // Consulta (FourclipPlugin::query) com o que um input deste tipo põe na Programação (hinos da
     // fila). Recebe {"input": id}; responde {"cues": [{key, label, action, params}]}. A ação é
-    // do próprio plugin e roda com AiroPlugin::runActionWith só ao levar o item ao ar (nunca no
+    // do próprio plugin e roda com FourclipPlugin::runActionWith só ao levar o item ao ar (nunca no
     // preview). Vazio: nenhuma. Acrescentado sem mudar ApiVersion; não atravessa a ponte dos
     // plugins instalados (como draftControlsQml).
     QString rundownCuesQuery;
@@ -82,10 +82,10 @@ struct Action
     // "next" ›, "toggle" ▶︎ ■, "play" ▶︎, "stop" ■, "search" Buscar, "plus" +1 e "open" Abrir;
     // outro nome aparece como "•" (vale para atalhos e a API, que só mostram o rótulo).
     QString icon;
-    // Parâmetros que a ação exige ("value", "number"…), lidos por AiroPlugin::runActionWith.
+    // Parâmetros que a ação exige ("value", "number"…), lidos por FourclipPlugin::runActionWith.
     // Com algum, a ação só vale pela API: atalhos e gatilhos não têm como mandá-los.
     QStringList parameters = {};
-    // A API do Airo (função PluginAction, de outro aparelho) pode dispará-la. Fica false para
+    // A API do 4clip (função PluginAction, de outro aparelho) pode dispará-la. Fica false para
     // o que só faz sentido na frente do computador (abrir janela) e, por padrão, nas ações dos
     // plugins instalados: o plugin decide o que expõe à rede.
     bool remote = false;
@@ -103,7 +103,7 @@ struct WebPage
     bool transparent = true;
 };
 
-// O rascunho do diálogo "Adicionar input" de um tipo do plugin (AiroPlugin::showDraft). Ainda não
+// O rascunho do diálogo "Adicionar input" de um tipo do plugin (FourclipPlugin::showDraft). Ainda não
 // é input: não tem id de input nem está no preset.
 struct Draft
 {
@@ -121,4 +121,4 @@ struct InputRef
     QVariantMap state; // o que o plugin guardou com setInputState
 };
 
-} // namespace airo::plugin
+} // namespace fourclip::plugin

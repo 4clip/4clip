@@ -178,7 +178,7 @@ Item {
                 DropArea {
                     width: 24
                     height: strip.height
-                    keys: ["airo/rundown-item"]
+                    keys: ["fourclip/rundown-item"]
                     enabled: root.draggedItemId !== 0
                     onDropped: App.rundown.move(root.draggedItemId, App.rundown.count, 0)
 
@@ -277,7 +277,7 @@ Item {
         color: Theme.selected
         border.color: Theme.accent
         Drag.active: visible
-        Drag.keys: ["airo/rundown-item"]
+        Drag.keys: ["fourclip/rundown-item"]
         Drag.hotSpot.x: width / 2
         Drag.hotSpot.y: height / 2
 

@@ -13,8 +13,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 namespace {
 
@@ -25,7 +25,7 @@ const QString CueAction = QStringLiteral("test.cue");
 const QString CuesQuery = QStringLiteral("test.cues");
 
 // Plugin mínimo: registra um tipo, duas ações e guarda o que recebeu.
-class FakePlugin final : public plugin::AiroPlugin
+class FakePlugin final : public plugin::FourclipPlugin
 {
 public:
     explicit FakePlugin(int apiVersion = plugin::ApiVersion, QString id = PluginId)

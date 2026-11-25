@@ -4,7 +4,7 @@
 
 #include <QHash>
 
-namespace airo {
+namespace fourclip {
 
 // Cofre em memória: some ao fechar o app. Para testes e Linux sem libsecret.
 class MemorySecretStore final : public SecretStore
@@ -22,4 +22,4 @@ private:
     QHash<QString, QString> m_values;
 };
 
-} // namespace airo
+} // namespace fourclip

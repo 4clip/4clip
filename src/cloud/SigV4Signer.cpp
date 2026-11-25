@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -178,4 +178,4 @@ QByteArray SigV4Signer::signedHeaderNames(const HttpHeaders &headers)
     return names.join(';');
 }
 
-} // namespace airo
+} // namespace fourclip

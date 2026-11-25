@@ -8,7 +8,7 @@
 
 class QPainter;
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 class WrappedText;
 
@@ -39,4 +39,4 @@ private:
     TextBoxStyle m_style;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

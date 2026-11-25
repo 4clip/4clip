@@ -3,7 +3,7 @@
 #include <initializer_list>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -92,4 +92,4 @@ Project makeDemoProject()
     return project;
 }
 
-} // namespace airo
+} // namespace fourclip

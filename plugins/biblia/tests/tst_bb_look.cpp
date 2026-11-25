@@ -6,8 +6,8 @@
 #include <QJsonObject>
 #include <QTest>
 
-using namespace airo::biblia;
-using namespace airo::plugincommon;
+using namespace fourclip::biblia;
+using namespace fourclip::plugincommon;
 
 namespace {
 

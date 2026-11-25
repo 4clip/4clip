@@ -4,10 +4,10 @@
 #include <QHash>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Chaves públicas Ed25519 que assinam as licenças, por id (`kid`). Vêm do build
-// (AIRO_LICENSE_PUBLIC_KEYS = "id=base64;id2=base64"): sem nenhuma, o build não confere
+// (FOURCLIP_LICENSE_PUBLIC_KEYS = "id=base64;id2=base64"): sem nenhuma, o build não confere
 // licença (desenvolvimento e quem compila o código aberto). Levar a chave atual e a próxima
 // permite trocar a chave do servidor sem quebrar versões antigas.
 class LicenseKeys
@@ -25,4 +25,4 @@ private:
     QHash<QString, QByteArray> m_keys;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -33,7 +33,7 @@ Rectangle {
             { key: "presets", label: qsTr("Presets"), available: true } ] },
         { title: qsTr("Extensões"), items: [
             { key: "plugins", label: qsTr("Plugins"), available: true } ] },
-        { title: qsTr("Airo"), items: [
+        { title: qsTr("4clip"), items: [
             { key: "assinatura", label: qsTr("Assinatura"), available: true },
             { key: "sobre", label: qsTr("Sobre"), available: true } ] }
     ]

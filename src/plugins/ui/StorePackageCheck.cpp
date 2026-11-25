@@ -2,7 +2,7 @@
 
 #include "SignatureVerifier.h"
 
-namespace airo {
+namespace fourclip {
 
 using namespace plugin::packages;
 
@@ -29,4 +29,4 @@ bool StorePackageCheck::catalogSignatureMatches(const PluginPackage &package, co
     return result == SignatureVerifier::Result::Valid;
 }
 
-} // namespace airo
+} // namespace fourclip

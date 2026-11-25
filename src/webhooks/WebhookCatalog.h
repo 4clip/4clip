@@ -10,9 +10,9 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
-// Evento que vem de fora do Airo (um plugin ativo o declarou). Textos já traduzidos.
+// Evento que vem de fora do 4clip (um plugin ativo o declarou). Textos já traduzidos.
 struct ExternalWebhookEvent
 {
     QString name;  // "hymn.changed"
@@ -25,20 +25,20 @@ struct ExternalWebhookEvent
     bool operator==(const ExternalWebhookEvent &) const = default;
 };
 
-// Catálogo da tela Novo webhook: os eventos do Airo (WebhookEvents) mais os publicados pelos
+// Catálogo da tela Novo webhook: os eventos do 4clip (WebhookEvents) mais os publicados pelos
 // plugins ativos. Evento esperado de plugin (hymn.changed, bible.changed) que nenhum plugin
 // ativo declara aparece desligado, com o motivo; o mesmo para um evento assinado por algum
 // webhook cujo plugin foi desativado (o webhook continua salvo, sem quebrar).
 class WebhookCatalog
 {
 public:
-    // Troca os eventos de plugins. Nome do Airo, "test" ou repetido é ignorado. false: igual.
+    // Troca os eventos de plugins. Nome do 4clip, "test" ou repetido é ignorado. false: igual.
     bool setExternal(const QList<ExternalWebhookEvent> &events);
     bool isExternal(const QString &name) const;
-    // Pode ser assinado agora: do Airo ou de um plugin ativo.
+    // Pode ser assinado agora: do 4clip ou de um plugin ativo.
     bool isAvailable(const QString &name) const;
     QStringList availableNames() const;
-    // `data` de exemplo: do plugin, se ele declarou; senão o do Airo (WebhookEvents::example).
+    // `data` de exemplo: do plugin, se ele declarou; senão o do 4clip (WebhookEvents::example).
     QJsonObject example(const QString &name) const;
     // Um rascunho pode assinar só eventos disponíveis, exceto os que o webhook salvo já
     // assinava (de um plugin desativado agora).
@@ -56,4 +56,4 @@ private:
     QList<ExternalWebhookEvent> m_external;
 };
 
-} // namespace airo
+} // namespace fourclip

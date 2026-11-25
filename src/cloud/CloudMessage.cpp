@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -54,4 +54,4 @@ CloudMessage CloudMessage::fromJson(const QJsonValue &json)
     return {object.value(ContextKey).toString(), object.value(SourceKey).toString(), args};
 }
 
-} // namespace airo
+} // namespace fourclip

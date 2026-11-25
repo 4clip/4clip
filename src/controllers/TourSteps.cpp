@@ -2,7 +2,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 namespace TourSteps {
 
 namespace {
@@ -88,4 +88,4 @@ QList<Step> implied(Step step)
 }
 
 } // namespace TourSteps
-} // namespace airo
+} // namespace fourclip

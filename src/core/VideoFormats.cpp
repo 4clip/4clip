@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace airo::VideoFormats {
+namespace fourclip::VideoFormats {
 
 namespace {
 
@@ -44,4 +44,4 @@ bool sameFrame(const VideoFormat &a, const VideoFormat &b)
     return a.width == b.width && a.height == b.height && std::abs(a.fps - b.fps) < FpsTolerance;
 }
 
-} // namespace airo::VideoFormats
+} // namespace fourclip::VideoFormats

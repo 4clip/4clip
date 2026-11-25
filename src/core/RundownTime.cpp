@@ -3,7 +3,7 @@
 #include <QStringList>
 #include <QTime>
 
-namespace airo::RundownTime {
+namespace fourclip::RundownTime {
 
 namespace {
 
@@ -73,4 +73,4 @@ QString formatDuration(int ms)
     return QStringLiteral("%1:%2").arg(minutes).arg(seconds, 2, 10, QLatin1Char('0'));
 }
 
-} // namespace airo::RundownTime
+} // namespace fourclip::RundownTime

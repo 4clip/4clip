@@ -5,9 +5,9 @@
 
 class QWebSocket;
 
-namespace airo {
+namespace fourclip {
 
-// O que os dois servidores WebSocket (a API do Airo e o obs-websocket) fazem igual com um socket.
+// O que os dois servidores WebSocket (a API do 4clip e o obs-websocket) fazem igual com um socket.
 namespace ApiSocketTools {
 
 // Um cliente que não responde ao fechamento é derrubado depois disto.
@@ -27,4 +27,4 @@ void closeSocket(QWebSocket *socket, int code, const QString &reason);
 void sendJson(QWebSocket *socket, const QJsonObject &message);
 
 } // namespace ApiSocketTools
-} // namespace airo
+} // namespace fourclip

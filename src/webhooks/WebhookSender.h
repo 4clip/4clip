@@ -10,7 +10,7 @@
 
 class QNetworkAccessManager;
 
-namespace airo {
+namespace fourclip {
 
 struct WebhookRequest
 {
@@ -52,4 +52,4 @@ private:
     QNetworkAccessManager *m_network = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

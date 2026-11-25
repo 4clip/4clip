@@ -3,7 +3,7 @@
 #include "ApiFunctions.h"
 #include "OutputController.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -77,7 +77,7 @@ ObsWsResult ObsWsOutputRequests::status(const Output &output) const
         {QStringLiteral("outputDuration"), qint64(seconds) * MillisecondsPerSecond},
     };
     if (&output == &m_record)
-        data.insert(QStringLiteral("outputPaused"), false); // o Airo não pausa gravação
+        data.insert(QStringLiteral("outputPaused"), false); // o 4clip não pausa gravação
     return ObsWsResult::success(data);
 }
 
@@ -92,4 +92,4 @@ QJsonObject ObsWsOutputRequests::recordingPath() const
     return path.isEmpty() ? QJsonObject() : QJsonObject{{QStringLiteral("outputPath"), path}};
 }
 
-} // namespace airo
+} // namespace fourclip

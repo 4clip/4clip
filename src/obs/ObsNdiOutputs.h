@@ -13,12 +13,12 @@
 
 #include <obs.h>
 
-namespace airo {
+namespace fourclip {
 
 class ObsNdiOutput;
 
 // As saídas NDI do ObsEngine, uma por saída externa (até ExternalOutputCount), cada uma com o
-// seu sender ("Airo N"). Recebe os pedidos do motor (start/stop por slot) e mantém os views
+// seu sender ("4clip N"). Recebe os pedidos do motor (start/stop por slot) e mantém os views
 // coerentes com o resto do motor: preview que mudou, input apagado, cenas refeitas e troca de
 // formato do vídeo. Os avisos saem por `report` (o motor os põe na fila do Qt).
 class ObsNdiOutputs
@@ -57,7 +57,7 @@ public:
     // Em volta do obs_reset_video: soltam o vídeo (callbacks e views), mantendo os senders.
     void suspend();
     void resume();
-    // Inputs que alguma saída manda (contam como mostrados pelo Airo).
+    // Inputs que alguma saída manda (contam como mostrados pelo 4clip).
     QList<InputId> inputTargets() const;
 
 private:
@@ -71,4 +71,4 @@ private:
     bool m_suspended = false;
 };
 
-} // namespace airo
+} // namespace fourclip

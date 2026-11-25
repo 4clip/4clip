@@ -1,5 +1,5 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { AiroInput } from '../api/protocol';
+import type { FourclipInput } from '../api/protocol';
 import type { IconName } from './Icon';
 import { t } from '../i18n';
 import { colors, radius, typography } from '../theme/tokens';
@@ -7,7 +7,7 @@ import { TallyBadge } from './TallyBadge';
 import { TButton } from './TButton';
 import { Icon } from './Icon';
 
-const kinds: Record<AiroInput['kind'], { icon: IconName; background: string }> = {
+const kinds: Record<FourclipInput['kind'], { icon: IconName; background: string }> = {
   camera: { icon: 'camera', background: colors.videoCamera },
   screen: { icon: 'screen', background: colors.videoScreen },
   network: { icon: 'wifi', background: colors.videoNetwork },
@@ -22,7 +22,7 @@ const kinds: Record<AiroInput['kind'], { icon: IconName; background: string }> =
 };
 
 interface InputCardProps {
-  input: AiroInput;
+  input: FourclipInput;
   snapshotUri?: string;
   disabled: boolean;
   onPreview: () => void;

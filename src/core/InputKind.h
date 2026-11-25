@@ -7,7 +7,7 @@
 // Tipos de input. Exposto ao QML como `InputKind.Camera`, `InputKind.Image`...
 // Para criar um tipo novo: acrescente aqui (no fim, para não mudar os valores
 // gravados em presets), em displayName() e no diálogo de adicionar input.
-namespace airo {
+namespace fourclip {
 namespace InputKind {
 Q_NAMESPACE
 QML_ELEMENT
@@ -29,7 +29,7 @@ Q_ENUM_NS(Value)
 
 QString displayName(Value kind);
 
-// Tipos cujo conteúdo é texto desenhado pelo Airo (título, lower third).
+// Tipos cujo conteúdo é texto desenhado pelo 4clip (título, lower third).
 bool isTextBased(Value kind);
 
 // Tipos que podem trazer som (câmera, NDI, stream, vídeo, lista, navegador). A captura de tela
@@ -43,4 +43,4 @@ bool bringsLiveFrames(Value kind);
 bool receivesFromNetwork(Value kind);
 
 } // namespace InputKind
-} // namespace airo
+} // namespace fourclip

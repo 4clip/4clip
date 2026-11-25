@@ -7,9 +7,9 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
-using airo::test::ObsWsTestRig;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
+using fourclip::test::ObsWsTestRig;
 
 namespace {
 
@@ -239,7 +239,7 @@ private slots:
         const auto duration = [](double ms) { return QJsonObject{{QStringLiteral("transitionDuration"), ms}}; };
         QVERIFY(obs(QStringLiteral("SetCurrentSceneTransitionDuration"), duration(750)).ok());
         QCOMPARE(transitions()->button(0).durationMs, 750);
-        QVERIFY(obs(QStringLiteral("SetCurrentSceneTransitionDuration"), duration(50)).ok()); // faixa do OBS, limite do Airo
+        QVERIFY(obs(QStringLiteral("SetCurrentSceneTransitionDuration"), duration(50)).ok()); // faixa do OBS, limite do 4clip
         QCOMPARE(transitions()->button(0).durationMs, TransitionSpec::MinDurationMs);
         QCOMPARE(obs(QStringLiteral("SetCurrentSceneTransitionDuration"), duration(20001)).code, Status::RequestFieldOutOfRange);
         transitions()->setKind(0, QStringLiteral("Cut"));

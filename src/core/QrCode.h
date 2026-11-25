@@ -5,10 +5,10 @@
 #include <optional>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Um QR code (ISO/IEC 18004) em modo byte, correção de erro M, versões 1 a 10, feito no próprio
-// Airo (sem biblioteca de fora). Os bytes vêm do QrCodewords; aqui ficam o desenho dos padrões
+// 4clip (sem biblioteca de fora). Os bytes vêm do QrCodewords; aqui ficam o desenho dos padrões
 // fixos (localizadores, temporização, alinhamento, formato e versão), o percurso em zigue-zague
 // e a máscara, escolhida pela menor penalidade (QrPenalty), como manda a norma. Domínio puro:
 // quem desenha na tela é o QrCodeView. Classe de valor.
@@ -53,4 +53,4 @@ private:
     std::vector<bool> m_function; // padrões fixos: a máscara e os dados não mexem neles
 };
 
-} // namespace airo
+} // namespace fourclip

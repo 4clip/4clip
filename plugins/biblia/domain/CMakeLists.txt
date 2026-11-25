@@ -1,6 +1,6 @@
 # Domínio do plugin Bíblia: lógica pura (pacote, passagens, referências, telas, leitura e busca).
-# Só QtCore; de plugins/common usa só a normalização da busca (airoplugin_render). Nada aqui
-# depende do Airo nem da rede.
+# Só QtCore; de plugins/common usa só a normalização da busca (fourclipplugin_render). Nada aqui
+# depende do 4clip nem da rede.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core)
 
 add_library(biblia_domain STATIC
@@ -20,12 +20,12 @@ add_library(biblia_domain STATIC
     VerseSearch.h VerseSearch.cpp
 )
 target_include_directories(biblia_domain PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(biblia_domain PUBLIC airoplugin_render Qt6::Core)
+target_link_libraries(biblia_domain PUBLIC fourclipplugin_render Qt6::Core)
 target_compile_features(biblia_domain PUBLIC cxx_std_20)
-if(COMMAND airo_set_compiler_options)
-    airo_set_compiler_options(biblia_domain)
+if(COMMAND fourclip_set_compiler_options)
+    fourclip_set_compiler_options(biblia_domain)
 endif()
 
-if(AIRO_BUILD_TESTS)
+if(FOURCLIP_BUILD_TESTS)
     add_subdirectory(tests)
 endif()

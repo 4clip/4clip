@@ -2,7 +2,7 @@
 
 #include <QRegularExpression>
 
-namespace airo::meuhinario::JsonValues {
+namespace fourclip::meuhinario::JsonValues {
 
 int toInt(const QJsonValue &value, int fallback)
 {
@@ -43,4 +43,4 @@ QColor toColor(const QJsonValue &value, const QColor &fallback)
     return HexColor.match(text).hasMatch() ? QColor(text) : fallback;
 }
 
-} // namespace airo::meuhinario::JsonValues
+} // namespace fourclip::meuhinario::JsonValues

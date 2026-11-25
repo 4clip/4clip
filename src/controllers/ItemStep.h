@@ -2,7 +2,7 @@
 
 #include "InputId.h"
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class MediaController;
@@ -28,4 +28,4 @@ void onAir(const Targets &targets, InputId program, int delta);
 
 } // namespace ItemStep
 
-} // namespace airo
+} // namespace fourclip

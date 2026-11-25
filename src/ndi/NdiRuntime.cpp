@@ -3,7 +3,7 @@
 #include "Logging.h"
 #include "NdiLibrary.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -90,4 +90,4 @@ RuntimeState NdiRuntime::start(NdiLibrary &library)
     return RuntimeState::Ready;
 }
 
-} // namespace airo
+} // namespace fourclip

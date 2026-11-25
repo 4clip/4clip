@@ -7,7 +7,7 @@
 #include <QTimer>
 #include <QUrl>
 
-namespace airo {
+namespace fourclip {
 
 // Confere um servidor RTMP/RTMPS sem ir ao ar: conecta (TLS no rtmps://) e faz só o aperto de
 // mão do RTMP (C0+C1 → S0+S1), sem comando nenhum: nada é publicado e a chave não vai. Se o
@@ -48,7 +48,7 @@ public:
     bool running() const { return m_running; }
 
 signals:
-    void finished(const airo::RtmpProbe::Result &result);
+    void finished(const fourclip::RtmpProbe::Result &result);
 
 private:
     void sendHandshake();
@@ -68,4 +68,4 @@ private:
     bool m_sentHandshake = false;
 };
 
-} // namespace airo
+} // namespace fourclip

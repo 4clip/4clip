@@ -12,7 +12,7 @@
 #include <functional>
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 class ApiFunctions;
 class AudioModel;
@@ -32,7 +32,7 @@ struct ObsWsCall
     qint64 outgoingMessages = 0;
 };
 
-// Os pedidos do obs-websocket que o Airo entende: requestType (com maiúsculas, como no OBS) →
+// Os pedidos do obs-websocket que o 4clip entende: requestType (com maiúsculas, como no OBS) →
 // a permissão do token que ele exige e quem responde. Sem a permissão, 703 CannotAct (o
 // protocolo não tem um status de "proibido"); tipo desconhecido, 204. Os pedidos ficam em grupos
 // (geral, cenas, transições, saídas, áudio), cada um registrando os seus aqui; um pedido novo é uma entrada
@@ -80,4 +80,4 @@ private:
     std::unique_ptr<ObsWsAudioRequests> m_audio;
 };
 
-} // namespace airo
+} // namespace fourclip

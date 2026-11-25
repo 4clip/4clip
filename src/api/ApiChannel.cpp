@@ -2,7 +2,7 @@
 
 #include "ApiClientModel.h"
 
-namespace airo {
+namespace fourclip {
 
 ApiChannel::ApiChannel(Parts parts, QObject *parent)
     : QObject(parent)
@@ -105,4 +105,4 @@ QString ApiChannel::runningText() const
     return clients == 1 ? tr("Ligado · 1 conectado") : tr("Ligado · %1 conectados").arg(clients);
 }
 
-} // namespace airo
+} // namespace fourclip

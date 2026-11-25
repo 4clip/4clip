@@ -3,7 +3,7 @@
 #include <QRegularExpression>
 #include <QStringList>
 
-namespace airo::plugin::packages::PackageNames {
+namespace fourclip::plugin::packages::PackageNames {
 
 namespace {
 
@@ -39,4 +39,4 @@ int compareVersions(const QString &a, const QString &b)
     return 0;
 }
 
-} // namespace airo::plugin::packages::PackageNames
+} // namespace fourclip::plugin::packages::PackageNames

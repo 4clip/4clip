@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 OnAirWatch::OnAirWatch(plugin::PluginHost *host, std::function<bool(InputId)> isScoreboard, QObject *parent)
     : QObject(parent)
@@ -59,4 +59,4 @@ QStringList OnAirWatch::namesOnAir() const
     return names;
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

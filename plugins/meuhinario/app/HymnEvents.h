@@ -6,13 +6,13 @@
 #include <QHash>
 #include <QString>
 
-namespace airo::plugin {
+namespace fourclip::plugin {
 class PluginHost;
 }
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
-// O evento hymn.changed (webhooks e API do Airo): a declaração dele no manifesto e a
+// O evento hymn.changed (webhooks e API do 4clip): a declaração dele no manifesto e a
 // publicação quando uma apresentação troca de hino ou de estrofe. Andar telas dentro da mesma
 // estrofe, parar, mostrar de novo ou redesenhar não é troca. O que já estava ao abrir o preset
 // também não: remember() anota a posição sem publicar.
@@ -53,4 +53,4 @@ private:
     QHash<QString, Mark> m_marks;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

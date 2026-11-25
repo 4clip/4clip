@@ -1,6 +1,6 @@
 #include "PanelMessage.h"
 
-namespace airo::plugincommon::PanelMessage {
+namespace fourclip::plugincommon::PanelMessage {
 
 namespace {
 
@@ -81,4 +81,4 @@ QJsonObject state(const PresentationSetting &setting, const Slide &slide, const 
     return message;
 }
 
-} // namespace airo::plugincommon::PanelMessage
+} // namespace fourclip::plugincommon::PanelMessage

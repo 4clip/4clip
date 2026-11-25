@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -78,4 +78,4 @@ ApiPermissions apiPermissionsFromKeys(const QStringList &keys)
     return permissions;
 }
 
-} // namespace airo
+} // namespace fourclip

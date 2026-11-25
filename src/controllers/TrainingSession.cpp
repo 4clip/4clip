@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 TrainingSession::TrainingSession(Parts parts, QObject *parent)
     : QObject(parent)
@@ -64,4 +64,4 @@ void TrainingSession::retranslate()
         m_parts.rename(trainingProjectName(), trainingProjectDescription());
 }
 
-} // namespace airo
+} // namespace fourclip

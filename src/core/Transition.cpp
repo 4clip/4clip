@@ -4,7 +4,7 @@
 #include <array>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -193,4 +193,4 @@ std::optional<TransitionSpec> optionalFromMap(const QVariantMap &map)
 }
 
 } // namespace Transitions
-} // namespace airo
+} // namespace fourclip

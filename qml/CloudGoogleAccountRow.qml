@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // "Contas conectadas": a conta do Google usada pelo Drive. Conectar abre o navegador na tela de
-// consentimento do Google; a resposta volta para o Airo sozinha.
+// consentimento do Google; a resposta volta para o 4clip sozinha.
 Rectangle {
     id: row
 
@@ -51,7 +51,7 @@ Rectangle {
                 text: !row.google.available ? row.google.unavailableReason
                     : row.failure.length > 0 ? row.failure
                     : row.google.connecting ? qsTr("Termine a conexão no navegador…")
-                    : row.google.connected ? qsTr("Conectada. O Airo só vê as pastas que ele mesmo criou.")
+                    : row.google.connected ? qsTr("Conectada. O 4clip só vê as pastas que ele mesmo criou.")
                                            : qsTr("Não conectada.")
                 color: row.failure.length > 0 || !row.google.available ? Theme.warningText
                      : row.google.connected ? Theme.success : Theme.textSecondary

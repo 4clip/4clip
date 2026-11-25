@@ -12,13 +12,13 @@
 
 #include <memory>
 
-using namespace airo;
-using airo::test::FakeNdiControl;
-using airo::test::FakeNdiReceive;
+using namespace fourclip;
+using fourclip::test::FakeNdiControl;
+using fourclip::test::FakeNdiReceive;
 
 namespace {
 
-const QString FakeNdi = QStringLiteral(AIRO_FAKE_NDI);
+const QString FakeNdi = QStringLiteral(FOURCLIP_FAKE_NDI);
 const QString Camera = QStringLiteral("PULPITO-CAM (Câmera 1)");
 const QString Lyrics = QStringLiteral("NOTEBOOK-MIDIA (Letras)");
 const QString CameraAddress = QStringLiteral("192.168.0.21:5961");
@@ -63,7 +63,7 @@ NdiSource camera()
 
 } // namespace
 
-// Input NDI pelo ObsEngine com a libobs de verdade (build com AIRO_WITH_LIBOBS; .app com a libobs
+// Input NDI pelo ObsEngine com a libobs de verdade (build com FOURCLIP_WITH_LIBOBS; .app com a libobs
 // dentro, como o tst_obsndi) e o runtime falso do NDI, que manda quadros sintéticos: sinal pelo
 // contador, som só com "Receber o áudio da fonte", quadros sempre devolvidos, receiver destruído
 // ao remover, tally por program e preview, e a busca de fontes. Pula se a libobs não iniciar.

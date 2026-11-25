@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -47,7 +47,7 @@ CloudResult resultOf(const S3Response &response)
     // O S3Client já passou a assinar com a hora do servidor: a próxima tentativa vale.
     if (error.code == u"RequestTimeTooSkewed")
         return CloudResult::failure(Status::Retry,
-            message(QT_TRANSLATE_NOOP("S3Destination", "O relógio deste computador está diferente do servidor; o Airo ajustou e tenta de novo.")));
+            message(QT_TRANSLATE_NOOP("S3Destination", "O relógio deste computador está diferente do servidor; o 4clip ajustou e tenta de novo.")));
     const QString detail = error.isEmpty() ? QString() : QStringLiteral(" (%1)").arg(error.message.isEmpty() ? error.code : error.message);
     const bool transient = response.isTransient() || isTransientCode(error.code);
     return CloudResult::failure(transient ? Status::Retry : Status::Failed,
@@ -234,4 +234,4 @@ CloudLocation S3Destination::locationOf(const QString &key) const
     return {id(), config().bucket, key, {}};
 }
 
-} // namespace airo
+} // namespace fourclip

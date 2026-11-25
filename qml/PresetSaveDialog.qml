@@ -67,8 +67,8 @@ Popup {
         id: saveAsPicker
         title: qsTr("Salvar preset como")
         fileMode: FileDialog.SaveFile
-        defaultSuffix: "airo"
-        nameFilters: [qsTr("Preset do Airo (*.airo)")]
+        defaultSuffix: "4clip"
+        nameFilters: [qsTr("Preset do 4clip (*.4clip)")]
         onAccepted: dialog.saveTo(App.presets.localPath(selectedFile))
     }
 
@@ -187,8 +187,8 @@ Popup {
             Text {
                 Layout.fillWidth: true
                 visible: !App.mediaPack.busy
-                // Como no mockup: "Culto.airo", ou "Culto (pasta com mídias)" empacotando.
-                text: dialog.pack ? qsTr("%1 (pasta com mídias)").arg(dialog.targetPath.split("/").pop().replace(/\.airo$/, ""))
+                // Como no mockup: "Culto.4clip", ou "Culto (pasta com mídias)" empacotando.
+                text: dialog.pack ? qsTr("%1 (pasta com mídias)").arg(dialog.targetPath.split("/").pop().replace(/\.4clip$/, ""))
                                   : dialog.targetPath.split("/").pop()
                 color: Theme.textSecondary
                 font.family: Theme.mono

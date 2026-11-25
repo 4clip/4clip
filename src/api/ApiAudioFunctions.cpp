@@ -4,7 +4,7 @@
 #include "AudioRouting.h"
 #include "AudioSettingsController.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -153,4 +153,4 @@ int ApiAudioFunctions::masterRow() const
     return m_targets.channels->masterRow();
 }
 
-} // namespace airo
+} // namespace fourclip

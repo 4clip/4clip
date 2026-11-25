@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // Mouse e teclado do operador levados à página (browser_source do obs-browser) de um input
 // Navegador ou da prévia do rascunho, como o "Interagir" do OBS. Chamar só na thread do Qt.
@@ -41,4 +41,4 @@ void key(obs_source_t *page, const PageKey &key);
 void focus(obs_source_t *page, bool focused);
 
 } // namespace ObsPageInput
-} // namespace airo
+} // namespace fourclip

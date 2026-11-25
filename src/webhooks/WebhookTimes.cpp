@@ -3,7 +3,7 @@
 #include <QCoreApplication>
 #include <QLocale>
 
-namespace airo::WebhookTimes {
+namespace fourclip::WebhookTimes {
 
 namespace {
 
@@ -38,4 +38,4 @@ QString deliveryWhen(const QDateTime &when, const QDateTime &now)
     return shortWhen(when, now);
 }
 
-} // namespace airo::WebhookTimes
+} // namespace fourclip::WebhookTimes

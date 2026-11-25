@@ -1,6 +1,6 @@
 #include "ProgramScreenOutput.h"
 
-namespace airo {
+namespace fourclip {
 
 int ProgramScreenOutput::find(const ExternalOutputs &outputs)
 {
@@ -45,4 +45,4 @@ int ProgramScreenOutput::firstFree(const ExternalOutputs &outputs)
     return anyFree;
 }
 
-} // namespace airo
+} // namespace fourclip

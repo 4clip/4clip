@@ -4,15 +4,15 @@
 
 class PluginBridgeReplica;
 
-namespace airo::plugin::sdk {
+namespace fourclip::plugin::sdk {
 
 class ControllerHost;
 
-// O PluginHost dentro do processo do plugin: cada chamada vai ao Airo pelo PluginBridge.
+// O PluginHost dentro do processo do plugin: cada chamada vai ao 4clip pelo PluginBridge.
 // readSecret, writeSecret, publishEvent e setInputWebPage esperam a resposta (no processo do
-// plugin, com tempo limite); inputs, inputsOnAir, storagePath e showsWebPages leem o que o Airo
+// plugin, com tempo limite); inputs, inputsOnAir, storagePath e showsWebPages leem o que o 4clip
 // mandou por último. Páginas e janelas são QML do pacote, por caminho relativo à pasta dele
-// ("qml/Configuracoes.qml"); o controlador vai pelo ControllerHost (réplica no Airo).
+// ("qml/Configuracoes.qml"); o controlador vai pelo ControllerHost (réplica no 4clip).
 class RemotePluginHost final : public PluginHost
 {
 public:
@@ -44,4 +44,4 @@ private:
     ControllerHost *m_controllers = nullptr;
 };
 
-} // namespace airo::plugin::sdk
+} // namespace fourclip::plugin::sdk

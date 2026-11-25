@@ -9,7 +9,7 @@
 #include <string>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -98,4 +98,4 @@ void WindowsSecretStore::remove(const QString &key)
         qCWarning(lcOutput) << "Gerenciador de Credenciais não apagou o segredo:" << GetLastError();
 }
 
-} // namespace airo
+} // namespace fourclip

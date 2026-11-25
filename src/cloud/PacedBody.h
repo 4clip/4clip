@@ -3,7 +3,7 @@
 #include <QByteArray>
 #include <QIODevice>
 
-namespace airo {
+namespace fourclip {
 
 class BandwidthLimiter;
 class CloudClock;
@@ -40,4 +40,4 @@ private:
     bool m_waiting = false;
 };
 
-} // namespace airo
+} // namespace fourclip

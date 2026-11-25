@@ -4,7 +4,7 @@
 
 #include <QFile>
 
-namespace airo::plugin::sdk {
+namespace fourclip::plugin::sdk {
 
 std::optional<ChannelInvite> ChannelInvite::read(FILE *input)
 {
@@ -18,4 +18,4 @@ std::optional<ChannelInvite> ChannelInvite::read(FILE *input)
     return ChannelInvite{QString::fromUtf8(serverName), token};
 }
 
-} // namespace airo::plugin::sdk
+} // namespace fourclip::plugin::sdk

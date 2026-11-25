@@ -4,7 +4,7 @@
 #include "NdiSourceModel.h"
 #include "NdiSourceName.h"
 
-namespace airo {
+namespace fourclip {
 
 NdiDiscoveryController::NdiDiscoveryController(Engine *engine, const QString &localMachine, QObject *parent)
     : QObject(parent)
@@ -95,8 +95,8 @@ void NdiDiscoveryController::onSources(const QList<NdiSourceInfo> &sources)
     QList<NdiSourceRow> rows;
     rows.reserve(sources.size());
     for (const NdiSourceInfo &info : sources)
-        rows.append({info, NdiSourceName::isAiroOutput(info.name, m_localMachine)});
+        rows.append({info, NdiSourceName::isFourclipOutput(info.name, m_localMachine)});
     m_sources->setRows(rows);
 }
 
-} // namespace airo
+} // namespace fourclip

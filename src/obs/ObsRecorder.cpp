@@ -8,7 +8,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -58,7 +58,7 @@ bool ObsRecorder::start(const RecordingTarget &target, QString *error)
         return false;
 
     if (!m_output) {
-        m_output = obs_output_create("ffmpeg_muxer", "Airo · gravação", nullptr, nullptr);
+        m_output = obs_output_create("ffmpeg_muxer", "4clip · gravação", nullptr, nullptr);
         if (!m_output) {
             qCWarning(lcOutput) << "Gravação: obs_output_create(ffmpeg_muxer) falhou";
             *error = Text::tr("A saída de gravação não está disponível.");
@@ -165,4 +165,4 @@ bool ObsRecorder::prepareEncoders(const RecordingTarget &target, QString *error)
     return true;
 }
 
-} // namespace airo
+} // namespace fourclip

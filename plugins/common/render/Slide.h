@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 // Uma tela da letra. `verse` e `offset` dizem de onde ela veio (estrofe e linha inicial
 // dentro dela), para que inputs com linhas por tela diferentes achem a mesma posição.
@@ -17,4 +17,4 @@ struct Slide
     bool operator==(const Slide &) const = default;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

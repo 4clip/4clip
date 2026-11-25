@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class StreamingController;
 
@@ -62,4 +62,4 @@ private:
     QHash<QString, Entry> m_entries;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 
-// Interruptor do Airo (trilho 40×24, bolinha branca), igual ao do mockup.
+// Interruptor do 4clip (trilho 40×24, bolinha branca), igual ao do mockup.
 // Dê um Accessible.name: o interruptor sozinho não diz o que liga.
 // A área de clique tem 36 px de altura (alvo mínimo), maior que o trilho de 24.
 // Desligado (enabled: false) ele não se apaga sozinho: quem o usa apaga a linha ou o cartão

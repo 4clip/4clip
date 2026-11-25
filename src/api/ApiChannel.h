@@ -9,7 +9,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class ApiClientModel;
 
@@ -93,4 +93,4 @@ private:
     QString m_host;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 namespace {
 
@@ -90,4 +90,4 @@ TextBoxStyle TextBoxStyle::from(const PresentationSetting &setting, const QSize 
     return style;
 }
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

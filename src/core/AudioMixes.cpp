@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 namespace AudioMixes {
 
@@ -77,4 +77,4 @@ int percentFromDb(double db)
 
 } // namespace AudioVolume
 
-} // namespace airo
+} // namespace fourclip

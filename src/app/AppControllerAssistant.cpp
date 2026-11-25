@@ -12,7 +12,7 @@
 #include <QNetworkAccessManager>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 // Depois de createApi(): o assistente executa pelas mesmas funções da API (sem token, com as
 // permissões dele) e lê o mesmo estado.
@@ -27,4 +27,4 @@ void AppController::createAssistant()
     client->setParent(m_assistant);
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -70,4 +70,4 @@ ApiResult ApiTransitionFunctions::setDuration(int index, const ApiParams &params
     return ApiResult::success();
 }
 
-} // namespace airo
+} // namespace fourclip

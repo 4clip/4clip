@@ -2,7 +2,7 @@
 
 #include "UploadQueue.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -126,4 +126,4 @@ void UploadQueueModel::onRemoved(qsizetype row)
     emit countChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

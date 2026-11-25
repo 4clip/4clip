@@ -8,7 +8,7 @@
 
 #include <limits>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 Match::Match(GameSetup setup, Teams teams)
     : m_uid(QUuid::createUuid().toString(QUuid::WithoutBraces))
@@ -276,4 +276,4 @@ Team Match::normalizedTeam(const Team &team, Side side)
     return value;
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

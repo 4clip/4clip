@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 std::unique_ptr<NdiSender> NdiSender::create(const ndi::NdiApi &api, const QString &name)
 {
@@ -50,4 +50,4 @@ QString NdiSender::networkName() const
     return source && source->name ? QString::fromUtf8(source->name) : QString();
 }
 
-} // namespace airo
+} // namespace fourclip

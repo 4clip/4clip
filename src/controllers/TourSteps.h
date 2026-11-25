@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Os passos do tour do primeiro evento (design/mockup/OnboardingTour), na ordem. Aqui fica o
 // que cada passo espera e para onde ele aponta; os textos ficam no QML (TourCard), que troca
@@ -58,4 +58,4 @@ bool newToPreview(Step step);
 bool valid(int step);
 
 } // namespace TourSteps
-} // namespace airo
+} // namespace fourclip

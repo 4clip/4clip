@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 WorkspaceController::WorkspaceController(QObject *parent)
     : QObject(parent)
@@ -81,4 +81,4 @@ void WorkspaceController::apply(const WorkspaceLayout &layout)
     emit changed();
 }
 
-} // namespace airo
+} // namespace fourclip

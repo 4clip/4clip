@@ -1,6 +1,6 @@
 #include "ObsPlacement.h"
 
-namespace airo {
+namespace fourclip {
 namespace ObsPlacement {
 
 namespace {
@@ -59,4 +59,4 @@ void apply(obs_sceneitem_t *item, const Placement &placement, const VideoFormat 
 }
 
 } // namespace ObsPlacement
-} // namespace airo
+} // namespace fourclip

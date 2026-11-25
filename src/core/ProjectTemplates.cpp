@@ -10,7 +10,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 namespace ProjectTemplates {
 
 namespace {
@@ -88,4 +88,4 @@ QList<TemplatePluginSlot> pluginSlots(const QString &key)
 }
 
 } // namespace ProjectTemplates
-} // namespace airo
+} // namespace fourclip

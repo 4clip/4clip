@@ -3,7 +3,7 @@
 #include <QJsonObject>
 #include <QString>
 
-namespace airo::AssistantPrompt {
+namespace fourclip::AssistantPrompt {
 
 // As regras fixas do assistente (texto de sistema). Não muda com o idioma da interface: a IA
 // responde no idioma em que o operador escreveu.
@@ -13,4 +13,4 @@ QString system();
 // computador e as URLs dos inputs Navegador (podem ter tokens de painéis da igreja).
 QJsonObject context(QJsonObject state);
 
-} // namespace airo::AssistantPrompt
+} // namespace fourclip::AssistantPrompt

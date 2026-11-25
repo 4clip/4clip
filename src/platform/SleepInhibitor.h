@@ -4,7 +4,7 @@
 
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 // Porta para impedir que o computador entre em repouso (tela apagando no meio da transmissão).
 // macOS: MacSleepInhibitor (asserção do IOKit); outras plataformas e testes: NullSleepInhibitor
@@ -33,4 +33,4 @@ public:
 // A do sistema: IOKit no macOS; a nula nas outras plataformas.
 std::unique_ptr<SleepInhibitor> makeSystemSleepInhibitor();
 
-} // namespace airo
+} // namespace fourclip

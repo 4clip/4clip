@@ -1,6 +1,6 @@
 #include "MatchClock.h"
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 MatchClock MatchClock::paused(qint64 elapsedMs)
 {
@@ -43,4 +43,4 @@ void MatchClock::adjust(qint64 deltaMs, qint64 nowMs)
     set(elapsed(nowMs) + deltaMs, nowMs);
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

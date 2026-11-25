@@ -1,6 +1,6 @@
 #include "AudioDeviceWatch.h"
 
-namespace airo {
+namespace fourclip {
 
 QList<AudioDeviceWatch::Change> AudioDeviceWatch::update(const QStringList &used, const QStringList &present)
 {
@@ -21,4 +21,4 @@ QList<AudioDeviceWatch::Change> AudioDeviceWatch::update(const QStringList &used
     return changes;
 }
 
-} // namespace airo
+} // namespace fourclip

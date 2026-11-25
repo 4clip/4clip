@@ -19,7 +19,7 @@
 #include <QString>
 #include <QWindow>
 
-namespace airo {
+namespace fourclip {
 
 // O que uma superfície de vídeo mostra.
 struct DisplayTarget
@@ -136,7 +136,7 @@ struct InputAudioLevel
     bool operator==(const InputAudioLevel &) const = default;
 };
 
-// Saídas externas que o próprio motor produz, sem janela do Airo.
+// Saídas externas que o próprio motor produz, sem janela do 4clip.
 enum class EngineOutputKind {
     Ndi,           // NDI na rede
     Sdi,           // placa SDI/HDMI
@@ -148,7 +148,7 @@ struct EngineOutputRequest
     EngineOutputKind kind = EngineOutputKind::Ndi;
     DisplayTarget source; // Program, Preview ou um input
     // Como aparece para os outros. No NDI é o nome do sender na rede, sem o nome do computador
-    // ("Airo 3"): o próprio NDI acrescenta ("ESTUDIO (Airo 3)"). Na câmera virtual, o nome dela.
+    // ("4clip 3"): o próprio NDI acrescenta ("ESTUDIO (4clip 3)"). Na câmera virtual, o nome dela.
     QString name;
 
     bool operator==(const EngineOutputRequest &other) const
@@ -507,7 +507,7 @@ public:
     // Rotas de setAudioOutputs que deviam tocar e estão caladas: o dispositivo recusou abrir ou
     // a placa parou com erro (USB que soltou e voltou, troca de taxa no sistema, repouso).
     virtual QList<AudioOutputRoute> silentAudioOutputs() const { return {}; }
-    // Taxa de amostragem do áudio do motor, em Hz. Só muda ao reabrir o Airo.
+    // Taxa de amostragem do áudio do motor, em Hz. Só muda ao reabrir o 4clip.
     virtual int audioSampleRate() const { return DefaultAudioSampleRate; }
 
     // Superfícies de vídeo nativas. Motores que não desenham vídeo (simulado, testes)
@@ -603,7 +603,7 @@ signals:
     void audioLevels(int channel, double leftDb, double rightDb);
     // Um lote com o nível de cada input pedido em setMeteredInputs, cerca de 20 vezes por
     // segundo enquanto houver pedido (thread do Qt).
-    void inputAudioLevels(const QList<airo::InputAudioLevel> &levels);
+    void inputAudioLevels(const QList<fourclip::InputAudioLevel> &levels);
     void thumbnailReady(int key, const QImage &image);
     // Resposta de requestInputFrame (vazia se não deu).
     void inputFrameReady(int input, const QImage &image);
@@ -624,18 +624,18 @@ signals:
     // DraftThumbnailKey para a prévia do "Adicionar input". Input removido: sem aviso.
     void inputSignalChanged(int input, int signal);
     // Fontes NDI na rede agora, enquanto setNdiDiscovery(true) (thread do Qt).
-    void ndiSourcesChanged(const QList<airo::NdiSourceInfo> &sources);
+    void ndiSourcesChanged(const QList<fourclip::NdiSourceInfo> &sources);
     // Saúde das saídas (taxa, quadros perdidos), uma vez por segundo.
-    void outputStatsUpdated(const airo::OutputStats &stats);
+    void outputStatsUpdated(const fourclip::OutputStats &stats);
     // Loudness do program (EBU R128), em LUFS: momentânea (400 ms) e curta (3 s).
     // Valor muito baixo (< -70) = silêncio.
     void programLoudness(double momentaryLufs, double shortTermLufs);
     // Saída externa do motor no ar (true) ou parada/recusada (false).
     void engineOutputStateChanged(int slot, bool active);
     // Formato de vídeo em vigor depois de setVideoFormat (ou de um loadProject recusado).
-    void videoFormatChanged(const airo::VideoFormat &format);
+    void videoFormatChanged(const fourclip::VideoFormat &format);
     // Processamento em vigor depois de setVideoProcessing (ou de um loadProject recusado).
-    void videoProcessingChanged(const airo::VideoProcessing &processing);
+    void videoProcessingChanged(const fourclip::VideoProcessing &processing);
     // MultiCorder gravando (algum arquivo ISO aberto) ou parado.
     void isoRecordingStateChanged(bool active);
     // O ISO de `input` não começou ou parou no meio (disco cheio, encoder recusou).
@@ -647,10 +647,10 @@ signals:
     // Teste de desempenho: formato `formatIndex` do pedido em andamento, quanto do teste inteiro
     // já foi (0 a 1) e os segundos que faltam.
     void performanceTestProgress(int formatIndex, double fraction, int secondsLeft);
-    void performanceTestMeasured(const airo::FormatMeasurement &sample);
+    void performanceTestMeasured(const fourclip::FormatMeasurement &sample);
     void performanceTestFinished(bool completed);
     // Falha que o operador precisa ver (ex.: câmera desconectada, transmissão caiu).
     void errorOccurred(const QString &message);
 };
 
-} // namespace airo
+} // namespace fourclip

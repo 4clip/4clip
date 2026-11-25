@@ -1,6 +1,6 @@
 #include "BibleController.h"
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 BibleController::BibleController(const Parts &parts, QObject *parent)
     : QObject(parent)
@@ -8,4 +8,4 @@ BibleController::BibleController(const Parts &parts, QObject *parent)
 {
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

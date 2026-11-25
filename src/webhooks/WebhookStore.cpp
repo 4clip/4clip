@@ -8,7 +8,7 @@
 #include <QRandomGenerator>
 #include <QSettings>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -101,4 +101,4 @@ void WebhookStore::saveHeaderValues(const Webhook &hook)
     m_headerValues.insert(hook.id, values);
 }
 
-} // namespace airo
+} // namespace fourclip

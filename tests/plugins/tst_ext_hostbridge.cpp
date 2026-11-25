@@ -8,7 +8,7 @@
 
 #include <memory>
 
-using airo::HostBridge;
+using fourclip::HostBridge;
 
 class TestHostBridge : public QObject
 {
@@ -18,12 +18,12 @@ private:
     static constexpr int OwnInput = 7;
     static constexpr int OtherInput = 8;
 
-    static airo::ExternalPluginSpec spec(const QStringList &permissions = {})
+    static fourclip::ExternalPluginSpec spec(const QStringList &permissions = {})
     {
-        airo::ExternalPluginSpec spec;
-        spec.manifest.id = QStringLiteral("io.airo.teste");
+        fourclip::ExternalPluginSpec spec;
+        spec.manifest.id = QStringLiteral("io.fourclip.teste");
         spec.manifest.permissions = permissions;
-        spec.declaredActions = {QStringLiteral("io.airo.teste.a")};
+        spec.declaredActions = {QStringLiteral("io.fourclip.teste.a")};
         spec.declaredInputTypes = {QStringLiteral("tipo")};
         return spec;
     }
@@ -61,7 +61,7 @@ private:
         host.showsWeb = true;
         auto bridge = std::make_unique<HostBridge>(spec(permissions), &host);
         bridge->setLocalServerPort(ReservedPort);
-        bridge->hello(airo::plugin::ApiVersion);
+        bridge->hello(fourclip::plugin::ApiVersion);
         return bridge;
     }
 
@@ -74,9 +74,9 @@ private:
             out.write(qml);
     }
 
-    static airo::ExternalPluginSpec packageSpec(const QTemporaryDir &package)
+    static fourclip::ExternalPluginSpec packageSpec(const QTemporaryDir &package)
     {
-        airo::ExternalPluginSpec packaged = spec();
+        fourclip::ExternalPluginSpec packaged = spec();
         packaged.workingDirectory = package.path();
         return packaged;
     }
@@ -86,7 +86,7 @@ private slots:
     {
         ExtFakeHost host;
         HostBridge bridge(spec(), &host);
-        bridge.registerAction(action(QStringLiteral("io.airo.teste.a")));
+        bridge.registerAction(action(QStringLiteral("io.fourclip.teste.a")));
         QVERIFY(host.actions.isEmpty());
         QVERIFY(!bridge.publishEvent(QStringLiteral("x"), {}));
     }
@@ -96,37 +96,37 @@ private slots:
         ExtFakeHost host;
         HostBridge bridge(spec(), &host);
         QVERIFY(!bridge.hello(1)); // SDK da versão 1: o canal é outro
-        QVERIFY(!bridge.hello(airo::plugin::ApiVersion + 1));
+        QVERIFY(!bridge.hello(fourclip::plugin::ApiVersion + 1));
         QVERIFY(!bridge.isGreeted());
-        QVERIFY(bridge.hello(airo::plugin::ApiVersion));
+        QVERIFY(bridge.hello(fourclip::plugin::ApiVersion));
     }
 
     void undeclaredActionIsRefused()
     {
         ExtFakeHost host;
         HostBridge bridge(spec(), &host);
-        bridge.hello(airo::plugin::ApiVersion);
-        bridge.registerAction(action(QStringLiteral("io.airo.teste.outra")));
-        bridge.registerAction(action(QStringLiteral("io.airo.teste.a")));
+        bridge.hello(fourclip::plugin::ApiVersion);
+        bridge.registerAction(action(QStringLiteral("io.fourclip.teste.outra")));
+        bridge.registerAction(action(QStringLiteral("io.fourclip.teste.a")));
         QCOMPARE(host.actions.size(), 1);
-        QVERIFY(bridge.hasAction(QStringLiteral("io.airo.teste.a")));
-        QVERIFY(!bridge.hasAction(QStringLiteral("io.airo.teste.outra")));
+        QVERIFY(bridge.hasAction(QStringLiteral("io.fourclip.teste.a")));
+        QVERIFY(!bridge.hasAction(QStringLiteral("io.fourclip.teste.outra")));
     }
 
     void inputTypeKeepsOnlyDeclaredCardActions()
     {
         ExtFakeHost host;
         HostBridge bridge(spec(), &host);
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         bridge.registerInputType(
             {{QStringLiteral("typeId"), QStringLiteral("outro")}, {QStringLiteral("name"), QStringLiteral("X")}});
         QVERIFY(host.types.isEmpty());
         bridge.registerInputType({{QStringLiteral("typeId"), QStringLiteral("tipo")},
                                   {QStringLiteral("name"), QStringLiteral("Tipo")},
                                   {QStringLiteral("cardActions"),
-                                   QStringList{QStringLiteral("io.airo.teste.a"), QStringLiteral("estranha")}}});
+                                   QStringList{QStringLiteral("io.fourclip.teste.a"), QStringLiteral("estranha")}}});
         QCOMPARE(host.types.size(), 1);
-        QCOMPARE(host.types.first().cardActions, QStringList{QStringLiteral("io.airo.teste.a")});
+        QCOMPARE(host.types.first().cardActions, QStringList{QStringLiteral("io.fourclip.teste.a")});
     }
 
     void frameOutsideStorageIsRefused()
@@ -135,7 +135,7 @@ private slots:
         addOwnInput(host);
         QTemporaryDir elsewhere;
         HostBridge bridge(spec(), &host);
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         bridge.setInputFrame(OwnInput, writeFile(elsewhere.filePath(QStringLiteral("fora.png"))));
         bridge.setInputFrame(OwnInput, host.storage.filePath(QStringLiteral("../fora.png")));
         bridge.setInputFrame(OwnInput, host.storage.filePath(QStringLiteral("nao-existe.png")));
@@ -150,7 +150,7 @@ private slots:
         ExtFakeHost host;
         addOwnInput(host);
         HostBridge bridge(spec(), &host);
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         bridge.setInputStatus(OtherInput, QStringLiteral("x"));
         bridge.setInputState(OtherInput, {{QStringLiteral("a"), 1}});
         QVERIFY(host.statuses.isEmpty());
@@ -164,7 +164,7 @@ private slots:
         ExtFakeHost host;
         addOwnInput(host);
         HostBridge bridge(spec(), &host);
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         bridge.setInputState(OwnInput, {{QStringLiteral("grande"), QString(100 * 1024, QLatin1Char('x'))}});
         QVERIFY(host.states.isEmpty());
     }
@@ -173,12 +173,12 @@ private slots:
     {
         ExtFakeHost host;
         HostBridge without(spec(), &host);
-        without.hello(airo::plugin::ApiVersion);
+        without.hello(fourclip::plugin::ApiVersion);
         QVERIFY(!without.writeSecret(QStringLiteral("token"), QStringLiteral("123")));
         QVERIFY(host.secrets.isEmpty());
 
         HostBridge with(spec({QStringLiteral("secrets")}), &host);
-        with.hello(airo::plugin::ApiVersion);
+        with.hello(fourclip::plugin::ApiVersion);
         QVERIFY(with.writeSecret(QStringLiteral("token"), QStringLiteral("123")));
         QCOMPARE(with.readSecret(QStringLiteral("token")), QStringLiteral("123"));
     }
@@ -187,9 +187,9 @@ private slots:
     {
         ExtFakeHost host;
         HostBridge bridge(spec(), &host);
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         bridge.detachHost();
-        bridge.registerAction(action(QStringLiteral("io.airo.teste.a")));
+        bridge.registerAction(action(QStringLiteral("io.fourclip.teste.a")));
         QVERIFY(host.actions.isEmpty());
     }
 
@@ -200,8 +200,8 @@ private slots:
         addOwnInput(host);
         host.onAir = {OwnInput};
         QSignalSpy requested(&bridge, &HostBridge::runActionRequested);
-        const int first = bridge.requestAction(QStringLiteral("io.airo.teste.a"), OwnInput);
-        QCOMPARE(bridge.requestAction(QStringLiteral("io.airo.teste.a"), OwnInput), first + 1);
+        const int first = bridge.requestAction(QStringLiteral("io.fourclip.teste.a"), OwnInput);
+        QCOMPARE(bridge.requestAction(QStringLiteral("io.fourclip.teste.a"), OwnInput), first + 1);
         QCOMPARE(requested.size(), 2);
         QCOMPARE(bridge.inputs().size(), 1);
         QCOMPARE(bridge.inputsOnAir(), QVariantList{OwnInput});
@@ -258,7 +258,7 @@ private slots:
         HostBridge bridge(spec({LocalServer}), &host);
         bridge.setLocalServerPort(ReservedPort);
         QVERIFY(!bridge.setInputWebPage(OwnInput, page(QStringLiteral("http://127.0.0.1:47001/"))));
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         QVERIFY(!bridge.setInputWebPage(OtherInput, page(QStringLiteral("http://127.0.0.1:47001/"))));
         QVERIFY(host.webPages.isEmpty());
     }
@@ -276,10 +276,10 @@ private slots:
     void packageQmlComesOnlyFromThePackage()
     {
         QTemporaryDir package;
-        writeQml(package, QStringLiteral("Config.qml"), "import QtQuick\nimport AiroUi\nItem {}\n");
+        writeQml(package, QStringLiteral("Config.qml"), "import QtQuick\nimport FourclipUi\nItem {}\n");
         ExtFakeHost host;
         HostBridge bridge(packageSpec(package), &host);
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         for (const QString &refused : {QStringLiteral("qml/../plugin.json"), QStringLiteral("/etc/Config.qml"),
                                        QStringLiteral("qml/Nao.qml"), QStringLiteral("Config.qml"),
                                        QStringLiteral("qrc:/qml/Main.qml"), QStringLiteral("http://x/qml/Config.qml")}) {
@@ -300,7 +300,7 @@ private slots:
         writeQml(package, QStringLiteral("Rede.qml"), "import QtQuick\nimport QtNetwork\nItem {}\n");
         ExtFakeHost host;
         HostBridge bridge(packageSpec(package), &host);
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         bridge.registerSettingsPage(QStringLiteral("qml/Config.qml"));
         QVERIFY(host.settingsPage.isEmpty());
     }
@@ -311,7 +311,7 @@ private slots:
         writeQml(package, QStringLiteral("Aba.qml"), "import QtQuick\nItem {}\n");
         ExtFakeHost host;
         HostBridge bridge(packageSpec(package), &host);
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         bridge.registerInputType({{QStringLiteral("typeId"), QStringLiteral("tipo")},
                                   {QStringLiteral("name"), QStringLiteral("Tipo")},
                                   {QStringLiteral("tabQml"), QStringLiteral("qml/Aba.qml")},
@@ -327,7 +327,7 @@ private slots:
         HostBridge bridge(spec(), &host);
         QSignalSpy requested(&bridge, &HostBridge::controllerRequested);
         bridge.registerController(QStringLiteral("controller")); // antes do hello: ignorado
-        bridge.hello(airo::plugin::ApiVersion);
+        bridge.hello(fourclip::plugin::ApiVersion);
         bridge.registerController(QStringLiteral("outro"));
         QCOMPARE(requested.size(), 0);
         bridge.registerController(QStringLiteral("controller"));

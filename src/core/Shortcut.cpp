@@ -5,7 +5,7 @@
 #include <array>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -166,4 +166,4 @@ QList<Shortcut> Shortcut::defaults()
     return list;
 }
 
-} // namespace airo
+} // namespace fourclip

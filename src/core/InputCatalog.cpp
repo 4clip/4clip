@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 namespace InputCatalog {
 
 namespace {
@@ -55,4 +55,4 @@ bool isAvailable(InputKind::Value kind)
 }
 
 } // namespace InputCatalog
-} // namespace airo
+} // namespace fourclip

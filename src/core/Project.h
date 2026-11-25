@@ -21,7 +21,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 inline constexpr int OverlayChannelCount = 4;
 
@@ -69,7 +69,7 @@ struct AudioChannel
     bool master = false;
 };
 
-// Tudo o que um preset (.airo) guarda. Lido e gravado pelo ProjectSerializer.
+// Tudo o que um preset (.4clip) guarda. Lido e gravado pelo ProjectSerializer.
 struct Project
 {
     QString name;
@@ -89,7 +89,7 @@ struct Project
     OutputSettings outputs; // saídas externas (telão, NDI...) e multiview
     QList<Shortcut> shortcuts; // atalhos "só neste preset" (os gerais ficam neste computador)
     TransitionButtons transitions = TransitionButtonList::defaults(); // botões do painel de transições
-    // Quais partes opcionais (transmissão, atalhos, saídas e multiview) o .airo guarda. As de
+    // Quais partes opcionais (transmissão, atalhos, saídas e multiview) o .4clip guarda. As de
     // fora não são gravadas e, ao abrir, ficam com o padrão.
     PresetParts parts;
 
@@ -98,4 +98,4 @@ struct Project
     std::array<InputId, OverlayChannelCount> overlays{NoInput, NoInput, NoInput, NoInput};
 };
 
-} // namespace airo
+} // namespace fourclip

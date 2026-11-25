@@ -8,7 +8,7 @@
 
 #include <utility>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 namespace {
 
@@ -261,4 +261,4 @@ void MatchHub::useGame(const QVariantMap &game)
     m_resume->askAboutClock(game, m_editor.wallMs());
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

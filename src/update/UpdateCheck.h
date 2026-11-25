@@ -6,12 +6,12 @@
 #include <QObject>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 class UpdateNetwork;
 class UpdateTransfer;
 
-// Uma procura: baixa o airo-update.json e o .sig, confere a assinatura com as chaves embutidas e
+// Uma procura: baixa o 4clip-update.json e o .sig, confere a assinatura com as chaves embutidas e
 // só então lê o feed. Leve (poucos KB): pode rodar com algo no ar.
 class UpdateCheck : public QObject
 {
@@ -19,7 +19,7 @@ class UpdateCheck : public QObject
 
 public:
     enum class Outcome {
-        Found,       // versão mais nova que a deste Airo, com pacote para este sistema
+        Found,       // versão mais nova que a deste 4clip, com pacote para este sistema
         NoUpdate,    // a mesma ou mais velha, ou sem pacote para este sistema
         Offline,     // sem internet, servidor fora, arquivo que não existe
         BadFeed,     // assinado, mas ilegível: erro de quem publicou
@@ -34,7 +34,7 @@ public:
     UpdateRelease release() const { return m_release; }
 
 signals:
-    void finished(airo::UpdateCheck::Outcome outcome);
+    void finished(fourclip::UpdateCheck::Outcome outcome);
 
 private:
     void collect();
@@ -49,4 +49,4 @@ private:
     UpdateRelease m_release;
 };
 
-} // namespace airo
+} // namespace fourclip

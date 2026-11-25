@@ -5,11 +5,11 @@
 #include <atomic>
 #include <cstring>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
-constexpr const char *ProbeId = "airo_signal_probe";
+constexpr const char *ProbeId = "fourclip_signal_probe";
 
 struct Counter
 {
@@ -50,7 +50,7 @@ void ObsSignalProbe::registerType()
     info.id = ProbeId;
     info.type = OBS_SOURCE_TYPE_FILTER;
     info.output_flags = OBS_SOURCE_ASYNC_VIDEO | OBS_SOURCE_AUDIO | OBS_SOURCE_CAP_DISABLED;
-    info.get_name = [](void *) { return "Airo · sinal"; };
+    info.get_name = [](void *) { return "4clip · sinal"; };
     info.create = [](obs_data_t *, obs_source_t *) -> void * { return new Counter; };
     info.destroy = [](void *data) { delete static_cast<Counter *>(data); };
     info.filter_video = countVideo;
@@ -76,4 +76,4 @@ std::optional<uint64_t> ObsSignalProbe::frames(obs_source_t *source)
     return static_cast<Counter *>(obs_obj_get_data(probe))->frames.load(std::memory_order_relaxed);
 }
 
-} // namespace airo
+} // namespace fourclip

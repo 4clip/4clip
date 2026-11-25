@@ -7,9 +7,9 @@
 #include <QList>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
-// Abas inteligentes (TabsManage: "Agrupar automaticamente por tipo"): abas que o Airo monta
+// Abas inteligentes (TabsManage: "Agrupar automaticamente por tipo"): abas que o 4clip monta
 // sozinho pelo tipo de input e que aparecem depois das abas do operador. Não ficam nos
 // inputs (Input::groups): a chave delas, "smart:<categoria>", só filtra a grade.
 // Tipo de input novo: escolha a categoria dele em categoryOf().
@@ -40,4 +40,4 @@ QList<Category> visible(const QList<Input> &inputs);
 int countIn(Category category, const QList<Input> &inputs);
 
 } // namespace SmartTabs
-} // namespace airo
+} // namespace fourclip

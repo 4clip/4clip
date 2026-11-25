@@ -2,7 +2,7 @@
 
 #include <QSettings>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -60,4 +60,4 @@ void PresetHistory::setAutosave(bool on)
     m_settings->setValue(AutosaveKey, on);
 }
 
-} // namespace airo
+} // namespace fourclip

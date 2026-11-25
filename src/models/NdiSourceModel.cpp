@@ -4,7 +4,7 @@
 
 #include <QSet>
 
-namespace airo {
+namespace fourclip {
 
 NdiSourceModel::NdiSourceModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -128,4 +128,4 @@ QList<NdiSourceRow> NdiSourceModel::withoutRepeats(const QList<NdiSourceRow> &ro
     return unique;
 }
 
-} // namespace airo
+} // namespace fourclip

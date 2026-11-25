@@ -2,7 +2,7 @@
 
 #include <QUrlQuery>
 
-namespace airo::store {
+namespace fourclip::store {
 
 namespace {
 
@@ -12,7 +12,7 @@ bool isLoopbackHost(const QString &host)
         || host == QLatin1String("::1");
 }
 
-// "https://loja/airo" e "https://loja/airo/" resolvem "api/v1/…" no mesmo lugar.
+// "https://loja/fourclip" e "https://loja/fourclip/" resolvem "api/v1/…" no mesmo lugar.
 QUrl asDirectory(QUrl base)
 {
     if (!base.path().endsWith(QLatin1Char('/')))
@@ -59,11 +59,11 @@ QUrl StoreEndpoints::api(const QString &path, const StoreQuery &query) const
 {
     QUrl url = m_base.resolved(QUrl(path));
     QUrlQuery items;
-    items.addQueryItem(QStringLiteral("airo"), query.airoVersion);
+    items.addQueryItem(QStringLiteral("fourclip"), query.fourclipVersion);
     items.addQueryItem(QStringLiteral("platform"), query.platform);
     items.addQueryItem(QStringLiteral("channel"), query.channel);
     url.setQuery(items);
     return url;
 }
 
-} // namespace airo::store
+} // namespace fourclip::store

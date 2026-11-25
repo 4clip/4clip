@@ -11,7 +11,7 @@
 #include <thread>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 class NdiSender;
 
@@ -89,4 +89,4 @@ private:
     std::atomic<std::uint64_t> m_droppedAudio{0};
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -12,7 +12,7 @@
 
 #include <algorithm>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -260,4 +260,4 @@ bool BibleStore::saveInstalled(const QList<InstalledVersion> &versions) const
     return installedFile().write({{VersionsKey, items}});
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

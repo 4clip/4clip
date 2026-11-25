@@ -12,7 +12,7 @@
 #import <CoreGraphics/CoreGraphics.h>
 #endif
 
-namespace airo {
+namespace fourclip {
 namespace PlatformDevices {
 
 #if defined(__APPLE__)
@@ -114,4 +114,4 @@ QList<DeviceInfo> forKind(InputKind::Value kind)
 }
 
 } // namespace PlatformDevices
-} // namespace airo
+} // namespace fourclip

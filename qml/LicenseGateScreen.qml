@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Tela de assinatura (mockup License): cobre o Airo na abertura quando a assinatura não está em
+// Tela de assinatura (mockup License): cobre o 4clip na abertura quando a assinatura não está em
 // dia. Nunca aparece no meio do culto: App.license.locked só fica verdadeiro antes de o switcher
 // abrir. Some sozinha quando a licença chega.
 Popup {
@@ -38,7 +38,7 @@ Popup {
         spacing: 14
 
         Text {
-            text: "AIRO"
+            text: "FOURCLIP"
             color: Theme.accentText
             font.family: Theme.sans
             font.pixelSize: 13

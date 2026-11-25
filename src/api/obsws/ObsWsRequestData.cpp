@@ -2,7 +2,7 @@
 
 #include "ObsWsNames.h"
 
-namespace airo {
+namespace fourclip {
 
 ObsWsRequestData::ObsWsRequestData(const QJsonValue &requestData)
     : m_present(requestData.isObject())
@@ -77,4 +77,4 @@ ObsWsFound ObsWsRequestData::find(const ObsWsNames &names, const QString &nameKe
     return {row, std::nullopt};
 }
 
-} // namespace airo
+} // namespace fourclip

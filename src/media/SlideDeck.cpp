@@ -10,7 +10,7 @@
 #include <QPdfDocument>
 #include <QStandardPaths>
 
-namespace airo {
+namespace fourclip {
 namespace SlideDeck {
 
 namespace {
@@ -84,4 +84,4 @@ QStringList renderPages(const QString &pdfFile, QSize size, QString *error)
 }
 
 } // namespace SlideDeck
-} // namespace airo
+} // namespace fourclip

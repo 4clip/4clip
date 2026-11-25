@@ -4,7 +4,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Recorte em pixels do quadro do input, antes de zoom e posição.
 struct Crop
@@ -57,4 +57,4 @@ Placement byKey(const QString &key);
 
 } // namespace PlacementPresets
 
-} // namespace airo
+} // namespace fourclip

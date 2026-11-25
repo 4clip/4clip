@@ -10,7 +10,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -62,4 +62,4 @@ QString ScriptUpdateInstaller::copyScript() const
     return path;
 }
 
-} // namespace airo
+} // namespace fourclip

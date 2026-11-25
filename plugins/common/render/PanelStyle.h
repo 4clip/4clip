@@ -6,8 +6,8 @@
 
 // Estilo do painel (panel.html do Meu Hinário): como uma tela de texto é desenhada. Vem da
 // configuração de apresentação da conta no Meu Hinário (`/api/v1/presentation-settings`), mas
-// serve a qualquer plugin do Airo que desenhe texto em tela cheia ou lower third.
-namespace airo::plugincommon {
+// serve a qualquer plugin do 4clip que desenhe texto em tela cheia ou lower third.
+namespace fourclip::plugincommon {
 
 // `appearance` da configuração de apresentação (resources/js/lib/appearance.ts no Meu Hinário).
 struct Appearance
@@ -57,4 +57,4 @@ struct PresentationSetting
     bool operator==(const PresentationSetting &) const = default;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

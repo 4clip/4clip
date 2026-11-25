@@ -19,7 +19,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -386,4 +386,4 @@ OBSSourceAutoRelease ObsSourceFactory::text(const QString &name, const QString &
                                      settings);
 }
 
-} // namespace airo
+} // namespace fourclip

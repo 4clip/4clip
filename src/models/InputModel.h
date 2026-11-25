@@ -9,7 +9,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Lista de inputs do projeto, na ordem da grade.
 class InputModel : public QAbstractListModel
@@ -110,4 +110,4 @@ private:
     void checkFiles(const Input &input);
 };
 
-} // namespace airo
+} // namespace fourclip

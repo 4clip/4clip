@@ -8,7 +8,7 @@
 #include <QUrlQuery>
 #include <QtTest>
 
-using namespace airo::store;
+using namespace fourclip::store;
 
 namespace {
 
@@ -19,7 +19,7 @@ QJsonObject release(const QString &version = QStringLiteral("1.0.0"))
             {QStringLiteral("apiMax"), 1},
             {QStringLiteral("size"), 2400000},
             {QStringLiteral("sha256"), QString(64, QLatin1Char('A'))},
-            {QStringLiteral("url"), QStringLiteral("/packages/meuhinario-1.0.0.airoplugin")},
+            {QStringLiteral("url"), QStringLiteral("/packages/meuhinario-1.0.0.fourclipplugin")},
             {QStringLiteral("signature"), QStringLiteral("c2lnbmF0dXJl")},
             {QStringLiteral("releasedAt"), QStringLiteral("2026-11-18T00:00:00Z")}};
 }
@@ -61,7 +61,7 @@ QJsonObject details()
                         QJsonObject{{QStringLiteral("permission"), QStringLiteral("secrets")}},
                         QJsonObject{{QStringLiteral("reason"), QStringLiteral("sem permissão")}}});
     o.insert(QStringLiteral("compatibility"),
-             QJsonObject{{QStringLiteral("airoMin"), QStringLiteral("1.0.0")},
+             QJsonObject{{QStringLiteral("fourclipMin"), QStringLiteral("1.0.0")},
                          {QStringLiteral("platforms"), QJsonArray{QStringLiteral("macos-arm64"), QStringLiteral("windows-x64")}},
                          {QStringLiteral("requirements"), QJsonArray{QStringLiteral("Conta Meu Hinário gratuita")}}});
     o.insert(QStringLiteral("screenshots"), QJsonArray{QJsonObject{{QStringLiteral("url"), QStringLiteral("/media/telao.png")},
@@ -98,7 +98,7 @@ private slots:
         QCOMPARE(e.latest.version, QStringLiteral("1.0.0"));
         QCOMPARE(e.latest.size, 2400000);
         QCOMPARE(e.latest.sha256, QString(64, QLatin1Char('a'))); // normalizado em minúsculas
-        QCOMPARE(e.latest.url, QUrl(QStringLiteral("/packages/meuhinario-1.0.0.airoplugin")));
+        QCOMPARE(e.latest.url, QUrl(QStringLiteral("/packages/meuhinario-1.0.0.fourclipplugin")));
         QCOMPARE(e.recalled, QStringList{QStringLiteral("0.9.0")});
         QVERIFY(c.find(QStringLiteral("br.com.meuhinario")));
         QVERIFY(!c.find(QStringLiteral("br.com.outro")));
@@ -162,7 +162,7 @@ private slots:
         QCOMPARE(d.permissions.size(), 2);
         QCOMPARE(d.permissions.first().permission, QStringLiteral("network:meuhinario.com.br"));
         QCOMPARE(d.permissions.first().reason, QStringLiteral("Para buscar hinos."));
-        QCOMPARE(d.compatibility.airoMin, QStringLiteral("1.0.0"));
+        QCOMPARE(d.compatibility.fourclipMin, QStringLiteral("1.0.0"));
         QCOMPARE(d.compatibility.platforms.size(), 2);
         QCOMPARE(d.compatibility.requirements, QStringList{QStringLiteral("Conta Meu Hinário gratuita")});
         QCOMPARE(d.screenshots.size(), 1);
@@ -197,27 +197,27 @@ private slots:
     void endpointsBuildApiUrls()
     {
         StoreQuery query;
-        query.airoVersion = QStringLiteral("1.4.0");
+        query.fourclipVersion = QStringLiteral("1.4.0");
         query.platform = QStringLiteral("macos-arm64");
-        const StoreEndpoints endpoints(QUrl(QStringLiteral("https://loja.example/airo")));
+        const StoreEndpoints endpoints(QUrl(QStringLiteral("https://loja.example/fourclip")));
         const QUrl catalogUrl = endpoints.catalog(query);
-        QCOMPARE(catalogUrl.path(), QStringLiteral("/airo/api/v1/catalog"));
+        QCOMPARE(catalogUrl.path(), QStringLiteral("/fourclip/api/v1/catalog"));
         const QUrlQuery items(catalogUrl);
-        QCOMPARE(items.queryItemValue(QStringLiteral("airo")), QStringLiteral("1.4.0"));
+        QCOMPARE(items.queryItemValue(QStringLiteral("fourclip")), QStringLiteral("1.4.0"));
         QCOMPARE(items.queryItemValue(QStringLiteral("platform")), QStringLiteral("macos-arm64"));
         QCOMPARE(items.queryItemValue(QStringLiteral("channel")), QStringLiteral("stable"));
         QCOMPARE(endpoints.details(QStringLiteral("br.com.meuhinario"), query).path(),
-                 QStringLiteral("/airo/api/v1/plugins/br.com.meuhinario"));
+                 QStringLiteral("/fourclip/api/v1/plugins/br.com.meuhinario"));
     }
 
     void endpointsResolveStoreUrls()
     {
         const StoreEndpoints endpoints(QUrl(QStringLiteral("https://loja.example/")));
-        QCOMPARE(endpoints.resolve(QUrl(QStringLiteral("/packages/a.airoplugin"))),
-                 QUrl(QStringLiteral("https://loja.example/packages/a.airoplugin")));
-        QCOMPARE(endpoints.resolve(QUrl(QStringLiteral("https://cdn.example/a.airoplugin"))),
-                 QUrl(QStringLiteral("https://cdn.example/a.airoplugin")));
-        QVERIFY(endpoints.resolve(QUrl(QStringLiteral("http://cdn.example/a.airoplugin"))).isEmpty());
+        QCOMPARE(endpoints.resolve(QUrl(QStringLiteral("/packages/a.fourclipplugin"))),
+                 QUrl(QStringLiteral("https://loja.example/packages/a.fourclipplugin")));
+        QCOMPARE(endpoints.resolve(QUrl(QStringLiteral("https://cdn.example/a.fourclipplugin"))),
+                 QUrl(QStringLiteral("https://cdn.example/a.fourclipplugin")));
+        QVERIFY(endpoints.resolve(QUrl(QStringLiteral("http://cdn.example/a.fourclipplugin"))).isEmpty());
         QVERIFY(!StoreEndpoints().isConfigured());
     }
 

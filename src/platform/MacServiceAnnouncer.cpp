@@ -4,7 +4,7 @@
 
 #include <QtEndian>
 
-namespace airo {
+namespace fourclip {
 
 MacServiceAnnouncer::~MacServiceAnnouncer()
 {
@@ -69,4 +69,4 @@ void DNSSD_API MacServiceAnnouncer::registered(DNSServiceRef, DNSServiceFlags, D
     self->notifyConfirmed();
 }
 
-} // namespace airo
+} // namespace fourclip

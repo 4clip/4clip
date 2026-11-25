@@ -9,7 +9,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class Engine;
 class InputModel;
@@ -53,4 +53,4 @@ private:
     QHash<InputId, int> m_failed; // a última falha avisada, até o sinal chegar
 };
 
-} // namespace airo
+} // namespace fourclip

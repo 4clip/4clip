@@ -1,6 +1,6 @@
 #include "ClockTicker.h"
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 ClockTicker::ClockTicker(QObject *parent)
     : QObject(parent)
@@ -21,4 +21,4 @@ void ClockTicker::stop()
     m_timer.stop();
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

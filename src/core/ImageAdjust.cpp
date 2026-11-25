@@ -1,6 +1,6 @@
 #include "ImageAdjust.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -56,4 +56,4 @@ ImageAdjust ImageAdjust::fromMap(const QVariantMap &map)
     return adjust;
 }
 
-} // namespace airo
+} // namespace fourclip

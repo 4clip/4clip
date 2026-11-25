@@ -4,7 +4,7 @@
 #include <QtEndian>
 
 // Constantes do formato zip (APPNOTE.TXT da PKWARE) usadas pelo leitor e pelo gravador.
-namespace airo::plugin::packages::ZipFormat {
+namespace fourclip::plugin::packages::ZipFormat {
 
 inline constexpr quint32 LocalHeaderSignature = 0x04034b50;
 inline constexpr quint32 CentralHeaderSignature = 0x02014b50;
@@ -47,4 +47,4 @@ inline quint32 u32(const QByteArray &bytes, qsizetype at)
     return quint32(u16(bytes, at)) | quint32(u16(bytes, at + 2)) << 16;
 }
 
-} // namespace airo::plugin::packages::ZipFormat
+} // namespace fourclip::plugin::packages::ZipFormat

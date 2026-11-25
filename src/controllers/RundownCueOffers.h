@@ -6,7 +6,7 @@
 #include <QList>
 #include <QVariantList>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class RundownCues;
@@ -38,4 +38,4 @@ private:
     RundownCues *m_cues = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

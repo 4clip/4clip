@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <tuple>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -67,4 +67,4 @@ bool HymnSearch::matchesText(const Entry &entry, const QString &needle)
     return needle.isEmpty() || entry.name.contains(needle) || entry.lyric.contains(needle);
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

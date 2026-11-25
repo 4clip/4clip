@@ -8,7 +8,7 @@
 #include <filesystem>
 #include <system_error>
 
-namespace airo {
+namespace fourclip {
 namespace MediaCopier {
 
 namespace {
@@ -103,4 +103,4 @@ Result copy(const MediaPackPlan &plan, const Progress &progress, QString *error)
 }
 
 } // namespace MediaCopier
-} // namespace airo
+} // namespace fourclip

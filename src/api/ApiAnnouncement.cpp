@@ -2,7 +2,7 @@
 
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -23,10 +23,10 @@ QByteArray utf8Prefix(const QString &text, int maxBytes)
 
 } // namespace
 
-ApiAnnouncement::ApiAnnouncement(std::unique_ptr<ServiceAnnouncer> announcer, QString airoVersion,
+ApiAnnouncement::ApiAnnouncement(std::unique_ptr<ServiceAnnouncer> announcer, QString fourclipVersion,
                                  UnconfirmedChanged unconfirmedChanged)
     : m_announcer(std::move(announcer))
-    , m_airoVersion(std::move(airoVersion))
+    , m_fourclipVersion(std::move(fourclipVersion))
     , m_unconfirmedChanged(std::move(unconfirmedChanged))
 {
     m_retry.setSingleShot(true);
@@ -97,7 +97,7 @@ void ApiAnnouncement::confirmed()
 void ApiAnnouncement::confirmTimedOut()
 {
     qCWarning(lcApi) << "O sistema não confirmou o anúncio" << ServiceType << "em" << ConfirmTimeoutMs
-                     << "ms; no macOS, confira a permissão Rede local do Airo";
+                     << "ms; no macOS, confira a permissão Rede local do 4clip";
     setUnconfirmed(true);
 }
 
@@ -114,17 +114,17 @@ std::optional<ServiceAnnouncement> ApiAnnouncement::announcementFor(const ApiEnd
 {
     if (endpoint.webSocketPort <= 0)
         return std::nullopt;
-    const QString name = endpoint.name.isEmpty() ? QStringLiteral("Airo") : endpoint.name;
+    const QString name = endpoint.name.isEmpty() ? QStringLiteral("4clip") : endpoint.name;
     ServiceAnnouncement announcement;
     announcement.type = ServiceType;
     announcement.name = QString::fromUtf8(utf8Prefix(name, MaxInstanceNameBytes));
     announcement.port = endpoint.webSocketPort;
     announcement.txt = {{"name", utf8Prefix(name, MaxTxtNameBytes)},
                         {"protocol", QByteArray::number(ProtocolVersion)},
-                        {"version", m_airoVersion.toUtf8()}};
+                        {"version", m_fourclipVersion.toUtf8()}};
     if (endpoint.httpPort > 0)
         announcement.txt.append({"http", QByteArray::number(endpoint.httpPort)});
     return announcement;
 }
 
-} // namespace airo
+} // namespace fourclip

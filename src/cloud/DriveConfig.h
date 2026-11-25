@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Destino Google Drive deste computador: a pasta escolhida pelo operador (id e nome para a
 // tela). A conta fica no DriveAuth; o token, no SecretStore.
@@ -24,4 +24,4 @@ struct DriveConfig
     static DriveConfig fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

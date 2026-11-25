@@ -1,6 +1,6 @@
 #include "BibleSlides.h"
 
-namespace airo::biblia::BibleSlides {
+namespace fourclip::biblia::BibleSlides {
 
 namespace {
 
@@ -118,4 +118,4 @@ QList<BibleScreen> create(const QList<Verse> &verses, bool split, bool oneVerse)
     return screens;
 }
 
-} // namespace airo::biblia::BibleSlides
+} // namespace fourclip::biblia::BibleSlides

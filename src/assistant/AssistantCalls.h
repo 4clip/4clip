@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class ApiFunctions;
 class AssistantMessagesModel;
@@ -86,4 +86,4 @@ private:
     std::optional<Waiting> m_waiting;
 };
 
-} // namespace airo
+} // namespace fourclip

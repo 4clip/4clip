@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-namespace airo {
+namespace fourclip {
 namespace ObsEncoderScaling {
 
 namespace {
@@ -25,4 +25,4 @@ void apply(obs_encoder_t *encoder, int width, int height, obs_scale_type filter)
 }
 
 } // namespace ObsEncoderScaling
-} // namespace airo
+} // namespace fourclip

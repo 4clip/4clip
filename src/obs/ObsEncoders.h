@@ -8,7 +8,7 @@
 
 #include <initializer_list>
 
-namespace airo {
+namespace fourclip {
 
 // Encoders da libobs usados por gravação, MultiCorder e replay: escolhe o id (de preferência o
 // de hardware do sistema, ObsPlatformNames::HardwareMarks) e cria com as mesmas configurações em todos.
@@ -22,7 +22,7 @@ QString firstAvailable(std::initializer_list<const char *> candidates);
 // Encoder de vídeo com o codec e a taxa (ProRes: 422 Proxy), ligado a `video` (o vídeo do
 // program ou o de um obs_view). nullptr se não há encoder para o codec.
 OBSEncoderAutoRelease createVideo(const OutputEncoding &encoding, const char *name, video_t *video);
-// O audio_t que uma saída na mixagem `mix` lê: na mixagem Master, o Master do Airo
+// O audio_t que uma saída na mixagem `mix` lê: na mixagem Master, o Master do 4clip
 // (`masterAudio`, ObsMasterBus, depois do limiter); nos buses A–E, o áudio da libobs (sem limiter).
 // `masterAudio` nulo: o Master cru da libobs, só para quem fica fora do limiter de propósito (o
 // teste de desempenho, os testes). A regra mora só aqui: encoders e saídas em dispositivo usam.
@@ -39,4 +39,4 @@ int expectedVideoKbps(const OutputEncoding &encoding);
 
 } // namespace ObsEncoders
 
-} // namespace airo
+} // namespace fourclip

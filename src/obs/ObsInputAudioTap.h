@@ -4,7 +4,7 @@
 
 #include <obs.hpp>
 
-namespace airo {
+namespace fourclip {
 
 class AudioRing;
 
@@ -31,4 +31,4 @@ private:
     AudioRing &m_ring;
 };
 
-} // namespace airo
+} // namespace fourclip

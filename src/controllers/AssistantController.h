@@ -8,7 +8,7 @@
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class ApiFunctions;
 class ApiState;
@@ -25,7 +25,7 @@ class AssistantController : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
-    Q_PROPERTY(airo::AssistantMessagesModel *messages READ messages CONSTANT)
+    Q_PROPERTY(fourclip::AssistantMessagesModel *messages READ messages CONSTANT)
     // Esperando a IA responder (mostra "pensando").
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
     // Um cartão espera o operador: o campo de texto fica desligado até ele responder.
@@ -74,7 +74,7 @@ private:
     // Para o pedido com um aviso e volta a conversa ao último ponto estável.
     void stopWith(const QString &notice);
     AiRequest buildRequest() const;
-    // O estado do Airo agora, como vai para a IA.
+    // O estado do 4clip agora, como vai para a IA.
     QJsonObject context() const;
     void setBusy(bool busy);
     void updateWaiting();
@@ -90,4 +90,4 @@ private:
     bool m_waiting = false;
 };
 
-} // namespace airo
+} // namespace fourclip

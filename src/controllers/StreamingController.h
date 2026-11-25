@@ -9,7 +9,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Destinos de transmissão do preset (Configurações › Transmissão). As chaves vão para o cofre
 // do sistema (SecretStore), nunca para o preset. Na hora de transmitir, monta os
@@ -80,4 +80,4 @@ private:
     StreamSettings m_settings;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -8,9 +8,9 @@
 #
 # Atualização automática (docs/ATUALIZACOES.md): com o secret AIRO_UPDATE_SIGNING_KEY (chave
 # privada Ed25519 gerada por quem administra, nunca no repositório), a release também leva o
-# airo-update.json (versão, notas, tamanho e SHA-256 de cada pacote) e o airo-update.json.sig. O
-# Airo instalado lê os dois do repositório público. Sem o secret, avisa e segue sem o feed: os
-# Airo instalados continuam vendo a versão anterior como a mais nova.
+# 4clip-update.json (versão, notas, tamanho e SHA-256 de cada pacote) e o 4clip-update.json.sig. O
+# 4clip instalado lê os dois do repositório público. Sem o secret, avisa e segue sem o feed: os
+# 4clip instalados continuam vendo a versão anterior como a mais nova.
 name: release
 
 on:
@@ -25,11 +25,11 @@ permissions:
   contents: read
 
 env:
-  PUBLIC_REPO: airo-app/airo-app.github.io
+  PUBLIC_REPO: 4clip/downloads
   PACKAGES: >-
-    Airo-macOS-arm64.dmg
-    Airo-Windows-x64.zip
-    Airo-Linux-x86_64.AppImage
+    4clip-macOS-arm64.dmg
+    4clip-Windows-x64.zip
+    4clip-Linux-x86_64.AppImage
 
 jobs:
   build:
@@ -46,7 +46,7 @@ jobs:
       - name: Baixar os pacotes do build
         uses: actions/download-artifact@v8
         with:
-          pattern: Airo-*
+          pattern: 4clip-*
           path: dist
           merge-multiple: true
 
@@ -77,7 +77,7 @@ jobs:
           read -ra names <<< "$PACKAGES"
           files=("${names[@]/#/dist/}")
           gh release create "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
-            --title "Airo ${TAG#v}" --generate-notes --verify-tag
+            --title "4clip ${TAG#v}" --generate-notes --verify-tag
 
       # As notas vêm da release que acabou de ser criada (--generate-notes), em texto simples. Os
       # endereços dos pacotes apontam para a release desta tag no repositório público.
@@ -88,7 +88,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           if [ -z "$SIGNING_KEY" ]; then
-            echo "::warning::Sem o secret AIRO_UPDATE_SIGNING_KEY: a release sai sem o airo-update.json e os Airo instalados não ficam sabendo dela (docs/ATUALIZACOES.md)."
+            echo "::warning::Sem o secret AIRO_UPDATE_SIGNING_KEY: a release sai sem o 4clip-update.json e os 4clip instalados não ficam sabendo dela (docs/ATUALIZACOES.md)."
             exit 0
           fi
           umask 077
@@ -100,9 +100,9 @@ jobs:
           files=("${names[@]/#/dist/}")
           python3 source/tools/make-update-feed.py --version "${TAG#v}" \
             --base-url "https://github.com/$PUBLIC_REPO/releases/download/$TAG" \
-            --notes-file "$RUNNER_TEMP/notes.md" --out dist/airo-update.json "${files[@]}"
-          source/tools/sign-update-feed.sh dist/airo-update.json "$key" source/src/update/UpdateKeys.cpp
-          gh release upload "$TAG" dist/airo-update.json dist/airo-update.json.sig --repo "$GITHUB_REPOSITORY"
+            --notes-file "$RUNNER_TEMP/notes.md" --out dist/4clip-update.json "${files[@]}"
+          source/tools/sign-update-feed.sh dist/4clip-update.json "$key" source/src/update/UpdateKeys.cpp
+          gh release upload "$TAG" dist/4clip-update.json dist/4clip-update.json.sig --repo "$GITHUB_REPOSITORY"
 
       - name: Release no repositório público
         env:
@@ -115,10 +115,10 @@ jobs:
           fi
           read -ra names <<< "$PACKAGES"
           files=("${names[@]/#/dist/}")
-          # O feed vai junto quando existe: é dele que os Airo instalados sabem da versão nova.
-          for feed in dist/airo-update.json dist/airo-update.json.sig; do
+          # O feed vai junto quando existe: é dele que os 4clip instalados sabem da versão nova.
+          for feed in dist/4clip-update.json dist/4clip-update.json.sig; do
             [ -f "$feed" ] && files+=("$feed")
           done
           GH_TOKEN="$PUBLIC_TOKEN" gh release create "$TAG" "${files[@]}" --repo "$PUBLIC_REPO" \
-            --title "Airo ${TAG#v}" \
-            --notes "Downloads do Airo ${TAG#v} para macOS (Apple Silicon), Windows x64 e Linux x86_64."
+            --title "4clip ${TAG#v}" \
+            --notes "Downloads do 4clip ${TAG#v} para macOS (Apple Silicon), Windows x64 e Linux x86_64."

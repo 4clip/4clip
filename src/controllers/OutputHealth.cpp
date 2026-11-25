@@ -5,7 +5,7 @@
 #include <QLocale>
 #include <QTime>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -121,4 +121,4 @@ void OutputHealth::refreshClock()
     m_clockTimer.start(MillisecondsPerSecond - now.msec());
 }
 
-} // namespace airo
+} // namespace fourclip

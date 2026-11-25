@@ -3,7 +3,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace airo {
+namespace fourclip {
 
 // Últimas linhas que o processo do plugin escreveu (stdout e stderr juntos), para a tela de
 // plugins. Buffer circular: as mais antigas saem; linhas longas são cortadas.
@@ -26,4 +26,4 @@ private:
     QByteArray m_pending;
 };
 
-} // namespace airo
+} // namespace fourclip

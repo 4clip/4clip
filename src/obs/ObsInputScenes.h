@@ -17,7 +17,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Duas cenas privadas da libobs por input. O switcher troca cenas, nunca fontes soltas.
 //   cena externa   o que vai ao ar: o item do conteúdo + as camadas (outros inputs por cima)
@@ -152,4 +152,4 @@ private:
     obs_scale_type m_scaleFilter = OBS_SCALE_BICUBIC;
 };
 
-} // namespace airo
+} // namespace fourclip

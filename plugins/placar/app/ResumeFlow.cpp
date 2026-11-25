@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 namespace {
 
@@ -76,4 +76,4 @@ void ResumeFlow::setOffer(const ResumeOffer &offer)
         emit noticeChanged();
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

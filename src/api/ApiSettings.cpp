@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -77,4 +77,4 @@ void ApiSettings::separatePorts()
     }
 }
 
-} // namespace airo
+} // namespace fourclip

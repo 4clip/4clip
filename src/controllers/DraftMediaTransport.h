@@ -6,7 +6,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Controles do vídeo na prévia do "Adicionar input" (AddVideo): tocar/pausar, voltar ao início,
 // posição e tempo. Agem só na mídia do rascunho (Engine::mediaCommand/seekMedia com
@@ -71,4 +71,4 @@ private:
     Media m_media;
 };
 
-} // namespace airo
+} // namespace fourclip

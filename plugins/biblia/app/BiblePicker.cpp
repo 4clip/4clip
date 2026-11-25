@@ -10,7 +10,7 @@
 #include <optional>
 #include <utility>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -289,4 +289,4 @@ void BiblePicker::notify()
     emit changed();
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 double StreamSettings::totalMegabits() const
 {
@@ -65,4 +65,4 @@ StreamSettings StreamSettings::fromMap(const QVariantMap &map)
     return settings;
 }
 
-} // namespace airo
+} // namespace fourclip

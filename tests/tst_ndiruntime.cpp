@@ -5,15 +5,15 @@
 #include <QFileInfo>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeNdiControl;
+using namespace fourclip;
+using fourclip::test::FakeNdiControl;
 
 namespace {
 
 // Caminhos dos runtimes falsos, vindos do CMake: o completo e um "antigo", sem
 // NDIlib_send_send_audio_v3.
-const QString FakeNdi = QStringLiteral(AIRO_FAKE_NDI);
-const QString FakeNdiOld = QStringLiteral(AIRO_FAKE_NDI_OLD);
+const QString FakeNdi = QStringLiteral(FOURCLIP_FAKE_NDI);
+const QString FakeNdiOld = QStringLiteral(FOURCLIP_FAKE_NDI_OLD);
 const QString NowhereNdi = QStringLiteral("/nao/existe/libndi.dylib");
 
 QProcessEnvironment environment(const QString &v6, const QString &v5)

@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Configurações › Áudio › Buses auxiliares. O mockup mostra A–G; a libobs mistura até 6 saídas
 // (MAX_AUDIO_MIXES): o Master e 5 buses, então a tabela tem A–E e diz isso na tela.
@@ -17,7 +17,7 @@ SettingsCard {
 
     Text {
         Layout.fillWidth: true
-        text: qsTr("O Airo mistura até 6 saídas: o Master e 5 buses. A transmissão e a gravação usam o Master, a menos que você escolha outro bus nelas; um bus toca na saída física escolhida ou nos fones.")
+        text: qsTr("O 4clip mistura até 6 saídas: o Master e 5 buses. A transmissão e a gravação usam o Master, a menos que você escolha outro bus nelas; um bus toca na saída física escolhida ou nos fones.")
         color: Theme.textSecondary
         font.family: Theme.sans
         font.pixelSize: 12

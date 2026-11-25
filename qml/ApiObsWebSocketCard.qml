@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Compatibilidade obs-websocket v5 (mockup ApiWebsocket): liga e desliga o servidor que fala o
 // protocolo do OBS; ligado, mostra o endereço com "Copiar", a porta (4455, a que os apps do OBS
@@ -13,7 +13,7 @@ ApiCard {
     readonly property ApiChannel channel: api.obsWebSocket
 
     title: qsTr("Aceitar clientes do protocolo obs-websocket v5")
-    description: qsTr("Apps feitos para o OBS (Touch Portal, plugins de Stream Deck, bots) passam a funcionar com o Airo sem mudar nada. Usa a porta %1 e o mesmo token. Cenas do OBS viram inputs.")
+    description: qsTr("Apps feitos para o OBS (Touch Portal, plugins de Stream Deck, bots) passam a funcionar com o 4clip sem mudar nada. Usa a porta %1 e o mesmo token. Cenas do OBS viram inputs.")
                  .arg(channel.port)
     status: channel.status
     running: channel.running

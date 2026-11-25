@@ -8,7 +8,7 @@
 
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 namespace ObsPageInput {
 
 namespace {
@@ -195,4 +195,4 @@ void focus(obs_source_t *page, bool focused)
 }
 
 } // namespace ObsPageInput
-} // namespace airo
+} // namespace fourclip

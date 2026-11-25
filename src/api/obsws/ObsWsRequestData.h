@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class ObsWsNames;
 
@@ -48,4 +48,4 @@ private:
     QJsonObject m_data;
 };
 
-} // namespace airo
+} // namespace fourclip

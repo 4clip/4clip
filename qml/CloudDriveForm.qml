@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Destino Google Drive: a conta conectada ("Contas conectadas") e a pasta de destino. Sem client
-// ID nesta versão do Airo, a conta aparece desligada e o motivo fica no estado do envio.
+// ID nesta versão do 4clip, a conta aparece desligada e o motivo fica no estado do envio.
 ColumnLayout {
     id: form
 

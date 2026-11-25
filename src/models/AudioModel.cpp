@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 AudioModel::AudioModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -137,4 +137,4 @@ void AudioModel::notify(int row, const QList<int> &roles)
     emit dataChanged(changed, changed, roles);
 }
 
-} // namespace airo
+} // namespace fourclip

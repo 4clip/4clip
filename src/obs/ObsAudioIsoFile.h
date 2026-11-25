@@ -5,7 +5,7 @@
 
 #include <obs.hpp>
 
-namespace airo {
+namespace fourclip {
 
 // Um WAV do MultiCorder: o som de uma fonte de input, pelo audio capture callback
 // (obs_source_add_audio_capture_callback). A libobs entrega o som depois dos filtros da aba
@@ -47,4 +47,4 @@ private:
     quint64 m_dropped = 0; // o que o anel já descartou e o log já contou
 };
 
-} // namespace airo
+} // namespace fourclip

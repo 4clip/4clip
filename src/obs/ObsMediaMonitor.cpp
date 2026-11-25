@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <limits>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -72,4 +72,4 @@ void ObsMediaMonitor::seek(obs_source_t *source, int positionMs)
     obs_source_media_set_time(source, std::max(positionMs, 0));
 }
 
-} // namespace airo
+} // namespace fourclip

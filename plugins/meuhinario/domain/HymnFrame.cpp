@@ -1,6 +1,6 @@
 #include "HymnFrame.h"
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 HymnFrame HymnFrame::of(const Presentation &show, const PresentationSetting &setting)
 {
@@ -11,4 +11,4 @@ HymnFrame HymnFrame::of(const Presentation &show, const PresentationSetting &set
     return frame;
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

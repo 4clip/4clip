@@ -5,11 +5,11 @@
 #include <QString>
 #include <QTextStream>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 class PackageBuilder;
 
-// Os dois comandos da ferramenta airo-plugin-pack. Devolvem o código de saída do processo e
+// Os dois comandos da ferramenta fourclip-plugin-pack. Devolvem o código de saída do processo e
 // escrevem as mensagens em `err`.
 class PluginPackCommand
 {
@@ -40,4 +40,4 @@ private:
     QTextStream &m_err;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

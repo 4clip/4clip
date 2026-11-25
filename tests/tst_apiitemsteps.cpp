@@ -1,26 +1,26 @@
 #include "ApiTestRig.h"
 
 #include "PluginInput.h"
-#include "AiroPlugin.h"
+#include "FourclipPlugin.h"
 
 #include <QTest>
 
-using namespace airo;
-using namespace airo::test;
+using namespace fourclip;
+using namespace fourclip::test;
 
 namespace {
 
-const QString PluginId = QStringLiteral("io.airo.placar");
+const QString PluginId = QStringLiteral("io.fourclip.placar");
 const QString ScoreType = QStringLiteral("placar");
 const QString PlainType = QStringLiteral("aviso"); // sem próxima/anterior
-const QString NextAction = QStringLiteral("io.airo.placar.next");
-const QString PreviousAction = QStringLiteral("io.airo.placar.previous");
+const QString NextAction = QStringLiteral("io.fourclip.placar.next");
+const QString PreviousAction = QStringLiteral("io.fourclip.placar.previous");
 constexpr InputId ScoreInput = 60;
 constexpr InputId PlainInput = 61;
 constexpr InputId DemoList = 7; // a Lista do preset de demonstração (tst_apifunctions)
 
 // Plugin com um tipo que declara próxima/anterior (como o Hinário) e outro sem.
-class StepStub final : public plugin::AiroPlugin
+class StepStub final : public plugin::FourclipPlugin
 {
 public:
     plugin::Manifest manifest() const override

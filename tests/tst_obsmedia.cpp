@@ -7,9 +7,9 @@
 #include <functional>
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
-// Mídia de um input Vídeo com a libobs de verdade (só no build com AIRO_WITH_LIBOBS): o
+// Mídia de um input Vídeo com a libobs de verdade (só no build com FOURCLIP_WITH_LIBOBS): o
 // "Repetir" muda na mesma fonte, sem recomeçar o vídeo no ar. Sem a libobs iniciando nesta
 // máquina, o teste é pulado.
 class TestObsMedia : public QObject
@@ -37,7 +37,7 @@ private:
         input.id = VideoId;
         input.name = QStringLiteral("Abertura");
         input.kind = InputKind::Video;
-        input.settings.insert(QStringLiteral("file"), QStringLiteral(AIRO_TEST_FIXTURES "/azul-com-som.mp4"));
+        input.settings.insert(QStringLiteral("file"), QStringLiteral(FOURCLIP_TEST_FIXTURES "/azul-com-som.mp4"));
         input.settings.insert(QStringLiteral("loop"), false);
         return input;
     }

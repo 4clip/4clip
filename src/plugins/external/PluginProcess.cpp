@@ -6,7 +6,7 @@
 #include <QFileInfo>
 #include <QProcess>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -79,8 +79,8 @@ QProcessEnvironment PluginProcess::environmentFor(const Launch &launch)
         if (system.contains(name))
             environment.insert(name, system.value(name));
     }
-    environment.insert(QStringLiteral("AIRO_PLUGIN_ID"), launch.pluginId);
-    environment.insert(QStringLiteral("AIRO_PLUGIN_STORAGE"), launch.storagePath);
+    environment.insert(QStringLiteral("FOURCLIP_PLUGIN_ID"), launch.pluginId);
+    environment.insert(QStringLiteral("FOURCLIP_PLUGIN_STORAGE"), launch.storagePath);
     if (launch.localServerPort > 0)
         environment.insert(QLatin1String(plugin::bridge::LocalServerPortVariable),
                            QString::number(launch.localServerPort));
@@ -95,4 +95,4 @@ void PluginProcess::sendInvite()
     m_invite.clear();
 }
 
-} // namespace airo
+} // namespace fourclip

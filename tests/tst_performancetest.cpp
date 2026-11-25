@@ -20,8 +20,8 @@
 
 #include <memory>
 
-using namespace airo;
-using namespace airo::test;
+using namespace fourclip;
+using namespace fourclip::test;
 
 // Teste de desempenho (Configurações › Vídeo): faixas do veredito, estimativa do impacto,
 // o controlador (recusa no ar, andamento, cancelamento, guardar neste computador) e o cartão de
@@ -399,7 +399,7 @@ private slots:
         QCOMPARE(headroom(2), QStringLiteral("tight"));
         QCOMPARE(headroom(3), QStringLiteral("notRecommended"));
 
-        // Outro controlador (o Airo aberto de novo) lê o último teste deste computador.
+        // Outro controlador (o 4clip aberto de novo) lê o último teste deste computador.
         std::unique_ptr<PerformanceTestController> reopened(makeController());
         QCOMPARE(reopened->testedAt(), when);
         QCOMPARE(reopened->samples().size(), 4);

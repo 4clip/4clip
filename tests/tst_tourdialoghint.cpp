@@ -4,8 +4,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::TourFixture;
+using namespace fourclip;
+using fourclip::test::TourFixture;
 
 // A dica do tour dentro do diálogo "Adicionar input" (TourController::addInputHint), o tipo em que
 // ele abre e a captura de tela no papel da câmera para quem não tem câmera ligada (TourCameras).

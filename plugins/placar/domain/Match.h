@@ -9,7 +9,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // Um jogo: times, pontos, período, relógio e acréscimos, com as regras do esporte.
 // Valor (copiável) sem QObject; o relógio recebe `nowMs` de quem chama. As operações devolvem
@@ -100,4 +100,4 @@ private:
     int m_added = 0;
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // "Enviar para a nuvem" em Configurações › Gravação (sem mockup: segue os cartões vizinhos).
 // Liga o envio, escolhe o destino deste computador (S3 e compatíveis ou Google Drive), confere

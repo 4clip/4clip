@@ -1,4 +1,4 @@
-# Capturas do Airo para o site
+# Capturas do 4clip para o site
 
 App do computador (macOS, motor libobs), em português, preset "Culto de domingo" feito pelo modelo
 **Culto** com o plugin **Bíblia** ativo. 3200×2000 (janela de 1600×1000 em escala 2).

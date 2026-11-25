@@ -8,7 +8,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class Engine;
 class InputModel;
@@ -42,7 +42,7 @@ public:
     {
         Engine *engine = nullptr;
         const InputModel *inputs = nullptr; // as fontes que o motor refaz
-        const OnAirWatch *onAir = nullptr;  // o mesmo do AppPreferencesController (fechar o Airo)
+        const OnAirWatch *onAir = nullptr;  // o mesmo do AppPreferencesController (fechar o 4clip)
     };
 
     explicit VideoSettingsController(const Services &services, QObject *parent = nullptr);
@@ -90,4 +90,4 @@ private:
     VideoProcessing m_processing;
 };
 
-} // namespace airo
+} // namespace fourclip

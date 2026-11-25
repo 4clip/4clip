@@ -10,7 +10,7 @@
 #include <array>
 #include <utility>
 
-namespace airo::placar::PlacarTexts {
+namespace fourclip::placar::PlacarTexts {
 
 namespace {
 
@@ -203,4 +203,4 @@ QString status(const ScoreboardView &view)
     return text;
 }
 
-} // namespace airo::placar::PlacarTexts
+} // namespace fourclip::placar::PlacarTexts

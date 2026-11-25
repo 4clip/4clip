@@ -4,7 +4,7 @@
 
 #include <QCoreApplication>
 
-namespace airo {
+namespace fourclip {
 
 Project makeTrainingProject()
 {
@@ -27,4 +27,4 @@ QString trainingProjectDescription()
     return QCoreApplication::translate("TrainingProject", "Tour do primeiro evento: nada vai ao ar");
 }
 
-} // namespace airo
+} // namespace fourclip

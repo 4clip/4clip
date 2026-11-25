@@ -12,7 +12,7 @@
 #include <memory>
 #include <optional>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 class SignatureVerifier;
 class ZipReader;
@@ -23,7 +23,7 @@ struct PackageOpenOptions
     ZipLimits limits;
 };
 
-// Um arquivo .airoplugin aberto e conferido: zip seguro, plugin.json válido, executável da
+// Um arquivo .4clipplugin aberto e conferido: zip seguro, plugin.json válido, executável da
 // plataforma presente, hash do conteúdo e estado da assinatura. Pacote com SIGNATURE que não
 // confere tem isValid() == true (o arquivo está bem formado) mas signature().isInvalid(): quem
 // instala recusa. Guarda o zip aberto para a extração (readFile confere de novo cada hash).
@@ -71,4 +71,4 @@ private:
     QString m_error;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

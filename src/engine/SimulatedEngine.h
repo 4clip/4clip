@@ -12,7 +12,7 @@
 #include <QList>
 #include <QTimer>
 
-namespace airo {
+namespace fourclip {
 
 // Motor sem vídeo real: anima transições com timer e gera estatísticas e
 // níveis de áudio plausíveis, para a interface ser desenvolvida sem a libobs.
@@ -62,7 +62,7 @@ public:
     void startEngineOutput(int slot, const EngineOutputRequest &request) override;
     void stopEngineOutput(int slot) override;
     // Finge o NDI instalado, para a tela de Saídas funcionar sem a libobs. setNdiRuntime muda o
-    // estado fingido (capturas da tela sem o NDI; ver AIRO_SIMULATED_NDI no main.cpp).
+    // estado fingido (capturas da tela sem o NDI; ver FOURCLIP_SIMULATED_NDI no main.cpp).
     RuntimeState ndiRuntime() const override { return m_ndiRuntime; }
     void setNdiRuntime(RuntimeState state) { m_ndiRuntime = state; }
     // Duas fontes fixas e plausíveis na rede, na fila do Qt, enquanto a busca estiver ligada.
@@ -123,4 +123,4 @@ private:
     QImage m_draftFrame; // nulo sem prévia
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 
 #include <limits>
 
-using namespace airo::placar;
+using namespace fourclip::placar;
 
 namespace {
 

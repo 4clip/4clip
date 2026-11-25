@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // "Adicionar input › Hinário": configuração de apresentação, apresentação (a mesma dos outros
 // inputs Hinário ou nova) e, se quiser, o primeiro hino e a estrofe em que ele começa

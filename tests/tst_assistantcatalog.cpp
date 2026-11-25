@@ -9,8 +9,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::ApiTestRig;
+using namespace fourclip;
+using fourclip::test::ApiTestRig;
 
 // O cadastro de ações do assistente: cada ação é uma função da API que existe, com permissão
 // que o assistente tem, nível de risco e parâmetros no formato que a IA recebe.

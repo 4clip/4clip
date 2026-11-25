@@ -15,10 +15,10 @@
 #include <functional>
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 // Input Stream (SRT) com a libobs de verdade, sem rede fora do 127.0.0.1: o próprio program do
-// Airo (uma imagem vermelha) sai por uma ffmpeg_output em MPEG-TS sobre SRT e volta por um input
+// 4clip (uma imagem vermelha) sai por uma ffmpeg_output em MPEG-TS sobre SRT e volta por um input
 // Stream. Cobre o caller (o input chama a saída em modo listener) e o listener (a saída chama o
 // input), com senha cheia de caracteres que o FFmpeg leria como separadores: conecta, recebe
 // quadros (a miniatura do input fica vermelha), perde o sinal quando a saída para e volta quando
@@ -38,7 +38,7 @@ private:
     std::unique_ptr<ObsEngine> engine;
     QHash<int, int> signalOf; // último InputSignal avisado por input
 
-    static QString passphrase() { return QStringLiteral("senha do 'Airo'=ok\\1"); }
+    static QString passphrase() { return QStringLiteral("senha do '4clip'=ok\\1"); }
 
     static int freeUdpPort()
     {
@@ -51,7 +51,7 @@ private:
     static QString senderUrl(int port, const QString &mode, const QString &secret)
     {
         // A ffmpeg_mpegts_muxer lê a senha do endereço como está (av_find_info_tag, sem decodificar
-        // %XX): vai crua, no fim, e o teste não usa '&' na senha. O input do Airo recebe a senha pelas
+        // %XX): vai crua, no fim, e o teste não usa '&' na senha. O input do 4clip recebe a senha pelas
         // opções do FFmpeg, escapada (é isso que o teste confere).
         Q_ASSERT(!secret.contains(QLatin1Char('&')));
         return QStringLiteral("srt://127.0.0.1:%1?mode=%2&latency=%3&passphrase=%4")
@@ -61,7 +61,7 @@ private:
             .arg(secret);
     }
 
-    // O program do Airo em MPEG-TS (codecs padrão do formato) por SRT.
+    // O program do 4clip em MPEG-TS (codecs padrão do formato) por SRT.
     // Emissor de teste: a ffmpeg_mpegts_muxer (a saída de SRT do OBS), com encoders, endereço pelo
     // serviço como no OBS. Não a ffmpeg_output: ela recebe vídeo cru e, ao parar, a thread de vídeo
     // ainda chamava o callback já desligado (crash); e depois de uma conexão recusada ela travava no

@@ -6,7 +6,7 @@
 #include <QQuickWindow>
 #include <QWindow>
 
-namespace airo {
+namespace fourclip {
 
 VideoSurface::VideoSurface(QQuickItem *parent)
     : QQuickItem(parent)
@@ -202,4 +202,4 @@ bool VideoSurface::shouldShow() const
         && (m_target != VideoTarget::Input || m_inputId != NoInput);
 }
 
-} // namespace airo
+} // namespace fourclip

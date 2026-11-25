@@ -4,7 +4,7 @@
 
 #include <QObject>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class MediaController;
@@ -61,4 +61,4 @@ private:
     Parts m_parts;
 };
 
-} // namespace airo
+} // namespace fourclip

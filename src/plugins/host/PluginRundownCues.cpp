@@ -3,7 +3,7 @@
 #include "Logging.h"
 #include "PluginRegistry.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -55,4 +55,4 @@ bool PluginRundownCues::run(InputId input, const RundownCue &cue)
     return ran;
 }
 
-} // namespace airo
+} // namespace fourclip

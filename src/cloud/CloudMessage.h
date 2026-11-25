@@ -4,11 +4,11 @@
 #include <QString>
 #include <QStringList>
 
-namespace airo {
+namespace fourclip {
 
 // Texto para o operador guardado sem traduzir: contexto e texto-fonte do tr() mais os valores
 // do .arg(). A fila em disco e a tela guardam isto; o texto sai no idioma atual só na hora de
-// mostrar (text()), então trocar o idioma ou reabrir o Airo em outro idioma retraduz.
+// mostrar (text()), então trocar o idioma ou reabrir o 4clip em outro idioma retraduz.
 // Quem cria marca o texto com QT_TRANSLATE_NOOP("Contexto", "...") para o lupdate achá-lo.
 struct CloudMessage
 {
@@ -28,4 +28,4 @@ struct CloudMessage
     static CloudMessage fromJson(const QJsonValue &json);
 };
 
-} // namespace airo
+} // namespace fourclip

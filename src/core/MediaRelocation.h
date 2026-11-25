@@ -6,7 +6,7 @@
 #include <QList>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Um arquivo que mudou de lugar: o caminho antigo (faltando) e o novo.
 struct Relocation
@@ -17,7 +17,7 @@ struct Relocation
     bool operator==(const Relocation &) const = default;
 };
 
-// "Localizar…": o operador aponta onde está um arquivo que sumiu; o Airo troca o caminho em
+// "Localizar…": o operador aponta onde está um arquivo que sumiu; o 4clip troca o caminho em
 // todos os inputs que o usam e procura os outros faltando a partir do lugar novo.
 namespace MediaRelocation {
 
@@ -44,4 +44,4 @@ MediaPaths::PathMap pathMap(const QList<Relocation> &relocations);
 QString renamedDetail(const QString &detail, const QString &oldFile, const QString &newFile);
 
 } // namespace MediaRelocation
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -85,4 +85,4 @@ void SimulatedPerformanceTest::finish(bool completed)
     emit m_engine->performanceTestFinished(completed);
 }
 
-} // namespace airo
+} // namespace fourclip

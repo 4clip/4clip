@@ -3,7 +3,7 @@
 #include "TemplateParts.h"
 #include "TemplateText.h"
 
-namespace airo {
+namespace fourclip {
 namespace ChurchTemplate {
 
 using namespace TemplateParts;
@@ -104,4 +104,4 @@ QList<TemplatePluginSlot> pluginSlots()
 }
 
 } // namespace ChurchTemplate
-} // namespace airo
+} // namespace fourclip

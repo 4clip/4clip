@@ -3,10 +3,10 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Configurações › Áudio › Roteamento: para cada canal do mixer, o Master e os buses A–E. No
-// mockup as linhas são inputs; no Airo quem vai aos buses são os canais do mixer (mesa,
+// mockup as linhas são inputs; no 4clip quem vai aos buses são os canais do mixer (mesa,
 // microfones). O som dos inputs vai só ao Master.
 SettingsCard {
     id: card

@@ -62,11 +62,11 @@ AbstractButton {
                 font.pixelSize: 12
                 elide: Text.ElideRight
             }
-            // Escolher continua permitido (útil vindo de outro Airo); no mesmo Airo, a imagem
+            // Escolher continua permitido (útil vindo de outro 4clip); no mesmo 4clip, a imagem
             // volta em eco, e o aviso diz isso de relance.
             Text {
                 visible: row.ownOutput
-                text: qsTr("Saída deste Airo")
+                text: qsTr("Saída deste 4clip")
                 color: Theme.warningText
                 font.family: Theme.sans
                 font.pixelSize: 11

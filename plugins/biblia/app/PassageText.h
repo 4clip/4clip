@@ -9,7 +9,7 @@
 
 #include <memory>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class BibleStore;
 
@@ -45,4 +45,4 @@ private:
     const BibleStore *m_store = nullptr;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

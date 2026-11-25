@@ -5,7 +5,7 @@
 
 #include <QTimer>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -101,4 +101,4 @@ bool SimulatedSignals::isCurrent(int id, int generation) const
     return m_generation.contains(id) && m_generation.value(id) == generation;
 }
 
-} // namespace airo
+} // namespace fourclip

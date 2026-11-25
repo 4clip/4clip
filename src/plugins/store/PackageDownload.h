@@ -11,11 +11,11 @@
 
 class QNetworkAccessManager;
 
-namespace airo::store {
+namespace fourclip::store {
 
 class StoreReply;
 
-// Baixa um .airoplugin para um arquivo temporário conferindo, enquanto chega, o tamanho
+// Baixa um .4clipplugin para um arquivo temporário conferindo, enquanto chega, o tamanho
 // declarado pela loja (nunca mais que isso) e o sha256. Só entrega o arquivo se os dois
 // conferem; em qualquer falha o arquivo é apagado. A assinatura é conferida na instalação.
 class PackageDownload : public QObject
@@ -53,4 +53,4 @@ private:
     StoreReply *m_reply = nullptr;
 };
 
-} // namespace airo::store
+} // namespace fourclip::store

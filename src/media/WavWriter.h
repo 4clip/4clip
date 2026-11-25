@@ -4,7 +4,7 @@
 #include <QString>
 #include <QtGlobal>
 
-namespace airo {
+namespace fourclip {
 
 // Arquivo WAV PCM 24 bits estéreo (o ISO de um input só de áudio no MultiCorder). Recebe
 // quadros float intercalados (L R), corta em [-1, 1] e grava 3 bytes little-endian por amostra.
@@ -57,4 +57,4 @@ private:
     QString m_error;
 };
 
-} // namespace airo
+} // namespace fourclip

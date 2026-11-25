@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 namespace SmartTabs {
 
 namespace {
@@ -108,4 +108,4 @@ QList<Category> visible(const QList<Input> &inputs)
 }
 
 } // namespace SmartTabs
-} // namespace airo
+} // namespace fourclip

@@ -27,10 +27,10 @@
 
 #include <algorithm>
 
-using namespace airo;
+using namespace fourclip;
 
-// Textos traduzidos por funções fora de classe (namespace airo::X): o contexto que o lupdate
-// grava no i18n/airo_en.ts precisa ser o mesmo que o tr() procura ao rodar. Carrega o airo_en
+// Textos traduzidos por funções fora de classe (namespace fourclip::X): o contexto que o lupdate
+// grava no i18n/fourclip_en.ts precisa ser o mesmo que o tr() procura ao rodar. Carrega o fourclip_en
 // de verdade (compilado do .ts do app) e confere uma mensagem de cada arquivo em inglês.
 class TestTranslationContexts : public QObject
 {
@@ -52,7 +52,7 @@ private slots:
     void initTestCase()
     {
         QVERIFY(folder.isValid());
-        settings = std::make_unique<QSettings>(folder.filePath(QStringLiteral("airo.ini")), QSettings::IniFormat);
+        settings = std::make_unique<QSettings>(folder.filePath(QStringLiteral("fourclip.ini")), QSettings::IniFormat);
         language = std::make_unique<LanguageController>(QStringLiteral(":/app-i18n"), settings.get());
         QVERIFY(language->setLanguage(QStringLiteral("en")));
     }
@@ -62,7 +62,7 @@ private slots:
     void ndiInputAvailability()
     {
         QCOMPARE(NdiInputAvailability::problem(RuntimeState::Missing),
-                 QStringLiteral("NDI needs NDI Tools installed on this computer. Install it and open Airo again."));
+                 QStringLiteral("NDI needs NDI Tools installed on this computer. Install it and open 4clip again."));
     }
 
     void ndiSource() { QCOMPARE(NdiSource().problem(), QStringLiteral("Choose an NDI source from the list.")); }
@@ -117,7 +117,7 @@ private slots:
         Project project;
         QString error;
         QVERIFY(!ProjectSerializer::fromJson(QByteArrayLiteral("[]"), &project, &error));
-        QCOMPARE(error, QStringLiteral("This file is not an Airo preset."));
+        QCOMPARE(error, QStringLiteral("This file is not an 4clip preset."));
     }
 
     void s3Config()
@@ -139,8 +139,8 @@ private slots:
     {
         Project project;
         QString error;
-        QVERIFY(!PresetFiles::load(folder.filePath(QStringLiteral("sumiu.airo")), &project, &error));
-        QVERIFY2(error.startsWith(QStringLiteral("Could not open sumiu.airo")), qPrintable(error));
+        QVERIFY(!PresetFiles::load(folder.filePath(QStringLiteral("sumiu.4clip")), &project, &error));
+        QVERIFY2(error.startsWith(QStringLiteral("Could not open sumiu.4clip")), qPrintable(error));
     }
 
     void mediaCopier()
@@ -169,7 +169,7 @@ private slots:
     // em inglês. Confere todas as sugestões do .ts.
     void unfinishedSuggestionsStayOut()
     {
-        QFile ts(QStringLiteral(AIRO_SOURCE_DIR "/i18n/airo_en.ts"));
+        QFile ts(QStringLiteral(FOURCLIP_SOURCE_DIR "/i18n/fourclip_en.ts"));
         QVERIFY(ts.open(QIODevice::ReadOnly));
         QXmlStreamReader xml(&ts);
         QString context;
@@ -196,7 +196,7 @@ private slots:
     }
 
     // Guarda contra o defeito voltar em arquivo novo: um tr() livre faz o lupdate gravar o
-    // contexto pelo escopo (airo::X) e o programa procurar outro (X). Texto variável no
+    // contexto pelo escopo (fourclip::X) e o programa procurar outro (X). Texto variável no
     // translate() só com QT_TRANSLATE_NOOP no mesmo arquivo, que fixa o contexto nos dois lados.
     void noFreeTrHelpers()
     {
@@ -204,10 +204,10 @@ private slots:
         static const QRegularExpression variableTranslate(
             QStringLiteral(R"(QCoreApplication::translate\(\s*[^,]+,\s*[A-Za-z_])"));
         // CloudMessage guarda contexto e texto já marcados com QT_TRANSLATE_NOOP por quem cria; o
-        // plugin de exemplo roda em outro processo e não entra no airo_en.ts.
+        // plugin de exemplo roda em outro processo e não entra no fourclip_en.ts.
         const QStringList allowed{QStringLiteral("src/cloud/CloudMessage.cpp"),
                                   QStringLiteral("plugins/exemplo-externo/ExemploPlugin.cpp")};
-        const QDir root(QStringLiteral(AIRO_SOURCE_DIR));
+        const QDir root(QStringLiteral(FOURCLIP_SOURCE_DIR));
         QStringList offenders;
         int scanned = 0;
         for (const QString &top : {QStringLiteral("src"), QStringLiteral("plugins")}) {

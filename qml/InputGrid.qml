@@ -29,7 +29,7 @@ Flickable {
     // Ids sendo arrastados (vazio fora do arraste) e onde cairiam entre os cartões visíveis.
     property list<int> draggedIds: []
     property int dropIndex: -1
-    readonly property string dragKey: "airo/inputs"
+    readonly property string dragKey: "fourclip/inputs"
 
     function beginDrag(inputId: int) {
         draggedIds = selection.dragged(inputId)
@@ -173,7 +173,7 @@ Flickable {
     DragGhost {
         id: ghost
         ids: scroller.draggedIds
-        keys: [scroller.dragKey].concat(scroller.draggedIds.map(id => "airo/input/" + id))
+        keys: [scroller.dragKey].concat(scroller.draggedIds.map(id => "fourclip/input/" + id))
     }
 
     // Linha vertical entre dois cartões, onde o arraste vai cair.

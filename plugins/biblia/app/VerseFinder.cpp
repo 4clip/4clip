@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -98,4 +98,4 @@ void VerseFinder::versionArrived(const QString &id)
         search();
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

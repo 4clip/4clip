@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -46,4 +46,4 @@ InputAudio InputAudio::fromMap(const QVariantMap &map)
     return audio;
 }
 
-} // namespace airo
+} // namespace fourclip

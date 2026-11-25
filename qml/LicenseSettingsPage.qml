@@ -15,8 +15,8 @@ ColumnLayout {
         Layout.fillWidth: true
         title: qsTr("Assinatura")
         description: page.license.enabled
-                     ? qsTr("Conta, plano e o computador onde o Airo está ativo.")
-                     : qsTr("Este Airo foi compilado do código-fonte e não confere assinatura.")
+                     ? qsTr("Conta, plano e o computador onde o 4clip está ativo.")
+                     : qsTr("Este 4clip foi compilado do código-fonte e não confere assinatura.")
     }
 
     SettingsCard {
@@ -108,7 +108,7 @@ ColumnLayout {
     ConfirmDialog {
         id: confirmRelease
         title: qsTr("Liberar este computador?")
-        message: qsTr("O Airo continua aberto agora, mas na próxima abertura vai pedir para entrar de novo. Use para ativar a assinatura em outro computador.")
+        message: qsTr("O 4clip continua aberto agora, mas na próxima abertura vai pedir para entrar de novo. Use para ativar a assinatura em outro computador.")
         confirmText: qsTr("Liberar")
         onConfirmed: page.license.releaseThisComputer()
     }

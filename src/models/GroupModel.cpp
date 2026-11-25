@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 GroupModel::GroupModel(InputModel *inputs, QObject *parent)
     : QAbstractListModel(parent)
@@ -138,4 +138,4 @@ void GroupModel::refreshCounts()
     emit dataChanged(index(0), index(int(m_groups.size()) - 1), {CountRole});
 }
 
-} // namespace airo
+} // namespace fourclip

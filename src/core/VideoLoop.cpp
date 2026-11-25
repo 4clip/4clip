@@ -2,7 +2,7 @@
 
 #include "Input.h"
 
-namespace airo::VideoLoop {
+namespace fourclip::VideoLoop {
 
 namespace {
 QString openedKey()
@@ -55,4 +55,4 @@ void keepCurrent(Input &input, const Input &current, const QVariantMap &draft)
         input.settings.remove(key());
 }
 
-} // namespace airo::VideoLoop
+} // namespace fourclip::VideoLoop

@@ -42,10 +42,10 @@ Rectangle {
             }
             PresetStartButton {
                 title: qsTr("Abrir arquivo…")
-                caption: qsTr("Arquivo .airo de outro computador ou pendrive")
+                caption: qsTr("Arquivo .4clip de outro computador ou pendrive")
                 onClicked: column.openFileRequested()
             }
-            // Link discreto para quem ainda não conhece o Airo; em destaque até o tour ser feito.
+            // Link discreto para quem ainda não conhece o 4clip; em destaque até o tour ser feito.
             // Fica logo abaixo de "Abrir arquivo…", para caber sem rolar na janela de 1440x900.
             TButton {
                 implicitHeight: 36

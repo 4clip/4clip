@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Visual de um input Placar: barra no topo (com a posição) ou tela cheia. Cada input escolhe o
 // seu; todos mostram o mesmo jogo. `layout` ("bar"/"full") e `corner` ("topLeft"…); a escolha

@@ -7,7 +7,7 @@
 #include <cstdio>
 #include <cstdlib>
 
-using airo::plugin::packages::PluginPackCommand;
+using fourclip::plugin::packages::PluginPackCommand;
 
 namespace {
 
@@ -27,11 +27,11 @@ struct Options
 void configure(QCommandLineParser &parser, const Options &options)
 {
     parser.setApplicationDescription(
-        QCoreApplication::translate("PluginPack", "Monta um pacote .airoplugin a partir da pasta do plugin."));
+        QCoreApplication::translate("PluginPack", "Monta um pacote .4clipplugin a partir da pasta do plugin."));
     parser.addHelpOption();
     parser.addPositionalArgument(QStringLiteral("pasta"), QCoreApplication::translate("PluginPack", "Pasta do plugin."));
     parser.addPositionalArgument(QStringLiteral("saida"),
-                                 QCoreApplication::translate("PluginPack", "Arquivo .airoplugin a gravar."));
+                                 QCoreApplication::translate("PluginPack", "Arquivo .4clipplugin a gravar."));
     parser.addOptions({options.sign, options.keyId, options.genkey});
 }
 
@@ -40,7 +40,7 @@ void configure(QCommandLineParser &parser, const Options &options)
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral("airo-plugin-pack"));
+    QCoreApplication::setApplicationName(QStringLiteral("fourclip-plugin-pack"));
     QCommandLineParser parser;
     const Options options;
     configure(parser, options);

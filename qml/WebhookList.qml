@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // "Webhooks cadastrados" (mockup Webhooks): cabeçalho das colunas e uma linha por webhook.
 // Clicar numa linha escolhe o webhook das entregas recentes abaixo.

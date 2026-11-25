@@ -6,7 +6,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -87,7 +87,7 @@ MacMidiInput::~MacMidiInput()
 void MacMidiInput::createClient()
 {
     // Avisos de configuração (aparelho entrou ou saiu): refaz as ligações na thread do objeto.
-    const OSStatus status = MIDIClientCreateWithBlock(CFSTR("Airo"), &m_client, ^(const MIDINotification *notification) {
+    const OSStatus status = MIDIClientCreateWithBlock(CFSTR("4clip"), &m_client, ^(const MIDINotification *notification) {
         if (notification->messageID == kMIDIMsgSetupChanged)
             QMetaObject::invokeMethod(this, [this] { rescan(); }, Qt::QueuedConnection);
     });
@@ -103,7 +103,7 @@ void MacMidiInput::createClient()
 void MacMidiInput::createPort()
 {
     const OSStatus status = MIDIInputPortCreateWithProtocol(
-        m_client, CFSTR("Airo entrada"), kMIDIProtocol_1_0, &m_port,
+        m_client, CFSTR("4clip entrada"), kMIDIProtocol_1_0, &m_port,
         ^(const MIDIEventList *list, void *sourceRef) {
             const auto source = std::uint32_t(reinterpret_cast<std::uintptr_t>(sourceRef));
             forEachPressCandidate(list, [this, source](std::uint32_t word) {
@@ -162,4 +162,4 @@ void MacMidiInput::deliver(std::uint32_t source, std::uint32_t word)
                         std::uint8_t((word >> Data1Shift) & ByteMask), std::uint8_t(word & ByteMask)});
 }
 
-} // namespace airo
+} // namespace fourclip

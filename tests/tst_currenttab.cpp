@@ -10,7 +10,7 @@
 
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 // A aba aberta na grade (App.currentGroup): a aba que deixa de existir leva a grade para "Todos".
 class TestCurrentTab : public QObject

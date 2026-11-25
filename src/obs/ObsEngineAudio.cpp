@@ -1,4 +1,4 @@
-// Áudio do ObsEngine: canais do mixer (ObsAudioMixer), o Master do Airo com o limiter
+// Áudio do ObsEngine: canais do mixer (ObsAudioMixer), o Master do 4clip com o limiter
 // (ObsMasterBus), mixagens tocando em dispositivos (AudioMixOutputs + ObsAudioTap; o "Solo nos
 // fones" com ObsInputAudioTap) e medidores por input (ObsInputMeters). Fora de ObsEngine.cpp
 // para não crescer o motor.
@@ -7,7 +7,7 @@
 #include "ObsEngineParts.h"
 #include "ObsInputAudioTap.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -22,7 +22,7 @@ void ObsEngine::createAudio(const AudioSinkFactory &sinks)
             this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
     });
     const int sampleRate = m_obs->runtime.audioSampleRate();
-    // Fones no Master ouvem o Master do Airo (depois do limiter); os buses vêm da libobs.
+    // Fones no Master ouvem o Master do 4clip (depois do limiter); os buses vêm da libobs.
     audio_t *master = m_obs->masterBus->audio();
     m_obs->audioOutputs = std::make_unique<AudioMixOutputs>(
         sinks ? sinks : systemAudioSinks(),
@@ -103,4 +103,4 @@ int ObsEngine::audioSampleRate() const
     return m_obs->runtime.audioSampleRate();
 }
 
-} // namespace airo
+} // namespace fourclip

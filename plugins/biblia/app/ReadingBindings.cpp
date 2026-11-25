@@ -2,7 +2,7 @@
 
 #include "TargetInput.h"
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 QList<InputId> ReadingBindings::reset(const QList<plugin::InputRef> &refs)
 {
@@ -57,4 +57,4 @@ InputId ReadingBindings::targetOf(InputId input, const QList<InputId> &onAir) co
     return plugincommon::targetInput(input, onAir, m_order);
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

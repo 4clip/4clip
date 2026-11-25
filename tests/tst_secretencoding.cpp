@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Regras comuns aos cofres do Windows e do Linux. O cofre real só se confere no próprio sistema.
 class TestSecretEncoding : public QObject
@@ -12,20 +12,20 @@ class TestSecretEncoding : public QObject
 private slots:
     void targetNameJoinsServiceAndKey()
     {
-        QCOMPARE(SecretEncoding::targetName(QStringLiteral("Airo"), QStringLiteral("api/token")),
-                 QStringLiteral("Airo/api/token"));
+        QCOMPARE(SecretEncoding::targetName(QStringLiteral("4clip"), QStringLiteral("api/token")),
+                 QStringLiteral("4clip/api/token"));
     }
 
     void targetNameKeepsKeysApart()
     {
-        QVERIFY(SecretEncoding::targetName(QStringLiteral("Airo"), QStringLiteral("webhooks/1/secret"))
-                != SecretEncoding::targetName(QStringLiteral("Airo"), QStringLiteral("webhooks/1/header/0")));
+        QVERIFY(SecretEncoding::targetName(QStringLiteral("4clip"), QStringLiteral("webhooks/1/secret"))
+                != SecretEncoding::targetName(QStringLiteral("4clip"), QStringLiteral("webhooks/1/header/0")));
     }
 
     void labelShowsServiceAndKey()
     {
-        QCOMPARE(SecretEncoding::label(QStringLiteral("Airo"), QStringLiteral("cloud/s3/secret")),
-                 QStringLiteral("Airo: cloud/s3/secret"));
+        QCOMPARE(SecretEncoding::label(QStringLiteral("4clip"), QStringLiteral("cloud/s3/secret")),
+                 QStringLiteral("4clip: cloud/s3/secret"));
     }
 
     void encodeAndDecodeKeepUtf8()

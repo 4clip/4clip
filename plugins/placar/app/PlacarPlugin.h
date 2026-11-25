@@ -1,26 +1,26 @@
 #pragma once
 
-#include "AiroPlugin.h"
+#include "FourclipPlugin.h"
 
 #include <QObject>
 #include <QPointer>
 
 #include <memory>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 class MatchHub;
 class OnAirWatch;
 class ScoreboardController;
 class ScoreboardDraftPreview;
 
-// Plugin Placar (vem com o Airo e começa desligado, como os outros): input com times, pontos,
+// Plugin Placar (vem com o 4clip e começa desligado, como os outros): input com times, pontos,
 // períodos e cronômetro, para jogos e campeonatos. Todos os inputs Placar do preset mostram o
 // mesmo jogo (MatchHub). Desenho em docs/plugins/PLACAR.md.
-class PlacarPlugin final : public plugin::AiroPlugin
+class PlacarPlugin final : public plugin::FourclipPlugin
 {
 public:
-    static inline const QString Id = QStringLiteral("io.airo.placar");
+    static inline const QString Id = QStringLiteral("io.fourclip.placar");
     static inline const QString ScoreboardType = QStringLiteral("scoreboard");
 
     PlacarPlugin();
@@ -50,4 +50,4 @@ private:
     QPointer<ScoreboardController> m_controller;
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

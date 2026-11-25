@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Linha da tabela de buses auxiliares: letra, nome, saída física, uso e ativo.
 Rectangle {

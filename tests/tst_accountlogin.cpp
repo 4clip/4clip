@@ -4,7 +4,7 @@
 #include <QSignalSpy>
 #include <QtTest>
 
-using namespace airo;
+using namespace fourclip;
 using State = AccountLogin::State;
 
 // Login da conta por código no navegador, com servidor falso e "segundos" de 1 ms.
@@ -17,13 +17,13 @@ class TestAccountLogin : public QObject
     static DeviceCodeReply code(int expiresInSecs = 600)
     {
         return {true, QStringLiteral("segredo"), QStringLiteral("BCDF-GHJK"),
-                QStringLiteral("https://conta.airo.test/dispositivo?code=BCDF-GHJK"), expiresInSecs, 5};
+                QStringLiteral("https://conta.fourclip.test/dispositivo?code=BCDF-GHJK"), expiresInSecs, 5};
     }
 
     void startLogin(AccountLogin &login, int expiresInSecs = 600)
     {
         login.setSecondDuration(std::chrono::milliseconds(1));
-        login.start(QStringLiteral("Airo · Mac da mídia"));
+        login.start(QStringLiteral("4clip · Mac da mídia"));
         std::exchange(m_server.pendingCode, {})(code(expiresInSecs));
     }
 
@@ -78,7 +78,7 @@ private slots:
     void failsWhenNoCodeComesBack()
     {
         AccountLogin login(&m_server);
-        login.start(QStringLiteral("Airo"));
+        login.start(QStringLiteral("4clip"));
         std::exchange(m_server.pendingCode, {})({});
         QCOMPARE(login.state(), State::Failed);
     }

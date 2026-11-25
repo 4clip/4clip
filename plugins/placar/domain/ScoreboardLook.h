@@ -5,7 +5,7 @@
 
 #include <optional>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // O que cada input Placar mostra: barra no topo (transparente, para overlay) ou tela cheia
 // (opaca, para intervalo e fim de jogo), e o canto da barra. Todos mostram o mesmo jogo.
@@ -29,4 +29,4 @@ struct ScoreboardLook
     bool operator==(const ScoreboardLook &) const = default;
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

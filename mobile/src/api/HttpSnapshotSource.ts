@@ -25,7 +25,7 @@ function snapshotKey(target: SnapshotTarget): string {
 }
 
 export function buildSnapshotUrl(host: string, httpPort: number | null, target: SnapshotTarget, width = 640): string {
-  if (httpPort === null) throw new Error('A API HTTP do Airo está desligada.');
+  if (httpPort === null) throw new Error('A API HTTP do 4clip está desligada.');
   const safeHost = host.includes(':') && !host.startsWith('[') ? `[${host}]` : host;
   const targetQuery = typeof target === 'string' ? `target=${target}` : `input=id:${target.inputId}`;
   return `http://${safeHost}:${httpPort}/api/v1/snapshot?${targetQuery}&w=${normalizeWidth(width)}`;
@@ -167,7 +167,7 @@ export class HttpSnapshotSource implements SnapshotSource {
     this.stopPolling(true);
     if (this.loggedUnauthorized) return;
     this.loggedUnauthorized = true;
-    console.warn(`Prévia do Airo desligada: HTTP ${status} ao consultar snapshots.`);
+    console.warn(`Prévia do 4clip desligada: HTTP ${status} ao consultar snapshots.`);
   }
 
   private fetchSnapshot(target: SnapshotTarget, width: number): Promise<SnapshotResponse> {

@@ -2,14 +2,14 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 namespace ObsImageFilters {
 
 namespace {
 
 // Nomes fixos: achar o filtro de novo a cada apply, sem duplicar.
-constexpr const char *ColorFilterName = "Airo · cor";
-constexpr const char *ChromaFilterName = "Airo · chroma";
+constexpr const char *ColorFilterName = "4clip · cor";
+constexpr const char *ChromaFilterName = "4clip · chroma";
 constexpr const char *ColorFilterId = "color_filter_v2";
 constexpr const char *ChromaFilterId = "chroma_key_filter_v2";
 
@@ -100,4 +100,4 @@ void apply(obs_source_t *content, const ImageAdjust &image)
 }
 
 } // namespace ObsImageFilters
-} // namespace airo
+} // namespace fourclip

@@ -4,8 +4,8 @@
 #include <QImageReader>
 #include <QTest>
 
-using namespace airo;
-using namespace airo::test;
+using namespace fourclip;
+using namespace fourclip::test;
 
 namespace {
 

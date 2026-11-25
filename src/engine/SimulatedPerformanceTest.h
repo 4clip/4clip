@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QTimer>
 
-namespace airo {
+namespace fourclip {
 
 // Teste de desempenho do motor simulado: sem vídeo de verdade, devolve números fixos e
 // plausíveis (os de um notebook médio: 720p e 1080p30 com folga, 1080p60 no limite, 4K não),
@@ -40,4 +40,4 @@ private:
     int m_sampled = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

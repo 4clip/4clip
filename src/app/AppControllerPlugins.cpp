@@ -1,4 +1,4 @@
-// Plugins do AppController: o registro (com os plugins do Airo, que entram pelo main), os
+// Plugins do AppController: o registro (com os plugins do 4clip, que entram pelo main), os
 // instalados de pacote e a loja. Fora de AppController.cpp para a raiz de composição não crescer.
 #include "AppController.h"
 
@@ -24,16 +24,16 @@
 #include <QCoreApplication>
 #include <QNetworkAccessManager>
 
-namespace airo {
+namespace fourclip {
 
-// Plugins (Configurações › Plugins). Os do Airo entram pelo main (registerBuiltinPlugins).
+// Plugins (Configurações › Plugins). Os do 4clip entram pelo main (registerBuiltinPlugins).
 void AppController::createPlugins(Engine *engine)
 {
     PluginContext::Services services;
     services.inputs = m_inputs;
     services.engine = engine;
     services.secrets = m_secrets.get();
-    services.storageRoot = AppPaths::dataFolder(QStringLiteral("plugins")); // com AIRO_SETTINGS, ao lado do .ini
+    services.storageRoot = AppPaths::dataFolder(QStringLiteral("plugins")); // com FOURCLIP_SETTINGS, ao lado do .ini
     services.onAir = [this] { return inputsOnAir(); };
     services.live = [this] { return inputsLive(); };
     services.isReservedEvent = &WebhookEvents::isReserved; // nenhum plugin publica stream.started
@@ -72,4 +72,4 @@ void AppController::createInstalledPlugins()
     connect(m_pluginStore, &PluginStoreController::failed, this, &AppController::showError);
 }
 
-} // namespace airo
+} // namespace fourclip

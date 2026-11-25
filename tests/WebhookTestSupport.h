@@ -14,7 +14,7 @@
 #include <memory>
 #include <utility>
 
-namespace airo::test {
+namespace fourclip::test {
 
 // Agenda dos webhooks sem esperar de verdade: guarda as tarefas e o teste as roda.
 class FakeWebhookScheduler final : public WebhookScheduler
@@ -154,4 +154,4 @@ private:
     QList<QPointer<QTcpSocket>> m_held;
 };
 
-} // namespace airo::test
+} // namespace fourclip::test

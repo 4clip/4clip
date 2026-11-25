@@ -6,7 +6,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class Engine;
 class InputModel;
@@ -31,4 +31,4 @@ private:
     const InputModel *m_inputs = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

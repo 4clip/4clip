@@ -8,7 +8,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 using State = ExternalPluginStatus::State;
 
@@ -49,7 +49,7 @@ void ExternalPlugin::deactivate()
     connect(session, &PluginSession::ended, session, &QObject::deleteLater);
     // A sessão sobrevive a este plugin (trocar de versão ou desinstalar o destrói logo depois):
     // o processo tem o prazo de saída inteiro e ninguém espera por ele na thread da interface.
-    // Ela se apaga sozinha ao terminar; ao fechar o Airo, a aplicação apaga a que restar.
+    // Ela se apaga sozinha ao terminar; ao fechar o 4clip, a aplicação apaga a que restar.
     session->setParent(QCoreApplication::instance());
     session->detachHost();
     m_leaving.removeAll(nullptr);
@@ -155,4 +155,4 @@ bool ExternalPlugin::isReady() const
     return m_session && m_session->isReady();
 }
 
-} // namespace airo
+} // namespace fourclip

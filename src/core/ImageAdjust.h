@@ -3,7 +3,7 @@
 #include <QColor>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Chroma key: remove uma cor de fundo (verde, azul) do input.
 struct ChromaKey
@@ -35,4 +35,4 @@ struct ImageAdjust
     static ImageAdjust fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // Um arquivo na fila de envio para a nuvem. Valor simples, sem QObject; a fila guarda em JSON
 // (nunca segredos: o estado de retomada só tem ids de sessão do provedor).
@@ -70,4 +70,4 @@ struct UploadJob
     static std::optional<UploadJob> fromJson(const QJsonObject &json);
 };
 
-} // namespace airo
+} // namespace fourclip

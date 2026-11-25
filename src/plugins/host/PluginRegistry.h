@@ -3,7 +3,7 @@
 #include "PluginActions.h"
 #include "PluginContext.h"
 #include "PluginDraftRequests.h"
-#include "AiroPlugin.h"
+#include "FourclipPlugin.h"
 
 #include <QJsonObject>
 #include <QObject>
@@ -16,9 +16,9 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
-// Plugins do Airo (Configurações › Plugins), exposto ao QML como App.plugins.
+// Plugins do 4clip (Configurações › Plugins), exposto ao QML como App.plugins.
 // Guarda quais estão ativos (QSettings), ativa e desativa, avisa os plugins quando os inputs
 // deles mudam e leva ações de atalhos, gatilhos e cartões até eles.
 class PluginRegistry : public QObject, public PluginActions
@@ -44,10 +44,10 @@ public:
         plugin::Event event;
     };
 
-    // De onde veio o plugin: vem com o Airo ou foi instalado (pacote .airoplugin, processo
+    // De onde veio o plugin: vem com o 4clip ou foi instalado (pacote .4clipplugin, processo
     // separado). O registro trata os dois igual; a origem só vai para a tela.
     enum class Origin { Builtin, External };
-    // Ativo ou não na primeira vez que o Airo abre com o plugin (nenhuma escolha guardada). Depois
+    // Ativo ou não na primeira vez que o 4clip abre com o plugin (nenhuma escolha guardada). Depois
     // vale a escolha do operador em Configurações › Plugins.
     enum class FirstRun { Inactive, Active };
 
@@ -57,7 +57,7 @@ public:
         // Motivo (traduzido) de não ativar, vindo de quem instalou: sem assinatura sem a opção
         // de desenvolvedor, arquivos alterados, outra plataforma. Vazio: nenhum.
         QString problem;
-        // Nenhum plugin que vem com o Airo começa ativo; o mecanismo fica para um plugin sem rede,
+        // Nenhum plugin que vem com o 4clip começa ativo; o mecanismo fica para um plugin sem rede,
         // segredo nem conta de que um modelo precise. Os outros esperam o operador ligar.
         FirstRun firstRun = FirstRun::Inactive;
     };
@@ -65,10 +65,10 @@ public:
     PluginRegistry(QSettings *settings, PluginContext::Services services, QObject *parent = nullptr);
     ~PluginRegistry() override;
 
-    // Chame antes de activateSaved() para os que já existem ao abrir o Airo; um plugin
+    // Chame antes de activateSaved() para os que já existem ao abrir o 4clip; um plugin
     // instalado depois entra a qualquer momento. Id repetido: fica o primeiro (veja contains).
-    void add(std::unique_ptr<plugin::AiroPlugin> plugin); // um plugin que vem com o Airo
-    void add(std::unique_ptr<plugin::AiroPlugin> plugin, const Source &source);
+    void add(std::unique_ptr<plugin::FourclipPlugin> plugin); // um plugin que vem com o 4clip
+    void add(std::unique_ptr<plugin::FourclipPlugin> plugin, const Source &source);
     // Desativa (sem mudar a escolha guardada) e tira do registro. false se não havia.
     bool remove(const QString &pluginId);
     bool contains(const QString &pluginId) const { return find(pluginId) != nullptr; }
@@ -102,12 +102,12 @@ public:
     QList<DeclaredEvent> events() const;
 
     // Para a API: a ação existe num plugin ativo (inclusive as que pedem parâmetros, que não
-    // entram em actionList); e rodá-la com parâmetros (AiroPlugin::runActionWith).
+    // entram em actionList); e rodá-la com parâmetros (FourclipPlugin::runActionWith).
     bool hasAction(const QString &actionId) const { return ownerOfAction(actionId) != nullptr; }
     // A ação de um plugin ativo (parâmetros, remote); nullopt se não há.
     std::optional<plugin::Action> action(const QString &actionId) const;
     bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params);
-    // Consulta (AiroPlugin::query) ao primeiro plugin ativo que a conhece; nullopt se nenhum.
+    // Consulta (FourclipPlugin::query) ao primeiro plugin ativo que a conhece; nullopt se nenhum.
     std::optional<QVariantMap> query(const QString &queryId, const QVariantMap &params);
     // Prévia dos rascunhos de plugin no "Adicionar input" (DraftPreviewController).
     PluginDrafts *drafts() { return &m_drafts; }
@@ -131,7 +131,7 @@ signals:
 private:
     struct Entry
     {
-        std::unique_ptr<plugin::AiroPlugin> plugin;
+        std::unique_ptr<plugin::FourclipPlugin> plugin;
         std::unique_ptr<PluginContext> context;
         plugin::Manifest manifest;
         bool active = false;
@@ -166,4 +166,4 @@ private:
     bool m_notifyPending = false;
 };
 
-} // namespace airo
+} // namespace fourclip

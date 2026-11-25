@@ -3,7 +3,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -22,11 +22,11 @@ QJsonObject text(const QString &text)
     return {{QStringLiteral("type"), QStringLiteral("text")}, {QStringLiteral("text"), text}};
 }
 
-// O estado do Airo num bloco de texto, para a IA ler os nomes dos inputs e o que está no ar.
+// O estado do 4clip num bloco de texto, para a IA ler os nomes dos inputs e o que está no ar.
 QJsonObject contextBlock(const QJsonObject &context)
 {
     const QString json = QString::fromUtf8(QJsonDocument(context).toJson(QJsonDocument::Compact));
-    return text(QStringLiteral("Estado do Airo agora (JSON):\n%1").arg(json));
+    return text(QStringLiteral("Estado do 4clip agora (JSON):\n%1").arg(json));
 }
 
 QJsonObject toolUse(const AiToolCall &call)
@@ -158,4 +158,4 @@ QString ClaudeMessages::httpError(int status, const QJsonObject &json)
     return tr("erro %1 da API").arg(status);
 }
 
-} // namespace airo
+} // namespace fourclip

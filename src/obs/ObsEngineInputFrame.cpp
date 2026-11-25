@@ -3,7 +3,7 @@
 
 #include <QMetaObject>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -21,4 +21,4 @@ void ObsEngine::requestInputFrame(InputId input)
         this, [this, input, frame] { emit inputFrameReady(input, frame); }, Qt::QueuedConnection);
 }
 
-} // namespace airo
+} // namespace fourclip

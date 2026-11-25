@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 
-// Lista de escolha do Airo. Modelo: lista de objetos {id, name} (textRole/valueRole).
+// Lista de escolha do 4clip. Modelo: lista de objetos {id, name} (textRole/valueRole).
 ComboBox {
     id: control
 
