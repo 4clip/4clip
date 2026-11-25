@@ -71,7 +71,7 @@ Project makeDemoProject()
         makeInput(4, "Boas-vindas", InputKind::Title, "Título · abertura", {louvor},
                   {u8("EVENTO DE DOMINGO"), u8("Seja bem-vindo")}),
         makeInput(5, "Pregador", InputKind::Title, "Título · lower third", {palavra},
-                  {u8("[NOME DO PREGADOR]"), u8("[Tema da mensagem]")}),
+                  {u8("[NOME DO PREGADOR]"), u8("[Tema da mensagem]"), SlideLayout::LowerThird}),
         makeInput(6, "Vinheta de abertura", InputKind::Video, "Vídeo · 00:18", {louvor}, {}, true),
         makeInput(7, "Avisos da semana", InputKind::List, "Lista · 6 itens", {avisos}),
         makeInput(8, "Slides do evento", InputKind::Slides, "PDF · 12 páginas", {palavra, avisos}),
@@ -87,7 +87,7 @@ Project makeDemoProject()
 
     project.program = 1;
     project.preview = 4;
-    project.overlays = {NoInput, 9, NoInput, NoInput}; // logo no canto (lower thirds: etapa 3)
+    project.overlays = {NoInput, 9, NoInput, NoInput}; // logo no canto; o Pregador entra como overlay pelo operador
 
     return project;
 }

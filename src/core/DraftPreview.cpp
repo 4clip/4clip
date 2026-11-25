@@ -119,7 +119,7 @@ bool sameSource(const Input &a, const Input &b)
         return StreamSource::connectionSettings(BrowserSource::engineSettings(input.settings));
     };
     return a.kind == b.kind && engineSettings(a) == engineSettings(b)
-           && a.secret == b.secret && a.slide.title == b.slide.title && a.slide.body == b.slide.body;
+           && a.secret == b.secret && a.slide == b.slide;
 }
 
 } // namespace DraftPreview

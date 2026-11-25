@@ -55,6 +55,7 @@ Input title(InputId id, const QString &name, SlideContent slide, QStringList gro
 Input lowerThird(InputId id, const QString &name, SlideContent slide, QStringList groups)
 {
     const Input input = makeInput(id, name, InputKind::Title, TemplateText::tr("Título · lower third"));
+    slide.layout = SlideLayout::LowerThird;
     return inGroups(withSlide(input, std::move(slide)), std::move(groups));
 }
 

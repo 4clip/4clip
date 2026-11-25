@@ -5,6 +5,7 @@
 #include "Project.h"
 
 #include <QColor>
+#include <QRectF>
 #include <QStringList>
 
 #include <obs.hpp>
@@ -22,6 +23,8 @@ enum class LayerFit {
     TopRight, // tamanho natural, no canto superior direito da área segura (selos, logos)
     Whole,    // cabe inteira no quadro todo, sem margem (páginas do navegador)
     Frame,    // segue o enquadramento do input (`ObsLayer::frame`, ObsFrameFit): câmera, tela, vídeo, stream
+    AreaFill, // estica até a área `ObsLayer::area` (a faixa do lower third)
+    AreaText, // tamanho natural dentro de `ObsLayer::area`, à esquerda; só encolhe se não couber
 };
 
 struct ObsLayer
@@ -29,6 +32,7 @@ struct ObsLayer
     OBSSourceAutoRelease source;
     LayerFit fit = LayerFit::Fill;
     FrameFit frame = FrameFit::Fit; // só LayerFit::Frame
+    QRectF area = {};               // só AreaFill e AreaText: frações do quadro (x, y, largura, altura)
 };
 
 // Traduz um Input do domínio nas fontes da libobs que o desenham.
@@ -55,6 +59,8 @@ private:
 
     std::vector<ObsLayer> cameraLayers(const Input &input, const VideoFormat &format) const;
     std::vector<ObsLayer> slideLayers(const Input &input, const VideoFormat &format) const;
+    std::vector<ObsLayer> lowerThirdLayers(const Input &input, const VideoFormat &format) const;
+    ObsLayer areaText(const QString &name, const QString &content, int size, QRectF area) const;
     std::vector<ObsLayer> placeholderLayers(const Input &input, const QString &note, const VideoFormat &format) const;
     std::vector<ObsLayer> transparentPlaceholderLayers(const Input &input) const;
     std::vector<ObsLayer> backgroundLayers(const Input &input, const VideoFormat &format) const;

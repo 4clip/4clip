@@ -76,6 +76,21 @@ QList<Group> groupsFromJson(const QJsonArray &array)
     return groups;
 }
 
+QJsonObject slideToJson(const SlideContent &slide)
+{
+    return {{QStringLiteral("title"), slide.title},
+            {QStringLiteral("body"), slide.body},
+            {QStringLiteral("layout"), SlideLayouts::name(slide.layout)}};
+}
+
+// Sem "layout" (presets de antes do lower third), vale `missingLayout`.
+SlideContent slideFromJson(const QJsonObject &json, SlideLayout missingLayout)
+{
+    const QJsonValue layout = json.value(QStringLiteral("layout"));
+    return {json.value(QStringLiteral("title")).toString(), json.value(QStringLiteral("body")).toString(),
+            layout.isString() ? SlideLayouts::fromName(layout.toString()) : missingLayout};
+}
+
 QJsonObject inputToJson(const Input &input)
 {
     QJsonObject json{
@@ -83,8 +98,7 @@ QJsonObject inputToJson(const Input &input)
         {QStringLiteral("name"), input.name},
         {QStringLiteral("kind"), kindName(input.kind)},
         {QStringLiteral("detail"), input.detail},
-        {QStringLiteral("slide"),
-         QJsonObject{{QStringLiteral("title"), input.slide.title}, {QStringLiteral("body"), input.slide.body}}},
+        {QStringLiteral("slide"), slideToJson(input.slide)},
         {QStringLiteral("groups"), QJsonArray::fromStringList(input.groups)},
         {QStringLiteral("muted"), input.muted},
         {QStringLiteral("settings"), QJsonObject::fromVariantMap(input.settings)},
@@ -111,8 +125,9 @@ std::optional<Input> inputFromJson(const QJsonObject &json)
     input.name = json.value(QStringLiteral("name")).toString();
     input.kind = *kind;
     input.detail = json.value(QStringLiteral("detail")).toString();
-    const QJsonObject slide = json.value(QStringLiteral("slide")).toObject();
-    input.slide = {slide.value(QStringLiteral("title")).toString(), slide.value(QStringLiteral("body")).toString()};
+    const SlideLayout oldLayout =
+        input.kind == InputKind::Title ? SlideLayouts::guessFromDetail(input.detail) : SlideLayout::FullScreen;
+    input.slide = slideFromJson(json.value(QStringLiteral("slide")).toObject(), oldLayout);
     input.groups = json.value(QStringLiteral("groups")).toVariant().toStringList();
     input.muted = json.value(QStringLiteral("muted")).toBool();
     input.settings = json.value(QStringLiteral("settings")).toObject().toVariantMap();

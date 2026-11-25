@@ -5032,58 +5032,63 @@
 <context>
     <name>InputDraft</name>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="65"/>
+        <location filename="../src/core/InputDraft.cpp" line="66"/>
         <source>Adicione pelo menos um arquivo à lista.</source>
         <translation>Add at least one file to the list.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="70"/>
+        <location filename="../src/core/InputDraft.cpp" line="71"/>
         <source>Tipo de arquivo não suportado: %1</source>
         <translation>Unsupported file type: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="72"/>
-        <location filename="../src/core/InputDraft.cpp" line="92"/>
+        <location filename="../src/core/InputDraft.cpp" line="73"/>
+        <location filename="../src/core/InputDraft.cpp" line="93"/>
         <source>Arquivo não encontrado: %1</source>
         <translation>File not found: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="81"/>
+        <location filename="../src/core/InputDraft.cpp" line="82"/>
         <source>Escolha um arquivo PDF que exista neste computador.</source>
         <translation>Choose a PDF file that exists on this computer.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="83"/>
+        <location filename="../src/core/InputDraft.cpp" line="84"/>
         <source>Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.</source>
         <translation>Only PDF for now. In PowerPoint or Keynote, export the presentation as PDF.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="91"/>
+        <location filename="../src/core/InputDraft.cpp" line="92"/>
         <source>Escolha um arquivo que exista neste computador.</source>
         <translation>Choose a file that exists on this computer.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="100"/>
+        <location filename="../src/core/InputDraft.cpp" line="101"/>
         <source>Escolha uma câmera.</source>
         <translation>Choose a camera.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="102"/>
+        <location filename="../src/core/InputDraft.cpp" line="103"/>
         <source>Escolha a tela que será capturada.</source>
         <translation>Choose the screen to capture.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="111"/>
+        <location filename="../src/core/InputDraft.cpp" line="112"/>
         <source>Escreva o texto que vai aparecer na tela.</source>
         <translation>Write the text that will appear on screen.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="113"/>
+        <location filename="../src/core/InputDraft.cpp" line="114"/>
         <source>Input de plugin sem plugin ou tipo definido.</source>
         <translation>Plugin input without a plugin or type set.</translation>
     </message>
     <message>
-        <location filename="../src/core/InputDraft.cpp" line="195"/>
+        <location filename="../src/core/InputDraft.cpp" line="131"/>
+        <source>lower third</source>
+        <translation>lower third</translation>
+    </message>
+    <message>
+        <location filename="../src/core/InputDraft.cpp" line="209"/>
         <source>Dê um nome ao input.</source>
         <translation>Give the input a name.</translation>
     </message>
@@ -5463,7 +5468,7 @@
     <message>
         <location filename="../qml/LicenseGateActions.qml" line="41"/>
         <source>Já paguei, verificar</source>
-        <translation>I've paid, check again</translation>
+        <translation>I&apos;ve paid, check again</translation>
     </message>
     <message>
         <location filename="../qml/LicenseGateActions.qml" line="41"/>
@@ -5687,8 +5692,8 @@
         <location filename="../qml/LicenseTexts.qml" line="48"/>
         <source>O último pagamento não foi confirmado. O Airo funciona por mais %n dia(s).</source>
         <translation>
-            <numerusform>The last payment wasn't confirmed. Airo keeps working for %n more day.</numerusform>
-            <numerusform>The last payment wasn't confirmed. Airo keeps working for %n more days.</numerusform>
+            <numerusform>The last payment wasn&apos;t confirmed. Airo keeps working for %n more day.</numerusform>
+            <numerusform>The last payment wasn&apos;t confirmed. Airo keeps working for %n more days.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -5762,17 +5767,17 @@
     <message>
         <location filename="../qml/LicenseTexts.qml" line="81"/>
         <source>Sem conexão com o servidor do Airo. Confira a internet e tente de novo.</source>
-        <translation>Can't reach the Airo server. Check the internet and try again.</translation>
+        <translation>Can&apos;t reach the Airo server. Check the internet and try again.</translation>
     </message>
     <message>
         <location filename="../qml/LicenseTexts.qml" line="83"/>
         <source>Você já trocou de computador 3 vezes em 30 dias. Dá para trocar de novo em %1.</source>
-        <translation>You've switched computers 3 times in 30 days. You can switch again on %1.</translation>
+        <translation>You&apos;ve switched computers 3 times in 30 days. You can switch again on %1.</translation>
     </message>
     <message>
         <location filename="../qml/LicenseTexts.qml" line="86"/>
         <source>O relógio deste computador parece atrasado. Acerte a data e a hora.</source>
-        <translation>This computer's clock seems to be behind. Set the date and time.</translation>
+        <translation>This computer&apos;s clock seems to be behind. Set the date and time.</translation>
     </message>
 </context>
 <context>
@@ -5982,22 +5987,22 @@
         <translation>Airo — %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="197"/>
+        <location filename="../qml/Main.qml" line="204"/>
         <source>Fechar o Airo?</source>
         <translation>Close Airo?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="198"/>
+        <location filename="../qml/Main.qml" line="205"/>
         <source>Há gravação, transmissão ou saída externa no ar. Fechar o Airo encerra tudo agora.</source>
         <translation>Recording, streaming or an external output is on air. Closing Airo ends everything now.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="199"/>
+        <location filename="../qml/Main.qml" line="206"/>
         <source>Continuar no ar</source>
         <translation>Stay on air</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="200"/>
+        <location filename="../qml/Main.qml" line="207"/>
         <source>Fechar o Airo</source>
         <translation>Close Airo</translation>
     </message>
@@ -7093,49 +7098,49 @@
 <context>
     <name>ObsSourceFactory</name>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="74"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="81"/>
         <source>arquivo ainda não escolhido</source>
         <translation>no file chosen yet</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="122"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="129"/>
         <source>sem câmera configurada</source>
         <translation>no camera set up</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="155"/>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="218"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="191"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="254"/>
         <source>sem arquivo</source>
         <translation>no file</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="167"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="203"/>
         <source>nenhum arquivo ainda</source>
         <translation>no file yet</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="178"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="214"/>
         <source>sem tela escolhida</source>
         <translation>no screen chosen</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="243"/>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="278"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="279"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="314"/>
         <source>endereço inválido</source>
         <translation>invalid address</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="258"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="294"/>
         <source>sem fonte NDI escolhida</source>
         <translation>no NDI source chosen</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="263"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="299"/>
         <source>NDI não instalado neste computador</source>
         <translation>NDI not installed on this computer</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsSourceFactory.cpp" line="282"/>
+        <location filename="../src/obs/ObsSourceFactory.cpp" line="318"/>
         <source>navegador não incluído neste pacote</source>
         <translation>browser not included in this package</translation>
     </message>
@@ -9827,12 +9832,12 @@
 <context>
     <name>ProgramComposite</name>
     <message>
-        <location filename="../qml/ProgramComposite.qml" line="75"/>
+        <location filename="../qml/ProgramComposite.qml" line="85"/>
         <source>LOGO</source>
         <translation>LOGO</translation>
     </message>
     <message>
-        <location filename="../qml/ProgramComposite.qml" line="106"/>
+        <location filename="../qml/ProgramComposite.qml" line="116"/>
         <source>OV%1</source>
         <translation>OV%1</translation>
     </message>
@@ -9878,17 +9883,17 @@
 <context>
     <name>ProjectSerializer</name>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="199"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="214"/>
         <source>O input &quot;%1&quot; é de um tipo que este Airo não conhece e ficou de fora.</source>
         <translation>The input &quot;%1&quot; is of a type this Airo does not know and was left out.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="276"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="291"/>
         <source>Este arquivo não é um preset do Airo.</source>
         <translation>This file is not an Airo preset.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="280"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="295"/>
         <source>Este preset foi salvo numa versão mais nova do Airo. Atualize o Airo para abri-lo.</source>
         <translation>This preset was saved by a newer version of Airo. Update Airo to open it.</translation>
     </message>
@@ -9906,7 +9911,7 @@
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/TemplateParts.cpp" line="79"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="80"/>
         <source>Master</source>
         <translation>Master</translation>
     </message>
@@ -9984,7 +9989,7 @@
         <translation>Church logo</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/TemplateParts.cpp" line="68"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="69"/>
         <source>Imagem</source>
         <translation>Image</translation>
     </message>
@@ -10007,7 +10012,7 @@
         <translation>Opening bumper</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/TemplateParts.cpp" line="63"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="64"/>
         <source>Vídeo</source>
         <translation>Video</translation>
     </message>
@@ -10241,7 +10246,7 @@
     </message>
     <message>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="45"/>
-        <location filename="../src/core/templates/TemplateParts.cpp" line="73"/>
+        <location filename="../src/core/templates/TemplateParts.cpp" line="74"/>
         <source>Slides</source>
         <translation>Slides</translation>
     </message>
@@ -12436,19 +12441,62 @@
         <translation>On-screen text</translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="16"/>
+        <location filename="../qml/SlideForm.qml" line="21"/>
         <source>Título</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="20"/>
+        <location filename="../qml/SlideForm.qml" line="25"/>
         <source>Nome do pregador</source>
         <translation>Preacher&apos;s name</translation>
     </message>
     <message>
-        <location filename="../qml/SlideForm.qml" line="28"/>
+        <location filename="../qml/SlideForm.qml" line="33"/>
         <source>Texto</source>
         <translation>Text</translation>
+    </message>
+</context>
+<context>
+    <name>SlideLayoutChoice</name>
+    <message>
+        <location filename="../qml/SlideLayoutChoice.qml" line="14"/>
+        <source>Modelo</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideLayoutChoice.qml" line="15"/>
+        <source>Lower third ocupa só uma faixa embaixo: use como Overlay 1–4 para aparecer por cima de qualquer câmera.</source>
+        <translation>A lower third only takes a band at the bottom: use it as Overlay 1–4 to show over any camera.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideLayoutChoice.qml" line="22"/>
+        <source>Lower third</source>
+        <translation>Lower third</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideLayoutChoice.qml" line="22"/>
+        <source>Nome e cargo, embaixo</source>
+        <translation>Name and role, at the bottom</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideLayoutChoice.qml" line="23"/>
+        <source>Tela cheia</source>
+        <translation>Full screen</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideLayoutChoice.qml" line="23"/>
+        <source>Título e subtítulo no meio</source>
+        <translation>Title and subtitle in the middle</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideLayoutChoice.qml" line="44"/>
+        <source>Importar modelo HTML</source>
+        <translation>Import HTML template</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideLayoutChoice.qml" line="45"/>
+        <source>Em breve</source>
+        <translation>Coming soon</translation>
     </message>
 </context>
 <context>
@@ -15178,7 +15226,7 @@
 <context>
     <name>VideoView</name>
     <message>
-        <location filename="../qml/VideoView.qml" line="116"/>
+        <location filename="../qml/VideoView.qml" line="161"/>
         <source>Sem input</source>
         <translation>No input</translation>
     </message>
@@ -17146,7 +17194,7 @@
         <translation>%1 (copy)</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="376"/>
+        <location filename="../src/controllers/InputsController.cpp" line="378"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation>Port %1 is already used by the input “%2”. Use another port.</translation>
     </message>

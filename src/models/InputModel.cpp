@@ -43,6 +43,7 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case DetailRole: return input.detail;
     case SlideTitleRole: return input.slide.title;
     case SlideTextRole: return input.slide.body;
+    case SlideLayoutRole: return SlideLayouts::name(input.slide.layout);
     case GroupsRole: return input.groups;
     case MutedRole: return input.muted;
     case SettingsRole: return input.settings;
@@ -69,6 +70,7 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {DetailRole, "detail"},
         {SlideTitleRole, "slideTitle"},
         {SlideTextRole, "slideText"},
+        {SlideLayoutRole, "slideLayout"},
         {GroupsRole, "groups"},
         {MutedRole, "muted"},
         {SettingsRole, "settings"},

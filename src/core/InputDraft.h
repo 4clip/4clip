@@ -11,6 +11,7 @@ namespace airo {
 //
 // Chaves do rascunho:
 //   kind (int), name, groups (lista de chaves de aba), slideTitle, slideText,
+//   slideLayout ("fullScreen" | "lowerThird", SlideLayouts; ausente = tela cheia),
 //   settings (mapa; chaves por tipo, ver Input::settings), sourceLabel (texto para o
 //   "detalhe" da grade: nome da câmera, do monitor ou do arquivo),
 //   image, placement, audio (mapas), layers, triggers (listas): abas do painel de

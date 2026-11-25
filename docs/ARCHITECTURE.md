@@ -835,7 +835,7 @@ continuam com "evento".
   máximo um canal de áudio no aparelho padrão, **nenhuma saída externa ligada**, e o projeto salvo
   e reaberto continua igual.
 - Regras só dos modelos de evento (seção `Event`): program na câmera do aparelho padrão (abre com
-  imagem) e preview em outra câmera, **nenhum overlay ligado** (título é tela cheia e imagem sem
+  imagem) e preview em outra câmera, **nenhum overlay ligado** (título em tela cheia cobre a câmera e imagem sem
   arquivo escreve "sem arquivo" no canto; os dois iriam ao ar) e **nenhum input de plugin** saído
   do `create` (o core não sabe que plugins estão ativos). Um modelo pode declarar **vagas de
   plugin** (`TemplatePluginSlot`, `ProjectTemplates::pluginSlots`): o input substituto do core
@@ -1488,6 +1488,20 @@ sem caixa, escala 1, centralizado. O zoom da aba vale por cima (item do conteúd
 fonte ia com `LayerFit::Contain` (margem segura de 8% pensada para texto) e saía com moldura
 preta nos quatro lados; projetos antigos abrem agora sem ela. Imagem continua com o próprio
 `settings["fit"]` (contain | fill | corner).
+Modelo do input Título (`SlideContent::layout`, `core/SlideLayout`): `FullScreen` (fundo opaco no
+quadro todo, texto no meio) ou `LowerThird` (faixa embaixo à esquerda, `SlideLayouts::LowerThirdBand`
+= 5% de margem, 50% × 16% do quadro; o resto transparente, para ir como overlay por cima da câmera).
+Vai ao preset em `slide.layout` ("fullScreen" | "lowerThird") e ao rascunho/QML em `slideLayout`
+(papel `slideLayout` do `InputModel`). Presets sem o campo: tela cheia, menos os títulos com detalhe
+terminado em "lower third" (os que os modelos criavam). `TemplateParts::lowerThird` e o Título novo
+(`InputsController::newDraft`) já saem como lower third; o detalhe da grade acompanha
+("Título · lower third"). Mudar o modelo recria a fonte (`SlideContent` entra no
+`affectsSource`). Na libobs, `ObsSourceFactory::lowerThirdLayers` monta uma cor sólida
+`LayerFit::AreaFill` na faixa e os textos `LayerFit::AreaText` (título na metade de cima, texto
+na de baixo; só encolhem se não couberem), posicionados por `ObsLayout::fitIntoArea` (`ObsLayerFit` traduz cada `LayerFit` em posição no item). No motor
+simulado o `VideoView` desenha a mesma faixa (`layered` sem fundo quando vai por cima do program,
+no `ProgramComposite`) e o `SimulatedDraftFrame` a prévia. Modelos HTML, aparência e animação
+(mockup AddTitle) ficam para a etapa seguinte (`SlideLayoutChoice`, botão desligado).
 Resolução da câmera ("Formato do vídeo" no formulário da câmera, mockup AddCamera):
 `settings["resolution"]` (`core/CameraResolution`: `auto` ou `3840x2160`, `1920x1080`,
 `1280x720`, `640x480`). Mudar recria a fonte (a câmera reabre). A lista mostra só as que o

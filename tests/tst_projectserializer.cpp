@@ -93,7 +93,7 @@ private slots:
             QCOMPARE(b.name, a.name);
             QCOMPARE(b.kind, a.kind);
             QCOMPARE(b.detail, a.detail);
-            QCOMPARE(b.slide.title, a.slide.title);
+            QCOMPARE(b.slide, a.slide);
             QCOMPARE(b.groups, a.groups);
             QCOMPARE(b.muted, a.muted);
             QCOMPARE(b.image, a.image);
@@ -116,6 +116,41 @@ private slots:
         QVERIFY(ProjectSerializer::fromJson(ProjectSerializer::toJson(original), &back, &error));
         QCOMPARE(back.inputs.first().settings.value(QStringLiteral("frameFit")).toString(), QStringLiteral("fill"));
         QCOMPARE(back.inputs.first().settings.value(QStringLiteral("resolution")).toString(), QStringLiteral("1280x720"));
+    }
+
+    // O modelo do título vai pelo nome; o Pregador do projeto de exemplo é lower third.
+    void slideLayoutIsWrittenByName()
+    {
+        const QJsonArray inputs = rootOf(makeDemoProject()).value(QStringLiteral("inputs")).toArray();
+        const auto layoutOf = [&inputs](int index) {
+            return inputs.at(index).toObject().value(QStringLiteral("slide")).toObject().value(QStringLiteral("layout"));
+        };
+        QCOMPARE(layoutOf(3).toString(), QStringLiteral("fullScreen")); // Boas-vindas
+        QCOMPARE(layoutOf(4).toString(), QStringLiteral("lowerThird")); // Pregador
+    }
+
+    // Presets de antes do campo: tela cheia, menos os títulos que os modelos criavam como lower
+    // third (detalhe "Título · lower third", em português ou inglês). Plugins nunca viram lower third.
+    void presetWithoutLayoutGuessesFromDetail()
+    {
+        const QByteArray json = R"({"airo": 1, "name": "X", "inputs": [
+            {"id": 1, "name": "Boas-vindas", "kind": "Title", "detail": "Título · abertura",
+             "slide": {"title": "A", "body": "B"}},
+            {"id": 2, "name": "Pregador", "kind": "Title", "detail": "Título · lower third",
+             "slide": {"title": "A", "body": "B"}},
+            {"id": 3, "name": "Speaker", "kind": "Title", "detail": "Title · Lower Third", "slide": {}},
+            {"id": 4, "name": "Câmera", "kind": "Camera", "detail": "Câmera · lower third"},
+            {"id": 5, "name": "Escolhido", "kind": "Title", "detail": "Título · lower third",
+             "slide": {"title": "A", "layout": "fullScreen"}}]})";
+        Project project;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(json, &project, &error));
+        QCOMPARE(project.inputs.size(), 5);
+        QCOMPARE(project.inputs.at(0).slide.layout, SlideLayout::FullScreen);
+        QCOMPARE(project.inputs.at(1).slide.layout, SlideLayout::LowerThird);
+        QCOMPARE(project.inputs.at(2).slide.layout, SlideLayout::LowerThird);
+        QCOMPARE(project.inputs.at(3).slide.layout, SlideLayout::FullScreen);
+        QCOMPARE(project.inputs.at(4).slide.layout, SlideLayout::FullScreen); // o campo vence o detalhe
     }
 
     void kindIsWrittenByName()

@@ -6,6 +6,7 @@
 #include "InputKind.h"
 #include "InputLayer.h"
 #include "Placement.h"
+#include "SlideLayout.h"
 #include "Transition.h"
 #include "Trigger.h"
 
@@ -22,8 +23,10 @@ struct SlideContent
 {
     QString title;
     QString body;
+    SlideLayout layout = SlideLayout::FullScreen; // só Título; plugins desenham o próprio texto
 
     bool isEmpty() const { return title.isEmpty() && body.isEmpty(); }
+    bool operator==(const SlideContent &) const = default;
 };
 
 struct Input

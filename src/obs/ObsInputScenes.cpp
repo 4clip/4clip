@@ -5,8 +5,8 @@
 #include "ObsBrowserSource.h"
 #include "ObsFrameFit.h"
 #include "ObsImageFilters.h"
+#include "ObsLayerFit.h"
 #include "ObsLayerStack.h"
-#include "ObsLayout.h"
 #include "ObsPlacement.h"
 #include "ObsScaleFilter.h"
 #include "ObsSignalProbe.h"
@@ -506,13 +506,7 @@ obs_sceneitem_t *ObsInputScenes::addLayer(obs_scene_t *scene, const ObsLayer &la
         return nullptr;
 
     obs_sceneitem_t *item = obs_scene_add(scene, layer.source);
-    switch (layer.fit) {
-    case LayerFit::Fill: ObsLayout::fitInto(item, format, 0.0f, OBS_BOUNDS_STRETCH); break;
-    case LayerFit::Contain: ObsLayout::fitInto(item, format, ObsLayout::SafeMargin, OBS_BOUNDS_SCALE_INNER); break;
-    case LayerFit::TopRight: ObsLayout::pinTopRight(item, format); break;
-    case LayerFit::Whole: ObsLayout::fitInto(item, format, 0.0f, OBS_BOUNDS_SCALE_INNER); break;
-    case LayerFit::Frame: ObsFrameFit::apply(item, layer.frame, format); break;
-    }
+    ObsLayerFit::apply(item, layer, format);
     return item;
 }
 
