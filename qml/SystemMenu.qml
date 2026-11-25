@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 
 // Menu do sistema e janela "Sobre o Airo" (design/mockup/About.dc.html). O AppMenu pede; aqui se
