@@ -87,6 +87,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (ApiChannel, ApiFunctions, ApiState, ApiProtocol, WebSocketApiServer, HttpApiServer,
    │     ObsWebSocketServer (src/api/obsws/), ApiClientModel, ApiTokenRegistry, ApiPairing:
    │     permissões por token e pareamento do app mobile)
+   ├─ UpdateController             atualização do Airo: feed assinado, baixar só fora do ar e a
+   │    (src/update/)              pedido, instalar ao fechar (docs/ATUALIZACOES.md)
    ├─ WebhookController            webhooks: cadastro, eventos, fila, tentativas, histórico
    │    (src/webhooks/; WebhookEventSource, WebhookDispatcher, WebhookModel, WebhookDeliveryModel)
    └─ modelos                      InputModel (+ InputFilterModel), GroupModel, AudioModel
@@ -491,7 +493,27 @@ Configurações › Geral guarda no QSettings do computador o que não é do pro
   asserção `kIOPMAssertionTypePreventUserIdleDisplaySleep` ("Airo aberto: evita o repouso") enquanto o Airo estiver
   aberto e a opção ligada; a de tela porque o operador e o telão precisam da imagem (ela também
   impede o repouso do sistema). Nas outras plataformas, `NullSleepInhibitor`.
-- Verificar atualizações: desligado até existir servidor de atualização.
+- Verificar atualizações: `UpdateController` (`App.updates`), que também mora em Configurações ›
+  Sobre (versão, "Procurar atualizações…"). Detalhes abaixo, em "Atualizações do Airo".
+
+## Atualizações do Airo
+
+Detalhes, formato do feed e a chave de assinatura em [ATUALIZACOES.md](ATUALIZACOES.md).
+
+- `src/update/` não conhece QML nem o motor: `UpdateCheck` baixa o `airo-update.json` e o `.sig`,
+  confere a assinatura Ed25519 (`UpdateFeedSignature`, com as chaves de `UpdateKeys.cpp`) e só
+  então lê o feed (`UpdateFeed`). `UpdateDownload` baixa o pacote para `<nome>.part` e só o
+  entrega se tamanho e SHA-256 conferem. Rede pela porta `UpdateNetwork` (`QtUpdateNetwork`);
+  troca pela porta `UpdateInstaller` (`ScriptUpdateInstaller` e o plano de cada sistema em
+  `SystemUpdateInstaller.cpp`, com os auxiliares em `resources/update/`).
+- `UpdateController` tem as regras: procura 2 minutos depois de abrir e uma vez por dia; pular
+  versão; baixar só a pedido e fora do ar; um download em andamento para quando algo vai ao ar
+  (`setOnAir`, ligado ao mesmo `OnAirWatch` de fechar o Airo); "Reiniciar e instalar" pede
+  `quitRequested` e a janela fecha pelo caminho normal; `applyOnQuit` (no `aboutToQuit`) deixa o
+  auxiliar instalando quando há versão pronta e nada no ar.
+- O QML (`UpdateChip`, `UpdateHost`, `UpdateDialog`, `SettingsAboutPage`, `UpdateTexts`) só lê estados e chama
+  `Q_INVOKABLE`; os textos nascem no QML, no idioma atual. O `UpdateHost` fica na barra superior (o
+  `Main.qml` não muda) e abre com `--open=updates` nas capturas.
 
 ## Configurações de áudio e vídeo
 
