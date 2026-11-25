@@ -72,7 +72,7 @@ private slots:
         QVERIFY(!request.system.isEmpty());
         QCOMPARE(request.turns.size(), 1);
         QCOMPARE(request.turns.first().text, QStringLiteral("o que está no ar?"));
-        QCOMPARE(request.context.value(QStringLiteral("program")).toObject().value(QStringLiteral("id")).toInt(), 1);
+        QCOMPARE(request.turns.first().context.value(QStringLiteral("program")).toObject().value(QStringLiteral("id")).toInt(), 1);
         QStringList tools;
         for (const QJsonValue &each : request.tools)
             tools.append(each.toObject().value(QStringLiteral("name")).toString());
@@ -102,6 +102,19 @@ private slots:
         const QJsonObject input = context.value(QStringLiteral("inputs")).toArray().first().toObject();
         QVERIFY(!input.contains(QStringLiteral("url")));
         QCOMPARE(input.value(QStringLiteral("name")).toString(), QStringLiteral("Placar"));
+    }
+
+    void turnsKeepTheRawAnswerAndTheStateAfterTools()
+    {
+        QVERIFY(assistant->send(QStringLiteral("a")));
+        const QJsonArray raw{QJsonObject{{QStringLiteral("type"), QStringLiteral("thinking")},
+                                         {QStringLiteral("signature"), QStringLiteral("s")}}};
+        ai->reply(AiReply::answer({}, {FakeAiClient::call(QStringLiteral("PreviewInput"), input(QStringLiteral("2")))}, raw));
+        const QList<AiTurn> &turns = ai->requests.constLast().turns;
+        QCOMPARE(turns.size(), 3);
+        QCOMPARE(turns.at(1).raw, raw);
+        QCOMPARE(turns.at(2).role, AiTurn::Role::ToolResults);
+        QCOMPARE(turns.at(2).context.value(QStringLiteral("preview")).toObject().value(QStringLiteral("id")).toInt(), 2);
     }
 
     void sendIsRefusedWhenEmptyOrBusy()

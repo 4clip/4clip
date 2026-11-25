@@ -989,8 +989,14 @@ qt_add_qml_module(airoui
         src/assistant/AssistantAction.h
         src/assistant/AssistantCalls.cpp
         src/assistant/AssistantCalls.h
+        src/assistant/AssistantKey.cpp
+        src/assistant/AssistantKey.h
         src/assistant/AssistantPrompt.cpp
         src/assistant/AssistantPrompt.h
+        src/assistant/ClaudeAiClient.cpp
+        src/assistant/ClaudeAiClient.h
+        src/assistant/ClaudeMessages.cpp
+        src/assistant/ClaudeMessages.h
         src/api/ApiAudioFunctions.cpp
         src/api/ApiAudioFunctions.h
         src/api/ApiAudioState.cpp

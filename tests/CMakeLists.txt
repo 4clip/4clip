@@ -196,6 +196,7 @@ airo_add_test(tst_apiannouncement)
 airo_add_test(tst_apiplugins)
 airo_add_test(tst_assistantcatalog)
 airo_add_test(tst_assistantcontroller)
+airo_add_test(tst_claudeclient)
 airo_add_test(tst_apiitemsteps)
 airo_add_test(tst_apiidentity)
 

@@ -2566,6 +2566,64 @@
     </message>
 </context>
 <context>
+    <name>ClaudeMessages</name>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="74"/>
+        <source>a resposta veio num formato inesperado</source>
+        <translation>the answer came in an unexpected format</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="80"/>
+        <source>a resposta demorou demais</source>
+        <translation>the answer took too long</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="80"/>
+        <source>sem conexão com a internet</source>
+        <translation>no internet connection</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="85"/>
+        <source>falta a chave de API da Anthropic (Configurações › Assistente)</source>
+        <translation>the Anthropic API key is missing (Settings › Assistant)</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="129"/>
+        <source>a resposta ficou longa demais</source>
+        <translation>the answer was too long</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="150"/>
+        <source>a chave de API não foi aceita</source>
+        <translation>the API key was not accepted</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="151"/>
+        <source>o limite de uso foi atingido; tente de novo em instantes</source>
+        <translation>the usage limit was reached; try again in a moment</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="152"/>
+        <source>o serviço de IA está sobrecarregado; tente de novo em instantes</source>
+        <translation>the AI service is overloaded; try again in a moment</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="153"/>
+        <source>a API recusou o pedido: %1</source>
+        <translation>the API rejected the request: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="157"/>
+        <source>o serviço de IA está com problemas (erro %1)</source>
+        <translation>the AI service is having problems (error %1)</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="158"/>
+        <source>erro %1 da API</source>
+        <translation>API error %1</translation>
+    </message>
+</context>
+<context>
     <name>ClockPanel</name>
     <message>
         <location filename="../plugins/placar/qml/ClockPanel.qml" line="28"/>

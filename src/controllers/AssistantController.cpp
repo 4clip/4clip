@@ -35,7 +35,7 @@ bool AssistantController::send(const QString &text)
     if (trimmed.isEmpty() || m_busy || waitingOperator())
         return false;
     m_messages->append(AssistantMessage::of(Kind::User, trimmed));
-    m_turns.append(AiTurn::user(trimmed));
+    m_turns.append(AiTurn::user(trimmed, context()));
     m_rounds = 0;
     request();
     return true;
@@ -105,7 +105,7 @@ void AssistantController::onReply(const AiReply &reply)
 
 void AssistantController::acceptReply(const AiReply &reply)
 {
-    const AiTurn turn = AiTurn::assistant(reply.text.trimmed(), reply.calls);
+    const AiTurn turn = AiTurn::assistant(reply.text.trimmed(), reply.calls, reply.raw);
     m_turns.append(turn);
     if (!turn.text.isEmpty())
         m_messages->append(AssistantMessage::of(Kind::Assistant, turn.text));
@@ -123,7 +123,7 @@ void AssistantController::continueAfterCalls()
     updateWaiting();
     if (!m_calls.finished())
         return;
-    m_turns.append(AiTurn::toolResults(m_calls.takeResults()));
+    m_turns.append(AiTurn::toolResults(m_calls.takeResults(), context()));
     request();
 }
 
@@ -138,7 +138,12 @@ void AssistantController::stopWith(const QString &notice)
 
 AiRequest AssistantController::buildRequest() const
 {
-    return {AssistantPrompt::system(), m_turns, m_calls.tools(), AssistantPrompt::context(m_deps.state->state())};
+    return {AssistantPrompt::system(), m_turns, m_calls.tools()};
+}
+
+QJsonObject AssistantController::context() const
+{
+    return AssistantPrompt::context(m_deps.state->state());
 }
 
 void AssistantController::setBusy(bool busy)

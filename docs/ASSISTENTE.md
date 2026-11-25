@@ -1,8 +1,8 @@
 # Assistente de IA (proposta)
 
-Status: **em desenvolvimento.** Feito: cadastro de ações e controlador com cliente de IA falso
-(etapas 1 e 2, com testes). Falta: cliente real, montagem do preset, chave e serviço, interface e
-voz. Este documento registra o que foi decidido com o dono do projeto e como a funcionalidade é
+Status: **em desenvolvimento.** Feito, com testes: cadastro de ações, controlador, cliente da API
+da Claude e a chave própria no cofre (etapas 1 e 2 e parte da 4). Falta: ligar no app com a tela
+da chave e o painel, montagem do preset, serviço do Airo e voz. Este documento registra o que foi decidido com o dono do projeto e como a funcionalidade é
 construída.
 
 Protótipo clicável: [design/prototipos/assistente.html](../design/prototipos/assistente.html)
@@ -197,10 +197,17 @@ Valores de novembro de 2026 (preço por milhão de tokens, entrada / saída):
   frações de centavo no Haiku. A escolha sai de **medir os dois** no conjunto de frases de teste.
 - Latência de 1 a 5 segundos por pedido. Serve para "prepara o próximo", não para cortar no tempo
   da música: por isso o modo prévia.
-- Pontos da API a respeitar: não há SDK oficial para C++, então a chamada é por HTTP
-  (`QNetworkAccessManager`); ferramentas com `strict: true`; nos modelos atuais `tool_choice`
-  forçado (`any` / `tool`) é recusado, então usar `auto` e conferir no código; tratar
-  `stop_reason: "refusal"`; tempo-limite curto, e se estourar, "não respondeu" e nada roda.
+- Como o cliente fala com a API (`ClaudeMessages`): não há SDK oficial para C++, então a chamada
+  é por HTTP (`QNetworkAccessManager`, versão `2026-10-21`); ferramentas com `strict: true`;
+  sem `tool_choice` forçado (recusado no Opus 5.5); `stop_reason: "refusal"` vira aviso; tempo
+  limite de 45 s, e se estourar, "não respondeu" e nada roda.
+- Histórico só por acréscimo: o Opus 5.5 guarda o raciocínio preso à conversa que o gerou, e
+  recusa um histórico editado. Por isso o estado do Airo vai num bloco do turno em que foi lido
+  (nunca reescrito), a resposta volta exatamente como chegou, e o pedido manda
+  `block_binding: drop_block` para o caso de as ferramentas mudarem no meio (plugin ligado):
+  a API descarta o raciocínio antigo em vez de falhar.
+- `fallbacks: "default"`: se o modelo recusar por engano, a API tenta outro na mesma chamada.
+- Esforço `medium` (o padrão do modelo). Medir `low` no conjunto de frases: responde mais rápido.
 
 ## Camadas e classes
 
@@ -211,6 +218,8 @@ Segue o [ARCHITECTURE.md](ARCHITECTURE.md): regra no controlador, QML só mostra
 | `src/assistant` | `ActionCatalog`, `AssistantAction` (feito) | formato dos parâmetros e nível de risco de cada ação, apontando para a função da API |
 | `src/core` | `PresetPlan`, `PresetPlanBuilder` | plano do preset e montagem do `Project`, sem Qt de interface |
 | `src/assistant` | `AiClient` (interface, feito) | manda a conversa, recebe texto e chamadas de ferramenta |
+| `src/assistant` | `ClaudeAiClient`, `ClaudeMessages` (feito) | API Messages por HTTPS: formato do pedido, resposta, erros, tempo limite |
+| `src/assistant` | `AssistantKey` (feito) | a chave própria no cofre do sistema |
 | | `ClaudeAiClient` | implementação real por HTTP, serviço do Airo ou chave própria |
 | `src/assistant` | `AssistantCalls` (feito) | ferramentas de uma resposta: roda direto ou para no cartão, pelo nível de risco |
 | `src/controllers` | `AssistantController` (feito) | conversa e idas e voltas com a IA; executa por `ApiFunctions` via `AssistantCalls` |

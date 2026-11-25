@@ -44,11 +44,11 @@ public:
             m_last(reply);
     }
 
-    static AiReply text(const QString &text) { return {AiReply::Status::Ok, text, {}, {}}; }
+    static AiReply text(const QString &text) { return AiReply::answer(text, {}); }
 
     static AiReply calls(const QList<AiToolCall> &calls, const QString &text = {})
     {
-        return {AiReply::Status::Ok, text, calls, {}};
+        return AiReply::answer(text, calls);
     }
 
     static AiToolCall call(const QString &name, const QJsonObject &input = {}, const QString &id = QStringLiteral("c1"))

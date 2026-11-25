@@ -74,6 +74,8 @@ private:
     // Para o pedido com um aviso e volta a conversa ao último ponto estável.
     void stopWith(const QString &notice);
     AiRequest buildRequest() const;
+    // O estado do Airo agora, como vai para a IA.
+    QJsonObject context() const;
     void setBusy(bool busy);
     void updateWaiting();
 
