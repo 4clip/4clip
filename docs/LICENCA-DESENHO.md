@@ -1,6 +1,6 @@
 # Assinatura do Airo: desenho (rascunho para decisão)
 
-Status: **decidido em 25/11/2026**, implementação ainda não começou. As seções abaixo mostram a
+Status: **decidido em 25/11/2026** e implementado: servidor em `airo-app/airo-web`, app em `src/licensing/` (ver ARCHITECTURE.md, "Assinatura"). As seções abaixo mostram a
 proposta original; onde a decisão mudou algo, vale esta lista.
 
 ## Decisões do dono

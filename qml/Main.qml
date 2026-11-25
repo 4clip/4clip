@@ -42,12 +42,9 @@ ApplicationWindow {
                 onAboutRequested: aboutDialog.open()
             }
 
-            ErrorBanner {
+            StatusBanners {
                 Layout.fillWidth: true
-            }
-
-            NoticeBanner {
-                Layout.fillWidth: true
+                onLicenseDetailsRequested: settings.openAt("assinatura")
             }
 
             // Monitores + mixer em cima, grade de inputs embaixo. As divisões se arrastam; dois
@@ -245,6 +242,8 @@ ApplicationWindow {
         onPresetsRequested: presetsHome.open()
     }
 
+    // Assinatura vencida ou sem conta, só na abertura: cobre tudo até a licença chegar.
+    LicenseGateScreen {}
     // Boas-vindas e tour do primeiro evento: véu e cartão por cima da tela.
     OnboardingLayer {
         id: onboarding

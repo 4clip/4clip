@@ -43,6 +43,11 @@ set(AIRO_QT_NOTICE_MODULES
 # ser que as variáveis de ambiente de mesmo nome existam ao rodar.
 set(AIRO_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
 set(AIRO_GOOGLE_CLIENT_SECRET "" CACHE STRING "Client secret do app desktop do Google (opcional)")
+# Assinatura (docs/LICENCA-DESENHO.md). Sem chave pública o Airo não confere licença nenhuma:
+# builds de desenvolvimento e de quem compila o código. O build oficial passa a chave do servidor
+# ("id=base64;próximo-id=base64") e o endereço do airo-web.
+set(AIRO_LICENSE_PUBLIC_KEYS "" CACHE STRING "Chaves públicas Ed25519 das licenças: id=base64;id2=base64")
+set(AIRO_LICENSE_SERVER_URL "" CACHE STRING "Endereço do airo-web (conta, assinatura e licenças)")
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
 include(cmake/AiroCompilerOptions.cmake)
@@ -243,6 +248,14 @@ qt_add_qml_module(airoui
         qml/AssistantRail.qml
         qml/AssistantSettingsPage.qml
         qml/AssistantWindow.qml
+        qml/LicenseBanner.qml
+        qml/LicenseGateActions.qml
+        qml/LicenseGateFooter.qml
+        qml/LicenseGateScreen.qml
+        qml/LicenseLoginCode.qml
+        qml/LicenseSettingsPage.qml
+        qml/LicenseTexts.qml
+        qml/StatusBanners.qml
         qml/ApiCard.qml
         qml/ApiAddressField.qml
         qml/ApiWebSocketCard.qml
@@ -679,6 +692,26 @@ qt_add_qml_module(airoui
         src/models/WebhookDeliveryModel.h
         src/models/WebhookModel.cpp
         src/models/WebhookModel.h
+        src/licensing/AccountLogin.cpp
+        src/licensing/AccountLogin.h
+        src/licensing/FileLicenseStorage.cpp
+        src/licensing/FileLicenseStorage.h
+        src/licensing/HttpLicenseServer.cpp
+        src/licensing/HttpLicenseServer.h
+        src/licensing/LicenseClock.cpp
+        src/licensing/LicenseClock.h
+        src/licensing/LicenseController.cpp
+        src/licensing/LicenseController.h
+        src/licensing/LicenseDocument.cpp
+        src/licensing/LicenseDocument.h
+        src/licensing/LicenseGate.cpp
+        src/licensing/LicenseGate.h
+        src/licensing/LicenseKeys.cpp
+        src/licensing/LicenseKeys.h
+        src/licensing/LicenseServer.h
+        src/licensing/LicenseStorage.h
+        src/licensing/MachineIdentity.cpp
+        src/licensing/MachineIdentity.h
         src/cloud/AccessTokenSource.h
         src/cloud/BandwidthLimiter.cpp
         src/cloud/BandwidthLimiter.h
@@ -997,6 +1030,7 @@ qt_add_qml_module(airoui
         src/app/AppControllerPlugins.cpp
         src/app/AppControllerApi.cpp
         src/app/AppControllerAssistant.cpp
+        src/app/AppControllerLicense.cpp
         src/app/AppControllerAudio.cpp
         src/app/AppControllerComputer.cpp
         src/app/AppControllerOnboarding.cpp
@@ -1189,6 +1223,7 @@ target_include_directories(airoui PUBLIC
     src/assistant
     src/webhooks
     src/cloud
+    src/licensing
     src/update
     src/plugins/api
     src/plugins/host
@@ -1270,6 +1305,16 @@ if(AIRO_GOOGLE_CLIENT_SECRET)
     list(APPEND airo_google_definitions "AIRO_GOOGLE_CLIENT_SECRET=\"${AIRO_GOOGLE_CLIENT_SECRET}\"")
 endif()
 set_source_files_properties(src/cloud/GoogleApp.cpp PROPERTIES COMPILE_DEFINITIONS "${airo_google_definitions}")
+
+# Só esses dois arquivos recebem a chave e o endereço do servidor de licenças.
+if(AIRO_LICENSE_PUBLIC_KEYS)
+    set_source_files_properties(src/licensing/LicenseKeys.cpp PROPERTIES
+        COMPILE_DEFINITIONS "AIRO_LICENSE_PUBLIC_KEYS=\"${AIRO_LICENSE_PUBLIC_KEYS}\"")
+endif()
+if(AIRO_LICENSE_SERVER_URL)
+    set_source_files_properties(src/licensing/HttpLicenseServer.cpp PROPERTIES
+        COMPILE_DEFINITIONS "AIRO_LICENSE_SERVER_URL=\"${AIRO_LICENSE_SERVER_URL}\"")
+endif()
 
 # ---------------------------------------------------------------------------
 # Plugins. airo_plugin_api: só os cabeçalhos do contrato (src/plugins/api) e o InputId.

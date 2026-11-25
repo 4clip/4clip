@@ -28,6 +28,7 @@
 "ApiWebsocket.dc.html":{"x":2560,"y":4940,"w":1280,"h":820,"title":"Configurações · API e WebSocket","is_interactive":true},
 "Shortcuts.dc.html":{"x":3920,"y":4940,"w":1280,"h":820,"title":"Configurações · Atalhos e controladores","is_interactive":true},
 "PresetsHome.dc.html":{"x":5280,"y":4940,"w":1280,"h":820,"title":"Presets · abrir ao iniciar","is_interactive":true},
+"License.dc.html":{"x":6640,"y":4940,"w":1280,"h":820,"title":"Assinatura · bloqueio e configurações","is_interactive":true},
 "PresetSave.dc.html":{"x":6640,"y":4940,"w":720,"h":620,"title":"Salvar preset","is_interactive":true},
 "TabsManage.dc.html":{"x":7440,"y":4940,"w":720,"h":620,"title":"Abas de inputs","is_interactive":true},
 "Updates.dc.html":{"x":8240,"y":4940,"w":1280,"h":820,"title":"Atualizações do Airo","is_interactive":true},
