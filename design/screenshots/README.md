@@ -20,3 +20,6 @@ Como foram feitas:
   libobs e posto no lugar dela.
 - Igreja, pregador e logo são fictícios ("Comunidade da Graça", "Pr. Antônio Lima"). O texto bíblico
   é da Almeida Corrigida Fiel, baixada pelo próprio plugin.
+
+O nome na barra superior foi trocado de "Airo" para "4clip" direto na imagem (mesma fonte e cor),
+quando o app mudou de nome; o resto da captura é da 0.1.x.
