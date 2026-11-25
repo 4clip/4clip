@@ -35,6 +35,187 @@
     </message>
 </context>
 <context>
+    <name>ActionCatalog</name>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="126"/>
+        <source>Parâmetro desconhecido em %1: %2</source>
+        <translation>Unknown parameter in %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="131"/>
+        <source>Valor inválido para %1 em %2.</source>
+        <translation>Invalid value for %1 in %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="138"/>
+        <source>Falta o parâmetro %1 em %2.</source>
+        <translation>Missing parameter %1 in %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="158"/>
+        <source>Preview</source>
+        <translation>Preview</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="161"/>
+        <source>Corte</source>
+        <translation>Cut</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="164"/>
+        <source>Fade</source>
+        <translation>Fade</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="167"/>
+        <source>Transição padrão</source>
+        <translation>Default transition</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="169"/>
+        <source>Transição</source>
+        <translation>Transition</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="172"/>
+        <source>Direto no ar</source>
+        <translation>Straight to air</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="175"/>
+        <source>Fade to Black</source>
+        <translation>Fade to Black</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="185"/>
+        <source>Overlay %1</source>
+        <translation>Overlay %1</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="190"/>
+        <source>Tirar overlay %1</source>
+        <translation>Remove overlay %1</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="193"/>
+        <source>Tirar todos os overlays</source>
+        <translation>Remove all overlays</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="201"/>
+        <source>Começar a gravação</source>
+        <translation>Start recording</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="203"/>
+        <source>Começar a transmissão</source>
+        <translation>Start streaming</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="205"/>
+        <source>Parar a gravação</source>
+        <translation>Stop recording</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="207"/>
+        <source>Parar a transmissão</source>
+        <translation>Stop streaming</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="215"/>
+        <source>Próximo item</source>
+        <translation>Next item</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="219"/>
+        <source>Item anterior</source>
+        <translation>Previous item</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="238"/>
+        <source>Procurar hino</source>
+        <translation>Search hymn</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="241"/>
+        <source>Hino na fila</source>
+        <translation>Hymn to queue</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="243"/>
+        <source>Abrir hino</source>
+        <translation>Open hymn</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="247"/>
+        <source>Próxima tela do hino</source>
+        <translation>Next hymn screen</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="249"/>
+        <source>Tela anterior do hino</source>
+        <translation>Previous hymn screen</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="251"/>
+        <source>Começo do hino</source>
+        <translation>Start of hymn</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="253"/>
+        <source>Estrofe</source>
+        <translation>Stanza</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="255"/>
+        <source>Mostrar a letra</source>
+        <translation>Show lyrics</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="257"/>
+        <source>Ocultar a letra</source>
+        <translation>Hide lyrics</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="270"/>
+        <source>Passagem na fila</source>
+        <translation>Passage to queue</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="273"/>
+        <source>Abrir passagem</source>
+        <translation>Open passage</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="278"/>
+        <source>Próximo versículo</source>
+        <translation>Next verse</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="280"/>
+        <source>Versículo anterior</source>
+        <translation>Previous verse</translation>
+    </message>
+</context>
+<context>
+    <name>ActionSummary</name>
+    <message>
+        <location filename="../src/assistant/ActionSummary.cpp" line="32"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionSummary.cpp" line="34"/>
+        <source>hino %1</source>
+        <translation>hymn %1</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionSummary.cpp" line="36"/>
+        <source>refrão</source>
+        <translation>chorus</translation>
+    </message>
+</context>
+<context>
     <name>AddInputCommonFields</name>
     <message>
         <location filename="../qml/AddInputCommonFields.qml" line="17"/>
@@ -931,6 +1112,243 @@
         <location filename="../qml/ApiWebSocketCard.qml" line="41"/>
         <source>Porta do servidor WebSocket</source>
         <translation>WebSocket server port</translation>
+    </message>
+</context>
+<context>
+    <name>AssistantCalls</name>
+    <message>
+        <location filename="../src/assistant/AssistantCalls.cpp" line="185"/>
+        <source>O assistente não tem permissão para: %1.</source>
+        <translation>The assistant has no permission for: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/AssistantCalls.cpp" line="188"/>
+        <source>Input não encontrado: %1</source>
+        <translation>Input not found: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AssistantMessageView</name>
+    <message>
+        <location filename="../qml/AssistantMessageView.qml" line="161"/>
+        <source>PARAR</source>
+        <translation>STOP</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantMessageView.qml" line="161"/>
+        <source>VAI AO AR</source>
+        <translation>GOES ON AIR</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantMessageView.qml" line="189"/>
+        <source>Parar</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantMessageView.qml" line="189"/>
+        <source>Executar</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantMessageView.qml" line="197"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantMessageView.qml" line="207"/>
+        <source>Executado</source>
+        <translation>Done</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantMessageView.qml" line="208"/>
+        <source>Não deu certo: %1</source>
+        <translation>It didn&apos;t work: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantMessageView.qml" line="209"/>
+        <source>Cancelado</source>
+        <translation>Cancelled</translation>
+    </message>
+</context>
+<context>
+    <name>AssistantRail</name>
+    <message>
+        <location filename="../qml/AssistantRail.qml" line="34"/>
+        <source>Fechar o assistente</source>
+        <translation>Close the assistant</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantRail.qml" line="34"/>
+        <source>Abrir o assistente</source>
+        <translation>Open the assistant</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantRail.qml" line="37"/>
+        <source>Assistente</source>
+        <translation>Assistant</translation>
+    </message>
+</context>
+<context>
+    <name>AssistantSettingsPage</name>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="23"/>
+        <source>Assistente</source>
+        <translation>Assistant</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="24"/>
+        <source>Peça em texto o que fazer no Airo: preparar uma câmera, abrir um hino, começar a gravar. O assistente prepara no preview e pede confirmação antes de qualquer coisa ir ao ar.</source>
+        <translation>Type what you want Airo to do: set up a camera, open a hymn, start recording. The assistant prepares in preview and asks for confirmation before anything goes on air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="29"/>
+        <source>Mostrar o assistente (beta)</source>
+        <translation>Show the assistant (beta)</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="30"/>
+        <source>O botão do assistente aparece na lateral direita da tela principal.</source>
+        <translation>The assistant button appears on the right side of the main screen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="37"/>
+        <location filename="../qml/AssistantSettingsPage.qml" line="54"/>
+        <source>Chave de API da Anthropic</source>
+        <translation>Anthropic API key</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="38"/>
+        <source>O assistente usa o Claude, da Anthropic. Crie uma chave no console da Anthropic; o uso é cobrado na sua conta de lá. A chave fica no cofre do sistema deste computador, nunca no preset.</source>
+        <translation>The assistant uses Claude, by Anthropic. Create a key in the Anthropic console; usage is billed to your account there. The key is kept in this computer&apos;s system keychain, never in the preset.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="39"/>
+        <source>O cofre do sistema não guardou a chave. Tente de novo.</source>
+        <translation>The system keychain did not save the key. Try again.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="40"/>
+        <source>Chave guardada neste computador: %1. Cole outra para trocar.</source>
+        <translation>Key saved on this computer: %1. Paste another to replace it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="41"/>
+        <source>Nenhuma chave guardada.</source>
+        <translation>No key saved.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="53"/>
+        <source>Cole a chave aqui (sk-ant-…)</source>
+        <translation>Paste the key here (sk-ant-…)</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="67"/>
+        <source>Ocultar</source>
+        <translation>Hide</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="67"/>
+        <source>Mostrar</source>
+        <translation>Show</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="72"/>
+        <source>Apagar</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="78"/>
+        <source>Criar chave ↗</source>
+        <translation>Create key ↗</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="99"/>
+        <source>O que vai para a nuvem</source>
+        <translation>What goes to the cloud</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="107"/>
+        <source>O pedido que você escreve e o estado do Airo: nomes dos inputs, o que está no preview e no ar, gravação e transmissão. Vídeo, áudio, chaves de transmissão e endereços de páginas não saem do computador.</source>
+        <translation>The request you type and Airo&apos;s state: input names, what is in preview and on air, recording and streaming. Video, audio, stream keys and page addresses never leave the computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantSettingsPage.qml" line="116"/>
+        <source>Sem internet o assistente não funciona; o resto do Airo continua igual.</source>
+        <translation>Without internet the assistant doesn&apos;t work; the rest of Airo keeps working.</translation>
+    </message>
+</context>
+<context>
+    <name>AssistantWindow</name>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="29"/>
+        <location filename="../qml/AssistantWindow.qml" line="86"/>
+        <source>Assistente</source>
+        <translation>Assistant</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="100"/>
+        <source>BETA</source>
+        <translation>BETA</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="111"/>
+        <source>Limpar</source>
+        <translation>Clear</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="121"/>
+        <source>Fechar o assistente</source>
+        <translation>Close the assistant</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="151"/>
+        <source>Peça o que quer fazer no Airo: preparar uma câmera, abrir um hino, começar a gravar. Eu preparo no preview e peço confirmação antes de qualquer coisa ir ao ar.</source>
+        <translation>Ask for what you want Airo to do: set up a camera, open a hymn, start recording. I prepare in preview and ask for confirmation before anything goes on air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="163"/>
+        <source>Pensando…</source>
+        <translation>Thinking…</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="189"/>
+        <source>Para usar o assistente, coloque a chave de API da Anthropic nas configurações.</source>
+        <translation>To use the assistant, add your Anthropic API key in Settings.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="198"/>
+        <source>Configurar</source>
+        <translation>Set up</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="220"/>
+        <source>Responda o cartão acima</source>
+        <translation>Answer the card above</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="221"/>
+        <source>Abre o hino 15 da Harpa Cristã</source>
+        <translation>Open hymn 15 from Harpa Cristã</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="222"/>
+        <source>Pedido ao assistente</source>
+        <translation>Request to the assistant</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="232"/>
+        <source>Segure para falar</source>
+        <translation>Hold to talk</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="244"/>
+        <source>Enviar</source>
+        <translation>Send</translation>
+    </message>
+    <message>
+        <location filename="../qml/AssistantWindow.qml" line="255"/>
+        <source>Vão para a Anthropic o pedido e o estado do Airo (nomes dos inputs, o que está no ar). Vídeo, áudio e chaves de transmissão não saem do computador.</source>
+        <translation>Your request and Airo&apos;s state (input names, what is on air) go to Anthropic. Video, audio and stream keys never leave the computer.</translation>
     </message>
 </context>
 <context>
@@ -2379,6 +2797,64 @@
         <location filename="../qml/ChromaKeyPicker.qml" line="107"/>
         <source>Cancelar</source>
         <translation>Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>ClaudeMessages</name>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="74"/>
+        <source>a resposta veio num formato inesperado</source>
+        <translation>the answer came in an unexpected format</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="80"/>
+        <source>a resposta demorou demais</source>
+        <translation>the answer took too long</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="80"/>
+        <source>sem conexão com a internet</source>
+        <translation>no internet connection</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="85"/>
+        <source>falta a chave de API da Anthropic (Configurações › Assistente)</source>
+        <translation>the Anthropic API key is missing (Settings › Assistant)</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="129"/>
+        <source>a resposta ficou longa demais</source>
+        <translation>the answer was too long</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="150"/>
+        <source>a chave de API não foi aceita</source>
+        <translation>the API key was not accepted</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="151"/>
+        <source>o limite de uso foi atingido; tente de novo em instantes</source>
+        <translation>the usage limit was reached; try again in a moment</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="152"/>
+        <source>o serviço de IA está sobrecarregado; tente de novo em instantes</source>
+        <translation>the AI service is overloaded; try again in a moment</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="153"/>
+        <source>a API recusou o pedido: %1</source>
+        <translation>the API rejected the request: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="157"/>
+        <source>o serviço de IA está com problemas (erro %1)</source>
+        <translation>the AI service is having problems (error %1)</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ClaudeMessages.cpp" line="158"/>
+        <source>erro %1 da API</source>
+        <translation>API error %1</translation>
     </message>
 </context>
 <context>
@@ -5038,22 +5514,22 @@
         <translation>Airo — %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="171"/>
+        <location filename="../qml/Main.qml" line="200"/>
         <source>Fechar o Airo?</source>
         <translation>Close Airo?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="172"/>
+        <location filename="../qml/Main.qml" line="201"/>
         <source>Há gravação, transmissão ou saída externa no ar. Fechar o Airo encerra tudo agora.</source>
         <translation>Recording, streaming or an external output is on air. Closing Airo ends everything now.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="173"/>
+        <location filename="../qml/Main.qml" line="202"/>
         <source>Continuar no ar</source>
         <translation>Stay on air</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="174"/>
+        <location filename="../qml/Main.qml" line="203"/>
         <source>Fechar o Airo</source>
         <translation>Close Airo</translation>
     </message>
@@ -10881,12 +11357,12 @@
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="170"/>
+        <location filename="../qml/SettingsDialog.qml" line="171"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation>Changes apply right away. Save the preset to keep them.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="176"/>
+        <location filename="../qml/SettingsDialog.qml" line="177"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
@@ -11104,26 +11580,31 @@
     </message>
     <message>
         <location filename="../qml/SettingsNav.qml" line="30"/>
+        <source>Assistente</source>
+        <translation>Assistant</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="31"/>
         <source>Organização</source>
         <translation>Organization</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsNav.qml" line="31"/>
+        <location filename="../qml/SettingsNav.qml" line="32"/>
         <source>Abas de inputs</source>
         <translation>Input tabs</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsNav.qml" line="32"/>
+        <location filename="../qml/SettingsNav.qml" line="33"/>
         <source>Presets</source>
         <translation>Presets</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsNav.qml" line="33"/>
+        <location filename="../qml/SettingsNav.qml" line="34"/>
         <source>Extensões</source>
         <translation>Extensions</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsNav.qml" line="34"/>
+        <location filename="../qml/SettingsNav.qml" line="35"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
@@ -15610,6 +16091,24 @@
         <location filename="../src/app/AppControllerPlugins.cpp" line="66"/>
         <source>%1 instalado.</source>
         <translation>%1 installed.</translation>
+    </message>
+</context>
+<context>
+    <name>airo::AssistantController</name>
+    <message>
+        <location filename="../src/controllers/AssistantController.cpp" line="77"/>
+        <source>O assistente parou: o pedido precisou de etapas demais. Tente pedir por partes.</source>
+        <translation>The assistant stopped: the request took too many steps. Try asking in parts.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AssistantController.cpp" line="95"/>
+        <source>O assistente não respondeu: %1</source>
+        <translation>The assistant did not respond: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AssistantController.cpp" line="98"/>
+        <source>O assistente não pode ajudar com esse pedido.</source>
+        <translation>The assistant can&apos;t help with that request.</translation>
     </message>
 </context>
 <context>

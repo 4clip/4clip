@@ -26,7 +26,8 @@ Rectangle {
         { title: qsTr("Controle"), items: [
             { key: "atalhos", label: qsTr("Atalhos e controladores"), available: true },
             { key: "webhooks", label: qsTr("Webhooks"), available: true },
-            { key: "api", label: qsTr("API e WebSocket"), available: true } ] },
+            { key: "api", label: qsTr("API e WebSocket"), available: true },
+            { key: "assistente", label: qsTr("Assistente"), available: true } ] },
         { title: qsTr("Organização"), items: [
             { key: "abas", label: qsTr("Abas de inputs"), available: true },
             { key: "presets", label: qsTr("Presets"), available: true } ] },

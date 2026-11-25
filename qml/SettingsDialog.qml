@@ -153,7 +153,8 @@ Popup {
                                    : dialog.page === "plugins" ? pluginsPage
                                    : dialog.page === "webhooks" ? webhooksPage
                                    : dialog.page === "sobre" ? aboutPage
-                                   : dialog.page === "api" ? apiPage : generalPage
+                                   : dialog.page === "api" ? apiPage
+                                   : dialog.page === "assistente" ? assistantPage : generalPage
                 }
             }
         }
@@ -190,6 +191,7 @@ Popup {
     Component { id: outputsPage; OutputsPage {} }
     Component { id: pluginsPage; PluginsPage {} }
     Component { id: apiPage; ApiSettingsPage {} }
+    Component { id: assistantPage; AssistantSettingsPage {} }
     Component { id: webhooksPage; WebhooksPage {} }
     Component { id: transitionsPage; TransitionsPage {} }
     Component { id: aboutPage; SettingsAboutPage {} }
