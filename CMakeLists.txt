@@ -83,7 +83,10 @@ qt_add_qml_module(airoui
         qml/SettingsAboutPage.qml
         qml/TopBar.qml
         qml/BrandMark.qml
-        qml/AboutDialog.qml
+        qml/AboutWindow.qml
+        qml/AppMenuBar.qml
+        qml/MacMenuBar.qml
+        qml/SystemMenu.qml
         qml/VideoView.qml
         qml/ProgramComposite.qml
         qml/MonitorPanel.qml
@@ -969,6 +972,8 @@ qt_add_qml_module(airoui
         src/plugins/ui/StorePackageCheck.h
         src/plugins/ui/TrustedPluginKeys.cpp
         src/plugins/ui/TrustedPluginKeys.h
+        src/controllers/AppMenuController.cpp
+        src/controllers/AppMenuController.h
         src/controllers/AppPreferencesController.cpp
         src/controllers/AssistantController.cpp
         src/controllers/AssistantController.h
@@ -1049,6 +1054,8 @@ qt_add_qml_module(airoui
         src/app/ShortcutKeyFilter.h
         src/app/ThirdPartyNotices.cpp
         src/app/ThirdPartyNotices.h
+                src/app/AppMenuTranslator.cpp
+        src/app/AppMenuTranslator.h
         src/app/LanguageController.cpp
         src/app/LanguageController.h
         src/app/PluginEventBridge.cpp
@@ -1554,6 +1561,15 @@ if(AIRO_WITH_LIBOBS)
     airo_bundle_libobs(airo)
 endif()
 target_compile_definitions(airo PRIVATE AIRO_VERSION="${PROJECT_VERSION}")
+# Build mostrado no "Sobre o Airo": commit curto lido ao configurar (vazio fora do git). Só o
+# AppMenuController recebe a definição, para um commit novo não recompilar a biblioteca toda.
+if(NOT DEFINED AIRO_BUILD_ID)
+    execute_process(COMMAND git rev-parse --short=7 HEAD
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+        OUTPUT_VARIABLE AIRO_BUILD_ID OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+endif()
+set_property(SOURCE src/controllers/AppMenuController.cpp TARGET_DIRECTORY airoui
+    APPEND PROPERTY COMPILE_DEFINITIONS AIRO_BUILD_ID="${AIRO_BUILD_ID}")
 airo_set_compiler_options(airo)
 
 set_target_properties(airo PROPERTIES

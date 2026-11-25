@@ -2383,6 +2383,31 @@ pacote e como a libobs desenha nas janelas do Qt.
 - **Ainda não no Windows:** fonte de navegador, lista de resoluções da câmera e os testes com a
   libobs de verdade (`tst_obs*`).
 
+## Menu do sistema e Sobre o Airo
+
+Mockup: `design/mockup/About.dc.html`. `AppMenuController` (`src/controllers`, singleton QML
+`AppMenu`) tem o que o Sobre mostra (versão, build, site, avisos de terceiros) e as ações do menu;
+o QML só pede e abre. Ajustes e Atalhos não abrem com outro diálogo aberto (`dialogOpen`, ligado ao
+`ModalState`); Sobre e Sair valem sempre, e Sair fecha a janela principal, que pergunta antes se
+algo está no ar. O build é o commit curto lido ao configurar (`AIRO_BUILD_ID`, só no
+`AppMenuController.cpp`; `-DAIRO_BUILD_ID=...` troca). Teste: `tst_appmenucontroller`.
+
+- **macOS** (`qml/MacMenuBar.qml`): `Qt.labs.platform`, o único menu QML com papel por item.
+  `AboutRole`, `PreferencesRole` (⌘,) e `QuitRole` (⌘Q) põem os itens no menu "Airo" que o sistema
+  monta, com Serviços, Ocultar Airo, Ocultar Outros e Mostrar Tudo (do próprio macOS, traduzidos
+  pelo `qtbase_*.qm`). O resto fica em Ajuda. O `MenuBar` do QtQuick.Controls também vira barra
+  nativa no macOS, mas sem papel: ele adivinha pelo texto em inglês, e "Sobre o Airo" ficaria em
+  Ajuda. Por isso o `menuBar` da janela fica vazio no macOS. Com `PreferencesRole` o Qt ignora o
+  texto do item e pede "Preferences..." à tradução (contextos `QMenuBar` e `MAC_APPLICATION_MENU`);
+  `AppMenuTranslator`, instalado pelo `LanguageController` à frente dos outros, responde "Ajustes…"
+  no idioma da vez (teste em `tst_languagecontroller`).
+- **Windows e Linux** (`qml/AppMenuBar.qml`): `MenuBar` do QtQuick.Controls no `menuBar` da
+  janela, desenhado com o `Theme`: Arquivo (Configurações… Ctrl+,, Sair Ctrl+Q) e Ajuda (Atalhos,
+  Site, Licenças, Sobre o Airo). O `Qt.labs.platform` não tem barra nativa no Windows.
+- **Sobre o Airo** (`qml/AboutWindow.qml`): janela própria, não modal, transitória da principal.
+  Abre pelo menu, pelo nome do app na barra superior e por `--open=about` (a captura sai em
+  `<arquivo>-2.png`). Abrir de novo só traz a janela à frente.
+
 ## Licença
 
 A libobs é GPL v2. Como o Airo vai linkar a libobs, o aplicativo desktop também será GPL v2. Apps separados que só conversam pela rede (app mobile, painéis) podem ter licença própria.
@@ -2431,8 +2456,9 @@ arquivo no pacote e as seções e textos esperados para as opções do build, li
 `third_party_notices_script` roda o script nos casos que o build não cobre (Qt sem o SBOM de um
 repositório, libobs sem navegador, FFmpeg sem configuração); `tst_thirdpartynotices`, a busca do
 arquivo pelo app. O nome do arquivo só existe no CMake (`AIRO_THIRD_PARTY_NOTICES_NAME`), que o
-passa ao código na compilação. No Sobre, "Licenças de terceiros" abre o arquivo no app padrão do
-sistema (singleton QML `ThirdPartyNotices`, `src/app`); sem o arquivo, o botão fica desligado.
+passa ao código na compilação. No Sobre e em Ajuda, "Licenças de terceiros" abre o arquivo no app
+padrão do sistema (`AppMenu`, que acha o arquivo pelo `ThirdPartyNotices` de `src/app`); sem o
+arquivo, o botão e o item de menu ficam desligados.
 
 Pendências antes de distribuir (marcadas no próprio arquivo):
 

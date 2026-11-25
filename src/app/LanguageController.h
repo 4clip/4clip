@@ -73,6 +73,7 @@ private:
     QString m_effective;
     std::unique_ptr<QTranslator> m_appTranslator;
     std::unique_ptr<QTranslator> m_qtTranslator;
+    std::unique_ptr<QTranslator> m_menuTranslator; // "Ajustes…" no menu do macOS
     QPointer<QQmlEngine> m_engine;
 };
 

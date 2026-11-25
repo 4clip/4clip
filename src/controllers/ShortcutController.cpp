@@ -255,6 +255,8 @@ QString ShortcutController::reservedBy(const QString &keys)
         return tr("Salvar preset");
     if (keys == QLatin1String("Ctrl+O"))
         return tr("Abrir presets");
+    if (keys == QLatin1String("Ctrl+,"))
+        return tr("Abrir configurações");
     if (keys == QLatin1String("Ctrl+Q") || keys == QLatin1String("Ctrl+H") || keys == QLatin1String("Ctrl+M")
         || keys == QLatin1String("Ctrl+W"))
         return tr("Atalho do sistema");

@@ -92,6 +92,22 @@ private slots:
                  QStringLiteral("Igual ao sistema: %1"));
     }
 
+    // No macOS o Qt pede "Preferences..." (QMenuBar, depois MAC_APPLICATION_MENU) para o item de Ajustes do menu
+    // "Airo"; o Airo responde com o seu texto, à frente da tradução do qtbase, em qualquer idioma.
+    void macPreferencesItemIsCalledAjustes()
+    {
+        auto store = settings();
+        LanguageController language(QStringLiteral(":/test-i18n"), store.get());
+        const auto preferences = [](const char *context) { return QCoreApplication::translate(context, "Preferences..."); };
+
+        QVERIFY(language.setLanguage(QStringLiteral("pt_BR")));
+        QCOMPARE(preferences("QMenuBar"), QStringLiteral("Ajustes…"));
+        QCOMPARE(preferences("MAC_APPLICATION_MENU"), QStringLiteral("Ajustes…"));
+        QVERIFY(language.setLanguage(QStringLiteral("en")));
+        QCOMPARE(preferences("QMenuBar"), QStringLiteral("Ajustes…")); // a tradução de teste não tem a frase
+        QCOMPARE(QCoreApplication::translate("MAC_APPLICATION_MENU", "Quit %1"), QStringLiteral("Quit %1"));
+    }
+
     void systemChoiceEmitsChange()
     {
         auto store = settings();

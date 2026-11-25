@@ -15,6 +15,13 @@ ApplicationWindow {
     color: Theme.window
     font.family: Theme.sans
 
+    // Menu do sistema: barra na janela no Windows e no Linux. No macOS fica vazio (a barra do
+    // sistema vem do SystemMenu), senão o MenuBar do QtQuick.Controls iria para a barra nativa.
+    menuBar: Loader {
+        active: Qt.platform.os !== "osx"
+        sourceComponent: AppMenuBar {}
+    }
+
     // Fechar a janela (ou Cmd+Q, que passa por aqui) com gravação, transmissão ou saída externa
     // no ar pergunta antes; a regra fica em App.preferences (Configurações › Geral).
     onClosing: close => {
@@ -39,7 +46,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 onPresetsRequested: presetsHome.open()
                 onSavePresetRequested: saveDialog.openForCurrent()
-                onAboutRequested: aboutDialog.open()
+                onAboutRequested: AppMenu.showAbout()
             }
 
             StatusBanners {
@@ -233,7 +240,7 @@ ApplicationWindow {
 
     PresetSaveDialog { id: saveDialog }
     PresetLinkConnections { appWindow: window; presetsScreen: presetsHome }
-    AboutDialog { id: aboutDialog }
+    SystemMenu { appWindow: window; settingsDialog: settings; shortcutsDialog: shortcutsSheet }
 
     PresetShortcuts { dialog: saveDialog; presetsScreen: presetsHome }
 
@@ -343,7 +350,7 @@ ApplicationWindow {
             else if (argument === "--open=shortcuts")
                 shortcutsSheet.open()
             else if (argument === "--open=about")
-                aboutDialog.open()
+                AppMenu.showAbout()
             else if (argument === "--open=assistant")
                 assistantWindow.visible = true // chat do assistente aberto (capturas)
             else if (argument.startsWith("--open=properties:"))
