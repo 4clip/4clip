@@ -62,3 +62,12 @@ set_target_properties(tst_mh_windowplacement PROPERTIES MACOSX_BUNDLE FALSE WIN3
 airo_set_compiler_options(tst_mh_windowplacement)
 add_test(NAME tst_mh_windowplacement COMMAND tst_mh_windowplacement)
 set_tests_properties(tst_mh_windowplacement PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# O modelo "Culto" do core cita o plugin e o tipo do Hinário em texto: confere as cópias (só o
+# teste liga o core; o código do core continua sem depender do plugin).
+qt_add_executable(tst_mh_template tst_mh_template.cpp)
+target_link_libraries(tst_mh_template PRIVATE meuhinario_plugin airoui Qt6::Test)
+set_target_properties(tst_mh_template PROPERTIES AUTOMOC ON MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+airo_set_compiler_options(tst_mh_template)
+add_test(NAME tst_mh_template COMMAND tst_mh_template)
+set_tests_properties(tst_mh_template PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

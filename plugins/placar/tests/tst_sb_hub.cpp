@@ -38,7 +38,7 @@ private slots:
     void inputWithoutStateGetsTheDefaultGame()
     {
         HubFixture f;
-        f.addInput(1); // modelo "Evento esportivo": estado vazio
+        f.addInput(1); // input sem estado
         QVERIFY(f.hub->hasMatch());
         QCOMPARE(f.hub->match().setup().sport, Sport::Football);
         QCOMPARE(f.hub->match().team(Side::Home).name, QStringLiteral("Casa"));

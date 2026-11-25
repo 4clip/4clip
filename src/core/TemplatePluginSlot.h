@@ -12,14 +12,14 @@
 namespace airo {
 
 // Um input do modelo de preset que um plugin pode ocupar no lugar do substituto feito pelo
-// core (o título "Placar" do modelo esportivo vira o input Placar do plugin). O core só guarda
+// core (a lower third "Letras" do Culto vira o input Hinário do Meu Hinário). O core só guarda
 // os ids do plugin e do tipo como texto, como os `pluginAction` dos atalhos: não depende do
 // plugin nem sabe se ele está instalado.
 struct TemplatePluginSlot
 {
     InputId placeholder = NoInput; // o input do modelo que sai (mantém id, nome, abas e posição)
-    QString plugin;                // id do manifesto, ex.: "io.airo.placar"
-    QString type;                  // tipo de input do plugin, ex.: "scoreboard"
+    QString plugin;                // id do manifesto, ex.: "br.com.meuhinario"
+    QString type;                  // tipo de input do plugin, ex.: "hymnal"
     QString detail;                // linha secundária do cartão, como a do "Adicionar input"
     QVariantMap state;             // vazio: o plugin usa os padrões dele
 };

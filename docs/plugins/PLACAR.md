@@ -1,7 +1,8 @@
 # Plugin Placar — desenho e estado
 
 Estado: implementado em 23/11/2026 na branch `lote-placar` (domínio, plugin no ar, aba, janela,
-retomada e o modelo "Evento esportivo"). Depende do [sistema de plugins](SISTEMA-DE-PLUGINS.md) e
+retomada). Em 24/11/2026 o modelo "Evento esportivo" saiu (o Airo passou a focar em igrejas); o
+plugin continua, para gincanas e campeonatos da igreja. Depende do [sistema de plugins](SISTEMA-DE-PLUGINS.md) e
 da biblioteca comum `plugins/common`. Referência visual: `design/mockup/AddScoreboard.dc.html`
 (Adicionar input › Placar), `ScoreboardTab.dc.html` (aba do painel) e `ScoreboardControl.dc.html`
 (janela Placar).
@@ -21,9 +22,9 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 | # | Decisão | Motivo |
 |---|---|---|
 | 1 | Plugin **compilado junto** (`plugins/placar`, id `io.airo.placar`), não pacote `.airoplugin` | O que ele usa ainda não atravessa a ponte dos instalados: `Action::remote`, `publishState`, prévia do rascunho e listas no controlador. Só liga em `airo_plugin_api` e `plugins/common`: pronto para virar pacote. |
-| 2 | **Ativo na primeira vez** (`PluginRegistry::FirstRun::Active`; os outros começam desligados) | Não usa rede, segredo nem conta; sem isso o modelo esportivo quase nunca teria o placar. O operador desliga em Configurações › Plugins, e a escolha guardada vence. |
+| 2 | **Desligado na primeira vez**, como os outros (até a 0.1.2 começava ativo por causa do modelo esportivo) | Sem o modelo, um placar ligado só poria "Placar" no "Adicionar input" de quem faz eventos da igreja. Quem já usava o Airo e nunca escolheu continua com ele ligado (`LegacyPluginDefaults`, chamado no `main.cpp` antes de `activateSaved()`); a escolha guardada vence. |
 | 3 | **Um jogo por preset**: todos os inputs Placar mostram o mesmo jogo (`match: "main"`) | Barra no overlay e tela cheia no intervalo sempre com os mesmos números. Duas quadras ao mesmo tempo fica para depois (o estado já tem `match`). |
-| 4 | Modelo "Evento esportivo" com **vaga de plugin** | O core não conhece o plugin: declara a vaga como texto e o App preenche se o plugin estiver ativo. Sem overlay ligado; presets antigos não são migrados. |
+| 4 | **Sem modelo de preset** (o "Evento esportivo" saiu em 24/11/2026) | O mecanismo de vagas de plugin que ele estreou (`TemplatePluginSlot`) passou ao modelo Culto, com o Meu Hinário e a Bíblia. Presets criados pelo modelo antigo são projetos comuns e abrem como antes. |
 | 5 | Relógio **sempre volta pausado** ao abrir | Nunca corre sozinho; o operador escolhe continuar ou somar o tempo parado. |
 | 6 | Setas → / ← **não mexem** no placar | Um → por engano não pode trocar o período no meio do jogo; período só por botão, atalho próprio ou API. |
 | 7 | **Zerar por atalho sem confirmação** | Atalho não tem diálogo; o Desfazer (20 passos) volta tudo. Na aba e na janela, "Zerar jogo…" confirma. |
@@ -133,19 +134,12 @@ relógio corria (gravação com menos de 3 h), "Continuar de %1" ou "Somar o tem
 `recovery.json`, e o aviso não volta. Quem junta isso é o `ResumeFlow`: o `MatchHub` recebe ele e
 a saída (`ScoreboardOutput`) prontos do `PlacarPlugin` e só aplica o passo que ele devolve.
 
-## Modelo "Evento esportivo"
+## Modelo "Evento esportivo" (removido)
 
-O core declara a vaga e não sabe do plugin:
-
-- `src/core/TemplatePluginSlot` (`TemplatePluginSlot` + `TemplatePluginSlots::apply`): o
-  substituto (input do modelo) vira o input do plugin quando `isActive(plugin)`, mantendo id, nome,
-  abas e posição na grade; plugin inativo, função vazia ou substituto que não existe: nada muda.
-- `ProjectTemplates::pluginSlots(key)` → `SportsTemplate::pluginSlots()`: input 4, plugin
-  `io.airo.placar`, tipo `scoreboard`, estado vazio (o plugin cria o jogo com os padrões:
-  futebol, "Casa" × "Visitante").
-- `PresetsController::Hooks::pluginActive` (vazio = nenhum plugin) é usado no `newFromTemplate`;
-  o `AppController` liga ao `PluginRegistry::isActive`. O substituto continua o título "Placar"
-  ("CASA 0 × 0 VISITANTE") para quem desligou o plugin.
+Até 24/11/2026 o modelo trazia o placar por vaga de plugin (input 4). O modelo saiu e as vagas
+passaram ao Culto (letras e versículo; ver "Presets: modelos por tipo de evento" em
+[ARCHITECTURE.md](../ARCHITECTURE.md)). Um input Placar sem estado continua criando o jogo com os
+padrões (futebol, "Casa" × "Visitante").
 
 ## Onde fica o código
 
@@ -160,19 +154,18 @@ plugins/placar/
                  ScoreboardController (o `controller` do QML), ControllerMaps, PlacarTexts, PeriodTexts
   qml/           módulo AiroPlacar: ScoreboardForm, ScoreboardTab, ScoreboardWindow e as peças
   resources/     scoreboard.html (HTML, CSS e JS no mesmo arquivo, sem rede)
-  tests/         tst_sb_plugin, _hub, _commands, _output, _pageserver, _events, _recovery, _draft,
-                 _template (os ids do plugin que o modelo "Evento esportivo" cita em texto)
+  tests/         tst_sb_plugin, _hub, _commands, _output, _pageserver, _events, _recovery, _draft
 ```
 
-Contexto de tradução de todo o plugin: `"Placar"`. Registrado em `src/main.cpp` com
-`FirstRun::Active`.
+Contexto de tradução de todo o plugin: `"Placar"`. Registrado em `src/main.cpp` depois da Bíblia,
+desligado na primeira vez (com a exceção de `LegacyPluginDefaults` para quem já usava o Airo).
 
 ## Testes
 
-Domínio e plugin: os `tst_sb_*` acima. No Airo: `tst_templatepluginslots` (vaga com plugin ativo
-troca o input 4 mantendo id, nome e abas; inativo não muda nada; salvo e reaberto continua igual),
-`tst_projecttemplates` (as vagas apontam para inputs que existem), `tst_presetscontroller`
-(`newFromTemplate("sports")` com e sem o Placar ativo) e `tst_pluginregistry` (`FirstRun::Active`).
+Domínio e plugin: os `tst_sb_*` acima. No Airo: `tst_legacyplugindefaults` (instalação nova sem
+escolha, quem já usava continua com o Placar ligado, escolha guardada vence),
+`tst_projecttemplates::sportsTemplateIsGone` (nenhum modelo cita o Placar) e
+`tst_presetscontroller::newFromRemovedSportsTemplateOpensEmpty`.
 
 ## Fica de fora
 

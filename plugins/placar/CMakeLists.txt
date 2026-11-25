@@ -1,11 +1,11 @@
-# Plugin Placar (vem com o Airo, ativo na primeira vez). Ver o desenho em docs/plugins/PLACAR.md
+# Plugin Placar (vem com o Airo e começa desligado, como os outros). Ver o desenho em docs/plugins/PLACAR.md
 # (etapa sb-modelo).
 #   domain/     regras dos esportes, partida, relógio, desfazer, serialização e desenho (testes próprios)
 #   app/        o AiroPlugin (PlacarPlugin), o jogo do preset (MatchHub) e o `controller` do QML
 #   qml/        formulário "Adicionar input", aba do painel e janela Placar (módulo AiroPlacar)
 #   resources/  scoreboard.html, a página da fonte de navegador (servida pelo PanelServer comum)
 #   tests/      testes do app/ com o FakeHost comum
-# Registrado em src/main.cpp depois da Bíblia, com FirstRun::Active.
+# Registrado em src/main.cpp depois da Bíblia.
 # Só depende do contrato de plugins (airo_plugin_api) e de plugins/common, nunca do resto do Airo.
 add_subdirectory(domain)
 

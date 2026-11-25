@@ -218,33 +218,50 @@ private slots:
     void newFromTemplateOpensEventTemplate()
     {
         QVERIFY(presets->saveAs(path(QStringLiteral("a")), QStringLiteral("A"), {}));
-        presets->newFromTemplate(QStringLiteral("sports"));
+        presets->newFromTemplate(QStringLiteral("church"));
         QVERIFY(presets->currentPath().isEmpty());
-        QCOMPARE(opened.last().format.fps, 60.0);
+        QCOMPARE(opened.last().name, QStringLiteral("Culto"));
+        QVERIFY(!opened.last().rundown.items.isEmpty());
         QCOMPARE(presets->parts(), PresetParts{}.names());
     }
 
-    // Vaga de plugin do modelo esportivo: com o Placar ativo, o input 4 é o do plugin.
-    void newFromTemplateFillsThePluginSlotWhenActive()
+    // O modelo "Evento esportivo" saiu: a chave antiga abre o preset vazio.
+    void newFromRemovedSportsTemplateOpensEmpty()
     {
-        activePlugins = {QStringLiteral("io.airo.placar")};
         presets->newFromTemplate(QStringLiteral("sports"));
-        const Input *scoreboard = inputOf(opened.last(), 4);
-        QVERIFY(scoreboard);
-        QCOMPARE(scoreboard->kind, InputKind::Plugin);
-        QVERIFY(PluginInput::isPlugin(*scoreboard, QStringLiteral("io.airo.placar")));
-        QCOMPARE(PluginInput::typeOf(*scoreboard), QStringLiteral("scoreboard"));
-        QCOMPARE(scoreboard->name, QStringLiteral("Placar"));
+        QVERIFY(presets->currentPath().isEmpty());
+        QVERIFY(opened.last().inputs.isEmpty());
+    }
+
+    // Vagas de plugin do Culto: com o Meu Hinário e a Bíblia ativos, as letras (9) e o versículo
+    // (10) são os inputs dos plugins.
+    void newFromTemplateFillsTheChurchSlotsWhenActive()
+    {
+        activePlugins = {QStringLiteral("br.com.meuhinario"), QStringLiteral("br.com.meuhinario.biblia")};
+        presets->newFromTemplate(QStringLiteral("church"));
+        const Input *lyrics = inputOf(opened.last(), 9);
+        const Input *verse = inputOf(opened.last(), 10);
+        QVERIFY(lyrics && verse);
+        QCOMPARE(lyrics->kind, InputKind::Plugin);
+        QVERIFY(PluginInput::isPlugin(*lyrics, QStringLiteral("br.com.meuhinario")));
+        QCOMPARE(PluginInput::typeOf(*lyrics), QStringLiteral("hymnal"));
+        QCOMPARE(lyrics->name, QStringLiteral("Letras"));
+        QCOMPARE(verse->kind, InputKind::Plugin);
+        QVERIFY(PluginInput::isPlugin(*verse, QStringLiteral("br.com.meuhinario.biblia")));
+        QCOMPARE(PluginInput::typeOf(*verse), QStringLiteral("bible"));
+        QCOMPARE(verse->name, QStringLiteral("Versículo"));
     }
 
     void newFromTemplateKeepsThePlaceholderWhenInactive()
     {
-        activePlugins = {QStringLiteral("io.airo.meuhinario")};
-        presets->newFromTemplate(QStringLiteral("sports"));
-        const Input *scoreboard = inputOf(opened.last(), 4);
-        QVERIFY(scoreboard);
-        QCOMPARE(scoreboard->kind, InputKind::Title);
-        QCOMPARE(scoreboard->name, QStringLiteral("Placar"));
+        activePlugins = {QStringLiteral("io.airo.placar")};
+        presets->newFromTemplate(QStringLiteral("church"));
+        for (InputId id : {9, 10}) {
+            const Input *input = inputOf(opened.last(), id);
+            QVERIFY(input);
+            QCOMPARE(input->kind, InputKind::Title);
+        }
+        QCOMPARE(inputOf(opened.last(), 9)->name, QStringLiteral("Letras"));
     }
 
     void suggestedPathCleansTheName()
