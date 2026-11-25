@@ -6,10 +6,11 @@ namespace airo {
 // correspondente fica só no secret AIRO_UPDATE_SIGNING_KEY do GitHub; como gerar e trocar está
 // em docs/ATUALIZACOES.md. Na troca de chave, a nova entra aqui ao lado da antiga por pelo menos
 // uma versão, e só depois a antiga sai.
-// Vazio: o Airo não procura atualizações (Configurações › Sobre explica e aponta o site).
+// Vazio, o Airo não procuraria atualizações (Configurações › Sobre explicaria e apontaria o site).
 QList<QByteArray> embeddedUpdateKeys()
 {
     return {
+        "y+aaWI9uiBkCJ8Pb6OXVtJ6qODW45FgtybIrQznxN1o=", // id 9b307389de2f3321, criada em 25/11/2026
     };
 }
 
