@@ -257,6 +257,19 @@ mesma estrofe mesmo com quebras diferentes.
    `lines_per_slide`; `.../{id}/image` já serve o fundo. Sem mudança.
 5. Nada no Laravel sabe do Airo além do nome do dispositivo: o Airo é só mais um cliente da API.
 
+## Vaga no modelo Culto
+
+O modelo "Culto" (`src/core/templates/ChurchTemplate`) cria o input 9, "Letras" (lower third, aba
+Louvor, no bloco Louvor do roteiro). Com o Meu Hinário ativo ao criar o preset, ele vira o input
+Hinário do plugin (`br.com.meuhinario`, tipo `hymnal`, estado vazio, detalhe "Hinário · Meu
+Hinário"), com o mesmo id, nome, abas e posição (`TemplatePluginSlot`, ver "Presets: modelos por
+tipo de evento" em [ARCHITECTURE.md](../ARCHITECTURE.md)). Com o plugin desligado fica a lower third
+comum. O plugin continua desligado na primeira vez: a vaga é para quem escolheu usá-lo.
+
+Sem login nada quebra: o cartão mostra "Nenhum hino", o quadro vai só com o fundo (letra oculta) e
+a aba mostra o cartão de login e "Abra a janela Hinário para buscar". `tst_mh_template` confere que
+o id e o tipo citados em texto no core são os do plugin.
+
 ## Onde fica o código
 
 ```
@@ -297,6 +310,7 @@ além do que o host conta para resolver "o input Hinário no ar". Nenhum código
   na fila (posições inválidas e o hino aberto recusados, o state acompanha), a consulta de busca.
 - `HymnTitleSearch` (`tst_mh_titlesearch`): sem acento nem maiúsculas, ordem (número, começa,
   contém, prefixo do número), hinário, limite e o padrão/máximo do `limit`.
+- Modelo (`tst_mh_template`): a vaga do Culto cita o id e o tipo do plugin.
 
 ## Etapas
 
