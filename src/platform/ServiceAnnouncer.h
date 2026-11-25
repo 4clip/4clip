@@ -37,6 +37,10 @@ public:
     // Chamado quando um anúncio aceito cai depois (o sistema recusou o registro na resposta, ou o
     // daemon do mDNS reiniciou): o anúncio já saiu e quem usa decide quando tentar de novo.
     using LostHandler = std::function<void()>;
+    // Chamado quando o sistema confirma que o anúncio está de fato na rede (pode vir de novo, por
+    // exemplo quando o nome muda por conflito). Sem essa confirmação, o anúncio aceito pode não
+    // ter saído: no macOS é o que acontece com a permissão Rede local negada.
+    using ConfirmedHandler = std::function<void()>;
 
     virtual ~ServiceAnnouncer() = default;
 
@@ -47,6 +51,7 @@ public:
     virtual bool announcing() const = 0;
 
     void setLostHandler(LostHandler handler) { m_lost = std::move(handler); }
+    void setConfirmedHandler(ConfirmedHandler handler) { m_confirmed = std::move(handler); }
 
 protected:
     void notifyLost() const
@@ -54,16 +59,27 @@ protected:
         if (m_lost)
             m_lost();
     }
+    void notifyConfirmed() const
+    {
+        if (m_confirmed)
+            m_confirmed();
+    }
 
 private:
     LostHandler m_lost;
+    ConfirmedHandler m_confirmed;
 };
 
-// Não anuncia em lugar nenhum; aceita tudo para que ninguém fique tentando de novo.
+// Não anuncia em lugar nenhum; aceita e confirma tudo para que ninguém fique tentando de novo nem
+// avise de um anúncio que nunca existiu.
 class NullServiceAnnouncer final : public ServiceAnnouncer
 {
 public:
-    bool announce(const ServiceAnnouncement &) override { return true; }
+    bool announce(const ServiceAnnouncement &) override
+    {
+        notifyConfirmed();
+        return true;
+    }
     void withdraw() override {}
     bool announcing() const override { return false; }
 };

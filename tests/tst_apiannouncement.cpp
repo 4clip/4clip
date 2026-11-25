@@ -17,6 +17,7 @@
 #include <QHostAddress>
 #include <QJsonObject>
 #include <QSettings>
+#include <QSignalSpy>
 #include <QTcpServer>
 #include <QTemporaryDir>
 #include <QTest>
@@ -34,6 +35,7 @@ struct AnnouncerLog
     QList<ServiceAnnouncement> announced;
     int withdrawals = 0;
     int refusals = 0; // quantos announce() seguintes o "sistema" recusa
+    bool confirms = true; // false: aceita e nunca confirma (macOS com a Rede local negada)
     bool announcing = false;
 };
 
@@ -52,6 +54,8 @@ public:
         }
         m_log->announced.append(announcement);
         m_log->announcing = true;
+        if (m_log->confirms)
+            notifyConfirmed();
         return true;
     }
     void withdraw() override
@@ -66,6 +70,8 @@ public:
         m_log->announcing = false;
         notifyLost();
     }
+    // O sistema confirmou o registro (atrasado).
+    void confirm() { notifyConfirmed(); }
 
 private:
     AnnouncerLog *m_log;
@@ -295,6 +301,52 @@ private slots:
         QVERIFY(announcement.retrying());
         QTRY_COMPARE_WITH_TIMEOUT(own.announced.size(), 2, ApiAnnouncement::RetryMs * 2);
         QVERIFY(own.announcing);
+    }
+
+    // macOS com a permissão Rede local negada: o registro é aceito e o sistema nunca responde.
+    // Depois de ConfirmTimeoutMs a tela de API precisa saber, para avisar o operador.
+    void unconfirmedAnnouncementIsReported()
+    {
+        log.confirms = false;
+        QSignalSpy changed(api, &ApiController::announcementChanged);
+        api->setWebSocketPort(freePort());
+        api->setWebSocketEnabled(true);
+        QCOMPARE(log.announced.size(), 1);
+        QVERIFY(!api->announcementUnconfirmed()); // ainda dentro do prazo
+        QTRY_VERIFY_WITH_TIMEOUT(api->announcementUnconfirmed(), ApiAnnouncement::ConfirmTimeoutMs * 2);
+        QCOMPARE(changed.count(), 1);
+
+        api->setWebSocketEnabled(false); // sem anúncio, nada a avisar
+        QVERIFY(!api->announcementUnconfirmed());
+        QCOMPARE(changed.count(), 2);
+    }
+
+    // A permissão foi dada depois (ou o operador demorou a responder): a confirmação limpa o aviso.
+    void lateConfirmationClearsTheWarning()
+    {
+        AnnouncerLog own;
+        own.confirms = false;
+        auto announcer = std::make_unique<FakeAnnouncer>(&own);
+        FakeAnnouncer *fake = announcer.get();
+        int changes = 0;
+        ApiAnnouncement announcement(std::move(announcer), QStringLiteral("2.0"), [&changes] { ++changes; });
+        announcement.update({QStringLiteral("10.0.0.2"), 4600, 0, QStringLiteral("Sala")});
+        QTRY_VERIFY_WITH_TIMEOUT(announcement.unconfirmed(), ApiAnnouncement::ConfirmTimeoutMs * 2);
+        fake->confirm();
+        QVERIFY(!announcement.unconfirmed());
+        QCOMPARE(changes, 2);
+    }
+
+    void confirmedAnnouncementNeverWarns()
+    {
+        AnnouncerLog own;
+        ApiAnnouncement announcement(std::make_unique<FakeAnnouncer>(&own), QStringLiteral("2.0"));
+        ApiAnnouncement nothing(std::make_unique<NullServiceAnnouncer>(), QStringLiteral("2.0")); // sem mDNS
+        announcement.update({QStringLiteral("10.0.0.2"), 4600, 0, QStringLiteral("Sala")});
+        nothing.update({QStringLiteral("10.0.0.2"), 4600, 0, QStringLiteral("Sala")});
+        QTest::qWait(ApiAnnouncement::ConfirmTimeoutMs + 500);
+        QVERIFY(!announcement.unconfirmed());
+        QVERIFY(!nothing.unconfirmed());
     }
 
     // O DNS-SD aceita até 63 bytes no nome da instância; acentos ocupam 2.
