@@ -5,8 +5,6 @@
 #include <QStringList>
 #include <QTest>
 
-#include <algorithm>
-
 using namespace airo;
 
 // Modelos de preset: a lista por tipo de evento e a consistência de todo modelo do registro
@@ -37,6 +35,16 @@ private:
     static bool isNoneOrInput(const Project &project, InputId id)
     {
         return id == NoInput || inputOf(project, id) != nullptr;
+    }
+
+    // Nome do bloco do roteiro em que o input aparece; vazio se não aparece.
+    static QString blockNameOf(const Project &project, InputId id)
+    {
+        for (const RundownItem &item : project.rundown.items) {
+            if (item.input == id)
+                return project.rundown.block(item.block)->name;
+        }
+        return {};
     }
 
     static QStringList eventKeys()
@@ -132,8 +140,8 @@ private:
 private slots:
     void eventTemplatesComeInOrder()
     {
-        const QStringList expected{QStringLiteral("church"), QStringLiteral("sports"), QStringLiteral("conference"),
-                                   QStringLiteral("wedding"), QStringLiteral("podcast")};
+        const QStringList expected{QStringLiteral("church"), QStringLiteral("conference"), QStringLiteral("wedding"),
+                                   QStringLiteral("podcast")};
         QCOMPARE(eventKeys(), expected);
     }
 
@@ -229,18 +237,20 @@ private slots:
         }
     }
 
-    void sportsTemplateRunsAt60WithReplay()
+    // O modelo "Evento esportivo" saiu (o Airo é para igrejas): a chave cai no preset vazio e
+    // nenhum modelo conta mais com o Placar.
+    void sportsTemplateIsGone()
     {
-        const Project project = ProjectTemplates::create(QStringLiteral("sports"));
-        QCOMPARE(project.format.fps, 60.0);
-        QVERIFY(project.recording.multiCorder.replayEnabled);
-        // O placar fica pronto na aba Grafismos; o operador o liga num overlay quando quiser.
-        const auto scoreboard = std::find_if(project.inputs.cbegin(), project.inputs.cend(), [](const Input &input) {
-            return input.name == QLatin1String("Placar");
-        });
-        QVERIFY(scoreboard != project.inputs.cend());
-        QCOMPARE(scoreboard->kind, InputKind::Title);
-        QCOMPARE(scoreboard->groups, QStringList{QStringLiteral("graphics")});
+        const QString sports = QStringLiteral("sports");
+        QVERIFY(!find(ProjectTemplates::all(), sports));
+        const Project project = ProjectTemplates::create(sports);
+        QVERIFY(project.inputs.isEmpty());
+        QCOMPARE(project.name, ProjectTemplates::create(QStringLiteral("empty")).name);
+        QVERIFY(ProjectTemplates::pluginSlots(sports).isEmpty());
+        for (const ProjectTemplate &model : ProjectTemplates::all()) {
+            for (const TemplatePluginSlot &slot : ProjectTemplates::pluginSlots(model.key))
+                QVERIFY2(slot.plugin != QLatin1String("io.airo.placar"), qPrintable(model.key));
+        }
     }
 
     // Nada por cima do program ao abrir: título é tela cheia e imagem sem arquivo escreve
@@ -284,7 +294,25 @@ private slots:
                                      QStringLiteral("Avisos"), QStringLiteral("Encerramento")}));
     }
 
-    // Sem plugin no modelo: o core não sabe se o Meu Hinário ou o Placar estão ativos (quem abre
+    // Letras (aba Louvor) e versículo (aba Palavra): os substitutos das vagas do Meu Hinário e da
+    // Bíblia, cada um no bloco do roteiro em que é usado.
+    void churchTemplateHasLyricsAndVerse()
+    {
+        const Project project = ProjectTemplates::create(QStringLiteral("church"));
+        const Input *lyrics = inputOf(project, 9);
+        const Input *verse = inputOf(project, 10);
+        QVERIFY(lyrics && verse);
+        QCOMPARE(lyrics->name, QStringLiteral("Letras"));
+        QCOMPARE(verse->name, QStringLiteral("Versículo"));
+        QCOMPARE(lyrics->kind, InputKind::Title);
+        QCOMPARE(verse->kind, InputKind::Title);
+        QCOMPARE(lyrics->groups, QStringList{QStringLiteral("louvor")});
+        QCOMPARE(verse->groups, QStringList{QStringLiteral("palavra")});
+        QCOMPARE(blockNameOf(project, 9), QStringLiteral("Louvor"));
+        QCOMPARE(blockNameOf(project, 10), QStringLiteral("Palavra"));
+    }
+
+    // Sem plugin no modelo: o core não sabe se o Meu Hinário ou a Bíblia estão ativos (quem abre
     // o modelo preenche as vagas de plugin).
     void eventTemplatesHaveNoPluginInputs()
     {
@@ -295,7 +323,7 @@ private slots:
     }
 
     // As vagas de plugin (TemplatePluginSlots) apontam para inputs que o modelo cria, com o
-    // plugin e o tipo preenchidos; só o esportivo tem vaga (o placar).
+    // plugin e o tipo preenchidos; só o Culto tem vagas (letras e versículo).
     void pluginSlotsPointToExistingInputs()
     {
         for (const ProjectTemplate &model : ProjectTemplates::all()) {
@@ -305,11 +333,20 @@ private slots:
                 QVERIFY2(!slot.plugin.isEmpty() && !slot.type.isEmpty(), qPrintable(model.key));
             }
         }
-        const QList<TemplatePluginSlot> sports = ProjectTemplates::pluginSlots(QStringLiteral("sports"));
-        QCOMPARE(sports.size(), 1);
-        QCOMPARE(sports.first().plugin, QStringLiteral("io.airo.placar"));
-        QCOMPARE(sports.first().type, QStringLiteral("scoreboard"));
-        QVERIFY(ProjectTemplates::pluginSlots(QStringLiteral("church")).isEmpty());
+        const QList<TemplatePluginSlot> church = ProjectTemplates::pluginSlots(QStringLiteral("church"));
+        QCOMPARE(church.size(), 2);
+        QCOMPARE(church.at(0).placeholder, InputId(9));
+        QCOMPARE(church.at(0).plugin, QStringLiteral("br.com.meuhinario"));
+        QCOMPARE(church.at(0).type, QStringLiteral("hymnal"));
+        QCOMPARE(church.at(1).placeholder, InputId(10));
+        QCOMPARE(church.at(1).plugin, QStringLiteral("br.com.meuhinario.biblia"));
+        QCOMPARE(church.at(1).type, QStringLiteral("bible"));
+        for (const TemplatePluginSlot &slot : church)
+            QVERIFY(!slot.detail.isEmpty());
+        for (const ProjectTemplate &model : ProjectTemplates::all()) {
+            if (model.key != QLatin1String("church"))
+                QVERIFY2(ProjectTemplates::pluginSlots(model.key).isEmpty(), qPrintable(model.key));
+        }
         QVERIFY(ProjectTemplates::pluginSlots(QStringLiteral("nope")).isEmpty());
     }
 

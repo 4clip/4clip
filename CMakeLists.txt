@@ -543,8 +543,6 @@ qt_add_qml_module(airoui
         src/core/templates/ConferenceTemplate.h
         src/core/templates/PodcastTemplate.cpp
         src/core/templates/PodcastTemplate.h
-        src/core/templates/SportsTemplate.cpp
-        src/core/templates/SportsTemplate.h
         src/core/templates/TemplateParts.cpp
         src/core/templates/TemplateParts.h
         src/core/templates/TemplateText.h

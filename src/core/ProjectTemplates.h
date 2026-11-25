@@ -26,7 +26,7 @@ struct ProjectTemplate
 
 namespace ProjectTemplates {
 
-// "empty"; por tipo de evento "church", "sports", "conference", "wedding", "podcast"; depois
+// "empty"; por tipo de evento "church", "conference", "wedding", "podcast"; depois
 // "twoCameras", "simpleStream" e "sample" (o projeto de exemplo), nesta ordem.
 QList<ProjectTemplate> all();
 
@@ -37,7 +37,7 @@ QString sectionKey(ProjectTemplate::Section section);
 Project create(const QString &key);
 
 // Inputs do modelo que um plugin pode ocupar (TemplatePluginSlots::apply). Vazio para os modelos
-// sem vaga e para chave desconhecida. Quem abre o modelo decide se o plugin está ativo.
+// sem vaga (hoje só o Culto tem) e para chave desconhecida. Quem abre o modelo decide se o plugin está ativo.
 QList<TemplatePluginSlot> pluginSlots(const QString &key);
 
 } // namespace ProjectTemplates

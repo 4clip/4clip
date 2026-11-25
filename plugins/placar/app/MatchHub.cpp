@@ -157,7 +157,7 @@ bool MatchHub::resolveResume(ResumeChoice choice)
 
 // Mantém o jogo em memória quando ele continua no preset (input novo, renomeado, apagado com
 // outro sobrando): o relógio que corre não para. Outro jogo (preset aberto) volta com o relógio
-// parado (MatchMap). Sem jogo no preset: o do formulário, ou o padrão (modelo "Evento esportivo").
+// parado (MatchMap). Sem jogo no preset: o do formulário, ou o padrão (input criado sem estado).
 void MatchHub::loadGame()
 {
     const QVariantMap saved = m_bindings.newestGame();
