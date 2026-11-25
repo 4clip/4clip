@@ -154,7 +154,8 @@ Popup {
                                    : dialog.page === "webhooks" ? webhooksPage
                                    : dialog.page === "sobre" ? aboutPage
                                    : dialog.page === "api" ? apiPage
-                                   : dialog.page === "assistente" ? assistantPage : generalPage
+                                   : dialog.page === "assistente" ? assistantPage
+                                   : dialog.page === "assinatura" ? licensePage : generalPage
                 }
             }
         }
@@ -192,6 +193,7 @@ Popup {
     Component { id: pluginsPage; PluginsPage {} }
     Component { id: apiPage; ApiSettingsPage {} }
     Component { id: assistantPage; AssistantSettingsPage {} }
+    Component { id: licensePage; LicenseSettingsPage {} }
     Component { id: webhooksPage; WebhooksPage {} }
     Component { id: transitionsPage; TransitionsPage {} }
     Component { id: aboutPage; SettingsAboutPage {} }

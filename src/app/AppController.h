@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Project.h"
+#include "LicenseController.h"
 
 #include <QObject>
 #include <QPointer>
@@ -77,6 +78,8 @@ class BrowserInteractionController;
 class DraftPreviewController;
 class ScreenList;
 class SecretStore;
+class LicenseServer;
+class LicenseStorage;
 class SleepInhibitor;
 class SystemColorScheme;
 class StreamingController;
@@ -264,6 +267,7 @@ class AppController : public QObject
     Q_PROPERTY(airo::TrainingMode *training READ training CONSTANT)
     Q_PROPERTY(airo::AssistantController *assistant READ assistant CONSTANT)
     Q_PROPERTY(airo::AssistantSettingsController *assistantSettings READ assistantSettings CONSTANT)
+    Q_PROPERTY(airo::LicenseController *license READ license CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -363,6 +367,7 @@ public:
     TrainingMode *training() const { return m_training; }
     AssistantController *assistant() const { return m_assistant; }
     AssistantSettingsController *assistantSettings() const { return m_assistantSettings; }
+    LicenseController *license() const { return m_license; }
 
     QString lastError() const { return m_lastError; }
     void showError(const QString &message);
@@ -404,6 +409,7 @@ private:
     void createPresetMedia(Engine *engine);
     void createInputSources(Engine *engine);
     void createOnboarding();
+    void createLicense();
     void createTrainingMode();
     QList<InputId> inputsOnAir() const;
     QList<InputId> inputsLive() const;
@@ -491,6 +497,9 @@ private:
     TrainingMode *m_training = nullptr;
     OnboardingController *m_onboarding = nullptr;
     TourController *m_tour = nullptr;
+    std::unique_ptr<LicenseStorage> m_licenseStorage;
+    std::unique_ptr<LicenseServer> m_licenseServer;
+    LicenseController *m_license = nullptr;
 
     QString m_projectName;
     QString m_projectDescription;

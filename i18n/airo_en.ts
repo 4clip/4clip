@@ -5346,6 +5346,346 @@
     </message>
 </context>
 <context>
+    <name>LicenseBanner</name>
+    <message>
+        <location filename="../qml/LicenseBanner.qml" line="40"/>
+        <source>Ver assinatura</source>
+        <translation>View subscription</translation>
+    </message>
+</context>
+<context>
+    <name>LicenseGateActions</name>
+    <message>
+        <location filename="../qml/LicenseGateActions.qml" line="15"/>
+        <source>Entrar no navegador</source>
+        <translation>Sign in in the browser</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseGateActions.qml" line="24"/>
+        <source>Assinar no navegador</source>
+        <translation>Subscribe in the browser</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseGateActions.qml" line="32"/>
+        <source>Usar neste computador</source>
+        <translation>Use on this computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseGateActions.qml" line="41"/>
+        <source>Já paguei, verificar</source>
+        <translation>I've paid, check again</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseGateActions.qml" line="41"/>
+        <source>Tentar de novo</source>
+        <translation>Try again</translation>
+    </message>
+</context>
+<context>
+    <name>LicenseGateFooter</name>
+    <message>
+        <location filename="../qml/LicenseGateFooter.qml" line="21"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseGateFooter.qml" line="31"/>
+        <source>Sair da conta</source>
+        <translation>Sign out</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseGateFooter.qml" line="36"/>
+        <source>Fechar o Airo</source>
+        <translation>Close Airo</translation>
+    </message>
+</context>
+<context>
+    <name>LicenseLoginCode</name>
+    <message>
+        <location filename="../qml/LicenseLoginCode.qml" line="14"/>
+        <source>Abrimos o navegador. Confirme este código lá:</source>
+        <translation>We opened your browser. Confirm this code there:</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseLoginCode.qml" line="26"/>
+        <source>Código de login: %1</source>
+        <translation>Sign-in code: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseLoginCode.qml" line="31"/>
+        <source>Abrir o navegador de novo</source>
+        <translation>Open the browser again</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseLoginCode.qml" line="35"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>LicenseSettingsPage</name>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="16"/>
+        <source>Assinatura</source>
+        <translation>Subscription</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="18"/>
+        <source>Conta, plano e o computador onde o Airo está ativo.</source>
+        <translation>Account, plan and the computer where Airo is active.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="19"/>
+        <source>Este Airo foi compilado do código-fonte e não confere assinatura.</source>
+        <translation>This Airo was built from source and does not check a subscription.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="25"/>
+        <source>Situação</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="52"/>
+        <source>Gerenciar no navegador</source>
+        <translation>Manage in the browser</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="52"/>
+        <source>Assinar no navegador</source>
+        <translation>Subscribe in the browser</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="57"/>
+        <source>Verificando…</source>
+        <translation>Checking…</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="57"/>
+        <source>Verificar agora</source>
+        <translation>Check now</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="67"/>
+        <source>Conta e computador</source>
+        <translation>Account and computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="68"/>
+        <source>A assinatura vale para um computador. Para trocar, libere este e entre com a conta no outro.</source>
+        <translation>A subscription covers one computer. To switch, release this one and sign in on the other.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="72"/>
+        <source>Nenhuma conta neste computador.</source>
+        <translation>No account on this computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="79"/>
+        <source>Este computador: %1</source>
+        <translation>This computer: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="88"/>
+        <source>Liberar este computador</source>
+        <translation>Release this computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="93"/>
+        <source>Sair da conta</source>
+        <translation>Sign out</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="99"/>
+        <source>Entrar no navegador</source>
+        <translation>Sign in in the browser</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="110"/>
+        <source>Liberar este computador?</source>
+        <translation>Release this computer?</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="111"/>
+        <source>O Airo continua aberto agora, mas na próxima abertura vai pedir para entrar de novo. Use para ativar a assinatura em outro computador.</source>
+        <translation>Airo stays open now, but will ask you to sign in again next time it opens. Use this to move the subscription to another computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="112"/>
+        <source>Liberar</source>
+        <translation>Release</translation>
+    </message>
+</context>
+<context>
+    <name>LicenseTexts</name>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="13"/>
+        <source>Entre na sua conta do Airo</source>
+        <translation>Sign in to your Airo account</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="14"/>
+        <source>Ative este computador</source>
+        <translation>Activate this computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="15"/>
+        <source>A assinatura venceu</source>
+        <translation>Your subscription has expired</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="16"/>
+        <source>O teste deste computador já foi usado</source>
+        <translation>The trial on this computer was already used</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="17"/>
+        <source>A assinatura está em outro computador</source>
+        <translation>The subscription is on another computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="18"/>
+        <source>Conecte à internet para continuar</source>
+        <translation>Connect to the internet to continue</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="26"/>
+        <source>Os primeiros 15 dias são grátis, com tudo liberado. Entre pelo navegador ou crie a conta lá.</source>
+        <translation>The first 15 days are free, with everything unlocked. Sign in or create your account in the browser.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="28"/>
+        <source>O Airo precisa de internet uma vez para ativar este computador na sua conta.</source>
+        <translation>Airo needs the internet once to activate this computer on your account.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="30"/>
+        <source>Assine para continuar usando o Airo neste computador. Seus presets continuam salvos.</source>
+        <translation>Subscribe to keep using Airo on this computer. Your presets are still saved.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="32"/>
+        <source>Outra conta já fez o teste grátis neste computador. Assine para continuar.</source>
+        <translation>Another account already used the free trial on this computer. Subscribe to continue.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="34"/>
+        <source>A assinatura vale para um computador e está ativa em “%1”. Usar aqui libera o outro computador.</source>
+        <translation>A subscription covers one computer and is active on “%1”. Using it here releases the other computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="36"/>
+        <source>Faz mais de 30 dias que o Airo não fala com o servidor. Conecte à internet para renovar a licença.</source>
+        <translation>Airo has not reached the server in over 30 days. Connect to the internet to renew the license.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LicenseTexts.qml" line="45"/>
+        <source>O teste grátis acaba em %n dia(s).</source>
+        <translation>
+            <numerusform>The free trial ends in %n day.</numerusform>
+            <numerusform>The free trial ends in %n days.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LicenseTexts.qml" line="46"/>
+        <source>A assinatura acaba em %n dia(s).</source>
+        <translation>
+            <numerusform>The subscription ends in %n day.</numerusform>
+            <numerusform>The subscription ends in %n days.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LicenseTexts.qml" line="48"/>
+        <source>O último pagamento não foi confirmado. O Airo funciona por mais %n dia(s).</source>
+        <translation>
+            <numerusform>The last payment wasn't confirmed. Airo keeps working for %n more day.</numerusform>
+            <numerusform>The last payment wasn't confirmed. Airo keeps working for %n more days.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LicenseTexts.qml" line="50"/>
+        <source>Conecte à internet em até %n dia(s) para renovar a licença.</source>
+        <translation>
+            <numerusform>Connect to the internet within %n day to renew the license.</numerusform>
+            <numerusform>Connect to the internet within %n days to renew the license.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="57"/>
+        <source>Teste grátis</source>
+        <translation>Free trial</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="59"/>
+        <source>Assinatura ativa · Anual</source>
+        <translation>Active subscription · Yearly</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="59"/>
+        <source>Assinatura ativa · Mensal</source>
+        <translation>Active subscription · Monthly</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="60"/>
+        <source>Pagamento pendente</source>
+        <translation>Payment pending</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="61"/>
+        <source>Assinatura cancelada</source>
+        <translation>Subscription cancelled</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="62"/>
+        <source>Assinatura vencida</source>
+        <translation>Subscription expired</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="63"/>
+        <source>Ainda não ativado</source>
+        <translation>Not activated yet</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="63"/>
+        <source>Sem conta</source>
+        <translation>No account</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="69"/>
+        <source>O teste vai até %1.</source>
+        <translation>The trial runs until %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="71"/>
+        <source>Renova sozinha em %1. Funciona até 30 dias sem internet.</source>
+        <translation>Renews automatically on %1. Works up to 30 days offline.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="72"/>
+        <source>Pague a fatura até %1 para não parar.</source>
+        <translation>Pay the invoice by %1 to keep going.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="73"/>
+        <source>Nada mais será cobrado. Funciona até %1.</source>
+        <translation>Nothing else will be charged. Works until %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="81"/>
+        <source>Sem conexão com o servidor do Airo. Confira a internet e tente de novo.</source>
+        <translation>Can't reach the Airo server. Check the internet and try again.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="83"/>
+        <source>Você já trocou de computador 3 vezes em 30 dias. Dá para trocar de novo em %1.</source>
+        <translation>You've switched computers 3 times in 30 days. You can switch again on %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="86"/>
+        <source>O relógio deste computador parece atrasado. Acerte a data e a hora.</source>
+        <translation>This computer's clock seems to be behind. Set the date and time.</translation>
+    </message>
+</context>
+<context>
     <name>LocateResultNote</name>
     <message>
         <location filename="../qml/LocateResultNote.qml" line="49"/>
@@ -5514,22 +5854,22 @@
         <translation>Airo — %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="200"/>
+        <location filename="../qml/Main.qml" line="197"/>
         <source>Fechar o Airo?</source>
         <translation>Close Airo?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="201"/>
+        <location filename="../qml/Main.qml" line="198"/>
         <source>Há gravação, transmissão ou saída externa no ar. Fechar o Airo encerra tudo agora.</source>
         <translation>Recording, streaming or an external output is on air. Closing Airo ends everything now.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="202"/>
+        <location filename="../qml/Main.qml" line="199"/>
         <source>Continuar no ar</source>
         <translation>Stay on air</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="203"/>
+        <location filename="../qml/Main.qml" line="200"/>
         <source>Fechar o Airo</source>
         <translation>Close Airo</translation>
     </message>
@@ -11410,12 +11750,12 @@
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="171"/>
+        <location filename="../qml/SettingsDialog.qml" line="173"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation>Changes apply right away. Save the preset to keep them.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="177"/>
+        <location filename="../qml/SettingsDialog.qml" line="179"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
@@ -11666,12 +12006,17 @@
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsNav.qml" line="35"/>
+        <location filename="../qml/SettingsNav.qml" line="36"/>
         <source>Airo</source>
         <translation>Airo</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsNav.qml" line="36"/>
+        <location filename="../qml/SettingsNav.qml" line="37"/>
+        <source>Assinatura</source>
+        <translation>Subscription</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="38"/>
         <source>Sobre</source>
         <translation>About</translation>
     </message>
@@ -16684,6 +17029,14 @@
         <location filename="../src/app/LanguageController.cpp" line="73"/>
         <source>Igual ao sistema: %1</source>
         <translation>Same as system: %1</translation>
+    </message>
+</context>
+<context>
+    <name>airo::LicenseController</name>
+    <message>
+        <location filename="../src/licensing/LicenseController.cpp" line="91"/>
+        <source>Airo · %1</source>
+        <translation>Airo · %1</translation>
     </message>
 </context>
 <context>

@@ -34,6 +34,7 @@ Rectangle {
         { title: qsTr("Extensões"), items: [
             { key: "plugins", label: qsTr("Plugins"), available: true } ] },
         { title: qsTr("Airo"), items: [
+            { key: "assinatura", label: qsTr("Assinatura"), available: true },
             { key: "sobre", label: qsTr("Sobre"), available: true } ] }
     ]
 
