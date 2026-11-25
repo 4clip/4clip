@@ -110,8 +110,9 @@ private slots:
 
     void findsTheLegacyDataFolder()
     {
-        QCOMPARE(LegacyAiroData::legacyDataFolder(QStringLiteral("/Users/m/Library/Application Support/4clip/4clip")),
-                 QStringLiteral("/Users/m/Library/Application Support/Airo/Airo"));
+        // Caminho absoluto de verdade (no Windows, com a letra do disco).
+        const QString base = QDir(QDir::tempPath()).absoluteFilePath(QStringLiteral("Application Support"));
+        QCOMPARE(LegacyAiroData::legacyDataFolder(base + QStringLiteral("/4clip/4clip")), base + QStringLiteral("/Airo/Airo"));
     }
 
     void bringsSecretsFromTheLegacyStore()
