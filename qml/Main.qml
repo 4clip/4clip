@@ -31,121 +31,150 @@ ApplicationWindow {
         confirmClose.open()
     }
 
-    ColumnLayout {
+    // Conteúdo e, à direita, o trilho do assistente (quando ligado em Configurações › Assistente).
+    RowLayout {
         anchors.fill: parent
         anchors.margins: 8
         spacing: 8
 
-        TopBar {
-            Layout.fillWidth: true
-            onPresetsRequested: presetsHome.open()
-            onSavePresetRequested: saveDialog.openForCurrent()
-            onAboutRequested: AppMenu.showAbout()
-        }
-
-        ErrorBanner {
-            Layout.fillWidth: true
-        }
-
-        NoticeBanner {
-            Layout.fillWidth: true
-        }
-
-        // Monitores + mixer em cima, grade de inputs embaixo. As divisões se arrastam; dois
-        // cliques numa divisão voltam ao automático. Os tamanhos ficam no preset (App.workspace).
-        SplitView {
-            id: verticalSplit
+        ColumnLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            orientation: Qt.Vertical
-            handle: SplitHandleBar { vertical: false }
+            spacing: 8
 
-            readonly property real available: height - 8
-            property real sizeAtPress: 0
-
-            function applyTop() {
-                if (!resizing)
-                    topRow.SplitView.preferredHeight = App.workspace.topHeight(available, monitorsArea.wantedHeight)
+            TopBar {
+                Layout.fillWidth: true
+                onPresetsRequested: presetsHome.open()
+                onSavePresetRequested: saveDialog.openForCurrent()
+                onAboutRequested: AppMenu.showAbout()
             }
 
-            onAvailableChanged: applyTop()
-            // Soltar: o controlador decide se foi arraste (grava), clique ou duplo clique (volta ao
-            // automático). Depois a tela segue o valor guardado (que pode ter sido limitado).
-            onResizingChanged: {
-                if (resizing) {
-                    sizeAtPress = topRow.height
-                    return
-                }
-                App.workspace.topReleased(sizeAtPress, topRow.height, available, Date.now(),
-                                          Qt.styleHints.mouseDoubleClickInterval)
-                applyTop()
+            ErrorBanner {
+                Layout.fillWidth: true
             }
-            Component.onCompleted: applyTop()
 
+            NoticeBanner {
+                Layout.fillWidth: true
+            }
+
+            // Monitores + mixer em cima, grade de inputs embaixo. As divisões se arrastam; dois
+            // cliques numa divisão voltam ao automático. Os tamanhos ficam no preset (App.workspace).
             SplitView {
-                id: topRow
-                orientation: Qt.Horizontal
-                // Cabe a coluna das transições (Quick Play, CUT, transições e a T-bar).
-                SplitView.minimumHeight: monitorsArea.minimumHeight
-                handle: SplitHandleBar { vertical: true }
+                id: verticalSplit
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                orientation: Qt.Vertical
+                handle: SplitHandleBar { vertical: false }
 
-                readonly property real autoMixerWidth: 300
+                readonly property real available: height - 8
                 property real sizeAtPress: 0
 
-                function applyMixer() {
+                function applyTop() {
                     if (!resizing)
-                        mixer.SplitView.preferredWidth = App.workspace.mixerWidth(width, autoMixerWidth)
+                        topRow.SplitView.preferredHeight = App.workspace.topHeight(available, monitorsArea.wantedHeight)
                 }
 
-                onWidthChanged: applyMixer()
+                onAvailableChanged: applyTop()
+                // Soltar: o controlador decide se foi arraste (grava), clique ou duplo clique (volta ao
+                // automático). Depois a tela segue o valor guardado (que pode ter sido limitado).
                 onResizingChanged: {
                     if (resizing) {
-                        sizeAtPress = mixer.width
+                        sizeAtPress = topRow.height
                         return
                     }
-                    App.workspace.mixerReleased(sizeAtPress, mixer.width, width, Date.now(),
-                                                Qt.styleHints.mouseDoubleClickInterval)
-                    applyMixer()
+                    App.workspace.topReleased(sizeAtPress, topRow.height, available, Date.now(),
+                                              Qt.styleHints.mouseDoubleClickInterval)
+                    applyTop()
                 }
-                Component.onCompleted: applyMixer()
+                Component.onCompleted: applyTop()
 
-                MonitorsArea {
-                    id: monitorsArea
-                    SplitView.fillWidth: true
-                    SplitView.minimumWidth: 640
-                    onWantedHeightChanged: verticalSplit.applyTop()
-                    onTransitionSettingsRequested: settings.openAt("transicoes")
+                SplitView {
+                    id: topRow
+                    orientation: Qt.Horizontal
+                    // Cabe a coluna das transições (Quick Play, CUT, transições e a T-bar).
+                    SplitView.minimumHeight: monitorsArea.minimumHeight
+                    handle: SplitHandleBar { vertical: true }
+
+                    readonly property real autoMixerWidth: 300
+                    property real sizeAtPress: 0
+
+                    function applyMixer() {
+                        if (!resizing)
+                            mixer.SplitView.preferredWidth = App.workspace.mixerWidth(width, autoMixerWidth)
+                    }
+
+                    onWidthChanged: applyMixer()
+                    onResizingChanged: {
+                        if (resizing) {
+                            sizeAtPress = mixer.width
+                            return
+                        }
+                        App.workspace.mixerReleased(sizeAtPress, mixer.width, width, Date.now(),
+                                                    Qt.styleHints.mouseDoubleClickInterval)
+                        applyMixer()
+                    }
+                    Component.onCompleted: applyMixer()
+
+                    MonitorsArea {
+                        id: monitorsArea
+                        SplitView.fillWidth: true
+                        SplitView.minimumWidth: 640
+                        onWantedHeightChanged: verticalSplit.applyTop()
+                        onTransitionSettingsRequested: settings.openAt("transicoes")
+                    }
+
+                    AudioMixer {
+                        id: mixer
+                        SplitView.minimumWidth: 200
+                    }
                 }
 
-                AudioMixer {
-                    id: mixer
-                    SplitView.minimumWidth: 200
+                InputsPanel {
+                    id: inputsPanel
+                    SplitView.fillHeight: true
+                    SplitView.minimumHeight: 200
+                    onAddInputRequested: group => addDialog.openForNew(group)
+                    onPropertiesRequested: id => properties.openFor(id)
+                    onManageTabsRequested: groupKey => settings.openTabs(groupKey)
+                }
+
+                Connections {
+                    target: App.workspace
+                    function onChanged() {
+                        verticalSplit.applyTop()
+                        topRow.applyMixer()
+                    }
                 }
             }
 
-            InputsPanel {
-                id: inputsPanel
-                SplitView.fillHeight: true
-                SplitView.minimumHeight: 200
-                onAddInputRequested: group => addDialog.openForNew(group)
-                onPropertiesRequested: id => properties.openFor(id)
-                onManageTabsRequested: groupKey => settings.openTabs(groupKey)
-            }
-
-            Connections {
-                target: App.workspace
-                function onChanged() {
-                    verticalSplit.applyTop()
-                    topRow.applyMixer()
-                }
+            FooterBar {
+                Layout.fillWidth: true
+                onAddInputRequested: addDialog.openForNew(App.currentUserGroup)
+                onSettingsRequested: settings.openAt("")
+                onStopRequested: output => stops.ask(output)
             }
         }
 
-        FooterBar {
-            Layout.fillWidth: true
-            onAddInputRequested: addDialog.openForNew(App.currentUserGroup)
-            onSettingsRequested: settings.openAt("")
-            onStopRequested: output => stops.ask(output)
+        AssistantRail {
+            Layout.fillHeight: true
+            visible: App.assistantSettings.enabled
+            chatOpen: assistantWindow.visible
+            onToggled: assistantWindow.visible = !assistantWindow.visible
+        }
+    }
+
+    AssistantWindow {
+        id: assistantWindow
+        hostWindow: window
+        visible: false
+        onSettingsRequested: settings.openAt("assistente")
+    }
+    // Desligar o assistente nas configurações fecha o chat.
+    Connections {
+        target: App.assistantSettings
+        function onEnabledChanged() {
+            if (!App.assistantSettings.enabled)
+                assistantWindow.close()
         }
     }
 
@@ -248,6 +277,7 @@ ApplicationWindow {
     //   --open=presets-locate:<arquivo faltando>|<arquivo novo> (tela de presets depois do
     //   "Localizar…" no preset escolhido, sem o seletor de arquivo)
     //   --open=welcome[:1-5] (boas-vindas no slide)   --open=tour[:1-9] (tour no preset de treino, no passo)
+    //   --open=assistant (chat do assistente aberto; o trilho só aparece com o assistente ligado)
     // Sem --open: as boas-vindas (se App.onboarding pedir) e, sem preset aberto, a tela de presets.
     //   (Tipo = nome do enum InputKind, ex.: --open=add-input:List; --open=add-input:Image:<arquivo>
     //   ou --open=add-input:Title:<texto> já preenchem a fonte, para capturar a prévia)
@@ -322,6 +352,8 @@ ApplicationWindow {
                 shortcutsSheet.open()
             else if (argument === "--open=about")
                 AppMenu.showAbout()
+            else if (argument === "--open=assistant")
+                assistantWindow.visible = true // chat do assistente aberto (capturas)
             else if (argument.startsWith("--open=properties:"))
                 properties.openFor(parseInt(argument.split(":")[1]), argument.split(":")[2])
         }
