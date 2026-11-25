@@ -178,10 +178,10 @@ fica guardado e por quanto tempo.
 
 ## Chave e serviço
 
-- **Chave própria:** guardada no cofre do sistema (`SecretStore`). Hoje o `SystemSecretStore`
-  só usa o Keychain no macOS; **no Windows e no Linux ele guarda em memória**, e a chave se
-  perderia a cada abertura. Antes: cofre do Windows (Credential Manager) e do Linux (Secret
-  Service).
+- **Chave própria:** guardada no cofre do sistema (`SecretStore`): Keychain no macOS,
+  Gerenciador de Credenciais no Windows e Secret Service (libsecret) no Linux. Linux compilado
+  sem libsecret guarda em memória (aviso no log) e a chave se perde a cada abertura. Os cofres do
+  Windows e do Linux compilam no CI, mas ainda não foram conferidos num computador de verdade.
 - **Serviço do Airo:** como o código é aberto, um intermediário gratuito sem controle seria
   abusado. Precisa de conta ou registro do aparelho, limite de uso por conta, política de
   privacidade e alguém pagando a conta da Anthropic.

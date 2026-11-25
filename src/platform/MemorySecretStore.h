@@ -6,7 +6,7 @@
 
 namespace airo {
 
-// Cofre em memória: some ao fechar o app. Para testes e sistemas sem cofre implementado.
+// Cofre em memória: some ao fechar o app. Para testes e Linux sem libsecret.
 class MemorySecretStore final : public SecretStore
 {
 public:

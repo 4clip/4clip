@@ -533,6 +533,8 @@ qt_add_qml_module(airoui
         src/platform/NetworkInterfaceName.h
         src/platform/ServiceAnnouncer.cpp
         src/platform/ServiceAnnouncer.h
+        src/platform/SecretEncoding.cpp
+        src/platform/SecretEncoding.h
         src/platform/SecretStore.h
         src/platform/SleepInhibitor.cpp
         src/platform/SleepInhibitor.h
@@ -1269,6 +1271,31 @@ endif()
 if(WIN32)
     target_sources(airoui PRIVATE src/platform/WindowsServiceAnnouncer.cpp src/platform/WindowsServiceAnnouncer.h)
     target_link_libraries(airoui PUBLIC dnsapi)
+endif()
+
+# Cofre de segredos fora do macOS (SecretStore). Também ainda não compilados nem testados.
+# Windows: Gerenciador de Credenciais (wincred.h, advapi32).
+if(WIN32)
+    target_sources(airoui PRIVATE src/platform/WindowsSecretStore.cpp src/platform/WindowsSecretStore.h)
+    target_link_libraries(airoui PUBLIC advapi32)
+endif()
+# Linux: Secret Service pela libsecret-1 (pkg-config). Sem ela, os segredos ficam em memória e
+# somem ao fechar o Airo (o log avisa ao abrir).
+if(UNIX AND NOT APPLE)
+    option(AIRO_WITH_LIBSECRET "Guardar chaves e tokens no Secret Service (precisa de libsecret-1)" ON)
+    if(AIRO_WITH_LIBSECRET)
+        find_package(PkgConfig QUIET)
+        if(PkgConfig_FOUND)
+            pkg_check_modules(LIBSECRET QUIET IMPORTED_TARGET libsecret-1)
+        endif()
+    endif()
+    if(AIRO_WITH_LIBSECRET AND LIBSECRET_FOUND)
+        target_sources(airoui PRIVATE src/platform/LibsecretSecretStore.cpp src/platform/LibsecretSecretStore.h)
+        target_link_libraries(airoui PUBLIC PkgConfig::LIBSECRET)
+        target_compile_definitions(airoui PRIVATE AIRO_HAS_LIBSECRET)
+    else()
+        message(STATUS "Sem libsecret-1: no Linux, chaves e tokens ficam só em memória e somem ao fechar")
+    endif()
 endif()
 # Linux: Avahi (avahi-client pelo pkg-config); sem ele, o Airo não se anuncia (o app acha pelo QR).
 if(UNIX AND NOT APPLE)
