@@ -3,6 +3,9 @@
 #include "ApiController.h"
 #include "AppPaths.h"
 #include "AppPreferencesController.h"
+#include "UpdateController.h"
+#include "UpdateInstaller.h"
+#include "UpdateNetwork.h"
 #include "AudioModel.h"
 #include "AudioRouting.h"
 #include "HeadphonesSolo.h"
@@ -181,6 +184,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     createPlugins(engine);
     createApi();
     createCloudUpload(engine);
+    createUpdates();
     createWebhooks(engine);
     createOnboarding();
 
@@ -236,6 +240,7 @@ AppController::~AppController()
     delete m_webhooks;
     delete m_cloudUpload; // antes das opções e do relógio dele (m_cloudClock)
     delete m_cloudSettings;
+    delete m_updates; // antes da rede e do instalador dele (m_updateNetwork, m_updateInstaller)
     if (s_instance == this)
         s_instance = nullptr;
 }

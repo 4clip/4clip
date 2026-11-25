@@ -84,6 +84,9 @@ class SwitcherController;
 class StingerPreload;
 class TourController;
 class TrainingMode;
+class UpdateController;
+class UpdateInstaller;
+class UpdateNetwork;
 class TransitionsController;
 class TriggerController;
 class VideoSettingsController;
@@ -107,6 +110,7 @@ class WorkspaceController;
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
 //   App.multiCorder / App.replay  MultiCorder (ISO por input) e replay (últimos segundos)
+//   App.updates   atualização do próprio Airo (procurar, baixar fora do ar, instalar ao fechar)
 //   App.cloudSettings / App.cloudUpload  envio para a nuvem: opções, destinos (S3, Google Drive)
 //                 e conta do Google; a fila de envio
 //   App.externalOutputs / App.multiview  saídas externas (telão, NDI) e multiview
@@ -214,6 +218,7 @@ class AppController : public QObject
     Q_PROPERTY(airo::BrowserInteractionController *browserInteraction READ browserInteraction CONSTANT)
     Q_PROPERTY(airo::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
     Q_PROPERTY(airo::CloudUploadController *cloudUpload READ cloudUpload CONSTANT)
+    Q_PROPERTY(airo::UpdateController *updates READ updates CONSTANT)
     Q_PROPERTY(airo::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
     Q_PROPERTY(airo::MultiviewController *multiview READ multiview CONSTANT)
     Q_PROPERTY(airo::StreamingController *streaming READ streaming CONSTANT)
@@ -312,6 +317,7 @@ public:
     BrowserInteractionController *browserInteraction() const { return m_browserInteraction; }
     CloudSettingsController *cloudSettings() const { return m_cloudSettings; }
     CloudUploadController *cloudUpload() const { return m_cloudUpload; }
+    UpdateController *updates() const { return m_updates; }
     ExternalOutputController *externalOutputs() const { return m_externalOutputs; }
     MultiviewController *multiview() const { return m_multiview; }
     StreamingController *streaming() const { return m_streaming; }
@@ -382,6 +388,7 @@ private:
     void createWebhooks(Engine *engine);
     void createApi();
     void createCloudUpload(Engine *engine);
+    void createUpdates();
     void createPreferences();
     void createPerformanceTest(Engine *engine);
     void createMidi();
@@ -418,6 +425,9 @@ private:
     std::unique_ptr<CloudClock> m_cloudClock;
     CloudSettingsController *m_cloudSettings = nullptr;
     CloudUploadController *m_cloudUpload = nullptr;
+    std::unique_ptr<UpdateNetwork> m_updateNetwork;
+    std::unique_ptr<UpdateInstaller> m_updateInstaller;
+    UpdateController *m_updates = nullptr;
     ScreenList *m_screens = nullptr;
     ExternalOutputController *m_externalOutputs = nullptr;
     MultiviewController *m_multiview = nullptr;
