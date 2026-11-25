@@ -132,7 +132,7 @@ público (docs/BUILD.md), leve também os dois arquivos do feed.
 - `src/controllers/UpdateController` (`App.updates`): estados, procura diária, pular versão e a
   regra do ao vivo (`setOnAir`, ligado ao `OnAirWatch`). Instala em `applyOnQuit`, ligado ao
   `aboutToQuit`.
-- QML: `UpdateChip` (barra superior), `UpdateDialog`/`UpdateDialogActions`, `SettingsAboutPage`
+- QML: `UpdateChip` e `UpdateHost` (barra superior: aviso, diálogo e o "Reiniciar e instalar"), `UpdateDialog`/`UpdateDialogActions`, `SettingsAboutPage`
   (Configurações › Sobre) e `UpdateTexts` (os textos, no idioma atual).
 
 ## Testes

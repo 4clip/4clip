@@ -71,6 +71,7 @@ qt_add_qml_module(airoui
         qml/UpdateChip.qml
         qml/UpdateDialog.qml
         qml/UpdateDialogActions.qml
+        qml/UpdateHost.qml
         qml/UpdateNote.qml
         qml/UpdateNotes.qml
         qml/UpdateTexts.qml

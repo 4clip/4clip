@@ -10,7 +10,6 @@ Rectangle {
     signal presetsRequested
     signal savePresetRequested
     signal aboutRequested
-    signal updatesRequested
 
     implicitHeight: 48
     radius: Theme.radiusCard
@@ -151,7 +150,7 @@ Rectangle {
 
         Item { Layout.fillWidth: true }
 
-        UpdateChip { onClicked: root.updatesRequested() }
+        UpdateChip { onClicked: updateHost.open() }
 
         Stat { label: "FPS"; value: App.stats.fps.toFixed(2) }
         Stat { label: "Render"; value: App.stats.renderMs.toFixed(1) + " ms" }
@@ -161,6 +160,8 @@ Rectangle {
         StatusPill { label: "REC"; time: App.output.recordingTime; active: App.output.recording }
         StatusPill { label: qsTr("AO VIVO"); time: App.output.streamingTime; active: App.output.streaming }
     }
+
+    UpdateHost { id: updateHost }
 
     Connections {
         target: App.presets

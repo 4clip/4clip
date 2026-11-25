@@ -11,8 +11,6 @@ Popup {
 
     property string page: "geral"
     signal presetsRequested
-    // Configurações › Sobre pede o diálogo da atualização (fica na janela principal).
-    signal updatesRequested
 
     modal: true
     dim: true
@@ -194,5 +192,5 @@ Popup {
     Component { id: apiPage; ApiSettingsPage {} }
     Component { id: webhooksPage; WebhooksPage {} }
     Component { id: transitionsPage; TransitionsPage {} }
-    Component { id: aboutPage; SettingsAboutPage { onUpdatesRequested: dialog.updatesRequested() } }
+    Component { id: aboutPage; SettingsAboutPage {} }
 }

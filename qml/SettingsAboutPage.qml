@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // Configurações › Sobre (design/mockup/Updates.dc.html, item 3): versão deste Airo e as
-// atualizações deste computador. O diálogo com as notas e as ações abre por updatesRequested.
+// atualizações deste computador. O diálogo com as notas e as ações abre por cima das Configurações.
 ColumnLayout {
     id: page
 
@@ -10,9 +10,9 @@ ColumnLayout {
     readonly property UpdateTexts texts: UpdateTexts {}
     readonly property bool problem: page.updates.problem !== UpdateController.Problem.None
 
-    signal updatesRequested
-
     spacing: 16
+
+    UpdateDialog { id: dialog }
 
     SettingsPageHeader {
         Layout.fillWidth: true
@@ -56,11 +56,7 @@ ColumnLayout {
             TButton {
                 visible: page.updates.state !== UpdateController.State.Unavailable
                 text: page.updates.announce ? qsTr("Ver a atualização…") : qsTr("Procurar atualizações…")
-                onClicked: {
-                    if (!page.updates.announce)
-                        page.updates.checkNow()
-                    page.updatesRequested()
-                }
+                onClicked: page.updates.announce ? dialog.open() : dialog.checkAndOpen()
             }
             TButton {
                 visible: page.updates.state === UpdateController.State.Unavailable

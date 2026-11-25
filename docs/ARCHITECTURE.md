@@ -511,8 +511,9 @@ Detalhes, formato do feed e a chave de assinatura em [ATUALIZACOES.md](ATUALIZAC
   (`setOnAir`, ligado ao mesmo `OnAirWatch` de fechar o Airo); "Reiniciar e instalar" pede
   `quitRequested` e a janela fecha pelo caminho normal; `applyOnQuit` (no `aboutToQuit`) deixa o
   auxiliar instalando quando há versão pronta e nada no ar.
-- O QML (`UpdateChip`, `UpdateDialog`, `SettingsAboutPage`, `UpdateTexts`) só lê estados e chama
-  `Q_INVOKABLE`; os textos nascem no QML, no idioma atual.
+- O QML (`UpdateChip`, `UpdateHost`, `UpdateDialog`, `SettingsAboutPage`, `UpdateTexts`) só lê estados e chama
+  `Q_INVOKABLE`; os textos nascem no QML, no idioma atual. O `UpdateHost` fica na barra superior (o
+  `Main.qml` não muda) e abre com `--open=updates` nas capturas.
 
 ## Configurações de áudio e vídeo
 
