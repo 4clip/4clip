@@ -6,7 +6,7 @@ import QtQuick.Layouts
 RowLayout {
     id: actions
 
-    required property UpdateDialog dialog
+    required property UpdateDialog host
     readonly property var updates: App.updates
     readonly property int updateState: updates.state
 
@@ -21,7 +21,7 @@ RowLayout {
         ink: Theme.textSecondary
         onClicked: {
             actions.updates.skipVersion()
-            actions.dialog.close()
+            actions.host.close()
         }
     }
     Item { Layout.fillWidth: true }
@@ -29,7 +29,7 @@ RowLayout {
         visible: actions.updateState === UpdateController.State.Available
                  && actions.updates.installBlock !== UpdateController.InstallBlock.None
         text: qsTr("Abrir o site")
-        onClicked: Qt.openUrlExternally(actions.dialog.texts.siteUrl)
+        onClicked: Qt.openUrlExternally(actions.host.texts.siteUrl)
     }
     TButton {
         text: actions.updateState === UpdateController.State.Available ? qsTr("Depois")
@@ -40,7 +40,7 @@ RowLayout {
             if (actions.updateState === UpdateController.State.Downloading)
                 actions.updates.cancelDownload()
             else
-                actions.dialog.close()
+                actions.host.close()
         }
     }
     TButton {

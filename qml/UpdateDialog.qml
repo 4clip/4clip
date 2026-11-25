@@ -150,7 +150,7 @@ Popup {
         UpdateDialogActions {
             Layout.fillWidth: true
             Layout.preferredHeight: 64
-            dialog: dialog
+            host: dialog
         }
     }
 }
