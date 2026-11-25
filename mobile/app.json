@@ -7,7 +7,6 @@
     "scheme": "airo",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
     "plugins": [
       "expo-router",
       "expo-dev-client",
@@ -68,10 +67,9 @@
         ],
         "CFBundleLocalizations": [
           "pt-BR",
-          "en",
-          "pt-BR",
           "en"
-        ]
+        ],
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -81,11 +79,6 @@
         "backgroundColor": "#0B0C0F"
       },
       "permissions": [
-        "INTERNET",
-        "ACCESS_NETWORK_STATE",
-        "ACCESS_WIFI_STATE",
-        "CHANGE_WIFI_MULTICAST_STATE",
-        "android.permission.CAMERA",
         "INTERNET",
         "ACCESS_NETWORK_STATE",
         "ACCESS_WIFI_STATE",
