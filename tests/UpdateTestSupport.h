@@ -4,6 +4,8 @@
 #include "PackageSignature.h"
 #include "UpdateConfig.h"
 #include "UpdateFeedSignature.h"
+#include "UpdateInstaller.h"
+#include "UpdateNetwork.h"
 
 #include <QCryptographicHash>
 #include <QJsonDocument>
@@ -16,6 +18,36 @@ namespace updatetest {
 using airo::plugin::packages::Ed25519KeyPair;
 using airo::plugin::packages::Ed25519Signer;
 using airo::plugin::packages::PackageSignature;
+
+// O UpdateController é dono da rede e do instalador; os testes guardam os falsos e entregam um
+// repasse, para conferir o que aconteceu depois e trocar de controlador no meio.
+class ForwardingNetwork : public airo::UpdateNetwork
+{
+public:
+    explicit ForwardingNetwork(airo::UpdateNetwork &target) : m_target(target) {}
+    airo::UpdateTransfer *fetch(const QUrl &url, qint64 maxBytes, QObject *parent) override
+    {
+        return m_target.fetch(url, maxBytes, parent);
+    }
+    airo::UpdateTransfer *download(const QUrl &url, const QString &filePath, qint64 maxBytes, QObject *parent) override
+    {
+        return m_target.download(url, filePath, maxBytes, parent);
+    }
+
+private:
+    airo::UpdateNetwork &m_target;
+};
+
+class ForwardingInstaller : public airo::UpdateInstaller
+{
+public:
+    explicit ForwardingInstaller(airo::UpdateInstaller &target) : m_target(target) {}
+    Block block() const override { return m_target.block(); }
+    bool start(const QString &packagePath, AfterInstall after) override { return m_target.start(packagePath, after); }
+
+private:
+    airo::UpdateInstaller &m_target;
+};
 
 inline const QString Platform = QStringLiteral("test-platform");
 

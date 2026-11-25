@@ -28,8 +28,8 @@ static_assert(int(Block::None) == int(InstallBlock::None) && int(Block::ReadOnly
 UpdateController::UpdateController(Dependencies dependencies, QObject *parent)
     : QObject(parent)
     , m_settings(dependencies.settings)
-    , m_network(dependencies.network)
-    , m_installer(dependencies.installer)
+    , m_network(std::move(dependencies.network))
+    , m_installer(std::move(dependencies.installer))
     , m_config(std::move(dependencies.config))
     , m_downloadFolder(std::move(dependencies.downloadFolder))
     , m_now(std::move(dependencies.now))
@@ -50,7 +50,11 @@ UpdateController::UpdateController(Dependencies dependencies, QObject *parent)
     });
 }
 
-UpdateController::~UpdateController() = default;
+UpdateController::~UpdateController()
+{
+    delete m_download; // antes da rede (m_network), que os pedidos deles usam
+    delete m_check;
+}
 
 UpdateController::InstallBlock UpdateController::installBlock() const
 {

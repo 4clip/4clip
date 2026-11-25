@@ -11,6 +11,7 @@
 #include <QtQml/qqmlregistration.h>
 
 #include <functional>
+#include <memory>
 
 class QSettings;
 
@@ -76,8 +77,8 @@ public:
     struct Dependencies
     {
         QSettings *settings = nullptr;
-        UpdateNetwork *network = nullptr;
-        UpdateInstaller *installer = nullptr;
+        std::unique_ptr<UpdateNetwork> network;
+        std::unique_ptr<UpdateInstaller> installer;
         UpdateConfig config;
         QString downloadFolder;
         std::function<QDateTime()> now; // vazio: a hora do sistema
@@ -141,8 +142,8 @@ private:
     QDateTime now() const;
 
     QPointer<QSettings> m_settings;
-    UpdateNetwork *m_network = nullptr;
-    UpdateInstaller *m_installer = nullptr;
+    std::unique_ptr<UpdateNetwork> m_network; // a procura e o download em andamento saem antes (~UpdateController)
+    std::unique_ptr<UpdateInstaller> m_installer;
     UpdateConfig m_config;
     QString m_downloadFolder;
     std::function<QDateTime()> m_now;

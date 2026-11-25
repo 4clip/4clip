@@ -85,8 +85,6 @@ class StingerPreload;
 class TourController;
 class TrainingMode;
 class UpdateController;
-class UpdateInstaller;
-class UpdateNetwork;
 class TransitionsController;
 class TriggerController;
 class VideoSettingsController;
@@ -425,8 +423,6 @@ private:
     std::unique_ptr<CloudClock> m_cloudClock;
     CloudSettingsController *m_cloudSettings = nullptr;
     CloudUploadController *m_cloudUpload = nullptr;
-    std::unique_ptr<UpdateNetwork> m_updateNetwork;
-    std::unique_ptr<UpdateInstaller> m_updateInstaller;
     UpdateController *m_updates = nullptr;
     ScreenList *m_screens = nullptr;
     ExternalOutputController *m_externalOutputs = nullptr;

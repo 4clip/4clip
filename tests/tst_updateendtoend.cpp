@@ -66,7 +66,6 @@ private:
     QByteArray m_package;
     QByteArray m_servedPackage;
     QNetworkAccessManager m_access;
-    std::unique_ptr<QtUpdateNetwork> m_network;
     RecordingInstaller m_installer;
     std::unique_ptr<QSettings> m_settings;
     std::unique_ptr<UpdateController> m_updates;
@@ -91,6 +90,13 @@ private:
         return QTest::qWaitFor([&] { return m_updates->state() == state; }, 10000);
     }
 
+    std::unique_ptr<UpdateController> controller(const QString &feed)
+    {
+        return std::make_unique<UpdateController>(UpdateController::Dependencies {
+            m_settings.get(), std::make_unique<QtUpdateNetwork>(&m_access), std::make_unique<ForwardingInstaller>(m_installer),
+            config(url(feed), m_key), m_dir.filePath(QStringLiteral("downloads")), {}});
+    }
+
 private slots:
     void initTestCase()
     {
@@ -102,7 +108,6 @@ private slots:
         m_tcp = new QTcpServer(this);
         QVERIFY(m_tcp->listen(QHostAddress::LocalHost));
         QVERIFY(m_server.bind(m_tcp));
-        m_network = std::make_unique<QtUpdateNetwork>(&m_access);
     }
 
     void init()
@@ -111,9 +116,7 @@ private slots:
         m_installer.package.clear();
         m_settings = std::make_unique<QSettings>(m_dir.filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
         m_settings->clear();
-        m_updates = std::make_unique<UpdateController>(UpdateController::Dependencies {
-            m_settings.get(), m_network.get(), &m_installer, config(url(QStringLiteral("airo-update.json")), m_key),
-            m_dir.filePath(QStringLiteral("downloads")), {}});
+        m_updates = controller(QStringLiteral("airo-update.json"));
     }
 
     void cleanup() { m_updates.reset(); }
@@ -181,9 +184,7 @@ private slots:
     void missingFeedIsOffline()
     {
         m_updates.reset();
-        m_updates = std::make_unique<UpdateController>(UpdateController::Dependencies {
-            m_settings.get(), m_network.get(), &m_installer, config(url(QStringLiteral("nao-existe.json")), m_key),
-            m_dir.filePath(QStringLiteral("downloads")), {}});
+        m_updates = controller(QStringLiteral("nao-existe.json"));
         m_updates->checkNow();
         QVERIFY(waitFor(UpdateController::State::Idle));
         QCOMPARE(m_updates->problem(), UpdateController::Problem::Offline);

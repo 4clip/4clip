@@ -17,11 +17,9 @@ namespace airo {
 void AppController::createUpdates()
 {
     const QString folder = AppPaths::dataFolder(QStringLiteral("updates"));
-    m_updateNetwork = std::make_unique<QtUpdateNetwork>(new QNetworkAccessManager(this));
-    m_updateInstaller = makeSystemUpdateInstaller(folder);
-    m_updates = new UpdateController({m_settings, m_updateNetwork.get(), m_updateInstaller.get(),
-                                      UpdateConfig::forThisBuild(), QDir(folder).filePath(QStringLiteral("downloads")),
-                                      {}},
+    m_updates = new UpdateController({m_settings, std::make_unique<QtUpdateNetwork>(new QNetworkAccessManager(this)),
+                                      makeSystemUpdateInstaller(folder), UpdateConfig::forThisBuild(),
+                                      QDir(folder).filePath(QStringLiteral("downloads")), {}},
                                      this);
     m_updates->setOnAir(m_onAir->onAir());
     connect(m_onAir, &OnAirWatch::onAirChanged, m_updates, &UpdateController::setOnAir);

@@ -138,7 +138,8 @@ private:
     void create(UpdateConfig config)
     {
         m_updates = std::make_unique<UpdateController>(
-            UpdateController::Dependencies {m_settings.get(), &m_network, &m_installer, std::move(config),
+            UpdateController::Dependencies {m_settings.get(), std::make_unique<ForwardingNetwork>(m_network),
+                                            std::make_unique<ForwardingInstaller>(m_installer), std::move(config),
                                             downloads(), [this] { return m_now; }});
     }
 
