@@ -133,7 +133,7 @@ private slots:
     void stateGoesToTheInput()
     {
         Project project = ProjectTemplates::create(Church);
-        const QVariantMap state{{QStringLiteral("presentation"), 2}};
+        const QVariantMap state{{QStringLiteral("presentation"), QStringLiteral("main")}};
         TemplatePluginSlots::apply(project, {{LyricsInput, MeuHinario, HymnalType, {}, state}},
                                    activeOnly({MeuHinario}));
         QCOMPARE(PluginInput::stateOf(inputOf(project, LyricsInput)), state);

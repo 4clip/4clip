@@ -2013,7 +2013,9 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   (plugin)" abaixo). Começa desligado como os outros. Até a 0.1.2 ele começava ativo (o modelo
   "Evento esportivo", removido, contava com ele): `LegacyPluginDefaults` (src/app, chamado no
   `main.cpp` antes de `activateSaved()`) grava "ativo" quando não há escolha guardada e as
-  boas-vindas já foram vistas, para não desligar o placar de quem já usava. O mecanismo
+  boas-vindas já foram vistas, para não desligar o placar de quem já usava. Roda uma vez só (marca
+  `migrations/placarDefaultChecked`, gravada na primeira abertura desta versão), para a instalação
+  nova não ser tomada por usuário antigo depois de ver as boas-vindas. O mecanismo
   `PluginRegistry::Source::firstRun` (`FirstRun::Active`) continua, sem nenhum plugin interno usando.
 - Biblioteca comum dos plugins que vêm com o Airo: `plugins/common/` (namespace
   `airo::plugincommon`), em dois alvos estáticos. `airoplugin_render` (só QtCore/QtGui): estilo do

@@ -34,6 +34,14 @@ private slots:
         QVERIFY(!settings->contains(PlacarActiveKey));
     }
 
+    void newInstallStaysOffAfterTheWelcome()
+    {
+        LegacyPluginDefaults::keepPlacarActive(*settings); // 1ª abertura
+        settings->setValue(WelcomeSeenKey, true);           // fechou as boas-vindas
+        LegacyPluginDefaults::keepPlacarActive(*settings); // 2ª abertura
+        QVERIFY(!settings->value(PlacarActiveKey, false).toBool());
+    }
+
     void earlierUserKeepsThePlacarActive()
     {
         settings->setValue(WelcomeSeenKey, true);

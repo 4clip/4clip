@@ -14,9 +14,9 @@ class OnAirWatch;
 class ScoreboardController;
 class ScoreboardDraftPreview;
 
-// Plugin Placar (vem com o Airo, ativo na primeira vez): input com times, pontos, períodos e
-// cronômetro, para jogos e campeonatos. Todos os inputs Placar do preset mostram o mesmo jogo
-// (MatchHub). Desenho em docs/plugins/PLACAR.md.
+// Plugin Placar (vem com o Airo e começa desligado, como os outros): input com times, pontos,
+// períodos e cronômetro, para jogos e campeonatos. Todos os inputs Placar do preset mostram o
+// mesmo jogo (MatchHub). Desenho em docs/plugins/PLACAR.md.
 class PlacarPlugin final : public plugin::AiroPlugin
 {
 public:

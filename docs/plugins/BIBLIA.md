@@ -137,7 +137,7 @@ dos seletores (`BiblePicker`, `VerseFinder`); nenhuma regra de leitura mora nele
   `tst_bb_interface` (arquivos QML registrados existem no módulo, o `settings.state` do
   formulário é o que o plugin lê, abrir um resultado da busca escolhe só aquele versículo, as
   regras do `QueueDraft`) e `tst_bb_window` (versículo escolhido, motivo da recusa, versículos
-  da leitura sem reset, índice velho da fila, remover a versão no ar ou no preview)).
+  da leitura sem reset, índice velho da fila, remover a versão no ar ou no preview).
 - Modelo: `tst_bb_template` (a vaga do Culto cita o id e o tipo do plugin).
 
 ## Fica de fora
