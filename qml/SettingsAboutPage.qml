@@ -82,7 +82,7 @@ ColumnLayout {
             text: qsTr("A procura só lê um arquivo público do site do Airo e envia a versão e o sistema. Nenhum dado do projeto ou da igreja sai do computador.")
             color: Theme.textSecondary
             font.family: Theme.sans
-            font.pixelSize: 11.5
+            font.pixelSize: 12
             wrapMode: Text.WordWrap
         }
     }
