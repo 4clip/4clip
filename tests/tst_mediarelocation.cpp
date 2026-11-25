@@ -281,7 +281,7 @@ private slots:
     void oldAbsolutePresetStillOpens()
     {
         const QString video = touch(QStringLiteral("midias/a.mp4"));
-        const QByteArray json = QStringLiteral(R"({"fourclip": 1, "name": "Antigo", "inputs": [
+        const QByteArray json = QStringLiteral(R"({"4clip": 1, "name": "Antigo", "inputs": [
             {"id": 1, "name": "Vídeo", "kind": "Video", "settings": {"file": "%1"}}]})")
                                     .arg(video)
                                     .toUtf8();
@@ -302,7 +302,7 @@ private slots:
     {
         const QString preset = dir->filePath(QStringLiteral("p/Culto.4clip"));
         const QString video = touch(QStringLiteral("p/Culto - mídias/a.mp4"));
-        const QByteArray json = QByteArrayLiteral(R"({"fourclip": 1, "name": "Culto", "futuro": 7, "inputs": [
+        const QByteArray json = QByteArrayLiteral(R"({"4clip": 1, "name": "Culto", "futuro": 7, "inputs": [
             {"id": 1, "name": "Vídeo", "kind": "Video", "detail": "Vídeo · antigo.mp4", "settings": {"file": "/sumiu/antigo.mp4", "loop": true}},
             {"id": 2, "name": "Lista", "kind": "List", "settings": {"items": [{"file": "/sumiu/a.mp4", "seconds": 4}]}},
             {"id": 3, "name": "Hinário", "kind": "PluginDeOutroLugar", "settings": {"plugin": "x"}}]})");
@@ -318,7 +318,7 @@ private slots:
 
         QVERIFY(file.open(QIODevice::ReadOnly));
         const QJsonObject root = QJsonDocument::fromJson(file.readAll()).object();
-        QCOMPARE(root.value(QStringLiteral("fourclip")).toInt(), 1);
+        QCOMPARE(root.value(QStringLiteral("4clip")).toInt(), 1);
         QCOMPARE(root.value(QStringLiteral("futuro")).toInt(), 7);
         const QJsonArray inputs = root.value(QStringLiteral("inputs")).toArray();
         QCOMPARE(inputs.size(), 3);

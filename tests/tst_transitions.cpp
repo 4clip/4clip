@@ -101,7 +101,7 @@ private slots:
 
     void oldPresetGetsDefaultButtons()
     {
-        const QByteArray json = R"({"fourclip": 1, "name": "Antigo", "inputs": [
+        const QByteArray json = R"({"4clip": 1, "name": "Antigo", "inputs": [
             {"id": 1, "name": "Câmera", "kind": "Camera"}]})";
         Project project;
         QString error;

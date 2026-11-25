@@ -39,11 +39,10 @@ bool migrateFolder(const QString &legacy, const QString &current)
 
 QString legacyDataFolder(const QString &currentDataFolder)
 {
-    QDir base(currentDataFolder);
-    base.cdUp();
-    base.cdUp();
+    // Só o texto do caminho: a pasta atual ainda pode não existir.
+    const QString base = QFileInfo(QFileInfo(currentDataFolder).absolutePath()).absolutePath();
     const QString name = QLatin1String(LegacyName);
-    return base.filePath(name + QLatin1Char('/') + name);
+    return base + QLatin1Char('/') + name + QLatin1Char('/') + name;
 }
 
 void migrate()
