@@ -1,7 +1,9 @@
 # Assistente de IA (proposta)
 
-Status: **proposta, nada implementado.** Este documento registra o que foi decidido com o dono
-do projeto e como a funcionalidade deve ser construída, para quem for implementar.
+Status: **em desenvolvimento.** Feito: cadastro de ações e controlador com cliente de IA falso
+(etapas 1 e 2, com testes). Falta: cliente real, montagem do preset, chave e serviço, interface e
+voz. Este documento registra o que foi decidido com o dono do projeto e como a funcionalidade é
+construída.
 
 Protótipo clicável: [design/prototipos/assistente.html](../design/prototipos/assistente.html)
 (abre direto no navegador; as respostas são roteirizadas, sem IA). Mockup:
@@ -47,22 +49,29 @@ que o Airo já tem, com nome, parâmetros validados e permissão: as mesmas da A
 
 ## Cadastro de ações
 
-Cada ação do Airo é declarada **uma vez**, numa tabela única usada por API, atalhos, MIDI e
-assistente. A tabela de `ApiFunctions` já tem nome e permissão; falta acrescentar:
+A execução continua num lugar só: `ApiFunctions`, usada por API, atalhos e assistente, com nome,
+parâmetros validados e permissão. O assistente acrescenta, em `src/assistant/ActionCatalog`, para
+cada ação que expõe:
 
-- **formato dos parâmetros** (tipo, obrigatório, valores aceitos), de onde sai a ferramenta da IA
-  com esquema estrito;
+- **formato dos parâmetros** (tipo, obrigatório), de onde sai a ferramenta da IA com esquema
+  estrito;
 - **nível de risco**, de onde sai a regra de confirmação.
+
+Cada linha do catálogo aponta para uma função da API, e um teste confere que a função existe e
+que o assistente tem a permissão dela. Assim a lista do assistente cresce aos poucos, sem mexer
+nas funções.
 
 | Nível | Exemplos | No assistente |
 |---|---|---|
 | Lê | `state`, `HymnSearch` | roda direto |
-| Prepara | `PreviewInput`, `HymnOpen`, `SetTransitionEffect1` | roda direto (nada muda no ar) |
+| Prepara | `PreviewInput`, `HymnQueueAdd`, `BibleQueueAdd` | roda direto (nada muda no ar) |
 | Navega no que já está no ar | `HymnNext`, `HymnStanza`, `NextItem` | roda direto, como a seta do teclado |
-| Vai ao ar | `Cut`, `Fade`, `OverlayInput1In`, `FadeToBlack`, `StartRecording`, `StartStreaming` | **cartão de confirmação** |
+| Vai ao ar | `Cut`, `Fade`, `OverlayInput1In`, `FadeToBlack`, `HymnOpen`, `BibleOpen`, `StartRecording`, `StartStreaming` | **cartão de confirmação** |
 | Para algo | `StopStreaming`, `StopRecording`, `StopMultiCorder` | **confirmação em vermelho**, sempre |
 
-Toda função nova da API passa a valer automaticamente no assistente, com a confirmação certa.
+`HymnOpen` e `BibleOpen` ficam em "vai ao ar": se o Hinário ou a Bíblia já estão no ar, abrir
+troca a letra na hora. Para preparar sem mostrar, a IA usa a fila (`HymnQueueAdd`,
+`BibleQueueAdd`).
 Quando houver centenas de ações, a API da Claude tem busca de ferramentas (carrega só as que
 servem para o pedido).
 
@@ -199,12 +208,13 @@ Segue o [ARCHITECTURE.md](ARCHITECTURE.md): regra no controlador, QML só mostra
 
 | Onde | Classe (nome provisório) | Responsabilidade |
 |---|---|---|
-| `src/api` | cadastro de ações (evolução da tabela de `ApiFunctions`) | nome, parâmetros, permissão e nível de risco de cada ação |
+| `src/assistant` | `ActionCatalog`, `AssistantAction` (feito) | formato dos parâmetros e nível de risco de cada ação, apontando para a função da API |
 | `src/core` | `PresetPlan`, `PresetPlanBuilder` | plano do preset e montagem do `Project`, sem Qt de interface |
-| `src/assistant` (ou `src/controllers`) | `AiClient` (interface) | manda a conversa, recebe texto e chamadas de ferramenta |
+| `src/assistant` | `AiClient` (interface, feito) | manda a conversa, recebe texto e chamadas de ferramenta |
 | | `ClaudeAiClient` | implementação real por HTTP, serviço do Airo ou chave própria |
-| `src/controllers` | `AssistantController` | conversa, classifica cada chamada pelo risco, pede confirmação, executa por `ApiFunctions` |
-| `src/models` | `AssistantMessagesModel` | mensagens e cartões para o QML (papel `kind` por tipo) |
+| `src/assistant` | `AssistantCalls` (feito) | ferramentas de uma resposta: roda direto ou para no cartão, pelo nível de risco |
+| `src/controllers` | `AssistantController` (feito) | conversa e idas e voltas com a IA; executa por `ApiFunctions` via `AssistantCalls` |
+| `src/models` | `AssistantMessagesModel` (feito) | mensagens e cartões para o QML (papel `kind` por tipo) |
 | `qml/` | `AssistantPanel.qml`, `AssistantCommandBar.qml`, um delegate por cartão | só apresentação |
 
 `AppController` só cria e liga. Nenhuma regra do assistente no QML nem no motor.

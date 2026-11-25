@@ -638,6 +638,8 @@ qt_add_qml_module(airoui
         src/models/ApiClientModel.h
         src/models/ApiTokenModel.cpp
         src/models/ApiTokenModel.h
+        src/models/AssistantMessagesModel.cpp
+        src/models/AssistantMessagesModel.h
         src/models/AudioModel.cpp
         src/models/AudioModel.h
         src/models/ExternalOutputModel.cpp
@@ -901,6 +903,8 @@ qt_add_qml_module(airoui
         src/plugins/ui/TrustedPluginKeys.cpp
         src/plugins/ui/TrustedPluginKeys.h
         src/controllers/AppPreferencesController.cpp
+        src/controllers/AssistantController.cpp
+        src/controllers/AssistantController.h
         src/controllers/AppPreferencesController.h
         src/controllers/ThemePreference.cpp
         src/controllers/ThemePreference.h
@@ -977,6 +981,16 @@ qt_add_qml_module(airoui
         src/app/LanguageController.h
         src/app/PluginEventBridge.cpp
         src/app/PluginEventBridge.h
+        src/assistant/ActionCatalog.cpp
+        src/assistant/ActionCatalog.h
+        src/assistant/ActionSummary.cpp
+        src/assistant/ActionSummary.h
+        src/assistant/AiClient.h
+        src/assistant/AssistantAction.h
+        src/assistant/AssistantCalls.cpp
+        src/assistant/AssistantCalls.h
+        src/assistant/AssistantPrompt.cpp
+        src/assistant/AssistantPrompt.h
         src/api/ApiAudioFunctions.cpp
         src/api/ApiAudioFunctions.h
         src/api/ApiAudioState.cpp
@@ -1128,6 +1142,7 @@ target_include_directories(airoui PUBLIC
     src/app
     src/api
     src/api/obsws
+    src/assistant
     src/webhooks
     src/cloud
     src/plugins/api

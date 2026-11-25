@@ -35,6 +35,187 @@
     </message>
 </context>
 <context>
+    <name>ActionCatalog</name>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="126"/>
+        <source>Parâmetro desconhecido em %1: %2</source>
+        <translation>Unknown parameter in %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="131"/>
+        <source>Valor inválido para %1 em %2.</source>
+        <translation>Invalid value for %1 in %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="138"/>
+        <source>Falta o parâmetro %1 em %2.</source>
+        <translation>Missing parameter %1 in %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="158"/>
+        <source>Preview</source>
+        <translation>Preview</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="161"/>
+        <source>Corte</source>
+        <translation>Cut</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="164"/>
+        <source>Fade</source>
+        <translation>Fade</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="167"/>
+        <source>Transição padrão</source>
+        <translation>Default transition</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="169"/>
+        <source>Transição</source>
+        <translation>Transition</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="172"/>
+        <source>Direto no ar</source>
+        <translation>Straight to air</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="175"/>
+        <source>Fade to Black</source>
+        <translation>Fade to Black</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="185"/>
+        <source>Overlay %1</source>
+        <translation>Overlay %1</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="190"/>
+        <source>Tirar overlay %1</source>
+        <translation>Remove overlay %1</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="193"/>
+        <source>Tirar todos os overlays</source>
+        <translation>Remove all overlays</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="201"/>
+        <source>Começar a gravação</source>
+        <translation>Start recording</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="203"/>
+        <source>Começar a transmissão</source>
+        <translation>Start streaming</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="205"/>
+        <source>Parar a gravação</source>
+        <translation>Stop recording</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="207"/>
+        <source>Parar a transmissão</source>
+        <translation>Stop streaming</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="215"/>
+        <source>Próximo item</source>
+        <translation>Next item</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="219"/>
+        <source>Item anterior</source>
+        <translation>Previous item</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="238"/>
+        <source>Procurar hino</source>
+        <translation>Search hymn</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="241"/>
+        <source>Hino na fila</source>
+        <translation>Hymn to queue</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="243"/>
+        <source>Abrir hino</source>
+        <translation>Open hymn</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="247"/>
+        <source>Próxima tela do hino</source>
+        <translation>Next hymn screen</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="249"/>
+        <source>Tela anterior do hino</source>
+        <translation>Previous hymn screen</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="251"/>
+        <source>Começo do hino</source>
+        <translation>Start of hymn</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="253"/>
+        <source>Estrofe</source>
+        <translation>Stanza</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="255"/>
+        <source>Mostrar a letra</source>
+        <translation>Show lyrics</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="257"/>
+        <source>Ocultar a letra</source>
+        <translation>Hide lyrics</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="270"/>
+        <source>Passagem na fila</source>
+        <translation>Passage to queue</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="273"/>
+        <source>Abrir passagem</source>
+        <translation>Open passage</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="278"/>
+        <source>Próximo versículo</source>
+        <translation>Next verse</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="280"/>
+        <source>Versículo anterior</source>
+        <translation>Previous verse</translation>
+    </message>
+</context>
+<context>
+    <name>ActionSummary</name>
+    <message>
+        <location filename="../src/assistant/ActionSummary.cpp" line="32"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionSummary.cpp" line="34"/>
+        <source>hino %1</source>
+        <translation>hymn %1</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionSummary.cpp" line="36"/>
+        <source>refrão</source>
+        <translation>chorus</translation>
+    </message>
+</context>
+<context>
     <name>AddInputCommonFields</name>
     <message>
         <location filename="../qml/AddInputCommonFields.qml" line="17"/>
@@ -921,6 +1102,19 @@
         <location filename="../qml/ApiWebSocketCard.qml" line="41"/>
         <source>Porta do servidor WebSocket</source>
         <translation>WebSocket server port</translation>
+    </message>
+</context>
+<context>
+    <name>AssistantCalls</name>
+    <message>
+        <location filename="../src/assistant/AssistantCalls.cpp" line="185"/>
+        <source>O assistente não tem permissão para: %1.</source>
+        <translation>The assistant has no permission for: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/AssistantCalls.cpp" line="188"/>
+        <source>Input não encontrado: %1</source>
+        <translation>Input not found: %1</translation>
     </message>
 </context>
 <context>
@@ -15580,6 +15774,24 @@
         <location filename="../src/app/AppControllerPlugins.cpp" line="66"/>
         <source>%1 instalado.</source>
         <translation>%1 installed.</translation>
+    </message>
+</context>
+<context>
+    <name>airo::AssistantController</name>
+    <message>
+        <location filename="../src/controllers/AssistantController.cpp" line="77"/>
+        <source>O assistente parou: o pedido precisou de etapas demais. Tente pedir por partes.</source>
+        <translation>The assistant stopped: the request took too many steps. Try asking in parts.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AssistantController.cpp" line="95"/>
+        <source>O assistente não respondeu: %1</source>
+        <translation>The assistant did not respond: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/AssistantController.cpp" line="98"/>
+        <source>O assistente não pode ajudar com esse pedido.</source>
+        <translation>The assistant can&apos;t help with that request.</translation>
     </message>
 </context>
 <context>

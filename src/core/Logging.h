@@ -13,3 +13,4 @@ Q_DECLARE_LOGGING_CATEGORY(lcWebhooks)
 Q_DECLARE_LOGGING_CATEGORY(lcMidi)
 Q_DECLARE_LOGGING_CATEGORY(lcCloud)
 Q_DECLARE_LOGGING_CATEGORY(lcPlugins) // plugins instalados: pacotes, atualizações e loja
+Q_DECLARE_LOGGING_CATEGORY(lcAssistant) // assistente de IA: pedidos, ferramentas e falhas
