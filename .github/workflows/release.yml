@@ -34,6 +34,8 @@ env:
 jobs:
   build:
     uses: ./.github/workflows/build.yml
+    # O build usa o secret FOURCLIP_LICENSE_PUBLIC_KEYS (chave das licenças), quando existe.
+    secrets: inherit
 
   release:
     name: Publicar a release

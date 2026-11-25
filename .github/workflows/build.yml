@@ -23,6 +23,14 @@ concurrency:
 permissions:
   contents: read
 
+# Servidor de licenças do build oficial (o airo-web em conta.4clip.io) e a chave pública que
+# confere as licenças dele. A chave vem do secret FOURCLIP_LICENSE_PUBLIC_KEYS ("id=base64") e
+# nunca fica no repositório; sem o secret, o app sai sem conferir assinatura, como antes
+# (LicenseController::enabled só liga com chave). docs/LICENCA-DESENHO.md.
+env:
+  FOURCLIP_LICENSE_SERVER_URL: https://conta.4clip.io
+  FOURCLIP_LICENSE_PUBLIC_KEYS: ${{ secrets.FOURCLIP_LICENSE_PUBLIC_KEYS }}
+
 jobs:
   linux:
     name: Linux x86_64 (AppImage)
@@ -95,6 +103,8 @@ jobs:
           -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           -DFOURCLIP_WARNINGS_AS_ERRORS=ON
           -DFOURCLIP_BUILD_TESTS=ON -DFOURCLIP_WITH_LIBOBS=ON
+          -DFOURCLIP_LICENSE_SERVER_URL="$FOURCLIP_LICENSE_SERVER_URL"
+          -DFOURCLIP_LICENSE_PUBLIC_KEYS="$FOURCLIP_LICENSE_PUBLIC_KEYS"
 
       - name: Compilar (4clip e testes)
         id: build
@@ -262,6 +272,8 @@ jobs:
           -DOPENSSL_ROOT_DIR="$env:FOURCLIP_VCPKG_PREFIX"
           -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
           -DFOURCLIP_BUILD_TESTS=ON -DFOURCLIP_WITH_LIBOBS=ON -DFOURCLIP_WITH_BROWSER=OFF
+          -DFOURCLIP_LICENSE_SERVER_URL="$env:FOURCLIP_LICENSE_SERVER_URL"
+          -DFOURCLIP_LICENSE_PUBLIC_KEYS="$env:FOURCLIP_LICENSE_PUBLIC_KEYS"
 
       # A ferramenta de empacotar plugins roda durante o build: o Qt e o OpenSSL no PATH.
       - name: Compilar
@@ -418,7 +430,9 @@ jobs:
           cmake --preset macos-release \
             -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-            -DCMAKE_OBJCXX_COMPILER_LAUNCHER=ccache
+            -DCMAKE_OBJCXX_COMPILER_LAUNCHER=ccache \
+            -DFOURCLIP_LICENSE_SERVER_URL="$FOURCLIP_LICENSE_SERVER_URL" \
+            -DFOURCLIP_LICENSE_PUBLIC_KEYS="$FOURCLIP_LICENSE_PUBLIC_KEYS"
 
       - name: Compilar (4clip.app e os testes do macOS)
         id: build
