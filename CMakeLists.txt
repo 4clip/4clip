@@ -975,8 +975,6 @@ qt_add_qml_module(airoui
         src/app/LanguageController.h
         src/app/PluginEventBridge.cpp
         src/app/PluginEventBridge.h
-        src/app/LegacyPluginDefaults.cpp
-        src/app/LegacyPluginDefaults.h
         src/api/ApiAudioFunctions.cpp
         src/api/ApiAudioFunctions.h
         src/api/ApiAudioState.cpp

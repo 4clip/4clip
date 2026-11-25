@@ -4,7 +4,6 @@
 #include "ExternalPluginsController.h"
 #include "IncomingLinks.h"
 #include "LanguageController.h"
-#include "LegacyPluginDefaults.h"
 #include "Logging.h"
 #include "MeuHinarioPlugin.h"
 #include "PackageQmlGuard.h"
@@ -176,13 +175,8 @@ void loadPlugins(airo::AppController &controller)
 {
     controller.plugins()->add(std::make_unique<airo::meuhinario::MeuHinarioPlugin>());
     controller.plugins()->add(std::make_unique<airo::biblia::BibliaPlugin>());
-    // Todos começam desligados; quem já usava o Airo continua com o Placar como estava.
     controller.plugins()->add(std::make_unique<airo::placar::PlacarPlugin>());
     controller.externalPlugins()->loadInstalled();
-    {
-        const std::unique_ptr<QSettings> settings(airo::AppController::createSettings());
-        airo::LegacyPluginDefaults::keepPlacarActive(*settings);
-    }
     controller.plugins()->activateSaved();
 }
 
