@@ -56,7 +56,7 @@ calculam do mesmo jeito, então id e chave nunca ficam desencontrados.
 | Sistema | Pacote | O auxiliar faz | Quando não dá |
 |---|---|---|---|
 | macOS | `Airo-macOS-arm64.dmg` | monta o DMG, confere a assinatura do `Airo.app` (`codesign --verify`), copia com `ditto`, troca o `.app` | rodando do DMG, de Downloads isolado pelo macOS (AppTranslocation) ou de pasta sem permissão |
-| Windows | `Airo-Windows-x64.zip` | extrai ao lado da pasta do Airo (`Expand-Archive`) e troca as pastas por rename, com novas tentativas enquanto auxiliares do navegador saem | pasta sem permissão de gravação |
+| Windows | `Airo-Windows-x64.zip` | extrai ao lado da pasta do Airo (`ZipFile` do .NET; o `Expand-Archive` quebra com o PowerShell 7 instalado) e troca as pastas por rename, com novas tentativas enquanto auxiliares do navegador saem | pasta sem permissão de gravação |
 | Linux | `Airo-Linux-x86_64.AppImage` | copia ao lado e troca o arquivo por rename (`$APPIMAGE`) | fora do AppImage ou pasta sem permissão |
 
 Nos casos em que não dá, o Airo ainda avisa da versão nova, mas explica o motivo e aponta o site

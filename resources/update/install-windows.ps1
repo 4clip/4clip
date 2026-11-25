@@ -45,7 +45,12 @@ if ($airo -and -not $airo.WaitForExit($WaitMs)) { Write-Log 'o Airo não fechou'
 
 # 2. Extrai ao lado (mesmo disco: a troca é só renomear). O zip tem a pasta Airo\ com o Airo.exe.
 Remove-Item -LiteralPath $Stage -Recurse -Force -ErrorAction SilentlyContinue
-try { Expand-Archive -LiteralPath $Package -DestinationPath $Stage -Force } catch { Stop-Update "não extraiu o zip: $_" }
+# Direto pelo .NET, não pelo Expand-Archive: com o PowerShell 7 instalado, o powershell.exe pode
+# carregar o módulo Archive dele (PSModulePath herdado) e falhar no ExtractToDirectory.
+try {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($Package, $Stage)
+} catch { Stop-Update "não extraiu o zip: $_" }
 $New = Join-Path $Stage 'Airo'
 if (-not (Test-Path -LiteralPath (Join-Path $New 'Airo.exe'))) { Stop-Update 'o zip não tem Airo\Airo.exe' }
 

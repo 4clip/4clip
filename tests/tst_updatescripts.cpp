@@ -157,7 +157,10 @@ private slots:
         QVERIFY(writeFile(path(QStringLiteral("zip-src/Airo/Airo.exe")), "nova"));
         QVERIFY(writeFile(path(QStringLiteral("zip-src/Airo/core/x.dll")), "dll"));
         const QString zip = path(QStringLiteral("Airo-Windows-x64.zip"));
-        const QString compress = QStringLiteral("Compress-Archive -Path '%1' -DestinationPath '%2' -Force")
+        // Como o tools/package-windows.ps1: a pasta Airo\ na raiz do zip.
+        const QString compress = QStringLiteral("Add-Type -AssemblyName System.IO.Compression.FileSystem; "
+                                                "[System.IO.Compression.ZipFile]::CreateFromDirectory('%1', '%2', "
+                                                "[System.IO.Compression.CompressionLevel]::Optimal, $true)")
                                      .arg(QDir::toNativeSeparators(path(QStringLiteral("zip-src/Airo"))), QDir::toNativeSeparators(zip));
         QCOMPARE(run(QStringLiteral("powershell.exe"), {QStringLiteral("-NoProfile"), QStringLiteral("-Command"), compress}), 0);
 
