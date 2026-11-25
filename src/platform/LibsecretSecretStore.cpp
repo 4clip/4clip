@@ -19,18 +19,22 @@ const char *const ServiceAttribute = "service";
 const char *const AccountAttribute = "account";
 
 // Esquema próprio: o nome separa os itens do Airo dos de outros apps no mesmo cofre.
+// A struct tem campos reservados; zerada com {} e preenchida campo a campo, nenhum fica de fora
+// (o build com -Werror=missing-field-initializers recusa a lista parcial).
+SecretSchema makeSchema()
+{
+    SecretSchema schema{};
+    schema.name = "io.airo.studio.Secret";
+    schema.flags = SECRET_SCHEMA_NONE;
+    schema.attributes[0] = {ServiceAttribute, SECRET_SCHEMA_ATTRIBUTE_STRING};
+    schema.attributes[1] = {AccountAttribute, SECRET_SCHEMA_ATTRIBUTE_STRING};
+    schema.attributes[2] = {nullptr, SECRET_SCHEMA_ATTRIBUTE_STRING};
+    return schema;
+}
+
 const SecretSchema *schema()
 {
-    // Inicializadores nomeados: os campos reservados ficam zerados sem aviso de campo faltando.
-    static const SecretSchema airoSchema = {
-        .name = "io.airo.studio.Secret",
-        .flags = SECRET_SCHEMA_NONE,
-        .attributes = {
-            {ServiceAttribute, SECRET_SCHEMA_ATTRIBUTE_STRING},
-            {AccountAttribute, SECRET_SCHEMA_ATTRIBUTE_STRING},
-            {nullptr, SECRET_SCHEMA_ATTRIBUTE_STRING},
-        },
-    };
+    static const SecretSchema airoSchema = makeSchema();
     return &airoSchema;
 }
 
