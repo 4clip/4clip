@@ -12,6 +12,8 @@
 #include <QTest>
 #include <QTimer>
 
+#include <utility>
+
 using namespace airo;
 using namespace updatetest;
 
@@ -160,8 +162,12 @@ private slots:
     {
         m_settings = std::make_unique<QSettings>(m_dir.filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
         m_settings->clear();
-        m_network = {};
-        m_installer = {};
+        m_network.files.clear();
+        m_network.held.clear();
+        m_network.holdDownloads = false;
+        m_network.requests = 0;
+        m_installer.blocked = UpdateInstaller::Block::None;
+        m_installer.started.clear();
         publish(QStringLiteral("0.1.3"));
         create();
     }

@@ -33,7 +33,7 @@ public:
     }
 };
 
-qint64 finishedProcessId()
+[[maybe_unused]] qint64 finishedProcessId()
 {
     QProcess process;
     qint64 pid = 0;
@@ -108,7 +108,7 @@ private slots:
     void init()
     {
         publish(m_key);
-        m_installer = {};
+        m_installer.package.clear();
         m_settings = std::make_unique<QSettings>(m_dir.filePath(QStringLiteral("settings.ini")), QSettings::IniFormat);
         m_settings->clear();
         m_updates = std::make_unique<UpdateController>(UpdateController::Dependencies {

@@ -29,6 +29,7 @@ Block blockFor(const QString &target)
     return canWriteIn(QFileInfo(target).absolutePath()) ? Block::None : Block::NoPermission;
 }
 
+#ifndef Q_OS_WIN
 UpdateInstallPlan shellPlan(const QString &target, const QString &script)
 {
     UpdateInstallPlan plan;
@@ -38,6 +39,7 @@ UpdateInstallPlan shellPlan(const QString &target, const QString &script)
     plan.program = QStringLiteral("/bin/sh");
     return plan;
 }
+#endif
 
 } // namespace
 

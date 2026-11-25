@@ -11,7 +11,7 @@ using namespace airo;
 
 namespace {
 
-qint64 finishedProcessId()
+[[maybe_unused]] qint64 finishedProcessId()
 {
     QProcess process;
     qint64 pid = 0;
@@ -25,20 +25,20 @@ qint64 finishedProcessId()
     return pid;
 }
 
-bool writeFile(const QString &path, const QByteArray &content)
+[[maybe_unused]] bool writeFile(const QString &path, const QByteArray &content)
 {
     QDir().mkpath(QFileInfo(path).absolutePath());
     QFile file(path);
     return file.open(QIODevice::WriteOnly) && file.write(content) == content.size();
 }
 
-QByteArray readFile(const QString &path)
+[[maybe_unused]] QByteArray readFile(const QString &path)
 {
     QFile file(path);
     return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
 }
 
-int run(const QString &program, const QStringList &args)
+[[maybe_unused]] int run(const QString &program, const QStringList &args)
 {
     QProcess process;
     process.setProcessChannelMode(QProcess::ForwardedChannels);

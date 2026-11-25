@@ -12,10 +12,10 @@ Popup {
 
     readonly property var updates: App.updates
     readonly property UpdateTexts texts: UpdateTexts {}
-    readonly property int state: updates.state
-    readonly property bool hasRelease: state === UpdateController.State.Available
-                                       || state === UpdateController.State.Downloading
-                                       || state === UpdateController.State.Ready
+    readonly property int updateState: updates.state
+    readonly property bool hasRelease: updateState === UpdateController.State.Available
+                                       || updateState === UpdateController.State.Downloading
+                                       || updateState === UpdateController.State.Ready
 
     // "Procurar atualizações…": procura e mostra o resultado aqui.
     function checkAndOpen() {
@@ -45,9 +45,9 @@ Popup {
 
         DialogHeader {
             Layout.fillWidth: true
-            title: dialog.state === UpdateController.State.Ready ? qsTr("Atualização pronta")
-                 : dialog.state === UpdateController.State.Downloading ? qsTr("Baixando a atualização")
-                 : dialog.state === UpdateController.State.Available ? qsTr("Versão nova do Airo")
+            title: dialog.updateState === UpdateController.State.Ready ? qsTr("Atualização pronta")
+                 : dialog.updateState === UpdateController.State.Downloading ? qsTr("Baixando a atualização")
+                 : dialog.updateState === UpdateController.State.Available ? qsTr("Versão nova do Airo")
                  : qsTr("Atualizações do Airo")
             subtitle: qsTr("Você tem a versão %1").arg(dialog.updates.currentVersion)
             onCloseRequested: dialog.close()
@@ -99,7 +99,7 @@ Popup {
 
             ColumnLayout {
                 Layout.fillWidth: true
-                visible: dialog.state === UpdateController.State.Downloading
+                visible: dialog.updateState === UpdateController.State.Downloading
                 spacing: 6
 
                 Text {
@@ -121,7 +121,7 @@ Popup {
 
             UpdateNote {
                 Layout.fillWidth: true
-                visible: dialog.state === UpdateController.State.Ready
+                visible: dialog.updateState === UpdateController.State.Ready
                 tone: UpdateNote.Tone.Success
                 text: qsTr("Baixada e conferida (assinatura do Airo e SHA-256). Instala ao reiniciar ou quando você fechar o Airo.")
             }
