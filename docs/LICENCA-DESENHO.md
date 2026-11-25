@@ -15,7 +15,7 @@ proposta original; onde a decisão mudou algo, vale esta lista.
 | Vencida | **Só a tela de assinatura** abre ("Assinar/Renovar", "Já paguei, verificar", "Sair"); o switcher não abre |
 | Quando trava | **Só na próxima abertura**; nada muda com o app aberto, no ar ou não |
 | Servidor | **Servidor novo do Airo**: Laravel 13 + Pest + Sanctum, repo novo (`airo-app/airo-server`, privado), na **mesma VPS** do Meu Hinário (container e banco próprios, deploy pelo GitHub Actions) |
-| Conta | Conta própria do Airo, separada do Meu Hinário; login por **e-mail com código** (sem senha) e, no app, login por código no navegador (device flow) |
+| Conta | Conta própria do Airo, separada do Meu Hinário. **Cadastro numa página do servidor: nome, e-mail, senha e os dados de cobrança** (CPF ou CNPJ, telefone e endereço, que o Asaas pede para cobrar e emitir boleto), com confirmação do e-mail e "esqueci a senha". No app, login por código no navegador (device flow) |
 | Domínio | **ainda não decidido**: a URL do servidor é configurável no app e no servidor; entra antes do deploy |
 
 Mudanças em relação à proposta: a seção 1 (servidor) passa a ser um serviço novo; na seção 6, o
