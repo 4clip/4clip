@@ -25,14 +25,59 @@ Rectangle {
         function onModelReset() { root.refreshFrame() }
     }
 
-    readonly property bool hasSlide: !!input && input.slideTitle !== undefined && input.slideTitle.length > 0
+    // Por cima de outro quadro (overlay no program): sem fundo onde o input é transparente.
+    property bool layered: false
 
-    color: hasSlide ? Theme.videoPlaceholderSlide : Theme.videoPlaceholder
+    readonly property bool hasSlide: !!input && input.slideTitle !== undefined && input.slideTitle.length > 0
+    // Lower third: só a faixa embaixo; o resto do quadro é transparente, como na libobs.
+    readonly property bool lowerThird: hasSlide && input.slideLayout === "lowerThird"
+
+    color: lowerThird ? (layered ? "transparent" : Theme.video)
+                      : hasSlide ? Theme.videoPlaceholderSlide : Theme.videoPlaceholder
     clip: true
 
-    // Texto (título)
+    // Faixa do lower third: as mesmas frações de SlideLayouts::LowerThirdBand (5% de margem).
+    Rectangle {
+        visible: root.lowerThird
+        x: root.width * 0.05
+        y: root.height * 0.79
+        width: root.width * 0.50
+        height: root.height * 0.16
+        color: Theme.videoAccent
+
+        Column {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: root.width * 0.02
+            anchors.rightMargin: root.width * 0.02
+            anchors.verticalCenter: parent.verticalCenter
+
+            Text {
+                width: parent.width
+                text: root.lowerThird ? root.input.slideTitle : ""
+                color: Theme.videoText
+                font.family: Theme.sans
+                font.pixelSize: Math.round(Math.max(6, root.height * 0.05))
+                font.weight: Font.Bold
+                elide: Text.ElideRight
+            }
+            Text {
+                width: parent.width
+                visible: text.length > 0
+                text: root.lowerThird ? root.input.slideText : ""
+                color: Theme.videoText
+                font.family: Theme.sans
+                font.pixelSize: Math.round(Math.max(5, root.height * 0.034))
+                font.weight: Font.DemiBold
+                elide: Text.ElideRight
+                maximumLineCount: 1
+            }
+        }
+    }
+
+    // Texto (título em tela cheia)
     Column {
-        visible: root.hasSlide
+        visible: root.hasSlide && !root.lowerThird
         anchors.centerIn: parent
         width: parent.width * 0.9
         spacing: root.compact ? 2 : root.height * 0.025

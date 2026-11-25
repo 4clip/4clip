@@ -27,6 +27,13 @@ const QColor SlideBackground(0x0F, 0x1A, 0x2E);
 const QColor PlaceholderBackground(0x15, 0x17, 0x1C);
 const QColor PlaceholderText(0x9B, 0xA1, 0xAC);
 constexpr int SlideTextSize = 72;
+// Lower third (mockup AddTitle): faixa na cor principal padrão, texto branco. Tamanhos em
+// frações da altura do quadro, para valer em 720p e em 4K.
+const QColor LowerThirdBackground(0x3B, 0x6F, 0xE0);
+constexpr double LowerThirdPaddingX = 0.02;
+constexpr double LowerThirdPaddingY = 0.018;
+constexpr double LowerThirdTitleSize = 0.05;
+constexpr double LowerThirdBodySize = 0.034;
 constexpr int PlaceholderTextSize = 48;
 constexpr int CornerLabelSize = 28;
 
@@ -130,11 +137,40 @@ std::vector<ObsLayer> ObsSourceFactory::cameraLayers(const Input &input, const V
 
 std::vector<ObsLayer> ObsSourceFactory::slideLayers(const Input &input, const VideoFormat &format) const
 {
+    if (input.slide.layout == SlideLayout::LowerThird)
+        return lowerThirdLayers(input, format);
     const QString content = input.slide.title + QStringLiteral("\n\n") + input.slide.body;
     std::vector<ObsLayer> layers;
     layers.push_back({solidColor(input.name + QStringLiteral(" · fundo"), SlideBackground, format), LayerFit::Fill});
     layers.push_back({text(input.name, content, SlideTextSize, Qt::white), LayerFit::Contain});
     return layers;
+}
+
+// Só a faixa embaixo, sem fundo no resto: o lower third vai por cima da câmera (overlay).
+// Título na metade de cima da faixa e texto na de baixo; sem texto, o título ocupa a faixa toda.
+std::vector<ObsLayer> ObsSourceFactory::lowerThirdLayers(const Input &input, const VideoFormat &format) const
+{
+    const QRectF band = SlideLayouts::LowerThirdBand;
+    const QRectF inner = band.adjusted(LowerThirdPaddingX, LowerThirdPaddingY, -LowerThirdPaddingX, -LowerThirdPaddingY);
+    const auto size = [&format](double fraction) { return qRound(format.height * fraction); };
+
+    std::vector<ObsLayer> layers;
+    layers.push_back({solidColor(input.name + QStringLiteral(" · faixa"), LowerThirdBackground, format),
+                      LayerFit::AreaFill, FrameFit::Fit, band});
+    if (input.slide.body.isEmpty()) {
+        layers.push_back(areaText(input.name, input.slide.title, size(LowerThirdTitleSize), inner));
+        return layers;
+    }
+    const QRectF top(inner.x(), inner.y(), inner.width(), inner.height() / 2);
+    layers.push_back(areaText(input.name, input.slide.title, size(LowerThirdTitleSize), top));
+    layers.push_back(areaText(input.name + QStringLiteral(" · linha 2"), input.slide.body, size(LowerThirdBodySize),
+                              top.translated(0, top.height())));
+    return layers;
+}
+
+ObsLayer ObsSourceFactory::areaText(const QString &name, const QString &content, int size, QRectF area) const
+{
+    return {text(name, content, size, Qt::white), LayerFit::AreaText, FrameFit::Fit, area};
 }
 
 std::vector<ObsLayer> ObsSourceFactory::placeholderLayers(const Input &input, const QString &note,

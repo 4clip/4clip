@@ -219,6 +219,8 @@ QVariantMap InputsController::newDraft(int kind) const
     }
     if (value == InputKind::Browser) // 1920×1080, 30 fps, fundo transparente (AddBrowser)
         input.settings = BrowserSource().toSettings();
+    if (value == InputKind::Title) // começa como lower third, o modelo marcado no mockup AddTitle
+        input.slide.layout = SlideLayout::LowerThird;
     (m_newInputAudio ? m_newInputAudio() : NewInputAudio{}).applyTo(input);
     return InputDraft::fromInput(input);
 }
@@ -330,7 +332,7 @@ bool InputsController::affectsSource(const Input &before, const Input &after) co
 {
     return engineSettings(before) != engineSettings(after)
         || before.secret != after.secret
-        || before.slide.title != after.slide.title || before.slide.body != after.slide.body;
+        || before.slide != after.slide;
 }
 
 void InputsController::applyInPlace(const Input &before, const Input &after)

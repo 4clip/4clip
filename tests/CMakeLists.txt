@@ -440,6 +440,16 @@ if(AIRO_WITH_LIBOBS AND APPLE)
     set_tests_properties(tst_obssnapshot PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;AIRO_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
+    # Lower third do input Título: só a faixa embaixo, resto transparente; como overlay, a
+    # câmera aparece acima da faixa (tela cheia continua cobrindo), pelas miniaturas do ObsEngine.
+    qt_add_executable(tst_obslowerthird MACOSX_BUNDLE tst_obslowerthird.cpp)
+    target_link_libraries(tst_obslowerthird PRIVATE airoobs Qt6::Test)
+    airo_set_compiler_options(tst_obslowerthird)
+    airo_bundle_libobs(tst_obslowerthird)
+    add_test(NAME tst_obslowerthird COMMAND tst_obslowerthird)
+    set_tests_properties(tst_obslowerthird PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;AIRO_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
     # Quadro cru do conta-gotas (sem os filtros da aba Imagem), pelo ObsEngine.
     qt_add_executable(tst_obsinputframe MACOSX_BUNDLE tst_obsinputframe.cpp)
     target_link_libraries(tst_obsinputframe PRIVATE airoobs Qt6::Test)

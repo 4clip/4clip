@@ -117,8 +117,7 @@ private:
             QCOMPARE(after.name, before.name);
             QCOMPARE(after.kind, before.kind);
             QCOMPARE(after.detail, before.detail);
-            QCOMPARE(after.slide.title, before.slide.title);
-            QCOMPARE(after.slide.body, before.slide.body);
+            QCOMPARE(after.slide, before.slide);
             QCOMPARE(after.groups, before.groups);
             QCOMPARE(after.settings, before.settings);
         }
@@ -310,6 +309,24 @@ private slots:
         QCOMPARE(verse->groups, QStringList{QStringLiteral("palavra")});
         QCOMPARE(blockNameOf(project, 9), QStringLiteral("Louvor"));
         QCOMPARE(blockNameOf(project, 10), QStringLiteral("Palavra"));
+    }
+
+    // Os títulos "lower third" dos modelos saem como faixa (SlideLayout::LowerThird), não em tela
+    // cheia: ligados como overlay, não cobrem a câmera.
+    void lowerThirdInputsUseTheLowerThirdLayout()
+    {
+        int lowerThirds = 0;
+        for (const ProjectTemplate &model : ProjectTemplates::all()) {
+            for (const Input &input : ProjectTemplates::create(model.key).inputs) {
+                const bool named = input.detail.endsWith(QLatin1String("lower third"));
+                QCOMPARE(input.slide.layout == SlideLayout::LowerThird, named);
+                lowerThirds += named ? 1 : 0;
+            }
+        }
+        QVERIFY(lowerThirds > 0);
+        const Project church = ProjectTemplates::create(QStringLiteral("church"));
+        QCOMPARE(inputOf(church, 9)->slide.layout, SlideLayout::LowerThird); // Letras
+        QCOMPARE(inputOf(church, 10)->slide.layout, SlideLayout::LowerThird); // Versículo
     }
 
     // Sem plugin no modelo: o core não sabe se o Meu Hinário ou a Bíblia estão ativos (quem abre

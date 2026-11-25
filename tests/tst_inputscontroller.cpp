@@ -360,6 +360,33 @@ private slots:
         QCOMPARE(draft.value(QStringLiteral("name")).toString(), QStringLiteral("Câmera 4"));
     }
 
+    // Título novo começa como lower third (o modelo marcado no mockup AddTitle).
+    void newTitleDraftStartsAsLowerThird()
+    {
+        const QVariantMap draft = library->newDraft(int(InputKind::Title));
+        QCOMPARE(draft.value(QStringLiteral("slideLayout")).toString(), QStringLiteral("lowerThird"));
+    }
+
+    // Trocar o modelo recria a fonte (o desenho muda) e o detalhe da grade acompanha; voltar para
+    // tela cheia tira o "lower third" do detalhe.
+    void changingTitleLayoutRebuildsSourceAndDetail()
+    {
+        QVariantMap draft = library->draftFor(4); // Boas-vindas, tela cheia
+        QCOMPARE(draft.value(QStringLiteral("slideLayout")).toString(), QStringLiteral("fullScreen"));
+        draft.insert(QStringLiteral("slideLayout"), QStringLiteral("lowerThird"));
+        QVERIFY(library->update(4, draft));
+        QCOMPARE(engine->updatedInputs, QList<InputId>{4});
+        QCOMPARE(inputs->find(4)->slide.layout, SlideLayout::LowerThird);
+        QCOMPARE(inputs->find(4)->detail, QStringLiteral("Título · lower third"));
+        QCOMPARE(inputs->get(4).value(QStringLiteral("slideLayout")).toString(), QStringLiteral("lowerThird"));
+
+        draft = library->draftFor(4);
+        draft.insert(QStringLiteral("slideLayout"), QStringLiteral("fullScreen"));
+        QVERIFY(library->update(4, draft));
+        QCOMPARE(inputs->find(4)->slide.layout, SlideLayout::FullScreen);
+        QCOMPARE(inputs->find(4)->detail, QStringLiteral("Título"));
+    }
+
     void nextAndPreviousGoToEngine()
     {
         library->next(7);

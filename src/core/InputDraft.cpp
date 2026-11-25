@@ -20,6 +20,7 @@ const QString NameKey = QStringLiteral("name");
 const QString GroupsKey = QStringLiteral("groups");
 const QString SlideTitleKey = QStringLiteral("slideTitle");
 const QString SlideTextKey = QStringLiteral("slideText");
+const QString SlideLayoutKey = QStringLiteral("slideLayout");
 const QString SettingsKey = QStringLiteral("settings");
 const QString SourceLabelKey = QStringLiteral("sourceLabel");
 const QString MutedKey = QStringLiteral("muted");
@@ -122,11 +123,22 @@ QString sourceProblem(const Input &input)
     }
 }
 
+// Título: "lower third" no detalhe ("Título · lower third", como nos modelos de preset); tela cheia
+// mantém o rótulo que já tinha ("Título · abertura"), menos o de lower third.
+QString titleLabel(const Input &input, const QString &previous)
+{
+    if (input.slide.layout == SlideLayout::LowerThird)
+        return Text::tr("lower third");
+    return SlideLayouts::guessFromDetail(previous) == SlideLayout::LowerThird ? QString() : previous;
+}
+
 // Stream, NDI e Navegador: o detalhe sai do endereço ou do nome da fonte (o QML não precisa
 // montar "SRT · recebe na porta 9000", "NDI · PULPITO-CAM (Câmera 1)" nem "Navegador ·
 // localhost:3000").
 QString sourceLabelOf(const Input &input, const QVariantMap &draft)
 {
+    if (input.kind == InputKind::Title)
+        return titleLabel(input, draft.value(SourceLabelKey).toString());
     if (input.kind == InputKind::Network)
         return NdiSource::fromSettings(input.settings).ndiName;
     if (input.kind == InputKind::Stream)
@@ -145,7 +157,8 @@ Input toInput(const QVariantMap &draft, InputId id)
     input.kind = static_cast<InputKind::Value>(draft.value(KindKey).toInt());
     input.name = draft.value(NameKey).toString().trimmed();
     input.groups = draft.value(GroupsKey).toStringList();
-    input.slide = {draft.value(SlideTitleKey).toString(), draft.value(SlideTextKey).toString()};
+    input.slide = {draft.value(SlideTitleKey).toString(), draft.value(SlideTextKey).toString(),
+                   SlideLayouts::fromName(draft.value(SlideLayoutKey).toString())};
     input.settings = draft.value(SettingsKey).toMap();
     input.muted = draft.value(MutedKey).toBool();
     input.secret = draft.value(PassphraseKey).toString();
@@ -169,6 +182,7 @@ QVariantMap fromInput(const Input &input)
         {GroupsKey, input.groups},
         {SlideTitleKey, input.slide.title},
         {SlideTextKey, input.slide.body},
+        {SlideLayoutKey, SlideLayouts::name(input.slide.layout)},
         {SettingsKey, input.settings},
         {SourceLabelKey, sourceLabel},
         {MutedKey, input.muted},

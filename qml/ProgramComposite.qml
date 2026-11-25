@@ -53,9 +53,19 @@ Item {
             required property var modelData
             readonly property var input: modelData >= 0 ? App.inputs.get(modelData) : null
             readonly property bool isLogo: !!input && input.kind === InputKind.Image
+            // Título: o próprio quadro dele por cima (lower third só com a faixa; tela cheia cobre tudo).
+            readonly property bool isTitle: !!input && input.kind === InputKind.Title
 
             anchors.fill: parent
             visible: input !== null
+
+            VideoView {
+                visible: overlay.isTitle
+                anchors.fill: parent
+                inputId: overlay.isTitle ? overlay.modelData : -1
+                layered: true
+                compact: root.compact
+            }
 
             // Imagens viram um selo no canto superior direito.
             Rectangle {
@@ -83,7 +93,7 @@ Item {
 
             // Demais inputs viram um lower third, empilhados por slot.
             Rectangle {
-                visible: !overlay.isLogo
+                visible: !overlay.isLogo && !overlay.isTitle
                 anchors.left: parent.left
                 anchors.bottom: parent.bottom
                 anchors.leftMargin: parent.width * 0.05

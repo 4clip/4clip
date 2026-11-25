@@ -28,6 +28,12 @@ constexpr double TitleLabelText = 0.07;
 constexpr double TitleBodyTop = 0.34;
 constexpr double TitleBodyHeight = 0.5;
 constexpr double TitleBodyText = 0.1;
+// Lower third: faixa de SlideLayouts::LowerThirdBand na cor do VideoView, sobre o preto que a
+// libobs mostra no lugar do transparente. Textos maiores que na libobs, pela prévia pequena.
+const QColor LowerThirdBand(0x4F, 0x8B, 0xFF);
+constexpr double LowerThirdPadding = 0.02;
+constexpr double LowerThirdTitleText = 0.06;
+constexpr double LowerThirdBodyText = 0.045;
 // Moldura de câmera do cartão de fonte: corpo, traço, cantos e lente (sobre a altura do corpo).
 constexpr double CameraWidth = 0.2;
 constexpr double CameraHeight = 0.136;
@@ -98,8 +104,43 @@ void drawCentered(QPainter &painter, QRectF area, const QString &text, int pixel
     painter.drawText(area, Qt::AlignHCenter | Qt::AlignVCenter | Qt::TextWordWrap, text);
 }
 
+void drawLowerThirdLine(QPainter &painter, QRectF area, const QString &text, int pixelSize, QFont::Weight weight)
+{
+    QFont font = painter.font();
+    font.setPixelSize(pixelSize);
+    font.setWeight(weight);
+    painter.setFont(font);
+    painter.setPen(PrimaryText);
+    painter.drawText(area, Qt::AlignLeft | Qt::AlignVCenter,
+                     painter.fontMetrics().elidedText(text, Qt::ElideRight, qRound(area.width())));
+}
+
+void drawLowerThird(QPainter &painter, const Input &draft, QSize size)
+{
+    painter.fillRect(QRect(QPoint(0, 0), size), Qt::black);
+    const QRectF unit = SlideLayouts::LowerThirdBand;
+    const QRectF band(unit.x() * size.width(), unit.y() * size.height(), unit.width() * size.width(),
+                      unit.height() * size.height());
+    painter.fillRect(band, LowerThirdBand);
+    const double padding = size.width() * LowerThirdPadding;
+    const QRectF inner = band.adjusted(padding, 0, -padding, 0);
+    const double height = size.height();
+    if (draft.slide.body.isEmpty()) {
+        drawLowerThirdLine(painter, inner, draft.slide.title, qRound(height * LowerThirdTitleText), QFont::Bold);
+        return;
+    }
+    const QRectF top(inner.x(), inner.y(), inner.width(), inner.height() / 2);
+    drawLowerThirdLine(painter, top, draft.slide.title, qRound(height * LowerThirdTitleText), QFont::Bold);
+    drawLowerThirdLine(painter, top.translated(0, top.height()), draft.slide.body,
+                       qRound(height * LowerThirdBodyText), QFont::DemiBold);
+}
+
 void drawTitle(QPainter &painter, const Input &draft, QSize size)
 {
+    if (draft.slide.layout == SlideLayout::LowerThird) {
+        drawLowerThird(painter, draft, size);
+        return;
+    }
     painter.fillRect(QRect(QPoint(0, 0), size), TitleBackground);
     const double width = size.width() * TextWidth;
     const double left = (size.width() - width) / 2;

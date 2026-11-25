@@ -28,6 +28,7 @@ public:
         DetailRole,
         SlideTitleRole,
         SlideTextRole,
+        SlideLayoutRole, // "fullScreen" | "lowerThird" (SlideLayouts)
         GroupsRole,
         MutedRole,
         SettingsRole,

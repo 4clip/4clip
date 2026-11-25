@@ -141,6 +141,7 @@ qt_add_qml_module(airoui
         qml/CameraFormatFields.qml
         qml/MediaFileForm.qml
         qml/SlideForm.qml
+        qml/SlideLayoutChoice.qml
         qml/InputForm.qml
         qml/StreamForm.qml
         qml/BrowserForm.qml
@@ -475,6 +476,8 @@ qt_add_qml_module(airoui
         src/core/TransitionFallback.h
         src/core/Shortcut.cpp
         src/core/Shortcut.h
+        src/core/SlideLayout.cpp
+        src/core/SlideLayout.h
         src/core/SmartTabs.cpp
         src/core/SmartTabs.h
         src/core/Trigger.cpp
@@ -1441,6 +1444,7 @@ if(AIRO_WITH_LIBOBS)
         src/obs/ObsInputMeters.cpp
         src/obs/ObsInputScenes.cpp
         src/obs/ObsIsoRecorder.cpp
+        src/obs/ObsLayerFit.cpp
         src/obs/ObsLayerStack.cpp
         src/obs/ObsLayout.cpp
         src/obs/ObsScaleFilter.cpp
@@ -1512,6 +1516,7 @@ if(AIRO_WITH_LIBOBS)
         src/obs/ObsInputMeters.h
         src/obs/ObsInputScenes.h
         src/obs/ObsIsoRecorder.h
+        src/obs/ObsLayerFit.h
         src/obs/ObsLayerStack.h
         src/obs/ObsLayout.h
         src/obs/ObsScaleFilter.h

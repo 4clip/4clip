@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Formulário do input de texto (Título e lower third): título e texto desenhados pelo Airo.
+// Formulário do input de texto (Título e lower third): modelo, título e texto desenhados pelo Airo.
 FormSection {
     id: root
 
@@ -10,6 +10,11 @@ FormSection {
 
     title: qsTr("Texto na tela")
     sourceField: titleField
+
+    SlideLayoutChoice {
+        Layout.fillWidth: true
+        form: root.form
+    }
 
     FormField {
         Layout.fillWidth: true
