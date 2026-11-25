@@ -550,8 +550,6 @@ qt_add_qml_module(airoui
         src/core/templates/ConferenceTemplate.h
         src/core/templates/PodcastTemplate.cpp
         src/core/templates/PodcastTemplate.h
-        src/core/templates/SportsTemplate.cpp
-        src/core/templates/SportsTemplate.h
         src/core/templates/TemplateParts.cpp
         src/core/templates/TemplateParts.h
         src/core/templates/TemplateText.h
@@ -1008,6 +1006,8 @@ qt_add_qml_module(airoui
         src/app/LanguageController.h
         src/app/PluginEventBridge.cpp
         src/app/PluginEventBridge.h
+        src/app/LegacyPluginDefaults.cpp
+        src/app/LegacyPluginDefaults.h
         src/api/ApiAudioFunctions.cpp
         src/api/ApiAudioFunctions.h
         src/api/ApiAudioState.cpp

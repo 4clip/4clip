@@ -8969,17 +8969,16 @@
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="38"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="20"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="27"/>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="53"/>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="45"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="57"/>
         <location filename="../src/core/templates/WeddingTemplate.cpp" line="53"/>
         <source>Câmeras</source>
         <translation>Cameras</translation>
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="41"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="29"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="39"/>
         <source>Câmera Púlpito</source>
         <translation>Pulpit Camera</translation>
     </message>
@@ -8990,7 +8989,7 @@
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="42"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="30"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="40"/>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="21"/>
         <location filename="../src/core/templates/WeddingTemplate.cpp" line="21"/>
         <source>Câmera Geral</source>
@@ -9003,7 +9002,7 @@
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="39"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="34"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="44"/>
         <source>Pregador</source>
         <translation>Preacher</translation>
     </message>
@@ -9014,19 +9013,19 @@
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="40"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="35"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="45"/>
         <source>[NOME DO PREGADOR]</source>
         <translation>[PREACHER&apos;S NAME]</translation>
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="40"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="35"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="45"/>
         <source>[Tema da mensagem]</source>
         <translation>[Message theme]</translation>
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="43"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="38"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="48"/>
         <source>Logo da igreja</source>
         <translation>Church logo</translation>
     </message>
@@ -9037,7 +9036,7 @@
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="44"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="68"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="86"/>
         <source>Mesa de som</source>
         <translation>Sound desk</translation>
     </message>
@@ -9049,7 +9048,7 @@
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="62"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="36"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="46"/>
         <source>Vinheta de abertura</source>
         <translation>Opening bumper</translation>
     </message>
@@ -9091,7 +9090,7 @@
     </message>
     <message>
         <location filename="../src/core/templates/BasicTemplates.cpp" line="29"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="58"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="75"/>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="45"/>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="37"/>
         <source>Lower third</source>
@@ -9113,79 +9112,78 @@
         <translation>Bumper</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="21"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="20"/>
         <source>Exemplo: evento de domingo</source>
         <translation>Example: Sunday event</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="21"/>
         <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
         <translation>The demo project, with tabs, titles, a list and slides to explore.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="58"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="75"/>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="37"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="46"/>
         <location filename="../src/core/templates/WeddingTemplate.cpp" line="45"/>
         <source>3 câmeras</source>
         <translation>3 cameras</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
         <source>Abas</source>
         <translation>Tabs</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
         <source>Exemplo</source>
         <translation>Example</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="21"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="45"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="28"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="61"/>
         <source>Louvor</source>
         <translation>Worship</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="22"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="46"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="29"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="62"/>
         <source>Palavra</source>
         <translation>Sermon</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="23"/>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="47"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="30"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="63"/>
         <source>Avisos</source>
         <translation>Announcements</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="31"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="41"/>
         <source>Câmera Louvor</source>
         <translation>Worship Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="32"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="42"/>
         <source>Boas-vindas</source>
         <translation>Welcome</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="33"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="43"/>
         <source>SEJA BEM-VINDO</source>
         <translation>WELCOME</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="33"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="43"/>
         <source>[Nome da igreja]</source>
         <translation>[Church name]</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="37"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="47"/>
         <source>Avisos da semana</source>
         <translation>This week&apos;s announcements</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="44"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="60"/>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="24"/>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="33"/>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="27"/>
@@ -9193,28 +9191,27 @@
         <translation>Opening</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="48"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="64"/>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="36"/>
         <source>Encerramento</source>
         <translation>Closing</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="56"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="72"/>
         <source>Culto</source>
         <translation>Church service</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="57"/>
         <source>Púlpito, geral e louvor, lower third do pregador, avisos, logo e roteiro do evento.</source>
-        <translation>Pulpit, wide and worship cameras, preacher lower third, announcements, logo and event rundown.</translation>
+        <translation type="vanished">Pulpit, wide and worship cameras, preacher lower third, announcements, logo and event rundown.</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="58"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="76"/>
         <source>Roteiro</source>
         <translation>Rundown</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/ChurchTemplate.cpp" line="69"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="87"/>
         <source>Mic Púlpito</source>
         <translation>Pulpit Mic</translation>
     </message>
@@ -9275,7 +9272,6 @@
     </message>
     <message>
         <location filename="../src/core/templates/ConferenceTemplate.cpp" line="35"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="33"/>
         <source>Intervalo</source>
         <translation>Break</translation>
     </message>
@@ -9373,7 +9369,6 @@
     </message>
     <message>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="46"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="58"/>
         <source>Grafismos</source>
         <translation>Graphics</translation>
     </message>
@@ -9388,101 +9383,80 @@
         <translation>Guest Mic</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="26"/>
         <source>Câmera Principal</source>
-        <translation>Main Camera</translation>
+        <translation type="vanished">Main Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="27"/>
         <source>Câmera Detalhe</source>
-        <translation>Close-up Camera</translation>
+        <translation type="vanished">Close-up Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="28"/>
         <source>Câmera Banco</source>
-        <translation>Bench Camera</translation>
+        <translation type="vanished">Bench Camera</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="29"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="46"/>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="71"/>
         <source>Placar</source>
-        <translation>Scoreboard</translation>
+        <translation type="vanished">Scoreboard</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="30"/>
         <source>CASA 0 × 0 VISITANTE</source>
-        <translation>HOME 0 × 0 AWAY</translation>
+        <translation type="vanished">HOME 0 × 0 AWAY</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="30"/>
         <source>1º tempo</source>
-        <translation>1st half</translation>
+        <translation type="vanished">1st half</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="31"/>
         <source>Jogador</source>
-        <translation>Player</translation>
+        <translation type="vanished">Player</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="32"/>
         <source>[NOME DO JOGADOR]</source>
-        <translation>[PLAYER NAME]</translation>
+        <translation type="vanished">[PLAYER NAME]</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="32"/>
         <source>[Time · número]</source>
-        <translation>[Team · number]</translation>
+        <translation type="vanished">[Team · number]</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="33"/>
         <source>INTERVALO</source>
-        <translation>HALF TIME</translation>
+        <translation type="vanished">HALF TIME</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="33"/>
         <source>Voltamos já</source>
-        <translation>Back soon</translation>
+        <translation type="vanished">Back soon</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="35"/>
         <source>Logo do campeonato</source>
-        <translation>League logo</translation>
+        <translation type="vanished">League logo</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="36"/>
         <source>Vinheta de replay</source>
-        <translation>Replay bumper</translation>
+        <translation type="vanished">Replay bumper</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="44"/>
         <source>Evento esportivo</source>
-        <translation>Sports event</translation>
+        <translation type="vanished">Sports event</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="45"/>
         <source>Câmera principal, detalhe e banco, placar pronto, replay ligado e 60 quadros por segundo.</source>
-        <translation>Main, close-up and bench cameras, scoreboard ready, replay on and 60 frames per second.</translation>
+        <translation type="vanished">Main, close-up and bench cameras, scoreboard ready, replay on and 60 frames per second.</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="46"/>
         <source>Replay</source>
-        <translation>Replay</translation>
+        <translation type="vanished">Replay</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="47"/>
         <source>1080p60</source>
-        <translation>1080p60</translation>
+        <translation type="vanished">1080p60</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="60"/>
         <source>Narração</source>
-        <translation>Commentary</translation>
+        <translation type="vanished">Commentary</translation>
     </message>
     <message>
-        <location filename="../src/core/templates/SportsTemplate.cpp" line="61"/>
         <source>Som ambiente</source>
-        <translation>Ambient sound</translation>
+        <translation type="vanished">Ambient sound</translation>
     </message>
     <message>
         <location filename="../src/core/templates/WeddingTemplate.cpp" line="19"/>
@@ -9579,6 +9553,52 @@
         <location filename="../src/core/templates/WeddingTemplate.cpp" line="57"/>
         <source>Música</source>
         <translation>Music</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="49"/>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="75"/>
+        <source>Letras</source>
+        <translation>Lyrics</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="50"/>
+        <source>[Primeira linha da letra]</source>
+        <translation>[First line of the lyrics]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="50"/>
+        <source>[Segunda linha da letra]</source>
+        <translation>[Second line of the lyrics]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="52"/>
+        <source>Versículo</source>
+        <translation>Scripture</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="53"/>
+        <source>[Texto do versículo]</source>
+        <translation>[Verse text]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="53"/>
+        <source>[Livro capítulo:versículo]</source>
+        <translation>[Book chapter:verse]</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="73"/>
+        <source>Púlpito, geral e louvor, letras, versículo, lower third do pregador, avisos, logo e roteiro do evento.</source>
+        <translation>Pulpit, wide and worship cameras, lyrics, scripture, preacher lower third, announcements, logo and event rundown.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="100"/>
+        <source>Hinário</source>
+        <translation>Hymnal</translation>
+    </message>
+    <message>
+        <location filename="../src/core/templates/ChurchTemplate.cpp" line="101"/>
+        <source>Bíblia</source>
+        <translation>Bible</translation>
     </message>
 </context>
 <context>
@@ -16810,7 +16830,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="153"/>
+        <location filename="../src/main.cpp" line="154"/>
         <source>O Airo abriu no modo simulado, sem câmeras nem transmissão. %1</source>
         <translation>Airo opened in simulated mode, without cameras or streaming. %1</translation>
     </message>

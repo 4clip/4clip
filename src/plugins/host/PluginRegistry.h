@@ -57,8 +57,8 @@ public:
         // Motivo (traduzido) de não ativar, vindo de quem instalou: sem assinatura sem a opção
         // de desenvolvedor, arquivos alterados, outra plataforma. Vazio: nenhum.
         QString problem;
-        // Só o Placar começa ativo (sem rede, segredo nem conta; o modelo "Evento esportivo"
-        // conta com ele). Os outros esperam o operador ligar.
+        // Nenhum plugin que vem com o Airo começa ativo; o mecanismo fica para um plugin sem rede,
+        // segredo nem conta de que um modelo precise. Os outros esperam o operador ligar.
         FirstRun firstRun = FirstRun::Inactive;
     };
 

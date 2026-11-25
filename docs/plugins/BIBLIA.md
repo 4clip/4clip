@@ -94,6 +94,20 @@ Decisões da interface (item `biblia-interface`):
 - **Configurações › Plugins › Bíblia:** versões do Meu Hinário (Baixar, Baixando…, Atualizar,
   Remover, erro em vermelho), "Espaço usado", estado da lista e "Atualizar lista".
 
+## Vaga no modelo Culto
+
+O modelo "Culto" (`src/core/templates/ChurchTemplate`) cria o input 10, "Versículo" (lower third,
+aba Palavra, no bloco Palavra do roteiro). Com a Bíblia ativa ao criar o preset, ele vira o input
+Bíblia do plugin (`br.com.meuhinario.biblia`, tipo `bible`, estado vazio: leitura vazia em lower
+third, detalhe "Bíblia · Bíblia"), com o mesmo id, nome, abas e posição (`TemplatePluginSlot`, ver
+"Presets: modelos por tipo de evento" em [ARCHITECTURE.md](../ARCHITECTURE.md)). Com o plugin
+desligado fica a lower third comum. O plugin continua desligado na primeira vez (ativar baixa o
+catálogo de versões).
+
+Sem versão baixada nada quebra: o cartão e a aba mostram "Nenhuma passagem" e "Abra a janela
+Bíblia para escolher", e a janela pede para baixar uma versão. `tst_bb_template` confere que o id e
+o tipo citados em texto no core são os do plugin.
+
 ## Onde fica o código
 
 ```
@@ -124,6 +138,7 @@ dos seletores (`BiblePicker`, `VerseFinder`); nenhuma regra de leitura mora nele
   formulário é o que o plugin lê, abrir um resultado da busca escolhe só aquele versículo, as
   regras do `QueueDraft`) e `tst_bb_window` (versículo escolhido, motivo da recusa, versículos
   da leitura sem reset, índice velho da fila, remover a versão no ar ou no preview).
+- Modelo: `tst_bb_template` (a vaga do Culto cita o id e o tipo do plugin).
 
 ## Fica de fora
 
