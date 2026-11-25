@@ -9,10 +9,10 @@
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
-html,body{margin:0;height:100%;background:#0B0C0F;color:#E6E8EC;font:13px Inter,system-ui,sans-serif}
-button{font-family:inherit;cursor:pointer;color:inherit}
+html,body{margin:0;height:100%;background:#050608;color:#E6E8EC;font:13px Inter,system-ui,sans-serif;overflow:hidden}
+button,select{font-family:inherit;cursor:pointer;color:inherit}
 button:hover:not(:disabled){filter:brightness(1.18)}
-button:focus-visible,input:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
 button:disabled{cursor:default}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
 .label{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#9BA1AC;text-transform:uppercase}
@@ -21,88 +21,139 @@ button:disabled{cursor:default}
 .btn.primary{background:#3B6FE0;border-color:#3B6FE0;color:#fff}
 .btn.danger{background:#2A1717;border-color:#5A2A2A;color:#FFB4AB}
 .btn.sm{height:30px;padding:0 10px;font-size:12px}
+.btn.on{background:#17233D;border-color:#4F8BFF;color:#B5CEFF}
 .pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:16px;border:1px solid #333844;background:#1E2128;font-size:12px;font-weight:600}
-.dot{width:8px;height:8px;border-radius:4px;background:#7D8490}
+.dot{width:8px;height:8px;border-radius:4px;background:#7D8490;flex:0 0 auto}
+.field{height:40px;border-radius:8px;background:#0E1013;border:1px solid #333844;color:#E6E8EC;padding:0 12px;font:13px Inter,sans-serif;min-width:0}
+.float{box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px #333844}
+.kbd{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA1AC;border:1px solid #333844;border-radius:4px;padding:1px 5px}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 .thinking span{display:inline-block;width:6px;height:6px;border-radius:3px;background:#9BA1AC;margin-right:4px;animation:blink 1s infinite}
 .thinking span:nth-child(2){animation-delay:.15s}.thinking span:nth-child(3){animation-delay:.3s}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,68,56,.5)}50%{box-shadow:0 0 0 8px rgba(240,68,56,0)}}
 .listening{animation:pulse 1.2s infinite;background:#2A1717!important;border-color:#F04438!important;color:#FFB4AB!important}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1A1D23;border:1px solid #262A33;border-radius:9px;padding:10px 16px;font-weight:600;transition:opacity .3s}
+.toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#1A1D23;border:1px solid #262A33;border-radius:9px;padding:10px 16px;font-weight:600;transition:opacity .3s;z-index:30;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="app" style="display:flex;height:100vh;gap:8px;padding:8px">
+<div id="tools" style="height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#9BA1AC;font-size:12px;border-bottom:1px solid #1A1D23">
+  <strong style="color:#E6E8EC">Protótipo</strong>
+  <span style="margin-left:8px">Simular tela:</span>
+  <button class="btn sm" data-size="1280x780">Notebook 1280×780</button>
+  <button class="btn sm" data-size="1440x900">1440×900</button>
+  <button class="btn sm" data-size="1920x1080">Full HD 1920×1080</button>
+  <span style="flex:1"></span>
+  <span id="modeInfo"></span>
+</div>
+<div id="viewport" style="position:relative;overflow:hidden">
+<div id="stage" style="position:absolute;left:0;top:0;transform-origin:0 0;background:#0B0C0F">
+<div id="app" style="position:relative;display:flex;height:100%;gap:8px;padding:8px">
   <main style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px">
-    <header class="panel" style="display:flex;align-items:center;gap:14px;padding:8px 14px">
+    <header class="panel" style="display:flex;align-items:center;gap:12px;padding:8px 14px">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E6E8EC" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="12" cy="12" r="3" fill="#F04438" stroke="none"></circle></svg>
       <strong style="font-size:15px">Airo</strong>
       <span style="width:1px;height:22px;background:#2A2E37"></span>
       <span id="presetName" class="btn sm" style="display:flex;align-items:center">Culto de domingo</span>
       <span style="color:#9BA1AC;font-size:12px">1080p30</span>
       <span style="flex:1"></span>
+      <button class="btn sm" id="cmdOpen" title="Comando rápido" style="display:flex;align-items:center;gap:8px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8AB4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+        Comando <span class="kbd">⌘K</span>
+      </button>
       <span class="pill" id="recPill"><span class="dot" id="recDot"></span>REC <span class="mono" id="recTime">00:00:00</span></span>
       <span class="pill" id="livePill"><span class="dot" id="liveDot"></span><span id="liveLabel">TRANSMITIR</span> <span class="mono" id="liveTime">00:00:00</span></span>
     </header>
 
     <section class="panel" style="display:flex;gap:14px;padding:14px">
       <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="dot" style="background:#22C55E"></span><span class="label">Preview</span><span style="flex:1"></span><strong id="pvName"></strong></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="dot" style="background:#22C55E"></span><span class="label">Preview</span><span style="flex:1"></span><strong id="pvName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></strong></div>
         <div id="pvMon" style="position:relative;aspect-ratio:16/9;border:2px solid #22C55E;border-radius:8px;background:#181B22;display:flex;align-items:center;justify-content:center;color:#7D8490;font-size:15px"></div>
       </div>
-      <div style="width:120px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+      <div style="width:110px;flex:0 0 110px;display:flex;flex-direction:column;justify-content:center;gap:8px">
         <button class="btn" id="cutBtn">Cut</button>
         <button class="btn" id="fadeBtn">Fade</button>
-        <div style="height:120px;border-radius:8px;background:#0E1013;border:1px solid #333844;display:flex;justify-content:center;align-items:flex-start;padding-top:6px" aria-hidden="true"><div style="width:40px;height:14px;border-radius:4px;background:#3A3F4A"></div></div>
+        <div style="height:100px;border-radius:8px;background:#0E1013;border:1px solid #333844;display:flex;justify-content:center;align-items:flex-start;padding-top:6px" aria-hidden="true"><div style="width:40px;height:14px;border-radius:4px;background:#3A3F4A"></div></div>
         <span style="text-align:center;color:#9BA1AC;font-size:11px">T-bar</span>
       </div>
       <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="dot" style="background:#F04438"></span><span class="label">Program</span><span style="flex:1"></span><strong id="pgName"></strong></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="dot" style="background:#F04438"></span><span class="label">Program</span><span style="flex:1"></span><strong id="pgName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></strong></div>
         <div id="pgMon" style="position:relative;aspect-ratio:16/9;border:2px solid #F04438;border-radius:8px;background:#181B22;display:flex;align-items:center;justify-content:center;color:#7D8490;font-size:15px"></div>
       </div>
     </section>
 
-    <section class="panel" style="flex:1;min-height:0;padding:12px 14px;overflow:auto">
+    <section id="gridArea" class="panel" style="flex:1;min-height:0;padding:12px 14px;overflow:auto">
       <div class="label" style="margin-bottom:10px">Inputs</div>
       <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"></div>
     </section>
   </main>
 
-  <aside id="assistant" class="panel" style="width:420px;flex:0 0 420px;display:flex;flex-direction:column;min-height:0">
-    <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #23262E">
+  <aside id="assistant" class="panel" style="display:flex;flex-direction:column;min-height:0;overflow:hidden">
+    <div id="winChrome" style="display:none;align-items:center;gap:6px;height:28px;padding:0 10px;background:#101216;border-bottom:1px solid #23262E;cursor:move">
+      <span class="dot" style="background:#F04438"></span><span class="dot" style="background:#EAB308"></span><span class="dot" style="background:#22C55E"></span>
+      <span style="flex:1;text-align:center;color:#9BA1AC;font-size:12px">Assistente · Airo</span>
+    </div>
+    <div id="panelHead" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #23262E">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8AB4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
-      <strong style="font-size:15px">Assistente</strong>
-      <span style="font-size:11px;font-weight:700;color:#8AB4FF;background:#17233D;border-radius:5px;padding:2px 6px">BETA</span>
+      <strong style="font-size:14px">Assistente</strong>
+      <span style="font-size:10px;font-weight:700;color:#8AB4FF;background:#17233D;border-radius:5px;padding:2px 5px">BETA</span>
       <span style="flex:1"></span>
-      <span style="display:flex;align-items:center;gap:6px;color:#9BA1AC;font-size:12px"><span class="dot" style="background:#4ADE80"></span>Serviço Airo</span>
-      <button class="btn sm" id="closeBtn" aria-label="Fechar assistente" style="width:30px;padding:0">✕</button>
+      <label style="display:flex;align-items:center;gap:6px;color:#9BA1AC;font-size:12px"><span style="position:absolute;left:-9999px">Onde o assistente aparece</span>
+        <select id="modeSel" style="height:30px;border-radius:7px;background:#1E2128;border:1px solid #333844;font-size:12px;padding:0 6px">
+          <option value="flutuante">Sobre a grade</option>
+          <option value="lateral">Lateral</option>
+          <option value="auto">Automático</option>
+          <option value="janela">Janela separada</option>
+        </select>
+      </label>
+      <button class="btn sm" id="expandBtn" aria-label="Ampliar" title="Ampliar por cima dos monitores" style="width:30px;padding:0">⤢</button>
+      <button class="btn sm" id="collapseBtn" aria-label="Recolher" title="Recolher" style="width:30px;padding:0">▾</button>
+      <button class="btn sm" id="closeBtn" aria-label="Fechar assistente" title="Fechar" style="width:30px;padding:0">✕</button>
     </div>
     <div id="chat" style="flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px"></div>
-    <div style="border-top:1px solid #23262E;padding:10px 14px 12px">
-      <div id="sugs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
-      <form id="form" style="display:flex;gap:8px">
-        <label style="flex:1;display:flex"><span style="position:absolute;left:-9999px">Pedido ao assistente</span>
-          <input id="txt" autocomplete="off" placeholder="Abre o hino 15 da Harpa Cristã" style="flex:1;height:40px;border-radius:8px;background:#0E1013;border:1px solid #333844;color:#E6E8EC;padding:0 12px;font:13px Inter,sans-serif">
+    <div id="composer" style="border-top:1px solid #23262E;padding:10px 12px 12px">
+      <div class="sugs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+      <form class="askForm" style="display:flex;gap:8px">
+        <label style="flex:1;display:flex;min-width:0"><span style="position:absolute;left:-9999px">Pedido ao assistente</span>
+          <input class="field ask" autocomplete="off" placeholder="Abre o hino 15 da Harpa Cristã" style="flex:1">
         </label>
-        <button type="button" class="btn" id="mic" aria-label="Segure para falar" title="Segure para falar" style="width:40px;height:40px;padding:0">
+        <button type="button" class="btn mic" aria-label="Segure para falar" title="Segure para falar" style="width:40px;height:40px;padding:0">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
         </button>
         <button class="btn primary" style="height:40px">Enviar</button>
       </form>
-      <div style="color:#7D8490;font-size:12px;margin-top:8px">Vão ao serviço o pedido e os nomes dos inputs. Vídeo, áudio e chaves não saem do computador.</div>
+      <div id="privacy" style="color:#7D8490;font-size:12px;margin-top:8px">Vão ao serviço o pedido e os nomes dos inputs. Vídeo, áudio e chaves não saem do computador.</div>
     </div>
   </aside>
 
   <nav class="panel" aria-label="Painéis" style="width:52px;flex:0 0 52px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0">
     <button class="btn" aria-label="Propriedades" title="Propriedades" style="width:38px;height:38px;padding:0">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
     </button>
-    <button class="btn" id="railAssist" aria-label="Assistente" aria-pressed="true" title="Assistente" style="width:38px;height:38px;padding:0;background:#17233D;border-color:#4F8BFF;color:#8AB4FF">
+    <button class="btn" id="railAssist" aria-label="Assistente" title="Assistente" style="width:38px;height:38px;padding:0">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
     </button>
   </nav>
+
+  <div id="cmdBar" class="panel float" style="display:none;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:640px;max-width:calc(100% - 48px);z-index:20;flex-direction:column;background:#14161B">
+    <div id="cmdCards" style="max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px 12px 0"></div>
+    <div style="padding:12px">
+      <div class="sugs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+      <form class="askForm" style="display:flex;gap:8px;align-items:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8AB4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+        <label style="flex:1;display:flex;min-width:0"><span style="position:absolute;left:-9999px">Comando rápido</span>
+          <input class="field ask" id="cmdInput" autocomplete="off" placeholder="Diga o que fazer. Ex.: põe a câmera geral com fade" style="flex:1">
+        </label>
+        <button type="button" class="btn mic" aria-label="Segure para falar" title="Segure para falar" style="width:40px;height:40px;padding:0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        </button>
+        <span class="kbd">Esc</span>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" style="opacity:0"></div>
 </div>
-<div id="toast" class="toast" style="opacity:0"></div>
+</div>
+</div>
 
 <script>
 const S = {
@@ -117,7 +168,9 @@ const S = {
   ],
   program:1, preview:4, overlay:null, hymn:null, rec:false, live:false, busy:false,
 };
+const V = { w:1280, h:780, mode:'flutuante', open:true, collapsed:false, expanded:false, cmd:false, cmdStart:0, winX:null, winY:70 };
 const $ = id => document.getElementById(id);
+const $$ = sel => [...document.querySelectorAll(sel)];
 const byId = id => S.inputs.find(i => i.id === id);
 const pos = id => S.inputs.findIndex(i => i.id === id) + 1;
 
@@ -133,14 +186,94 @@ function h(tag, attrs, ...kids){
   return el;
 }
 
-/* ---------- switcher (lado esquerdo) ---------- */
+/* ---------- tela e modos ---------- */
+/* sobre a grade: ocupa só a faixa dos inputs; ampliado, sobe até logo abaixo do cabeçalho */
+const panelTop = () => V.expanded ? $('gridArea').previousElementSibling.offsetTop : $('gridArea').offsetTop;
+const effMode = () => V.mode === 'auto' ? (V.w >= 1600 ? 'lateral' : 'flutuante') : V.mode;
+const modeName = {lateral:'lateral', flutuante:'sobre a grade', janela:'janela separada'};
+function fit(){
+  const st = $('stage'), vp = $('viewport');
+  st.style.width = V.w + 'px'; st.style.height = V.h + 'px';
+  const s = Math.min((innerWidth - 16) / V.w, (innerHeight - 52) / V.h, 1);
+  st.style.transform = `scale(${s})`;
+  st.style.left = Math.max(0, (innerWidth - V.w * s) / 2) + 'px';
+  vp.style.height = (innerHeight - 44) + 'px';
+  $$('#tools [data-size]').forEach(b => b.classList.toggle('on', b.dataset.size === `${V.w}x${V.h}`));
+  layout();
+}
+function layout(){
+  const a = $('assistant'), m = effMode(), grid = $('gridArea');
+  $('modeInfo').textContent = `Assistente: ${modeName[m]}${V.mode === 'auto' ? ' (automático pela largura)' : ''}`;
+  $('modeSel').value = V.mode;
+  a.classList.remove('float');
+  a.style.cssText = 'display:flex;flex-direction:column;min-height:0;overflow:hidden';
+  grid.style.paddingRight = '14px'; grid.style.paddingBottom = '12px';
+  $('winChrome').style.display = 'none';
+  $('collapseBtn').style.display = m === 'flutuante' ? '' : 'none';
+  $('expandBtn').style.display = m === 'flutuante' && !V.collapsed ? '' : 'none';
+  $('expandBtn').classList.toggle('on', V.expanded);
+  $('expandBtn').setAttribute('aria-pressed', V.expanded);
+  $('panelHead').style.cursor = 'default';
+  const showChat = !(m === 'flutuante' && V.collapsed);
+  $('chat').style.display = showChat ? 'flex' : 'none';
+  $('privacy').style.display = showChat && msgs.length <= 1 ? '' : 'none';
+  $('collapseBtn').textContent = V.collapsed ? '▴' : '▾';
+  $('collapseBtn').setAttribute('aria-label', V.collapsed ? 'Expandir' : 'Recolher');
+  if (!V.open){ a.style.display = 'none'; }
+  else if (m === 'lateral'){
+    a.style.width = '400px'; a.style.flex = '0 0 400px';
+  } else if (m === 'flutuante'){
+    a.classList.add('float');
+    Object.assign(a.style, {position:'absolute', right:'68px', bottom:'8px', width:'390px', zIndex:10});
+    if (V.collapsed){ a.style.top = 'auto'; grid.style.paddingBottom = '120px'; }
+    else { a.style.top = panelTop() + 'px'; grid.style.paddingRight = '410px'; }
+  } else {
+    if (V.winX === null) V.winX = Math.round(V.w * 0.42);
+    V.winX = Math.min(V.winX, V.w - 440);
+    a.classList.add('float');
+    Object.assign(a.style, {position:'absolute', left:V.winX+'px', top:V.winY+'px', width:'420px', height:Math.min(620, V.h - 100)+'px', zIndex:15});
+    $('winChrome').style.display = 'flex';
+  }
+  const r = $('railAssist');
+  r.classList.toggle('on', V.open);
+  r.setAttribute('aria-pressed', V.open);
+  renderChat();
+}
+$$('#tools [data-size]').forEach(b => b.onclick = () => { const [w,h] = b.dataset.size.split('x').map(Number); V.w = w; V.h = h; fit(); });
+addEventListener('resize', fit);
+$('modeSel').onchange = e => { V.mode = e.target.value; V.collapsed = false; layout(); };
+$('collapseBtn').onclick = () => { V.collapsed = !V.collapsed; V.expanded = false; layout(); };
+$('expandBtn').onclick = () => { V.expanded = !V.expanded; layout(); };
+$('closeBtn').onclick = () => { V.open = false; layout(); };
+$('railAssist').onclick = () => { V.open = !V.open; V.collapsed = false; layout(); };
+
+/* arrastar a "janela separada" */
+let drag = null;
+$('winChrome').addEventListener('pointerdown', e => { const sc = $('stage').getBoundingClientRect().width / V.w; drag = {x:e.clientX, y:e.clientY, wx:V.winX, wy:V.winY, sc}; e.target.setPointerCapture(e.pointerId); });
+$('winChrome').addEventListener('pointermove', e => { if (!drag) return; V.winX = Math.max(0, drag.wx + (e.clientX - drag.x) / drag.sc); V.winY = Math.max(0, Math.min(V.h - 60, drag.wy + (e.clientY - drag.y) / drag.sc)); $('assistant').style.left = V.winX + 'px'; $('assistant').style.top = V.winY + 'px'; });
+$('winChrome').addEventListener('pointerup', () => drag = null);
+
+/* barra de comando */
+function setCmd(on){
+  V.cmd = on;
+  $('cmdBar').style.display = on ? 'flex' : 'none';
+  $('cmdOpen').classList.toggle('on', on);
+  if (on){ V.cmdStart = msgs.length; renderChat(); setTimeout(() => $('cmdInput').focus(), 0); }
+}
+$('cmdOpen').onclick = () => setCmd(!V.cmd);
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); setCmd(!V.cmd); }
+  if (e.key === 'Escape' && V.cmd && !pending()) setCmd(false);
+});
+
+/* ---------- switcher ---------- */
 function monitor(el, id, isProgram){
   const i = byId(id);
   el.replaceChildren(h('span', {}, i ? i.name : '—'));
   if (isProgram && S.overlay){
-    el.append(h('div',{style:'position:absolute;left:8%;right:8%;bottom:8%;background:rgba(14,22,38,.92);border-radius:6px;padding:10px 14px;text-align:center;color:#fff'},
+    el.append(h('div',{style:'position:absolute;left:8%;right:8%;bottom:8%;background:rgba(14,22,38,.92);border-radius:6px;padding:8px 12px;text-align:center;color:#fff'},
       h('div',{style:'font-size:11px;color:#9DB2D6;letter-spacing:1px'}, S.hymn ? S.hymn.toUpperCase() : 'HINÁRIO'),
-      h('div',{style:'font-size:15px;font-weight:600;margin-top:4px'}, '[Primeira linha da estrofe]')));
+      h('div',{style:'font-size:14px;font-weight:600;margin-top:4px'}, '[Primeira linha da estrofe]')));
   }
 }
 function renderSwitcher(){
@@ -158,9 +291,9 @@ function renderSwitcher(){
         h('span',{style:'font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'}, inp.name),
         inp.isNew ? h('span',{style:'margin-left:auto;font-size:11px;color:#FACC15'},'pendente') : null));
   }));
-  const set = (pill, dot, on, color) => { $(pill).style.borderColor = on ? color : '#333844'; $(pill).style.background = on ? (color==='#F04438' ? '#2A1717' : '#2A1717') : '#1E2128'; $(dot).style.background = on ? color : '#7D8490'; };
-  set('recPill','recDot',S.rec,'#F04438');
-  set('livePill','liveDot',S.live,'#F04438');
+  const set = (pill, dot, on) => { $(pill).style.borderColor = on ? '#F04438' : '#333844'; $(pill).style.background = on ? '#2A1717' : '#1E2128'; $(dot).style.background = on ? '#F04438' : '#7D8490'; };
+  set('recPill','recDot',S.rec);
+  set('livePill','liveDot',S.live);
   $('liveLabel').textContent = S.live ? 'AO VIVO' : 'TRANSMITIR';
 }
 function take(){ const p = S.program; S.program = S.preview; S.preview = p; renderSwitcher(); }
@@ -171,7 +304,6 @@ setInterval(() => {
   if (S.rec) $('recTime').textContent = f(t0rec);
   if (S.live) $('liveTime').textContent = f(t0live);
 }, 500);
-
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(()=>t.style.opacity=0, 2600); }
 
 /* ---------- chat ---------- */
@@ -195,8 +327,7 @@ function renderMsg(m){
     case 'thinking': return h('div',{class:'thinking',style:'padding:4px 0'},h('span'),h('span'),h('span'));
     case 'action': return h('div',{style:'display:flex;align-items:center;gap:8px;font-size:12px;color:#9BA1AC;background:#101216;border:1px solid #23262E;border-radius:8px;padding:7px 10px'},
       ok(), h('span',{class:'mono',style:'color:#C9CDD4'}, m.label), h('span',{}, m.detail || ''));
-    case 'choice': {
-      return card(
+    case 'choice': return card(
         m.q ? h('div',{style:'margin-bottom:10px;line-height:1.45'}, m.q) : null,
         h('div',{style:'display:flex;flex-direction:column;gap:6px'}, m.options.map(o => {
           const chosen = m.answer === o.value, locked = m.answer !== undefined;
@@ -205,7 +336,6 @@ function renderMsg(m){
             h('span',{style:'flex:1'}, h('div',{style:'font-weight:600'},o.label), o.sub ? h('div',{style:'font-size:12px;color:#9BA1AC;margin-top:2px'},o.sub) : null),
             chosen ? h('span',{style:'color:#8AB4FF;font-weight:700'},'✓') : null);
         })));
-    }
     case 'multi': {
       const locked = m.answer !== undefined;
       return card(
@@ -244,11 +374,23 @@ function renderChat(){
   const c = $('chat');
   c.replaceChildren(...msgs.map(renderMsg));
   c.scrollTop = c.scrollHeight;
+  const cc = $('cmdCards');
+  const recent = msgs.slice(V.cmdStart);
+  cc.replaceChildren(...recent.map(renderMsg));
+  cc.style.display = recent.length ? 'flex' : 'none';
+  cc.scrollTop = cc.scrollHeight;
   renderSugs();
 }
 
 /* ---------- cenários ---------- */
 async function sPreset(text){
+  if (V.cmd){ setCmd(false); V.open = true; toast('Conversa longa: abri no painel do assistente'); }
+  const grow = effMode() === 'flutuante' && !V.expanded;
+  if (grow){ V.open = true; V.collapsed = false; V.expanded = true; layout(); }
+  try { await buildPreset(text); }
+  finally { if (grow){ await sleep(1500); V.expanded = false; layout(); } }
+}
+async function buildPreset(text){
   user(text || 'Hoje vamos transmitir o culto com duas câmeras, áudio da interface, Meu Hinário e Bíblia, uma playlist com os solos e vídeos sobre a igreja.');
   await think(1200);
   bot('Vou montar a partir do modelo Igreja. Achei 3 câmeras conectadas. Quais vão no culto?');
@@ -287,7 +429,9 @@ async function sPreset(text){
     {label:'Lista "Solos"', sub: solos === 'pasta' ? 'Mídia/Solos · 6 arquivos' : 'escolha os arquivos', pending: solos !== 'pasta'},
     {label:'Lista "Vídeos da igreja"', sub:'escolha os arquivos', pending:true},
     {label:'Lower third do pregador', sub:'[NOME DO PREGADOR]'},
-    dest === 'none' ? {label:'Gravação', sub:'pasta padrão'} : dest === 'YouTube' ? {label:'Transmissão: YouTube', sub:'conta conectada · evento criado ao começar'} : {label:`Transmissão: ${dest}`, sub:'cole a chave de transmissão em Configurações', pending:true},
+    dest === 'none' ? {label:'Gravação', sub:'pasta padrão'}
+      : dest === 'YouTube' ? {label:'Transmissão: YouTube', sub:'conta conectada · evento criado ao começar'}
+      : {label:`Transmissão: ${dest}`, sub:'cole a chave de transmissão em Configurações', pending:true},
   ].filter(Boolean)});
   if (r === 'edit'){ await think(500); bot('Diga o que mudar. Exemplo: "a câmera do púlpito é o iPhone" ou "tira a Bíblia".'); return; }
   S.inputs = [
@@ -307,7 +451,6 @@ async function sPreset(text){
   await think(600);
   bot('Preset aberto. As pendências aparecem nos inputs marcados. Nada foi para o ar nem começou a transmitir.');
 }
-
 async function sPreviewFade(text){
   user(text || 'Põe a câmera geral no preview e prepara um fade');
   await think();
@@ -318,7 +461,6 @@ async function sPreviewFade(text){
   const go = await ask('confirm',{title:'Vai ao ar', lines:[`Fade para ${cam.name} · 500 ms`], hint:'Também dá para cortar no T-bar.'});
   if (go){ take(); action('Fade', `${cam.name} · 500 ms`); }
 }
-
 async function sAmbiguous(text){
   user(text || 'Põe a câmera 2 no ar');
   await think();
@@ -331,7 +473,6 @@ async function sAmbiguous(text){
   const go = await ask('confirm',{title:'Vai ao ar', lines:[`Fade para ${byId(id).name} · 500 ms`]});
   if (go){ take(); action('Fade', byId(id).name); }
 }
-
 async function sHymn(text){
   user(text || 'Abre o hino 15 da Harpa Cristã e põe por cima da câmera');
   await think(1000);
@@ -348,7 +489,6 @@ async function sChorus(text){
   action('HymnStanza', 'refrão');
   bot('Mudar a estrofe de algo que já está no ar roda direto, como a seta do teclado.');
 }
-
 async function sStart(text){
   user(text || 'Começa a gravar e a transmitir');
   await think();
@@ -374,51 +514,54 @@ const scenarios = [
 ];
 function pending(){ return msgs.some(m => m.resolve && m.answer === undefined); }
 function renderSugs(){
-  const box = $('sugs');
-  if (S.busy || pending()){ box.replaceChildren(); return; }
-  box.replaceChildren(...scenarios.filter(s => !s.when || s.when()).map(s =>
-    h('button',{class:'btn sm',style:'border-radius:15px',onclick:()=>run(s)}, s.label)));
+  const list = (S.busy || pending()) ? [] : scenarios.filter(s => !s.when || s.when());
+  $$('.sugs').forEach(box => box.replaceChildren(...list.map(s =>
+    h('button',{class:'btn sm',style:'border-radius:15px',onclick:()=>run(s)}, s.label))));
 }
-async function run(s, text){ if (S.busy) return; S.busy = true; renderSugs(); try { await s.run(text); } finally { S.busy = false; renderSugs(); } }
+let hideTimer = null;
+async function run(s, text){
+  if (S.busy) return;
+  clearTimeout(hideTimer);
+  S.busy = true; renderSugs();
+  try { await s.run(text); } finally { S.busy = false; renderSugs(); }
+  if (V.cmd) hideTimer = setTimeout(() => { if (!pending() && !S.busy) setCmd(false); }, 2200);
+}
 
-$('form').onsubmit = e => {
+$$('.askForm').forEach(f => f.onsubmit = e => {
   e.preventDefault();
-  const text = $('txt').value.trim(); if (!text || S.busy) return;
-  $('txt').value = '';
+  const inp = f.querySelector('.ask');
+  const text = inp.value.trim(); if (!text || S.busy) return;
+  inp.value = '';
   const low = text.toLowerCase();
   const s = scenarios.find(s => (!s.when || s.when()) && s.re.test(low));
   if (s) run(s, text);
   else { user(text); think(500).then(()=>bot('Neste protótipo só os pedidos das sugestões funcionam.')); }
-};
+});
 
 /* segure para falar */
-const mic = $('mic');
-let micTimer = null;
-const micDown = e => { e.preventDefault(); if (S.busy) return; mic.classList.add('listening'); $('txt').placeholder = 'Ouvindo… solte para enviar'; };
-const micUp = () => {
-  if (!mic.classList.contains('listening')) return;
-  mic.classList.remove('listening'); $('txt').placeholder = 'Abre o hino 15 da Harpa Cristã';
-  const s = scenarios.find(s => !s.when || s.when());
-  const phrase = {sPreset:'Hoje vamos transmitir o culto com duas câmeras e o Meu Hinário', sPreviewFade:'Põe a câmera geral com fade'}[s.run.name] || s.label;
-  $('txt').value = phrase;
-  clearTimeout(micTimer); micTimer = setTimeout(() => $('form').requestSubmit(), 700);
-};
-mic.addEventListener('pointerdown', micDown);
-mic.addEventListener('pointerup', micUp);
-mic.addEventListener('pointerleave', micUp);
+$$('.mic').forEach(mic => {
+  const form = mic.closest('form'), inp = form.querySelector('.ask'), ph = inp.placeholder;
+  let timer = null;
+  mic.addEventListener('pointerdown', e => { e.preventDefault(); if (S.busy) return; mic.classList.add('listening'); inp.placeholder = 'Ouvindo… solte para enviar'; });
+  const up = () => {
+    if (!mic.classList.contains('listening')) return;
+    mic.classList.remove('listening'); inp.placeholder = ph;
+    const s = scenarios.find(s => !s.when || s.when());
+    inp.value = {sPreset:'Hoje vamos transmitir o culto com duas câmeras e o Meu Hinário', sPreviewFade:'Põe a câmera geral com fade'}[s.run.name] || s.label;
+    clearTimeout(timer); timer = setTimeout(() => form.requestSubmit(), 700);
+  };
+  mic.addEventListener('pointerup', up);
+  mic.addEventListener('pointerleave', up);
+});
 
-/* abrir/fechar painel */
-function setOpen(open){
-  $('assistant').style.display = open ? 'flex' : 'none';
-  $('railAssist').setAttribute('aria-pressed', open);
-  $('railAssist').style.background = open ? '#17233D' : '#1E2128';
-  $('railAssist').style.borderColor = open ? '#4F8BFF' : '#333844';
-}
-$('closeBtn').onclick = () => setOpen(false);
-$('railAssist').onclick = () => setOpen($('assistant').style.display === 'none');
+/* o topo do painel acompanha a altura dos monitores (que muda com a largura e as fontes) */
+new ResizeObserver(() => {
+  if (V.open && effMode() === 'flutuante' && !V.collapsed) $('assistant').style.top = panelTop() + 'px';
+}).observe($('gridArea').previousElementSibling);
 
 renderSwitcher();
-bot('Olá. Peça em português o que quer fazer no Airo. Eu monto no preview e peço confirmação antes de qualquer coisa ir ao ar.');
+bot('Olá. Peça o que quer fazer no Airo. Eu monto no preview e peço confirmação antes de qualquer coisa ir ao ar.');
+fit();
 </script>
 </body>
 </html>
