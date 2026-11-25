@@ -985,7 +985,7 @@ qt_add_qml_module(airoui
         src/app/AppControllerPlugins.cpp
         src/app/AppControllerApi.cpp
         src/app/AppControllerAudio.cpp
-        src/app/AppControllerUpdates.cpp
+        src/app/AppControllerComputer.cpp
         src/app/AppControllerOnboarding.cpp
         src/app/AppController.h
         src/app/AppPaths.cpp

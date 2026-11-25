@@ -1,9 +1,13 @@
 #include "AppController.h"
 
 #include "AppPaths.h"
+#include "AppPreferencesController.h"
+#include "MediaFolder.h"
 #include "OnAirWatch.h"
 #include "QtUpdateNetwork.h"
 #include "ScriptUpdateInstaller.h"
+#include "SleepInhibitor.h"
+#include "SystemColorScheme.h"
 #include "UpdateController.h"
 
 #include <QCoreApplication>
@@ -11,6 +15,17 @@
 #include <QNetworkAccessManager>
 
 namespace airo {
+
+// O que é deste computador e não do preset: Configurações › Geral e a atualização do Airo.
+
+// Configurações › Geral. Confirmar ao fechar usa o mesmo "algo no ar" que trava o formato.
+void AppController::createPreferences()
+{
+    m_sleepInhibitor = makeSystemSleepInhibitor();
+    m_colorScheme = makeSystemColorScheme();
+    m_preferences = new AppPreferencesController(
+        {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault(), m_colorScheme.get()}, this);
+}
 
 // Atualização do próprio Airo: feed assinado da release, download pedido pelo operador e troca
 // ao fechar. "Algo no ar" é o mesmo do fechar o Airo (OnAirWatch): nada baixa nem instala então.
