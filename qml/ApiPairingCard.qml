@@ -26,6 +26,16 @@ ApiCard {
         return qsTr("%1:%2").arg(Math.floor(seconds / 60)).arg(String(seconds % 60).padStart(2, "0"))
     }
 
+    // O anúncio na rede (mDNS) não foi confirmado: o app não acha o Airo em "Na rede". No macOS
+    // é a permissão Rede local negada; o texto diz onde ligar.
+    WarningNote {
+        Layout.fillWidth: true
+        visible: card.api.announcementUnconfirmed && card.api.webSocketRunning
+        text: Qt.platform.os === "osx"
+            ? qsTr("O macOS não deixou o Airo aparecer na rede. Ligue o Airo em Ajustes do Sistema › Privacidade e Segurança › Rede local. O QR e o código continuam funcionando.")
+            : qsTr("O sistema não confirmou o anúncio do Airo na rede, e o app pode não achá-lo em “Na rede”. O QR e o código continuam funcionando.")
+    }
+
     // O QR leva o link airo://pair?... (App.api.pairing.link); some quando o código vence ou o
     // WebSocket desliga. Preto sobre branco nos dois temas: leitores de QR não leem invertido.
     Rectangle {

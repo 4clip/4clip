@@ -458,62 +458,72 @@
         <translation>%1:%2</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="40"/>
+        <location filename="../qml/ApiPairingCard.qml" line="35"/>
+        <source>O macOS não deixou o Airo aparecer na rede. Ligue o Airo em Ajustes do Sistema › Privacidade e Segurança › Rede local. O QR e o código continuam funcionando.</source>
+        <translation>macOS didn&apos;t let Airo show up on the network. Turn Airo on in System Settings › Privacy &amp; Security › Local Network. The QR and the code still work.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="36"/>
+        <source>O sistema não confirmou o anúncio do Airo na rede, e o app pode não achá-lo em “Na rede”. O QR e o código continuam funcionando.</source>
+        <translation>The system didn&apos;t confirm Airo&apos;s announcement on the network, so the app may not find it under “On the network”. The QR and the code still work.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ApiPairingCard.qml" line="50"/>
         <source>QR code de pareamento, código %1, endereço %2</source>
         <translation>Pairing QR code, code %1, address %2</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="53"/>
+        <location filename="../qml/ApiPairingCard.qml" line="63"/>
         <source>Sem rede: conecte o computador ao Wi-Fi ou ao cabo de rede para o celular achar o Airo.</source>
         <translation>No network: connect the computer to Wi-Fi or a network cable so the phone can find Airo.</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="63"/>
+        <location filename="../qml/ApiPairingCard.qml" line="73"/>
         <source>Ou digite o código</source>
         <translation>Or type the code</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="71"/>
+        <location filename="../qml/ApiPairingCard.qml" line="81"/>
         <source>Código de pareamento %1</source>
         <translation>Pairing code %1</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="80"/>
+        <location filename="../qml/ApiPairingCard.qml" line="90"/>
         <source>Válido por %1 minutos · o aparelho recebe %2</source>
         <translation>Valid for %1 minutes · the device gets %2</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="84"/>
+        <location filename="../qml/ApiPairingCard.qml" line="94"/>
         <source>Expira em %1</source>
         <translation>Expires in %1</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="92"/>
+        <location filename="../qml/ApiPairingCard.qml" line="102"/>
         <source>Ligue o servidor WebSocket para parear um aparelho.</source>
         <translation>Turn on the WebSocket server to pair a device.</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="93"/>
+        <location filename="../qml/ApiPairingCard.qml" line="103"/>
         <source>%1 pareado. Gere outro código para o próximo aparelho.</source>
         <translation>%1 paired. Generate another code for the next device.</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="94"/>
+        <location filename="../qml/ApiPairingCard.qml" line="104"/>
         <source>O código venceu sem ser usado.</source>
         <translation>The code expired without being used.</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="95"/>
+        <location filename="../qml/ApiPairingCard.qml" line="105"/>
         <source>Gere um código e digite no app Airo Remoto.</source>
         <translation>Generate a code and type it in the Airo Remote app.</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="103"/>
+        <location filename="../qml/ApiPairingCard.qml" line="113"/>
         <source>Gerar outro código</source>
         <translation>Generate another code</translation>
     </message>
     <message>
-        <location filename="../qml/ApiPairingCard.qml" line="103"/>
+        <location filename="../qml/ApiPairingCard.qml" line="113"/>
         <source>Gerar código</source>
         <translation>Generate code</translation>
     </message>
@@ -8766,58 +8776,58 @@
 <context>
     <name>PresetsHome</name>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="71"/>
-        <location filename="../qml/PresetsHome.qml" line="122"/>
+        <location filename="../qml/PresetsHome.qml" line="79"/>
+        <location filename="../qml/PresetsHome.qml" line="130"/>
         <source>Abrir preset</source>
         <translation>Open preset</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="72"/>
+        <location filename="../qml/PresetsHome.qml" line="80"/>
         <source>Preset do Airo (*.airo)</source>
         <translation>Airo preset (*.airo)</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="87"/>
+        <location filename="../qml/PresetsHome.qml" line="95"/>
         <source>Presets</source>
         <translation>Presets</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="88"/>
+        <location filename="../qml/PresetsHome.qml" line="96"/>
         <source>Escolha o evento de hoje ou comece um novo</source>
         <translation>Choose today&apos;s event or start a new one</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="130"/>
+        <location filename="../qml/PresetsHome.qml" line="138"/>
         <source>Buscar preset</source>
         <translation>Search presets</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="135"/>
+        <location filename="../qml/PresetsHome.qml" line="143"/>
         <source>Aberto recentemente</source>
         <translation>Recently opened</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="136"/>
+        <location filename="../qml/PresetsHome.qml" line="144"/>
         <source>Nome (A–Z)</source>
         <translation>Name (A–Z)</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="137"/>
+        <location filename="../qml/PresetsHome.qml" line="145"/>
         <source>Mais inputs</source>
         <translation>Most inputs</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="138"/>
+        <location filename="../qml/PresetsHome.qml" line="146"/>
         <source>Ordenar por</source>
         <translation>Sort by</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="180"/>
+        <location filename="../qml/PresetsHome.qml" line="188"/>
         <source>Nenhum preset com “%1”. Tente outro nome ou use “Abrir arquivo…”.</source>
         <translation>No preset matches “%1”. Try another name or use “Open file…”.</translation>
     </message>
     <message>
-        <location filename="../qml/PresetsHome.qml" line="181"/>
+        <location filename="../qml/PresetsHome.qml" line="189"/>
         <source>Nenhum preset salvo ainda. Comece por um modelo ao lado e use “Salvar preset” no topo.</source>
         <translation>No presets saved yet. Start from a template alongside and use “Save preset” at the top.</translation>
     </message>

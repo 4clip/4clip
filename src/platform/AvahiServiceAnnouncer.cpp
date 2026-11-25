@@ -243,6 +243,7 @@ void AvahiServiceAnnouncer::finished(quint64 generation, const QString &register
     if (!registeredName.isEmpty()) {
         m_registeredName = registeredName;
         qCInfo(lcApi).noquote() << "Anunciado na rede como" << m_registeredName;
+        notifyConfirmed();
         return;
     }
     m_announcing = false;

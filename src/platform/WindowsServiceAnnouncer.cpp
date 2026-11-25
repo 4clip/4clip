@@ -211,6 +211,7 @@ void WindowsServiceAnnouncer::finished(quint64 generation, bool registered, cons
     if (registered) {
         m_registeredName = name;
         qCInfo(lcApi).noquote() << "Anunciado na rede como" << m_registeredName;
+        notifyConfirmed();
         return;
     }
     qCWarning(lcApi) << "Windows não registrou o anúncio";
