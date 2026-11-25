@@ -32,7 +32,9 @@ Rectangle {
             { key: "abas", label: qsTr("Abas de inputs"), available: true },
             { key: "presets", label: qsTr("Presets"), available: true } ] },
         { title: qsTr("Extensões"), items: [
-            { key: "plugins", label: qsTr("Plugins"), available: true } ] }
+            { key: "plugins", label: qsTr("Plugins"), available: true } ] },
+        { title: qsTr("Airo"), items: [
+            { key: "sobre", label: qsTr("Sobre"), available: true } ] }
     ]
 
     color: Theme.window

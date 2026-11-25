@@ -141,15 +141,17 @@ ColumnLayout {
                 checked: page.prefs.preventSleep
                 onToggled: on => page.prefs.preventSleep = on
             }
-            // TODO(etapa 4): ainda não existe servidor de atualizações do Airo.
+            // A mesma opção de Configurações › Sobre, onde ficam a versão e o "Procurar atualizações…".
             TSwitchRow {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 Layout.fillHeight: true
                 title: qsTr("Verificar atualizações")
-                status: qsTr("Nunca instala durante uma transmissão")
-                enabled: false
-                opacity: 0.45
+                status: qsTr("Uma vez por dia; nunca baixa nem instala durante uma transmissão")
+                enabled: App.updates.state !== UpdateController.State.Unavailable
+                opacity: enabled ? 1 : 0.45
+                checked: App.updates.autoCheck
+                onToggled: on => App.updates.autoCheck = on
             }
         }
     }

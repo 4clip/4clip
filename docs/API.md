@@ -154,6 +154,14 @@ para o app achar o computador sem digitar IP:
   Fechar o Airo tira o anúncio.
 - Se o sistema recusa o anúncio, ou ele cai depois (o serviço de mDNS reiniciou), o Airo tenta
   de novo a cada 5 s enquanto o WebSocket estiver ligado.
+- Se o sistema aceita o anúncio mas não confirma o registro em 5 s, o Airo trata o anúncio como
+  **não confirmado** (`App.api.announcementUnconfirmed`, com aviso no log) e o cartão "Parear app
+  mobile" em Configurações › API e WebSocket mostra um aviso. No macOS isso é a permissão
+  **Rede local** negada ao Airo: o `DNSServiceRegister` devolve sucesso, mas o mDNSResponder
+  nunca responde e o `_airo._tcp` não aparece na rede (o app não acha o Airo em "Na rede"). Para
+  resolver, ligue o Airo em Ajustes do Sistema › Privacidade e Segurança › Rede local. O QR e o
+  código de pareamento continuam funcionando, porque levam o IP. Se a confirmação chega depois
+  (o operador demorou a responder ao pedido de permissão), o aviso some.
 - **Nome do computador:** no macOS, o nome de Ajustes › Geral › Sobre ("MacBook da mídia",
   o mesmo do Finder e do AirDrop); nas outras plataformas, o nome de rede da máquina.
 - **Plataformas:** macOS (Bonjour do sistema); Windows 10 ou mais novo (mDNS do próprio

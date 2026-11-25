@@ -150,6 +150,8 @@ Rectangle {
 
         Item { Layout.fillWidth: true }
 
+        UpdateChip { onClicked: updateHost.open() }
+
         Stat { label: "FPS"; value: App.stats.fps.toFixed(2) }
         Stat { label: "Render"; value: App.stats.renderMs.toFixed(1) + " ms" }
         Stat { label: "CPU"; value: Math.round(App.stats.cpu) + "%" }
@@ -158,6 +160,8 @@ Rectangle {
         StatusPill { label: "REC"; time: App.output.recordingTime; active: App.output.recording }
         StatusPill { label: qsTr("AO VIVO"); time: App.output.streamingTime; active: App.output.streaming }
     }
+
+    UpdateHost { id: updateHost }
 
     Connections {
         target: App.presets

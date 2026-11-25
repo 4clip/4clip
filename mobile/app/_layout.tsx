@@ -16,6 +16,7 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { ToastBanner } from '../src/components/ToastBanner';
 import { useAiroStore } from '../src/store/useAiroStore';
 import { colors } from '../src/theme/tokens';
+import { syncKeepAwake } from '../src/utils/keepAwake';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -70,11 +71,7 @@ export default function RootLayout() {
   }, [errorCode, router]);
 
   useEffect(() => {
-    if (status === 'connected' || status === 'reconnecting') {
-      void activateKeepAwakeAsync('airo-remoto-conectado');
-    } else {
-      deactivateKeepAwake('airo-remoto-conectado');
-    }
+    void syncKeepAwake(status, { activate: activateKeepAwakeAsync, deactivate: deactivateKeepAwake });
   }, [status]);
 
   if (!fontsLoaded && !fontError) return null;

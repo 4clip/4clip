@@ -30,6 +30,7 @@
 "PresetsHome.dc.html":{"x":5280,"y":4940,"w":1280,"h":820,"title":"Presets · abrir ao iniciar","is_interactive":true},
 "PresetSave.dc.html":{"x":6640,"y":4940,"w":720,"h":620,"title":"Salvar preset","is_interactive":true},
 "TabsManage.dc.html":{"x":7440,"y":4940,"w":720,"h":620,"title":"Abas de inputs","is_interactive":true},
+"Updates.dc.html":{"x":8240,"y":4940,"w":1280,"h":820,"title":"Atualizações do Airo","is_interactive":true},
 "MobileConnect.dc.html":{"x":0,"y":6180,"w":390,"h":844,"title":"Mobile · Conexão","is_interactive":true},
 "MobileInputs.dc.html":{"x":470,"y":6180,"w":390,"h":844,"title":"Mobile · Inputs","is_interactive":true},
 "MobileAudio.dc.html":{"x":940,"y":6180,"w":390,"h":844,"title":"Mobile · Áudio","is_interactive":true},
@@ -38,7 +39,7 @@
 "OnboardingTour.dc.html":{"x":1200,"y":7400,"w":1600,"h":1040,"title":"Tour do primeiro evento","is_interactive":true},
 "Assistant.dc.html":{"x":0,"y":8840,"w":1280,"h":780,"title":"Assistente · chat flutuante (proposta)","is_interactive":true}
 },
-"order":["Main.dc.html","Properties.dc.html","ScoreboardTab.dc.html","AddInput.dc.html","AddCamera.dc.html","AddScreen.dc.html","AddNetwork.dc.html","AddVideo.dc.html","AddImage.dc.html","AddList.dc.html","AddBrowser.dc.html","AddSlides.dc.html","AddTitle.dc.html","AddHymnal.dc.html","AddBible.dc.html","AddScoreboard.dc.html","ScoreboardControl.dc.html","SettingsGeneral.dc.html","SettingsAudio.dc.html","Streaming.dc.html","YouTubeConnect.dc.html","Recording.dc.html","Outputs.dc.html","Webhooks.dc.html","WebhookNew.dc.html","ApiWebsocket.dc.html","Shortcuts.dc.html","PresetsHome.dc.html","PresetSave.dc.html","TabsManage.dc.html","MobileConnect.dc.html","MobileInputs.dc.html","MobileAudio.dc.html","MobileHymnal.dc.html","Onboarding.dc.html","OnboardingTour.dc.html","Assistant.dc.html"],
+"order":["Main.dc.html","Properties.dc.html","ScoreboardTab.dc.html","AddInput.dc.html","AddCamera.dc.html","AddScreen.dc.html","AddNetwork.dc.html","AddVideo.dc.html","AddImage.dc.html","AddList.dc.html","AddBrowser.dc.html","AddSlides.dc.html","AddTitle.dc.html","AddHymnal.dc.html","AddBible.dc.html","AddScoreboard.dc.html","ScoreboardControl.dc.html","SettingsGeneral.dc.html","SettingsAudio.dc.html","Streaming.dc.html","YouTubeConnect.dc.html","Recording.dc.html","Outputs.dc.html","Webhooks.dc.html","WebhookNew.dc.html","ApiWebsocket.dc.html","Shortcuts.dc.html","PresetsHome.dc.html","PresetSave.dc.html","TabsManage.dc.html","Updates.dc.html","MobileConnect.dc.html","MobileInputs.dc.html","MobileAudio.dc.html","MobileHymnal.dc.html","Onboarding.dc.html","OnboardingTour.dc.html","Assistant.dc.html"],
 "notes":{
 "t0":{"x":0,"y":-300,"text":"Tela principal e propriedades","kind":"title1","maxW":2140},
 "t1":{"x":0,"y":1200,"text":"Adicionar input · captura e mídia","kind":"title1","maxW":7120},

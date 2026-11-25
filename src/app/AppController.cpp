@@ -182,6 +182,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     createApi();
     createAssistant();
     createCloudUpload(engine);
+    createUpdates();
     createWebhooks(engine);
     createOnboarding();
 
@@ -331,15 +332,6 @@ void AppController::createExternalOutputs(Engine *engine)
     });
     connect(m_externalOutputs, &ExternalOutputController::screenOutputActiveChanged, m_output,
             [this] { m_output->setFullscreenOutput(m_externalOutputs->screenOutputActive()); });
-}
-
-// Configurações › Geral. Confirmar ao fechar usa o mesmo "algo no ar" que trava o formato.
-void AppController::createPreferences()
-{
-    m_sleepInhibitor = makeSystemSleepInhibitor();
-    m_colorScheme = makeSystemColorScheme();
-    m_preferences = new AppPreferencesController(
-        {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault(), m_colorScheme.get()}, this);
 }
 
 // Configurações › Vídeo: o teste usa o mesmo "algo no ar" (e o replay) e o encoder da gravação;
