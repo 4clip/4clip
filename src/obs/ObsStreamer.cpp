@@ -8,6 +8,8 @@
 #include <QCoreApplication>
 #include <QStringList>
 
+#include <algorithm>
+#include <atomic>
 #include <utility>
 
 namespace airo {
@@ -84,6 +86,11 @@ struct ObsStreamer::Session
     OBSOutputAutoRelease output;
     quint64 lastBytes = 0;
     bool sampled = false; // a primeira amostra só guarda a referência
+    // Marcado no sinal "stop". A libobs manda o sinal antes de a saída deixar de estar ativa
+    // (obs_output_active ainda é true nessa hora); vem de uma thread dela.
+    std::atomic_bool stopped = false;
+
+    bool onAir() const { return !stopped && obs_output_active(output); }
 };
 
 ObsStreamer::ObsStreamer(StateCallback onState, audio_t *masterAudio)
@@ -94,6 +101,13 @@ ObsStreamer::ObsStreamer(StateCallback onState, audio_t *masterAudio)
 
 ObsStreamer::~ObsStreamer()
 {
+    releaseSessions();
+}
+
+// Desliga os sinais antes de soltar as sessões: uma saída que ainda termina de parar não chama
+// de volta uma sessão que já não existe.
+void ObsStreamer::releaseSessions()
+{
     for (const std::unique_ptr<Session> &session : m_sessions) {
         signal_handler_t *handler = obs_output_get_signal_handler(session->output);
         signal_handler_disconnect(handler, "start", onStarted, session.get());
@@ -101,6 +115,7 @@ ObsStreamer::~ObsStreamer()
         if (obs_output_active(session->output))
             obs_output_force_stop(session->output);
     }
+    m_sessions.clear();
 }
 
 void ObsStreamer::setTargets(QList<StreamTarget> targets)
@@ -112,7 +127,7 @@ bool ObsStreamer::start(QString *error)
 {
     if (anyActive())
         return true;
-    m_sessions.clear();
+    releaseSessions();
     QStringList failures;
     for (const StreamTarget &target : std::as_const(m_targets)) {
         QString failure;
@@ -172,6 +187,7 @@ void ObsStreamer::onStarted(void *data, calldata_t *)
 void ObsStreamer::onStopped(void *data, calldata_t *params)
 {
     auto *session = static_cast<Session *>(data);
+    session->stopped = true;
     const long long code = calldata_int(params, "code");
     const QString error = code == OBS_OUTPUT_SUCCESS
                               ? QString()
@@ -219,11 +235,8 @@ double ObsStreamer::sampleKbps(quint64 totalBytes)
 
 bool ObsStreamer::anyActive() const
 {
-    for (const std::unique_ptr<Session> &session : m_sessions) {
-        if (obs_output_active(session->output))
-            return true;
-    }
-    return false;
+    return std::any_of(m_sessions.cbegin(), m_sessions.cend(),
+                       [](const std::unique_ptr<Session> &session) { return session->onAir(); });
 }
 
 } // namespace airo

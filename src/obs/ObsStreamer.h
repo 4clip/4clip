@@ -48,6 +48,7 @@ private:
     static void onStarted(void *data, calldata_t *params);
     static void onStopped(void *data, calldata_t *params);
     std::unique_ptr<Session> createSession(const StreamTarget &target, QString *error);
+    void releaseSessions();
     void report(const QString &error);
     bool anyActive() const;
     double sampleKbps(quint64 totalBytes);
