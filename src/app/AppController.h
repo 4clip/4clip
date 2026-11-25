@@ -134,6 +134,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("ApiController.h")
     Q_MOC_INCLUDE("AppPreferencesController.h")
     Q_MOC_INCLUDE("AudioModel.h")
+    Q_MOC_INCLUDE("UpdateController.h")
     Q_MOC_INCLUDE("AudioRouting.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
     Q_MOC_INCLUDE("BusOutputUse.h")
