@@ -8,7 +8,8 @@ namespace airo {
 
 // Cofre de segredos (chaves de transmissão, tokens). Segredos nunca vão para o preset:
 // ficam no cofre do sistema e só abrem neste computador.
-// Implementações: KeychainSecretStore (macOS) e MemorySecretStore (testes e outros sistemas).
+// Implementações: KeychainSecretStore (macOS), WindowsSecretStore (Gerenciador de Credenciais),
+// LibsecretSecretStore (Secret Service no Linux) e MemorySecretStore (testes e Linux sem libsecret).
 class SecretStore
 {
 public:
