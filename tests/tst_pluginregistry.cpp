@@ -207,7 +207,7 @@ private slots:
         QVERIFY(registry->plugins().constFirst().toMap().value(QStringLiteral("active")).toBool());
     }
 
-    // O Placar vem ativo na primeira vez (FirstRun::Active); depois vale a escolha do operador.
+    // Um plugin com FirstRun::Active vem ativo na primeira vez; depois vale a escolha do operador.
     void firstRunActiveStartsWithoutAChoiceAndAChoiceWins()
     {
         auto first = std::make_unique<FakePlugin>(plugin::ApiVersion, ExternalId);
