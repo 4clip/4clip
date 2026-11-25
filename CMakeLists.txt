@@ -68,6 +68,14 @@ qt_add_qml_module(airoui
         qml/LightPalette.qml
         qml/TButton.qml
         qml/TFader.qml
+        qml/UpdateChip.qml
+        qml/UpdateDialog.qml
+        qml/UpdateDialogActions.qml
+        qml/UpdateHost.qml
+        qml/UpdateNote.qml
+        qml/UpdateNotes.qml
+        qml/UpdateTexts.qml
+        qml/SettingsAboutPage.qml
         qml/TopBar.qml
         qml/BrandMark.qml
         qml/AboutDialog.qml
@@ -230,6 +238,11 @@ qt_add_qml_module(airoui
         qml/WelcomeSlideText.qml
         qml/WelcomeSlideTexts.qml
         qml/ApiSettingsPage.qml
+        qml/AssistantIcon.qml
+        qml/AssistantMessageView.qml
+        qml/AssistantRail.qml
+        qml/AssistantSettingsPage.qml
+        qml/AssistantWindow.qml
         qml/ApiCard.qml
         qml/ApiAddressField.qml
         qml/ApiWebSocketCard.qml
@@ -638,6 +651,8 @@ qt_add_qml_module(airoui
         src/models/ApiClientModel.h
         src/models/ApiTokenModel.cpp
         src/models/ApiTokenModel.h
+        src/models/AssistantMessagesModel.cpp
+        src/models/AssistantMessagesModel.h
         src/models/AudioModel.cpp
         src/models/AudioModel.h
         src/models/ExternalOutputModel.cpp
@@ -729,6 +744,27 @@ qt_add_qml_module(airoui
         src/cloud/UploadQueueStore.h
         src/cloud/UploadRunner.cpp
         src/cloud/UploadRunner.h
+        src/update/QtUpdateNetwork.cpp
+        src/update/QtUpdateNetwork.h
+        src/update/QtUpdateTransfer.cpp
+        src/update/QtUpdateTransfer.h
+        src/update/ScriptUpdateInstaller.cpp
+        src/update/ScriptUpdateInstaller.h
+        src/update/SystemUpdateInstaller.cpp
+        src/update/UpdateCheck.cpp
+        src/update/UpdateCheck.h
+        src/update/UpdateConfig.cpp
+        src/update/UpdateConfig.h
+        src/update/UpdateDownload.cpp
+        src/update/UpdateDownload.h
+        src/update/UpdateFeed.cpp
+        src/update/UpdateFeed.h
+        src/update/UpdateFeedSignature.cpp
+        src/update/UpdateFeedSignature.h
+        src/update/UpdateInstaller.h
+        src/update/UpdateKeys.cpp
+        src/update/UpdateNetwork.h
+        src/update/UpdateRelease.h
         src/controllers/CurrentTabController.cpp
         src/controllers/CurrentTabController.h
         src/controllers/GroupsController.cpp
@@ -859,6 +895,8 @@ qt_add_qml_module(airoui
         src/controllers/ItemStep.cpp
         src/controllers/ItemStep.h
         src/controllers/TriggerController.h
+        src/controllers/UpdateController.cpp
+        src/controllers/UpdateController.h
         src/controllers/PluginActions.h
         src/controllers/PluginDrafts.h
         src/controllers/WebhookTriggers.h
@@ -901,6 +939,10 @@ qt_add_qml_module(airoui
         src/plugins/ui/TrustedPluginKeys.cpp
         src/plugins/ui/TrustedPluginKeys.h
         src/controllers/AppPreferencesController.cpp
+        src/controllers/AssistantController.cpp
+        src/controllers/AssistantController.h
+        src/controllers/AssistantSettingsController.cpp
+        src/controllers/AssistantSettingsController.h
         src/controllers/AppPreferencesController.h
         src/controllers/ThemePreference.cpp
         src/controllers/ThemePreference.h
@@ -956,7 +998,9 @@ qt_add_qml_module(airoui
         src/app/AppController.cpp
         src/app/AppControllerPlugins.cpp
         src/app/AppControllerApi.cpp
+        src/app/AppControllerAssistant.cpp
         src/app/AppControllerAudio.cpp
+        src/app/AppControllerComputer.cpp
         src/app/AppControllerOnboarding.cpp
         src/app/AppController.h
         src/app/AppPaths.cpp
@@ -977,6 +1021,22 @@ qt_add_qml_module(airoui
         src/app/LanguageController.h
         src/app/PluginEventBridge.cpp
         src/app/PluginEventBridge.h
+        src/assistant/ActionCatalog.cpp
+        src/assistant/ActionCatalog.h
+        src/assistant/ActionSummary.cpp
+        src/assistant/ActionSummary.h
+        src/assistant/AiClient.h
+        src/assistant/AssistantAction.h
+        src/assistant/AssistantCalls.cpp
+        src/assistant/AssistantCalls.h
+        src/assistant/AssistantKey.cpp
+        src/assistant/AssistantKey.h
+        src/assistant/AssistantPrompt.cpp
+        src/assistant/AssistantPrompt.h
+        src/assistant/ClaudeAiClient.cpp
+        src/assistant/ClaudeAiClient.h
+        src/assistant/ClaudeMessages.cpp
+        src/assistant/ClaudeMessages.h
         src/api/ApiAudioFunctions.cpp
         src/api/ApiAudioFunctions.h
         src/api/ApiAudioState.cpp
@@ -1128,8 +1188,10 @@ target_include_directories(airoui PUBLIC
     src/app
     src/api
     src/api/obsws
+    src/assistant
     src/webhooks
     src/cloud
+    src/update
     src/plugins/api
     src/plugins/host
     src/plugins/ui
@@ -1512,6 +1574,13 @@ endif()
 include(cmake/ThirdPartyNotices.cmake)
 airo_add_third_party_notices(airo)
 airo_third_party_notices_name_for(airoui)
+
+# Auxiliares que trocam o Airo pela versão nova depois que ele fecha (src/update/ScriptUpdateInstaller).
+qt_add_resources(airoui "update"
+    PREFIX "/update"
+    BASE resources/update
+    FILES resources/update/install-macos.sh resources/update/install-linux.sh resources/update/install-windows.ps1
+)
 
 qt_add_resources(airo "branding"
     PREFIX "/branding"

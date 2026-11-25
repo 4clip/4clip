@@ -68,6 +68,10 @@ class ApiController : public QObject
     // Servidor obs-websocket 5 (apps feitos para o OBS): ws://IP:porta, a senha é um token.
     Q_PROPERTY(airo::ApiChannel *obsWebSocket READ obsWebSocket CONSTANT)
 
+    // O anúncio na rede (mDNS) foi aceito, mas o sistema não confirmou o registro: o app pode não
+    // achar o Airo em "Na rede" (macOS: permissão Rede local negada). O QR e o código seguem.
+    Q_PROPERTY(bool announcementUnconfirmed READ announcementUnconfirmed NOTIFY announcementChanged)
+
     // IP deste computador na rede local (primeiro IPv4 que não é loopback).
     Q_PROPERTY(QString address READ address NOTIFY addressChanged)
     // "stk_Q7vL••••••••"; vazio enquanto não há token. O token inteiro só por token().
@@ -121,6 +125,7 @@ public:
     ApiChannel *obsWebSocket() const { return m_obsWebSocketChannel; }
 
     QString address() const { return m_address; }
+    bool announcementUnconfirmed() const { return m_announcement.unconfirmed(); }
     QString maskedToken() const { return m_token.masked(); }
     ApiClientModel *clients() const { return m_clients; }
     ApiTokenRegistry *tokens() const { return m_tokens; }
@@ -134,6 +139,8 @@ public:
     const ApiSettings &settings() const { return m_config; }
     // Estado e eventos do switcher (os webhooks também os usam: uma detecção de mudança só).
     ApiState *state() const { return m_state; }
+    // As funções por nome, sem token: o assistente de IA chama por aqui, com as permissões dele.
+    ApiFunctions *functions() { return &m_functions; }
 
     // O token inteiro, para mostrar ou copiar. Só lê: vazio enquanto nenhum servidor ligou
     // (ou "Gerar novo" não foi usado).
@@ -155,6 +162,7 @@ signals:
     void httpStatusChanged();
     void addressChanged();
     void tokenChanged();
+    void announcementChanged();
 
 private:
     ApiChannel *makeChannel(const ApiChannel::Spec &spec);

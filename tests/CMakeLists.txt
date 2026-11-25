@@ -188,6 +188,12 @@ airo_add_test(tst_s3upload)
 airo_add_test(tst_uploadqueue)
 airo_add_test(tst_bandwidthlimiter)
 airo_add_test(tst_cloudupload)
+airo_add_test(tst_updatefeed)
+airo_add_test(tst_updatecontroller)
+airo_add_test(tst_updateendtoend)
+airo_add_test(tst_updatescripts)
+airo_add_test(tst_updatepipeline)
+target_compile_definitions(tst_updatepipeline PRIVATE AIRO_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 airo_add_test(tst_driveupload)
 airo_add_test(tst_cloudfeed)
 airo_add_test(tst_cloudsettings)
@@ -195,6 +201,9 @@ airo_add_test(tst_qrcode)
 airo_add_test(tst_apisnapshots)
 airo_add_test(tst_apiannouncement)
 airo_add_test(tst_apiplugins)
+airo_add_test(tst_assistantcatalog)
+airo_add_test(tst_assistantcontroller)
+airo_add_test(tst_claudeclient)
 airo_add_test(tst_apiitemsteps)
 airo_add_test(tst_apiidentity)
 
@@ -397,6 +406,15 @@ if(AIRO_WITH_LIBOBS AND APPLE)
     airo_bundle_libobs(tst_obsvideo)
     add_test(NAME tst_obsvideo COMMAND tst_obsvideo)
     set_tests_properties(tst_obsvideo PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;AIRO_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Transmissão com a libobs de verdade para um RTMP local (ffmpeg -listen; sem ffmpeg, pula).
+    qt_add_executable(tst_obsstreamer MACOSX_BUNDLE tst_obsstreamer.cpp)
+    target_link_libraries(tst_obsstreamer PRIVATE airoobs Qt6::Test Qt6::Network)
+    airo_set_compiler_options(tst_obsstreamer)
+    airo_bundle_libobs(tst_obsstreamer)
+    add_test(NAME tst_obsstreamer COMMAND tst_obsstreamer)
+    set_tests_properties(tst_obsstreamer PROPERTIES TIMEOUT 90 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;AIRO_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Transições com a libobs de verdade: Wipe com direção, Merge, Stinger (vídeo com alfa feito

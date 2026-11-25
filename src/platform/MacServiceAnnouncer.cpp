@@ -66,6 +66,7 @@ void DNSSD_API MacServiceAnnouncer::registered(DNSServiceRef, DNSServiceFlags, D
     }
     self->m_registeredName = QString::fromUtf8(name);
     qCInfo(lcApi).noquote() << "Anunciado na rede como" << self->m_registeredName;
+    self->notifyConfirmed();
 }
 
 } // namespace airo

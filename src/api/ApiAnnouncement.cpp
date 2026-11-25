@@ -1,5 +1,7 @@
 #include "ApiAnnouncement.h"
 
+#include "Logging.h"
+
 namespace airo {
 
 namespace {
@@ -21,22 +23,33 @@ QByteArray utf8Prefix(const QString &text, int maxBytes)
 
 } // namespace
 
-ApiAnnouncement::ApiAnnouncement(std::unique_ptr<ServiceAnnouncer> announcer, QString airoVersion)
+ApiAnnouncement::ApiAnnouncement(std::unique_ptr<ServiceAnnouncer> announcer, QString airoVersion,
+                                 UnconfirmedChanged unconfirmedChanged)
     : m_announcer(std::move(announcer))
     , m_airoVersion(std::move(airoVersion))
+    , m_unconfirmedChanged(std::move(unconfirmedChanged))
 {
     m_retry.setSingleShot(true);
     m_retry.setInterval(RetryMs);
     QObject::connect(&m_retry, &QTimer::timeout, &m_retry, [this] { apply(); });
-    if (m_announcer)
+    m_confirm.setSingleShot(true);
+    m_confirm.setInterval(ConfirmTimeoutMs);
+    QObject::connect(&m_confirm, &QTimer::timeout, &m_confirm, [this] { confirmTimedOut(); });
+    if (m_announcer) {
         m_announcer->setLostHandler([this] { lost(); });
+        m_announcer->setConfirmedHandler([this] { confirmed(); });
+    }
 }
 
+// Quem quer saber da mudança (o ApiController) já está saindo: não é mais avisado.
 ApiAnnouncement::~ApiAnnouncement()
 {
+    m_unconfirmedChanged = {};
     update({});
-    if (m_announcer)
+    if (m_announcer) {
         m_announcer->setLostHandler({});
+        m_announcer->setConfirmedHandler({});
+    }
 }
 
 void ApiAnnouncement::update(const ApiEndpoint &endpoint)
@@ -53,21 +66,48 @@ void ApiAnnouncement::apply()
     if (!m_wanted) {
         m_announcer->withdraw();
         m_current.reset();
+        m_confirm.stop();
+        setUnconfirmed(false);
         return;
     }
+    m_confirm.start(); // antes do announce(): a confirmação pode chegar dentro dele
     if (m_announcer->announce(*m_wanted)) {
         m_current = m_wanted;
         return;
     }
+    m_confirm.stop();
     m_current.reset();
     m_retry.start();
 }
 
 void ApiAnnouncement::lost()
 {
+    m_confirm.stop();
     m_current.reset();
     if (m_wanted)
         m_retry.start();
+}
+
+void ApiAnnouncement::confirmed()
+{
+    m_confirm.stop();
+    setUnconfirmed(false);
+}
+
+void ApiAnnouncement::confirmTimedOut()
+{
+    qCWarning(lcApi) << "O sistema não confirmou o anúncio" << ServiceType << "em" << ConfirmTimeoutMs
+                     << "ms; no macOS, confira a permissão Rede local do Airo";
+    setUnconfirmed(true);
+}
+
+void ApiAnnouncement::setUnconfirmed(bool unconfirmed)
+{
+    if (m_unconfirmed == unconfirmed)
+        return;
+    m_unconfirmed = unconfirmed;
+    if (m_unconfirmedChanged)
+        m_unconfirmedChanged();
 }
 
 std::optional<ServiceAnnouncement> ApiAnnouncement::announcementFor(const ApiEndpoint &endpoint) const

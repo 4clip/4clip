@@ -87,6 +87,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (ApiChannel, ApiFunctions, ApiState, ApiProtocol, WebSocketApiServer, HttpApiServer,
    │     ObsWebSocketServer (src/api/obsws/), ApiClientModel, ApiTokenRegistry, ApiPairing:
    │     permissões por token e pareamento do app mobile)
+   ├─ UpdateController             atualização do Airo: feed assinado, baixar só fora do ar e a
+   │    (src/update/)              pedido, instalar ao fechar (docs/ATUALIZACOES.md)
    ├─ WebhookController            webhooks: cadastro, eventos, fila, tentativas, histórico
    │    (src/webhooks/; WebhookEventSource, WebhookDispatcher, WebhookModel, WebhookDeliveryModel)
    └─ modelos                      InputModel (+ InputFilterModel), GroupModel, AudioModel
@@ -491,7 +493,27 @@ Configurações › Geral guarda no QSettings do computador o que não é do pro
   asserção `kIOPMAssertionTypePreventUserIdleDisplaySleep` ("Airo aberto: evita o repouso") enquanto o Airo estiver
   aberto e a opção ligada; a de tela porque o operador e o telão precisam da imagem (ela também
   impede o repouso do sistema). Nas outras plataformas, `NullSleepInhibitor`.
-- Verificar atualizações: desligado até existir servidor de atualização.
+- Verificar atualizações: `UpdateController` (`App.updates`), que também mora em Configurações ›
+  Sobre (versão, "Procurar atualizações…"). Detalhes abaixo, em "Atualizações do Airo".
+
+## Atualizações do Airo
+
+Detalhes, formato do feed e a chave de assinatura em [ATUALIZACOES.md](ATUALIZACOES.md).
+
+- `src/update/` não conhece QML nem o motor: `UpdateCheck` baixa o `airo-update.json` e o `.sig`,
+  confere a assinatura Ed25519 (`UpdateFeedSignature`, com as chaves de `UpdateKeys.cpp`) e só
+  então lê o feed (`UpdateFeed`). `UpdateDownload` baixa o pacote para `<nome>.part` e só o
+  entrega se tamanho e SHA-256 conferem. Rede pela porta `UpdateNetwork` (`QtUpdateNetwork`);
+  troca pela porta `UpdateInstaller` (`ScriptUpdateInstaller` e o plano de cada sistema em
+  `SystemUpdateInstaller.cpp`, com os auxiliares em `resources/update/`).
+- `UpdateController` tem as regras: procura 2 minutos depois de abrir e uma vez por dia; pular
+  versão; baixar só a pedido e fora do ar; um download em andamento para quando algo vai ao ar
+  (`setOnAir`, ligado ao mesmo `OnAirWatch` de fechar o Airo); "Reiniciar e instalar" pede
+  `quitRequested` e a janela fecha pelo caminho normal; `applyOnQuit` (no `aboutToQuit`) deixa o
+  auxiliar instalando quando há versão pronta e nada no ar.
+- O QML (`UpdateChip`, `UpdateHost`, `UpdateDialog`, `SettingsAboutPage`, `UpdateTexts`) só lê estados e chama
+  `Q_INVOKABLE`; os textos nascem no QML, no idioma atual. O `UpdateHost` fica na barra superior (o
+  `Main.qml` não muda) e abre com `--open=updates` nas capturas.
 
 ## Configurações de áudio e vídeo
 
@@ -1929,6 +1951,46 @@ Para quem integra: [API.md](API.md). Por dentro (`src/api/`):
   `ObsWsOutputRequests` e `ObsWsAudioRequests` (entradas = canais do `AudioModel`); pedido novo =
   uma linha no grupo. `ObsWsNames` dá nomes únicos e UUIDs v5 estáveis. `ObsWsEvents` traduz os
   eventos do `ApiState` e do `AudioModel`; `ObsWsBatch` roda os lotes (Sleep sem travar o laço).
+
+## Assistente de IA (em desenvolvimento)
+
+Proposta e decisões: [ASSISTENTE.md](ASSISTENTE.md). A IA só escolhe ferramentas; quem executa
+são as funções da API, e o que vai ao ar espera o operador.
+
+- `src/assistant/ActionCatalog`: as ações que o assistente pode pedir. Cada uma aponta para uma
+  função de `ApiFunctions` (a validação e a regra continuam lá) e acrescenta o formato dos
+  parâmetros, para a ferramenta da IA com esquema estrito, e o nível de risco (`ActionRisk`:
+  lê, prepara, navega, vai ao ar, para). `available()` corta as ações cujas funções não existem
+  neste app. Ação nova: uma linha no catálogo e um teste em `tst_assistantcatalog`.
+- `AiClient`: a porta para a IA, num formato que não depende do fornecedor (`AiRequest`,
+  `AiTurn`, `AiReply`). A conversa só cresce: o estado do Airo vai preso ao turno em que foi lido
+  e a resposta da IA volta como chegou (`AiTurn::raw`, com o thinking assinado). Os testes usam
+  `tests/FakeAiClient.h`.
+- `ClaudeAiClient` + `ClaudeMessages`: a API Messages da Claude por HTTPS (sem SDK em C++).
+  `ClaudeMessages` monta o corpo e lê a resposta sem rede: Claude Opus 5.5, thinking adaptativo
+  com `block_binding: drop_block`, `fallbacks: "default"`, cache automático do prefixo, sem
+  `tool_choice` forçado. Erros HTTP viram texto para o operador (chave recusada, limite,
+  sobrecarga). `ClaudeAiClient` manda com tempo limite (45 s) e um pedido por vez.
+  Testes com `tests/FakeClaudeServer.h`.
+- `AssistantKey`: a chave de API da Anthropic no cofre do sistema (`SecretStore`).
+- `AssistantSettingsController` (`App.assistantSettings`): Configurações › Assistente. Ligado
+  (beta, desligado por padrão, `assistant/enabled` no QSettings) e a chave (só mascarada no QML).
+- `AppControllerAssistant.cpp` monta tudo depois da API: o assistente executa por
+  `ApiController::functions()` e lê o `ApiState`; o `ClaudeAiClient` lê a chave a cada pedido.
+- QML: `AssistantRail` (trilho à direita com o botão ✦ e o selo de cartão pendente),
+  `AssistantWindow` (o chat), `AssistantMessageView` (cada mensagem e cartão pelo `kind`) e
+  `AssistantSettingsPage`. O chat é uma **janela própria** sem moldura, sempre acima da
+  principal: os monitores são `VideoSurface` (janelas nativas) e cobririam um painel QML; uma
+  `ModalTracker` resolveria trocando o vídeo ao vivo por miniatura, o que não serve no ar.
+  `--open=assistant` abre o chat (capturas).
+- `AssistantCalls`: as ferramentas de uma resposta. Roda direto o que lê, prepara ou navega; para
+  no primeiro cartão (confirmação de ação que vai ao ar ou para, escolha do `ask_choice`).
+  Sem permissão ou com input que não existe, falha sem mostrar cartão.
+- `AssistantController` (controlador): a conversa e as idas e voltas com a IA, no máximo
+  `MaxRoundsPerRequest` por pedido. Falha ou recusa da IA mostra um aviso e volta a conversa ao
+  último ponto estável. O estado vai junto em cada pedido, sem endereço, portas e URLs
+  (`AssistantPrompt::context`).
+- `AssistantMessagesModel`: as mensagens e os cartões para o QML (papel `kind`).
 
 ## Webhooks
 
