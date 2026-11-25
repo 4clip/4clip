@@ -87,6 +87,9 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (ApiChannel, ApiFunctions, ApiState, ApiProtocol, WebSocketApiServer, HttpApiServer,
    │     ObsWebSocketServer (src/api/obsws/), ApiClientModel, ApiTokenRegistry, ApiPairing:
    │     permissões por token e pareamento do app mobile)
+   ├─ LicenseController (src/licensing/) assinatura deste computador (App.license): licença assinada,
+   │    (LicenseDocument, LicenseVerdict, bloqueio só na abertura, avisos, login por código (AccountLogin)
+   │     LicenseClock, HttpLicenseServer) e servidor airo-web; ver "Assinatura" abaixo
    ├─ UpdateController             atualização do Airo: feed assinado, baixar só fora do ar e a
    │    (src/update/)              pedido, instalar ao fechar (docs/ATUALIZACOES.md)
    ├─ WebhookController            webhooks: cadastro, eventos, fila, tentativas, histórico
@@ -2263,6 +2266,30 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   passo aparecer como no meio do tour. O mesmo `TourRehearsal` atende o "Fazer por mim"; ele
   usa a primeira câmera e o primeiro título da grade (`InputModel::firstOfKind`), tenha o
   operador ou o Airo os adicionado, e adiciona um de exemplo se o operador apagou o dele.
+
+## Assinatura
+
+Desenho e decisões em [LICENCA-DESENHO.md](LICENCA-DESENHO.md); servidor no repositório
+`airo-app/airo-web` (Laravel). No app, tudo em `src/licensing/`, sem regra no QML nem no motor:
+
+- `LicenseDocument::verify`: licença `base64url(JSON).base64url(assinatura Ed25519)` conferida com
+  as chaves públicas do build (`LicenseKeys`, CMake `AIRO_LICENSE_PUBLIC_KEYS`). Sem chave no build
+  (desenvolvimento, quem compila o código aberto), `App.license.enabled` é falso e nada é conferido.
+- `LicenseVerdict::of`: regra pura de abertura e avisos (última semana, carência, 30 dias sem internet).
+- `LicenseClock`: maior hora já vista (relógio e servidor), gravada com a licença: atrasar o relógio
+  não estende a licença.
+- `LicenseController`: decide o bloqueio **só na abertura**; depois que o switcher abriu, nada fecha
+  até o Airo fechar. Renova a licença ao abrir e a cada 6 h. Token da conta no `SecretStore`
+  (`license/token`); licença e marca de hora em `licensing/license.json` (`FileLicenseStorage`).
+- `HttpLicenseServer`: API `/api/v1` do airo-web (endereço no CMake `AIRO_LICENSE_SERVER_URL` ou na
+  variável `AIRO_LICENSE_SERVER`). `AccountLogin`: login por código no navegador.
+- Telas: `LicenseGateScreen` (cobre tudo na abertura quando bloqueado), `LicenseBanner` (aviso no
+  topo) e Configurações › Assinatura (`LicenseSettingsPage`), fiéis a `design/mockup/License.dc.html`.
+- Sai do computador só o hash do identificador do sistema (`MachineIdentity`), o nome do computador e
+  a versão do Airo.
+- Ainda não: cofre de segredos no Windows e no Linux (o token fica só na memória: depois de reabrir,
+  vale a licença guardada até os 30 dias e o operador entra de novo); a API local, o MIDI e os
+  atalhos não passam pela tela de assinatura.
 
 ## Build e distribuição
 

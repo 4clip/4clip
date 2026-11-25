@@ -63,6 +63,8 @@
 #include "SwitcherController.h"
 #include "StingerPreload.h"
 #include "TransitionsController.h"
+#include "LicenseServer.h"
+#include "LicenseStorage.h"
 #include "SecretStore.h"
 #include "MidiController.h"
 #include "MidiInput.h"
@@ -185,6 +187,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     createUpdates();
     createWebhooks(engine);
     createOnboarding();
+    createLicense();
 
     connect(engine, &Engine::errorOccurred, this, &AppController::showError);
     connect(m_presets, &PresetsController::failed, this, &AppController::showError);

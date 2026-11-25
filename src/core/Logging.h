@@ -15,3 +15,4 @@ Q_DECLARE_LOGGING_CATEGORY(lcCloud)
 Q_DECLARE_LOGGING_CATEGORY(lcUpdates) // atualização do próprio Airo
 Q_DECLARE_LOGGING_CATEGORY(lcPlugins) // plugins instalados: pacotes, atualizações e loja
 Q_DECLARE_LOGGING_CATEGORY(lcAssistant) // assistente de IA: pedidos, ferramentas e falhas
+Q_DECLARE_LOGGING_CATEGORY(lcLicense) // assinatura: licença, login da conta e servidor

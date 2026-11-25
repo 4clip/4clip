@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assinatura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+.btn{height:44px;padding:0 16px;border-radius:8px;border:1px solid #333844;background:#1E2128;color:#E6E8EC;font-size:13px;font-weight:600}
+.primary{background:#2F6FEB;border-color:#2F6FEB;color:#fff}
+.card{background:#181A20;border:1px solid #262A33;border-radius:9px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.label{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#9BA1AC;text-transform:uppercase}
+.muted{color:#9BA1AC;font-size:12px}
+</style>
+</helmet>
+<div style="width:1280px;height:820px;display:grid;grid-template-columns:620px 1fr;gap:24px;padding:24px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#E6E8EC">
+
+  <!-- Tela de bloqueio: abre por cima de tudo na abertura do Airo, nunca no meio do culto. -->
+  <section aria-label="Tela de assinatura" style="background:#0F1115;border:1px solid #23262E;border-radius:12px;display:flex;align-items:center;justify-content:center">
+    <div style="width:440px;background:#14161B;border:1px solid #23262E;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <strong style="font-size:13px;letter-spacing:1.2px;color:#8AB4FF">AIRO</strong>
+      <strong style="font-size:20px;font-weight:600">A assinatura venceu</strong>
+      <span style="color:#9BA1AC">O teste de 15 dias acabou em 30 de novembro. Assine para continuar usando o Airo neste computador. Seus presets continuam salvos.</span>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button class="btn primary">Assinar no navegador</button>
+        <button class="btn">Já paguei, verificar</button>
+      </div>
+      <div style="border-top:1px solid #23262E;padding-top:12px;display:flex;justify-content:space-between;align-items:center" class="muted">
+        <span>midia@igreja.org · Mac da mídia</span>
+        <span><a style="color:#8AB4FF">Sair da conta</a> · <a style="color:#8AB4FF">Fechar o Airo</a></span>
+      </div>
+      <!-- Variante "entrar": código grande e o navegador aberto na página de confirmação. -->
+      <div class="card" style="margin-top:8px">
+        <span class="label">Entrar · variante</span>
+        <span class="muted">Confirme este código no navegador que abrimos:</span>
+        <strong style="font-family:'JetBrains Mono',monospace;font-size:28px;letter-spacing:4px">BCDF-GHJK</strong>
+        <div style="display:flex;gap:10px"><button class="btn">Abrir o navegador de novo</button><button class="btn">Cancelar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Configurações · Assinatura" style="display:flex;flex-direction:column;gap:16px">
+    <!-- Faixa de aviso: só na última semana, em carência ou muitos dias sem internet. -->
+    <div style="border-radius:8px;background:rgba(240,180,41,.1);border:1px solid rgba(240,180,41,.35);color:#F0B429;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
+      <span>O teste grátis acaba em 3 dias.</span><button class="btn" style="height:30px">Ver assinatura</button>
+    </div>
+    <div>
+      <strong style="font-size:20px;font-weight:600">Assinatura</strong>
+      <div class="muted" style="font-size:13px">Conta, plano e o computador onde o Airo está ativo.</div>
+    </div>
+    <div class="card">
+      <span class="label">Situação</span>
+      <strong style="font-size:16px">Assinatura ativa · Mensal</strong>
+      <span class="muted">Renova sozinha em 16 de janeiro de 2027. Funciona até 30 dias sem internet.</span>
+      <div style="display:flex;gap:10px"><button class="btn">Gerenciar no navegador</button><button class="btn">Verificar agora</button></div>
+    </div>
+    <div class="card">
+      <span class="label">Conta e computador</span>
+      <span>midia@igreja.org</span>
+      <span class="muted">Este computador: Mac da mídia. A assinatura vale para um computador; para trocar, libere este e entre no outro.</span>
+      <div style="display:flex;gap:10px"><button class="btn">Liberar este computador</button><button class="btn">Sair da conta</button></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+</body>
+</html>
