@@ -181,7 +181,6 @@ AppController::AppController(Engine *engine, QObject *parent)
     createPlugins(engine);
     createApi();
     createCloudUpload(engine);
-    createUpdates();
     createWebhooks(engine);
     createOnboarding();
 
@@ -340,6 +339,7 @@ void AppController::createPreferences()
     m_colorScheme = makeSystemColorScheme();
     m_preferences = new AppPreferencesController(
         {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault(), m_colorScheme.get()}, this);
+    createUpdates(); // também deste computador (Configurações › Sobre), com o mesmo "algo no ar"
 }
 
 // Configurações › Vídeo: o teste usa o mesmo "algo no ar" (e o replay) e o encoder da gravação;
