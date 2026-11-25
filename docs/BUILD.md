@@ -41,6 +41,20 @@ Dois workflows, e um job por sistema:
   já os leva na cópia manual). Sem ele, o passo avisa e a release sai sem o feed. Chave e
   formato em [ATUALIZACOES.md](ATUALIZACOES.md).
 
+### Servidor e chave das licenças
+
+O `build.yml` compila os três sistemas com `FOURCLIP_LICENSE_SERVER_URL=https://conta.4clip.io`
+(o airo-web) e com a chave pública das licenças do secret `FOURCLIP_LICENSE_PUBLIC_KEYS`, no
+formato `id=base64` (ex.: `2026-11=<chave pública Ed25519 em base64>`). A chave nunca entra no
+repositório. Sem o secret, o app sai sem conferir licença (`LicenseController::enabled` só liga
+com chave), como antes. Quem administra o servidor gera o par de chaves na VPS e grava a pública:
+
+```bash
+gh secret set FOURCLIP_LICENSE_PUBLIC_KEYS --repo 4clip/4clip --body '2026-11=<base64>'
+```
+
+A partir da release seguinte, os pacotes passam a conferir as licenças assinadas por essa chave.
+
 ## Site (https://4clip.io)
 
 O site é estático (HTML, CSS e JS, sem build) e fica no repositório `4clip/downloads`, o mesmo das
