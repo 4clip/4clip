@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <a href="OnboardingTour.dc.html" aria-label="Fazer o tour do primeiro evento" style="height: 36px; display: flex; align-items: center; color: #8AB4FF; font-size: 12px; font-weight: 600; text-decoration: none">Fazer o tour</a>
 
       <span style="margin-top: 12px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">POR TIPO DE EVENTO</span>
-      <sc-for list="{{eventTemplates}}" as="t" hint-placeholder-count="5">
+      <sc-for list="{{eventTemplates}}" as="t" hint-placeholder-count="4">
         <a href="Main.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33; color: #E6E8EC; text-decoration: none">
           <span style="font-weight: 600">{{t.name}}</span>
           <span style="font-size: 11.5px; color: #9BA1AC; line-height: 1.45">{{t.desc}}</span>
@@ -216,8 +216,7 @@ class Component extends DCLogic {
 
     return {
       eventTemplates: [
-        { name: 'Culto', desc: 'Púlpito, geral e louvor, lower third do pregador, avisos, logo e roteiro do evento.', tags: ['3 câmeras', 'Lower third', 'Roteiro'] },
-        { name: 'Evento esportivo', desc: 'Câmera principal, detalhe e banco, placar pronto, replay ligado e 60 quadros por segundo.', tags: ['3 câmeras', 'Placar', 'Replay', '1080p60'] },
+        { name: 'Culto', desc: 'Púlpito, geral e louvor, letras, versículo, lower third do pregador, avisos, logo e roteiro do evento.', tags: ['3 câmeras', 'Letras', 'Lower third', 'Roteiro'] },
         { name: 'Conferência ou palestra', desc: 'Palco e plateia, slides do palestrante, nome e cargo em lower third e intervalo.', tags: ['2 câmeras', 'Slides', 'Lower third'] },
         { name: 'Casamento', desc: 'Altar, corredor e geral, nomes dos noivos, homenagens e gravação junto com a transmissão.', tags: ['3 câmeras', 'Gravação', 'Títulos'] },
         { name: 'Podcast ou entrevista', desc: 'Apresentador, convidado e geral, um microfone para cada e nomes em lower third.', tags: ['3 câmeras', '2 microfones', 'Lower third'] }

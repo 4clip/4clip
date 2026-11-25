@@ -5,7 +5,6 @@
 #include "ConferenceTemplate.h"
 #include "DemoProject.h"
 #include "PodcastTemplate.h"
-#include "SportsTemplate.h"
 #include "TemplateText.h"
 #include "WeddingTemplate.h"
 
@@ -38,8 +37,7 @@ const auto &registry()
 {
     static const auto entries = std::to_array<Entry>({
         {&BasicTemplates::emptyInfo, &BasicTemplates::empty, nullptr},
-        {&ChurchTemplate::info, &ChurchTemplate::create, nullptr},
-        {&SportsTemplate::info, &SportsTemplate::create, &SportsTemplate::pluginSlots},
+        {&ChurchTemplate::info, &ChurchTemplate::create, &ChurchTemplate::pluginSlots},
         {&ConferenceTemplate::info, &ConferenceTemplate::create, nullptr},
         {&WeddingTemplate::info, &WeddingTemplate::create, nullptr},
         {&PodcastTemplate::info, &PodcastTemplate::create, nullptr},

@@ -235,6 +235,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
+    //   --open=template:<chave> (preset novo do modelo; tratado pelo próprio PresetsHome)
     //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Airo)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     //   --open=playlist (painel da Playlist do rodapé; aberto pelo próprio FooterPlaylist)
     //   --open=transicoes:<1-4> (Configurações › Transições com esse botão em edição)

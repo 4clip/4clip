@@ -175,9 +175,7 @@ void loadPlugins(airo::AppController &controller)
 {
     controller.plugins()->add(std::make_unique<airo::meuhinario::MeuHinarioPlugin>());
     controller.plugins()->add(std::make_unique<airo::biblia::BibliaPlugin>());
-    // O Placar começa ativo (FirstRun::Active): o modelo "Evento esportivo" conta com ele.
-    controller.plugins()->add(std::make_unique<airo::placar::PlacarPlugin>(),
-                              {airo::PluginRegistry::Origin::Builtin, {}, airo::PluginRegistry::FirstRun::Active});
+    controller.plugins()->add(std::make_unique<airo::placar::PlacarPlugin>());
     controller.externalPlugins()->loadInstalled();
     controller.plugins()->activateSaved();
 }

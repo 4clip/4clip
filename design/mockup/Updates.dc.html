@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Atualizações do Airo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}html,body{overflow:hidden}:root{color-scheme:dark}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+button:disabled{cursor:not-allowed;filter:none;opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1280px; height: 820px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 20px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #E6E8EC; background: #0B0C0F">
+
+  <!-- Seletor do protótipo: não existe no app -->
+  <div role="group" aria-label="Estado do protótipo" style="display: flex; align-items: center; gap: 8px">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">PROTÓTIPO · ESTADO</span>
+    <sc-for list="{{states}}" as="s" hint-placeholder-count="5">
+      <button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid {{s.bd}}; background: {{s.bg}}; color: #C9CDD4; font-size: 12px">{{s.label}}</button>
+    </sc-for>
+    <span style="flex: 1 1 auto"></span>
+    <button onClick="{{toggleLive}}" aria-pressed="{{live}}" style="height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #5A2A2A; background: {{liveBg}}; color: #FFB4AB; font-size: 12px">Simular transmissão no ar</button>
+  </div>
+
+  <!-- 1. Barra superior da tela principal com o aviso discreto -->
+  <section aria-label="Barra superior com o aviso" style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">1 · AVISO NA BARRA SUPERIOR (TELA PRINCIPAL)</span>
+    <div style="height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-radius: 9px; background: #14161B; border: 1px solid #23262E">
+      <strong style="font-size: 15px">Airo</strong>
+      <span style="font-size: 12px; color: #9BA1AC">Culto de domingo · 1080p30</span>
+      <sc-if value="{{live}}" hint-placeholder-val="{{false}}">
+        <span style="height: 22px; padding: 0 8px; border-radius: 5px; background: #C8261B; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center">AO VIVO</span>
+      </sc-if>
+      <span style="flex: 1 1 auto"></span>
+      <sc-if value="{{showChip}}" hint-placeholder-val="{{true}}">
+        <button onClick="{{openDialog}}" style="height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 15px; border: 1px solid #2B3D63; background: #17233D; color: #B5CEFF; font-size: 12px; font-weight: 600">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+          <span>{{chipText}}</span>
+        </button>
+      </sc-if>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9BA1AC">19:02:41</span>
+    </div>
+    <span style="font-size: 11.5px; color: #9BA1AC">O aviso nunca abre sozinho por cima da operação: é só um botão na barra. Com algo no ar, ele fica, mas baixar e instalar esperam.</span>
+  </section>
+
+  <div style="flex: 1 1 auto; min-height: 0; display: flex; gap: 20px">
+
+    <!-- 2. Diálogo da atualização -->
+    <section aria-label="Diálogo da atualização" style="width: 560px; flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">2 · DIÁLOGO (ABRE PELO AVISO OU EM CONFIGURAÇÕES)</span>
+      <div role="dialog" aria-labelledby="upd-title" style="flex: 1 1 auto; display: flex; flex-direction: column; border-radius: 12px; background: #14161B; border: 1px solid #23262E; overflow: hidden">
+        <header style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 20px; border-bottom: 1px solid #23262E">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <strong id="upd-title" style="font-size: 16px; font-weight: 600">{{dialogTitle}}</strong>
+            <span style="font-size: 12px; color: #9BA1AC">Você tem a versão <span style="font-family: 'JetBrains Mono', monospace">0.1.2</span></span>
+          </div>
+          <span style="flex: 1 1 auto"></span>
+          <button aria-label="Fechar" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </header>
+
+        <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+          <sc-if value="{{showUpToDate}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+              <svg style="color: #4ADE80" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+              <span>O Airo está na versão mais nova. Procurado agora há pouco.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{showNotes}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: baseline; gap: 10px">
+                <span style="font-size: 18px; font-weight: 600">Airo <span style="font-family: 'JetBrains Mono', monospace">0.1.3</span></span>
+                <span style="font-size: 12px; color: #9BA1AC">2 de dezembro · 212 MB</span>
+              </div>
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">O QUE MUDOU</span>
+              <ul style="margin: 0; padding: 12px 12px 12px 30px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33; display: flex; flex-direction: column; gap: 6px; color: #C9CDD4; line-height: 1.45">
+                <li>[Primeira novidade da versão, vinda das notas da release]</li>
+                <li>[Correção importante, por exemplo no áudio da transmissão]</li>
+                <li>[Outra melhoria]</li>
+              </ul>
+            </div>
+          </sc-if>
+          <sc-if value="{{showProgress}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #C9CDD4">
+                <span>Baixando… a operação continua normal</span>
+                <span style="font-family: 'JetBrains Mono', monospace">128 de 212 MB</span>
+              </div>
+              <div role="progressbar" aria-label="Download da atualização" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="height: 8px; border-radius: 4px; background: #0E1013; border: 1px solid #333844; overflow: hidden">
+                <div style="width: 60%; height: 100%; background: #4F8BFF"></div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{showReady}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 9px; background: #12251A; border: 1px solid #1F4A2E">
+              <svg style="color: #4ADE80; flex: 0 0 auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+              <span style="color: #C9CDD4">Baixada e conferida (assinatura do Airo e SHA-256). Instala ao reiniciar ou quando você fechar o Airo.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{showError}}" hint-placeholder-val="{{false}}">
+            <div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 9px; background: #2A1717; border: 1px solid #5A2A2A">
+              <svg style="color: #FFB4AB; flex: 0 0 auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16h.01"></path></svg>
+              <span style="color: #FFB4AB">Sem internet: não deu para procurar atualizações. O Airo tenta de novo amanhã, ou agora pelo botão abaixo.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{live}}" hint-placeholder-val="{{false}}">
+            <div role="note" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: #241F10; border: 1px solid #4A3F14">
+              <svg style="color: #FACC15; flex: 0 0 auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg>
+              <span style="font-size: 12px; color: #FACC15">Transmissão no ar: baixar e instalar ficam para depois que tudo sair do ar. Um download em andamento é pausado.</span>
+            </div>
+          </sc-if>
+        </div>
+
+        <footer style="height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-top: 1px solid #23262E">
+          <sc-if value="{{showSkip}}" hint-placeholder-val="{{true}}">
+            <button style="height: 36px; padding: 0 12px; border-radius: 7px; border: none; background: transparent; color: #9BA1AC">Pular esta versão</button>
+          </sc-if>
+          <span style="flex: 1 1 auto"></span>
+          <button style="height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4">{{secondaryLabel}}</button>
+          <button onClick="{{advance}}" disabled="{{primaryDisabled}}" style="height: 36px; padding: 0 16px; border-radius: 7px; border: none; background: #3B6FE0; color: #FFFFFF; font-weight: 600">{{primaryLabel}}</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 3. Configurações › Sobre -->
+    <section aria-label="Configurações, página Sobre" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">3 · CONFIGURAÇÕES › SOBRE (CONTEÚDO DA PÁGINA)</span>
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 24px 24px; border-radius: 12px; background: #14161B; border: 1px solid #23262E">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 18px; font-weight: 600">Sobre</h1>
+          <span style="font-size: 12px; color: #9BA1AC">Versão do Airo e atualizações deste computador.</span>
+        </div>
+        <section aria-labelledby="sec-ver" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 9px; background: #1A1D23; border: 1px solid #262A33">
+          <h2 id="sec-ver" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #9BA1AC">ATUALIZAÇÕES</h2>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 14px; font-weight: 600">Airo <span style="font-family: 'JetBrains Mono', monospace">0.1.2</span> · macOS (Apple Silicon)</span>
+              <span style="font-size: 12px; color: {{statusColor}}">{{statusText}}</span>
+            </div>
+            <button onClick="{{checkNow}}" style="height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid #333844; background: #1E2128; color: #C9CDD4">Procurar atualizações…</button>
+          </div>
+          <div style="height: 1px; background: #262A33"></div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px">
+              <span>Procurar atualizações sozinho</span>
+              <span style="font-size: 11.5px; color: #9BA1AC">Uma vez por dia. Só avisa: baixar e instalar é você quem decide, nunca durante uma transmissão ou gravação.</span>
+            </div>
+            <button onClick="{{toggleAuto}}" aria-pressed="{{auto}}" aria-label="Procurar atualizações sozinho" style="width: 40px; height: 22px; border-radius: 11px; border: 1px solid {{autoBd}}; background: {{autoBg}}; position: relative; padding: 0">
+              <span style="position: absolute; top: 2px; left: {{autoKnob}}; width: 16px; height: 16px; border-radius: 8px; background: #FFFFFF"></span>
+            </button>
+          </div>
+          <span style="font-size: 11.5px; color: #9BA1AC">A consulta só lê um arquivo público do site do Airo e envia a versão e o sistema. Nenhum dado do projeto ou da igreja sai do computador.</span>
+        </section>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 'available', live: false, auto: true }; }
+  renderVals() {
+    const st = this.state;
+    const names = [['upToDate', 'Atualizado'], ['available', 'Versão nova'], ['downloading', 'Baixando'], ['ready', 'Pronta'], ['error', 'Sem internet']];
+    const states = names.map(([key, label]) => ({
+      label, on: st.step === key,
+      bd: st.step === key ? '#4F8BFF' : '#333844', bg: st.step === key ? '#17233D' : '#1E2128',
+      pick: () => this.setState({ step: key })
+    }));
+    const s = st.step;
+    const titles = { upToDate: 'Atualizações do Airo', available: 'Versão nova do Airo', downloading: 'Baixando a atualização', ready: 'Atualização pronta', error: 'Atualizações do Airo' };
+    const primary = { upToDate: 'OK', available: 'Baixar', downloading: 'Baixando…', ready: 'Reiniciar e instalar', error: 'Tentar de novo' };
+    const secondary = { upToDate: 'Fechar', available: 'Depois', downloading: 'Cancelar', ready: 'Instalar ao fechar', error: 'Fechar' };
+    const chip = { available: 'Airo 0.1.3 disponível', downloading: 'Baixando 60%', ready: 'Reiniciar para atualizar' };
+    const status = {
+      upToDate: ['Você tem a versão mais nova. Última procura: hoje, 18:40.', '#4ADE80'],
+      available: ['A versão 0.1.3 está disponível.', '#8AB4FF'],
+      downloading: ['Baixando a versão 0.1.3: 60%.', '#8AB4FF'],
+      ready: ['A versão 0.1.3 instala ao reiniciar ou ao fechar o Airo.', '#4ADE80'],
+      error: ['Não deu para procurar: sem internet. Última procura: ontem, 18:40.', '#FFB4AB']
+    };
+    return {
+      states,
+      live: st.live,
+      liveBg: st.live ? '#2A1717' : '#1E2128',
+      toggleLive: () => this.setState({ live: !st.live }),
+      showChip: s === 'available' || s === 'downloading' || s === 'ready',
+      chipText: chip[s] || '',
+      openDialog: () => {},
+      dialogTitle: titles[s],
+      showUpToDate: s === 'upToDate',
+      showNotes: s === 'available' || s === 'downloading' || s === 'ready',
+      showProgress: s === 'downloading',
+      showReady: s === 'ready',
+      showError: s === 'error',
+      showSkip: s === 'available',
+      primaryLabel: primary[s],
+      secondaryLabel: secondary[s],
+      primaryDisabled: s === 'downloading' || (st.live && (s === 'available' || s === 'ready')),
+      advance: () => {
+        const next = { available: 'downloading', downloading: 'ready', ready: 'upToDate', error: 'available', upToDate: 'upToDate' };
+        this.setState({ step: next[s] });
+      },
+      statusText: status[s][0],
+      statusColor: status[s][1],
+      checkNow: () => this.setState({ step: 'available' }),
+      auto: st.auto,
+      autoBg: st.auto ? '#3B6FE0' : '#0E1013',
+      autoBd: st.auto ? '#3B6FE0' : '#5A6170',
+      autoKnob: st.auto ? '20px' : '2px',
+      toggleAuto: () => this.setState({ auto: !st.auto })
+    };
+  }
+}
+</script>
+</body>
+</html>

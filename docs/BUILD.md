@@ -36,6 +36,11 @@ Dois workflows, e um job por sistema:
   gh release create v0.1.0 dist/* --repo airo-app/airo-app.github.io --title "Airo 0.1.0" --notes "..."
   ```
 
+  Com o secret `AIRO_UPDATE_SIGNING_KEY`, a release também leva o `airo-update.json` e o
+  `airo-update.json.sig`, de onde os Airo instalados ficam sabendo da versão nova (o `dist/*` acima
+  já os leva na cópia manual). Sem ele, o passo avisa e a release sai sem o feed. Chave e
+  formato em [ATUALIZACOES.md](ATUALIZACOES.md).
+
 ## macOS (Apple Silicon)
 
 Job `macos` do `.github/workflows/build.yml` (runner `macos-26`, arm64). O DMG sai como artifact

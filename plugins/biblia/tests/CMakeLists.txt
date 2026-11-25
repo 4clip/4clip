@@ -18,3 +18,6 @@ biblia_add_test(tst_bb_interface biblia_plugin airoplugin_testsupport)
 # Janela e aba Bíblia: versículo escolhido, motivo da recusa, versículos da leitura, índice velho
 # da fila e remover a versão no ar.
 biblia_add_test(tst_bb_window biblia_plugin airoplugin_testsupport)
+# O modelo "Culto" do core cita o plugin e o tipo da Bíblia em texto: confere as cópias (só o
+# teste liga o core; o código do core continua sem depender do plugin).
+biblia_add_test(tst_bb_template biblia_plugin airoui)
