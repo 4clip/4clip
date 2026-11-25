@@ -22,7 +22,7 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 | # | Decisão | Motivo |
 |---|---|---|
 | 1 | Plugin **compilado junto** (`plugins/placar`, id `io.airo.placar`), não pacote `.airoplugin` | O que ele usa ainda não atravessa a ponte dos instalados: `Action::remote`, `publishState`, prévia do rascunho e listas no controlador. Só liga em `airo_plugin_api` e `plugins/common`: pronto para virar pacote. |
-| 2 | **Desligado na primeira vez**, como os outros (até a 0.1.2 começava ativo por causa do modelo esportivo) | Sem o modelo, um placar ligado só poria "Placar" no "Adicionar input" de quem faz eventos da igreja. Quem já usava o Airo e nunca escolheu continua com ele ligado (`LegacyPluginDefaults`, chamado no `main.cpp` antes de `activateSaved()`); a escolha guardada vence. |
+| 2 | **Desligado na primeira vez**, como os outros (até a 0.1.2 começava ativo por causa do modelo esportivo) | Sem o modelo, um placar ligado só poria "Placar" no "Adicionar input" de quem faz eventos da igreja. Sem migração: quem quiser o liga em Configurações › Plugins; a escolha guardada vence. |
 | 3 | **Um jogo por preset**: todos os inputs Placar mostram o mesmo jogo (`match: "main"`) | Barra no overlay e tela cheia no intervalo sempre com os mesmos números. Duas quadras ao mesmo tempo fica para depois (o estado já tem `match`). |
 | 4 | **Sem modelo de preset** (o "Evento esportivo" saiu em 24/11/2026) | O mecanismo de vagas de plugin que ele estreou (`TemplatePluginSlot`) passou ao modelo Culto, com o Meu Hinário e a Bíblia. Presets criados pelo modelo antigo são projetos comuns e abrem como antes. |
 | 5 | Relógio **sempre volta pausado** ao abrir | Nunca corre sozinho; o operador escolhe continuar ou somar o tempo parado. |
@@ -158,13 +158,11 @@ plugins/placar/
 ```
 
 Contexto de tradução de todo o plugin: `"Placar"`. Registrado em `src/main.cpp` depois da Bíblia,
-desligado na primeira vez (com a exceção de `LegacyPluginDefaults` para quem já usava o Airo).
+desligado na primeira vez.
 
 ## Testes
 
-Domínio e plugin: os `tst_sb_*` acima. No Airo: `tst_legacyplugindefaults` (instalação nova sem
-escolha, quem já usava continua com o Placar ligado, escolha guardada vence),
-`tst_projecttemplates::sportsTemplateIsGone` (nenhum modelo cita o Placar) e
+Domínio e plugin: os `tst_sb_*` acima. No Airo: `tst_projecttemplates::sportsTemplateIsGone` (nenhum modelo cita o Placar) e
 `tst_presetscontroller::newFromRemovedSportsTemplateOpensEmpty`.
 
 ## Fica de fora
