@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airo · Assistente (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#3A3F4A transparent}
+html,body{margin:0;height:100%;background:#0B0C0F;color:#E6E8EC;font:13px Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:hover:not(:disabled){filter:brightness(1.18)}
+button:focus-visible,input:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+button:disabled{cursor:default}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.label{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#9BA1AC;text-transform:uppercase}
+.panel{background:#14161B;border:1px solid #23262E;border-radius:10px}
+.btn{height:36px;padding:0 14px;border-radius:8px;background:#1E2128;border:1px solid #333844;color:#C9CDD4;font-weight:600;font-size:13px}
+.btn.primary{background:#3B6FE0;border-color:#3B6FE0;color:#fff}
+.btn.danger{background:#2A1717;border-color:#5A2A2A;color:#FFB4AB}
+.btn.sm{height:30px;padding:0 10px;font-size:12px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:16px;border:1px solid #333844;background:#1E2128;font-size:12px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:4px;background:#7D8490}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.thinking span{display:inline-block;width:6px;height:6px;border-radius:3px;background:#9BA1AC;margin-right:4px;animation:blink 1s infinite}
+.thinking span:nth-child(2){animation-delay:.15s}.thinking span:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,68,56,.5)}50%{box-shadow:0 0 0 8px rgba(240,68,56,0)}}
+.listening{animation:pulse 1.2s infinite;background:#2A1717!important;border-color:#F04438!important;color:#FFB4AB!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1A1D23;border:1px solid #262A33;border-radius:9px;padding:10px 16px;font-weight:600;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div id="app" style="display:flex;height:100vh;gap:8px;padding:8px">
+  <main style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px">
+    <header class="panel" style="display:flex;align-items:center;gap:14px;padding:8px 14px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E6E8EC" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="12" cy="12" r="3" fill="#F04438" stroke="none"></circle></svg>
+      <strong style="font-size:15px">Airo</strong>
+      <span style="width:1px;height:22px;background:#2A2E37"></span>
+      <span id="presetName" class="btn sm" style="display:flex;align-items:center">Culto de domingo</span>
+      <span style="color:#9BA1AC;font-size:12px">1080p30</span>
+      <span style="flex:1"></span>
+      <span class="pill" id="recPill"><span class="dot" id="recDot"></span>REC <span class="mono" id="recTime">00:00:00</span></span>
+      <span class="pill" id="livePill"><span class="dot" id="liveDot"></span><span id="liveLabel">TRANSMITIR</span> <span class="mono" id="liveTime">00:00:00</span></span>
+    </header>
+
+    <section class="panel" style="display:flex;gap:14px;padding:14px">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="dot" style="background:#22C55E"></span><span class="label">Preview</span><span style="flex:1"></span><strong id="pvName"></strong></div>
+        <div id="pvMon" style="position:relative;aspect-ratio:16/9;border:2px solid #22C55E;border-radius:8px;background:#181B22;display:flex;align-items:center;justify-content:center;color:#7D8490;font-size:15px"></div>
+      </div>
+      <div style="width:120px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+        <button class="btn" id="cutBtn">Cut</button>
+        <button class="btn" id="fadeBtn">Fade</button>
+        <div style="height:120px;border-radius:8px;background:#0E1013;border:1px solid #333844;display:flex;justify-content:center;align-items:flex-start;padding-top:6px" aria-hidden="true"><div style="width:40px;height:14px;border-radius:4px;background:#3A3F4A"></div></div>
+        <span style="text-align:center;color:#9BA1AC;font-size:11px">T-bar</span>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="dot" style="background:#F04438"></span><span class="label">Program</span><span style="flex:1"></span><strong id="pgName"></strong></div>
+        <div id="pgMon" style="position:relative;aspect-ratio:16/9;border:2px solid #F04438;border-radius:8px;background:#181B22;display:flex;align-items:center;justify-content:center;color:#7D8490;font-size:15px"></div>
+      </div>
+    </section>
+
+    <section class="panel" style="flex:1;min-height:0;padding:12px 14px;overflow:auto">
+      <div class="label" style="margin-bottom:10px">Inputs</div>
+      <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"></div>
+    </section>
+  </main>
+
+  <aside id="assistant" class="panel" style="width:420px;flex:0 0 420px;display:flex;flex-direction:column;min-height:0">
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #23262E">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8AB4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+      <strong style="font-size:15px">Assistente</strong>
+      <span style="font-size:11px;font-weight:700;color:#8AB4FF;background:#17233D;border-radius:5px;padding:2px 6px">BETA</span>
+      <span style="flex:1"></span>
+      <span style="display:flex;align-items:center;gap:6px;color:#9BA1AC;font-size:12px"><span class="dot" style="background:#4ADE80"></span>Serviço Airo</span>
+      <button class="btn sm" id="closeBtn" aria-label="Fechar assistente" style="width:30px;padding:0">✕</button>
+    </div>
+    <div id="chat" style="flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px"></div>
+    <div style="border-top:1px solid #23262E;padding:10px 14px 12px">
+      <div id="sugs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+      <form id="form" style="display:flex;gap:8px">
+        <label style="flex:1;display:flex"><span style="position:absolute;left:-9999px">Pedido ao assistente</span>
+          <input id="txt" autocomplete="off" placeholder="Abre o hino 15 da Harpa Cristã" style="flex:1;height:40px;border-radius:8px;background:#0E1013;border:1px solid #333844;color:#E6E8EC;padding:0 12px;font:13px Inter,sans-serif">
+        </label>
+        <button type="button" class="btn" id="mic" aria-label="Segure para falar" title="Segure para falar" style="width:40px;height:40px;padding:0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        </button>
+        <button class="btn primary" style="height:40px">Enviar</button>
+      </form>
+      <div style="color:#7D8490;font-size:12px;margin-top:8px">Vão ao serviço o pedido e os nomes dos inputs. Vídeo, áudio e chaves não saem do computador.</div>
+    </div>
+  </aside>
+
+  <nav class="panel" aria-label="Painéis" style="width:52px;flex:0 0 52px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0">
+    <button class="btn" aria-label="Propriedades" title="Propriedades" style="width:38px;height:38px;padding:0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+    </button>
+    <button class="btn" id="railAssist" aria-label="Assistente" aria-pressed="true" title="Assistente" style="width:38px;height:38px;padding:0;background:#17233D;border-color:#4F8BFF;color:#8AB4FF">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+    </button>
+  </nav>
+</div>
+<div id="toast" class="toast" style="opacity:0"></div>
+
+<script>
+const S = {
+  inputs: [
+    {id:1,name:'Câmera Púlpito',kind:'Câmera'},
+    {id:2,name:'Câmera Geral',kind:'Câmera'},
+    {id:3,name:'Pregador',kind:'Lower third'},
+    {id:4,name:'Logo da igreja',kind:'Imagem'},
+    {id:5,name:'Câmera 2',kind:'NDI'},
+    {id:6,name:'Hinário',kind:'Meu Hinário'},
+    {id:7,name:'Bíblia',kind:'Bíblia'},
+  ],
+  program:1, preview:4, overlay:null, hymn:null, rec:false, live:false, busy:false,
+};
+const $ = id => document.getElementById(id);
+const byId = id => S.inputs.find(i => i.id === id);
+const pos = id => S.inputs.findIndex(i => i.id === id) + 1;
+
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs || {})){
+    if (k === 'style') el.style.cssText = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, '');
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(c));
+  return el;
+}
+
+/* ---------- switcher (lado esquerdo) ---------- */
+function monitor(el, id, isProgram){
+  const i = byId(id);
+  el.replaceChildren(h('span', {}, i ? i.name : '—'));
+  if (isProgram && S.overlay){
+    el.append(h('div',{style:'position:absolute;left:8%;right:8%;bottom:8%;background:rgba(14,22,38,.92);border-radius:6px;padding:10px 14px;text-align:center;color:#fff'},
+      h('div',{style:'font-size:11px;color:#9DB2D6;letter-spacing:1px'}, S.hymn ? S.hymn.toUpperCase() : 'HINÁRIO'),
+      h('div',{style:'font-size:15px;font-weight:600;margin-top:4px'}, '[Primeira linha da estrofe]')));
+  }
+}
+function renderSwitcher(){
+  $('pvName').textContent = `${pos(S.preview)} · ${byId(S.preview).name}`;
+  $('pgName').textContent = `${pos(S.program)} · ${byId(S.program).name}`;
+  monitor($('pvMon'), S.preview, false);
+  monitor($('pgMon'), S.program, true);
+  $('grid').replaceChildren(...S.inputs.map((inp, idx) => {
+    const st = inp.id === S.program ? 'pg' : inp.id === S.preview ? 'pv' : (inp.id === S.overlay ? 'ov' : '');
+    const bd = st === 'pg' ? '#F04438' : st === 'pv' ? '#22C55E' : st === 'ov' ? '#4F8BFF' : '#262A33';
+    return h('button',{onclick:()=>{S.preview=inp.id;renderSwitcher();},style:`text-align:left;background:#1A1D23;border:2px solid ${bd};border-radius:9px;padding:0;overflow:hidden`},
+      h('div',{style:'aspect-ratio:16/9;background:#181B22;display:flex;align-items:center;justify-content:center;color:#7D8490;font-size:12px'}, inp.kind),
+      h('div',{style:'padding:8px 10px;display:flex;gap:8px;align-items:center'},
+        h('span',{class:'mono',style:'color:#9BA1AC;font-size:12px'}, String(idx+1)),
+        h('span',{style:'font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'}, inp.name),
+        inp.isNew ? h('span',{style:'margin-left:auto;font-size:11px;color:#FACC15'},'pendente') : null));
+  }));
+  const set = (pill, dot, on, color) => { $(pill).style.borderColor = on ? color : '#333844'; $(pill).style.background = on ? (color==='#F04438' ? '#2A1717' : '#2A1717') : '#1E2128'; $(dot).style.background = on ? color : '#7D8490'; };
+  set('recPill','recDot',S.rec,'#F04438');
+  set('livePill','liveDot',S.live,'#F04438');
+  $('liveLabel').textContent = S.live ? 'AO VIVO' : 'TRANSMITIR';
+}
+function take(){ const p = S.program; S.program = S.preview; S.preview = p; renderSwitcher(); }
+$('cutBtn').onclick = take; $('fadeBtn').onclick = take;
+let t0rec = 0, t0live = 0;
+setInterval(() => {
+  const f = t => { const s = Math.floor((Date.now()-t)/1000); return [s/3600,s%3600/60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':'); };
+  if (S.rec) $('recTime').textContent = f(t0rec);
+  if (S.live) $('liveTime').textContent = f(t0live);
+}, 500);
+
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(()=>t.style.opacity=0, 2600); }
+
+/* ---------- chat ---------- */
+const msgs = [];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function push(m){ msgs.push(m); renderChat(); return m; }
+function user(text){ push({type:'user',text}); }
+function bot(text){ push({type:'bot',text}); }
+async function think(ms = 900){ const m = push({type:'thinking'}); await sleep(ms); msgs.splice(msgs.indexOf(m),1); renderChat(); }
+function ask(type, data){ return new Promise(resolve => push({type, ...data, resolve})); }
+function action(label, detail){ push({type:'action',label,detail}); }
+
+const card = (...kids) => h('div',{style:'background:#1A1D23;border:1px solid #262A33;border-radius:9px;padding:12px'},...kids);
+const ok = () => h('span',{style:'color:#4ADE80;font-weight:700;width:16px;display:inline-block'},'✓');
+const warn = () => h('span',{style:'color:#FACC15;font-weight:700;width:16px;display:inline-block'},'!');
+
+function renderMsg(m){
+  switch (m.type){
+    case 'user': return h('div',{style:'align-self:flex-end;max-width:85%;background:#17233D;border:1px solid #2B4170;border-radius:12px 12px 4px 12px;padding:9px 12px;line-height:1.45'}, m.text);
+    case 'bot': return h('div',{style:'max-width:92%;line-height:1.5'}, m.text);
+    case 'thinking': return h('div',{class:'thinking',style:'padding:4px 0'},h('span'),h('span'),h('span'));
+    case 'action': return h('div',{style:'display:flex;align-items:center;gap:8px;font-size:12px;color:#9BA1AC;background:#101216;border:1px solid #23262E;border-radius:8px;padding:7px 10px'},
+      ok(), h('span',{class:'mono',style:'color:#C9CDD4'}, m.label), h('span',{}, m.detail || ''));
+    case 'choice': {
+      return card(
+        m.q ? h('div',{style:'margin-bottom:10px;line-height:1.45'}, m.q) : null,
+        h('div',{style:'display:flex;flex-direction:column;gap:6px'}, m.options.map(o => {
+          const chosen = m.answer === o.value, locked = m.answer !== undefined;
+          return h('button',{disabled:locked,onclick:()=>{m.answer=o.value;renderChat();m.resolve(o.value);},
+            style:`text-align:left;min-height:40px;padding:8px 12px;border-radius:8px;border:1px solid ${chosen?'#4F8BFF':'#333844'};background:${chosen?'#17233D':'#1E2128'};opacity:${locked&&!chosen?.45:1};display:flex;align-items:center;gap:10px`},
+            h('span',{style:'flex:1'}, h('div',{style:'font-weight:600'},o.label), o.sub ? h('div',{style:'font-size:12px;color:#9BA1AC;margin-top:2px'},o.sub) : null),
+            chosen ? h('span',{style:'color:#8AB4FF;font-weight:700'},'✓') : null);
+        })));
+    }
+    case 'multi': {
+      const locked = m.answer !== undefined;
+      return card(
+        h('div',{style:'margin-bottom:8px;line-height:1.45'}, m.q),
+        m.items.map(it => h('label',{style:`display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid #23262E;opacity:${locked&&!it.on?.45:1}`},
+          h('input',{type:'checkbox',checked:it.on,disabled:locked,style:'width:16px;height:16px;accent-color:#4F8BFF',onchange:e=>{it.on=e.target.checked;renderChat();}}),
+          h('span',{style:'flex:1'}, h('div',{style:'font-weight:600'},it.label), h('div',{style:'font-size:12px;color:#9BA1AC'},it.sub)))),
+        locked ? null : h('div',{style:'margin-top:10px'}, h('button',{class:'btn primary sm',onclick:()=>{m.answer=m.items.filter(i=>i.on);renderChat();m.resolve(m.answer);}}, `Usar ${m.items.filter(i=>i.on).length} câmera(s)`)));
+    }
+    case 'confirm': {
+      const done = m.answer !== undefined;
+      return card(
+        h('div',{class:'label',style:`margin-bottom:8px;color:${m.danger?'#FFB4AB':'#9BA1AC'}`}, m.title),
+        m.lines.map(l => h('div',{style:'display:flex;gap:8px;padding:4px 0;line-height:1.4'}, h('span',{style:`color:${m.danger?'#FFB4AB':'#F04438'}`},'●'), h('span',{},l))),
+        done ? h('div',{style:'margin-top:8px;font-size:12px;color:'+(m.answer?'#4ADE80':'#9BA1AC')}, m.answer ? 'Executado' : 'Cancelado')
+             : h('div',{style:'display:flex;gap:8px;margin-top:10px'},
+                 h('button',{class:m.danger?'btn danger sm':'btn primary sm',onclick:()=>{m.answer=true;renderChat();m.resolve(true);}}, m.runLabel || 'Executar'),
+                 h('button',{class:'btn sm',onclick:()=>{m.answer=false;renderChat();m.resolve(false);}}, 'Cancelar')),
+        m.hint && !done ? h('div',{style:'font-size:12px;color:#7D8490;margin-top:8px'}, m.hint) : null);
+    }
+    case 'summary': {
+      const done = m.answer !== undefined;
+      return card(
+        h('div',{style:'display:flex;align-items:center;gap:8px;margin-bottom:6px'}, h('strong',{style:'font-size:14px'}, m.title), h('span',{style:'flex:1'}), h('span',{style:'font-size:12px;color:#9BA1AC'}, 'modelo Igreja')),
+        m.rows.map(r => h('div',{style:'display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #23262E'},
+          r.pending ? warn() : ok(),
+          h('span',{style:'flex:1'}, h('div',{style:'font-weight:600'},r.label), r.sub ? h('div',{style:`font-size:12px;color:${r.pending?'#FACC15':'#9BA1AC'}`},r.sub) : null))),
+        done ? h('div',{style:'margin-top:8px;font-size:12px;color:#4ADE80'}, m.answer === 'create' ? 'Preset criado e aberto' : 'Ajustando…')
+             : h('div',{style:'display:flex;gap:8px;margin-top:10px'},
+                 h('button',{class:'btn primary sm',onclick:()=>{m.answer='create';renderChat();m.resolve('create');}},'Criar preset'),
+                 h('button',{class:'btn sm',onclick:()=>{m.answer='edit';renderChat();m.resolve('edit');}},'Mudar algo')));
+    }
+  }
+}
+function renderChat(){
+  const c = $('chat');
+  c.replaceChildren(...msgs.map(renderMsg));
+  c.scrollTop = c.scrollHeight;
+  renderSugs();
+}
+
+/* ---------- cenários ---------- */
+async function sPreset(text){
+  user(text || 'Hoje vamos transmitir o culto com duas câmeras, áudio da interface, Meu Hinário e Bíblia, uma playlist com os solos e vídeos sobre a igreja.');
+  await think(1200);
+  bot('Vou montar a partir do modelo Igreja. Achei 3 câmeras conectadas. Quais vão no culto?');
+  const cams = await ask('multi',{q:'Câmeras', items:[
+    {label:'USB Capture HDMI', sub:'1080p60 · placa de captura', on:true},
+    {label:'iPhone (Continuity)', sub:'1080p30', on:true},
+    {label:'FaceTime HD', sub:'720p30 · câmera do Mac', on:false}]});
+  await think(500);
+  let pulpit = cams[0] ? cams[0].label : 'USB Capture HDMI';
+  if (cams.length > 1){
+    pulpit = await ask('choice',{q:'Qual delas fica no púlpito?', options: cams.map(c => ({label:c.label, sub:c.sub, value:c.label}))});
+    await think(400);
+  }
+  const audio = await ask('choice',{q:'Qual entrada de áudio é a mesa de som?', options:[
+    {label:'Focusrite Scarlett 2i2', sub:'entradas 1 e 2 · interface USB', value:'Focusrite Scarlett 2i2'},
+    {label:'Microfone do MacBook', sub:'embutido', value:'Microfone do MacBook'},
+    {label:'Escolher outra…', value:'outra'}]});
+  await think(400);
+  const solos = await ask('choice',{q:'Onde estão os arquivos dos solos?', options:[
+    {label:'Escolher pasta…', sub:'só os nomes dos arquivos são usados', value:'pasta'},
+    {label:'Deixar a lista vazia por enquanto', value:'vazia'}]});
+  await think(400);
+  const dest = await ask('choice',{q:'Transmitir para onde?', options:[
+    {label:'YouTube', sub:'conta conectada: [CANAL DA IGREJA]', value:'YouTube'},
+    {label:'Facebook', value:'Facebook'},
+    {label:'Outro servidor RTMP', value:'RTMP'},
+    {label:'Só gravar', value:'none'}]});
+  await think(1000);
+  bot('Pronto. Revise antes de criar:');
+  const other = cams.find(c => c.label !== pulpit);
+  const r = await ask('summary',{title:'Culto de hoje', rows:[
+    {label:'Câmera Púlpito', sub:pulpit},
+    other ? {label:'Câmera Geral', sub:other.label} : null,
+    {label:'Mesa de som', sub: audio === 'outra' ? 'escolha a entrada' : audio, pending: audio === 'outra'},
+    {label:'Hinário e Bíblia', sub:'Meu Hinário e Bíblia (plugins)'},
+    {label:'Lista "Solos"', sub: solos === 'pasta' ? 'Mídia/Solos · 6 arquivos' : 'escolha os arquivos', pending: solos !== 'pasta'},
+    {label:'Lista "Vídeos da igreja"', sub:'escolha os arquivos', pending:true},
+    {label:'Lower third do pregador', sub:'[NOME DO PREGADOR]'},
+    dest === 'none' ? {label:'Gravação', sub:'pasta padrão'} : dest === 'YouTube' ? {label:'Transmissão: YouTube', sub:'conta conectada · evento criado ao começar'} : {label:`Transmissão: ${dest}`, sub:'cole a chave de transmissão em Configurações', pending:true},
+  ].filter(Boolean)});
+  if (r === 'edit'){ await think(500); bot('Diga o que mudar. Exemplo: "a câmera do púlpito é o iPhone" ou "tira a Bíblia".'); return; }
+  S.inputs = [
+    {id:1,name:'Câmera Púlpito',kind:'Câmera'},
+    {id:2,name:'Câmera Geral',kind:'Câmera'},
+    {id:3,name:'Pregador',kind:'Lower third'},
+    {id:4,name:'Logo da igreja',kind:'Imagem'},
+    {id:6,name:'Hinário',kind:'Meu Hinário'},
+    {id:7,name:'Bíblia',kind:'Bíblia'},
+    {id:8,name:'Solos',kind:'Lista',isNew: solos !== 'pasta'},
+    {id:9,name:'Vídeos da igreja',kind:'Lista',isNew:true},
+  ];
+  S.program = 4; S.preview = 1; S.overlay = null;
+  $('presetName').textContent = 'Culto de hoje';
+  renderSwitcher();
+  toast('Preset "Culto de hoje" criado e aberto');
+  await think(600);
+  bot('Preset aberto. As pendências aparecem nos inputs marcados. Nada foi para o ar nem começou a transmitir.');
+}
+
+async function sPreviewFade(text){
+  user(text || 'Põe a câmera geral no preview e prepara um fade');
+  await think();
+  const cam = S.inputs.find(i => i.name === 'Câmera Geral');
+  S.preview = cam.id; renderSwitcher();
+  action('PreviewInput', 'Câmera Geral');
+  await sleep(300);
+  const go = await ask('confirm',{title:'Vai ao ar', lines:[`Fade para ${cam.name} · 500 ms`], hint:'Também dá para cortar no T-bar.'});
+  if (go){ take(); action('Fade', `${cam.name} · 500 ms`); }
+}
+
+async function sAmbiguous(text){
+  user(text || 'Põe a câmera 2 no ar');
+  await think();
+  if (!byId(5)){ bot('Não achei input chamado "Câmera 2". Levo a Câmera Geral (2ª da grade) ao preview?'); return; }
+  const id = await ask('choice',{q:'Tem duas "câmera 2". Qual delas?', options:[
+    {label:'Câmera Geral', sub:'2ª posição da grade', value:2},
+    {label:'Câmera 2', sub:'input 5 · NDI', value:5}]});
+  S.preview = id; renderSwitcher();
+  action('PreviewInput', byId(id).name);
+  const go = await ask('confirm',{title:'Vai ao ar', lines:[`Fade para ${byId(id).name} · 500 ms`]});
+  if (go){ take(); action('Fade', byId(id).name); }
+}
+
+async function sHymn(text){
+  user(text || 'Abre o hino 15 da Harpa Cristã e põe por cima da câmera');
+  await think(1000);
+  S.hymn = 'Hino 15 · Harpa Cristã';
+  action('HymnOpen', 'nº 15 · Harpa Cristã · primeira tela');
+  const hy = S.inputs.find(i => i.kind === 'Meu Hinário');
+  const go = await ask('confirm',{title:'Vai ao ar', lines:[`Overlay 1: ${hy.name} por cima de ${byId(S.program).name}`]});
+  if (go){ S.overlay = hy.id; renderSwitcher(); action('OverlayInput1In', hy.name); await think(400); bot('Letra no ar. Diga "próxima", "refrão" ou "estrofe 3".'); }
+}
+async function sChorus(text){
+  user(text || 'Agora o refrão');
+  await think(600);
+  if (!S.overlay){ bot('O Hinário não está no ar. Quer que eu abra um hino?'); return; }
+  action('HymnStanza', 'refrão');
+  bot('Mudar a estrofe de algo que já está no ar roda direto, como a seta do teclado.');
+}
+
+async function sStart(text){
+  user(text || 'Começa a gravar e a transmitir');
+  await think();
+  const go = await ask('confirm',{title:'Vai ao ar', lines:['Começar a gravação', 'Começar a transmissão no YouTube'], runLabel:'Começar as duas'});
+  if (go){ S.rec = true; S.live = true; t0rec = t0live = Date.now(); renderSwitcher(); action('StartRecording'); action('StartStreaming', 'YouTube'); }
+}
+async function sStop(text){
+  user(text || 'Para a transmissão');
+  await think();
+  if (!S.live){ bot('A transmissão não está ligada.'); return; }
+  const go = await ask('confirm',{title:'Parar', danger:true, lines:['Parar a transmissão no YouTube', 'A gravação continua'], runLabel:'Parar transmissão'});
+  if (go){ S.live = false; $('liveTime').textContent = '00:00:00'; renderSwitcher(); action('StopStreaming'); }
+}
+
+const scenarios = [
+  {label:'Montar o culto de hoje', run:sPreset, re:/culto|preset|montar|transmitir o/},
+  {label:'Câmera geral com fade', run:sPreviewFade, re:/geral|fade/},
+  {label:'Põe a câmera 2 no ar', run:sAmbiguous, re:/c[aâ]mera 2/},
+  {label:'Hino 15 da Harpa', run:sHymn, re:/hino|harpa/},
+  {label:'Agora o refrão', run:sChorus, re:/refr[aã]o|estrofe|pr[oó]xima/, when:()=>S.overlay},
+  {label:'Gravar e transmitir', run:sStart, re:/come[cç]a|grav|transmit/, when:()=>!S.live},
+  {label:'Parar a transmissão', run:sStop, re:/para/, when:()=>S.live},
+];
+function pending(){ return msgs.some(m => m.resolve && m.answer === undefined); }
+function renderSugs(){
+  const box = $('sugs');
+  if (S.busy || pending()){ box.replaceChildren(); return; }
+  box.replaceChildren(...scenarios.filter(s => !s.when || s.when()).map(s =>
+    h('button',{class:'btn sm',style:'border-radius:15px',onclick:()=>run(s)}, s.label)));
+}
+async function run(s, text){ if (S.busy) return; S.busy = true; renderSugs(); try { await s.run(text); } finally { S.busy = false; renderSugs(); } }
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const text = $('txt').value.trim(); if (!text || S.busy) return;
+  $('txt').value = '';
+  const low = text.toLowerCase();
+  const s = scenarios.find(s => (!s.when || s.when()) && s.re.test(low));
+  if (s) run(s, text);
+  else { user(text); think(500).then(()=>bot('Neste protótipo só os pedidos das sugestões funcionam.')); }
+};
+
+/* segure para falar */
+const mic = $('mic');
+let micTimer = null;
+const micDown = e => { e.preventDefault(); if (S.busy) return; mic.classList.add('listening'); $('txt').placeholder = 'Ouvindo… solte para enviar'; };
+const micUp = () => {
+  if (!mic.classList.contains('listening')) return;
+  mic.classList.remove('listening'); $('txt').placeholder = 'Abre o hino 15 da Harpa Cristã';
+  const s = scenarios.find(s => !s.when || s.when());
+  const phrase = {sPreset:'Hoje vamos transmitir o culto com duas câmeras e o Meu Hinário', sPreviewFade:'Põe a câmera geral com fade'}[s.run.name] || s.label;
+  $('txt').value = phrase;
+  clearTimeout(micTimer); micTimer = setTimeout(() => $('form').requestSubmit(), 700);
+};
+mic.addEventListener('pointerdown', micDown);
+mic.addEventListener('pointerup', micUp);
+mic.addEventListener('pointerleave', micUp);
+
+/* abrir/fechar painel */
+function setOpen(open){
+  $('assistant').style.display = open ? 'flex' : 'none';
+  $('railAssist').setAttribute('aria-pressed', open);
+  $('railAssist').style.background = open ? '#17233D' : '#1E2128';
+  $('railAssist').style.borderColor = open ? '#4F8BFF' : '#333844';
+}
+$('closeBtn').onclick = () => setOpen(false);
+$('railAssist').onclick = () => setOpen($('assistant').style.display === 'none');
+
+renderSwitcher();
+bot('Olá. Peça em português o que quer fazer no Airo. Eu monto no preview e peço confirmação antes de qualquer coisa ir ao ar.');
+</script>
+</body>
+</html>
