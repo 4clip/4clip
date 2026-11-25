@@ -181,13 +181,13 @@ private slots:
             QTRY_COMPARE_WITH_TIMEOUT(server->requests.size(), i, NetworkWaitMs);
         }
         QCOMPARE(secrets->secretReads, readsAtStartup);
-        QCOMPARE(QString::fromLatin1(server->requests.last().headers.value("x-fourclip-signature")),
+        QCOMPARE(QString::fromLatin1(server->requests.last().headers.value("x-4clip-signature")),
             WebhookEnvelope::signature(server->requests.last().body, Secret));
         // Segredo trocado: o próximo envio já usa o novo, ainda sem ler o cofre.
         const QString fresh = controller->regenerateSecret(id);
         controller->publish(QStringLiteral("stream.started"), {});
         QTRY_COMPARE_WITH_TIMEOUT(server->requests.size(), 4, NetworkWaitMs);
-        QCOMPARE(QString::fromLatin1(server->requests.last().headers.value("x-fourclip-signature")),
+        QCOMPARE(QString::fromLatin1(server->requests.last().headers.value("x-4clip-signature")),
             WebhookEnvelope::signature(server->requests.last().body, fresh));
         QCOMPARE(secrets->secretReads, readsAtStartup);
     }

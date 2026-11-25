@@ -351,7 +351,7 @@ private slots:
 
     void presetWithBadValuesLoadsButDoesNotOpen()
     {
-        const QByteArray json = R"({"fourclip":1,"name":"À mão","inputs":[
+        const QByteArray json = R"({"4clip":1,"name":"À mão","inputs":[
             {"id":1,"name":"Sala","kind":"Stream","settings":{"url":"ftp://x","latencyMs":-5}}]})";
         Project loaded;
         QString error;
@@ -462,7 +462,7 @@ private slots:
 
     void oldPresetWithNetworkInputStillLoads()
     {
-        const QByteArray json = R"({"fourclip":1,"name":"Antigo","inputs":[
+        const QByteArray json = R"({"4clip":1,"name":"Antigo","inputs":[
             {"id":1,"name":"Câmera NDI","kind":"Network","settings":{}}]})";
         Project loaded;
         QString error;

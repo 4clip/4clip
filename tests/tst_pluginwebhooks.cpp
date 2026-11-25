@@ -210,7 +210,7 @@ private slots:
 
         QTRY_COMPARE_WITH_TIMEOUT(server->requests.size(), 1, NetworkWaitMs);
         const LocalHttpServer::Request request = server->requests.constFirst();
-        QCOMPARE(request.headers.value("x-fourclip-event"), QByteArray("hymn.changed"));
+        QCOMPARE(request.headers.value("x-4clip-event"), QByteArray("hymn.changed"));
         const QJsonObject body = QJsonDocument::fromJson(request.body).object();
         QCOMPARE(body.value(QStringLiteral("event")).toString(), Hymn);
         QCOMPARE(body.value(QStringLiteral("data")).toObject().value(QStringLiteral("number")).toInt(), 15);
