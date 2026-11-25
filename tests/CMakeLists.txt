@@ -34,6 +34,7 @@ airo_add_test(tst_portinuse)
 set_tests_properties(tst_inputsignals tst_portinuse tst_inputscontroller PROPERTIES RESOURCE_LOCK listener_ports)
 airo_add_test(tst_languagecontroller)
 airo_add_test(tst_thirdpartynotices)
+airo_add_test(tst_appmenucontroller)
 # THIRD-PARTY-NOTICES.txt dentro do Airo.app, com as seções que o build escolheu (propriedades
 # que airo_add_third_party_notices deixa no alvo airo).
 if(APPLE)

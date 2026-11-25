@@ -4,34 +4,81 @@
 <context>
     <name>AboutDialog</name>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="64"/>
+        <source>Versão %1</source>
+        <translation type="vanished">Version %1</translation>
+    </message>
+    <message>
+        <source>Switcher de vídeo ao vivo para igrejas.</source>
+        <translation type="vanished">Live video switcher for churches.</translation>
+    </message>
+    <message>
+        <source>Motor de vídeo: %1</source>
+        <translation type="vanished">Video engine: %1</translation>
+    </message>
+    <message>
+        <source>Licenças de terceiros</source>
+        <translation type="vanished">Third-party licenses</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation type="vanished">Close</translation>
+    </message>
+    <message>
+        <source>%1 é marca registrada da Vizrt NDI AB. %2</source>
+        <translation type="vanished">%1 is a registered trademark of Vizrt NDI AB. %2</translation>
+    </message>
+</context>
+<context>
+    <name>AboutWindow</name>
+    <message>
+        <location filename="../qml/AboutWindow.qml" line="21"/>
+        <source>Sobre o Airo</source>
+        <translation>About Airo</translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutWindow.qml" line="81"/>
+        <source>Versão %1 · build %2</source>
+        <translation>Version %1 · build %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutWindow.qml" line="82"/>
         <source>Versão %1</source>
         <translation>Version %1</translation>
     </message>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="70"/>
+        <location filename="../qml/AboutWindow.qml" line="88"/>
         <source>Switcher de vídeo ao vivo para igrejas.</source>
         <translation>Live video switcher for churches.</translation>
     </message>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="74"/>
+        <location filename="../qml/AboutWindow.qml" line="92"/>
         <source>Motor de vídeo: %1</source>
         <translation>Video engine: %1</translation>
     </message>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="95"/>
+        <location filename="../qml/AboutWindow.qml" line="108"/>
+        <source>Site do Airo</source>
+        <translation>Airo website</translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutWindow.qml" line="120"/>
+        <source>Hinos do %1 · %2</source>
+        <translation>Hymns from %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutWindow.qml" line="128"/>
+        <source>%1 é marca registrada da Vizrt NDI AB. %2</source>
+        <translation>%1 is a registered trademark of Vizrt NDI AB. %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/AboutWindow.qml" line="141"/>
         <source>Licenças de terceiros</source>
         <translation>Third-party licenses</translation>
     </message>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="102"/>
+        <location filename="../qml/AboutWindow.qml" line="148"/>
         <source>Fechar</source>
         <translation>Close</translation>
-    </message>
-    <message>
-        <location filename="../qml/AboutDialog.qml" line="82"/>
-        <source>%1 é marca registrada da Vizrt NDI AB. %2</source>
-        <translation>%1 is a registered trademark of Vizrt NDI AB. %2</translation>
     </message>
 </context>
 <context>
@@ -921,6 +968,49 @@
         <location filename="../qml/ApiWebSocketCard.qml" line="41"/>
         <source>Porta do servidor WebSocket</source>
         <translation>WebSocket server port</translation>
+    </message>
+</context>
+<context>
+    <name>AppMenuBar</name>
+    <message>
+        <location filename="../qml/AppMenuBar.qml" line="94"/>
+        <source>Arquivo</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppMenuBar.qml" line="97"/>
+        <source>Configurações…</source>
+        <translation>Settings…</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppMenuBar.qml" line="104"/>
+        <source>Sair</source>
+        <translation>Quit</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppMenuBar.qml" line="111"/>
+        <source>Ajuda</source>
+        <translation>Help</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppMenuBar.qml" line="114"/>
+        <source>Atalhos de teclado</source>
+        <translation>Keyboard shortcuts</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppMenuBar.qml" line="119"/>
+        <source>Site do Airo</source>
+        <translation>Airo website</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppMenuBar.qml" line="123"/>
+        <source>Licenças de terceiros</source>
+        <translation>Third-party licenses</translation>
+    </message>
+    <message>
+        <location filename="../qml/AppMenuBar.qml" line="129"/>
+        <source>Sobre o Airo</source>
+        <translation>About Airo</translation>
     </message>
 </context>
 <context>
@@ -5021,6 +5111,44 @@
     </message>
 </context>
 <context>
+    <name>MacMenuBar</name>
+    <message>
+        <location filename="../qml/MacMenuBar.qml" line="12"/>
+        <source>Ajuda</source>
+        <translation>Help</translation>
+    </message>
+    <message>
+        <location filename="../qml/MacMenuBar.qml" line="15"/>
+        <source>Sobre o Airo</source>
+        <translation>About Airo</translation>
+    </message>
+    <message>
+        <location filename="../qml/MacMenuBar.qml" line="20"/>
+        <source>Ajustes…</source>
+        <translation>Settings…</translation>
+    </message>
+    <message>
+        <location filename="../qml/MacMenuBar.qml" line="28"/>
+        <source>Sair do Airo</source>
+        <translation>Quit Airo</translation>
+    </message>
+    <message>
+        <location filename="../qml/MacMenuBar.qml" line="36"/>
+        <source>Atalhos de teclado</source>
+        <translation>Keyboard shortcuts</translation>
+    </message>
+    <message>
+        <location filename="../qml/MacMenuBar.qml" line="41"/>
+        <source>Site do Airo</source>
+        <translation>Airo website</translation>
+    </message>
+    <message>
+        <location filename="../qml/MacMenuBar.qml" line="45"/>
+        <source>Licenças de terceiros</source>
+        <translation>Third-party licenses</translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
         <location filename="../qml/Main.qml" line="14"/>
@@ -5028,22 +5156,22 @@
         <translation>Airo — %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="171"/>
+        <location filename="../qml/Main.qml" line="179"/>
         <source>Fechar o Airo?</source>
         <translation>Close Airo?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="172"/>
+        <location filename="../qml/Main.qml" line="180"/>
         <source>Há gravação, transmissão ou saída externa no ar. Fechar o Airo encerra tudo agora.</source>
         <translation>Recording, streaming or an external output is on air. Closing Airo ends everything now.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="173"/>
+        <location filename="../qml/Main.qml" line="181"/>
         <source>Continuar no ar</source>
         <translation>Stay on air</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="174"/>
+        <location filename="../qml/Main.qml" line="182"/>
         <source>Fechar o Airo</source>
         <translation>Close Airo</translation>
     </message>
@@ -15863,9 +15991,14 @@
 <context>
     <name>airo::LanguageController</name>
     <message>
-        <location filename="../src/app/LanguageController.cpp" line="73"/>
+        <location filename="../src/app/LanguageController.cpp" line="74"/>
         <source>Igual ao sistema: %1</source>
         <translation>Same as system: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/LanguageController.cpp" line="137"/>
+        <source>Ajustes…</source>
+        <translation>Settings…</translation>
     </message>
 </context>
 <context>
@@ -16275,107 +16408,112 @@
         <translation>Open presets</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="260"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="259"/>
+        <source>Abrir configurações</source>
+        <translation>Open settings</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="262"/>
         <source>Atalho do sistema</source>
         <translation>System shortcut</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="379"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="381"/>
         <source>CUT</source>
         <translation>CUT</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="380"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="382"/>
         <source>Quick Play</source>
         <translation>Quick Play</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="381"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="383"/>
         <source>Transição</source>
         <translation>Transition</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="382"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="384"/>
         <source>Input no preview</source>
         <translation>Input to preview</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="383"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="385"/>
         <source>Input direto no ar</source>
         <translation>Input straight on air</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="384"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="386"/>
         <source>Input ao ar com Quick Play</source>
         <translation>Input on air with Quick Play</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="385"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="387"/>
         <source>Overlay liga/desliga</source>
         <translation>Overlay on/off</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="386"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="388"/>
         <source>Próximo item ou página</source>
         <translation>Next item or page</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="387"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="389"/>
         <source>Item ou página anterior</source>
         <translation>Previous item or page</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="388"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="390"/>
         <source>FTB (tela preta)</source>
         <translation>FTB (black)</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="389"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="391"/>
         <source>Gravar / parar</source>
         <translation>Record / stop</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="390"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="392"/>
         <source>Transmitir / encerrar</source>
         <translation>Stream / end</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="391"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="393"/>
         <source>Mostrar os atalhos</source>
         <translation>Show shortcuts</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="392"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="394"/>
         <source>Ação de plugin</source>
         <translation>Plugin action</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="393"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="395"/>
         <source>Salvar replay</source>
         <translation>Save replay</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="394"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="396"/>
         <source>Ligar/desligar MultiCorder</source>
         <translation>Turn MultiCorder on/off</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="406"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="408"/>
         <source>%1º input da grade</source>
         <translation>Grid input %1</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="407"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="409"/>
         <source>Overlay %1, com o input do preview</source>
         <translation>Overlay %1, with the preview input</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="410"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="412"/>
         <source>Input do preview</source>
         <translation>Preview input</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="413"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="415"/>
         <source>Input no ar</source>
         <translation>On-air input</translation>
     </message>

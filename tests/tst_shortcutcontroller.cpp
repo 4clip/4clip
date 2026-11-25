@@ -427,6 +427,8 @@ private slots:
     void reservedKeysAreReportedAsConflict()
     {
         QVERIFY(!shortcuts->conflictFor(QStringLiteral("Ctrl+S"), {}).isEmpty());
+        // Configurações pelo menu do sistema (Ctrl+, / ⌘,).
+        QVERIFY(!shortcuts->conflictFor(QStringLiteral("Ctrl+,"), {}).isEmpty());
     }
 
     void f9SavesTheReplay()

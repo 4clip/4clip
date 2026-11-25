@@ -1,5 +1,6 @@
 #include "LanguageController.h"
 
+#include "AppMenuTranslator.h"
 #include "Logging.h"
 
 #include <QCoreApplication>
@@ -132,6 +133,9 @@ void LanguageController::install(const QString &code)
     m_qtTranslator = std::make_unique<QTranslator>();
     if (m_qtTranslator->load(QStringLiteral("qtbase_") + code, QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
         QCoreApplication::installTranslator(m_qtTranslator.get());
+    // Depois dos outros, para vencer o "Preferências..." do qtbase; o texto já vem traduzido.
+    m_menuTranslator = std::make_unique<AppMenuTranslator>(tr("Ajustes…"));
+    QCoreApplication::installTranslator(m_menuTranslator.get());
 
     QLocale::setDefault(QLocale(code));
     m_effective = code;
@@ -149,8 +153,11 @@ void LanguageController::removeTranslators()
         QCoreApplication::removeTranslator(m_appTranslator.get());
     if (m_qtTranslator)
         QCoreApplication::removeTranslator(m_qtTranslator.get());
+    if (m_menuTranslator)
+        QCoreApplication::removeTranslator(m_menuTranslator.get());
     m_appTranslator.reset();
     m_qtTranslator.reset();
+    m_menuTranslator.reset();
 }
 
 QString LanguageController::nativeName(const QString &code)
