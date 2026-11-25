@@ -168,7 +168,10 @@ private slots:
         plan.program = QStringLiteral("powershell.exe");
         plan.programArguments = {QStringLiteral("-NoProfile"), QStringLiteral("-NonInteractive"), QStringLiteral("-ExecutionPolicy"),
                                  QStringLiteral("Bypass"), QStringLiteral("-File")};
-        QCOMPARE(run(plan.program, arguments(plan, zip)), 0);
+        const int result = run(plan.program, arguments(plan, zip));
+        if (result != 0)
+            qWarning().noquote() << QString::fromUtf8(readFile(path(QStringLiteral("install.log"))));
+        QCOMPARE(result, 0);
         QCOMPARE(readFile(target + QStringLiteral("/Airo.exe")), QByteArray("nova"));
         QCOMPARE(readFile(target + QStringLiteral("/core/x.dll")), QByteArray("dll"));
         QVERIFY(!QFile::exists(target + QStringLiteral(".old-update")));

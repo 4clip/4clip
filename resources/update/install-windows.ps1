@@ -1,4 +1,4 @@
-# Auxiliar de atualização do Airo no Windows (src/update/ScriptUpdateInstaller). Roda fora do Airo,
+﻿# Auxiliar de atualização do Airo no Windows (src/update/ScriptUpdateInstaller). Roda fora do Airo,
 # depois que ele fecha: extrai o zip baixado (já conferido pelo Airo: tamanho e SHA-256 do feed
 # assinado) ao lado da pasta do Airo e troca as pastas. Se algo falhar, a pasta antiga fica (ou
 # volta) no lugar.
@@ -17,7 +17,9 @@ $Stage = "$Target.new-update"
 $Backup = "$Target.old-update"
 
 function Write-Log([string]$Text) {
-    Add-Content -LiteralPath $Log -Encoding utf8 -Value "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Text"
+    $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Text"
+    Add-Content -LiteralPath $Log -Encoding utf8 -Value $line
+    Write-Host $line # some na janela escondida do app; aparece nos testes
 }
 function Start-Airo {
     if ($Relaunch -eq '1') { Start-Process -FilePath (Join-Path $Target 'Airo.exe') -WorkingDirectory $Target }
