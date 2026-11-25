@@ -61,6 +61,21 @@ npx jest
 
 Os testes unitários do cliente WebSocket e do store usam sockets falsos. A suíte ponta a ponta inicia o Airo falso numa porta local livre e usa `ws` com o `AiroClient` real; ela verifica pareamento, identidade, permissões, mudanças de estado, reconexão, fechamento 4001, busca do hinário por título/número, abertura e inclusão de hinos, e remoção e reordenação da fila. A suíte da prévia cobre JPEG, `Retry-After`, `not_available`, `404` por miniatura e erros de autorização. `--detectOpenHandles` confirma que os testes fecham conexões e timers.
 
+As mesmas checagens (e o `npx expo-doctor`) rodam no GitHub pelo workflow `mobile`, sempre que
+algo em `mobile/` muda.
+
+### Contra um Airo de verdade
+
+`src/__tests__/RealAiro.manual.test.ts` usa o `AiroClient` real contra um Airo aberto (pareamento,
+preview e cut, overlay, volume, permissão negada, hinário e prévia JPEG). Fica pulado sem as
+variáveis. No Airo, ligue o WebSocket e a API HTTP e toque em **Gerar código**; depois:
+
+```sh
+AIRO_REAL_HOST=127.0.0.1 AIRO_REAL_CODE=123456 npx jest RealAiro
+```
+
+O roteiro para conferir no aparelho está em [docs/TESTE-NO-CELULAR.md](docs/TESTE-NO-CELULAR.md).
+
 ### Airo falso e teste no celular
 
 Inicie o simulador de servidor dentro de `mobile/`:
