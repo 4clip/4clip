@@ -404,6 +404,15 @@ if(AIRO_WITH_LIBOBS AND APPLE)
     set_tests_properties(tst_obsvideo PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;AIRO_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
+    # Transmissão com a libobs de verdade para um RTMP local (ffmpeg -listen; sem ffmpeg, pula).
+    qt_add_executable(tst_obsstreamer MACOSX_BUNDLE tst_obsstreamer.cpp)
+    target_link_libraries(tst_obsstreamer PRIVATE airoobs Qt6::Test Qt6::Network)
+    airo_set_compiler_options(tst_obsstreamer)
+    airo_bundle_libobs(tst_obsstreamer)
+    add_test(NAME tst_obsstreamer COMMAND tst_obsstreamer)
+    set_tests_properties(tst_obsstreamer PROPERTIES TIMEOUT 90 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;AIRO_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
     # Transições com a libobs de verdade: Wipe com direção, Merge, Stinger (vídeo com alfa feito
     # pelo ffmpeg no próprio teste; sem ffmpeg esses casos pulam) e a queda para Fade.
     qt_add_executable(tst_obstransitions MACOSX_BUNDLE tst_obstransitions.cpp)
