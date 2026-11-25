@@ -50,7 +50,7 @@ void migrate()
 {
     if (qEnvironmentVariableIsSet("FOURCLIP_SETTINGS"))
         return;
-    const QSettings legacy(QLatin1String(LegacyName), QLatin1String(LegacyName));
+    const QSettings legacy{QLatin1String(LegacyName), QLatin1String(LegacyName)};
     QSettings current;
     if (migrateSettings(legacy, current))
         qCInfo(lcApp) << "Configurações do Airo (0.1.x) copiadas para o 4clip";
