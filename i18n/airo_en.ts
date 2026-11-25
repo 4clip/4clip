@@ -6199,22 +6199,22 @@
 <context>
     <name>ObsStreamer</name>
     <message>
-        <location filename="../src/obs/ObsStreamer.cpp" line="125"/>
+        <location filename="../src/obs/ObsStreamer.cpp" line="140"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsStreamer.cpp" line="128"/>
+        <location filename="../src/obs/ObsStreamer.cpp" line="143"/>
         <source>Não foi possível transmitir para %1</source>
         <translation>Could not stream to %1</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsStreamer.cpp" line="151"/>
+        <location filename="../src/obs/ObsStreamer.cpp" line="166"/>
         <source>saída RTMP ou encoder indisponível</source>
         <translation>RTMP output or encoder unavailable</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsStreamer.cpp" line="178"/>
+        <location filename="../src/obs/ObsStreamer.cpp" line="194"/>
         <source>A transmissão para %1 caiu (código %2).</source>
         <translation>The stream to %1 dropped (code %2).</translation>
     </message>
@@ -10869,6 +10869,59 @@
     </message>
 </context>
 <context>
+    <name>SettingsAboutPage</name>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="19"/>
+        <source>Sobre</source>
+        <translation>About</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="20"/>
+        <source>Versão do Airo e atualizações deste computador.</source>
+        <translation>Airo version and updates on this computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="25"/>
+        <source>Atualizações</source>
+        <translation>Updates</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="37"/>
+        <source>Airo %1 · %2</source>
+        <translation>Airo %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="58"/>
+        <source>Ver a atualização…</source>
+        <translation>View the update…</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="58"/>
+        <source>Procurar atualizações…</source>
+        <translation>Check for updates…</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="63"/>
+        <source>Abrir o site</source>
+        <translation>Open the website</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="74"/>
+        <source>Procurar atualizações sozinho</source>
+        <translation>Check for updates automatically</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="75"/>
+        <source>Uma vez por dia. Só avisa: baixar e instalar é você quem decide, nunca durante uma transmissão ou gravação.</source>
+        <translation>Once a day. It only lets you know: you decide when to download and install, never during a stream or recording.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsAboutPage.qml" line="82"/>
+        <source>A procura só lê um arquivo público do site do Airo e envia a versão e o sistema. Nenhum dado do projeto ou da igreja sai do computador.</source>
+        <translation>The check only reads a public file from the Airo website and sends the version and the system. No project or church data leaves the computer.</translation>
+    </message>
+</context>
+<context>
     <name>SettingsDialog</name>
     <message>
         <location filename="../qml/SettingsDialog.qml" line="100"/>
@@ -10881,12 +10934,12 @@
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="170"/>
+        <location filename="../qml/SettingsDialog.qml" line="171"/>
         <source>Alterações aplicadas na hora. Salve o preset para guardar.</source>
         <translation>Changes apply right away. Save the preset to keep them.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsDialog.qml" line="176"/>
+        <location filename="../qml/SettingsDialog.qml" line="177"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
@@ -10960,22 +11013,27 @@
         <translation>Same as the &quot;Open on launch&quot; option on the presets screen.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="160"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="150"/>
+        <source>Uma vez por dia; nunca baixa nem instala durante uma transmissão</source>
+        <translation>Once a day; never downloads or installs during a stream</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsGeneralPage.qml" line="162"/>
         <source>Primeiros passos</source>
         <translation>Getting started</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="161"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="163"/>
         <source>O tour usa um preset de treino: nada vai ao ar e nenhum preset seu é alterado.</source>
         <translation>The tour uses a practice preset: nothing goes on air and none of your presets are changed.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="168"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="170"/>
         <source>Rever as boas-vindas</source>
         <translation>Show the welcome again</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="172"/>
+        <location filename="../qml/SettingsGeneralPage.qml" line="174"/>
         <source>Fazer o tour do primeiro evento</source>
         <translation>Take the first-event tour</translation>
     </message>
@@ -11025,9 +11083,8 @@
         <translation>Check for updates</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsGeneralPage.qml" line="150"/>
         <source>Nunca instala durante uma transmissão</source>
-        <translation>Never installs during a stream</translation>
+        <translation type="vanished">Never installs during a stream</translation>
     </message>
 </context>
 <context>
@@ -11126,6 +11183,16 @@
         <location filename="../qml/SettingsNav.qml" line="34"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="35"/>
+        <source>Airo</source>
+        <translation>Airo</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsNav.qml" line="36"/>
+        <source>Sobre</source>
+        <translation>About</translation>
     </message>
 </context>
 <context>
@@ -12855,7 +12922,7 @@
         <translation>Saved at %1</translation>
     </message>
     <message>
-        <location filename="../qml/TopBar.qml" line="159"/>
+        <location filename="../qml/TopBar.qml" line="161"/>
         <source>AO VIVO</source>
         <translation>LIVE</translation>
     </message>
@@ -13569,6 +13636,228 @@
         <location filename="../qml/TriggersTab.qml" line="123"/>
         <source>+ Adicionar gatilho</source>
         <translation>+ Add trigger</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialog</name>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="48"/>
+        <source>Atualização pronta</source>
+        <translation>Update ready</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="49"/>
+        <source>Baixando a atualização</source>
+        <translation>Downloading the update</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="50"/>
+        <source>Versão nova do Airo</source>
+        <translation>New version of Airo</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="51"/>
+        <source>Atualizações do Airo</source>
+        <translation>Airo updates</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="52"/>
+        <source>Você tem a versão %1</source>
+        <translation>You have version %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="79"/>
+        <source>Airo %1</source>
+        <translation>Airo %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="107"/>
+        <source>Baixando… a operação continua normal. %1 de %2</source>
+        <translation>Downloading… you can keep operating normally. %1 of %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="118"/>
+        <source>Download da atualização: %1%</source>
+        <translation>Update download: %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialog.qml" line="126"/>
+        <source>Baixada e conferida (assinatura do Airo e SHA-256). Instala ao reiniciar ou quando você fechar o Airo.</source>
+        <translation>Downloaded and verified (Airo signature and SHA-256). It installs when you restart or close Airo.</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialogActions</name>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="18"/>
+        <source>Pular esta versão</source>
+        <translation>Skip this version</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="31"/>
+        <source>Abrir o site</source>
+        <translation>Open the website</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="35"/>
+        <source>Depois</source>
+        <translation>Later</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="36"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="37"/>
+        <source>Instalar ao fechar</source>
+        <translation>Install on quit</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="38"/>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="53"/>
+        <source>Baixar</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="54"/>
+        <source>Baixando…</source>
+        <translation>Downloading…</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="55"/>
+        <source>Reiniciar e instalar</source>
+        <translation>Restart and install</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="56"/>
+        <source>Procurando…</source>
+        <translation>Checking…</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateDialogActions.qml" line="57"/>
+        <source>Procurar de novo</source>
+        <translation>Check again</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateNotes</name>
+    <message>
+        <location filename="../qml/UpdateNotes.qml" line="30"/>
+        <source>• %1</source>
+        <translation>• %1</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateTexts</name>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="12"/>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="28"/>
+        <source>Esta cópia do Airo não se atualiza sozinha. As versões novas ficam no site.</source>
+        <translation>This copy of Airo doesn&apos;t update itself. New versions are on the website.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="30"/>
+        <source>Procurando atualizações…</source>
+        <translation>Checking for updates…</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="32"/>
+        <source>A versão %1 está disponível.</source>
+        <translation>Version %1 is available.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="34"/>
+        <source>Baixando a versão %1: %2%.</source>
+        <translation>Downloading version %1: %2%.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="36"/>
+        <source>A versão %1 instala ao reiniciar ou ao fechar o Airo.</source>
+        <translation>Version %1 installs when you restart or close Airo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="38"/>
+        <source>Você tem a versão mais nova. Última procura: %1.</source>
+        <translation>You have the latest version. Last check: %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="40"/>
+        <source>Ainda não procurou atualizações.</source>
+        <translation>Hasn&apos;t checked for updates yet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="46"/>
+        <source>Sem conexão com o site do Airo. Confira a internet e tente de novo.</source>
+        <translation>Can&apos;t reach the Airo website. Check the internet connection and try again.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="48"/>
+        <source>A atualização encontrada não tem a assinatura do Airo e foi ignorada.</source>
+        <translation>The update found doesn&apos;t have the Airo signature and was ignored.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="50"/>
+        <source>O aviso de versão nova veio com erro e foi ignorado. Tente de novo mais tarde.</source>
+        <translation>The new version notice was invalid and was ignored. Try again later.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="52"/>
+        <source>O arquivo baixado não confere com o publicado e foi apagado. Tente de novo.</source>
+        <translation>The downloaded file doesn&apos;t match the published one and was deleted. Try again.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="62"/>
+        <source>O Airo está abrindo direto do DMG ou de uma pasta protegida. Arraste-o para Aplicativos para ele poder se atualizar.</source>
+        <translation>Airo is running straight from the DMG or from a protected folder. Drag it to Applications so it can update itself.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="63"/>
+        <source>A pasta do Airo é só de leitura. Baixe a versão nova pelo site.</source>
+        <translation>Airo&apos;s folder is read-only. Download the new version from the website.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="65"/>
+        <source>Sem permissão para trocar o Airo nesta pasta. Baixe a versão nova pelo site.</source>
+        <translation>No permission to replace Airo in this folder. Download the new version from the website.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="67"/>
+        <source>Esta cópia do Airo não veio do pacote do site e não se atualiza sozinha.</source>
+        <translation>This copy of Airo didn&apos;t come from the website package and doesn&apos;t update itself.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="74"/>
+        <source>O download parou porque algo foi ao ar. Continue quando tudo sair do ar.</source>
+        <translation>The download stopped because something went live. Resume once everything is off the air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="75"/>
+        <source>Algo está no ar: baixar e instalar ficam para quando tudo sair do ar.</source>
+        <translation>Something is live: downloading and installing wait until everything is off the air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="82"/>
+        <source>Baixando %1%</source>
+        <translation>Downloading %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="84"/>
+        <source>Reiniciar para atualizar</source>
+        <translation>Restart to update</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdateTexts.qml" line="86"/>
+        <source>Airo %1 disponível</source>
+        <translation>Airo %1 available</translation>
     </message>
 </context>
 <context>
@@ -16840,7 +17129,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="154"/>
+        <location filename="../src/main.cpp" line="153"/>
         <source>O Airo abriu no modo simulado, sem câmeras nem transmissão. %1</source>
         <translation>Airo opened in simulated mode, without cameras or streaming. %1</translation>
     </message>
