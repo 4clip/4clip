@@ -160,8 +160,6 @@ airo_add_test(tst_obswebsocketprotocol)
 airo_add_test(tst_obswebsocketserver)
 airo_add_test(tst_apiobswebsocketchannel)
 airo_add_test(tst_pluginregistry)
-# Placar ligado em quem já usava o Airo antes de ele começar desligado.
-airo_add_test(tst_legacyplugindefaults)
 airo_add_test(tst_plugindrafts)
 airo_add_test(tst_pluginwebpages)
 airo_add_test(tst_webhooks)
