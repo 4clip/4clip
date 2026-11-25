@@ -44,10 +44,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Dependências do apt (libobs, Qt xcb, Avahi, xvfb e Mesa)
+      - name: Dependências do apt (libobs, Qt xcb, Avahi, libsecret, xvfb e Mesa)
         run: |
           tools/fetch-libobs-linux.sh --apt-only
-          sudo apt-get install -y -qq --no-install-recommends ccache libavahi-client-dev \
+          sudo apt-get install -y -qq --no-install-recommends ccache libavahi-client-dev libsecret-1-dev \
             libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
             libxcb-render-util0 libxcb-shape0 libxcb-xkb1 libgl1-mesa-dri libegl-mesa0 xvfb xauth
 
