@@ -158,7 +158,7 @@ bool Webhook::isReservedHeader(const QString &name)
     static const QStringList reserved {QStringLiteral("content-type"), QStringLiteral("content-length"),
         QStringLiteral("host"), QStringLiteral("user-agent")};
     const QString lower = name.trimmed().toLower();
-    return reserved.contains(lower) || lower.startsWith(QLatin1String("x-fourclip-"));
+    return reserved.contains(lower) || lower.startsWith(QLatin1String("x-4clip-"));
 }
 
 QVariantMap Webhook::toMap() const

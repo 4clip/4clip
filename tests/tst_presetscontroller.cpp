@@ -391,7 +391,7 @@ private slots:
         const QString file = path(QStringLiteral("antigo"));
         QFile writer(file);
         QVERIFY(writer.open(QIODevice::WriteOnly));
-        writer.write(R"({"fourclip": 1, "name": "Antigo",
+        writer.write(R"({"4clip": 1, "name": "Antigo",
             "streaming": {"destinations": [{"id": "d1", "service": "youtube"}]}})");
         writer.close();
         QVERIFY(presets->saveAs(path(QStringLiteral("vazio")), QStringLiteral("Vazio"), {}, {}));

@@ -155,7 +155,7 @@ private slots:
     void oldPresetKeepsMasterAndMarkedBuses()
     {
         const QJsonObject old{
-            {QStringLiteral("fourclip"), 1},
+            {QStringLiteral("4clip"), 1},
             {QStringLiteral("name"), QStringLiteral("Antigo")},
             {QStringLiteral("audio"),
              QJsonArray{QJsonObject{{QStringLiteral("name"), QStringLiteral("Mic")}, {QStringLiteral("busA"), false}},

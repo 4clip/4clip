@@ -132,9 +132,9 @@ private slots:
     {
         Project back;
         QString error;
-        QVERIFY(ProjectSerializer::fromJson(R"({"fourclip": 1})", &back, &error));
+        QVERIFY(ProjectSerializer::fromJson(R"({"4clip": 1})", &back, &error));
         QVERIFY(back.layout.topFraction < 0);
-        QVERIFY(ProjectSerializer::fromJson(R"({"fourclip": 1, "layout": {"topFraction": 7}})", &back, &error));
+        QVERIFY(ProjectSerializer::fromJson(R"({"4clip": 1, "layout": {"topFraction": 7}})", &back, &error));
         QCOMPARE(back.layout.topFraction, WorkspaceLayout::MaxTopFraction);
     }
 };
