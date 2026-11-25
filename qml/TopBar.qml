@@ -10,6 +10,7 @@ Rectangle {
     signal presetsRequested
     signal savePresetRequested
     signal aboutRequested
+    signal updatesRequested
 
     implicitHeight: 48
     radius: Theme.radiusCard
@@ -149,6 +150,8 @@ Rectangle {
         }
 
         Item { Layout.fillWidth: true }
+
+        UpdateChip { onClicked: root.updatesRequested() }
 
         Stat { label: "FPS"; value: App.stats.fps.toFixed(2) }
         Stat { label: "Render"; value: App.stats.renderMs.toFixed(1) + " ms" }

@@ -34,6 +34,7 @@ ApplicationWindow {
             onPresetsRequested: presetsHome.open()
             onSavePresetRequested: saveDialog.openForCurrent()
             onAboutRequested: aboutDialog.open()
+            onUpdatesRequested: updateDialog.open()
         }
 
         ErrorBanner {
@@ -214,6 +215,18 @@ ApplicationWindow {
     SettingsDialog {
         id: settings
         onPresetsRequested: presetsHome.open()
+        onUpdatesRequested: updateDialog.open()
+    }
+
+    // Atualização do Airo: "Reiniciar e instalar" fecha pelo caminho normal (com a confirmação de
+    // fechar com algo no ar) e o App.updates instala ao sair.
+    UpdateDialog { id: updateDialog }
+    Connections {
+        target: App.updates
+        function onQuitRequested() {
+            updateDialog.close()
+            window.close()
+        }
     }
 
     // Boas-vindas e tour do primeiro evento: véu e cartão por cima da tela.
@@ -228,7 +241,7 @@ ApplicationWindow {
     // Desenvolvimento: abrir um diálogo direto, para capturas e conferência com o mockup.
     //   --open=add-input[:Tipo]   --open=settings[:pagina]   --open=properties:<id do input>[:aba]
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
-    //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Airo)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
+    //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o Airo)   --open=updates (diálogo da atualização)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
     //   --open=playlist (painel da Playlist do rodapé; aberto pelo próprio FooterPlaylist)
     //   --open=transicoes:<1-4> (Configurações › Transições com esse botão em edição)
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
@@ -314,6 +327,8 @@ ApplicationWindow {
                 shortcutsSheet.open()
             else if (argument === "--open=about")
                 aboutDialog.open()
+            else if (argument === "--open=updates")
+                updateDialog.open()
             else if (argument.startsWith("--open=properties:"))
                 properties.openFor(parseInt(argument.split(":")[1]), argument.split(":")[2])
         }
