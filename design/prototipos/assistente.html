@@ -99,6 +99,7 @@ button:disabled{cursor:default}
       <span style="flex:1"></span>
       <label style="display:flex;align-items:center;gap:6px;color:#9BA1AC;font-size:12px"><span style="position:absolute;left:-9999px">Onde o assistente aparece</span>
         <select id="modeSel" style="height:30px;border-radius:7px;background:#1E2128;border:1px solid #333844;font-size:12px;padding:0 6px">
+          <option value="chat">Chat flutuante</option>
           <option value="flutuante">Sobre a grade</option>
           <option value="lateral">Lateral</option>
           <option value="auto">Automático</option>
@@ -150,6 +151,11 @@ button:disabled{cursor:default}
       </form>
     </div>
   </div>
+  <button id="bubble" aria-label="Assistente" title="Assistente" style="display:none;position:absolute;right:76px;bottom:20px;width:56px;height:56px;border-radius:28px;background:#3B6FE0;border:none;color:#fff;z-index:25;box-shadow:0 10px 30px rgba(0,0,0,.55);align-items:center;justify-content:center">
+    <svg id="bubbleIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+    <span id="bubbleClose" style="display:none;font-size:20px;line-height:1">✕</span>
+    <span id="bubbleBadge" style="display:none;position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:#F04438;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;border:2px solid #0B0C0F">1</span>
+  </button>
   <div id="toast" class="toast" style="opacity:0"></div>
 </div>
 </div>
@@ -168,7 +174,7 @@ const S = {
   ],
   program:1, preview:4, overlay:null, hymn:null, rec:false, live:false, busy:false,
 };
-const V = { w:1280, h:780, mode:'flutuante', open:true, collapsed:false, expanded:false, cmd:false, cmdStart:0, winX:null, winY:70 };
+const V = { w:1280, h:780, mode:'chat', open:true, collapsed:false, expanded:false, dx:0, dy:0, cmd:false, cmdStart:0, winX:null, winY:70 };
 const $ = id => document.getElementById(id);
 const $$ = sel => [...document.querySelectorAll(sel)];
 const byId = id => S.inputs.find(i => i.id === id);
@@ -190,7 +196,7 @@ function h(tag, attrs, ...kids){
 /* sobre a grade: ocupa só a faixa dos inputs; ampliado, sobe até logo abaixo do cabeçalho */
 const panelTop = () => V.expanded ? $('gridArea').previousElementSibling.offsetTop : $('gridArea').offsetTop;
 const effMode = () => V.mode === 'auto' ? (V.w >= 1600 ? 'lateral' : 'flutuante') : V.mode;
-const modeName = {lateral:'lateral', flutuante:'sobre a grade', janela:'janela separada'};
+const modeName = {chat:'chat flutuante', lateral:'lateral', flutuante:'sobre a grade', janela:'janela separada'};
 function fit(){
   const st = $('stage'), vp = $('viewport');
   st.style.width = V.w + 'px'; st.style.height = V.h + 'px';
@@ -219,7 +225,18 @@ function layout(){
   $('privacy').style.display = showChat && msgs.length <= 1 ? '' : 'none';
   $('collapseBtn').textContent = V.collapsed ? '▴' : '▾';
   $('collapseBtn').setAttribute('aria-label', V.collapsed ? 'Expandir' : 'Recolher');
+  const bub = $('bubble');
+  bub.style.display = m === 'chat' ? 'flex' : 'none';
+  $('bubbleIcon').style.display = V.open ? 'none' : '';
+  $('bubbleClose').style.display = V.open ? '' : 'none';
+  bub.setAttribute('aria-label', V.open ? 'Minimizar assistente' : 'Abrir assistente');
+  $('bubbleBadge').style.display = !V.open && pending() ? 'flex' : 'none';
+  if (m === 'chat') $('panelHead').style.cursor = 'move';
   if (!V.open){ a.style.display = 'none'; }
+  else if (m === 'chat'){
+    a.classList.add('float');
+    Object.assign(a.style, {position:'absolute', right:'76px', bottom:'88px', width:'390px', height:Math.min(580, V.h - 150)+'px', zIndex:24, transform:`translate(${V.dx}px,${V.dy}px)`});
+  }
   else if (m === 'lateral'){
     a.style.width = '400px'; a.style.flex = '0 0 400px';
   } else if (m === 'flutuante'){
@@ -245,7 +262,24 @@ $('modeSel').onchange = e => { V.mode = e.target.value; V.collapsed = false; lay
 $('collapseBtn').onclick = () => { V.collapsed = !V.collapsed; V.expanded = false; layout(); };
 $('expandBtn').onclick = () => { V.expanded = !V.expanded; layout(); };
 $('closeBtn').onclick = () => { V.open = false; layout(); };
+$('modeSel').addEventListener('change', () => { V.dx = 0; V.dy = 0; });
 $('railAssist').onclick = () => { V.open = !V.open; V.collapsed = false; layout(); };
+
+$('bubble').onclick = () => { V.open = !V.open; layout(); };
+
+/* arrastar o chat flutuante pelo cabeçalho */
+let cdrag = null;
+$('panelHead').addEventListener('pointerdown', e => {
+  if (effMode() !== 'chat' || e.target.closest('button,select,label')) return;
+  const sc = $('stage').getBoundingClientRect().width / V.w;
+  cdrag = {x:e.clientX, y:e.clientY, dx:V.dx, dy:V.dy, sc}; $('panelHead').setPointerCapture(e.pointerId);
+});
+$('panelHead').addEventListener('pointermove', e => {
+  if (!cdrag) return;
+  V.dx = cdrag.dx + (e.clientX - cdrag.x) / cdrag.sc; V.dy = cdrag.dy + (e.clientY - cdrag.y) / cdrag.sc;
+  $('assistant').style.transform = `translate(${V.dx}px,${V.dy}px)`;
+});
+$('panelHead').addEventListener('pointerup', () => cdrag = null);
 
 /* arrastar a "janela separada" */
 let drag = null;
@@ -379,12 +413,13 @@ function renderChat(){
   cc.replaceChildren(...recent.map(renderMsg));
   cc.style.display = recent.length ? 'flex' : 'none';
   cc.scrollTop = cc.scrollHeight;
+  $('bubbleBadge').style.display = !V.open && pending() ? 'flex' : 'none';
   renderSugs();
 }
 
 /* ---------- cenários ---------- */
 async function sPreset(text){
-  if (V.cmd){ setCmd(false); V.open = true; toast('Conversa longa: abri no painel do assistente'); }
+  if (V.cmd){ setCmd(false); V.open = true; layout(); toast('Conversa longa: abri no painel do assistente'); }
   const grow = effMode() === 'flutuante' && !V.expanded;
   if (grow){ V.open = true; V.collapsed = false; V.expanded = true; layout(); }
   try { await buildPreset(text); }
