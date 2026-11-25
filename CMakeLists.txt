@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(Airo
-    VERSION 0.1.1
+    VERSION 0.1.2
     DESCRIPTION "Switcher de vídeo ao vivo para igrejas"
     LANGUAGES CXX)
 
