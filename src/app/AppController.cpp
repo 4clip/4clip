@@ -180,6 +180,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     createInputSources(engine);
     createPlugins(engine);
     createApi();
+    createAssistant();
     createCloudUpload(engine);
     createWebhooks(engine);
     createOnboarding();

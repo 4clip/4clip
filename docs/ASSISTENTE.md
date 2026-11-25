@@ -1,8 +1,9 @@
 # Assistente de IA (proposta)
 
-Status: **em desenvolvimento.** Feito, com testes: cadastro de ações, controlador, cliente da API
-da Claude e a chave própria no cofre (etapas 1 e 2 e parte da 4). Falta: ligar no app com a tela
-da chave e o painel, montagem do preset, serviço do Airo e voz. Este documento registra o que foi decidido com o dono do projeto e como a funcionalidade é
+Status: **beta, desligado por padrão** (Configurações › Assistente). Feito, com testes: cadastro
+de ações, controlador, cliente da API da Claude, chave própria no cofre e o chat na tela (botão ✦
+na lateral, janela flutuante, cartões de confirmação e de escolha). Falta: barra de comando
+(⌘K), montagem do preset pela conversa, serviço do Airo, voz e o conjunto de frases de avaliação. Este documento registra o que foi decidido com o dono do projeto e como a funcionalidade é
 construída.
 
 Protótipo clicável: [design/prototipos/assistente.html](../design/prototipos/assistente.html)
@@ -142,14 +143,15 @@ Referência visual: o protótipo e o mockup.
 - **Chat flutuante** no canto inferior direito, por cima de tudo, inclusive dos monitores. A
   grade e os monitores não mudam de tamanho. Dá para **arrastar pelo cabeçalho** para descobrir
   o que estiver por baixo.
-- **Barra de comando** (⌘K / Ctrl+K, ou o botão "Comando" no topo): uma linha no rodapé para
-  pedidos rápidos. O cartão aparece logo acima e a barra some depois de responder. Se o pedido
+- **Barra de comando** (⌘K / Ctrl+K, ou o botão "Comando" no topo; ainda não feita): uma linha
+  no rodapé para pedidos rápidos. O cartão aparece logo acima e a barra some depois de responder. Se o pedido
   for longo (montar o preset), a conversa passa para o chat.
-- Composição: campo de texto, botão de microfone (segurar para falar), Enviar, e sugestões de
-  pedidos acima do campo.
-- No QML: um item por cima da janela principal (como um `Popup`), igual nos três sistemas.
-  Depois, se fizer falta, uma janela própria sem moldura, sempre na frente, que pode ir para um
-  segundo monitor.
+- Composição: campo de texto, botão de microfone (desligado até a etapa da voz) e Enviar.
+  Sugestões de pedidos acima do campo ficam para depois.
+- O chat é uma janela própria sem moldura, sempre acima da principal. Um item QML por cima da
+  janela não serviria: os monitores de vídeo são janelas nativas e ficariam por cima dele.
+  Como bônus, a janela pode ir para um segundo monitor.
+- Sem chave, o chat mostra onde colocar (botão "Configurar" leva a Configurações › Assistente).
 - Tudo em `qsTr()`, cores do `Theme`, botões `TButton`, alvos ≥ 36 px, `Accessible.name` no ✦,
   no microfone e no fechar.
 

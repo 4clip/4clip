@@ -1932,6 +1932,16 @@ são as funções da API, e o que vai ao ar espera o operador.
   sobrecarga). `ClaudeAiClient` manda com tempo limite (45 s) e um pedido por vez.
   Testes com `tests/FakeClaudeServer.h`.
 - `AssistantKey`: a chave de API da Anthropic no cofre do sistema (`SecretStore`).
+- `AssistantSettingsController` (`App.assistantSettings`): Configurações › Assistente. Ligado
+  (beta, desligado por padrão, `assistant/enabled` no QSettings) e a chave (só mascarada no QML).
+- `AppControllerAssistant.cpp` monta tudo depois da API: o assistente executa por
+  `ApiController::functions()` e lê o `ApiState`; o `ClaudeAiClient` lê a chave a cada pedido.
+- QML: `AssistantRail` (trilho à direita com o botão ✦ e o selo de cartão pendente),
+  `AssistantWindow` (o chat), `AssistantMessageView` (cada mensagem e cartão pelo `kind`) e
+  `AssistantSettingsPage`. O chat é uma **janela própria** sem moldura, sempre acima da
+  principal: os monitores são `VideoSurface` (janelas nativas) e cobririam um painel QML; uma
+  `ModalTracker` resolveria trocando o vídeo ao vivo por miniatura, o que não serve no ar.
+  `--open=assistant` abre o chat (capturas).
 - `AssistantCalls`: as ferramentas de uma resposta. Roda direto o que lê, prepara ou navega; para
   no primeiro cartão (confirmação de ação que vai ao ar ou para, escolha do `ask_choice`).
   Sem permissão ou com input que não existe, falha sem mostrar cartão.
@@ -1940,7 +1950,6 @@ são as funções da API, e o que vai ao ar espera o operador.
   último ponto estável. O estado vai junto em cada pedido, sem endereço, portas e URLs
   (`AssistantPrompt::context`).
 - `AssistantMessagesModel`: as mensagens e os cartões para o QML (papel `kind`).
-- Ainda não ligado no `AppController` nem no QML: a tela de chave e o painel vêm com a etapa da interface.
 
 ## Webhooks
 

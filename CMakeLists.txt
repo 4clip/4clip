@@ -230,6 +230,11 @@ qt_add_qml_module(airoui
         qml/WelcomeSlideText.qml
         qml/WelcomeSlideTexts.qml
         qml/ApiSettingsPage.qml
+        qml/AssistantIcon.qml
+        qml/AssistantMessageView.qml
+        qml/AssistantRail.qml
+        qml/AssistantSettingsPage.qml
+        qml/AssistantWindow.qml
         qml/ApiCard.qml
         qml/ApiAddressField.qml
         qml/ApiWebSocketCard.qml
@@ -905,6 +910,8 @@ qt_add_qml_module(airoui
         src/controllers/AppPreferencesController.cpp
         src/controllers/AssistantController.cpp
         src/controllers/AssistantController.h
+        src/controllers/AssistantSettingsController.cpp
+        src/controllers/AssistantSettingsController.h
         src/controllers/AppPreferencesController.h
         src/controllers/ThemePreference.cpp
         src/controllers/ThemePreference.h
@@ -960,6 +967,7 @@ qt_add_qml_module(airoui
         src/app/AppController.cpp
         src/app/AppControllerPlugins.cpp
         src/app/AppControllerApi.cpp
+        src/app/AppControllerAssistant.cpp
         src/app/AppControllerAudio.cpp
         src/app/AppControllerOnboarding.cpp
         src/app/AppController.h

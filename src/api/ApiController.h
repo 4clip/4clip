@@ -134,6 +134,8 @@ public:
     const ApiSettings &settings() const { return m_config; }
     // Estado e eventos do switcher (os webhooks também os usam: uma detecção de mudança só).
     ApiState *state() const { return m_state; }
+    // As funções por nome, sem token: o assistente de IA chama por aqui, com as permissões dele.
+    ApiFunctions *functions() { return &m_functions; }
 
     // O token inteiro, para mostrar ou copiar. Só lê: vazio enquanto nenhum servidor ligou
     // (ou "Gerar novo" não foi usado).

@@ -55,7 +55,7 @@ public:
         KindRole,    // "user", "assistant", "action", "confirm", "choice", "notice"
         TextRole,
         DetailRole,
-        StateRole,   // "", "pending", "done", "cancelled", "failed"
+        StateRole,   // "status" no QML ("state" é do Item): "", "pending", "done", "cancelled", "failed"
         DangerRole,
         OptionsRole,
         ChosenRole,

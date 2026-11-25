@@ -84,6 +84,8 @@ class SwitcherController;
 class StingerPreload;
 class TourController;
 class TrainingMode;
+class AssistantController;
+class AssistantSettingsController;
 class TransitionsController;
 class TriggerController;
 class VideoSettingsController;
@@ -130,6 +132,8 @@ class AppController : public QObject
 
     // Tipos das propriedades abaixo são só declarados aqui; o moc precisa deles completos.
     Q_MOC_INCLUDE("ApiController.h")
+    Q_MOC_INCLUDE("AssistantController.h")
+    Q_MOC_INCLUDE("AssistantSettingsController.h")
     Q_MOC_INCLUDE("AppPreferencesController.h")
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("AudioRouting.h")
@@ -254,6 +258,8 @@ class AppController : public QObject
     Q_PROPERTY(airo::OnboardingController *onboarding READ onboarding CONSTANT)
     Q_PROPERTY(airo::TourController *tour READ tour CONSTANT)
     Q_PROPERTY(airo::TrainingMode *training READ training CONSTANT)
+    Q_PROPERTY(airo::AssistantController *assistant READ assistant CONSTANT)
+    Q_PROPERTY(airo::AssistantSettingsController *assistantSettings READ assistantSettings CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -350,6 +356,8 @@ public:
     OnboardingController *onboarding() const { return m_onboarding; }
     TourController *tour() const { return m_tour; }
     TrainingMode *training() const { return m_training; }
+    AssistantController *assistant() const { return m_assistant; }
+    AssistantSettingsController *assistantSettings() const { return m_assistantSettings; }
 
     QString lastError() const { return m_lastError; }
     void showError(const QString &message);
@@ -381,6 +389,7 @@ private:
     void createInstalledPlugins();
     void createWebhooks(Engine *engine);
     void createApi();
+    void createAssistant();
     void createCloudUpload(Engine *engine);
     void createPreferences();
     void createPerformanceTest(Engine *engine);
@@ -457,6 +466,8 @@ private:
     DisplayHost *m_displays = nullptr;
     ThumbnailHost *m_thumbnails = nullptr;
     ApiController *m_api = nullptr;
+    AssistantSettingsController *m_assistantSettings = nullptr;
+    AssistantController *m_assistant = nullptr;
     std::unique_ptr<WebhookScheduler> m_webhookScheduler;
     WebhookEventSource *m_webhookEvents = nullptr;
     WebhookController *m_webhooks = nullptr;

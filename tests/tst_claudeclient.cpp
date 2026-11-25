@@ -1,4 +1,5 @@
 #include "AssistantKey.h"
+#include "AssistantSettingsController.h"
 #include "ClaudeAiClient.h"
 #include "ClaudeMessages.h"
 #include "FakeClaudeServer.h"
@@ -7,6 +8,9 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QNetworkAccessManager>
+#include <QSettings>
+#include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTest>
 
 #include <optional>
@@ -215,6 +219,30 @@ private slots:
         QCOMPARE(key.masked(), QStringLiteral("sk-ant-…wxyz"));
         QVERIFY(key.save(QStringLiteral("   ")));
         QVERIFY(!key.present());
+    }
+
+    void settingsRememberEnabledAndNeverShowTheWholeKey()
+    {
+        QTemporaryDir dir;
+        QSettings settings(dir.filePath(QStringLiteral("airo.ini")), QSettings::IniFormat);
+        MemorySecretStore secrets;
+        {
+            AssistantSettingsController assistant(&settings, &secrets);
+            QVERIFY(!assistant.enabled()); // beta: desligado por padrão
+            QSignalSpy keyChanged(&assistant, &AssistantSettingsController::keyChanged);
+            assistant.setEnabled(true);
+            QVERIFY(assistant.saveKey(QStringLiteral("sk-ant-api03-segredo1234")));
+            QCOMPARE(keyChanged.size(), 1);
+            QVERIFY(assistant.hasKey());
+            QCOMPARE(assistant.maskedKey(), QStringLiteral("sk-ant-…1234"));
+            QCOMPARE(assistant.key(), QStringLiteral("sk-ant-api03-segredo1234"));
+        }
+        AssistantSettingsController reopened(&settings, &secrets);
+        QVERIFY(reopened.enabled());
+        QVERIFY(reopened.hasKey());
+        reopened.clearKey();
+        QVERIFY(!reopened.hasKey());
+        QVERIFY(secrets.read(AssistantKey::SecretName).isEmpty());
     }
 };
 

@@ -36,7 +36,7 @@ QHash<int, QByteArray> AssistantMessagesModel::roleNames() const
 {
     return {
         {MessageIdRole, "messageId"}, {KindRole, "kind"},     {TextRole, "text"},       {DetailRole, "detail"},
-        {StateRole, "state"},         {DangerRole, "danger"}, {OptionsRole, "options"}, {ChosenRole, "chosen"},
+        {StateRole, "status"},         {DangerRole, "danger"}, {OptionsRole, "options"}, {ChosenRole, "chosen"},
     };
 }
 
