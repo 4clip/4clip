@@ -68,7 +68,8 @@
         "CFBundleLocalizations": [
           "pt-BR",
           "en"
-        ]
+        ],
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
