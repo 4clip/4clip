@@ -1,6 +1,6 @@
 #include "ObsVideoColor.h"
 
-namespace airo {
+namespace fourclip {
 namespace ObsVideoColor {
 
 video_colorspace colorspace(VideoColor::Space space)
@@ -22,4 +22,4 @@ video_range_type range(VideoColor::Range range)
 }
 
 } // namespace ObsVideoColor
-} // namespace airo
+} // namespace fourclip

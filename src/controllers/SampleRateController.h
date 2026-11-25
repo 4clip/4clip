@@ -6,11 +6,11 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 // Taxa de amostragem do áudio (Configurações › Áudio): preferência deste computador, não do
 // preset. A libobs só troca a taxa com obs_reset_audio, que exige nada no ar e nenhuma fonte de
-// áudio viva; por segurança ela vale só ao iniciar o Airo. Escolher outra fica guardado e a tela
+// áudio viva; por segurança ela vale só ao iniciar o 4clip. Escolher outra fica guardado e a tela
 // avisa que vale ao reabrir.
 class SampleRateController : public QObject
 {
@@ -35,7 +35,7 @@ public:
     int running() const { return m_running; }
     bool restartNeeded() const { return m_chosen != m_running; }
 
-    // Taxa que o Airo não oferece é ignorada.
+    // Taxa que o 4clip não oferece é ignorada.
     Q_INVOKABLE void choose(int hz);
 
 signals:
@@ -47,4 +47,4 @@ private:
     int m_chosen;
 };
 
-} // namespace airo
+} // namespace fourclip

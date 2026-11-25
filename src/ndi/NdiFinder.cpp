@@ -1,6 +1,6 @@
 #include "NdiFinder.h"
 
-namespace airo {
+namespace fourclip {
 
 std::unique_ptr<NdiFinder> NdiFinder::create(const ndi::NdiApi &api)
 {
@@ -42,4 +42,4 @@ NdiSourceList NdiFinder::sources() const
     return list;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 FrameFiles::FrameFiles(QString directory, int compression)
     : m_directory(std::move(directory))
@@ -43,4 +43,4 @@ void FrameFiles::forget(int inputId)
         QFile::remove(previous);
 }
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

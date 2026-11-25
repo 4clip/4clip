@@ -6,7 +6,7 @@
 #include <QJsonParseError>
 #include <QRegularExpression>
 
-namespace airo::store::json {
+namespace fourclip::store::json {
 
 namespace {
 
@@ -97,4 +97,4 @@ std::optional<StoreRelease> release(const QJsonValue &value)
     return r;
 }
 
-} // namespace airo::store::json
+} // namespace fourclip::store::json

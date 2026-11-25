@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 namespace {
 
@@ -94,4 +94,4 @@ qreal WrappedText::alignedX(qreal naturalWidth, Appearance::Align align) const
     return (m_width - naturalWidth) / 2;
 }
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

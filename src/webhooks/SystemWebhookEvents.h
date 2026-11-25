@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class Engine;
 class InputModel;
@@ -29,7 +29,7 @@ public:
         PerformanceStats *stats = nullptr;
         InputModel *inputs = nullptr;
         std::function<QString()> projectName;
-        QString airoVersion;
+        QString fourclipVersion;
         // Verdadeiro enquanto o teste de desempenho roda: a carga é de propósito e não gera
         // performance.warning (vazio = nunca).
         std::function<bool()> benchmarking;
@@ -37,7 +37,7 @@ public:
 
     explicit SystemWebhookEvents(Parts parts, QObject *parent = nullptr);
 
-    // "app.started": chamado uma vez, quando o Airo terminou de abrir.
+    // "app.started": chamado uma vez, quando o 4clip terminou de abrir.
     void announceStartup();
 
 signals:
@@ -53,10 +53,10 @@ private:
     PerformanceStats *m_stats = nullptr;
     InputModel *m_inputs = nullptr;
     std::function<QString()> m_projectName;
-    QString m_airoVersion;
+    QString m_fourclipVersion;
     std::function<bool()> m_benchmarking;
     PerformanceAlarm m_alarm;
     qint64 m_laggedFrames = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

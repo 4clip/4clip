@@ -21,13 +21,13 @@
 #include <memory>
 #include <vector>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
 constexpr InputId TitleInput = 1;
 constexpr InputId NdiInput = 2;
-constexpr int ProgramSlot = 3; // "Airo 4": longe das saídas que um Airo aberto usaria primeiro
+constexpr int ProgramSlot = 3; // "4clip 4": longe das saídas que um 4clip aberto usaria primeiro
 constexpr int StateTimeoutMs = 4000;
 constexpr int DiscoveryTimeoutMs = 20000;
 constexpr int ReceiveTimeoutMs = 20000;
@@ -45,7 +45,7 @@ constexpr int PatternSampleRate = 48000;
 constexpr int PatternSamples = PatternSampleRate / PatternFps;
 constexpr double ToneHz = 1000.0;
 constexpr double ToneLevel = 0.5;
-const QString PatternName = QStringLiteral("Airo Teste NDI");
+const QString PatternName = QStringLiteral("4clip Teste NDI");
 
 Input titleInput()
 {
@@ -177,7 +177,7 @@ private:
 
 // Teste de verdade, manual: o ObsEngine com a libobs e o runtime do NDI instalado neste computador
 // (NDI Tools), e um receptor/sender do próprio teste com a mesma libndi. O tráfego fica nesta
-// máquina. Só roda com AIRO_NDI_REAL=1 (fora disso pula): depende do NDI Tools e da permissão de
+// máquina. Só roda com FOURCLIP_NDI_REAL=1 (fora disso pula): depende do NDI Tools e da permissão de
 // rede local do macOS, que não existem nas máquinas de build.
 class TestObsNdiReal : public QObject
 {
@@ -230,8 +230,8 @@ private:
 private slots:
     void initTestCase()
     {
-        if (qEnvironmentVariable("AIRO_NDI_REAL") != QLatin1String("1"))
-            QSKIP("Teste manual: rode com AIRO_NDI_REAL=1 num computador com o NDI Tools.");
+        if (qEnvironmentVariable("FOURCLIP_NDI_REAL") != QLatin1String("1"))
+            QSKIP("Teste manual: rode com FOURCLIP_NDI_REAL=1 num computador com o NDI Tools.");
         QStandardPaths::setTestModeEnabled(true);
         QString error;
         engine = ObsEngine::create(&error, ObsEngine::Options{});
@@ -269,14 +269,14 @@ private slots:
         EngineOutputRequest request;
         request.kind = EngineOutputKind::Ndi;
         request.source = {DisplayTarget::Kind::Program, NoInput};
-        request.name = QStringLiteral("Airo %1").arg(ProgramSlot + 1);
+        request.name = QStringLiteral("4clip %1").arg(ProgramSlot + 1);
         QSignalSpy state(engine.get(), &Engine::engineOutputStateChanged);
         engine->startEngineOutput(ProgramSlot, request);
         QVERIFY(state.wait(StateTimeoutMs));
         QVERIFY(state.last().at(1).toBool());
 
         const QString source = waitForSource(request.name);
-        QVERIFY2(!source.isEmpty(), "a saída do Airo não apareceu na rede (permissão de rede local?)");
+        QVERIFY2(!source.isEmpty(), "a saída do 4clip não apareceu na rede (permissão de rede local?)");
         qInfo("Fonte achada: %s", qPrintable(source));
         const Received received = receive(source);
         qInfo("Recebido: %d quadros %dx%d fourcc %08x, Y máximo %d; %d blocos de áudio %d Hz %d canais",
@@ -295,7 +295,7 @@ private slots:
         QVERIFY(state.wait(StateTimeoutMs));
     }
 
-    // O caminho inverso: um sender de teste na rede entra num input NDI do Airo, com sinal no ar,
+    // O caminho inverso: um sender de teste na rede entra num input NDI do 4clip, com sinal no ar,
     // quadro que não é preto e o som da fonte.
     void inputReceivesATestSender()
     {

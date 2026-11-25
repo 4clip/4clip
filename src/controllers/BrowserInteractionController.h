@@ -12,7 +12,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class DraftPreviewController;
 class InputModel;
@@ -87,4 +87,4 @@ private:
     bool m_draftInteractive = false;
 };
 
-} // namespace airo
+} // namespace fourclip

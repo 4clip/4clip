@@ -6,7 +6,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Um access token do provedor, ou o motivo de não ter um agora.
 struct AccessToken
@@ -35,4 +35,4 @@ public:
     virtual void invalidateAccessToken() = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

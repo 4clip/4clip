@@ -2,7 +2,7 @@
 
 #include "InputModel.h"
 
-namespace airo {
+namespace fourclip {
 
 SmartTabModel::SmartTabModel(InputModel *inputs, QObject *parent)
     : QAbstractListModel(parent)
@@ -108,4 +108,4 @@ void SmartTabModel::insertMissing(const QList<SmartTabs::Category> &wanted)
     }
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // Bytes de uma mensagem MIDI 1.0 de canal, como chegam do aparelho (status, dado 1, dado 2).
 struct MidiEvent
@@ -38,4 +38,4 @@ struct MidiMessage
     static QString noteName(int number);
 };
 
-} // namespace airo
+} // namespace fourclip

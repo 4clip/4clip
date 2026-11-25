@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 InputSelection::InputSelection(QObject *parent)
     : QObject(parent)
@@ -145,4 +145,4 @@ void InputSelection::keepVisibleOnly()
     setIds(kept);
 }
 
-} // namespace airo
+} // namespace fourclip

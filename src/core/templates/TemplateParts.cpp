@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 namespace TemplateParts {
 
 namespace {
@@ -112,4 +112,4 @@ void sendProgramTo(OutputSettings &outputs, OutputDestination::Kind destination)
 }
 
 } // namespace TemplateParts
-} // namespace airo
+} // namespace fourclip

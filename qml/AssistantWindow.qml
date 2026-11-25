@@ -5,7 +5,7 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import QtQuick.Window
 
-import AiroUi
+import FourclipUi
 
 // O chat do assistente (design/mockup/Assistant.dc.html, docs/ASSISTENTE.md › Interface).
 // Janela própria, sem moldura e sempre acima da principal: os monitores de vídeo são janelas
@@ -148,7 +148,7 @@ Window {
             header: Text {
                 width: list.width - list.leftMargin - list.rightMargin
                 bottomPadding: 12
-                text: qsTr("Peça o que quer fazer no Airo: preparar uma câmera, abrir um hino, começar a gravar. Eu preparo no preview e peço confirmação antes de qualquer coisa ir ao ar.")
+                text: qsTr("Peça o que quer fazer no 4clip: preparar uma câmera, abrir um hino, começar a gravar. Eu preparo no preview e peço confirmação antes de qualquer coisa ir ao ar.")
                 color: Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 13
@@ -252,7 +252,7 @@ Window {
 
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Vão para a Anthropic o pedido e o estado do Airo (nomes dos inputs, o que está no ar). Vídeo, áudio e chaves de transmissão não saem do computador.")
+                text: qsTr("Vão para a Anthropic o pedido e o estado do 4clip (nomes dos inputs, o que está no ar). Vídeo, áudio e chaves de transmissão não saem do computador.")
                 color: Theme.textTertiary
                 font.family: Theme.sans
                 font.pixelSize: 11

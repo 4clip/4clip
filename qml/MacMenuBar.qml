@@ -2,9 +2,9 @@ import QtQuick
 import Qt.labs.platform as Platform
 
 // Barra de menus do macOS. Só o Qt.labs.platform dá o papel de cada item: Sobre, Ajustes e Sair
-// vão para o menu "Airo" que o sistema monta (com Serviços, Ocultar Airo, Ocultar Outros e
+// vão para o menu "4clip" que o sistema monta (com Serviços, Ocultar 4clip, Ocultar Outros e
 // Mostrar Tudo, que vêm do próprio macOS). O MenuBar do QtQuick.Controls também vira barra
-// nativa, mas decide o lugar pelo texto em inglês, e "Sobre o Airo" ficaria em Ajuda.
+// nativa, mas decide o lugar pelo texto em inglês, e "Sobre o 4clip" ficaria em Ajuda.
 Platform.MenuBar {
     id: bar
 
@@ -12,7 +12,7 @@ Platform.MenuBar {
         title: qsTr("Ajuda")
 
         Platform.MenuItem {
-            text: qsTr("Sobre o Airo")
+            text: qsTr("Sobre o 4clip")
             role: Platform.MenuItem.AboutRole
             onTriggered: AppMenu.showAbout()
         }
@@ -25,20 +25,20 @@ Platform.MenuBar {
             onTriggered: AppMenu.showPreferences()
         }
         Platform.MenuItem {
-            text: qsTr("Sair do Airo")
+            text: qsTr("Sair do 4clip")
             role: Platform.MenuItem.QuitRole
             shortcut: StandardKey.Quit
             onTriggered: AppMenu.quit()
         }
 
-        // Ficam em Ajuda (os de cima saem daqui para o menu "Airo").
+        // Ficam em Ajuda (os de cima saem daqui para o menu "4clip").
         Platform.MenuItem {
             text: qsTr("Atalhos de teclado")
             enabled: AppMenu.dialogsAvailable
             onTriggered: AppMenu.showShortcuts()
         }
         Platform.MenuItem {
-            text: qsTr("Site do Airo")
+            text: qsTr("Site do 4clip")
             onTriggered: AppMenu.openWebsite()
         }
         Platform.MenuItem {

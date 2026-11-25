@@ -1,17 +1,17 @@
 #pragma once
 
-#include "AiroPlugin.h"
+#include "FourclipPlugin.h"
 
 #include <QObject>
 #include <QPointer>
 
 #include <memory>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 class NetworkTransport;
 }
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class BibleClient;
 class BibleCommands;
@@ -25,7 +25,7 @@ class VersionsPanel;
 // Plugin Bíblia: input com versículos por referência, em várias versões baixadas do Meu Hinário
 // (sem conta) e usadas sem internet. Separado do plugin Meu Hinário (não lê dado dele). Ver o
 // desenho em docs/plugins/BIBLIA.md.
-class BibliaPlugin final : public plugin::AiroPlugin
+class BibliaPlugin final : public plugin::FourclipPlugin
 {
 public:
     static inline const QString Id = QStringLiteral("br.com.meuhinario.biblia");
@@ -62,7 +62,7 @@ private:
     QPointer<ReadingHub> m_hub;
     QPointer<VersionsPanel> m_panel;
     QPointer<BibleDraftPreview> m_draft;
-    std::unique_ptr<BibleCommands> m_commands; // ações com parâmetros (API do Airo)
+    std::unique_ptr<BibleCommands> m_commands; // ações com parâmetros (API do 4clip)
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

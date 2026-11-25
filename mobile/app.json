@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "Airo Remoto",
+    "name": "4clip Remoto",
     "slug": "take-remoto",
     "version": "1.0.0",
     "icon": "./assets/icon.png",
-    "scheme": "airo",
+    "scheme": "fourclip",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "plugins": [
@@ -13,7 +13,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Permita o uso da câmera para ler o QR code de pareamento do Airo.",
+          "cameraPermission": "Permita o uso da câmera para ler o QR code de pareamento do 4clip.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -55,15 +55,15 @@
       "expo-system-ui"
     ],
     "ios": {
-      "bundleIdentifier": "io.airo.remoto",
+      "bundleIdentifier": "io.fourclip.remoto",
       "supportsTablet": false,
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "O Airo Remoto procura e controla computadores Airo na mesma rede local.",
+        "NSLocalNetworkUsageDescription": "O 4clip Remoto procura e controla computadores 4clip na mesma rede local.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
         "NSBonjourServices": [
-          "_airo._tcp"
+          "_fourclip._tcp"
         ],
         "CFBundleLocalizations": [
           "pt-BR",
@@ -73,7 +73,7 @@
       }
     },
     "android": {
-      "package": "io.airo.remoto",
+      "package": "io.fourclip.remoto",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0B0C0F"

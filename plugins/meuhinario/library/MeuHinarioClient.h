@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 // Chamadas tipadas à API do Meu Hinário (/api/v1). Cada método é assíncrono e responde por
 // callback, uma vez, com ApiResult<T>. Escolhemos callback em vez de sinal porque cada resposta
@@ -63,4 +63,4 @@ private:
     QString m_token;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

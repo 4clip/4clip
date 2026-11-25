@@ -4,9 +4,9 @@
 #include <cstdint>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
-// Limiter de pico estéreo do Master do Airo (ObsMasterBus): nenhuma amostra sai acima do teto.
+// Limiter de pico estéreo do Master do 4clip (ObsMasterBus): nenhuma amostra sai acima do teto.
 // O mesmo ganho vale para os dois lados (a imagem estéreo não anda). Antecipação de LookaheadMs:
 // o som passa por uma linha de atraso e o ganho começa a descer antes do pico chegar; depois
 // volta a 0 dB com liberação exponencial de ReleaseMs.
@@ -85,4 +85,4 @@ private:
     std::size_t m_delayPos = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

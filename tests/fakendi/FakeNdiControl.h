@@ -10,10 +10,10 @@
 
 #include <vector>
 
-namespace airo::test {
+namespace fourclip::test {
 
 // Configura e inspeciona o runtime falso do NDI (FakeNdiRuntime.cpp) pelas funções
-// airo_fake_ndi_*. Abre a mesma biblioteca que o NdiRuntime abre (mesmo caminho: o dlopen devolve
+// fourclip_fake_ndi_*. Abre a mesma biblioteca que o NdiRuntime abre (mesmo caminho: o dlopen devolve
 // a imagem já carregada), então os dois veem o mesmo estado. Enquanto este objeto vive, a
 // biblioteca fica carregada.
 class FakeNdiControl
@@ -35,21 +35,21 @@ public:
     }
 
     bool loaded() const { return m_loaded; }
-    void reset() { call<void (*)()>("airo_fake_ndi_reset"); }
-    void setCpuSupported(bool supported) { call<void (*)(bool)>("airo_fake_ndi_set_cpu_supported", supported); }
-    int initializeCalls() { return call<int (*)()>("airo_fake_ndi_initialize_calls"); }
-    int destroyCalls() { return call<int (*)()>("airo_fake_ndi_destroy_calls"); }
-    int sendersCreated() { return call<int (*)()>("airo_fake_ndi_senders_created"); }
-    int sendersDestroyed() { return call<int (*)()>("airo_fake_ndi_senders_destroyed"); }
+    void reset() { call<void (*)()>("fourclip_fake_ndi_reset"); }
+    void setCpuSupported(bool supported) { call<void (*)(bool)>("fourclip_fake_ndi_set_cpu_supported", supported); }
+    int initializeCalls() { return call<int (*)()>("fourclip_fake_ndi_initialize_calls"); }
+    int destroyCalls() { return call<int (*)()>("fourclip_fake_ndi_destroy_calls"); }
+    int sendersCreated() { return call<int (*)()>("fourclip_fake_ndi_senders_created"); }
+    int sendersDestroyed() { return call<int (*)()>("fourclip_fake_ndi_senders_destroyed"); }
     // Envios de vídeo parados agora em holdVideo(true).
-    int heldVideo() { return call<int (*)()>("airo_fake_ndi_held_video"); }
-    void holdVideo(bool hold) { call<void (*)(bool)>("airo_fake_ndi_hold_video", hold); }
+    int heldVideo() { return call<int (*)()>("fourclip_fake_ndi_held_video"); }
+    void holdVideo(bool hold) { call<void (*)(bool)>("fourclip_fake_ndi_hold_video", hold); }
 
     QString lastSenderName()
     {
         constexpr int Capacity = 256;
         QByteArray name(Capacity, '\0');
-        call<void (*)(char *, int)>("airo_fake_ndi_last_sender_name", name.data(), Capacity);
+        call<void (*)(char *, int)>("fourclip_fake_ndi_last_sender_name", name.data(), Capacity);
         return QString::fromUtf8(name.constData());
     }
 
@@ -70,15 +70,15 @@ public:
             addressPointers.push_back(addresses.at(index).constData());
         }
         call<void (*)(const char *const *, const char *const *, int)>(
-            "airo_fake_ndi_set_sources", namePointers.data(), addressPointers.data(), int(names.size()));
+            "fourclip_fake_ndi_set_sources", namePointers.data(), addressPointers.data(), int(names.size()));
     }
-    int findersCreated() { return call<int (*)()>("airo_fake_ndi_finders_created"); }
-    int findersDestroyed() { return call<int (*)()>("airo_fake_ndi_finders_destroyed"); }
+    int findersCreated() { return call<int (*)()>("fourclip_fake_ndi_finders_created"); }
+    int findersDestroyed() { return call<int (*)()>("fourclip_fake_ndi_finders_destroyed"); }
 
     FakeNdiReceive receive()
     {
         FakeNdiReceive record;
-        call<void (*)(FakeNdiReceive *)>("airo_fake_ndi_receive", &record);
+        call<void (*)(FakeNdiReceive *)>("fourclip_fake_ndi_receive", &record);
         return record;
     }
 
@@ -86,21 +86,21 @@ public:
     {
         constexpr int Capacity = 256;
         QByteArray name(Capacity, '\0');
-        call<void (*)(char *, int)>("airo_fake_ndi_last_receiver_source", name.data(), Capacity);
+        call<void (*)(char *, int)>("fourclip_fake_ndi_last_receiver_source", name.data(), Capacity);
         return QString::fromUtf8(name.constData());
     }
 
     FakeNdiVideo lastVideo()
     {
         FakeNdiVideo video;
-        call<void (*)(FakeNdiVideo *)>("airo_fake_ndi_last_video", &video);
+        call<void (*)(FakeNdiVideo *)>("fourclip_fake_ndi_last_video", &video);
         return video;
     }
 
     FakeNdiAudio lastAudio()
     {
         FakeNdiAudio audio;
-        call<void (*)(FakeNdiAudio *)>("airo_fake_ndi_last_audio", &audio);
+        call<void (*)(FakeNdiAudio *)>("fourclip_fake_ndi_last_audio", &audio);
         return audio;
     }
 
@@ -109,4 +109,4 @@ private:
     bool m_loaded = false;
 };
 
-} // namespace airo::test
+} // namespace fourclip::test

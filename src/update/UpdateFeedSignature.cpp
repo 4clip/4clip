@@ -5,7 +5,7 @@
 
 #include <QCryptographicHash>
 
-namespace airo::UpdateFeedSignature {
+namespace fourclip::UpdateFeedSignature {
 
 using plugin::packages::Ed25519Verifier;
 using plugin::packages::PackageSignature;
@@ -48,4 +48,4 @@ TrustedKeys trustedKeysFrom(const QList<QByteArray> &publicKeysBase64)
     return keys;
 }
 
-} // namespace airo::UpdateFeedSignature
+} // namespace fourclip::UpdateFeedSignature

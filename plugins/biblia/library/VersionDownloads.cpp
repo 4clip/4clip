@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 VersionDownloads::VersionDownloads(BibleClient *client, BibleStore *store, LoadedVersions *loaded, QObject *parent)
     : QObject(parent)
@@ -101,4 +101,4 @@ QString VersionDownloads::listedChecksum(const QString &id) const
     return {};
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

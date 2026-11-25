@@ -8,7 +8,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -97,4 +97,4 @@ QString ApiToken::generate()
         + QString::fromLatin1(bytes.toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
 }
 
-} // namespace airo
+} // namespace fourclip

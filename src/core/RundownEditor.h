@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Regras de edição da programação, sobre um Rundown de outro dono. Todo método devolve se
 // algo mudou e deixa a programação válida (normalize):
@@ -56,4 +56,4 @@ private:
     Rundown &m_rundown;
 };
 
-} // namespace airo
+} // namespace fourclip

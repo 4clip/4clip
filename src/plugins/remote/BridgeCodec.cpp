@@ -1,6 +1,6 @@
 #include "BridgeCodec.h"
 
-namespace airo::plugin::bridge {
+namespace fourclip::plugin::bridge {
 
 namespace {
 
@@ -122,4 +122,4 @@ WebPage webPageFromMap(const QVariantMap &map)
     return page;
 }
 
-} // namespace airo::plugin::bridge
+} // namespace fourclip::plugin::bridge

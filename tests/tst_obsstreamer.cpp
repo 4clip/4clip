@@ -10,7 +10,7 @@
 
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 // Transmissão com a libobs de verdade para um servidor RTMP local (o ffmpeg com -listen, no
 // 127.0.0.1: nada sai da máquina). Sem ffmpeg, ou sem a libobs iniciando, o teste é pulado.

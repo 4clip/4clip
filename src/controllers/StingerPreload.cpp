@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 StingerPreload::StingerPreload(Parts parts, QObject *parent)
     : QObject(parent)
@@ -77,4 +77,4 @@ void StingerPreload::push()
     m_engine->preloadStingers(stingers);
 }
 
-} // namespace airo
+} // namespace fourclip

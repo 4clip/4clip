@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QTimer>
 
-namespace airo {
+namespace fourclip {
 
 class Engine;
 class InputModel;
@@ -55,4 +55,4 @@ private:
     QList<StingerSettings> m_sent;
 };
 
-} // namespace airo
+} // namespace fourclip

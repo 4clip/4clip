@@ -9,7 +9,7 @@
 
 #include <memory>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class BibleStore;
 
@@ -52,4 +52,4 @@ private:
     quint64 m_nextTicket = 0;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

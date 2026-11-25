@@ -11,7 +11,7 @@
 #include <memory>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Prévia do diálogo "Adicionar input" na libobs: uma cena própria, fora das cenas dos inputs
 // (um ObsInputScenes só dela), feita pela mesma fábrica de fontes. Assim o quadro é o que será
@@ -54,4 +54,4 @@ private:
     bool m_showing = false;
 };
 
-} // namespace airo
+} // namespace fourclip

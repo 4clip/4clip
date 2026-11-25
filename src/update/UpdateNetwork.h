@@ -5,7 +5,7 @@
 #include <QString>
 #include <QUrl>
 
-namespace airo {
+namespace fourclip {
 
 // Um pedido em andamento: o feed (na memória) ou o pacote (num arquivo, com o SHA-256 calculado
 // enquanto chega). Emite finished() uma vez; depois disso, failed() diz se deu errado.
@@ -42,4 +42,4 @@ public:
     virtual UpdateTransfer *download(const QUrl &url, const QString &filePath, qint64 maxBytes, QObject *parent) = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

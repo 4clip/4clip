@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -58,4 +58,4 @@ LicenseVerdict LicenseVerdict::of(const std::optional<LicenseDocument> &license,
     return closed(rightStillValid ? Gate::NeedsInternet : Gate::Expired);
 }
 
-} // namespace airo
+} // namespace fourclip

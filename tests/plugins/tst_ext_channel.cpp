@@ -6,7 +6,7 @@
 #include <QSignalSpy>
 #include <QtTest>
 
-using airo::PluginChannel;
+using fourclip::PluginChannel;
 
 class TestChannel : public QObject
 {
@@ -25,13 +25,13 @@ private:
 private slots:
     void tokenIsRandomHex()
     {
-        const QByteArray first = airo::PluginToken::generate();
+        const QByteArray first = fourclip::PluginToken::generate();
         QCOMPARE(first.size(), 64);
         QVERIFY(!QByteArray::fromHex(first).isEmpty());
-        QVERIFY(first != airo::PluginToken::generate());
-        QVERIFY(airo::PluginToken::matches(first, first));
-        QVERIFY(!airo::PluginToken::matches(first, first.left(63)));
-        QVERIFY(!airo::PluginToken::matches(QByteArray(), QByteArray()));
+        QVERIFY(first != fourclip::PluginToken::generate());
+        QVERIFY(fourclip::PluginToken::matches(first, first));
+        QVERIFY(!fourclip::PluginToken::matches(first, first.left(63)));
+        QVERIFY(!fourclip::PluginToken::matches(QByteArray(), QByteArray()));
     }
 
     void rightTokenHandsOverSocket()

@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Se o input NDI dá para ser usado com o runtime que o motor tem. O catálogo de tipos não
 // conhece o motor; o InputsController pergunta aqui pelo tipo Network (trilho do Adicionar
@@ -15,4 +15,4 @@ namespace NdiInputAvailability {
 QString problem(RuntimeState state);
 
 } // namespace NdiInputAvailability
-} // namespace airo
+} // namespace fourclip

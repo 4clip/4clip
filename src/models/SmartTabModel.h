@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -58,4 +58,4 @@ private:
     bool m_enabled = false;
 };
 
-} // namespace airo
+} // namespace fourclip

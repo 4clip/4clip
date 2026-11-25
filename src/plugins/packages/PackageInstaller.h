@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 class PluginPackage;
 
@@ -56,4 +56,4 @@ private:
     QString m_root;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

@@ -21,11 +21,11 @@ inline QString fingerprint(char seed = 'a')
 
 struct Signer
 {
-    airo::plugin::packages::Ed25519KeyPair pair = *airo::plugin::packages::Ed25519KeyPair::generate();
+    fourclip::plugin::packages::Ed25519KeyPair pair = *fourclip::plugin::packages::Ed25519KeyPair::generate();
 
-    airo::LicenseKeys keys(const QString &keyId = QStringLiteral("test")) const
+    fourclip::LicenseKeys keys(const QString &keyId = QStringLiteral("test")) const
     {
-        airo::LicenseKeys keys;
+        fourclip::LicenseKeys keys;
         keys.add(keyId, pair.publicKey);
         return keys;
     }
@@ -36,7 +36,7 @@ struct Signer
         if (!payload.contains(QStringLiteral("kid")))
             payload.insert(QStringLiteral("kid"), QStringLiteral("test"));
         const QByteArray json = QJsonDocument(payload).toJson(QJsonDocument::Compact);
-        const QByteArray signature = airo::plugin::packages::Ed25519Signer(pair.privateKey).sign(json);
+        const QByteArray signature = fourclip::plugin::packages::Ed25519Signer(pair.privateKey).sign(json);
         const auto options = QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals;
         return json.toBase64(options) + '.' + signature.toBase64(options);
     }
@@ -61,14 +61,14 @@ struct Signer
     }
 };
 
-class MemoryLicenseStorage final : public airo::LicenseStorage
+class MemoryLicenseStorage final : public fourclip::LicenseStorage
 {
 public:
-    airo::StoredLicense stored;
+    fourclip::StoredLicense stored;
     int saves = 0;
 
-    airo::StoredLicense load() const override { return stored; }
-    void save(const airo::StoredLicense &license) override
+    fourclip::StoredLicense load() const override { return stored; }
+    void save(const fourclip::StoredLicense &license) override
     {
         stored = license;
         ++saves;
@@ -77,45 +77,45 @@ public:
 };
 
 // Guarda os pedidos; o teste responde quando quiser com reply*().
-class FakeLicenseServer final : public airo::LicenseServer
+class FakeLicenseServer final : public fourclip::LicenseServer
 {
 public:
-    Callback<airo::LicenseReply> pendingLicense;
-    Callback<airo::ReleaseReply> pendingRelease;
-    Callback<airo::DeviceCodeReply> pendingCode;
-    Callback<airo::DevicePollReply> pendingPoll;
+    Callback<fourclip::LicenseReply> pendingLicense;
+    Callback<fourclip::ReleaseReply> pendingRelease;
+    Callback<fourclip::DeviceCodeReply> pendingCode;
+    Callback<fourclip::DevicePollReply> pendingPoll;
     QStringList calls;
     QString lastToken;
 
-    void requestLicense(const QString &token, const airo::MachineIdentity &, Callback<airo::LicenseReply> done) override
+    void requestLicense(const QString &token, const fourclip::MachineIdentity &, Callback<fourclip::LicenseReply> done) override
     {
         record(QStringLiteral("license"), token);
         pendingLicense = std::move(done);
     }
-    void moveLicenseHere(const QString &token, const airo::MachineIdentity &, Callback<airo::LicenseReply> done) override
+    void moveLicenseHere(const QString &token, const fourclip::MachineIdentity &, Callback<fourclip::LicenseReply> done) override
     {
         record(QStringLiteral("replace"), token);
         pendingLicense = std::move(done);
     }
-    void releaseMachine(const QString &token, const QString &, Callback<airo::ReleaseReply> done) override
+    void releaseMachine(const QString &token, const QString &, Callback<fourclip::ReleaseReply> done) override
     {
         record(QStringLiteral("release"), token);
         pendingRelease = std::move(done);
     }
     void revokeToken(const QString &token) override { record(QStringLiteral("revoke"), token); }
-    void startDeviceLogin(const QString &, Callback<airo::DeviceCodeReply> done) override
+    void startDeviceLogin(const QString &, Callback<fourclip::DeviceCodeReply> done) override
     {
         record(QStringLiteral("device-code"), {});
         pendingCode = std::move(done);
     }
-    void pollDeviceLogin(const QString &, Callback<airo::DevicePollReply> done) override
+    void pollDeviceLogin(const QString &, Callback<fourclip::DevicePollReply> done) override
     {
         record(QStringLiteral("poll"), {});
         pendingPoll = std::move(done);
     }
 
-    void replyLicense(const airo::LicenseReply &reply) { std::exchange(pendingLicense, {})(reply); }
-    void replyRelease(const airo::ReleaseReply &reply) { std::exchange(pendingRelease, {})(reply); }
+    void replyLicense(const fourclip::LicenseReply &reply) { std::exchange(pendingLicense, {})(reply); }
+    void replyRelease(const fourclip::ReleaseReply &reply) { std::exchange(pendingRelease, {})(reply); }
 
 private:
     void record(const QString &call, const QString &token)
@@ -125,14 +125,14 @@ private:
     }
 };
 
-inline airo::LicenseReply licensed(const QByteArray &license, bool trialUsed = false)
+inline fourclip::LicenseReply licensed(const QByteArray &license, bool trialUsed = false)
 {
-    airo::LicenseReply reply;
-    reply.kind = airo::LicenseReply::Kind::Licensed;
+    fourclip::LicenseReply reply;
+    reply.kind = fourclip::LicenseReply::Kind::Licensed;
     reply.license = license;
     reply.trialUsed = trialUsed;
     reply.accountEmail = QStringLiteral("midia@igreja.org");
-    reply.subscriptionUrl = QStringLiteral("https://conta.airo.test/assinatura");
+    reply.subscriptionUrl = QStringLiteral("https://conta.fourclip.test/assinatura");
     return reply;
 }
 

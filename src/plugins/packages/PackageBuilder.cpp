@@ -12,7 +12,7 @@
 #include <QFile>
 #include <QFileInfo>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 namespace {
 
@@ -92,4 +92,4 @@ QByteArray PackageBuilder::signatureFor(const QByteArray &digest) const
     return raw.isEmpty() ? QByteArray() : PackageSignature {m_keyId, raw}.toJson();
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

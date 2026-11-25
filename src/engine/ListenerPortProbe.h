@@ -4,13 +4,13 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Porta UDP local de um input que escuta (SRT listener, udp://@, rist://@) já ocupada por outro
 // programa. Sem esta checagem, a fonte ficaria "conectando" para sempre: o FFmpeg não consegue
 // abrir a porta e tenta de novo calado.
 //
-// Só vale ANTES de o próprio Airo abrir a porta (a fonte dele também a ocupa): os motores
+// Só vale ANTES de o próprio 4clip abrir a porta (a fonte dele também a ocupa): os motores
 // conferem ao criar a fonte e, enquanto ela espera, a cada RetryMs. A porta ocupada só vira
 // InputSignal::PortInUse se continuar ocupada na conferência seguinte: a fonte anterior do
 // próprio input ("Reconectar", troca de porta) pode levar um instante para soltá-la, e isso não é
@@ -35,4 +35,4 @@ bool inUse(int port);
 InputSignal::Value signalOf(State state);
 
 } // namespace ListenerPortProbe
-} // namespace airo
+} // namespace fourclip

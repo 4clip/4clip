@@ -8,9 +8,9 @@
 
 #include <algorithm>
 
-using airo::PackageQml;
+using fourclip::PackageQml;
 
-// O QML do pacote de um plugin (carregado no processo do Airo): só importações permitidas,
+// O QML do pacote de um plugin (carregado no processo do 4clip): só importações permitidas,
 // nenhum qmldir, nada fora da pasta qml/.
 class TestPackageQml : public QObject
 {
@@ -34,7 +34,7 @@ private slots:
         QTest::newRow("QtQuick") << QStringLiteral("import QtQuick") << true;
         QTest::newRow("com versão") << QStringLiteral("import QtQuick.Controls 2.15") << true;
         QTest::newRow("com apelido") << QStringLiteral("import QtQuick.Layouts as L") << true;
-        QTest::newRow("AiroUi") << QStringLiteral("  import AiroUi") << true;
+        QTest::newRow("FourclipUi") << QStringLiteral("  import FourclipUi") << true;
         QTest::newRow("pasta do pacote") << QStringLiteral("import \"componentes\"") << true;
         QTest::newRow("js do pacote") << QStringLiteral(".import \"util.js\" as Util") << true;
         QTest::newRow("rede") << QStringLiteral("import QtNetwork") << false;
@@ -44,7 +44,7 @@ private slots:
         QTest::newRow("subir pasta") << QStringLiteral("import \"../fora\"") << false;
         QTest::newRow("absoluto") << QStringLiteral("import \"/Users/x/qml\"") << false;
         QTest::newRow("internet") << QStringLiteral("import \"http://exemplo.com/qml\"") << false;
-        QTest::newRow("qrc do Airo") << QStringLiteral("import \"qrc:/qt/qml/AiroUi\"") << false;
+        QTest::newRow("qrc do 4clip") << QStringLiteral("import \"qrc:/qt/qml/FourclipUi\"") << false;
         QTest::newRow("vazio") << QStringLiteral("import") << false;
     }
     void imports()
@@ -97,7 +97,7 @@ private slots:
         QVERIFY(qml.resolve(QString()).isEmpty());
     }
 
-    // Um qmldir pode carregar biblioteca nativa no Airo ("plugin x"): nenhum é aceito.
+    // Um qmldir pode carregar biblioteca nativa no 4clip ("plugin x"): nenhum é aceito.
     void qmldirBlocksThePackage()
     {
         QTemporaryDir package;

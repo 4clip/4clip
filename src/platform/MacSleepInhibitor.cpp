@@ -5,7 +5,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <IOKit/pwr_mgt/IOPMLib.h>
 
-namespace airo {
+namespace fourclip {
 
 MacSleepInhibitor::~MacSleepInhibitor()
 {
@@ -26,7 +26,7 @@ bool MacSleepInhibitor::inhibit(const QString &reason)
         return false;
     }
     m_assertion = assertion;
-    qCInfo(lcApp) << "Repouso do computador impedido enquanto o Airo estiver aberto";
+    qCInfo(lcApp) << "Repouso do computador impedido enquanto o 4clip estiver aberto";
     return true;
 }
 
@@ -39,4 +39,4 @@ void MacSleepInhibitor::release()
     qCInfo(lcApp) << "Repouso do computador liberado";
 }
 
-} // namespace airo
+} // namespace fourclip

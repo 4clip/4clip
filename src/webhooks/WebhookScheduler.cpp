@@ -4,11 +4,11 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 void QtWebhookScheduler::schedule(int delayMs, QObject *context, std::function<void()> task)
 {
     QTimer::singleShot(delayMs, context, std::move(task));
 }
 
-} // namespace airo
+} // namespace fourclip

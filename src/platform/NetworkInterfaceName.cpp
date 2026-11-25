@@ -4,7 +4,7 @@
 #include <SystemConfiguration/SystemConfiguration.h>
 #endif
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -39,4 +39,4 @@ QString networkInterfaceName(const QNetworkInterface &interface)
     return interface.humanReadableName();
 }
 
-} // namespace airo
+} // namespace fourclip

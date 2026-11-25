@@ -26,8 +26,8 @@
 #include <QTest>
 #include <QWindow>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Atalhos: padrões, preset por cima dos gerais, conflitos, gravação de teclas e o que cada
 // função faz no switcher.

@@ -2,7 +2,7 @@
 
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 void TrainingMode::setActive(bool on)
 {
@@ -26,4 +26,4 @@ bool TrainingMode::refuses()
     return true;
 }
 
-} // namespace airo
+} // namespace fourclip

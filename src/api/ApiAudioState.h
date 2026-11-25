@@ -4,7 +4,7 @@
 
 #include <QJsonObject>
 
-namespace airo {
+namespace fourclip {
 
 // O áudio no state e no evento "audio" da API: canais do mixer (número, nome, volume, mudo,
 // buses) e os buses A–E (nome, ativo). Os níveis dos medidores ficam de fora: mudam o tempo todo.
@@ -16,4 +16,4 @@ QJsonObject data(const ApiAudioTargets &targets);
 
 } // namespace ApiAudioState
 
-} // namespace airo
+} // namespace fourclip

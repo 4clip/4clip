@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 FrameWriter::FrameWriter(QString directory)
     : m_files(std::move(directory))
@@ -15,4 +15,4 @@ QString FrameWriter::write(int inputId, const PresentationSetting &setting, cons
     return m_files.writeImage(inputId, m_renderer.render(setting, slide, options));
 }
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

@@ -1,6 +1,6 @@
 #include "FormatMeasurement.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -54,4 +54,4 @@ QString FormatMeasurement::formatName(const VideoFormat &format)
     return format.label();
 }
 
-} // namespace airo
+} // namespace fourclip

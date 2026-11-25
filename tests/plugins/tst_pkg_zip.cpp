@@ -7,7 +7,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace airo::plugin::packages;
+using namespace fourclip::plugin::packages;
 using namespace pkgtest;
 
 // Leitura e gravação de zip: ida e volta, e cada recusa de zip hostil (zip-slip, symlink,

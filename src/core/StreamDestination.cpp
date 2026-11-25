@@ -6,7 +6,7 @@
 #include <array>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -140,4 +140,4 @@ StreamDestination StreamDestination::fromMap(const QVariantMap &map)
     return destination;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -10,9 +10,9 @@
 
 #include <algorithm>
 
-using namespace airo;
-using namespace airo::biblia;
-using namespace airo::biblia::test;
+using namespace fourclip;
+using namespace fourclip::biblia;
+using namespace fourclip::biblia::test;
 
 namespace {
 
@@ -38,7 +38,7 @@ class HubTest : public QObject
 private slots:
     void pluginRegistersTypeActionsAndEvent()
     {
-        qputenv("AIRO_BIBLIA_URL", "http://127.0.0.1:1"); // a lista de versões falha na hora, sem rede
+        qputenv("FOURCLIP_BIBLIA_URL", "http://127.0.0.1:1"); // a lista de versões falha na hora, sem rede
         plugincommon::test::FakeHost host;
         BibliaPlugin plugin;
         const plugin::Manifest manifest = plugin.manifest();

@@ -11,13 +11,13 @@
 #include <functional>
 #include <map>
 
-namespace airo {
+namespace fourclip {
 
-// As fontes de transição da libobs que fazem as transições do Airo, já configuradas para cada
+// As fontes de transição da libobs que fazem as transições do 4clip, já configuradas para cada
 // TransitionSpec:
 //   Cut      cut_transition
 //   Fade     fade_transition
-//   Merge    airo_merge_transition (ObsMergeTransition: dissolução aditiva)
+//   Merge    fourclip_merge_transition (ObsMergeTransition: dissolução aditiva)
 //   Wipe     wipe_transition (luma wipe), uma por direção (linear-h/linear-v e luma_invert), já
 //            configuradas: um update na hora de rodar só valeria no quadro seguinte
 //   Stinger  obs_stinger_transition, uma por vídeo e ponto de corte (ObsStinger), guardadas para
@@ -77,4 +77,4 @@ private:
     ObsStingerCache m_stingers;
 };
 
-} // namespace airo
+} // namespace fourclip

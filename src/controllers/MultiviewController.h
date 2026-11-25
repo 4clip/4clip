@@ -8,7 +8,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 struct Input;
@@ -27,7 +27,7 @@ class MultiviewController : public QObject
 
     Q_PROPERTY(QString layout READ layout NOTIFY layoutChanged) // "2x2" | "3x3" | "1+7"
     Q_PROPERTY(int gridSize READ gridSize NOTIFY layoutChanged)
-    Q_PROPERTY(airo::MultiviewModel *cells READ cells CONSTANT)
+    Q_PROPERTY(fourclip::MultiviewModel *cells READ cells CONSTANT)
     // Chave da fonte de cada quadro (OutputSource::key()), na ordem dos quadros.
     Q_PROPERTY(QStringList cellSources READ cellSources NOTIFY cellSourcesChanged)
     // Fontes de um quadro (sem o próprio multiview): ver OutputSourceChoices.
@@ -80,4 +80,4 @@ private:
     QStringList m_cellSources;
 };
 
-} // namespace airo
+} // namespace fourclip

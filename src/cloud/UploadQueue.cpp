@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 UploadQueue::UploadQueue(UploadQueueStore store, QObject *parent)
     : QObject(parent)
@@ -95,4 +95,4 @@ void UploadQueue::save() const
     m_store.save(m_jobs);
 }
 
-} // namespace airo
+} // namespace fourclip

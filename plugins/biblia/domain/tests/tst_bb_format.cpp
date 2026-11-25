@@ -4,7 +4,7 @@
 
 #include <QTest>
 
-using namespace airo::biblia;
+using namespace fourclip::biblia;
 
 class FormatTest : public QObject
 {

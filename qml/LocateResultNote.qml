@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // Resultado de "Localizar…" (App.missingMedia.locate*): verde quando achou, amarelo quando
-// o arquivo escolhido não serve. `savedText` diz onde a troca já valeu (no .airo, no input).
+// o arquivo escolhido não serve. `savedText` diz onde a troca já valeu (no .4clip, no input).
 Rectangle {
     id: note
 

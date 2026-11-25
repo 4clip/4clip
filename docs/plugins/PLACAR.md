@@ -1,7 +1,7 @@
 # Plugin Placar — desenho e estado
 
 Estado: implementado em 23/11/2026 na branch `lote-placar` (domínio, plugin no ar, aba, janela,
-retomada). Em 24/11/2026 o modelo "Evento esportivo" saiu (o Airo passou a focar em igrejas); o
+retomada). Em 24/11/2026 o modelo "Evento esportivo" saiu (o 4clip passou a focar em igrejas); o
 plugin continua, para gincanas e campeonatos da igreja. Depende do [sistema de plugins](SISTEMA-DE-PLUGINS.md) e
 da biblioteca comum `plugins/common`. Referência visual: `design/mockup/AddScoreboard.dc.html`
 (Adicionar input › Placar), `ScoreboardTab.dc.html` (aba do painel) e `ScoreboardControl.dc.html`
@@ -13,7 +13,7 @@ O placar é um **input comum** que se liga num overlay (como no vMix), com as re
 (períodos, acréscimos, sets, pênaltis), Desfazer e recuperação depois de queda. O operador marca
 ponto pelo cartão, pela aba, pela janela Placar, por atalho, gatilho ou pela API. O relógio corre
 **dentro da página** da fonte de navegador (como as páginas de placar do OBS), sem mandar nada ao
-motor a cada segundo. O Airo continua sem saber o que é um gol: tudo mora no plugin.
+motor a cada segundo. O 4clip continua sem saber o que é um gol: tudo mora no plugin.
 
 ## Decisões
 
@@ -21,7 +21,7 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 
 | # | Decisão | Motivo |
 |---|---|---|
-| 1 | Plugin **compilado junto** (`plugins/placar`, id `io.airo.placar`), não pacote `.airoplugin` | O que ele usa ainda não atravessa a ponte dos instalados: `Action::remote`, `publishState`, prévia do rascunho e listas no controlador. Só liga em `airo_plugin_api` e `plugins/common`: pronto para virar pacote. |
+| 1 | Plugin **compilado junto** (`plugins/placar`, id `io.fourclip.placar`), não pacote `.4clipplugin` | O que ele usa ainda não atravessa a ponte dos instalados: `Action::remote`, `publishState`, prévia do rascunho e listas no controlador. Só liga em `fourclip_plugin_api` e `plugins/common`: pronto para virar pacote. |
 | 2 | **Desligado na primeira vez**, como os outros (até a 0.1.2 começava ativo por causa do modelo esportivo) | Sem o modelo, um placar ligado só poria "Placar" no "Adicionar input" de quem faz eventos da igreja. Sem migração: quem quiser o liga em Configurações › Plugins; a escolha guardada vence. |
 | 3 | **Um jogo por preset**: todos os inputs Placar mostram o mesmo jogo (`match: "main"`) | Barra no overlay e tela cheia no intervalo sempre com os mesmos números. Duas quadras ao mesmo tempo fica para depois (o estado já tem `match`). |
 | 4 | **Sem modelo de preset** (o "Evento esportivo" saiu em 24/11/2026) | O mecanismo de vagas de plugin que ele estreou (`TemplatePluginSlot`) passou ao modelo Culto, com o Meu Hinário e a Bíblia. Presets criados pelo modelo antigo são projetos comuns e abrem como antes. |
@@ -40,11 +40,11 @@ Tomadas sem perguntar, pelo caminho mais conservador e fiel ao mockup:
 | 17 | Escolher de novo o mesmo esporte, tempo ou contagem não muda nada | Não pede confirmação, não zera o jogo, não grava Desfazer nem publica evento. |
 | 18 | "Manter o do preset" grava o jogo do preset no `recovery.json` | O aviso de placar mais novo não volta a cada abertura do preset. |
 | 19 | No regressivo, o aviso diz "Descontar o tempo parado (−3:05)" | O relógio desce: "Somar (+…)" dizia o contrário. |
-| 20 | `scoreboard.changed` entra nos eventos esperados do Airo (`WebhookEvents`, grupo Inputs) | Com o Placar desligado ele aparece desligado com o motivo, como `hymn.changed` e `bible.changed`, e a documentação dos webhooks passa a valer. |
+| 20 | `scoreboard.changed` entra nos eventos esperados do 4clip (`WebhookEvents`, grupo Inputs) | Com o Placar desligado ele aparece desligado com o motivo, como `hymn.changed` e `bible.changed`, e a documentação dos webhooks passa a valer. |
 
 ## Modelo do jogo (`domain/`, `placar_domain`)
 
-Só QtCore/QtGui, sem nada do Airo; namespace `airo::placar`.
+Só QtCore/QtGui, sem nada do 4clip; namespace `fourclip::placar`.
 
 - `GameSetup` (o que o formulário escolhe): esporte, minutos de cada período regular (1–90),
   contagem (progressiva/regressiva), melhor de 3 ou 5 (vôlei), quantos períodos (só "Outro", 1–4).
@@ -152,7 +152,7 @@ plugins/placar/
                  InputBinding, ScoreboardOutput, ScoreboardState, ScoreboardEvents, ClockTicker,
                  ClockSource, ResumeFlow, RecoveryStore, ResumeNotice, OnAirWatch, ScoreboardDraftPreview,
                  ScoreboardController (o `controller` do QML), ControllerMaps, PlacarTexts, PeriodTexts
-  qml/           módulo AiroPlacar: ScoreboardForm, ScoreboardTab, ScoreboardWindow e as peças
+  qml/           módulo FourclipPlacar: ScoreboardForm, ScoreboardTab, ScoreboardWindow e as peças
   resources/     scoreboard.html (HTML, CSS e JS no mesmo arquivo, sem rede)
   tests/         tst_sb_plugin, _hub, _commands, _output, _pageserver, _events, _recovery, _draft
 ```
@@ -162,7 +162,7 @@ desligado na primeira vez.
 
 ## Testes
 
-Domínio e plugin: os `tst_sb_*` acima. No Airo: `tst_projecttemplates::sportsTemplateIsGone` (nenhum modelo cita o Placar) e
+Domínio e plugin: os `tst_sb_*` acima. No 4clip: `tst_projecttemplates::sportsTemplateIsGone` (nenhum modelo cita o Placar) e
 `tst_presetscontroller::newFromRemovedSportsTemplateOpensEmpty`.
 
 ## Fica de fora
@@ -172,7 +172,7 @@ Domínio e plugin: os `tst_sb_*` acima. No Airo: `tst_projecttemplates::sportsTe
 - Faltas acumuladas, tempo técnico, posse de bola, cartões, artilheiros, substituições, décimos de
   segundo no basquete, cronômetro de 24 s.
 - Animação de gol e som (o operador usa um input de vídeo e um gatilho).
-- Tela de placar no app Airo Remoto e funções `Score*` dedicadas na API.
+- Tela de placar no app 4clip Remoto e funções `Score*` dedicadas na API.
 - Dois jogos simultâneos no mesmo preset.
 - Plugin instalável pela loja (categoria "Placar e esporte").
 - Trocar automaticamente o título "Placar" dos presets antigos.

@@ -4,7 +4,7 @@
 #include <QTimer>
 #include <QWebSocket>
 
-namespace airo::ApiSocketTools {
+namespace fourclip::ApiSocketTools {
 
 QString peerAddress(const QWebSocket *socket)
 {
@@ -33,4 +33,4 @@ void sendJson(QWebSocket *socket, const QJsonObject &message)
         socket->sendTextMessage(QString::fromUtf8(QJsonDocument(message).toJson(QJsonDocument::Compact)));
 }
 
-} // namespace airo::ApiSocketTools
+} // namespace fourclip::ApiSocketTools

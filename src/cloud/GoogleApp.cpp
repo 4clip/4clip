@@ -2,18 +2,18 @@
 
 #include <QtGlobal>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
-#ifdef AIRO_GOOGLE_CLIENT_ID
-const QString BuildClientId = QStringLiteral(AIRO_GOOGLE_CLIENT_ID);
+#ifdef FOURCLIP_GOOGLE_CLIENT_ID
+const QString BuildClientId = QStringLiteral(FOURCLIP_GOOGLE_CLIENT_ID);
 #else
 const QString BuildClientId;
 #endif
 
-#ifdef AIRO_GOOGLE_CLIENT_SECRET
-const QString BuildClientSecret = QStringLiteral(AIRO_GOOGLE_CLIENT_SECRET);
+#ifdef FOURCLIP_GOOGLE_CLIENT_SECRET
+const QString BuildClientSecret = QStringLiteral(FOURCLIP_GOOGLE_CLIENT_SECRET);
 #else
 const QString BuildClientSecret;
 #endif
@@ -42,13 +42,13 @@ CloudMessage GoogleAppCredentials::problem() const
     if (isConfigured())
         return {};
     return CloudMessage::of("GoogleAppCredentials",
-        QT_TRANSLATE_NOOP("GoogleAppCredentials", "Falta configurar o client ID do Google nesta versão do Airo."));
+        QT_TRANSLATE_NOOP("GoogleAppCredentials", "Falta configurar o client ID do Google nesta versão do 4clip."));
 }
 
 GoogleAppCredentials GoogleAppCredentials::fromBuild()
 {
-    return {fromEnvironmentOr("AIRO_GOOGLE_CLIENT_ID", BuildClientId),
-        fromEnvironmentOr("AIRO_GOOGLE_CLIENT_SECRET", BuildClientSecret)};
+    return {fromEnvironmentOr("FOURCLIP_GOOGLE_CLIENT_ID", BuildClientId),
+        fromEnvironmentOr("FOURCLIP_GOOGLE_CLIENT_SECRET", BuildClientSecret)};
 }
 
-} // namespace airo
+} // namespace fourclip

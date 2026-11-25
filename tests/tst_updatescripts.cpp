@@ -7,7 +7,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
@@ -50,8 +50,8 @@ namespace {
 
 } // namespace
 
-// Os auxiliares que trocam o Airo depois que ele fecha (resources/update), de verdade, num
-// Airo de mentira: o novo entra, o pacote some; se o pacote não serve, o antigo fica.
+// Os auxiliares que trocam o 4clip depois que ele fecha (resources/update), de verdade, num
+// 4clip de mentira: o novo entra, o pacote some; se o pacote não serve, o antigo fica.
 class TestUpdateScripts : public QObject
 {
     Q_OBJECT
@@ -61,7 +61,7 @@ private:
 
     QString path(const QString &name) const { return m_dir.filePath(name); }
 
-    // Os argumentos que o Airo passaria, com um processo já encerrado no lugar do Airo.
+    // Os argumentos que o 4clip passaria, com um processo já encerrado no lugar do 4clip.
     QStringList arguments(const UpdateInstallPlan &plan, const QString &package) const
     {
         const QString script = path(QFileInfo(plan.scriptResource).fileName());
@@ -75,28 +75,28 @@ private:
     }
 
 #ifdef Q_OS_MACOS
-    // Airo.app mínimo, assinado ad-hoc como o do pacote, dentro de um DMG.
+    // 4clip.app mínimo, assinado ad-hoc como o do pacote, dentro de um DMG.
     QString makeDmg(const QString &name, const QByteArray &version, bool withApp)
     {
         const QString folder = path(name + QStringLiteral("-src"));
         if (withApp) {
-            const QString app = folder + QStringLiteral("/Airo.app/Contents");
-            writeFile(app + QStringLiteral("/MacOS/Airo"), QByteArrayLiteral("#!/bin/sh\nexit 0\n"));
-            QFile::setPermissions(app + QStringLiteral("/MacOS/Airo"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+            const QString app = folder + QStringLiteral("/4clip.app/Contents");
+            writeFile(app + QStringLiteral("/MacOS/4clip"), QByteArrayLiteral("#!/bin/sh\nexit 0\n"));
+            QFile::setPermissions(app + QStringLiteral("/MacOS/4clip"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
             writeFile(app + QStringLiteral("/Info.plist"),
                       QByteArrayLiteral("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\"><dict>"
-                                        "<key>CFBundleExecutable</key><string>Airo</string>"
-                                        "<key>CFBundleIdentifier</key><string>io.airo.studio.test</string></dict></plist>\n"));
+                                        "<key>CFBundleExecutable</key><string>4clip</string>"
+                                        "<key>CFBundleIdentifier</key><string>io.fourclip.studio.test</string></dict></plist>\n"));
             writeFile(app + QStringLiteral("/Resources/version.txt"), version);
             if (run(QStringLiteral("codesign"), {QStringLiteral("--force"), QStringLiteral("--deep"), QStringLiteral("--sign"),
-                                                 QStringLiteral("-"), folder + QStringLiteral("/Airo.app")}) != 0)
+                                                 QStringLiteral("-"), folder + QStringLiteral("/4clip.app")}) != 0)
                 return {};
         } else {
             writeFile(folder + QStringLiteral("/LEIA.txt"), version);
         }
         const QString dmg = path(name + QStringLiteral(".dmg"));
         const int created = run(QStringLiteral("hdiutil"), {QStringLiteral("create"), QStringLiteral("-quiet"), QStringLiteral("-ov"),
-                                                            QStringLiteral("-volname"), QStringLiteral("Airo"),
+                                                            QStringLiteral("-volname"), QStringLiteral("4clip"),
                                                             QStringLiteral("-srcfolder"), folder, QStringLiteral("-format"),
                                                             QStringLiteral("UDZO"), dmg});
         return created == 0 ? dmg : QString();
@@ -119,7 +119,7 @@ private slots:
 #ifndef Q_OS_MACOS
         QSKIP("auxiliar do macOS");
 #else
-        const QString target = path(QStringLiteral("Applications/Airo.app"));
+        const QString target = path(QStringLiteral("Applications/4clip.app"));
         QVERIFY(writeFile(target + QStringLiteral("/Contents/Resources/version.txt"), "antiga"));
         const QString dmg = makeDmg(QStringLiteral("nova"), "nova", true);
         QVERIFY(!dmg.isEmpty());
@@ -136,7 +136,7 @@ private slots:
 #ifndef Q_OS_MACOS
         QSKIP("auxiliar do macOS");
 #else
-        const QString target = path(QStringLiteral("Applications2/Airo.app"));
+        const QString target = path(QStringLiteral("Applications2/4clip.app"));
         QVERIFY(writeFile(target + QStringLiteral("/Contents/Resources/version.txt"), "antiga"));
         const QString dmg = makeDmg(QStringLiteral("sem-app"), "nada", false);
         QVERIFY(!dmg.isEmpty());
@@ -152,16 +152,16 @@ private slots:
 #ifndef Q_OS_WIN
         QSKIP("auxiliar do Windows");
 #else
-        const QString target = path(QStringLiteral("Programas/Airo"));
-        QVERIFY(writeFile(target + QStringLiteral("/Airo.exe"), "antiga"));
-        QVERIFY(writeFile(path(QStringLiteral("zip-src/Airo/Airo.exe")), "nova"));
-        QVERIFY(writeFile(path(QStringLiteral("zip-src/Airo/core/x.dll")), "dll"));
-        const QString zip = path(QStringLiteral("Airo-Windows-x64.zip"));
-        // Como o tools/package-windows.ps1: a pasta Airo\ na raiz do zip.
+        const QString target = path(QStringLiteral("Programas/4clip"));
+        QVERIFY(writeFile(target + QStringLiteral("/4clip.exe"), "antiga"));
+        QVERIFY(writeFile(path(QStringLiteral("zip-src/4clip/4clip.exe")), "nova"));
+        QVERIFY(writeFile(path(QStringLiteral("zip-src/4clip/core/x.dll")), "dll"));
+        const QString zip = path(QStringLiteral("4clip-Windows-x64.zip"));
+        // Como o tools/package-windows.ps1: a pasta 4clip\ na raiz do zip.
         const QString compress = QStringLiteral("Add-Type -AssemblyName System.IO.Compression.FileSystem; "
                                                 "[System.IO.Compression.ZipFile]::CreateFromDirectory('%1', '%2', "
                                                 "[System.IO.Compression.CompressionLevel]::Optimal, $true)")
-                                     .arg(QDir::toNativeSeparators(path(QStringLiteral("zip-src/Airo"))), QDir::toNativeSeparators(zip));
+                                     .arg(QDir::toNativeSeparators(path(QStringLiteral("zip-src/4clip"))), QDir::toNativeSeparators(zip));
         QCOMPARE(run(QStringLiteral("powershell.exe"), {QStringLiteral("-NoProfile"), QStringLiteral("-Command"), compress}), 0);
 
         UpdateInstallPlan plan;
@@ -175,7 +175,7 @@ private slots:
         if (result != 0)
             qWarning().noquote() << QString::fromUtf8(readFile(path(QStringLiteral("install.log"))));
         QCOMPARE(result, 0);
-        QCOMPARE(readFile(target + QStringLiteral("/Airo.exe")), QByteArray("nova"));
+        QCOMPARE(readFile(target + QStringLiteral("/4clip.exe")), QByteArray("nova"));
         QCOMPARE(readFile(target + QStringLiteral("/core/x.dll")), QByteArray("dll"));
         QVERIFY(!QFile::exists(target + QStringLiteral(".old-update")));
         QVERIFY(!QFile::exists(target + QStringLiteral(".new-update")));
@@ -186,7 +186,7 @@ private slots:
     void argumentsFollowTheScriptContract()
     {
         UpdateInstallPlan plan;
-        plan.target = QStringLiteral("/Applications/Airo.app");
+        plan.target = QStringLiteral("/Applications/4clip.app");
         plan.program = QStringLiteral("/bin/sh");
         plan.programArguments = {QStringLiteral("-x")};
         const QStringList args = ScriptUpdateInstaller(plan, QStringLiteral("/tmp/w"))

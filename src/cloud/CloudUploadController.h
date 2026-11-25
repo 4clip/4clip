@@ -9,7 +9,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class CloudClock;
 class CloudSettingsController;
@@ -39,7 +39,7 @@ class CloudUploadController : public QObject
     // "ready" | "disabled" | "paused" (operador) | "streaming" (esperando a transmissão parar).
     Q_PROPERTY(QString status READ status NOTIFY statusChanged)
     Q_PROPERTY(bool paused READ paused NOTIFY pausedChanged)
-    Q_PROPERTY(airo::UploadQueueModel *uploads READ uploads CONSTANT)
+    Q_PROPERTY(fourclip::UploadQueueModel *uploads READ uploads CONSTANT)
 
 public:
     // A limpeza local roda ao abrir e depois de hora em hora.
@@ -65,7 +65,7 @@ public:
 
     Q_INVOKABLE void retry(const QString &jobId);
     Q_INVOKABLE void remove(const QString &jobId);
-    // Pausa tudo até retomar (ou fechar o Airo): o envio em andamento para onde está.
+    // Pausa tudo até retomar (ou fechar o 4clip): o envio em andamento para onde está.
     Q_INVOKABLE void pause();
     Q_INVOKABLE void resume();
     // Apaga as cópias locais vencidas agora (a agenda de hora em hora chama isto).
@@ -75,8 +75,8 @@ public:
 signals:
     void statusChanged();
     void pausedChanged();
-    void uploaded(const airo::UploadJob &job);
-    void uploadFailed(const airo::UploadJob &job);
+    void uploaded(const fourclip::UploadJob &job);
+    void uploadFailed(const fourclip::UploadJob &job);
     // Aviso curto para a tela (App.notice): enviado, ou desistiu de enviar.
     void notice(const QString &message);
 
@@ -96,4 +96,4 @@ private:
     UploadQueueModel *m_uploads = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

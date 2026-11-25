@@ -5,7 +5,7 @@
 #include <QObject>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class RundownCues;
@@ -49,7 +49,7 @@ public:
 
 signals:
     void changed();
-    void cueRefused(airo::RundownItemId id);
+    void cueRefused(fourclip::RundownItemId id);
 
 private:
     bool runCue(RundownItemId id);
@@ -71,4 +71,4 @@ private:
     RundownItemId m_advancedFrom = NoRundownItem; // um avanço por fim de mídia
 };
 
-} // namespace airo
+} // namespace fourclip

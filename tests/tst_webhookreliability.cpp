@@ -21,9 +21,9 @@
 
 #include <memory>
 
-using namespace airo;
-using airo::test::FakeWebhookScheduler;
-using airo::test::LocalHttpServer;
+using namespace fourclip;
+using fourclip::test::FakeWebhookScheduler;
+using fourclip::test::LocalHttpServer;
 
 namespace {
 
@@ -173,7 +173,7 @@ private slots:
         const QString id = controller->add(draft(server->url()));
         delete controller;
         secrets->secretReads = 0;
-        createController(); // como ao abrir o Airo: lê os segredos agora
+        createController(); // como ao abrir o 4clip: lê os segredos agora
         const int readsAtStartup = secrets->secretReads;
         QCOMPARE(readsAtStartup, 1);
         for (int i = 1; i <= 3; ++i) {
@@ -181,13 +181,13 @@ private slots:
             QTRY_COMPARE_WITH_TIMEOUT(server->requests.size(), i, NetworkWaitMs);
         }
         QCOMPARE(secrets->secretReads, readsAtStartup);
-        QCOMPARE(QString::fromLatin1(server->requests.last().headers.value("x-airo-signature")),
+        QCOMPARE(QString::fromLatin1(server->requests.last().headers.value("x-fourclip-signature")),
             WebhookEnvelope::signature(server->requests.last().body, Secret));
         // Segredo trocado: o próximo envio já usa o novo, ainda sem ler o cofre.
         const QString fresh = controller->regenerateSecret(id);
         controller->publish(QStringLiteral("stream.started"), {});
         QTRY_COMPARE_WITH_TIMEOUT(server->requests.size(), 4, NetworkWaitMs);
-        QCOMPARE(QString::fromLatin1(server->requests.last().headers.value("x-airo-signature")),
+        QCOMPARE(QString::fromLatin1(server->requests.last().headers.value("x-fourclip-signature")),
             WebhookEnvelope::signature(server->requests.last().body, fresh));
         QCOMPARE(secrets->secretReads, readsAtStartup);
     }
@@ -197,7 +197,7 @@ private slots:
     void waitingForRetryCountsTowardsTheLimit()
     {
         server->status = 500;
-        QLoggingCategory::setFilterRules(QStringLiteral("airo.webhooks.warning=false")); // um aviso por descarte
+        QLoggingCategory::setFilterRules(QStringLiteral("fourclip.webhooks.warning=false")); // um aviso por descarte
         const auto restoreLogs = qScopeGuard([] { QLoggingCategory::setFilterRules({}); });
         WebhookSender sender;
         Webhook hook;
@@ -264,7 +264,7 @@ private slots:
         QCOMPARE(server->requests.size(), 1);
     }
 
-    // Reenviar uma entrega que ainda vai sair mandaria dois pedidos com o mesmo X-Airo-Delivery.
+    // Reenviar uma entrega que ainda vai sair mandaria dois pedidos com o mesmo X-4clip-Delivery.
     void resendWaitsUntilTheDeliveryIsFinished()
     {
         server->hang = true;

@@ -5,7 +5,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Ajudas do formulário de input Stream (QML `StreamUrls`): editar o endereço do SRT sem perder
 // os parâmetros dele, os limites dos controles e os endereços deste computador na rede local
@@ -45,7 +45,7 @@ public:
     // Endereço colado na aba de URL: as configurações com o endereço e, num srt://, o modo certo.
     Q_INVOKABLE QVariantMap withPastedUrl(const QVariantMap &settings, const QString &url) const;
     // O que digitar no OBS de quem envia: "srt://<este computador>:<porta>?mode=caller&latency=…",
-    // com os parâmetros do endereço em que o Airo escuta (streamid).
+    // com os parâmetros do endereço em que o 4clip escuta (streamid).
     Q_INVOKABLE QString senderUrl(const QString &host, const QString &listenerUrl, int latencyMs) const;
     // "Escutar em" do listener (SrtAddress): vazio = todas as interfaces.
     Q_INVOKABLE QString listenHostOf(const QString &url) const;
@@ -56,4 +56,4 @@ public:
     Q_INVOKABLE QVariantList senderAddresses(const QString &url) const;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 #include "Logging.h"
 #include "SecretStore.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -88,7 +88,7 @@ bool LicenseController::renews() const
 
 void LicenseController::signIn()
 {
-    m_login->start(tr("Airo · %1").arg(m_env.machine.name));
+    m_login->start(tr("4clip · %1").arg(m_env.machine.name));
 }
 
 void LicenseController::verifyNow()
@@ -254,4 +254,4 @@ void LicenseController::setBusy(bool busy)
     emit changed();
 }
 
-} // namespace airo
+} // namespace fourclip

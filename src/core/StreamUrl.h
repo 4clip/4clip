@@ -8,7 +8,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Endereços de input Stream: que protocolo é, se dá para abrir e como aparece para o operador.
 // Domínio puro (sem rede): a conexão de verdade é do motor.
@@ -56,4 +56,4 @@ int portOf(const QString &url);
 QString hostOf(const QString &url);
 
 } // namespace StreamUrl
-} // namespace airo
+} // namespace fourclip

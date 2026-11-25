@@ -1,6 +1,6 @@
 #include "MatchTypes.h"
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 std::optional<Side> sideOf(const QString &key)
 {
@@ -11,4 +11,4 @@ std::optional<Side> sideOf(const QString &key)
     return std::nullopt;
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

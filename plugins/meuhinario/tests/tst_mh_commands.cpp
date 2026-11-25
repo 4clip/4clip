@@ -10,9 +10,9 @@
 
 #include <QTest>
 
-using namespace airo;
-using namespace airo::meuhinario;
-using airo::plugincommon::test::FakeHost;
+using namespace fourclip;
+using namespace fourclip::meuhinario;
+using fourclip::plugincommon::test::FakeHost;
 
 namespace {
 
@@ -46,7 +46,7 @@ QVariantMap params(const QString &key, const QString &value)
 
 } // namespace
 
-// Ações com parâmetros do Meu Hinário (API do Airo) e o "hymnal" que o plugin publica no state.
+// Ações com parâmetros do Meu Hinário (API do 4clip) e o "hymnal" que o plugin publica no state.
 class TestCommands : public QObject
 {
     Q_OBJECT
@@ -262,7 +262,7 @@ private slots:
     // O plugin registra as ações com parâmetros (só para a API) e as leva ao HymnCommands.
     void pluginRegistersAndRunsTheApiActions()
     {
-        qputenv("AIRO_MEUHINARIO_URL", "http://127.0.0.1:9"); // nenhum pedido sai da máquina
+        qputenv("FOURCLIP_MEUHINARIO_URL", "http://127.0.0.1:9"); // nenhum pedido sai da máquina
         FakeHost host;
         MeuHinarioPlugin plugin;
         plugin.activate(host);
@@ -293,7 +293,7 @@ private slots:
         host.addInput(1, {{QStringLiteral("setting"), 0}});
         plugin.inputsChanged();
         QVERIFY(plugin.runActionWith(Actions::Toggle, NoInput, params(Actions::ValueParam, QStringLiteral("1"))));
-        // A busca é uma consulta (AiroPlugin::query), não uma ação; outras consultas: nullopt.
+        // A busca é uma consulta (FourclipPlugin::query), não uma ação; outras consultas: nullopt.
         const std::optional<QVariantMap> answer = plugin.query(Actions::Search, params(Actions::QueryParam, QStringLiteral("x")));
         QVERIFY(answer && answer->value(QStringLiteral("results")).toList().isEmpty()); // cache vazio
         QVERIFY(!plugin.query(QStringLiteral("meuhinario.other"), {}));

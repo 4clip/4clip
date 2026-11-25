@@ -3,7 +3,7 @@
 #include "PlacarTexts.h"
 #include "PluginHost.h"
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 ScoreboardEvents::ScoreboardEvents(plugin::PluginHost *host)
     : m_host(host)
@@ -61,4 +61,4 @@ void ScoreboardEvents::publish(Change change, const ScoreboardView &view)
         m_host->publishEvent(Changed, payload(view, key));
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

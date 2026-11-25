@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 ApiClientModel::ApiClientModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -81,4 +81,4 @@ void ApiClientModel::renameToken(const QString &tokenId, const QString &name)
     }
 }
 
-} // namespace airo
+} // namespace fourclip

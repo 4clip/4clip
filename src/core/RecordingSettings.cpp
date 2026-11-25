@@ -6,7 +6,7 @@
 #include <array>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -153,7 +153,7 @@ QString RecordingSettings::patternFor(const FileNaming &naming) const
     pattern.replace(InputVariable, input);
     pattern.replace(CounterVariable, QStringLiteral("%1").arg(naming.counter, CounterDigits, 10, QLatin1Char('0')));
     pattern = withoutForbiddenCharacters(pattern);
-    return pattern.isEmpty() ? QStringLiteral("Airo") : pattern;
+    return pattern.isEmpty() ? QStringLiteral("4clip") : pattern;
 }
 
 bool RecordingSettings::usesCounter(FileNaming::Kind kind) const
@@ -250,4 +250,4 @@ RecordingSettings RecordingSettings::fromMap(const QVariantMap &map)
     return settings;
 }
 
-} // namespace airo
+} // namespace fourclip

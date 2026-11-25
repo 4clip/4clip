@@ -6,13 +6,13 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Uma fonte NDI da lista do "Adicionar input", já resolvida pelo NdiDiscoveryController.
 struct NdiSourceRow
 {
     NdiSourceInfo info;
-    bool ownOutput = false; // saída NDI de um Airo neste computador (NdiSourceName::isAiroOutput)
+    bool ownOutput = false; // saída NDI de um 4clip neste computador (NdiSourceName::isFourclipOutput)
 
     bool operator==(const NdiSourceRow &) const = default;
 };
@@ -66,4 +66,4 @@ private:
     QList<NdiSourceRow> m_rows;
 };
 
-} // namespace airo
+} // namespace fourclip

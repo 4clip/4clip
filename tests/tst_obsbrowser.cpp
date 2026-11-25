@@ -22,7 +22,7 @@
 #include <functional>
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
@@ -95,11 +95,11 @@ private:
 } // namespace
 
 // Input Navegador e página de plugin com a libobs e o obs-browser de verdade (o CEF do
-// OBS.app, airo_bundle_obs_browser), pelo ObsEngine: os pixels de uma página local chegam à
+// OBS.app, fourclip_bundle_obs_browser), pelo ObsEngine: os pixels de uma página local chegam à
 // miniatura do input, a transparência de um overlay chega à cena, "Recarregar" relê a página
 // sem recriar a fonte, a página de um plugin (servidor em 127.0.0.1) troca o quadro, o
 // panel.html do Meu Hinário desenha o estado mandado pelo WebSocket e o motor fecha com páginas
-// abertas sem travar (o mesmo caminho de fechar o Airo).
+// abertas sem travar (o mesmo caminho de fechar o 4clip).
 class TestObsBrowser : public QObject
 {
     Q_OBJECT
@@ -232,7 +232,7 @@ private slots:
         if (!engine)
             QSKIP(qPrintable(QStringLiteral("libobs não iniciou: %1").arg(error)));
         if (!engine->supportsWebPages())
-            QSKIP("obs-browser fora do pacote (AIRO_WITH_BROWSER=OFF)");
+            QSKIP("obs-browser fora do pacote (FOURCLIP_WITH_BROWSER=OFF)");
         connect(engine.get(), &Engine::thumbnailReady, this, [this](int key, const QImage &image) { frames[key] = image; });
 
         writePage(QStringLiteral("cor.html"), body(QStringLiteral("background:rgb(230,20,150)")));
@@ -399,7 +399,7 @@ private slots:
         engine->setThumbnailKeys({ColorPageInput, OverlayInput, PluginPageInput});
     }
 
-    // "showing" só nas cenas que o Airo mostra; a página que pausa fora do ar conta só no
+    // "showing" só nas cenas que o 4clip mostra; a página que pausa fora do ar conta só no
     // preview, não na grade (miniaturas e displays de um input).
     void onlyShownScenesAreShowing()
     {
@@ -429,7 +429,7 @@ private slots:
         scenes.clear();
     }
 
-    // Fechar o Airo com páginas abertas, uma no program e outra num overlay (fontes ativas
+    // Fechar o 4clip com páginas abertas, uma no program e outra num overlay (fontes ativas
     // durante o obs_shutdown): o ObsEngine solta as cenas e o obs_shutdown descarrega o
     // obs-browser, que encerra o CEF (CefShutdown). Não pode travar nem deixar auxiliar vivo.
     void closingWithOpenPagesDoesNotHang()

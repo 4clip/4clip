@@ -3,7 +3,7 @@
 #include <QString>
 
 // Ids das ações do plugin (contrato público: vão em atalhos e gatilhos dos presets).
-namespace airo::meuhinario::Actions {
+namespace fourclip::meuhinario::Actions {
 
 inline const QString Next = QStringLiteral("meuhinario.next");
 inline const QString Previous = QStringLiteral("meuhinario.previous");
@@ -15,7 +15,7 @@ inline const QString PreviousHymn = QStringLiteral("meuhinario.previousHymn");
 inline const QString First = QStringLiteral("meuhinario.first");
 inline const QString OpenWindow = QStringLiteral("meuhinario.openWindow");
 
-// Com parâmetros (só pela API do Airo; atalhos e gatilhos não mandam parâmetros):
+// Com parâmetros (só pela API do 4clip; atalhos e gatilhos não mandam parâmetros):
 // estrofe `value` (1 = primeira; "chorus" = o refrão) do hino no ar.
 inline const QString Stanza = QStringLiteral("meuhinario.stanza");
 // Hino `number` (do hinário `hymnal`, opcional) na apresentação principal, como na janela Hinário.
@@ -28,14 +28,14 @@ inline const QString QueueRemove = QStringLiteral("meuhinario.queueRemove");
 // Leva o hino da posição `from` para a `to` da fila (0 = o primeiro).
 inline const QString QueueMove = QStringLiteral("meuhinario.queueMove");
 
-// Consulta (AiroPlugin::query, só pela API): hinos do cache deste computador cujo título ou
+// Consulta (FourclipPlugin::query, só pela API): hinos do cache deste computador cujo título ou
 // número tem o texto `query`, no hinário `hymnal` (opcional), até `limit`. Ver HymnTitleSearch.
 inline const QString Search = QStringLiteral("meuhinario.search");
 
-// Programação do Airo (HymnRundownCues): abre o hino `hymn` (id) na apresentação do input ao
+// Programação do 4clip (HymnRundownCues): abre o hino `hymn` (id) na apresentação do input ao
 // levar o item ao ar. Só a Programação a usa; não vai para a API (remote = false).
 inline const QString Cue = QStringLiteral("meuhinario.cue");
-// Consulta (AiroPlugin::query, InputType::rundownCuesQuery): os hinos da fila da apresentação
+// Consulta (FourclipPlugin::query, InputType::rundownCuesQuery): os hinos da fila da apresentação
 // do input `input` como itens da Programação.
 inline const QString RundownCuesQuery = QStringLiteral("meuhinario.rundownCues");
 
@@ -52,4 +52,4 @@ inline const QString HymnParam = QStringLiteral("hymn");
 inline const QString InputParam = QStringLiteral("input");
 inline const QString ChorusValue = QStringLiteral("chorus");
 
-} // namespace airo::meuhinario::Actions
+} // namespace fourclip::meuhinario::Actions

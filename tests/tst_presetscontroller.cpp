@@ -17,7 +17,7 @@
 
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 // Presets: salvar, abrir, recentes, abrir ao iniciar. O "App" aqui são três funções.
 class TestPresetsController : public QObject
@@ -32,7 +32,7 @@ private:
     QList<Project> opened;
     QStringList activePlugins; // o que o "registro de plugins" do App diria
 
-    QString path(const QString &name) const { return dir->filePath(name + QStringLiteral(".airo")); }
+    QString path(const QString &name) const { return dir->filePath(name + QStringLiteral(".4clip")); }
 
     static QByteArray contents(const QString &file)
     {
@@ -254,7 +254,7 @@ private slots:
 
     void newFromTemplateKeepsThePlaceholderWhenInactive()
     {
-        activePlugins = {QStringLiteral("io.airo.placar")};
+        activePlugins = {QStringLiteral("io.fourclip.placar")};
         presets->newFromTemplate(QStringLiteral("church"));
         for (InputId id : {9, 10}) {
             const Input *input = inputOf(opened.last(), id);
@@ -267,7 +267,7 @@ private slots:
     void suggestedPathCleansTheName()
     {
         const QString suggested = presets->suggestedPath(dir->path(), QStringLiteral("Culto: 10/11"));
-        QVERIFY(suggested.endsWith(QStringLiteral("Culto 10 11.airo")));
+        QVERIFY(suggested.endsWith(QStringLiteral("Culto 10 11.4clip")));
     }
 
     // --- Configurações › Geral: "Abrir último preset ao iniciar" ---
@@ -391,7 +391,7 @@ private slots:
         const QString file = path(QStringLiteral("antigo"));
         QFile writer(file);
         QVERIFY(writer.open(QIODevice::WriteOnly));
-        writer.write(R"({"airo": 1, "name": "Antigo",
+        writer.write(R"({"fourclip": 1, "name": "Antigo",
             "streaming": {"destinations": [{"id": "d1", "service": "youtube"}]}})");
         writer.close();
         QVERIFY(presets->saveAs(path(QStringLiteral("vazio")), QStringLiteral("Vazio"), {}, {}));
@@ -409,7 +409,7 @@ private slots:
         const QString file = path(QStringLiteral("domingo"));
         QVERIFY(presets->saveAs(file, QStringLiteral("Domingo"), {}));
         QSignalSpy failed(presets.get(), &PresetsController::failed);
-        const QString nowhere = dir->filePath(QStringLiteral("domingo.airo/dentro/Outro.airo"));
+        const QString nowhere = dir->filePath(QStringLiteral("domingo.4clip/dentro/Outro.4clip"));
         QVERIFY(!presets->saveAs(nowhere, QStringLiteral("Outro"), {}, {QStringLiteral("outputs")}));
         QCOMPARE(failed.count(), 1);
         QCOMPARE(presets->parts(), PresetParts{}.names());

@@ -8,7 +8,7 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 class SecretStore;
 
@@ -54,4 +54,4 @@ private:
     QString m_masked; // guardada para não ler o cofre a cada vez que o QML pergunta
 };
 
-} // namespace airo
+} // namespace fourclip

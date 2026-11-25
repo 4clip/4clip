@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
-// Pasta do Google Drive que recebe as gravações. Com o acesso "drive.file", o Airo só enxerga as
+// Pasta do Google Drive que recebe as gravações. Com o acesso "drive.file", o 4clip só enxerga as
 // pastas que ele mesmo criou; por isso dá para criar a pasta aqui (ela vira o destino na hora).
 FormField {
     id: field
@@ -13,7 +13,7 @@ FormField {
     readonly property var chosen: cloud.settings.drive || ({})
 
     label: qsTr("Pasta no Google Drive")
-    info: qsTr("O Airo só vê as pastas que ele mesmo criou no seu Drive. Crie uma pasta aqui, por exemplo Gravações da igreja.")
+    info: qsTr("O 4clip só vê as pastas que ele mesmo criou no seu Drive. Crie uma pasta aqui, por exemplo Gravações da igreja.")
     status: field.google.loadingFolders ? qsTr("Buscando as pastas…")
           : (field.chosen.folderId || "").length === 0 ? qsTr("Nenhuma pasta escolhida.") : ""
     statusIsWarning: !field.google.loadingFolders && (field.chosen.folderId || "").length === 0

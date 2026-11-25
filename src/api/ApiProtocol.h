@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class ApiState;
 
@@ -77,4 +77,4 @@ private:
     QHash<QString, Route> m_routes;
 };
 
-} // namespace airo
+} // namespace fourclip

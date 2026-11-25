@@ -5,7 +5,7 @@
 #include <functional>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -97,4 +97,4 @@ void NdiLibrary::resolveAll()
     }
 }
 
-} // namespace airo
+} // namespace fourclip

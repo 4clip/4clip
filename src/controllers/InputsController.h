@@ -13,7 +13,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class InputSecrets;
@@ -132,4 +132,4 @@ private:
     QString m_lastError;
 };
 
-} // namespace airo
+} // namespace fourclip

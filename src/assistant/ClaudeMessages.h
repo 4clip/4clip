@@ -7,7 +7,7 @@
 #include <QJsonObject>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Modelo e ajustes do pedido à API da Claude.
 struct ClaudeSettings
@@ -25,7 +25,7 @@ struct ClaudeSettings
 //
 // O pedido segue as regras da API para conversas com ferramentas:
 //   - histórico só cresce: a resposta da IA volta como chegou (thinking com assinatura incluído)
-//     e o estado do Airo vai num bloco de texto do turno em que foi lido;
+//     e o estado do 4clip vai num bloco de texto do turno em que foi lido;
 //   - `thinking.block_binding` com "drop_block": se o histórico mudar (ferramentas diferentes
 //     porque um plugin foi ligado), a API descarta o raciocínio antigo em vez de recusar;
 //   - `fallbacks: "default"`: se o modelo recusar por engano, a API tenta outro modelo;
@@ -54,4 +54,4 @@ private:
     static QString httpError(int status, const QJsonObject &json);
 };
 
-} // namespace airo
+} // namespace fourclip

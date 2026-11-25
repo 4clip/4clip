@@ -7,7 +7,7 @@
 #include "ScoreboardOutput.h"
 #include "ScoreboardPainter.h"
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 namespace {
 
@@ -65,4 +65,4 @@ ScoreboardView ScoreboardDraftPreview::viewOfDraft() const
     return PlacarTexts::viewOf(Match(draft.setup, PlacarTexts::withDefaults(draft.teams)), 0);
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

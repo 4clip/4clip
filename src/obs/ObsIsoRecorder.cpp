@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -30,7 +30,7 @@ ObsIsoRecorder::ObsIsoRecorder(ObsProgramEncoders &encoders, Callbacks callbacks
 {
 }
 
-// Fechando o Airo no meio: corta as saídas (sem esperar o "stop") e solta tudo na ordem.
+// Fechando o 4clip no meio: corta as saídas (sem esperar o "stop") e solta tudo na ordem.
 ObsIsoRecorder::~ObsIsoRecorder()
 {
     for (const std::unique_ptr<Track> &track : m_tracks)
@@ -124,7 +124,7 @@ bool ObsIsoRecorder::attachVideo(Track &track, const OutputEncoding &encoding, o
         *error = tr("não foi possível criar o vídeo do input");
         return false;
     }
-    track.video = ObsEncoders::createVideo(encoding, "Airo · ISO vídeo", video);
+    track.video = ObsEncoders::createVideo(encoding, "4clip · ISO vídeo", video);
     if (!track.video) {
         *error = tr("nenhum encoder de vídeo disponível neste formato");
         return false;
@@ -137,7 +137,7 @@ bool ObsIsoRecorder::openOutput(Track &track, const IsoTarget &target, QString *
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_string(settings, "path", target.path.toUtf8().constData());
     obs_data_set_string(settings, "muxer_settings", Fragmented);
-    track.output = obs_output_create("ffmpeg_muxer", "Airo · ISO", settings, nullptr);
+    track.output = obs_output_create("ffmpeg_muxer", "4clip · ISO", settings, nullptr);
     if (!track.output) {
         qCWarning(lcOutput) << "MultiCorder: obs_output_create(ffmpeg_muxer) falhou";
         *error = tr("a saída de gravação não está disponível");
@@ -269,4 +269,4 @@ void ObsIsoRecorder::finish()
     m_callbacks.state(false);
 }
 
-} // namespace airo
+} // namespace fourclip

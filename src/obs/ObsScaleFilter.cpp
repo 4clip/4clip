@@ -1,6 +1,6 @@
 #include "ObsScaleFilter.h"
 
-namespace airo {
+namespace fourclip {
 namespace ObsScaleFilter {
 
 obs_scale_type fromQuality(VideoProcessing::ScaleQuality quality)
@@ -27,4 +27,4 @@ void apply(obs_scene_t *scene, obs_scale_type filter)
 }
 
 } // namespace ObsScaleFilter
-} // namespace airo
+} // namespace fourclip

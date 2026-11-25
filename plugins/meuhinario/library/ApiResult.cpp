@@ -2,7 +2,7 @@
 
 #include <QCoreApplication>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 QString errorText(ApiError error)
 {
@@ -23,4 +23,4 @@ QString errorText(ApiError error)
     return {};
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

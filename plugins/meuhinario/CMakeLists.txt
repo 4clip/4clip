@@ -1,21 +1,21 @@
-# Plugin Meu Hinário (vem com o Airo). Ver docs/plugins/MEU-HINARIO.md.
+# Plugin Meu Hinário (vem com o 4clip). Ver docs/plugins/MEU-HINARIO.md.
 #   domain/   lógica pura: telas, apresentação, desenho da letra (testes próprios)
 #   library/  API do Meu Hinário, login por código, cache em disco, sincronização
-#   app/      o AiroPlugin e os objetos que o QML usa
-#   qml/      formulário, aba, janela Hinário e página de configurações (módulo AiroMeuHinario)
+#   app/      o FourclipPlugin e os objetos que o QML usa
+#   qml/      formulário, aba, janela Hinário e página de configurações (módulo FourclipMeuHinario)
 # O desenho da letra, o transporte HTTP, o servidor local e o panel.html vêm da biblioteca comum
-# dos plugins (plugins/common: airoplugin_render e airoplugin_common).
-# Só depende do contrato de plugins (airo_plugin_api) e de plugins/common, nunca do resto do Airo.
+# dos plugins (plugins/common: fourclipplugin_render e fourclipplugin_common).
+# Só depende do contrato de plugins (fourclip_plugin_api) e de plugins/common, nunca do resto do 4clip.
 add_subdirectory(domain)
 add_subdirectory(library)
 
 qt_add_library(meuhinario_plugin STATIC)
 
 qt_add_qml_module(meuhinario_plugin
-    URI AiroMeuHinario
+    URI FourclipMeuHinario
     VERSION 1.0
-    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/AiroMeuHinario
-    DEPENDENCIES AiroUi
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/FourclipMeuHinario
+    DEPENDENCIES FourclipUi
     QML_FILES
         qml/HymnalDraftControls.qml
         qml/HymnalForm.qml
@@ -66,10 +66,10 @@ qt_add_qml_module(meuhinario_plugin
 
 target_include_directories(meuhinario_plugin PUBLIC app)
 find_package(Qt6 REQUIRED COMPONENTS Network WebSockets)
-target_link_libraries(meuhinario_plugin PUBLIC airo_plugin_api airoplugin_common meuhinario_domain meuhinario_library
+target_link_libraries(meuhinario_plugin PUBLIC fourclip_plugin_api fourclipplugin_common meuhinario_domain meuhinario_library
                                                Qt6::Quick Qt6::Network Qt6::WebSockets)
-airo_set_compiler_options(meuhinario_plugin)
+fourclip_set_compiler_options(meuhinario_plugin)
 
-if(AIRO_BUILD_TESTS)
+if(FOURCLIP_BUILD_TESTS)
     add_subdirectory(tests)
 endif()

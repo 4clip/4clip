@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace airo::meuhinario;
+using namespace fourclip::meuhinario;
 
 namespace {
 
@@ -61,7 +61,7 @@ private slots:
         QCOMPARE(empty.stanzas, 0);
     }
 
-    // O caminho de volta, para "ir à estrofe N" (API do Airo): a mesma contagem.
+    // O caminho de volta, para "ir à estrofe N" (API do 4clip): a mesma contagem.
     void findsTheVerseOfAStanzaAndOfTheChorus()
     {
         QCOMPARE(StanzaPosition::verseOfStanza(hymn(), 1), 0);

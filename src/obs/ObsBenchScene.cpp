@@ -5,7 +5,7 @@
 #include <array>
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -29,9 +29,9 @@ ObsBenchScene::ObsBenchScene(const VideoFormat &format, const QString &image)
     if (!m_canvas)
         return;
     createSources(image);
-    m_scenes.emplace_back(buildScene("Airo · teste A", 0.0f));
-    m_scenes.emplace_back(buildScene("Airo · teste B", 1.7f));
-    m_transition = obs_source_create_private("fade_transition", "Airo · teste (transição)", nullptr);
+    m_scenes.emplace_back(buildScene("4clip · teste A", 0.0f));
+    m_scenes.emplace_back(buildScene("4clip · teste B", 1.7f));
+    m_transition = obs_source_create_private("fade_transition", "4clip · teste (transição)", nullptr);
     if (!m_transition)
         return;
     obs_transition_set_size(m_transition, uint32_t(format.width), uint32_t(format.height));
@@ -87,20 +87,20 @@ void ObsBenchScene::createCanvas()
         return;
     ovi.base_width = ovi.output_width = uint32_t(m_format.width);
     ovi.base_height = ovi.output_height = uint32_t(m_format.height);
-    m_canvas = obs_canvas_create_private("Airo · teste de desempenho", &ovi, EPHEMERAL);
+    m_canvas = obs_canvas_create_private("4clip · teste de desempenho", &ovi, EPHEMERAL);
 }
 
 void ObsBenchScene::createSources(const QString &image)
 {
     OBSDataAutoRelease imageSettings = obs_data_create();
     obs_data_set_string(imageSettings, "file", image.toUtf8().constData());
-    m_image = obs_source_create_private("image_source", "Airo · teste (imagem)", imageSettings);
+    m_image = obs_source_create_private("image_source", "4clip · teste (imagem)", imageSettings);
     for (long long color : BoxColors) {
         OBSDataAutoRelease settings = obs_data_create();
         obs_data_set_int(settings, "color", color);
         obs_data_set_int(settings, "width", int(float(m_format.width) * BoxRatio));
         obs_data_set_int(settings, "height", int(float(m_format.height) * BoxRatio));
-        m_boxes.emplace_back(obs_source_create_private("color_source_v3", "Airo · teste (caixa)", settings));
+        m_boxes.emplace_back(obs_source_create_private("color_source_v3", "4clip · teste (caixa)", settings));
     }
 }
 
@@ -150,4 +150,4 @@ void ObsBenchScene::animate(double seconds)
     obs_transition_start(m_transition, OBS_TRANSITION_MODE_AUTO, FadeMs, next);
 }
 
-} // namespace airo
+} // namespace fourclip

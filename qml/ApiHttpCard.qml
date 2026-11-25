@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // API HTTP (mockup ApiWebsocket): liga e desliga; ligada, mostra o endpoint, um exemplo de
 // URL e a porta. Usa o mesmo token do WebSocket.

@@ -2,7 +2,7 @@
 
 #include <QJsonArray>
 
-namespace airo::placar::ScoreboardMessage {
+namespace fourclip::placar::ScoreboardMessage {
 
 namespace {
 
@@ -57,4 +57,4 @@ QJsonObject state(const ScoreboardView &view, const ScoreboardLook &look)
     };
 }
 
-} // namespace airo::placar::ScoreboardMessage
+} // namespace fourclip::placar::ScoreboardMessage

@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 FileDigest::FileDigest(QObject *parent)
     : QObject(parent)
@@ -74,4 +74,4 @@ FileDigest::Result FileDigest::md5Now(const QString &filePath)
     return result;
 }
 
-} // namespace airo
+} // namespace fourclip

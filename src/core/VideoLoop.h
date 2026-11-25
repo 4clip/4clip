@@ -3,7 +3,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 struct Input;
 
@@ -29,4 +29,4 @@ void keepCurrent(Input &input, const Input &current, const QVariantMap &draft);
 
 } // namespace VideoLoop
 
-} // namespace airo
+} // namespace fourclip

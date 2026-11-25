@@ -5,10 +5,10 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Input de plugin (InputKind::Plugin): em `settings`, "plugin" é o id do manifesto,
-// "type" o tipo de input dele e "state" o mapa que o plugin guarda. O Airo não lê o estado.
+// "type" o tipo de input dele e "state" o mapa que o plugin guarda. O 4clip não lê o estado.
 namespace PluginInput {
 
 bool isValid(const Input &input);
@@ -21,4 +21,4 @@ void setState(Input &input, const QVariantMap &state);
 QVariantMap settingsFor(const QString &pluginId, const QString &typeId, const QVariantMap &state = {});
 
 } // namespace PluginInput
-} // namespace airo
+} // namespace fourclip

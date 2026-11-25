@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class AudioSettingsController;
 class Engine;
@@ -62,4 +62,4 @@ private:
     std::optional<AudioOutputRoute> m_route; // a dos fones agora (soloRoute)
 };
 
-} // namespace airo
+} // namespace fourclip

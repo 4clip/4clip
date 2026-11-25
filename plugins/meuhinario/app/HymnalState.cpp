@@ -2,7 +2,7 @@
 
 #include "StanzaPosition.h"
 
-namespace airo::meuhinario::HymnalState {
+namespace fourclip::meuhinario::HymnalState {
 
 namespace {
 
@@ -52,4 +52,4 @@ QVariantMap of(const Source &source, KnownHymns &known)
             {QStringLiteral("queue"), queueOf(show, known)}};
 }
 
-} // namespace airo::meuhinario::HymnalState
+} // namespace fourclip::meuhinario::HymnalState

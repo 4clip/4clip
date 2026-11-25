@@ -14,13 +14,13 @@
 
 #include <utility>
 
-using namespace airo;
+using namespace fourclip;
 using namespace updatetest;
 
 namespace {
 
-const QUrl FeedUrl(QStringLiteral("https://example.org/airo-update.json"));
-const QUrl PackageUrl(QStringLiteral("https://example.org/Airo-test.pkg"));
+const QUrl FeedUrl(QStringLiteral("https://example.org/4clip-update.json"));
+const QUrl PackageUrl(QStringLiteral("https://example.org/4clip-test.pkg"));
 const QByteArray Package(4096, 'p');
 
 // Responde pelo endereço; o que não está no mapa falha (sem internet). `hold` segura o
@@ -316,7 +316,7 @@ private slots:
     void readyInstallsOnlyWhenClosingAndNothingOnAir()
     {
         becomeReady();
-        const QString package = QDir(downloads()).filePath(QStringLiteral("Airo-test.pkg"));
+        const QString package = QDir(downloads()).filePath(QStringLiteral("4clip-test.pkg"));
         QVERIFY(QFile::exists(package));
 
         m_updates->setOnAir(true);
@@ -364,7 +364,7 @@ private slots:
     void leftoverDownloadsAreRemovedOnStart()
     {
         QDir().mkpath(downloads());
-        QFile old(QDir(downloads()).filePath(QStringLiteral("Airo-velho.pkg.part")));
+        QFile old(QDir(downloads()).filePath(QStringLiteral("4clip-velho.pkg.part")));
         QVERIFY(old.open(QIODevice::WriteOnly));
         old.close();
         create();

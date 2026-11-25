@@ -1,4 +1,4 @@
-# App mobile (Airo Remoto, em mobile/): tipos, lint, testes e o expo-doctor. Só JavaScript, num
+# App mobile (4clip Remoto, em mobile/): tipos, lint, testes e o expo-doctor. Só JavaScript, num
 # runner Linux; nada de build nativo (o dev client sai pelo EAS Build, veja mobile/README.md).
 # Roda quando algo em mobile/ (ou este arquivo) muda.
 name: mobile
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   checks:
-    name: Airo Remoto (tsc, eslint, jest)
+    name: 4clip Remoto (tsc, eslint, jest)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:

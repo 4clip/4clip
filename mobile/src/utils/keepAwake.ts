@@ -1,6 +1,6 @@
 import type { ConnectionStatus } from '../api/protocol';
 
-export const KeepAwakeTag = 'airo-remoto-conectado';
+export const KeepAwakeTag = 'fourclip-remoto-conectado';
 
 export interface KeepAwakeApi {
   activate(tag: string): Promise<unknown>;

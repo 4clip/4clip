@@ -1,6 +1,6 @@
 #include "SportRules.h"
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 namespace {
 
@@ -120,4 +120,4 @@ GameSetup SportRules::defaultsFor(Sport sport)
     return GameSetup {};
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

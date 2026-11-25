@@ -12,7 +12,7 @@
 class QTcpSocket;
 class QWebSocket;
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 // Servidor local do plugin (permissão "localServer"): só em 127.0.0.1, porta escolhida pelo
 // sistema, aberto no primeiro uso. Cada input ganha um caminho com token
@@ -67,4 +67,4 @@ private:
     QHash<QString, QString> m_storage; // "/storage/<nome>" → arquivo do cache
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

@@ -10,7 +10,7 @@
 
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 

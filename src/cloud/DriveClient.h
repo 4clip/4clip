@@ -16,7 +16,7 @@
 class QNetworkAccessManager;
 class QNetworkReply;
 
-namespace airo {
+namespace fourclip {
 
 class BandwidthLimiter;
 class CloudClock;
@@ -94,4 +94,4 @@ private:
     quint64 m_generation = 0; // cancel() invalida os de Transfer que ainda esperam o token
 };
 
-} // namespace airo
+} // namespace fourclip

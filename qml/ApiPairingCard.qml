@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Parear app mobile (mockup ApiWebsocket): "Gerar código" cria um código de 6 dígitos que vale
-// por 5 minutos e uma vez só, mostrado também num QR com o endereço; o app Airo Remoto lê o QR
+// por 5 minutos e uma vez só, mostrado também num QR com o endereço; o app 4clip Remoto lê o QR
 // (ou o operador digita o código), manda o código pelo WebSocket e recebe um token com as
 // permissões do modelo "App mobile". Precisa do servidor WebSocket ligado.
 ApiCard {
@@ -18,7 +18,7 @@ ApiCard {
     readonly property bool showCode: pairing.active && api.webSocketRunning
 
     title: qsTr("Parear app mobile")
-    description: qsTr("No app Airo Remoto, toque em “Conectar” e aponte a câmera para o código.")
+    description: qsTr("No app 4clip Remoto, toque em “Conectar” e aponte a câmera para o código.")
     contentSpacing: 12
 
     // "4:32"
@@ -26,17 +26,17 @@ ApiCard {
         return qsTr("%1:%2").arg(Math.floor(seconds / 60)).arg(String(seconds % 60).padStart(2, "0"))
     }
 
-    // O anúncio na rede (mDNS) não foi confirmado: o app não acha o Airo em "Na rede". No macOS
+    // O anúncio na rede (mDNS) não foi confirmado: o app não acha o 4clip em "Na rede". No macOS
     // é a permissão Rede local negada; o texto diz onde ligar.
     WarningNote {
         Layout.fillWidth: true
         visible: card.api.announcementUnconfirmed && card.api.webSocketRunning
         text: Qt.platform.os === "osx"
-            ? qsTr("O macOS não deixou o Airo aparecer na rede. Ligue o Airo em Ajustes do Sistema › Privacidade e Segurança › Rede local. O QR e o código continuam funcionando.")
-            : qsTr("O sistema não confirmou o anúncio do Airo na rede, e o app pode não achá-lo em “Na rede”. O QR e o código continuam funcionando.")
+            ? qsTr("O macOS não deixou o 4clip aparecer na rede. Ligue o 4clip em Ajustes do Sistema › Privacidade e Segurança › Rede local. O QR e o código continuam funcionando.")
+            : qsTr("O sistema não confirmou o anúncio do 4clip na rede, e o app pode não achá-lo em “Na rede”. O QR e o código continuam funcionando.")
     }
 
-    // O QR leva o link airo://pair?... (App.api.pairing.link); some quando o código vence ou o
+    // O QR leva o link fourclip://pair?... (App.api.pairing.link); some quando o código vence ou o
     // WebSocket desliga. Preto sobre branco nos dois temas: leitores de QR não leem invertido.
     Rectangle {
         Layout.alignment: Qt.AlignHCenter
@@ -60,7 +60,7 @@ ApiCard {
     // Sem link com o código valendo: o computador não tem rede (só o endereço local).
     CenteredText {
         visible: card.showCode && card.pairing.link.length === 0
-        text: qsTr("Sem rede: conecte o computador ao Wi-Fi ou ao cabo de rede para o celular achar o Airo.")
+        text: qsTr("Sem rede: conecte o computador ao Wi-Fi ou ao cabo de rede para o celular achar o 4clip.")
         color: Theme.warningText
     }
 
@@ -102,7 +102,7 @@ ApiCard {
         text: !card.api.webSocketRunning ? qsTr("Ligue o servidor WebSocket para parear um aparelho.")
             : card.pairing.pairedName.length > 0 ? qsTr("%1 pareado. Gere outro código para o próximo aparelho.").arg(card.pairing.pairedName)
             : card.pairing.expired ? qsTr("O código venceu sem ser usado.")
-            : qsTr("Gere um código e digite no app Airo Remoto.")
+            : qsTr("Gere um código e digite no app 4clip Remoto.")
         color: card.pairing.pairedName.length > 0 && card.api.webSocketRunning ? Theme.success : Theme.textSecondary
     }
 

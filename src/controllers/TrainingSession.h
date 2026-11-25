@@ -8,7 +8,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class PresetsController;
 class TrainingMode;
@@ -36,7 +36,7 @@ public:
     bool active() const { return m_active; }
     // Recusa (sinal refused) com algo no ar: o projeto aberto sairia do ar. Antes de trocar,
     // salva o preset aberto se ele tem arquivo e o salvamento automático está ligado: fechar o
-    // Airo no meio do tour não perde o que ainda não tinha sido salvo.
+    // 4clip no meio do tour não perde o que ainda não tinha sido salvo.
     bool begin();
     // Volta ao projeto de antes. Devolve se ele tinha arquivo (sem arquivo, a tela de presets).
     bool end();
@@ -55,4 +55,4 @@ private:
     bool m_active = false;
 };
 
-} // namespace airo
+} // namespace fourclip

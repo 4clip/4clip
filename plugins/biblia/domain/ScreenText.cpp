@@ -2,7 +2,7 @@
 
 #include "ReferenceFormat.h"
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 ScreenText ScreenText::of(const BibleScreen &screen, const QString &bookName, int chapter, const QString &abbreviation,
     const DisplayStyle &style)
@@ -17,4 +17,4 @@ ScreenText ScreenText::of(const BibleScreen &screen, const QString &bookName, in
     return {screen.body, label};
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo::PerformanceRating {
+namespace fourclip::PerformanceRating {
 
 namespace {
 
@@ -58,4 +58,4 @@ QString key(Headroom headroom)
     return QStringLiteral("notRecommended");
 }
 
-} // namespace airo::PerformanceRating
+} // namespace fourclip::PerformanceRating

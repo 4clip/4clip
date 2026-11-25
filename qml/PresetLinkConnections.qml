@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 
-// Link airo://open?preset=<nome> (App.presetLink decide o que abrir): a janela vem para frente;
+// Link fourclip://open?preset=<nome> (App.presetLink decide o que abrir): a janela vem para frente;
 // a tela de presets aparece quando o link não tem preset para abrir e some quando ele abriu um.
 Item {
     id: link

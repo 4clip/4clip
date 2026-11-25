@@ -2,7 +2,7 @@
 
 #include "Input.h"
 
-namespace airo {
+namespace fourclip {
 
 void NewInputAudio::applyTo(Input &input) const
 {
@@ -15,4 +15,4 @@ bool NewInputAudio::isCameraFeed(InputKind::Value kind)
     return kind == InputKind::Camera || kind == InputKind::Network;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -1,8 +1,8 @@
 {
-    "id": "io.airo.exemplo",
+    "id": "io.fourclip.exemplo",
     "name": "Exemplo externo",
     "version": "1.0.0",
-    "vendor": "Airo",
+    "vendor": "4clip",
     "description": "Contador de exemplo em processo separado.",
     "apiMin": 2,
     "apiMax": 2,
@@ -17,8 +17,8 @@
         }
     ],
     "actions": [
-        { "id": "io.airo.exemplo.contar", "label": "Exemplo › Contar", "icon": "next" },
-        { "id": "io.airo.exemplo.cair", "label": "Exemplo › Simular queda", "icon": "stop" }
+        { "id": "io.fourclip.exemplo.contar", "label": "Exemplo › Contar", "icon": "next" },
+        { "id": "io.fourclip.exemplo.cair", "label": "Exemplo › Simular queda", "icon": "stop" }
     ],
     "inputTypes": [
         {
@@ -29,10 +29,10 @@
         }
     ],
     "platforms": {
-        "macos-arm64": "bin/macos-arm64/airo-plugin-exemplo",
-        "macos-x64": "bin/macos-x64/airo-plugin-exemplo",
-        "linux-x64": "bin/linux-x64/airo-plugin-exemplo",
-        "linux-arm64": "bin/linux-arm64/airo-plugin-exemplo",
-        "windows-x64": "bin/windows-x64/airo-plugin-exemplo.exe"
+        "macos-arm64": "bin/macos-arm64/fourclip-plugin-exemplo",
+        "macos-x64": "bin/macos-x64/fourclip-plugin-exemplo",
+        "linux-x64": "bin/linux-x64/fourclip-plugin-exemplo",
+        "linux-arm64": "bin/linux-arm64/fourclip-plugin-exemplo",
+        "windows-x64": "bin/windows-x64/fourclip-plugin-exemplo.exe"
     }
 }

@@ -5,7 +5,7 @@
 #include <QStringList>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Cabeçalho extra que o servidor do operador exige (ex.: Authorization). O valor é tratado
 // como segredo: fica no cofre do sistema, nunca no QSettings nem no histórico.
@@ -17,7 +17,7 @@ struct WebhookHeader
     bool operator==(const WebhookHeader &) const = default;
 };
 
-// Um webhook (Configurações › Webhooks): para onde o Airo avisa e quais eventos.
+// Um webhook (Configurações › Webhooks): para onde o 4clip avisa e quais eventos.
 // Vale para o computador (QSettings do app), não para o preset: o servidor do painel da
 // igreja é o mesmo qualquer que seja o evento aberto. O segredo HMAC e os valores dos
 // cabeçalhos extras ficam no SecretStore (ver WebhookSecrets).
@@ -35,7 +35,7 @@ struct Webhook
         NoEvents,
         UnknownEvent,
         InvalidHeader, // nome fora do padrão HTTP ou CR/LF no valor
-        ReservedHeader, // Content-Type, User-Agent, Host, Content-Length, X-Airo-*
+        ReservedHeader, // Content-Type, User-Agent, Host, Content-Length, X-4clip-*
         TooManyHeaders,
         UnavailableEvent, // de plugin desativado, num webhook que ainda não o assinava
     };
@@ -51,7 +51,7 @@ struct Webhook
     QString name;
     Method method = Method::Post;
     QString url;
-    QStringList events; // nomes técnicos: do Airo (WebhookEvents) ou de plugins (WebhookCatalog)
+    QStringList events; // nomes técnicos: do 4clip (WebhookEvents) ou de plugins (WebhookCatalog)
     int retries = DefaultRetries;
     Backoff backoff = Backoff::Growing;
     int timeoutSeconds = DefaultTimeoutSeconds;
@@ -84,4 +84,4 @@ struct Webhook
     static Webhook fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 namespace TransitionButtonList {
 
 namespace {
@@ -86,4 +86,4 @@ TransitionButtons fromList(const QVariantList &list)
 }
 
 } // namespace TransitionButtonList
-} // namespace airo
+} // namespace fourclip

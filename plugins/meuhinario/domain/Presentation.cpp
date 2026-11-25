@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -151,4 +151,4 @@ void Presentation::moveTo(const Slide &slide)
     m_offset = slide.offset;
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

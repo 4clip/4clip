@@ -5,9 +5,9 @@
 #include <QStringList>
 #include <QtGlobal>
 
-namespace airo {
+namespace fourclip {
 
-// Mixagens de áudio do Airo. A libobs mistura até 6 saídas (MAX_AUDIO_MIXES): a 0 é o Master
+// Mixagens de áudio do 4clip. A libobs mistura até 6 saídas (MAX_AUDIO_MIXES): a 0 é o Master
 // (padrão da transmissão e da gravação; o loudness mede só ela) e as 1–5 são os buses
 // auxiliares A–E, que um destino ou a gravação também podem escolher. O mockup mostra
 // A–G, mas F e G não existiriam de verdade no motor.
@@ -63,7 +63,7 @@ int percentFromDb(double db);
 
 } // namespace AudioVolume
 
-// Taxas de amostragem que o Airo oferece (Configurações › Áudio). 48 kHz é o padrão de vídeo.
+// Taxas de amostragem que o 4clip oferece (Configurações › Áudio). 48 kHz é o padrão de vídeo.
 inline constexpr int DefaultAudioSampleRate = 48000;
 inline constexpr int CdAudioSampleRate = 44100;
 
@@ -91,4 +91,4 @@ struct AudioOutputRoute
     bool operator==(const AudioOutputRoute &) const = default;
 };
 
-} // namespace airo
+} // namespace fourclip

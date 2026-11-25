@@ -9,7 +9,7 @@
 class QNetworkAccessManager;
 class QNetworkReply;
 
-namespace airo {
+namespace fourclip {
 
 // LicenseServer pela API /api/v1 do airo-web (docs/LICENCA-DESENHO.md).
 class HttpLicenseServer final : public QObject, public LicenseServer
@@ -19,7 +19,7 @@ class HttpLicenseServer final : public QObject, public LicenseServer
 public:
     HttpLicenseServer(QNetworkAccessManager *network, QUrl base, QObject *parent = nullptr);
 
-    // Endereço do servidor: AIRO_LICENSE_SERVER (ambiente) ou o do build.
+    // Endereço do servidor: FOURCLIP_LICENSE_SERVER (ambiente) ou o do build.
     static QUrl configuredBase();
 
     void requestLicense(const QString &token, const MachineIdentity &machine, Callback<LicenseReply> done) override;
@@ -41,4 +41,4 @@ private:
     QUrl m_base;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -3,7 +3,7 @@
 #include <QNetworkInterface>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Nome da interface de rede que o operador reconhece. No macOS é o mesmo de Ajustes › Rede
 // ("Wi-Fi", "Ethernet", "Thunderbolt Bridge"; SCNetworkInterfaceGetLocalizedDisplayName, no
@@ -11,4 +11,4 @@ namespace airo {
 // interfaces que o macOS não lista (lo0, utun), o humanReadableName do Qt.
 QString networkInterfaceName(const QNetworkInterface &interface);
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -153,4 +153,4 @@ void ExternalPluginModel::update(int row, const QVariantMap &next)
     emit dataChanged(index(row), index(row), changed);
 }
 
-} // namespace airo
+} // namespace fourclip

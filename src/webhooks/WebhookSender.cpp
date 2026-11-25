@@ -8,7 +8,7 @@
 
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -98,4 +98,4 @@ void WebhookSender::send(const WebhookRequest &request, Done done)
     });
 }
 
-} // namespace airo
+} // namespace fourclip

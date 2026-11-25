@@ -5,7 +5,7 @@
 #include <QJsonArray>
 #include <QJsonObject>
 
-namespace airo::store {
+namespace fourclip::store {
 
 namespace {
 
@@ -54,7 +54,7 @@ std::optional<StoreVersion> readVersion(const QJsonObject &o)
 
 StoreCompatibility readCompatibility(const QJsonObject &o)
 {
-    return {text(o, "airoMin"), json::stringList(o.value(QLatin1String("platforms"))),
+    return {text(o, "fourclipMin"), json::stringList(o.value(QLatin1String("platforms"))),
             json::stringList(o.value(QLatin1String("requirements")))};
 }
 
@@ -91,4 +91,4 @@ StoreResult<StorePluginDetails> StorePluginDetails::parse(const QByteArray &json
     return StoreResult<StorePluginDetails>::success(std::move(d));
 }
 
-} // namespace airo::store
+} // namespace fourclip::store

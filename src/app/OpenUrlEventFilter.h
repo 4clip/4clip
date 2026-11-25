@@ -6,10 +6,10 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
-// Links `airo://` entregues pelo sistema: QFileOpenEvent no macOS; no Windows e no Linux, o
-// argumento do processo e o LinkRelay (deliver). O link que abriu o Airo pode chegar antes de a
+// Links `fourclip://` entregues pelo sistema: QFileOpenEvent no macOS; no Windows e no Linux, o
+// argumento do processo e o LinkRelay (deliver). O link que abriu o 4clip pode chegar antes de a
 // interface existir: os links ficam guardados até alguém passar a recebê-los (setHandler), e
 // então saem na ordem em que chegaram.
 class OpenUrlEventFilter : public QObject
@@ -35,4 +35,4 @@ private:
     QList<QUrl> m_pending;
 };
 
-} // namespace airo
+} // namespace fourclip

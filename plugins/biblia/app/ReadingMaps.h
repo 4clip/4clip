@@ -6,7 +6,7 @@
 
 #include <QVariantMap>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // O que o QML lê da leitura (ReadingHub::current e ReadingHub::inputView), em mapas simples.
 // Só lê: nada muda.
@@ -21,4 +21,4 @@ QVariantMap inputView(const ReadingView &view, const BibleReading &reading, cons
 
 } // namespace ReadingMaps
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

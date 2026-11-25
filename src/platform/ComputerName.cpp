@@ -6,7 +6,7 @@
 #include <SystemConfiguration/SystemConfiguration.h>
 #endif
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -34,4 +34,4 @@ QString computerName()
     return QSysInfo::machineHostName();
 }
 
-} // namespace airo
+} // namespace fourclip

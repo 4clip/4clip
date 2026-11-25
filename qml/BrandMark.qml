@@ -1,13 +1,13 @@
 import QtQuick
 
-// Marca do Airo: um "a" (anel e haste) com o ponto de tally. Desenhada com retângulos para ficar
-// nítida em qualquer tamanho e seguir o Theme. Mesmo desenho de design/logo/airo-mark.svg.
+// Marca do 4clip: um "a" (anel e haste) com o ponto de tally. Desenhada com retângulos para ficar
+// nítida em qualquer tamanho e seguir o Theme. Mesmo desenho de design/logo/fourclip-mark.svg.
 Item {
     id: mark
 
     property real markHeight: 18
 
-    // Medidas do desenho original (airo-mark.svg): caixa de 85 × 64, traço de 18.
+    // Medidas do desenho original (fourclip-mark.svg): caixa de 85 × 64, traço de 18.
     readonly property real designWidth: 85
     readonly property real designHeight: 64
     readonly property real designStroke: 18

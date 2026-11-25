@@ -8,7 +8,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -25,15 +25,15 @@ LinkRelay::LinkRelay(QString serverName, QObject *parent)
     , m_serverName(std::move(serverName))
     , m_server(new QLocalServer(this))
 {
-    // Só este usuário entrega links a este Airo.
+    // Só este usuário entrega links a este 4clip.
     m_server->setSocketOptions(QLocalServer::UserAccessOption);
     connect(m_server, &QLocalServer::newConnection, this, &LinkRelay::accept);
 }
 
 QString LinkRelay::defaultServerName()
 {
-    const QString base = QStringLiteral("io.airo.studio.links");
-    const QByteArray settings = qgetenv("AIRO_SETTINGS");
+    const QString base = QStringLiteral("io.fourclip.studio.links");
+    const QByteArray settings = qgetenv("FOURCLIP_SETTINGS");
     if (settings.isEmpty())
         return base;
     const QByteArray hash = QCryptographicHash::hash(settings, QCryptographicHash::Sha1).toHex();
@@ -44,7 +44,7 @@ QUrl LinkRelay::linkIn(const QStringList &arguments)
 {
     for (const QString &argument : arguments.mid(1)) {
         const QUrl link(argument);
-        if (argument.size() <= MaxMessageBytes && isAiroLink(link))
+        if (argument.size() <= MaxMessageBytes && isFourclipLink(link))
             return link;
     }
     return {};
@@ -53,7 +53,7 @@ QUrl LinkRelay::linkIn(const QStringList &arguments)
 bool LinkRelay::send(const QString &serverName, const QUrl &link)
 {
     const QByteArray message = link.toEncoded() + MessageEnd;
-    if (!isAiroLink(link) || message.size() > MaxMessageBytes)
+    if (!isFourclipLink(link) || message.size() > MaxMessageBytes)
         return false;
     QLocalSocket socket;
     socket.connectToServer(serverName, PipeMode);
@@ -73,11 +73,11 @@ bool LinkRelay::listen()
     // toma o nome de quem já escutava.
     if (someoneListens(m_serverName))
         return false;
-    // Sobra de um Airo que fechou sem limpar: o nome está preso a ninguém.
+    // Sobra de um 4clip que fechou sem limpar: o nome está preso a ninguém.
     QLocalServer::removeServer(m_serverName);
     const bool listening = m_server->listen(m_serverName);
     if (!listening)
-        qCWarning(lcApp) << "Links airo:// não serão recebidos de outro processo:" << m_server->errorString();
+        qCWarning(lcApp) << "Links fourclip:// não serão recebidos de outro processo:" << m_server->errorString();
     return listening;
 }
 
@@ -100,15 +100,15 @@ void LinkRelay::read(QLocalSocket *socket)
     const QByteArray line = socket->readLine(MaxMessageBytes + 1).trimmed();
     socket->disconnectFromServer();
     const QUrl link = QUrl::fromEncoded(line, QUrl::StrictMode);
-    if (isAiroLink(link))
+    if (isFourclipLink(link))
         emit received(link);
     else
-        qCWarning(lcApp) << "Mensagem ignorada no canal de links: não é um link airo:";
+        qCWarning(lcApp) << "Mensagem ignorada no canal de links: não é um link fourclip:";
 }
 
-bool LinkRelay::isAiroLink(const QUrl &link)
+bool LinkRelay::isFourclipLink(const QUrl &link)
 {
-    return link.isValid() && link.scheme().compare(QLatin1String("airo"), Qt::CaseInsensitive) == 0;
+    return link.isValid() && link.scheme().compare(QLatin1String("fourclip"), Qt::CaseInsensitive) == 0;
 }
 
 bool LinkRelay::someoneListens(const QString &serverName)
@@ -118,4 +118,4 @@ bool LinkRelay::someoneListens(const QString &serverName)
     return probe.waitForConnected(SendTimeoutMs);
 }
 
-} // namespace airo
+} // namespace fourclip

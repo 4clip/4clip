@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
-import AiroBiblia
+import FourclipUi
+import FourclipBiblia
 
 // "Adicionar input › Bíblia" (mockup AddBible): busca, passagem, versículos, exibição e a fila
 // do evento. Grava em settings.state: `style`, `firstPassage` (com `verse`, o versículo da prévia)

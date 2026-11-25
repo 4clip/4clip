@@ -2,7 +2,7 @@
 
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -26,7 +26,7 @@ ObsMasterBus::ObsMasterBus(int sampleRate)
     , m_limiter(sampleRate)
 {
     audio_output_info info{};
-    info.name = "Airo · Master";
+    info.name = "4clip · Master";
     info.samples_per_sec = uint32_t(sampleRate);
     info.format = AUDIO_FORMAT_FLOAT_PLANAR;
     info.speakers = SPEAKERS_STEREO;
@@ -34,7 +34,7 @@ ObsMasterBus::ObsMasterBus(int sampleRate)
     info.input_param = this;
     if (audio_output_open(&m_audio, &info) != AUDIO_OUTPUT_SUCCESS) {
         m_audio = nullptr;
-        qCWarning(lcEngine) << "Master do Airo não abriu: a saída usa o áudio da libobs, sem limiter";
+        qCWarning(lcEngine) << "Master do 4clip não abriu: a saída usa o áudio da libobs, sem limiter";
         return;
     }
     // Sem allow_clipping a soma chegaria já cortada em ±1 e o limiter não teria o que segurar.
@@ -65,7 +65,7 @@ void ObsMasterBus::logProblems()
     const std::uint64_t dropped = m_feed.dropped();
     if (underruns == m_reportedUnderruns && dropped == m_reportedDropped)
         return;
-    qCWarning(lcEngine) << "Master do Airo: blocos de silêncio" << underruns - m_reportedUnderruns
+    qCWarning(lcEngine) << "Master do 4clip: blocos de silêncio" << underruns - m_reportedUnderruns
                         << "e blocos descartados" << dropped - m_reportedDropped << "desde o último aviso";
     m_reportedUnderruns = underruns;
     m_reportedDropped = dropped;
@@ -81,7 +81,7 @@ void ObsMasterBus::push(void *param, std::size_t, audio_data *data)
                      reinterpret_cast<const float *>(data->data[1]), int(data->frames));
 }
 
-// Thread do audio_t do Master do Airo.
+// Thread do audio_t do Master do 4clip.
 bool ObsMasterBus::pull(void *param, std::uint64_t, std::uint64_t, std::uint64_t *newTs, std::uint32_t,
                         audio_output_data *mixes)
 {
@@ -100,4 +100,4 @@ bool ObsMasterBus::produce(std::uint64_t *newTs, audio_output_data *mixes)
     return true;
 }
 
-} // namespace airo
+} // namespace fourclip

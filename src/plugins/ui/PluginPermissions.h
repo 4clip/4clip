@@ -4,7 +4,7 @@
 #include <QStringList>
 #include <QVariantList>
 
-namespace airo {
+namespace fourclip {
 
 // Permissões de um plugin instalado (plugin.json, "permissions") em linguagem simples, para o
 // diálogo de instalação, a lista de instalados e a página da loja. Traduzidas na hora da
@@ -19,4 +19,4 @@ QVariantList describeAll(const QStringList &permissions);
 
 } // namespace PluginPermissions
 
-} // namespace airo
+} // namespace fourclip

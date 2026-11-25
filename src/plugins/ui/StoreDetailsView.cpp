@@ -2,7 +2,7 @@
 
 #include "PluginPermissions.h"
 
-namespace airo::StoreDetailsView {
+namespace fourclip::StoreDetailsView {
 
 namespace {
 
@@ -62,7 +62,7 @@ QVariantMap toMap(const store::StorePluginDetails &details, const std::function<
             {QStringLiteral("verified"), details.publisher.verified},
             {QStringLiteral("howTo"), howTo(details.howTo)},
             {QStringLiteral("permissions"), permissions(details.permissions)},
-            {QStringLiteral("airoMin"), details.compatibility.airoMin},
+            {QStringLiteral("fourclipMin"), details.compatibility.fourclipMin},
             {QStringLiteral("platforms"), details.compatibility.platforms},
             {QStringLiteral("requirements"), details.compatibility.requirements},
             {QStringLiteral("screenshots"), screenshots(details.screenshots, resolveUrl)},
@@ -71,4 +71,4 @@ QVariantMap toMap(const store::StorePluginDetails &details, const std::function<
             {QStringLiteral("size"), details.latest ? details.latest->size : qint64(0)}};
 }
 
-} // namespace airo::StoreDetailsView
+} // namespace fourclip::StoreDetailsView

@@ -14,7 +14,7 @@
 class QNetworkAccessManager;
 class QNetworkReply;
 
-namespace airo {
+namespace fourclip {
 
 // A IA de verdade: a API Messages da Claude por HTTPS, com a chave do usuário.
 // Um pedido por vez; sem chave, responde a falha sem ir à rede.
@@ -53,4 +53,4 @@ private:
     quint64 m_sequence = 0; // muda a cada pedido e a cada cancel
 };
 
-} // namespace airo
+} // namespace fourclip

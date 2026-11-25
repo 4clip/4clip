@@ -1,6 +1,6 @@
 #include "ExternalOutputModel.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -129,4 +129,4 @@ QString ExternalOutputModel::statusKey(ExternalOutputRow::Status status)
     return QStringLiteral("off");
 }
 
-} // namespace airo
+} // namespace fourclip

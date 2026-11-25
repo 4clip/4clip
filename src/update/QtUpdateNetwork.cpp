@@ -10,7 +10,7 @@
 #include <QNetworkRequest>
 #include <QSysInfo>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -21,7 +21,7 @@ QNetworkRequest requestFor(const QUrl &url)
     QNetworkRequest request(url);
     // Nada além da versão e do sistema: sem id do computador, do projeto ou da igreja.
     request.setHeader(QNetworkRequest::UserAgentHeader,
-                      QStringLiteral("Airo/%1 (%2)").arg(QCoreApplication::applicationVersion(), QSysInfo::productType()));
+                      QStringLiteral("4clip/%1 (%2)").arg(QCoreApplication::applicationVersion(), QSysInfo::productType()));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     request.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
     request.setTransferTimeout(TransferTimeoutMs);
@@ -48,4 +48,4 @@ UpdateTransfer *QtUpdateNetwork::download(const QUrl &url, const QString &filePa
     return new QtUpdateTransfer(m_network->get(requestFor(url)), std::move(file), maxBytes, parent);
 }
 
-} // namespace airo
+} // namespace fourclip

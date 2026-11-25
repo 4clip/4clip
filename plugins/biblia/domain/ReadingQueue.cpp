@@ -1,6 +1,6 @@
 #include "ReadingQueue.h"
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 Passage ReadingQueue::at(int index) const
 {
@@ -34,4 +34,4 @@ bool ReadingQueue::move(int from, int to)
     return true;
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

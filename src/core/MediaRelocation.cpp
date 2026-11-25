@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 namespace MediaRelocation {
 
 namespace {
@@ -139,4 +139,4 @@ QList<InputId> apply(QList<Input> &inputs, const QList<Relocation> &relocations)
 }
 
 } // namespace MediaRelocation
-} // namespace airo
+} // namespace fourclip

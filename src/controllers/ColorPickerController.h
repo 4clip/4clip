@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class Engine;
 class InputModel;
@@ -64,4 +64,4 @@ private:
     QImage m_frame;
 };
 
-} // namespace airo
+} // namespace fourclip

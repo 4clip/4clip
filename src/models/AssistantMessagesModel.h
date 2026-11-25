@@ -5,7 +5,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Uma mensagem do chat do assistente. Cartões (confirmação, escolha) começam pendentes e são
 // resolvidos uma vez; depois ficam travados no histórico.
@@ -17,7 +17,7 @@ struct AssistantMessage
         Action,    // ação executada (✓ PreviewInput · Câmera Geral) ou que falhou
         Confirm,   // cartão "Vai ao ar": Executar / Cancelar
         Choice,    // pergunta com botões
-        Notice,    // aviso do Airo (sem internet, a IA não respondeu)
+        Notice,    // aviso do 4clip (sem internet, a IA não respondeu)
     };
     enum class State { None, Pending, Done, Cancelled, Failed };
 
@@ -89,4 +89,4 @@ private:
     int m_nextId = 1;
 };
 
-} // namespace airo
+} // namespace fourclip

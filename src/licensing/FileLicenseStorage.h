@@ -4,9 +4,9 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
-// license.json na pasta de dados do Airo (AppPaths "licensing").
+// license.json na pasta de dados do 4clip (AppPaths "licensing").
 class FileLicenseStorage final : public LicenseStorage
 {
 public:
@@ -20,4 +20,4 @@ private:
     QString m_path;
 };
 
-} // namespace airo
+} // namespace fourclip

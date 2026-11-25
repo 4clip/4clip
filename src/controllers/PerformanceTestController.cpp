@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -159,4 +159,4 @@ void PerformanceTestController::endRun()
     emit runningChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

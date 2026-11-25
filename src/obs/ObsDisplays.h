@@ -12,7 +12,7 @@
 #include <memory>
 #include <mutex>
 
-namespace airo {
+namespace fourclip {
 
 // Janelas nativas onde a libobs desenha: program (saída final), preview, um input ou a prévia
 // do rascunho do "Adicionar input".
@@ -68,4 +68,4 @@ private:
     mutable std::mutex m_sourceMutex;
 };
 
-} // namespace airo
+} // namespace fourclip

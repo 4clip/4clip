@@ -2,7 +2,7 @@
 
 #include <QDateTime>
 
-namespace airo {
+namespace fourclip {
 
 class UploadQueue;
 
@@ -27,4 +27,4 @@ private:
     UploadQueue *m_queue = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

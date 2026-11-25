@@ -2,10 +2,10 @@
 
 #include <QString>
 
-// Ids das ações do plugin Placar (contrato público: vão em atalhos, gatilhos e na API do Airo).
+// Ids das ações do plugin Placar (contrato público: vão em atalhos, gatilhos e na API do 4clip).
 // Rótulos e ícones em PlacarPlugin::registerActions; o que cada uma faz em MatchCommands.
 // Nenhuma é nextAction/previousAction do tipo: as setas → / ← não mexem no placar.
-namespace airo::placar::Actions {
+namespace fourclip::placar::Actions {
 
 inline const QString HomePlus = QStringLiteral("placar.homePlus");
 inline const QString AwayPlus = QStringLiteral("placar.awayPlus");
@@ -29,7 +29,7 @@ inline const QString Reset = QStringLiteral("placar.reset");
 // Abre a janela Placar (só na frente do computador: não vai à API nem ao celular).
 inline const QString OpenWindow = QStringLiteral("placar.openWindow");
 
-// Com parâmetros (só pela API do Airo; atalhos e gatilhos não mandam parâmetros):
+// Com parâmetros (só pela API do 4clip; atalhos e gatilhos não mandam parâmetros):
 // pontos do time `team` ("home"/"away") no período atual (set, pênaltis) = `value`.
 inline const QString SetScore = QStringLiteral("placar.setScore");
 // relógio como mostrado: `value` "32:10" ou segundos ("1930").
@@ -43,4 +43,4 @@ inline const QString SetAdded = QStringLiteral("placar.setAdded");
 inline const QString TeamParam = QStringLiteral("team");
 inline const QString ValueParam = QStringLiteral("value");
 
-} // namespace airo::placar::Actions
+} // namespace fourclip::placar::Actions

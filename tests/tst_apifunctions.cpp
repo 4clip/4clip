@@ -21,8 +21,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Funções da API (estilo vMix), referência a inputs, state() e eventos, sem rede.
 // Projeto de demonstração: program = input 1, preview = input 4.

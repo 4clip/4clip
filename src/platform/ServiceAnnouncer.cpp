@@ -6,11 +6,11 @@
 #include "MacServiceAnnouncer.h"
 #elif defined(Q_OS_WIN)
 #include "WindowsServiceAnnouncer.h"
-#elif defined(AIRO_HAS_AVAHI)
+#elif defined(FOURCLIP_HAS_AVAHI)
 #include "AvahiServiceAnnouncer.h"
 #endif
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -37,11 +37,11 @@ std::unique_ptr<ServiceAnnouncer> makeSystemServiceAnnouncer()
     return std::make_unique<MacServiceAnnouncer>();
 #elif defined(Q_OS_WIN)
     return std::make_unique<WindowsServiceAnnouncer>();
-#elif defined(AIRO_HAS_AVAHI)
+#elif defined(FOURCLIP_HAS_AVAHI)
     return std::make_unique<AvahiServiceAnnouncer>();
 #else
     return std::make_unique<NullServiceAnnouncer>();
 #endif
 }
 
-} // namespace airo
+} // namespace fourclip

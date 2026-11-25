@@ -10,16 +10,16 @@
 
 #include <optional>
 
-namespace airo::plugin {
+namespace fourclip::plugin {
 class PluginHost;
 }
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class LoadedVersions;
 class ReadingHub;
 
-// Prévia do "Adicionar input" de um input Bíblia (AiroPlugin::showDraft): o quadro que ele
+// Prévia do "Adicionar input" de um input Bíblia (FourclipPlugin::showDraft): o quadro que ele
 // mostraria ao ser adicionado, no estilo do rascunho. Com firstPassage, a tela do versículo
 // escolhido (state.firstPassage.verse, ou o começo da passagem); sem, a tela atual da leitura do
 // preset. Versão ainda não carregada: quadro vazio (o diálogo avisa), pede a carga e manda o
@@ -52,4 +52,4 @@ private:
     std::optional<ReadingFrame> m_drawn;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

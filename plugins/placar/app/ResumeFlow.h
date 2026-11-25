@@ -8,7 +8,7 @@
 
 #include <memory>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // A retomada do jogo (docs/plugins/PLACAR.md, seção 6.3), fora do MatchHub: guarda cada commit no
 // recovery.json (RecoveryStore), escolhe o aviso ao abrir um preset (ResumeNotice) e traduz a
@@ -64,4 +64,4 @@ private:
     ResumeOffer m_offer; // Kind::None: nenhum aviso em aberto
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

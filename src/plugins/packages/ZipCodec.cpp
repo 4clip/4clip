@@ -4,7 +4,7 @@
 
 #include <limits>
 
-namespace airo::plugin::packages::ZipCodec {
+namespace fourclip::plugin::packages::ZipCodec {
 
 namespace {
 
@@ -92,4 +92,4 @@ quint32 crc32(const QByteArray &data)
     return static_cast<quint32>(crc);
 }
 
-} // namespace airo::plugin::packages::ZipCodec
+} // namespace fourclip::plugin::packages::ZipCodec

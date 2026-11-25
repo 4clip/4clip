@@ -11,7 +11,7 @@
 #include <QTest>
 #include <QUrlQuery>
 
-using namespace airo;
+using namespace fourclip;
 
 // Input Stream no domínio: endereços aceitos e recusados, o que o motor recebe (URL do SRT,
 // senha nas opções do FFmpeg), o rascunho, o preset (a senha nunca vai) e o SignalTracker.
@@ -241,7 +241,7 @@ private slots:
         QCOMPARE(SrtAddress::withPort(url, 9100), QStringLiteral("srt://192.168.0.5:9100?streamid=sala&foo=1"));
         QCOMPARE(SrtAddress::withHost(url, QStringLiteral("10.0.0.2")),
                  QStringLiteral("srt://10.0.0.2:9000?streamid=sala&foo=1"));
-        // O formato que o Airo mostra a quem envia: servidor e porta juntos.
+        // O formato que o 4clip mostra a quem envia: servidor e porta juntos.
         QCOMPARE(SrtAddress::withHost(url, QStringLiteral("10.0.0.2:7000")),
                  QStringLiteral("srt://10.0.0.2:7000?streamid=sala&foo=1"));
         QCOMPARE(SrtAddress::withHost(url, QStringLiteral("10.0.0.2:")), QStringLiteral("srt://10.0.0.2:9000?streamid=sala&foo=1"));
@@ -351,7 +351,7 @@ private slots:
 
     void presetWithBadValuesLoadsButDoesNotOpen()
     {
-        const QByteArray json = R"({"airo":1,"name":"À mão","inputs":[
+        const QByteArray json = R"({"fourclip":1,"name":"À mão","inputs":[
             {"id":1,"name":"Sala","kind":"Stream","settings":{"url":"ftp://x","latencyMs":-5}}]})";
         Project loaded;
         QString error;
@@ -462,7 +462,7 @@ private slots:
 
     void oldPresetWithNetworkInputStillLoads()
     {
-        const QByteArray json = R"({"airo":1,"name":"Antigo","inputs":[
+        const QByteArray json = R"({"fourclip":1,"name":"Antigo","inputs":[
             {"id":1,"name":"Câmera NDI","kind":"Network","settings":{}}]})";
         Project loaded;
         QString error;

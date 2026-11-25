@@ -7,7 +7,7 @@
 #include "ObsWsSceneRequests.h"
 #include "ObsWsTransitionRequests.h"
 
-namespace airo {
+namespace fourclip {
 
 ObsWsRequests::ObsWsRequests(Parts parts)
     : m_general(std::make_unique<ObsWsGeneralRequests>(this, parts.stats))
@@ -38,7 +38,7 @@ ObsWsResult ObsWsRequests::run(const QString &type, const QJsonValue &requestDat
     const auto entry = m_handlers.constFind(type);
     if (entry == m_handlers.cend())
         return ObsWsResult::failure(ObsWs::RequestStatus::UnknownRequestType,
-                                    tr("O Airo não conhece o pedido %1.").arg(type));
+                                    tr("O 4clip não conhece o pedido %1.").arg(type));
     if (!call.granted.testFlag(entry->permission))
         return forbidden(entry->permission);
     return entry->handler(ObsWsRequestData(requestData), call);
@@ -59,4 +59,4 @@ ObsWsResult ObsWsRequests::forbidden(ApiPermission permission)
                                 tr("Este token não tem a permissão %1.").arg(apiPermissionKey(permission)));
 }
 
-} // namespace airo
+} // namespace fourclip

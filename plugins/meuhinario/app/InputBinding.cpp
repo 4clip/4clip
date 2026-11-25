@@ -1,6 +1,6 @@
 #include "InputBinding.h"
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -30,4 +30,4 @@ QVariantMap InputBinding::toState(const Presentation &current) const
     return {{SettingKey, settingId}, {PresentationKey, presentation}, {ShowKey, current.toMap()}};
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

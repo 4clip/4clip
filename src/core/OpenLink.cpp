@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -27,9 +27,9 @@ QString presetValue(const QUrl &url)
 OpenLink OpenLink::parse(const QUrl &url)
 {
     OpenLink link;
-    const bool airoScheme = url.scheme().compare(QLatin1String("airo"), Qt::CaseInsensitive) == 0;
+    const bool fourclipScheme = url.scheme().compare(QLatin1String("fourclip"), Qt::CaseInsensitive) == 0;
     const bool openCommand = url.host().compare(QLatin1String("open"), Qt::CaseInsensitive) == 0;
-    if (!url.isValid() || !airoScheme || !openCommand || url.toEncoded().size() > MaxUrlLength)
+    if (!url.isValid() || !fourclipScheme || !openCommand || url.toEncoded().size() > MaxUrlLength)
         return link;
     link.recognized = true;
     link.preset = cleanPresetName(presetValue(url));
@@ -44,4 +44,4 @@ QString OpenLink::cleanPresetName(const QString &name)
     return trimmed;
 }
 
-} // namespace airo
+} // namespace fourclip

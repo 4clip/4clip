@@ -2,7 +2,7 @@
 
 #include <QCoreApplication>
 
-namespace airo::MidiTexts {
+namespace fourclip::MidiTexts {
 
 QString pad(const MidiMessage &message)
 {
@@ -18,4 +18,4 @@ QString message(const MidiMessage &message)
     return QCoreApplication::translate("MidiTexts", "%1 · %2").arg(message.device, pad(message));
 }
 
-} // namespace airo::MidiTexts
+} // namespace fourclip::MidiTexts

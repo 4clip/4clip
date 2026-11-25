@@ -11,7 +11,7 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 class OnAirWatch;
 class SleepInhibitor;
@@ -43,11 +43,11 @@ class AppPreferencesController : public QObject
     // Fechar a janela principal precisa de confirmação: opção ligada, algo no ar e o operador
     // ainda não confirmou. Muda ao vivo: o diálogo aberto fecha se nada mais está no ar.
     Q_PROPERTY(bool closeNeedsConfirmation READ closeNeedsConfirmation NOTIFY closeNeedsConfirmationChanged)
-    Q_PROPERTY(airo::ThemePreference *theme READ theme CONSTANT)
+    Q_PROPERTY(fourclip::ThemePreference *theme READ theme CONSTANT)
 
 public:
     // Motivo que o macOS mostra para quem procura quem impede o repouso (pmset -g assertions).
-    static constexpr const char *SleepReason = "Airo aberto: evita o repouso";
+    static constexpr const char *SleepReason = "4clip aberto: evita o repouso";
 
     struct Services
     {
@@ -119,4 +119,4 @@ private:
     bool m_closeNeedsConfirmation = false;
 };
 
-} // namespace airo
+} // namespace fourclip

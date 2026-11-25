@@ -5,8 +5,8 @@
 
 #include <algorithm>
 
-using namespace airo;
-using namespace airo::biblia;
+using namespace fourclip;
+using namespace fourclip::biblia;
 
 // O core repete em texto o id do plugin e o tipo do input (o modelo "Culto" não depende do
 // plugin). Este teste liga as duas cópias: se o tipo mudar de nome no plugin, o modelo passaria

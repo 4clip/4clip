@@ -5,14 +5,14 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 class PackageQml;
 }
 
-// O que o Airo aceita de um processo de plugin, antes de repassar ao PluginHost. Tudo que vem
+// O que o 4clip aceita de um processo de plugin, antes de repassar ao PluginHost. Tudo que vem
 // do processo é tratado como não confiável: só o que foi declarado no pacote, com tamanho
 // limitado, dentro da pasta do plugin.
-namespace airo::BridgeRules {
+namespace fourclip::BridgeRules {
 
 inline constexpr qsizetype MaxMapJsonBytes = 64 * 1024;
 inline constexpr qsizetype MaxStatusLength = 200;
@@ -39,9 +39,9 @@ std::optional<plugin::InputType> inputType(const QVariantMap &map, const Externa
 std::optional<plugin::Action> action(const QVariantMap &map, const ExternalPluginSpec &spec);
 
 // Página do servidor local do próprio processo: url vazia (volta ao quadro) ou
-// http://127.0.0.1:<porta>/… com a permissão "localServer" e exatamente a porta que o Airo
+// http://127.0.0.1:<porta>/… com a permissão "localServer" e exatamente a porta que o 4clip
 // reservou para este processo (`localPort`, LocalServerPort). Nada de outra porta deste
-// computador (a API do Airo, o servidor de outro plugin), nada da internet.
+// computador (a API do 4clip, o servidor de outro plugin), nada da internet.
 std::optional<plugin::WebPage> webPage(const QVariantMap &map, const ExternalPluginSpec &spec, int localPort);
 
-} // namespace airo::BridgeRules
+} // namespace fourclip::BridgeRules

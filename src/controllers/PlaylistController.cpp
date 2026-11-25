@@ -6,7 +6,7 @@
 #include "RundownTime.h"
 #include "SwitcherController.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -252,4 +252,4 @@ void PlaylistController::setCurrent(int index)
     emit positionChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

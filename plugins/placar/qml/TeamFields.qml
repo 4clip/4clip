@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Um time no formulário: cabeçalho (cor, "Casa", "Fica à esquerda"), nome, sigla e cor.
 // `team`: {name, short, color}; cada mudança sai inteira em `edited(team)`.

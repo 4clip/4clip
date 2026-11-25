@@ -1,6 +1,6 @@
 #include "BibleBinding.h"
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -41,4 +41,4 @@ QVariantMap BibleBinding::toState(const BibleReading &current) const
     return {{VersionKey, FormatVersion}, {StyleKey, style.toMap()}, {ReadingKey, current.toMap()}};
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

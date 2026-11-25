@@ -7,7 +7,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -90,11 +90,11 @@ HttpLicenseServer::HttpLicenseServer(QNetworkAccessManager *network, QUrl base, 
 
 QUrl HttpLicenseServer::configuredBase()
 {
-    const QString fromEnvironment = qEnvironmentVariable("AIRO_LICENSE_SERVER");
+    const QString fromEnvironment = qEnvironmentVariable("FOURCLIP_LICENSE_SERVER");
     if (!fromEnvironment.isEmpty())
         return QUrl(fromEnvironment);
-#ifdef AIRO_LICENSE_SERVER_URL
-    return QUrl(QStringLiteral(AIRO_LICENSE_SERVER_URL));
+#ifdef FOURCLIP_LICENSE_SERVER_URL
+    return QUrl(QStringLiteral(FOURCLIP_LICENSE_SERVER_URL));
 #else
     return {};
 #endif
@@ -185,4 +185,4 @@ void HttpLicenseServer::send(const QByteArray &verb, const QString &path, const 
     });
 }
 
-} // namespace airo
+} // namespace fourclip

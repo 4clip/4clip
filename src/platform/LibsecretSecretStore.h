@@ -2,7 +2,7 @@
 
 #include "SecretStore.h"
 
-namespace airo {
+namespace fourclip {
 
 // Chaves no Secret Service do Linux (GNOME Keyring, KWallet) pela libsecret, com os atributos
 // "service" e "account". Sem serviço rodando (sessão sem D-Bus), a leitura dá Failed.
@@ -20,4 +20,4 @@ private:
     QString m_service;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -1,6 +1,6 @@
 #include "PluginLog.h"
 
-namespace airo {
+namespace fourclip {
 
 void PluginLog::append(const QByteArray &output)
 {
@@ -37,4 +37,4 @@ void PluginLog::addLine(const QByteArray &line)
         m_lines.removeFirst();
 }
 
-} // namespace airo
+} // namespace fourclip

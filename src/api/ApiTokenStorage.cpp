@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -84,4 +84,4 @@ QString ApiTokenStorage::group(const QString &id)
     return TokensGroup + QLatin1Char('/') + id;
 }
 
-} // namespace airo
+} // namespace fourclip

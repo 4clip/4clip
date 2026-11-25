@@ -5,7 +5,7 @@
 
 #include <optional>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 class SignatureVerifier;
 
@@ -27,4 +27,4 @@ struct SignatureStatus
                                  const SignatureVerifier &verifier);
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

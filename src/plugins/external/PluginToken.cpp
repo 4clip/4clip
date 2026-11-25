@@ -6,7 +6,7 @@
 
 #include <array>
 
-namespace airo::PluginToken {
+namespace fourclip::PluginToken {
 
 QByteArray generate()
 {
@@ -26,4 +26,4 @@ bool matches(const QByteArray &expected, const QByteArray &received)
     return difference == 0;
 }
 
-} // namespace airo::PluginToken
+} // namespace fourclip::PluginToken

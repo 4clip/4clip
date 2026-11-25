@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // "BUSCAR" do mockup AddBible: por referência ("Sl 23.1-3", "Jo 3:16"; o BiblePicker entende e
 // encaixa) ou por palavra (VerseFinder, na versão escolhida, sem internet). Clicar num resultado

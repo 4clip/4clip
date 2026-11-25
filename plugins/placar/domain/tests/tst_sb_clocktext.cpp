@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace airo::placar;
+using namespace fourclip::placar;
 
 // Texto do relógio: m:ss, minutos sem limite, segundos truncados; leitura de "m:ss" e segundos.
 class TestClockText : public QObject

@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 MatchEditor::MatchEditor(ClockSource clock)
     : m_clock(std::move(clock))
@@ -118,4 +118,4 @@ Change MatchEditor::settle()
     return m_match.settle(nowMs()) ? Change::ClockRun : Change::None;
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

@@ -14,7 +14,7 @@
 #include <QFile>
 #include <QFileInfo>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 namespace {
 
@@ -123,4 +123,4 @@ QString InstalledPlugins::checkExecutable(InstalledPlugin &plugin) const
     return {};
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

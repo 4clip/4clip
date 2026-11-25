@@ -7,11 +7,11 @@
 #include <QJsonObject>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 class TransitionsController;
 
-// Transições do OBS = os 4 botões de transição do Airo (TransitionsController). A "transição
+// Transições do OBS = os 4 botões de transição do 4clip (TransitionsController). A "transição
 // atual" do OBS é o botão 1: é a que o Quick Play (e o TriggerStudioModeTransition) usa quando o
 // input não tem transição própria. Escolher outra como atual troca ela de lugar com o botão 1,
 // sem perder nenhuma. Sem o controlador, nenhuma entrada.
@@ -29,7 +29,7 @@ public:
 
     void registerIn(ObsWsRequests &table);
 
-    // O transitionKind do OBS para o tipo do Airo ("fade_transition"...).
+    // O transitionKind do OBS para o tipo do 4clip ("fade_transition"...).
     static QString obsKind(TransitionKind kind);
     // {transitionName, transitionUuid} do botão 1; vazio sem o controlador.
     static QJsonObject currentFields(const TransitionsController *transitions);
@@ -48,4 +48,4 @@ private:
     QPointer<TransitionsController> m_transitions;
 };
 
-} // namespace airo
+} // namespace fourclip

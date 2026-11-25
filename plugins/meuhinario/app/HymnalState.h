@@ -6,9 +6,9 @@
 
 #include <QVariantMap>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
-// O estado público do hinário no "state" da API do Airo (PluginHost::publishState, chave
+// O estado público do hinário no "state" da API do 4clip (PluginHost::publishState, chave
 // "hymnal"): o hino da apresentação principal, a estrofe, a letra oculta ou não e a fila.
 // Mesmos campos do hymn.changed, mais `input` (um input Hinário da apresentação: as funções
 // Hymn* da API sem input agem nele), `hidden`, `end` e `queue`; sem hino, hymnal/number/title
@@ -27,4 +27,4 @@ struct Source
 QVariantMap of(const Source &source, KnownHymns &known);
 
 } // namespace HymnalState
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -9,7 +9,7 @@
 
 #include <QStringList>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -102,4 +102,4 @@ bool BibleCommands::acceptsInput(InputId input) const
     return input == NoInput || m_hub->targetOf(input) != NoInput;
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

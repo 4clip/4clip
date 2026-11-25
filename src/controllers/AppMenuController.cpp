@@ -7,20 +7,20 @@
 
 #include <utility>
 
-// Vem do CMake (AIRO_BUILD_ID, commit curto lido ao configurar): só este arquivo recompila
+// Vem do CMake (FOURCLIP_BUILD_ID, commit curto lido ao configurar): só este arquivo recompila
 // quando o commit muda.
-#ifndef AIRO_BUILD_ID
-#define AIRO_BUILD_ID ""
+#ifndef FOURCLIP_BUILD_ID
+#define FOURCLIP_BUILD_ID ""
 #endif
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
 AboutFacts runningAppFacts()
 {
     const ThirdPartyNotices notices(QCoreApplication::applicationDirPath(), nullptr);
-    return {QCoreApplication::applicationVersion(), QStringLiteral(AIRO_BUILD_ID), notices.url()};
+    return {QCoreApplication::applicationVersion(), QStringLiteral(FOURCLIP_BUILD_ID), notices.url()};
 }
 
 } // namespace
@@ -39,7 +39,7 @@ AppMenuController::AppMenuController(AboutFacts facts, UrlOpener opener, QObject
 
 QUrl AppMenuController::website()
 {
-    return QUrl(QStringLiteral("https://airo-app.github.io"));
+    return QUrl(QStringLiteral("https://4clip.io"));
 }
 
 void AppMenuController::setDialogOpen(bool open)
@@ -86,4 +86,4 @@ bool AppMenuController::openThirdPartyNotices()
     return noticesAvailable() && m_open(m_facts.noticesUrl);
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <limits>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -320,4 +320,4 @@ RundownModel::Block RundownModel::blockRange(int row) const
     return range;
 }
 
-} // namespace airo
+} // namespace fourclip

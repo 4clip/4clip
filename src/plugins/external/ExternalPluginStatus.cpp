@@ -1,6 +1,6 @@
 #include "ExternalPluginStatus.h"
 
-namespace airo {
+namespace fourclip {
 
 ExternalPluginStatus::ExternalPluginStatus(QObject *parent)
     : QObject(parent)
@@ -69,4 +69,4 @@ void ExternalPluginStatus::retranslate()
         emit stateChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

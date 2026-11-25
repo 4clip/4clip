@@ -6,7 +6,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Abas inteligentes: categoria de cada tipo, quais abas aparecem (só as com inputs, depois de
 // ligar), contagens, filtro da grade e os sinais exatos do modelo.

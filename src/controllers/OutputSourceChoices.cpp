@@ -5,7 +5,7 @@
 
 #include <QVariantMap>
 
-namespace airo::OutputSourceChoices {
+namespace fourclip::OutputSourceChoices {
 
 namespace {
 
@@ -37,4 +37,4 @@ bool affectsChoices(const QList<int> &roles)
     return roles.isEmpty() || roles.contains(InputModel::NameRole) || roles.contains(InputModel::NumberRole);
 }
 
-} // namespace airo::OutputSourceChoices
+} // namespace fourclip::OutputSourceChoices

@@ -4,16 +4,16 @@
 
 #include <QVariantMap>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 class LibraryStore;
 class Presentation;
 class PresentationHub;
 
-// Hinos da fila como itens da Programação do Airo (InputType::rundownCuesQuery):
+// Hinos da fila como itens da Programação do 4clip (InputType::rundownCuesQuery):
 //  - offers: a consulta Actions::RundownCuesQuery. Os hinos da fila da apresentação do input,
 //    na ordem, que estão no cache deste computador: {"cues": [{key, label, action, params}]}.
-//  - run: a ação Actions::Cue, que o Airo roda ao levar o item ao ar (nunca no preview). Abre o
+//  - run: a ação Actions::Cue, que o 4clip roda ao levar o item ao ar (nunca no preview). Abre o
 //    hino na apresentação do input, na primeira tela com a letra visível. Se ele já é o hino
 //    atual, visível e no meio da letra, nada muda (não volta para o começo no meio do hino);
 //    oculto ou na tela final, recomeça (repetir o hino no roteiro). Sem rede: hino fora do cache é
@@ -36,4 +36,4 @@ private:
     const LibraryStore *m_store = nullptr;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

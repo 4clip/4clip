@@ -11,9 +11,9 @@
 
 #include <algorithm>
 
-using namespace airo;
-using namespace airo::meuhinario;
-using airo::plugincommon::test::FakeHost;
+using namespace fourclip;
+using namespace fourclip::meuhinario;
+using fourclip::plugincommon::test::FakeHost;
 
 namespace {
 
@@ -47,7 +47,7 @@ constexpr int MissingHymn = 999; // na fila, mas fora do cache deste computador
 
 } // namespace
 
-// Hinos da fila como itens da Programação do Airo: ofertas (consulta) e o pedido (ação Cue).
+// Hinos da fila como itens da Programação do 4clip: ofertas (consulta) e o pedido (ação Cue).
 class TestRundownCues : public QObject
 {
     Q_OBJECT
@@ -162,7 +162,7 @@ private slots:
     // Pelo plugin: o tipo declara a consulta, a ação Cue fica fora da API e as duas respondem.
     void pluginAnswersTheQueryAndTheAction()
     {
-        qputenv("AIRO_MEUHINARIO_URL", "http://127.0.0.1:9"); // nenhum pedido sai da máquina
+        qputenv("FOURCLIP_MEUHINARIO_URL", "http://127.0.0.1:9"); // nenhum pedido sai da máquina
         FakeHost host;
         LibraryStore(host.storagePath() + QStringLiteral("/library")).upsertHymn(hymn(15, 15, QStringLiteral("Castelo forte")));
         MeuHinarioPlugin plugin;

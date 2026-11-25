@@ -6,7 +6,7 @@
 #include "StreamSource.h"
 #include "StreamUrl.h"
 
-namespace airo {
+namespace fourclip {
 
 int StreamUrls::minLatencyMs() const
 {
@@ -120,4 +120,4 @@ QVariantList StreamUrls::senderAddresses(const QString &url) const
     return LocalNetworks::forListenHost(LocalNetworks::current(), SrtAddress::listenHostOf(url));
 }
 
-} // namespace airo
+} // namespace fourclip

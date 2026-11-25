@@ -1,6 +1,6 @@
 #include "ApiQueuePositions.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -44,4 +44,4 @@ QString ApiQueuePositions::rangeError(int position) const
         .arg(size - 1);
 }
 
-} // namespace airo
+} // namespace fourclip

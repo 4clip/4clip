@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <numeric>
 
-using namespace airo;
+using namespace fourclip;
 
 class TestSequenceCursor : public QObject
 {

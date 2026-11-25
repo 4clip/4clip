@@ -8,7 +8,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Resposta do pedido de licença (POST /api/v1/license do airo-web).
 struct LicenseReply
@@ -102,4 +102,4 @@ public:
     virtual void pollDeviceLogin(const QString &deviceCode, Callback<DevicePollReply> done) = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

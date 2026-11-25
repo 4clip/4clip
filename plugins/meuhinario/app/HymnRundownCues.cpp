@@ -6,13 +6,13 @@
 
 #include <QCoreApplication>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
 QString labelOf(const Hymn &hymn)
 {
-    return QCoreApplication::translate("airo::meuhinario::HymnRundownCues", "Hino %1 · %2")
+    return QCoreApplication::translate("fourclip::meuhinario::HymnRundownCues", "Hino %1 · %2")
         .arg(hymn.number)
         .arg(hymn.name);
 }
@@ -75,4 +75,4 @@ InputId HymnRundownCues::inputOf(const QVariantMap &params)
     return params.value(Actions::InputParam, NoInput).toInt();
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -10,7 +10,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Os campos de arquivo de um input, num lugar só. Hoje: "file" (Imagem, Vídeo, Slides), o
 // "file" de cada item de "items" (Lista) e o vídeo e a trilha do stinger da transição própria
@@ -37,10 +37,10 @@ bool mapFiles(TransitionSpec &spec, const PathMap &map);
 void mapFiles(Project &project, const PathMap &map);
 
 // Caminho relativo à pasta quando o arquivo está dentro dela (ou de uma subpasta); senão,
-// o caminho como veio. O .airo usa só para as mídias empacotadas (ver PresetFiles::save).
+// o caminho como veio. O .4clip usa só para as mídias empacotadas (ver PresetFiles::save).
 QString relativeTo(const QString &file, const QString &folder);
 // Caminho relativo resolvido contra a pasta; absoluto e vazio ficam como estão.
 QString resolve(const QString &file, const QString &folder);
 
 } // namespace MediaPaths
-} // namespace airo
+} // namespace fourclip

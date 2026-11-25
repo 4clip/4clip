@@ -18,7 +18,7 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 class ApiClientModel;
 class ApiPairing;
@@ -66,21 +66,21 @@ class ApiController : public QObject
     Q_PROPERTY(QString httpAddress READ httpAddress NOTIFY addressChanged) // http://IP:porta/api/v1
 
     // Servidor obs-websocket 5 (apps feitos para o OBS): ws://IP:porta, a senha é um token.
-    Q_PROPERTY(airo::ApiChannel *obsWebSocket READ obsWebSocket CONSTANT)
+    Q_PROPERTY(fourclip::ApiChannel *obsWebSocket READ obsWebSocket CONSTANT)
 
     // O anúncio na rede (mDNS) foi aceito, mas o sistema não confirmou o registro: o app pode não
-    // achar o Airo em "Na rede" (macOS: permissão Rede local negada). O QR e o código seguem.
+    // achar o 4clip em "Na rede" (macOS: permissão Rede local negada). O QR e o código seguem.
     Q_PROPERTY(bool announcementUnconfirmed READ announcementUnconfirmed NOTIFY announcementChanged)
 
     // IP deste computador na rede local (primeiro IPv4 que não é loopback).
     Q_PROPERTY(QString address READ address NOTIFY addressChanged)
     // "stk_Q7vL••••••••"; vazio enquanto não há token. O token inteiro só por token().
     Q_PROPERTY(QString maskedToken READ maskedToken NOTIFY tokenChanged)
-    Q_PROPERTY(airo::ApiClientModel *clients READ clients CONSTANT)
+    Q_PROPERTY(fourclip::ApiClientModel *clients READ clients CONSTANT)
     // Permissões por token: os tokens extras (tabela, criar, renomear, revogar).
-    Q_PROPERTY(airo::ApiTokenRegistry *tokens READ tokens CONSTANT)
+    Q_PROPERTY(fourclip::ApiTokenRegistry *tokens READ tokens CONSTANT)
     // Parear app mobile: código de 6 dígitos.
-    Q_PROPERTY(airo::ApiPairing *pairing READ pairing CONSTANT)
+    Q_PROPERTY(fourclip::ApiPairing *pairing READ pairing CONSTANT)
 
     Q_PROPERTY(int defaultWebSocketPort READ defaultWebSocketPort CONSTANT)
     Q_PROPERTY(int defaultHttpPort READ defaultHttpPort CONSTANT)
@@ -95,11 +95,11 @@ public:
         ApiTargets targets;
         AudioModel *audio = nullptr;       // opcional: entradas de áudio do obs-websocket
         PerformanceStats *stats = nullptr; // opcional: GetStats do obs-websocket
-        // Opcionais: anúncio mDNS (_airo._tcp) com o WebSocket ligado, e o nome deste computador
+        // Opcionais: anúncio mDNS (_fourclip._tcp) com o WebSocket ligado, e o nome deste computador
         // (anúncio, QR do pareamento, hello e state). Sem anunciador, nada é anunciado.
         std::unique_ptr<ServiceAnnouncer> announcer = {};
         QString computerName = {};
-        QString airoVersion = {};
+        QString fourclipVersion = {};
         ThumbnailHost *thumbnails = nullptr; // opcional: sem ele, GET /api/v1/snapshot dá 404
     };
 
@@ -199,4 +199,4 @@ private:
     ApiChannel *m_obsWebSocketChannel = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

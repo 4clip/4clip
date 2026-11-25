@@ -20,7 +20,7 @@
 #include <utility>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -530,4 +530,4 @@ void ObsInputScenes::removeAllItems(obs_scene_t *scene)
     }
 }
 
-} // namespace airo
+} // namespace fourclip

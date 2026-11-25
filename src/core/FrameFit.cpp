@@ -5,7 +5,7 @@
 #include <array>
 #include <utility>
 
-namespace airo::FrameFits {
+namespace fourclip::FrameFits {
 
 namespace {
 
@@ -65,4 +65,4 @@ QVariantMap sourceSettings(const QVariantMap &settings)
     return result;
 }
 
-} // namespace airo::FrameFits
+} // namespace fourclip::FrameFits

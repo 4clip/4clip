@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Um time na aba Placar: nome, sigla e o botão da cor (abre as 12 cores e "Outra cor"). Vale na
 // hora, até no meio do jogo: nome e sigla com espera de 300 ms depois da última tecla, para não

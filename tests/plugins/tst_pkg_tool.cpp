@@ -7,11 +7,11 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace airo::plugin::packages;
+using namespace fourclip::plugin::packages;
 using namespace pkgtest;
 
-// A ferramenta airo-plugin-pack de ponta a ponta: gera chaves, monta pacote com e sem
-// assinatura e o pacote abre no Airo com o estado certo.
+// A ferramenta fourclip-plugin-pack de ponta a ponta: gera chaves, monta pacote com e sem
+// assinatura e o pacote abre no 4clip com o estado certo.
 class TestPkgTool : public QObject
 {
     Q_OBJECT
@@ -22,7 +22,7 @@ private:
     static int run(const QStringList &arguments)
     {
         QProcess process;
-        process.start(QStringLiteral(AIRO_PLUGIN_PACK_EXE), arguments);
+        process.start(QStringLiteral(FOURCLIP_PLUGIN_PACK_EXE), arguments);
         if (!process.waitForFinished(30000))
             return -1;
         return process.exitStatus() == QProcess::NormalExit ? process.exitCode() : -1;
@@ -66,7 +66,7 @@ private slots:
     {
         const QString prefix = m_dir.filePath(QStringLiteral("dev"));
         QCOMPARE(run({QStringLiteral("--genkey"), prefix}), 0);
-        const QString output = m_dir.filePath(QStringLiteral("assinado.airoplugin"));
+        const QString output = m_dir.filePath(QStringLiteral("assinado.fourclipplugin"));
         QCOMPARE(run({sourceFolder(), output, QStringLiteral("--sign"), prefix + QStringLiteral(".key"),
                       QStringLiteral("--key-id"), QStringLiteral("dev")}),
                  0);
@@ -80,7 +80,7 @@ private slots:
 
     void packsUnsignedPackage()
     {
-        const QString output = m_dir.filePath(QStringLiteral("livre.airoplugin"));
+        const QString output = m_dir.filePath(QStringLiteral("livre.fourclipplugin"));
         QCOMPARE(run({sourceFolder(), output}), 0);
         const PluginPackage package = PluginPackage::open(output, Ed25519Verifier(TrustedKeys {}));
         QVERIFY(package.isValid());
@@ -91,9 +91,9 @@ private slots:
     {
         const QString folder = sourceFolder();
         QFile::remove(QDir(folder).filePath(executablePath()));
-        QVERIFY(run({folder, m_dir.filePath(QStringLiteral("x.airoplugin"))}) != 0);
-        QVERIFY(!QFile::exists(m_dir.filePath(QStringLiteral("x.airoplugin"))));
-        QVERIFY(run({sourceFolder(), m_dir.filePath(QStringLiteral("y.airoplugin")), QStringLiteral("--sign"),
+        QVERIFY(run({folder, m_dir.filePath(QStringLiteral("x.fourclipplugin"))}) != 0);
+        QVERIFY(!QFile::exists(m_dir.filePath(QStringLiteral("x.fourclipplugin"))));
+        QVERIFY(run({sourceFolder(), m_dir.filePath(QStringLiteral("y.fourclipplugin")), QStringLiteral("--sign"),
                      m_dir.filePath(QStringLiteral("nao-existe.key")), QStringLiteral("--key-id"),
                      QStringLiteral("dev")})
                 != 0);

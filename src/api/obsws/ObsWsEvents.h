@@ -9,14 +9,14 @@
 #include <QObject>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 class ApiState;
 class AudioModel;
 
-// Os eventos do Airo traduzidos para o obs-websocket. Vêm do ApiState (que já só avisa quando
+// Os eventos do 4clip traduzidos para o obs-websocket. Vêm do ApiState (que já só avisa quando
 // muda de fato) e do AudioModel (só mudo e volume: os níveis medidos mudam o tempo todo e o OBS
-// os manda por outro evento, de alto volume, que o Airo não tem).
+// os manda por outro evento, de alto volume, que o 4clip não tem).
 //
 //   program    → CurrentProgramSceneChanged {sceneName, sceneUuid}, se o input é outro (Scenes)
 //   preview    → CurrentPreviewSceneChanged {sceneName, sceneUuid}, idem              (Scenes)
@@ -61,4 +61,4 @@ private:
     QJsonValue m_transitionDuration; // a duração dele, a última avisada
 };
 
-} // namespace airo
+} // namespace fourclip

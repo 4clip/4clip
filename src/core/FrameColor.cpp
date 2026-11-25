@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 namespace FrameColor {
 
 QColor sample(const QImage &frame, QPointF point, int radius)
@@ -34,4 +34,4 @@ QString hex(const QColor &color)
 }
 
 } // namespace FrameColor
-} // namespace airo
+} // namespace fourclip

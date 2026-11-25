@@ -3,7 +3,7 @@
 
 #include <QTest>
 
-using namespace airo::meuhinario;
+using namespace fourclip::meuhinario;
 
 namespace {
 

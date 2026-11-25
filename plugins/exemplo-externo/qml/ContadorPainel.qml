@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // O painel do contador de exemplo, usado pela página de configuração e pela aba do input.
 // Só fala com o `controller` (réplica do CounterController que roda no processo do plugin).

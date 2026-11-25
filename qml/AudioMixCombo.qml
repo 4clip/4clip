@@ -1,6 +1,6 @@
 import QtQuick
 
-import AiroUi
+import FourclipUi
 
 // Escolha da mixagem de uma saída (fones, destino de transmissão, gravação): o Master e os buses
 // ativos de Configurações › Áudio. Um bus escolhido que foi desligado continua na caixa, marcado

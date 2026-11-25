@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Configurações › Assistente (docs/ASSISTENTE.md): ligar o assistente de IA (beta) e a chave de
 // API da Anthropic. Vale para este computador: a chave fica no cofre do sistema.
@@ -21,7 +21,7 @@ ColumnLayout {
     SettingsPageHeader {
         Layout.fillWidth: true
         title: qsTr("Assistente")
-        description: qsTr("Peça em texto o que fazer no Airo: preparar uma câmera, abrir um hino, começar a gravar. O assistente prepara no preview e pede confirmação antes de qualquer coisa ir ao ar.")
+        description: qsTr("Peça em texto o que fazer no 4clip: preparar uma câmera, abrir um hino, começar a gravar. O assistente prepara no preview e pede confirmação antes de qualquer coisa ir ao ar.")
     }
 
     TSwitchRow {
@@ -104,7 +104,7 @@ ColumnLayout {
             }
             Text {
                 Layout.fillWidth: true
-                text: qsTr("O pedido que você escreve e o estado do Airo: nomes dos inputs, o que está no preview e no ar, gravação e transmissão. Vídeo, áudio, chaves de transmissão e endereços de páginas não saem do computador.")
+                text: qsTr("O pedido que você escreve e o estado do 4clip: nomes dos inputs, o que está no preview e no ar, gravação e transmissão. Vídeo, áudio, chaves de transmissão e endereços de páginas não saem do computador.")
                 color: Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 12
@@ -113,7 +113,7 @@ ColumnLayout {
             }
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Sem internet o assistente não funciona; o resto do Airo continua igual.")
+                text: qsTr("Sem internet o assistente não funciona; o resto do 4clip continua igual.")
                 color: Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 12

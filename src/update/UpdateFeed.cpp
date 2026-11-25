@@ -6,7 +6,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -76,4 +76,4 @@ bool UpdateFeed::isAllowedUrl(const QUrl &url)
         && (host == QLatin1String("localhost") || QHostAddress(host).isLoopback());
 }
 
-} // namespace airo
+} // namespace fourclip

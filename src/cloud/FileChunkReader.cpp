@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 FileChunkReader::FileChunkReader(QObject *parent)
     : QObject(parent)
@@ -65,4 +65,4 @@ FileChunkReader::Result FileChunkReader::readNow(const QString &filePath, qint64
     return result;
 }
 
-} // namespace airo
+} // namespace fourclip

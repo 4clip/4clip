@@ -5,7 +5,7 @@
 #include <array>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Configuração de um input Stream (SRT, RTMP, HLS...), guardada em Input::settings:
 //   "url", "srtMode" (caller | listener), "latencyMs", "reconnect", "retrySec", "buffering"
@@ -53,4 +53,4 @@ struct StreamSource
     bool operator==(const StreamSource &) const = default;
 };
 
-} // namespace airo
+} // namespace fourclip

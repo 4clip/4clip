@@ -3,7 +3,7 @@
 #include "BarPainter.h"
 #include "FullScreenPainter.h"
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 QImage ScoreboardPainter::render(const ScoreboardView &view, const ScoreboardLook &look, QSize size)
 {
@@ -12,4 +12,4 @@ QImage ScoreboardPainter::render(const ScoreboardView &view, const ScoreboardLoo
     return BarPainter::render(view, look.corner, size);
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

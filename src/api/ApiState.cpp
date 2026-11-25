@@ -21,7 +21,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -369,4 +369,4 @@ QString ApiState::tally(int inputId) const
     return QStringLiteral("off");
 }
 
-} // namespace airo
+} // namespace fourclip

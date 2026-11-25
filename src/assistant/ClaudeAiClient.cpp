@@ -10,7 +10,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 ClaudeAiClient::ClaudeAiClient(Config config, QObject *parent)
     : QObject(parent)
@@ -92,4 +92,4 @@ void ClaudeAiClient::deliverLater(const AiReply &reply)
     });
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -9,11 +9,11 @@
 
 #include <optional>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
-// Monta um .airoplugin a partir dos arquivos do plugin: confere o plugin.json, marca os
+// Monta um .4clipplugin a partir dos arquivos do plugin: confere o plugin.json, marca os
 // executáveis do manifesto como executáveis no zip, calcula o hash do conteúdo e, se houver
-// chave, grava o SIGNATURE. Usado pela ferramenta airo-plugin-pack e pelos testes.
+// chave, grava o SIGNATURE. Usado pela ferramenta fourclip-plugin-pack e pelos testes.
 class PackageBuilder
 {
 public:
@@ -41,4 +41,4 @@ private:
     QString m_keyId;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

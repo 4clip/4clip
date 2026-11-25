@@ -2,13 +2,13 @@
 
 #include "PluginContext.h"
 #include "PluginDrafts.h"
-#include "AiroPlugin.h"
+#include "FourclipPlugin.h"
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
-// O pedido de prévia do "Adicionar input" que está com um plugin (AiroPlugin::showDraft) e os
+// O pedido de prévia do "Adicionar input" que está com um plugin (FourclipPlugin::showDraft) e os
 // quadros que ele devolve (PluginHost::setDraftFrame). Um pedido por vez, com id novo a cada
 // rascunho: quadro de pedido antigo ou de outro plugin é ignorado. Criado pelo PluginRegistry.
 class PluginDraftRequests final : public PluginDrafts
@@ -16,7 +16,7 @@ class PluginDraftRequests final : public PluginDrafts
 public:
     struct Target
     {
-        plugin::AiroPlugin *plugin = nullptr;
+        plugin::FourclipPlugin *plugin = nullptr;
         const PluginContext *context = nullptr;
     };
     // O plugin ativo com esse id, ou Target vazio.
@@ -46,4 +46,4 @@ private:
     Listener m_listener;
 };
 
-} // namespace airo
+} // namespace fourclip

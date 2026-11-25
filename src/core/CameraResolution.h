@@ -4,7 +4,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace airo {
+namespace fourclip {
 
 struct Input;
 
@@ -16,7 +16,7 @@ namespace CameraResolution {
 
 QString key();
 QString automatic();
-// As que o Airo sabe pedir, sem "auto", da maior para a menor.
+// As que o 4clip sabe pedir, sem "auto", da maior para a menor.
 QStringList known();
 // Ausente ou desconhecida: automática.
 QString of(const Input &input);
@@ -27,4 +27,4 @@ QString effective(const QString &id, const QStringList &supported);
 
 } // namespace CameraResolution
 
-} // namespace airo
+} // namespace fourclip

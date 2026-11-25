@@ -2,7 +2,7 @@
 
 #include "Input.h"
 
-namespace airo::CameraResolution {
+namespace fourclip::CameraResolution {
 
 namespace {
 
@@ -46,4 +46,4 @@ QString effective(const QString &id, const QStringList &supported)
     return known().contains(id) && supported.contains(id) ? id : automatic();
 }
 
-} // namespace airo::CameraResolution
+} // namespace fourclip::CameraResolution

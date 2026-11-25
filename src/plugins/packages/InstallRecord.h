@@ -7,13 +7,13 @@
 
 #include <optional>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 // <raiz>/<id>/install.json: as versões instaladas lado a lado e qual está ativa.
 //     { "active": "1.2.0",
 //       "versions": { "1.2.0": { "signed": true, "keyId": "loja-2026",
 //                                "digest": "<sha256 hex>", "installedAt": "2026-11-18T12:00:00Z" } } }
-// O digest é o hash do conteúdo na instalação: ao carregar, o Airo recalcula e compara.
+// O digest é o hash do conteúdo na instalação: ao carregar, o 4clip recalcula e compara.
 struct InstallRecord
 {
     struct Version
@@ -34,4 +34,4 @@ struct InstallRecord
     bool save(const QString &pluginDirectory) const;
 };
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

@@ -7,7 +7,7 @@
 #include <QJsonObject>
 #include <QTimeZone>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -70,4 +70,4 @@ std::optional<LicenseDocument> LicenseDocument::verify(const QByteArray &token, 
     return documentFrom(json);
 }
 
-} // namespace airo
+} // namespace fourclip

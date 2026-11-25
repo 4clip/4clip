@@ -11,7 +11,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -53,4 +53,4 @@ private:
     Channels m_channels{NoInput, NoInput, NoInput, NoInput};
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Um plugin que vem com o Airo: ativar/desativar e, se ativo, a página de configuração dele.
+// Um plugin que vem com o 4clip: ativar/desativar e, se ativo, a página de configuração dele.
 ColumnLayout {
     id: entry
 
@@ -32,7 +32,7 @@ ColumnLayout {
                     wrapMode: Text.WordWrap
                 }
                 Text {
-                    text: qsTr("%1 · versão %2 · vem com o Airo").arg(entry.modelData.id).arg(entry.modelData.version)
+                    text: qsTr("%1 · versão %2 · vem com o 4clip").arg(entry.modelData.id).arg(entry.modelData.version)
                     color: Theme.textTertiary
                     font.family: Theme.mono
                     font.pixelSize: 12

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// Menu do sistema e janela "Sobre o Airo" (design/mockup/About.dc.html). O AppMenu pede; aqui se
+// Menu do sistema e janela "Sobre o 4clip" (design/mockup/About.dc.html). O AppMenu pede; aqui se
 // decide como abrir. Ajustes e Atalhos esperam o diálogo aberto fechar (regra no AppMenu); Sair
 // fecha a janela principal, que pergunta antes se algo está no ar. A barra do Windows e do Linux
 // (AppMenuBar) fica no menuBar da janela; a do macOS (MacMenuBar) é criada aqui.

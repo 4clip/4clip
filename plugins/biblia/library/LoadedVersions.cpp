@@ -8,7 +8,7 @@
 #include <QTimer>
 #include <QtConcurrent/QtConcurrentRun>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -77,4 +77,4 @@ void LoadedVersions::finish(const QString &id, quint64 ticket, const std::shared
     emit loaded(id);
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

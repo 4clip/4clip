@@ -7,12 +7,12 @@
 #include <QJsonArray>
 #include <QJsonObject>
 
-namespace airo {
+namespace fourclip {
 
 class ApiFunctions;
 class InputModel;
 
-// Cenas do OBS = inputs do Airo. Program e preview são os do switcher; trocar de cena vai pelas
+// Cenas do OBS = inputs do 4clip. Program e preview são os do switcher; trocar de cena vai pelas
 // mesmas funções da API (CutDirect, PreviewInput, QuickPlay), com as mesmas regras.
 class ObsWsSceneRequests
 {
@@ -36,4 +36,4 @@ private:
     ApiTargets m_targets;
 };
 
-} // namespace airo
+} // namespace fourclip

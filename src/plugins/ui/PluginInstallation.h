@@ -7,9 +7,9 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
-// A pasta dos plugins instalados e as chaves em que o Airo confia: abre pacotes, instala e lê
+// A pasta dos plugins instalados e as chaves em que o 4clip confia: abre pacotes, instala e lê
 // os instalados sempre com o mesmo verificador (que precisa viver mais que quem o usa).
 class PluginInstallation
 {
@@ -29,4 +29,4 @@ private:
     plugin::packages::Ed25519Verifier m_verifier;
 };
 
-} // namespace airo
+} // namespace fourclip

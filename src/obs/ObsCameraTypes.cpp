@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cstring>
 
-namespace airo::ObsCameraTypes {
+namespace fourclip::ObsCameraTypes {
 
 bool isCameraType(const char *unversionedId)
 {
@@ -30,4 +30,4 @@ bool applyResolution(obs_data_t *settings, const QString &wanted, const QStringL
     return true;
 }
 
-} // namespace airo::ObsCameraTypes
+} // namespace fourclip::ObsCameraTypes

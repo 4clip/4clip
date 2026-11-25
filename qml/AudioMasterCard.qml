@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Configurações › Áudio › Master e padrões: interruptores à esquerda, níveis à direita.
 SettingsCard {
@@ -33,7 +33,7 @@ SettingsCard {
                 enabled: false
                 opacity: 0.45
             }
-            // Limiter de pico no Master do Airo, antes da transmissão, da gravação e do loudness.
+            // Limiter de pico no Master do 4clip, antes da transmissão, da gravação e do loudness.
             // Os buses A–E não passam por ele.
             TSwitchRow {
                 Layout.fillWidth: true

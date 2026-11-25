@@ -11,15 +11,15 @@
 
 #include <optional>
 
-namespace airo::plugin {
+namespace fourclip::plugin {
 class PluginHost;
 }
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 class MatchHub;
 
-// Prévia do "Adicionar input" de um input Placar (AiroPlugin::showDraft): o quadro que ele
+// Prévia do "Adicionar input" de um input Placar (FourclipPlugin::showDraft): o quadro que ele
 // mostraria ao ser adicionado, no visual do rascunho (barra e canto, ou tela cheia). Com jogo no
 // preset, o jogo de agora (o input novo vai mostrar o mesmo); sem jogo, um jogo novo com o
 // esporte e os times do formulário, 0 × 0. Só lê: nunca cria jogo nem mexe nos inputs. Quadro
@@ -47,4 +47,4 @@ private:
     std::optional<QJsonObject> m_drawn; // o que foi desenhado por último (mensagem da página)
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

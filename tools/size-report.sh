@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lista arquivos e funções C++ acima dos limites de referência da skill airo-clean-code.
+# Lista arquivos e funções C++ acima dos limites de referência da skill fourclip-clean-code.
 # Conta só linhas de código (sem linhas em branco e sem comentários de linha inteira).
 # Uso: tools/size-report.sh            (a partir da raiz do projeto)
 set -euo pipefail
@@ -59,4 +59,4 @@ echo
 echo "Funções C++ (atenção > $FUNC_WARN, quebrar > $FUNC_SPLIT):"
 report_functions
 echo
-echo "Limites são referência (veja .claude/skills/airo-clean-code). Dados e testes podem passar."
+echo "Limites são referência (veja .claude/skills/fourclip-clean-code). Dados e testes podem passar."

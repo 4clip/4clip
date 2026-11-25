@@ -7,8 +7,8 @@
 
 // Converte os tipos do contrato (PluginTypes.h) em mapas e listas que atravessam o canal do
 // PluginBridge.rep, e de volta. Os mapas vindos do outro processo não são confiáveis: quem
-// recebe confere o resultado (ver BridgeRules no Airo).
-namespace airo::plugin::bridge {
+// recebe confere o resultado (ver BridgeRules no 4clip).
+namespace fourclip::plugin::bridge {
 
 QVariantMap toMap(const InputRef &input);
 InputRef inputFromMap(const QVariantMap &map);
@@ -30,4 +30,4 @@ InputType inputTypeFromMap(const QVariantMap &map);
 QVariantMap toMap(const WebPage &page);
 WebPage webPageFromMap(const QVariantMap &map);
 
-} // namespace airo::plugin::bridge
+} // namespace fourclip::plugin::bridge

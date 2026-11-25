@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -92,4 +92,4 @@ Playlist Playlist::fromMap(const QVariantMap &map)
     return playlist;
 }
 
-} // namespace airo
+} // namespace fourclip

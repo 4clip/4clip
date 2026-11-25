@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 // Hinos por id: primeiro o cache em disco; se não está lá, busca na API (o catálogo público
 // não exige conta; com conta vêm também os hinos pessoais) e guarda
@@ -28,4 +28,4 @@ private:
     LibraryStore *m_store = nullptr;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -13,7 +13,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
@@ -47,7 +47,7 @@ QString itemFile(const Input &input, int index)
 
 } // namespace
 
-// Localizar… (troca de caminho e busca dos outros faltando) e caminhos relativos no .airo.
+// Localizar… (troca de caminho e busca dos outros faltando) e caminhos relativos no .4clip.
 class TestMediaRelocation : public QObject
 {
     Q_OBJECT
@@ -226,7 +226,7 @@ private slots:
         const QString outside = touch(QStringLiteral("Fora/logo.png"));
         Project project;
         project.inputs = {fileInput(1, InputKind::Video, inside), listInput(2, {outside, inside})};
-        const QString preset = dir->filePath(QStringLiteral("Presets/Culto.airo"));
+        const QString preset = dir->filePath(QStringLiteral("Presets/Culto.4clip"));
         QString error;
         QVERIFY(PresetFiles::save(preset, project, &error));
 
@@ -243,15 +243,15 @@ private slots:
         QCOMPARE(itemFile(loaded.inputs[1], 1), inside);
     }
 
-    // Só as mídias empacotadas viajam com o .airo: uma subpasta comum fica absoluta, e copiar
-    // só o .airo para outra pasta não quebra o preset.
+    // Só as mídias empacotadas viajam com o .4clip: uma subpasta comum fica absoluta, e copiar
+    // só o .4clip para outra pasta não quebra o preset.
     void presetKeepsMediaInAPlainSubfolderAbsolute()
     {
         const QString plain = touch(QStringLiteral("Mesa/Movies/abertura.mp4"));
         const QString otherPack = touch(QStringLiteral("Mesa/Antigo - mídias/logo.png"));
         Project project;
         project.inputs = {fileInput(1, InputKind::Video, plain), fileInput(2, InputKind::Image, otherPack)};
-        const QString preset = dir->filePath(QStringLiteral("Mesa/Culto.airo"));
+        const QString preset = dir->filePath(QStringLiteral("Mesa/Culto.4clip"));
         QString error;
         QVERIFY(PresetFiles::save(preset, project, &error));
 
@@ -268,11 +268,11 @@ private slots:
         Project project;
         project.inputs = {fileInput(1, InputKind::Video, inside)};
         QString error;
-        QVERIFY(PresetFiles::save(dir->filePath(QStringLiteral("A/Culto.airo")), project, &error));
+        QVERIFY(PresetFiles::save(dir->filePath(QStringLiteral("A/Culto.4clip")), project, &error));
         QVERIFY(QDir().rename(dir->filePath(QStringLiteral("A")), dir->filePath(QStringLiteral("Pendrive"))));
 
         Project loaded;
-        QVERIFY(PresetFiles::load(dir->filePath(QStringLiteral("Pendrive/Culto.airo")), &loaded, &error));
+        QVERIFY(PresetFiles::load(dir->filePath(QStringLiteral("Pendrive/Culto.4clip")), &loaded, &error));
         QCOMPARE(loaded.inputs[0].settings.value(QStringLiteral("file")).toString(),
                  dir->filePath(QStringLiteral("Pendrive/Culto - mídias/abertura.mp4")));
         QVERIFY(MissingMedia::find(loaded).isEmpty());
@@ -281,11 +281,11 @@ private slots:
     void oldAbsolutePresetStillOpens()
     {
         const QString video = touch(QStringLiteral("midias/a.mp4"));
-        const QByteArray json = QStringLiteral(R"({"airo": 1, "name": "Antigo", "inputs": [
+        const QByteArray json = QStringLiteral(R"({"fourclip": 1, "name": "Antigo", "inputs": [
             {"id": 1, "name": "Vídeo", "kind": "Video", "settings": {"file": "%1"}}]})")
                                     .arg(video)
                                     .toUtf8();
-        const QString preset = dir->filePath(QStringLiteral("outra/antigo.airo"));
+        const QString preset = dir->filePath(QStringLiteral("outra/antigo.4clip"));
         QDir().mkpath(QFileInfo(preset).absolutePath());
         QFile file(preset);
         QVERIFY(file.open(QIODevice::WriteOnly));
@@ -298,11 +298,11 @@ private slots:
         QCOMPARE(loaded.inputs[0].settings.value(QStringLiteral("file")).toString(), video);
     }
 
-    void relocateRewritesTheAiroKeepingUnknownInputs()
+    void relocateRewritesTheFourclipKeepingUnknownInputs()
     {
-        const QString preset = dir->filePath(QStringLiteral("p/Culto.airo"));
+        const QString preset = dir->filePath(QStringLiteral("p/Culto.4clip"));
         const QString video = touch(QStringLiteral("p/Culto - mídias/a.mp4"));
-        const QByteArray json = QByteArrayLiteral(R"({"airo": 1, "name": "Culto", "futuro": 7, "inputs": [
+        const QByteArray json = QByteArrayLiteral(R"({"fourclip": 1, "name": "Culto", "futuro": 7, "inputs": [
             {"id": 1, "name": "Vídeo", "kind": "Video", "detail": "Vídeo · antigo.mp4", "settings": {"file": "/sumiu/antigo.mp4", "loop": true}},
             {"id": 2, "name": "Lista", "kind": "List", "settings": {"items": [{"file": "/sumiu/a.mp4", "seconds": 4}]}},
             {"id": 3, "name": "Hinário", "kind": "PluginDeOutroLugar", "settings": {"plugin": "x"}}]})");
@@ -318,7 +318,7 @@ private slots:
 
         QVERIFY(file.open(QIODevice::ReadOnly));
         const QJsonObject root = QJsonDocument::fromJson(file.readAll()).object();
-        QCOMPARE(root.value(QStringLiteral("airo")).toInt(), 1);
+        QCOMPARE(root.value(QStringLiteral("fourclip")).toInt(), 1);
         QCOMPARE(root.value(QStringLiteral("futuro")).toInt(), 7);
         const QJsonArray inputs = root.value(QStringLiteral("inputs")).toArray();
         QCOMPARE(inputs.size(), 3);
@@ -336,7 +336,7 @@ private slots:
 
     void relocateRefusesSomethingThatIsNotAPreset()
     {
-        const QString notPreset = touch(QStringLiteral("x.airo"), QByteArrayLiteral("{}"));
+        const QString notPreset = touch(QStringLiteral("x.4clip"), QByteArrayLiteral("{}"));
         QString error;
         QVERIFY(!PresetFiles::relocate(notPreset, {{QStringLiteral("/a"), QStringLiteral("/b")}}, &error));
         QVERIFY(!error.isEmpty());

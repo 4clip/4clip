@@ -2,7 +2,7 @@
 
 #include "StreamingController.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -120,4 +120,4 @@ QString StreamConnectionTest::message(const RtmpProbe::Result &result) const
     return {};
 }
 
-} // namespace airo
+} // namespace fourclip

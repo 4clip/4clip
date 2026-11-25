@@ -13,7 +13,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -39,17 +39,17 @@ class DraftPreviewController : public QObject
     QML_UNCREATABLE("Criado pelo App")
     Q_MOC_INCLUDE("InputModel.h")
 
-    Q_PROPERTY(airo::DraftPreviewController::Status status READ status NOTIFY statusChanged)
+    Q_PROPERTY(fourclip::DraftPreviewController::Status status READ status NOTIFY statusChanged)
     // Aviso do rascunho em Problem (vazio nos outros estados).
     Q_PROPERTY(QString problem READ problem NOTIFY statusChanged)
-    Q_PROPERTY(airo::DraftPreviewController::Feed feed READ feed NOTIFY statusChanged)
+    Q_PROPERTY(fourclip::DraftPreviewController::Feed feed READ feed NOTIFY statusChanged)
     // Em Sharing: o input do projeto que já usa o aparelho (NoInput nos outros estados).
     Q_PROPERTY(int sharedInput READ sharedInput NOTIFY statusChanged)
     Q_PROPERTY(QString sharedName READ sharedName NOTIFY statusChanged)
     // O rascunho tem linha do tempo (vídeo): o diálogo mostra os controles de reprodução.
     Q_PROPERTY(bool timeline READ timeline NOTIFY statusChanged)
     // Controles do vídeo do rascunho (tocar/pausar, voltar ao início, posição).
-    Q_PROPERTY(airo::DraftMediaTransport *media READ media CONSTANT)
+    Q_PROPERTY(fourclip::DraftMediaTransport *media READ media CONSTANT)
     // Stream e NDI: valor de InputSignal da prévia (conectando, recebendo, sem sinal); None nos outros.
     Q_PROPERTY(int signalState READ signalState NOTIFY signalStateChanged)
 
@@ -142,4 +142,4 @@ private:
     PluginDraftFeed *m_feed = nullptr;      // filho: o pedido de quadro ao plugin do rascunho
 };
 
-} // namespace airo
+} // namespace fourclip

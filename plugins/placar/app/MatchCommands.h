@@ -9,7 +9,7 @@
 
 #include <functional>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // Id de ação (PlacarActions.h) → operação do jogo, numa tabela só: o PlacarPlugin a percorre
 // para registrar as ações (rótulo, ícone, parâmetros) e o hub a usa para despachar. As ações sem
@@ -39,4 +39,4 @@ Change runWith(MatchEditor &editor, const QString &actionId, const QVariantMap &
 
 } // namespace MatchCommands
 
-} // namespace airo::placar
+} // namespace fourclip::placar

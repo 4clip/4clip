@@ -13,7 +13,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -140,9 +140,9 @@ bool PluginContext::showsWebPages() const
 
 // Só uma página deste computador (http em 127.0.0.1, porta explícita), com a permissão
 // "localServer" no manifesto: nada de página da internet no lugar de um quadro de plugin. A
-// porta não é conferida aqui: os plugins internos rodam no processo do Airo (código de
+// porta não é conferida aqui: os plugins internos rodam no processo do 4clip (código de
 // confiança); os de processo separado passam antes pelo HostBridge, que só aceita a porta que o
-// Airo reservou para o processo (BridgeRules::webPage).
+// 4clip reservou para o processo (BridgeRules::webPage).
 bool PluginContext::isLocalPage(const QUrl &url) const
 {
     return m_permissions.contains(QStringLiteral("localServer")) && url.scheme() == QLatin1String("http")
@@ -279,4 +279,4 @@ QString PluginContext::secretKey(const QString &key) const
     return QStringLiteral("plugin/%1/%2").arg(m_pluginId, key);
 }
 
-} // namespace airo
+} // namespace fourclip

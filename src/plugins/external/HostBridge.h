@@ -7,9 +7,9 @@
 
 #include <QSet>
 
-namespace airo {
+namespace fourclip {
 
-// A ponta do Airo do PluginBridge.rep para um processo de plugin: confere cada chamada do
+// A ponta do 4clip do PluginBridge.rep para um processo de plugin: confere cada chamada do
 // processo (BridgeRules) e só então repassa ao PluginHost do plugin. Chamadas antes de um
 // hello() aceito, ou depois de detachHost(), são ignoradas.
 class HostBridge : public PluginBridgeSimpleSource
@@ -27,7 +27,7 @@ public:
     void refreshFromHost();
     // Pede a ação ao processo e devolve o número do pedido (a resposta chega só para o log).
     int requestAction(const QString &actionId, InputId input);
-    // Porta que o Airo reservou para o servidor local deste processo (0: nenhuma). Só ela vale
+    // Porta que o 4clip reservou para o servidor local deste processo (0: nenhuma). Só ela vale
     // em setInputWebPage.
     void setLocalServerPort(int port) { m_localServerPort = port; }
     int localServerPort() const { return m_localServerPort; }
@@ -74,4 +74,4 @@ private:
     int m_nextRequest = 1;
 };
 
-} // namespace airo
+} // namespace fourclip

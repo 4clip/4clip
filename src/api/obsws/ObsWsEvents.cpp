@@ -12,7 +12,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -142,4 +142,4 @@ QVariant ObsWsEvents::audioValue(int row, int role) const
     return m_audio->data(m_audio->index(row), role);
 }
 
-} // namespace airo
+} // namespace fourclip

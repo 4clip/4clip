@@ -2,7 +2,7 @@
 
 #include <QSettings>
 
-namespace airo {
+namespace fourclip {
 
 AssistantSettingsController::AssistantSettingsController(QSettings *settings, SecretStore *secrets, QObject *parent)
     : QObject(parent)
@@ -44,4 +44,4 @@ void AssistantSettingsController::refreshKey()
     emit keyChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

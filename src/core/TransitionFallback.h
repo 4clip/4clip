@@ -4,7 +4,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // O que fazer quando a transição pedida não pode rodar como está configurada. Hoje só o
 // Stinger depende de arquivo: sem vídeo ele vira Fade com a mesma duração, para nunca deixar
@@ -24,4 +24,4 @@ struct PlayableTransition
     static PlayableTransition of(const TransitionSpec &configured, const FileExists &exists);
 };
 
-} // namespace airo
+} // namespace fourclip

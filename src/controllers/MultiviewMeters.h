@@ -5,7 +5,7 @@
 #include <QObject>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 class AudioModel;
 class InputMeterFeed;
@@ -51,4 +51,4 @@ private:
     QPointer<const AudioModel> m_audio;
 };
 
-} // namespace airo
+} // namespace fourclip

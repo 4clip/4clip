@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 namespace {
 
@@ -72,4 +72,4 @@ QRectF BackgroundPainter::imageRect(const QSizeF &image, const QRectF &frame, co
     return QRectF(topLeft, size);
 }
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

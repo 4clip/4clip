@@ -14,8 +14,8 @@ ColumnLayout {
     PluginStoreFact {
         Layout.fillWidth: true
         title: qsTr("Compatibilidade")
-        // Sem airoMin a loja não disse: a linha some em vez de inventar uma versão.
-        lines: (facts.details.airoMin ? [qsTr("Airo %1 ou mais novo").arg(facts.details.airoMin)] : [])
+        // Sem fourclipMin a loja não disse: a linha some em vez de inventar uma versão.
+        lines: (facts.details.fourclipMin ? [qsTr("4clip %1 ou mais novo").arg(facts.details.fourclipMin)] : [])
                .concat([(facts.details.platforms ?? []).join(" · ")], facts.details.requirements ?? [])
     }
     PluginStoreFact {
@@ -28,7 +28,7 @@ ColumnLayout {
     PluginStoreFact {
         Layout.fillWidth: true
         title: qsTr("Pacote")
-        lines: [qsTr("Assinado pela loja. O Airo confere antes de instalar.")]
+        lines: [qsTr("Assinado pela loja. O 4clip confere antes de instalar.")]
     }
 
     Text {

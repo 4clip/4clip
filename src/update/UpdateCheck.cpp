@@ -6,7 +6,7 @@
 #include "UpdateFeedSignature.h"
 #include "UpdateNetwork.h"
 
-namespace airo {
+namespace fourclip {
 
 UpdateCheck::UpdateCheck(UpdateNetwork &network, const UpdateConfig &config, QObject *parent)
     : QObject(parent)
@@ -64,4 +64,4 @@ UpdateCheck::Outcome UpdateCheck::evaluateFeed(const QByteArray &feed)
     return m_release.version > m_config.currentVersion ? Outcome::Found : Outcome::NoUpdate;
 }
 
-} // namespace airo
+} // namespace fourclip

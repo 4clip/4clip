@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 struct VerseHit
 {
@@ -50,4 +50,4 @@ private:
     QList<Entry> m_entries;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

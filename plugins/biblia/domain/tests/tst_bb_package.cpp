@@ -6,7 +6,7 @@
 
 #include <functional>
 
-using namespace airo::biblia;
+using namespace fourclip::biblia;
 
 namespace {
 

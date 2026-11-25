@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 struct Input;
 
@@ -35,4 +35,4 @@ QVariantMap sourceSettings(const QVariantMap &settings);
 
 } // namespace FrameFits
 
-} // namespace airo
+} // namespace fourclip

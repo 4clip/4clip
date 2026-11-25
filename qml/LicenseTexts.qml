@@ -10,7 +10,7 @@ QtObject {
 
     readonly property string lockTitle: {
         switch (license.lockReason) {
-        case LicenseController.LockReason.SignIn: return qsTr("Entre na sua conta do Airo")
+        case LicenseController.LockReason.SignIn: return qsTr("Entre na sua conta do 4clip")
         case LicenseController.LockReason.Activate: return qsTr("Ative este computador")
         case LicenseController.LockReason.Expired: return qsTr("A assinatura venceu")
         case LicenseController.LockReason.TrialUsed: return qsTr("O teste deste computador já foi usado")
@@ -25,15 +25,15 @@ QtObject {
         case LicenseController.LockReason.SignIn:
             return qsTr("Os primeiros 15 dias são grátis, com tudo liberado. Entre pelo navegador ou crie a conta lá.")
         case LicenseController.LockReason.Activate:
-            return qsTr("O Airo precisa de internet uma vez para ativar este computador na sua conta.")
+            return qsTr("O 4clip precisa de internet uma vez para ativar este computador na sua conta.")
         case LicenseController.LockReason.Expired:
-            return qsTr("Assine para continuar usando o Airo neste computador. Seus presets continuam salvos.")
+            return qsTr("Assine para continuar usando o 4clip neste computador. Seus presets continuam salvos.")
         case LicenseController.LockReason.TrialUsed:
             return qsTr("Outra conta já fez o teste grátis neste computador. Assine para continuar.")
         case LicenseController.LockReason.OtherComputer:
             return qsTr("A assinatura vale para um computador e está ativa em “%1”. Usar aqui libera o outro computador.").arg(license.otherComputer)
         case LicenseController.LockReason.NeedsInternet:
-            return qsTr("Faz mais de 30 dias que o Airo não fala com o servidor. Conecte à internet para renovar a licença.")
+            return qsTr("Faz mais de 30 dias que o 4clip não fala com o servidor. Conecte à internet para renovar a licença.")
         default: return ""
         }
     }
@@ -45,7 +45,7 @@ QtObject {
                 ? qsTr("O teste grátis acaba em %n dia(s).", "", license.daysLeft)
                 : qsTr("A assinatura acaba em %n dia(s).", "", license.daysLeft)
         case LicenseController.Warning.PaymentPending:
-            return qsTr("O último pagamento não foi confirmado. O Airo funciona por mais %n dia(s).", "", license.daysLeft)
+            return qsTr("O último pagamento não foi confirmado. O 4clip funciona por mais %n dia(s).", "", license.daysLeft)
         case LicenseController.Warning.ConnectSoon:
             return qsTr("Conecte à internet em até %n dia(s) para renovar a licença.", "", license.daysLeft)
         default: return ""
@@ -78,7 +78,7 @@ QtObject {
     readonly property string problemText: {
         switch (license.problem) {
         case LicenseController.Problem.Offline:
-            return qsTr("Sem conexão com o servidor do Airo. Confira a internet e tente de novo.")
+            return qsTr("Sem conexão com o servidor do 4clip. Confira a internet e tente de novo.")
         case LicenseController.Problem.ReleaseLimit:
             return qsTr("Você já trocou de computador 3 vezes em 30 dias. Dá para trocar de novo em %1.")
                 .arg(license.nextReleaseAt.toLocaleDateString(Qt.locale(), Locale.LongFormat))

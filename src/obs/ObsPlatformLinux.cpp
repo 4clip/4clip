@@ -4,7 +4,7 @@
 #include <QDir>
 #include <QStandardPaths>
 
-namespace airo::ObsPlatform {
+namespace fourclip::ObsPlatform {
 
 namespace {
 
@@ -19,7 +19,7 @@ const char *const AppImageDirVariable = "APPDIR";
 
 // Pasta a que as do layout são relativas: a usr/bin do AppImage. Num build de desenvolvimento a
 // libobs não fica ao lado do executável, e sim no prefixo em que tools/fetch-libobs-linux.sh a
-// instalou (AIRO_OBS_DEV_ROOT, a bin/ dele, do cmake/Libobs.cmake). O AppImage vem antes do
+// instalou (FOURCLIP_OBS_DEV_ROOT, a bin/ dele, do cmake/Libobs.cmake). O AppImage vem antes do
 // prefixo: o caminho dele fica gravado no binário e pode existir na máquina que gerou o pacote.
 QDir baseDir()
 {
@@ -27,9 +27,9 @@ QDir baseDir()
     if (!appImageDir.isEmpty())
         return QDir(appImageDir + QStringLiteral("/usr/bin"));
     const QDir app(QCoreApplication::applicationDirPath());
-#ifdef AIRO_OBS_DEV_ROOT
+#ifdef FOURCLIP_OBS_DEV_ROOT
     if (!app.exists(PluginsDir))
-        return QDir(QStringLiteral(AIRO_OBS_DEV_ROOT));
+        return QDir(QStringLiteral(FOURCLIP_OBS_DEV_ROOT));
 #endif
     return app;
 }
@@ -90,4 +90,4 @@ void setCameraResolution(obs_data_t *settings, QSize size)
     obs_data_set_int(settings, "framerate", AnyFramerate);
 }
 
-} // namespace airo::ObsPlatform
+} // namespace fourclip::ObsPlatform

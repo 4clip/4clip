@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace airo::plugin::packages::PluginPlatform {
+namespace fourclip::plugin::packages::PluginPlatform {
 
 QString current()
 {
@@ -21,4 +21,4 @@ QString current()
 #endif
 }
 
-} // namespace airo::plugin::packages::PluginPlatform
+} // namespace fourclip::plugin::packages::PluginPlatform

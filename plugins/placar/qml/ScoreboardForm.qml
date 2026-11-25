@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // "Adicionar input › Placar" (mockup AddScoreboard): esporte, times, tempo de jogo e o visual
 // deste input. Grava em settings.state: `setup` {sport, periodMinutes, direction, bestOf,

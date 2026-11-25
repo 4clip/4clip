@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Regras do envio para a nuvem (deste computador): nunca atrapalhar a transmissão, o que mais
 // sobe além do program, o limite de banda e quando apagar a cópia local.

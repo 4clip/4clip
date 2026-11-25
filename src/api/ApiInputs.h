@@ -6,7 +6,7 @@
 #include <QJsonValue>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -26,4 +26,4 @@ QJsonValue reference(const InputModel &inputs, InputId id);
 QString kindKey(InputKind::Value kind);
 
 } // namespace ApiInputs
-} // namespace airo
+} // namespace fourclip

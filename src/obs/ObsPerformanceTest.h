@@ -13,7 +13,7 @@
 #include <functional>
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 class ObsBenchScene;
 
@@ -83,4 +83,4 @@ private:
     bool m_measuring = false;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Segredo da chave de acesso do S3: digitado aqui e guardado no cofre do sistema (Keychain no
 // macOS) ao terminar a edição. O segredo guardado nunca volta para a tela.

@@ -4,7 +4,7 @@
 
 #include <cmath>
 
-using namespace airo;
+using namespace fourclip;
 
 // Posições prontas das abas Posição e Camadas.
 class TestPlacement : public QObject

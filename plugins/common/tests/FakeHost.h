@@ -5,7 +5,7 @@
 #include <QHash>
 #include <QTemporaryDir>
 
-namespace airo::plugincommon::test {
+namespace fourclip::plugincommon::test {
 
 // PluginHost de mentira: guarda o que o plugin pediu (estado, quadro, linha do cartão, eventos).
 class FakeHost final : public plugin::PluginHost
@@ -85,4 +85,4 @@ public:
     QHash<QString, QVariantMap> states;        // publishState, o último de cada chave
 };
 
-} // namespace airo::plugincommon::test
+} // namespace fourclip::plugincommon::test

@@ -27,8 +27,8 @@ describe('i18n', () => {
   });
 
   it('seleciona inglês para dispositivos em inglês e usa pt-BR como padrão', () => {
-    expect(selectTranslations('en-US').app.name).toBe('Airo Remoto');
-    expect(selectTranslations('pt-BR').app.name).toBe('Airo Remoto');
-    expect(selectTranslations(undefined).app.name).toBe('Airo Remoto');
+    expect(selectTranslations('en-US').app.name).toBe('4clip Remoto');
+    expect(selectTranslations('pt-BR').app.name).toBe('4clip Remoto');
+    expect(selectTranslations(undefined).app.name).toBe('4clip Remoto');
   });
 });

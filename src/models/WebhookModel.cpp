@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 WebhookModel::WebhookModel(std::function<QDateTime()> now, QObject *parent)
     : QAbstractListModel(parent)
@@ -185,4 +185,4 @@ WebhookModel::Row WebhookModel::rowFor(const Webhook &hook)
     return row;
 }
 
-} // namespace airo
+} // namespace fourclip

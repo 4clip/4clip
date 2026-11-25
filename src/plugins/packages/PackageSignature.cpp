@@ -3,7 +3,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 namespace {
 
@@ -35,4 +35,4 @@ QByteArray PackageSignature::toJson() const
     return QJsonDocument(root).toJson(QJsonDocument::Indented);
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

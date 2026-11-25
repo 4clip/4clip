@@ -11,10 +11,10 @@ QtObject {
           body: qsTr("Em 5 minutos você vai pôr uma câmera no ar, colocar um nome por cima e saber onde ligar a transmissão. Pode sair quando quiser."),
           action: "" },
         { title: qsTr("Adicione a primeira câmera"),
-          body: qsTr("Todo conteúdo do Airo é um input. Comece pela câmera: escolha qual é e veja a imagem antes de adicionar."),
+          body: qsTr("Todo conteúdo do 4clip é um input. Comece pela câmera: escolha qual é e veja a imagem antes de adicionar."),
           action: qsTr("Clique em “+ Input” e escolha Câmera") },
         { title: qsTr("Agora um título"),
-          body: qsTr("Títulos e lower thirds mostram o nome de quem fala. No cartão “Adicionar input”, o último da grade, o Airo já abre no tipo Título: escreva o nome do pregador e adicione. Ele entra na grade como a câmera."),
+          body: qsTr("Títulos e lower thirds mostram o nome de quem fala. No cartão “Adicionar input”, o último da grade, o 4clip já abre no tipo Título: escreva o nome do pregador e adicione. Ele entra na grade como a câmera."),
           action: qsTr("Clique no cartão “Adicionar input” da grade e adicione o título") },
         { title: qsTr("Mande a câmera ao preview"),
           body: qsTr("Clique no cartão da câmera. Ela aparece no preview, à esquerda, com a borda verde. Só você vê o preview."),
@@ -40,14 +40,14 @@ QtObject {
     readonly property var links: [
         { page: "atalhos", name: qsTr("Ver os atalhos do teclado") },
         { page: "transmissao", name: qsTr("Configurar a transmissão") },
-        { page: "api", name: qsTr("Conectar o celular (Airo Remoto)") }
+        { page: "api", name: qsTr("Conectar o celular (4clip Remoto)") }
     ]
 
     // Sem câmera ligada (App.tour.cameraMissing), a captura de tela faz o papel dela: estes campos
     // trocam os dos passos que falam da câmera (pelo índice do passo).
     readonly property var withoutCamera: ({
         1: { title: qsTr("Adicione a captura de tela"),
-             body: qsTr("Todo conteúdo do Airo é um input. Nenhuma câmera ligada: no tour, a captura de tela faz o papel dela. Escolha a tela e veja a imagem antes de adicionar."),
+             body: qsTr("Todo conteúdo do 4clip é um input. Nenhuma câmera ligada: no tour, a captura de tela faz o papel dela. Escolha a tela e veja a imagem antes de adicionar."),
              action: qsTr("Clique em “+ Input” e escolha Captura de tela") },
         3: { title: qsTr("Mande a captura de tela ao preview"),
              body: qsTr("Clique no cartão da captura de tela. Ela aparece no preview, à esquerda, com a borda verde. Só você vê o preview."),

@@ -9,7 +9,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace airo::plugin::packages;
+using namespace fourclip::plugin::packages;
 using namespace pkgtest;
 
 // Hash do conteúdo e assinatura ed25519: estabilidade do hash, pacote assinado, adulterado,
@@ -24,7 +24,7 @@ private:
 
     QString save(const QByteArray &zip)
     {
-        const QString path = m_dir.filePath(QStringLiteral("p%1.airoplugin").arg(++m_counter));
+        const QString path = m_dir.filePath(QStringLiteral("p%1.fourclipplugin").arg(++m_counter));
         writeFile(path, zip);
         return path;
     }

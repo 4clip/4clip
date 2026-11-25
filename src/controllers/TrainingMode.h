@@ -4,9 +4,9 @@
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
-// Modo treino (tour do primeiro evento): enquanto ligado, nada do Airo chega ao público nem
+// Modo treino (tour do primeiro evento): enquanto ligado, nada do 4clip chega ao público nem
 // sai do computador. Gravar, transmitir, MultiCorder, replay, telão e saídas externas recusam
 // ligar, o preset de treino não é salvo e os webhooks não são enviados. Cada controlador
 // consulta este objeto na hora de ligar a saída dele (a regra fica no C++; o QML só lê
@@ -50,4 +50,4 @@ inline bool refusedByTraining(TrainingMode *mode)
     return mode && mode->refuses();
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -1,6 +1,6 @@
 #include "LicenseClock.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -27,4 +27,4 @@ void LicenseClock::observe(const QDateTime &time)
         m_highWater = time;
 }
 
-} // namespace airo
+} // namespace fourclip

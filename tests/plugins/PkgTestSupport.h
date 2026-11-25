@@ -1,6 +1,6 @@
 #pragma once
 
-// Apoio aos testes dos pacotes .airoplugin (tst_pkg_*): manifesto de exemplo, montagem de
+// Apoio aos testes dos pacotes .4clipplugin (tst_pkg_*): manifesto de exemplo, montagem de
 // pacotes com ou sem assinatura e remendos em bytes de zip para simular pacotes hostis.
 
 #include "Ed25519Signer.h"
@@ -22,7 +22,7 @@
 
 namespace pkgtest {
 
-using namespace airo::plugin::packages;
+using namespace fourclip::plugin::packages;
 
 // Nome de executável na plataforma atual: no Windows só um .exe roda (QFileInfo::isExecutable).
 inline QString executableName(const QString &base)
@@ -49,13 +49,13 @@ inline QString otherPlatform()
 inline QJsonObject manifestObject(const QString &version = QStringLiteral("1.0.0"))
 {
     return QJsonObject {
-        {QStringLiteral("id"), QStringLiteral("io.airo.teste")},
+        {QStringLiteral("id"), QStringLiteral("io.fourclip.teste")},
         {QStringLiteral("name"), QStringLiteral("Teste")},
         {QStringLiteral("version"), version},
-        {QStringLiteral("vendor"), QStringLiteral("Airo")},
+        {QStringLiteral("vendor"), QStringLiteral("4clip")},
         {QStringLiteral("description"), QStringLiteral("Plugin de teste")},
-        {QStringLiteral("apiMin"), airo::plugin::ApiVersion},
-        {QStringLiteral("apiMax"), airo::plugin::ApiVersion},
+        {QStringLiteral("apiMin"), fourclip::plugin::ApiVersion},
+        {QStringLiteral("apiMax"), fourclip::plugin::ApiVersion},
         {QStringLiteral("platforms"), QJsonObject {{PluginPlatform::current(), executablePath()}}},
     };
 }

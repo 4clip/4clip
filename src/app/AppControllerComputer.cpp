@@ -14,9 +14,9 @@
 #include <QDir>
 #include <QNetworkAccessManager>
 
-namespace airo {
+namespace fourclip {
 
-// O que é deste computador e não do preset: Configurações › Geral e a atualização do Airo.
+// O que é deste computador e não do preset: Configurações › Geral e a atualização do 4clip.
 
 // Configurações › Geral. Confirmar ao fechar usa o mesmo "algo no ar" que trava o formato.
 void AppController::createPreferences()
@@ -27,8 +27,8 @@ void AppController::createPreferences()
         {m_settings, m_sleepInhibitor.get(), m_onAir, MediaFolder::systemDefault(), m_colorScheme.get()}, this);
 }
 
-// Atualização do próprio Airo: feed assinado da release, download pedido pelo operador e troca
-// ao fechar. "Algo no ar" é o mesmo do fechar o Airo (OnAirWatch): nada baixa nem instala então.
+// Atualização do próprio 4clip: feed assinado da release, download pedido pelo operador e troca
+// ao fechar. "Algo no ar" é o mesmo do fechar o 4clip (OnAirWatch): nada baixa nem instala então.
 void AppController::createUpdates()
 {
     const QString folder = AppPaths::dataFolder(QStringLiteral("updates"));
@@ -41,4 +41,4 @@ void AppController::createUpdates()
     connect(qApp, &QCoreApplication::aboutToQuit, m_updates, &UpdateController::applyOnQuit);
 }
 
-} // namespace airo
+} // namespace fourclip

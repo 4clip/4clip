@@ -5,7 +5,7 @@
 
 #include <QCoreApplication>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 DeviceLogin::DeviceLogin(MeuHinarioClient *client, QObject *parent)
     : QObject(parent)
@@ -39,7 +39,7 @@ void DeviceLogin::cancel()
 void DeviceLogin::onCode(const ApiResult<DeviceCode> &result)
 {
     if (!result.ok()) {
-        setState(State::Failed, airo::meuhinario::errorText(result.error));
+        setState(State::Failed, fourclip::meuhinario::errorText(result.error));
         return;
     }
     m_code = result.value;
@@ -78,7 +78,7 @@ void DeviceLogin::onPoll(const ApiResult<DevicePoll> &result)
         qCInfo(lcMeuHinario) << "login por código: servidor indisponível, tentando de novo";
         scheduleNextPoll();
         return;
-    default: setState(State::Failed, airo::meuhinario::errorText(result.error)); return;
+    default: setState(State::Failed, fourclip::meuhinario::errorText(result.error)); return;
     }
 }
 
@@ -123,4 +123,4 @@ void DeviceLogin::resetCode()
         emit codeChanged();
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -9,7 +9,7 @@
 #include <array>
 #include <vector>
 
-using namespace airo;
+using namespace fourclip;
 
 // O WAV do MultiCorder (input só de áudio): cabeçalho PCM 24 bits estéreo, amostras em 3 bytes
 // little-endian, cabeçalho válido antes do close, limite do RIFF e o relógio que completa com

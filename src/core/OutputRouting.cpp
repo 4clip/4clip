@@ -2,7 +2,7 @@
 
 #include <QHash>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -95,4 +95,4 @@ int OutputRouting::primaryScreen(const QList<ScreenInfo> &screens)
     return screens.isEmpty() ? -1 : 0;
 }
 
-} // namespace airo
+} // namespace fourclip

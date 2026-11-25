@@ -1,6 +1,6 @@
 #include "HymnQueue.h"
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 HymnQueue::HymnQueue(const QList<int> &ids)
 {
@@ -45,4 +45,4 @@ int HymnQueue::neighbour(int hymnId, int delta) const
     return idAt(index + delta);
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -6,7 +6,7 @@
 
 #include <QUuid>
 
-namespace airo {
+namespace fourclip {
 
 ApiTokenRegistry::ApiTokenRegistry(Parts parts, QObject *parent)
     : QObject(parent)
@@ -214,4 +214,4 @@ QString ApiTokenRegistry::cleanName(const QString &name)
     return name.simplified().left(MaxNameLength).trimmed();
 }
 
-} // namespace airo
+} // namespace fourclip

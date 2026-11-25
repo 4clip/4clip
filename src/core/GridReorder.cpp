@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 GridReorder::GridReorder(QList<InputId> all, const QList<InputId> &visible)
     : m_all(std::move(all))
@@ -62,4 +62,4 @@ QList<InputId> GridReorder::inGridOrder(const QList<InputId> &moving) const
     return ordered;
 }
 
-} // namespace airo
+} // namespace fourclip

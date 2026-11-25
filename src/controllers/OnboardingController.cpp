@@ -4,7 +4,7 @@
 
 #include <QSettings>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -59,4 +59,4 @@ void OnboardingController::store(const QString &key, bool value)
     qCDebug(lcApp) << "Boas-vindas:" << key << value;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -3,22 +3,22 @@
 #include <QDateTime>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Um aparelho ou programa conectado e autenticado, em qualquer um dos servidores WebSocket.
 struct ApiClientInfo
 {
-    // Por qual protocolo entrou: a API do Airo ou o obs-websocket. A tela mostra o rótulo.
-    static inline const QString AiroProtocol = QStringLiteral("airo");
+    // Por qual protocolo entrou: a API do 4clip ou o obs-websocket. A tela mostra o rótulo.
+    static inline const QString FourclipProtocol = QStringLiteral("fourclip");
     static inline const QString ObsWebSocketProtocol = QStringLiteral("obs-websocket");
 
     int id = 0;      // único entre os servidores (ApiClientIds)
-    QString name;    // o "client" do hello ("Stream Deck XL", "Airo Remoto"); vazio no obs-websocket
+    QString name;    // o "client" do hello ("Stream Deck XL", "4clip Remoto"); vazio no obs-websocket
     QString address; // IP de onde veio
     QDateTime connectedAt;
     QString tokenId;   // o token do hello (ApiPrincipalTokenId para o principal)
     QString tokenName; // vazio no principal
-    QString protocol = AiroProtocol;
+    QString protocol = FourclipProtocol;
 
     bool operator==(const ApiClientInfo &) const = default;
 };
@@ -35,4 +35,4 @@ private:
     int m_next = 1;
 };
 
-} // namespace airo
+} // namespace fourclip

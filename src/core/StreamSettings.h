@@ -5,7 +5,7 @@
 #include <QList>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Configuração de transmissão do preset: destinos e comportamento.
 struct StreamSettings
@@ -31,4 +31,4 @@ struct StreamSettings
     static StreamSettings fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

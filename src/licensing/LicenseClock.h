@@ -4,7 +4,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Hora usada para conferir a licença. Guarda a maior hora já vista (do relógio e do servidor):
 // atrasar o relógio do computador não estende a licença, porque a conta usa essa marca.
@@ -27,4 +27,4 @@ private:
     QDateTime m_highWater;
 };
 
-} // namespace airo
+} // namespace fourclip

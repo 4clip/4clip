@@ -7,7 +7,7 @@
 #include "ObsEngineParts.h"
 #include "ObsPageInput.h"
 
-namespace airo {
+namespace fourclip {
 
 void ObsEngine::setInputWebPage(InputId input, const BrowserSource &page)
 {
@@ -93,4 +93,4 @@ void ObsEngine::browserFocus(const DisplayTarget &page, bool focused)
         ObsPageInput::focus(source, focused);
 }
 
-} // namespace airo
+} // namespace fourclip

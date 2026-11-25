@@ -7,7 +7,7 @@
 #include <QTimeZone>
 #include <QtTest>
 
-using namespace airo;
+using namespace fourclip;
 using licensetest::fingerprint;
 using licensetest::licensed;
 using Lock = LicenseController::LockReason;
@@ -33,7 +33,7 @@ class TestLicenseController : public QObject
         env.clock = [this]() { return m_now; };
         env.machine = {fingerprint(), QStringLiteral("Mac da mídia"), QStringLiteral("0.2.0")};
         env.keys = keys;
-        env.accountUrl = QUrl(QStringLiteral("https://conta.airo.test/assinatura"));
+        env.accountUrl = QUrl(QStringLiteral("https://conta.fourclip.test/assinatura"));
         env.openUrl = [this](const QUrl &url) { m_opened << url; };
         auto controller = std::make_unique<LicenseController>(env);
         controller->start();
@@ -236,8 +236,8 @@ private slots:
         emit license->login()->approved(QStringLiteral("token"));
         m_server.replyLicense(licensed(active()));
         license->openSubscription();
-        QCOMPARE(m_opened, (QList<QUrl>{QUrl(QStringLiteral("https://conta.airo.test/assinatura")),
-                                        QUrl(QStringLiteral("https://conta.airo.test/assinatura"))}));
+        QCOMPARE(m_opened, (QList<QUrl>{QUrl(QStringLiteral("https://conta.fourclip.test/assinatura")),
+                                        QUrl(QStringLiteral("https://conta.fourclip.test/assinatura"))}));
     }
 };
 

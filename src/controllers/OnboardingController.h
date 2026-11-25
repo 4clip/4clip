@@ -6,7 +6,7 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 // Boas-vindas (design/mockup/Onboarding) e o que este computador já viu delas e do tour. São
 // preferências do computador (QSettings, como App.preferences), não do preset. Decide quando
@@ -17,7 +17,7 @@ class OnboardingController : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
 
-    // A caixa "Mostrar ao abrir o Airo" das boas-vindas. Ligada até o operador desmarcar.
+    // A caixa "Mostrar ao abrir o 4clip" das boas-vindas. Ligada até o operador desmarcar.
     Q_PROPERTY(bool showOnStartup READ showOnStartup WRITE setShowOnStartup NOTIFY showOnStartupChanged)
     // O link "Fazer o tour" da tela de presets fica em destaque até o tour ser feito uma vez.
     Q_PROPERTY(bool tourCompleted READ tourCompleted NOTIFY tourCompletedChanged)
@@ -31,7 +31,7 @@ public:
     bool welcomeSeen() const { return m_welcomeSeen; }
     bool tourCompleted() const { return m_tourCompleted; }
 
-    // Ao abrir o Airo: na primeira vez sempre; depois, se a caixa continua marcada.
+    // Ao abrir o 4clip: na primeira vez sempre; depois, se a caixa continua marcada.
     Q_INVOKABLE bool welcomeAtStartup() const { return m_showOnStartup || !m_welcomeSeen; }
     // As boas-vindas fecharam (pular, explorar sozinho ou começar o tour).
     Q_INVOKABLE void markWelcomeSeen();
@@ -54,4 +54,4 @@ private:
     bool m_tourCompleted = false;
 };
 
-} // namespace airo
+} // namespace fourclip

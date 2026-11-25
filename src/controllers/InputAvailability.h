@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 class Engine;
 
@@ -19,4 +19,4 @@ namespace InputAvailability {
 QString problem(InputKind::Value kind, const Engine *engine);
 
 } // namespace InputAvailability
-} // namespace airo
+} // namespace fourclip

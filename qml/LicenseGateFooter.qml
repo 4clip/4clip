@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Rodapé da tela de assinatura: conta, computador, sair e fechar o Airo.
+// Rodapé da tela de assinatura: conta, computador, sair e fechar o 4clip.
 ColumnLayout {
     id: footer
 
@@ -33,7 +33,7 @@ ColumnLayout {
         }
         TButton {
             implicitHeight: 36
-            text: qsTr("Fechar o Airo")
+            text: qsTr("Fechar o 4clip")
             onClicked: Qt.quit()
         }
     }

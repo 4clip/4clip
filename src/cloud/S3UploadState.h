@@ -6,7 +6,7 @@
 #include <QList>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Estado de retomada de um envio multipart, guardado na fila como JSON (sem segredos):
 // chave do objeto, uploadId, tamanho das partes e as partes que o S3 já confirmou.
@@ -31,4 +31,4 @@ struct S3UploadState
     static S3UploadState fromJson(const QJsonObject &json);
 };
 
-} // namespace airo
+} // namespace fourclip

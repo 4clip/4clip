@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace airo::ObsEncoders {
+namespace fourclip::ObsEncoders {
 
 namespace {
 
@@ -99,7 +99,7 @@ OBSEncoderAutoRelease createAudio(int kbps, int mix, const char *name, audio_t *
     obs_data_set_int(settings, "bitrate", kbps);
     OBSEncoderAutoRelease encoder = obs_audio_encoder_create(id.toUtf8().constData(), name, settings,
                                                                      size_t(mixer), nullptr);
-    if (encoder) // no audio_t do Master do Airo, a soma está na mixagem 0, como na libobs
+    if (encoder) // no audio_t do Master do 4clip, a soma está na mixagem 0, como na libobs
         obs_encoder_set_audio(encoder, mixAudio(mixer, masterAudio));
     return encoder;
 }
@@ -114,4 +114,4 @@ int expectedVideoKbps(const OutputEncoding &encoding)
     return qRound(encoding.videoKbps * std::max(1.0, scale));
 }
 
-} // namespace airo::ObsEncoders
+} // namespace fourclip::ObsEncoders

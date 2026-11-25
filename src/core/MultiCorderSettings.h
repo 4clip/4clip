@@ -7,7 +7,7 @@
 #include <QSet>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // O que o arquivo ISO de um input guarda: a imagem (com o som do program) ou, num input só de
 // áudio, o som do próprio input em WAV, como o MultiCorder do vMix. Fica fora da struct para o
@@ -19,7 +19,7 @@ enum class IsoContent {
 
 // MultiCorder (cada input marcado gravado em arquivo próprio, sem transições nem overlays) e
 // replay (os últimos segundos do program na memória). Fica no preset, junto da gravação
-// (Configurações › Gravação), com as chaves no mesmo mapa "recording" do .airo.
+// (Configurações › Gravação), com as chaves no mesmo mapa "recording" do .4clip.
 struct MultiCorderSettings
 {
     enum class IsoQuality {
@@ -59,4 +59,4 @@ struct MultiCorderSettings
     static MultiCorderSettings fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

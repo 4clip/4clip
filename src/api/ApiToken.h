@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 class SecretStore;
 
@@ -48,4 +48,4 @@ private:
     bool m_unreadable = false;
 };
 
-} // namespace airo
+} // namespace fourclip

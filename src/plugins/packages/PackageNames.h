@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 // Regras dos nomes que viram pastas no disco (id do plugin e versão). Validar com elas antes de
 // montar qualquer caminho garante que nenhum dado do pacote escape da raiz de instalação.
@@ -10,7 +10,7 @@ namespace PackageNames {
 
 inline constexpr int MaxIdLength = 100;
 
-// Domínio reverso em minúsculas: "br.com.meuhinario", "io.airo.exemplo".
+// Domínio reverso em minúsculas: "br.com.meuhinario", "io.fourclip.exemplo".
 bool isValidId(const QString &id);
 // Semver simples "x.y.z" (sem pré-lançamento), números sem zero à esquerda.
 bool isValidVersion(const QString &version);
@@ -19,4 +19,4 @@ int compareVersions(const QString &a, const QString &b);
 
 } // namespace PackageNames
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

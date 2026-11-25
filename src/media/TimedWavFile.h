@@ -8,7 +8,7 @@
 
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Um WAV que fica no tempo do relógio do sistema (o WAV do MultiCorder ao lado dos MP4): o som
 // chega por push (qualquer thread, sem trava, sem alocar) num AudioRing, e drain(), na thread
@@ -48,4 +48,4 @@ private:
     int m_drainsSinceHeader = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -2,11 +2,11 @@
 
 #include "Input.h"
 
-namespace airo {
+namespace fourclip {
 namespace InputReferences {
 
 // Tira de `input` as camadas e os gatilhos que usam `removed`. Devolve true se mudou algo.
 bool forget(Input &input, InputId removed);
 
 } // namespace InputReferences
-} // namespace airo
+} // namespace fourclip

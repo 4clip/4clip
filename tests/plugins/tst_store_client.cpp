@@ -15,7 +15,7 @@
 #include <QUrlQuery>
 #include <QtTest>
 
-using namespace airo::store;
+using namespace fourclip::store;
 
 namespace {
 
@@ -47,13 +47,13 @@ QJsonObject releaseJson(const QByteArray &package)
             {QStringLiteral("apiMax"), 1},
             {QStringLiteral("size"), package.size()},
             {QStringLiteral("sha256"), QString::fromLatin1(sha256Hex(package))},
-            {QStringLiteral("url"), QStringLiteral("/packages/exemplo.airoplugin")},
+            {QStringLiteral("url"), QStringLiteral("/packages/exemplo.fourclipplugin")},
             {QStringLiteral("signature"), QStringLiteral("c2lnbmF0dXJl")}};
 }
 
 QJsonObject pluginJson(const QByteArray &package)
 {
-    return {{QStringLiteral("id"), QStringLiteral("io.airo.exemplo")},
+    return {{QStringLiteral("id"), QStringLiteral("io.fourclip.exemplo")},
             {QStringLiteral("name"), QStringLiteral("Exemplo")},
             {QStringLiteral("latest"), releaseJson(package)}};
 }
@@ -63,7 +63,7 @@ QHttpServerResponse json(const QJsonObject &object)
     return QHttpServerResponse(object);
 }
 
-StoreRelease release(const QByteArray &body, const QString &url = QStringLiteral("/packages/exemplo.airoplugin"))
+StoreRelease release(const QByteArray &body, const QString &url = QStringLiteral("/packages/exemplo.fourclipplugin"))
 {
     StoreRelease r;
     r.version = QStringLiteral("1.0.0");
@@ -110,7 +110,7 @@ private:
     QHttpServerResponse detailsResponse(const QString &id, const QHttpServerRequest &request)
     {
         m_lastLanguage = request.value("Accept-Language");
-        if (id != QLatin1String("io.airo.exemplo") && id != QLatin1String("io.airo.trocado"))
+        if (id != QLatin1String("io.fourclip.exemplo") && id != QLatin1String("io.fourclip.trocado"))
             return QHttpServerResponse(QHttpServerResponse::StatusCode::NotFound);
         QJsonObject o = pluginJson(m_package);
         o.insert(QStringLiteral("description"), QStringLiteral("Um plugin de exemplo."));
@@ -127,14 +127,14 @@ private:
         });
         m_server.route(QStringLiteral("/api/v1/plugins/<arg>"),
                        [this](const QString &id, const QHttpServerRequest &request) { return detailsResponse(id, request); });
-        m_server.route(QStringLiteral("/packages/exemplo.airoplugin"), [this] {
+        m_server.route(QStringLiteral("/packages/exemplo.fourclipplugin"), [this] {
             ++m_packageRequests;
             return QHttpServerResponse(QByteArrayLiteral("application/octet-stream"), m_served);
         });
-        m_server.route(QStringLiteral("/packages/redireciona.airoplugin"), [] {
+        m_server.route(QStringLiteral("/packages/redireciona.fourclipplugin"), [] {
             QHttpServerResponse response(QHttpServerResponse::StatusCode::Found);
             QHttpHeaders headers;
-            headers.append(QHttpHeaders::WellKnownHeader::Location, "http://example.com/exemplo.airoplugin");
+            headers.append(QHttpHeaders::WellKnownHeader::Location, "http://example.com/exemplo.fourclipplugin");
             response.setHeaders(std::move(headers));
             return response;
         });
@@ -170,7 +170,7 @@ private slots:
         m_client = new PluginStoreClient(m_network, m_network);
         m_client->setDownloadDirectory(m_downloads.path());
         StoreQuery query;
-        query.airoVersion = QStringLiteral("1.4.0");
+        query.fourclipVersion = QStringLiteral("1.4.0");
         query.platform = QStringLiteral("macos-arm64");
         query.language = QStringLiteral("pt-BR");
         m_client->setQuery(query);
@@ -194,8 +194,8 @@ private slots:
         QCOMPARE(loaded.size(), 1);
         const auto catalog = loaded.first().first().value<StoreCatalog>();
         QCOMPARE(catalog.plugins.size(), 1);
-        QCOMPARE(catalog.plugins.first().id, QStringLiteral("io.airo.exemplo"));
-        QCOMPARE(m_lastCatalogQuery.queryItemValue(QStringLiteral("airo")), QStringLiteral("1.4.0"));
+        QCOMPARE(catalog.plugins.first().id, QStringLiteral("io.fourclip.exemplo"));
+        QCOMPARE(m_lastCatalogQuery.queryItemValue(QStringLiteral("fourclip")), QStringLiteral("1.4.0"));
         QCOMPARE(m_lastCatalogQuery.queryItemValue(QStringLiteral("platform")), QStringLiteral("macos-arm64"));
         QCOMPARE(m_lastCatalogQuery.queryItemValue(QStringLiteral("channel")), QStringLiteral("stable"));
         QVERIFY(m_client->unavailableReason().isEmpty());
@@ -250,7 +250,7 @@ private slots:
     void detailsLoad()
     {
         QSignalSpy loaded(m_client, &PluginStoreClient::detailsLoaded);
-        m_client->fetchDetails(QStringLiteral("io.airo.exemplo"));
+        m_client->fetchDetails(QStringLiteral("io.fourclip.exemplo"));
         QTRY_COMPARE_WITH_TIMEOUT(loaded.size(), 1, 10000);
         const auto details = loaded.first().first().value<StorePluginDetails>();
         QCOMPARE(details.description, QStringLiteral("Um plugin de exemplo."));
@@ -263,8 +263,8 @@ private slots:
     {
         QTest::addColumn<QString>("id");
         QTest::addColumn<int>("requests");
-        QTest::newRow("não existe") << QStringLiteral("io.airo.nenhum") << 1;
-        QTest::newRow("id de outro plugin") << QStringLiteral("io.airo.trocado") << 1;
+        QTest::newRow("não existe") << QStringLiteral("io.fourclip.nenhum") << 1;
+        QTest::newRow("id de outro plugin") << QStringLiteral("io.fourclip.trocado") << 1;
         QTest::newRow("id inválido") << QStringLiteral("../segredo") << 0;
     }
 
@@ -284,7 +284,7 @@ private slots:
     {
         QSignalSpy finished(m_client, &PluginStoreClient::downloadFinished);
         QSignalSpy progress(m_client, &PluginStoreClient::downloadProgress);
-        m_client->downloadPackage(QStringLiteral("io.airo.exemplo"), release(m_package));
+        m_client->downloadPackage(QStringLiteral("io.fourclip.exemplo"), release(m_package));
         QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 10000);
         const QString path = finished.first().last().toString();
         QVERIFY(path.startsWith(m_downloads.path()));
@@ -300,7 +300,7 @@ private slots:
         m_served = m_package;
         m_served[10] = 'x';
         QSignalSpy failed(m_client, &PluginStoreClient::downloadFailed);
-        m_client->downloadPackage(QStringLiteral("io.airo.exemplo"), release(m_package));
+        m_client->downloadPackage(QStringLiteral("io.fourclip.exemplo"), release(m_package));
         QTRY_COMPARE_WITH_TIMEOUT(failed.size(), 1, 10000);
         QVERIFY(failed.first().last().toString().contains(QLatin1String("sha256")));
         QTRY_VERIFY(leftoverDownloads().isEmpty());
@@ -310,7 +310,7 @@ private slots:
     {
         m_served = m_package + QByteArray(4096, 'a');
         QSignalSpy failed(m_client, &PluginStoreClient::downloadFailed);
-        m_client->downloadPackage(QStringLiteral("io.airo.exemplo"), release(m_package));
+        m_client->downloadPackage(QStringLiteral("io.fourclip.exemplo"), release(m_package));
         QTRY_COMPARE_WITH_TIMEOUT(failed.size(), 1, 10000);
         QCOMPARE(failed.first().last().toString(),
                  QStringLiteral("O pacote é maior que o tamanho informado pela loja."));
@@ -322,7 +322,7 @@ private slots:
         StoreRelease huge = release(m_package);
         huge.size = MaxPackageSize + 1;
         QSignalSpy failed(m_client, &PluginStoreClient::downloadFailed);
-        m_client->downloadPackage(QStringLiteral("io.airo.exemplo"), huge);
+        m_client->downloadPackage(QStringLiteral("io.fourclip.exemplo"), huge);
         QCOMPARE(failed.size(), 1);
         QCOMPARE(m_network->requests, 0);
     }
@@ -330,8 +330,8 @@ private slots:
     void externalHttpPackageIsRefusedWithoutRequest()
     {
         QSignalSpy failed(m_client, &PluginStoreClient::downloadFailed);
-        m_client->downloadPackage(QStringLiteral("io.airo.exemplo"),
-                                  release(m_package, QStringLiteral("http://example.com/exemplo.airoplugin")));
+        m_client->downloadPackage(QStringLiteral("io.fourclip.exemplo"),
+                                  release(m_package, QStringLiteral("http://example.com/exemplo.fourclipplugin")));
         QCOMPARE(failed.size(), 1);
         QCOMPARE(m_network->requests, 0);
         QCOMPARE(m_packageRequests, 0);
@@ -340,8 +340,8 @@ private slots:
     void redirectToExternalHttpIsRefused()
     {
         QSignalSpy failed(m_client, &PluginStoreClient::downloadFailed);
-        m_client->downloadPackage(QStringLiteral("io.airo.exemplo"),
-                                  release(m_package, QStringLiteral("/packages/redireciona.airoplugin")));
+        m_client->downloadPackage(QStringLiteral("io.fourclip.exemplo"),
+                                  release(m_package, QStringLiteral("/packages/redireciona.fourclipplugin")));
         QTRY_COMPARE_WITH_TIMEOUT(failed.size(), 1, 10000);
         QVERIFY(failed.first().last().toString().contains(QLatin1String("https")));
         QCOMPARE(m_network->requests, 1);
@@ -351,8 +351,8 @@ private slots:
     {
         QSignalSpy finished(m_client, &PluginStoreClient::downloadFinished);
         QSignalSpy failed(m_client, &PluginStoreClient::downloadFailed);
-        m_client->downloadPackage(QStringLiteral("io.airo.exemplo"), release(m_package));
-        m_client->cancelDownload(QStringLiteral("io.airo.exemplo"));
+        m_client->downloadPackage(QStringLiteral("io.fourclip.exemplo"), release(m_package));
+        m_client->cancelDownload(QStringLiteral("io.fourclip.exemplo"));
         QTest::qWait(200);
         QVERIFY(finished.isEmpty());
         QVERIFY(failed.isEmpty());

@@ -8,9 +8,9 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::ApiTestRig;
-using airo::test::FakeAiClient;
+using namespace fourclip;
+using fourclip::test::ApiTestRig;
+using fourclip::test::FakeAiClient;
 
 // O assistente com um cliente de IA falso: a IA só escolhe ferramentas; quem executa são as
 // funções da API, e o que vai ao ar espera o operador. Projeto de demonstração: program = 1

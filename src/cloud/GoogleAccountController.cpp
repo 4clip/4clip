@@ -2,7 +2,7 @@
 
 #include "DriveAuth.h"
 
-namespace airo {
+namespace fourclip {
 
 GoogleAccountController::GoogleAccountController(DriveAuth *auth, DriveFolders *folders, QObject *parent)
     : QObject(parent)
@@ -109,4 +109,4 @@ void GoogleAccountController::setLoadingFolders(bool loading)
     emit loadingFoldersChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

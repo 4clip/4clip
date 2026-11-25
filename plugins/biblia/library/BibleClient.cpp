@@ -11,7 +11,7 @@
 #include <QRegularExpression>
 #include <QTimer>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -163,4 +163,4 @@ void BibleClient::package(const QString &id, const QString &knownChecksum, const
     });
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

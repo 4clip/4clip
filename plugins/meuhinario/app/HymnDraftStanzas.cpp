@@ -3,7 +3,7 @@
 #include "HymnBrowser.h"
 #include "StanzaPosition.h"
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -84,4 +84,4 @@ int HymnDraftStanzas::neighbour(int delta) const
     return all.at(target).toMap().value(VerseKey).toInt();
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Pasta padrão de mídia (Configurações › Geral): de onde os seletores de vídeo, imagem, lista e
 // slides abrem. Guarda a escolha do operador e cai na pasta do sistema quando ela não existe
@@ -31,7 +31,7 @@ public:
     bool missing() const;
     // Escolhida, existe, mas sem permissão (chmod, volume de rede montado com outra conta).
     bool unreadable() const;
-    // Para mostrar: a pasta pessoal vira "~" ("~/Movies/Airo").
+    // Para mostrar: a pasta pessoal vira "~" ("~/Movies/4clip").
     QString label() const;
     // Espaço livre no disco da pasta, em GB (1000³, como o Finder); -1 se não dá para ler.
     int freeGigabytes() const;
@@ -41,4 +41,4 @@ private:
     QString m_chosen;
 };
 
-} // namespace airo
+} // namespace fourclip

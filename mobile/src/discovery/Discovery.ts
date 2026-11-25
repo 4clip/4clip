@@ -1,4 +1,4 @@
-export interface DiscoveredAiro {
+export interface DiscoveredFourclip {
   name: string;
   host: string;
   port: number;
@@ -13,7 +13,7 @@ export interface ZeroconfService {
   txt?: Record<string, string | number | null | undefined>;
 }
 
-export function mapDiscoveredAiro(service: ZeroconfService): DiscoveredAiro | null {
+export function mapDiscoveredFourclip(service: ZeroconfService): DiscoveredFourclip | null {
   if (!service.host || !service.port) return null;
   const txt = service.txt ?? {};
   const protocol = String(txt.protocol ?? '');
@@ -31,12 +31,12 @@ export function mapDiscoveredAiro(service: ZeroconfService): DiscoveredAiro | nu
 }
 
 export interface Discovery {
-  start(onChange: (airos: DiscoveredAiro[]) => void, onError?: (error: Error) => void): void;
+  start(onChange: (fourclips: DiscoveredFourclip[]) => void, onError?: (error: Error) => void): void;
   stop(): void;
 }
 
 export class EmptyDiscovery implements Discovery {
-  start(onChange: (airos: DiscoveredAiro[]) => void): void {
+  start(onChange: (fourclips: DiscoveredFourclip[]) => void): void {
     onChange([]);
   }
 
@@ -56,9 +56,9 @@ interface ZeroconfConstructor {
 
 export class MdnsDiscovery implements Discovery {
   private instance: ZeroconfInstance | null = null;
-  private readonly airos = new Map<string, DiscoveredAiro>();
+  private readonly fourclips = new Map<string, DiscoveredFourclip>();
 
-  start(onChange: (airos: DiscoveredAiro[]) => void, onError?: (error: Error) => void): void {
+  start(onChange: (fourclips: DiscoveredFourclip[]) => void, onError?: (error: Error) => void): void {
     this.stop();
     try {
       const loaded = require('react-native-zeroconf') as { default?: ZeroconfConstructor } | ZeroconfConstructor;
@@ -67,21 +67,21 @@ export class MdnsDiscovery implements Discovery {
       const instance = new Zeroconf();
       this.instance = instance;
       instance.on('resolved', (raw) => {
-        const airo = mapDiscoveredAiro(raw as ZeroconfService);
-        if (!airo) return;
-        this.airos.set(`${airo.host}:${airo.port}`, airo);
-        onChange([...this.airos.values()]);
+        const fourclip = mapDiscoveredFourclip(raw as ZeroconfService);
+        if (!fourclip) return;
+        this.fourclips.set(`${fourclip.host}:${fourclip.port}`, fourclip);
+        onChange([...this.fourclips.values()]);
       });
       instance.on('remove', (raw) => {
         const service = raw as { host?: string; port?: number };
         if (!service.host || !service.port) return;
-        this.airos.delete(`${service.host}:${service.port}`);
-        onChange([...this.airos.values()]);
+        this.fourclips.delete(`${service.host}:${service.port}`);
+        onChange([...this.fourclips.values()]);
       });
       instance.on('error', (raw) => {
         onError?.(raw instanceof Error ? raw : new Error(String(raw)));
       });
-      instance.scan('airo', 'tcp', 'local.');
+      instance.scan('fourclip', 'tcp', 'local.');
     } catch (error) {
       this.instance = null;
       onError?.(error instanceof Error ? error : new Error(String(error)));
@@ -94,7 +94,7 @@ export class MdnsDiscovery implements Discovery {
     this.instance.removeAllListeners();
     this.instance.stop();
     this.instance = null;
-    this.airos.clear();
+    this.fourclips.clear();
   }
 }
 

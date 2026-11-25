@@ -1,14 +1,14 @@
 #pragma once
 
-// Declarações próprias do C API do NDI que o Airo usa, escritas à mão (sem copiar os headers do
+// Declarações próprias do C API do NDI que o 4clip usa, escritas à mão (sem copiar os headers do
 // SDK): nomes, assinaturas e layouts de uma interface binária pública. O runtime é carregado em
 // execução (NdiLibrary), então nada aqui linka com a libndi. Tipos C puros, sem inicializadores
-// que mudem o layout. Com -DAIRO_NDI_SDK_DIR o NdiAbiCheck.cpp confere tudo contra o SDK.
+// que mudem o layout. Com -DFOURCLIP_NDI_SDK_DIR o NdiAbiCheck.cpp confere tudo contra o SDK.
 
 #include <cstddef>
 #include <cstdint>
 
-namespace airo::ndi {
+namespace fourclip::ndi {
 
 // Opacos.
 struct SendInstanceTag;
@@ -166,4 +166,4 @@ struct NdiApi
     RecvSetTallyFn recvSetTally = nullptr;
 };
 
-} // namespace airo::ndi
+} // namespace fourclip::ndi

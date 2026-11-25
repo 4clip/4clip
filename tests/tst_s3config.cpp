@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 
@@ -11,7 +11,7 @@ S3Config complete(const QString &endpoint)
     S3Config config;
     config.endpoint = endpoint;
     config.bucket = QStringLiteral("gravacoes");
-    config.accessKey = QStringLiteral("AKIDAIRO");
+    config.accessKey = QStringLiteral("AKIDFOURCLIP");
     config.secretKey = QStringLiteral("segredo");
     return config;
 }

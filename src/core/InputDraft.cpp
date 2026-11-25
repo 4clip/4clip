@@ -10,7 +10,7 @@
 #include <QCoreApplication>
 #include <QFileInfo>
 
-namespace airo {
+namespace fourclip {
 namespace InputDraft {
 
 namespace {
@@ -224,4 +224,4 @@ QString defaultName(InputKind::Value kind, int sequence)
 }
 
 } // namespace InputDraft
-} // namespace airo
+} // namespace fourclip

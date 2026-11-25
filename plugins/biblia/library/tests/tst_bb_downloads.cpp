@@ -8,8 +8,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo::biblia;
-using airo::plugincommon::FakeTransport;
+using namespace fourclip::biblia;
+using fourclip::plugincommon::FakeTransport;
 using State = VersionDownloads::State;
 
 namespace {

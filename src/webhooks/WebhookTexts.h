@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 struct WebhookDelivery;
 
@@ -17,4 +17,4 @@ QString problem(Webhook::Problem problem);
 QString result(const WebhookDelivery &delivery, int timeoutSeconds);
 
 } // namespace WebhookTexts
-} // namespace airo
+} // namespace fourclip

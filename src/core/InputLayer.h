@@ -6,7 +6,7 @@
 #include <QList>
 #include <QVariantList>
 
-namespace airo {
+namespace fourclip {
 
 // Outro input desenhado por cima deste (aba Camadas). A ordem da lista é a ordem de
 // desenho: o primeiro fica logo acima do conteúdo do próprio input.
@@ -24,4 +24,4 @@ struct InputLayer
     static QList<InputLayer> fromList(const QVariantList &list);
 };
 
-} // namespace airo
+} // namespace fourclip

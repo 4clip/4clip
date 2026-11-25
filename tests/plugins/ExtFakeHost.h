@@ -9,27 +9,27 @@
 #include <QTemporaryDir>
 
 // PluginHost falso para os testes da área external: guarda o que chegou e tem inputs fixos.
-class ExtFakeHost final : public airo::plugin::PluginHost
+class ExtFakeHost final : public fourclip::plugin::PluginHost
 {
 public:
-    QList<airo::plugin::InputType> types;
-    QList<airo::plugin::Action> actions;
-    QList<airo::plugin::InputRef> ownInputs;
-    QList<airo::InputId> onAir;
-    QHash<airo::InputId, QString> frames;
-    QHash<airo::InputId, QString> statuses;
-    QHash<airo::InputId, QVariantMap> states;
+    QList<fourclip::plugin::InputType> types;
+    QList<fourclip::plugin::Action> actions;
+    QList<fourclip::plugin::InputRef> ownInputs;
+    QList<fourclip::InputId> onAir;
+    QHash<fourclip::InputId, QString> frames;
+    QHash<fourclip::InputId, QString> statuses;
+    QHash<fourclip::InputId, QVariantMap> states;
     QList<QPair<QString, QVariantMap>> events;
     QHash<QString, QString> secrets;
-    QHash<airo::InputId, airo::plugin::WebPage> webPages;
+    QHash<fourclip::InputId, fourclip::plugin::WebPage> webPages;
     bool showsWeb = false;
     QUrl settingsPage;
     QUrl window;
     QPointer<QObject> controller;
     QTemporaryDir storage;
 
-    void registerInputType(const airo::plugin::InputType &type) override { types.append(type); }
-    void registerAction(const airo::plugin::Action &action) override { actions.append(action); }
+    void registerInputType(const fourclip::plugin::InputType &type) override { types.append(type); }
+    void registerAction(const fourclip::plugin::Action &action) override { actions.append(action); }
     void registerSettingsPage(const QUrl &qml) override { settingsPage = qml; }
     void registerWindow(const QUrl &qml) override { window = qml; }
     void registerController(QObject *object) override { controller = object; }
@@ -41,17 +41,17 @@ public:
         return true;
     }
     void removeSecret(const QString &key) override { secrets.remove(key); }
-    QList<airo::plugin::InputRef> inputs() const override { return ownInputs; }
-    void setInputState(airo::InputId input, const QVariantMap &state) override { states.insert(input, state); }
-    void setInputFrame(airo::InputId input, const QString &file) override { frames.insert(input, file); }
-    void setInputStatus(airo::InputId input, const QString &status) override { statuses.insert(input, status); }
+    QList<fourclip::plugin::InputRef> inputs() const override { return ownInputs; }
+    void setInputState(fourclip::InputId input, const QVariantMap &state) override { states.insert(input, state); }
+    void setInputFrame(fourclip::InputId input, const QString &file) override { frames.insert(input, file); }
+    void setInputStatus(fourclip::InputId input, const QString &status) override { statuses.insert(input, status); }
     bool showsWebPages() const override { return showsWeb; }
-    bool setInputWebPage(airo::InputId input, const airo::plugin::WebPage &page) override
+    bool setInputWebPage(fourclip::InputId input, const fourclip::plugin::WebPage &page) override
     {
         webPages.insert(input, page);
         return showsWeb;
     }
-    QList<airo::InputId> inputsOnAir() const override { return onAir; }
+    QList<fourclip::InputId> inputsOnAir() const override { return onAir; }
     bool publishEvent(const QString &name, const QVariantMap &data) override
     {
         events.append({name, data});
@@ -61,7 +61,7 @@ public:
     int actionCount(const QString &id) const
     {
         int count = 0;
-        for (const airo::plugin::Action &action : actions)
+        for (const fourclip::plugin::Action &action : actions)
             count += action.id == id ? 1 : 0;
         return count;
     }

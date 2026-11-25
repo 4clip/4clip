@@ -192,14 +192,14 @@ Rectangle {
             }
             CardButton {
                 id: doForMe
-                // Ação por fazer: o Airo a faz no preset de treino e o tour segue pelo caminho
+                // Ação por fazer: o 4clip a faz no preset de treino e o tour segue pelo caminho
                 // normal; o operador nunca fica preso num passo.
                 visible: App.tour.canDoForMe
                 implicitHeight: 36
                 textSize: 12
                 text: qsTr("Fazer por mim")
                 ink: Theme.textButton
-                Accessible.description: qsTr("O Airo faz esta ação no preset de treino e o tour continua.")
+                Accessible.description: qsTr("O 4clip faz esta ação no preset de treino e o tour continua.")
                 onClicked: App.tour.doForMe()
                 onTabbed: step => card.moveFocus(step)
             }

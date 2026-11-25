@@ -2,7 +2,7 @@
 
 #include "InputBinding.h"
 
-namespace airo::placar::ScoreboardState {
+namespace fourclip::placar::ScoreboardState {
 
 namespace {
 
@@ -69,4 +69,4 @@ QVariantMap of(const Source &source)
     };
 }
 
-} // namespace airo::placar::ScoreboardState
+} // namespace fourclip::placar::ScoreboardState

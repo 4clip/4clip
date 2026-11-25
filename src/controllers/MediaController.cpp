@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -160,4 +160,4 @@ void MediaController::announceAll()
         emit changed(input.id);
 }
 
-} // namespace airo
+} // namespace fourclip

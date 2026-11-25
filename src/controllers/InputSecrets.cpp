@@ -7,7 +7,7 @@
 #include <QCoreApplication>
 #include <QUuid>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -73,4 +73,4 @@ void InputSecrets::fill(QList<Input> &inputs) const
     }
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -3,12 +3,12 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Uma mensagem do chat do assistente (App.assistant.messages), desenhada pelo tipo:
 //   user       o que o operador escreveu (balão à direita)
 //   assistant  texto da IA
-//   notice     aviso do Airo (sem internet, a IA não respondeu)
+//   notice     aviso do 4clip (sem internet, a IA não respondeu)
 //   action     ação feita (✓) ou que falhou (✕), com o motivo
 //   confirm    cartão "Vai ao ar" / "Parar": Executar e Cancelar até o operador responder
 //   choice     pergunta com botões; depois da escolha, fica travado com a opção marcada

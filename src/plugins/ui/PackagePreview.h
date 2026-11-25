@@ -6,21 +6,21 @@
 #include <QCoreApplication>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
-// Prévia de um pacote .airoplugin para o diálogo de confirmação ("Instalar de arquivo…") e a
+// Prévia de um pacote .4clipplugin para o diálogo de confirmação ("Instalar de arquivo…") e a
 // regra única de quando ele pode ser instalado (vale também para a loja).
 class PackagePreview
 {
     Q_DECLARE_TR_FUNCTIONS(PackagePreview)
 
 public:
-    // O que já existe no Airo para o id do pacote.
+    // O que já existe no 4clip para o id do pacote.
     struct Context
     {
         QString installedVersion; // vazio: não instalado
         plugin::packages::UnsignedPolicy unsignedPolicy = plugin::packages::UnsignedPolicy::Refuse;
-        bool builtinWithSameId = false; // um plugin que vem com o Airo já usa o id
+        bool builtinWithSameId = false; // um plugin que vem com o 4clip já usa o id
     };
 
     // Motivo (traduzido) de não instalar; vazio se pode.
@@ -36,4 +36,4 @@ private:
     static QString changeName(const QString &installedVersion, const QString &version);
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Configurações › API e WebSocket (design/mockup/ApiWebsocket): servidores WebSocket, HTTP e
 // obs-websocket, token principal, permissões por token, pareamento do app mobile e clientes
@@ -26,7 +26,7 @@ ColumnLayout {
         SettingsPageHeader {
             Layout.fillWidth: true
             title: qsTr("API e WebSocket")
-            description: qsTr("Permite que o app de celular, o Stream Deck e outros programas da igreja controlem o Airo pela rede local.")
+            description: qsTr("Permite que o app de celular, o Stream Deck e outros programas da igreja controlem o 4clip pela rede local.")
         }
         // Etapa 5 (site de documentação): o app instalado não tem como abrir docs/API.md do
         // repositório; o link liga quando a documentação estiver publicada.

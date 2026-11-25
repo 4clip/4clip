@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-using namespace airo;
+using namespace fourclip;
 
 // As redes deste computador no input Stream que escuta: o que quem envia digita e as opções de
 // "Escutar em". "Endereço deste computador" é o mesmo critério que o motor confere ao abrir a

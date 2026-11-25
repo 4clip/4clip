@@ -4,12 +4,12 @@
 #include "RenderOptions.h"
 #include "SlideRenderer.h"
 
-// O desenho da tela mora em plugins/common (airoplugin_render). Estes nomes deixam o código do
+// O desenho da tela mora em plugins/common (fourclipplugin_render). Estes nomes deixam o código do
 // Meu Hinário igual ao de antes da extração.
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 using plugincommon::RenderOptions;
 using plugincommon::SlideRenderer;
 namespace PanelMessage = plugincommon::PanelMessage;
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

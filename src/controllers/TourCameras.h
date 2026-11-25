@@ -6,7 +6,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Se há câmera ligada ao computador, para o tour decidir se a captura de tela faz o papel dela
 // (TourSteps::Cameras). Guardado: perguntar ao motor enumera os dispositivos (AVFoundation), então
@@ -34,4 +34,4 @@ private:
     TourSteps::Cameras m_state = TourSteps::Cameras::Connected;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -5,9 +5,9 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
-// O que o Airo lembra entre execuções sobre presets: os abertos recentemente, qual
+// O que o 4clip lembra entre execuções sobre presets: os abertos recentemente, qual
 // abre sozinho ao iniciar (PC fixo da igreja) e se o salvamento automático está ligado.
 // Guardado em QSettings; os testes passam um QSettings próprio.
 class PresetHistory
@@ -32,4 +32,4 @@ private:
     QSettings *m_settings = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

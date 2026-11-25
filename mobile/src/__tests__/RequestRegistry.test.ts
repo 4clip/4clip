@@ -1,5 +1,5 @@
 import { RequestRegistry } from '../api/RequestRegistry';
-import { emptyAiroState } from '../api/reducer';
+import { emptyFourclipState } from '../api/reducer';
 
 describe('RequestRegistry', () => {
   afterEach(() => jest.useRealTimers());
@@ -8,7 +8,7 @@ describe('RequestRegistry', () => {
     const registry = new RequestRegistry();
     let id = '';
     const pending = registry.request('function', (value) => { id = value; });
-    expect(registry.resolveState(id, emptyAiroState)).toBe(false);
+    expect(registry.resolveState(id, emptyFourclipState)).toBe(false);
     expect(registry.resolveResult(id, { ok: true, code: 'done' })).toBe(true);
     await expect(pending).resolves.toEqual({ ok: true, code: 'done' });
   });
@@ -26,15 +26,15 @@ describe('RequestRegistry', () => {
     const registry = new RequestRegistry();
     let id = '';
     const pending = registry.request('state', (value) => { id = value; });
-    expect(registry.resolveState(id, emptyAiroState)).toBe(true);
-    await expect(pending).resolves.toBe(emptyAiroState);
+    expect(registry.resolveState(id, emptyFourclipState)).toBe(true);
+    await expect(pending).resolves.toBe(emptyFourclipState);
   });
 
   it('rejeita a solicitação quando o tempo termina', async () => {
     jest.useFakeTimers();
     const registry = new RequestRegistry(undefined, 25);
     const pending = registry.request('state', () => undefined);
-    const assertion = expect(pending).rejects.toThrow('O Airo não respondeu ao estado.');
+    const assertion = expect(pending).rejects.toThrow('O 4clip não respondeu ao estado.');
     jest.advanceTimersByTime(25);
     await assertion;
   });

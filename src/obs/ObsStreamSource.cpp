@@ -8,16 +8,16 @@
 
 #include <cstring>
 
-namespace airo::ObsStreamSource {
+namespace fourclip::ObsStreamSource {
 
 namespace {
 
-// Configuração só do Airo dentro da fonte (o ffmpeg_source ignora): o motor lê ao cair o sinal.
-constexpr const char *StopsWhenLostKey = "airo_stops_when_lost";
+// Configuração só do 4clip dentro da fonte (o ffmpeg_source ignora): o motor lê ao cair o sinal.
+constexpr const char *StopsWhenLostKey = "fourclip_stops_when_lost";
 // Porta ocupada por outro programa: o endereço espera aqui (o "input" fica vazio) até ela soltar.
-constexpr const char *WaitingUrlKey = "airo_waiting_url";
-constexpr const char *ListenPortKey = "airo_listen_port";
-constexpr const char *ListenHostKey = "airo_listen_host"; // "Escutar em"; vazio = todas
+constexpr const char *WaitingUrlKey = "fourclip_waiting_url";
+constexpr const char *ListenPortKey = "fourclip_listen_port";
+constexpr const char *ListenHostKey = "fourclip_listen_host"; // "Escutar em"; vazio = todas
 
 QByteArray utf8(const QString &text)
 {
@@ -120,4 +120,4 @@ void stopIfManual(obs_source_t *source)
     obs_source_update(source, stop);
 }
 
-} // namespace airo::ObsStreamSource
+} // namespace fourclip::ObsStreamSource

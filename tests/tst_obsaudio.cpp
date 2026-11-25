@@ -17,13 +17,13 @@
 #include <functional>
 #include <memory>
 
-using namespace airo;
-using airo::test::CapturedRings;
-using airo::test::CaptureSink;
-using airo::test::Listened;
+using namespace fourclip;
+using fourclip::test::CapturedRings;
+using fourclip::test::CaptureSink;
+using fourclip::test::Listened;
 
 // Mixagens da libobs tocando em "dispositivos" (raw audio callback → anel → porta falsa), com a
-// libobs de verdade (só no build com AIRO_WITH_LIBOBS). Um vídeo com som no program chega ao
+// libobs de verdade (só no build com FOURCLIP_WITH_LIBOBS). Um vídeo com som no program chega ao
 // Master e não ao bus A: o som dos inputs vai só para o Master. Também o equalizador da aba Áudio
 // e o "Solo nos fones". Pula se a libobs não iniciar.
 class TestObsAudio : public QObject
@@ -47,7 +47,7 @@ private:
         input.id = 1;
         input.name = QStringLiteral("Vídeo");
         input.kind = InputKind::Video;
-        input.settings.insert(QStringLiteral("file"), QStringLiteral(AIRO_TEST_FIXTURES "/azul-com-som.mp4"));
+        input.settings.insert(QStringLiteral("file"), QStringLiteral(FOURCLIP_TEST_FIXTURES "/azul-com-som.mp4"));
         input.settings.insert(QStringLiteral("loop"), true);
         return input;
     }
@@ -204,7 +204,7 @@ private slots:
     void equalizerFiltersStayInOrderAndAreNotDuplicated()
     {
         OBSDataAutoRelease settings = obs_data_create();
-        obs_data_set_string(settings, "local_file", AIRO_TEST_FIXTURES "/azul-com-som.mp4");
+        obs_data_set_string(settings, "local_file", FOURCLIP_TEST_FIXTURES "/azul-com-som.mp4");
         OBSSourceAutoRelease source = obs_source_create_private("ffmpeg_source", "filtros", settings);
         QVERIFY(source);
         InputAudio audio;
@@ -218,17 +218,17 @@ private slots:
         ObsAudioFilters::apply({source.Get()}, audio);
 
         QCOMPARE(obs_source_filter_count(source), size_t(3));
-        const int gate = filterIndex(source, "Airo · noise gate");
-        const int eq = filterIndex(source, "Airo · equalizador");
-        const int compressor = filterIndex(source, "Airo · compressor");
+        const int gate = filterIndex(source, "4clip · noise gate");
+        const int eq = filterIndex(source, "4clip · equalizador");
+        const int compressor = filterIndex(source, "4clip · compressor");
         QVERIFY2(gate > eq && eq > compressor, qPrintable(QStringLiteral("índices %1 %2 %3").arg(gate).arg(eq).arg(compressor)));
-        OBSSourceAutoRelease eqFilter = obs_source_get_filter_by_name(source, "Airo · equalizador");
+        OBSSourceAutoRelease eqFilter = obs_source_get_filter_by_name(source, "4clip · equalizador");
         OBSDataAutoRelease eqSettings = obs_source_get_settings(eqFilter);
         QCOMPARE(obs_data_get_double(eqSettings, "mid"), -6.0);
     }
 
-    // Limiter no Master do Airo: com +24 dB de ganho no input, os fones no Master (que ouvem o
-    // Master do Airo, como os encoders) não passam do teto. Falhava antes: não havia limiter, e o
+    // Limiter no Master do 4clip: com +24 dB de ganho no input, os fones no Master (que ouvem o
+    // Master do 4clip, como os encoders) não passam do teto. Falhava antes: não havia limiter, e o
     // Master chegava cortado só em 1,0.
     void masterLimiterHoldsCeiling()
     {
@@ -253,7 +253,7 @@ private slots:
         engine->setAudioOutputs({});
     }
 
-    // A ponte entrega um bloco por ciclo: em ~4 s, os quadros do Master do Airo batem com o
+    // A ponte entrega um bloco por ciclo: em ~4 s, os quadros do Master do 4clip batem com o
     // relógio e nenhum bloco é inventado ou descartado depois do começo.
     void masterBusIsContinuous()
     {
@@ -273,7 +273,7 @@ private slots:
         audio_output_disconnect(bus.audio(), 0, count, &frames);
 
         const double expected = double(engine->audioSampleRate()) * ListenMs / 1000.0;
-        qInfo() << "Master do Airo:" << heard << "quadros em" << ListenMs << "ms (esperado" << expected
+        qInfo() << "Master do 4clip:" << heard << "quadros em" << ListenMs << "ms (esperado" << expected
                 << ") | silêncio" << bus.underruns() << "| descartados" << bus.dropped();
         QVERIFY2(double(heard) > expected * 0.9 && double(heard) < expected * 1.1, "a ponte não segue o relógio");
         QCOMPARE(bus.underruns(), underrunsBefore);

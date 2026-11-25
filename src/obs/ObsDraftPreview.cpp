@@ -3,7 +3,7 @@
 #include "Logging.h"
 #include "ObsDeviceGate.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -139,4 +139,4 @@ void ObsDraftPreview::followMediaUpdates()
         signal_handler_connect(obs_source_get_signal_handler(media), UpdateSignal, restartUpdatedMedia, nullptr);
 }
 
-} // namespace airo
+} // namespace fourclip

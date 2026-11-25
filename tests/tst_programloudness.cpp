@@ -7,8 +7,8 @@
 #include <cmath>
 #include <limits>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 class TestProgramLoudness : public QObject
 {

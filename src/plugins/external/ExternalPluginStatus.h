@@ -5,7 +5,7 @@
 #include <QObject>
 #include <QStringList>
 
-namespace airo {
+namespace fourclip {
 
 // Estado do processo de um plugin externo, para a tela de plugins: em que pé está, quantas
 // vezes reiniciou, por que parou e as últimas linhas que ele escreveu.
@@ -53,4 +53,4 @@ private:
     PluginLog m_log;
 };
 
-} // namespace airo
+} // namespace fourclip

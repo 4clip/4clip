@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // Os inputs Bíblia do preset na ordem da grade e o que cada um guardou (BibleBinding). Classe
 // de valor, sem host: o ReadingHub passa os inputs e grava o estado.
@@ -42,4 +42,4 @@ private:
     QHash<InputId, BibleBinding> m_bindings;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

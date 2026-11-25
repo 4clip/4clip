@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Posição e estado das mídias (vídeo, lista) e os comandos de tocar/pausar/ir para um ponto.
 class ObsMediaMonitor
@@ -34,4 +34,4 @@ private:
     QSet<InputId> m_withMedia; // na última leitura
 };
 
-} // namespace airo
+} // namespace fourclip

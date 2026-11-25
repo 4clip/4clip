@@ -3,7 +3,7 @@
 #include <QRectF>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // Como o texto de um input Título ocupa o quadro (SlideContent::layout).
 enum class SlideLayout {
@@ -27,4 +27,4 @@ SlideLayout fromName(const QString &name);
 SlideLayout guessFromDetail(const QString &detail);
 
 } // namespace SlideLayouts
-} // namespace airo
+} // namespace fourclip

@@ -5,10 +5,10 @@
 #include <QString>
 #include <QStringList>
 
-namespace airo {
+namespace fourclip {
 
-// O que o Airo sabe de um plugin instalado antes de iniciar o processo dele. Quem instala
-// (pacote .airoplugin) converte o manifesto nisto; o processo só pode registrar o que está aqui.
+// O que o 4clip sabe de um plugin instalado antes de iniciar o processo dele. Quem instala
+// (pacote .4clipplugin) converte o manifesto nisto; o processo só pode registrar o que está aqui.
 struct ExternalPluginSpec
 {
     plugin::Manifest manifest;
@@ -18,4 +18,4 @@ struct ExternalPluginSpec
     QString workingDirectory;       // pasta da versão instalada
 };
 
-} // namespace airo
+} // namespace fourclip

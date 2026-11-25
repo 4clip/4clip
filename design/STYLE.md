@@ -1,8 +1,8 @@
-# Guia para as telas do mockup "Airo" (switcher estilo vMix, mais moderno)
+# Guia para as telas do mockup "4clip" (switcher estilo vMix, mais moderno)
 
 Produto: switcher de vídeo ao vivo baseado na libobs, com fluxo e layout fiéis ao vMix, mas com visual escuro, moderno e limpo.
 Público: igrejas brasileiras, operadas por voluntários. **Usabilidade acima de tudo**: rótulos claros em português do Brasil, dicas no ícone "i" ao lado do rótulo (tooltip ao passar o mouse; embaixo do campo só estado, como erro ou nada encontrado), valores padrão sensatos, ação principal sempre óbvia (canto inferior direito), nada de jargão sem explicação.
-Nome do produto: **Airo** (masculino: "o Airo"; marca em `design/logo/airo-*.svg`). Projeto de exemplo aberto: **"Culto de domingo"** (1080p30).
+Nome do produto: **4clip** (masculino: "o 4clip"; marca em `design/logo/fourclip-*.svg`). Projeto de exemplo aberto: **"Culto de domingo"** (1080p30).
 
 Referências de código prontas (LEIA as duas antes de escrever, copie o estilo):
 - `<ROOT>/project/Main.dc.html` (tela principal)
@@ -141,8 +141,8 @@ Janela única (raiz 1120×760, fundo `#14161B`, borda `#23262E`, raio 12px, over
    - CÂMERAS E CAPTURA: Câmera (AddCamera), Captura de tela (AddScreen), NDI / SRT / Stream (AddNetwork)
    - MÍDIA: Vídeo e áudio (AddVideo), Imagem e cor (AddImage), Lista / Playlist (AddList)
    - APRESENTAÇÃO: Slides PDF / PowerPoint (AddSlides), Título e lower third (AddTitle), Navegador (AddBrowser)
-   - ~~IGREJA: Hinário (AddHymnal), Bíblia (AddBible)~~ — fora do Airo: hinário e bíblia vêm por plugin (Meu Hinário). As telas AddHymnal, AddBible e MobileHymnal ficam só como referência.
-   - PLUGINS: Placar (AddScoreboard) — tipo do plugin Placar, que vem com o Airo; a aba dele no painel de propriedades é ScoreboardTab e a janela de operação, ScoreboardControl.
+   - ~~IGREJA: Hinário (AddHymnal), Bíblia (AddBible)~~ — fora do 4clip: hinário e bíblia vêm por plugin (Meu Hinário). As telas AddHymnal, AddBible e MobileHymnal ficam só como referência.
+   - PLUGINS: Placar (AddScoreboard) — tipo do plugin Placar, que vem com o 4clip; a aba dele no painel de propriedades é ScoreboardTab e a janela de operação, ScoreboardControl.
    - Topo do trilho: "Todos os tipos" → AddInput.dc.html
 3. **Área central**: formulário do tipo (seções com rótulos, dicas, padrões).
 4. **Coluna direita** (largura ~300px): **preview ao vivo** 16:9 do input, informações (resolução, fps, áudio), e opções comuns: "Nome do input", "Adicionar à aba" (select: Todos, Câmeras, Louvor, Palavra, Avisos), "Mandar direto para o preview" (toggle).

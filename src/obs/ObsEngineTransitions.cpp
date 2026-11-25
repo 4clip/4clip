@@ -4,7 +4,7 @@
 
 #include <QFileInfo>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -123,4 +123,4 @@ void ObsEngine::finishTransition()
     emit transitionFinished();
 }
 
-} // namespace airo
+} // namespace fourclip

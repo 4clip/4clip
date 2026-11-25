@@ -10,7 +10,7 @@
 #include <utility>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 // Lê o contador de sinal (ObsSignalProbe) de cada fonte de stream ou NDI e devolve só o que mudou:
 // fonte nova (input criado ou refeito) começa em Connecting e é avisada; quem sumiu é esquecido
@@ -42,4 +42,4 @@ private:
     std::unordered_map<int, Watched> m_watched;
 };
 
-} // namespace airo
+} // namespace fourclip

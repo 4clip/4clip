@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 namespace ProjectSerializer {
 
 namespace {
@@ -32,7 +32,7 @@ std::optional<InputKind::Value> kindFromName(const QString &name)
 }
 
 // A cor vai no mesmo objeto (colorSpace, colorRange); preset antigo sem ela fica com Rec. 709
-// limitada, o que o Airo sempre usou.
+// limitada, o que o 4clip sempre usou.
 QJsonObject formatToJson(const VideoFormat &format)
 {
     QJsonObject json{{QStringLiteral("width"), format.width},
@@ -211,7 +211,7 @@ void readInputs(const QJsonArray &array, Project *project, QStringList *warnings
         if (const auto input = inputFromJson(json)) {
             project->inputs.append(*input);
         } else if (warnings) {
-            warnings->append(Text::tr("O input \"%1\" é de um tipo que este Airo não conhece e ficou de fora.")
+            warnings->append(Text::tr("O input \"%1\" é de um tipo que este 4clip não conhece e ficou de fora.")
                                  .arg(json.value(QStringLiteral("name")).toString()));
         }
     }
@@ -252,6 +252,15 @@ void readParts(const QJsonObject &root, Project *project)
 
 } // namespace
 
+std::optional<int> formatVersion(const QJsonObject &root)
+{
+    for (const char *key : {FormatKey, LegacyFormatKey}) {
+        if (root.contains(QLatin1String(key)))
+            return root.value(QLatin1String(key)).toInt();
+    }
+    return std::nullopt;
+}
+
 QByteArray toJson(const Project &project)
 {
     QJsonArray inputs;
@@ -259,7 +268,7 @@ QByteArray toJson(const Project &project)
         inputs.append(inputToJson(input));
 
     QJsonObject root{
-        {QStringLiteral("airo"), CurrentVersion},
+        {QLatin1String(FormatKey), CurrentVersion},
         {QStringLiteral("name"), project.name},
         {QStringLiteral("description"), project.description},
         {QStringLiteral("format"), formatToJson(project.format)},
@@ -287,12 +296,13 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
     QJsonParseError parse;
     const QJsonDocument document = QJsonDocument::fromJson(json, &parse);
     const QJsonObject root = document.object();
-    if (parse.error != QJsonParseError::NoError || !root.contains(QStringLiteral("airo"))) {
-        *error = Text::tr("Este arquivo não é um preset do Airo.");
+    const std::optional<int> version = formatVersion(root);
+    if (parse.error != QJsonParseError::NoError || !version) {
+        *error = Text::tr("Este arquivo não é um preset do 4clip.");
         return false;
     }
-    if (root.value(QStringLiteral("airo")).toInt() > CurrentVersion) {
-        *error = Text::tr("Este preset foi salvo numa versão mais nova do Airo. Atualize o Airo para abri-lo.");
+    if (*version > CurrentVersion) {
+        *error = Text::tr("Este preset foi salvo numa versão mais nova do 4clip. Atualize o 4clip para abri-lo.");
         return false;
     }
 
@@ -324,4 +334,4 @@ bool fromJson(const QByteArray &json, Project *project, QString *error, QStringL
 }
 
 } // namespace ProjectSerializer
-} // namespace airo
+} // namespace fourclip

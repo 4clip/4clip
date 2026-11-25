@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Slide 5 das boas-vindas: o celular com o Airo Remoto e os outros jeitos de controlar.
+// Slide 5 das boas-vindas: o celular com o 4clip Remoto e os outros jeitos de controlar.
 RowLayout {
     implicitWidth: 548
     spacing: 28
@@ -27,7 +27,7 @@ RowLayout {
 
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: "Airo Remoto"
+                text: "4clip Remoto"
                 color: Theme.textSecondary
                 font.family: Theme.sans
                 font.pixelSize: 10
@@ -77,7 +77,7 @@ RowLayout {
 
         Repeater {
             model: [
-                { name: qsTr("App Airo Remoto"), detail: qsTr("iPhone e Android"), icon: "M8 3h8v18H8zM11 18h2" },
+                { name: qsTr("App 4clip Remoto"), detail: qsTr("iPhone e Android"), icon: "M8 3h8v18H8zM11 18h2" },
                 { name: "Stream Deck", detail: qsTr("pelo Companion"), icon: "M4 5h16v14H4zM9 5v14M15 5v14M4 12h16" },
                 { name: qsTr("Pads MIDI"), detail: qsTr("qualquer controlador"), icon: "M4 6h16v12H4zM8 10h2v2H8zM14 10h2v2h-2z" },
                 { name: qsTr("Atalhos do teclado"), detail: qsTr("Espaço, 1 a 9, F9…"), icon: "M3 7h18v10H3zM7 11h0M11 11h0M15 11h0M8 14h8" }

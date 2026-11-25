@@ -2,7 +2,7 @@
 
 #include <QHash>
 
-namespace airo::biblia::BookNames {
+namespace fourclip::biblia::BookNames {
 
 namespace {
 
@@ -59,4 +59,4 @@ QString abbreviation(const Book &book)
     return found.isEmpty() ? book.name : found;
 }
 
-} // namespace airo::biblia::BookNames
+} // namespace fourclip::biblia::BookNames

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Linha de botões de escolha única (os segmentos do mockup AddBible: "Por referência / Por
 // palavra", o modelo e o lugar da referência). `options`: [{id, name}]; `chosen(id)` ao clicar.

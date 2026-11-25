@@ -5,7 +5,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Destinos de transmissão: limite, validação, chaves fora do preset, alvos para o motor.
 class TestStreamingController : public QObject
@@ -127,7 +127,7 @@ private slots:
         QCOMPARE(loaded.streaming.destinations.constFirst().watchUrl, watchUrl);
         QCOMPARE(loaded.streaming.watchUrl(), watchUrl);
 
-        // Um .airo editado à mão com outro esquema: o endereço é ignorado ao abrir.
+        // Um .4clip editado à mão com outro esquema: o endereço é ignorado ao abrir.
         json.replace("https://igreja.org/ao-vivo", "javascript:alert(1)");
         QVERIFY2(ProjectSerializer::fromJson(json, &loaded, &error), qPrintable(error));
         QVERIFY(loaded.streaming.destinations.constFirst().watchUrl.isEmpty());

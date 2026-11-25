@@ -2,7 +2,7 @@
 
 #include "InputId.h"
 
-namespace airo {
+namespace fourclip {
 
 class AudioMixOutputs;
 class ObsInputScenes;
@@ -41,4 +41,4 @@ private:
     InputId m_input;
 };
 
-} // namespace airo
+} // namespace fourclip

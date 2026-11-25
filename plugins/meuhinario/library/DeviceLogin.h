@@ -11,7 +11,7 @@
 
 #include <chrono>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 class MeuHinarioClient;
 
@@ -57,7 +57,7 @@ public:
 signals:
     void stateChanged();
     void codeChanged();
-    void approved(const airo::meuhinario::DeviceGrant &grant);
+    void approved(const fourclip::meuhinario::DeviceGrant &grant);
 
 private:
     void onCode(const ApiResult<DeviceCode> &result);
@@ -81,4 +81,4 @@ private:
     int m_round = 0; // descarta respostas de um login cancelado ou recomeçado
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

@@ -4,7 +4,7 @@
 #include <QDir>
 #include <QSettings>
 
-namespace airo::UrlSchemeRegistration {
+namespace fourclip::UrlSchemeRegistration {
 
 namespace {
 
@@ -12,7 +12,7 @@ namespace {
 const QString DescriptionKey = QStringLiteral(".");
 const QString ProtocolKey = QStringLiteral("URL Protocol");
 const QString CommandKey = QStringLiteral("shell/open/command/.");
-const QString Description = QStringLiteral("URL:Airo");
+const QString Description = QStringLiteral("URL:4clip");
 
 bool set(QSettings &settings, const QString &key, const QString &value)
 {
@@ -45,4 +45,4 @@ void registerForCurrentUser()
 #endif
 }
 
-} // namespace airo::UrlSchemeRegistration
+} // namespace fourclip::UrlSchemeRegistration

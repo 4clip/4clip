@@ -8,7 +8,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class MidiInput;
 class ShortcutController;
@@ -54,4 +54,4 @@ private:
     bool m_scanned = false;
 };
 
-} // namespace airo
+} // namespace fourclip

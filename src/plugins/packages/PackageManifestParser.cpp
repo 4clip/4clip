@@ -7,7 +7,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 namespace {
 
@@ -171,4 +171,4 @@ bool PackageManifestParser::fail(const QString &message)
     return false;
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

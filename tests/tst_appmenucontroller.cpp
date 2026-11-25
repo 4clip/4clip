@@ -3,7 +3,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 class TestAppMenuController : public QObject
 {
@@ -34,8 +34,8 @@ private slots:
         const auto controller = menu();
         QCOMPARE(controller->version(), QStringLiteral("0.1.2"));
         QCOMPARE(controller->build(), QStringLiteral("1d90655"));
-        QCOMPARE(controller->websiteUrl(), QUrl(QStringLiteral("https://airo-app.github.io")));
-        QCOMPARE(controller->websiteLabel(), QStringLiteral("airo-app.github.io"));
+        QCOMPARE(controller->websiteUrl(), QUrl(QStringLiteral("https://4clip.io")));
+        QCOMPARE(controller->websiteLabel(), QStringLiteral("4clip.io"));
     }
 
     void aboutAndQuitAlwaysAnswer()
@@ -91,7 +91,7 @@ private slots:
 
     void opensNoticesWhenThePackageHasThem()
     {
-        const QUrl notices = QUrl::fromLocalFile(QStringLiteral("/Airo.app/Contents/Resources/THIRD-PARTY-NOTICES.txt"));
+        const QUrl notices = QUrl::fromLocalFile(QStringLiteral("/4clip.app/Contents/Resources/THIRD-PARTY-NOTICES.txt"));
         const auto controller = menu(notices);
         QVERIFY(controller->noticesAvailable());
         QVERIFY(controller->openThirdPartyNotices());

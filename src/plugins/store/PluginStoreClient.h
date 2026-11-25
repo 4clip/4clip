@@ -12,12 +12,12 @@
 
 class QNetworkAccessManager;
 
-namespace airo::store {
+namespace fourclip::store {
 
 class PackageDownload;
 class StoreReply;
 
-// Conversa com a loja de plugins (docs/plugins/LOJA.md, "Contrato com o Airo"): catálogo,
+// Conversa com a loja de plugins (docs/plugins/LOJA.md, "Contrato com o 4clip"): catálogo,
 // detalhes de um plugin e download do pacote. Só leitura: não manda estatística nem
 // telemetria (POST /api/v1/installs fica de fora). Qualquer falha ao buscar o catálogo vira
 // o estado Unavailable com um motivo legível; o resto da interface continua funcionando.
@@ -51,8 +51,8 @@ public:
 
 signals:
     void statusChanged();
-    void catalogLoaded(const airo::store::StoreCatalog &catalog);
-    void detailsLoaded(const airo::store::StorePluginDetails &details);
+    void catalogLoaded(const fourclip::store::StoreCatalog &catalog);
+    void detailsLoaded(const fourclip::store::StorePluginDetails &details);
     void detailsFailed(const QString &pluginId, const QString &reason);
     void downloadProgress(const QString &pluginId, qint64 received, qint64 total);
     void downloadFinished(const QString &pluginId, const QString &filePath);
@@ -79,4 +79,4 @@ private:
     QHash<QString, QPointer<PackageDownload>> m_downloads;
 };
 
-} // namespace airo::store
+} // namespace fourclip::store

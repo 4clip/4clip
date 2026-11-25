@@ -7,7 +7,7 @@
 #include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class PlaylistModel;
@@ -29,7 +29,7 @@ class PlaylistController : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
     Q_MOC_INCLUDE("PlaylistModel.h")
-    Q_PROPERTY(airo::PlaylistModel *items READ items CONSTANT)
+    Q_PROPERTY(fourclip::PlaylistModel *items READ items CONSTANT)
     Q_PROPERTY(int count READ count NOTIFY changed)
     Q_PROPERTY(QString transition READ transition WRITE setTransition NOTIFY changed)
     Q_PROPERTY(bool loop READ loop WRITE setLoop NOTIFY changed)
@@ -99,4 +99,4 @@ private:
     QTimer m_clock;
 };
 
-} // namespace airo
+} // namespace fourclip

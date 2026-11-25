@@ -6,10 +6,10 @@
 
 class QNetworkAccessManager;
 
-namespace airo {
+namespace fourclip {
 
 // UpdateNetwork pelo QNetworkAccessManager: segue redirecionamentos só para https (o GitHub manda
-// os downloads de releases para outro servidor), identifica-se só com "Airo/<versão> (<sistema>)".
+// os downloads de releases para outro servidor), identifica-se só com "4clip/<versão> (<sistema>)".
 class QtUpdateNetwork : public UpdateNetwork
 {
 public:
@@ -22,4 +22,4 @@ private:
     QPointer<QNetworkAccessManager> m_network;
 };
 
-} // namespace airo
+} // namespace fourclip

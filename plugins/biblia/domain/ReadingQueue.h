@@ -4,7 +4,7 @@
 
 #include <QList>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // "LEITURAS DE HOJE": as passagens do evento, na ordem. Classe de valor; quem impede de tirar a
 // passagem atual é quem passa `current` (a BibleReading).
@@ -32,4 +32,4 @@ private:
     QList<Passage> m_items;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -71,4 +71,4 @@ QVariantMap BrowserSource::engineSettings(QVariantMap settings)
     return settings;
 }
 
-} // namespace airo
+} // namespace fourclip

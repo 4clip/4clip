@@ -1,6 +1,6 @@
 #include "SignalTracker.h"
 
-namespace airo {
+namespace fourclip {
 
 InputSignal::Value SignalTracker::observe(quint64 frames, qint64 nowMs)
 {
@@ -20,4 +20,4 @@ InputSignal::Value SignalTracker::observe(quint64 frames, qint64 nowMs)
     return m_state;
 }
 
-} // namespace airo
+} // namespace fourclip

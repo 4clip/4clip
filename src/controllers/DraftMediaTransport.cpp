@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 DraftMediaTransport::DraftMediaTransport(Engine *engine, QObject *parent)
     : QObject(parent)
@@ -82,4 +82,4 @@ void DraftMediaTransport::setMedia(const Media &media)
     emit changed();
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -68,4 +68,4 @@ InputAudioLevel SimulatedInputMeters::next(InputId input)
     return level;
 }
 
-} // namespace airo
+} // namespace fourclip

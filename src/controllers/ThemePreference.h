@@ -6,7 +6,7 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 class SystemColorScheme;
 
@@ -18,7 +18,7 @@ class ThemePreference : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
 
-    Q_PROPERTY(airo::ThemePreference::Mode mode READ mode WRITE setMode NOTIFY modeChanged)
+    Q_PROPERTY(fourclip::ThemePreference::Mode mode READ mode WRITE setMode NOTIFY modeChanged)
     Q_PROPERTY(bool light READ light NOTIFY lightChanged)
 
 public:
@@ -46,4 +46,4 @@ private:
     bool m_light = false;
 };
 
-} // namespace airo
+} // namespace fourclip

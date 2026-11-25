@@ -14,7 +14,7 @@ class QJSEngine;
 class QSettings;
 class QQmlEngine;
 
-namespace airo {
+namespace fourclip {
 
 class ApiController;
 class AppPreferencesController;
@@ -113,7 +113,7 @@ class WorkspaceController;
 //   App.overlays  overlays 1–4
 //   App.output    gravação, transmissão, tela cheia
 //   App.multiCorder / App.replay  MultiCorder (ISO por input) e replay (últimos segundos)
-//   App.updates   atualização do próprio Airo (procurar, baixar fora do ar, instalar ao fechar)
+//   App.updates   atualização do próprio 4clip (procurar, baixar fora do ar, instalar ao fechar)
 //   App.cloudSettings / App.cloudUpload  envio para a nuvem: opções, destinos (S3, Google Drive)
 //                 e conta do Google; a fila de envio
 //   App.externalOutputs / App.multiview  saídas externas (telão, NDI) e multiview
@@ -126,7 +126,7 @@ class WorkspaceController;
 //   App.webhooks  webhooks: cadastro, entregas recentes, teste (Configurações › Webhooks)
 //   App.onboarding / App.tour / App.training  boas-vindas, tour do primeiro evento e o modo
 //                 treino dele (saídas e webhooks desligados)
-//   App.presetLink links airo://open?preset=<nome> (abrir o Airo com um preset)
+//   App.presetLink links fourclip://open?preset=<nome> (abrir o 4clip com um preset)
 //   App.presets / App.missingMedia / App.mediaPack  presets, Localizar… e empacotar mídias
 //   App.inputs / App.visibleInputs / App.groups / App.audio  modelos de lista
 class AppController : public QObject
@@ -202,72 +202,72 @@ class AppController : public QObject
     Q_PROPERTY(QString projectDescription READ projectDescription NOTIFY projectChanged)
     Q_PROPERTY(QString formatLabel READ formatLabel NOTIFY formatLabelChanged)
     Q_PROPERTY(QString engineName READ engineName NOTIFY languageChanged)
-    Q_PROPERTY(airo::LanguageController *language READ language CONSTANT)
-    Q_PROPERTY(airo::AppPreferencesController *preferences READ preferences CONSTANT)
+    Q_PROPERTY(fourclip::LanguageController *language READ language CONSTANT)
+    Q_PROPERTY(fourclip::AppPreferencesController *preferences READ preferences CONSTANT)
 
-    Q_PROPERTY(airo::InputModel *inputs READ inputs CONSTANT)
-    Q_PROPERTY(airo::InputFilterModel *visibleInputs READ visibleInputs CONSTANT)
-    Q_PROPERTY(airo::GroupModel *groups READ groups CONSTANT)
-    Q_PROPERTY(airo::AudioModel *audio READ audio CONSTANT)
+    Q_PROPERTY(fourclip::InputModel *inputs READ inputs CONSTANT)
+    Q_PROPERTY(fourclip::InputFilterModel *visibleInputs READ visibleInputs CONSTANT)
+    Q_PROPERTY(fourclip::GroupModel *groups READ groups CONSTANT)
+    Q_PROPERTY(fourclip::AudioModel *audio READ audio CONSTANT)
 
-    Q_PROPERTY(airo::InputsController *inputLibrary READ inputLibrary CONSTANT)
-    Q_PROPERTY(airo::GroupsController *groupLibrary READ groupLibrary CONSTANT)
-    Q_PROPERTY(airo::SwitcherController *switcher READ switcher CONSTANT)
-    Q_PROPERTY(airo::TransitionsController *transitions READ transitions CONSTANT)
-    Q_PROPERTY(airo::OverlayController *overlays READ overlays CONSTANT)
-    Q_PROPERTY(airo::OutputController *output READ output CONSTANT)
-    Q_PROPERTY(airo::MultiCorderController *multiCorder READ multiCorder CONSTANT)
-    Q_PROPERTY(airo::ReplayController *replay READ replay CONSTANT)
-    Q_PROPERTY(airo::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
-    Q_PROPERTY(airo::NdiDiscoveryController *ndiSources READ ndiSources CONSTANT)
-    Q_PROPERTY(airo::BrowserController *browser READ browser CONSTANT)
-    Q_PROPERTY(airo::BrowserInteractionController *browserInteraction READ browserInteraction CONSTANT)
-    Q_PROPERTY(airo::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
-    Q_PROPERTY(airo::CloudUploadController *cloudUpload READ cloudUpload CONSTANT)
-    Q_PROPERTY(airo::UpdateController *updates READ updates CONSTANT)
-    Q_PROPERTY(airo::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
-    Q_PROPERTY(airo::MultiviewController *multiview READ multiview CONSTANT)
-    Q_PROPERTY(airo::StreamingController *streaming READ streaming CONSTANT)
-    Q_PROPERTY(airo::RecordingController *recording READ recording CONSTANT)
-    Q_PROPERTY(airo::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
-    Q_PROPERTY(airo::AudioRouting *audioRouting READ audioRouting CONSTANT)
+    Q_PROPERTY(fourclip::InputsController *inputLibrary READ inputLibrary CONSTANT)
+    Q_PROPERTY(fourclip::GroupsController *groupLibrary READ groupLibrary CONSTANT)
+    Q_PROPERTY(fourclip::SwitcherController *switcher READ switcher CONSTANT)
+    Q_PROPERTY(fourclip::TransitionsController *transitions READ transitions CONSTANT)
+    Q_PROPERTY(fourclip::OverlayController *overlays READ overlays CONSTANT)
+    Q_PROPERTY(fourclip::OutputController *output READ output CONSTANT)
+    Q_PROPERTY(fourclip::MultiCorderController *multiCorder READ multiCorder CONSTANT)
+    Q_PROPERTY(fourclip::ReplayController *replay READ replay CONSTANT)
+    Q_PROPERTY(fourclip::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
+    Q_PROPERTY(fourclip::NdiDiscoveryController *ndiSources READ ndiSources CONSTANT)
+    Q_PROPERTY(fourclip::BrowserController *browser READ browser CONSTANT)
+    Q_PROPERTY(fourclip::BrowserInteractionController *browserInteraction READ browserInteraction CONSTANT)
+    Q_PROPERTY(fourclip::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
+    Q_PROPERTY(fourclip::CloudUploadController *cloudUpload READ cloudUpload CONSTANT)
+    Q_PROPERTY(fourclip::UpdateController *updates READ updates CONSTANT)
+    Q_PROPERTY(fourclip::ExternalOutputController *externalOutputs READ externalOutputs CONSTANT)
+    Q_PROPERTY(fourclip::MultiviewController *multiview READ multiview CONSTANT)
+    Q_PROPERTY(fourclip::StreamingController *streaming READ streaming CONSTANT)
+    Q_PROPERTY(fourclip::RecordingController *recording READ recording CONSTANT)
+    Q_PROPERTY(fourclip::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
+    Q_PROPERTY(fourclip::AudioRouting *audioRouting READ audioRouting CONSTANT)
     // Quais destinos de transmissão e a gravação usam cada bus (Configurações › Áudio).
-    Q_PROPERTY(airo::BusOutputUse *busOutputUse READ busOutputUse CONSTANT)
-    Q_PROPERTY(airo::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
-    Q_PROPERTY(airo::SampleRateController *sampleRate READ sampleRate CONSTANT)
-    Q_PROPERTY(airo::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
-    Q_PROPERTY(airo::PerformanceStats *stats READ stats CONSTANT)
+    Q_PROPERTY(fourclip::BusOutputUse *busOutputUse READ busOutputUse CONSTANT)
+    Q_PROPERTY(fourclip::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
+    Q_PROPERTY(fourclip::SampleRateController *sampleRate READ sampleRate CONSTANT)
+    Q_PROPERTY(fourclip::VideoSettingsController *videoSettings READ videoSettings CONSTANT)
+    Q_PROPERTY(fourclip::PerformanceStats *stats READ stats CONSTANT)
     // Configurações › Vídeo: teste de desempenho e impacto no computador.
-    Q_PROPERTY(airo::PerformanceTestController *performanceTest READ performanceTest CONSTANT)
-    Q_PROPERTY(airo::ComputerImpact *computerImpact READ computerImpact CONSTANT)
-    Q_PROPERTY(airo::OutputHealth *health READ health CONSTANT)
-    Q_PROPERTY(airo::ProgramLoudness *loudness READ loudness CONSTANT)
-    Q_PROPERTY(airo::MediaController *media READ media CONSTANT)
-    Q_PROPERTY(airo::RundownController *rundown READ rundown CONSTANT)
-    Q_PROPERTY(airo::PlaylistController *playlist READ playlist CONSTANT)
-    Q_PROPERTY(airo::SmartTabModel *smartTabs READ smartTabs CONSTANT)
-    Q_PROPERTY(airo::ColorPickerController *colorPicker READ colorPicker CONSTANT)
-    Q_PROPERTY(airo::StreamConnectionTest *streamTest READ streamTest CONSTANT)
-    Q_PROPERTY(airo::WorkspaceController *workspace READ workspace CONSTANT)
-    Q_PROPERTY(airo::ShortcutController *shortcuts READ shortcuts CONSTANT)
-    Q_PROPERTY(airo::MidiController *midi READ midi CONSTANT)
-    Q_PROPERTY(airo::PresetsController *presets READ presets CONSTANT)
-    Q_PROPERTY(airo::PresetLinkController *presetLink READ presetLink CONSTANT)
-    Q_PROPERTY(airo::MissingMediaController *missingMedia READ missingMedia CONSTANT)
-    Q_PROPERTY(airo::MediaPackController *mediaPack READ mediaPack CONSTANT)
-    Q_PROPERTY(airo::PluginRegistry *plugins READ plugins CONSTANT)
-    Q_PROPERTY(airo::ExternalPluginsController *externalPlugins READ externalPlugins CONSTANT)
-    Q_PROPERTY(airo::PluginStoreController *pluginStore READ pluginStore CONSTANT)
-    Q_PROPERTY(airo::DisplayHost *displays READ displays CONSTANT)
-    Q_PROPERTY(airo::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
-    Q_PROPERTY(airo::ApiController *api READ api CONSTANT)
-    Q_PROPERTY(airo::WebhookController *webhooks READ webhooks CONSTANT)
-    Q_PROPERTY(airo::OnboardingController *onboarding READ onboarding CONSTANT)
-    Q_PROPERTY(airo::TourController *tour READ tour CONSTANT)
-    Q_PROPERTY(airo::TrainingMode *training READ training CONSTANT)
-    Q_PROPERTY(airo::AssistantController *assistant READ assistant CONSTANT)
-    Q_PROPERTY(airo::AssistantSettingsController *assistantSettings READ assistantSettings CONSTANT)
-    Q_PROPERTY(airo::LicenseController *license READ license CONSTANT)
+    Q_PROPERTY(fourclip::PerformanceTestController *performanceTest READ performanceTest CONSTANT)
+    Q_PROPERTY(fourclip::ComputerImpact *computerImpact READ computerImpact CONSTANT)
+    Q_PROPERTY(fourclip::OutputHealth *health READ health CONSTANT)
+    Q_PROPERTY(fourclip::ProgramLoudness *loudness READ loudness CONSTANT)
+    Q_PROPERTY(fourclip::MediaController *media READ media CONSTANT)
+    Q_PROPERTY(fourclip::RundownController *rundown READ rundown CONSTANT)
+    Q_PROPERTY(fourclip::PlaylistController *playlist READ playlist CONSTANT)
+    Q_PROPERTY(fourclip::SmartTabModel *smartTabs READ smartTabs CONSTANT)
+    Q_PROPERTY(fourclip::ColorPickerController *colorPicker READ colorPicker CONSTANT)
+    Q_PROPERTY(fourclip::StreamConnectionTest *streamTest READ streamTest CONSTANT)
+    Q_PROPERTY(fourclip::WorkspaceController *workspace READ workspace CONSTANT)
+    Q_PROPERTY(fourclip::ShortcutController *shortcuts READ shortcuts CONSTANT)
+    Q_PROPERTY(fourclip::MidiController *midi READ midi CONSTANT)
+    Q_PROPERTY(fourclip::PresetsController *presets READ presets CONSTANT)
+    Q_PROPERTY(fourclip::PresetLinkController *presetLink READ presetLink CONSTANT)
+    Q_PROPERTY(fourclip::MissingMediaController *missingMedia READ missingMedia CONSTANT)
+    Q_PROPERTY(fourclip::MediaPackController *mediaPack READ mediaPack CONSTANT)
+    Q_PROPERTY(fourclip::PluginRegistry *plugins READ plugins CONSTANT)
+    Q_PROPERTY(fourclip::ExternalPluginsController *externalPlugins READ externalPlugins CONSTANT)
+    Q_PROPERTY(fourclip::PluginStoreController *pluginStore READ pluginStore CONSTANT)
+    Q_PROPERTY(fourclip::DisplayHost *displays READ displays CONSTANT)
+    Q_PROPERTY(fourclip::ThumbnailHost *thumbnails READ thumbnails CONSTANT)
+    Q_PROPERTY(fourclip::ApiController *api READ api CONSTANT)
+    Q_PROPERTY(fourclip::WebhookController *webhooks READ webhooks CONSTANT)
+    Q_PROPERTY(fourclip::OnboardingController *onboarding READ onboarding CONSTANT)
+    Q_PROPERTY(fourclip::TourController *tour READ tour CONSTANT)
+    Q_PROPERTY(fourclip::TrainingMode *training READ training CONSTANT)
+    Q_PROPERTY(fourclip::AssistantController *assistant READ assistant CONSTANT)
+    Q_PROPERTY(fourclip::AssistantSettingsController *assistantSettings READ assistantSettings CONSTANT)
+    Q_PROPERTY(fourclip::LicenseController *license READ license CONSTANT)
 
     // Última falha informada pelo motor (vazio quando não há). O operador fecha o aviso.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
@@ -290,7 +290,7 @@ public:
     static AppController *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
     static void setInstance(AppController *instance);
 
-    // As preferências deste computador (QSettings; com AIRO_SETTINGS=arquivo.ini, nele). O main
+    // As preferências deste computador (QSettings; com FOURCLIP_SETTINGS=arquivo.ini, nele). O main
     // lê a taxa de amostragem antes de existir o AppController.
     static QSettings *createSettings(QObject *parent = nullptr);
 
@@ -508,4 +508,4 @@ private:
     QString m_notice;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -1,13 +1,13 @@
 #include "ApiTestRig.h"
 
 #include "PluginInput.h"
-#include "AiroPlugin.h"
+#include "FourclipPlugin.h"
 
 #include <QJsonArray>
 #include <QTest>
 
-using namespace airo;
-using namespace airo::test;
+using namespace fourclip;
+using namespace fourclip::test;
 
 namespace {
 
@@ -15,7 +15,7 @@ const QString HymnalPluginId = QStringLiteral("br.com.meuhinario");
 
 // Um Meu Hinário de mentira, com os mesmos ids de ação: guarda o que a API pediu e publica o
 // "hymnal" quando o teste manda. O de verdade tem testes próprios (plugins/meuhinario/tests).
-class HymnalStub final : public plugin::AiroPlugin
+class HymnalStub final : public plugin::FourclipPlugin
 {
 public:
     struct Call
@@ -460,7 +460,7 @@ private slots:
         QVERIFY(!rig->state->state().contains(QStringLiteral("hymnal")));
     }
 
-    void pluginCannotPublishAAiroField()
+    void pluginCannotPublishAFourclipField()
     {
         QVERIFY(!stub->publish(QStringLiteral("program"), {{QStringLiteral("x"), 1}}));
         QVERIFY(!stub->publish(QStringLiteral("project"), {{QStringLiteral("x"), 1}}));

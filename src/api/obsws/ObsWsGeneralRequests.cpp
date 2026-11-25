@@ -5,7 +5,7 @@
 #include <QJsonArray>
 #include <QSysInfo>
 
-namespace airo {
+namespace fourclip {
 
 ObsWsGeneralRequests::ObsWsGeneralRequests(const ObsWsRequests *table, PerformanceStats *stats)
     : m_table(table)
@@ -38,7 +38,7 @@ ObsWsResult ObsWsGeneralRequests::version() const
         {QStringLiteral("supportedImageFormats"), QJsonArray()},
         {QStringLiteral("platform"), QSysInfo::productType()},
         {QStringLiteral("platformDescription"), QSysInfo::prettyProductName()},
-        {QStringLiteral("airoVersion"), QCoreApplication::applicationVersion()},
+        {QStringLiteral("fourclipVersion"), QCoreApplication::applicationVersion()},
     });
 }
 
@@ -56,4 +56,4 @@ ObsWsResult ObsWsGeneralRequests::stats(const ObsWsCall &call) const
     return ObsWsResult::success(data);
 }
 
-} // namespace airo
+} // namespace fourclip

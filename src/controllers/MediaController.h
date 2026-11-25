@@ -6,7 +6,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 struct Input;
@@ -73,4 +73,4 @@ private:
     InputModel *m_inputs = nullptr;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -1,6 +1,6 @@
 #include "PackageManifest.h"
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 Manifest PackageManifest::toPluginManifest() const
 {
@@ -16,4 +16,4 @@ Manifest PackageManifest::toPluginManifest() const
     return manifest;
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

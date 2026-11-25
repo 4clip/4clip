@@ -2,7 +2,7 @@
 
 #include <QStringList>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 bool TrustedKeys::add(const QString &keyId, const QByteArray &publicKeyBase64)
 {
@@ -31,4 +31,4 @@ QStringList TrustedKeys::keyIds() const
     return ids;
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

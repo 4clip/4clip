@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 namespace {
 
@@ -128,4 +128,4 @@ std::optional<DraftGame> InputBindings::firstDraft() const
     return std::nullopt;
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

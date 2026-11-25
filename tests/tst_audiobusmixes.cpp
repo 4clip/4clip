@@ -4,8 +4,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Buses usados pelas saídas: a rota do "Solo nos fones", a mixagem que vale para transmissão e
 // gravação (bus desligado vira Master) e a trava de bus no ar.

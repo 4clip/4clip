@@ -15,7 +15,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class TrainingMode;
 
@@ -29,7 +29,7 @@ struct PresetSaveTarget
     PresetParts parts;
 };
 
-// Presets (.airo): salvar, abrir, recentes, modelos, abrir ao iniciar e salvamento
+// Presets (.4clip): salvar, abrir, recentes, modelos, abrir ao iniciar e salvamento
 // automático. Não conhece modelos nem motor: recebe funções do App para ler o projeto
 // atual, abrir um projeto, trocar o nome dele (sem recarregar o motor) e saber se um plugin
 // está ativo (as vagas de plugin dos modelos).
@@ -53,7 +53,7 @@ class PresetsController : public QObject
     // não existe mais (movido ou apagado no Finder) e nada abre ao iniciar.
     Q_PROPERTY(QVariantMap startupPreset READ startupPreset NOTIFY startupPresetChanged)
     // Partes opcionais que o preset aberto guarda (PresetParts::names: "streaming", "shortcuts",
-    // "outputs"). Vêm do .airo ao abrir (modelo novo: todas) e valem para todo salvamento dele,
+    // "outputs"). Vêm do .4clip ao abrir (modelo novo: todas) e valem para todo salvamento dele,
     // o automático incluso. Só mudam com um "Salvar como" que gravou (saveAs com as partes) ou
     // com includePart; um salvamento que falha, é recusado ou cancelado não mexe nelas.
     Q_PROPERTY(QStringList parts READ parts NOTIFY partsChanged)
@@ -128,7 +128,7 @@ public:
     Q_INVOKABLE QString localPath(const QUrl &url) const;
 
     void retranslate() { emit templatesChanged(); }
-    // Um .airo dos recentes mudou no disco (Localizar…): a lista e os selos são relidos.
+    // Um .4clip dos recentes mudou no disco (Localizar…): a lista e os selos são relidos.
     void refresh() { emit recentChanged(); }
 
 signals:
@@ -142,7 +142,7 @@ signals:
     void failed(const QString &message);
     // `automatic`: salvo pelo salvamento automático (não pelo operador).
     void saved(const QString &path, bool automatic);
-    // Um preset (.airo) foi aberto. Modelos e o projeto inicial não contam.
+    // Um preset (.4clip) foi aberto. Modelos e o projeto inicial não contam.
     void opened(const QString &path);
     // O operador vai trocar o projeto aberto (abrir um preset ou começar de um modelo), antes
     // de o projeto novo entrar e de qualquer ouvinte de `opened`. `reopen` não conta.
@@ -170,9 +170,9 @@ private:
     QString m_currentPath;
     PresetParts m_parts;
     QTimer m_autosaveTimer;
-    // Caminho original → empacotado, só para gravar em m_packedPath (o .airo empacotado).
+    // Caminho original → empacotado, só para gravar em m_packedPath (o .4clip empacotado).
     QHash<QString, QString> m_packed;
     QString m_packedPath;
 };
 
-} // namespace airo
+} // namespace fourclip

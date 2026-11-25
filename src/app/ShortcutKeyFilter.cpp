@@ -7,7 +7,7 @@
 #include <QKeySequence>
 #include <QWindow>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -101,7 +101,7 @@ bool ShortcutKeyFilter::focusOwnsKey(const QString &keys)
     const QObject *focus = QGuiApplication::focusObject();
     if (!focus)
         return false;
-    if (focus->inherits("airo::PageInputArea"))
+    if (focus->inherits("fourclip::PageInputArea"))
         return true;
     const bool withCommand = keys.contains(QLatin1String("Ctrl+")) || keys.contains(QLatin1String("Meta+"));
     if (focus->inherits("QQuickTextInput") || focus->inherits("QQuickTextEdit"))
@@ -128,4 +128,4 @@ bool ShortcutKeyFilter::insidePopup(const QObject *focus)
     return false;
 }
 
-} // namespace airo
+} // namespace fourclip

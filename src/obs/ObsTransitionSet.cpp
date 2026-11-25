@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -104,7 +104,7 @@ void ObsTransitionSet::onTransitionStop(void *data, calldata_t *)
 
 obs_source_t *ObsTransitionSet::create(const char *type, obs_data_t *settings)
 {
-    obs_source_t *transition = obs_source_create_private(type, "Airo · transição", settings);
+    obs_source_t *transition = obs_source_create_private(type, "4clip · transição", settings);
     if (transition && !obs_obj_get_data(transition)) {
         obs_source_release(transition); // tipo registrado, mas não iniciou (ex.: efeito do Merge)
         transition = nullptr;
@@ -155,4 +155,4 @@ obs_source_t *ObsTransitionSet::wipe(WipeDirection direction) const
     return found != m_wipes.end() ? found->second.Get() : fade();
 }
 
-} // namespace airo
+} // namespace fourclip

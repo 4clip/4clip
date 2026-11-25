@@ -5,7 +5,7 @@
 #include "InputModel.h"
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -255,5 +255,5 @@ void DraftPreviewController::setState(const State &state)
     emit statusChanged();
 }
 
-} // namespace airo
+} // namespace fourclip
 

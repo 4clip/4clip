@@ -5,11 +5,11 @@
 #include "SlideOutput.h"
 
 // Saída da tela do input (PNG, servidor local e panel.html) mora em plugins/common
-// (airoplugin_common). Estes nomes deixam o código do Meu Hinário igual ao de antes da extração.
-namespace airo::meuhinario {
+// (fourclipplugin_common). Estes nomes deixam o código do Meu Hinário igual ao de antes da extração.
+namespace fourclip::meuhinario {
 
 using plugincommon::FrameWriter;
 using plugincommon::PanelServer;
 using plugincommon::SlideOutput;
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

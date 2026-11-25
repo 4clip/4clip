@@ -1,5 +1,5 @@
 #include "PluginCommonLogging.h"
 
-namespace airo::plugincommon {
-Q_LOGGING_CATEGORY(lcPluginCommon, "airo.plugin.common")
-} // namespace airo::plugincommon
+namespace fourclip::plugincommon {
+Q_LOGGING_CATEGORY(lcPluginCommon, "fourclip.plugin.common")
+} // namespace fourclip::plugincommon

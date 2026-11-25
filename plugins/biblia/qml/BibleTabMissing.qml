@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Aviso da aba Bíblia quando a versão da leitura não está neste computador (preset de outro
 // computador, versão removida): "Baixar agora", desligado sem internet (a lista de versões é a
@@ -48,7 +48,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             visible: card.versions.catalogOffline
-            text: qsTr("Sem internet: dá para baixar quando o Airo se conectar.")
+            text: qsTr("Sem internet: dá para baixar quando o 4clip se conectar.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12

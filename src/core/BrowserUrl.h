@@ -3,7 +3,7 @@
 #include <QString>
 #include <QUrl>
 
-namespace airo {
+namespace fourclip {
 
 // O endereço de um input Navegador: o que o operador digita vira uma URL http, https ou
 // file. Regras num lugar só (formulário, motor, API).
@@ -25,4 +25,4 @@ QString label(const QString &typed);
 QString localFile(const QString &typed);
 
 } // namespace BrowserUrl
-} // namespace airo
+} // namespace fourclip

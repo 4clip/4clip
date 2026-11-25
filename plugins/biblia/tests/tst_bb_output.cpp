@@ -5,9 +5,9 @@
 #include <QFileInfo>
 #include <QTest>
 
-using namespace airo;
-using namespace airo::biblia;
-using namespace airo::biblia::test;
+using namespace fourclip;
+using namespace fourclip::biblia;
+using namespace fourclip::biblia::test;
 
 // Saída de cada input Bíblia: com motor que desenha páginas web, o input pede a página local do
 // panel.html uma vez (transparente, 127.0.0.1) e o quadro PNG sai junto (o que fica se o plugin

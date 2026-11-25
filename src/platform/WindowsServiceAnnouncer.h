@@ -6,7 +6,7 @@
 
 #include <memory>
 
-namespace airo {
+namespace fourclip {
 
 // Anúncio DNS-SD pelo mDNS do próprio Windows 10+ (windns.h: DnsServiceRegister e
 // DnsServiceDeRegister, na dnsapi), sem instalar o Bonjour. As respostas do Windows chegam numa
@@ -15,7 +15,7 @@ namespace airo {
 // já tenha saído.
 //
 // ATENÇÃO: escrito sem compilar nem rodar (o desenvolvimento é no macOS). Antes de contar com ele
-// no Windows, compile, anuncie e confira com `dns-sd -B _airo._tcp` noutro aparelho.
+// no Windows, compile, anuncie e confira com `dns-sd -B _fourclip._tcp` noutro aparelho.
 class WindowsServiceAnnouncer final : public ServiceAnnouncer
 {
 public:
@@ -43,4 +43,4 @@ private:
     QString m_registeredName;
 };
 
-} // namespace airo
+} // namespace fourclip

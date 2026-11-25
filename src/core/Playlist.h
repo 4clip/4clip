@@ -6,7 +6,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 // Um passo da Playlist: o input que vai ao ar e quanto tempo ele fica antes do próximo.
 struct PlaylistEntry
@@ -55,4 +55,4 @@ struct Playlist
     static Playlist fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

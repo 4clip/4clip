@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cstdlib>
 
-namespace airo {
+namespace fourclip {
 
 bool RundownSelection::click(RundownItemId id, Mode mode, const QList<RundownItemId> &order)
 {
@@ -47,4 +47,4 @@ QList<RundownItemId> RundownSelection::range(RundownItemId to, const QList<Rundo
     return order.mid(std::min(from, until), std::abs(until - from) + 1);
 }
 
-} // namespace airo
+} // namespace fourclip

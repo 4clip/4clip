@@ -7,7 +7,7 @@
 
 #include <cmath>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -83,4 +83,4 @@ void QtScreenList::watch(QScreen *screen)
     connect(screen, &QScreen::refreshRateChanged, this, &ScreenList::changed);
 }
 
-} // namespace airo
+} // namespace fourclip

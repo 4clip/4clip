@@ -3,7 +3,7 @@
 #include "NdiFrames.h"
 #include "NdiSendWorker.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -43,4 +43,4 @@ void ObsNdiAudioFeed::receive(void *param, std::size_t, audio_data *data)
     feed->m_worker.pushAudio(block);
 }
 
-} // namespace airo
+} // namespace fourclip

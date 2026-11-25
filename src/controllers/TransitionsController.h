@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // Os 4 botões de transição do painel (Configurações › Transições): tipo, duração, direção do
 // Wipe e o vídeo, ponto de corte e trilha do Stinger. Gravados no preset.
@@ -100,4 +100,4 @@ private:
     PlayableTransition::FileExists m_exists;
 };
 
-} // namespace airo
+} // namespace fourclip

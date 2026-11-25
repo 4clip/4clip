@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -74,4 +74,4 @@ void DriveFolders::create(const QString &name, Created done)
     });
 }
 
-} // namespace airo
+} // namespace fourclip

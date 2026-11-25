@@ -1,6 +1,6 @@
 # Camada de rede e cache do plugin Meu Hinário: API, login por código, biblioteca local em
 # disco, busca local e sincronização. Só QtCore/QtNetwork (QtGui apenas pelo QColor dos tipos).
-# Transporte HTTP, arquivo JSON e normalização da busca vêm de plugins/common (airoplugin_common).
+# Transporte HTTP, arquivo JSON e normalização da busca vêm de plugins/common (fourclipplugin_common).
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Network)
 
 add_library(meuhinario_library STATIC
@@ -25,11 +25,11 @@ target_include_directories(meuhinario_library PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/../domain
 )
-target_link_libraries(meuhinario_library PUBLIC airoplugin_common Qt6::Core Qt6::Gui Qt6::Network)
-if(COMMAND airo_set_compiler_options)
-    airo_set_compiler_options(meuhinario_library)
+target_link_libraries(meuhinario_library PUBLIC fourclipplugin_common Qt6::Core Qt6::Gui Qt6::Network)
+if(COMMAND fourclip_set_compiler_options)
+    fourclip_set_compiler_options(meuhinario_library)
 endif()
 
-if(AIRO_BUILD_TESTS OR MEUHINARIO_STANDALONE)
+if(FOURCLIP_BUILD_TESTS OR MEUHINARIO_STANDALONE)
     add_subdirectory(tests)
 endif()

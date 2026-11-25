@@ -9,7 +9,7 @@
 #include <functional>
 #include <mutex>
 
-namespace airo {
+namespace fourclip {
 
 class ObsProgramEncoders;
 
@@ -66,4 +66,4 @@ private:
     QString m_currentFile;
 };
 
-} // namespace airo
+} // namespace fourclip

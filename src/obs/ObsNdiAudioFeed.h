@@ -4,11 +4,11 @@
 
 #include <obs.h>
 
-namespace airo {
+namespace fourclip {
 
 class NdiSendWorker;
 
-// Liga o Master do Airo (o audio_t do ObsMasterBus, mixagem 0, depois do limiter) ao
+// Liga o Master do 4clip (o audio_t do ObsMasterBus, mixagem 0, depois do limiter) ao
 // NdiSendWorker de uma saída NDI, como o ObsAudioTap: PCM float planar estéreo na taxa do motor.
 // Entrega com o timestamp da libobs (o mesmo relógio do vídeo), que o anel do ObsAudioTap
 // perderia. `master` nullptr: o áudio da libobs (Master sem limiter). O callback roda na thread
@@ -32,4 +32,4 @@ private:
     bool m_connected = false;
 };
 
-} // namespace airo
+} // namespace fourclip

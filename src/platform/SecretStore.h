@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 // Cofre de segredos (chaves de transmissão, tokens). Segredos nunca vão para o preset:
 // ficam no cofre do sistema e só abrem neste computador.
@@ -36,4 +36,4 @@ public:
     virtual void remove(const QString &key) = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

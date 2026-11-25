@@ -8,7 +8,7 @@
 
 #include <obs.h>
 
-namespace airo {
+namespace fourclip {
 
 // Os tipos de câmera da libobs, num lugar só: a fábrica escolhe por aqui o tipo que cria
 // (ObsSourceFactory) e o ObsSourceRelease reconhece por aqui as câmeras que precisa esperar
@@ -37,4 +37,4 @@ QString sessionPreset(QSize size);
 bool applyResolution(obs_data_t *settings, const QString &wanted, const QStringList &supported);
 
 } // namespace ObsCameraTypes
-} // namespace airo
+} // namespace fourclip

@@ -2,11 +2,11 @@
 
 #include <QSysInfo>
 
-namespace airo::NdiMachineName {
+namespace fourclip::NdiMachineName {
 
 QString thisComputer()
 {
     return QSysInfo::machineHostName().section(QLatin1Char('.'), 0, 0).toUpper();
 }
 
-} // namespace airo::NdiMachineName
+} // namespace fourclip::NdiMachineName

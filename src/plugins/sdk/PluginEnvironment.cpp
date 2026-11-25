@@ -4,7 +4,7 @@
 
 #include <QtGlobal>
 
-namespace airo::plugin::sdk {
+namespace fourclip::plugin::sdk {
 
 int localServerPort()
 {
@@ -14,4 +14,4 @@ int localServerPort()
     return ok && port > 0 && port <= MaxPort ? port : 0;
 }
 
-} // namespace airo::plugin::sdk
+} // namespace fourclip::plugin::sdk

@@ -13,11 +13,11 @@
 
 #include <optional>
 
-namespace airo::plugin {
+namespace fourclip::plugin {
 class PluginHost;
 }
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 // As apresentações do preset e os inputs Hinário que as mostram. Cada mudança (ação, hino
 // novo, configuração trocada) redesenha os quadros de todos os inputs da apresentação e guarda
@@ -66,7 +66,7 @@ public:
         const auto found = m_bindings.constFind(input);
         return found == m_bindings.cend() ? QString() : found->presentation;
     }
-    // Como presentHymn/enqueue, numa apresentação qualquer (API do Airo com `input`).
+    // Como presentHymn/enqueue, numa apresentação qualquer (API do 4clip com `input`).
     void presentHymnIn(const QString &presentation, int hymnId);
     void enqueueIn(const QString &presentation, int hymnId);
     // false: apresentação vazia, posição fora da fila ou (remover) o hino atual. Mover para a
@@ -120,4 +120,4 @@ private:
     bool m_windowOpen = false;
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

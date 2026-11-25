@@ -4,10 +4,10 @@
 
 #include <QUrl>
 
-namespace airo::store {
+namespace fourclip::store {
 
 // Endereços da API da loja a partir do endereço base configurado, e a regra de quais
-// endereços o Airo aceita pedir: https para qualquer host; http só para a própria máquina
+// endereços o 4clip aceita pedir: https para qualquer host; http só para a própria máquina
 // (127.0.0.1, localhost, ::1), para desenvolvimento e testes. Vale para a loja, os pacotes,
 // os redirecionamentos e as imagens.
 class StoreEndpoints
@@ -31,4 +31,4 @@ private:
     QUrl m_base;
 };
 
-} // namespace airo::store
+} // namespace fourclip::store

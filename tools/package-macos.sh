@@ -1,26 +1,26 @@
 #!/usr/bin/env bash
-# Monta o Airo-macOS-arm64.dmg a partir do Airo.app do build (preset macos-release).
+# Monta o 4clip-macOS-arm64.dmg a partir do 4clip.app do build (preset macos-release).
 #   1. copia o .app para uma pasta de trabalho (o do build fica como está);
 #   2. macdeployqt: frameworks, plugins e módulos QML do Qt dentro do .app;
-#   3. tira o que o macdeployqt leva e o Airo não carrega (estilos do Qt Quick Controls além do
+#   3. tira o que o macdeployqt leva e o 4clip não carrega (estilos do Qt Quick Controls além do
 #      Basic, módulos QML sem import) e confere que nada do que fica liga com o que saiu;
 #   4. deixa só a arquitetura do executável nos binários universais (OBS, FFmpeg, Qt);
 #   5. tira do executável os caminhos de busca absolutos da máquina que compilou (o Qt do build
 #      e o OBS.app de external/): o .app só usa o que leva dentro;
 #   6. assinatura ad-hoc de tudo (o app não é notarizado; docs/INSTALAR-MACOS.md);
-#   7. DMG comprimido com LZMA (ULMO, abre do macOS 10.15 em diante; o mínimo do Airo é 14.4)
-#      com o Airo.app e um atalho para /Applications.
-# Uso: tools/package-macos.sh <Airo.app do build> <saída .dmg>
+#   7. DMG comprimido com LZMA (ULMO, abre do macOS 10.15 em diante; o mínimo do 4clip é 14.4)
+#      com o 4clip.app e um atalho para /Applications.
+# Uso: tools/package-macos.sh <4clip.app do build> <saída .dmg>
 # O macdeployqt vem de $MACDEPLOYQT, de $QT_ROOT_DIR/bin (install-qt-action) ou do PATH.
 set -euo pipefail
 
-SOURCE_APP=${1:?uso: package-macos.sh <Airo.app> <saída.dmg>}
-DMG=${2:?uso: package-macos.sh <Airo.app> <saída.dmg>}
+SOURCE_APP=${1:?uso: package-macos.sh <4clip.app> <saída.dmg>}
+DMG=${2:?uso: package-macos.sh <4clip.app> <saída.dmg>}
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VOLUME_NAME=Airo
+VOLUME_NAME=4clip
 HDIUTIL_ATTEMPTS=4 # o hdiutil do runner às vezes falha com "Resource busy"
 
-# Estilos do Qt Quick Controls que o Airo não usa: o main.cpp fixa o "Basic" (QQuickStyle) e o QML
+# Estilos do Qt Quick Controls que o 4clip não usa: o main.cpp fixa o "Basic" (QQuickStyle) e o QML
 # importa QtQuick.Controls.Basic; o QtQuick.Controls só carrega o estilo escolhido (os outros são
 # "optional import"). O QML de plugin externo importa QtQuick.Controls, que cai no mesmo Basic.
 UNUSED_STYLES=(Fusion Imagine Material Universal FluentWinUI3 macOS iOS)
@@ -34,7 +34,7 @@ UNUSED_STYLE_FRAMEWORKS=(
     QtQuickControls2IOS QtQuickControls2IOSStyleImpl
     QtQuickControls2Native QtQuickNativeStyle
 )
-# Módulos QML que o qmlimportscanner traz sem nenhum import no QML do Airo, dos plugins nem dos
+# Módulos QML que o qmlimportscanner traz sem nenhum import no QML do 4clip, dos plugins nem dos
 # módulos do Qt que ficam (o FileDialog do QtQuick.Dialogs usa o Qt.labs.folderlistmodel, que
 # fica). O QtSql e os drivers SQL só vinham pelo QtQuick.LocalStorage.
 UNUSED_QML_MODULES=(
@@ -64,8 +64,8 @@ find_macdeployqt() {
     fi
 }
 
-# Pastas com o QML que o Airo carrega: o qmlimportscanner lê os imports delas para saber quais
-# módulos QML do Qt copiar (o QML do Airo é compilado no executável).
+# Pastas com o QML que o 4clip carrega: o qmlimportscanner lê os imports delas para saber quais
+# módulos QML do Qt copiar (o QML do 4clip é compilado no executável).
 qml_dir_args() {
     echo "-qmldir=$ROOT/qml"
     for dir in "$ROOT"/plugins/*/qml; do
@@ -73,7 +73,7 @@ qml_dir_args() {
     done
 }
 
-# A fonte de navegador (obs-browser) liga com QtWidgets, que o Airo não usa: o macdeployqt só
+# A fonte de navegador (obs-browser) liga com QtWidgets, que o 4clip não usa: o macdeployqt só
 # copia o que os executáveis indicados pedem, então ela entra como executável extra.
 extra_executable_args() {
     local app=$1
@@ -92,7 +92,7 @@ deploy_qt() {
     # -no-codesign: a assinatura é feita depois, de uma vez (sign_bundle).
     "$(find_macdeployqt)" "$app" "${args[@]}" -appstore-compliant -no-codesign -verbose=1
     # Plataforma offscreen: o macdeployqt só leva a cocoa; a offscreen permite abrir o pacote sem
-    # tela (smoke test do CI e capturas com AIRO_SCREENSHOT).
+    # tela (smoke test do CI e capturas com FOURCLIP_SCREENSHOT).
     local plugins
     plugins="$("$(dirname "$(find_macdeployqt)")/qtpaths" --query QT_INSTALL_PLUGINS)"
     if [[ -f "$plugins/platforms/libqoffscreen.dylib" ]]; then
@@ -167,12 +167,12 @@ remove_unused_qt() {
 }
 
 # O OBS.app traz FFmpeg, x264, mbedTLS e outros universais (x86_64 + arm64), e o Qt do instalador
-# também. O executável do Airo tem uma arquitetura só (a do runner): a outra fatia nunca carrega.
+# também. O executável do 4clip tem uma arquitetura só (a do runner): a outra fatia nunca carrega.
 # lipo -thin preserva a assinatura da fatia que fica; a assinatura ad-hoc vem depois de qualquer
 # jeito. Executável universal: nada a fazer.
 thin_universal_binaries() {
     local app=$1 arch file
-    arch=$(lipo -archs "$app/Contents/MacOS/Airo")
+    arch=$(lipo -archs "$app/Contents/MacOS/4clip")
     [[ "$arch" == *" "* ]] && return 0
     while IFS= read -r -d '' file; do
         [[ "$(lipo -archs "$file" 2>/dev/null)" == *" "* ]] || continue
@@ -221,7 +221,7 @@ main() {
     WORK="$(mktemp -d)"
     trap 'rm -rf "$WORK"' EXIT
     stage="$WORK/$VOLUME_NAME"
-    app="$stage/Airo.app"
+    app="$stage/4clip.app"
     mkdir -p "$stage"
     ditto "$SOURCE_APP" "$app"
 

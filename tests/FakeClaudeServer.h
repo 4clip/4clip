@@ -9,7 +9,7 @@
 
 #include <memory>
 
-namespace airo::test {
+namespace fourclip::test {
 
 // API Messages falsa em 127.0.0.1 (porta livre): guarda cada pedido e responde com o que o
 // teste mandar. `silent` não responde (para o tempo limite).
@@ -80,4 +80,4 @@ private:
     QTcpServer m_server;
 };
 
-} // namespace airo::test
+} // namespace fourclip::test

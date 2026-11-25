@@ -8,7 +8,7 @@
 #include <memory>
 #include <vector>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 

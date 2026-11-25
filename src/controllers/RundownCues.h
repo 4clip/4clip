@@ -4,7 +4,7 @@
 
 #include <QList>
 
-namespace airo {
+namespace fourclip {
 
 // Quem completa itens da Programação com um pedido ao plugin dono do input (hinos da fila do
 // Meu Hinário). O host implementa com os plugins (PluginRundownCues); os testes, com um falso.
@@ -18,4 +18,4 @@ public:
     virtual bool run(InputId input, const RundownCue &cue) = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

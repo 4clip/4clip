@@ -4,8 +4,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::CloudRig;
+using namespace fourclip;
+using fourclip::test::CloudRig;
 
 namespace {
 
@@ -95,7 +95,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(rig->onlyJob().state, UploadJob::State::Uploaded, NetworkWaitMs);
     }
 
-    // O Airo abre e o cofre não entrega o segredo (ou o operador o apagou): o que estava na fila
+    // O 4clip abre e o cofre não entrega o segredo (ou o operador o apagou): o que estava na fila
     // espera, sem virar "Falhou" nem gastar tentativas, e sobe quando o destino fica pronto.
     void queueWaitsWhileTheDestinationIsIncomplete()
     {

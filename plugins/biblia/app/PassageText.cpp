@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 PassageText::PassageText(const LoadedVersions *versions, const BibleStore *store)
     : m_versions(versions)
@@ -75,4 +75,4 @@ QString PassageText::compact(const Passage &passage) const
     return ReferenceFormat::compact(bookLabel, passage.chapter, passage.start, passage.end);
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

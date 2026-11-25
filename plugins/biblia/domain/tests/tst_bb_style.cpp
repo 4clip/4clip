@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace airo::biblia;
+using namespace fourclip::biblia;
 
 class StyleTest : public QObject
 {

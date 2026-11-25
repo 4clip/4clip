@@ -3,11 +3,11 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import AiroUi
+import FourclipUi
 
 // Fila de envio para a nuvem (App.cloudUpload.uploads), na ordem de chegada: enviando com
 // progresso, esperando, enviado e falhou com "Tentar de novo". Pausar vale até retomar ou
-// até fechar o Airo.
+// até fechar o 4clip.
 SettingsCard {
     id: card
 

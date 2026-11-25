@@ -1,10 +1,10 @@
-# airo-plugin-pack: monta um .airoplugin a partir da pasta do plugin, com assinatura opcional.
-#   airo-plugin-pack <pasta> <saida.airoplugin> [--sign <chave-privada> --key-id <id>]
-#   airo-plugin-pack --genkey <prefixo>
-add_executable(airo-plugin-pack
+# fourclip-plugin-pack: monta um .4clipplugin a partir da pasta do plugin, com assinatura opcional.
+#   fourclip-plugin-pack <pasta> <saida.fourclipplugin> [--sign <chave-privada> --key-id <id>]
+#   fourclip-plugin-pack --genkey <prefixo>
+add_executable(fourclip-plugin-pack
     main.cpp
     PluginPackCommand.cpp PluginPackCommand.h
 )
-target_link_libraries(airo-plugin-pack PRIVATE airo_plugin_packages Qt6::Core)
-set_target_properties(airo-plugin-pack PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
-airo_set_compiler_options(airo-plugin-pack)
+target_link_libraries(fourclip-plugin-pack PRIVATE fourclip_plugin_packages Qt6::Core)
+set_target_properties(fourclip-plugin-pack PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+fourclip_set_compiler_options(fourclip-plugin-pack)

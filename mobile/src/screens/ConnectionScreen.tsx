@@ -3,19 +3,19 @@ import { useCameraPermissions } from 'expo-camera';
 import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { DEFAULT_HTTP_PORT } from '../api/protocol';
-import { getToken, type KnownAiro } from '../storage/airoStorage';
-import { isValidAiroHost } from '../pairing/parseAiroLink';
-import { useAiroStore } from '../store/useAiroStore';
+import { getToken, type KnownFourclip } from '../storage/fourclipStorage';
+import { isValidFourclipHost } from '../pairing/parseFourclipLink';
+import { useFourclipStore } from '../store/useFourclipStore';
 import { t } from '../i18n';
 import { colors } from '../theme/tokens';
 import { Card } from '../components/Card';
 import { InlineAlert, ScreenShell, SectionLabel } from '../components/ScreenShell';
 import { Icon } from '../components/Icon';
-import { ConnectedAiroCard } from './connection/ConnectedAiroCard';
+import { ConnectedFourclipCard } from './connection/ConnectedFourclipCard';
 import { CodeTab } from './connection/CodeTab';
 import { ManualTab } from './connection/ManualTab';
 import { MethodTabs } from './connection/MethodTabs';
-import { NetworkTab, type NetworkAiro } from './connection/NetworkTab';
+import { NetworkTab, type NetworkFourclip } from './connection/NetworkTab';
 import { QrTab } from './connection/QrTab';
 import type { Method } from './connection/types';
 import { styles } from './connection/styles';
@@ -28,22 +28,22 @@ function translatedError(code: string | null, message: string | null): string | 
 
 export function ConnectionScreen() {
   const router = useRouter();
-  const status = useAiroStore((store) => store.status);
-  const target = useAiroStore((store) => store.target);
-  const permissions = useAiroStore((store) => store.permissions);
-  const state = useAiroStore((store) => store.state);
-  const latency = useAiroStore((store) => store.latencyMs);
-  const knownAiros = useAiroStore((store) => store.knownAiros);
-  const discoveredAiros = useAiroStore((store) => store.discoveredAiros);
-  const errorCode = useAiroStore((store) => store.errorCode);
-  const errorMessage = useAiroStore((store) => store.errorMessage);
-  const connect = useAiroStore((store) => store.connect);
-  const connectByLink = useAiroStore((store) => store.connectByLink);
-  const reconnectKnown = useAiroStore((store) => store.reconnectKnown);
-  const forgetKnownAiro = useAiroStore((store) => store.forgetKnownAiro);
-  const renameKnownAiro = useAiroStore((store) => store.renameKnownAiro);
-  const disconnect = useAiroStore((store) => store.disconnect);
-  const clearError = useAiroStore((store) => store.clearError);
+  const status = useFourclipStore((store) => store.status);
+  const target = useFourclipStore((store) => store.target);
+  const permissions = useFourclipStore((store) => store.permissions);
+  const state = useFourclipStore((store) => store.state);
+  const latency = useFourclipStore((store) => store.latencyMs);
+  const knownFourclips = useFourclipStore((store) => store.knownFourclips);
+  const discoveredFourclips = useFourclipStore((store) => store.discoveredFourclips);
+  const errorCode = useFourclipStore((store) => store.errorCode);
+  const errorMessage = useFourclipStore((store) => store.errorMessage);
+  const connect = useFourclipStore((store) => store.connect);
+  const connectByLink = useFourclipStore((store) => store.connectByLink);
+  const reconnectKnown = useFourclipStore((store) => store.reconnectKnown);
+  const forgetKnownFourclip = useFourclipStore((store) => store.forgetKnownFourclip);
+  const renameKnownFourclip = useFourclipStore((store) => store.renameKnownFourclip);
+  const disconnect = useFourclipStore((store) => store.disconnect);
+  const clearError = useFourclipStore((store) => store.clearError);
   const [method, setMethod] = useState<Method>('network');
   const [host, setHost] = useState('');
   const [port, setPort] = useState('4600');
@@ -53,9 +53,9 @@ export function ConnectionScreen() {
   const [localError, setLocalError] = useState<string | null>(null);
   const scannedLink = useRef<string | null>(null);
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
-  const activeAiro = !!target && (status === 'connected' || status === 'reconnecting');
+  const activeFourclip = !!target && (status === 'connected' || status === 'reconnecting');
   const error = translatedError(errorCode, errorMessage) ?? localError;
-  const allAiros = useMemo(() => mergeAiros(discoveredAiros, knownAiros), [discoveredAiros, knownAiros]);
+  const allFourclips = useMemo(() => mergeFourclips(discoveredFourclips, knownFourclips), [discoveredFourclips, knownFourclips]);
 
   const updateMethod = (next: Method) => {
     if (next === 'qr') scannedLink.current = null;
@@ -90,21 +90,21 @@ export function ConnectionScreen() {
     setLocalError(permission.granted ? null : t.errors.camera_denied);
   };
 
-  const selectAiro = async (airo: NetworkAiro) => {
-    if (airo.compatible === false) return;
-    if (airo.discovered) {
+  const selectFourclip = async (fourclip: NetworkFourclip) => {
+    if (fourclip.compatible === false) return;
+    if (fourclip.discovered) {
       let savedToken: string | null;
-      try { savedToken = await getToken(airo.host, airo.port) } catch { savedToken = null }
+      try { savedToken = await getToken(fourclip.host, fourclip.port) } catch { savedToken = null }
       if (!savedToken) {
-        setHost(airo.host);
-        setPort(String(airo.port));
-        setHttpPort(airo.httpPort === null ? '' : String(airo.httpPort));
+        setHost(fourclip.host);
+        setPort(String(fourclip.port));
+        setHttpPort(fourclip.httpPort === null ? '' : String(fourclip.httpPort));
         setMethod('code');
         setLocalError(null);
         return;
       }
     }
-    await reconnectKnown(airo);
+    await reconnectKnown(fourclip);
   };
 
   const onCodeScanned = ({ data }: { data: string }) => {
@@ -117,13 +117,13 @@ export function ConnectionScreen() {
   return (
     <ScreenShell title={t.connection.title} contentContainerStyle={styles.screenContent}>
       {error ? <InlineAlert message={error} /> : null}
-      {activeAiro && target ? <ConnectedAiroCard status={status} target={target} state={state} latency={latency} permissions={permissions} onDisconnect={disconnect} onGoInputs={() => router.navigate('/(tabs)')} /> : null}
-      {!activeAiro && status === 'disconnected' ? <DisconnectedCard /> : null}
+      {activeFourclip && target ? <ConnectedFourclipCard status={status} target={target} state={state} latency={latency} permissions={permissions} onDisconnect={disconnect} onGoInputs={() => router.navigate('/(tabs)')} /> : null}
+      {!activeFourclip && status === 'disconnected' ? <DisconnectedCard /> : null}
       {status === 'connecting' || status === 'pairing' ? <ConnectingCard pairing={status === 'pairing'} /> : null}
       <View style={styles.connectSection}>
-        <SectionLabel>{activeAiro ? t.connection.chooseAnother : t.connection.chooseMethod}</SectionLabel>
+        <SectionLabel>{activeFourclip ? t.connection.chooseAnother : t.connection.chooseMethod}</SectionLabel>
         <MethodTabs value={method} onChange={updateMethod} />
-        {method === 'network' ? <NetworkTab airos={allAiros} onSelect={(airo) => void selectAiro(airo)} onForget={(airo) => void forgetKnownAiro(airo)} onRename={(airo, name) => void renameKnownAiro(airo, name)} /> : null}
+        {method === 'network' ? <NetworkTab fourclips={allFourclips} onSelect={(fourclip) => void selectFourclip(fourclip)} onForget={(fourclip) => void forgetKnownFourclip(fourclip)} onRename={(fourclip, name) => void renameKnownFourclip(fourclip, name)} /> : null}
         {method === 'qr' ? <QrTab permission={cameraPermission} requestPermission={() => void requestCamera()} onScanned={onCodeScanned} /> : null}
         {method === 'code' ? <CodeTab host={host} port={port} code={code} setHost={setHost} setPort={setPort} setCode={setCode} onConnect={() => void connectWithCode()} /> : null}
         {method === 'manual' ? <ManualTab host={host} port={port} httpPort={httpPort} token={token} setHost={setHost} setPort={setPort} setHttpPort={setHttpPort} setToken={setToken} onConnect={() => void connectManual()} /> : null}
@@ -132,21 +132,21 @@ export function ConnectionScreen() {
   );
 }
 
-function mergeAiros(discovered: { name: string; host: string; port: number; httpPort: number | null; compatible: boolean }[], known: KnownAiro[]): NetworkAiro[] {
-  const entries = new Map<string, NetworkAiro>();
-  for (const airo of discovered) entries.set(`${airo.host}:${airo.port}`, { ...airo, lastUsed: 0, discovered: true, known: false });
-  for (const airo of known) {
-    const key = `${airo.host}:${airo.port}`;
-    const discoveredAiro = entries.get(key);
+function mergeFourclips(discovered: { name: string; host: string; port: number; httpPort: number | null; compatible: boolean }[], known: KnownFourclip[]): NetworkFourclip[] {
+  const entries = new Map<string, NetworkFourclip>();
+  for (const fourclip of discovered) entries.set(`${fourclip.host}:${fourclip.port}`, { ...fourclip, lastUsed: 0, discovered: true, known: false });
+  for (const fourclip of known) {
+    const key = `${fourclip.host}:${fourclip.port}`;
+    const discoveredFourclip = entries.get(key);
     entries.set(key, {
-      ...airo,
-      ...(discoveredAiro ? {
-        host: discoveredAiro.host,
-        port: discoveredAiro.port,
-        httpPort: discoveredAiro.httpPort,
-        compatible: discoveredAiro.compatible,
+      ...fourclip,
+      ...(discoveredFourclip ? {
+        host: discoveredFourclip.host,
+        port: discoveredFourclip.port,
+        httpPort: discoveredFourclip.httpPort,
+        compatible: discoveredFourclip.compatible,
       } : {}),
-      discovered: Boolean(discoveredAiro),
+      discovered: Boolean(discoveredFourclip),
       known: true,
     });
   }
@@ -156,7 +156,7 @@ function mergeAiros(discovered: { name: string; host: string; port: number; http
 function validAddress(host: string, port: string, setError: (message: string | null) => void): { host: string; port: number } | null {
   const normalizedHost = host.trim();
   const normalizedPort = Number(port.trim());
-  if (!normalizedHost || !isValidAiroHost(normalizedHost)) {
+  if (!normalizedHost || !isValidFourclipHost(normalizedHost)) {
     setError(t.errors.invalid_host);
     return null;
   }
@@ -183,7 +183,7 @@ function DisconnectedCard() {
     <Card style={styles.disconnectedCard}>
       <View style={styles.disconnectedIcon}><Icon name="connection" size={22} color={colors.textSecondary} /></View>
       <View style={styles.disconnectedCopy}>
-        <Text style={styles.airoName}>{t.connection.none}</Text>
+        <Text style={styles.fourclipName}>{t.connection.none}</Text>
         <Text style={styles.helpText}>{t.connection.disconnectedHint}</Text>
       </View>
     </Card>

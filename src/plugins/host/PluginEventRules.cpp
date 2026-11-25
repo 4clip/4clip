@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo::PluginEventRules {
+namespace fourclip::PluginEventRules {
 
 namespace {
 
@@ -76,4 +76,4 @@ std::optional<QJsonObject> toJson(const QVariantMap &data)
     return QJsonObject::fromVariantMap(data);
 }
 
-} // namespace airo::PluginEventRules
+} // namespace fourclip::PluginEventRules

@@ -16,7 +16,7 @@
 #include <functional>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class AccountLogin;
 class LicenseServer;
@@ -39,7 +39,7 @@ struct LicenseEnvironment
 };
 
 // Assinatura deste computador (App.license). Regras:
-// - o bloqueio só vale na abertura: depois que o switcher abriu, nada fecha até o Airo fechar,
+// - o bloqueio só vale na abertura: depois que o switcher abriu, nada fecha até o 4clip fechar,
 //   nem com a assinatura vencendo no meio do culto;
 // - sem internet, a licença guardada vale até `exp` (30 dias numa assinatura em dia);
 // - com internet, renova a licença na abertura e a cada 6 horas;
@@ -69,7 +69,7 @@ class LicenseController : public QObject
     Q_PROPERTY(Problem problem READ problem NOTIFY changed)
     Q_PROPERTY(bool clockBehind READ clockBehind NOTIFY changed)
     Q_PROPERTY(QString computerName READ computerName CONSTANT)
-    Q_PROPERTY(airo::AccountLogin *login READ login CONSTANT)
+    Q_PROPERTY(fourclip::AccountLogin *login READ login CONSTANT)
 
 public:
     enum class LockReason { None, SignIn, Activate, Expired, TrialUsed, OtherComputer, NeedsInternet };
@@ -152,4 +152,4 @@ private:
     Problem m_problem = Problem::None;
 };
 
-} // namespace airo
+} // namespace fourclip

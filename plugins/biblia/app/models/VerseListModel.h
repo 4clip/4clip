@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // Versículos do capítulo escolhido no seletor (BiblePicker): número, texto, se está na faixa
 // escolhida e se é o atual (o da prévia). Trocar de capítulo refaz a lista; mudar a faixa ou o
@@ -54,4 +54,4 @@ private:
     int m_current = 0;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

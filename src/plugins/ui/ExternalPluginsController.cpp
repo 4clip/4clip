@@ -17,7 +17,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 using namespace plugin::packages;
 
@@ -54,7 +54,7 @@ ExternalPluginsController::ExternalPluginsController(Dependencies dependencies, 
 
 QString ExternalPluginsController::defaultRoot()
 {
-    const QString custom = qEnvironmentVariable("AIRO_PLUGIN_PACKAGES_DIR");
+    const QString custom = qEnvironmentVariable("FOURCLIP_PLUGIN_PACKAGES_DIR");
     return custom.isEmpty()
         ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/plugin-packages")
         : custom;
@@ -65,7 +65,7 @@ void ExternalPluginsController::loadInstalled()
     m_installed = m_installation.installed();
     for (const InstalledPlugin &plugin : std::as_const(m_installed)) {
         if (m_registry->contains(plugin.id) && !m_set->contains(plugin.id)) {
-            qCWarning(lcPlugins) << "Plugin instalado com o id de um plugin do Airo, ignorado:" << plugin.id;
+            qCWarning(lcPlugins) << "Plugin instalado com o id de um plugin do 4clip, ignorado:" << plugin.id;
             continue;
         }
         m_set->add(plugin, problemFor(plugin));
@@ -152,7 +152,7 @@ bool ExternalPluginsController::uninstall(const QString &pluginId)
         return false;
     if (isOnAir(pluginId))
         return fail(tr("Tire do ar os inputs de %1 antes de desinstalar.").arg(plugin->manifest.name));
-    if (m_set->contains(pluginId)) { // senão o id é de um plugin do Airo: ele fica como está
+    if (m_set->contains(pluginId)) { // senão o id é de um plugin do 4clip: ele fica como está
         m_registry->deactivate(pluginId); // instalado de novo, começa desligado
         m_set->endProcesses(pluginId);    // no Windows, o executável aberto não pode ser apagado
         m_set->remove(pluginId);
@@ -202,7 +202,7 @@ PackagePreview::Context ExternalPluginsController::contextFor(const QString &plu
     return {installedVersion(pluginId), policy, isShadowed(pluginId)};
 }
 
-// O registro tem um plugin com esse id que não veio de um pacote: é um plugin do Airo.
+// O registro tem um plugin com esse id que não veio de um pacote: é um plugin do 4clip.
 bool ExternalPluginsController::isShadowed(const QString &pluginId) const
 {
     return m_registry->contains(pluginId) && !m_set->contains(pluginId);
@@ -216,7 +216,7 @@ UnsignedPolicy ExternalPluginsController::filePolicy() const
 QString ExternalPluginsController::problemFor(const InstalledPlugin &installed) const
 {
     if (isShadowed(installed.id))
-        return tr("O Airo já tem um plugin com o id %1.").arg(installed.id);
+        return tr("O 4clip já tem um plugin com o id %1.").arg(installed.id);
     if (!installed.problem.isEmpty())
         return installed.problem;
     if (!installed.isSigned && !allowUnsigned())
@@ -311,4 +311,4 @@ QVariantMap ExternalPluginsController::describe(const InstalledPlugin &installed
             {QStringLiteral("pendingVersion"), m_pendingVersions.value(installed.id)}};
 }
 
-} // namespace airo
+} // namespace fourclip

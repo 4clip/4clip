@@ -6,7 +6,7 @@
 #include "OutputSourceChoices.h"
 #include "SwitcherController.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -192,4 +192,4 @@ void MultiviewController::applyMeter(MultiviewCell &cell, const Input *input) co
     cell.muted = cell.source.kind != OutputSource::Kind::Program && input && input->muted;
 }
 
-} // namespace airo
+} // namespace fourclip

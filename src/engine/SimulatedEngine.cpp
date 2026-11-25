@@ -11,7 +11,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -249,7 +249,7 @@ void SimulatedEngine::setNdiDiscovery(bool on)
             if (!m_ndiDiscovery)
                 return;
             const NdiSourceList sources{
-                {QStringLiteral("SALA-2 (Airo 1)"), QStringLiteral("192.168.0.21:5961")},
+                {QStringLiteral("SALA-2 (4clip 1)"), QStringLiteral("192.168.0.21:5961")},
                 {QStringLiteral("NOTEBOOK-MIDIA (Letras)"), QStringLiteral("192.168.0.34:5962")},
             };
             emit ndiSourcesChanged(sources);
@@ -363,4 +363,4 @@ void SimulatedEngine::browserFocus(const DisplayTarget &page, bool focused)
     qCDebug(lcEngine) << "Página" << page.input << (focused ? "com foco" : "sem foco");
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -6,7 +6,7 @@
 
 #include <QString>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // Textos do plugin no idioma atual (contexto de tradução "Placar"), montados só no app: o domínio
 // não traduz nada. Período em PeriodTexts.
@@ -38,4 +38,4 @@ QString timeOfDay(qint64 wallMs);
 
 } // namespace PlacarTexts
 
-} // namespace airo::placar
+} // namespace fourclip::placar

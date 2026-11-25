@@ -8,7 +8,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 TransitionsController::TransitionsController(QObject *parent)
     : TransitionsController([](const QString &file) { return QFileInfo::exists(file); }, parent)
@@ -200,4 +200,4 @@ QVariantMap TransitionsController::specForQml(const TransitionSpec &spec) const
     };
 }
 
-} // namespace airo
+} // namespace fourclip

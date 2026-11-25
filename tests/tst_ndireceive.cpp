@@ -8,13 +8,13 @@
 
 #include <memory>
 
-using namespace airo;
-using airo::test::FakeNdiControl;
-using airo::test::FakeNdiReceive;
+using namespace fourclip;
+using fourclip::test::FakeNdiControl;
+using fourclip::test::FakeNdiReceive;
 
 namespace {
 
-const QString FakeNdi = QStringLiteral(AIRO_FAKE_NDI);
+const QString FakeNdi = QStringLiteral(FOURCLIP_FAKE_NDI);
 const QString Camera = QStringLiteral("PULPITO-CAM (Câmera 1)");
 const QString Lyrics = QStringLiteral("NOTEBOOK-MIDIA (Letras)");
 const QString CameraAddress = QStringLiteral("192.168.0.21:5961");

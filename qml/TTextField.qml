@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 
-// Campo de texto do Airo (fundo escuro, borda clara no foco).
+// Campo de texto do 4clip (fundo escuro, borda clara no foco).
 TextField {
     id: control
 

@@ -1,6 +1,6 @@
 #include "UploadGate.h"
 
-namespace airo {
+namespace fourclip {
 
 UploadGate::UploadGate(QObject *parent)
     : QObject(parent)
@@ -46,4 +46,4 @@ void UploadGate::setPaused(bool paused)
     change([&] { m_paused = paused; });
 }
 
-} // namespace airo
+} // namespace fourclip

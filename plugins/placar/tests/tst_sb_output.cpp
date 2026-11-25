@@ -6,9 +6,9 @@
 #include <QImage>
 #include <QTest>
 
-using namespace airo;
-using namespace airo::placar;
-using namespace airo::placar::test;
+using namespace fourclip;
+using namespace fourclip::placar;
+using namespace fourclip::placar::test;
 
 // Saída de cada input Placar: sem obs-browser, um PNG novo a cada mudança e, com o relógio
 // correndo, a cada segundo mostrado (o tique é chamado à mão); com obs-browser, a página pedida

@@ -1,5 +1,5 @@
 #include "LibraryLogging.h"
 
-namespace airo::meuhinario {
-Q_LOGGING_CATEGORY(lcMeuHinario, "airo.plugin.meuhinario")
-} // namespace airo::meuhinario
+namespace fourclip::meuhinario {
+Q_LOGGING_CATEGORY(lcMeuHinario, "fourclip.plugin.meuhinario")
+} // namespace fourclip::meuhinario

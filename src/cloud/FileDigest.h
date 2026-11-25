@@ -9,7 +9,7 @@
 
 template <typename T> class QFutureWatcher;
 
-namespace airo {
+namespace fourclip {
 
 // MD5 do arquivo inteiro, lido em pedaços numa thread do QThreadPool (a interface e o vídeo
 // não esperam o disco). O Drive confere o arquivo pronto pelo md5Checksum.
@@ -42,4 +42,4 @@ private:
     QPointer<QFutureWatcher<Result>> m_watcher;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -5,12 +5,12 @@
 #include <QByteArray>
 #include <QString>
 
-namespace airo::UpdateFeedSignature {
+namespace fourclip::UpdateFeedSignature {
 
-// O airo-update.json.sig: { "algorithm": "ed25519", "keyId": "<id>", "signature": "<base64>" }
+// O 4clip-update.json.sig: { "algorithm": "ed25519", "keyId": "<id>", "signature": "<base64>" }
 // (o mesmo formato do SIGNATURE dos plugins), assinatura Ed25519 sobre os bytes exatos do
-// airo-update.json. A chave privada só existe no secret AIRO_UPDATE_SIGNING_KEY do GitHub; o
-// Airo leva as públicas (UpdateKeys.cpp).
+// 4clip-update.json. A chave privada só existe no secret AIRO_UPDATE_SIGNING_KEY do GitHub; o
+// 4clip leva as públicas (UpdateKeys.cpp).
 enum class Result { Valid, Malformed, UnknownKey, BadSignature };
 
 Result verify(const QByteArray &feed, const QByteArray &signatureJson,
@@ -23,4 +23,4 @@ QString keyIdFor(const QByteArray &publicKey);
 // Chaves embutidas (base64 dos 32 bytes crus) com os ids calculados. Inválida é ignorada.
 plugin::packages::TrustedKeys trustedKeysFrom(const QList<QByteArray> &publicKeysBase64);
 
-} // namespace airo::UpdateFeedSignature
+} // namespace fourclip::UpdateFeedSignature

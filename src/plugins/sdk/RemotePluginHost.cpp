@@ -8,7 +8,7 @@
 
 #include <QDir>
 
-namespace airo::plugin::sdk {
+namespace fourclip::plugin::sdk {
 
 namespace {
 
@@ -49,11 +49,11 @@ void RemotePluginHost::registerWindow(const QUrl &qml)
     m_bridge->registerWindow(qml.toString());
 }
 
-// O controlador fica neste processo; o Airo recebe a réplica pelo canal dos controladores.
+// O controlador fica neste processo; o 4clip recebe a réplica pelo canal dos controladores.
 void RemotePluginHost::registerController(QObject *controller)
 {
     if (!m_controllers || !m_controllers->publish(controller)) {
-        qCWarning(lcPluginSdk) << "registerController: o controlador não chegou ao Airo.";
+        qCWarning(lcPluginSdk) << "registerController: o controlador não chegou ao 4clip.";
         return;
     }
     m_bridge->registerController(QLatin1String(bridge::ControllerSourceName));
@@ -122,4 +122,4 @@ bool RemotePluginHost::publishEvent(const QString &name, const QVariantMap &data
     return answer(m_bridge->publishEvent(name, data), false);
 }
 
-} // namespace airo::plugin::sdk
+} // namespace fourclip::plugin::sdk

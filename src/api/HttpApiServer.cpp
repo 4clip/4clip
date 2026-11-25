@@ -14,7 +14,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -249,4 +249,4 @@ QHttpServerResponse HttpApiServer::methodNotAllowed()
     return response;
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include "SecretStore.h"
 
-namespace airo {
+namespace fourclip {
 
 // Chaves no Keychain do macOS, como "senha genérica" do serviço `service`.
 class KeychainSecretStore final : public SecretStore
@@ -19,4 +19,4 @@ private:
     QString m_service;
 };
 
-} // namespace airo
+} // namespace fourclip

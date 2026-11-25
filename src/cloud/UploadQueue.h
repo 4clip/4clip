@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // A fila de envio em memória, gravada a cada mudança. Ordem de chegada. Sinais por linha para
 // o modelo da tela (etapa 3) notificar só o que mudou.
@@ -52,4 +52,4 @@ private:
     QList<UploadJob> m_jobs;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <QHash>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -65,4 +65,4 @@ DisplayStyle DisplayStyle::fromMap(const QVariantMap &map)
     return style;
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

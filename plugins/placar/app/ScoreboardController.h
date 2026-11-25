@@ -8,7 +8,7 @@
 #include <QVariantList>
 #include <QVariantMap>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 class MatchHub;
 class OnAirWatch;
@@ -157,4 +157,4 @@ private:
     bool m_windowOpen = false;
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

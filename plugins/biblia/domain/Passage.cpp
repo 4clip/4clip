@@ -1,6 +1,6 @@
 #include "Passage.h"
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -39,4 +39,4 @@ Passage Passage::fromMap(const QVariantMap &map)
     return passage;
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

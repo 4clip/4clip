@@ -5,7 +5,7 @@
 
 #include <QCoreApplication>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -66,4 +66,4 @@ void ReadingOutput::requestLoad(const QString &versionId)
     m_versions->load(versionId); // não faz nada se já está carregando
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

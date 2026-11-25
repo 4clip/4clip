@@ -11,7 +11,7 @@
 #include <memory>
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 class ObsAudioIsoFile;
 
@@ -59,4 +59,4 @@ private:
     std::vector<std::unique_ptr<ObsAudioIsoFile>> m_files;
 };
 
-} // namespace airo
+} // namespace fourclip

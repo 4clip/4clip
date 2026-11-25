@@ -15,8 +15,8 @@
 
 #include <optional>
 
-using namespace airo;
-using airo::test::FakeClaudeServer;
+using namespace fourclip;
+using fourclip::test::FakeClaudeServer;
 
 // O cliente da API da Claude: o formato do pedido (histórico só por acréscimo, fallback,
 // cache, thinking preservado), a leitura da resposta, os erros e a chave no cofre.
@@ -224,7 +224,7 @@ private slots:
     void settingsRememberEnabledAndNeverShowTheWholeKey()
     {
         QTemporaryDir dir;
-        QSettings settings(dir.filePath(QStringLiteral("airo.ini")), QSettings::IniFormat);
+        QSettings settings(dir.filePath(QStringLiteral("fourclip.ini")), QSettings::IniFormat);
         MemorySecretStore secrets;
         {
             AssistantSettingsController assistant(&settings, &secrets);

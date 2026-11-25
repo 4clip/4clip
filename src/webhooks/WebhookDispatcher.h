@@ -9,7 +9,7 @@
 #include <functional>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class WebhookScheduler;
 class WebhookSender;
@@ -32,7 +32,7 @@ public:
         WebhookScheduler *scheduler = nullptr;
         std::function<std::optional<Webhook>(const QString &webhookId)> find;
         std::function<QString(const QString &webhookId)> secret;
-        QString airoVersion;
+        QString fourclipVersion;
     };
 
     explicit WebhookDispatcher(Parts parts, QObject *parent = nullptr);
@@ -46,9 +46,9 @@ public:
 
 signals:
     // Toda mudança de uma entrega (fila, envio, tentativa, resultado).
-    void updated(const airo::WebhookDelivery &delivery);
+    void updated(const fourclip::WebhookDelivery &delivery);
     // Terminou de vez: entregue ou todas as tentativas falharam (descartadas não contam).
-    void finished(const airo::WebhookDelivery &delivery);
+    void finished(const fourclip::WebhookDelivery &delivery);
 
 private:
     struct Lane
@@ -71,4 +71,4 @@ private:
     QHash<QString, Lane> m_lanes;
 };
 
-} // namespace airo
+} // namespace fourclip

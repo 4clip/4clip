@@ -3,7 +3,7 @@
 #include <array>
 #include <cstddef>
 
-namespace airo {
+namespace fourclip {
 
 // Medidor de loudness estéreo pela EBU R128 / ITU-R BS.1770-4: pré-filtro K, média
 // quadrática em blocos de 100 ms e loudness momentânea (400 ms) e curta (3 s), em LUFS.
@@ -55,4 +55,4 @@ private:
     std::size_t m_completedBlocks = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -8,7 +8,7 @@
 #include <QPair>
 #include <QStringList>
 
-namespace airo::test {
+namespace fourclip::test {
 
 // Motor de teste: não anima nada sozinho. Guarda os comandos recebidos e deixa o
 // teste decidir quando a transição avança ou termina.
@@ -363,4 +363,4 @@ public:
     bool acceptOutputs = true;
 };
 
-} // namespace airo::test
+} // namespace fourclip::test

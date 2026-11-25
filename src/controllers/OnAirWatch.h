@@ -3,14 +3,14 @@
 #include <QObject>
 #include <QPointer>
 
-namespace airo {
+namespace fourclip {
 
 class ExternalOutputController;
 class MultiCorderController;
 class OutputController;
 
-// Diz se algo do Airo chega ao público agora: gravação, transmissão, telão, uma saída externa
-// ligada ou o MultiCorder. É o que faz o Airo perguntar antes de fechar (o arquivo ou a
+// Diz se algo do 4clip chega ao público agora: gravação, transmissão, telão, uma saída externa
+// ligada ou o MultiCorder. É o que faz o 4clip perguntar antes de fechar (o arquivo ou a
 // transmissão seriam cortados) e o que trava o formato de vídeo. O replay não conta: o trecho
 // guardado na memória não é um arquivo em andamento, e o motor troca o formato parando e
 // religando o replay (perde só os segundos guardados).
@@ -46,4 +46,4 @@ private:
     bool m_onAir = false;
 };
 
-} // namespace airo
+} // namespace fourclip

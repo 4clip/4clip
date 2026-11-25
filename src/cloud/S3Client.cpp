@@ -12,11 +12,11 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
-constexpr const char *CancelledProperty = "airoCancelled";
+constexpr const char *CancelledProperty = "fourclipCancelled";
 const QByteArray HeadMethod = QByteArrayLiteral("HEAD");
 
 QNetworkRequest networkRequest(const QUrl &url, const HttpHeaders &headers, const QByteArray &body)
@@ -169,4 +169,4 @@ HttpHeaders S3Client::signedHeaders(const S3Call &call, const QUrl &url) const
     return signer.sign({call.method, url, call.headers, payloadHash}, m_clock->now().addMSecs(m_skewMs));
 }
 
-} // namespace airo
+} // namespace fourclip

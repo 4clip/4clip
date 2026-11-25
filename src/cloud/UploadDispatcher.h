@@ -8,7 +8,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 class CloudClock;
 class CloudDestination;
@@ -75,4 +75,4 @@ private:
     QDateTime m_wakeUpAt;
 };
 
-} // namespace airo
+} // namespace fourclip

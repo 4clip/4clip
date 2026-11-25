@@ -4,7 +4,7 @@
 
 #include <obs.h>
 
-namespace airo {
+namespace fourclip {
 namespace PlatformDevices {
 
 namespace {
@@ -79,4 +79,4 @@ QList<DeviceInfo> forKind(InputKind::Value kind)
 }
 
 } // namespace PlatformDevices
-} // namespace airo
+} // namespace fourclip

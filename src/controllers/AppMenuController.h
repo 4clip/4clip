@@ -7,18 +7,18 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
-// O que o "Sobre o Airo" mostra e que não muda durante a sessão.
+// O que o "Sobre o 4clip" mostra e que não muda durante a sessão.
 struct AboutFacts
 {
-    QString version;  // AIRO_VERSION ("0.1.2")
-    QString build;    // commit do build (AIRO_BUILD_ID); vazio fora do git
+    QString version;  // FOURCLIP_VERSION ("0.1.2")
+    QString build;    // commit do build (FOURCLIP_BUILD_ID); vazio fora do git
     QUrl noticesUrl;  // THIRD-PARTY-NOTICES.txt do pacote; vazio sem o arquivo
 };
 
 // Menu do sistema (barra do macOS, barra da janela no Windows e no Linux) e a janela "Sobre o
-// Airo". QML `AppMenu`. Os itens do menu chamam os Q_INVOKABLE; quem abre a janela ou o diálogo
+// 4clip". QML `AppMenu`. Os itens do menu chamam os Q_INVOKABLE; quem abre a janela ou o diálogo
 // é o QML, pelos sinais. Regra: Ajustes e Atalhos não abrem por cima de outro diálogo (o
 // QML liga `dialogOpen` ao ModalState); Sobre e Sair valem sempre.
 class AppMenuController : public QObject
@@ -30,7 +30,7 @@ class AppMenuController : public QObject
     Q_PROPERTY(QString version READ version CONSTANT)
     Q_PROPERTY(QString build READ build CONSTANT)
     Q_PROPERTY(QUrl websiteUrl READ websiteUrl CONSTANT)
-    // "airo-app.github.io", para mostrar.
+    // "4clip.io", para mostrar.
     Q_PROPERTY(QString websiteLabel READ websiteLabel CONSTANT)
     Q_PROPERTY(bool noticesAvailable READ noticesAvailable CONSTANT)
     Q_PROPERTY(bool dialogOpen READ dialogOpen WRITE setDialogOpen NOTIFY dialogOpenChanged)
@@ -78,4 +78,4 @@ private:
     bool m_dialogOpen = false;
 };
 
-} // namespace airo
+} // namespace fourclip

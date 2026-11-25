@@ -3,7 +3,7 @@
 
 #include <QTest>
 
-using namespace airo::placar;
+using namespace fourclip::placar;
 
 namespace {
 

@@ -10,7 +10,7 @@
 class QFile;
 class QNetworkReply;
 
-namespace airo {
+namespace fourclip {
 
 // Um pedido do QtUpdateNetwork. Sem arquivo, guarda o corpo na memória; com arquivo, grava e
 // calcula o SHA-256 enquanto chega. Passou de maxBytes, para e falha.
@@ -45,4 +45,4 @@ private:
     bool m_done = false;
 };
 
-} // namespace airo
+} // namespace fourclip

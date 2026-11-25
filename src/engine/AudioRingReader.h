@@ -2,7 +2,7 @@
 
 #include <QtGlobal>
 
-namespace airo {
+namespace fourclip {
 
 class AudioRing;
 
@@ -45,4 +45,4 @@ private:
     quint64 m_adjustments = 0;
 };
 
-} // namespace airo
+} // namespace fourclip

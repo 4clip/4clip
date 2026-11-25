@@ -8,7 +8,7 @@
 #include <QList>
 #include <QObject>
 
-namespace airo {
+namespace fourclip {
 
 class ApiState;
 class InputModel;
@@ -55,4 +55,4 @@ private:
     QHash<InputId, QJsonObject> m_known;
 };
 
-} // namespace airo
+} // namespace fourclip

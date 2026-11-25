@@ -6,14 +6,14 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class BibleStore;
 class LoadedVersions;
 class ReadingHub;
 
 // As ações da Bíblia que pedem parâmetros (Actions::Open, QueueAdd, QueueRemove, QueueMove,
-// Verse), vindas da API do Airo por AiroPlugin::runActionWith. Só traduzem os parâmetros (texto)
+// Verse), vindas da API do 4clip por FourclipPlugin::runActionWith. Só traduzem os parâmetros (texto)
 // para o que o ReadingHub já faz.
 //
 // `reference` passa pelo ReferenceParser ("Sl 23.1-3", "Jo 3:16", "Salmos 23") e a faixa é
@@ -44,4 +44,4 @@ private:
     const BibleStore *m_store = nullptr;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

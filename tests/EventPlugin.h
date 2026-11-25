@@ -1,11 +1,11 @@
 #pragma once
 
-#include "AiroPlugin.h"
+#include "FourclipPlugin.h"
 
-namespace airo::test {
+namespace fourclip::test {
 
 // Plugin de teste que só declara eventos (Manifest::events) e guarda o host para publicar.
-class EventPlugin final : public plugin::AiroPlugin
+class EventPlugin final : public plugin::FourclipPlugin
 {
 public:
     EventPlugin(QString id, QList<plugin::Event> events)
@@ -47,4 +47,4 @@ private:
     plugin::PluginHost *m_host = nullptr;
 };
 
-} // namespace airo::test
+} // namespace fourclip::test

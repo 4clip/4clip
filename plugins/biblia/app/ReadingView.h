@@ -10,7 +10,7 @@
 
 #include <QList>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // O que o panel.html (ou o quadro PNG) recebe para mostrar uma tela.
 struct ReadingFrame
@@ -41,4 +41,4 @@ private:
     PassageText m_text;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

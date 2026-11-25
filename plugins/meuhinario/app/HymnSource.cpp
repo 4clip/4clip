@@ -1,6 +1,6 @@
 #include "HymnSource.h"
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 HymnSource::HymnSource(MeuHinarioClient *client, LibraryStore *store, QObject *parent)
     : QObject(parent)
@@ -25,4 +25,4 @@ void HymnSource::fetch(int hymnId, const QObject *context, std::function<void(st
     });
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

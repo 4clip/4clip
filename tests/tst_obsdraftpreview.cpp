@@ -12,9 +12,9 @@
 #include <functional>
 #include <memory>
 
-using namespace airo;
+using namespace fourclip;
 
-// Prévia do "Adicionar input" com a libobs de verdade (só no build com AIRO_WITH_LIBOBS; .app com
+// Prévia do "Adicionar input" com a libobs de verdade (só no build com FOURCLIP_WITH_LIBOBS; .app com
 // a libobs dentro, como o tst_obscaptures): o rascunho aparece na miniatura da prévia, feito pela
 // mesma fábrica de fontes, sem mexer no program; ao limpar, a prévia fica preta. Sem a libobs
 // iniciando nesta máquina, o teste é pulado.
@@ -49,7 +49,7 @@ private:
     }
 
     // Vídeo azul de 2 s com uma faixa de som (tests/fixtures).
-    static QString blueVideo() { return QStringLiteral(AIRO_TEST_FIXTURES "/azul-com-som.mp4"); }
+    static QString blueVideo() { return QStringLiteral(FOURCLIP_TEST_FIXTURES "/azul-com-som.mp4"); }
 
     static Input videoInput(const QString &file)
     {

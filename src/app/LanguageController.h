@@ -13,10 +13,10 @@ class QQmlEngine;
 class QSettings;
 class QTranslator;
 
-namespace airo {
+namespace fourclip {
 
 // Idioma da interface. O texto-fonte é português do Brasil; os demais idiomas são os
-// arquivos airo_<código>.qm embutidos no app (qt_add_translations) que tenham tradução.
+// arquivos fourclip_<código>.qm embutidos no app (qt_add_translations) que tenham tradução.
 //
 // Trocar o idioma vale na hora: instala o tradutor, avisa o QML (retranslate) e emite
 // changed() para quem expõe texto traduzido pelo C++. A escolha fica guardada.
@@ -36,7 +36,7 @@ class LanguageController : public QObject
 public:
     static constexpr const char *SourceLanguage = "pt_BR";
 
-    // translationsDir: onde procurar airo_*.qm. settings: onde guardar a escolha
+    // translationsDir: onde procurar fourclip_*.qm. settings: onde guardar a escolha
     // (nullptr = QSettings padrão do app). Os dois existem para os testes.
     explicit LanguageController(QString translationsDir = QStringLiteral(":/i18n"), QSettings *settings = nullptr,
                                 QObject *parent = nullptr);
@@ -77,4 +77,4 @@ private:
     QPointer<QQmlEngine> m_engine;
 };
 
-} // namespace airo
+} // namespace fourclip

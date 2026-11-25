@@ -4,7 +4,7 @@
 
 #include <QFileInfo>
 
-namespace airo {
+namespace fourclip {
 namespace MissingMedia {
 
 QList<MissingFile> find(const QList<Input> &inputs)
@@ -43,4 +43,4 @@ QStringList missingIn(const TransitionButtons &buttons)
 }
 
 } // namespace MissingMedia
-} // namespace airo
+} // namespace fourclip

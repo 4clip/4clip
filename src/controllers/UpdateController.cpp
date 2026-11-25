@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -165,7 +165,7 @@ void UpdateController::applyOnQuit()
         return;
     const auto after = m_relaunch ? UpdateInstaller::AfterInstall::Relaunch : UpdateInstaller::AfterInstall::StayClosed;
     if (!m_installer->start(m_packagePath, after))
-        qCWarning(lcUpdates) << "O auxiliar de instalação não começou; o Airo segue na versão" << currentVersion();
+        qCWarning(lcUpdates) << "O auxiliar de instalação não começou; o 4clip segue na versão" << currentVersion();
 }
 
 void UpdateController::check(Origin origin)
@@ -256,4 +256,4 @@ QDateTime UpdateController::now() const
     return m_now ? m_now() : QDateTime::currentDateTime();
 }
 
-} // namespace airo
+} // namespace fourclip

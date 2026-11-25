@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useAiroStore } from '../store/useAiroStore';
+import { useFourclipStore } from '../store/useFourclipStore';
 import { t } from '../i18n';
 import { colors, radius, spacing, typography } from '../theme/tokens';
 import { Fader } from '../components/Fader';
@@ -10,11 +10,11 @@ import { Icon } from '../components/Icon';
 import { TButton } from '../components/TButton';
 
 export function AudioScreen() {
-  const channels = useAiroStore((store) => store.state.audio.channels);
-  const buses = useAiroStore((store) => store.state.audio.buses);
-  const status = useAiroStore((store) => store.status);
-  const hasPermission = useAiroStore((store) => store.hasPermission);
-  const call = useAiroStore((store) => store.call);
+  const channels = useFourclipStore((store) => store.state.audio.channels);
+  const buses = useFourclipStore((store) => store.state.audio.buses);
+  const status = useFourclipStore((store) => store.status);
+  const hasPermission = useFourclipStore((store) => store.hasPermission);
+  const call = useFourclipStore((store) => store.call);
   const [locked, setLocked] = useState(false);
   const canControl = status === 'connected' && hasPermission('audio');
 

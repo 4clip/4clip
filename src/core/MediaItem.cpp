@@ -4,7 +4,7 @@
 #include <QSet>
 #include <QVariantMap>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -60,4 +60,4 @@ QVariantList MediaItem::toSettings(const QList<MediaItem> &items)
     return result;
 }
 
-} // namespace airo
+} // namespace fourclip

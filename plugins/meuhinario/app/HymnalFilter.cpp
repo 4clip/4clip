@@ -1,6 +1,6 @@
 #include "HymnalFilter.h"
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 HymnalFilter::HymnalFilter(const QString &asked, const QList<Hymnal> &hymnals)
     : m_asked(asked.trimmed())
@@ -23,4 +23,4 @@ bool HymnalFilter::accepts(const Hymn &hymn) const
     return isEmpty() || m_ids.contains(hymn.hymnalId) || hymn.hymnalName.compare(m_asked, Qt::CaseInsensitive) == 0;
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

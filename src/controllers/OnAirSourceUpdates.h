@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QSet>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class OverlayController;
@@ -47,4 +47,4 @@ private:
     QSet<InputId> m_pending;
 };
 
-} // namespace airo
+} // namespace fourclip

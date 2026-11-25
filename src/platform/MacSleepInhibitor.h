@@ -4,7 +4,7 @@
 
 #include <cstdint>
 
-namespace airo {
+namespace fourclip {
 
 // Asserção kIOPMAssertionTypePreventUserIdleDisplaySleep do IOKit. A de tela, e não a de
 // sistema (PreventUserIdleSystemSleep), porque o operador e o telão precisam da imagem: com a
@@ -28,4 +28,4 @@ private:
     std::uint32_t m_assertion = NoAssertion;
 };
 
-} // namespace airo
+} // namespace fourclip

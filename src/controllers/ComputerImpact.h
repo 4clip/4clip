@@ -7,7 +7,7 @@
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 class PerformanceTestController;
@@ -88,4 +88,4 @@ private:
     State m_state;
 };
 
-} // namespace airo
+} // namespace fourclip

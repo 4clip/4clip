@@ -11,7 +11,7 @@
 #include <array>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // Configurações › Áudio. Fica no preset e vai inteira ao motor; os padrões de novos inputs
 // (newInputs) viajam junto, mas só valem ao criar um input (InputsController::newDraft).
@@ -36,7 +36,7 @@ struct AudioSettings
     bool mono = false;
     // Nível alvo: os medidores ficam amarelos acima dele.
     int referenceDb = DefaultReferenceDb;
-    // Limiter de pico no Master do Airo (ObsMasterBus), antes da transmissão, da gravação e do
+    // Limiter de pico no Master do 4clip (ObsMasterBus), antes da transmissão, da gravação e do
     // loudness. Teto em dBFS, de MinLimiterCeilingDb a MaxLimiterCeilingDb em passos de 0,5.
     bool limiter = false;
     double limiterCeilingDb = DefaultLimiterCeilingDb;
@@ -89,4 +89,4 @@ struct AudioSettings
     static AudioSettings fromMap(const QVariantMap &map);
 };
 
-} // namespace airo
+} // namespace fourclip

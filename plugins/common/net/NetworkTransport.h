@@ -8,7 +8,7 @@
 class QNetworkAccessManager;
 class QNetworkReply;
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 // ApiTransport sobre QNetworkAccessManager. Tudo assíncrono, na thread do objeto.
 class NetworkTransport : public QObject, public ApiTransport
@@ -41,4 +41,4 @@ private:
     QNetworkAccessManager *m_network = nullptr;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

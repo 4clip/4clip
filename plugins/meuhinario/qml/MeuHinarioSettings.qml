@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Configurações › Plugins › Meu Hinário: conta, sincronização, hinários sem internet e as
 // configurações de apresentação da conta (editadas no Meu Hinário).
@@ -75,7 +75,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: root.account.signedIn
         title: qsTr("Sincronização")
-        description: qsTr("Hinos, hinários e configurações de apresentação. Sem internet, o Airo usa o que está guardado aqui.")
+        description: qsTr("Hinos, hinários e configurações de apresentação. Sem internet, o 4clip usa o que está guardado aqui.")
 
         RowLayout {
             Layout.fillWidth: true

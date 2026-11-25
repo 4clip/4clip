@@ -5,8 +5,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo::meuhinario;
-using airo::plugincommon::FakeTransport;
+using namespace fourclip::meuhinario;
+using fourclip::plugincommon::FakeTransport;
 
 namespace {
 
@@ -178,7 +178,7 @@ private slots:
             {{QStringLiteral("device_code"), QStringLiteral("dc")}, {QStringLiteral("user_code"), QStringLiteral("AB-CD")},
                 {QStringLiteral("expires_in"), 600}, {QStringLiteral("interval"), 5}});
         Capture<DeviceCode> code;
-        client.requestDeviceCode(QStringLiteral("Airo · Mac"), this, code.callback());
+        client.requestDeviceCode(QStringLiteral("4clip · Mac"), this, code.callback());
         QVERIFY(code.wait());
         QCOMPARE(code.result->value.deviceCode, QStringLiteral("dc"));
         QVERIFY(transport.requests.first().bearerToken.isEmpty());

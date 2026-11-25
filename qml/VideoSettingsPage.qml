@@ -144,7 +144,7 @@ ColumnLayout {
                 label: qsTr("Espaço de cor")
                 status: qsTr("Na dúvida, deixe Rec. 709.")
                 // Rec. 2100 (HDR) pede vídeo de 10 bits (P010) e encoders HEVC de 10 bits na libobs;
-                // o program do Airo é NV12 (8 bits), então fica apagado.
+                // o program do 4clip é NV12 (8 bits), então fica apagado.
                 choices: [
                     { id: "rec709", name: qsTr("Rec. 709 (padrão HD)") },
                     { id: "rec601", name: qsTr("Rec. 601 (vídeo antigo SD)") },
@@ -157,7 +157,7 @@ ColumnLayout {
             VideoColorField {
                 label: qsTr("Faixa de cor")
                 // A faixa só vale na conversão para os encoders: o telão, o preview e o program
-                // do Airo desenham o vídeo em RGB e não mudam.
+                // do 4clip desenham o vídeo em RGB e não mudam.
                 status: qsTr("Vale para a gravação e a transmissão; o telão não muda.")
                 choices: [
                     { id: "limited", name: qsTr("Limitada (TV e YouTube)") },

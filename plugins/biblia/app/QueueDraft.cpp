@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -47,4 +47,4 @@ QString QueueDraft::initialVersion(const QVariantList &installed, const QString 
     return installed.isEmpty() ? QString() : installed.constFirst().toMap().value(IdKey).toString();
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

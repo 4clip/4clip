@@ -8,11 +8,11 @@
 
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 
 class ObsInputScenes;
 
-// Marca como "showing" (obs_source_inc_showing) as cenas que o Airo desenha fora do canal de
+// Marca como "showing" (obs_source_inc_showing) as cenas que o 4clip desenha fora do canal de
 // saída da libobs: o preview e as miniaturas e os displays de um input. O program e os
 // overlays a libobs marca sozinha; a prévia do rascunho, o ObsDraftPreview. Importa para a fonte de navegador: o CEF só
 // desenha a página enquanto ela está "showing" e, com "Pausar fora do ar", a fecha quando deixa
@@ -43,4 +43,4 @@ private:
     std::vector<OBSSource> m_shown;
 };
 
-} // namespace airo
+} // namespace fourclip

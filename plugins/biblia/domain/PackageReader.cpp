@@ -12,7 +12,7 @@
 #include <limits>
 #include <utility>
 
-namespace airo::biblia::PackageReader {
+namespace fourclip::biblia::PackageReader {
 
 namespace {
 
@@ -227,4 +227,4 @@ std::optional<BiblePackage> read(const QByteArray &json, QString *problem)
     return Reader(problem).read(json);
 }
 
-} // namespace airo::biblia::PackageReader
+} // namespace fourclip::biblia::PackageReader

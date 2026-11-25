@@ -8,7 +8,7 @@
 #include "SwitcherController.h"
 #include "WebhookTriggers.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -126,4 +126,4 @@ void TriggerController::setRecording(bool on)
     m_output->toggleRecording();
 }
 
-} // namespace airo
+} // namespace fourclip

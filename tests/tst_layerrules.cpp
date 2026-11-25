@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // LayerRules (aba Camadas): limite, input inexistente, o próprio input, repetido e ciclos.
 class TestLayerRules : public QObject

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "SyncSchedule.h"
-#include "AiroPlugin.h"
+#include "FourclipPlugin.h"
 
 #include <QObject>
 #include <QPointer>
@@ -9,11 +9,11 @@
 #include <chrono>
 #include <memory>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 class NetworkTransport;
 }
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 class AccountService;
 class HymnBrowser;
@@ -64,7 +64,7 @@ private:
 
 // Plugin do Meu Hinário: input Hinário com as letras e as configurações de apresentação da
 // conta. Ver docs/plugins/MEU-HINARIO.md.
-class MeuHinarioPlugin final : public plugin::AiroPlugin
+class MeuHinarioPlugin final : public plugin::FourclipPlugin
 {
 public:
     static inline const QString Id = QStringLiteral("br.com.meuhinario");
@@ -110,9 +110,9 @@ private:
     QPointer<HymnDraftPreview> m_draft;
     QPointer<HymnDraftStanzas> m_stanzas; // estrofes do rascunho, lidas pelo QML do diálogo
     QPointer<WindowPlacement> m_placement;
-    std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do Airo)
+    std::unique_ptr<HymnCommands> m_commands; // ações com parâmetros (API do 4clip)
     std::unique_ptr<HymnTitleSearch> m_search; // consulta Actions::Search, com o índice em memória
-    std::unique_ptr<HymnRundownCues> m_cues; // hinos da fila na Programação do Airo
+    std::unique_ptr<HymnRundownCues> m_cues; // hinos da fila na Programação do 4clip
 };
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

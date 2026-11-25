@@ -6,7 +6,7 @@
 #include <QByteArray>
 #include <QList>
 
-namespace airo::store {
+namespace fourclip::store {
 
 // Um plugin no catálogo, como o cartão da vitrine mostra.
 struct StoreCatalogEntry
@@ -18,10 +18,10 @@ struct StoreCatalogEntry
     QString category; // "letras-e-biblia", "placar", "avisos", "integracoes", "utilidades"
     StorePublisher publisher;
     StoreRelease latest;  // última versão para a plataforma e o canal pedidos
-    QStringList recalled; // versões recolhidas: o Airo avisa quem tem e oferece outra
+    QStringList recalled; // versões recolhidas: o 4clip avisa quem tem e oferece outra
 };
 
-// GET /api/v1/catalog?airo=<versão do Airo>&platform=<plataforma>&channel=<canal>
+// GET /api/v1/catalog?fourclip=<versão do 4clip>&platform=<plataforma>&channel=<canal>
 //
 // {
 //   "generatedAt": "2026-11-18T12:00:00Z",
@@ -30,7 +30,7 @@ struct StoreCatalogEntry
 //     "icon": "/media/meuhinario/icon.png", "category": "letras-e-biblia",
 //     "publisher": { "name": "Meu Hinário", "site": "https://…", "verified": true },
 //     "latest": { "version": "1.0.0", "apiMin": 1, "apiMax": 1, "size": 2400000,
-//                 "sha256": "<64 hex>", "url": "/packages/…airoplugin",
+//                 "sha256": "<64 hex>", "url": "/packages/…fourclipplugin",
 //                 "signature": "<base64>", "releasedAt": "2026-11-18T00:00:00Z" },
 //     "recalled": ["0.9.0"]
 //   }]
@@ -47,4 +47,4 @@ struct StoreCatalog
     const StoreCatalogEntry *find(const QString &id) const;
 };
 
-} // namespace airo::store
+} // namespace fourclip::store

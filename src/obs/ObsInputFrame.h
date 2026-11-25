@@ -5,7 +5,7 @@
 
 #include <obs.hpp>
 
-namespace airo {
+namespace fourclip {
 
 // Quadro cru de um input para o conta-gotas do chroma key: as fontes da cena conteúdo
 // desenhadas SEM os filtros da aba Imagem (cor e chroma ficam na própria cena conteúdo, ver
@@ -20,4 +20,4 @@ namespace ObsInputFrame {
 QImage capture(obs_scene_t *content, QSize size);
 
 } // namespace ObsInputFrame
-} // namespace airo
+} // namespace fourclip

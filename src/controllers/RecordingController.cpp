@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -156,7 +156,7 @@ bool RecordingController::openFolder()
 
 QString RecordingController::defaultFolder()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::MoviesLocation) + QStringLiteral("/Airo");
+    return QStandardPaths::writableLocation(QStandardPaths::MoviesLocation) + QStringLiteral("/4clip");
 }
 
 RecordingTarget RecordingController::target(QString *error) const
@@ -238,4 +238,4 @@ QString RecordingController::freePath(const QString &folder, const QString &file
     return path;
 }
 
-} // namespace airo
+} // namespace fourclip

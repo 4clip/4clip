@@ -3,7 +3,7 @@
 #include <array>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -78,4 +78,4 @@ std::optional<VideoColor::Range> VideoColor::rangeFromName(const QString &name)
     return valueOf(RangeNames, name);
 }
 
-} // namespace airo
+} // namespace fourclip

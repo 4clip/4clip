@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
-import AiroUi
+import FourclipUi
 
 // Janela Hinário: mesa de trabalho fora do ar (não modal). Hinários e favoritos, busca, as
 // estrofes do hino escolhido, "Apresentar agora" (troca o hino dos inputs Hinário, sem cortar)

@@ -4,7 +4,7 @@
 #include "SmartTabModel.h"
 #include "SmartTabs.h"
 
-namespace airo {
+namespace fourclip {
 
 CurrentTabController::CurrentTabController(const GroupsController *groups, const SmartTabModel *smartTabs,
                                            QObject *parent)
@@ -41,4 +41,4 @@ void CurrentTabController::onSmartTabsChanged()
         setKey({});
 }
 
-} // namespace airo
+} // namespace fourclip

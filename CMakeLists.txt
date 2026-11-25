@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(Airo
-    VERSION 0.1.2
+project(4clip
+    VERSION 0.2.0
     DESCRIPTION "Switcher de vídeo ao vivo para igrejas"
     LANGUAGES CXX)
 
@@ -10,13 +10,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-option(AIRO_BUILD_TESTS "Compilar os testes automatizados" ON)
-option(AIRO_WARNINGS_AS_ERRORS "Tratar avisos do compilador como erro (use no CI)" OFF)
-option(AIRO_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fetch-libobs.sh)" OFF)
+option(FOURCLIP_BUILD_TESTS "Compilar os testes automatizados" ON)
+option(FOURCLIP_WARNINGS_AS_ERRORS "Tratar avisos do compilador como erro (use no CI)" OFF)
+option(FOURCLIP_WITH_LIBOBS "Usar a libobs como motor de vídeo (precisa de tools/fetch-libobs.sh)" OFF)
 # Fonte de navegador (input Navegador e páginas de plugin) com o obs-browser e o Chromium
-# Embedded Framework do OBS.app: uns 260 MB a mais no pacote. Só vale com AIRO_WITH_LIBOBS.
+# Embedded Framework do OBS.app: uns 260 MB a mais no pacote. Só vale com FOURCLIP_WITH_LIBOBS.
 # Desligar numa pasta de build que já tinha o navegador tira os arquivos do .app no próximo link.
-option(AIRO_WITH_BROWSER "Levar a fonte de navegador (obs-browser + CEF, ~260 MB) no Airo.app" ON)
+option(FOURCLIP_WITH_BROWSER "Levar a fonte de navegador (obs-browser + CEF, ~260 MB) no 4clip.app" ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Pdf LinguistTools)
 # API (etapa 5): WebSocket e HTTP na rede local.
@@ -29,7 +29,7 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Multimedia)
 # os terceiros dentro dele saem do SBOM do repositório no THIRD-PARTY-NOTICES.txt
 # (cmake/ThirdPartyNotices.cmake). Ao acrescentar um find_package(Qt6 ...) aqui ou mais abaixo
 # (RemoteObjects), acrescente o módulo nesta lista. Svg: o plugin de imagem SVG do Qt Quick.
-set(AIRO_QT_NOTICE_MODULES
+set(FOURCLIP_QT_NOTICE_MODULES
     "qtbase:Core Gui Network Concurrent"
     "qtdeclarative:Qml Quick QuickControls2"
     "qtsvg:Svg"
@@ -39,32 +39,32 @@ set(AIRO_QT_NOTICE_MODULES
     "qthttpserver:HttpServer"
     "qtnetworkauth:NetworkAuth"
     "qtremoteobjects:RemoteObjects")
-# Identidade do Airo como app desktop no Google (Drive). Vazio: o Drive aparece desligado, a não
+# Identidade do 4clip como app desktop no Google (Drive). Vazio: o Drive aparece desligado, a não
 # ser que as variáveis de ambiente de mesmo nome existam ao rodar.
-set(AIRO_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
-set(AIRO_GOOGLE_CLIENT_SECRET "" CACHE STRING "Client secret do app desktop do Google (opcional)")
-# Assinatura (docs/LICENCA-DESENHO.md). Sem chave pública o Airo não confere licença nenhuma:
+set(FOURCLIP_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app desktop) para o envio ao Drive")
+set(FOURCLIP_GOOGLE_CLIENT_SECRET "" CACHE STRING "Client secret do app desktop do Google (opcional)")
+# Assinatura (docs/LICENCA-DESENHO.md). Sem chave pública o 4clip não confere licença nenhuma:
 # builds de desenvolvimento e de quem compila o código. O build oficial passa a chave do servidor
 # ("id=base64;próximo-id=base64") e o endereço do airo-web.
-set(AIRO_LICENSE_PUBLIC_KEYS "" CACHE STRING "Chaves públicas Ed25519 das licenças: id=base64;id2=base64")
-set(AIRO_LICENSE_SERVER_URL "" CACHE STRING "Endereço do airo-web (conta, assinatura e licenças)")
+set(FOURCLIP_LICENSE_PUBLIC_KEYS "" CACHE STRING "Chaves públicas Ed25519 das licenças: id=base64;id2=base64")
+set(FOURCLIP_LICENSE_SERVER_URL "" CACHE STRING "Endereço do airo-web (conta, assinatura e licenças)")
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
-include(cmake/AiroCompilerOptions.cmake)
+include(cmake/FourclipCompilerOptions.cmake)
 
 # ---------------------------------------------------------------------------
-# airoui: biblioteca estática com todo o C++ (domínio, motor, modelos,
+# fourclipui: biblioteca estática com todo o C++ (domínio, motor, modelos,
 # controladores) e a interface QML. O app e os testes linkam nela.
 # ---------------------------------------------------------------------------
-qt_add_library(airoui STATIC)
+qt_add_library(fourclipui STATIC)
 
 set_source_files_properties(qml/Theme.qml qml/ModalState.qml qml/TourTargets.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(airoui
-    URI AiroUi
+qt_add_qml_module(fourclipui
+    URI FourclipUi
     VERSION 1.0
     # A pasta precisa terminar no nome do módulo para o qmllint funcionar.
-    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/AiroUi
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/FourclipUi
     QML_FILES
         qml/Main.qml
         qml/Theme.qml
@@ -525,6 +525,8 @@ qt_add_qml_module(airoui
         src/core/StreamUrl.cpp
         src/core/StreamUrl.h
         src/platform/MemorySecretStore.h
+        src/platform/MigratingSecretStore.cpp
+        src/platform/MigratingSecretStore.h
         src/platform/AudioSinkPort.h
         src/platform/QtAudioSink.cpp
         src/platform/QtAudioSink.h
@@ -941,7 +943,7 @@ qt_add_qml_module(airoui
         src/controllers/WebhookTriggers.h
         src/plugins/api/PluginTypes.h
         src/plugins/api/PluginHost.h
-        src/plugins/api/AiroPlugin.h
+        src/plugins/api/FourclipPlugin.h
         src/plugins/host/PluginContext.cpp
         src/plugins/host/PluginContext.h
         src/plugins/host/PluginDraftRequests.cpp
@@ -1047,6 +1049,8 @@ qt_add_qml_module(airoui
         src/app/AppController.h
         src/app/AppPaths.cpp
         src/app/AppPaths.h
+        src/app/LegacyAiroData.cpp
+        src/app/LegacyAiroData.h
         src/app/NdiMachineName.cpp
         src/app/NdiMachineName.h
         src/app/IncomingLinks.cpp
@@ -1218,7 +1222,7 @@ qt_add_qml_module(airoui
 
 # O registrador de tipos QML inclui os cabeçalhos pelo nome do arquivo,
 # então cada pasta precisa estar no include path (PUBLIC: os testes também usam).
-target_include_directories(airoui PUBLIC
+target_include_directories(fourclipui PUBLIC
     src/core
     src/core/templates
     src/engine
@@ -1242,7 +1246,7 @@ target_include_directories(airoui PUBLIC
     src/plugins/ui
 )
 
-target_link_libraries(airoui PUBLIC
+target_link_libraries(fourclipui PUBLIC
     Qt6::Quick
     Qt6::QuickControls2
     Qt6::Pdf
@@ -1253,57 +1257,57 @@ target_link_libraries(airoui PUBLIC
     Qt6::HttpServer
     Qt6::Multimedia
     # Plugins instaláveis (pacotes, processo separado, loja): bibliotecas próprias, sem QML.
-    airo_plugin_packages
-    airo_plugin_external
-    airo_plugin_store
+    fourclip_plugin_packages
+    fourclip_plugin_external
+    fourclip_plugin_store
 )
 
 if(APPLE)
-    target_sources(airoui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
+    target_sources(fourclipui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
                                   src/platform/MacMidiInput.cpp src/platform/MacMidiInput.h
                                   src/platform/MacSleepInhibitor.cpp src/platform/MacSleepInhibitor.h
                                   src/platform/MacServiceAnnouncer.cpp src/platform/MacServiceAnnouncer.h)
     # SystemConfiguration: nome amigável do computador (ComputerName). O dns_sd.h do Bonjour
     # vem na libSystem.
-    target_link_libraries(airoui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit"
+    target_link_libraries(fourclipui PUBLIC "-framework Security" "-framework CoreFoundation" "-framework IOKit"
                                         "-framework CoreMIDI" "-framework SystemConfiguration")
 endif()
 
 # Anúncio mDNS fora do macOS (ServiceAnnouncer). Ainda não compilados nem testados: o
 # desenvolvimento é no macOS. Windows 10+: mDNS do próprio sistema (windns.h, dnsapi).
 if(WIN32)
-    target_sources(airoui PRIVATE src/platform/WindowsServiceAnnouncer.cpp src/platform/WindowsServiceAnnouncer.h)
-    target_link_libraries(airoui PUBLIC dnsapi)
+    target_sources(fourclipui PRIVATE src/platform/WindowsServiceAnnouncer.cpp src/platform/WindowsServiceAnnouncer.h)
+    target_link_libraries(fourclipui PUBLIC dnsapi)
 endif()
 
 # Cofre de segredos fora do macOS (SecretStore). Também ainda não compilados nem testados.
 # Windows: Gerenciador de Credenciais (wincred.h, advapi32).
 if(WIN32)
-    target_sources(airoui PRIVATE src/platform/WindowsSecretStore.cpp src/platform/WindowsSecretStore.h)
-    target_link_libraries(airoui PUBLIC advapi32)
+    target_sources(fourclipui PRIVATE src/platform/WindowsSecretStore.cpp src/platform/WindowsSecretStore.h)
+    target_link_libraries(fourclipui PUBLIC advapi32)
 endif()
 # Linux: Secret Service pela libsecret-1 (pkg-config). Sem ela, os segredos ficam em memória e
-# somem ao fechar o Airo (o log avisa ao abrir).
+# somem ao fechar o 4clip (o log avisa ao abrir).
 if(UNIX AND NOT APPLE)
-    option(AIRO_WITH_LIBSECRET "Guardar chaves e tokens no Secret Service (precisa de libsecret-1)" ON)
-    if(AIRO_WITH_LIBSECRET)
+    option(FOURCLIP_WITH_LIBSECRET "Guardar chaves e tokens no Secret Service (precisa de libsecret-1)" ON)
+    if(FOURCLIP_WITH_LIBSECRET)
         find_package(PkgConfig QUIET)
         if(PkgConfig_FOUND)
             pkg_check_modules(LIBSECRET QUIET IMPORTED_TARGET libsecret-1)
         endif()
     endif()
-    if(AIRO_WITH_LIBSECRET AND LIBSECRET_FOUND)
-        target_sources(airoui PRIVATE src/platform/LibsecretSecretStore.cpp src/platform/LibsecretSecretStore.h)
-        target_link_libraries(airoui PUBLIC PkgConfig::LIBSECRET)
-        target_compile_definitions(airoui PRIVATE AIRO_HAS_LIBSECRET)
+    if(FOURCLIP_WITH_LIBSECRET AND LIBSECRET_FOUND)
+        target_sources(fourclipui PRIVATE src/platform/LibsecretSecretStore.cpp src/platform/LibsecretSecretStore.h)
+        target_link_libraries(fourclipui PUBLIC PkgConfig::LIBSECRET)
+        target_compile_definitions(fourclipui PRIVATE FOURCLIP_HAS_LIBSECRET)
     else()
         message(STATUS "Sem libsecret-1: no Linux, chaves e tokens ficam só em memória e somem ao fechar")
     endif()
 endif()
-# Linux: Avahi (avahi-client pelo pkg-config); sem ele, o Airo não se anuncia (o app acha pelo QR).
+# Linux: Avahi (avahi-client pelo pkg-config); sem ele, o 4clip não se anuncia (o app acha pelo QR).
 if(UNIX AND NOT APPLE)
-    option(AIRO_WITH_AVAHI "Anunciar o Airo na rede local pelo Avahi (precisa de avahi-client)" ON)
-    if(AIRO_WITH_AVAHI)
+    option(FOURCLIP_WITH_AVAHI "Anunciar o 4clip na rede local pelo Avahi (precisa de avahi-client)" ON)
+    if(FOURCLIP_WITH_AVAHI)
         find_package(PkgConfig QUIET)
         if(PkgConfig_FOUND)
             # avahi-common traz avahi_threaded_poll_*, avahi_strerror e avahi_string_list_*: o
@@ -1311,67 +1315,67 @@ if(UNIX AND NOT APPLE)
             pkg_check_modules(AVAHI_CLIENT QUIET IMPORTED_TARGET avahi-client avahi-common)
         endif()
     endif()
-    if(AIRO_WITH_AVAHI AND AVAHI_CLIENT_FOUND)
-        target_sources(airoui PRIVATE src/platform/AvahiServiceAnnouncer.cpp src/platform/AvahiServiceAnnouncer.h)
-        target_link_libraries(airoui PUBLIC PkgConfig::AVAHI_CLIENT)
-        target_compile_definitions(airoui PRIVATE AIRO_HAS_AVAHI)
+    if(FOURCLIP_WITH_AVAHI AND AVAHI_CLIENT_FOUND)
+        target_sources(fourclipui PRIVATE src/platform/AvahiServiceAnnouncer.cpp src/platform/AvahiServiceAnnouncer.h)
+        target_link_libraries(fourclipui PUBLIC PkgConfig::AVAHI_CLIENT)
+        target_compile_definitions(fourclipui PRIVATE FOURCLIP_HAS_AVAHI)
     else()
-        message(STATUS "Sem avahi-client: o Airo não se anuncia por mDNS no Linux (o app acha pelo QR)")
+        message(STATUS "Sem avahi-client: o 4clip não se anuncia por mDNS no Linux (o app acha pelo QR)")
     endif()
 endif()
 
-airo_set_compiler_options(airoui)
+fourclip_set_compiler_options(fourclipui)
 
 # Conferência opcional do src/ndi/NdiAbi.h (declarações próprias do C API do NDI) contra os
 # headers do SDK, só em tempo de compilação. Sem o SDK (o normal) nada muda: o runtime do NDI é
-# sempre carregado em execução. No macOS: -DAIRO_NDI_SDK_DIR="/Library/NDI SDK for Apple".
-set(AIRO_NDI_SDK_DIR "" CACHE PATH "Pasta do SDK do NDI (só para conferir o NdiAbi.h; opcional)")
-if(AIRO_NDI_SDK_DIR AND EXISTS "${AIRO_NDI_SDK_DIR}/include/Processing.NDI.Lib.h")
-    add_library(airo_ndi_abi_check OBJECT src/ndi/NdiAbiCheck.cpp)
-    target_include_directories(airo_ndi_abi_check PRIVATE src/ndi "${AIRO_NDI_SDK_DIR}/include")
-    airo_set_compiler_options(airo_ndi_abi_check)
-    add_dependencies(airoui airo_ndi_abi_check) # falha o build se o layout divergir
+# sempre carregado em execução. No macOS: -DFOURCLIP_NDI_SDK_DIR="/Library/NDI SDK for Apple".
+set(FOURCLIP_NDI_SDK_DIR "" CACHE PATH "Pasta do SDK do NDI (só para conferir o NdiAbi.h; opcional)")
+if(FOURCLIP_NDI_SDK_DIR AND EXISTS "${FOURCLIP_NDI_SDK_DIR}/include/Processing.NDI.Lib.h")
+    add_library(fourclip_ndi_abi_check OBJECT src/ndi/NdiAbiCheck.cpp)
+    target_include_directories(fourclip_ndi_abi_check PRIVATE src/ndi "${FOURCLIP_NDI_SDK_DIR}/include")
+    fourclip_set_compiler_options(fourclip_ndi_abi_check)
+    add_dependencies(fourclipui fourclip_ndi_abi_check) # falha o build se o layout divergir
 endif()
 
 # Só o GoogleApp.cpp recebe a identidade do Google (mudar o client ID não recompila o resto).
-set(airo_google_definitions "")
-if(AIRO_GOOGLE_CLIENT_ID)
-    list(APPEND airo_google_definitions "AIRO_GOOGLE_CLIENT_ID=\"${AIRO_GOOGLE_CLIENT_ID}\"")
+set(fourclip_google_definitions "")
+if(FOURCLIP_GOOGLE_CLIENT_ID)
+    list(APPEND fourclip_google_definitions "FOURCLIP_GOOGLE_CLIENT_ID=\"${FOURCLIP_GOOGLE_CLIENT_ID}\"")
 endif()
-if(AIRO_GOOGLE_CLIENT_SECRET)
-    list(APPEND airo_google_definitions "AIRO_GOOGLE_CLIENT_SECRET=\"${AIRO_GOOGLE_CLIENT_SECRET}\"")
+if(FOURCLIP_GOOGLE_CLIENT_SECRET)
+    list(APPEND fourclip_google_definitions "FOURCLIP_GOOGLE_CLIENT_SECRET=\"${FOURCLIP_GOOGLE_CLIENT_SECRET}\"")
 endif()
-set_source_files_properties(src/cloud/GoogleApp.cpp PROPERTIES COMPILE_DEFINITIONS "${airo_google_definitions}")
+set_source_files_properties(src/cloud/GoogleApp.cpp PROPERTIES COMPILE_DEFINITIONS "${fourclip_google_definitions}")
 
 # Só esses dois arquivos recebem a chave e o endereço do servidor de licenças.
-if(AIRO_LICENSE_PUBLIC_KEYS)
+if(FOURCLIP_LICENSE_PUBLIC_KEYS)
     set_source_files_properties(src/licensing/LicenseKeys.cpp PROPERTIES
-        COMPILE_DEFINITIONS "AIRO_LICENSE_PUBLIC_KEYS=\"${AIRO_LICENSE_PUBLIC_KEYS}\"")
+        COMPILE_DEFINITIONS "FOURCLIP_LICENSE_PUBLIC_KEYS=\"${FOURCLIP_LICENSE_PUBLIC_KEYS}\"")
 endif()
-if(AIRO_LICENSE_SERVER_URL)
+if(FOURCLIP_LICENSE_SERVER_URL)
     set_source_files_properties(src/licensing/HttpLicenseServer.cpp PROPERTIES
-        COMPILE_DEFINITIONS "AIRO_LICENSE_SERVER_URL=\"${AIRO_LICENSE_SERVER_URL}\"")
+        COMPILE_DEFINITIONS "FOURCLIP_LICENSE_SERVER_URL=\"${FOURCLIP_LICENSE_SERVER_URL}\"")
 endif()
 
 # ---------------------------------------------------------------------------
-# Plugins. airo_plugin_api: só os cabeçalhos do contrato (src/plugins/api) e o InputId.
-# Os plugins que vêm com o Airo ficam em plugins/ e linkam só nele.
+# Plugins. fourclip_plugin_api: só os cabeçalhos do contrato (src/plugins/api) e o InputId.
+# Os plugins que vêm com o 4clip ficam em plugins/ e linkam só nele.
 # ---------------------------------------------------------------------------
-add_library(airo_plugin_api INTERFACE)
-target_include_directories(airo_plugin_api INTERFACE src/plugins/api src/core)
-target_link_libraries(airo_plugin_api INTERFACE Qt6::Core)
+add_library(fourclip_plugin_api INTERFACE)
+target_include_directories(fourclip_plugin_api INTERFACE src/plugins/api src/core)
+target_link_libraries(fourclip_plugin_api INTERFACE Qt6::Core)
 find_package(Qt6 6.8 REQUIRED COMPONENTS Network)
-if(AIRO_BUILD_TESTS)
+if(FOURCLIP_BUILD_TESTS)
     enable_testing() # antes dos plugins: os testes deles também entram no ctest
 endif()
 add_subdirectory(plugins/common) # biblioteca comum dos plugins (desenho, rede, servidor local)
 add_subdirectory(plugins/meuhinario)
 add_subdirectory(plugins/biblia)
-add_subdirectory(plugins/placar) # Placar: domínio, plugin (AiroPlacar) e página do placar
+add_subdirectory(plugins/placar) # Placar: domínio, plugin (FourclipPlacar) e página do placar
 
 # Plugins instaláveis (docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis"): pacote
-# .airoplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
-# Módulo também listado em AIRO_QT_NOTICE_MODULES (avisos de terceiros).
+# .4clipplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
+# Módulo também listado em FOURCLIP_QT_NOTICE_MODULES (avisos de terceiros).
 find_package(Qt6 6.8 REQUIRED COMPONENTS RemoteObjects)
 if(APPLE AND NOT OPENSSL_ROOT_DIR AND EXISTS /opt/homebrew/opt/openssl@3)
     set(OPENSSL_ROOT_DIR /opt/homebrew/opt/openssl@3)
@@ -1386,34 +1390,34 @@ add_subdirectory(src/plugins/store)
 add_subdirectory(plugins/exemplo-externo)
 
 # ---------------------------------------------------------------------------
-# airoobs: motor real sobre a libobs (opcional). Os testes não dependem dele.
+# fourclipobs: motor real sobre a libobs (opcional). Os testes não dependem dele.
 # ---------------------------------------------------------------------------
-if(AIRO_WITH_LIBOBS)
+if(FOURCLIP_WITH_LIBOBS)
     if(APPLE)
         enable_language(OBJCXX)
         set(CMAKE_OBJCXX_STANDARD 20)
         set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
     endif()
     include(cmake/Libobs.cmake)
-    airo_find_libobs()
+    fourclip_find_libobs()
 
     # O que muda por sistema (src/obs/ObsPlatform.h, PlatformDevices.h): uma implementação cada.
     if(WIN32)
-        set(AIRO_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp
+        set(FOURCLIP_OBS_PLATFORM_SOURCES src/obs/ObsPlatformWindows.cpp src/obs/WindowsDevices.cpp
                                       src/obs/ObsGpuQueriesNone.cpp)
-        set(AIRO_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
+        set(FOURCLIP_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
     elseif(APPLE)
-        set(AIRO_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp
+        set(FOURCLIP_OBS_PLATFORM_SOURCES src/obs/ObsPlatformMac.cpp src/obs/MacDevices.cpp
                                       src/obs/ObsGpuQueriesGl.cpp)
-        set(AIRO_OBS_PLATFORM_EXTRA src/obs/CefAppSupport.mm)
+        set(FOURCLIP_OBS_PLATFORM_EXTRA src/obs/CefAppSupport.mm)
     else()
-        set(AIRO_OBS_PLATFORM_SOURCES src/obs/ObsPlatformLinux.cpp src/obs/LinuxDevices.cpp
+        set(FOURCLIP_OBS_PLATFORM_SOURCES src/obs/ObsPlatformLinux.cpp src/obs/LinuxDevices.cpp
                                       src/obs/ObsGpuQueriesGl.cpp)
-        set(AIRO_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
+        set(FOURCLIP_OBS_PLATFORM_EXTRA src/obs/CefAppSupportNone.cpp)
     endif()
 
-    set(AIRO_OBS_SOURCES
-        ${AIRO_OBS_PLATFORM_SOURCES}
+    set(FOURCLIP_OBS_SOURCES
+        ${FOURCLIP_OBS_PLATFORM_SOURCES}
         src/obs/ObsAudioFilters.cpp
         src/obs/ObsAudioIsoFile.cpp
         src/obs/ObsAudioIsoSet.cpp
@@ -1486,9 +1490,9 @@ if(AIRO_WITH_LIBOBS)
         src/obs/ObsTransitionSet.cpp
         src/obs/ObsWindowSystem.cpp
     )
-    add_library(airoobs STATIC
-        ${AIRO_OBS_SOURCES}
-        ${AIRO_OBS_PLATFORM_EXTRA}
+    add_library(fourclipobs STATIC
+        ${FOURCLIP_OBS_SOURCES}
+        ${FOURCLIP_OBS_PLATFORM_EXTRA}
         src/obs/CefAppSupport.h
         src/obs/PlatformDevices.h
         src/obs/ObsPlatform.h
@@ -1560,125 +1564,125 @@ if(AIRO_WITH_LIBOBS)
     )
     # No macOS os cabeçalhos da libobs usam o tipo `id` do Objective-C.
     if(APPLE)
-        set_source_files_properties(${AIRO_OBS_SOURCES} PROPERTIES LANGUAGE OBJCXX)
+        set_source_files_properties(${FOURCLIP_OBS_SOURCES} PROPERTIES LANGUAGE OBJCXX)
     endif()
-    target_include_directories(airoobs PUBLIC src/obs)
-    target_link_libraries(airoobs PUBLIC airoui OBS::libobs)
+    target_include_directories(fourclipobs PUBLIC src/obs)
+    target_link_libraries(fourclipobs PUBLIC fourclipui OBS::libobs)
     if(APPLE)
-        target_link_libraries(airoobs PRIVATE "-framework AVFoundation" "-framework AppKit" "-framework CoreGraphics" "-framework Foundation")
+        target_link_libraries(fourclipobs PRIVATE "-framework AVFoundation" "-framework AppKit" "-framework CoreGraphics" "-framework Foundation")
     elseif(UNIX)
         # Consultas de tempo da placa (ObsGpuQueriesGl.cpp) no contexto OpenGL da libobs.
         find_package(OpenGL REQUIRED COMPONENTS OpenGL)
-        target_link_libraries(airoobs PRIVATE OpenGL::OpenGL)
+        target_link_libraries(fourclipobs PRIVATE OpenGL::OpenGL)
     endif()
-    set(airo_obs_loaded_plugins ${AIRO_OBS_PLUGINS})
-    if(AIRO_WITH_BROWSER)
-        list(APPEND airo_obs_loaded_plugins ${AIRO_OBS_BROWSER_PLUGIN})
+    set(fourclip_obs_loaded_plugins ${FOURCLIP_OBS_PLUGINS})
+    if(FOURCLIP_WITH_BROWSER)
+        list(APPEND fourclip_obs_loaded_plugins ${FOURCLIP_OBS_BROWSER_PLUGIN})
     endif()
-    list(JOIN airo_obs_loaded_plugins "," airo_obs_plugin_list)
-    target_compile_definitions(airoobs PRIVATE AIRO_OBS_PLUGINS="${airo_obs_plugin_list}")
-    airo_set_compiler_options(airoobs)
+    list(JOIN fourclip_obs_loaded_plugins "," fourclip_obs_plugin_list)
+    target_compile_definitions(fourclipobs PRIVATE FOURCLIP_OBS_PLUGINS="${fourclip_obs_plugin_list}")
+    fourclip_set_compiler_options(fourclipobs)
 endif()
 
 # ---------------------------------------------------------------------------
 # Aplicativo
 # ---------------------------------------------------------------------------
-qt_add_executable(airo src/main.cpp)
+qt_add_executable(fourclip src/main.cpp)
 
-target_link_libraries(airo PRIVATE airoui airouiplugin meuhinario_plugin meuhinario_pluginplugin
+target_link_libraries(fourclip PRIVATE fourclipui fourclipuiplugin meuhinario_plugin meuhinario_pluginplugin
     biblia_plugin biblia_pluginplugin placar_plugin placar_pluginplugin)
-if(AIRO_WITH_LIBOBS)
-    target_link_libraries(airo PRIVATE airoobs)
-    target_compile_definitions(airo PRIVATE AIRO_WITH_LIBOBS)
-    airo_bundle_libobs(airo)
+if(FOURCLIP_WITH_LIBOBS)
+    target_link_libraries(fourclip PRIVATE fourclipobs)
+    target_compile_definitions(fourclip PRIVATE FOURCLIP_WITH_LIBOBS)
+    fourclip_bundle_libobs(fourclip)
 endif()
-target_compile_definitions(airo PRIVATE AIRO_VERSION="${PROJECT_VERSION}")
-# Build mostrado no "Sobre o Airo": commit curto lido ao configurar (vazio fora do git). Só o
+target_compile_definitions(fourclip PRIVATE FOURCLIP_VERSION="${PROJECT_VERSION}")
+# Build mostrado no "Sobre o 4clip": commit curto lido ao configurar (vazio fora do git). Só o
 # AppMenuController recebe a definição, para um commit novo não recompilar a biblioteca toda.
-if(NOT DEFINED AIRO_BUILD_ID)
+if(NOT DEFINED FOURCLIP_BUILD_ID)
     execute_process(COMMAND git rev-parse --short=7 HEAD
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-        OUTPUT_VARIABLE AIRO_BUILD_ID OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+        OUTPUT_VARIABLE FOURCLIP_BUILD_ID OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
 endif()
-set_property(SOURCE src/controllers/AppMenuController.cpp TARGET_DIRECTORY airoui
-    APPEND PROPERTY COMPILE_DEFINITIONS AIRO_BUILD_ID="${AIRO_BUILD_ID}")
-airo_set_compiler_options(airo)
+set_property(SOURCE src/controllers/AppMenuController.cpp TARGET_DIRECTORY fourclipui
+    APPEND PROPERTY COMPILE_DEFINITIONS FOURCLIP_BUILD_ID="${FOURCLIP_BUILD_ID}")
+fourclip_set_compiler_options(fourclip)
 
-set_target_properties(airo PROPERTIES
-    OUTPUT_NAME Airo
+set_target_properties(fourclip PROPERTIES
+    OUTPUT_NAME 4clip
     MACOSX_BUNDLE TRUE
-    MACOSX_BUNDLE_GUI_IDENTIFIER io.airo.studio
+    MACOSX_BUNDLE_GUI_IDENTIFIER io.fourclip.studio
     MACOSX_BUNDLE_INFO_PLIST "${PROJECT_SOURCE_DIR}/cmake/Info.plist.in"
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
     WIN32_EXECUTABLE TRUE
 )
-# Linux: executável em minúsculas, como manda a convenção do sistema (/usr/bin/airo).
+# Linux: executável em minúsculas, como manda a convenção do sistema (/usr/bin/fourclip).
 if(UNIX AND NOT APPLE)
-    set_target_properties(airo PROPERTIES OUTPUT_NAME airo)
+    set_target_properties(fourclip PROPERTIES OUTPUT_NAME fourclip)
 endif()
-if(AIRO_WITH_LIBOBS)
+if(FOURCLIP_WITH_LIBOBS)
     # Depois das propriedades: o script usa o identificador do pacote nos auxiliares do CEF.
-    airo_bundle_obs_browser(airo)
+    fourclip_bundle_obs_browser(fourclip)
 endif()
 
 # Ícones do app, gerados por tools/make-icon.sh a partir dos SVGs de design/logo.
 # macOS: .icns no bundle (Dock, Finder). Windows: .ico no executável, pelo arquivo .rc.
 # Windows e Linux: main.cpp usa o PNG embutido como ícone da janela.
 if(APPLE)
-    set(AIRO_APP_ICON "${PROJECT_SOURCE_DIR}/resources/Airo.icns")
-    target_sources(airo PRIVATE "${AIRO_APP_ICON}")
-    set_source_files_properties("${AIRO_APP_ICON}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    set(FOURCLIP_APP_ICON "${PROJECT_SOURCE_DIR}/resources/4clip.icns")
+    target_sources(fourclip PRIVATE "${FOURCLIP_APP_ICON}")
+    set_source_files_properties("${FOURCLIP_APP_ICON}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
 elseif(WIN32)
-    configure_file(resources/Airo.rc.in "${CMAKE_CURRENT_BINARY_DIR}/Airo.rc" @ONLY)
-    target_sources(airo PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/Airo.rc")
+    configure_file(resources/4clip.rc.in "${CMAKE_CURRENT_BINARY_DIR}/4clip.rc" @ONLY)
+    target_sources(fourclip PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/4clip.rc")
     # Manifesto com activeCodePage UTF-8: logs e stderr com acentos certos (docs/BUILD.md).
     # Com o MSVC, um .manifest entre as fontes é embutido no executável pelo próprio CMake.
-    target_sources(airo PRIVATE resources/Airo.manifest)
+    target_sources(fourclip PRIVATE resources/4clip.manifest)
 endif()
 # Avisos de terceiros (licenças e oferta do código-fonte) em Contents/Resources.
 include(cmake/ThirdPartyNotices.cmake)
-airo_add_third_party_notices(airo)
-airo_third_party_notices_name_for(airoui)
+fourclip_add_third_party_notices(fourclip)
+fourclip_third_party_notices_name_for(fourclipui)
 
-# Auxiliares que trocam o Airo pela versão nova depois que ele fecha (src/update/ScriptUpdateInstaller).
-qt_add_resources(airoui "update"
+# Auxiliares que trocam o 4clip pela versão nova depois que ele fecha (src/update/ScriptUpdateInstaller).
+qt_add_resources(fourclipui "update"
     PREFIX "/update"
     BASE resources/update
     FILES resources/update/install-macos.sh resources/update/install-linux.sh resources/update/install-windows.ps1
 )
 
-qt_add_resources(airo "branding"
+qt_add_resources(fourclip "branding"
     PREFIX "/branding"
     BASE resources
-    FILES resources/airo-icon.png
+    FILES resources/fourclip-icon.png
 )
 
 # Traduções: o texto-fonte é pt_BR. Para outra língua, acrescente o .ts aqui
 # e rode `cmake --build --preset macos --target update_translations`.
 # -nounfinished: só tradução revisada vai para o .qm. O lupdate sugere sozinho (unfinished) o
 # inglês de textos iguais em outras telas; sem isso, a sugestão iria ao ar sem revisão.
-set(AIRO_LRELEASE_OPTIONS -nounfinished)
-# O motor libobs (airoobs) só existe com AIRO_WITH_LIBOBS, mas os textos dele (falhas de saída,
+set(FOURCLIP_LRELEASE_OPTIONS -nounfinished)
+# O motor libobs (fourclipobs) só existe com FOURCLIP_WITH_LIBOBS, mas os textos dele (falhas de saída,
 # placeholders) vão para o operador: entram pelos arquivos, em qualquer build, para o
 # update_translations do build sem libobs não os dar como sumidos.
-file(GLOB AIRO_OBS_TR_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/obs/*.cpp)
-qt_add_translations(airo
-    TS_FILES i18n/airo_en.ts
-    SOURCE_TARGETS airo airoui meuhinario_library meuhinario_plugin biblia_plugin placar_plugin airo_plugin_packages airo_plugin_external airo_plugin_store
-                   airo-plugin-pack
-    SOURCES ${AIRO_OBS_TR_SOURCES}
-    LRELEASE_OPTIONS ${AIRO_LRELEASE_OPTIONS}
+file(GLOB FOURCLIP_OBS_TR_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/obs/*.cpp)
+qt_add_translations(fourclip
+    TS_FILES i18n/fourclip_en.ts
+    SOURCE_TARGETS fourclip fourclipui meuhinario_library meuhinario_plugin biblia_plugin placar_plugin fourclip_plugin_packages fourclip_plugin_external fourclip_plugin_store
+                   fourclip-plugin-pack
+    SOURCES ${FOURCLIP_OBS_TR_SOURCES}
+    LRELEASE_OPTIONS ${FOURCLIP_LRELEASE_OPTIONS}
 )
 
 include(GNUInstallDirs)
-install(TARGETS airo
+install(TARGETS fourclip
     BUNDLE DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 # Linux: atalho no menu de aplicativos e ícones no tema hicolor.
 if(UNIX AND NOT APPLE)
-    install(FILES resources/linux/io.airo.studio.desktop
+    install(FILES resources/linux/io.fourclip.studio.desktop
         DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
     install(DIRECTORY resources/linux/icons/
         DESTINATION ${CMAKE_INSTALL_DATADIR}/icons)
@@ -1687,7 +1691,7 @@ endif()
 # ---------------------------------------------------------------------------
 # Testes
 # ---------------------------------------------------------------------------
-if(AIRO_BUILD_TESTS)
+if(FOURCLIP_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()

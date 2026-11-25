@@ -8,7 +8,7 @@
 #include <QFileInfo>
 #include <QSettings>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -110,7 +110,7 @@ AppPreferencesController::Snapshot AppPreferencesController::readFolder() const
     return {m_folder.path(), m_folder.label(), m_folder.missing(), m_folder.unreadable(), m_folder.freeGigabytes()};
 }
 
-// Liga ou solta a asserção ao vivo: vale enquanto o Airo estiver aberto, não só no ar.
+// Liga ou solta a asserção ao vivo: vale enquanto o 4clip estiver aberto, não só no ar.
 void AppPreferencesController::applySleep()
 {
     if (m_preventSleep && !m_sleep->active())
@@ -119,4 +119,4 @@ void AppPreferencesController::applySleep()
         m_sleep->release();
 }
 
-} // namespace airo
+} // namespace fourclip

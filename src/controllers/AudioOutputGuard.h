@@ -7,7 +7,7 @@
 #include <QPointer>
 #include <QTimer>
 
-namespace airo {
+namespace fourclip {
 
 class Engine;
 
@@ -58,4 +58,4 @@ private:
     QTimer m_timer;
 };
 
-} // namespace airo
+} // namespace fourclip

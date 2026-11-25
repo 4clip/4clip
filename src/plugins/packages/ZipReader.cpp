@@ -5,7 +5,7 @@
 #include "ZipCodec.h"
 #include "ZipFormat.h"
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 using namespace ZipFormat;
 
@@ -90,4 +90,4 @@ std::nullopt_t ZipReader::fail(const QString &message)
     return std::nullopt;
 }
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

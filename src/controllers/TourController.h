@@ -10,7 +10,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class TourCameras;
 class TourProgress;
@@ -30,12 +30,12 @@ class TourController : public QObject
     // 0 a stepCount - 1, na ordem do mockup.
     Q_PROPERTY(int step READ step NOTIFY stepChanged)
     Q_PROPERTY(int stepCount READ stepCount CONSTANT)
-    Q_PROPERTY(airo::TourController::StepKind kind READ kind NOTIFY stepChanged)
+    Q_PROPERTY(fourclip::TourController::StepKind kind READ kind NOTIFY stepChanged)
     // Nome do TourTarget destacado; vazio: cartão no centro, sem recorte.
     Q_PROPERTY(QString target READ target NOTIFY stepChanged)
     // Passo de ação já feito (o operador voltou até ele): o cartão mostra "Avançar".
     Q_PROPERTY(bool actionDone READ actionDone NOTIFY stepChanged)
-    // Passo de ação por fazer que o Airo sabe fazer sozinho: o cartão mostra "Fazer por mim".
+    // Passo de ação por fazer que o 4clip sabe fazer sozinho: o cartão mostra "Fazer por mim".
     // Falso também durante uma transição (TourRehearsal::canPlay).
     Q_PROPERTY(bool canDoForMe READ canDoForMe NOTIFY canDoForMeChanged)
     // Tipo (InputKind) em que o diálogo "Adicionar input" abre neste passo e que a dica dele pede
@@ -90,7 +90,7 @@ public:
     // Dica do diálogo "Adicionar input" para o passo atual com o rascunho `draft`; NoHint fora do
     // tour e nos passos sem diálogo. Muda também com o passo e com as câmeras, que mudam
     // suggestedKind: o binding do QML lê suggestedKind para se refazer.
-    Q_INVOKABLE airo::TourDialogGuide::Guide addInputHint(const QVariantMap &draft) const;
+    Q_INVOKABLE fourclip::TourDialogGuide::Guide addInputHint(const QVariantMap &draft) const;
     // O diálogo "Adicionar input" vai abrir: pergunta de novo se há câmera (a ligada depois do
     // começo do tour vale a partir daqui). Fora do tour, nada (não enumera dispositivos à toa).
     Q_INVOKABLE void refreshCameras();
@@ -101,7 +101,7 @@ public:
     // tour). Pode ser trocado ou destruído com o tour ativo: canDoForMe acompanha.
     void setRehearsal(TourRehearsal *rehearsal);
 
-    // O operador trocou de preset no meio do tour (tela de presets, modelo, link airo://): o
+    // O operador trocou de preset no meio do tour (tela de presets, modelo, link fourclip://): o
     // novo fica e o treino termina antes de ele entrar (PresetsController::aboutToReplace).
     void abandon();
 
@@ -147,4 +147,4 @@ private:
     DraftHint m_draftHint;
 };
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 MediaPackJob::MediaPackJob(MediaPackPlan plan, QObject *parent)
     : QObject(parent)
@@ -40,4 +40,4 @@ void MediaPackJob::run()
         &m_error);
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // O último estado de cada jogo gravado neste computador (storagePath()/recovery.json), fora do
 // preset: o preset só vai ao arquivo quando é salvo (o automático é a cada 5 min), e num jogo
@@ -34,4 +34,4 @@ private:
     QVariantMap m_entries; // uid → {savedAt, game}, lido uma vez ao criar
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

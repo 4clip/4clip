@@ -6,7 +6,7 @@ QtObject {
     readonly property var slides: [
         { kicker: qsTr("BEM-VINDO"),
           title: qsTr("Seu evento ao vivo, do jeito que a igreja precisa"),
-          body: qsTr("O Airo junta câmeras, vídeos, slides, letras e títulos numa tela só, e manda o resultado para o telão, a transmissão e a gravação ao mesmo tempo."),
+          body: qsTr("O 4clip junta câmeras, vídeos, slides, letras e títulos numa tela só, e manda o resultado para o telão, a transmissão e a gravação ao mesmo tempo."),
           points: [qsTr("Feito para ser operado por voluntários"),
                    qsTr("Funciona sem internet; transmite quando houver"),
                    qsTr("Tudo guardado em presets prontos para o próximo evento")] },
@@ -30,8 +30,8 @@ QtObject {
                    qsTr("Envio da gravação para a nuvem depois do evento")] },
         { kicker: qsTr("CONTROLE"),
           title: qsTr("Controle de onde estiver"),
-          body: qsTr("Pelo celular com o app Airo Remoto, por um Stream Deck, por pads MIDI ou pelos atalhos do teclado."),
-          points: [qsTr("O celular acha o Airo sozinho na rede da igreja"),
+          body: qsTr("Pelo celular com o app 4clip Remoto, por um Stream Deck, por pads MIDI ou pelos atalhos do teclado."),
+          points: [qsTr("O celular acha o 4clip sozinho na rede da igreja"),
                    qsTr("Cada aparelho recebe só as permissões que precisa"),
                    qsTr("Aperte ? na tela principal para ver os atalhos")] }
     ]

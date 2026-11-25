@@ -1,6 +1,6 @@
 #include "VerseSearchModel.h"
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 VerseSearchModel::VerseSearchModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -45,4 +45,4 @@ void VerseSearchModel::setRows(const QList<Row> &rows)
         emit countChanged();
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

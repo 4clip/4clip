@@ -11,20 +11,20 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
 const char *const ServiceAttribute = "service";
 const char *const AccountAttribute = "account";
 
-// Esquema próprio: o nome separa os itens do Airo dos de outros apps no mesmo cofre.
+// Esquema próprio: o nome separa os itens do 4clip dos de outros apps no mesmo cofre.
 // A struct tem campos reservados; zerada com {} e preenchida campo a campo, nenhum fica de fora
 // (o build com -Werror=missing-field-initializers recusa a lista parcial).
 SecretSchema makeSchema()
 {
     SecretSchema schema{};
-    schema.name = "io.airo.studio.Secret";
+    schema.name = "io.fourclip.studio.Secret";
     schema.flags = SECRET_SCHEMA_NONE;
     schema.attributes[0] = {ServiceAttribute, SECRET_SCHEMA_ATTRIBUTE_STRING};
     schema.attributes[1] = {AccountAttribute, SECRET_SCHEMA_ATTRIBUTE_STRING};
@@ -34,8 +34,8 @@ SecretSchema makeSchema()
 
 const SecretSchema *schema()
 {
-    static const SecretSchema airoSchema = makeSchema();
-    return &airoSchema;
+    static const SecretSchema fourclipSchema = makeSchema();
+    return &fourclipSchema;
 }
 
 // Loga e solta o erro da libsecret. Devolve se havia erro.
@@ -106,4 +106,4 @@ void LibsecretSecretStore::remove(const QString &key)
     takeError(error, "Secret Service não apagou o segredo:");
 }
 
-} // namespace airo
+} // namespace fourclip

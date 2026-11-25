@@ -51,7 +51,7 @@ QtObject {
         if (!choice.connected)
             return qsTr("Tela cheia · %1 (desconectado)").arg(choice.name)
         if (choice.primary)
-            return qsTr("Tela cheia · Monitor %1 (%2, onde está o Airo)").arg(choice.number).arg(choice.name)
+            return qsTr("Tela cheia · Monitor %1 (%2, onde está o 4clip)").arg(choice.number).arg(choice.name)
         return qsTr("Tela cheia · Monitor %1 (%2)").arg(choice.number).arg(choice.name)
     }
 

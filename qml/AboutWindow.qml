@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// "Sobre o Airo" (design/mockup/About.dc.html): janela própria, não modal. Abre pelo menu do
+// "Sobre o 4clip" (design/mockup/About.dc.html): janela própria, não modal. Abre pelo menu do
 // sistema (AppMenu) e pelo nome do app na barra superior; chamar de novo só traz à frente.
 Window {
     id: aboutWindow
@@ -18,7 +18,7 @@ Window {
         requestActivate()
     }
 
-    title: qsTr("Sobre o Airo")
+    title: qsTr("Sobre o 4clip")
     flags: Qt.Dialog
     modality: Qt.NonModal
     color: Theme.panel
@@ -71,7 +71,7 @@ Window {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: "Airo"
+            text: "4clip"
             color: Theme.text
             font.family: Theme.sans
             font.pixelSize: 24
@@ -92,7 +92,7 @@ Window {
             text: qsTr("Motor de vídeo: %1").arg(App.engineName)
         }
 
-        // Site do Airo: o endereço é dado, não texto traduzido.
+        // Site do 4clip: o endereço é dado, não texto traduzido.
         Text {
             id: site
             Layout.alignment: Qt.AlignHCenter
@@ -105,14 +105,14 @@ Window {
             font.pixelSize: 13
             font.underline: siteHover.hovered
             Accessible.role: Accessible.Link
-            Accessible.name: qsTr("Site do Airo")
+            Accessible.name: qsTr("Site do 4clip")
             Accessible.onPressAction: AppMenu.openWebsite()
 
             HoverHandler { id: siteHover; cursorShape: Qt.PointingHandCursor }
             TapHandler { onTapped: AppMenu.openWebsite() }
         }
 
-        // Crédito do Meu Hinário, plugin que vem com o Airo. Nome e endereço são marca, fora do qsTr.
+        // Crédito do Meu Hinário, plugin que vem com o 4clip. Nome e endereço são marca, fora do qsTr.
         Line {
             readonly property string hymnal: "Meu Hinário"
             readonly property string hymnalSite: "meuhinario.com.br"

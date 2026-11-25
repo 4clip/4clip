@@ -1,6 +1,6 @@
 #include "PerformanceStats.h"
 
-namespace airo {
+namespace fourclip {
 
 PerformanceStats::PerformanceStats(Engine *engine, QObject *parent)
     : QObject(parent)
@@ -15,4 +15,4 @@ PerformanceStats::PerformanceStats(Engine *engine, QObject *parent)
     });
 }
 
-} // namespace airo
+} // namespace fourclip

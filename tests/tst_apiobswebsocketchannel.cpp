@@ -11,8 +11,8 @@
 #include <QTest>
 #include <QTranslator>
 
-using namespace airo;
-using airo::test::ApiTestRig;
+using namespace fourclip;
+using fourclip::test::ApiTestRig;
 
 namespace {
 
@@ -56,8 +56,8 @@ private:
         return probe.serverPort();
     }
 
-    // Liga o WebSocket do Airo e conecta um cliente com o token principal.
-    QWebSocket *connectAiro(const QString &name)
+    // Liga o WebSocket do 4clip e conecta um cliente com o token principal.
+    QWebSocket *connectFourclip(const QString &name)
     {
         api->setWebSocketPort(freePort());
         api->setWebSocketEnabled(true);
@@ -208,7 +208,7 @@ private slots:
     void obsClientsAppearWithTheirProtocolAndCanBeDisconnected()
     {
         enableObs();
-        connectAiro(QStringLiteral("Airo Remoto"));
+        connectFourclip(QStringLiteral("4clip Remoto"));
         QTRY_COMPARE(api->clients()->count(), 1);
         QWebSocket *obs = connectObs(api->token());
         QTRY_COMPARE(api->clients()->count(), 2);
@@ -216,7 +216,7 @@ private slots:
         QCOMPARE(api->webSocketStatus(), QStringLiteral("Ligado · 1 conectado"));
         const QModelIndex row = api->clients()->index(1);
         QCOMPARE(row.data(ApiClientModel::ProtocolRole).toString(), ApiClientInfo::ObsWebSocketProtocol);
-        QCOMPARE(api->clients()->index(0).data(ApiClientModel::ProtocolRole).toString(), ApiClientInfo::AiroProtocol);
+        QCOMPARE(api->clients()->index(0).data(ApiClientModel::ProtocolRole).toString(), ApiClientInfo::FourclipProtocol);
         QVERIFY(row.data(ApiClientModel::ClientIdRole) != api->clients()->index(0).data(ApiClientModel::ClientIdRole));
 
         QSignalSpy gone(obs, &QWebSocket::disconnected);

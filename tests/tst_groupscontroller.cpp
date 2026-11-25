@@ -6,7 +6,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Abas de inputs: criar, renomear, cor, ordem, apagar e quem está em cada aba.
 class TestGroupsController : public QObject

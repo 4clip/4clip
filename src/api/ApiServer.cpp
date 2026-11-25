@@ -4,7 +4,7 @@
 
 #include <QTcpServer>
 
-namespace airo {
+namespace fourclip {
 
 ListenOutcome listenOnAnyAddress(QTcpServer *server, int port)
 {
@@ -16,4 +16,4 @@ ListenOutcome listenOnAnyAddress(QTcpServer *server, int port)
     return {ListenOutcome::Kind::Failed, server->errorString()};
 }
 
-} // namespace airo
+} // namespace fourclip

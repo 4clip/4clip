@@ -15,16 +15,16 @@
 
 class QSettings;
 
-namespace airo {
+namespace fourclip {
 
 class UpdateCheck;
 class UpdateDownload;
 class UpdateNetwork;
 
-// Atualização do próprio Airo (App.updates; design/mockup/Updates.dc.html, docs/ATUALIZACOES.md).
+// Atualização do próprio 4clip (App.updates; design/mockup/Updates.dc.html, docs/ATUALIZACOES.md).
 // Procura uma vez por dia (se ligado) ou quando o operador pede; só avisa. Baixar e instalar é
 // sempre pedido do operador e nunca com algo no ar: um download em andamento para quando uma
-// transmissão, gravação ou saída começa, e a troca só acontece com o Airo fechado.
+// transmissão, gravação ou saída começa, e a troca só acontece com o 4clip fechado.
 class UpdateController : public QObject
 {
     Q_OBJECT
@@ -119,7 +119,7 @@ public slots:
     void setOnAir(bool onAir);
     // A procura diária (timer). Pública para os testes.
     void runScheduledCheck();
-    // O Airo está saindo: com a versão pronta e nada no ar, deixa o auxiliar instalando.
+    // O 4clip está saindo: com a versão pronta e nada no ar, deixa o auxiliar instalando.
     void applyOnQuit();
 
 signals:
@@ -164,4 +164,4 @@ private:
     bool m_relaunch = false;
 };
 
-} // namespace airo
+} // namespace fourclip

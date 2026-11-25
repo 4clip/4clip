@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 VerseListModel::VerseListModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -68,4 +68,4 @@ void VerseListModel::setRange(int start, int end, int current)
     }
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

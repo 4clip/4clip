@@ -6,7 +6,7 @@
 
 #include <optional>
 
-namespace airo::plugin::packages {
+namespace fourclip::plugin::packages {
 
 // Hash do conteúdo de um pacote, assinado pela loja. É o sha256 de um texto com duas linhas
 // por arquivo, ordenado pelos bytes UTF-8 do caminho:
@@ -30,4 +30,4 @@ std::optional<QMap<QString, QByteArray>> hashDirectory(const QString &directory)
 
 } // namespace PackageDigest
 
-} // namespace airo::plugin::packages
+} // namespace fourclip::plugin::packages

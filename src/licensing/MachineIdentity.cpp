@@ -6,12 +6,12 @@
 #include <QCryptographicHash>
 #include <QSysInfo>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
-// Sal fixo: o hash do Airo não coincide com o de outro programa que use o mesmo identificador.
-constexpr char FingerprintSalt[] = "airo-license-v1:";
+// Sal fixo: o hash do 4clip não coincide com o de outro programa que use o mesmo identificador.
+constexpr char FingerprintSalt[] = "fourclip-license-v1:";
 
 } // namespace
 
@@ -29,4 +29,4 @@ QString MachineIdentity::fingerprintOf(const QByteArray &systemId)
         QCryptographicHash::hash(QByteArray(FingerprintSalt) + systemId, QCryptographicHash::Sha256).toHex());
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <QRegularExpression>
 
-namespace airo::EventName {
+namespace fourclip::EventName {
 
 bool isValid(const QString &name)
 {
@@ -10,4 +10,4 @@ bool isValid(const QString &name)
     return name.size() <= MaxLength && pattern.match(name).hasMatch();
 }
 
-} // namespace airo::EventName
+} // namespace fourclip::EventName

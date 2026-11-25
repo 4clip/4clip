@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Aparelhos e programas conectados à API agora (Configurações › API e WebSocket).
 class ApiClientModel : public QAbstractListModel
@@ -23,7 +23,7 @@ public:
         AddressRole,                     // IP
         ConnectedAtRole,                 // QDateTime de quando entrou
         TokenNameRole,                   // nome do token usado; vazio: o principal
-        ProtocolRole,                    // ApiClientInfo::AiroProtocol ou ObsWebSocketProtocol
+        ProtocolRole,                    // ApiClientInfo::FourclipProtocol ou ObsWebSocketProtocol
     };
 
     explicit ApiClientModel(QObject *parent = nullptr);
@@ -34,7 +34,7 @@ public:
 
     int count() const { return int(m_clients.size()); }
     const QList<ApiClientInfo> &clients() const { return m_clients; }
-    // Quantos entraram por este protocolo (ApiClientInfo::AiroProtocol, ObsWebSocketProtocol).
+    // Quantos entraram por este protocolo (ApiClientInfo::FourclipProtocol, ObsWebSocketProtocol).
     int countFor(const QString &protocol) const;
 
     void add(const ApiClientInfo &client);
@@ -49,4 +49,4 @@ private:
     QList<ApiClientInfo> m_clients;
 };
 
-} // namespace airo
+} // namespace fourclip

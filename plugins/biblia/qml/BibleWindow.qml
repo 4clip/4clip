@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
-import AiroUi
-import AiroBiblia
+import FourclipUi
+import FourclipBiblia
 
 // Janela Bíblia: mesa de trabalho fora do ar (não modal). Busca, a passagem com os versículos,
 // "Apresentar agora" (troca a passagem dos inputs Bíblia, sem cortar, a partir do versículo

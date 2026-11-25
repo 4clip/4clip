@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -79,4 +79,4 @@ S3UploadState S3UploadState::fromJson(const QJsonObject &json)
     return state;
 }
 
-} // namespace airo
+} // namespace fourclip

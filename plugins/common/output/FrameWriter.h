@@ -5,7 +5,7 @@
 
 #include <QString>
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 // Desenha a tela de letra de um input (SlideRenderer) e grava num PNG novo (FrameFiles), para o
 // Meu Hinário e a Bíblia. Quem já desenha a própria imagem (o Placar) usa só o FrameFiles.
@@ -23,4 +23,4 @@ private:
     SlideRenderer m_renderer;
 };
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

@@ -18,9 +18,9 @@
 
 #include <memory>
 
-using namespace airo;
-using airo::test::FakeWebhookScheduler;
-using airo::test::LocalHttpServer;
+using namespace fourclip;
+using fourclip::test::FakeWebhookScheduler;
+using fourclip::test::LocalHttpServer;
 
 namespace {
 
@@ -159,16 +159,16 @@ private slots:
         const LocalHttpServer::Request request = server->requests.first();
         QCOMPARE(request.method, QByteArray("POST"));
         QCOMPARE(request.headers.value("content-type"), QByteArray("application/json"));
-        QCOMPARE(request.headers.value("user-agent"), QByteArray("Airo/1.4.2"));
-        QCOMPARE(request.headers.value("x-airo-event"), QByteArray("stream.started"));
+        QCOMPARE(request.headers.value("user-agent"), QByteArray("4clip/1.4.2"));
+        QCOMPARE(request.headers.value("x-fourclip-event"), QByteArray("stream.started"));
         QCOMPARE(request.headers.value("authorization"), QByteArray("Bearer segredo-do-painel"));
-        QCOMPARE(QString::fromLatin1(request.headers.value("x-airo-signature")),
+        QCOMPARE(QString::fromLatin1(request.headers.value("x-fourclip-signature")),
             WebhookEnvelope::signature(request.body, Secret));
         const QJsonObject body = QJsonDocument::fromJson(request.body).object();
         QCOMPARE(body.value(QStringLiteral("event")).toString(), QStringLiteral("stream.started"));
         QCOMPARE(body.value(QStringLiteral("project")).toString(), QStringLiteral("Evento de domingo"));
         QCOMPARE(
-            body.value(QStringLiteral("id")).toString(), QString::fromLatin1(request.headers.value("x-airo-delivery")));
+            body.value(QStringLiteral("id")).toString(), QString::fromLatin1(request.headers.value("x-fourclip-delivery")));
         QCOMPARE(body.value(QStringLiteral("data")).toObject().value(QStringLiteral("fps")).toInt(), 30);
     }
 
@@ -380,7 +380,7 @@ private slots:
         QVERIFY(controller->sendDraftTest(draft(server->url())));
         QTRY_COMPARE_WITH_TIMEOUT(result.size(), 1, NetworkWaitMs);
         QVERIFY(result.first().at(0).toString().isEmpty());
-        QCOMPARE(QString::fromLatin1(server->requests.first().headers.value("x-airo-signature")),
+        QCOMPARE(QString::fromLatin1(server->requests.first().headers.value("x-fourclip-signature")),
             WebhookEnvelope::signature(server->requests.first().body, Secret));
         QVERIFY(!controller->sendDraftTest(draft(QStringLiteral("ftp://x"))));
     }
@@ -396,8 +396,8 @@ private slots:
         QVERIFY(controller->resend(key));
         QTRY_COMPARE_WITH_TIMEOUT(server->requests.size(), 2, NetworkWaitMs);
         QCOMPARE(server->requests.at(1).body, server->requests.at(0).body);
-        QCOMPARE(server->requests.at(1).headers.value("x-airo-delivery"),
-            server->requests.at(0).headers.value("x-airo-delivery"));
+        QCOMPARE(server->requests.at(1).headers.value("x-fourclip-delivery"),
+            server->requests.at(0).headers.value("x-fourclip-delivery"));
         QCOMPARE(list->count(), 2);
         QCOMPARE(list->data(list->index(0), WebhookDeliveryModel::KindRole).toString(), QStringLiteral("redelivery"));
         QVERIFY(!controller->resend(QStringLiteral("nao-existe")));

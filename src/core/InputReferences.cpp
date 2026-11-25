@@ -1,6 +1,6 @@
 #include "InputReferences.h"
 
-namespace airo {
+namespace fourclip {
 namespace InputReferences {
 
 bool forget(Input &input, InputId removed)
@@ -15,4 +15,4 @@ bool forget(Input &input, InputId removed)
 }
 
 } // namespace InputReferences
-} // namespace airo
+} // namespace fourclip

@@ -4,8 +4,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::CloudRig;
+using namespace fourclip;
+using fourclip::test::CloudRig;
 
 namespace {
 
@@ -306,12 +306,12 @@ private slots:
     }
 
     // A gravação ainda escrevia o fim do arquivo quando o envio começou: antes de concluir, o
-    // Airo confere de novo e recomeça com o tamanho novo, sem marcar uma cópia truncada.
+    // 4clip confere de novo e recomeça com o tamanho novo, sem marcar uma cópia truncada.
     void fileThatGrowsDuringTheUploadStartsOver()
     {
         const QString path = rig->makeFile(QStringLiteral("Gravação 1.mp4"), 2 * CloudRig::PartSize);
         bool grown = false;
-        rig->server.onRequest = [&](const airo::test::FakeS3Server::Request &request) {
+        rig->server.onRequest = [&](const fourclip::test::FakeS3Server::Request &request) {
             if (grown || request.query.queryItemValue(QStringLiteral("partNumber")) != QStringLiteral("1"))
                 return;
             grown = true;

@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace airo {
+namespace fourclip {
 
 SwitcherController::SwitcherController(Engine *engine, const InputModel *inputs, TransitionsController *transitions,
                                        QObject *parent)
@@ -343,4 +343,4 @@ void SwitcherController::refreshQuickPlayTransition()
     emit quickPlayTransitionChanged();
 }
 
-} // namespace airo
+} // namespace fourclip

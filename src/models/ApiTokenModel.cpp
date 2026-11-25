@@ -1,6 +1,6 @@
 #include "ApiTokenModel.h"
 
-namespace airo {
+namespace fourclip {
 
 ApiTokenModel::ApiTokenModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -87,4 +87,4 @@ int ApiTokenModel::rowOf(const QString &tokenId) const
     return -1;
 }
 
-} // namespace airo
+} // namespace fourclip

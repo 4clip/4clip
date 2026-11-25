@@ -7,7 +7,7 @@
 #include <QHash>
 #include <QJsonDocument>
 
-namespace airo::meuhinario {
+namespace fourclip::meuhinario {
 
 namespace {
 
@@ -245,4 +245,4 @@ void MeuHinarioClient::settingImage(int settingId, const QObject *context, ApiCa
         std::move(done));
 }
 
-} // namespace airo::meuhinario
+} // namespace fourclip::meuhinario

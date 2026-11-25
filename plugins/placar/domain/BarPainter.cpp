@@ -6,7 +6,7 @@
 #include <QFontMetricsF>
 #include <QPainter>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 namespace {
 
@@ -245,4 +245,4 @@ QImage BarPainter::render(const ScoreboardView &view, ScoreboardLook::Corner cor
     return image;
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

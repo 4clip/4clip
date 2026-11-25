@@ -4,7 +4,7 @@
 
 #include <utility>
 
-namespace airo::test {
+namespace fourclip::test {
 
 // Cliente de IA falso: guarda cada pedido e só responde quando o teste manda (reply), para dar
 // para conferir o estado no meio da conversa ("pensando", cartão esperando).
@@ -61,4 +61,4 @@ private:
     Done m_last;
 };
 
-} // namespace airo::test
+} // namespace fourclip::test

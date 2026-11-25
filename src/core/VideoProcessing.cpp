@@ -5,7 +5,7 @@
 #include <array>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -67,4 +67,4 @@ std::optional<VideoProcessing::ScaleQuality> VideoProcessing::scaleQualityFromNa
     return std::nullopt;
 }
 
-} // namespace airo
+} // namespace fourclip

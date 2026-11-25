@@ -4,7 +4,7 @@
 
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 // Configuração do input NDI no domínio: chaves em Input::settings, padrões de preset antigo ou
 // editado à mão, o motivo de não abrir e o som da fonte (NetworkAudio, junto com o Stream).
@@ -50,8 +50,8 @@ private slots:
 
     void nameIsTrimmed()
     {
-        const QVariantMap settings{{QStringLiteral("ndiName"), QStringLiteral("  SALA-2 (Airo 1) ")}};
-        QCOMPARE(NdiSource::fromSettings(settings).ndiName, QStringLiteral("SALA-2 (Airo 1)"));
+        const QVariantMap settings{{QStringLiteral("ndiName"), QStringLiteral("  SALA-2 (4clip 1) ")}};
+        QCOMPARE(NdiSource::fromSettings(settings).ndiName, QStringLiteral("SALA-2 (4clip 1)"));
     }
 
     void withoutSourceThereIsAProblem()

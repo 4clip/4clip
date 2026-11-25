@@ -12,8 +12,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Quem usa cada bus fora do mixer (coluna USO de Configurações › Áudio) e a trava que não deixa
 // desligar um bus que leva o som de uma saída no ar.

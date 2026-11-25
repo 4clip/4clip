@@ -4,7 +4,7 @@
 
 #include <QVariantMap>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 // Relógio como foi gravado: `ms` é o tempo mostrado no instante da gravação e `savedAtMs` a hora
 // do relógio do sistema (época em ms), só para a retomada decidir o que oferecer.
@@ -37,4 +37,4 @@ private:
     static void restoreProgress(Match &match, const QVariantMap &map);
 };
 
-} // namespace airo::placar
+} // namespace fourclip::placar

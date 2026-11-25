@@ -1,6 +1,6 @@
 #include "ImageFormat.h"
 
-namespace airo::meuhinario::ImageFormat {
+namespace fourclip::meuhinario::ImageFormat {
 
 namespace {
 constexpr qsizetype RiffHeaderSize = 12;
@@ -24,4 +24,4 @@ bool isKnownExtension(const QString &extension)
         || extension == QLatin1String("webp");
 }
 
-} // namespace airo::meuhinario::ImageFormat
+} // namespace fourclip::meuhinario::ImageFormat

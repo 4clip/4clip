@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // O que a ação faz com o que está no ar. Decide se o assistente executa direto ou pede
 // confirmação ao operador (docs/ASSISTENTE.md › Cadastro de ações).
@@ -47,4 +47,4 @@ struct AssistantAction
     ApiParams fixed = {}; // parâmetros fixos (PluginAction: action=biblia.open)
 };
 
-} // namespace airo
+} // namespace fourclip

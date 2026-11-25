@@ -8,7 +8,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class AudioModel;
 class AudioSettingsController;
@@ -61,4 +61,4 @@ private:
     QVariantList m_usage;
 };
 
-} // namespace airo
+} // namespace fourclip

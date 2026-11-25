@@ -4,7 +4,7 @@
 
 #include <array>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -74,4 +74,4 @@ QString MidiMessage::noteName(int number)
     return NoteLetters.at(std::size_t(number % NotesPerOctave)) + QString::number(number / NotesPerOctave + OctaveOfNoteZero);
 }
 
-} // namespace airo
+} // namespace fourclip

@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -228,4 +228,4 @@ void AudioSettingsController::sendOutputs()
         m_engine->setAudioOutputs(routes);
 }
 
-} // namespace airo
+} // namespace fourclip

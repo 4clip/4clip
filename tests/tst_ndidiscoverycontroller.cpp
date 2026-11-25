@@ -8,11 +8,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Fontes NDI da aba NDI do "Adicionar input": procurar só com a tela aberta, uma vez só; sem
-// runtime, nada; a lista muda por diferença (sem reset) e marca a saída deste Airo.
+// runtime, nada; a lista muda por diferença (sem reset) e marca a saída deste 4clip.
 class TestNdiDiscoveryController : public QObject
 {
     Q_OBJECT
@@ -212,15 +212,15 @@ private slots:
     void rolesSplitMachineAndSourceAndMarkOwnOutput()
     {
         discovery->watch();
-        emit engine->ndiSourcesChanged({source(QStringLiteral("estudio (Airo 3)")),
-                                        source(QStringLiteral("SALA-2 (Airo 1)")),
+        emit engine->ndiSourcesChanged({source(QStringLiteral("estudio (4clip 3)")),
+                                        source(QStringLiteral("SALA-2 (4clip 1)")),
                                         source(QStringLiteral("ESTUDIO (Letras)"))});
 
         const auto role = [this](int row, int dataRole) { return model()->data(model()->index(row), dataRole); };
         QCOMPARE(role(0, NdiSourceModel::MachineRole).toString(), QStringLiteral("estudio"));
-        QCOMPARE(role(0, NdiSourceModel::SourceNameRole).toString(), QStringLiteral("Airo 3"));
-        QVERIFY(role(0, NdiSourceModel::OwnOutputRole).toBool());  // saída deste Airo
-        QVERIFY(!role(1, NdiSourceModel::OwnOutputRole).toBool()); // Airo de outro computador
+        QCOMPARE(role(0, NdiSourceModel::SourceNameRole).toString(), QStringLiteral("4clip 3"));
+        QVERIFY(role(0, NdiSourceModel::OwnOutputRole).toBool());  // saída deste 4clip
+        QVERIFY(!role(1, NdiSourceModel::OwnOutputRole).toBool()); // 4clip de outro computador
         QVERIFY(!role(2, NdiSourceModel::OwnOutputRole).toBool()); // outro programa aqui
     }
 
@@ -244,15 +244,15 @@ private slots:
         QCOMPARE(NdiSourceName::source(name), source);
     }
 
-    void airoOutputNeedsThisMachineAndTheAiroSender()
+    void fourclipOutputNeedsThisMachineAndTheFourclipSender()
     {
-        QVERIFY(NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO (Airo 12)"), Here()));
+        QVERIFY(NdiSourceName::isFourclipOutput(QStringLiteral("ESTUDIO (4clip 12)"), Here()));
         // Como o NDI 6 do macOS anuncia (conferido com o NDI Tools 6.4).
-        QVERIFY(NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO.LOCAL (Airo 4)"), Here()));
-        QVERIFY(!NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO2.LOCAL (Airo 4)"), Here()));
-        QVERIFY(!NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO (Airo)"), Here()));
-        QVERIFY(!NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO (Airo 1 extra)"), Here()));
-        QVERIFY(!NdiSourceName::isAiroOutput(QStringLiteral("ESTUDIO (Airo 1)"), QString()));
+        QVERIFY(NdiSourceName::isFourclipOutput(QStringLiteral("ESTUDIO.LOCAL (4clip 4)"), Here()));
+        QVERIFY(!NdiSourceName::isFourclipOutput(QStringLiteral("ESTUDIO2.LOCAL (4clip 4)"), Here()));
+        QVERIFY(!NdiSourceName::isFourclipOutput(QStringLiteral("ESTUDIO (4clip)"), Here()));
+        QVERIFY(!NdiSourceName::isFourclipOutput(QStringLiteral("ESTUDIO (4clip 1 extra)"), Here()));
+        QVERIFY(!NdiSourceName::isFourclipOutput(QStringLiteral("ESTUDIO (4clip 1)"), QString()));
     }
 
     void destroyingWhileActiveTurnsDiscoveryOff()
@@ -263,7 +263,7 @@ private slots:
         QCOMPARE(engine->ndiDiscoveryCalls, (QList<bool>{true, false}));
     }
 
-    // O simulado sem o NDI (capturas com AIRO_SIMULATED_NDI) não oferece a saída nem procura.
+    // O simulado sem o NDI (capturas com FOURCLIP_SIMULATED_NDI) não oferece a saída nem procura.
     void simulatedEngineWithoutNdiNeitherSendsNorSearches()
     {
         SimulatedEngine simulated;

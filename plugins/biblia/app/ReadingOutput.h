@@ -9,11 +9,11 @@
 #include <QSet>
 #include <QString>
 
-namespace airo::plugin {
+namespace fourclip::plugin {
 class PluginHost;
 }
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 class LoadedVersions;
 
@@ -45,4 +45,4 @@ private:
     QSet<QString> m_failed;
 };
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

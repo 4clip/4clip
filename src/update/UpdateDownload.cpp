@@ -6,7 +6,7 @@
 #include <QDir>
 #include <QFile>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -102,4 +102,4 @@ void UpdateDownload::discard()
     QFile::remove(partPath());
 }
 
-} // namespace airo
+} // namespace fourclip

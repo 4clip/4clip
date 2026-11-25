@@ -1,6 +1,6 @@
 #include "ApiTransport.h"
 
-namespace airo::plugincommon {
+namespace fourclip::plugincommon {
 
 QByteArray ApiResponse::header(const QByteArray &name) const
 {
@@ -21,4 +21,4 @@ QString routeOf(const ApiRequest &request)
     return request.path;
 }
 
-} // namespace airo::plugincommon
+} // namespace fourclip::plugincommon

@@ -4,7 +4,7 @@
 
 #include <QCoreApplication>
 
-namespace airo {
+namespace fourclip {
 
 QUrl UpdateConfig::signatureUrl() const
 {
@@ -36,4 +36,4 @@ QString UpdateConfig::thisPlatform()
 #endif
 }
 
-} // namespace airo
+} // namespace fourclip

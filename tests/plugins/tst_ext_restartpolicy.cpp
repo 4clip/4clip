@@ -2,7 +2,7 @@
 
 #include <QtTest>
 
-using airo::RestartPolicy;
+using fourclip::RestartPolicy;
 
 class TestRestartPolicy : public QObject
 {

@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cstring>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -22,7 +22,7 @@ struct MediaSearch
 
 // A árvore do stinger tem também as cenas A e B da transição: só o ffmpeg_source filho direto
 // é o vídeo dele. A referência é pega dentro da busca: fora dela o filho não tem dono do lado
-// do Airo.
+// do 4clip.
 void findMedia(obs_source_t *parent, obs_source_t *child, void *param)
 {
     auto *search = static_cast<MediaSearch *>(param);
@@ -44,7 +44,7 @@ OBSDataAutoRelease stingerSettings(const QString &videoPath, int cutPointMs)
 ObsStinger::ObsStinger(const QString &videoPath, int cutPointMs)
 {
     OBSDataAutoRelease settings = stingerSettings(videoPath, cutPointMs);
-    m_transition = obs_source_create_private(StingerType, "Airo · stinger", settings);
+    m_transition = obs_source_create_private(StingerType, "4clip · stinger", settings);
     m_opening.start();
 }
 
@@ -100,7 +100,7 @@ void ObsStinger::setTrack(const QString &audioPath)
     obs_data_set_string(settings, "local_file", audioPath.toUtf8().constData());
     obs_data_set_bool(settings, "looping", false);
     obs_data_set_bool(settings, "restart_on_activate", true); // toca do começo ao entrar no ar
-    m_track = obs_source_create_private(MediaType, "Airo · trilha do stinger", settings);
+    m_track = obs_source_create_private(MediaType, "4clip · trilha do stinger", settings);
     if (!m_track)
         return;
     obs_source_set_audio_mixers(m_track, AudioMixes::MasterOnly);
@@ -110,7 +110,7 @@ void ObsStinger::setTrack(const QString &audioPath)
 // Cena com a fonte em escala 0: o som toca, a capa ou o vídeo do arquivo não aparecem.
 OBSSourceAutoRelease ObsStinger::soundOnlyScene(obs_source_t *source)
 {
-    obs_scene_t *scene = obs_scene_create_private("Airo · cena da trilha do stinger");
+    obs_scene_t *scene = obs_scene_create_private("4clip · cena da trilha do stinger");
     obs_sceneitem_t *item = obs_scene_add(scene, source);
     vec2 hidden;
     vec2_zero(&hidden);
@@ -120,4 +120,4 @@ OBSSourceAutoRelease ObsStinger::soundOnlyScene(obs_source_t *source)
     return result;
 }
 
-} // namespace airo
+} // namespace fourclip

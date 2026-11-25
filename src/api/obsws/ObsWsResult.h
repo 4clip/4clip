@@ -5,10 +5,10 @@
 #include <QJsonObject>
 #include <QString>
 
-namespace airo {
+namespace fourclip {
 
 // O resultado de um pedido obs-websocket: o requestStatus (código e comentário) e o
-// responseData. Comentário só nas falhas, em pt-BR ou no idioma do Airo (tr).
+// responseData. Comentário só nas falhas, em pt-BR ou no idioma do 4clip (tr).
 struct ObsWsResult
 {
     ObsWs::RequestStatus code = ObsWs::RequestStatus::Success;
@@ -24,4 +24,4 @@ struct ObsWsResult
     }
 };
 
-} // namespace airo
+} // namespace fourclip

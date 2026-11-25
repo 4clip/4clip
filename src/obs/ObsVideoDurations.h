@@ -11,7 +11,7 @@
 #include <map>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // Duração dos vídeos de stinger e quais deles não abrem, por arquivo, enquanto ele não mudar no
 // disco (data e tamanho).
@@ -62,4 +62,4 @@ private:
     std::map<QString, Entry> m_entries;
 };
 
-} // namespace airo
+} // namespace fourclip

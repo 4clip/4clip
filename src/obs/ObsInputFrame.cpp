@@ -4,12 +4,12 @@
 
 #include <vector>
 
-namespace airo {
+namespace fourclip {
 namespace ObsInputFrame {
 
 namespace {
 
-constexpr const char *MirrorName = "Airo · conta-gotas";
+constexpr const char *MirrorName = "4clip · conta-gotas";
 
 // Um item da cena conteúdo como ele aparece: a fonte (com referência) e onde ela fica.
 struct ItemCopy
@@ -115,4 +115,4 @@ QImage capture(obs_scene_t *content, QSize size)
 }
 
 } // namespace ObsInputFrame
-} // namespace airo
+} // namespace fourclip

@@ -7,7 +7,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace airo {
+namespace fourclip {
 
 // Uma candidata a runtime do NDI: abre a biblioteca por caminho (QLibrary, sem linkar no build)
 // e resolve a tabela de funções. Não chama nada do NDI; quem inicia é o NdiRuntime.
@@ -39,4 +39,4 @@ private:
     QStringList m_missing;
 };
 
-} // namespace airo
+} // namespace fourclip

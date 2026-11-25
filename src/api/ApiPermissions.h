@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 // O que um token da API pode fazer (Configurações › API e WebSocket › Permissões por token).
 // As colunas da tabela, nesta ordem. Os valores ficam gravados (QSettings) pelas chaves de
@@ -26,7 +26,7 @@ const QList<ApiPermission> &apiPermissionList();
 // O token principal e quem precisa de tudo.
 ApiPermissions allApiPermissions();
 // Modelo "App mobile" (mockup): tudo menos Transmissão. Vale para os tokens criados pelo
-// pareamento do app Airo Remoto.
+// pareamento do app 4clip Remoto.
 ApiPermissions mobileAppPermissions();
 
 // "read", "inputs", "broadcast", "audio": nas mensagens da API, no QSettings e no QML.
@@ -36,4 +36,4 @@ QStringList apiPermissionKeys(ApiPermissions permissions);
 // Chaves desconhecidas são ignoradas.
 ApiPermissions apiPermissionsFromKeys(const QStringList &keys);
 
-} // namespace airo
+} // namespace fourclip

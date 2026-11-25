@@ -9,7 +9,7 @@
 #include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class RecordingController;
 class StreamingController;
@@ -89,4 +89,4 @@ private:
     int m_recordingMix = AudioMixes::Master;
 };
 
-} // namespace airo
+} // namespace fourclip

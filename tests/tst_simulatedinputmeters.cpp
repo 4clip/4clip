@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace airo;
+using namespace fourclip;
 
 namespace {
 

@@ -7,8 +7,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Controles do vídeo na prévia do "Adicionar input" (AddVideo, DraftMediaTransport): tocar/pausar
 // e voltar ao início agem só na mídia do rascunho (DraftThumbnailKey), com a prévia na tela e a

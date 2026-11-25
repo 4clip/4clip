@@ -7,7 +7,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // Um quadro do multiview, já resolvido pelo MultiviewController.
 struct MultiviewCell
@@ -82,4 +82,4 @@ private:
     QList<Level> m_levels; // um por quadro, fora de MultiviewCell: muda o tempo todo
 };
 
-} // namespace airo
+} // namespace fourclip

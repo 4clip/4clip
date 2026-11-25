@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -101,4 +101,4 @@ private:
     int m_fullCapacity = 1000;
 };
 
-} // namespace airo
+} // namespace fourclip

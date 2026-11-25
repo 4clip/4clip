@@ -6,7 +6,7 @@
 
 #include <optional>
 
-namespace airo::placar {
+namespace fourclip::placar {
 
 namespace {
 
@@ -56,4 +56,4 @@ void RecoveryStore::dropOldest()
     m_entries.erase(oldest);
 }
 
-} // namespace airo::placar
+} // namespace fourclip::placar

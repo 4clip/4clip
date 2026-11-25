@@ -6,7 +6,7 @@
 #include <QImageReader>
 #include <QPainter>
 
-namespace airo {
+namespace fourclip {
 namespace SimulatedDraftFrame {
 
 namespace {
@@ -205,4 +205,4 @@ QImage render(const Input &draft, QSize size)
 }
 
 } // namespace SimulatedDraftFrame
-} // namespace airo
+} // namespace fourclip

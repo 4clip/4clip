@@ -12,8 +12,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace airo;
-using airo::test::FakeEngine;
+using namespace fourclip;
+using fourclip::test::FakeEngine;
 
 // Configurações › Áudio › padrões de novos inputs: guardados no preset, aplicados ao criar.
 class TestNewInputAudio : public QObject

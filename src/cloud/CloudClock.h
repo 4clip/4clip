@@ -6,7 +6,7 @@
 
 #include <functional>
 
-namespace airo {
+namespace fourclip {
 
 // Relógio e agenda do envio para a nuvem (limite de banda, novas tentativas, limpeza local).
 // Interface para os testes avançarem o tempo sem esperar de verdade.
@@ -36,4 +36,4 @@ private:
     QElapsedTimer m_elapsed;
 };
 
-} // namespace airo
+} // namespace fourclip

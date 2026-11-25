@@ -7,7 +7,7 @@
 
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 ExternalPluginSet::ExternalPluginSet(PluginRegistry *registry, ExternalPluginOptions options, QObject *parent)
     : QObject(parent)
@@ -27,7 +27,7 @@ void ExternalPluginSet::add(const plugin::packages::InstalledPlugin &installed, 
     qCInfo(lcPlugins) << "Plugin instalado no registro:" << id << installed.version;
 }
 
-// Só plugins deste conjunto: um id que está no registro mas não aqui é um plugin do Airo.
+// Só plugins deste conjunto: um id que está no registro mas não aqui é um plugin do 4clip.
 void ExternalPluginSet::replace(const plugin::packages::InstalledPlugin &installed, const QString &problem)
 {
     if (!contains(installed.id))
@@ -65,4 +65,4 @@ void ExternalPluginSet::watch(const QString &pluginId, ExternalPlugin *plugin)
     connect(plugin->status(), &ExternalPluginStatus::logChanged, this, [this, pluginId] { emit logChanged(pluginId); });
 }
 
-} // namespace airo
+} // namespace fourclip

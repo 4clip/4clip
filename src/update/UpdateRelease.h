@@ -6,10 +6,10 @@
 #include <QUrl>
 #include <QVersionNumber>
 
-namespace airo {
+namespace fourclip {
 
-// O pacote de um sistema numa versão publicada (Airo-macOS-arm64.dmg, Airo-Windows-x64.zip,
-// Airo-Linux-x86_64.AppImage), como o feed assinado descreve.
+// O pacote de um sistema numa versão publicada (4clip-macOS-arm64.dmg, 4clip-Windows-x64.zip,
+// 4clip-Linux-x86_64.AppImage), como o feed assinado descreve.
 struct UpdatePackage
 {
     QString name;      // nome do arquivo, sem pasta
@@ -18,7 +18,7 @@ struct UpdatePackage
     QByteArray sha256; // 32 bytes crus
 };
 
-// Uma versão do Airo que o feed anuncia, já com o pacote deste sistema.
+// Uma versão do 4clip que o feed anuncia, já com o pacote deste sistema.
 struct UpdateRelease
 {
     QVersionNumber version;
@@ -27,4 +27,4 @@ struct UpdateRelease
     UpdatePackage package;
 };
 
-} // namespace airo
+} // namespace fourclip

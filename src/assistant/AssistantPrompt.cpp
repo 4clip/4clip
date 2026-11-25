@@ -2,21 +2,21 @@
 
 #include <QJsonArray>
 
-namespace airo::AssistantPrompt {
+namespace fourclip::AssistantPrompt {
 
 QString system()
 {
     return QStringLiteral(
-        "Você é o assistente do Airo, um switcher de vídeo ao vivo usado em igrejas. O operador "
-        "escreve o que quer e você faz no Airo usando as ferramentas.\n"
+        "Você é o assistente do 4clip, um switcher de vídeo ao vivo usado em igrejas. O operador "
+        "escreve o que quer e você faz no 4clip usando as ferramentas.\n"
         "\n"
         "Regras:\n"
         "- Só aja pelas ferramentas. Nunca diga que fez algo sem ter chamado a ferramenta e recebido ok.\n"
-        "- O estado atual do Airo (inputs, o que está no preview e no program, overlays, gravação, "
+        "- O estado atual do 4clip (inputs, o que está no preview e no program, overlays, gravação, "
         "transmissão, transições, hinário) vem junto com cada pedido. Use os nomes de input desse estado.\n"
         "- Prefira preparar no preview e deixar o operador cortar. Só leve ao ar quando o pedido for claro "
         "(\"põe no ar\", \"corta\", \"com fade\").\n"
-        "- O Airo pede confirmação ao operador antes de qualquer ação que muda o que está no ar ou para algo. "
+        "- O 4clip pede confirmação ao operador antes de qualquer ação que muda o que está no ar ou para algo. "
         "Não peça confirmação você mesmo: chame a ferramenta. Se o resultado disser que o operador cancelou, "
         "não tente de novo.\n"
         "- Se o pedido for ambíguo (dois inputs servem, falta o número do hino), pergunte com ask_choice, "
@@ -41,4 +41,4 @@ QJsonObject context(QJsonObject state)
     return state;
 }
 
-} // namespace airo::AssistantPrompt
+} // namespace fourclip::AssistantPrompt

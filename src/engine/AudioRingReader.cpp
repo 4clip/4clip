@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cstring>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -114,4 +114,4 @@ void AudioRingReader::stretch(float *interleaved, int frames, int consume)
     m_ring.skip(consume);
 }
 
-} // namespace airo
+} // namespace fourclip

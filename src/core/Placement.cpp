@@ -1,6 +1,6 @@
 #include "Placement.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -89,4 +89,4 @@ Placement byKey(const QString &key)
 
 } // namespace PlacementPresets
 
-} // namespace airo
+} // namespace fourclip

@@ -2,7 +2,7 @@
 
 #include <QDir>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -60,4 +60,4 @@ QStringList NdiLibraryPaths::fixedPlaces()
 #endif
 }
 
-} // namespace airo
+} // namespace fourclip

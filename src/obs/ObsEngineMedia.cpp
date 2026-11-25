@@ -2,7 +2,7 @@
 
 #include "ObsEngineParts.h"
 
-namespace airo {
+namespace fourclip {
 
 void ObsEngine::publishMedia()
 {
@@ -40,4 +40,4 @@ obs_source_t *ObsEngine::mediaSourceOf(InputId input) const
     return m_obs->scenes.mediaSource(input);
 }
 
-} // namespace airo
+} // namespace fourclip

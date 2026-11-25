@@ -2,8 +2,8 @@
 
 #include <QTest>
 
-using namespace airo;
-using namespace airo::plugincommon;
+using namespace fourclip;
+using namespace fourclip::plugincommon;
 
 // O input em que uma ação de plugin age (Placar, Bíblia): o pedido, o do plugin no ar ou o
 // primeiro da grade.

@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 namespace {
 
@@ -78,4 +78,4 @@ QVariantMap BibleEvents::payload(const BibleReading &reading, const PassageText 
             {QStringLiteral("text"), verse->text}};
 }
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

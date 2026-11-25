@@ -5,7 +5,7 @@
 #include "SwitcherController.h"
 #include "WebhookPayloads.h"
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -144,4 +144,4 @@ QJsonValue SwitcherWebhookEvents::describe(InputId id) const
     return m_known.contains(id) ? QJsonValue(m_known.value(id)) : QJsonValue(QJsonValue::Null);
 }
 
-} // namespace airo
+} // namespace fourclip

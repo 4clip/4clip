@@ -9,7 +9,7 @@
 #include <memory>
 #include <optional>
 
-namespace airo {
+namespace fourclip {
 
 class ObsPerformanceTest;
 
@@ -107,9 +107,9 @@ public:
 
     // NDI: ligado em ObsEngineNdi.cpp. O runtime é procurado ao iniciar (NdiRuntime) e o estado
     // sai por ndiRuntime(); com ele pronto, as saídas NDI vão pelo ObsNdiOutputs, a busca de
-    // fontes pelo NdiDiscovery e o input NDI pela fonte airo_ndi_source (ObsNdiSource).
+    // fontes pelo NdiDiscovery e o input NDI pela fonte fourclip_ndi_source (ObsNdiSource).
     // TODO(etapa 4): placa SDI/HDMI (plugin DeckLink) e câmera virtual (extensão de sistema do
-    // macOS) ainda não vêm na libobs do Airo. Sem suporte, a tela de Saídas mostra esses
+    // macOS) ainda não vêm na libobs do 4clip. Sem suporte, a tela de Saídas mostra esses
     // destinos desligados e um pedido falha (estado false).
     bool supportsEngineOutput(EngineOutputKind kind) const override;
     void startEngineOutput(int slot, const EngineOutputRequest &request) override;
@@ -166,7 +166,7 @@ private:
     void setHardwareDecoding(bool on);
     void setScaleQuality(VideoProcessing::ScaleQuality quality);
     void retargetDisplays();
-    // O que o Airo desenha fora do program mudou (preview, grade, displays, rascunho, cenas).
+    // O que o 4clip desenha fora do program mudou (preview, grade, displays, rascunho, cenas).
     void refreshShown();
     // Cena com a página de um input ou do rascunho (sem posse); nullptr se não existe.
     struct obs_source *pageScene(const DisplayTarget &page) const;
@@ -202,4 +202,4 @@ private:
     QVariantAnimation m_blackFade;
 };
 
-} // namespace airo
+} // namespace fourclip

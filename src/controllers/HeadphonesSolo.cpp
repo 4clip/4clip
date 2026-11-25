@@ -5,7 +5,7 @@
 #include "InputModel.h"
 #include "Logging.h"
 
-namespace airo {
+namespace fourclip {
 
 HeadphonesSolo::HeadphonesSolo(Engine *engine, const InputModel *inputs, const AudioSettingsController *settings,
                                QObject *parent)
@@ -84,4 +84,4 @@ void HeadphonesSolo::revalidate()
         select(NoInput);
 }
 
-} // namespace airo
+} // namespace fourclip

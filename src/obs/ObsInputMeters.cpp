@@ -6,7 +6,7 @@
 #include <cmath>
 #include <utility>
 
-namespace airo {
+namespace fourclip {
 
 namespace {
 
@@ -122,4 +122,4 @@ InputAudioLevel ObsInputMeters::levelOf(InputId input, const Taps &taps)
     return level;
 }
 
-} // namespace airo
+} // namespace fourclip

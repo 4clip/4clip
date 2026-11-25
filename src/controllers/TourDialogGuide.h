@@ -7,7 +7,7 @@
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 // O que o diálogo "Adicionar input" destaca em cada passo do tour, pela ordem em que o operador
 // preenche o formulário: o tipo no trilho, a fonte (câmera, texto do título), o nome e, por fim,
@@ -26,8 +26,8 @@ struct Guide
 {
     Q_GADGET
     QML_VALUE_TYPE(tourGuide)
-    Q_PROPERTY(airo::TourDialogGuide::Hint hint MEMBER hint)
-    Q_PROPERTY(airo::InputKind::Value kind MEMBER kind)
+    Q_PROPERTY(fourclip::TourDialogGuide::Hint hint MEMBER hint)
+    Q_PROPERTY(fourclip::InputKind::Value kind MEMBER kind)
 
 public:
     Hint hint = NoHint;
@@ -39,4 +39,4 @@ public:
 Guide forAddInput(TourSteps::Step step, const QVariantMap &draft, TourSteps::Cameras cameras);
 
 } // namespace TourDialogGuide
-} // namespace airo
+} // namespace fourclip

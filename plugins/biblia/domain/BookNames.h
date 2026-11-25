@@ -4,7 +4,7 @@
 
 #include <QString>
 
-namespace airo::biblia {
+namespace fourclip::biblia {
 
 // Abreviações em português do Brasil dos livros da Bíblia, pelo código USFM do pacote ("PSA" →
 // "Sl", "JOB" → "Jó", "JHN" → "Jo"). É uma tabela de dados, sem regra: livros adicionais sem
@@ -18,4 +18,4 @@ QString abbreviation(const Book &book);
 
 } // namespace BookNames
 
-} // namespace airo::biblia
+} // namespace fourclip::biblia

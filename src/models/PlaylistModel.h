@@ -6,7 +6,7 @@
 #include <QList>
 #include <QtQml/qqmlregistration.h>
 
-namespace airo {
+namespace fourclip {
 
 class InputModel;
 
@@ -52,4 +52,4 @@ private:
     int m_current = -1;
 };
 
-} // namespace airo
+} // namespace fourclip
