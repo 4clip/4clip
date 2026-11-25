@@ -63,6 +63,14 @@ Popup {
         close()
     }
 
+    // Capturas: --open=template:<chave> cria o preset novo desse modelo (ex.: --open=template:church).
+    Component.onCompleted: {
+        const prefix = "--open=template:"
+        const argument = Qt.application.arguments.find(value => value.startsWith(prefix))
+        if (argument !== undefined)
+            Qt.callLater(startFrom, argument.substring(prefix.length))
+    }
+
     ModalTracker { watched: home }
     Overlay.modal: Rectangle { color: Theme.scrimStrong }
 

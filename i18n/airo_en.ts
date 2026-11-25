@@ -9112,17 +9112,17 @@
         <translation>Bumper</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="21"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="20"/>
         <source>Exemplo: evento de domingo</source>
         <translation>Example: Sunday event</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="21"/>
         <source>O projeto de demonstração, com abas, títulos, lista e slides para explorar.</source>
         <translation>The demo project, with tabs, titles, a list and slides to explore.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
         <location filename="../src/core/templates/ChurchTemplate.cpp" line="75"/>
         <location filename="../src/core/templates/PodcastTemplate.cpp" line="37"/>
         <location filename="../src/core/templates/WeddingTemplate.cpp" line="45"/>
@@ -9130,12 +9130,12 @@
         <translation>3 cameras</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
         <source>Abas</source>
         <translation>Tabs</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectTemplates.cpp" line="23"/>
+        <location filename="../src/core/ProjectTemplates.cpp" line="22"/>
         <source>Exemplo</source>
         <translation>Example</translation>
     </message>
@@ -16830,7 +16830,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="153"/>
+        <location filename="../src/main.cpp" line="154"/>
         <source>O Airo abriu no modo simulado, sem câmeras nem transmissão. %1</source>
         <translation>Airo opened in simulated mode, without cameras or streaming. %1</translation>
     </message>
