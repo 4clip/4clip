@@ -16,7 +16,7 @@ proposta original; onde a decisão mudou algo, vale esta lista.
 | Quando trava | **Só na próxima abertura**; nada muda com o app aberto, no ar ou não |
 | Servidor | **Servidor novo do Airo**: Laravel 13 + Pest + Sanctum, repo novo (`airo-app/airo-server`, privado), na **mesma VPS** do Meu Hinário (container e banco próprios, deploy pelo GitHub Actions) |
 | Conta | Conta própria do Airo, separada do Meu Hinário; login por **e-mail com código** (sem senha) e, no app, login por código no navegador (device flow) |
-| Domínio | o dono tem um domínio (a confirmar qual); a URL do servidor é configurável no app |
+| Domínio | **ainda não decidido**: a URL do servidor é configurável no app e no servidor; entra antes do deploy |
 
 Mudanças em relação à proposta: a seção 1 (servidor) passa a ser um serviço novo; na seção 6, o
 vencido não tem modo de demonstração nem marca d'água: abre só a tela de assinatura, e nada
