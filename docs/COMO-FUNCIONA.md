@@ -80,7 +80,7 @@ Observações:
 - O site mora só em `4clip/site`. A pasta `site/` que ainda existe (não versionada) neste
   repositório é uma cópia antiga; não edite o site por ela. `4clip/downloads` não tem mais o site.
 - `4clip/4clip` é privado. O app leva a libobs (GPL): quem recebe o app e pede o código tem de
-  recebê-lo. Os pedidos chegam pelas issues de `4clip/downloads`.
+  recebê-lo. O canal para esses pedidos ainda não foi definido (o natural é o `contato@4clip.io`).
 - O repositório `4clip/.github` só guarda o perfil da organização.
 - Não existe um serviço de nuvem próprio do 4clip. As gravações vão direto do app para o S3 ou o
   Google Drive da própria igreja. O Google Drive só fica disponível com um client ID do Google

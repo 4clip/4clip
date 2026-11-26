@@ -44,7 +44,7 @@ Repositórios:
 
 Com `4clip/4clip` privado, o código do app não fica mais aberto. O app leva a libobs (GPL): quem
 recebe o app e pede o código tem de recebê-lo (por exemplo, um acesso de leitura ou um pacote com o
-código da versão que a pessoa tem). Os pedidos chegam pelas issues de `4clip/downloads`.
+código da versão que a pessoa tem). O canal para esses pedidos ainda não foi definido (o natural é o `contato@4clip.io`).
 
 VPS: `root@82.112.244.150` (Hostinger, `srv1323974`), acesso com `~/.ssh/id_ed25519`. Ela também
 serve o Meu Hinário (`meuhinario.com.br`). Qualquer mudança no edge afeta os dois projetos.
@@ -751,8 +751,8 @@ pela publicação manual (seção 3).
 ### Código-fonte (GPL)
 
 Com `4clip/4clip` privado, quem recebe o app e pede o código da libobs e do 4clip tem de recebê-lo.
-Falta definir como entregar (acesso de leitura, pacote por versão) e registrar no README de
-`4clip/downloads`, onde chegam os pedidos (issues).
+Falta definir como entregar (acesso de leitura, pacote por versão) e por onde chegam os pedidos (o natural é o
+`contato@4clip.io`).
 
 ### Notarização e assinatura de código
 

@@ -714,7 +714,7 @@ Sugestões:
 - A organização está com deploy keys desativadas, o que deixa o timer do site desligado (veja
   [Site 4clip.io](#site-4clipio)).
 - Com o código do app privado, vale a obrigação da GPL (libobs): entregar o código a quem recebe o
-  app e pede. Os pedidos chegam pelas issues de `4clip/downloads`; ainda não há processo definido.
+  app e pede. Ainda não há canal nem processo definido para esses pedidos (o natural é o `contato@4clip.io`).
 
 ### Produto e cobrança
 
