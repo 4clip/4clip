@@ -25,7 +25,7 @@ precisa mudar no motor; na seção 9, o login por código do app aponta para o s
 
 ## Ponto de partida
 
-- **Site** (`site/index.html`, seção Preços): um plano só, **R$ 59,90 por mês**, tudo incluído,
+- **Site** (`index.html` do repositório `4clip/site`, seção Preços): um plano só, **R$ 59,90 por mês**, tudo incluído,
   **15 dias grátis sem cartão**, **um computador por assinatura**, sem fidelidade, cancelou → vale
   até o fim do mês pago, "nada é cobrado sozinho" ao fim do teste.
 - **App:** já tem cofre de segredos (`SecretStore`: Keychain no macOS; memória nos outros),

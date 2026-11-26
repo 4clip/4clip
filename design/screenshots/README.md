@@ -13,7 +13,7 @@ App do computador (macOS, motor libobs), em português, preset "Culto de domingo
 
 Como foram feitas:
 
-- As "câmeras" são as fotos de cena do site (`site/img/cena-*.jpg`) em inputs Imagem com o detalhe
+- As "câmeras" são as fotos de cena do site (`img/cena-*.jpg` do repositório `4clip/site`) em inputs Imagem com o detalhe
   "Câmera · SDI n": não havia câmeras ligadas na máquina.
 - Os monitores de preview e program mostram o quadro que a libobs desenhou de fato (o mesmo que foi
   gravado); a vista nativa da libobs não entra na captura da janela, então o quadro foi lido da

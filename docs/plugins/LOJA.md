@@ -155,7 +155,7 @@ Preço, licenças e repasse entram depois em tabelas próprias, sem mudar estas.
 ## Direção visual
 
 A preocupação é real: páginas feitas no automático saem todas iguais. A loja segue a mesma
-identidade do site do 4clip (`site/index.html`) e estas regras:
+identidade do site do 4clip (`index.html` do repositório `4clip/site`) e estas regras:
 
 **Identidade**
 

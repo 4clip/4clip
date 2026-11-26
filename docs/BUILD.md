@@ -15,7 +15,9 @@ Nomes fixos dos arquivos (o site aponta para eles nas releases do repositório p
 
 ## GitHub Actions
 
-Dois workflows, e um job por sistema:
+Dois workflows, e um job por sistema. Com `4clip/4clip` privado, eles consomem minutos pagos do
+GitHub; enquanto a cobrança da organização estiver bloqueada (Settings › Billing), não rodam
+([DEPLOY.md, seção 7](DEPLOY.md#7-o-que-falta-configurar)).
 
 - `.github/workflows/build.yml`: push na `main`, pull request e "Run workflow"
   (`workflow_dispatch`). Os jobs `linux` e `windows` rodam sempre; o `macos` (minuto 10x mais
@@ -47,7 +49,8 @@ O `build.yml` compila os três sistemas com `FOURCLIP_LICENSE_SERVER_URL=https:/
 (o 4clip-conta) e com a chave pública das licenças do secret `FOURCLIP_LICENSE_PUBLIC_KEYS`, no
 formato `id=base64` (ex.: `2026-11=<chave pública Ed25519 em base64>`). A chave nunca entra no
 repositório. Sem o secret, o app sai sem conferir licença (`LicenseController::enabled` só liga
-com chave), como antes. Quem administra o servidor gera o par de chaves na VPS e grava a pública:
+com chave), como antes. Quem administra o servidor gera o par de chaves (a privada vai para a
+`ENV_FILE` da conta; veja o `docs/DEPLOY.md` de `4clip/conta`) e grava a pública:
 
 ```bash
 gh secret set FOURCLIP_LICENSE_PUBLIC_KEYS --repo 4clip/4clip --body '2026-11=<base64>'
@@ -57,18 +60,17 @@ A partir da release seguinte, os pacotes passam a conferir as licenças assinada
 
 ## Site (https://4clip.io)
 
-O site é estático (HTML, CSS e JS, sem build) e fica no repositório `4clip/downloads`, o mesmo das
-releases públicas. Ele **não usa o GitHub Pages**: é servido pelo Caddy global da VPS, a partir de
-`/srv/sites/4clip`, com as rotas em [deploy/caddy/4clip.caddy](../deploy/caddy/4clip.caddy)
-(instaladas no edge com `edge-site install 4clip deploy/caddy/4clip.caddy`). Para publicar, a
-partir de um clone do `4clip/downloads`:
+O site é estático (HTML, CSS e JS, sem build) e fica no repositório **privado** `4clip/site`
+(clone em `/Users/jeidison/Projects/4clip-site`), junto com as rotas dele no edge
+(`deploy/caddy/4clip.caddy`). Ele **não usa o GitHub Pages** nem o GitHub Actions: é servido pelo
+Caddy global da VPS, a partir de `/srv/sites/4clip`. Para publicar, faça commit na `main` de
+`4clip/site`; a VPS busca a `main` a cada minuto e publica sozinha (timer `4clip-site-sync`). Enquanto
+o timer não estiver ligado, a publicação é manual. Detalhes em
+[DEPLOY.md, seção do site](DEPLOY.md#3-site-4clipio) e no `README.md` de `4clip/site`.
 
-```bash
-rsync -az --delete --exclude README.md --exclude .nojekyll --exclude CNAME --exclude .git ./ root@<vps>:/srv/sites/4clip/
-```
-
-Os downloads continuam vindo das releases do GitHub (link fixo acima). Numa versão nova, troque no
-`index.html` a versão e o tamanho de cada pacote.
+Os downloads continuam vindo das releases de `4clip/downloads` (link fixo acima), que hoje só tem o
+`README.md` e as releases. Numa versão nova, troque no `index.html` de `4clip/site` a versão e o
+tamanho de cada pacote.
 
 ## macOS (Apple Silicon)
 
