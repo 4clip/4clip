@@ -3,7 +3,7 @@
 # Gera os três pacotes pelo build.yml (workflow_call; na tag o job macos também roda) e cria a
 # release da tag neste repositório com os três arquivos. Se existir o secret
 # PUBLIC_RELEASES_TOKEN (criado à mão por quem administra a organização, com escrita só no
-# repositório do site), cria a mesma release no repositório público, de onde o site baixa
+# repositório público 4clip/downloads), cria a mesma release nele, de onde o site baixa
 # (releases/latest/download/<nome>). Sem o secret, avisa e a cópia é feita à mão (docs/BUILD.md).
 #
 # Atualização automática (docs/ATUALIZACOES.md): com o secret FOURCLIP_UPDATE_SIGNING_KEY (chave

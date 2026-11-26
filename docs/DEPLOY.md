@@ -404,17 +404,11 @@ Se veio depois do passo 4, a última linha é "Deploy falhou. O 4clip-conta cont
 cópia em ..." e as linhas de antes dizem o que quebrou. O site fica em manutenção (`503`). Três
 saídas:
 
-1. **Corrigir e rodar de novo.** O tar só é apagado no fim de um deploy que deu certo, então ele
-   continua em `/tmp` e o mesmo comando serve. A trava é solta quando o script termina.
-
-   ```bash
-   # $rev é a mesma revisão do deploy (git rev-parse HEAD no clone da conta)
-   ssh root@82.112.244.150 "bash /tmp/install-release.sh /tmp/4clip-conta-$rev.tar.gz $rev"
-   ```
-
-   (O `.env` em `/tmp` é apagado no fim, com ou sem sucesso; o mais simples é rodar o
-   `publicar.sh` de novo.) Se a correção foi no código ou na `ENV_FILE`, publique pela seção
-   "Deploy" acima.
+1. **Corrigir e rodar de novo** com o mesmo `bash deploy/production/publicar.sh`. Quando a
+   publicação falha, o `.env` de `/tmp` e o instalador (`/tmp/4clip-conta-<rev>-install.sh`) já
+   foram apagados, então não dá para chamar o instalador de novo à mão; o `publicar.sh` reenvia o
+   código, o instalador e o `.env`. A trava é solta quando o script termina. Se a correção foi no
+   código, faça o commit e o push na `main` antes; se foi na configuração, edite a `ENV_FILE`.
 
 2. **Voltar à versão anterior:** "Rollback" abaixo.
 3. **Sair da manutenção sem terminar o deploy**, só se o erro foi num passo que não mexe no app
@@ -540,9 +534,9 @@ Mudar a configuração: edite a variável (pelo site do GitHub ou
 | Pública, no app | Secret `FOURCLIP_LICENSE_PUBLIC_KEYS` do `4clip/4clip`, formato `2026-11=<base64>` |
 
 - O arquivo `/etc/4clip-conta/license.pem` **saiu da VPS**: a chave agora só vive na `ENV_FILE` (e
-  nas cópias do `.env` em `/var/backups/4clip-conta/release-*/`). A pasta `/etc/4clip-conta` pode
-  continuar existindo vazia; o `FOURCLIP_LICENSE_PRIVATE_KEY_PATH` é o jeito antigo e é ignorado
-  quando a chave está no `.env`.
+  nas cópias do `.env` em `/var/backups/4clip-conta/release-*/`). A pasta `/etc/4clip-conta` continua
+  existindo, vazia: o `install-release.sh` a cria e o `compose.yaml` a monta no `app`. O
+  `FOURCLIP_LICENSE_PRIVATE_KEY_PATH` é o jeito antigo e é ignorado quando a chave está no `.env`.
 - Guarde uma cópia offline (gerenciador de senhas). **Se ela se perder, o servidor não emite mais
   licenças que os apps instalados aceitam.** Quem a tiver emite licenças válidas.
 - Ainda **precisa conferir** se a pública gravada no secret do app é a mesma de `config/fourclip.php`.

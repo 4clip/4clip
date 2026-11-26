@@ -117,7 +117,7 @@ fourclip://pair?host=192.168.0.10&port=4600&code=482913&name=MacBook%20da%20m%C3
 | `host` | sim | IP do computador na rede local (o mesmo do endereço mostrado no cartão) |
 | `port` | sim | porta do WebSocket (o app usa 4600 se faltar) |
 | `code` | sim | o código atual, só os 6 dígitos |
-| `name` | quase sempre | nome do computador (o mesmo do [anúncio na rede](#achar-o-fourclip-na-rede-mdns)), em UTF-8 com codificação de URL (`%20` para espaço). Fica de fora só se o link não couber no QR (nome com mais de ~100 caracteres) |
+| `name` | quase sempre | nome do computador (o mesmo do [anúncio na rede](#achar-o-4clip-na-rede-mdns)), em UTF-8 com codificação de URL (`%20` para espaço). Fica de fora só se o link não couber no QR (nome com mais de ~100 caracteres) |
 | `http` | só com a API HTTP ligada | porta da API HTTP (para os [snapshots](#snapshot-jpeg)) |
 
 - O QR só aparece com o WebSocket ligado e um código valendo; some quando o código vence, é
@@ -201,7 +201,7 @@ A primeira mensagem tem que ser um `hello` com um token válido (o principal ou 
 - `project`, `host`, `httpPort` e `wsPort` só vêm para tokens com a permissão `read` (a mesma
   regra do `state` e dos eventos); sem ela, o `hello` termina em `permissions`.
 - `project`: nome do preset aberto (`""` se nenhum). Muda com o evento [`project`](#4-eventos).
-- `host`: nome do computador, o mesmo do [anúncio na rede](#achar-o-fourclip-na-rede-mdns) e do QR.
+- `host`: nome do computador, o mesmo do [anúncio na rede](#achar-o-4clip-na-rede-mdns) e do QR.
 - `httpPort`: porta da API HTTP, ou `null` com ela desligada (ou com a porta ocupada).
 - `wsPort`: porta do WebSocket (`null` só no `state` pelo HTTP com o WebSocket desligado).
 
