@@ -141,9 +141,8 @@ Iguais: está em dia. Diferentes por mais de um minuto: veja o journal. Erros co
 `Permission denied (publickey)` (chave de deploy não cadastrada ou removida de `4clip/site`) e
 "Sem index.html" (a `main` está sem a página inicial; nada foi publicado).
 
-> Em 26/11/2026 o timer ainda **não estava ligado**: a organização está com deploy keys
-> desativadas. Até o dono habilitar e a chave ser cadastrada, `/var/lib/4clip-site/revision` pode
-> não existir e o site só muda pela publicação manual descrita no DEPLOY.md.
+> O timer está ligado desde 26/11/2026, 15:57 UTC, com a chave somente leitura cadastrada em
+> `4clip/site` (id 171225872). No teste, um commit foi publicado em cerca de um minuto.
 
 ### Conta (conta.4clip.io)
 
@@ -395,9 +394,10 @@ Evite `docker restart edge-caddy`: derruba todos os sites por alguns segundos. P
    ls -la /srv/sites/4clip/index.html
    ```
    Se `index.html` sumiu (um `rsync --delete` rodado da pasta errada, por exemplo), publique de novo
-   a partir de `4clip/site`. Com o timer ligado, apague a revisão para forçar uma publicação
+   a partir de `4clip/site`: apague a revisão para forçar uma publicação
    **(muda o estado)**: `rm /var/lib/4clip-site/revision && systemctl start 4clip-site-sync.service`.
-   Sem o timer, use a publicação manual de [DEPLOY.md, seção do site](DEPLOY.md#3-site-4clipio).
+   Se o timer não consegue publicar (veja o journal), há uma publicação manual de emergência em
+   [DEPLOY.md, seção do site](DEPLOY.md#3-site-4clipio).
    A fonte está segura no GitHub.
 4. A rota está instalada? `edge-site list` deve mostrar `4clip`. Se não, reinstale a partir do seu
    computador **(muda o edge)**. O `edge-site` lê o arquivo do disco da VPS:
@@ -711,8 +711,6 @@ Sugestões:
   bloqueada. Hoje nenhum workflow do `4clip/4clip` nem do `4clip/conta` roda: nenhum build ou release
   do app sai até o dono resolver Settings › Billing da organização. O deploy da conta segue pelo
   `publicar.sh` e o do site pelo timer da VPS, os dois fora do Actions.
-- A organização está com deploy keys desativadas, o que deixa o timer do site desligado (veja
-  [Site 4clip.io](#site-4clipio)).
 - Com o código do app privado, vale a obrigação da GPL (libobs): entregar o código a quem recebe o
   app e pede. Ainda não há canal nem processo definido para esses pedidos (o natural é o `contato@4clip.io`).
 

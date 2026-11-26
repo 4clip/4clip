@@ -306,8 +306,8 @@ O passo a passo está em [DEPLOY.md](DEPLOY.md), com o
   [DEPLOY.md, seção da conta](DEPLOY.md#4-conta-conta4clipio) e o `docs/DEPLOY.md` do repositório
   `4clip/conta`.
 - **Site (`4clip.io`):** commit na `main` de `4clip/site`. Na VPS, o timer `4clip-site-sync` busca
-  a `main` a cada minuto (chave de deploy somente leitura) e publica em `/srv/sites/4clip`. O timer
-  ainda espera a organização habilitar deploy keys; até lá a publicação é manual. Veja
+  a `main` a cada minuto (chave de deploy somente leitura) e publica em `/srv/sites/4clip`. Está ligado
+  desde 26/11/2026: o site novo entra no ar cerca de um minuto depois do push. Veja
   [DEPLOY.md, seção do site](DEPLOY.md#3-site-4clipio).
 
 ## Quando algo dá errado: por onde começar
@@ -340,7 +340,6 @@ segundos. Prefira `edge-site reload`, que valida a configuração antes de recar
 | Monitoramento | Não há alerta automático: toda checagem é feita à mão ([MONITORAMENTO.md](MONITORAMENTO.md)) |
 | Licença no app | A 0.2.1 é a primeira com licença; o login e a licença contra a conta ainda não foram registrados como conferidos |
 | Release | Cópia para `4clip/downloads` e `SHA256SUMS.txt` manuais |
-| Site | Deploy automático pronto, mas o timer só liga depois que a organização habilitar deploy keys |
 | macOS | Sem Developer ID e sem notarização |
 | Windows | Só zip portátil, sem instalador, sem assinatura de código e sem fonte Navegador |
 | Cofre de segredos no Windows e no Linux | O código usa o Gerenciador de Credenciais (Windows) e a libsecret (Linux, `libsecret-1-dev` no CI), com `MemorySecretStore` só quando o build sai sem libsecret; falta testar em aparelho. [BUILD.md](BUILD.md) ainda diz que o Linux guarda só na memória |
