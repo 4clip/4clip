@@ -24,7 +24,7 @@ Outros documentos:
 |---|---|---|
 | App desktop (macOS, Windows, Linux) | Computador da igreja | Tag `vX.Y.Z` no `4clip/4clip` → workflow `release` (precisa do Actions pago; seção 7) → cópia (hoje manual) para `4clip/downloads` |
 | Feed de atualização (`4clip-update.json` + `.sig`) | Release pública de `4clip/downloads` | Gerado e assinado pelo workflow `release`; vai junto na cópia pública |
-| Site `4clip.io` | VPS, pasta `/srv/sites/4clip`, servido pelo `edge-caddy` | Commit na `main` de `4clip/site`; a VPS busca e publica sozinha a cada minuto (timer `4clip-site-sync`, ainda não ligado; seção 3) |
+| Site `4clip.io` | VPS, pasta `/srv/sites/4clip`, servido pelo `edge-caddy` | Commit na `main` de `4clip/site`; a VPS busca e publica sozinha a cada minuto (timer `4clip-site-sync`; seção 3) |
 | `www.4clip.io` | `edge-caddy` | Redireciona para `https://4clip.io` (mesmo arquivo de rotas do site, em `4clip/site`) |
 | Conta `conta.4clip.io` (Laravel) | VPS, `/var/www/4clip-conta`, projeto Docker `4clip-conta` | `bash deploy/production/publicar.sh` no clone da conta (leva o `.env` da variável `ENV_FILE`) |
 | Caddy global (edge) | VPS, `/srv/edge`, container `edge-caddy` | Cópia do repositório `vps-hinario` + `edge-site` |
@@ -205,11 +205,11 @@ instaladores vêm das releases de `4clip/downloads`.
 
 Em até um minuto depois do push o site novo está no ar. Não precisa recarregar o Caddy.
 
-> **Pendente (26/11/2026):** a organização `4clip` está com "deploy keys" desativadas. O dono
-> precisa habilitar o uso de deploy keys nas configurações da organização; só então a chave pública de
-> `/root/.ssh/4clip-site-deploy` é cadastrada em `4clip/site` (Settings › Deploy keys, sem
-> escrita) e o timer é ligado (`systemctl enable --now 4clip-site-sync.timer`). Até lá, nada
-> publica sozinho; use a publicação manual abaixo.
+> **Ligado desde 26/11/2026, 15:57 UTC.** A organização `4clip` passou a permitir deploy keys, a
+> chave pública de `/root/.ssh/4clip-site-deploy` está cadastrada em `4clip/site` (Settings › Deploy
+> keys, "VPS 82.112.244.150 (deploy do site, só leitura)", id 171225872, sem escrita) e o
+> `4clip-site-sync.timer` está habilitado (`systemctl enable --now`). No teste, um commit na `main`
+> foi publicado em cerca de um minuto.
 
 Ao mudar `deploy/sync-site.sh` ou as unidades, reinstale à mão na VPS (o timer não se atualiza
 sozinho):
@@ -221,10 +221,12 @@ scp deploy/4clip-site-sync.service deploy/4clip-site-sync.timer root@82.112.244.
 ssh root@82.112.244.150 'chmod 755 /usr/local/sbin/4clip-site-sync && systemctl daemon-reload'
 ```
 
-### Publicação manual (só enquanto o timer não estiver ligado)
+### Publicação manual (só emergência)
 
-A partir do clone de `4clip/site` na `main` atualizada, com as mesmas exclusões do script. Veja
-antes o que vai mudar (o `--delete` apaga na VPS o que não existe no clone):
+Use apenas se o timer não conseguir publicar (GitHub fora do ar, chave de deploy removida) e o site
+precisar mudar já. No dia a dia, o commit na `main` basta. A partir do clone de `4clip/site` na
+`main` atualizada, com as mesmas exclusões do script. Veja antes o que vai mudar (o `--delete`
+apaga na VPS o que não existe no clone):
 
 ```bash
 cd /Users/jeidison/Projects/4clip-site
@@ -238,9 +240,9 @@ rsync -rlptzv --dry-run --delete \
 - Rode **de dentro do clone** e com a barra em `./`. Da pasta errada, o `--delete` apaga o site.
 - Sem `-o` e `-g` (o `-a` os inclui): os arquivos gravados ficam com o dono `root`. Não use
   `--chown`: o `rsync` do macOS (`openrsync`) não aceita essa opção.
-- Com o timer ligado, não publique assim: ele não compara arquivos, só a revisão em
-  `/var/lib/4clip-site/revision`, e uma cópia manual de outra revisão fica no ar até o próximo
-  commit.
+- O timer não compara arquivos, só a revisão em `/var/lib/4clip-site/revision`: uma cópia manual
+  fica no ar até o próximo commit. Quando o timer voltar a funcionar, force uma publicação da `main`
+  com `rm /var/lib/4clip-site/revision && systemctl start 4clip-site-sync.service`.
 
 ### Atualizar o conteúdo
 
@@ -741,12 +743,6 @@ cobrança da conta GitHub está bloqueada. Consequências:
 - O site não usa o Actions: quem publica é o timer da VPS (seção 3).
 
 Conferir se voltou a rodar: `gh run list --repo 4clip/4clip -L 5`.
-
-### Deploy keys na organização (site)
-
-A organização está com "deploy keys" desativadas. Enquanto o dono não habilitar, a chave somente
-leitura da VPS não entra em `4clip/site` e o timer `4clip-site-sync` fica desligado: o site só muda
-pela publicação manual (seção 3).
 
 ### Código-fonte (GPL)
 
