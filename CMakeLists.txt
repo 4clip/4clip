@@ -1378,7 +1378,9 @@ endif()
 add_subdirectory(plugins/common) # biblioteca comum dos plugins (desenho, rede, servidor local)
 add_subdirectory(plugins/meuhinario)
 add_subdirectory(plugins/biblia)
-add_subdirectory(plugins/placar) # Placar: domínio, plugin (FourclipPlacar) e página do placar
+# Placar: fora do 4clip desde a 0.2.2 (vai para a loja como plugin instalável). Continua compilando
+# com os testes dele, mas não entra no app.
+add_subdirectory(plugins/placar)
 
 # Plugins instaláveis (docs/plugins/SISTEMA-DE-PLUGINS.md, "Plugins instaláveis"): pacote
 # .4clipplugin assinado (ed25519 pela OpenSSL), processo separado por Qt Remote Objects, SDK e loja.
@@ -1597,7 +1599,7 @@ endif()
 qt_add_executable(fourclip src/main.cpp)
 
 target_link_libraries(fourclip PRIVATE fourclipui fourclipuiplugin meuhinario_plugin meuhinario_pluginplugin
-    biblia_plugin biblia_pluginplugin placar_plugin placar_pluginplugin)
+    biblia_plugin biblia_pluginplugin)
 if(FOURCLIP_WITH_LIBOBS)
     target_link_libraries(fourclip PRIVATE fourclipobs)
     target_compile_definitions(fourclip PRIVATE FOURCLIP_WITH_LIBOBS)

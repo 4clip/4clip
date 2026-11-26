@@ -36,7 +36,7 @@ gravação, telão e transmissão para a internet.
 | Gravação | Gravação, MultiCorder (ISO), replay, envio para a nuvem (S3 e compatíveis, Google Drive) |
 | Transmissão | RTMP/RTMPS |
 | Organização | Programação (rundown), playlist, presets `.4clip` |
-| Integração | API local (WebSocket, HTTP e obs-websocket), webhooks, plugins (Meu Hinário, Bíblia, Placar) |
+| Integração | API local (WebSocket, HTTP e obs-websocket), webhooks, plugins (Meu Hinário, Bíblia; Placar e outros pela loja) |
 | Conta | Assinatura (licença) e atualização automática |
 
 Os detalhes de cada item estão em [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -65,7 +65,7 @@ Os detalhes de cada item estão em [ARCHITECTURE.md](ARCHITECTURE.md).
 | **Conta e licenças** | Cadastro, assinatura (Asaas), login do app e emissão das licenças | https://conta.4clip.io, Laravel + SQLite no repositório privado `4clip/conta` (local: `/Users/jeidison/Projects/4clip-conta`) |
 | **Edge (Caddy global)** | Recebe as portas 80/443 da VPS e encaminha para cada projeto | Container `edge-caddy`; fonte em `/Users/jeidison/Projects/vps-hinario`, cópia em `/srv/edge` |
 | **App mobile "4clip Remoto"** | Controle remoto do 4clip pelo celular, na rede local | Pasta `mobile/` deste repositório (Expo/React Native, bundle `io.fourclip.remoto`) |
-| **Plugins** | Meu Hinário, Bíblia, Placar e plugins externos `.4clipplugin` | Contrato em `src/plugins/api`, host em `src/plugins/host`; documentação em [plugins/](plugins/) |
+| **Plugins** | Meu Hinário, Bíblia e plugins externos `.4clipplugin` (da loja em 4clip.io/loja ou de arquivo) | Contrato em `src/plugins/api`, host em `src/plugins/host`; documentação em [plugins/](plugins/) |
 | **Nuvem de gravações** | Envio das gravações para o S3 (e compatíveis) ou o Google Drive da igreja | Configurado no app; veja [NUVEM.md](NUVEM.md) |
 
 Observações:

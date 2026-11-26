@@ -2196,7 +2196,9 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
 
 Desenho e estado em [plugins/PLACAR.md](plugins/PLACAR.md). Em resumo:
 
-- Plugin que vem com o 4clip, compilado junto, em `plugins/placar/`: `domain/` (`placar_domain`,
+- Fora do 4clip desde a 0.2.2: o código e os testes ficam, mas o `main.cpp` não registra o plugin
+  nem o `fourclip` liga com ele; volta pela loja como plugin instalável ([LOJA.md](plugins/LOJA.md)).
+- Plugin em `plugins/placar/`: `domain/` (`placar_domain`,
   só QtCore/QtGui: esportes e regras, partida, relógio, Desfazer, serialização e desenho em
   `QImage`), `app/` e `qml/` (`placar_plugin`, módulo QML `FourclipPlacar`, ligado ao `fourclip` com
   `placar_pluginplugin`) e `resources/scoreboard.html`. Só depende de `fourclip_plugin_api` e de

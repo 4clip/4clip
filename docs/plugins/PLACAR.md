@@ -2,7 +2,9 @@
 
 Estado: implementado em 23/11/2026 na branch `lote-placar` (domínio, plugin no ar, aba, janela,
 retomada). Em 24/11/2026 o modelo "Evento esportivo" saiu (o 4clip passou a focar em igrejas); o
-plugin continua, para gincanas e campeonatos da igreja. Depende do [sistema de plugins](SISTEMA-DE-PLUGINS.md) e
+plugin continua, para gincanas e campeonatos da igreja. Na 0.2.2 (26/11/2026) saiu do 4clip: o
+código segue em `plugins/placar/` com os testes, mas o app não o registra; ele volta pela loja
+quando virar plugin instalável ([LOJA.md](LOJA.md)). Depende do [sistema de plugins](SISTEMA-DE-PLUGINS.md) e
 da biblioteca comum `plugins/common`. Referência visual: `design/mockup/AddScoreboard.dc.html`
 (Adicionar input › Placar), `ScoreboardTab.dc.html` (aba do painel) e `ScoreboardControl.dc.html`
 (janela Placar).

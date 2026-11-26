@@ -8,7 +8,6 @@
 #include "Logging.h"
 #include "MeuHinarioPlugin.h"
 #include "PackageQmlGuard.h"
-#include "PlacarPlugin.h"
 #include "PluginRegistry.h"
 #include "PresetLinkController.h"
 #include "PresetsController.h"
@@ -39,7 +38,6 @@ Q_IMPORT_QML_PLUGIN(FourclipUiPlugin)
 // Plugins que vêm com o 4clip (QML deles em módulos próprios).
 Q_IMPORT_QML_PLUGIN(FourclipMeuHinarioPlugin)
 Q_IMPORT_QML_PLUGIN(FourclipBibliaPlugin)
-Q_IMPORT_QML_PLUGIN(FourclipPlacarPlugin)
 
 namespace {
 
@@ -171,12 +169,11 @@ std::unique_ptr<fourclip::Engine> createEngineInSavedLanguage(QString *error)
 }
 
 // Os plugins que vêm com o 4clip; os instalados (.4clipplugin) entram depois deles e antes de
-// ativar os guardados.
+// ativar os guardados. O Placar saiu do 4clip: vai para a loja como plugin instalável.
 void loadPlugins(fourclip::AppController &controller)
 {
     controller.plugins()->add(std::make_unique<fourclip::meuhinario::MeuHinarioPlugin>());
     controller.plugins()->add(std::make_unique<fourclip::biblia::BibliaPlugin>());
-    controller.plugins()->add(std::make_unique<fourclip::placar::PlacarPlugin>());
     controller.externalPlugins()->loadInstalled();
     controller.plugins()->activateSaved();
 }
