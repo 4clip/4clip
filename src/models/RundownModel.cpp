@@ -51,8 +51,9 @@ RundownModel::RundownModel(const InputModel *inputs, QObject *parent)
 {
     connect(inputs, &QAbstractItemModel::dataChanged, this,
             [this](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
-                if (roles.isEmpty() || roles.contains(InputModel::NameRole) || roles.contains(InputModel::NumberRole))
-                    emitRoles({NumberRole, NameRole});
+                if (roles.isEmpty() || roles.contains(InputModel::NameRole) || roles.contains(InputModel::NumberRole)
+                    || roles.contains(InputModel::KindRole))
+                    emitRoles({NumberRole, NameRole, KindRole});
                 if (roles.isEmpty() || roles.contains(InputModel::MediaDurationRole))
                     refreshTiming();
             });
@@ -78,6 +79,7 @@ QVariant RundownModel::data(const QModelIndex &index, int role) const
     case InputIdRole: return item.input;
     case NumberRole: return inputData(item.input, InputModel::NumberRole).toInt();
     case NameRole: return inputData(item.input, InputModel::NameRole).toString();
+    case KindRole: return inputData(item.input, InputModel::KindRole);
     case DurationRole: return RundownTime::formatDuration(m_durationsMs.value(row));
     case HasMediaRole: return mediaDurationMs(item.input) > 0;
     case CompactRole: return m_compact.value(row);
@@ -97,6 +99,7 @@ QHash<int, QByteArray> RundownModel::roleNames() const
         {InputIdRole, "inputId"},
         {NumberRole, "number"},
         {NameRole, "name"},
+        {KindRole, "kind"},
         {DurationRole, "duration"},
         {HasMediaRole, "hasMedia"},
         {BlockIdRole, "blockId"},
@@ -230,7 +233,7 @@ QList<RundownItemId> RundownModel::settledIds(const QList<RundownItem> &items) c
 
 void RundownModel::refreshInputs()
 {
-    emitRoles({NumberRole, NameRole});
+    emitRoles({NumberRole, NameRole, KindRole});
     refreshTiming();
 }
 

@@ -393,6 +393,7 @@ qt_add_qml_module(fourclipui
         qml/PluginStoreHowTo.qml
         qml/PluginStoreNotice.qml
         qml/ClockIcon.qml
+        qml/InputKindIcon.qml
         qml/GearIcon.qml
         qml/PluginStoreScreenshots.qml
         qml/PluginStoreSection.qml

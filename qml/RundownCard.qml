@@ -2,7 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// Cartão de um item da programação. Inteiro: número, nome, miniatura, selo e duração.
+// Cartão de um item da programação. Inteiro: número, nome, ícone do tipo (o × de tirar no
+// lugar dele com o mouse em cima), miniatura, selo e duração.
 // Item com pedido de plugin (hino da fila): o título é o rótulo do pedido no lugar do nome.
 // Compacto (pouco espaço): número e nome na vertical. Clique manda ao preview, duplo clique
 // leva ao ar (como na grade); Cmd/Ctrl e Shift só selecionam.
@@ -13,6 +14,7 @@ Rectangle {
     property int inputId: -1
     property int number: 0
     property string name
+    property int kind: -1 // InputKind do input
     // Rótulo do pedido ao plugin ("Hino 15 · Castelo forte"); vazio no item comum.
     property string cue
     property string duration
@@ -139,13 +141,20 @@ Rectangle {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                width: parent.width - 30 - (remove.visible ? remove.width + 5 : 0)
+                // 30: número e espaço; o ícone do tipo e o × dividem a mesma vaga de 18 + 5.
+                width: parent.width - 30 - 23
                 text: card.title
                 color: Theme.text
                 font.family: Theme.sans
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
+            }
+            InputKindIcon {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: !remove.visible && path.length > 0
+                size: 14
+                kind: card.kind
             }
             TButton {
                 id: remove

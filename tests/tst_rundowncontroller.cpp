@@ -93,6 +93,19 @@ private slots:
         QCOMPARE(role(0, RundownModel::NumberRole).toInt(), 2);
     }
 
+    // O cartão desenha o ícone do tipo do input.
+    void itemsCarryInputKind()
+    {
+        Input video = input(6, QStringLiteral("Vinheta"));
+        video.kind = InputKind::Video;
+        QList<Input> list{input(1, QStringLiteral("Câmera")), video};
+        inputs->setInputs(list);
+        rundown->addInput(1);
+        rundown->addInput(6);
+        QCOMPARE(role(0, RundownModel::KindRole).toInt(), int(InputKind::Camera));
+        QCOMPARE(role(1, RundownModel::KindRole).toInt(), int(InputKind::Video));
+    }
+
     void removeDropsItemAndEmptyBlock()
     {
         Rundown start = plain(3);

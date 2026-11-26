@@ -41,6 +41,7 @@ public:
         InputIdRole,
         NumberRole, // número do input na grade
         NameRole,
+        KindRole,       // InputKind do input (o cartão desenha o ícone do tipo)
         DurationRole,   // texto "4:30"
         HasMediaRole,   // duração vem da mídia (não editável)
         BlockIdRole,    // NoBlock fora de bloco
