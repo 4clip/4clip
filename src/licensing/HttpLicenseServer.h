@@ -28,12 +28,14 @@ public:
     void revokeToken(const QString &token) override;
     void startDeviceLogin(const QString &deviceName, Callback<DeviceCodeReply> done) override;
     void pollDeviceLogin(const QString &deviceCode, Callback<DevicePollReply> done) override;
+    void redeemSignInLink(const QString &code, const QString &deviceName, Callback<DevicePollReply> done) override;
 
 private:
     using JsonHandler = std::function<void(int status, const QJsonObject &body)>;
 
     void send(const QByteArray &verb, const QString &path, const QString &token, const QJsonObject &body,
               JsonHandler handler);
+    void postForToken(const QString &path, const QJsonObject &body, Callback<DevicePollReply> done);
     void postLicense(const QString &path, const QString &token, const MachineIdentity &machine,
                      Callback<LicenseReply> done);
 

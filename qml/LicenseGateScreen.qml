@@ -11,6 +11,8 @@ Popup {
     readonly property var license: App.license
     readonly property var login: license.login
     readonly property bool waitingCode: login.state === AccountLogin.WaitingApproval
+    // Janela estreita: só o conteúdo, sem o lado da marca.
+    readonly property bool wide: width >= 820
     readonly property bool wantsPayment: license.lockReason === LicenseController.LockReason.Expired
                                          || license.lockReason === LicenseController.LockReason.TrialUsed
 
@@ -18,8 +20,8 @@ Popup {
     modal: true
     dim: true
     z: 1000
-    padding: 28
-    width: Math.min(460, (parent ? parent.width : 460) - 48)
+    padding: 8
+    width: Math.min(940, (parent ? parent.width : 940) - 48)
     anchors.centerIn: Overlay.overlay
     closePolicy: Popup.NoAutoClose
 
@@ -34,53 +36,85 @@ Popup {
         border.color: Theme.panelBorder
     }
 
-    contentItem: ColumnLayout {
-        spacing: 14
+    contentItem: RowLayout {
+        spacing: 0
 
-        Text {
-            text: "FOURCLIP"
-            color: Theme.accentText
-            font.family: Theme.sans
-            font.pixelSize: 13
-            font.weight: Font.Bold
-            font.letterSpacing: 1.2
-        }
-        Text {
-            Layout.fillWidth: true
-            text: texts.lockTitle
-            color: Theme.text
-            font.family: Theme.sans
-            font.pixelSize: 20
-            font.weight: Font.DemiBold
-            wrapMode: Text.WordWrap
-        }
-        Text {
-            Layout.fillWidth: true
-            text: texts.lockMessage
-            color: Theme.textSecondary
-            font.family: Theme.sans
-            font.pixelSize: 13
-            wrapMode: Text.WordWrap
+        LicenseBrandPanel {
+            visible: gate.wide
+            Layout.preferredWidth: 420
+            Layout.fillHeight: true
         }
 
-        LicenseLoginCode {
+        ColumnLayout {
             Layout.fillWidth: true
-            visible: gate.waitingCode
-        }
+            Layout.margins: 28
+            Layout.alignment: Qt.AlignVCenter
+            spacing: 14
 
-        LicenseGateActions {
-            Layout.fillWidth: true
-            Layout.topMargin: 6
-            visible: !gate.waitingCode
-            wantsPayment: gate.wantsPayment
-        }
+            RowLayout {
+                visible: !gate.wide
+                spacing: 8
+                BrandMark { markHeight: 16 }
+                Text {
+                    text: "4clip"
+                    color: Theme.text
+                    font.family: Theme.sans
+                    font.pixelSize: 15
+                    font.weight: Font.Bold
+                }
+            }
+            Text {
+                Layout.fillWidth: true
+                text: texts.lockTitle
+                color: Theme.text
+                font.family: Theme.sans
+                font.pixelSize: 20
+                font.weight: Font.DemiBold
+                wrapMode: Text.WordWrap
+            }
+            Text {
+                Layout.fillWidth: true
+                text: texts.lockMessage
+                color: Theme.textSecondary
+                font.family: Theme.sans
+                font.pixelSize: 13
+                wrapMode: Text.WordWrap
+            }
 
-        WarningNote {
-            Layout.fillWidth: true
-            visible: text.length > 0
-            text: texts.problemText
-        }
+            LicenseLoginCode {
+                Layout.fillWidth: true
+                visible: gate.waitingCode
+            }
 
-        LicenseGateFooter { Layout.fillWidth: true }
+            Text {
+                Layout.fillWidth: true
+                visible: text.length > 0
+                text: texts.loginStatus
+                color: Theme.textSecondary
+                font.family: Theme.sans
+                font.pixelSize: 13
+                wrapMode: Text.WordWrap
+            }
+            WarningNote {
+                Layout.fillWidth: true
+                visible: text.length > 0
+                text: texts.loginProblem
+            }
+
+            LicenseGateActions {
+                Layout.fillWidth: true
+                Layout.topMargin: 6
+                visible: !gate.waitingCode
+                wantsPayment: gate.wantsPayment
+            }
+
+            WarningNote {
+                Layout.fillWidth: true
+                visible: text.length > 0
+                text: texts.problemText
+            }
+
+            LicenseGateFooter { Layout.fillWidth: true }
+        }
     }
 }

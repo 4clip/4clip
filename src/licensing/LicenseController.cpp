@@ -4,6 +4,7 @@
 #include "LicenseServer.h"
 #include "Logging.h"
 #include "SecretStore.h"
+#include "SignInLink.h"
 
 namespace fourclip {
 
@@ -86,9 +87,28 @@ bool LicenseController::renews() const
     return m_document && m_document->renews;
 }
 
+bool LicenseController::openSignInLink(const QUrl &url)
+{
+    const SignInLink link = SignInLink::parse(url);
+    if (!link.recognized)
+        return false;
+    emit activationRequested();
+    if (!enabled() || signedIn() || link.code.isEmpty()) {
+        qCInfo(lcLicense) << "link de entrada ignorado: sem licenciamento, já há conta ou código malformado";
+        return true;
+    }
+    m_login->redeem(link.code, deviceName());
+    return true;
+}
+
 void LicenseController::signIn()
 {
-    m_login->start(tr("4clip · %1").arg(m_env.machine.name));
+    m_login->start(deviceName());
+}
+
+QString LicenseController::deviceName() const
+{
+    return tr("4clip · %1").arg(m_env.machine.name);
 }
 
 void LicenseController::verifyNow()

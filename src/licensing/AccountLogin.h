@@ -16,6 +16,7 @@ struct DevicePollReply;
 // Login da conta do 4clip por código no navegador (device flow): pede um código ao servidor, o
 // operador confirma em verificationUrl (já logado no site) e consultamos a cada `interval`
 // segundos até aprovar, negar ou expirar. Falha de rede durante a espera só tenta de novo.
+// O link "Abrir o 4clip" da conta (redeem) chega já aprovado: uma troca só, sem código na tela.
 // Guardar o token é de quem ouve approved() (LicenseController).
 class AccountLogin : public QObject
 {
@@ -27,7 +28,8 @@ class AccountLogin : public QObject
     Q_PROPERTY(QString verificationUrl READ verificationUrl NOTIFY codeChanged)
 
 public:
-    enum class State { Idle, Requesting, WaitingApproval, Approved, Denied, Expired, Failed };
+    // LinkExpired: o link da conta venceu ou já foi usado.
+    enum class State { Idle, Requesting, WaitingApproval, Approved, Denied, Expired, LinkExpired, Failed };
     Q_ENUM(State)
 
     static constexpr int SlowDownStepSecs = 5;
@@ -38,6 +40,8 @@ public:
     void setSecondDuration(std::chrono::milliseconds duration) { m_second = duration; }
 
     void start(const QString &deviceName);
+    // Troca o código do link fourclip://signin pelo token.
+    void redeem(const QString &code, const QString &deviceName);
     Q_INVOKABLE void cancel();
 
     State state() const { return m_state; }
@@ -53,6 +57,9 @@ private:
     void onCode(const DeviceCodeReply &reply);
     void poll();
     void onPoll(const DevicePollReply &reply);
+    void onRedeemed(const DevicePollReply &reply);
+    void finishApproved(const QString &token);
+    void endWithoutCode(State state);
     void scheduleNextPoll();
     void setState(State state);
     void setCode(const QString &userCode, const QString &url);

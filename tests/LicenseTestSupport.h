@@ -84,6 +84,9 @@ public:
     Callback<fourclip::ReleaseReply> pendingRelease;
     Callback<fourclip::DeviceCodeReply> pendingCode;
     Callback<fourclip::DevicePollReply> pendingPoll;
+    Callback<fourclip::DevicePollReply> pendingRedeem;
+    QString lastSignInCode;
+    QString lastDeviceName;
     QStringList calls;
     QString lastToken;
 
@@ -112,6 +115,14 @@ public:
     {
         record(QStringLiteral("poll"), {});
         pendingPoll = std::move(done);
+    }
+
+    void redeemSignInLink(const QString &code, const QString &deviceName, Callback<fourclip::DevicePollReply> done) override
+    {
+        record(QStringLiteral("redeem"), {});
+        lastSignInCode = code;
+        lastDeviceName = deviceName;
+        pendingRedeem = std::move(done);
     }
 
     void replyLicense(const fourclip::LicenseReply &reply) { std::exchange(pendingLicense, {})(reply); }

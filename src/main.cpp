@@ -231,7 +231,11 @@ int main(int argc, char *argv[])
     loadInterface(qml);
     scheduleScreenshotIfRequested(qml);
     // Só agora, com a interface pronta para trazer a janela à frente e mostrar a tela de presets.
-    links.setHandler([&controller](const QUrl &url) { controller.presetLink()->open(url); });
+    // fourclip://signin (botão "Abrir o 4clip" da conta) entra na conta; o resto é fourclip://open.
+    links.setHandler([&controller](const QUrl &url) {
+        if (!controller.license()->openSignInLink(url))
+            controller.presetLink()->open(url);
+    });
 
     return QGuiApplication::exec();
 }

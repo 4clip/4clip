@@ -257,6 +257,7 @@ qt_add_qml_module(fourclipui
         qml/LicenseGateFooter.qml
         qml/LicenseGateScreen.qml
         qml/LicenseLoginCode.qml
+        qml/LicenseBrandPanel.qml
         qml/LicenseSettingsPage.qml
         qml/LicenseTexts.qml
         qml/StatusBanners.qml
@@ -727,6 +728,8 @@ qt_add_qml_module(fourclipui
         src/licensing/LicenseStorage.h
         src/licensing/MachineIdentity.cpp
         src/licensing/MachineIdentity.h
+        src/licensing/SignInLink.cpp
+        src/licensing/SignInLink.h
         src/cloud/AccessTokenSource.h
         src/cloud/BandwidthLimiter.cpp
         src/cloud/BandwidthLimiter.h

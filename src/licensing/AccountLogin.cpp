@@ -22,6 +22,27 @@ void AccountLogin::start(const QString &deviceName)
     });
 }
 
+void AccountLogin::redeem(const QString &code, const QString &deviceName)
+{
+    cancel();
+    setState(State::Requesting);
+    const int round = m_round;
+    m_server->redeemSignInLink(code, deviceName, [this, round](const DevicePollReply &reply) {
+        if (round == m_round)
+            onRedeemed(reply);
+    });
+}
+
+void AccountLogin::onRedeemed(const DevicePollReply &reply)
+{
+    using Status = DevicePollReply::Status;
+    switch (reply.status) {
+    case Status::Approved: finishApproved(reply.token); return;
+    case Status::Failed: setState(State::Failed); return;
+    default: setState(State::LinkExpired); return;
+    }
+}
+
 void AccountLogin::cancel()
 {
     ++m_round;
@@ -55,7 +76,7 @@ void AccountLogin::scheduleNextPoll()
 void AccountLogin::poll()
 {
     if (std::chrono::milliseconds(m_clock.elapsed()) >= m_second * m_expiresInSecs) {
-        setState(State::Expired);
+        endWithoutCode(State::Expired);
         return;
     }
     const int round = m_round;
@@ -75,12 +96,26 @@ void AccountLogin::onPoll(const DevicePollReply &reply)
         qCInfo(lcLicense) << "login por código: servidor indisponível, tentando de novo";
         scheduleNextPoll();
         return;
-    case Status::Denied: setState(State::Denied); return;
-    case Status::Expired: setState(State::Expired); return;
-    case Status::Approved: break;
+    case Status::Denied: endWithoutCode(State::Denied); return;
+    case Status::Expired: endWithoutCode(State::Expired); return;
+    case Status::Approved: finishApproved(reply.token); return;
     }
+}
+
+// O código velho não serve mais: some da tela e o operador gera outro (LicenseController::signIn).
+void AccountLogin::endWithoutCode(State state)
+{
+    ++m_round;
+    m_pollTimer.stop();
+    m_deviceCode.clear();
+    setCode({}, {});
+    setState(state);
+}
+
+void AccountLogin::finishApproved(const QString &token)
+{
     setState(State::Approved);
-    emit approved(reply.token);
+    emit approved(token);
 }
 
 void AccountLogin::setState(State state)

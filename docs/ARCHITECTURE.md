@@ -1321,7 +1321,8 @@ Uso para o operador: [ATALHOS.md](ATALHOS.md).
   registrado no `Info.plist` (`CFBundleURLTypes`) e o macOS entrega o link como `QFileOpenEvent`.
   `IncomingLinks` (app, criado no `main.cpp` antes do motor) junta os caminhos de chegada;
   o `OpenUrlEventFilter` dele guarda os links até a
-  interface existir e os passa ao `PresetLinkController`. `OpenLink` (core) valida a URL, que vem
+  interface existir e os passa ao `PresetLinkController` (o `fourclip://signin` vai antes ao
+  `LicenseController`, veja "Assinatura"). `OpenLink` (core) valida a URL, que vem
   de fora: só `fourclip://open`, tamanho limitado, nome sem caracteres de controle e usado apenas para
   comparar com os nomes dos presets recentes (nunca como caminho). O controlador decide: preset
   conhecido abre pelo mesmo `PresetsController::openPreset` da tela de presets; o que já está
@@ -2333,7 +2334,15 @@ Desenho e decisões em [LICENCA-DESENHO.md](LICENCA-DESENHO.md); servidor no rep
   até o 4clip fechar. Renova a licença ao abrir e a cada 6 h. Token da conta no `SecretStore`
   (`license/token`); licença e marca de hora em `licensing/license.json` (`FileLicenseStorage`).
 - `HttpLicenseServer`: API `/api/v1` do 4clip-conta (endereço no CMake `FOURCLIP_LICENSE_SERVER_URL` ou na
-  variável `FOURCLIP_LICENSE_SERVER`). `AccountLogin`: login por código no navegador.
+  variável `FOURCLIP_LICENSE_SERVER`). `AccountLogin`: login por código no navegador (device flow)
+  e troca do link da conta (`redeem`).
+- Link `fourclip://signin?code=<código>` (botão "Abrir o 4clip" da conta): chega pelo mesmo
+  `IncomingLinks`; no `main.cpp` o `LicenseController::openSignInLink` olha o link antes do
+  `PresetLinkController`. `SignInLink` valida a URL (só `fourclip://signin` e código hexadecimal de
+  32 a 128 caracteres). O código é de uso único e vence em 5 minutos; `AccountLogin::redeem` troca
+  o código pelo token em `POST /api/v1/sign-in-links/token` e o resto é o login de sempre: token no
+  cofre e pedido de licença, com o mesmo limite de computadores e de trocas. Link nunca troca a conta
+  em uso: com token guardado ele só traz a janela para frente (`activationRequested`).
 - Telas: `LicenseGateScreen` (cobre tudo na abertura quando bloqueado), `LicenseBanner` (aviso no
   topo) e Configurações › Assinatura (`LicenseSettingsPage`), fiéis a `design/mockup/License.dc.html`.
 - Sai do computador só o hash do identificador do sistema (`MachineIdentity`), o nome do computador e

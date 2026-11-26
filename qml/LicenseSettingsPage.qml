@@ -96,12 +96,28 @@ ColumnLayout {
         }
         TButton {
             visible: !page.license.signedIn
-            text: qsTr("Entrar no navegador")
+            text: page.license.login.state === AccountLogin.Expired || page.license.login.state === AccountLogin.LinkExpired
+                  ? qsTr("Gerar novo código") : qsTr("Entrar no navegador")
             onClicked: page.license.signIn()
         }
         LicenseLoginCode {
             Layout.fillWidth: true
             visible: page.license.login.state === AccountLogin.WaitingApproval
+        }
+
+        Text {
+            Layout.fillWidth: true
+            visible: text.length > 0
+            text: texts.loginStatus
+            color: Theme.textSecondary
+            font.family: Theme.sans
+            font.pixelSize: 13
+            wrapMode: Text.WordWrap
+        }
+        WarningNote {
+            Layout.fillWidth: true
+            visible: text.length > 0
+            text: texts.loginProblem
         }
     }
 

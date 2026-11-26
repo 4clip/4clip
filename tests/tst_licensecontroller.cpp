@@ -239,6 +239,60 @@ private slots:
         QCOMPARE(m_opened, (QList<QUrl>{QUrl(QStringLiteral("https://conta.fourclip.test/assinatura")),
                                         QUrl(QStringLiteral("https://conta.fourclip.test/assinatura"))}));
     }
+    void signsInAndActivatesFromTheAccountLink()
+    {
+        const auto license = make();
+        QSignalSpy activation(license.get(), &LicenseController::activationRequested);
+
+        QVERIFY(license->openSignInLink(QUrl(QStringLiteral("fourclip://signin?code=%1").arg(QString(64, QLatin1Char('a'))))));
+
+        QCOMPARE(activation.size(), 1);
+        QCOMPARE(m_server.calls, QStringList{QStringLiteral("redeem")});
+        QCOMPARE(m_server.lastSignInCode, QString(64, QLatin1Char('a')));
+        QCOMPARE(m_server.lastDeviceName, QStringLiteral("4clip · Mac da mídia"));
+        std::exchange(m_server.pendingRedeem, {})(DevicePollReply::of(DevicePollReply::Status::Approved, QStringLiteral("token-link")));
+        QCOMPARE(m_secrets.read(LicenseController::TokenKey), QStringLiteral("token-link"));
+        // Registrar o computador é o pedido de licença de sempre (com o limite de computadores).
+        QCOMPARE(m_server.calls.last(), QStringLiteral("license"));
+        QCOMPARE(m_server.lastToken, QStringLiteral("token-link"));
+        m_server.replyLicense(licensed(m_signer.license(QStringLiteral("trial"), m_now, m_now.addDays(15), 15, false)));
+        QVERIFY(!license->locked());
+    }
+
+    void accountLinkStillRespectsTheOtherComputer()
+    {
+        const auto license = make();
+        license->openSignInLink(QUrl(QStringLiteral("fourclip://signin?code=%1").arg(QString(64, QLatin1Char('b')))));
+        std::exchange(m_server.pendingRedeem, {})(DevicePollReply::of(DevicePollReply::Status::Approved, QStringLiteral("token-link")));
+
+        LicenseReply limit;
+        limit.kind = LicenseReply::Kind::MachineLimit;
+        limit.otherMachine = QStringLiteral("Igreja");
+        m_server.replyLicense(limit);
+
+        QCOMPARE(license->lockReason(), Lock::OtherComputer);
+        QCOMPARE(license->otherComputer(), QStringLiteral("Igreja"));
+    }
+
+    void accountLinkNeverReplacesTheAccountInUse()
+    {
+        signedInWith(active());
+        const auto license = make();
+        m_server.calls.clear();
+
+        QVERIFY(license->openSignInLink(QUrl(QStringLiteral("fourclip://signin?code=%1").arg(QString(64, QLatin1Char('c'))))));
+
+        QVERIFY(m_server.calls.isEmpty());
+        QCOMPARE(m_secrets.read(LicenseController::TokenKey), QStringLiteral("token-1"));
+    }
+
+    void otherLinksAreLeftForThePresetLink()
+    {
+        const auto license = make();
+        QVERIFY(!license->openSignInLink(QUrl(QStringLiteral("fourclip://open?preset=Culto"))));
+        QVERIFY(license->openSignInLink(QUrl(QStringLiteral("fourclip://signin?code=curto"))));
+        QVERIFY(m_server.calls.isEmpty());
+    }
 };
 
 QTEST_GUILESS_MAIN(TestLicenseController)

@@ -43,7 +43,9 @@ struct LicenseEnvironment
 //   nem com a assinatura vencendo no meio do culto;
 // - sem internet, a licença guardada vale até `exp` (30 dias numa assinatura em dia);
 // - com internet, renova a licença na abertura e a cada 6 horas;
-// - sem chave pública no build (desenvolvimento, código aberto), não confere nada.
+// - sem chave pública no build (desenvolvimento, código aberto), não confere nada;
+// - o link fourclip://signin da conta só entra numa conta quando este computador não tem nenhuma:
+//   um link de fora nunca troca a conta em uso.
 class LicenseController : public QObject
 {
     Q_OBJECT
@@ -111,6 +113,9 @@ public:
     QString computerName() const { return m_env.machine.name; }
     AccountLogin *login() const { return m_login; }
 
+    // true se o link é um fourclip://signin (tratado aqui, mesmo quando ignorado).
+    bool openSignInLink(const QUrl &url);
+
     Q_INVOKABLE void signIn();
     Q_INVOKABLE void verifyNow();
     Q_INVOKABLE void useThisComputer();
@@ -120,8 +125,11 @@ public:
 
 signals:
     void changed();
+    // Chegou um link de entrada: a janela deve aparecer na frente das outras.
+    void activationRequested();
 
 private:
+    QString deviceName() const;
     void onSignedIn(const QString &token);
     void onLicenseReply(const LicenseReply &reply);
     void onReleaseReply(const ReleaseReply &reply);

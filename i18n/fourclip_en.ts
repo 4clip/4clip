@@ -5449,29 +5449,52 @@
     </message>
 </context>
 <context>
+    <name>LicenseBrandPanel</name>
+    <message>
+        <location filename="../qml/LicenseBrandPanel.qml" line="49"/>
+        <source>Do preview ao ar,</source>
+        <translation>From preview to air,</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseBrandPanel.qml" line="58"/>
+        <source>sem susto.</source>
+        <translation>without the scare.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseBrandPanel.qml" line="68"/>
+        <source>Câmeras, letras, slides e transmissão numa tela só.</source>
+        <translation>Cameras, lyrics, slides and streaming on one screen.</translation>
+    </message>
+</context>
+<context>
     <name>LicenseGateActions</name>
     <message>
-        <location filename="../qml/LicenseGateActions.qml" line="15"/>
+        <location filename="../qml/LicenseGateActions.qml" line="18"/>
         <source>Entrar no navegador</source>
         <translation>Sign in in the browser</translation>
     </message>
     <message>
-        <location filename="../qml/LicenseGateActions.qml" line="24"/>
+        <location filename="../qml/LicenseGateActions.qml" line="18"/>
+        <source>Gerar novo código</source>
+        <translation>Get a new code</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseGateActions.qml" line="27"/>
         <source>Assinar no navegador</source>
         <translation>Subscribe in the browser</translation>
     </message>
     <message>
-        <location filename="../qml/LicenseGateActions.qml" line="32"/>
+        <location filename="../qml/LicenseGateActions.qml" line="35"/>
         <source>Usar neste computador</source>
         <translation>Use on this computer</translation>
     </message>
     <message>
-        <location filename="../qml/LicenseGateActions.qml" line="41"/>
+        <location filename="../qml/LicenseGateActions.qml" line="44"/>
         <source>Já paguei, verificar</source>
         <translation>I&apos;ve paid, check again</translation>
     </message>
     <message>
-        <location filename="../qml/LicenseGateActions.qml" line="41"/>
+        <location filename="../qml/LicenseGateActions.qml" line="44"/>
         <source>Tentar de novo</source>
         <translation>Try again</translation>
     </message>
@@ -5590,22 +5613,27 @@
         <translation>Sign out</translation>
     </message>
     <message>
-        <location filename="../qml/LicenseSettingsPage.qml" line="99"/>
+        <location filename="../qml/LicenseSettingsPage.qml" line="100"/>
         <source>Entrar no navegador</source>
         <translation>Sign in in the browser</translation>
     </message>
     <message>
-        <location filename="../qml/LicenseSettingsPage.qml" line="110"/>
+        <location filename="../qml/LicenseSettingsPage.qml" line="100"/>
+        <source>Gerar novo código</source>
+        <translation>Get a new code</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseSettingsPage.qml" line="126"/>
         <source>Liberar este computador?</source>
         <translation>Release this computer?</translation>
     </message>
     <message>
-        <location filename="../qml/LicenseSettingsPage.qml" line="111"/>
+        <location filename="../qml/LicenseSettingsPage.qml" line="127"/>
         <source>O 4clip continua aberto agora, mas na próxima abertura vai pedir para entrar de novo. Use para ativar a assinatura em outro computador.</source>
         <translation>4clip stays open now, but will ask you to sign in again next time it opens. Use this to move the subscription to another computer.</translation>
     </message>
     <message>
-        <location filename="../qml/LicenseSettingsPage.qml" line="112"/>
+        <location filename="../qml/LicenseSettingsPage.qml" line="128"/>
         <source>Liberar</source>
         <translation>Release</translation>
     </message>
@@ -5766,6 +5794,7 @@
     </message>
     <message>
         <location filename="../qml/LicenseTexts.qml" line="81"/>
+        <location filename="../qml/LicenseTexts.qml" line="103"/>
         <source>Sem conexão com o servidor do 4clip. Confira a internet e tente de novo.</source>
         <translation>Can&apos;t reach the 4clip server. Check the internet and try again.</translation>
     </message>
@@ -5778,6 +5807,26 @@
         <location filename="../qml/LicenseTexts.qml" line="86"/>
         <source>O relógio deste computador parece atrasado. Acerte a data e a hora.</source>
         <translation>This computer&apos;s clock seems to be behind. Set the date and time.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="92"/>
+        <source>Entrando na sua conta…</source>
+        <translation>Signing in to your account…</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="97"/>
+        <source>O link da conta venceu ou já foi usado. Na conta, clique em “Abrir o 4clip” de novo ou entre pelo navegador.</source>
+        <translation>The account link expired or was already used. In your account, click “Open 4clip” again or sign in through the browser.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="99"/>
+        <source>O código venceu antes da confirmação. Entre pelo navegador de novo.</source>
+        <translation>The code expired before it was confirmed. Sign in through the browser again.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LicenseTexts.qml" line="101"/>
+        <source>O acesso foi recusado na conta.</source>
+        <translation>Access was refused in your account.</translation>
     </message>
 </context>
 <context>
@@ -16926,7 +16975,7 @@
 <context>
     <name>fourclip::AppController</name>
     <message>
-        <location filename="../src/app/AppControllerPlugins.cpp" line="66"/>
+        <location filename="../src/app/AppControllerPlugins.cpp" line="73"/>
         <source>%1 instalado.</source>
         <translation>%1 installed.</translation>
     </message>
@@ -17243,7 +17292,7 @@
 <context>
     <name>fourclip::LicenseController</name>
     <message>
-        <location filename="../src/licensing/LicenseController.cpp" line="91"/>
+        <location filename="../src/licensing/LicenseController.cpp" line="111"/>
         <source>4clip · %1</source>
         <translation>4clip · %1</translation>
     </message>
@@ -17553,17 +17602,17 @@
 <context>
     <name>fourclip::PluginStoreController</name>
     <message>
-        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="119"/>
+        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="121"/>
         <source>O plugin %1 não está no catálogo da loja.</source>
         <translation>The plugin %1 is not in the store catalog.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="121"/>
+        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="123"/>
         <source>%1 %2 não pode ser instalado nesta versão do 4clip.</source>
         <translation>%1 %2 cannot be installed in this version of 4clip.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="204"/>
+        <location filename="../src/plugins/ui/PluginStoreController.cpp" line="206"/>
         <source>O download de %1 foi cancelado.</source>
         <translation>The download of %1 was canceled.</translation>
     </message>

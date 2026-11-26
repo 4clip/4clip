@@ -67,6 +67,7 @@ struct DeviceCodeReply
     int intervalSecs = 5;
 };
 
+// Também a resposta da troca do link "Abrir o 4clip" (só Approved, Expired ou Failed).
 struct DevicePollReply
 {
     enum class Status { Pending, SlowDown, Approved, Denied, Expired, Failed };
@@ -100,6 +101,8 @@ public:
 
     virtual void startDeviceLogin(const QString &deviceName, Callback<DeviceCodeReply> done) = 0;
     virtual void pollDeviceLogin(const QString &deviceCode, Callback<DevicePollReply> done) = 0;
+    // Link "Abrir o 4clip" da conta: troca o código de uso único pelo token.
+    virtual void redeemSignInLink(const QString &code, const QString &deviceName, Callback<DevicePollReply> done) = 0;
 };
 
 } // namespace fourclip

@@ -157,7 +157,19 @@ void HttpLicenseServer::startDeviceLogin(const QString &deviceName, Callback<Dev
 void HttpLicenseServer::pollDeviceLogin(const QString &deviceCode, Callback<DevicePollReply> done)
 {
     const QJsonObject body{{QStringLiteral("device_code"), deviceCode}};
-    send("POST", QStringLiteral("/api/v1/device-codes/token"), {}, body, [done](int status, const QJsonObject &json) {
+    postForToken(QStringLiteral("/api/v1/device-codes/token"), body, std::move(done));
+}
+
+void HttpLicenseServer::redeemSignInLink(const QString &code, const QString &deviceName, Callback<DevicePollReply> done)
+{
+    const QJsonObject body{{QStringLiteral("code"), code}, {QStringLiteral("device_name"), deviceName.left(100)}};
+    postForToken(QStringLiteral("/api/v1/sign-in-links/token"), body, std::move(done));
+}
+
+// Mesma resposta nos dois logins: 200 com o token ou 400 com o erro do RFC 8628.
+void HttpLicenseServer::postForToken(const QString &path, const QJsonObject &body, Callback<DevicePollReply> done)
+{
+    send("POST", path, {}, body, [done](int status, const QJsonObject &json) {
         if (status == StatusOk)
             done(DevicePollReply::of(DevicePollReply::Status::Approved, text(json, "token")));
         else

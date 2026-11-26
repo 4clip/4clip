@@ -14,7 +14,7 @@ namespace fourclip {
 // 4clip com o link como argumento. Esse segundo processo entrega o link ao 4clip que já está
 // aberto (send) e sai; o primeiro escuta (listen) e avisa por `received`. O canal é um socket
 // local deste usuário; o que chega por ele é tratado como vindo de fora (tamanho limitado, só
-// `fourclip:`) e ainda passa pela validação do PresetLinkController.
+// `fourclip:`) e ainda passa pela validação do SignInLink ou do PresetLinkController.
 class LinkRelay : public QObject
 {
     Q_OBJECT

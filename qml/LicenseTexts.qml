@@ -86,4 +86,23 @@ QtObject {
             return license.clockBehind ? qsTr("O relógio deste computador parece atrasado. Acerte a data e a hora.") : ""
         }
     }
+
+    // Login da conta (código no navegador ou link "Abrir o 4clip" da conta).
+    readonly property string loginStatus: license.login.state === AccountLogin.Requesting
+                                          ? qsTr("Entrando na sua conta…") : ""
+
+    readonly property string loginProblem: {
+        switch (license.login.state) {
+        case AccountLogin.LinkExpired:
+            return qsTr("O link da conta venceu ou já foi usado. Na conta, clique em “Abrir o 4clip” de novo ou entre pelo navegador.")
+        case AccountLogin.Expired:
+            return qsTr("O código venceu antes da confirmação. Entre pelo navegador de novo.")
+        case AccountLogin.Denied:
+            return qsTr("O acesso foi recusado na conta.")
+        case AccountLogin.Failed:
+            return qsTr("Sem conexão com o servidor do 4clip. Confira a internet e tente de novo.")
+        default:
+            return ""
+        }
+    }
 }
