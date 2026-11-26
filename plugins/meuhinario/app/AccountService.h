@@ -8,6 +8,11 @@
 #include <QObject>
 #include <QVariantList>
 
+#include <functional>
+#include <utility>
+
+class QUrl;
+
 namespace fourclip::plugin {
 class PluginHost;
 }
@@ -36,7 +41,12 @@ class AccountService : public QObject
     Q_PROPERTY(QString diskUsage READ diskUsage NOTIFY libraryChanged)
 
 public:
+    using UrlOpener = std::function<bool(const QUrl &)>;
+
     AccountService(plugin::PluginHost *host, MeuHinarioClient *client, LibraryStore *store, QObject *parent = nullptr);
+
+    // Quem abre o navegador. Os testes trocam para não abrir o navegador de verdade.
+    void setUrlOpener(UrlOpener opener) { m_openUrl = std::move(opener); }
 
     bool signedIn() const { return m_client->hasToken(); }
     QString userName() const;
@@ -50,8 +60,11 @@ public:
     QVariantList settings() const;
     QString diskUsage() const;
 
+    // Pede um código e, quando ele chega, abre o navegador na página de autorização com o código
+    // já preenchido. O código continua na tela, para conferir ou digitar em outro aparelho.
     Q_INVOKABLE void startLogin();
     Q_INVOKABLE void cancelLogin();
+    // Abre de novo a página de autorização (a aba foi fechada, outro navegador).
     Q_INVOKABLE void openVerificationPage();
     Q_INVOKABLE void logout();
     Q_INVOKABLE void sync();
@@ -65,6 +78,7 @@ signals:
     void libraryChanged();
 
 private:
+    void onCodeChanged();
     void onApproved(const DeviceGrant &grant);
     void onSyncFinished();
     void onSyncFailed(const QString &reason);
@@ -77,6 +91,7 @@ private:
     MeuHinarioClient *m_client = nullptr;
     LibraryStore *m_store = nullptr;
     DeviceLogin m_login;
+    UrlOpener m_openUrl;
     LibrarySync m_sync;
     bool m_online = true;
     QDateTime m_lastSync;

@@ -84,6 +84,8 @@ private slots:
         QTest::newRow("URL longa demais")
             << QUrl(QStringLiteral("fourclip://open?preset=x&lixo=") + QString(OpenLink::MaxUrlLength, QLatin1Char('a')))
             << false << QString();
+        QTest::newRow("só trazer para frente") << url("fourclip://show") << true << QString();
+        QTest::newRow("show não abre preset") << url("fourclip://show?preset=x") << true << QString();
         QTest::newRow("outro comando") << url("fourclip://plugin/meuhinario") << false << QString();
         QTest::newRow("outro esquema") << url("https://open?preset=x") << false << QString();
         QTest::newRow("arquivo") << url("file:///tmp/a.4clip") << false << QString();
@@ -160,6 +162,26 @@ private slots:
         QCOMPARE(presets->currentPath(), open);
         QCOMPARE(activated.count(), 1);
         QCOMPARE(presetsScreen.count(), 1);
+    }
+
+    // Volta do Meu Hinário depois de autorizar: a janela vem para frente e nada mais muda, nem
+    // com algo no ar (o preset aberto e a tela atual ficam).
+    void showOnlyBringsTheWindowForward()
+    {
+        savePreset(QStringLiteral("domingo"), QStringLiteral("Culto de domingo"));
+        const QString open = savePreset(QStringLiteral("jovens"), QStringLiteral("Culto de jovens"));
+        onAir = true;
+        QSignalSpy activated(link.get(), &PresetLinkController::activationRequested);
+        QSignalSpy presetsScreen(link.get(), &PresetLinkController::presetsRequested);
+        QSignalSpy refused(link.get(), &PresetLinkController::refused);
+
+        QCOMPARE(link->open(url("fourclip://show")), Outcome::Shown);
+        QCOMPARE(link->open(url("fourclip://show?preset=Culto%20de%20domingo")), Outcome::Shown);
+
+        QCOMPARE(presets->currentPath(), open);
+        QCOMPARE(activated.count(), 2);
+        QCOMPARE(presetsScreen.count(), 0);
+        QCOMPARE(refused.count(), 0);
     }
 
     void otherLinksAreIgnored()

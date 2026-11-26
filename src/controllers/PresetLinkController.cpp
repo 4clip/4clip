@@ -30,10 +30,12 @@ PresetLinkController::Outcome PresetLinkController::open(const QUrl &url)
 {
     const OpenLink link = OpenLink::parse(url);
     if (!link.recognized) {
-        qCWarning(lcApp) << "Link ignorado: não é fourclip://open";
+        qCWarning(lcApp) << "Link ignorado: não é fourclip://open nem fourclip://show";
         return Outcome::Ignored;
     }
     emit activationRequested();
+    if (link.showOnly)
+        return Outcome::Shown;
     return link.preset.isEmpty() ? showPresets() : openNamed(link.preset);
 }
 

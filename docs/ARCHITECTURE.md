@@ -59,7 +59,7 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ MidiController               controladores MIDI: pads → atalhos, aparelhos detectados
    │    (MidiInput, MidiPressDetector)
    ├─ PresetsController            salvar, abrir, recentes, modelos (.4clip)
-   ├─ PresetLinkController         links fourclip://open?preset=<nome>: qual preset abrir (OpenLink)
+   ├─ PresetLinkController         links fourclip://open?preset=<nome> e fourclip://show (OpenLink)
    ├─ MissingMediaController       "Localizar…" de arquivos movidos (preset fechado ou aberto)
    │    (OnAirSourceUpdates)       recria a fonte de input no ar só quando ele sai do ar
    ├─ MediaPackController          empacotar mídias ao salvar (MediaPackJob, cópia em thread)
@@ -1323,11 +1323,11 @@ Uso para o operador: [ATALHOS.md](ATALHOS.md).
   o `OpenUrlEventFilter` dele guarda os links até a
   interface existir e os passa ao `PresetLinkController` (o `fourclip://signin` vai antes ao
   `LicenseController`, veja "Assinatura"). `OpenLink` (core) valida a URL, que vem
-  de fora: só `fourclip://open`, tamanho limitado, nome sem caracteres de controle e usado apenas para
+  de fora: só `fourclip://open` e `fourclip://show`, tamanho limitado, nome sem caracteres de controle e usado apenas para
   comparar com os nomes dos presets recentes (nunca como caminho). O controlador decide: preset
   conhecido abre pelo mesmo `PresetsController::openPreset` da tela de presets; o que já está
   aberto não é recarregado; nome ausente ou desconhecido pede a tela de presets; com algo no ar
-  (`OnAirWatch`) o preset não é trocado e sai um aviso. O QML (`PresetLinkConnections.qml`) só traz a janela para
+  (`OnAirWatch`) o preset não é trocado e sai um aviso; `fourclip://show` só traz a janela. O QML (`PresetLinkConnections.qml`) só traz a janela para
   frente e abre/fecha a tela de presets pelos sinais.
   Windows e Linux: o sistema inicia outro processo com o link como argumento. `LinkRelay` (app)
   acha o link nos argumentos e o entrega por socket local (`QLocalServer`, só deste usuário, uma

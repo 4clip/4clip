@@ -13,6 +13,7 @@ namespace {
 
 constexpr int HttpOk = 200, HttpNotModified = 304, HttpBadRequest = 400, HttpUnauthorized = 401;
 constexpr int HttpForbidden = 403, HttpNotFound = 404, HttpServerError = 500;
+const QString ClientName = QStringLiteral("4clip");
 
 ApiError errorOf(const ApiResponse &response)
 {
@@ -135,7 +136,8 @@ void MeuHinarioClient::requestDeviceCode(const QString &deviceName, const QObjec
     ApiCallback<DeviceCode> done)
 {
     ApiRequest request = requestFor(HttpMethod::Post, QStringLiteral("/api/v1/device-codes"));
-    request.jsonBody = jsonBody({{QStringLiteral("device_name"), deviceName}});
+    // "client": o site sabe que o pedido veio do 4clip e, ao autorizar, devolve a pessoa a ele.
+    request.jsonBody = jsonBody({{QStringLiteral("device_name"), deviceName}, {QStringLiteral("client"), ClientName}});
     call<DeviceCode>(request, context, [](const ApiResponse &response) -> std::optional<DeviceCode> {
         const DeviceCode code = ApiJson::deviceCodeFromJson(objectOf(response.body).value_or(QJsonObject()));
         if (code.deviceCode.isEmpty() || code.userCode.isEmpty())

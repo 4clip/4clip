@@ -875,6 +875,9 @@ sem token e sem a API ligada. É o botão "Entrar ao vivo" de um painel web:
 - Escreva o nome com codificação de URL (`%20` ou `+` para espaço; `%2B` para um `+`). Nomes com
   mais de 120 caracteres ou com caracteres de controle são tratados como ausentes.
 - O link só abre e escolhe o preset. Para transmitir, conecte na API e chame `StartStreaming`.
+- `fourclip://show` só abre o 4clip ou traz a janela para frente: nenhum preset é aberto e
+  nenhuma tela muda. É o link que o Meu Hinário usa para devolver a pessoa ao 4clip depois de
+  autorizar o plugin.
 - O navegador pede confirmação antes de abrir o 4clip (na primeira vez ou sempre, conforme o
   navegador).
 

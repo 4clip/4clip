@@ -15,6 +15,7 @@ class PresetsController;
 // o link abre. Sempre traz a janela para frente; abre o preset com esse nome dentre os recentes
 // se ele não for o que já está aberto; nome ausente, desconhecido ou malformado mostra a tela de
 // presets. Com algo no ar o preset não é trocado por link: quem troca é o operador.
+// `fourclip://show` (volta do Meu Hinário depois de autorizar) só traz a janela para frente.
 class PresetLinkController : public QObject
 {
     Q_OBJECT
@@ -23,7 +24,8 @@ class PresetLinkController : public QObject
 
 public:
     enum class Outcome {
-        Ignored,     // não é um fourclip://open
+        Ignored,     // não é um fourclip://open nem fourclip://show
+        Shown,       // fourclip://show: só a janela veio para frente
         Opened,      // o preset pedido foi aberto
         AlreadyOpen, // o preset pedido já era o aberto
         ShowPresets, // sem preset para abrir: a tela de presets aparece

@@ -2,6 +2,8 @@
 #include "FakeTransport.h"
 #include "MeuHinarioClient.h"
 
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -182,7 +184,10 @@ private slots:
         QVERIFY(code.wait());
         QCOMPARE(code.result->value.deviceCode, QStringLiteral("dc"));
         QVERIFY(transport.requests.first().bearerToken.isEmpty());
-        QVERIFY(transport.requests.first().jsonBody.contains("device_name"));
+        const QJsonObject body = QJsonDocument::fromJson(transport.requests.first().jsonBody).object();
+        QCOMPARE(body.value(QStringLiteral("device_name")).toString(), QStringLiteral("4clip · Mac"));
+        // O site devolve a pessoa ao 4clip depois de autorizar.
+        QCOMPARE(body.value(QStringLiteral("client")).toString(), QStringLiteral("4clip"));
     }
 
     void devicePollStatuses_data()

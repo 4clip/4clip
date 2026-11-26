@@ -4,7 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 import FourclipUi
 
-// Entrar no Meu Hinário pelo navegador, com um código (o 4clip nunca vê a senha).
+// Entrar no Meu Hinário pelo navegador, com um código (o 4clip nunca vê a senha). "Entrar" abre o
+// navegador sozinho, já na página de autorização com o código; o código fica aqui para conferir.
 Rectangle {
     id: card
 
@@ -62,7 +63,7 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: 4
                 Text {
-                    text: qsTr("ABRA NO NAVEGADOR")
+                    text: qsTr("NO NAVEGADOR")
                     color: Theme.textSecondary
                     font.family: Theme.sans
                     font.pixelSize: 11
@@ -82,11 +83,14 @@ Rectangle {
 
         Text {
             Layout.fillWidth: true
-            visible: card.login.state === 2
-            text: qsTr("Aguardando você aprovar este computador no navegador…")
+            visible: card.waiting
+            text: card.login.state === 1
+                  ? qsTr("Abrindo o Meu Hinário no navegador…")
+                  : qsTr("Abrimos o Meu Hinário no navegador. Confira se o código é o mesmo e clique em Autorizar; o 4clip continua sozinho.")
             color: Theme.textSecondary
             font.family: Theme.sans
             font.pixelSize: 12
+            wrapMode: Text.WordWrap
         }
 
         Text {
@@ -112,10 +116,7 @@ Rectangle {
             }
             TButton {
                 visible: card.login.state === 2
-                text: qsTr("Abrir no navegador")
-                fill: Theme.primary
-                stroke: Theme.primary
-                ink: Theme.textOnPrimary
+                text: qsTr("Abrir de novo no navegador")
                 onClicked: card.account.openVerificationPage()
             }
             TButton {

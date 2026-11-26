@@ -8,6 +8,8 @@
 #include <QSysInfo>
 #include <QUrl>
 
+#include <utility>
+
 namespace fourclip::meuhinario {
 
 namespace {
@@ -23,9 +25,11 @@ AccountService::AccountService(plugin::PluginHost *host, MeuHinarioClient *clien
     , m_client(client)
     , m_store(store)
     , m_login(client)
+    , m_openUrl([](const QUrl &url) { return QDesktopServices::openUrl(url); })
     , m_sync(client, store)
 {
     m_client->setToken(m_host->readSecret(TokenKey));
+    connect(&m_login, &DeviceLogin::codeChanged, this, &AccountService::onCodeChanged);
     connect(&m_login, &DeviceLogin::approved, this, &AccountService::onApproved);
     connect(&m_sync, &LibrarySync::runningChanged, this, &AccountService::syncChanged);
     connect(&m_sync, &LibrarySync::finished, this, &AccountService::onSyncFinished);
@@ -114,7 +118,14 @@ void AccountService::openVerificationPage()
     const QString url = m_login.verificationUriComplete().isEmpty() ? m_login.verificationUri()
                                                                     : m_login.verificationUriComplete();
     if (!url.isEmpty())
-        QDesktopServices::openUrl(QUrl(url));
+        m_openUrl(QUrl(url));
+}
+
+// Código novo: o navegador abre sozinho. Código apagado (cancelar, recomeçar) não abre nada.
+void AccountService::onCodeChanged()
+{
+    if (!m_login.userCode().isEmpty())
+        openVerificationPage();
 }
 
 void AccountService::logout()
@@ -150,7 +161,7 @@ void AccountService::toggleOffline(int hymnalId)
 
 void AccountService::openAccountPage()
 {
-    QDesktopServices::openUrl(AccountPage);
+    m_openUrl(AccountPage);
 }
 
 void AccountService::onApproved(const DeviceGrant &grant)

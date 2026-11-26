@@ -29,10 +29,13 @@ OpenLink OpenLink::parse(const QUrl &url)
     OpenLink link;
     const bool fourclipScheme = url.scheme().compare(QLatin1String("fourclip"), Qt::CaseInsensitive) == 0;
     const bool openCommand = url.host().compare(QLatin1String("open"), Qt::CaseInsensitive) == 0;
-    if (!url.isValid() || !fourclipScheme || !openCommand || url.toEncoded().size() > MaxUrlLength)
+    const bool showCommand = url.host().compare(QLatin1String("show"), Qt::CaseInsensitive) == 0;
+    if (!url.isValid() || !fourclipScheme || !(openCommand || showCommand) || url.toEncoded().size() > MaxUrlLength)
         return link;
     link.recognized = true;
-    link.preset = cleanPresetName(presetValue(url));
+    link.showOnly = showCommand;
+    if (openCommand)
+        link.preset = cleanPresetName(presetValue(url));
     return link;
 }
 

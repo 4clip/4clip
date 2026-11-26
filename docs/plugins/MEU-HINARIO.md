@@ -218,9 +218,13 @@ mesma estrofe mesmo com quebras diferentes.
 
 ## Conta, sincronização e falta de internet
 
-- **Login por código** (device flow): o 4clip mostra um código e abre
-  `meuhinario.com.br/dispositivo`; quem tem login social também consegue. O token tem só as
-  habilidades de leitura (`catalogue:read`) e validade longa com renovação.
+- **Login por código** (device flow): "Entrar no Meu Hinário" pede o código e, quando ele chega,
+  abre o navegador sozinho em `meuhinario.com.br/dispositivo?code=…`, com o código preenchido; o
+  código continua no cartão para conferir (e "Abrir de novo no navegador"). O pedido leva
+  `client: "4clip"`: depois de "Autorizar", o site leva a pessoa a Minha conta (onde ficam os
+  dispositivos conectados) e abre `fourclip://show`, que só traz o 4clip para frente. Quem tem
+  login social também consegue. O token tem só as habilidades de leitura (`catalogue:read`) e
+  validade longa com renovação.
 - **Entrar com 4clip:** no login do Meu Hinário (inclusive o da página `/dispositivo`) há
   "Continuar com 4clip", ao lado de Google e Apple. Quem já está logado na conta do 4clip no
   navegador confirma uma vez e a conta do Meu Hinário é criada (ou, se a pessoa já estava
@@ -262,7 +266,9 @@ mesma estrofe mesmo com quebras diferentes.
    `docs/sincronizacao-web-desktop.md`.
 4. `GET /api/v1/presentation-settings` **já** traz `id`, `updated_at`, `appearance` e
    `lines_per_slide`; `.../{id}/image` já serve o fundo. Sem mudança.
-5. Nada no Laravel sabe do 4clip além do nome do dispositivo: o 4clip é só mais um cliente da API.
+5. O Laravel sabe do 4clip só pelo nome do dispositivo e pelo `client: "4clip"` do pedido de
+   código, que decide o link de volta depois de autorizar (`fourclip://show`); cliente
+   desconhecido ou ausente só vai a Minha conta.
 
 ## Vaga no modelo Culto
 

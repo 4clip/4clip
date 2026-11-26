@@ -9,8 +9,10 @@
 #include "PresentationHub.h"
 #include "SyncSchedule.h"
 
+#include <QJsonObject>
 #include <QSignalSpy>
 #include <QTest>
+#include <QUrl>
 
 #include <memory>
 
@@ -25,11 +27,23 @@ const QString OldToken = QStringLiteral("token-antigo");
 const QString Revoke = QStringLiteral("DELETE /api/v1/tokens/current");
 const QString Settings = QStringLiteral("GET /api/v1/presentation-settings");
 const QString Hymnals = QStringLiteral("GET /api/v1/hymnals");
+const QString DeviceCodes = QStringLiteral("POST /api/v1/device-codes");
+const QUrl AuthorizationPage(QStringLiteral("https://meuhinario.com.br/dispositivo?code=WXYZ-BCDF"));
+constexpr int HttpCreated = 201;
 constexpr int HttpOk = 200;
 constexpr int HttpNoContent = 204;
 constexpr int HttpUnauthorized = 401;
 constexpr int SettleMs = 50;
 constexpr int CastleId = 15;
+
+QJsonObject deviceCodeJson()
+{
+    return {{QStringLiteral("device_code"), QStringLiteral("dc-1")},
+        {QStringLiteral("user_code"), QStringLiteral("WXYZ-BCDF")},
+        {QStringLiteral("verification_uri"), QStringLiteral("https://meuhinario.com.br/dispositivo")},
+        {QStringLiteral("verification_uri_complete"), AuthorizationPage.toString()},
+        {QStringLiteral("expires_in"), 600}, {QStringLiteral("interval"), 5}};
+}
 
 Hymn castleHymn()
 {
@@ -60,6 +74,11 @@ private slots:
         m_transport = std::make_unique<FakeTransport>();
         m_client = std::make_unique<MeuHinarioClient>(m_transport.get());
         m_account = std::make_unique<AccountService>(m_host.get(), m_client.get(), m_store.get());
+        m_opened.clear();
+        m_account->setUrlOpener([this](const QUrl &url) {
+            m_opened.append(url);
+            return true;
+        });
         QVERIFY(m_account->signedIn());
     }
 
@@ -70,6 +89,33 @@ private slots:
         m_transport.reset();
         m_store.reset();
         m_host.reset();
+    }
+
+    // Entrar abre o navegador sozinho, já na página de autorização com o código preenchido, assim
+    // que o código chega (antes dele não há o que abrir).
+    void loginOpensTheAuthorizationPageWithTheCode()
+    {
+        m_transport->replyJson(DeviceCodes, HttpCreated, deviceCodeJson());
+        m_account->startLogin();
+        QVERIFY(m_opened.isEmpty());
+
+        QTRY_COMPARE(m_opened.size(), 1);
+        QCOMPARE(m_opened.constFirst(), AuthorizationPage);
+
+        // "Abrir de novo" volta à mesma página; cancelar não abre nada.
+        m_account->openVerificationPage();
+        m_account->cancelLogin();
+        QCOMPARE(m_opened, (QList<QUrl>{AuthorizationPage, AuthorizationPage}));
+    }
+
+    void loginCancelledBeforeTheCodeOpensNothing()
+    {
+        m_transport->replyJson(DeviceCodes, HttpCreated, deviceCodeJson());
+        m_account->startLogin();
+        m_account->cancelLogin();
+
+        QTest::qWait(SettleMs);
+        QVERIFY(m_opened.isEmpty());
     }
 
     // Os seletores só oferecem configurações que ainda estão na conta.
@@ -220,6 +266,7 @@ private:
     std::unique_ptr<FakeTransport> m_transport;
     std::unique_ptr<MeuHinarioClient> m_client;
     std::unique_ptr<AccountService> m_account;
+    QList<QUrl> m_opened;
 };
 
 QTEST_MAIN(TestAccount)

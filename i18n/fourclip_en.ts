@@ -5886,13 +5886,18 @@
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="65"/>
-        <source>ABRA NO NAVEGADOR</source>
-        <translation>OPEN IN BROWSER</translation>
+        <source>NO NAVEGADOR</source>
+        <translation>IN THE BROWSER</translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="86"/>
-        <source>Aguardando você aprovar este computador no navegador…</source>
-        <translation>Waiting for you to approve this computer in the browser…</translation>
+        <source>Abrindo o Meu Hinário no navegador…</source>
+        <translation>Opening Meu Hinário in the browser…</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="90"/>
+        <source>Abrimos o Meu Hinário no navegador. Confira se o código é o mesmo e clique em Autorizar; o 4clip continua sozinho.</source>
+        <translation>Meu Hinário is open in the browser. Check that the code matches and click Autorizar; 4clip takes it from there.</translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="107"/>
@@ -5901,8 +5906,8 @@
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="115"/>
-        <source>Abrir no navegador</source>
-        <translation>Open in browser</translation>
+        <source>Abrir de novo no navegador</source>
+        <translation>Open in the browser again</translation>
     </message>
     <message>
         <location filename="../plugins/meuhinario/qml/LoginCard.qml" line="123"/>
