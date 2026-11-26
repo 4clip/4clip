@@ -6,7 +6,7 @@
 # repositório do site), cria a mesma release no repositório público, de onde o site baixa
 # (releases/latest/download/<nome>). Sem o secret, avisa e a cópia é feita à mão (docs/BUILD.md).
 #
-# Atualização automática (docs/ATUALIZACOES.md): com o secret AIRO_UPDATE_SIGNING_KEY (chave
+# Atualização automática (docs/ATUALIZACOES.md): com o secret FOURCLIP_UPDATE_SIGNING_KEY (chave
 # privada Ed25519 gerada por quem administra, nunca no repositório), a release também leva o
 # 4clip-update.json (versão, notas, tamanho e SHA-256 de cada pacote) e o 4clip-update.json.sig. O
 # 4clip instalado lê os dois do repositório público. Sem o secret, avisa e segue sem o feed: os
@@ -86,11 +86,11 @@ jobs:
       - name: Feed de atualização assinado
         env:
           GH_TOKEN: ${{ github.token }}
-          SIGNING_KEY: ${{ secrets.AIRO_UPDATE_SIGNING_KEY }}
+          SIGNING_KEY: ${{ secrets.FOURCLIP_UPDATE_SIGNING_KEY }}
           TAG: ${{ github.ref_name }}
         run: |
           if [ -z "$SIGNING_KEY" ]; then
-            echo "::warning::Sem o secret AIRO_UPDATE_SIGNING_KEY: a release sai sem o 4clip-update.json e os 4clip instalados não ficam sabendo dela (docs/ATUALIZACOES.md)."
+            echo "::warning::Sem o secret FOURCLIP_UPDATE_SIGNING_KEY: a release sai sem o 4clip-update.json e os 4clip instalados não ficam sabendo dela (docs/ATUALIZACOES.md)."
             exit 0
           fi
           umask 077

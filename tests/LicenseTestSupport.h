@@ -11,7 +11,7 @@
 
 #include <functional>
 
-// Servidor de licenças de mentira: assina com uma chave gerada no teste, como o airo-web.
+// Servidor de licenças de mentira: assina com uma chave gerada no teste, como o 4clip-conta.
 namespace licensetest {
 
 inline QString fingerprint(char seed = 'a')

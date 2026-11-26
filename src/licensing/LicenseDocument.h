@@ -10,7 +10,7 @@ namespace fourclip {
 
 class LicenseKeys;
 
-// Licença assinada pelo servidor (airo-web, LicenseIssuer): base64url(JSON) "." base64url(assinatura
+// Licença assinada pelo servidor (4clip-conta, LicenseIssuer): base64url(JSON) "." base64url(assinatura
 // Ed25519 dos bytes do JSON). Só existe depois de conferida: assinatura, versão e campos.
 struct LicenseDocument
 {

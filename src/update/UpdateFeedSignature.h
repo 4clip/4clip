@@ -9,7 +9,7 @@ namespace fourclip::UpdateFeedSignature {
 
 // O 4clip-update.json.sig: { "algorithm": "ed25519", "keyId": "<id>", "signature": "<base64>" }
 // (o mesmo formato do SIGNATURE dos plugins), assinatura Ed25519 sobre os bytes exatos do
-// 4clip-update.json. A chave privada só existe no secret AIRO_UPDATE_SIGNING_KEY do GitHub; o
+// 4clip-update.json. A chave privada só existe no secret FOURCLIP_UPDATE_SIGNING_KEY do GitHub; o
 // 4clip leva as públicas (UpdateKeys.cpp).
 enum class Result { Valid, Malformed, UnknownKey, BadSignature };
 

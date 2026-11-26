@@ -11,7 +11,7 @@
 using namespace fourclip;
 using licensetest::fingerprint;
 
-// Licença assinada (formato do airo-web), regra de abertura sem rede e relógio confiável.
+// Licença assinada (formato do 4clip-conta), regra de abertura sem rede e relógio confiável.
 class TestLicenseDocument : public QObject
 {
     Q_OBJECT

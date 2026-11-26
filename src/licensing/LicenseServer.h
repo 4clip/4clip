@@ -10,7 +10,7 @@
 
 namespace fourclip {
 
-// Resposta do pedido de licença (POST /api/v1/license do airo-web).
+// Resposta do pedido de licença (POST /api/v1/license do 4clip-conta).
 struct LicenseReply
 {
     enum class Kind {

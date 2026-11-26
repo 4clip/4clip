@@ -95,7 +95,7 @@ $OPENSSL pkey -in 4clip-update-key.pem -pubout -outform DER | tail -c 32 | base6
 1. A última linha imprime a **chave pública** (44 caracteres terminando em `=`). Ela entra entre
    aspas na lista de `src/update/UpdateKeys.cpp`, num commit normal. Pode ser pública.
 2. A **privada** vira o secret do Actions:
-   `gh secret set AIRO_UPDATE_SIGNING_KEY --repo 4clip/4clip < 4clip-update-key.pem`
+   `gh secret set FOURCLIP_UPDATE_SIGNING_KEY --repo 4clip/4clip < 4clip-update-key.pem`
 3. Guarde o `.pem` num lugar seguro e fora do computador (gerenciador de senhas) e apague a cópia
    solta. Sem ele, nenhuma versão nova chega pelo atualizador às instalações que já existem: cada
    uma teria de baixar pelo site uma versão com chave nova.
@@ -118,7 +118,7 @@ O `.github/workflows/release.yml`, depois da release privada:
    assinatura.
 3. Os dois arquivos sobem na release privada e vão junto na pública.
 
-Sem o secret `AIRO_UPDATE_SIGNING_KEY`, o passo avisa e é pulado. A release sai sem feed e os 4clip
+Sem o secret `FOURCLIP_UPDATE_SIGNING_KEY`, o passo avisa e é pulado. A release sai sem feed e os 4clip
 instalados continuam vendo a versão anterior como a mais nova. Na cópia manual para o repositório
 público (docs/BUILD.md), leve também os dois arquivos do feed.
 
