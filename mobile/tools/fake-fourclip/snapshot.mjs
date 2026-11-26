@@ -1,4 +1,6 @@
 import { Buffer } from 'node:buffer';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const JPEG = Buffer.from(
   '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIQAxAAAAH/AP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAQUCf//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQMBAT8B/8QAFBEBAAAAAAAAAAAAAAAAAAAAA//aAAgBAgEBPwH/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAY/Av/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAT8h/9oADAMBAAIRAxEAPwD/2Q==',
@@ -37,14 +39,25 @@ export function handleSnapshot(request, response, tokens, state, config, handler
     return writeJson(response, 503, { ok: false, error: 'Ainda sem imagem deste alvo; tente de novo em instantes.' }, { 'Retry-After': '1' });
   }
   const outputWidth = WIDTHS.find((step) => step >= Math.round(width)) ?? 640;
+  const image = imageFor(state, targetKey, config.snapshotDir);
   response.writeHead(200, {
     'Content-Type': 'image/jpeg',
     'Cache-Control': 'no-store',
-    'Content-Length': JPEG.length,
+    'Content-Length': image.length,
     'X-Snapshot-Width': outputWidth,
   });
-  response.end(JPEG);
+  response.end(image);
   return true;
+}
+
+// Com --snapshot-dir, entrega <número do input>.jpg da pasta (program/preview seguem o input no ar).
+function imageFor(state, targetKey, snapshotDir) {
+  if (!snapshotDir) return JPEG;
+  const input = targetKey.startsWith('input:')
+    ? state.inputs.find((item) => item.id === Number(targetKey.slice(6)))
+    : state.inputs.find((item) => item.id === state[targetKey]?.id);
+  const file = input ? join(snapshotDir, `${input.number}.jpg`) : null;
+  return file && existsSync(file) ? readFileSync(file) : JPEG;
 }
 
 function normalizeInput(state, input) {

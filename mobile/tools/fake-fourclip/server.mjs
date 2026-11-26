@@ -47,6 +47,7 @@ function parseArguments(args) {
     pairingFails: args.includes('--pairing-fails'),
     noHymnal: args.includes('--no-hymnal'),
     noSnapshots: args.includes('--no-snapshots'),
+    snapshotDir: values.get('snapshot-dir'),
   };
 }
 
