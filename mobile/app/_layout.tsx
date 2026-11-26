@@ -17,6 +17,7 @@ import { ToastBanner } from '../src/components/ToastBanner';
 import { useFourclipStore } from '../src/store/useFourclipStore';
 import { colors } from '../src/theme/tokens';
 import { syncKeepAwake } from '../src/utils/keepAwake';
+import { isPairLink } from '../src/pairing/pairLinkRoute';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -37,7 +38,7 @@ export default function RootLayout() {
     void useFourclipStore.getState().initialize();
     const initialUrl = async () => {
       const url = await import('expo-linking').then((linking) => linking.getInitialURL());
-      if (url?.startsWith('fourclip://pair')) {
+      if (url && isPairLink(url)) {
         await connectByLink(url);
         router.navigate('/(tabs)/connection');
       }
@@ -45,7 +46,7 @@ export default function RootLayout() {
     void initialUrl();
     const linkSubscription = import('expo-linking').then((linking) =>
       linking.addEventListener('url', ({ url }) => {
-        if (url.startsWith('fourclip://pair')) {
+        if (isPairLink(url)) {
           void connectByLink(url);
           router.navigate('/(tabs)/connection');
         }
