@@ -11409,32 +11409,32 @@
 <context>
     <name>RundownCard</name>
     <message>
-        <location filename="../qml/RundownCard.qml" line="160"/>
+        <location filename="../qml/RundownCard.qml" line="169"/>
         <source>Tirar %1 da programação</source>
         <translation>Remove %1 from the rundown</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="190"/>
+        <location filename="../qml/RundownCard.qml" line="199"/>
         <source>NO AR</source>
         <translation>ON AIR</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="190"/>
+        <location filename="../qml/RundownCard.qml" line="199"/>
         <source>PREVIEW</source>
         <translation>PREVIEW</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="190"/>
+        <location filename="../qml/RundownCard.qml" line="199"/>
         <source>A SEGUIR</source>
         <translation>UP NEXT</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="215"/>
+        <location filename="../qml/RundownCard.qml" line="224"/>
         <source>Duração prevista de %1</source>
         <translation>Planned duration of %1</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="37"/>
+        <location filename="../qml/RundownCard.qml" line="39"/>
         <source>%1 no input %2</source>
         <translation>%1 on input %2</translation>
     </message>
@@ -11442,7 +11442,7 @@
 <context>
     <name>RundownItem</name>
     <message>
-        <location filename="../qml/RundownItem.qml" line="107"/>
+        <location filename="../qml/RundownItem.qml" line="108"/>
         <source>Avançar sozinho no bloco %1</source>
         <translation>Auto-advance in block %1</translation>
     </message>
