@@ -1,7 +1,9 @@
 # Monitoramento e operação
 
 Como saber se o 4clip está no ar, onde olhar quando algo quebra e o que ainda falta.
-Estado conferido na VPS em 26/11/2026, por volta de 11:00 UTC.
+Estado conferido na VPS em 26/11/2026, por volta de 11:00 UTC. Atualizado no mesmo dia com o
+deploy automático do site (`4clip/site`), a conta configurada pela `ENV_FILE` e os repositórios
+privados.
 
 Documentos irmãos:
 
@@ -9,6 +11,7 @@ Documentos irmãos:
 - [COMO-FUNCIONA.md](COMO-FUNCIONA.md): visão geral do projeto e de cada peça.
 - [BUILD.md](BUILD.md), [ATUALIZACOES.md](ATUALIZACOES.md) e [LICENCA-DESENHO.md](LICENCA-DESENHO.md): detalhes do app.
 - No repositório `4clip/conta`: `docs/DEPLOY.md` e `docs/ASSINATURA.md`.
+- No repositório `4clip/site`: `README.md` (fonte e deploy automático do site).
 
 > **Leia primeiro a seção [Lacunas atuais](#lacunas-atuais).** Hoje não existe alerta nenhum.
 > Tudo o que está aqui é checagem feita à mão. Se ninguém olhar, uma queda só aparece quando
@@ -21,7 +24,7 @@ A mesma máquina serve o Meu Hinário. Mexer no `edge-caddy` afeta todos os site
 
 | Serviço | Endereço | Onde roda | Como checar |
 |---|---|---|---|
-| Site | https://4clip.io | Arquivos em `/srv/sites/4clip`, servidos pelo `edge-caddy` | Sem endpoint de saúde. `curl` na página inicial (200) |
+| Site | https://4clip.io | Arquivos em `/srv/sites/4clip`, servidos pelo `edge-caddy`; publicados pelo timer `4clip-site-sync` a partir de `4clip/site` | Sem endpoint de saúde. `curl` na página inicial (200) e revisão em `/var/lib/4clip-site/revision` |
 | www | https://www.4clip.io | `edge-caddy` | `curl` espera 301 para `https://4clip.io/` |
 | Conta | https://conta.4clip.io | `/var/www/4clip-conta`, projeto Docker `4clip-conta` | `/up` do Laravel (200) |
 | Meu Hinário | https://meuhinario.com.br | `/var/www/meuhinario`, containers `meuhinario-staging-*` | `/` (200). Não existe `/up` (dá 404) |
@@ -51,7 +54,7 @@ curl -s -o /dev/null -w 'www %{http_code}\n'                   https://www.4clip
 curl -s -o /dev/null -w 'conta /up %{http_code}\n'             https://conta.4clip.io/up
 curl -s -o /dev/null -w 'meuhinario %{http_code}\n'            https://meuhinario.com.br/
 
-# Feed de atualização do app (versão publicada; hoje 0.2.0)
+# Feed de atualização do app (versão publicada; hoje 0.2.1)
 curl -sL https://github.com/4clip/downloads/releases/latest/download/4clip-update.json | head -c 300
 
 # DNS: todos devem dar 82.112.244.150 (www é CNAME de 4clip.io)
@@ -112,20 +115,35 @@ Pontos de atenção:
 
 ```bash
 curl -sI https://4clip.io | grep -Ei '^(HTTP|last-modified|content-length|cache-control)'
-ls -la /srv/sites/4clip/        # na VPS
+# na VPS:
+ls -la /srv/sites/4clip/
+cat /var/lib/4clip-site/revision                     # revisão de 4clip/site que está no ar
+systemctl list-timers 4clip-site-sync.timer          # próxima e última execução
+systemctl status 4clip-site-sync.service --no-pager  # resultado da última execução
+journalctl -u 4clip-site-sync -n 20 --no-pager       # "Site publicado: <revisão>" a cada publicação
 ```
 
 O site é estático e não tem processo próprio. Se o `edge-caddy` está de pé, a rota `4clip` está
-instalada e os arquivos estão em `/srv/sites/4clip`, o site responde. Para conferir se o que está no
-ar bate com a fonte local (só simula, não muda nada):
+instalada e os arquivos estão em `/srv/sites/4clip`, o site responde.
+
+A fonte é o repositório privado `4clip/site` (clone em `/Users/jeidison/Projects/4clip-site`). O
+timer `4clip-site-sync` roda a cada minuto `/usr/local/sbin/4clip-site-sync`, que busca a `main` em
+`/srv/site-src` com a chave somente leitura `/root/.ssh/4clip-site-deploy` e publica com
+`rsync --delete` quando a revisão muda ([DEPLOY.md, seção do site](DEPLOY.md#3-site-4clipio)).
+Para saber se o que está no ar é a `main` atual:
 
 ```bash
-cd /Users/jeidison/studio/site && rsync -azn --delete --itemize-changes \
-  --exclude README.md --exclude .nojekyll --exclude CNAME --exclude .git \
-  ./ root@82.112.244.150:/srv/sites/4clip/
+git -C /Users/jeidison/Projects/4clip-site fetch -q && git -C /Users/jeidison/Projects/4clip-site rev-parse origin/main
+ssh root@82.112.244.150 cat /var/lib/4clip-site/revision
 ```
 
-Saída vazia quer dizer que está igual. Em 26/11/2026 estava.
+Iguais: está em dia. Diferentes por mais de um minuto: veja o journal. Erros comuns:
+`Permission denied (publickey)` (chave de deploy não cadastrada ou removida de `4clip/site`) e
+"Sem index.html" (a `main` está sem a página inicial; nada foi publicado).
+
+> Em 26/11/2026 o timer ainda **não estava ligado**: a organização está com deploy keys
+> desativadas. Até o dono habilitar e a chave ser cadastrada, `/var/lib/4clip-site/revision` pode
+> não existir e o site só muda pela publicação manual descrita no DEPLOY.md.
 
 ### Conta (conta.4clip.io)
 
@@ -139,8 +157,8 @@ cd /var/www/4clip-conta/deploy/production && docker compose ps
 
 Se `8091/up` dá 200 e o externo não, o problema está no edge ou no DNS, não no Laravel.
 
-Revisão no ar em 26/11/2026: `642ac52`, igual à `main` do `4clip/conta` no GitHub (o clone local
-`~/Projects/4clip-conta` pode estar à frente com commits ainda não enviados).
+A revisão no ar deve bater com a `main` do `4clip/conta` no GitHub (o `publicar.sh` só publica a
+`main` igual à `origin/main`).
 
 Agendador, fila e chave das licenças:
 
@@ -156,7 +174,9 @@ docker compose exec -T -u www-data app php artisan license:check
   "No scheduled commands are ready to run" fora desses horários é normal.
 - Nenhuma classe do app usa fila hoje, então `queue:failed` deve vir vazio. Esse comando ainda não
   foi rodado em produção: **precisa conferir** na primeira vez.
-- `license:check` deve dizer que a chave `2026-11` foi carregada.
+- `license:check` deve dizer que a chave `2026-11` foi carregada, com a pública esperada. A chave
+  vem de `FOURCLIP_LICENSE_PRIVATE_KEY` no `.env` (gravado a partir da variável `ENV_FILE` a cada
+  deploy); o arquivo `/etc/4clip-conta/license.pem` não existe mais, e isso é normal.
 
 ### Meu Hinário (divide a máquina)
 
@@ -192,6 +212,10 @@ A última release de `4clip/downloads` deve ter os 3 pacotes, `4clip-update.json
 `4clip-update.json.sig` e `SHA256SUMS.txt`. Sem o feed, os apps instalados não ficam sabendo da
 versão nova (veja [DEPLOY.md, Feed de atualização](DEPLOY.md#feed-de-atualização)).
 
+`4clip/4clip` é privado e o Actions dele consome minutos pagos. Com a cobrança da organização
+bloqueada, os runs não começam (ou falham logo, com aviso de cobrança). Isso não derruba nada que
+está no ar, mas impede qualquer versão nova do app.
+
 ## Logs
 
 | O quê | Comando ou caminho |
@@ -206,8 +230,9 @@ versão nova (veja [DEPLOY.md, Feed de atualização](DEPLOY.md#feed-de-atualiza
 Em 26/11/2026 a pasta de logs do Laravel da conta estava vazia (só o `.gitignore`): foi recriada
 às 10:53 UTC, no deploy da manhã, e ainda não tinha registro.
 
-Com `MAIL_MAILER=log`, os e-mails da conta (verificação, redefinição de senha) **vão para esse
-log**, não para a pessoa. Veja [Produto ainda não pronto para cobrar](#produto-ainda-não-pronto-para-cobrar).
+Os e-mails da conta (código do cadastro, redefinição de senha) saem por SMTP, como
+`contato@4clip.io`. Falha de envio aparece nesse log; se `MAIL_MAILER` voltar a `log` na `ENV_FILE`,
+os e-mails passam a ir só para o log e ninguém consegue se cadastrar.
 
 Filtros úteis no log do edge:
 
@@ -273,10 +298,11 @@ Pode ser proposital; não é do 4clip.
 | Cópia manual da troca de nome | feita uma vez em 26/11/2026 | `/root/backup-renomeia-20261126T105409Z` (banco, rotas do edge, `.env` e pasta da chave anterior) | — |
 | SQLite do Meu Hinário | cron diário às 03:15 (`/etc/cron.d/meuhinario-staging`) | `/var/www/meuhinario/storage/app/backups/staging_*.sqlite` | Guarda 14 |
 | Releases do Meu Hinário | deploy | `/var/backups/meuhinario/release-*` (a pasta toda tem 2,4 GB, quase tudo em `release-*`) | Nenhuma |
-| Chave das licenças | **nenhuma cópia fora da VPS registrada** | `/etc/4clip-conta/license.pem` | — |
-| Site 4clip.io | **nenhum** (a fonte `studio/site/` não está no git) | `/srv/sites/4clip` | — |
+| Chave das licenças | Na variável `ENV_FILE` do `4clip/conta` (GitHub) e nas cópias do `.env` de cada deploy; **cópia offline não registrada** | `FOURCLIP_LICENSE_PRIVATE_KEY` no `.env`; `/var/backups/4clip-conta/release-*/env` | — |
+| Site 4clip.io | O próprio repositório `4clip/site` (GitHub) | `/srv/sites/4clip` (cópia publicada), `/srv/site-src` (clone) | — |
 
-Tudo fica no mesmo disco da VPS. Nenhuma cópia sai da máquina. Snapshots do painel da Hostinger não
+Fora o que mora no GitHub (código, site, `ENV_FILE`), tudo fica no mesmo disco da VPS: banco e
+backups não saem da máquina. Snapshots do painel da Hostinger não
 foram conferidos: **precisa conferir** no hPanel.
 
 Conferir:
@@ -368,13 +394,15 @@ Evite `docker restart edge-caddy`: derruba todos os sites por alguns segundos. P
    ```bash
    ls -la /srv/sites/4clip/index.html
    ```
-   Se `index.html` sumiu (um `rsync --delete` rodado da pasta errada, por exemplo), publique de novo a
-   partir de `/Users/jeidison/studio/site`, como em [DEPLOY.md, Atualizar](DEPLOY.md#atualizar). Não há outra cópia do
-   site: a fonte é só essa pasta local.
+   Se `index.html` sumiu (um `rsync --delete` rodado da pasta errada, por exemplo), publique de novo
+   a partir de `4clip/site`. Com o timer ligado, apague a revisão para forçar uma publicação
+   **(muda o estado)**: `rm /var/lib/4clip-site/revision && systemctl start 4clip-site-sync.service`.
+   Sem o timer, use a publicação manual de [DEPLOY.md, seção do site](DEPLOY.md#3-site-4clipio).
+   A fonte está segura no GitHub.
 4. A rota está instalada? `edge-site list` deve mostrar `4clip`. Se não, reinstale a partir do seu
    computador **(muda o edge)**. O `edge-site` lê o arquivo do disco da VPS:
    ```bash
-   cd /Users/jeidison/studio
+   cd /Users/jeidison/Projects/4clip-site     # as rotas moram em 4clip/site
    scp deploy/caddy/4clip.caddy root@82.112.244.150:/tmp/4clip.caddy
    ssh root@82.112.244.150 edge-site install 4clip /tmp/4clip.caddy
    ```
@@ -407,8 +435,10 @@ Evite `docker restart edge-caddy`: derruba todos os sites por alguns segundos. P
    ```bash
    cd /var/www/4clip-conta && edge-site install 4clip-conta deploy/caddy/4clip-conta.caddy
    ```
-8. Mexeu no `.env`? A config está em cache (`bootstrap/cache/config.php`): sem o `optimize` e o
-   restart, a mudança não vale **(muda o estado)**:
+8. Mexeu na configuração? Ela vem da variável `ENV_FILE`: edite a variável e rode o `publicar.sh`
+   (mudança feita só no `.env` da VPS se perde no próximo deploy). Numa emergência, depois de
+   editar o `.env` da VPS, a config está em cache (`bootstrap/cache/config.php`): sem o `optimize` e
+   o restart, a mudança não vale **(muda o estado)**:
    ```bash
    cd /var/www/4clip-conta/deploy/production
    docker compose run --rm -T --no-deps -u www-data app php artisan optimize
@@ -417,8 +447,8 @@ Evite `docker restart edge-caddy`: derruba todos os sites por alguns segundos. P
 
 Impacto para as igrejas: o app desktop aguenta a conta fora. A licença guardada vale até 30 dias sem
 internet, e o bloqueio só é decidido ao abrir o app; nada muda com o app aberto ou no ar. Mas
-ninguém consegue entrar, assinar ou trocar de computador enquanto a conta estiver fora. A versão
-0.2.0 publicada nem confere licença (veja [Produto ainda não pronto para cobrar](#produto-ainda-não-pronto-para-cobrar)).
+ninguém consegue entrar, assinar ou trocar de computador enquanto a conta estiver fora. A 0.2.0
+não confere licença; a 0.2.1 é a primeira que confere.
 
 ### 503 de manutenção esquecido
 
@@ -578,7 +608,7 @@ O que **não existe** hoje, com sugestões baratas. Nada disso foi feito ainda.
 - Nenhum alerta de disco ou memória. O `sysstat` coleta, mas ninguém lê.
 - Nenhum rastreamento de erros (Sentry ou parecido). Os erros da conta só vão para
   `storage/logs/laravel-*.log`.
-- Nenhum e-mail sai do servidor (`MAIL_MAILER=log`), nem de alerta.
+- O SMTP da conta existe (`contato@4clip.io`), mas nada manda alerta por e-mail.
 - Sem monitoramento de `failed_jobs` nem de falha do agendador.
 - Nenhum agente de monitoramento na VPS. O pacote de observabilidade de outro projeto
   (`/Users/jeidison/Projects/observability`, SigNoz + Metabase + OpenReplay) pede ~10 GB de memória:
@@ -593,18 +623,20 @@ Sugestões:
 2. **Healthchecks.io** (ou parecido, plano grátis) para as tarefas agendadas: acrescentar um `curl`
    no fim do backup (hoje não existe); se o ping não chegar no horário, vem o alerta.
 3. **Cron simples na VPS** que confere `df` e `free` e chama um webhook de chat quando passar de um
-   limite. E-mail só depois de configurar o SMTP.
+   limite (ou um e-mail, agora que há SMTP).
 
 ### Backups
 
 - **Sem backup periódico do SQLite da conta.** Só há cópia no deploy.
 - **Nenhum backup sai da VPS.** Se o disco ou a máquina se perder, vai tudo junto.
-- **A chave `/etc/4clip-conta/license.pem` não tem cópia fora da VPS registrada.** Existe uma cópia da
-  pasta da chave anterior em `/root/backup-renomeia-20261126T105409Z`, no mesmo disco; se é a mesma
-  chave, **precisa conferir**. Sem a chave, o servidor não emite licenças que os apps publicados
-  aceitem, e trocar a chave exige um build novo do app.
+- **A chave de licenças não tem cópia offline registrada.** Ela saiu do `.pem` da VPS e hoje vive
+  na variável `ENV_FILE` do `4clip/conta` (e nas cópias do `.env` em
+  `/var/backups/4clip-conta/release-*/`). Sem a chave, o servidor não emite licenças que os apps
+  publicados aceitem, e trocar a chave exige um build novo do app. Como a `ENV_FILE` é variável e
+  não secret, quem lê o `4clip/conta` também a vê.
+- `/root/backup-renomeia-20261126T105409Z` ainda guarda a pasta da chave antiga e um `.env`: trate
+  como segredo ou apague quando não precisar mais.
 - `/var/backups/4clip-conta` e `/var/backups/meuhinario` crescem sem limpeza.
-- O site depende de `studio/site/`, que não está em nenhum git.
 
 Sugestões:
 
@@ -617,11 +649,10 @@ Sugestões:
    `deploy/production` do `4clip/conta`, instalado pelo `install-release.sh`.
 2. Cópia para fora da máquina: `rsync` diário das pastas de backup para outro lugar, ou um bucket
    barato (Backblaze B2, por exemplo) com `restic` ou `rclone`, criptografado.
-3. Guardar uma cópia do `license.pem` fora da VPS, num cofre de senhas ou mídia offline.
+3. Guardar uma cópia da chave de licenças (a linha `FOURCLIP_LICENSE_PRIVATE_KEY`) num cofre de
+   senhas ou mídia offline.
 4. Conferir no hPanel se há snapshot automático da VPS.
 5. Limpeza: manter só as últimas N pastas `release-*`.
-6. Versionar `site/` e decidir a fonte única do site (hoje `docs/BUILD.md` ainda aponta
-   `4clip/downloads`, que está atrasado).
 
 ### Segurança da máquina
 
@@ -672,18 +703,31 @@ Sugestões:
 4. Um swapfile pequeno (2 a 4 GB) como margem para picos.
 5. `docker image prune` e `docker builder prune` de vez em quando, conferindo antes o que vai sair.
 
-### Produto ainda não pronto para cobrar
+### Repositórios privados e cobrança do GitHub
 
-Não são falhas de monitoramento, mas quem opera precisa saber:
+- `4clip/4clip`, `4clip/conta` e `4clip/site` são privados; só `4clip/downloads` e `4clip/.github`
+  são públicos.
+- O Actions de repositório privado consome minutos pagos, e a cobrança da conta GitHub está
+  bloqueada. Hoje nenhum workflow do `4clip/4clip` nem do `4clip/conta` roda: nenhum build ou release
+  do app sai até o dono resolver Settings › Billing da organização. O deploy da conta segue pelo
+  `publicar.sh` e o do site pelo timer da VPS, os dois fora do Actions.
+- A organização está com deploy keys desativadas, o que deixa o timer do site desligado (veja
+  [Site 4clip.io](#site-4clipio)).
+- Com o código do app privado, vale a obrigação da GPL (libobs): entregar o código a quem recebe o
+  app e pede. Ainda não há canal nem processo definido para esses pedidos (o natural é o `contato@4clip.io`).
 
-- **SMTP não configurado** (`MAIL_MAILER=log`, host, usuário e senha vazios). Como a conta exige
-  e-mail verificado, ninguém conclui o cadastro nem liga o app à conta.
-- **Asaas não configurado** (`ASAAS_API_KEY` e `ASAAS_WEBHOOK_TOKEN` vazios, `ASAAS_BASE_URL` no
-  sandbox). Assinar falha e o webhook responde 401 a tudo.
-- **A 0.2.0 publicada não confere licença**: foi compilada sem `FOURCLIP_LICENSE_PUBLIC_KEYS` e sem a
-  URL da conta. A primeira versão com licença será a próxima tag.
-- Não foi conferido se a chave pública do secret `FOURCLIP_LICENSE_PUBLIC_KEYS` bate com a chave
-  `2026-11` do servidor.
+### Produto e cobrança
 
-Enquanto isso, um 401 no webhook do Asaas e nenhum usuário com assinatura paga são o estado
-esperado, não incidente.
+Resolvido em 26/11/2026: SMTP (`contato@4clip.io`), Asaas de produção e Turnstile estão na
+`ENV_FILE` da conta. A partir daqui, 401 no webhook do Asaas, falha de envio de e-mail ou erro do
+Turnstile no login são incidentes, não o estado esperado.
+
+O que ainda falta conferir:
+
+- A **0.2.1** é a primeira versão compilada com `FOURCLIP_LICENSE_PUBLIC_KEYS` e a URL da conta; o
+  binário e o fluxo completo (login por código, licença, renovação) ainda não foram registrados como
+  conferidos. A 0.2.0 não confere licença.
+- Se a chave pública do secret `FOURCLIP_LICENSE_PUBLIC_KEYS` bate com a de `config/fourclip.php`
+  da conta (que o `license:check` do deploy confere contra a privada).
+- Se o Turnstile cair, a conta recusa login, cadastro e "esqueci a senha" (falha fechada). Para
+  desligá-lo às pressas, veja o `docs/DEPLOY.md` do `4clip/conta`.

@@ -3,7 +3,8 @@
 Guia para quem chega ao projeto. Explica o que é o produto, quais são as peças, como elas
 conversam e o caminho da pessoa do download até o culto no ar.
 
-Data de referência: 26/11/2026. Para publicar, veja [DEPLOY.md](DEPLOY.md). Para acompanhar a
+Data de referência: 26/11/2026 (depois da saída do site para `4clip/site` e de `4clip/4clip`
+virar privado). Para publicar, veja [DEPLOY.md](DEPLOY.md). Para acompanhar a
 saúde da VPS, veja [MONITORAMENTO.md](MONITORAMENTO.md).
 
 ## O que é o 4clip
@@ -17,7 +18,7 @@ gravação, telão e transmissão para a internet.
   usado em desenvolvimento (`FOURCLIP_ENGINE=simulated`).
 - O foco é o culto e os eventos da igreja: programação do culto (rundown), plugins como o Meu
   Hinário e a Bíblia, gravação e transmissão.
-- Versão publicada hoje: **0.2.0**.
+- Versão publicada hoje: **0.2.1** (Latest em `4clip/downloads` desde 26/11/2026).
 - Identificadores técnicos: namespace C++ `fourclip`, variáveis `FOURCLIP_*`, link `fourclip://`,
   mDNS `_fourclip._tcp`, bundle `io.fourclip.studio`, presets `.4clip` e plugins `.4clipplugin`.
 - O app ainda abre os dados da 0.1.x, que usava outro nome: presets antigos abrem e as
@@ -58,9 +59,9 @@ Os detalhes de cada item estão em [ARCHITECTURE.md](ARCHITECTURE.md).
 
 | Peça | O que é | Onde mora |
 |---|---|---|
-| **App desktop** | O switcher (C++20, Qt 6, QML, libobs) para macOS, Windows e Linux | Repositório público `4clip/4clip` (local: `/Users/jeidison/studio`) |
-| **Site** | Página estática com apresentação, downloads e documentação da API (`docs.html`) | Fonte em `site/` deste repositório, ainda **não versionada**; no ar em https://4clip.io, servido da VPS a partir de `/srv/sites/4clip` |
-| **Downloads** | Releases públicas com os pacotes, o feed de atualização e o `SHA256SUMS.txt` | Repositório público `4clip/downloads` (GitHub Releases) |
+| **App desktop** | O switcher (C++20, Qt 6, QML, libobs) para macOS, Windows e Linux | Repositório privado `4clip/4clip` (local: `/Users/jeidison/studio`) |
+| **Site** | Página estática com apresentação, downloads e documentação da API (`docs.html`) | Repositório privado `4clip/site` (local: `/Users/jeidison/Projects/4clip-site`), com as rotas do edge; no ar em https://4clip.io, publicado pela própria VPS em `/srv/sites/4clip` a cada commit na `main` |
+| **Downloads** | Releases públicas com os pacotes, o feed de atualização e o `SHA256SUMS.txt` | Repositório público `4clip/downloads` (só `README.md` e GitHub Releases) |
 | **Conta e licenças** | Cadastro, assinatura (Asaas), login do app e emissão das licenças | https://conta.4clip.io, Laravel + SQLite no repositório privado `4clip/conta` (local: `/Users/jeidison/Projects/4clip-conta`) |
 | **Edge (Caddy global)** | Recebe as portas 80/443 da VPS e encaminha para cada projeto | Container `edge-caddy`; fonte em `/Users/jeidison/Projects/vps-hinario`, cópia em `/srv/edge` |
 | **App mobile "4clip Remoto"** | Controle remoto do 4clip pelo celular, na rede local | Pasta `mobile/` deste repositório (Expo/React Native, bundle `io.fourclip.remoto`) |
@@ -76,8 +77,10 @@ Observações:
 - Acesso à VPS: `ssh root@82.112.244.150` com a chave `~/.ssh/id_ed25519`. Mexer no `edge-caddy`
   afeta todos os sites, inclusive o Meu Hinário.
 - `www.4clip.io` redireciona para `4clip.io`.
-- A branch `main` de `4clip/downloads` tem uma cópia **atrasada** do site. A fonte é a pasta
-  `site/` deste repositório; não edite o site por lá.
+- O site mora só em `4clip/site`. A pasta `site/` que ainda existe (não versionada) neste
+  repositório é uma cópia antiga; não edite o site por ela. `4clip/downloads` não tem mais o site.
+- `4clip/4clip` é privado. O app leva a libobs (GPL): quem recebe o app e pede o código tem de
+  recebê-lo. O canal para esses pedidos ainda não foi definido (o natural é o `contato@4clip.io`).
 - O repositório `4clip/.github` só guarda o perfil da organização.
 - Não existe um serviço de nuvem próprio do 4clip. As gravações vão direto do app para o S3 ou o
   Google Drive da própria igreja. O Google Drive só fica disponível com um client ID do Google
@@ -110,7 +113,8 @@ flowchart LR
     end
 
     GH["GitHub<br/>4clip/downloads<br/>(releases e feed)"]
-    CI["GitHub Actions<br/>4clip/4clip"]
+    CI["GitHub Actions<br/>4clip/4clip (privado)"]
+    SRC["GitHub<br/>4clip/site (privado)"]
     ASAAS["Asaas<br/>(cobrança)"]
     DESTINOS["YouTube, Facebook etc.<br/>(RTMP/RTMPS)"]
     NUVEM["S3 / Google Drive"]
@@ -122,6 +126,7 @@ flowchart LR
     EDGE --> CONTA
     EDGE --> HINARIO
     SITE -->|links de download| GH
+    SITE -.->|timer da VPS busca a main| SRC
     CI -->|pacotes e feed assinado| GH
     APP -->|feed + .sig e pacotes| GH
     APP -->|código do dispositivo e licença| CONTA
@@ -137,7 +142,7 @@ flowchart LR
 ### 1. Baixa no site
 
 A pessoa abre https://4clip.io e escolhe o sistema. Os botões apontam para os links fixos da
-última release de `4clip/downloads` (hoje, v0.2.0):
+última release de `4clip/downloads` (hoje, v0.2.1):
 
 - `https://github.com/4clip/downloads/releases/latest/download/4clip-macOS-arm64.dmg`
 - `https://github.com/4clip/downloads/releases/latest/download/4clip-Windows-x64.zip`
@@ -178,9 +183,9 @@ para você entrar num site (RFC 8628):
 - O acesso só muda quando o Asaas confirma o pagamento pelo webhook.
 - Cancelar mantém o período já pago.
 
-> Atenção: em 26/11/2026 a conta ainda **não cobra nem envia e-mail**. `ASAAS_API_KEY` e
-> `ASAAS_WEBHOOK_TOKEN` estão vazios (a base aponta para o sandbox) e `MAIL_MAILER=log`. Sem
-> SMTP, quem se cadastra não consegue confirmar o e-mail. Veja [DEPLOY.md](DEPLOY.md).
+Desde 26/11/2026 a conta usa o Asaas de produção, envia e-mail por SMTP (`contato@4clip.io`) e
+protege cadastro, login e "esqueci a senha" com o Turnstile da Cloudflare. A configuração fica na
+variável `ENV_FILE` do `4clip/conta` ([DEPLOY.md, seção da conta](DEPLOY.md#4-conta-conta4clipio)).
 
 ### 6. Recebe uma licença assinada
 
@@ -191,7 +196,9 @@ O app envia um hash do identificador do computador, o nome do computador e a ver
 - traz o estado (teste, ativa, carência, cancelada, vencida), o plano e as datas;
 - traz um `kid`, que permite trocar de chave sem quebrar os apps instalados.
 
-A chave privada fica só no servidor (`/etc/4clip-conta/license.pem`, id `2026-11`).
+A chave privada (id `2026-11`) fica na configuração de produção da conta, a variável `ENV_FILE`
+do `4clip/conta` (`FOURCLIP_LICENSE_PRIVATE_KEY`), e é gravada no `.env` da VPS a cada deploy. O
+antigo `/etc/4clip-conta/license.pem` saiu da VPS.
 
 ### 7. O app confere a licença sem internet
 
@@ -202,12 +209,11 @@ A chave privada fica só no servidor (`/etc/4clip-conta/license.pem`, id `2026-1
 - Atrasar o relógio do computador não estende a licença: o app guarda a maior hora já vista.
 - O app renova a licença ao abrir e a cada 6 horas.
 - O bloqueio só é decidido **na abertura**. Com o app aberto, nada é cortado no meio do culto.
-- Builds sem chave pública (desenvolvimento ou quem compila o código aberto) não conferem
+- Builds sem chave pública (desenvolvimento ou quem compila o próprio código) não conferem
   licença.
 
-> Atenção: a **0.2.0 publicada não confere licença**. Ela foi compilada antes de o build receber
-> o endereço `https://conta.4clip.io` e a chave pública. A primeira versão com licença será a
-> próxima tag.
+> A **0.2.1** é a primeira versão compilada com o endereço `https://conta.4clip.io` e a chave
+> pública (o binário ainda não foi conferido). A 0.2.0 não confere licença.
 
 O desenho completo está em [LICENCA-DESENHO.md](LICENCA-DESENHO.md). A seção de decisões desse
 documento está parcialmente desatualizada (fala em GitHub Pages, domínio indefinido e deploy pelo
@@ -277,14 +283,16 @@ Os detalhes não se repetem aqui. Leia:
 
 ## Como uma versão chega ao usuário (resumo)
 
-1. Sobe a versão no `CMakeLists.txt` e cria a tag `vX.Y.Z` (`git push origin vX.Y.Z`).
+1. Sobe a versão no `CMakeLists.txt` e cria a tag `vX.Y.Z` (`git push origin vX.Y.Z`). Com
+   `4clip/4clip` privado, o Actions consome minutos pagos: enquanto a cobrança da organização
+   estiver bloqueada, os passos 2 e 3 não rodam.
 2. O `release.yml` chama o `build.yml`, que compila Linux, Windows e macOS, cria a release em
    `4clip/4clip` e gera o feed `4clip-update.json` assinado com o secret
    `FOURCLIP_UPDATE_SIGNING_KEY`.
 3. A release é copiada para `4clip/downloads`. O workflow faz isso sozinho só com o secret
    `PUBLIC_RELEASES_TOKEN`, que não existe: hoje a cópia e o `SHA256SUMS.txt` são feitos à mão.
-4. O site recebe a versão e os tamanhos novos e é publicado na VPS por `rsync`.
-
+4. O site recebe a versão e os tamanhos novos num commit na `main` de `4clip/site`; a VPS publica
+   sozinha.
 
 O passo a passo está em [DEPLOY.md](DEPLOY.md), com o
 [checklist de release](DEPLOY.md#checklist-de-release).
@@ -292,11 +300,14 @@ O passo a passo está em [DEPLOY.md](DEPLOY.md), com o
 ### E a conta e o site?
 
 - **Conta (`conta.4clip.io`):** o CI do repositório privado `4clip/conta` não roda, por limite de
-  cobrança da conta do GitHub. O deploy é manual, como root na VPS, pelo `install-release.sh`, que
-  também grava um backup em `/var/backups/4clip-conta`. Veja
+  cobrança da conta do GitHub. O deploy sai do Mac com `bash deploy/production/publicar.sh` no
+  clone da conta: ele leva o `.env` da variável `ENV_FILE` e roda o `install-release.sh` como root
+  na VPS, que também grava um backup em `/var/backups/4clip-conta`. Veja
   [DEPLOY.md, seção da conta](DEPLOY.md#4-conta-conta4clipio) e o `docs/DEPLOY.md` do repositório
   `4clip/conta`.
-- **Site (`4clip.io`):** `rsync` manual da pasta `site/` para `/srv/sites/4clip`. Veja
+- **Site (`4clip.io`):** commit na `main` de `4clip/site`. Na VPS, o timer `4clip-site-sync` busca
+  a `main` a cada minuto (chave de deploy somente leitura) e publica em `/srv/sites/4clip`. O timer
+  ainda espera a organização habilitar deploy keys; até lá a publicação é manual. Veja
   [DEPLOY.md, seção do site](DEPLOY.md#3-site-4clipio).
 
 ## Quando algo dá errado: por onde começar
@@ -322,19 +333,21 @@ segundos. Prefira `edge-site reload`, que valida a configuração antes de recar
 
 | Tema | Situação |
 |---|---|
-| Conta | Asaas e SMTP não configurados em produção: ninguém assina nem confirma o e-mail |
-| CI da conta | Não roda por limite de cobrança da conta do GitHub; deploy só manual pelo `install-release.sh` |
+| Cobrança do GitHub | Bloqueada: o Actions de `4clip/4clip` e `4clip/conta` (privados) não roda; nenhum build ou release do app sai até resolver Settings › Billing da organização |
+| CI da conta | Não roda pela mesma cobrança; deploy pelo `publicar.sh` |
+| Configuração da conta | A `ENV_FILE` é variável, não secret: quem lê `4clip/conta` vê a chave de licenças e as senhas |
+| Código-fonte (GPL) | `4clip/4clip` é privado; falta definir como entregar o código a quem recebe o app e pede |
 | Monitoramento | Não há alerta automático: toda checagem é feita à mão ([MONITORAMENTO.md](MONITORAMENTO.md)) |
-| Licença no app | A 0.2.0 não confere licença; a próxima tag será a primeira |
+| Licença no app | A 0.2.1 é a primeira com licença; o login e a licença contra a conta ainda não foram registrados como conferidos |
 | Release | Cópia para `4clip/downloads` e `SHA256SUMS.txt` manuais |
-| Site | Fonte em `site/` sem versionamento; publicação por `rsync` manual |
+| Site | Deploy automático pronto, mas o timer só liga depois que a organização habilitar deploy keys |
 | macOS | Sem Developer ID e sem notarização |
 | Windows | Só zip portátil, sem instalador, sem assinatura de código e sem fonte Navegador |
 | Cofre de segredos no Windows e no Linux | O código usa o Gerenciador de Credenciais (Windows) e a libsecret (Linux, `libsecret-1-dev` no CI), com `MemorySecretStore` só quando o build sai sem libsecret; falta testar em aparelho. [BUILD.md](BUILD.md) ainda diz que o Linux guarda só na memória |
 | App mobile | CI só confere o JavaScript (`mobile.yml`: tsc, eslint, jest); build nativo só pelo EAS Build manual, sem loja e sem resultado registrado do teste em aparelho |
 | Licença do código | O repositório não tem arquivo de licença; a intenção é GPL v2, mas o pacote leva componentes só GPL v3; em revisão ([ARCHITECTURE.md](ARCHITECTURE.md), seção "Licença") |
 | Backups da conta | Só no deploy e no mesmo disco da VPS; veja [MONITORAMENTO.md](MONITORAMENTO.md) |
-| Documentação | README, `release.yml` e [BUILD.md](BUILD.md) têm trechos desatualizados (etapa, repositório "privado", fonte do site) |
+| Documentação | O README tem trechos desatualizados (etapa); [docs/plugins/prototipo-loja.html](plugins/prototipo-loja.html) ainda usa imagens da pasta `site/` não versionada |
 
 ## Índice dos documentos
 
@@ -374,7 +387,8 @@ segundos. Prefira `edge-site reload`, que valida a configuração antes de recar
 
 ### Fora deste repositório
 
-- Conta (`4clip/conta`): `docs/DEPLOY.md` (deploy manual por `install-release.sh`) e
+- Conta (`4clip/conta`): `docs/DEPLOY.md` (deploy pelo `publicar.sh` e `ENV_FILE`) e
   `docs/ASSINATURA.md` (Asaas).
+- Site (`4clip/site`): `README.md` (estrutura, i18n e deploy automático).
 - Caddy global (`vps-hinario`): `README.md` (contrato do edge e `edge-site`).
 - App mobile: [mobile/README.md](../mobile/README.md).
