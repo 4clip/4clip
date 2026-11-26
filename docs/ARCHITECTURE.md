@@ -73,7 +73,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ MediaController              tocar/pausar, ir a um ponto, item anterior/próximo, repetir
    ├─ RundownController            Programação: itens, blocos, horário, seleção e avanço
    │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback, RundownCueOffers,
-   │     RundownProblem; RundownCues: pedidos de plugin, implementado por PluginRundownCues)
+   │     RundownProblem, RundownSchedule; RundownCues: pedidos de plugin, implementado por
+   │     PluginRundownCues)
    ├─ PlaylistController           Playlist do rodapé (a do vMix): inputs ao ar sozinhos, cada um
    │    (Playlist, PlaylistModel)  pelo seu tempo, com a transição escolhida
    ├─ ColorPickerController        conta-gotas do chroma key: quadro cru do input (sem os filtros
@@ -398,6 +399,16 @@ desagrupar, mover, soltar sobre outro item) estão em `RundownEditor` (domínio,
 `RundownPlayback` segue o program e o preview do switcher para marcar NO AR / PREVIEW e
 manda o próximo item ao ar quando a mídia do atual termina. Itens de inputs apagados saem
 sozinhos; abrir outro preset zera as marcas.
+
+Hora marcada do bloco (`RundownBlock::fixedMinute`, `"fixedMinute"` no preset só quando existe;
+o relógio no cabeçalho do bloco): no roteiro o bloco começa nessa hora, mesmo que o anterior
+acabe antes ou depois (`RundownTimeline::plan`, domínio); se o que vem antes passa da hora
+marcada, o horário do bloco fica amarelo (`blockLate`). Ao chegar a hora, o `RundownSchedule`
+(timer de 1 s com relógio injetável) avisa e o `RundownController` leva o primeiro item do
+bloco ao ar, a não ser que o item no ar já seja do bloco ou de depois dele. Só a passagem pela
+hora conta: abrir o preset depois da hora ou um salto do relógio de mais de 10 s não dispara.
+Partir um bloco ao meio deixa a hora marcada só no pedaço da frente. Testes:
+`tst_rundownschedule`.
 
 Item com pedido de plugin (`RundownCue`: ação, parâmetros, chave e rótulo; ex.: hino 15 da
 fila do Hinário): as ofertas vêm da interface `RundownCues` (no app, `PluginRundownCues`, pela

@@ -12,7 +12,8 @@ namespace fourclip {
 // Regras de edição da programação, sobre um Rundown de outro dono. Todo método devolve se
 // algo mudou e deixa a programação válida (normalize):
 //  - itens de um bloco ficam sempre seguidos; um bloco partido ao meio vira dois (o pedaço
-//    de trás ganha um bloco novo com o mesmo nome e o mesmo "avançar sozinho");
+//    de trás ganha um bloco novo com o mesmo nome e o mesmo "avançar sozinho", sem a hora
+//    marcada, que continua só no da frente);
 //  - bloco sem itens deixa de existir; ids repetidos ou inválidos ganham id novo.
 class RundownEditor
 {
@@ -40,6 +41,8 @@ public:
 
     bool renameBlock(RundownBlockId id, const QString &name);
     bool setAutoAdvance(RundownBlockId id, bool enabled);
+    // Minutos desde a meia-noite; NoFixedMinute tira a hora marcada.
+    bool setFixedMinute(RundownBlockId id, int minute);
     bool setPlannedMs(RundownItemId id, int plannedMs);
     bool setStartMinute(int minute);
 

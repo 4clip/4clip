@@ -13,6 +13,8 @@ using RundownItemId = int;
 using RundownBlockId = int;
 constexpr RundownItemId NoRundownItem = 0;
 constexpr RundownBlockId NoBlock = 0;
+// Bloco sem hora marcada.
+constexpr int NoFixedMinute = -1;
 
 // Pedido ao plugin dono do input antes de o item ir ao ar (ex.: abrir o hino 15 no input
 // Hinário). Vazio (sem ação) na maioria dos itens.
@@ -41,12 +43,14 @@ struct RundownItem
 };
 
 // Bloco: itens seguidos com nome. "Avançar sozinho": quando a mídia de um item termina, o
-// próximo item do bloco vai ao ar.
+// próximo item do bloco vai ao ar. Hora marcada: o bloco começa nessa hora no roteiro e, ao
+// chegar a hora, o primeiro item vai ao ar sozinho (RundownSchedule).
 struct RundownBlock
 {
     RundownBlockId id = NoBlock;
     QString name;
     bool autoAdvance = false;
+    int fixedMinute = NoFixedMinute; // minutos desde a meia-noite
 
     bool operator==(const RundownBlock &) const = default;
 };

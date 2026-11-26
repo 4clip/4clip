@@ -55,17 +55,27 @@ RundownItem itemFromMap(const QVariantMap &map)
 
 QVariantMap blockToMap(const RundownBlock &block)
 {
-    return {
+    QVariantMap map{
         {QStringLiteral("id"), block.id},
         {QStringLiteral("name"), block.name},
         {QStringLiteral("autoAdvance"), block.autoAdvance},
     };
+    if (block.fixedMinute != NoFixedMinute)
+        map.insert(QStringLiteral("fixedMinute"), block.fixedMinute);
+    return map;
+}
+
+// Hora marcada fora do dia: sem hora marcada (presets antigos não têm a chave).
+int fixedMinuteFromMap(const QVariantMap &map)
+{
+    const int minute = map.value(QStringLiteral("fixedMinute"), NoFixedMinute).toInt();
+    return minute >= 0 && minute < Rundown::MinutesPerDay ? minute : NoFixedMinute;
 }
 
 RundownBlock blockFromMap(const QVariantMap &map)
 {
     return {map.value(QStringLiteral("id")).toInt(), map.value(QStringLiteral("name")).toString(),
-            map.value(QStringLiteral("autoAdvance")).toBool()};
+            map.value(QStringLiteral("autoAdvance")).toBool(), fixedMinuteFromMap(map)};
 }
 
 } // namespace

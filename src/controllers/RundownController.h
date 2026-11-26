@@ -14,6 +14,7 @@ class InputModel;
 class RundownCues;
 class RundownModel;
 class RundownPlayback;
+class RundownSchedule;
 class SwitcherController;
 
 // Programação (roteiro do evento) para o QML (App.rundown): edita com o mouse (adicionar,
@@ -21,7 +22,8 @@ class SwitcherController;
 // itens ao preview e ao ar. As regras estão nas peças que ele compõe e que têm teste:
 // RundownEditor (edição), RundownSelection (seleção), RundownPlayback (no ar, próximo e
 // avançar sozinho), RundownModel (o que a tela mostra), RundownCueOffers (ofertas de plugin:
-// hinos da fila como itens) e RundownProblem (aviso de pedido recusado). Por ser a fachada do
+// hinos da fila como itens), RundownProblem (aviso de pedido recusado) e RundownSchedule
+// (hora marcada dos blocos). Por ser a fachada do
 // QML, a API pública passa de 12 métodos; cada um só valida e repassa.
 class RundownController : public QObject
 {
@@ -44,6 +46,7 @@ public:
     const Rundown &rundown() const { return m_rundown; }
 
     RundownModel *items() const { return m_model; }
+    RundownSchedule *schedule() const { return m_schedule; }
     int count() const { return int(m_rundown.items.size()); }
     QString startTime() const;
     int selectedCount() const { return int(m_selection.ids().size()); }
@@ -74,6 +77,8 @@ public:
     Q_INVOKABLE void ungroupSelected();
     Q_INVOKABLE void renameBlock(int blockId, const QString &name);
     Q_INVOKABLE void setBlockAutoAdvance(int blockId, bool enabled);
+    // "20:00" marca a hora do bloco; vazio tira. false se o texto não é um horário.
+    Q_INVOKABLE bool setBlockFixedTime(int blockId, const QString &text);
     // "19:30". false se o texto não é um horário.
     Q_INVOKABLE bool setStartTime(const QString &text);
     // "4:30" ou "5" (minutos). Só para itens sem mídia (a mídia dita a duração).
@@ -88,6 +93,7 @@ signals:
 
 private:
     void showRefusal(RundownItemId id);
+    void startScheduledBlock(RundownBlockId id);
     void clearProblem();
     void commit();
     void updateMarks();
@@ -100,6 +106,7 @@ private:
     RundownSelection m_selection;
     RundownModel *m_model = nullptr;
     RundownPlayback *m_playback = nullptr;
+    RundownSchedule *m_schedule = nullptr;
     RundownCueOffers m_offers;
     RundownProblem m_problem;
 };

@@ -361,6 +361,7 @@ qt_add_qml_module(fourclipui
         qml/RundownPanel.qml
         qml/RundownAddMenu.qml
         qml/RundownAddCueRows.qml
+        qml/RundownBlockClock.qml
         qml/RundownBlockHeader.qml
         qml/RundownCard.qml
         qml/RundownInlineEdit.qml
@@ -391,6 +392,7 @@ qt_add_qml_module(fourclipui
         qml/PluginStoreFacts.qml
         qml/PluginStoreHowTo.qml
         qml/PluginStoreNotice.qml
+        qml/ClockIcon.qml
         qml/GearIcon.qml
         qml/PluginStoreScreenshots.qml
         qml/PluginStoreSection.qml
@@ -504,6 +506,8 @@ qt_add_qml_module(fourclipui
         src/core/RundownEditor.h
         src/core/RundownTime.cpp
         src/core/RundownTime.h
+        src/core/RundownTimeline.cpp
+        src/core/RundownTimeline.h
         src/core/Rundown.cpp
         src/core/Rundown.h
         src/core/MultiCorderSettings.cpp
@@ -854,6 +858,8 @@ qt_add_qml_module(fourclipui
         src/controllers/RundownPlayback.h
         src/controllers/RundownProblem.cpp
         src/controllers/RundownProblem.h
+        src/controllers/RundownSchedule.cpp
+        src/controllers/RundownSchedule.h
         src/controllers/RundownSelection.cpp
         src/controllers/RundownSelection.h
         src/controllers/GroupsController.h

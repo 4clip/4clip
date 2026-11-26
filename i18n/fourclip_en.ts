@@ -9888,12 +9888,12 @@
         <translation>The input &quot;%1&quot; is of a type this 4clip does not know and was left out.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="291"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="301"/>
         <source>Este arquivo não é um preset do 4clip.</source>
         <translation>This file is not an 4clip preset.</translation>
     </message>
     <message>
-        <location filename="../src/core/ProjectSerializer.cpp" line="295"/>
+        <location filename="../src/core/ProjectSerializer.cpp" line="305"/>
         <source>Este preset foi salvo numa versão mais nova do 4clip. Atualize o 4clip para abri-lo.</source>
         <translation>This preset was saved by a newer version of 4clip. Update 4clip to open it.</translation>
     </message>
@@ -11371,11 +11371,39 @@
     </message>
 </context>
 <context>
+    <name>RundownBlockClock</name>
+    <message>
+        <location filename="../qml/RundownBlockClock.qml" line="23"/>
+        <source>Hora marcada do bloco %1: %2</source>
+        <translation>Scheduled time for block %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockClock.qml" line="24"/>
+        <source>Marcar a hora do bloco %1</source>
+        <translation>Schedule block %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockClock.qml" line="41"/>
+        <source>Hora marcada: na hora, o primeiro item do bloco vai ao ar sozinho. Apague o horário para tirar.</source>
+        <translation>Scheduled time: at this time, the first item of the block goes live automatically. Clear the time to remove it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockClock.qml" line="53"/>
+        <source>Hora marcada do bloco %1</source>
+        <translation>Scheduled time for block %1</translation>
+    </message>
+</context>
+<context>
     <name>RundownBlockHeader</name>
     <message>
-        <location filename="../qml/RundownBlockHeader.qml" line="20"/>
+        <location filename="../qml/RundownBlockHeader.qml" line="25"/>
         <source>Nome do bloco</source>
         <translation>Block name</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockHeader.qml" line="41"/>
+        <source>O que vem antes passa da hora marcada deste bloco</source>
+        <translation>What comes before runs past this block’s scheduled time</translation>
     </message>
 </context>
 <context>
@@ -11414,7 +11442,7 @@
 <context>
     <name>RundownItem</name>
     <message>
-        <location filename="../qml/RundownItem.qml" line="103"/>
+        <location filename="../qml/RundownItem.qml" line="107"/>
         <source>Avançar sozinho no bloco %1</source>
         <translation>Auto-advance in block %1</translation>
     </message>
@@ -17587,7 +17615,7 @@
 <context>
     <name>fourclip::RundownController</name>
     <message>
-        <location filename="../src/controllers/RundownController.cpp" line="247"/>
+        <location filename="../src/controllers/RundownController.cpp" line="282"/>
         <source>Bloco %1</source>
         <translation>Block %1</translation>
     </message>
@@ -18167,7 +18195,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="153"/>
+        <location filename="../src/main.cpp" line="154"/>
         <source>O 4clip abriu no modo simulado, sem câmeras nem transmissão. %1</source>
         <translation>4clip opened in simulated mode, without cameras or streaming. %1</translation>
     </message>

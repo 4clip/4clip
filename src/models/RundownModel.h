@@ -2,6 +2,8 @@
 
 #include "Rundown.h"
 
+#include <QSet>
+
 #include <QAbstractListModel>
 #include <QList>
 #include <QtQml/qqmlregistration.h>
@@ -44,6 +46,8 @@ public:
         BlockIdRole,    // NoBlock fora de bloco
         BlockNameRole,
         BlockTimeRole,  // "20:02–20:06"
+        BlockFixedTimeRole, // hora marcada "20:00"; vazio sem hora marcada
+        BlockLateRole,      // o que vem antes passa da hora marcada
         BlockAutoAdvanceRole,
         BlockFirstRole,
         BlockLastRole,
@@ -96,6 +100,7 @@ private:
     Rundown m_rundown;
     QList<int> m_durationsMs;
     QList<qint64> m_startsMs; // desde a hora de início
+    QSet<RundownBlockId> m_lateBlocks;
     QList<bool> m_compact;
     RundownMarks m_marks;
     int m_fullCapacity = 1000;

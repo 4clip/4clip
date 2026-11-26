@@ -2,6 +2,7 @@
 
 #include "InputModel.h"
 #include "RundownTime.h"
+#include "RundownTimeline.h"
 
 #include <algorithm>
 #include <limits>
@@ -18,7 +19,8 @@ const QList<int> &structureRoles()
         RundownModel::DurationRole,       RundownModel::HasMediaRole,       RundownModel::BlockIdRole,
         RundownModel::BlockNameRole,      RundownModel::BlockTimeRole,      RundownModel::BlockAutoAdvanceRole,
         RundownModel::BlockFirstRole,     RundownModel::BlockLastRole,      RundownModel::BlockSizeRole,
-        RundownModel::BlockFullCountRole, RundownModel::CompactRole,
+        RundownModel::BlockFullCountRole, RundownModel::CompactRole,        RundownModel::BlockFixedTimeRole,
+        RundownModel::BlockLateRole,
     };
     return roles;
 }
@@ -100,6 +102,8 @@ QHash<int, QByteArray> RundownModel::roleNames() const
         {BlockIdRole, "blockId"},
         {BlockNameRole, "blockName"},
         {BlockTimeRole, "blockTime"},
+        {BlockFixedTimeRole, "blockFixedTime"},
+        {BlockLateRole, "blockLate"},
         {BlockAutoAdvanceRole, "blockAutoAdvance"},
         {BlockFirstRole, "blockFirst"},
         {BlockLastRole, "blockLast"},
@@ -233,19 +237,17 @@ void RundownModel::refreshInputs()
 void RundownModel::refreshTiming()
 {
     QList<int> durations;
-    QList<qint64> starts;
-    qint64 elapsed = 0;
     for (const RundownItem &item : std::as_const(m_rundown.items)) {
         const int media = mediaDurationMs(item.input);
         durations.append(media > 0 ? media : item.plannedMs);
-        starts.append(elapsed);
-        elapsed += durations.constLast();
     }
-    if (durations == m_durationsMs && starts == m_startsMs)
+    const RundownTimeline::Plan plan = RundownTimeline::plan(m_rundown, durations);
+    if (durations == m_durationsMs && plan.startsMs == m_startsMs && plan.lateBlocks == m_lateBlocks)
         return;
     m_durationsMs = durations;
-    m_startsMs = starts;
-    emitRoles({DurationRole, HasMediaRole, BlockTimeRole});
+    m_startsMs = plan.startsMs;
+    m_lateBlocks = plan.lateBlocks;
+    emitRoles({DurationRole, HasMediaRole, BlockTimeRole, BlockLateRole});
 }
 
 void RundownModel::refreshCompact()
@@ -293,6 +295,10 @@ QVariant RundownModel::blockData(int row, int role) const
     case BlockIdRole: return item.block;
     case BlockNameRole: return block ? block->name : QString();
     case BlockAutoAdvanceRole: return block && block->autoAdvance;
+    case BlockFixedTimeRole:
+        return block && block->fixedMinute != NoFixedMinute ? RundownTime::formatClock(block->fixedMinute * MsPerMinute)
+                                                            : QString();
+    case BlockLateRole: return block && m_lateBlocks.contains(block->id);
     case BlockFirstRole: return block && range.first == row;
     case BlockLastRole: return block && range.last == row;
     case BlockSizeRole: return block ? range.last - range.first + 1 : 0;

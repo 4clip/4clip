@@ -115,6 +115,16 @@ bool RundownEditor::setAutoAdvance(RundownBlockId id, bool enabled)
     return true;
 }
 
+bool RundownEditor::setFixedMinute(RundownBlockId id, int minute)
+{
+    RundownBlock *block = m_rundown.block(id);
+    const bool valid = minute == NoFixedMinute || (minute >= 0 && minute < Rundown::MinutesPerDay);
+    if (!block || !valid || block->fixedMinute == minute)
+        return false;
+    block->fixedMinute = minute;
+    return true;
+}
+
 bool RundownEditor::setPlannedMs(RundownItemId id, int plannedMs)
 {
     const int index = m_rundown.indexOf(id);
@@ -167,7 +177,7 @@ RundownBlockId RundownEditor::resolveBlock(int index, RundownBlockId requested) 
 RundownBlockId RundownEditor::createBlock(const QString &name)
 {
     const RundownBlockId id = m_rundown.nextBlockId();
-    m_rundown.blocks.append({id, name, false});
+    m_rundown.blocks.append({id, name, false, NoFixedMinute});
     return id;
 }
 

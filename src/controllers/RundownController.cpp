@@ -1,11 +1,15 @@
 #include "RundownController.h"
 
 #include "InputModel.h"
+#include "Logging.h"
 #include "RundownEditor.h"
 #include "RundownModel.h"
 #include "RundownPlayback.h"
+#include "RundownSchedule.h"
 #include "RundownTime.h"
 #include "SwitcherController.h"
+
+#include <algorithm>
 
 
 namespace fourclip {
@@ -32,11 +36,13 @@ RundownController::RundownController(InputModel *inputs, SwitcherController *swi
     , m_switcher(switcher)
     , m_model(new RundownModel(inputs, this))
     , m_playback(new RundownPlayback(m_rundown, inputs, switcher, this))
+    , m_schedule(new RundownSchedule(m_rundown, this))
     , m_offers(m_rundown, inputs)
 {
     Q_ASSERT(m_inputs && m_switcher);
     connect(m_playback, &RundownPlayback::changed, this, &RundownController::updateMarks);
     connect(m_playback, &RundownPlayback::cueRefused, this, &RundownController::showRefusal);
+    connect(m_schedule, &RundownSchedule::due, this, &RundownController::startScheduledBlock);
     // Input apagado do projeto (ou projeto trocado): os itens dele saem da programação.
     connect(inputs, &QAbstractItemModel::rowsRemoved, this, &RundownController::dropMissingInputs);
     connect(inputs, &QAbstractItemModel::modelReset, this, &RundownController::dropMissingInputs);
@@ -171,6 +177,18 @@ void RundownController::setBlockAutoAdvance(int blockId, bool enabled)
         commit();
 }
 
+bool RundownController::setBlockFixedTime(int blockId, const QString &text)
+{
+    const QString trimmed = text.trimmed();
+    const int minute = trimmed.isEmpty() ? NoFixedMinute : RundownTime::parseClock(trimmed);
+    // parseClock devolve -1 no texto inválido: só o texto vazio tira a hora marcada.
+    if ((minute < 0 && !trimmed.isEmpty()) || !m_rundown.block(blockId))
+        return false;
+    if (RundownEditor(m_rundown).setFixedMinute(blockId, minute))
+        commit();
+    return true;
+}
+
 bool RundownController::setStartTime(const QString &text)
 {
     const int minute = RundownTime::parseClock(text);
@@ -201,6 +219,23 @@ void RundownController::takeNext()
 {
     if (m_playback->take(m_playback->next()))
         clearProblem();
+}
+
+// Hora marcada chegou: o primeiro item do bloco vai ao ar, a não ser que o bloco já esteja no
+// ar ou o operador já tenha passado dele (a programação nunca volta sozinha).
+void RundownController::startScheduledBlock(RundownBlockId id)
+{
+    const auto first = std::find_if(m_rundown.items.cbegin(), m_rundown.items.cend(),
+                                    [id](const RundownItem &item) { return item.block == id; });
+    if (first == m_rundown.items.cend())
+        return;
+    const int firstIndex = int(first - m_rundown.items.cbegin());
+    if (m_rundown.indexOf(m_playback->onAir()) >= firstIndex) {
+        qCDebug(lcSwitcher) << "Hora marcada do bloco" << id << "ignorada: a programação já passou dele";
+        return;
+    }
+    qCDebug(lcSwitcher) << "Hora marcada do bloco" << id << "levando o item" << first->id << "ao ar";
+    take(first->id);
 }
 
 void RundownController::showRefusal(RundownItemId id)

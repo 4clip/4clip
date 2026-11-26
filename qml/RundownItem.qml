@@ -20,6 +20,8 @@ Item {
     required property int blockId
     required property string blockName
     required property string blockTime
+    required property string blockFixedTime
+    required property bool blockLate
     required property bool blockAutoAdvance
     required property bool blockFirst
     required property bool blockLast
@@ -91,6 +93,8 @@ Item {
         blockId: item.blockId
         name: item.blockName
         time: item.blockTime
+        fixedTime: item.blockFixedTime
+        late: item.blockLate
     }
 
     RundownToggle {

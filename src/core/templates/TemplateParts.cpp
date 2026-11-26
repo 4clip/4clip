@@ -96,7 +96,7 @@ Rundown rundown(const QList<RundownBlockPlan> &blocks)
     Rundown result;
     for (const RundownBlockPlan &plan : blocks) {
         const RundownBlockId block = result.nextBlockId();
-        result.blocks.append({block, plan.name, false});
+        result.blocks.append({block, plan.name, false, NoFixedMinute});
         for (InputId input : plan.inputs)
             result.items.append({result.nextItemId(), input, Rundown::DefaultPlannedMs, block, {}});
     }

@@ -96,7 +96,7 @@ private slots:
     void removeDropsItemAndEmptyBlock()
     {
         Rundown start = plain(3);
-        start.blocks = {{7, QStringLiteral("Avisos"), false}};
+        start.blocks = {{7, QStringLiteral("Avisos"), false, NoFixedMinute}};
         start.items[2].block = 7;
         rundown->reset(start);
         rundown->remove(3);
@@ -121,7 +121,7 @@ private slots:
     void moveJoinsOrLeavesBlocksByPosition()
     {
         Rundown start = plain(5);
-        start.blocks = {{1, QStringLiteral("B"), false}};
+        start.blocks = {{1, QStringLiteral("B"), false, NoFixedMinute}};
         start.items[1].block = start.items[2].block = 1; // itens 2 e 3
         rundown->reset(start);
 
@@ -174,7 +174,7 @@ private slots:
     void ungroupFromMiddleSplitsBlock()
     {
         Rundown start = plain(4);
-        start.blocks = {{1, QStringLiteral("Louvor"), true}};
+        start.blocks = {{1, QStringLiteral("Louvor"), true, NoFixedMinute}};
         for (RundownItem &item : start.items)
             item.block = 1;
         rundown->reset(start);
@@ -243,7 +243,7 @@ private slots:
     void serializationRoundTrips()
     {
         Rundown start = plain(3);
-        start.blocks = {{2, QStringLiteral("Palavra"), true}};
+        start.blocks = {{2, QStringLiteral("Palavra"), true, NoFixedMinute}};
         start.items[1].block = start.items[2].block = 2;
         QCOMPARE(Rundown::fromMap(start.toMap()), start);
     }
@@ -253,7 +253,7 @@ private slots:
     void blockTimesFollowStartAndDurations()
     {
         Rundown start = plain(4);
-        start.blocks = {{1, QStringLiteral("B"), false}};
+        start.blocks = {{1, QStringLiteral("B"), false, NoFixedMinute}};
         start.items[1].block = start.items[2].block = 1;
         rundown->reset(start);
         QCOMPARE(rundown->startTime(), QStringLiteral("19:30"));
@@ -372,7 +372,7 @@ private slots:
     void endedMediaAdvancesWithinAutoBlock()
     {
         Rundown start = plain(4);
-        start.blocks = {{1, QStringLiteral("Vídeos"), true}};
+        start.blocks = {{1, QStringLiteral("Vídeos"), true, NoFixedMinute}};
         start.items[0].block = start.items[1].block = 1;
         rundown->reset(start);
 
@@ -391,7 +391,7 @@ private slots:
     void endedMediaDoesNothingWhenAutoAdvanceIsOff()
     {
         Rundown start = plain(2);
-        start.blocks = {{1, QStringLiteral("Vídeos"), false}};
+        start.blocks = {{1, QStringLiteral("Vídeos"), false, NoFixedMinute}};
         start.items[0].block = start.items[1].block = 1;
         rundown->reset(start);
         rundown->take(1);
