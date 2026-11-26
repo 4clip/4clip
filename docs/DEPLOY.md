@@ -25,11 +25,12 @@ Outros documentos:
 | App desktop (macOS, Windows, Linux) | Computador da igreja | Tag `vX.Y.Z` no `4clip/4clip` → workflow `release` (precisa do Actions pago; seção 7) → cópia (hoje manual) para `4clip/downloads` |
 | Feed de atualização (`4clip-update.json` + `.sig`) | Release pública de `4clip/downloads` | Gerado e assinado pelo workflow `release`; vai junto na cópia pública |
 | Site `4clip.io` | VPS, pasta `/srv/sites/4clip`, servido pelo `edge-caddy` | Commit na `main` de `4clip/site`; a VPS busca e publica sozinha a cada minuto (timer `4clip-site-sync`; seção 3) |
+| Loja de plugins `4clip.io/loja` | Pasta `loja/` do site, mesma VPS | `tools/loja-publicar.py` grava o pacote e o catálogo no clone do site; commit na `main` de `4clip/site` (docs/plugins/LOJA.md, "Loja mínima") |
 | `www.4clip.io` | `edge-caddy` | Redireciona para `https://4clip.io` (mesmo arquivo de rotas do site, em `4clip/site`) |
 | Conta `conta.4clip.io` (Laravel) | VPS, `/var/www/4clip-conta`, projeto Docker `4clip-conta` | `bash deploy/production/publicar.sh` no clone da conta (leva o `.env` da variável `ENV_FILE`) |
 | Caddy global (edge) | VPS, `/srv/edge`, container `edge-caddy` | Cópia do repositório `vps-hinario` + `edge-site` |
 | DNS | hPanel da Hostinger | Manual no painel |
-| App mobile "4clip Remoto" | Celular | Só EAS Build manual; sem publicação em loja |
+| App mobile "4clip" | Celular | Só EAS Build manual; sem publicação em loja de apps |
 
 Repositórios:
 

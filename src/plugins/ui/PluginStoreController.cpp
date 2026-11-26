@@ -32,6 +32,7 @@ QString languageTag(QString code)
 PluginStoreController::PluginStoreController(const Dependencies &dependencies, QObject *parent)
     : QObject(parent)
     , m_settings(dependencies.settings)
+    , m_defaultUrl(dependencies.defaultUrl)
     , m_installed(dependencies.installed)
     , m_client(new store::PluginStoreClient(dependencies.network, this))
 {
@@ -54,7 +55,8 @@ PluginStoreController::~PluginStoreController()
 
 QString PluginStoreController::url() const
 {
-    return m_settings->value(StoreUrlKey).toString();
+    // Sem a chave gravada vale a loja oficial; o operador que apagar o endereço fica sem loja.
+    return m_settings->value(StoreUrlKey, m_defaultUrl).toString();
 }
 
 void PluginStoreController::setUrl(const QString &url)

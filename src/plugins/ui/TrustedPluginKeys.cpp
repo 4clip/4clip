@@ -17,8 +17,10 @@ struct EmbeddedKey
 };
 
 // Chaves da loja embutidas no 4clip. Duas ao mesmo tempo durante a troca de chave.
-// TODO(loja): acrescentar a chave pública da loja quando ela for publicada.
-constexpr std::array<EmbeddedKey, 0> EmbeddedKeys{};
+// A privada de "loja-2026-11" fica fora do repositório (docs/plugins/LOJA.md, "Loja mínima").
+constexpr std::array<EmbeddedKey, 1> EmbeddedKeys{{
+    {"loja-2026-11", "SwNABTiBhAtW786e6hKRLHk3gXbQqWRSRxqrd7vKxvg="},
+}};
 
 void addConfigured(plugin::packages::TrustedKeys &keys, const QString &item)
 {

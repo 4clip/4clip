@@ -25,7 +25,7 @@ class PluginStoreClient;
 class ExternalPluginsController;
 
 // Loja de plugins (Configurações › Plugins › Loja), exposto ao QML como App.pluginStore.
-// Guarda o endereço da loja (vazio = não configurada), mostra o catálogo mesclado com o que está
+// Guarda o endereço da loja (a oficial até o operador trocar; vazio = não configurada), mostra o catálogo mesclado com o que está
 // instalado e instala ou atualiza da loja: download conferido (tamanho e sha256), assinatura
 // obrigatória (StorePackageCheck) e instalação pelo ExternalPluginsController.
 class PluginStoreController : public QObject
@@ -55,6 +55,7 @@ public:
         QString platform;          // PluginPlatform::current()
         QString downloadDirectory; // vazio: a pasta temporária do sistema
         QString language;          // idioma da interface ao abrir (Accept-Language desde o 1º pedido)
+        QString defaultUrl;        // loja oficial, usada até o operador escolher outra (vazio: nenhuma)
     };
 
     explicit PluginStoreController(const Dependencies &dependencies, QObject *parent = nullptr);
@@ -103,6 +104,7 @@ private:
     bool fail(const QString &message);
 
     QSettings *m_settings;
+    QString m_defaultUrl;
     ExternalPluginsController *m_installed;
     store::PluginStoreClient *m_client;
     store::StoreQuery m_query;

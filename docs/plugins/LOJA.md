@@ -1,9 +1,35 @@
 # Loja de plugins do 4clip — desenho
 
 Estado: direção aprovada em 18/11/2026. O lado do 4clip (cliente e tela) foi implementado em
-18/11/2026; o servidor da loja ainda não existe. Depende dos plugins instaláveis
+18/11/2026. Em 26/11/2026 entrou no ar a **loja mínima** (abaixo), estática; o servidor Laravel
+deste desenho continua para depois. Depende dos plugins instaláveis
 ([SISTEMA-DE-PLUGINS.md](SISTEMA-DE-PLUGINS.md#plugins-instaláveis-processo-separado)).
 Protótipo visual: [prototipo-loja.html](prototipo-loja.html).
+
+## Loja mínima (no ar desde 26/11/2026)
+
+Enquanto o servidor da loja não existe, o catálogo é estático e sai com o site:
+
+- **Endereço:** `https://4clip.io/loja/`. A partir da 0.2.2 o 4clip vem com ele como loja oficial
+  (`OfficialStoreUrl` em `src/app/AppControllerPlugins.cpp`) e usa enquanto o operador não grava
+  outro endereço em Configurações › Plugins › Loja; apagar o endereço desliga a loja.
+- **Arquivos:** pasta `loja/` do repositório `4clip/site`, publicada pelo deploy automático do site.
+  O Caddy do site (`deploy/caddy/4clip.caddy`) entrega `/loja/api/v1/catalog?platform=P` como
+  `loja/api/v1/catalog/P.json` e `/loja/api/v1/plugins/ID?platform=P` como
+  `loja/api/v1/plugins/P/ID.json`; plataforma desconhecida dá 404. Versão do 4clip e canal são
+  ignorados (só há o canal estável).
+- **Chave:** `loja-2026-11`. A pública está embutida no 4clip (`TrustedPluginKeys.cpp`); a privada
+  fica só no Mac do responsável (`~/4clip-loja-2026-11.key`) e precisa de cópia offline. Perder a
+  privada obriga a uma chave nova e a uma versão do 4clip com ela.
+- **Publicar um plugin:** montar e assinar com `fourclip-plugin-pack <pasta> <saida.4clipplugin>
+  --sign ~/4clip-loja-2026-11.key --key-id loja-2026-11`, rodar
+  `tools/loja-publicar.py --site <clone de 4clip/site> --info <loja.json> <saida.4clipplugin>`
+  (textos da loja no `loja.json`, descritos no próprio script), conferir o diff, commit e push no
+  site. A mesma versão não publica duas vezes.
+- **Sem:** portal de desenvolvedor, revisão, recolher versão, estatísticas. Recolher, por enquanto,
+  é tirar a entrada do catálogo à mão.
+- Começou vazia: o Meu Hinário e a Bíblia ainda vêm no 4clip, e o Placar saiu do 4clip na 0.2.2
+  para voltar como plugin instalável.
 
 ## Objetivo
 

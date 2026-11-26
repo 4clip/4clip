@@ -26,6 +26,13 @@
 
 namespace fourclip {
 
+namespace {
+
+// Loja oficial (docs/plugins/LOJA.md, "Loja mínima"): catálogo estático publicado com o site.
+const QString OfficialStoreUrl = QStringLiteral("https://4clip.io/loja/");
+
+} // namespace
+
 // Plugins (Configurações › Plugins). Os do 4clip entram pelo main (registerBuiltinPlugins).
 void AppController::createPlugins(Engine *engine)
 {
@@ -67,7 +74,7 @@ void AppController::createInstalledPlugins()
     m_pluginStore = new PluginStoreController({m_settings, new QNetworkAccessManager(this), m_externalPlugins,
                                                QCoreApplication::applicationVersion(),
                                                plugin::packages::PluginPlatform::current(), {},
-                                               m_language->effective()},
+                                               m_language->effective(), OfficialStoreUrl},
                                               this);
     connect(m_pluginStore, &PluginStoreController::failed, this, &AppController::showError);
 }

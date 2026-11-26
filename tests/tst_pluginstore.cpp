@@ -2,6 +2,7 @@
 #include "PluginPackage.h"
 #include "PluginStoreController.h"
 #include "StoreListing.h"
+#include "TrustedPluginKeys.h"
 
 #include <QCryptographicHash>
 #include <QDir>
@@ -10,8 +11,10 @@
 #include <QHttpServerResponse>
 #include <QJsonArray>
 #include <QNetworkAccessManager>
+#include <QSettings>
 #include <QSignalSpy>
 #include <QTcpServer>
+#include <QTemporaryDir>
 
 using namespace plugintest;
 using namespace fourclip::plugin::packages;
@@ -121,7 +124,7 @@ private slots:
         m_network = std::make_unique<QNetworkAccessManager>();
         m_store = std::make_unique<PluginStoreController>(PluginStoreController::Dependencies{
             f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
-            PluginPlatform::current(), m_downloads.path(), {}});
+            PluginPlatform::current(), m_downloads.path(), {}, {}});
         m_recalled = {};
         publish(QStringLiteral("1.0.0"), exemploPackage(QStringLiteral("1.0.0"), f->key), f->key);
     }
@@ -144,6 +147,35 @@ private slots:
         QVERIFY(m_store->plugins().isEmpty());
     }
 
+    // A loja oficial vale sem configurar nada; apagar o endereço desliga a loja de vez.
+    void officialStoreIsUsedUntilTheOperatorChangesIt()
+    {
+        const auto official = [this] {
+            return std::make_unique<PluginStoreController>(PluginStoreController::Dependencies{
+                f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
+                PluginPlatform::current(), m_downloads.path(), {}, base()});
+        };
+        auto store = official();
+        QCOMPARE(store->url(), base());
+        store->refresh();
+        QTRY_COMPARE_WITH_TIMEOUT(store->status(), QStringLiteral("ready"), WaitMs);
+        QCOMPARE(store->plugins().size(), 1);
+
+        store->setUrl(QString());
+        QCOMPARE(store->status(), QStringLiteral("notConfigured"));
+        QCOMPARE(official()->url(), QString());
+    }
+
+    // A chave pública da loja oficial vem no 4clip, sem depender da configuração.
+    void officialStoreKeyIsEmbedded()
+    {
+        QTemporaryDir dir;
+        QSettings empty(dir.filePath(QStringLiteral("vazio.ini")), QSettings::IniFormat);
+        const auto key = TrustedPluginKeys::load(empty).publicKey(QStringLiteral("loja-2026-11"));
+        QVERIFY(key.has_value());
+        QCOMPARE(key->toBase64(), QByteArrayLiteral("SwNABTiBhAtW786e6hKRLHk3gXbQqWRSRxqrd7vKxvg="));
+    }
+
     void storeDownIsUnavailableWithAReason()
     {
         QTcpServer closed;
@@ -159,7 +191,7 @@ private slots:
     {
         openStore();
         PluginStoreController again({f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
-                                     PluginPlatform::current(), {}, {}});
+                                     PluginPlatform::current(), {}, {}, {}});
         QCOMPARE(again.url(), base());
     }
 
@@ -167,7 +199,7 @@ private slots:
     void languageIsSentFromTheStart()
     {
         PluginStoreController english({f->settings.get(), m_network.get(), f->controller.get(), QStringLiteral("1.0.0"),
-                                       PluginPlatform::current(), m_downloads.path(), QStringLiteral("en_US")});
+                                       PluginPlatform::current(), m_downloads.path(), QStringLiteral("en_US"), {}});
         english.setUrl(base());
         QTRY_COMPARE_WITH_TIMEOUT(english.status(), QStringLiteral("ready"), WaitMs);
         QCOMPARE(m_lastLanguage, QByteArrayLiteral("en-US"));
