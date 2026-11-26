@@ -3,8 +3,6 @@ import type { FourclipInput } from '../api/protocol';
 import type { IconName } from './Icon';
 import { t } from '../i18n';
 import { colors, radius, typography } from '../theme/tokens';
-import { TallyBadge } from './TallyBadge';
-import { TButton } from './TButton';
 import { Icon } from './Icon';
 
 const kinds: Record<FourclipInput['kind'], { icon: IconName; background: string }> = {
@@ -21,51 +19,50 @@ const kinds: Record<FourclipInput['kind'], { icon: IconName; background: string 
   plugin: { icon: 'plugin', background: colors.videoPlugin },
 };
 
+const tallyPalette = {
+  program: { border: colors.live, badge: colors.liveLabel },
+  preview: { border: colors.preview, badge: colors.previewLabel },
+  off: { border: colors.border, badge: null },
+} as const;
+
 interface InputCardProps {
   input: FourclipInput;
+  width: number;
   snapshotUri?: string;
   disabled: boolean;
   onPreview: () => void;
-  onCut: () => void;
 }
 
-export function InputCard({ input, snapshotUri, disabled, onPreview, onCut }: InputCardProps) {
+/** Card compacto da grade: tocar manda ao preview; o corte fica nos botões CUT e AUTO da tela. */
+export function InputCard({ input, width, snapshotUri, disabled, onPreview }: InputCardProps) {
   const presentation = kinds[input.kind];
+  const tally = tallyPalette[input.state];
   return (
-    <View style={styles.card}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${input.name}, ${t.inputs.tally[input.state]}. ${t.inputs.tapPreview}`}
-        accessibilityState={{ disabled, selected: input.state === 'preview' }}
-        disabled={disabled}
-        onPress={onPreview}
-        style={[styles.preview, { backgroundColor: presentation.background }]}
-      >
-        {snapshotUri ? <Image source={{ uri: snapshotUri }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}
-        {!snapshotUri ? <Icon name={presentation.icon} size={28} color={colors.textButton} /> : null}
-        <View style={styles.inputNumber}><Text style={styles.numberText}>{input.number}</Text></View>
-        <View style={styles.tally}><TallyBadge state={input.state} /></View>
-      </Pressable>
-      <View style={styles.infoRow}>
-        <View style={styles.nameWrap}>
-          <Text numberOfLines={1} style={styles.name}>{input.name}</Text>
-          <Text numberOfLines={1} style={styles.kind}>{t.inputs.kindLabels[input.kind]}</Text>
-        </View>
-        <TButton label={t.inputs.cutShort} accessibilityLabel={t.inputs.cutInput(input.name)} compact variant="danger" disabled={disabled} onPress={onCut} style={styles.cut} />
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${input.number} ${input.name}, ${t.inputs.tally[input.state]}`}
+      accessibilityHint={t.inputs.tapPreview}
+      accessibilityState={{ disabled, selected: input.state === 'preview' }}
+      disabled={disabled}
+      onPress={onPreview}
+      style={({ pressed }) => [styles.card, { width, borderColor: tally.border, opacity: disabled ? 0.55 : pressed ? 0.8 : 1 }]}
+    >
+      <View style={[styles.thumb, { backgroundColor: presentation.background }]}>
+        {snapshotUri ? <Image source={{ uri: snapshotUri }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : <Icon name={presentation.icon} size={22} color={colors.textButton} />}
+        <View style={styles.number}><Text style={styles.numberText}>{input.number}</Text></View>
+        {tally.badge ? <View style={[styles.badge, { backgroundColor: tally.badge }]}><Text style={styles.badgeText}>{t.inputs.tallyShort[input.state]}</Text></View> : null}
       </View>
-    </View>
+      <Text numberOfLines={1} style={styles.name}>{input.name}</Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { width: '48%', overflow: 'hidden', borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-  preview: { width: '100%', aspectRatio: 16 / 9, alignItems: 'center', justifyContent: 'center' },
-  inputNumber: { position: 'absolute', top: 6, left: 6, minWidth: 24, height: 24, paddingHorizontal: 4, borderRadius: 5, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' },
+  card: { overflow: 'hidden', borderRadius: radius.md, borderWidth: 2, backgroundColor: colors.surface },
+  thumb: { width: '100%', aspectRatio: 16 / 10, alignItems: 'center', justifyContent: 'center' },
+  number: { position: 'absolute', top: 4, left: 4, minWidth: 20, height: 20, paddingHorizontal: 4, borderRadius: 5, backgroundColor: colors.overlayTagBackground, alignItems: 'center', justifyContent: 'center' },
   numberText: { color: colors.text, fontFamily: typography.mono, fontSize: 11 },
-  tally: { position: 'absolute', top: 6, right: 6 },
-  infoRow: { minHeight: 56, paddingHorizontal: 8, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  nameWrap: { flex: 1, minWidth: 0, gap: 2 },
-  name: { color: colors.text, fontFamily: typography.semibold, fontSize: 12 },
-  kind: { color: colors.textSecondary, fontFamily: typography.body, fontSize: 10 },
-  cut: { minWidth: 48, minHeight: 44, paddingHorizontal: 5 },
+  badge: { position: 'absolute', top: 4, right: 4, height: 20, paddingHorizontal: 5, borderRadius: 5, justifyContent: 'center' },
+  badgeText: { color: colors.white, fontFamily: typography.bold, fontSize: 9, letterSpacing: 0.5 },
+  name: { paddingHorizontal: 7, paddingVertical: 7, color: colors.text, fontFamily: typography.medium, fontSize: 12 },
 });

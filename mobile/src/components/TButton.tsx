@@ -1,10 +1,12 @@
-import { Pressable, StyleSheet, Text, type PressableProps, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type PressableProps, type ViewStyle } from 'react-native';
 import { colors, radius, typography } from '../theme/tokens';
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'success' | 'quiet';
 
 interface TButtonProps extends Omit<PressableProps, 'children'> {
   label: string;
+  /** Segunda linha menor, abaixo do rótulo (ex.: a duração da transição). */
+  detail?: string;
   variant?: Variant;
   icon?: React.ReactNode;
   compact?: boolean;
@@ -19,7 +21,7 @@ const buttonColors: Record<Variant, { backgroundColor: string; borderColor: stri
   quiet: { backgroundColor: 'transparent', borderColor: 'transparent', color: colors.textSecondary },
 };
 
-export function TButton({ label, variant = 'secondary', icon, compact = false, style, disabled, ...props }: TButtonProps) {
+export function TButton({ label, detail, variant = 'secondary', icon, compact = false, style, disabled, ...props }: TButtonProps) {
   const palette = buttonColors[variant];
   const { accessibilityLabel, accessibilityState, ...buttonProps } = props;
   return (
@@ -37,7 +39,12 @@ export function TButton({ label, variant = 'secondary', icon, compact = false, s
       {...buttonProps}
     >
       {icon}
-      <Text style={[styles.label, { color: palette.color }, compact && styles.compactLabel]}>{label}</Text>
+      {detail ? (
+        <View style={styles.stack}>
+          <Text style={[styles.label, { color: palette.color }, compact && styles.compactLabel]}>{label}</Text>
+          <Text style={[styles.detail, { color: palette.color }]}>{detail}</Text>
+        </View>
+      ) : <Text style={[styles.label, { color: palette.color }, compact && styles.compactLabel]}>{label}</Text>}
     </Pressable>
   );
 }
@@ -56,4 +63,6 @@ const styles = StyleSheet.create({
   compact: { minHeight: 44, paddingHorizontal: 10 },
   label: { fontFamily: typography.semibold, fontSize: 14 },
   compactLabel: { fontSize: 12 },
+  stack: { alignItems: 'center', gap: 3 },
+  detail: { fontFamily: typography.mono, fontSize: 10, opacity: 0.85 },
 });
