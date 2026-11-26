@@ -12,9 +12,26 @@ Execute os comandos abaixo a partir desta pasta (`mobile/`).
 npm install
 ```
 
-### Criar o development client na nuvem
+### Rodar no simulador do iOS (local)
 
-Os builds devem rodar no EAS Build, nos servidores da Expo. Não use `expo run:ios`, `expo run:android`, `expo prebuild`, simulador ou emulador para este projeto.
+Precisa do Xcode com o runtime do iOS (Xcode › Settings › Components, ou
+`xcodebuild -downloadPlatform iOS`) e do CocoaPods.
+
+```sh
+npx expo run:ios
+```
+
+O primeiro build gera a pasta `ios/` (fora do Git), instala os pods e compila; leva alguns
+minutos. Depois, `npm start` e o JavaScript recarrega na hora; só é preciso rodar `npx expo run:ios`
+de novo quando entrar um módulo nativo. Para o Android, `npx expo run:android` com um emulador
+aberto. Nesta máquina, rode builds nativos um de cada vez, nunca em paralelo com o build do 4clip.
+
+Sem um 4clip aberto, use o `npm run fake-fourclip` e conecte em **Conexão › Código** com
+`127.0.0.1` (o simulador usa a rede do Mac).
+
+### Criar o development client na nuvem (aparelho físico)
+
+Para instalar num iPhone ou Android sem cabo, gere o development client no EAS Build.
 
 1. Entre em uma conta Expo e instale o EAS CLI, se necessário:
 

@@ -22,12 +22,10 @@ Este arquivo é o contrato da primeira etapa. Quem revisa vai conferir item por 
 Tudo dentro de `mobile/` deste repositório. **Não mexa em nada fora de `mobile/`** (o 4clip em
 C++/Qt é de outra sessão). `node_modules` fora do git (`.gitignore` em `mobile/`).
 
-## Proibido nesta máquina
+## Builds nativos nesta máquina
 
-A máquina trava com builds nativos paralelos. **Nunca rode**: `expo run:ios`, `expo run:android`,
-`expo prebuild`, `pod install`, `xcodebuild`, `gradlew`, `eas build`, simulador/emulador, nem
-cmake/ctest do 4clip. Permitido: `npm install`, `npx create-expo-app`, `npx expo install`,
-`npx tsc --noEmit`, `npx jest`, `npx eslint`, `npx expo-doctor`.
+A máquina trava com builds nativos **em paralelo**. Sessões paralelas não compilam; a sessão
+principal pode rodar `npx expo run:ios` (simulador) ou `npx expo run:android`, um por vez.
 
 ## Leia antes
 

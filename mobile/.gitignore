@@ -4,3 +4,5 @@ dist/
 coverage/
 *.tsbuildinfo
 expo-env.d.ts
+ios/
+android/
