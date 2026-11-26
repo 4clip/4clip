@@ -23,7 +23,7 @@ concurrency:
 permissions:
   contents: read
 
-# Servidor de licenças do build oficial (o airo-web em conta.4clip.io) e a chave pública que
+# Servidor de licenças do build oficial (o 4clip-conta em conta.4clip.io) e a chave pública que
 # confere as licenças dele. A chave vem do secret FOURCLIP_LICENSE_PUBLIC_KEYS ("id=base64") e
 # nunca fica no repositório; sem o secret, o app sai sem conferir assinatura, como antes
 # (LicenseController::enabled só liga com chave). docs/LICENCA-DESENHO.md.

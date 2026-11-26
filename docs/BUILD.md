@@ -36,7 +36,7 @@ Dois workflows, e um job por sistema:
   gh release create v0.1.0 dist/* --repo 4clip/downloads --title "4clip 0.1.0" --notes "..."
   ```
 
-  Com o secret `AIRO_UPDATE_SIGNING_KEY`, a release também leva o `4clip-update.json` e o
+  Com o secret `FOURCLIP_UPDATE_SIGNING_KEY`, a release também leva o `4clip-update.json` e o
   `4clip-update.json.sig`, de onde os 4clip instalados ficam sabendo da versão nova (o `dist/*` acima
   já os leva na cópia manual). Sem ele, o passo avisa e a release sai sem o feed. Chave e
   formato em [ATUALIZACOES.md](ATUALIZACOES.md).
@@ -44,7 +44,7 @@ Dois workflows, e um job por sistema:
 ### Servidor e chave das licenças
 
 O `build.yml` compila os três sistemas com `FOURCLIP_LICENSE_SERVER_URL=https://conta.4clip.io`
-(o airo-web) e com a chave pública das licenças do secret `FOURCLIP_LICENSE_PUBLIC_KEYS`, no
+(o 4clip-conta) e com a chave pública das licenças do secret `FOURCLIP_LICENSE_PUBLIC_KEYS`, no
 formato `id=base64` (ex.: `2026-11=<chave pública Ed25519 em base64>`). A chave nunca entra no
 repositório. Sem o secret, o app sai sem conferir licença (`LicenseController::enabled` só liga
 com chave), como antes. Quem administra o servidor gera o par de chaves na VPS e grava a pública:

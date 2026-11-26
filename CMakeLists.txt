@@ -45,9 +45,9 @@ set(FOURCLIP_GOOGLE_CLIENT_ID "" CACHE STRING "Client ID OAuth do Google (app de
 set(FOURCLIP_GOOGLE_CLIENT_SECRET "" CACHE STRING "Client secret do app desktop do Google (opcional)")
 # Assinatura (docs/LICENCA-DESENHO.md). Sem chave pública o 4clip não confere licença nenhuma:
 # builds de desenvolvimento e de quem compila o código. O build oficial passa a chave do servidor
-# ("id=base64;próximo-id=base64") e o endereço do airo-web.
+# ("id=base64;próximo-id=base64") e o endereço do 4clip-conta.
 set(FOURCLIP_LICENSE_PUBLIC_KEYS "" CACHE STRING "Chaves públicas Ed25519 das licenças: id=base64;id2=base64")
-set(FOURCLIP_LICENSE_SERVER_URL "" CACHE STRING "Endereço do airo-web (conta, assinatura e licenças)")
+set(FOURCLIP_LICENSE_SERVER_URL "" CACHE STRING "Endereço do 4clip-conta (conta, assinatura e licenças)")
 qt_standard_project_setup(REQUIRES 6.8 I18N_SOURCE_LANGUAGE pt_BR)
 
 include(cmake/FourclipCompilerOptions.cmake)

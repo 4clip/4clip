@@ -1,6 +1,6 @@
 # Assinatura do 4clip: desenho (rascunho para decisão)
 
-Status: **decidido em 25/11/2026** e implementado: servidor em `4clip/airo-web`, app em `src/licensing/` (ver ARCHITECTURE.md, "Assinatura"). As seções abaixo mostram a
+Status: **decidido em 25/11/2026** e implementado: servidor em `4clip/conta`, app em `src/licensing/` (ver ARCHITECTURE.md, "Assinatura"). As seções abaixo mostram a
 proposta original; onde a decisão mudou algo, vale esta lista.
 
 ## Decisões do dono
@@ -14,7 +14,7 @@ proposta original; onde a decisão mudou algo, vale esta lista.
 | Carência / offline | **7 dias** de carência após falha de pagamento; **30 dias** sem internet |
 | Vencida | **Só a tela de assinatura** abre ("Assinar/Renovar", "Já paguei, verificar", "Sair"); o switcher não abre |
 | Quando trava | **Só na próxima abertura**; nada muda com o app aberto, no ar ou não |
-| Servidor | **`airo-web`, um monolito Laravel 13** (repo novo `4clip/airo-web`, privado): páginas de cadastro, conta e assinatura com **Inertia + Vue 3 + TypeScript + shadcn-vue** (o mesmo front do Meu Hinário), e a **API `/api/v1`** que o desktop usa (login por código, licença, computadores). Pest + Sanctum. Roda na **mesma VPS** do Meu Hinário (container e banco próprios, deploy pelo GitHub Actions). O site de divulgação continua no GitHub Pages e migra para o `airo-web` junto com o domínio |
+| Servidor | **`4clip-conta`, um monolito Laravel 13** (repo novo `4clip/conta`, privado): páginas de cadastro, conta e assinatura com **Inertia + Vue 3 + TypeScript + shadcn-vue** (o mesmo front do Meu Hinário), e a **API `/api/v1`** que o desktop usa (login por código, licença, computadores). Pest + Sanctum. Roda na **mesma VPS** do Meu Hinário (container e banco próprios, deploy pelo GitHub Actions). O site de divulgação continua no GitHub Pages e migra para o `4clip-conta` junto com o domínio |
 | Conta | Conta própria do 4clip, separada do Meu Hinário. **Cadastro numa página do servidor: nome, e-mail, senha e os dados de cobrança** (CPF ou CNPJ, telefone e endereço, que o Asaas pede para cobrar e emitir boleto), com confirmação do e-mail e "esqueci a senha". No app, login por código no navegador (device flow) |
 | Domínio | **ainda não decidido**: a URL do servidor é configurável no app e no servidor; entra antes do deploy |
 

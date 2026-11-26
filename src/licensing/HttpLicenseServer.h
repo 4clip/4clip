@@ -11,7 +11,7 @@ class QNetworkReply;
 
 namespace fourclip {
 
-// LicenseServer pela API /api/v1 do airo-web (docs/LICENCA-DESENHO.md).
+// LicenseServer pela API /api/v1 do 4clip-conta (docs/LICENCA-DESENHO.md).
 class HttpLicenseServer final : public QObject, public LicenseServer
 {
     Q_OBJECT
