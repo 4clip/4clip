@@ -221,6 +221,13 @@ mesma estrofe mesmo com quebras diferentes.
 - **Login por código** (device flow): o 4clip mostra um código e abre
   `meuhinario.com.br/dispositivo`; quem tem login social também consegue. O token tem só as
   habilidades de leitura (`catalogue:read`) e validade longa com renovação.
+- **Entrar com 4clip:** no login do Meu Hinário (inclusive o da página `/dispositivo`) há
+  "Continuar com 4clip", ao lado de Google e Apple. Quem já está logado na conta do 4clip no
+  navegador confirma uma vez e a conta do Meu Hinário é criada (ou, se a pessoa já estava
+  logada lá, vinculada em Minha conta). O vínculo é pelo id da conta do 4clip, nunca pelo
+  e-mail; e-mail que já tem conta no Meu Hinário precisa entrar nela e vincular. O plugin não
+  muda: continua com o token do próprio Meu Hinário. Desenho e configuração:
+  `docs/ENTRAR-COM-4CLIP.md` no repositório `4clip/conta`.
 - **Biblioteca local** (`library.sqlite`): hinários marcados como offline vêm inteiros; hinos
   abertos, os da fila e os favoritos ficam sempre no cache. Configurações de apresentação e
   imagens de fundo sempre sincronizam.
